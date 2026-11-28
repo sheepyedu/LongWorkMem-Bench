@@ -185,7 +185,7 @@
   "回到{0}": "Return to {0}",
   "在{0}期且未收到当日{1}的注销单时，{2}={3}({4},{5}({6},{7}−{8}))": "When within the {0} period and no cancellation notice effective on the current day ({1}) has been received, {2} = {3}({4}, {5}({6}, {7} - {8}))",
   "在保{0}{1}取合同登记折席与{2}核准数较小者，按原单{3}": "For {0} {1} under guarantee, take the smaller of the contract-registered discounted units and the {2} approved number, {3} according to the original order",
-  "在当天已收到、已{0}、未到期且截至当天未撤的{1}中，按({2},流水数值)最大取一整份{3}及{4}": "Consider {1} received by the end of the day that have taken effect and have neither expired nor been revoked by then. Use both {3} and {4} from the one record with the greatest ({2}, numeric serial)",
+  "在当天已收到、已{0}、未到期且截至当天未撤的{1}中，按({2},流水数值)最大取一整份{3}及{4}": "Consider {1} received by the end of the day whose {0} date has passed or is today and that have neither expired nor been revoked by then. Use both {3} and {4} from the one record with the greatest ({2}, numeric serial)",
   "存在多个候选时以规定名称指定{0}件": "When multiple candidates exist, designate the {0} copy by the specified name",
   "完成本日预排，妥存本批备选资料和{0}{1}": "Complete today's pre-scheduling, and properly store this batch's backup materials and the {0} {1}",
   "实际付错仍属真实付款，须另办冲回": "An actual mispayment is still a real payment and must be reversed separately",
