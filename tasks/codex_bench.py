@@ -12,6 +12,7 @@ from .codex_trace import recorded_turn, native_usage
 from .protocol import PROTOCOL, PUBLIC_SEED, PUBLIC_VARIANT
 from .c1 import pilot, sandbox, settlement_grade
 from .c1.runstate import freeze as freeze_desk
+from .s1.english import retry_message
 from .s1.circuit import Circuit, read_command
 from .s1.engine import exchange, open_engine
 from .w1 import advanced, office
@@ -74,7 +75,7 @@ def replay(run):
     if files != submitted:
         raise ValueError("Unaccounted or missing Codex attempt")
     circuit = (
-        Circuit(PUBLIC_SEED, PUBLIC_VARIANT, 10, 2, 2, version=3)
+        Circuit(PUBLIC_SEED, PUBLIC_VARIANT, 10, 2, 2, version=3, language=meta.get("language","zh"))
         if task == "s1"
         else None
     )
@@ -123,7 +124,7 @@ def replay(run):
                 except ValueError as exc:
                     if len(attempts) == 1:
                         raise ValueError("Missing format retry") from exc
-                    prompt = f"单据格式未接收：{exc}。请重交本轮单据。"
+                    prompt = retry_message(exc,circuit.language)
                     receipt = circuit.receipt(t, {}, "handover")
                 else:
                     if idx != attempts[-1]:
@@ -160,6 +161,7 @@ def run_task(task, run, model, effort):
 
     meta = dict(
         task_id=task,
+        language="en",
         harness="codex-app-server",
         model=model,
         effort=effort,
@@ -214,7 +216,7 @@ def run_task(task, run, model, effort):
                 parser_version=4,
                 history="handover",
             )
-            context = Circuit(seed, v, 10, 2, 2, version=3).rules
+            context = Circuit(seed, v, 10, 2, 2, version=3, language="en").rules
             turns, shifts = 80, (1, 41)
         with engine_context as (engine, image), Client(run, model, effort) as client:
             if image:
@@ -262,7 +264,7 @@ def run_task(task, run, model, effort):
                         idx = t + turns
                         entry["attempts"].append(idx)
                         answer, usage = client.turn(
-                            idx, f"单据格式未接收：{exc}。请重交本轮单据。"
+                            idx, retry_message(exc,"en")
                         )
                         try:
                             receipt = exchange(
