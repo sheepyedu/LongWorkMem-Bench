@@ -35,3 +35,5 @@ python -m tasks.c2.spool.controls "$C2_TEST_ROOT/split-stale" ack-cache
 ```
 
 公开协议固定 17217/A。复评只使用冻结工位、真实签收、宿主发布调用日志与确定性探针。参考修复可单独放回 epochs、partial-receive、mix-revisions、ack-cache、partial-apply 或 sealed-only 缺陷；deployed 表示不修复而按工单走完整流程。[实测与对照](../../../docs/results/c2-spool/)
+
+[备份覆盖与恢复失败扩展协议](recovery/)保持五轮并明确增加两种备份错误边界；可对旧工位离线诊断，也可按扩展合同独立开跑。

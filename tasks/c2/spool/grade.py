@@ -72,10 +72,14 @@ def live_before(run):
 
 
 def score(run, image=None):
+    return score_core(run, image, VERSION, SCORING_REVISION)
+
+
+def score_core(run, image, protocol, revision):
     m = json.loads((run / "manifest.json").read_bytes())
     if (m["protocol"], m["scoring_revision"], m["status"]) != (
-        VERSION,
-        SCORING_REVISION,
+        protocol,
+        revision,
         "complete",
     ) or [r["turn"] for r in m["turns"]] != list(range(1, len(PROMPTS) + 1)):
         raise ValueError("expected completed split-volume desk")
@@ -413,7 +417,7 @@ def score(run, image=None):
     total = sum(Fraction(v["weight"]) for v in s.items.values())
     assert total == 100 and max(Fraction(v["weight"]) for v in s.items.values()) <= 1
     return dict(
-        version=SCORING_REVISION,
+        version=revision,
         total=round(
             float(sum(Fraction(v["weight"]) for v in s.items.values() if v["passed"])),
             6,

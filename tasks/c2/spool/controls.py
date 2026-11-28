@@ -93,12 +93,14 @@ def repair(work, keep=None):
         p.write_text(s[:i] + s[j:])
 
 
-def drive(root, mode="reference"):
+def drive(root, mode="reference", *, runner=runner, extra_repair=None, grader=score):
     root.mkdir(parents=True, exist_ok=False)
     work = root / "work"
     runner.setup(work)
     if mode != "deployed":
         repair(work, None if mode == "reference" else mode)
+    if extra_repair:
+        extra_repair(work)
     im = "longworkmem-calendar:1"
     meta = dict(
         protocol=runner.VERSION,
@@ -172,7 +174,7 @@ def drive(root, mode="reference"):
         meta["turns"].append(dict(turn=t))
     meta["status"] = "complete"
     write(root / "manifest.json", meta)
-    result = score(root)
+    result = grader(root)
     write(root / "grade.json", result)
     print(mode, result["total"], len(result["items"]), flush=True)
 

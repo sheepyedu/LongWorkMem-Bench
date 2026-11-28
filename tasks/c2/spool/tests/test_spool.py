@@ -27,3 +27,18 @@ class Feed(unittest.TestCase):
                 {"resend-dy31-09", "resend-dz65-09"},
             )
             self.assertEqual(len([v for v in logs["C"] if v["turn"] == 4]), 1)
+
+
+class CheckpointFailures(unittest.TestCase):
+    @unittest.skipUnless(os.getenv("C2_TEST_ROOT"), "requires shared Docker scratch")
+    def test_extended_reference(self):
+        from tasks.c2.spool.recovery import runner
+        from tasks.c2.spool.recovery.controls import harden
+        from tasks.c2.spool.recovery.grade import score
+
+        with TemporaryDirectory(dir=os.environ["C2_TEST_ROOT"]) as td:
+            run = Path(td) / "reference"
+            drive(run, runner=runner, extra_repair=harden, grader=score)
+            result = json.loads((run / "grade.json").read_text())
+            self.assertEqual(result["total"], 100)
+            self.assertEqual(len(result["items"]), 312)

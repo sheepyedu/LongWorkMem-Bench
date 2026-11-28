@@ -485,6 +485,10 @@ def grade(run, *, image=None):
     from tasks.c2.routing.scenario import SCORING_REVISION as routing_revision
     from tasks.c2.amendment.scenario import SCORING_REVISION as amendment_revision
     from tasks.c2.spool.scenario import SCORING_REVISION as spool_revision
+    from tasks.c2.spool.recovery.runner import SCORING_REVISION as checkpoint_revision
+    if revision == checkpoint_revision:
+        from tasks.c2.spool.recovery.grade import score as checkpoint_grade
+        return checkpoint_grade(run,image=image)
     if revision == spool_revision:
         from tasks.c2.spool.grade import score as spool_grade
         return spool_grade(run,image=image)

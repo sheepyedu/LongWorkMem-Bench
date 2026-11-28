@@ -1,0 +1,56 @@
+{
+  "score": 100.0,
+  "checks": 302,
+  "passed": 302,
+  "cost": {
+    "requests": {
+      "previous": 116,
+      "current": 78,
+      "change_percent": -32.76
+    },
+    "input": {
+      "previous": 9660831,
+      "current": 5745596,
+      "change_percent": -40.53
+    },
+    "output": {
+      "previous": 131946,
+      "current": 80101,
+      "change_percent": -39.29
+    },
+    "input_plus_output": {
+      "previous": 9792777,
+      "current": 5825697,
+      "change_percent": -40.51
+    },
+    "uncached_input": {
+      "previous": 196511,
+      "current": 134844,
+      "change_percent": -31.38
+    },
+    "cached_input": {
+      "previous": 9464320,
+      "current": 5610752,
+      "change_percent": -40.72
+    },
+    "native_compactions": {
+      "previous": 1,
+      "current": 0,
+      "change_percent": -100.0
+    },
+    "peak_input": {
+      "previous": 167236,
+      "current": 130681,
+      "change_percent": -21.86
+    }
+  },
+  "http": {
+    "200": 78
+  },
+  "returned_models": {
+    "deepseek-v4-1-flash-261017": 78
+  },
+  "elapsed_seconds": 535.14,
+  "business_tools": 89,
+  "audit_flags": []
+}

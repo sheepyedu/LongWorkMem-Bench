@@ -171,6 +171,8 @@ def run(dest, edition=None, *, model=MODEL):
                 private_markers=(
                     "tasks/c2/grade",
                     "C2_PRIVATE_ORACLE",
+                    "tasks/c2/spool/recovery/grade",
+                    "tasks/c2/spool/recovery/controls",
                     "tasks/c2/spool/grade",
                     "tasks/c2/spool/controls",
                     "tasks/c2/amendment/grade",

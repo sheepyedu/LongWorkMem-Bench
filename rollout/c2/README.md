@@ -2,6 +2,7 @@
 
 | Claude Code + DeepSeek 4.1 Flash | 记录 |
 |---|---|
+| [双卷收件正式场](deepseek-v4.1-flash/spool-17217-A/) | DeepSeek 4.1 Flash，五轮 100/100；含半包、两份实际投递和冷备。[实测与额外故障诊断](../../docs/results/c2-spool/) |
 | [五班清算正式场](deepseek-v4.1-flash/amendment-17217-A/) | DeepSeek 4.1 Flash，91/100；含 5 轮对话、实际签收、备份、可复评分包。[实测与末轮失分诊断](../../docs/results/c2-amendment/) |
 | [在途签收归属版正式场](deepseek-v4.1-flash/routing-17217-A/) | DeepSeek 4.1 Flash，99.878125/100。十轮、配对归属反转与冷恢复。[审计与成本](../../docs/results/c2-routing/) |
 | [双产品遗留版正式场](deepseek-v4.1-flash/inherited-17217-A/) | DeepSeek 4.1 Flash，十轮 100/100。含模型可见对话、工具往返、冻结工位、客户签收与 [评分分析](../../docs/results/c2-inherited-desk/)。 |
