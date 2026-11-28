@@ -1,6 +1,6 @@
 # W4 轨迹
 
-Claude Code 与 DeepSeek V4.1 Flash 1017 的六场连续业务会话按版本保存。每场公开目录包含逐轮用户委托、助手回答、原生工具提案和实际工具输出；动作与上游用量分别按行列入 CSV。[基础版](deepseek-v4.1-flash/v1/) · [现场附页版](deepseek-v4.1-flash/v2/) · [夜班预约版](deepseek-v4.1-flash/v3/) · [四站调度版](deepseek-v4.1-flash/v4/) · [跨期保障版 v4.2](deepseek-v4.1-flash/v4.2/) · [联席纪要版 v4.3](deepseek-v4.1-flash/v4.3/) · [基础版与现场附页版审计](../../docs/results/w4-release-20261128/)
+Claude Code 与 DeepSeek V4.1 Flash 1017 的七场连续业务会话按版本保存。每场公开目录包含逐轮用户委托、助手回答、原生工具提案和实际工具输出；动作与上游用量分别按行列入 CSV。[基础版](deepseek-v4.1-flash/v1/) · [现场附页版](deepseek-v4.1-flash/v2/) · [夜班预约版](deepseek-v4.1-flash/v3/) · [四站调度版](deepseek-v4.1-flash/v4/) · [跨期保障版 v4.2](deepseek-v4.1-flash/v4.2/) · [联席纪要版 v4.3](deepseek-v4.1-flash/v4.3/) · [核量附件版 v4.4](deepseek-v4.1-flash/v4.4/) · [基础版与现场附页版审计](../../docs/results/w4-release-20261128/)
 
 在仓库根目录复制一场公开材料，核对指纹后解包，即可离线从邮件原件和快照复算。
 
@@ -20,3 +20,5 @@ python -m tasks.w4.pilot "$dest" --replay
 [联席纪要版首场逐项审计](../../docs/results/w4-bulletins/first-blind-run/)对应公开包 `v4.3`，原始请求和响应在实验机 `rollout/w4/bulletins-20261128/17217-A/`。
 
 [W4 v4.3.1 双模型同题盲测](../../docs/results/w4-model-pair/)收录 [GPT-6.1-terra](gpt-6.1-terra/v4.3.1/) 与 [Qwen3.8-Flash](qwen3.8-flash/v4.3.1/) 的逐轮业务轨迹、冻结工件及复评分数。
+
+[核量附件版首场与扣分明细](../../docs/results/w4-schedules/first-blind-run/)对应 `v4.4`，实验机另存原始请求与响应于 `rollout/w4/schedules-20261128/17217-A/`。

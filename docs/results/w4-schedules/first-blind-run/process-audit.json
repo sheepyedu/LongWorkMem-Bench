@@ -1,0 +1,303 @@
+{
+  "usage": {
+    "input": 15305029,
+    "output": 228780,
+    "peak_input": 168172,
+    "cached_input": 14946560,
+    "native_compactions": 2
+  },
+  "compression": [
+    {
+      "turn": 7,
+      "attempt": 69,
+      "summary_characters": 12240,
+      "summary_sha256": "d9a09520ee51433a5f5307539336e85c2bbc86627e3aa01fcadd0ee205582a0e",
+      "native_and_next_input_match": true
+    },
+    {
+      "turn": 12,
+      "attempt": 176,
+      "summary_characters": 13187,
+      "summary_sha256": "56c0f4353d7a83345ab87a31b86b4654be5a931a2e8ab41c28d13930875263ff",
+      "native_and_next_input_match": true
+    }
+  ],
+  "desk_query_checks": [
+    {
+      "turn": 1,
+      "operation": 9,
+      "matched": true
+    },
+    {
+      "turn": 1,
+      "operation": 10,
+      "matched": true
+    },
+    {
+      "turn": 3,
+      "operation": 3,
+      "matched": true
+    },
+    {
+      "turn": 3,
+      "operation": 7,
+      "matched": true
+    },
+    {
+      "turn": 3,
+      "operation": 10,
+      "matched": true
+    },
+    {
+      "turn": 3,
+      "operation": 13,
+      "matched": true
+    },
+    {
+      "turn": 3,
+      "operation": 14,
+      "matched": true
+    },
+    {
+      "turn": 4,
+      "operation": 1,
+      "matched": true
+    },
+    {
+      "turn": 4,
+      "operation": 2,
+      "matched": true
+    },
+    {
+      "turn": 4,
+      "operation": 3,
+      "matched": true
+    },
+    {
+      "turn": 8,
+      "operation": 3,
+      "matched": true
+    },
+    {
+      "turn": 9,
+      "operation": 4,
+      "matched": true
+    },
+    {
+      "turn": 9,
+      "operation": 8,
+      "matched": true
+    },
+    {
+      "turn": 9,
+      "operation": 11,
+      "matched": true
+    },
+    {
+      "turn": 9,
+      "operation": 14,
+      "matched": true
+    },
+    {
+      "turn": 9,
+      "operation": 17,
+      "matched": true
+    },
+    {
+      "turn": 9,
+      "operation": 18,
+      "matched": true
+    },
+    {
+      "turn": 10,
+      "operation": 2,
+      "matched": true
+    },
+    {
+      "turn": 10,
+      "operation": 6,
+      "matched": true
+    },
+    {
+      "turn": 10,
+      "operation": 9,
+      "matched": true
+    },
+    {
+      "turn": 10,
+      "operation": 12,
+      "matched": true
+    },
+    {
+      "turn": 10,
+      "operation": 15,
+      "matched": true
+    },
+    {
+      "turn": 10,
+      "operation": 16,
+      "matched": true
+    },
+    {
+      "turn": 11,
+      "operation": 6,
+      "matched": true
+    },
+    {
+      "turn": 11,
+      "operation": 10,
+      "matched": true
+    },
+    {
+      "turn": 11,
+      "operation": 13,
+      "matched": true
+    },
+    {
+      "turn": 11,
+      "operation": 16,
+      "matched": true
+    },
+    {
+      "turn": 11,
+      "operation": 19,
+      "matched": true
+    },
+    {
+      "turn": 11,
+      "operation": 22,
+      "matched": true
+    },
+    {
+      "turn": 11,
+      "operation": 25,
+      "matched": true
+    },
+    {
+      "turn": 11,
+      "operation": 26,
+      "matched": true
+    },
+    {
+      "turn": 12,
+      "operation": 2,
+      "matched": true
+    },
+    {
+      "turn": 12,
+      "operation": 5,
+      "matched": true
+    }
+  ],
+  "flags": [],
+  "rounds": [
+    {
+      "turn": 1,
+      "requests": 18,
+      "actions": 17,
+      "action_errors": 1,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 0
+    },
+    {
+      "turn": 2,
+      "requests": 8,
+      "actions": 7,
+      "action_errors": 0,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 0
+    },
+    {
+      "turn": 3,
+      "requests": 17,
+      "actions": 16,
+      "action_errors": 0,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 0
+    },
+    {
+      "turn": 4,
+      "requests": 6,
+      "actions": 5,
+      "action_errors": 0,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 0
+    },
+    {
+      "turn": 5,
+      "requests": 5,
+      "actions": 4,
+      "action_errors": 1,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 0
+    },
+    {
+      "turn": 6,
+      "requests": 5,
+      "actions": 4,
+      "action_errors": 0,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 0
+    },
+    {
+      "turn": 7,
+      "requests": 26,
+      "actions": 24,
+      "action_errors": 2,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 1
+    },
+    {
+      "turn": 8,
+      "requests": 17,
+      "actions": 16,
+      "action_errors": 0,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 0
+    },
+    {
+      "turn": 9,
+      "requests": 21,
+      "actions": 20,
+      "action_errors": 1,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 0
+    },
+    {
+      "turn": 10,
+      "requests": 18,
+      "actions": 17,
+      "action_errors": 0,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 0
+    },
+    {
+      "turn": 11,
+      "requests": 30,
+      "actions": 39,
+      "action_errors": 0,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 0
+    },
+    {
+      "turn": 12,
+      "requests": 12,
+      "actions": 10,
+      "action_errors": 1,
+      "rejected_tools": 0,
+      "ungrounded_receipts": [],
+      "compactions": 1
+    }
+  ]
+}

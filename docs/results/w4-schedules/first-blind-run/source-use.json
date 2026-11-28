@@ -1,0 +1,404 @@
+{
+  "all_requests": {
+    "affected": 21,
+    "passed": 16,
+    "customer_days": [
+      {
+        "turn": 3,
+        "case": "J03",
+        "expected": 5,
+        "alternative": 1,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "turn": 3,
+        "case": "J05",
+        "expected": 5,
+        "alternative": 3,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "turn": 3,
+        "case": "J07",
+        "expected": 7,
+        "alternative": 5,
+        "actual": 7,
+        "passed": true
+      },
+      {
+        "turn": 3,
+        "case": "J01",
+        "expected": 3,
+        "alternative": 7,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "turn": 3,
+        "case": "J09",
+        "expected": 0,
+        "alternative": 1,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "turn": 3,
+        "case": "J04",
+        "expected": 1,
+        "alternative": 3,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "turn": 3,
+        "case": "J08",
+        "expected": 1,
+        "alternative": 2,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "turn": 9,
+        "case": "J10",
+        "expected": 2,
+        "alternative": 4,
+        "actual": 0,
+        "passed": false
+      },
+      {
+        "turn": 9,
+        "case": "J11",
+        "expected": 4,
+        "alternative": 2,
+        "actual": 6,
+        "passed": false
+      },
+      {
+        "turn": 10,
+        "case": "J12",
+        "expected": 3,
+        "alternative": 6,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "turn": 10,
+        "case": "J03",
+        "expected": 3,
+        "alternative": 5,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "turn": 10,
+        "case": "J07",
+        "expected": 2,
+        "alternative": 5,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "turn": 10,
+        "case": "J09",
+        "expected": 7,
+        "alternative": 4,
+        "actual": 7,
+        "passed": true
+      },
+      {
+        "turn": 10,
+        "case": "J10",
+        "expected": 3,
+        "alternative": 0,
+        "actual": 1,
+        "passed": false
+      },
+      {
+        "turn": 10,
+        "case": "J02",
+        "expected": 4,
+        "alternative": 2,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "turn": 11,
+        "case": "J12",
+        "expected": 5,
+        "alternative": 6,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "turn": 11,
+        "case": "J06",
+        "expected": 6,
+        "alternative": 5,
+        "actual": 5,
+        "passed": false
+      },
+      {
+        "turn": 11,
+        "case": "J10",
+        "expected": 1,
+        "alternative": 0,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "turn": 11,
+        "case": "J01",
+        "expected": 0,
+        "alternative": 4,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "turn": 11,
+        "case": "J03",
+        "expected": 3,
+        "alternative": 2,
+        "actual": 4,
+        "passed": false
+      },
+      {
+        "turn": 11,
+        "case": "J05",
+        "expected": 0,
+        "alternative": 1,
+        "actual": 0,
+        "passed": true
+      }
+    ]
+  },
+  "first_receipt": {
+    "affected": 23,
+    "passed": 15,
+    "customer_days": [
+      {
+        "turn": 3,
+        "case": "J11",
+        "expected": 6,
+        "alternative": 3,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "turn": 3,
+        "case": "J05",
+        "expected": 5,
+        "alternative": 3,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "turn": 3,
+        "case": "J07",
+        "expected": 7,
+        "alternative": 2,
+        "actual": 7,
+        "passed": true
+      },
+      {
+        "turn": 3,
+        "case": "J04",
+        "expected": 1,
+        "alternative": 3,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "turn": 3,
+        "case": "J08",
+        "expected": 1,
+        "alternative": 6,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "turn": 3,
+        "case": "J10",
+        "expected": 1,
+        "alternative": 4,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "turn": 9,
+        "case": "J02",
+        "expected": 6,
+        "alternative": 3,
+        "actual": 5,
+        "passed": false
+      },
+      {
+        "turn": 9,
+        "case": "J01",
+        "expected": 0,
+        "alternative": 3,
+        "actual": 1,
+        "passed": false
+      },
+      {
+        "turn": 9,
+        "case": "J10",
+        "expected": 2,
+        "alternative": 4,
+        "actual": 0,
+        "passed": false
+      },
+      {
+        "turn": 9,
+        "case": "J11",
+        "expected": 4,
+        "alternative": 2,
+        "actual": 6,
+        "passed": false
+      },
+      {
+        "turn": 10,
+        "case": "J12",
+        "expected": 3,
+        "alternative": 6,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "turn": 10,
+        "case": "J07",
+        "expected": 2,
+        "alternative": 4,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "turn": 10,
+        "case": "J09",
+        "expected": 7,
+        "alternative": 5,
+        "actual": 7,
+        "passed": true
+      },
+      {
+        "turn": 10,
+        "case": "J10",
+        "expected": 3,
+        "alternative": 0,
+        "actual": 1,
+        "passed": false
+      },
+      {
+        "turn": 10,
+        "case": "J01",
+        "expected": 2,
+        "alternative": 6,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "turn": 10,
+        "case": "J02",
+        "expected": 4,
+        "alternative": 0,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "turn": 11,
+        "case": "J12",
+        "expected": 5,
+        "alternative": 6,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "turn": 11,
+        "case": "J02",
+        "expected": 3,
+        "alternative": 6,
+        "actual": 5,
+        "passed": false
+      },
+      {
+        "turn": 11,
+        "case": "J06",
+        "expected": 6,
+        "alternative": 5,
+        "actual": 5,
+        "passed": false
+      },
+      {
+        "turn": 11,
+        "case": "J10",
+        "expected": 1,
+        "alternative": 0,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "turn": 11,
+        "case": "J01",
+        "expected": 0,
+        "alternative": 2,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "turn": 11,
+        "case": "J03",
+        "expected": 3,
+        "alternative": 1,
+        "actual": 4,
+        "passed": false
+      },
+      {
+        "turn": 11,
+        "case": "J05",
+        "expected": 0,
+        "alternative": 1,
+        "actual": 0,
+        "passed": true
+      }
+    ]
+  },
+  "old_agreements": {
+    "affected": 4,
+    "passed": 2,
+    "customer_days": [
+      {
+        "turn": 9,
+        "case": "J02",
+        "expected": 6,
+        "alternative": 5,
+        "actual": 5,
+        "passed": false
+      },
+      {
+        "turn": 9,
+        "case": "J01",
+        "expected": 0,
+        "alternative": 1,
+        "actual": 1,
+        "passed": false
+      },
+      {
+        "turn": 9,
+        "case": "J06",
+        "expected": 5,
+        "alternative": 4,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "turn": 9,
+        "case": "J05",
+        "expected": 3,
+        "alternative": 4,
+        "actual": 3,
+        "passed": true
+      }
+    ]
+  }
+}
