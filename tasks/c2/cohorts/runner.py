@@ -50,4 +50,12 @@ if __name__ == "__main__":
     if sys.argv[1] == "--serve":
         pilot.serve(Path(sys.argv[2]), int(sys.argv[3]), sys.argv[4], edition)
     else:
-        pilot.run(Path(sys.argv[1]).resolve(), edition)
+        import argparse
+
+        parser = argparse.ArgumentParser()
+        parser.add_argument("dest", type=Path)
+        parser.add_argument(
+            "--model", choices=(pilot.MODEL, "qwen3.8-flash"), default=pilot.MODEL
+        )
+        args = parser.parse_args()
+        pilot.run(args.dest.resolve(), edition, model=args.model)

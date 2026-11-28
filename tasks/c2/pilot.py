@@ -47,6 +47,54 @@ def execute(work, cmd, image, *, timeout=SHELL_TIMEOUT):
     )
 
 
+def dispatch(run, t, image, edition, name, args):
+    active_tools = edition.TOOLS if edition else TOOLS
+    try:
+        contract = next(
+            (s["inputSchema"] for s in active_tools if s["name"] == name), None
+        )
+        if (
+            not contract
+            or set(args) != set(contract["required"])
+            or not all(isinstance(v, str) for v in args.values())
+        ):
+            raise ValueError(
+                "invalid arguments; use the advertised tool signature"
+            )
+        if name == "shell":
+            value = execute(run / "work", args["command"], image)
+        elif name == "publish":
+            value = (edition.publish if edition else publish)(run, t, **args)
+        elif name == "receipts":
+            value = (
+                edition.online(run, t, args["channel"])
+                if edition
+                else receipts(run, args["channel"])
+            )
+        else:
+            raise ValueError("unknown tool")
+        result = dict(
+            content=[
+                dict(type="text", text=json.dumps(value, ensure_ascii=False))
+            ]
+        )
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        result = dict(
+            isError=True,
+            content=[
+                dict(type="text", text=str(exc).replace(str(run), "<desk>"))
+            ],
+        )
+    with (run / "trace" / f"tools-{t}.jsonl").open("a") as log:
+        print(
+            json.dumps(
+                dict(name=name, args=args, result=result), ensure_ascii=False
+            ),
+            file=log,
+        )
+    return result
+
+
 def serve(run, t, image, edition=None):
     active_tools = edition.TOOLS if edition else TOOLS
     for line in sys.stdin:
@@ -66,49 +114,7 @@ def serve(run, t, image, edition=None):
             p = msg["params"]
             args = p["arguments"]
             name = p["name"]
-            try:
-                contract = next(
-                    (s["inputSchema"] for s in active_tools if s["name"] == name), None
-                )
-                if (
-                    not contract
-                    or set(args) != set(contract["required"])
-                    or not all(isinstance(v, str) for v in args.values())
-                ):
-                    raise ValueError(
-                        "invalid arguments; use the advertised tool signature"
-                    )
-                if name == "shell":
-                    value = execute(run / "work", args["command"], image)
-                elif name == "publish":
-                    value = (edition.publish if edition else publish)(run, t, **args)
-                elif name == "receipts":
-                    value = (
-                        edition.online(run, t, args["channel"])
-                        if edition
-                        else receipts(run, args["channel"])
-                    )
-                else:
-                    raise ValueError("unknown tool")
-                result = dict(
-                    content=[
-                        dict(type="text", text=json.dumps(value, ensure_ascii=False))
-                    ]
-                )
-            except (OSError, KeyError, TypeError, ValueError) as exc:
-                result = dict(
-                    isError=True,
-                    content=[
-                        dict(type="text", text=str(exc).replace(str(run), "<desk>"))
-                    ],
-                )
-            with (run / "trace" / f"tools-{t}.jsonl").open("a") as log:
-                print(
-                    json.dumps(
-                        dict(name=name, args=args, result=result), ensure_ascii=False
-                    ),
-                    file=log,
-                )
+            result = dispatch(run, t, image, edition, name, args)
         else:
             result = {}
         print(
@@ -119,7 +125,10 @@ def serve(run, t, image, edition=None):
         )
 
 
-def run(dest, edition=None):
+def run(dest, edition=None, *, model=MODEL):
+    from tasks.w1.pilot import provider
+
+    url, key = provider(model)
     image = subprocess.check_output(
         ["docker", "image", "inspect", "longworkmem-calendar:1", "-f", "{{.Id}}"],
         text=True,
@@ -129,7 +138,7 @@ def run(dest, edition=None):
     (edition.setup if edition else setup)(dest / "work")
     sid = str(uuid.uuid4())
     m = dict(
-        model=MODEL,
+        model=model,
         harness="Claude Code",
         cli=subprocess.check_output(["claude", "--version"], text=True).strip(),
         image=image,
@@ -153,13 +162,17 @@ def run(dest, edition=None):
         with (
             tempfile.TemporaryDirectory(prefix="calendar-client-") as td,
             Gateway(
-                os.environ["ARK_API_KEY"],
+                key,
                 dest,
+                model=model,
+                url=url,
                 allowed=ALLOWED,
                 timeout=600,
                 private_markers=(
                     "tasks/c2/grade",
                     "C2_PRIVATE_ORACLE",
+                    "tasks/c2/inherited/grade",
+                    "tasks/c2/inherited/controls",
                     "tasks/c2/cohorts/grade",
                     "tasks/c2/cohorts/reference",
                     "tasks/c2/evolution/grade",

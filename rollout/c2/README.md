@@ -2,6 +2,7 @@
 
 | Claude Code + DeepSeek 4.1 Flash | 记录 |
 |---|---|
+| [双产品遗留版正式场](deepseek-v4.1-flash/inherited-17217-A/) | DeepSeek 4.1 Flash，十轮 100/100。含模型可见对话、工具往返、冻结工位、客户签收与 [评分分析](../../docs/results/c2-inherited-desk/)。 |
 | [客户迁移版正式场](deepseek-v4.1-flash/cohorts-17217-A/) | 93.60/100；十轮、697 个细项、真实签收、公开轨迹与可复评分包。 |
 | [十轮进阶版正式场](deepseek-v4.1-flash/evolution-17217-A/) | 367 个请求、403 次工具交互、十个冻结工位及四端真实签收。使用 tasks.c2.evolution.grade 复评。 |
 | [修正接口后的正式场](deepseek-v4.1-flash/official/) | 八轮题面、模型可见回答和工具往返、逐请求用量、评分与冻结业务交付 |

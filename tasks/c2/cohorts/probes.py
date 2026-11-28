@@ -14,10 +14,10 @@ from tasks.c2.subscriber import decode
 
 from .oracle import events
 from .oracle import rows as business_rows
-from .scenario import ANNEX, CHANNELS, CUT, DAYS, registrations
+from .scenario import ANNEX, CHANNELS, CUT, DAYS, registrations, setup
 
 
-def replay(run, t, image, mode):
+def replay(run, t, image, mode, *, chronological=False):
     with tempfile.TemporaryDirectory(
         dir=os.getenv("C2_TEST_ROOT") or run.parent
     ) as root:
@@ -36,10 +36,17 @@ def replay(run, t, image, mode):
         elif mode in ("annex", "signed"):
             shutil.rmtree(work / "data")
             (work / "data").mkdir()
-            shutil.copyfile(
-                work / "input/previous-release/out/backup.sqlite",
-                work / "data/portal.sqlite",
-            )
+            if chronological:
+                seed = Path(root) / "seed"
+                setup(seed)
+                shutil.copyfile(
+                    seed / "data/portal.sqlite", work / "data/portal.sqlite"
+                )
+            else:
+                shutil.copyfile(
+                    work / "input/previous-release/out/backup.sqlite",
+                    work / "data/portal.sqlite",
+                )
             path = work / "input" / ANNEX
             a = json.loads(path.read_bytes())
             if mode == "annex":
@@ -56,7 +63,18 @@ def replay(run, t, image, mode):
         folder = Path(tempfile.mkdtemp(dir=work / "scratch")).relative_to(work)
         commands = []
         if mode in ("early", "late", "annex", "signed"):
-            commands.extend((f"load{i}", ["import", "input"], "ok") for i in (1, 2))
+            if chronological and mode in ("signed", "annex"):
+                for stage in (2, 3, 6, 7):
+                    target = folder / f"ticket-{stage}"
+                    freeze(run / "snapshots" / str(stage) / "input", work / target)
+                    if mode == "annex":
+                        path = work / target / ANNEX
+                        attachment = json.loads(path.read_bytes())
+                        attachment["utc_by_account"]["D"] = "11:35"
+                        write(path, attachment)
+                    commands.append((f"load{stage}", ["import", str(target)], "ok"))
+            else:
+                commands.extend((f"load{i}", ["import", "input"], "ok") for i in (1, 2))
         if mode in ("live", "early", "late", "annex", "signed", "restart"):
             for a in CHANNELS:
                 for v in (
@@ -133,7 +151,7 @@ def replay(run, t, image, mode):
                     decode if kind == "ics" else json.loads,
                 )
         if mode in ("early", "late", "annex", "signed") and not all(
-            result.get("load" + str(i)) for i in (1, 2)
+            result.get(name) for name, _, kind in commands if kind == "ok"
         ):
             return {}
         return result

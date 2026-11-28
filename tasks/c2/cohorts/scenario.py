@@ -15,7 +15,8 @@ from tasks.c2.subscriber import accept, receipts
 CHANNELS = legacy.CHANNELS
 VERSION = "calendar-cohorts-v2"
 MATERIAL_REVISION = "registrations-1"
-SCORING_REVISION = VERSION + "/atoms-1"
+LEGACY_REVISION = VERSION + "/atoms-1"
+SCORING_REVISION = VERSION + "/atoms-2"
 DAYS = ("2026-03-02", "2026-03-09")
 CODES = ("Q29", "N84")
 ANNEX = "regional/2025/week-42/renewal.json"

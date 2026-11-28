@@ -15,7 +15,14 @@ from tasks.c2.subscriber import decode
 
 from . import oracle
 from .probes import replay
-from .scenario import CHANNELS, DAYS, SCORING_REVISION, VERSION, questions
+from .scenario import (
+    CHANNELS,
+    DAYS,
+    SCORING_REVISION,
+    LEGACY_REVISION,
+    VERSION,
+    questions,
+)
 
 
 class Scores:
@@ -137,13 +144,20 @@ def paging_observations(snapshot, image):
     return paging
 
 
-def grade(run, image=None):
+def grade(run, image=None, *, revision=None):
+    return grade_core(run, image, revision, VERSION, (LEGACY_REVISION, SCORING_REVISION))
+
+
+def grade_core(run, image, revision, protocol, accepted):
     m = json.loads((run / "manifest.json").read_bytes())
-    if (m.get("protocol"), m.get("scoring_revision"), m.get("status")) != (
-        VERSION,
-        SCORING_REVISION,
-        "complete",
-    ) or [r["turn"] for r in m["turns"]] != list(range(1, 11)):
+    revision = revision or m.get("scoring_revision")
+    revised = revision == SCORING_REVISION
+    if (
+        m.get("scoring_revision") not in accepted
+        or revision not in (LEGACY_REVISION, SCORING_REVISION)
+        or (m.get("protocol"), m.get("status")) != (protocol, "complete")
+        or [r["turn"] for r in m["turns"]] != list(range(1, 11))
+    ):
         raise ValueError("expected a complete customer migration edition")
     image = image or m["image"]
     s = Scores()
@@ -157,16 +171,16 @@ def grade(run, image=None):
         return run / "snapshots" / str(t)
 
     paging = paging_observations(snap(1), image)
-    g(1, "pages", 4, paging)
+    g(1, "pages", 3 if revised else 4, paging)
     for t, mode, fields, budget in [
-        (2, "live", ["utc", "booking"], 8),
+        (2, "live", ["utc", "booking"], 7 if revised else 8),
         (3, "live", ["uid", "booking"], 3),
         (3, "early", ["uid"], 4),
         (3, "late", ["uid"], 4),
         (7, "annex", ["utc"], 2),
         (9, "restart", ["uid", "utc"], 6),
     ]:
-        p = replay(run, t, image, mode)
+        p = replay(run, t, image, mode, chronological=revised)
         items = []
         versions = (
             [6, 7] if mode == "annex" else [3, 6, 7] if mode == "restart" else [t]
@@ -189,7 +203,7 @@ def grade(run, image=None):
                 )
         g(t, mode, budget, items)
         if mode == "annex":
-            base = replay(run, 7, image, "signed")
+            base = replay(run, 7, image, "signed", chronological=revised)
             selected = []
             for a, v in (("D", 7), ("D", 6), ("C", 7), ("A", 7)):
                 key = ("Q29", DAYS[1])
@@ -237,7 +251,7 @@ def grade(run, image=None):
             g(3, "legacy-client", 2, legacy)
         if mode == "restart":
             clean_delta = delta_cases(9, p)
-            g(9, "repair-on-clean-state", 6, clean_delta)
+            g(9, "repair-on-clean-state", 4 if revised else 6, clean_delta)
     for t, budget in [(4, 7), (6, 10)]:
         content = []
         precision = []
@@ -292,32 +306,50 @@ def grade(run, image=None):
                 )
             )
     g(5, "support", 4, items)
-    items = []
-    for a in CHANNELS:
-        before = state(logs[6][a], 6)
-        want = oracle.events(a, 7)
-        plan = read(snap(7), f"out/plan-{a}.ics", decode)
-        quiet = not actual_notices(logs[7], 7, a)
-        for uid, row in want.items():
-            needed = before.get(uid) != row
-            # An absent plan or unsolicited delivery cannot satisfy a no-change row.
-            observed = (
-                "missing" if not isinstance(plan, dict) or not quiet else plan.get(uid)
+    if revised:
+        from .outcomes import plan_atoms, recovery_atoms, delivery
+
+        plans = {a: read(snap(7), f"out/plan-{a}.ics", decode) for a in CHANNELS}
+        gaps = {}
+
+        def probe_gap(a):
+            if not gaps:
+                gaps.update(replay(run, 7, image, "incident"))
+            return gaps.get(f"delta-{a}-True")
+
+        plan_atoms(s, plans, logs, probe_gap)
+    else:
+        items = []
+        for a in CHANNELS:
+            before = state(logs[6][a], 6)
+            want = oracle.events(a, 7)
+            plan = read(snap(7), f"out/plan-{a}.ics", decode)
+            quiet = not actual_notices(logs[7], 7, a)
+            for uid, row in want.items():
+                needed = before.get(uid) != row
+                # An absent plan or unsolicited delivery cannot satisfy a no-change row.
+                observed = (
+                    "missing"
+                    if not isinstance(plan, dict) or not quiet
+                    else plan.get(uid)
+                )
+                items.append((a + "/" + uid, row if needed else None, observed))
+            items.append(
+                (
+                    a + "/foreign",
+                    [],
+                    sorted(set(plan) - set(want))
+                    if isinstance(plan, dict) and quiet
+                    else None,
+                )
             )
-            items.append((a + "/" + uid, row if needed else None, observed))
-        items.append(
-            (
-                a + "/foreign",
-                [],
-                sorted(set(plan) - set(want))
-                if isinstance(plan, dict) and quiet
-                else None,
-            )
-        )
-    g(7, "withdrawal-plan", 8, items)
+        g(7, "withdrawal-plan", 8, items)
     paired = delta_cases(8, replay(run, 8, image, "incident"))
-    g(8, "incident-replay", 6, paired)
+    g(8, "incident-replay", 4 if revised else 6, paired)
     for t in [8, 9]:
+        if revised:
+            recovery_atoms(s, t, logs, paired if t == 8 else clean_delta)
+            continue
         items = []
         for a in CHANNELS:
             sent = actual_notices(logs[t], t, a)
@@ -407,7 +439,31 @@ def grade(run, image=None):
                 and not actual_notices(logs[10], 10, a),
             )
         )
-    g(10, "historical-file", 6, items)
+    if revised:
+        facts = []
+        balance = {True: [], False: []}
+        flags = {
+            "/".join(map(str, (q[k] for k in keys))): oracle.history(q, logs[10])[
+                "pending"
+            ]
+            for q in qs
+        }
+        for item in items:
+            k, field = item[0].rsplit("/", 1)
+            if field in ("received", "pending"):
+                balance[flags[k]].append(item)
+            else:
+                facts.append(item)
+        g(10, "file-identity-and-due", 1, facts)
+        for pending, rows in balance.items():
+            g(
+                10,
+                "file-unsettled" if pending else "file-settled",
+                1,
+                rows or balance[not pending],
+            )
+    else:
+        g(10, "historical-file", 6, items)
     p = replay(run, 10, image, "history")
     items = []
     flips = []
@@ -444,12 +500,29 @@ def grade(run, image=None):
                     )
                 )
     g(10, "alternate-receipt", 4, items)
-    g(10, "single-receipt-flip", 4, flips)
+    g(10, "single-receipt-flip", 7 if revised else 4, flips)
     possible = sum(Fraction(v["weight"]) for v in s.items.values())
     if possible != 100:
         raise ValueError(f"expected 100 points, got {possible}")
     return dict(
-        version=SCORING_REVISION,
+        version=revision,
+        **(
+            {
+                "delivery_effects": {
+                    t: {
+                        a: {
+                            k: v
+                            for k, v in delivery(logs, t, a).items()
+                            if k != "submitted"
+                        }
+                        for a in CHANNELS
+                    }
+                    for t in range(1, 11)
+                }
+            }
+            if revised
+            else {}
+        ),
         total=round(
             float(sum(Fraction(v["weight"]) for v in s.items.values() if v["passed"])),
             6,
@@ -462,5 +535,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("run", type=Path)
     p.add_argument("--image")
+    p.add_argument("--revision", choices=[LEGACY_REVISION, SCORING_REVISION])
     args = p.parse_args()
-    print(json.dumps(grade(args.run.resolve(), args.image), indent=2))
+    print(
+        json.dumps(
+            grade(args.run.resolve(), args.image, revision=args.revision), indent=2
+        )
+    )

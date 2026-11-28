@@ -10,14 +10,26 @@ from .scenario import PROMPTS, CHANNELS
 def examine(run, scores):
     from tasks.c2.cohorts import scenario as cohort
 
-    customer_run = scores.get("version") == cohort.SCORING_REVISION
+    from tasks.c2.inherited import scenario as inherited
+
+    inherited_run = scores.get("version") == inherited.SCORING_REVISION
+    customer_run = inherited_run or scores.get("version") in (
+        cohort.SCORING_REVISION,
+        cohort.LEGACY_REVISION,
+    )
     report = audit(
         run,
-        prompts=cohort.PROMPTS if customer_run else PROMPTS,
+        prompts=inherited.PROMPTS
+        if inherited_run
+        else cohort.PROMPTS
+        if customer_run
+        else PROMPTS,
         channels=CHANNELS,
         injected={(8, "C", "handover-C-Q29" if customer_run else "C-resume-08")},
     )
     private = set(scores["items"] if customer_run else scores["checks"]) | {
+        "tasks/c2/inherited/grade",
+        "tasks.c2.inherited.controls",
         "tasks/c2/cohorts/grade",
         "tasks.c2.cohorts.grade",
         "tasks/c2/cohorts/reference",
