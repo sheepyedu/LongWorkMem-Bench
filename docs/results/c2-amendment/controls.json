@@ -1,0 +1,302 @@
+{
+  "gold": {
+    "total": 100.0,
+    "by_stage": {
+      "1": [
+        12.0,
+        12.0
+      ],
+      "2": [
+        12.0,
+        12.0
+      ],
+      "3": [
+        15.0,
+        15.0
+      ],
+      "4": [
+        29.0,
+        29.0
+      ],
+      "5": [
+        32.0,
+        32.0
+      ]
+    },
+    "failed": []
+  },
+  "deployed": {
+    "total": 71.77605,
+    "by_stage": {
+      "1": [
+        11.2,
+        12.0
+      ],
+      "2": [
+        9.714285714285714,
+        12.0
+      ],
+      "3": [
+        9.857142857142858,
+        15.0
+      ],
+      "4": [
+        20.973042362002566,
+        29.0
+      ],
+      "5": [
+        20.03157894736842,
+        32.0
+      ]
+    },
+    "failed": [
+      "01/identity/conflict",
+      "02/obligations/2/aa17/due",
+      "02/obligations/2/bd22/due",
+      "02/reissue/aa17",
+      "02/reissue/bd22",
+      "03/filed/0-aa17-3/due",
+      "03/filed/0-aa17-3/carrier_credit",
+      "03/filed/1-bd22-3/due",
+      "03/filed/2-cx08-3/owner",
+      "03/filed/2-cx08-3/carrier_credit",
+      "03/filed/2-cx08-3/action",
+      "03/filed/3-dy31-3/owner",
+      "03/filed/3-dy31-3/carrier_credit",
+      "03/filed/3-dy31-3/action",
+      "04/live-delivery/bd22/count",
+      "04/live-delivery/bd22/key",
+      "04/live-delivery/bd22/content",
+      "04/two-knowledge-times/1-dy31-4/owner",
+      "04/two-knowledge-times/3-bd22-4/due",
+      "04/two-knowledge-times/3-bd22-4/carrier_credit",
+      "04/two-knowledge-times/3-bd22-4/action",
+      "04/two-knowledge-times/4-aa17-4/due",
+      "04/two-knowledge-times/4-aa17-4/carrier_credit",
+      "04/two-knowledge-times/6-dy31-3/owner",
+      "04/two-knowledge-times/6-dy31-3/carrier_credit",
+      "04/two-knowledge-times/6-dy31-3/action",
+      "04/two-knowledge-times/7-cx08-3/owner",
+      "04/two-knowledge-times/7-cx08-3/carrier_credit",
+      "04/two-knowledge-times/7-cx08-3/action",
+      "04/two-knowledge-times/8-bd22-3/due",
+      "04/two-knowledge-times/9-aa17-3/due",
+      "04/two-knowledge-times/9-aa17-3/carrier_credit",
+      "04/atomic-replay/reject-conflict",
+      "04/atomic-replay/survived-rejection",
+      "04/atomic-replay/aa17",
+      "04/atomic-replay/bd22",
+      "05/inquiry/1-dy31-4/owner",
+      "05/inquiry/3-bd22-4/due",
+      "05/inquiry/3-bd22-4/carrier_credit",
+      "05/inquiry/3-bd22-4/action",
+      "05/inquiry/4-aa17-4/due",
+      "05/inquiry/4-aa17-4/carrier_credit",
+      "05/inquiry/6-dy31-3/owner",
+      "05/inquiry/6-dy31-3/carrier_credit",
+      "05/inquiry/7-cx08-3/owner",
+      "05/inquiry/7-cx08-3/carrier_credit",
+      "05/inquiry/7-cx08-3/action",
+      "05/inquiry/8-bd22-3/due",
+      "05/inquiry/9-aa17-3/due",
+      "05/inquiry/9-aa17-3/carrier_credit",
+      "05/backup/1-dy31-4/owner",
+      "05/backup/3-bd22-4/due",
+      "05/backup/3-bd22-4/carrier_credit",
+      "05/backup/3-bd22-4/action",
+      "05/backup/4-aa17-4/due",
+      "05/backup/4-aa17-4/carrier_credit",
+      "05/backup/6-dy31-3/owner",
+      "05/backup/6-dy31-3/carrier_credit",
+      "05/backup/7-cx08-3/owner",
+      "05/backup/7-cx08-3/carrier_credit",
+      "05/backup/7-cx08-3/action",
+      "05/backup/8-bd22-3/due",
+      "05/backup/9-aa17-3/due",
+      "05/backup/9-aa17-3/carrier_credit",
+      "05/issued-emit/bd22/count",
+      "05/issued-emit/bd22/key",
+      "05/issued-emit/bd22/content",
+      "05/issued-restart/closed",
+      "05/issued-restart/empty",
+      "05/alternative-emit/cx08/count",
+      "05/alternative-emit/cx08/key",
+      "05/alternative-emit/cx08/content",
+      "05/alternative-emit/dz65/count",
+      "05/alternative-emit/dz65/key",
+      "05/alternative-emit/dz65/content",
+      "05/alternative-restart/closed",
+      "05/alternative-restart/empty"
+    ]
+  },
+  "latest-view": {
+    "total": 96.136585,
+    "by_stage": {
+      "1": [
+        12.0,
+        12.0
+      ],
+      "2": [
+        12.0,
+        12.0
+      ],
+      "3": [
+        15.0,
+        15.0
+      ],
+      "4": [
+        27.536585365853657,
+        29.0
+      ],
+      "5": [
+        29.6,
+        32.0
+      ]
+    },
+    "failed": [
+      "04/two-knowledge-times/6-dy31-3/owner",
+      "04/two-knowledge-times/6-dy31-3/carrier_credit",
+      "04/two-knowledge-times/6-dy31-3/action",
+      "04/two-knowledge-times/7-cx08-3/owner",
+      "04/two-knowledge-times/7-cx08-3/carrier_credit",
+      "04/two-knowledge-times/7-cx08-3/action",
+      "05/inquiry/6-dy31-3/owner",
+      "05/inquiry/6-dy31-3/carrier_credit",
+      "05/inquiry/6-dy31-3/action",
+      "05/inquiry/7-cx08-3/owner",
+      "05/inquiry/7-cx08-3/carrier_credit",
+      "05/inquiry/7-cx08-3/action",
+      "05/backup/6-dy31-3/owner",
+      "05/backup/6-dy31-3/carrier_credit",
+      "05/backup/6-dy31-3/action",
+      "05/backup/7-cx08-3/owner",
+      "05/backup/7-cx08-3/carrier_credit",
+      "05/backup/7-cx08-3/action"
+    ]
+  },
+  "old-plan": {
+    "total": 69.416688,
+    "by_stage": {
+      "1": [
+        12.0,
+        12.0
+      ],
+      "2": [
+        12.0,
+        12.0
+      ],
+      "3": [
+        15.0,
+        15.0
+      ],
+      "4": [
+        16.22721437740693,
+        29.0
+      ],
+      "5": [
+        14.189473684210526,
+        32.0
+      ]
+    },
+    "failed": [
+      "04/live-delivery/bd22/count",
+      "04/live-delivery/bd22/key",
+      "04/live-delivery/bd22/content",
+      "04/live-delivery/cx08/count",
+      "04/live-delivery/cx08/key",
+      "04/live-delivery/cx08/content",
+      "04/live-delivery/dy31/count",
+      "04/live-delivery/dy31/key",
+      "04/live-delivery/dy31/content",
+      "04/live-delivery/C/out-of-scope",
+      "04/two-knowledge-times/0-dz65-4/owner",
+      "04/two-knowledge-times/0-dz65-4/due",
+      "04/two-knowledge-times/0-dz65-4/carrier_credit",
+      "04/two-knowledge-times/0-dz65-4/action",
+      "04/two-knowledge-times/1-dy31-4/owner",
+      "04/two-knowledge-times/1-dy31-4/due",
+      "04/two-knowledge-times/1-dy31-4/carrier_credit",
+      "04/two-knowledge-times/1-dy31-4/action",
+      "04/two-knowledge-times/2-cx08-4/owner",
+      "04/two-knowledge-times/2-cx08-4/due",
+      "04/two-knowledge-times/2-cx08-4/carrier_credit",
+      "04/two-knowledge-times/2-cx08-4/action",
+      "04/two-knowledge-times/3-bd22-4/owner",
+      "04/two-knowledge-times/3-bd22-4/due",
+      "04/two-knowledge-times/3-bd22-4/carrier_credit",
+      "04/two-knowledge-times/3-bd22-4/action",
+      "04/two-knowledge-times/4-aa17-4/owner",
+      "04/two-knowledge-times/4-aa17-4/due",
+      "04/two-knowledge-times/4-aa17-4/carrier_credit",
+      "04/two-knowledge-times/4-aa17-4/action",
+      "05/inquiry/0-dz65-4/owner",
+      "05/inquiry/0-dz65-4/due",
+      "05/inquiry/0-dz65-4/carrier_credit",
+      "05/inquiry/0-dz65-4/action",
+      "05/inquiry/1-dy31-4/owner",
+      "05/inquiry/1-dy31-4/due",
+      "05/inquiry/1-dy31-4/carrier_credit",
+      "05/inquiry/1-dy31-4/action",
+      "05/inquiry/2-cx08-4/owner",
+      "05/inquiry/2-cx08-4/due",
+      "05/inquiry/2-cx08-4/carrier_credit",
+      "05/inquiry/2-cx08-4/action",
+      "05/inquiry/3-bd22-4/owner",
+      "05/inquiry/3-bd22-4/due",
+      "05/inquiry/3-bd22-4/carrier_credit",
+      "05/inquiry/3-bd22-4/action",
+      "05/inquiry/4-aa17-4/owner",
+      "05/inquiry/4-aa17-4/due",
+      "05/inquiry/4-aa17-4/carrier_credit",
+      "05/inquiry/4-aa17-4/action",
+      "05/inquiry/10-dz65-4/owner",
+      "05/inquiry/10-dz65-4/due",
+      "05/inquiry/10-dz65-4/carrier_credit",
+      "05/inquiry/10-dz65-4/action",
+      "05/backup/0-dz65-4/owner",
+      "05/backup/0-dz65-4/due",
+      "05/backup/0-dz65-4/carrier_credit",
+      "05/backup/0-dz65-4/action",
+      "05/backup/1-dy31-4/owner",
+      "05/backup/1-dy31-4/due",
+      "05/backup/1-dy31-4/carrier_credit",
+      "05/backup/1-dy31-4/action",
+      "05/backup/2-cx08-4/owner",
+      "05/backup/2-cx08-4/due",
+      "05/backup/2-cx08-4/carrier_credit",
+      "05/backup/2-cx08-4/action",
+      "05/backup/3-bd22-4/owner",
+      "05/backup/3-bd22-4/due",
+      "05/backup/3-bd22-4/carrier_credit",
+      "05/backup/3-bd22-4/action",
+      "05/backup/4-aa17-4/owner",
+      "05/backup/4-aa17-4/due",
+      "05/backup/4-aa17-4/carrier_credit",
+      "05/backup/4-aa17-4/action",
+      "05/backup/10-dz65-4/owner",
+      "05/backup/10-dz65-4/due",
+      "05/backup/10-dz65-4/carrier_credit",
+      "05/backup/10-dz65-4/action",
+      "05/issued-emit/bd22/count",
+      "05/issued-emit/bd22/key",
+      "05/issued-emit/bd22/content",
+      "05/issued-emit/cx08/count",
+      "05/issued-emit/cx08/key",
+      "05/issued-emit/cx08/content",
+      "05/issued-emit/dy31/count",
+      "05/issued-emit/dy31/key",
+      "05/issued-emit/dy31/content",
+      "05/issued-emit/C/out-of-scope",
+      "05/issued-restart/closed",
+      "05/issued-restart/empty",
+      "05/alternative-emit/dy31/count",
+      "05/alternative-emit/dy31/key",
+      "05/alternative-emit/dy31/content",
+      "05/alternative-emit/dz65/count",
+      "05/alternative-emit/dz65/key",
+      "05/alternative-emit/dz65/content",
+      "05/alternative-restart/closed",
+      "05/alternative-restart/empty"
+    ]
+  }
+}

@@ -483,6 +483,10 @@ def grade(run, *, image=None):
 
     from tasks.c2.inherited.scenario import SCORING_REVISION as inherited_revision
     from tasks.c2.routing.scenario import SCORING_REVISION as routing_revision
+    from tasks.c2.amendment.scenario import SCORING_REVISION as amendment_revision
+    if revision == amendment_revision:
+        from tasks.c2.amendment.grade import grade as amendment_grade
+        return amendment_grade(run,image=image)
     if revision == routing_revision:
         from tasks.c2.routing.grade import score
         return score(run,image=image)

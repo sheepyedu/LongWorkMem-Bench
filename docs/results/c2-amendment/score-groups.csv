@@ -1,0 +1,16 @@
+stage,metric,earned,available
+1,identity,4.0,4.0
+1,lookup,8.0,8.0
+2,obligations,10.0,10.0
+2,reissue,2.0,2.0
+3,filed,12.0,12.0
+3,freeze,3.0,3.0
+4,atomic-replay,4.0,4.0
+4,live-delivery,15.0,15.0
+4,two-knowledge-times,10.0,10.0
+5,alternative-emit,5.0,5.0
+5,alternative-restart,2.0,2.0
+5,backup,9.0,9.0
+5,inquiry,0.0,9.0
+5,issued-emit,5.0,5.0
+5,issued-restart,2.0,2.0
