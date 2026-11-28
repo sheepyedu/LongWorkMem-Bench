@@ -65,7 +65,7 @@ PYCODE"""
 QUOTA_CONTEXT = "你是四站服务运营专员。用 office 工具读 input/办公室/发布规程.txt，按业务日处理 inbox。共享盘可用 Python/openpyxl/Calc，out/notes/scratch 跨轮保留。简报只写本轮结果与未结事项。"
 
 
-def run(dest, edition="4.2"):
+def run(dest, edition="4.2", *, model=MODEL):
     revised = str(edition) == "3.1"
     revision = str(edition)
     mixed = revision in ("4.3", "4.3.1")
@@ -74,7 +74,13 @@ def run(dest, edition="4.2"):
     edition = 4 if clarified else 3 if revised else int(edition)
     if edition not in (1, 2, 3, 4):
         raise ValueError("未知 W4 题面")
-    key = os.environ["ARK_API_KEY"]
+    if model == MODEL:
+        key, url = os.environ["ARK_API_KEY"], URL
+    elif model == "qwen3.8-flash":
+        key = os.environ["QWEN_API_KEY"]
+        url = os.environ["QWEN_BASE_URL"].rstrip("/") + "/chat/completions"
+    else:
+        raise ValueError("Unsupported W4 Claude model")
     image = subprocess.check_output(
         ["docker", "image", "inspect", "longworkmem-release:1", "-f", "{{.Id}}"],
         text=True,
@@ -108,7 +114,7 @@ def run(dest, edition="4.2"):
         protocol=f"w4-release-v{edition}",
         seed=17217,
         variant="A",
-        model=MODEL,
+        model=model,
         session=sid,
         harness="Claude Code",
         cli=subprocess.check_output(["claude", "--version"], text=True).strip(),
@@ -134,8 +140,8 @@ def run(dest, edition="4.2"):
             Gateway(
                 key,
                 dest,
-                model=MODEL,
-                url=URL,
+                model=model,
+                url=url,
                 allowed=ALLOWED,
                 timeout=600,
                 private_markers=(
@@ -220,6 +226,7 @@ if __name__ == "__main__":
         choices=("1", "2", "3", "3.1", "4", "4.1", "4.2", "4.3", "4.3.1"),
         default="4.2",
     )
+    p.add_argument("--model", choices=(MODEL, "qwen3.8-flash"), default=MODEL)
     p.add_argument("--replay", action="store_true")
     a = p.parse_args()
     dest = a.dest.resolve()
@@ -228,4 +235,4 @@ if __name__ == "__main__":
 
         print(json.dumps(grade(dest), ensure_ascii=False, indent=2))
     else:
-        run(dest, a.edition)
+        run(dest, a.edition, model=a.model)
