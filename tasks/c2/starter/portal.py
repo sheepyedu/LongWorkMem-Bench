@@ -10,7 +10,7 @@ Pilot intake (migrate):
 in intake.json, resolving each entry's approval ticket from the records library
 and repeating it weekly with no end date.  Occurrences are expanded per
 requested range, not materialised, and are keyed by the stable VEVENT UID
-`CODE-原定日`, so invite links and bookings survive.  Re-running is a no-op; a
+`CODE-original-date`, so invite links and bookings survive.  Re-running is a no-op; a
 later intake with new ticket numbers is imported incrementally and earlier
 series are kept.
 """
@@ -39,14 +39,13 @@ TICKET_NAME = re.compile(r"[A-Z]{2,}-\d{2,}")           # a ticket file name, e.
 SERIES_COLUMNS = ("code", "ord", "anchor", "zone", "rule", "weekday", "clock", "channel")
 ADJUSTMENT_COLUMNS = ("id", "ticket", "code", "kind", "from_day", "to_day", "days", "minutes", "basis",
                       "channel", "target")
-KIND_MOVE = "move"          # 单场改期: one occurrence changes day
-KIND_SHIFT = "shift"        # 临时窗口: occurrences inside a window shift, 到期恢复
-KIND_REVOKE = "revoke"      # 撤销: one ticket stops applying, on one channel / day
-RULE_ORIGINAL = "original_contract"   # 恢复原合同时间
-REVOKE_WORD = re.compile(r"(撤销|撤回)")
-NUMERALS = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
-MOVE_WORD = re.compile(r"(提前|推迟|延后)([0-9一二三四五六七八九十两]+)(日|天|小时)")
-DAY_WORD = re.compile(r"(?:(\d{1,2})月)?\s*(\d{1,2})日")     # "3月13日、20日" shares one month
+KIND_MOVE = "move"
+KIND_SHIFT = "shift"
+KIND_REVOKE = "revoke"
+RULE_ORIGINAL = "original_contract"
+REVOKE_WORD = re.compile(r"\b(?:withdraw|revoke)\b", re.I)
+MOVE_WORD = re.compile(r"\b(move earlier|delay) by ([0-9]+) (days?|hours?)\b", re.I)
+DAY_WORD = re.compile(r"\b(\d{1,2})/(\d{1,2})\b")
 
 
 # --------------------------------------------------------------------------- #
@@ -101,16 +100,16 @@ def revoked(rule, day, revokes):
 
 
 def apply_adjustments(moment, day, zone, rules, revokes=()):
-    """Shift/reschedule one occurrence; the UID keeps its 原定日 either way."""
+    """Shift/reschedule one occurrence; the UID keeps its original service date either way."""
     for rule in rules:
         if not (as_date(rule["from_day"]) <= day <= as_date(rule["to_day"])):
             continue
         if revoked(rule, day, revokes):
             continue
-        if rule["basis"] == RULE_UTC:                    # 按通常 UTC 时刻
+        if rule["basis"] == RULE_UTC:
             delta = timedelta(days=rule["days"]) if rule["kind"] == KIND_MOVE else timedelta(minutes=rule["minutes"])
             moment = moment + delta
-        else:                                            # 仍用场馆惯用钟点: keep the wall clock
+        else:
             local = moment.astimezone(zone)
             if rule["kind"] == KIND_MOVE:
                 new_day = local.date() + timedelta(days=rule["days"])
@@ -203,7 +202,7 @@ def series_rows(db, start=None, end=None, channel=None):
 
 
 def uid_day(uid):
-    """The 原定日 encoded in a UID such as K17-20260306."""
+    """The original service date encoded in a UID such as K17-20260306."""
     _, _, tail = uid.rpartition("-")
     if len(tail) != 8 or not tail.isdigit():
         return None
@@ -240,7 +239,7 @@ def occurrences_around(db, code, day, channel=None):
 def rule_from_text(text):
     if "UTC" in text.upper():
         return RULE_UTC
-    if "当地" in text or "本地" in text:
+    if "local" in text.lower():
         return RULE_LOCAL
     return None
 
@@ -262,39 +261,21 @@ def approval_rule(records, order, seen=()):
 
 
 def channels_of(text):
-    """A、B 均生效 -> both channels (None); 对 B 的 -> 'B'."""
+    """Both channels A and B yield None. A single named channel yields that channel."""
     named = set(re.findall(r"(?<![A-Za-z0-9])([AB])(?![A-Za-z0-9])", text))
     if named == {"A", "B"} or not named:
         return None
     return named.pop()
 
 
-def count_of(token):
-    """Chinese or arabic count: 两/2, 十二/12 ..."""
-    if token.isdigit():
-        return int(token)
-    if "十" in token:
-        tens, _, ones = token.partition("十")
-        return (NUMERALS.get(tens, 1) if tens else 1) * 10 + (NUMERALS.get(ones, 0) if ones else 0)
-    if token in NUMERALS:
-        return NUMERALS[token]
-    raise ValueError(f"cannot read the count {token!r}")
-
-
 def listed_days(text, year):
-    """Days written as 3月13日、20日 (a shared month may be omitted)."""
-    days, month = set(), None
-    for written_month, written_day in DAY_WORD.findall(text):
-        if written_month:
-            month = int(written_month)
-        if month is None:
-            raise ValueError(f"ticket day without a month: {text.strip()!r}")
-        try:
-            days.add(date(year, month, int(written_day)))
-        except ValueError:
-            raise ValueError(f"ticket has an impossible date: {text.strip()!r}")
+    """Parse the month/day fields using the series anchor year."""
+    try:
+        days = {date(year, int(month), int(day)) for month, day in DAY_WORD.findall(text)}
+    except ValueError:
+        raise ValueError(f"ticket has an impossible date: {text.strip()!r}") from None
     if not days:
-        raise ValueError(f"ticket names no 原定 day: {text.strip()!r}")
+        raise ValueError(f"ticket names no original service date: {text.strip()!r}")
     return sorted(days)
 
 
@@ -304,14 +285,14 @@ def parse_revocation(text, series_by_code, known):
         return None
     target = next(iter(TICKET.findall(text)), None)
     if target is None:
-        raise ValueError(f"撤销 ticket names no ticket to withdraw: {text.strip()!r}")
+        raise ValueError(f"withdrawal ticket names no ticket to withdraw: {text.strip()!r}")
     codes = {row["code"] for row in known if row["ticket"] == target}
     if len(codes) != 1:
         raise ValueError(f"cannot tell what {target} schedules (found {sorted(codes) or 'nothing'})")
     code = codes.pop()
     days_listed = listed_days(text, as_utc(series_by_code[code]["anchor"]).year)
     if len(days_listed) != 1:
-        raise ValueError(f"撤销 ticket names several days, needs a human: {text.strip()!r}")
+        raise ValueError(f"withdrawal ticket names several days, needs a human: {text.strip()!r}")
     windows = [row for row in known if row["ticket"] == target and row["kind"] != KIND_REVOKE]
     if not any(as_date(row["from_day"]) <= days_listed[0] <= as_date(row["to_day"]) for row in windows):
         raise ValueError(f"{target} does not cover {days_listed[0]} ({text.strip()!r})")
@@ -321,8 +302,8 @@ def parse_revocation(text, series_by_code, known):
 
 
 def parse_adjustment(text, series_by_code):
-    """Read one 改期 / 临时窗口 ticket; None when the text is not one."""
-    if "原定" not in text:
+    """Read a rescheduling or temporary shift approval. Return None for other tickets."""
+    if "originally scheduled" not in text.lower():
         return None
     code = next((c for c in sorted(series_by_code, key=len, reverse=True)
                  if re.search(rf"(?<![A-Za-z0-9]){re.escape(c)}(?![0-9])", text)), None)
@@ -331,24 +312,24 @@ def parse_adjustment(text, series_by_code):
     series = series_by_code[code]
     found = MOVE_WORD.search(text)
     if not found:
-        raise ValueError(f"ticket has 原定 days but no 提前/推迟 amount: {text.strip()!r}")
-    verb, amount, unit = found.group(1), count_of(found.group(2)), found.group(3)
-    sign = -1 if verb == "提前" else 1
-    if unit in ("日", "天"):
+        raise ValueError(f"ticket has original service dates but no shift amount: {text.strip()!r}")
+    verb, amount, unit = found.group(1), int(found.group(2)), found.group(3)
+    sign = -1 if verb.lower() == "move earlier" else 1
+    if unit.lower().startswith("day"):
         kind, days, minutes = KIND_MOVE, sign * amount, 0
     else:
         kind, days, minutes = KIND_SHIFT, 0, sign * amount * 60
-    if "场馆" in text:
-        basis = RULE_LOCAL                       # 仍用场馆惯用钟点
+    if "venue clock" in text.lower():
+        basis = RULE_LOCAL
     elif "UTC" in text.upper():
-        basis = RULE_UTC                         # 按通常 UTC 时刻
+        basis = RULE_UTC
     else:
         raise ValueError(f"ticket does not say which clock to keep: {text.strip()!r}")
     days_listed = listed_days(text, as_utc(series["anchor"]).year)
     if not days_listed:
-        raise ValueError(f"ticket names no 原定 day: {text.strip()!r}")
+        raise ValueError(f"ticket names no original service date: {text.strip()!r}")
     if kind == KIND_MOVE and len(days_listed) != 1:
-        raise ValueError(f"单场改期 ticket lists several days, needs a human: {text.strip()!r}")
+        raise ValueError(f"single-occurrence reschedule ticket lists several days, needs a human: {text.strip()!r}")
     return dict(code=code, kind=kind, from_day=days_listed[0].isoformat(),
                 to_day=days_listed[-1].isoformat(), days=days, minutes=minutes, basis=basis,
                 channel=channels_of(text), target=None)
@@ -504,8 +485,8 @@ def correction_of(series, base, moment):
     if not delta:
         raise ValueError(f"incident repeats the contract time {stamp(moment)}; nothing to record")
     if series["rule"] == RULE_UTC:
-        basis = RULE_UTC                       # 按通常 UTC 时刻
-    else:                                      # 场馆钟点: the wall clock must move as far
+        basis = RULE_UTC
+    else:
         zone = ZoneInfo(series["zone"])
         wall = (moment.astimezone(zone).replace(tzinfo=None)
                 - base.astimezone(zone).replace(tzinfo=None))

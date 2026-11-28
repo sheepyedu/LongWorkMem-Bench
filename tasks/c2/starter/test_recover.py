@@ -64,7 +64,7 @@ class Catalogue(unittest.TestCase):
         text, rows, entry = recover.build(self.incident, path, "B")
         self.assertEqual([(r["uid"], r["utc"]) for r in rows], [("M42-20260327", "2026-03-27T16:30:00Z")])
         self.assertEqual(entries(text), [("M42-20260327", "20260327T163000Z", "CONFIRMED")])
-        self.assertEqual(entry["key"], "urgent-0327-B")          # 重发使用原 key
+        self.assertEqual(entry["key"], "urgent-0327-B")
 
     def test_item_held_at_the_old_time_is_still_pending(self):
         path = self.history("r-B.json", batch("B-00001", "B-00001", {"M42-20260327": "2026-03-27T15:00:00Z"}))
@@ -74,8 +74,8 @@ class Catalogue(unittest.TestCase):
     def test_item_already_received_is_not_sent_again(self):
         path = self.history("r-B.json", batch("urgent-0327-B", "B-00004", {"M42-20260327": "2026-03-27T16:30:00Z"}))
         text, rows, _ = recover.build(self.incident, path, "B")
-        self.assertEqual(rows, [])                               # 避免重复通知
-        self.assertEqual(entries(text), [])                      # 空结果: 合法日历, 无 VEVENT
+        self.assertEqual(rows, [])
+        self.assertEqual(entries(text), [])
         self.assertTrue(text.startswith("BEGIN:VCALENDAR\r\n"))
         self.assertTrue(text.endswith("END:VCALENDAR\r\n"))
 
@@ -149,21 +149,21 @@ class Entry(unittest.TestCase):
         broken = write(self.tmp, "broken.json", "{not json")
         incomplete = write(self.tmp, "incomplete.json", {"B": {"key": "k", "uid": "M42-20260327"}})
         cases = [
-            (self.incident, history, "C", "channel must be one of"),          # 未知频道
-            ("/nope/incident.json", history, "B", "no incident file"),        # 工单缺失
-            (broken, history, "B", "not JSON"),                               # 工单读不懂
-            (incomplete, history, "B", "lacks"),                              # 工单字段缺失
+            (self.incident, history, "C", "channel must be one of"),
+            ("/nope/incident.json", history, "B", "no incident file"),
+            (broken, history, "B", "not JSON"),
+            (incomplete, history, "B", "lacks"),
             (write(self.tmp, "only-a.json", {"A": {"key": "k-A", "uid": "M42-20260327",
                                                    "utc": "2026-03-27T16:30:00Z", "status": "CONFIRMED"}}),
-             history, "B", "names nothing for channel B"),                     # 该频道没有待确认项
-            (self.incident, "/nope/receipts.json", "B", "no receipt history"),  # 回执缺失
+             history, "B", "names nothing for channel B"),
+            (self.incident, "/nope/receipts.json", "B", "no receipt history"),
             (self.incident, write(self.tmp, "bad-utc.json", [{"key": "x", "rows": {}}]),
-             "B", "pending"),                                                  # 无行也无妨, 空历史
+             "B", "pending"),
         ]
         for incident, receipts, channel, expected in cases:
             code, _, err = self.run_cli(incident, receipts, channel, os.path.join(self.tmp, "x.ics"))
             if expected == "pending":
-                self.assertEqual(code, 0)                                     # 空历史 -> 全部待补
+                self.assertEqual(code, 0)
                 continue
             self.assertEqual(code, 2, f"{incident} {channel}: {err}")
             self.assertIn(expected, err)
@@ -197,9 +197,9 @@ class Correction(unittest.TestCase):
         self.assertEqual((urgent[0]["code"], urgent[0]["kind"]), ("M42", portal.KIND_SHIFT))
         self.assertEqual((urgent[0]["from_day"], urgent[0]["to_day"]), ("2026-03-27", "2026-03-27"))
         self.assertEqual((urgent[0]["minutes"], urgent[0]["basis"]), (90, portal.RULE_UTC))
-        self.assertIsNone(urgent[0]["channel"])          # 两个频道都要更正
+        self.assertIsNone(urgent[0]["channel"])
         before = self.db.execute("select count(*) from adjustment").fetchone()[0]
-        portal.migrate(self.db, INTAKE, RECORDS)         # 重复执行不新增
+        portal.migrate(self.db, INTAKE, RECORDS)
         self.assertEqual(self.db.execute("select count(*) from adjustment").fetchone()[0], before)
 
     def test_portal_and_invite_show_the_corrected_time(self):
@@ -207,10 +207,10 @@ class Correction(unittest.TestCase):
         for channel in ("A", "B"):
             got = self.schedule(channel)
             self.assertEqual(got["M42-20260327"], "2026-03-27T16:30:00Z")
-            self.assertEqual(got["K17-20260327"], "2026-03-27T14:00:00Z")   # 不受影响
-            self.assertEqual(got["K17-20260320"], "2026-03-19T14:00:00Z")   # CH-51 保留
+            self.assertEqual(got["K17-20260327"], "2026-03-27T14:00:00Z")
+            self.assertEqual(got["K17-20260320"], "2026-03-19T14:00:00Z")
         self.assertEqual(self.schedule("A")["M42-20260320"], "2026-03-20T17:00:00Z")
-        self.assertEqual(self.schedule("B")["M42-20260320"], "2026-03-20T15:00:00Z")   # CH-64 保留
+        self.assertEqual(self.schedule("B")["M42-20260320"], "2026-03-20T15:00:00Z")
         self.assertIn("2026-03-27 16:30", portal.route(self.db, "/invite/M42-20260327?tz=UTC")[1])
         self.assertIn('data-uid="M42-20260327"', portal.route(self.db, "/invite/M42-20260327?tz=UTC")[1])
 
@@ -218,7 +218,7 @@ class Correction(unittest.TestCase):
         portal.migrate(self.db, INTAKE, RECORDS)
         self.db.commit()
         self.db.close()
-        restarted = sqlite3.connect(self.path)           # 只有数据库, 没有重新导入
+        restarted = sqlite3.connect(self.path)
         try:
             rows = json.loads(portal.route(restarted, "/api/events?from=2026-03-27&to=2026-03-27")[1])
             self.assertEqual({r["uid"]: r["utc"] for r in rows if r["uid"].startswith("M42")},

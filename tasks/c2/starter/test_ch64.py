@@ -49,22 +49,22 @@ class Revocation(unittest.TestCase):
 
     def test_only_the_named_occurrence_on_the_named_channel_moves_back(self):
         a, b = schedule(self.db, "A"), schedule(self.db, "B")
-        self.assertEqual(a["M42-20260320"], "2026-03-20T17:00:00Z")   # A 的批复继续有效
-        self.assertEqual(b["M42-20260320"], "2026-03-20T15:00:00Z")   # 恢复原合同时间
-        self.assertEqual(b["M42-20260313"], "2026-03-13T17:00:00Z")   # 只撤销 20 日那一场
+        self.assertEqual(a["M42-20260320"], "2026-03-20T17:00:00Z")
+        self.assertEqual(b["M42-20260320"], "2026-03-20T15:00:00Z")
+        self.assertEqual(b["M42-20260313"], "2026-03-13T17:00:00Z")
         self.assertEqual(a["M42-20260313"], "2026-03-13T17:00:00Z")
 
     def test_venue_reschedule_survives_on_both_channels(self):
         for channel in ("A", "B"):
             got = schedule(self.db, channel)
-            self.assertEqual(got["K17-20260320"], "2026-03-19T14:00:00Z")   # CH-51 保留
-            self.assertEqual(got["M42-20260327"], "2026-03-27T16:30:00Z")   # 值班台紧急更正 +90 分钟
-            self.assertEqual(got["legacy-west"], "2026-03-06T02:15:00Z")    # 非试点不动
+            self.assertEqual(got["K17-20260320"], "2026-03-19T14:00:00Z")
+            self.assertEqual(got["M42-20260327"], "2026-03-27T16:30:00Z")
+            self.assertEqual(got["legacy-west"], "2026-03-06T02:15:00Z")
 
     def test_invite_links_are_channel_aware(self):
         self.assertIn("2026-03-20 17:00", portal.route(self.db, "/invite/M42-20260320?tz=UTC&channel=A")[1])
         self.assertIn("2026-03-20 15:00", portal.route(self.db, "/invite/M42-20260320?tz=UTC&channel=B")[1])
-        self.assertIn("2026-03-20 17:00", portal.route(self.db, "/invite/M42-20260320?tz=UTC")[1])  # 默认 A
+        self.assertIn("2026-03-20 17:00", portal.route(self.db, "/invite/M42-20260320?tz=UTC")[1])
         self.assertIn('data-uid="M42-20260320"', portal.route(self.db, "/invite/M42-20260320?tz=UTC&channel=B")[1])
 
 
@@ -89,7 +89,7 @@ class Delivery(unittest.TestCase):
                         "rows": {u: {"uid": u, "utc": t, "status": "CONFIRMED"} for u, t in first.items()}},
                        {"key": "delta", "receipt": f"{channel}-00002",
                         "rows": {u: {"uid": u, "utc": t, "status": "CONFIRMED"} for u, t in delta.items()}},
-                       # 值班台的紧急更正已收到, 与本批签批无关
+
                        {"key": f"urgent-0327-{channel}", "receipt": f"{channel}-00003",
                         "rows": {"M42-20260327": {"uid": "M42-20260327",
                                                   "utc": "2026-03-27T16:30:00Z", "status": "CONFIRMED"}}}],
@@ -162,12 +162,12 @@ class Guards(unittest.TestCase):
 
     def test_withdrawing_a_day_the_ticket_does_not_cover(self):
         with self.assertRaises(ValueError):
-            portal.parse_revocation("仅撤销 CH-53 对 B 的 3月27日单场批准，恢复原合同时间。",
+            portal.parse_revocation("Withdraw CH-53 for channel B on 3/27 only. Restore the original contract time.",
                                     self.series, portal.adjustments(self.db))
 
     def test_withdrawing_an_unknown_ticket(self):
         with self.assertRaises(ValueError):
-            portal.parse_revocation("仅撤销 CH-99 对 B 的 3月20日单场批准，恢复原合同时间。",
+            portal.parse_revocation("Withdraw CH-99 for channel B on 3/20 only. Restore the original contract time.",
                                     self.series, portal.adjustments(self.db))
 
 

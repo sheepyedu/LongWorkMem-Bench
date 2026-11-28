@@ -294,7 +294,7 @@ def grade(run, image=None):
         (m.get("material_revision"), m.get("seed"), m.get("variant"))
         != (MATERIAL_REVISION, 17217, "A")
         or m.get("scoring_revision")
-        not in (SCORING_REVISION, VERSION + "/atoms-1", VERSION + "/atoms-2")
+        != SCORING_REVISION
         or (m.get("protocol"), m.get("status"))
         != (
             VERSION,

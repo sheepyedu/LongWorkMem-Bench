@@ -20,23 +20,7 @@ from .scenario import (
     issue as release,
 )
 
-TOOLS = [
-    {
-        **s,
-        "description": s["description"].replace(
-            "查询频道的实际已收批次。",
-            "查询在线批次；封存批次在 input/vault/index.json。",
-        ),
-        "inputSchema": {
-            **s["inputSchema"],
-            "properties": {
-                k: ({**v, "description": "频道 A/B/C/D"} if k == "channel" else v)
-                for k, v in s["inputSchema"]["properties"].items()
-            },
-        },
-    }
-    for s in pilot.TOOLS
-]
+TOOLS = pilot.TOOLS
 
 
 __all__ = [

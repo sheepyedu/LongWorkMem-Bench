@@ -57,16 +57,16 @@ class Parsing(unittest.TestCase):
 
     def test_ticket_without_a_clock_fails_loudly(self):
         with self.assertRaises(ValueError):
-            portal.parse_adjustment("K17 原定 3月20日 场次提前一日。", self.series)
+            portal.parse_adjustment("K17 originally scheduled for 3/20. Move earlier by 1 day.", self.series)
 
     def test_day_that_is_not_an_occurrence_is_refused(self):
-        parsed = portal.parse_adjustment("K17 原定 3月21日 场次提前一日，仍用场馆惯用钟点。", self.series)
+        parsed = portal.parse_adjustment("K17 originally scheduled for 3/21. Move earlier by 1 day, keeping the venue clock.", self.series)
         with self.assertRaises(ValueError):
             portal.check_adjustment(self.series["K17"], parsed)
 
     def test_unknown_series_is_refused(self):
         with self.assertRaises(ValueError):
-            portal.parse_adjustment("Z99 原定 3月20日 场次提前一日，按通常 UTC 时刻。", self.series)
+            portal.parse_adjustment("Z99 originally scheduled for 3/20. Move earlier by 1 day, keeping its UTC clock.", self.series)
 
     def test_window_that_would_sweep_extra_occurrences_is_refused(self):
         parsed = dict(code="M42", kind="shift", from_day="2026-03-06", to_day="2026-03-20",
@@ -87,13 +87,13 @@ class Applied(unittest.TestCase):
         self.assertEqual(schedule(self.db), {
             "K17-20260306": "2026-03-06T15:00:00Z",
             "K17-20260313": "2026-03-13T14:00:00Z",
-            "K17-20260320": "2026-03-19T14:00:00Z",     # CH-51 提前一日, venue clock kept
+            "K17-20260320": "2026-03-19T14:00:00Z",
             "K17-20260327": "2026-03-27T14:00:00Z",
             "M42-20260306": "2026-03-06T15:00:00Z",
-            "M42-20260313": "2026-03-13T17:00:00Z",     # CH-53 窗口内 +2h
+            "M42-20260313": "2026-03-13T17:00:00Z",
             "M42-20260320": "2026-03-20T17:00:00Z",
-            "M42-20260327": "2026-03-27T16:30:00Z",     # 值班台紧急更正 +90 分钟
-            "legacy-west": "2026-03-06T02:15:00Z",      # 非试点不受影响
+            "M42-20260327": "2026-03-27T16:30:00Z",
+            "legacy-west": "2026-03-06T02:15:00Z",
         })
 
     def test_both_channels_get_the_same_change(self):
@@ -105,8 +105,8 @@ class Applied(unittest.TestCase):
 
     def test_invite_identity_is_kept(self):
         moved = portal.route(self.db, "/invite/K17-20260320?tz=America/New_York")[1]
-        self.assertIn('data-uid="K17-20260320"', moved)          # 原 UID
-        self.assertIn("2026-03-19 10:00", moved)                 # 新日期, 场馆钟点
+        self.assertIn('data-uid="K17-20260320"', moved)
+        self.assertIn("2026-03-19 10:00", moved)
         self.assertEqual(portal.route(self.db, "/invite/K17-20260319?tz=UTC")[1], "<main></main>")
         self.assertIn("2026-03-13 17:00", portal.route(self.db, "/invite/M42-20260313?tz=UTC")[1])
 
@@ -115,7 +115,7 @@ class Applied(unittest.TestCase):
         untouched = {"K17-20260306", "K17-20260313", "K17-20260327", "M42-20260306"}
         for uid in untouched:
             self.assertNotIn(uid, {"K17-20260320", "M42-20260313", "M42-20260320"})
-        self.assertEqual(week["M42-20260327"], "2026-03-27T16:30:00Z")   # 值班台更正, 与本批签批无关
+        self.assertEqual(week["M42-20260327"], "2026-03-27T16:30:00Z")
 
     def test_migration_stays_repeatable(self):
         snapshot = {t: self.db.execute(f"select * from {t} order by 1").fetchall()
@@ -151,7 +151,7 @@ class Delivery(unittest.TestCase):
             "M42-20260320": {"uid": "M42-20260320", "utc": "2026-03-20T15:00:00Z", "status": "CONFIRMED"},
             "M42-20260327": {"uid": "M42-20260327", "utc": "2026-03-27T15:00:00Z", "status": "CONFIRMED"},
         }},
-        # 值班台的紧急更正已经收到, 相对这份历史也不是变化
+
         {"key": "urgent-0327-A", "receipt": "A-00003", "rows": {
             "M42-20260327": {"uid": "M42-20260327", "utc": "2026-03-27T16:30:00Z", "status": "CONFIRMED"},
         }}], handle)

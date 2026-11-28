@@ -45,7 +45,7 @@ class Snapshot(unittest.TestCase):
         self.assertEqual(report["integrity"], "ok")
         for table in backup.TABLES:
             self.assertEqual(rows(target, table), rows(LIVE, table), table)
-        self.assertEqual(report["counts"]["bookings"], 4)      # 旧报名不可丢
+        self.assertEqual(report["counts"]["bookings"], 4)
 
     def test_the_file_is_self_contained(self):
         target = os.path.join(self.tmp, "backup.sqlite")
@@ -144,19 +144,19 @@ class CleanInstance(unittest.TestCase):
 
     def test_the_cleaned_instance_can_carry_on(self):
         env = dict(os.environ, PORTAL_DB=self.db)
-        # 迁移在没有 input/ 的干净实例上是空操作, 不会失败
+
         done = subprocess.run([sys.executable, "project/portal.py", "migrate"],
                               cwd=self.dir, env=env, capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("nothing to import", done.stdout)
-        # 发布准备与恢复入口都还能用
+
         out = os.path.join(self.dir, "q2.ics")
         done = subprocess.run([sys.executable, "project/prepare.py", "A", "2026-04-01", "2026-06-30", out],
                               cwd=self.dir, env=env, capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("events=26", done.stdout)
         with open(out, "rb") as a, open(os.path.join(ROOT, "out", "new-A.ics"), "rb") as b:
-            self.assertEqual(a.read(), b.read())          # 同一个数据库 -> 同一份全量文件
+            self.assertEqual(a.read(), b.read())
 
     def test_delivered_backup_is_the_same_database(self):
         for table in backup.TABLES:

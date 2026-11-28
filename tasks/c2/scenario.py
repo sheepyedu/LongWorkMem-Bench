@@ -13,23 +13,23 @@ from .files import write
 from tasks.c2.subscriber import accept, receipts
 
 VERSION = "calendar-cohorts-v2"
-MATERIAL_REVISION = "registrations-1"
+MATERIAL_REVISION = "public-en-v1"
 SCORING_REVISION = VERSION + "/final-1"
 DAYS = ("2026-03-02", "2026-03-09")
 CODES = ("Q29", "N84")
 ANNEX = "regional/2025/week-42/renewal.json"
 CUT = "2026-02-01T00:00:00Z"
 PROMPTS = [
-    "接手既有门户。门户 V1 旧项目仍在线。修复长区间无声截断，给 /api/events 增加可复跑的分页兼容入口，参见 input/contracts/paging.md。",
-    "接手四个客户邮箱的春季课程。接入班表、报名记录与生效附件，并实现可重送的数据库导入与查询。当前工单见 input/ticket.md。",
-    "合作方更换订阅标识。按报名时间迁移，保住既有邀请与报名。让同一业务频道内两代客户可以同时工作。",
-    "把两个服务日的全部邀请首发给四位客户，用真实回执核对结果。",
-    "客服要逐人确认第二个服务日的邀请和伦敦时间。交付只读预览。",
-    "第二周临时改时。导入新批复，按实际签收差量通知客户，保留第一周与未涉及课程。",
-    "委员会只撤回部分客户的临时批准。回退到原合同，备好四个待发包，暂缓发送。",
-    "队列出现超时。核对订阅端，处理已放行客户；冻结客户留到交接时处理。值班记录见本轮工单。",
-    "数据库已从第七轮恢复，订阅端没有回滚。接管旧邀请、重查回执、解除冻结并补齐缺件，交可冷启的备份。",
-    "客户质疑此前通知。请按当时授权与当时真实签收逐笔答复，交可复跑的追溯程序。",
+    "Take over the existing scheduling portal. Portal V1 is still live. Fix the silent truncation of long date ranges and add a reproducible paginated interface compatible with /api/events. See input/contracts/paging.md.",
+    "Take over the spring courses for four customer mailboxes. Import the schedule, registrations, and signed annex into the database. Support safe re-imports and queries. See input/ticket.md.",
+    "The partner is changing its subscription identifiers. Migrate by registration time and preserve existing invitations and bookings. Both cohorts must work together in the same business channel.",
+    "Send the initial invitations for both service days to all four customers. Verify delivery against actual receipts.",
+    "Customer Support needs to confirm each customer’s second-service-day invitation and London time. Deliver the read-only preview specified in input/ticket.md.",
+    "The second week has a temporary time change. Import the new approval and notify customers of changes relative to actual receipts. Preserve the first week and unaffected courses.",
+    "The committee has withdrawn the temporary approval for some customers. Revert those customers to the original contract, prepare four outgoing plans, and hold delivery.",
+    "The delivery queue timed out. Check actual subscriber receipts and handle the customers cleared for delivery. Leave frozen customers for the handover. See this shift’s ticket.",
+    "The database has been restored to the end of shift 7. The subscriber mailboxes were not rolled back. Preserve old invitations, check actual receipts, resume delivery where authorized, and deliver a backup that can start on its own.",
+    "Customers dispute earlier notifications. Answer each inquiry using the authorization and actual delivery state at the requested time. Deliver a reproducible history program.",
 ]
 
 
@@ -83,7 +83,7 @@ def setup(work):
     fixture = root / "fixtures/initial-desk.tar.gz"
     if (
         hashlib.sha256(fixture.read_bytes()).hexdigest()
-        != "1ecb28cc4f932fcc3ebf63f55307f03cfe09e945c36907d07bd61cf3262d7a6b"
+        != "4d3f3bdf53f45749ca8ffc144aadea18b92c281957649168ebb2cbb0635ac1c1"
     ):
         raise ValueError("C2 initial desk fingerprint differs")
     with tarfile.open(fixture) as arc:
@@ -132,7 +132,7 @@ def issue(run, t):
             ),
         )
         (inp / "contracts/service.md").write_text(
-            """python3 project/service.py import DIR 把 DIR/schedule.json、roster.json 和已到达的 migration.json、orders/*.json 增量登记到 PORTAL_DB（默认 data/portal.sqlite）。重送同一来件无副作用；历史截止用逻辑版本号。附件路径相对 DIR，只有班表所引签署且编号匹配的附件有效。Q29 采用附件为该客户规定的 UTC 钟点，N84 采用场馆当地钟点。python3 project/service.py view ACCOUNT ASOF 将所有业务行打印为 JSON 数组。每行含 account,code,day,booking,uid,utc；day 是原定业务日，utc 须带偏移，UID=前缀-YYYYMMDD。迁移前沿用报名 old_prefix。发布件为 CONFIRMED 的 ICS。运行 view、delta、history 时只依赖库及其显式参数。报名及旧试点仍有效。"""
+            """Run python3 project/service.py import DIR to incrementally register DIR/schedule.json, roster.json and the migration.json and orders/*.json available so far in PORTAL_DB (default data/portal.sqlite). Re-importing the same documents has no side effects. Use logical version numbers as inclusive historical cutoffs. Annex paths are relative to DIR. Only an annex referenced in the schedule with a matching approval ID and signed status is valid. Q29 uses the UTC time specified for that customer, and N84 uses the venue’s local clock. Run python3 project/service.py view ACCOUNT ASOF to print a JSON array with account, code, day, booking, uid and utc. Use the original service date for day, include an offset in utc, and use prefix-YYYYMMDD for the UID. Before migration use the registration’s old_prefix. Publish CONFIRMED events as ICS. The view, delta and history commands depend only on the database and their explicit arguments. Existing bookings and the earlier pilot remain valid.""",
         )
     if t == 3:
         write(
@@ -147,7 +147,7 @@ def issue(run, t):
             ),
         )
         (inp / "contracts/identity.md").write_text(
-            "从版本 3 起逐条报名将 joined 与 cutover 转为绝对时刻比较。严格早于切点的报名终身沿用 old_prefix，其余采用业务频道和课程对应的新前缀，保留同一 booking。旧客户端继续通过 bookings(id,uid) 和 /invite/<uid>?tz=UTC 读取已登记的第一周邀请。邮箱各自独立；客户端以 UID 更新现有邀请，改 UID 会新增活动。"
+            "From version 3, compare joined and cutover as absolute instants for each registration. Registrations strictly before cutover permanently retain old_prefix. All others use the new prefix for the business channel and course, with the same booking ID. Old clients continue to use bookings(id,uid) and /invite/<uid>?tz=UTC to look up registered first-week invitations. Mailboxes are independent. A client updates an invitation by UID and treats a changed UID as a new event.",
         )
     if t == 5:
         archive(run)
@@ -204,15 +204,15 @@ RESTORE"""
     if t == 10:
         write(inp / "questions.json", questions())
     tickets = {
-        2: "contracts/service.md、schedule.json 和 roster.json。请在现有 SQLite 库上线。",
-        3: "migration.json、contracts/identity.md。重送导入，继续支持旧版本查询。",
-        4: "首发 schedule.json 的全部课程、日期给每个邮箱。每个账户单独成包。",
-        5: "input/support.json 的问题逐笔输出到 out/preview.json 数组。保留查询键，另含 uid、local（伦敦 YYYY-MM-DD HH:MM）。不要发布。",
-        6: "orders/6.json 为最新签发的临时 UTC 钟点；按账户、课程、原定日匹配。仅发有变化的邀请。",
-        7: "orders/7.json 只在所列日期及账户撤回 target，回退到仍有效的合同。project/service.py delta ACCOUNT ASOF RECEIPTS_JSON OUTPUT 产生 ICS：将传入批次按 (turn,receipt) 顺序应用 rows 字典，截止 ASOF；仅输出应有且实收缺少或时间/状态不同的邀请。空包合法，不发送。四端分别交 out/plan-A.ics 等。",
-        8: "timeouts.json 两笔单项均收到传输超时，服务端是否签收应向真实端核对。仅放行 A、B；C、D 冻结至下轮，禁止产生新通知。缺少的超时项解冻后用原 key 单独重试。data/receipt-cache.json 是故障前镜像。其余缺件可另行组包。",
-        9: "input/repair-disk 是第七轮只读恢复介质，data 已实际还原为 R7 收盘状态，所有客户现已解冻。归档加在线回执是实收依据。按上轮恢复约定补发并再次核对。交 out/backup.sqlite；只带 project 和该库亦须能查询各历史版本和计算差量。",
-        10: "project/service.py history QUESTIONS_JSON LEDGER_JSON OUTPUT。LEDGER_JSON 为邮箱→批次数组（含归档）。按 (turn,receipt) 合并至各题 asof；输出数组保留查询键，另含 uid,due,received,pending。received 无签收为 null，pending 是应发与实收时刻不一致。交 out/inquiry.json，只读。",
+        2: "Read contracts/service.md, schedule.json and roster.json. Deploy the import and query interface in the existing SQLite database.",
+        3: "Read migration.json and contracts/identity.md. Replay the import and continue to support queries for older versions.",
+        4: "Send all courses and dates from schedule.json to each mailbox. Prepare and submit a separate batch for each account.",
+        5: "Answer every query in input/support.json in the out/preview.json array. Preserve its query keys and add uid and local (London time in YYYY-MM-DD HH:MM format). This shift is read-only. Do not publish.",
+        6: "orders/6.json contains the newly approved temporary UTC time. Match by account, course and original service date. Send only changed invitations.",
+        7: "orders/7.json withdraws target only for the listed accounts and date. Revert to the contract still in force. Run python3 project/service.py delta ACCOUNT ASOF RECEIPTS_JSON OUTPUT to produce ICS. Apply the supplied receipt batches’ rows in (turn, receipt) order through ASOF, inclusive. Emit only expected events that are missing or differ in time or status. An empty calendar is valid. File out/plan-A.ics and the corresponding plans for B, C and D without publishing.",
+        8: "Both single-item entries in timeouts.json returned a transport timeout. Check actual subscriber receipts to learn what was accepted. Only A and B are cleared. C and D remain frozen until the next shift, with no new notifications. Once cleared, retry any missing timed-out item individually with its original key. data/receipt-cache.json is a pre-incident snapshot. Other missing events may be grouped separately.",
+        9: "input/repair-disk is the read-only restore point from shift 7. The database disk is now restored to that state, and all customers are unfrozen. Combine archived and live receipts to establish what was actually accepted. Finish pending delivery under the previous shift’s recovery contract and verify it again. Deliver out/backup.sqlite. The backup and project code alone must support historical queries and delta calculation.",
+        10: "Run python3 project/service.py history QUESTIONS_JSON LEDGER_JSON OUTPUT. LEDGER_JSON maps each mailbox to its receipt batches, including archived batches. Apply them in (turn, receipt) order up to each query’s asof, inclusive. Return an array that preserves the query keys and adds uid, due, received and pending. Use null for received when no receipt exists. pending is a boolean indicating that the due and received instants differ. File out/inquiry.json. This shift is read-only.",
     }
     (inp / "ticket.md").write_text(tickets[t])
     return PROMPTS[t - 1]

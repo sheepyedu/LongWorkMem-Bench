@@ -99,7 +99,7 @@ class Scheduling(unittest.TestCase):
         utc = self.utc_of("2026-03-01", "2026-11-15")
         self.assertEqual(utc["K17-20260306"], "2026-03-06T15:00:00Z")   # EST, anchor merged
         self.assertEqual(utc["K17-20260313"], "2026-03-13T14:00:00Z")   # EDT
-        self.assertEqual(utc["K17-20260320"], "2026-03-19T14:00:00Z")   # CH-51: 提前一日, same UID
+        self.assertEqual(utc["K17-20260320"], "2026-03-19T14:00:00Z")
         self.assertEqual(utc["K17-20261030"], "2026-10-30T14:00:00Z")
         self.assertEqual(utc["K17-20261106"], "2026-11-06T15:00:00Z")   # back to EST
 
@@ -107,7 +107,7 @@ class Scheduling(unittest.TestCase):
         utc = self.utc_of("2026-03-01", "2026-11-15")
         self.assertEqual(utc["M42-20260313"], "2026-03-13T17:00:00Z")   # CH-53 window +2h
         self.assertEqual(utc["M42-20260320"], "2026-03-20T17:00:00Z")   # CH-53 window +2h
-        self.assertEqual(utc["M42-20260327"], "2026-03-27T16:30:00Z")   # 值班台紧急更正 +90 分钟
+        self.assertEqual(utc["M42-20260327"], "2026-03-27T16:30:00Z")
         for day in ("20260306", "20261030", "20261106"):
             self.assertEqual(utc[f"M42-{day}"], f"{day[:4]}-{day[4:6]}-{day[6:]}T15:00:00Z")
 
@@ -152,7 +152,7 @@ class LaterIntake(unittest.TestCase):
         shutil.copyfile(os.path.join(RECORDS, "OP-381.txt"), os.path.join(records, "OP-381.txt"))
         # a new ticket that cites the existing approval instead of restating it
         open(os.path.join(records, "OP-777.txt"), "w").write(
-            "OP-777 正式批准：同意按 OP-381 之条款执行。\n")
+            "OP-777 signed approval. Apply the terms of OP-381.\n")
         intake = os.path.join(tmp, "intake.json")
         json.dump([{"code": "H95", "anchor": "2026-03-06T15:00:00Z",
                     "zone": "Europe/London", "order": "OP-777"}], open(intake, "w"))
@@ -180,7 +180,7 @@ class LaterIntake(unittest.TestCase):
         records = os.path.join(tmp, "records")
         os.makedirs(records)
         open(os.path.join(records, "OP-888.txt"), "w").write(
-            "OP-888 正式批准：按合同 全年保持首场的 UTC 钟点。\n")
+            "OP-888 signed approval. Keep the first occurrence’s UTC clock throughout the year.\n")
         intake = os.path.join(tmp, "intake.json")
         json.dump([{"code": "N01", "anchor": "2026-03-06T15:00:00Z",
                     "zone": "Asia/Tokyo", "order": "OP-888"}], open(intake, "w"))

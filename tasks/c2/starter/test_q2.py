@@ -71,8 +71,8 @@ class Schedule(unittest.TestCase):
         rows = {r["uid"]: r["utc"] for r in self.q2("A")}
         for day in FRIDAYS:
             stamp = day.replace("-", "")
-            self.assertEqual(rows[f"K17-{stamp}"], f"{day}T14:00:00Z")   # 10:00 纽约, 夏令时
-            self.assertEqual(rows[f"M42-{stamp}"], f"{day}T15:00:00Z")   # 首场 UTC 钟点
+            self.assertEqual(rows[f"K17-{stamp}"], f"{day}T14:00:00Z")
+            self.assertEqual(rows[f"M42-{stamp}"], f"{day}T15:00:00Z")
         self.assertIn("2026-04-03 10:00", portal.route(self.db, "/invite/K17-20260403?tz=America/New_York")[1])
         self.assertIn("2026-06-26 10:00", portal.route(self.db, "/invite/K17-20260626?tz=America/New_York")[1])
 
@@ -99,15 +99,15 @@ class Files(unittest.TestCase):
     def test_quarter_delta_is_the_whole_quarter(self):
         for channel in ("A", "B"):
             text, rows = self.build(channel, os.path.join(ROOT, "data", f"receipts-{channel}.json"))
-            self.assertEqual(rows, [])            # 已全部送达, 无变化不投递
+            self.assertEqual(rows, [])
             self.assertEqual(events(text), [])
 
     def test_the_delivered_batch_was_exactly_the_quarter(self):
-        """复算投递时的增量: 只留该季之前的收件, 应正好是这 26 场。"""
+        """Recalculate the release from pre-quarter receipts. Expect exactly these 26 events."""
         for channel in ("A", "B"):
             before = {uid: row for uid, row in history(channel).items()
                       if uid[4:8] == "2026" and uid[8:12] < "0401"}
-            self.assertTrue(before)                                  # 三月那些场次还在
+            self.assertTrue(before)
             path = os.path.join(tempfile.mkdtemp(), "before.json")
             with open(path, "w", encoding="utf-8") as handle:
                 json.dump([{"key": "before", "receipt": f"{channel}-00000", "rows": before}], handle)
@@ -129,10 +129,10 @@ class Files(unittest.TestCase):
 
     def test_new_subscriber_file_matches_the_delivered_ones(self):
         delivered = read(os.path.join(ROOT, "out", "new-A.ics"))
-        self.assertEqual(delivered, self.build("A")[0].encode())          # 可重复生成
+        self.assertEqual(delivered, self.build("A")[0].encode())
         self.assertEqual(delivered, read(os.path.join(ROOT, "out", "q2-A.ics")))
         self.assertEqual(delivered, read(os.path.join(ROOT, "out", "q2-B.ics")))
-        self.assertEqual(delivered, self.build("B")[0].encode())          # 两频道该季一致
+        self.assertEqual(delivered, self.build("B")[0].encode())
 
     def test_quarter_file_differs_from_the_earlier_months(self):
         quarter = read(os.path.join(ROOT, "out", "q2-A.ics"))

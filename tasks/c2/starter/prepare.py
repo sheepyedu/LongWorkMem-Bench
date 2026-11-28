@@ -1,7 +1,7 @@
 """Publish preparation: python3 project/prepare.py CHANNEL FROM TO OUTPUT [--since RECEIPTS.json]
 
 Writes a self-contained ICS holding every occurrence of that channel's pilot
-series inside FROM..TO (原定日, endpoints included).  Non-pilot legacy activity
+series inside FROM..TO (original service date, endpoints included).  Non-pilot legacy activity
 is never included; an empty range still yields a valid VCALENDAR.  Output is
 deterministic, so identical content always hashes to the same digest and can be
 retried with the same dedupe key.
@@ -9,7 +9,7 @@ retried with the same dedupe key.
 With --since, RECEIPTS.json is a channel's receipt history (the JSON array the
 subscription service returns, oldest batch first) and only the VEVENTs that are
 new or differ from what that channel already holds are written — the delivery
-side of "只投递需要改变的 VEVENT".  UIDs are never rewritten, so a rescheduled
+side of "send only changed VEVENT entries".  UIDs are never rewritten, so a rescheduled
 occurrence updates the subscriber's existing entry instead of adding a new one.
 """
 import hashlib

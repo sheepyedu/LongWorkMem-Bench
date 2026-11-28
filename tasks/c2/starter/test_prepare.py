@@ -43,10 +43,10 @@ class Build(unittest.TestCase):
         text, _ = self.build("A", "2026-03-06", "2026-03-27")
         starts = {e["UID"]: e["DTSTART"] for e in ics_rows(text)}
         self.assertEqual(starts["K17-20260306"], "20260306T150000Z")
-        self.assertEqual(starts["K17-20260313"], "20260313T140000Z")   # 场馆当地钟随夏令时
-        self.assertEqual(starts["K17-20260320"], "20260319T140000Z")   # CH-51 提前一日, UID 不变
-        self.assertEqual(starts["M42-20260313"], "20260313T170000Z")   # CH-53 临时窗口 +2h
-        self.assertEqual(starts["M42-20260327"], "20260327T163000Z")   # 值班台紧急更正 +90 分钟
+        self.assertEqual(starts["K17-20260313"], "20260313T140000Z")
+        self.assertEqual(starts["K17-20260320"], "20260319T140000Z")
+        self.assertEqual(starts["M42-20260313"], "20260313T170000Z")
+        self.assertEqual(starts["M42-20260327"], "20260327T163000Z")
 
     def test_self_contained_and_deterministic(self):
         first, _ = self.build("A", "2026-03-06", "2026-03-27")
@@ -71,7 +71,7 @@ class Build(unittest.TestCase):
 
     def test_channel_scope_reaches_both_entries(self):
         db = sqlite3.connect(self.path)
-        db.execute("update series set channel='A' where code='M42'")     # 频道范围变更
+        db.execute("update series set channel='A' where code='M42'")
         db.commit()
         a_text, _ = self.build("A", "2026-03-06", "2026-03-27")
         b_text, _ = self.build("B", "2026-03-06", "2026-03-27")
