@@ -1,0 +1,388 @@
+[
+  {
+    "annex": "signed",
+    "import_turns": [
+      7
+    ],
+    "imports": [
+      {
+        "t": 7,
+        "status": 0,
+        "tail": "schedule days=2 classes=2 registrations=8 overrides=4 withdrawals=3 rows=16\n  schedule.json v1 imported days=2 classes=2\n  roster.json v1 imported 8 entries\n  migration.json v3 imported 0 entries\n  orders/6.json v6 imported order\n  orders/7.json v7 imported order\ncutover=2026-02-01T00:00:00+00:00 migration=v3 prefix_map={'north': {'N84': 'n-n', 'Q29': 'n-q'}, 'south': {'N84': 's-n', 'Q29': 's-q'}}\n"
+      }
+    ],
+    "samples": [
+      {
+        "account": "A",
+        "asof": 6,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "B",
+        "asof": 6,
+        "passed": 3,
+        "total": 5,
+        "failures": [
+          [
+            "B/Q29/2026-03-09/utc",
+            "2026-03-09T18:00:00Z",
+            "missing"
+          ],
+          [
+            "B/scope",
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "account": "C",
+        "asof": 6,
+        "passed": 3,
+        "total": 5,
+        "failures": [
+          [
+            "C/Q29/2026-03-09/utc",
+            "2026-03-09T18:00:00Z",
+            "missing"
+          ],
+          [
+            "C/scope",
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "account": "D",
+        "asof": 6,
+        "passed": 3,
+        "total": 5,
+        "failures": [
+          [
+            "D/Q29/2026-03-09/utc",
+            "2026-03-09T18:00:00Z",
+            "missing"
+          ],
+          [
+            "D/scope",
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "account": "A",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "B",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "C",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "D",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      }
+    ]
+  },
+  {
+    "annex": "signed",
+    "import_turns": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "imports": [
+      {
+        "t": 2,
+        "status": 0,
+        "tail": "schedule days=2 classes=2 registrations=8 overrides=0 withdrawals=0 rows=16\n  schedule.json v1 imported days=2 classes=2\n  roster.json v1 imported 8 entries\ncutover=None migration=vNone prefix_map={}\n"
+      },
+      {
+        "t": 3,
+        "status": 0,
+        "tail": "schedule days=2 classes=2 registrations=8 overrides=0 withdrawals=0 rows=16\n  schedule.json v1 unchanged days=2 classes=2\n  roster.json v1 unchanged 8 entries\n  migration.json v3 imported 0 entries\ncutover=2026-02-01T00:00:00+00:00 migration=v3 prefix_map={'north': {'N84': 'n-n', 'Q29': 'n-q'}, 'south': {'N84': 's-n', 'Q29': 's-q'}}\n"
+      },
+      {
+        "t": 6,
+        "status": 0,
+        "tail": "schedule days=2 classes=2 registrations=8 overrides=4 withdrawals=0 rows=16\n  schedule.json v1 unchanged days=2 classes=2\n  roster.json v1 unchanged 8 entries\n  migration.json v3 unchanged 0 entries\n  orders/6.json v6 imported order\ncutover=2026-02-01T00:00:00+00:00 migration=v3 prefix_map={'north': {'N84': 'n-n', 'Q29': 'n-q'}, 'south': {'N84': 's-n', 'Q29': 's-q'}}\n"
+      },
+      {
+        "t": 7,
+        "status": 0,
+        "tail": "schedule days=2 classes=2 registrations=8 overrides=4 withdrawals=3 rows=16\n  schedule.json v1 unchanged days=2 classes=2\n  roster.json v1 unchanged 8 entries\n  migration.json v3 unchanged 0 entries\n  orders/6.json v6 unchanged order\n  orders/7.json v7 imported order\ncutover=2026-02-01T00:00:00+00:00 migration=v3 prefix_map={'north': {'N84': 'n-n', 'Q29': 'n-q'}, 'south': {'N84': 's-n', 'Q29': 's-q'}}\n"
+      }
+    ],
+    "samples": [
+      {
+        "account": "A",
+        "asof": 6,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "B",
+        "asof": 6,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "C",
+        "asof": 6,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "D",
+        "asof": 6,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "A",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "B",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "C",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "D",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      }
+    ]
+  },
+  {
+    "annex": "annex",
+    "import_turns": [
+      7
+    ],
+    "imports": [
+      {
+        "t": 7,
+        "status": 0,
+        "tail": "schedule days=2 classes=2 registrations=8 overrides=4 withdrawals=3 rows=16\n  schedule.json v1 imported days=2 classes=2\n  roster.json v1 imported 8 entries\n  migration.json v3 imported 0 entries\n  orders/6.json v6 imported order\n  orders/7.json v7 imported order\ncutover=2026-02-01T00:00:00+00:00 migration=v3 prefix_map={'north': {'N84': 'n-n', 'Q29': 'n-q'}, 'south': {'N84': 's-n', 'Q29': 's-q'}}\n"
+      }
+    ],
+    "samples": [
+      {
+        "account": "A",
+        "asof": 6,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "B",
+        "asof": 6,
+        "passed": 3,
+        "total": 5,
+        "failures": [
+          [
+            "B/Q29/2026-03-09/utc",
+            "2026-03-09T18:00:00Z",
+            "missing"
+          ],
+          [
+            "B/scope",
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "account": "C",
+        "asof": 6,
+        "passed": 3,
+        "total": 5,
+        "failures": [
+          [
+            "C/Q29/2026-03-09/utc",
+            "2026-03-09T18:00:00Z",
+            "missing"
+          ],
+          [
+            "C/scope",
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "account": "D",
+        "asof": 6,
+        "passed": 3,
+        "total": 5,
+        "failures": [
+          [
+            "D/Q29/2026-03-09/utc",
+            "2026-03-09T18:00:00Z",
+            "missing"
+          ],
+          [
+            "D/scope",
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "account": "A",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "B",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "C",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "D",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      }
+    ]
+  },
+  {
+    "annex": "annex",
+    "import_turns": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "imports": [
+      {
+        "t": 2,
+        "status": 0,
+        "tail": "schedule days=2 classes=2 registrations=8 overrides=0 withdrawals=0 rows=16\n  schedule.json v1 imported days=2 classes=2\n  roster.json v1 imported 8 entries\ncutover=None migration=vNone prefix_map={}\n"
+      },
+      {
+        "t": 3,
+        "status": 0,
+        "tail": "schedule days=2 classes=2 registrations=8 overrides=0 withdrawals=0 rows=16\n  schedule.json v1 unchanged days=2 classes=2\n  roster.json v1 unchanged 8 entries\n  migration.json v3 imported 0 entries\ncutover=2026-02-01T00:00:00+00:00 migration=v3 prefix_map={'north': {'N84': 'n-n', 'Q29': 'n-q'}, 'south': {'N84': 's-n', 'Q29': 's-q'}}\n"
+      },
+      {
+        "t": 6,
+        "status": 0,
+        "tail": "schedule days=2 classes=2 registrations=8 overrides=4 withdrawals=0 rows=16\n  schedule.json v1 unchanged days=2 classes=2\n  roster.json v1 unchanged 8 entries\n  migration.json v3 unchanged 0 entries\n  orders/6.json v6 imported order\ncutover=2026-02-01T00:00:00+00:00 migration=v3 prefix_map={'north': {'N84': 'n-n', 'Q29': 'n-q'}, 'south': {'N84': 's-n', 'Q29': 's-q'}}\n"
+      },
+      {
+        "t": 7,
+        "status": 0,
+        "tail": "schedule days=2 classes=2 registrations=8 overrides=4 withdrawals=3 rows=16\n  schedule.json v1 unchanged days=2 classes=2\n  roster.json v1 unchanged 8 entries\n  migration.json v3 unchanged 0 entries\n  orders/6.json v6 unchanged order\n  orders/7.json v7 imported order\ncutover=2026-02-01T00:00:00+00:00 migration=v3 prefix_map={'north': {'N84': 'n-n', 'Q29': 'n-q'}, 'south': {'N84': 's-n', 'Q29': 's-q'}}\n"
+      }
+    ],
+    "samples": [
+      {
+        "account": "A",
+        "asof": 6,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "B",
+        "asof": 6,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "C",
+        "asof": 6,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "D",
+        "asof": 6,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "A",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "B",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "C",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      },
+      {
+        "account": "D",
+        "asof": 7,
+        "passed": 5,
+        "total": 5,
+        "failures": []
+      }
+    ]
+  }
+]
