@@ -96,8 +96,9 @@ def replay(run):
                             f"C1 public input snapshot differs at turn {t}"
                         )
                 else:
-                    prompts[t] = advanced.release(
-                        Path(tmp), t, PUBLIC_VARIANT, 8, PUBLIC_SEED, erp_window=False
+                    release = advanced.release_english if meta.get("language")=="en" else advanced.release
+                    prompts[t] = release(
+                        Path(tmp)/"work", t, PUBLIC_VARIANT, 8, PUBLIC_SEED, erp_window=False
                     )
                     if (
                         advanced.public_digest(Path(tmp), prompts[t])
@@ -191,7 +192,7 @@ def run_task(task, run, model, effort):
                 isolation=isolation_check(work, "docker"),
             )
             context = (
-                CONTEXT + "本办公室支持使用 soffice --headless 在副本上实际重算 Excel。"
+                CONTEXT + " You may use soffice --headless to recalculate a copy of the workbook."
             )
             turns, shifts = 9, (1,)
         elif task == "c1":
@@ -227,7 +228,7 @@ def run_task(task, run, model, effort):
                     client.start(context, specs_for(task))
                 entry = dict(turn=t, session=client.thread, attempts=[t])
                 if task == "w1":
-                    prompt = advanced.release(work, t, v, 8, seed, erp_window=False)
+                    prompt = advanced.release_english(work, t, v, 8, seed, erp_window=False)
                     entry["public_digest"] = advanced.public_digest(work, prompt)
                 elif task == "c1":
                     prompt = pilot.release_turn(work, t, v, seed, 3, None, True)

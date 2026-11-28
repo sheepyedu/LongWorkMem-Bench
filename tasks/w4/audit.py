@@ -42,6 +42,11 @@ def audit(run):
 
     public = [prompt(t) for t in ROUNDS]
     context = QUOTA_CONTEXT
+    if meta.get("language")=="en":
+        from .pilot import EN_CONTEXT
+        from .english import prompt as en_prompt
+        public=[en_prompt(t) for t in ROUNDS]
+        context=EN_CONTEXT
     # Bind special Claude Code user messages to both the native compaction event
     # and the earlier provider-generated summary. Ordinary user prompts remain exact.
     synthetic = {}

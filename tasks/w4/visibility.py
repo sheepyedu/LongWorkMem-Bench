@@ -52,6 +52,9 @@ def await_inbox(run, t, image, *, mixed=False):
             if t > d
             for name in retired_names(d)
         )
+    if (run/"source-materials").is_dir():
+        from tasks.office_language.catalog import catalog
+        retired=[catalog("w4").symbol(name) for name in retired]
     check = (
         READ_TREE
         + "\npython3 - <<'PYCODE'\nfrom pathlib import Path\nretired="
