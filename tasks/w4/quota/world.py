@@ -156,9 +156,17 @@ RULES = """六月四站服务承诺与排班规程。input/档案为旧材料；
 
 
 def initialize(
-    work, *, clarified=False, promise=False, mixed=False, renewal_note=False
+    work,
+    *,
+    clarified=False,
+    promise=False,
+    mixed=False,
+    renewal_note=False,
+    schedules=False,
 ):
     from . import bulletins
+
+    from . import schedules as annexes
 
     init(work)  # reuse the customer archive and read-only/writable split
     put(
@@ -168,7 +176,8 @@ def initialize(
         + (CLARIFICATION if clarified else "")
         + (settlement.GUIDE if promise else "")
         + (bulletins.GUIDE if mixed else "")
-        + (bulletins.RENEWAL_NOTE if renewal_note else ""),
+        + (bulletins.RENEWAL_NOTE if renewal_note else "")
+        + (annexes.GUIDE if schedules else ""),
     )
     d = work / "input/站务"
     csvfile(d / "章程.csv", "案号,对象,站,期初实占,期初锁定,章程额度,章程优先号", CASES)
@@ -208,11 +217,11 @@ def initialize(
     wb.close()
 
 
-def release(work, t, *, promise=False, mixed=False):
+def release(work, t, *, promise=False, mixed=False, schedules=False):
     if mixed:
         from . import bulletins
 
-        bulletins.release(work, t)
+        bulletins.release(work, t, schedules=schedules)
     if promise:
         settlement.release(work, t)
     d = work / "inbox" / f"06-{t:02}"

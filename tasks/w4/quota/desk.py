@@ -162,6 +162,7 @@ def query(run, t, args):
         "4.2",
         "4.3",
         "4.3.1",
+        "4.4",
     )
     if args["receipt"]:
         rows = receipts.get(args["receipt"], [])

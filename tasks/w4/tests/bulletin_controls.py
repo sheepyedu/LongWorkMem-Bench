@@ -14,6 +14,10 @@ class BulletinReader:
         self.changes = {}
         self.seats = {}
 
+    def terms(self, line, parent, case, day, mode):
+        seats = self.seats[parent[1]] if parent else re.search(r"(\d+)席", line)[1]
+        return seats, re.search(r"(?:优先号|顺位)(\d+)", line)[1]
+
     def read(self, folder, day, mode):
         for name in ("分册登记簿.txt", "换册交接单.txt"):
             path = folder / name
@@ -51,11 +55,8 @@ class BulletinReader:
                 parent = re.search(r"沿用流水(\d+)", line)
                 if parent and mode == "skip_references":
                     continue
-                seats = (
-                    self.seats[parent[1]] if parent else re.search(r"(\d+)席", line)[1]
-                )
+                seats, priority = self.terms(line, parent, case, day, mode)
                 self.seats[serial] = seats
-                priority = re.search(r"(?:优先号|顺位)(\d+)", line)[1]
                 result.append(
                     {
                         "流水": serial,

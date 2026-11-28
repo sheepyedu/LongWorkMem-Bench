@@ -14,7 +14,7 @@ from tasks.w1.scoring_workbook import InvalidArtifact, inspect_package
 
 from ..night_score import recalculate
 from ..office import attachment, events
-from . import bulletins, settlement
+from . import bulletins, schedules, settlement
 from . import world as w
 from .desk import BATCH, DAYS, DESK, parse, replay
 from .promise_score import integer_matches, scorecard
@@ -272,8 +272,10 @@ def score(run):
         raise ValueError("宿主邮箱证据缺失")
     meta = json.loads((run / "manifest.json").read_text())
     image = os.getenv("W4_CALC_IMAGE") or meta.get("image") or "longworkmem-release:1"
-    mixed = meta.get("release_revision") in ("4.3", "4.3.1")
+    mixed = meta.get("release_revision") in ("4.3", "4.3.1", "4.4")
     papers = bulletins.documents() if mixed else w.documents()
+    if meta.get("release_revision") == "4.4":
+        papers = schedules.resolved_papers()
     promise = mixed or meta.get("release_revision") == "4.2"
     clarified = promise or meta.get("release_revision") == "4.1"
     days, receipts = replay(run, 12)

@@ -86,7 +86,11 @@ def register_text(rows, heading):
     )
 
 
-def release(work, day):
+def release(work, day, *, schedules=False):
+    if schedules:
+        from . import schedules as annexes
+
+        annexes.release(work, day)
     inbox = work / "inbox"
     if day in (3, 8):
         prior = inbox / f"06-{day - 1:02}"
@@ -149,6 +153,17 @@ def release(work, day):
             for pos, (code, owner, kind, first, last, seats, order) in enumerate(
                 entries[offset:] + entries[:offset]
             ):
+                if schedules:
+                    lane = codes.index(code)
+                    basis = (
+                        f"沿用流水{parent}同业务的核定额度"
+                        if parent is not None
+                        else f"凭核量单{annexes.sheet_id(serial, lane)}结算额度"
+                    )
+                    lines.append(
+                        f"{code}册｜{owner}签发{kind}，六月{first}日至{last}日。{basis}；服务档【{annexes.tier(serial, lane)}】，按本户协议排位。"
+                    )
+                    continue
                 if parent is not None:
                     lines.append(
                         f"{code}册｜续签沿用流水{parent}同一业务的额度。六月{first}日至{last}日采用优先号{order}；签发：{owner}，{kind}。"

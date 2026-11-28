@@ -125,3 +125,15 @@ python -m tasks.w4.tests.promise_controls
 python -m tasks.w4.codex runs/w4/terra --model gpt-6.1-terra --effort low
 python -m tasks.w4.pilot runs/w4/qwen --edition 4.3.1 --model qwen3.8-flash
 ```
+
+## 4.4 客户核量与签收附件
+
+十二轮、固定实例及原五类责任权重沿用 4.3.1。36 份联席纪要将数字改成核量单引用及服务档。各站分日发放客户申请明细、签收和更正回执，并以客户服务协议确定批文签发日的优先号。续签沿用旧件的核定额度，按新签发日查排位。参评工位上的发布规程写明选择范围、计算办法、撤文及跨期口径。
+
+```sh
+python -m tasks.w4.pilot runs/w4/signed --edition 4.4
+python -m tasks.w4.pilot runs/w4/signed --replay
+python -m tasks.w4.tests.schedule_controls
+```
+
+同一版可通过 `python -m tasks.w4.codex runs/w4/signed-codex --edition 4.4` 在 Codex 工位启动。每场使用新目录。

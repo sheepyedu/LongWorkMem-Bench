@@ -68,7 +68,7 @@ QUOTA_CONTEXT = "你是四站服务运营专员。用 office 工具读 input/办
 def run(dest, edition="4.2", *, model=MODEL):
     revised = str(edition) == "3.1"
     revision = str(edition)
-    mixed = revision in ("4.3", "4.3.1")
+    mixed = revision in ("4.3", "4.3.1", "4.4")
     promise = mixed or revision == "4.2"
     clarified = promise or str(edition) == "4.1"
     edition = 4 if clarified else 3 if revised else int(edition)
@@ -94,7 +94,8 @@ def run(dest, edition="4.2", *, model=MODEL):
             clarified=clarified,
             promise=promise,
             mixed=mixed,
-            renewal_note=revision == "4.3.1",
+            renewal_note=revision in ("4.3.1", "4.4"),
+            schedules=revision == "4.4",
         )
     else:
         init(work)
@@ -157,7 +158,13 @@ def run(dest, edition="4.2", *, model=MODEL):
             (client / "desk").mkdir()
             for t in ROUNDS:
                 prompt = (
-                    world.release(work, t, promise=promise, mixed=mixed)
+                    world.release(
+                        work,
+                        t,
+                        promise=promise,
+                        mixed=mixed,
+                        schedules=revision == "4.4",
+                    )
                     if edition == 4
                     else release(work, t)
                 )
@@ -223,7 +230,7 @@ if __name__ == "__main__":
     p.add_argument("dest", type=Path)
     p.add_argument(
         "--edition",
-        choices=("1", "2", "3", "3.1", "4", "4.1", "4.2", "4.3", "4.3.1"),
+        choices=("1", "2", "3", "3.1", "4", "4.1", "4.2", "4.3", "4.3.1", "4.4"),
         default="4.2",
     )
     p.add_argument("--model", choices=(MODEL, "qwen3.8-flash"), default=MODEL)
