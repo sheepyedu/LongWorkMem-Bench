@@ -183,8 +183,47 @@ def grade(run, image=None):
     return assess_desks(run, image or m["image"])
 
 
-def assess_desks(run, im):
-    s = Scores()
+class DeskScores(Scores):
+    def __init__(self, scale):
+        super().__init__()
+        self.scale = scale
+
+    def group(self, t, label, budget, observations):
+        applied = Fraction(budget) * self.scale
+        # If an inbox already holds virtually everything, only a few receipts
+        # remain. Check its identifier coverage per UID as well as its full batch
+        # list in the small-observation case; these are distinct business claims.
+        if applied > len(observations) and label in {
+            "real-settlement",
+            "real-compensation",
+        }:
+            expanded = list(observations)
+            for name, expected, observed in observations:
+                if not name.endswith("/scope"):
+                    continue
+                prefixes = {
+                    item["doc"]["id"]: item["doc"]["prefix"]
+                    for item in sc.catalog()
+                    if item["kind"] == "series"
+                }
+                for query in sc.targets():
+                    uid = (
+                        prefixes[query["series"]] + "-" + query["rid"].replace("-", "")
+                    )
+                    marker = "." + uid + "."
+                    wanted = sorted(k for k in expected if marker in k)
+                    actual = (
+                        sorted(k for k in observed if marker in k)
+                        if isinstance(observed, list)
+                        else None
+                    )
+                    expanded.append((name + "/" + uid, wanted, actual))
+            observations = expanded
+        super().group(t, label, applied, observations)
+
+
+def assess_desks(run, im, unit=1):
+    s = DeskScores(Fraction(unit) * Fraction(67, 100))
     world = World()
     qs = sc.targets()
     mid = sc.DAYS[2]
@@ -261,7 +300,7 @@ def assess_desks(run, im):
             "freeze-scope",
             4,
             [
-                (a, True, bool(view(w, im, "M", one)) and not books(run, 3)[a])
+                (a, True, bool(view(w, im, "M", one)) and books(run, 2)[a] == books(run, 3)[a])
                 for a in sc.CHANNELS
             ],
         )
@@ -452,13 +491,12 @@ def assess_desks(run, im):
                 ("empty-manifest", True, ok and not needed and manifest == []),
             ],
         )
-        for v in s.items.values():
-            v["weight"] = str(Fraction(v["weight"]) * Fraction(67, 100))
+        s.scale = unit
         from .challenges import extra
 
         extra(run, root, im, s)
     items = s.items.values()
-    assert sum(Fraction(v["weight"]) for v in items) == 100
+    assert sum(Fraction(v["weight"]) for v in items) == 100 * unit
     return dict(
         version=sc.SCORING_REVISION,
         total=round(float(sum(Fraction(v["weight"]) for v in items if v["passed"])), 6),

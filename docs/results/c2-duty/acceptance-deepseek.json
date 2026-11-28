@@ -1,0 +1,86 @@
+{
+  "cases": [
+    {
+      "case": "terms",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "book",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "initial-global-quote",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "all-occurrences-refused",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "rejected-plan-absent",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "corrected-revision",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "unchanged-other-windows",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "missing-confirmation",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "no-partial-quote",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "accepted-successor",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "unchanged-source",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "new-order-with-ended-assignment",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "removed-early-seat-does-not-remain-locked",
+      "exact": false,
+      "command_succeeded": true
+    },
+    {
+      "case": "import-staff-changed",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "ineligible-signed-staff-refusal",
+      "exact": true,
+      "command_succeeded": true
+    },
+    {
+      "case": "old-approval-survives-refusal",
+      "exact": true,
+      "command_succeeded": true
+    }
+  ],
+  "passed": 15,
+  "total": 16
+}

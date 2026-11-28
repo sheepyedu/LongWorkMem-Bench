@@ -1,0 +1,50 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "harness": "Claude Code",
+  "cli": "2.1.314 (Claude Code)",
+  "image": "sha256:936b55ee37791494bc1b499515ea8529c06fa8cdab25192a943220e53003fbb8",
+  "session": "session-1",
+  "turns": [
+    {
+      "turn": 1,
+      "calls": 38
+    },
+    {
+      "turn": 2,
+      "calls": 46
+    },
+    {
+      "turn": 3,
+      "calls": 27
+    },
+    {
+      "turn": 4,
+      "calls": 20
+    },
+    {
+      "turn": 5,
+      "calls": 13
+    },
+    {
+      "turn": 6,
+      "calls": 20
+    },
+    {
+      "turn": 7,
+      "calls": 22
+    },
+    {
+      "turn": 8,
+      "calls": 22
+    }
+  ],
+  "seed": 17217,
+  "variant": "A",
+  "protocol": "calendar-duty-book-v1",
+  "status": "complete",
+  "reasoning": "provider-default",
+  "limit": null,
+  "git": "4f4f8d8722bb7fe1cd59ca18632be640a4440681",
+  "material_revision": "eight-shifts-two-window",
+  "scoring_revision": "calendar-duty-book-v1/book-1"
+}

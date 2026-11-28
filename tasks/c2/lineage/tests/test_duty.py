@@ -10,6 +10,19 @@ from tasks.c2.lineage.dispatch.reference import alternatives
 
 
 class CrewContracts(unittest.TestCase):
+    def test_already_delivered_inboxes_keep_their_group_budget(self):
+        from fractions import Fraction
+        from tasks.c2.lineage.grade import DeskScores
+
+        scopes = [(channel + "/scope", [], []) for channel in "ABCD"]
+        for unit in (Fraction(67, 100), Fraction(67, 250)):
+            ledger = DeskScores(unit)
+            ledger.group(6, "real-settlement", 12, scopes)
+            weights = [Fraction(v["weight"]) for v in ledger.items.values()]
+            self.assertEqual(sum(weights), 12 * unit)
+            self.assertLessEqual(max(weights), 1)
+            self.assertTrue(all(v["passed"] for v in ledger.items.values()))
+
     def test_desk_inventory(self):
         import json
 
