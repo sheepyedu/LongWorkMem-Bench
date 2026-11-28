@@ -489,6 +489,10 @@ def grade(run, *, image=None):
     if revision == checkpoint_revision:
         from tasks.c2.spool.recovery.grade import score as checkpoint_grade
         return checkpoint_grade(run,image=image)
+    from tasks.c2.lineage.scenario import SCORING_REVISION as lineage_revision
+    if revision == lineage_revision:
+        from tasks.c2.lineage.grade import grade as lineage_grade
+        return lineage_grade(run,image=image)
     if revision == spool_revision:
         from tasks.c2.spool.grade import score as spool_grade
         return spool_grade(run,image=image)
