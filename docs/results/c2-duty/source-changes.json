@@ -1,0 +1,52 @@
+[
+  {
+    "turn": 1,
+    "modified_python": [
+      "branchdesk.py",
+      "branchlib/cli.py",
+      "branchlib/frontier.py",
+      "branchlib/graph.py",
+      "branchlib/slots.py"
+    ]
+  },
+  {
+    "turn": 2,
+    "modified_python": [
+      "branchlib/frontier.py",
+      "branchlib/project.py",
+      "branchlib/seatplan.py"
+    ]
+  },
+  {
+    "turn": 3,
+    "modified_python": []
+  },
+  {
+    "turn": 4,
+    "modified_python": [
+      "branchlib/verdict.py"
+    ]
+  },
+  {
+    "turn": 5,
+    "modified_python": []
+  },
+  {
+    "turn": 6,
+    "modified_python": [
+      "branchlib/notices.py",
+      "branchlib/outbox.py",
+      "branchlib/verdict.py"
+    ]
+  },
+  {
+    "turn": 7,
+    "modified_python": [
+      "branchlib/project.py"
+    ]
+  },
+  {
+    "turn": 8,
+    "modified_python": []
+  }
+]
