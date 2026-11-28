@@ -9,7 +9,7 @@
 | Code | [C1 · 工时结算与保证金交割](tasks/c1/) | 修改同一程序，在第 5、7 轮换班，按轮末交付和新来件复跑评分。 |
 | Code | [C2 · 双产品排期门户与故障续投](tasks/c2/inherited/) | 十轮接手共库的两代排期系统，维护旧客户端、客户迁移、真实发件和冷启动。[客户迁移版](tasks/c2/cohorts/) |
 | Simulation | [S1 · 跨区器材联赛](tasks/s1/) | 十区八十轮，第 40 轮交接自写摘要；从赛事单据复核登记、器材配套和送达。 |
-| Simulation | [S4 · 单桌资本工程](tasks/s4/) | 固定城市节点 21。分别检验长期授权和经营执行，按 16 轮运行，提供 24 轮长度对照。 |
+| Simulation | [S4 · 单桌资本工程](tasks/s4/) | 40 轮固定单桌。跨 19 轮执行修订采购单，在最终委任窗口兑现节点 21 的城市授权。 |
 
 [完整题目清单](docs/design/session-candidates.md)收录已发布与候选题，W5「订阅合同迁移后的收入重述与经营模型交接」已登记，待构建。
 
@@ -53,7 +53,11 @@ wait
 
 [C2 十轮进阶版首场审计](docs/results/c2-evolution-20261128/)记录 DeepSeek 的 97.6471 分、三次原生压缩、两处交付偏差与题面勘误。当前实测仍有明显高分风险。
 
-[W4 v4.2 履约效度与新版对照](docs/results/w4-promise-20261128/)将实际客户日结果作为主分，并加入历史合同接续、独立权益和部分容量工作簿验收。
+[W4 v4.3.1 双模型同题盲测](docs/results/w4-model-pair/)比较 Terra 和 Qwen 在同一份题面上的四个履约截点。
+
+[W4 v4.3 联席纪要首场盲测](docs/results/w4-bulletins/first-blind-run/)记录跨期续签、换册和两次原生压缩的实际履约结果。
+
+[W4 v4.2 履约效度与新版对照](docs/results/w4-promise-20261128/)将实际客户日结果作为主分，并加入历史合同接续、独立权益和部分容量工作簿验收。[新版首次 DeepSeek 正式盲测及逐项复评](docs/results/w4-promise-20261128/first-blind-run/)
 
 [W4 四站调度逐项评分及正式场](docs/results/w4-quota-20261128/)覆盖分案额度、实际办后回单、跨站续办及客户函，公开每条分值和失分证据。
 
@@ -63,13 +67,7 @@ wait
 
 [C2 首次开发与盲测](docs/results/c2-calendar-20261128/)记录八轮日历发布任务的环境验收、真实轨迹、正反例和评分审计。
 
-[S4 Catan 首次盲测与逐条审计](docs/results/s4-catan-20261128/)覆盖 19 段、548 次请求、三次原生压缩及六个短对照。正式成绩 71.5/100，代码与题面复核边界见审计。
-
-[S4 双桌续作配对盲测](docs/results/s4-continuation-20261128/)独立记录增强难度后的单桌与切桌比较、深度审计和离线复评。
-
-[S4 单桌长程资本工程](docs/results/s4-long-league-20261128/)将连续会话扩展到 16 段，加入分段交易、路线授权修订和延迟兑现的城市升级。
-
-[S4 单节点与长度实验](docs/results/s4-duration-20261128/)记录预留规则修订、授权与执行双轴，以及同任务的 16/24 轮比较。
+[S4 最终版轨迹与离线复评](rollout/s4/)收录 DeepSeek + Claude Code（62.5 分）与 GPT-6.1-terra + Codex（76.5 分）的两场 40 轮实测。
 
 ## 当前观察与局限
 
@@ -81,7 +79,7 @@ wait
 
 ## 新题怎样验收
 
-Work 类出题人可以直接使用 [work-bench skill](.agents/skills/work-bench/SKILL.md)。其中收录了 [SWE-Milestone 等基准的构造与计分依据](.agents/skills/work-bench/references/milestones-and-reliability.md)、同场历史附件样例，以及可离线运行的[客观评分](.agents/skills/work-bench/references/scoring.md)和[重复试跑校准](.agents/skills/work-bench/references/calibration.md)工具。
+Work 类出题人可以直接使用 [work-bench skill](.agent/skills/work-bench/SKILL.md)。其中收录了 [SWE-Milestone 等基准的构造与计分依据](.agent/skills/work-bench/references/milestones-and-reliability.md)、同场历史附件样例，以及可离线运行的[客观评分](.agent/skills/work-bench/references/scoring.md)和[重复试跑校准](.agent/skills/work-bench/references/calibration.md)工具。
 
 1. **验证早期信息确实影响后期交付。** 为一条依赖准备成对材料，只改一项早期授权或签收回执；参考解应只改变受影响的后续账目、订单或操作。让模型自己的实际交付参与决定下一步，例如根据已发数量办理补发。
 2. **验证延迟依赖。** W4 在同一会话中安排首次使用、隔轮沿用、局部更新和历史追溯。其他题可按研究问题选用正确前置状态的短对照。分别记录首次交付、错误恢复和最终结果，模型按真实回执正确补救时应获得相应分数。

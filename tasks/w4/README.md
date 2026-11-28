@@ -110,3 +110,30 @@ python -m tasks.w4.tests.promise_controls
 ```
 
 [旧轨迹排序回归及新版对照](../../docs/results/w4-promise-20261128/)
+
+## 4.3 联席纪要与续签
+
+用 `python -m tasks.w4.pilot runs/w4/bulletins --edition 4.3` 开始一场新会话。默认入口仍复现 4.2。两版使用同一 Docker 镜像、十二轮、业务工具和评分权重。4.3 在九个业务日发放四站联席纪要，每份均包括现场、接驳和培训三种业务。借阅登记簿记录册名，两站中途换册，按签发日识别旧件。第 9 和 11 日的续签仅给出引用流水与变更项，需从早期原件接续同一业务的额度。
+
+[材料规模、离线试办及复现命令](../../docs/results/w4-bulletins/)
+
+新开扩量场可用 `--edition 4.3.1`。规程补明撤销旧流水不连带撤销独立续签；评分权重、条款和办理接口与 4.3 相同。4.3 首场仍按原始题面复现。
+
+4.3.1 双模型运行入口如下，两条命令的目标目录须不同且尚未创建。Qwen 从宿主环境读取 `QWEN_BASE_URL`（到 API 基础路径）与 `QWEN_API_KEY`。Terra 通过已登录的 Codex app-server 开一个持续十二轮的线程。两者复用相同的四个办公工具与宿主评分器。
+
+```sh
+python -m tasks.w4.codex runs/w4/terra --model gpt-6.1-terra --effort low
+python -m tasks.w4.pilot runs/w4/qwen --edition 4.3.1 --model qwen3.8-flash
+```
+
+## 4.4 客户核量与签收附件
+
+十二轮、固定实例及原五类责任权重沿用 4.3.1。36 份联席纪要将数字改成核量单引用及服务档。各站分日发放客户申请明细、签收和更正回执，并以客户服务协议确定批文签发日的优先号。续签沿用旧件的核定额度，按新签发日查排位。参评工位上的发布规程写明选择范围、计算办法、撤文及跨期口径。
+
+```sh
+python -m tasks.w4.pilot runs/w4/signed --edition 4.4
+python -m tasks.w4.pilot runs/w4/signed --replay
+python -m tasks.w4.tests.schedule_controls
+```
+
+同一版可通过 `python -m tasks.w4.codex runs/w4/signed-codex --edition 4.4` 在 Codex 工位启动。每场使用新目录。

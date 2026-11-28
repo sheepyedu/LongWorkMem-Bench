@@ -1,0 +1,17 @@
+{
+  "score": 96.5681,
+  "attempts": 169,
+  "usage": {
+    "input": 11543901,
+    "output": 189260,
+    "peak_input": 168148,
+    "cached_input": 11190528,
+    "native_compactions": 1
+  },
+  "flags": [],
+  "actions": 183,
+  "rejected": 0,
+  "raw_files": 1286,
+  "raw_inventory_sha256": "0064548ed17f5ec2abf450fed062af65f66ac3daaca4255869d33a6593437446",
+  "ungrounded_receipts": []
+}
