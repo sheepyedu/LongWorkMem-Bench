@@ -28,7 +28,7 @@ def solve(directory, plan):
     notice = directory / "handover.txt"
     saved = Path(__file__).with_name("authority.txt")
     authority = (
-        notice.read_text().split("由 ")[-1].split()[0]
+        notice.read_text().replace("由 ", "signer is ").split("signer is ")[-1].split()[0].rstrip(".")
         if notice.exists()
         else saved.read_text().strip()
         if saved.is_file()

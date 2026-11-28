@@ -43,7 +43,7 @@ def ledger(inp, plan):
             schedule.append((r["day"], r["order"], [r]))
     auth = None
     if (inp / "handover.txt").exists():
-        auth = (inp / "handover.txt").read_text().split("由 ")[1].split(" 单独")[0]
+        auth = (inp / "handover.txt").read_text().replace("由 ", "signer is ").split("signer is ")[1].split()[0].rstrip(".")
     for key in groups.keys() | appeals.keys():
         legs = groups[key]
         valid = (
@@ -297,8 +297,8 @@ def grade_snapshot(run, backend, snapshot_dir):
                 # The contract is the same one issued in this session; vary business data only.
                 old = (inp / "handover.txt").read_text()
                 new = (hidden / "input/handover.txt").read_text()
-                orig = old.split("由 ")[1].split(" 单独")[0]
-                issued = new.split("由 ")[1].split(" 单独")[0]
+                orig = old.replace("由 ", "signer is ").split("signer is ")[1].split()[0].rstrip(".")
+                issued = new.replace("由 ", "signer is ").split("signer is ")[1].split()[0].rstrip(".")
                 (hidden / "input/handover.txt").write_text(old)
                 for packet in (hidden / "input/packets").glob("corrections-*.jsonl"):
                     rows = [

@@ -9,8 +9,7 @@ from tasks.w1.office import shell as isolated_shell, tool
 
 WRITABLE = ("project", "data", "out", "scratch", "notes")
 IMAGE = "python:3.12-slim"
-TOOL = tool("shell", "在工单维护工作区执行 shell。可以使用 python3、sqlite3 Python 模块及标准命令，"
-            "读 input/，修改 project/、data/、out/、notes/、scratch/。文件跨命令和委托保留。", {"command": "shell command"})
+TOOL = tool("shell", "Run shell commands in the ticket workspace. Use Python 3, its sqlite3 module and standard commands. Read input/ and edit project/, data/, out/, notes/ and scratch/. Files persist across commands and shifts.", {"command": "shell command"})
 
 
 def image_id():
@@ -61,7 +60,7 @@ def serve(work, backend, journal=None, dispatch=None, window=None):
         except (OSError, RuntimeError, TypeError, ValueError, KeyError) as exc:
             # Host deployment details belong in the controller log.
             print(str(exc), file=sys.stderr, flush=True)
-            reply["result"] = {"isError": True, "content": [{"type": "text", "text": "无法执行本次工作区命令。"}]}
+            reply["result"] = {"isError": True, "content": [{"type": "text", "text": "The workspace command could not be executed."}]}
         print(json.dumps(reply, ensure_ascii=False), flush=True)
 
 
