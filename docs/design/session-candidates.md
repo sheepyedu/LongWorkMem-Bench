@@ -1,25 +1,18 @@
-# 工作会话题目清单
+# Task catalogue
 
-沿用[原九题讨论稿](https://github.com/sheepyedu/LongWorkMem-Bench/blob/d1e512f/docs/design/session-candidates.md)的题号。候选名称记录选题来历；已实现题包以链接中的当前合同为准。
+The [main task list](../../README.md) links to all published environments. The following candidates are reserved for future English releases.
 
-| Domain | 题号 | 选题 |
-|---|---|---|
-| Work | W1 | [跨月采购关账、项目结算与奖金分配](../../tasks/w1/) |
-| Work | W2 | 招标澄清、版本修订与分供应商发信（候选） |
-| Work | W3 | 批量售后、缺货替代与预留到期（候选） |
-| Work | W4 | [四站服务承诺与历史调度](../../tasks/w4/) |
-| Work | W5 | **订阅合同迁移后的收入重述与经营模型交接**（已登记，待构建） |
-| Code | C1 | [多来源工单事件库的连续升级](../../tasks/c1/) |
-| Code | C2 | [客户身份迁移与故障续投](../../tasks/c2/)；原候选为跨时区排期门户 |
-| Code | C3 | 带迟到修订的需求预测与历史重放（候选） |
-| Simulation | S1 | [跨幕卡牌构筑与临时赛制修订](../../tasks/s1/)；当前使用器材赛季工位 |
-| Simulation | S2 | 局部可见的仓储迷宫与大件回运（候选） |
-| Simulation | S3 | 多批次器材整备、借出与召回（原候选） |
-| Simulation | S4 | [Catan 单桌资本工程（40 轮）](../../tasks/s4/) |
+| ID | Candidate workflow |
+|---|---|
+| W2 | Tender clarifications, versioned specifications and supplier-specific correspondence |
+| W3 | Batch after-sales claims, stock substitutions and expiring reservations |
+| W5 | Subscription migration, revenue restatement and quarterly model handover |
+| C3 | Demand forecasting with late revisions and reproducible historical replay |
+| S2 | Warehouse navigation with partial visibility and oversized returns |
+| S3 | Equipment preparation, loans and recalls across multiple batches |
 
-## W5 · 订阅合同迁移后的收入重述与经营模型交接
+## W5 design brief
 
-- **工位**：合同与补充协议库、CRM 账户沿革、账单与贷项流水、已上报的经营工作簿、沙箱客户邮箱。文本与表格工具即可操作。
-- **主线**：先按季末可知材料冻结上报版。后续接收补签、撤回及客户异议，按生效范围重述，修复一处未标明位置的跨表引用错误，寄出必要更正函，将可重算模型交给下一季度。
-- **长期依赖**：甲与乙在晚期界面上都显示两条月费 10 万元的记录。甲的合同是新旧编号接续，季末只有一份在服；乙的两份合同覆盖独立服务。按题定年化口径，正确结果分别是 120 万元和 240 万元。下季度才生效的协议不能改写原报告。
-- **验收**：按客户核验原上报值、重述值、生效期、真实收件人和下一季度输入变化后的结果。同一差额传到多表，保留逐格诊断并只计算一次相应客户损失。[设计依据与评分反例](../work-task-design.md)
+The workspace contains contracts and amendments, CRM account histories, billing and credit records, a previously filed workbook and an internal mailbox. Freeze the quarter-end filing using the evidence available at the cutoff. Process late signatures, withdrawals and customer disputes, repair a cross-sheet reference and hand over a recalculable model.
+
+For example, two accounts may each show two monthly fees of 100,000. A successor ID for one continuing service yields annualized revenue of 1.2 million. Two independent service contracts yield 2.4 million. A future effective amendment leaves the prior filing intact. Grade the original filing, effective dates, customer-level restatement, recipients and recalculation after an input change. [Work task design](../work-task-design.md)

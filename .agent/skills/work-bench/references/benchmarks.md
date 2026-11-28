@@ -29,4 +29,4 @@ Neo 的 `3-1/0` 要把 Excel 项目活动整理成 Word，再给 Alice 发摘要
 
 ## 本仓已有的反例
 
-C1 两种 Codex 权限提示下各跑一次，同一实例分别得 32.95 与 100。首场轨迹表明模型误判工作区不可写，但两次独立生成不足以量化提示修正的因果效应。历史双模型批次还包含提前签收和试跑预算截停。因此，应用得多、轮次长或四场总分差得大，都需要回到逐个业务结果和相同运行条件验证。[GPT 四场实测](../../../../docs/results/codex-gpt61sol-20261127/) · [旧批次的分差归因](../../../../docs/results/advanced-audit-20261127/)
+C1 两种 Codex 权限提示下各跑一次，同一实例分别得 32.95 与 100。首场轨迹表明模型误判工作区不可写，但两次独立生成不足以量化提示修正的因果效应。历史双模型批次还包含提前签收和试跑预算截停。因此，应用得多、轮次长或四场总分差得大，都需要回到逐个业务结果和相同运行条件验证。[GPT 四场实测](https://github.com/sheepyedu/LongWorkMem-Bench/tree/8a2112a/docs/results/codex-gpt61sol-20261127/) · [旧批次的分差归因](https://github.com/sheepyedu/LongWorkMem-Bench/tree/8a2112a/docs/results/advanced-audit-20261127/)

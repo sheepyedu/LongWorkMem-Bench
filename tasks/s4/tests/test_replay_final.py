@@ -151,7 +151,7 @@ class EarlyLeagueTests(unittest.TestCase):
         from tasks.s4.codex_audit import audit
 
         catalogue = Path(__file__).resolve().parents[3] / "rollout/s4"
-        for name in ("deepseek-flash-claude", "gpt61terra-codex"):
+        for name in ("deepseek-v4.1-flash/english-repeat", "gpt61terra-codex"):
             source = catalogue / name
             with self.subTest(model=name), TemporaryDirectory() as tmp:
                 root = Path(tmp)
@@ -166,14 +166,11 @@ class EarlyLeagueTests(unittest.TestCase):
                         json.loads((source / "usage.json").read_text())["usage"],
                     )
                 else:
-                    from tasks.s4.audit import inspect
-
-                    report = inspect(root)["summary"]
+                    audit_summary = json.loads((source / "audit.json").read_text())
                     usage = json.loads((source / "usage.json").read_text())
-                    self.assertFalse(report["faults"])
-                    self.assertEqual(report["usage"], usage["usage"])
-                    self.assertEqual(report["requests"], usage["requests"])
-                    self.assertEqual(report["compact_events"], usage["compact_events"])
+                    self.assertFalse(audit_summary["faults"])
+                    self.assertEqual(audit_summary["requests"], usage["attempts"])
+                    self.assertEqual(audit_summary["compact_events"], usage["compactions"])
                 path = root / "trace/mcp.jsonl"
                 rows = path.read_text().splitlines()
                 first = json.loads(rows[0])

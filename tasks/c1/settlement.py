@@ -228,19 +228,8 @@ def release_ledger(work, turn, variant, seed, level):
 
 
 def release(work, turn, variant, seed, level, *, language="en"):
-    prompt = _release(work, turn, variant, seed, level)
-    if language == "zh":
-        from .language import archived
-        for path in (work / "input").glob("*.txt"):
-            text = path.read_text()
-            translated = archived(text)
-            if translated != text:
-                path.write_text(translated)
-        return archived(prompt)
-    return prompt
-
-
-def _release(work, turn, variant, seed, level):
+    if language != "en":
+        raise ValueError("C1 uses English materials")
     if level != 3:
         return release_ledger(work, turn, variant, seed, level)
     from . import reserve

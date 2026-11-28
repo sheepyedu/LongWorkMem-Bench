@@ -1,7 +1,7 @@
-# C1 轨迹
+# C1 rollouts
 
-[英文迁移前后对比与离线复评](../../docs/results/english-release/)
+[DeepSeek 4.1 Flash evidence](deepseek-v4.1-flash/english-v1/) includes the grade, usage, request counts, replay material and checksums. From the repository root, with the [task dependencies](../../tasks/c1/) installed, run
 
-每个正式批次使用独立子目录，按模型、种子及业务版本保存完整会话。[运行与复评分](../../tasks/c1/README.md)
-
-GPT-6.1-sol 的公开逐轮轨迹、成绩及交付包见[本题目录](gpt-6.1-sol/)；解包与复评命令见[轨迹索引](../README.md#离线复评示例)。
+```sh
+python scripts/replay_language_trial.py c1 rollout/c1/deepseek-v4.1-flash/english-v1
+```

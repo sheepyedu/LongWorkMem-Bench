@@ -93,9 +93,6 @@ def release_turn(work, turn, variant, seed, level, window, rotate, *, language="
         prompt += " The handover.txt notice is available only this shift. Retain the authority details for subsequent work."
     if turn == 3:
         (work / "input/handover.txt").unlink()
-    if language == "zh":
-        from .language import archived
-        return archived(prompt)
     return prompt
 
 
