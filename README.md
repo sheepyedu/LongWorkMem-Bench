@@ -7,7 +7,7 @@
 | Work | [W1 · 跨月采购关账与奖金分配](tasks/w1/) | 九轮内冻结六月报送件，处理七月调整，并据先前批复办理工资、资金和预留。 |
 | Work | [W4 · 四站服务承诺与历史调度](tasks/w4/) | 十二轮共享容量分配、局部授权及跨站续办，按案件字段、真实受理行和交班表重算核验。 |
 | Code | [C1 · 工时结算与保证金交割](tasks/c1/) | 修改同一程序，在第 5、7 轮换班，按轮末交付和新来件复跑评分。 |
-| Code | [C2 · 循环邀请的分支合单与授权驳回](tasks/c2/lineage/) | 八轮，维护并行修改的逐格来源、授权链、正式驳回及跨客户补偿投递。[双卷收件版](tasks/c2/spool/) |
+| Code | [C2 · 循环邀请与两窗联保排班](tasks/c2/lineage/dispatch/) | 八轮，维护并行修订、正式驳回、跨站席位承诺与交割后改签。[分支合单对照](tasks/c2/lineage/) |
 | Simulation | [S1 · 跨区器材联赛](tasks/s1/) | 十区八十轮，第 40 轮交接自写摘要；从赛事单据复核登记、器材配套和送达。 |
 | Simulation | [S4 · 单桌资本工程](tasks/s4/) | 40 轮固定单桌。跨 19 轮执行修订采购单，在最终委任窗口兑现节点 21 的城市授权。 |
 
@@ -28,7 +28,7 @@ python -m unittest discover -v
 
 ### Codex 原生运行
 
-W1、C1、S1 支持 Codex app-server。C2 可用 Claude Code 或 Codex，W4 的运行入口见题目说明。安装支持动态工具和空环境列表的 Codex CLI（已测版本见实测记录），先执行 `codex login`，再按各题 README 准备 Docker 镜像。运行目录应为新路径，W1/C1 使用 Docker 可读写的共享目录。
+W1、C1、S1 和 W4 支持 Codex app-server。C2 可用 Claude Code 或 Codex。安装支持动态工具和空环境列表的 Codex CLI（已测版本见实测记录），先执行 `codex login`，再按各题 README 准备 Docker 镜像。运行目录应为新路径，W1/C1 使用 Docker 可读写的共享目录。
 
 ```sh
 python -m tasks.codex_bench w1 rollout/w1/codex/17217-A &
@@ -52,6 +52,8 @@ wait
 [C2 评分校准](docs/results/c2-case-calibration/)给出十轮逐项得失与同一份代码的配对验收。沿用原题面，降低常规排期和首发的权重，增加升级、回退和历史签收的独立证据。
 
 [C2 十轮进阶版首场审计](docs/results/c2-evolution-20261128/)记录 DeepSeek 的 97.6471 分、三次原生压缩、两处交付偏差与题面勘误。当前实测仍有明显高分风险。
+
+[W4 跨文档合同与实际交割](docs/results/w4-legacy/)记录两条跨期业务线、离线对照和 Terra 在 v4.5、v4.6 的正式盲测。
 
 [W4 v4.4 三模型同题比较](docs/results/w4-v44-three-models/)按履约、总分、token 和原生压缩对照三场正式盲测。
 

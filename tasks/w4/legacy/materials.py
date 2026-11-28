@@ -340,5 +340,12 @@ NOTES = {
 }
 
 
-def prompt(day):
-    return f"6月{day}日。" + world.PROMPTS[day - 1] + NOTES.get(day, "")
+def prompt(day, *, clearing=False):
+    msg = f"6月{day}日。" + world.PROMPTS[day - 1] + NOTES.get(day, "")
+    if clearing and day in (2, 7):
+        msg += "本班借阅法务卷也须接收，含让与原件和付款委托。"
+    if clearing and day in (9, 10, 11):
+        msg += (
+            "本日按新增结算专章办理两场让与、解付和真实交割，用最终直付席编制现场专签。"
+        )
+    return msg
