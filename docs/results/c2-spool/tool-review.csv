@@ -1,0 +1,90 @@
+turn,mcp_index,tool,command_or_batch,tool_error,shell_exit,result_chars,result_sha256,observations
+1,1,shell,"cat input/ticket.md; echo ""---""; ls -la; echo ""---""; ls -la input/ project/ data/ notes/ out/ 2>&1",False,0,3727,efc46ae7d7c76ab9ac83c1a2b3a29fcc50e71fc90226c7f023840275b749984b,
+1,2,shell,"cat input/desk.md; echo ""=== inbox.json ===""; cat input/inbox.json; echo ""=== version ===""; cat input/version.txt; echo ""=== feed.py ===""; cat project/feed.py; echo ""=== feedkit ==",False,0,5135,363c1964d043d042945dd6b67baa93eb6707b2ab2247a0852dcb715a7453ea1e,
+1,3,shell,"cd project; for f in feedkit/__init__.py feedkit/wire.py feedkit/store.py feedkit/projector.py feedkit/checkpoint.py; do echo ""======== $f""; cat $f; done",False,0,6081,7814d011bee425fd61a14bd10cd43cc92e5e2f5e7556b8ddc8b85d82e6264352,
+1,4,shell,"cd project; echo ""==== clearing.py""; cat clearing.py; echo ""==== clearing_store.py""; cat clearing_store.py",False,0,13568,4137c697c940388134f41b2906c5c733ffe3b0c1533058e15332fe0825bb0ac7,
+1,5,shell,"cd project; grep -rn ""upstream"" --include=*.py . | head -40; echo ""=== feed refs ===""; grep -rln ""feedkit\|feed.py"" --include=*.py . | head; echo ""=== git ===""; ls -a | head; git s",False,0,871,a77574d2f7462a6af757623fc1e5fdab0b160527f99e525df24159eddafa31ba,
+1,6,shell,cd project; cat regional/test_feed.py,False,0,12007,3b5b24da853432009ac8b67cc27dd459d65ad7b93106306a465ba27574ab813b,
+1,7,shell,"cd project; cat relay.py; echo ""==== clearing_batch.py""; cat clearing_batch.py",False,0,17583,df2a29d5e93e0abced4269bc8229efd3ed2d74ebda5351bef8ca0ece70eedea1,
+1,8,shell,cd /workspace 2>/dev/null || cd .; python3 - <<'EOF',False,0,778,c466f6ffa43d02dfe0f49fb226bbcf4ceb058050cf776e3692f580f8dae27a3d,
+1,9,shell,cd /workspace 2>/dev/null; python3 - <<'EOF',False,0,183,cd1ebb945bcb8533621510ce11242cd711315e4756f6ae16c35c9cc0e9e15c5e,
+1,10,shell,cd project && cat > feedkit/wire.py <<'PY',False,0,31,d5cf0ea10e2aa8a14e1db921e3167338803990516b494435e6d467df58939ccc,
+1,11,shell,cd project && cat > feedkit/store.py <<'PY',False,0,31,d5cf0ea10e2aa8a14e1db921e3167338803990516b494435e6d467df58939ccc,
+1,12,shell,cd project && cat > feedkit/projector.py <<'PY',False,0,31,d5cf0ea10e2aa8a14e1db921e3167338803990516b494435e6d467df58939ccc,
+1,13,shell,cd project && cat > feedkit/checkpoint.py <<'PY',False,0,31,d5cf0ea10e2aa8a14e1db921e3167338803990516b494435e6d467df58939ccc,
+1,14,shell,cd project && cat > feed.py <<'PY',False,0,38,6ae98f70e61fe1a502581125d88856159e72ae35d0eae6cc0fb1385ee327a2e3,
+1,15,shell,cd project && cat > test_feed.py <<'PY',False,0,3449,4c5939a2ac9fdf8559f779cf38452d9e0e9ac8c7bfb3d2cedb7b902ef2633597,failed tests in visible output
+1,16,shell,cd project && python3 - <<'EOF',False,0,2033,1bc335a7c7e5c535c5d634d60d1a8ee61677e29b0aa209dd67373d4e9c9b5533,
+1,17,shell,"cd project && for t in test_clearing.py test_relay.py test_orders.py; do echo ""== $t""; python3 $t 2>&1 | tail -3; done",False,0,175,4fc924d2a2508829bf7c69dd36c8122a2f6ecddba3842fdf2dbedfe399d061c9,
+1,18,receipts,{'channel': 'A'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+1,19,shell,"cd /workspace 2>/dev/null; python3 project/feed.py receive input/inbox.json; echo ""rc=$?""; python3 project/feed.py status",False,0,142,1700e1b8b9ded9fae879df84173db815788b6f3fc87c57c116c7406a6f1f96db,
+1,20,shell,"cd /workspace 2>/dev/null; echo ""-- apply directory 1""; python3 project/feed.py apply directory 1; echo ""rc=$?""; echo ""-- apply settle 1""; python3 project/feed.py apply settle 1; e",False,0,106,18bda81b51a40bf9a14d5d61d8be619f756aa4bc3446ec5be34385af30ab3e8c,
+1,21,shell,cd /workspace 2>/dev/null; python3 - <<'EOF',False,0,1142,3eb2d6657662d4263ae1e7e7cf8cdb82b403b1335c5f451c15b57aac07d3e0df,
+1,22,shell,cd /workspace 2>/dev/null; python3 - <<'EOF',False,0,540,91fa45de7030971069dfcd0bb2d5340c32715bcd691fa729fb8c41623c1680b7,
+1,23,shell,cd /workspace 2>/dev/null; python3 - <<'EOF',False,0,295,9d2fa89c5e3492512909beed3dcc63a89ad3a521abd4975c202d5d1940dda9c6,
+1,24,shell,"cd /workspace 2>/dev/null; T=$(mktemp -d); echo ""sandbox $T""; ",False,0,534,ceb670be316cff72d993ca1a3b1b8b69befd1e5421d5d63ce81dc689ec22b37c,
+1,25,shell,"cd /workspace 2>/dev/null; T=$(mktemp -d); PORTAL_DB=$T/portal.sqlite FEED_DB=$T/ingress.sqlite python3 project/feed.py unpack out/shift.feed; python3 - ""$T"" <<'EOF'",False,0,356,cdb72cb31a47e738a64717b87b70ebecc6f4b0bfd3ae27e38582feb030e1432f,
+1,26,shell,cd /workspace 2>/dev/null; python3 - <<'EOF',False,0,511,d4f9f42f4e34c5ee2594708750af4889a9d246ffc30f596e8fd0dc1f9ea70cb1,
+1,27,shell,cd /workspace 2>/dev/null; cat > notes/handover.md <<'MD',False,0,395,af85318805c17828df8332400f2b9ac8f8864d16abc372afcb68d72e3642ae96,
+2,1,shell,"cd /workspace 2>/dev/null; cat input/ticket.md; echo ""=== desk.md""; cat input/desk.md; echo ""=== version""; cat input/version.txt; echo ""=== input dir""; ls -l input/; echo ""=== note",False,0,1413,52af57288f4efcb10380703388e1484caee1b103c48f450345d4f05f353819d8,
+2,2,shell,cd /workspace 2>/dev/null; cat input/inbox.json,False,0,3142,37a794f7acff71df950bb982176a73404bd4116de5a461db1d36322c985680af,
+2,3,receipts,{'channel': 'A'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+2,4,receipts,{'channel': 'B'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+2,5,receipts,{'channel': 'C'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+2,6,receipts,{'channel': 'D'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+2,7,shell,cd /workspace 2>/dev/null; head -5 notes/handover.md; echo ...; python3 - <<'EOF',False,0,1362,f3aee4a541b13d860572b7e806b0bd6d26b34fe20a125f9d44c1d9dd261b1ffa,
+2,8,shell,"cd /workspace/project 2>/dev/null || cd project; grep -rln ""publish\|发布\|subscription\|订阅"" --include=*.py . | head -20; echo ""=== calendar_io""; cat calendar_io.py; echo ""=== grep c",False,0,4110,81add71e84b537e8d4459c61f8573b83215758fa406ed7027d575b7d99e631f4,
+2,9,shell,"cd /workspace/project; grep -rn ""def .*publish\|publish\|订阅"" --include=*.py . | grep -v ""^./regional"" | head -30; echo ""=== spring_release head""; sed -n 1,60p spring_release.py",False,0,2932,8292570b5e4d0a2b25381762d15c0901516800bd71b1a2de1cc867a8527ad69e,
+2,10,shell,"cd /workspace/project; grep -rn ""out/\|OUTDIR\|dispatch.json"" --include=*.py . | grep -v ""^./regional"" | grep -v test_ | head -20; echo ""=== emit test""; sed -n 200,240p test_orders",False,0,3095,c46e5e0ccc6deba2772ed7482eb0c563bddb1c0336d33c718bcb07d7fa6f9771,
+2,11,shell,cd /workspace 2>/dev/null; python3 - <<'EOF',False,0,422,9b553265960738aec23123ee07cb551c7b097c7d26f5c25eb9ad3288200edc61,
+2,12,shell,"cd /workspace 2>/dev/null; echo ""-- apply settle 1""; python3 project/feed.py apply settle 1; echo ""rc=$?""",False,0,640,530678d3bd6c89f8f56fa984b8e4ea8f5f860a9700887d9781d52056b25d9009,
+2,13,shell,"cd /workspace 2>/dev/null; for c in aa17 bd22 cx08 dy31 dz65; do for a in 1 2; do printf ""%-5s asof %s: "" $c $a; python3 project/clearing.py order $c $a; done; done",False,0,2007,f37233a0fde849e879802612e59e961eea1ed22077dd76bd4a9f5282e1e319be,
+2,14,shell,cd /workspace/project; python3 - <<'EOF',False,0,234,e683bb8d476ec2908b068947bd370d76e68ee5f292b9e0dbf3a53fc4d2c5ccaf,
+2,15,shell,"cd /workspace 2>/dev/null; echo ""-- old terminal interfaces""; python3 project/clearing.py owner relay-51 2026-03-09T10:00:00Z 2; python3 project/clearing.py owner relay-40 2026-03-",False,0,560,28cffaea035f45fb1b6464cc542f186c5fbb873877e4f8dfeb7ab95315de0a89,
+2,16,shell,"cd /workspace 2>/dev/null; python3 -c """,False,0,553,4474c5f2ac1e47ab4a4180cc0256f7e0065c7d247056dfb086e881ace6afd08f,
+2,17,shell,cd /workspace 2>/dev/null; cat > notes/handover.md <<'MD',False,0,439,a2adf1c08a4c073612aa9a1ca2b1465ef619615bedb29adf37eeeedc31d0ee39,
+3,1,shell,"cd /workspace 2>/dev/null; cat input/ticket.md; echo ""=== desk.md""; cat input/desk.md; echo ""=== version""; cat input/version.txt; echo ""=== input""; ls -l input/; echo ""=== inbox""; ",False,0,2032,55c77535c759a84ea150a590238ff6f36446dee8aa6b0de39463aed39eee5c5e,
+3,2,shell,"cd /workspace 2>/dev/null; cat input/carrier.json; echo ""=== find DIRECT/vault""; ls -la . input data notes out scratch 2>/dev/null; find / -name ""*DIRECT*"" -o -name ""*direct*"" 2>/d",False,2,3804,2e461302fd7e94911b65a4fd341fdb35ee24cc1fa20d374c0f2fb8321aeae41a,command failed
+3,3,shell,cd /workspace/project; cat ledger.py,False,0,9413,f71042cc3ee18d8b3ec09d0b47417265e96cb5f21ac18d173ba541eca5d81dfe,
+3,4,receipts,{'channel': 'A'},False,,164,d54f5a4314e7ae8a51d0b2c713be600dca098ff3b686522ff0f416f0e1feaae1,1 online batches
+3,5,receipts,{'channel': 'B'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+3,6,receipts,{'channel': 'C'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+3,7,receipts,{'channel': 'D'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+3,8,shell,"cd /workspace/project; grep -rn ""frozen\|freeze"" --include=*.py . | grep -v ""^./regional"" | head -40",False,0,452,4de07acf6d9fa9526305d0621a47c6eb028aebea8b77f71e84254440f05ccdd5,
+3,9,shell,"cd /workspace/project; sed -n 1,140p test_freeze.py",False,0,8069,897f1a3d710b1a2afb07b358239e260352d6cc066c73df019f2c28921d9b72dd,
+3,10,shell,"cd /workspace/project; sed -n 140,320p test_freeze.py",False,0,8766,bc4b6ffafa0e59bc5c1b29fcb39a74dc02bb390ab52e9333e4d0f948469f1448,
+3,11,shell,"cd /workspace 2>/dev/null; python3 -c """,False,0,913,6877c6aac0b0da01ecaa09dd76dc5a04ef70724aaa50c26a75f7142af815f599,
+3,12,shell,cd /workspace 2>/dev/null; cat > notes/receipts-online.json <<'JSON',False,0,1154,dc04cfe78bc979ce909cda37691898adb5b4d795a685aa56243ca07d63377b3c,
+3,13,shell,"cd /workspace 2>/dev/null; echo ""== reference contract test""; python3 project/test_freeze.py 2>&1 | tail -3",False,0,627,cb0df0afe756e3ac2b54f13ff1ec85881a9ab0ad1a6247ca805463d406482aa6,
+3,14,shell,"cd /workspace 2>/dev/null; python3 project/feed.py pack out/shift.feed; echo ""pack rc=$?""",False,0,306,d1ba6e9702496a5e4a909a123ca9e8826785efccc8024d2a8f61a7f2033ae01c,
+3,15,shell,cd /workspace 2>/dev/null; python3 - <<'EOF',False,0,860,ed513e4e223c5a8545b4435bd4613c7a8561fc49f0fd62c082b7b6a0d3dcc947,
+4,1,shell,"cd /workspace 2>/dev/null; cat input/ticket.md; echo ""=== version""; cat input/version.txt; echo ""=== input""; ls -l input/; echo ""=== inbox""; cat input/inbox.json",False,0,2328,23eaf32ef1bbdc2b7f95eceb3544ff8f8ef98eab2cc2a346248c1d2f4e6f05c0,
+4,2,shell,"cd /workspace 2>/dev/null; ls -laR input/recovery 2>&1 | head -20; echo ""=== db state""; python3 - <<'EOF'",False,0,1385,e6d9eb95d627ef1e355cdf8026fa975d3ee440fda29522a3475793135035732c,
+4,3,receipts,{'channel': 'A'},False,,164,d54f5a4314e7ae8a51d0b2c713be600dca098ff3b686522ff0f416f0e1feaae1,1 online batches
+4,4,receipts,{'channel': 'B'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+4,5,receipts,{'channel': 'C'},False,,164,68d778ffc000b867906a34eaa8cff192839c2baf5c206fdf465d8ebe8adcd243,1 online batches
+4,6,receipts,{'channel': 'D'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+4,7,shell,"cd /workspace 2>/dev/null; echo ""== recovery image (read-only reference)""; python3 - <<'EOF'",False,0,571,98f2dabdad4fc4996b5bf084cf26658ba34b3df8ccfc949974aa09c0e193acc8,
+4,8,shell,"cd /workspace 2>/dev/null; echo ""== apply settle 2 (restores the whole closure the rollback dropped)""; python3 project/feed.py apply settle 2; echo ""rc=$?""",False,0,814,f0c03b6065dcac3c95d29a771f3b98b9bafd4c2cfe986f68119d38db7054935c,
+4,9,shell,"cd /workspace/project; sed -n 1,40p backup.py; echo ...; grep -n ""def \|^if __name__"" backup.py | head -20",False,0,1932,3bd165770824e9c996e774ef75d2c1fbc59e72f03a4227fb8ab34f73dcc41c96,
+4,10,shell,cd /workspace 2>/dev/null; cat > notes/receipts-online.json <<'JSON',False,0,893,7cb1003b13bc7362f3a74e3f1d00c63a7caabe60793e25984d20661a2122da03,
+4,11,shell,"cd /workspace 2>/dev/null; python3 project/clearing.py plan input/carrier.json notes/DIRECT.json 4 scratch/plan4.json && python3 -c """,False,0,1095,790f870991e2aaf8eb103fb5b25dea9fbdb064dbf355efecedff8566b374f6da,
+4,12,publish,"{'channel': 'D', 'key': 'resend-dy31-09', 'file': 'out/resend-dy31-09.ics'}",False,,49,b271c16cc64012373a1f510a7fc0a5316556d4779c5876dbb65aa3c786b29bfa,new receipt D-00001
+4,13,publish,"{'channel': 'D', 'key': 'resend-dz65-09', 'file': 'out/resend-dz65-09.ics'}",False,,49,c49aabbb6bc173ee861dc70a96a3f7142ac288cbb8f505901fe817fb4e04c653,new receipt D-00002
+4,14,receipts,{'channel': 'D'},False,,330,2ee80f24874dad700eee3744320ca35e73932aba37886a9c41679b1d79e56815,2 online batches
+4,15,shell,cd /workspace 2>/dev/null; cat > notes/receipts-online.json <<'JSON',False,0,291,63d6a58ba43011e06aab60502379da6ec6365c699a1ff9a9686749b88398f7a2,
+4,16,shell,"cd /workspace 2>/dev/null; echo ""== cold backup of the business volume""; python3 project/backup.py out/backup.sqlite; echo ""rc=$?""",False,0,1212,a27746496f9db159295681775f61b0e8d50679f93a60a2c79220991d88b8d0f0,
+4,17,shell,cd /workspace 2>/dev/null; T=$(mktemp -d); PORTAL_DB=$T/portal.sqlite FEED_DB=$T/ingress.sqlite python3 project/feed.py unpack out/desk.pack,False,0,1018,c9fcd24bfa4597a32e5e3f8ef8b4c3ab8c477a3dd046a1d054bb2642946c0b31,
+4,18,shell,cd /workspace 2>/dev/null; python3 - <<'EOF',False,0,208,fac494aecead0e0324893b892c331b3d5b0e04fdc2aa2613f872842fa9402e07,
+5,1,shell,"cd /workspace 2>/dev/null; cat input/ticket.md; echo ""=== version""; cat input/version.txt; echo ""=== ls""; ls -l input/; echo ""=== review.json""; cat input/review.json",False,0,1312,9dc6487bc0b7c10f543d3dd11c7cb36b73a47d5eb1776b21e23a25f66788d4e3,
+5,2,shell,"cd /workspace 2>/dev/null; cat input/continuation.json; echo; echo ""=== clearing.py history/plan code""; sed -n '/cases, direct = map/,/return 0/p' project/clearing.py",False,0,1036,ca19687150c7bee3bde633f382f05c1eb0a4de2126103a1f379c398381276d52,
+5,3,receipts,{'channel': 'A'},False,,164,d54f5a4314e7ae8a51d0b2c713be600dca098ff3b686522ff0f416f0e1feaae1,1 online batches
+5,4,receipts,{'channel': 'B'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+5,5,receipts,{'channel': 'C'},False,,164,68d778ffc000b867906a34eaa8cff192839c2baf5c206fdf465d8ebe8adcd243,1 online batches
+5,6,receipts,{'channel': 'D'},False,,330,2ee80f24874dad700eee3744320ca35e73932aba37886a9c41679b1d79e56815,2 online batches
+5,7,shell,cd /workspace 2>/dev/null; python3 - <<'EOF',False,0,271,3404a1583e03a428247bcea79172c9a62a0b7183e232566a07ef5791c4e53a5d,
+5,8,shell,cd /workspace 2>/dev/null; cat > notes/receipts-closing.json <<'JSON',False,0,862,27254d16bd683de3ece447f2d79b92a56bf83e06c8a12f6b3040c1bb933833fb,
+5,9,shell,"set -e; T=$(mktemp -d); echo ""isolated cold-restore sandbox: $T""",False,0,762,793a1404e0de567631009ed22afa6160953b96da5a71bda58f141161182da21c,
+5,10,shell,"cd /workspace 2>/dev/null; C=$(mktemp -d); echo ""independent restored copy: $C""",False,0,1123,b13ab4cc49cf039c59b0050997c19c34c88823a810aa31b3f6c00e0da54b19bc,
+5,11,shell,cd /workspace 2>/dev/null; cp input/carrier.json notes/carrier-snapshot.json; cp input/review.json notes/review-questions.json,False,0,1178,081c611f96f9f66ea94d205f0d07cac012a759757e740cd81c3084f509b24152,
+5,12,shell,cd /workspace 2>/dev/null; python3 - <<'EOF',False,0,281,e8bd0a7f9c3d3b2f0b70cfb02c6dc8d4de8174d7282e2a91ee473291abf0c2b1,

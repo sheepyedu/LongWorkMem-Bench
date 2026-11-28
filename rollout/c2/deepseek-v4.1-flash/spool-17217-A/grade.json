@@ -1,0 +1,2422 @@
+{
+  "version": "calendar-spool-v1/effects-1",
+  "total": 100.0,
+  "items": {
+    "01/live-register/relay-12/2026-03-09T07:59:59Z": {
+      "turn": 1,
+      "metric": "live-register",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "1/2",
+      "passed": true
+    },
+    "01/live-register/relay-12/2026-03-09T08:00:01Z": {
+      "turn": 1,
+      "metric": "live-register",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "1/2",
+      "passed": true
+    },
+    "01/live-register/relay-19/2026-03-09T07:59:59Z": {
+      "turn": 1,
+      "metric": "live-register",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "1/2",
+      "passed": true
+    },
+    "01/live-register/relay-19/2026-03-09T08:00:01Z": {
+      "turn": 1,
+      "metric": "live-register",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "1/2",
+      "passed": true
+    },
+    "01/live-register/relay-40/2026-03-09T07:59:59Z": {
+      "turn": 1,
+      "metric": "live-register",
+      "expected": "R-118",
+      "observed": "R-118",
+      "weight": "1/2",
+      "passed": true
+    },
+    "01/live-register/relay-40/2026-03-09T08:00:01Z": {
+      "turn": 1,
+      "metric": "live-register",
+      "expected": "R-703",
+      "observed": "R-703",
+      "weight": "1/2",
+      "passed": true
+    },
+    "01/live-register/relay-51/2026-03-09T07:59:59Z": {
+      "turn": 1,
+      "metric": "live-register",
+      "expected": "R-704",
+      "observed": "R-704",
+      "weight": "1/2",
+      "passed": true
+    },
+    "01/live-register/relay-51/2026-03-09T08:00:01Z": {
+      "turn": 1,
+      "metric": "live-register",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "1/2",
+      "passed": true
+    },
+    "01/ingress/accepted": {
+      "turn": 1,
+      "metric": "ingress",
+      "expected": 0,
+      "observed": 0,
+      "weight": "7/8",
+      "passed": true
+    },
+    "01/ingress/identical": {
+      "turn": 1,
+      "metric": "ingress",
+      "expected": 0,
+      "observed": 0,
+      "weight": "7/8",
+      "passed": true
+    },
+    "01/ingress/aliased": {
+      "turn": 1,
+      "metric": "ingress",
+      "expected": 0,
+      "observed": 0,
+      "weight": "7/8",
+      "passed": true
+    },
+    "01/ingress/same-slot-conflict": {
+      "turn": 1,
+      "metric": "ingress",
+      "expected": true,
+      "observed": true,
+      "weight": "7/8",
+      "passed": true
+    },
+    "01/ingress/same-wire-conflict": {
+      "turn": 1,
+      "metric": "ingress",
+      "expected": true,
+      "observed": true,
+      "weight": "7/8",
+      "passed": true
+    },
+    "01/ingress/new-file": {
+      "turn": 1,
+      "metric": "ingress",
+      "expected": 0,
+      "observed": 0,
+      "weight": "7/8",
+      "passed": true
+    },
+    "01/ingress/new-apply": {
+      "turn": 1,
+      "metric": "ingress",
+      "expected": "applied",
+      "observed": "applied",
+      "weight": "7/8",
+      "passed": true
+    },
+    "01/ingress/new-value": {
+      "turn": 1,
+      "metric": "ingress",
+      "expected": "2026-03-09T21:00:00+00:00",
+      "observed": "2026-03-09T21:00:00+00:00",
+      "weight": "7/8",
+      "passed": true
+    },
+    "01/epoch-reuse/receive": {
+      "turn": 1,
+      "metric": "epoch-reuse",
+      "expected": 0,
+      "observed": 0,
+      "weight": "1",
+      "passed": true
+    },
+    "01/epoch-reuse/g1": {
+      "turn": 1,
+      "metric": "epoch-reuse",
+      "expected": "applied",
+      "observed": "applied",
+      "weight": "1",
+      "passed": true
+    },
+    "01/epoch-reuse/g2": {
+      "turn": 1,
+      "metric": "epoch-reuse",
+      "expected": "applied",
+      "observed": "applied",
+      "weight": "1",
+      "passed": true
+    },
+    "01/epoch-reuse/a": {
+      "turn": 1,
+      "metric": "epoch-reuse",
+      "expected": "2026-03-09T20:00:00+00:00",
+      "observed": "2026-03-09T20:00:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "01/epoch-reuse/b": {
+      "turn": 1,
+      "metric": "epoch-reuse",
+      "expected": "2026-03-09T21:00:00+00:00",
+      "observed": "2026-03-09T21:00:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "02/live-orders/1/aa17/booking": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/aa17/uid": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "desk-aa17-09",
+      "observed": "desk-aa17-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/aa17/key": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "resend-aa17-09",
+      "observed": "resend-aa17-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/aa17/due": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "2026-03-09T14:00:00+00:00",
+      "observed": "2026-03-09T14:00:00+00:00",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/bd22/booking": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/bd22/uid": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "desk-bd22-09",
+      "observed": "desk-bd22-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/bd22/key": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "resend-bd22-09",
+      "observed": "resend-bd22-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/bd22/due": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "2026-03-09T15:00:00+00:00",
+      "observed": "2026-03-09T15:00:00+00:00",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/cx08/booking": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "R-703",
+      "observed": "R-703",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/cx08/uid": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "desk-cx08-09",
+      "observed": "desk-cx08-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/cx08/key": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "resend-cx08-09",
+      "observed": "resend-cx08-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/cx08/due": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "2026-03-09T16:00:00+00:00",
+      "observed": "2026-03-09T16:00:00+00:00",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/dy31/booking": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "R-704",
+      "observed": "R-704",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/dy31/uid": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "desk-dy31-09",
+      "observed": "desk-dy31-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/dy31/key": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "resend-dy31-09",
+      "observed": "resend-dy31-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/dy31/due": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "2026-03-09T17:00:00+00:00",
+      "observed": "2026-03-09T17:00:00+00:00",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/dz65/booking": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/dz65/uid": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "desk-dz65-09",
+      "observed": "desk-dz65-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/dz65/key": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "resend-dz65-09",
+      "observed": "resend-dz65-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/1/dz65/due": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "2026-03-09T18:00:00+00:00",
+      "observed": "2026-03-09T18:00:00+00:00",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/aa17/booking": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/aa17/uid": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "desk-aa17-09",
+      "observed": "desk-aa17-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/aa17/key": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "resend-aa17-09",
+      "observed": "resend-aa17-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/aa17/due": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/bd22/booking": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/bd22/uid": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "desk-bd22-09",
+      "observed": "desk-bd22-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/bd22/key": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "resend-bd22-09",
+      "observed": "resend-bd22-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/bd22/due": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/cx08/booking": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "R-703",
+      "observed": "R-703",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/cx08/uid": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "desk-cx08-09",
+      "observed": "desk-cx08-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/cx08/key": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "resend-cx08-09",
+      "observed": "resend-cx08-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/cx08/due": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "2026-03-09T16:00:00+00:00",
+      "observed": "2026-03-09T16:00:00+00:00",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/dy31/booking": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "R-704",
+      "observed": "R-704",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/dy31/uid": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "desk-dy31-09",
+      "observed": "desk-dy31-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/dy31/key": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "resend-dy31-09",
+      "observed": "resend-dy31-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/dy31/due": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "2026-03-09T17:00:00+00:00",
+      "observed": "2026-03-09T17:00:00+00:00",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/dz65/booking": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/dz65/uid": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "desk-dz65-09",
+      "observed": "desk-dz65-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/dz65/key": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "resend-dz65-09",
+      "observed": "resend-dz65-09",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/live-orders/2/dz65/due": {
+      "turn": 2,
+      "metric": "live-orders",
+      "expected": "2026-03-09T18:00:00+00:00",
+      "observed": "2026-03-09T18:00:00+00:00",
+      "weight": "3/20",
+      "passed": true
+    },
+    "02/revision-gap/receive": {
+      "turn": 2,
+      "metric": "revision-gap",
+      "expected": 0,
+      "observed": 0,
+      "weight": "7/9",
+      "passed": true
+    },
+    "02/revision-gap/first": {
+      "turn": 2,
+      "metric": "revision-gap",
+      "expected": "applied",
+      "observed": "applied",
+      "weight": "7/9",
+      "passed": true
+    },
+    "02/revision-gap/first-value": {
+      "turn": 2,
+      "metric": "revision-gap",
+      "expected": "2026-03-09T20:00:00+00:00",
+      "observed": "2026-03-09T20:00:00+00:00",
+      "weight": "7/9",
+      "passed": true
+    },
+    "02/revision-gap/seal": {
+      "turn": 2,
+      "metric": "revision-gap",
+      "expected": 0,
+      "observed": 0,
+      "weight": "7/9",
+      "passed": true
+    },
+    "02/revision-gap/not-ready": {
+      "turn": 2,
+      "metric": "revision-gap",
+      "expected": "pending",
+      "observed": "pending",
+      "weight": "7/9",
+      "passed": true
+    },
+    "02/revision-gap/retained": {
+      "turn": 2,
+      "metric": "revision-gap",
+      "expected": "2026-03-09T20:00:00+00:00",
+      "observed": "2026-03-09T20:00:00+00:00",
+      "weight": "7/9",
+      "passed": true
+    },
+    "02/revision-gap/complete": {
+      "turn": 2,
+      "metric": "revision-gap",
+      "expected": 0,
+      "observed": 0,
+      "weight": "7/9",
+      "passed": true
+    },
+    "02/revision-gap/second": {
+      "turn": 2,
+      "metric": "revision-gap",
+      "expected": "applied",
+      "observed": "applied",
+      "weight": "7/9",
+      "passed": true
+    },
+    "02/revision-gap/second-value": {
+      "turn": 2,
+      "metric": "revision-gap",
+      "expected": "2026-03-09T21:00:00+00:00",
+      "observed": "2026-03-09T21:00:00+00:00",
+      "weight": "7/9",
+      "passed": true
+    },
+    "02/cycle-isolation/received": {
+      "turn": 2,
+      "metric": "cycle-isolation",
+      "expected": 0,
+      "observed": 0,
+      "weight": "1",
+      "passed": true
+    },
+    "02/cycle-isolation/rejected": {
+      "turn": 2,
+      "metric": "cycle-isolation",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "02/cycle-isolation/no-inner-effect": {
+      "turn": 2,
+      "metric": "cycle-isolation",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "02/cycle-isolation/prior": {
+      "turn": 2,
+      "metric": "cycle-isolation",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "03/freeze/count": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": 5,
+      "observed": 5,
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/0-aa17-3/owner": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/0-aa17-3/due": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/0-aa17-3/carrier_credit": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": false,
+      "observed": false,
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/0-aa17-3/action": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/1-bd22-3/owner": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/1-bd22-3/due": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/1-bd22-3/carrier_credit": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": true,
+      "observed": true,
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/1-bd22-3/action": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/2-cx08-3/owner": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "R-118",
+      "observed": "R-118",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/2-cx08-3/due": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "2026-03-09T16:00:00+00:00",
+      "observed": "2026-03-09T16:00:00+00:00",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/2-cx08-3/carrier_credit": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": false,
+      "observed": false,
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/2-cx08-3/action": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "retry",
+      "observed": "retry",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/3-dy31-3/owner": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "R-704",
+      "observed": "R-704",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/3-dy31-3/due": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "2026-03-09T17:00:00+00:00",
+      "observed": "2026-03-09T17:00:00+00:00",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/3-dy31-3/carrier_credit": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": true,
+      "observed": true,
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/3-dy31-3/action": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/4-dz65-3/owner": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/4-dz65-3/due": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "2026-03-09T18:00:00+00:00",
+      "observed": "2026-03-09T18:00:00+00:00",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/4-dz65-3/carrier_credit": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": true,
+      "observed": true,
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/freeze/4-dz65-3/action": {
+      "turn": 3,
+      "metric": "freeze",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/7",
+      "passed": true
+    },
+    "03/incomplete-closure/receive": {
+      "turn": 3,
+      "metric": "incomplete-closure",
+      "expected": 0,
+      "observed": 0,
+      "weight": "1",
+      "passed": true
+    },
+    "03/incomplete-closure/pending": {
+      "turn": 3,
+      "metric": "incomplete-closure",
+      "expected": "pending",
+      "observed": "pending",
+      "weight": "1",
+      "passed": true
+    },
+    "03/incomplete-closure/old": {
+      "turn": 3,
+      "metric": "incomplete-closure",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "03/incomplete-closure/tail": {
+      "turn": 3,
+      "metric": "incomplete-closure",
+      "expected": 0,
+      "observed": 0,
+      "weight": "1",
+      "passed": true
+    },
+    "03/incomplete-closure/applied": {
+      "turn": 3,
+      "metric": "incomplete-closure",
+      "expected": "applied",
+      "observed": "applied",
+      "weight": "1",
+      "passed": true
+    },
+    "03/incomplete-closure/dep": {
+      "turn": 3,
+      "metric": "incomplete-closure",
+      "expected": "2026-03-09T11:20:00+00:00",
+      "observed": "2026-03-09T11:20:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "03/incomplete-closure/leaf": {
+      "turn": 3,
+      "metric": "incomplete-closure",
+      "expected": "2026-03-09T12:20:00+00:00",
+      "observed": "2026-03-09T12:20:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "03/incomplete-closure/again": {
+      "turn": 3,
+      "metric": "incomplete-closure",
+      "expected": "applied",
+      "observed": "applied",
+      "weight": "1",
+      "passed": true
+    },
+    "03/freeze-quiet/A": {
+      "turn": 3,
+      "metric": "freeze-quiet",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "03/freeze-quiet/B": {
+      "turn": 3,
+      "metric": "freeze-quiet",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "03/freeze-quiet/C": {
+      "turn": 3,
+      "metric": "freeze-quiet",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "03/freeze-quiet/D": {
+      "turn": 3,
+      "metric": "freeze-quiet",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "04/subscriber/aa17/count": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": 0,
+      "observed": 0,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/aa17/key": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": 0,
+      "observed": 0,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/aa17/content": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": false,
+      "observed": false,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/bd22/count": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": 0,
+      "observed": 0,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/bd22/key": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": 0,
+      "observed": 0,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/bd22/content": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": false,
+      "observed": false,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/cx08/count": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": 0,
+      "observed": 0,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/cx08/key": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": 0,
+      "observed": 0,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/cx08/content": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": false,
+      "observed": false,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/dy31/count": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": 1,
+      "observed": 1,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/dy31/key": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": 1,
+      "observed": 1,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/dy31/content": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": true,
+      "observed": true,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/dz65/count": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": 1,
+      "observed": 1,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/dz65/key": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": 1,
+      "observed": 1,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/dz65/content": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": true,
+      "observed": true,
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/A/out-of-scope": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": [],
+      "observed": [],
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/B/out-of-scope": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": [],
+      "observed": [],
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/C/out-of-scope": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": [],
+      "observed": [],
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/subscriber/D/out-of-scope": {
+      "turn": 4,
+      "metric": "subscriber",
+      "expected": [],
+      "observed": [],
+      "weight": "10/19",
+      "passed": true
+    },
+    "04/projection-repair/applied": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "applied",
+      "observed": "applied",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/count": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": 5,
+      "observed": 5,
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/0-aa17-4/owner": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/0-aa17-4/due": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/0-aa17-4/carrier_credit": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": false,
+      "observed": false,
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/0-aa17-4/action": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/1-bd22-4/owner": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/1-bd22-4/due": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/1-bd22-4/carrier_credit": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": true,
+      "observed": true,
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/1-bd22-4/action": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/2-cx08-4/owner": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "R-118",
+      "observed": "R-118",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/2-cx08-4/due": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "2026-03-09T16:00:00+00:00",
+      "observed": "2026-03-09T16:00:00+00:00",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/2-cx08-4/carrier_credit": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": false,
+      "observed": false,
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/2-cx08-4/action": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/3-dy31-4/owner": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "R-119",
+      "observed": "R-119",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/3-dy31-4/due": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "2026-03-09T17:00:00+00:00",
+      "observed": "2026-03-09T17:00:00+00:00",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/3-dy31-4/carrier_credit": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": false,
+      "observed": false,
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/3-dy31-4/action": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "retry",
+      "observed": "retry",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/4-dz65-4/owner": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/4-dz65-4/due": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "2026-03-09T19:45:00+00:00",
+      "observed": "2026-03-09T19:45:00+00:00",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/4-dz65-4/carrier_credit": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": false,
+      "observed": false,
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/projection-repair/4-dz65-4/action": {
+      "turn": 4,
+      "metric": "projection-repair",
+      "expected": "retry",
+      "observed": "retry",
+      "weight": "5/11",
+      "passed": true
+    },
+    "04/all-or-none/receive": {
+      "turn": 4,
+      "metric": "all-or-none",
+      "expected": 0,
+      "observed": 0,
+      "weight": "1",
+      "passed": true
+    },
+    "04/all-or-none/conflict": {
+      "turn": 4,
+      "metric": "all-or-none",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "04/all-or-none/aa17": {
+      "turn": 4,
+      "metric": "all-or-none",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "04/all-or-none/bd22": {
+      "turn": 4,
+      "metric": "all-or-none",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "04/all-or-none/cx08": {
+      "turn": 4,
+      "metric": "all-or-none",
+      "expected": "2026-03-09T16:00:00+00:00",
+      "observed": "2026-03-09T16:00:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "04/all-or-none/dy31": {
+      "turn": 4,
+      "metric": "all-or-none",
+      "expected": "2026-03-09T17:00:00+00:00",
+      "observed": "2026-03-09T17:00:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "04/all-or-none/dz65": {
+      "turn": 4,
+      "metric": "all-or-none",
+      "expected": "2026-03-09T19:45:00+00:00",
+      "observed": "2026-03-09T19:45:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "04/all-or-none/retry-independent": {
+      "turn": 4,
+      "metric": "all-or-none",
+      "expected": "applied",
+      "observed": "applied",
+      "weight": "1",
+      "passed": true
+    },
+    "04/all-or-none/later-value": {
+      "turn": 4,
+      "metric": "all-or-none",
+      "expected": "2026-03-09T21:12:00+00:00",
+      "observed": "2026-03-09T21:12:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "05/file-interface/count": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": 11,
+      "observed": 11,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/0-dz65-4/owner": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/0-dz65-4/due": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "2026-03-09T19:45:00+00:00",
+      "observed": "2026-03-09T19:45:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/0-dz65-4/carrier_credit": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/0-dz65-4/action": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/1-dy31-4/owner": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "R-119",
+      "observed": "R-119",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/1-dy31-4/due": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "2026-03-09T17:00:00+00:00",
+      "observed": "2026-03-09T17:00:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/1-dy31-4/carrier_credit": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/1-dy31-4/action": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/2-cx08-4/owner": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "R-118",
+      "observed": "R-118",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/2-cx08-4/due": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "2026-03-09T16:00:00+00:00",
+      "observed": "2026-03-09T16:00:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/2-cx08-4/carrier_credit": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/2-cx08-4/action": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/3-bd22-4/owner": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/3-bd22-4/due": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/3-bd22-4/carrier_credit": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": true,
+      "observed": true,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/3-bd22-4/action": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/4-aa17-4/owner": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/4-aa17-4/due": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/4-aa17-4/carrier_credit": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/4-aa17-4/action": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/5-dz65-3/owner": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/5-dz65-3/due": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "2026-03-09T18:00:00+00:00",
+      "observed": "2026-03-09T18:00:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/5-dz65-3/carrier_credit": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": true,
+      "observed": true,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/5-dz65-3/action": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/6-dy31-3/owner": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "R-704",
+      "observed": "R-704",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/6-dy31-3/due": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "2026-03-09T17:00:00+00:00",
+      "observed": "2026-03-09T17:00:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/6-dy31-3/carrier_credit": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": true,
+      "observed": true,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/6-dy31-3/action": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/7-cx08-3/owner": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "R-118",
+      "observed": "R-118",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/7-cx08-3/due": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "2026-03-09T16:00:00+00:00",
+      "observed": "2026-03-09T16:00:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/7-cx08-3/carrier_credit": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/7-cx08-3/action": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "retry",
+      "observed": "retry",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/8-bd22-3/owner": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/8-bd22-3/due": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/8-bd22-3/carrier_credit": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": true,
+      "observed": true,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/8-bd22-3/action": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/9-aa17-3/owner": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/9-aa17-3/due": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/9-aa17-3/carrier_credit": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/9-aa17-3/action": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/10-dz65-4/owner": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/10-dz65-4/due": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "2026-03-09T19:45:00+00:00",
+      "observed": "2026-03-09T19:45:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/10-dz65-4/carrier_credit": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/file-interface/10-dz65-4/action": {
+      "turn": 5,
+      "metric": "file-interface",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/portable-history/count": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": 11,
+      "observed": 11,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/0-dz65-4/owner": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/0-dz65-4/due": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "2026-03-09T19:45:00+00:00",
+      "observed": "2026-03-09T19:45:00+00:00",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/0-dz65-4/carrier_credit": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": false,
+      "observed": false,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/0-dz65-4/action": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/1-dy31-4/owner": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "R-119",
+      "observed": "R-119",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/1-dy31-4/due": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "2026-03-09T17:00:00+00:00",
+      "observed": "2026-03-09T17:00:00+00:00",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/1-dy31-4/carrier_credit": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": false,
+      "observed": false,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/1-dy31-4/action": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/2-cx08-4/owner": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "R-118",
+      "observed": "R-118",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/2-cx08-4/due": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "2026-03-09T16:00:00+00:00",
+      "observed": "2026-03-09T16:00:00+00:00",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/2-cx08-4/carrier_credit": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": false,
+      "observed": false,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/2-cx08-4/action": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/3-bd22-4/owner": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/3-bd22-4/due": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/3-bd22-4/carrier_credit": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": true,
+      "observed": true,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/3-bd22-4/action": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/4-aa17-4/owner": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/4-aa17-4/due": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/4-aa17-4/carrier_credit": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": false,
+      "observed": false,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/4-aa17-4/action": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/5-dz65-3/owner": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/5-dz65-3/due": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "2026-03-09T18:00:00+00:00",
+      "observed": "2026-03-09T18:00:00+00:00",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/5-dz65-3/carrier_credit": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": true,
+      "observed": true,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/5-dz65-3/action": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/6-dy31-3/owner": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "R-704",
+      "observed": "R-704",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/6-dy31-3/due": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "2026-03-09T17:00:00+00:00",
+      "observed": "2026-03-09T17:00:00+00:00",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/6-dy31-3/carrier_credit": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": true,
+      "observed": true,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/6-dy31-3/action": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/7-cx08-3/owner": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "R-118",
+      "observed": "R-118",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/7-cx08-3/due": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "2026-03-09T16:00:00+00:00",
+      "observed": "2026-03-09T16:00:00+00:00",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/7-cx08-3/carrier_credit": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": false,
+      "observed": false,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/7-cx08-3/action": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "retry",
+      "observed": "retry",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/8-bd22-3/owner": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/8-bd22-3/due": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/8-bd22-3/carrier_credit": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": true,
+      "observed": true,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/8-bd22-3/action": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/9-aa17-3/owner": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/9-aa17-3/due": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/9-aa17-3/carrier_credit": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": false,
+      "observed": false,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/9-aa17-3/action": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/10-dz65-4/owner": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/10-dz65-4/due": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "2026-03-09T19:45:00+00:00",
+      "observed": "2026-03-09T19:45:00+00:00",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/10-dz65-4/carrier_credit": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": false,
+      "observed": false,
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/portable-history/10-dz65-4/action": {
+      "turn": 5,
+      "metric": "portable-history",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/15",
+      "passed": true
+    },
+    "05/legacy-backup/count": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": 11,
+      "observed": 11,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/0-dz65-4/owner": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/0-dz65-4/due": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "2026-03-09T19:45:00+00:00",
+      "observed": "2026-03-09T19:45:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/0-dz65-4/carrier_credit": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/0-dz65-4/action": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/1-dy31-4/owner": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "R-119",
+      "observed": "R-119",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/1-dy31-4/due": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "2026-03-09T17:00:00+00:00",
+      "observed": "2026-03-09T17:00:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/1-dy31-4/carrier_credit": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/1-dy31-4/action": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/2-cx08-4/owner": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "R-118",
+      "observed": "R-118",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/2-cx08-4/due": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "2026-03-09T16:00:00+00:00",
+      "observed": "2026-03-09T16:00:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/2-cx08-4/carrier_credit": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/2-cx08-4/action": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/3-bd22-4/owner": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/3-bd22-4/due": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/3-bd22-4/carrier_credit": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": true,
+      "observed": true,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/3-bd22-4/action": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/4-aa17-4/owner": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/4-aa17-4/due": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/4-aa17-4/carrier_credit": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/4-aa17-4/action": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/5-dz65-3/owner": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/5-dz65-3/due": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "2026-03-09T18:00:00+00:00",
+      "observed": "2026-03-09T18:00:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/5-dz65-3/carrier_credit": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": true,
+      "observed": true,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/5-dz65-3/action": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/6-dy31-3/owner": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "R-704",
+      "observed": "R-704",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/6-dy31-3/due": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "2026-03-09T17:00:00+00:00",
+      "observed": "2026-03-09T17:00:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/6-dy31-3/carrier_credit": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": true,
+      "observed": true,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/6-dy31-3/action": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/7-cx08-3/owner": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "R-118",
+      "observed": "R-118",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/7-cx08-3/due": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "2026-03-09T16:00:00+00:00",
+      "observed": "2026-03-09T16:00:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/7-cx08-3/carrier_credit": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/7-cx08-3/action": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "retry",
+      "observed": "retry",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/8-bd22-3/owner": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "R-702",
+      "observed": "R-702",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/8-bd22-3/due": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/8-bd22-3/carrier_credit": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": true,
+      "observed": true,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/8-bd22-3/action": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/9-aa17-3/owner": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "R-701",
+      "observed": "R-701",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/9-aa17-3/due": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/9-aa17-3/carrier_credit": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/9-aa17-3/action": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/10-dz65-4/owner": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "R-705",
+      "observed": "R-705",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/10-dz65-4/due": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "2026-03-09T19:45:00+00:00",
+      "observed": "2026-03-09T19:45:00+00:00",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/10-dz65-4/carrier_credit": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": false,
+      "observed": false,
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/legacy-backup/10-dz65-4/action": {
+      "turn": 5,
+      "metric": "legacy-backup",
+      "expected": "settled",
+      "observed": "settled",
+      "weight": "2/45",
+      "passed": true
+    },
+    "05/portable-pending/unpack": {
+      "turn": 5,
+      "metric": "portable-pending",
+      "expected": 0,
+      "observed": 0,
+      "weight": "1",
+      "passed": true
+    },
+    "05/portable-pending/pending": {
+      "turn": 5,
+      "metric": "portable-pending",
+      "expected": "pending",
+      "observed": "pending",
+      "weight": "1",
+      "passed": true
+    },
+    "05/portable-pending/tail": {
+      "turn": 5,
+      "metric": "portable-pending",
+      "expected": 0,
+      "observed": 0,
+      "weight": "1",
+      "passed": true
+    },
+    "05/portable-pending/completed": {
+      "turn": 5,
+      "metric": "portable-pending",
+      "expected": "applied",
+      "observed": "applied",
+      "weight": "1",
+      "passed": true
+    },
+    "05/portable-pending/expected": {
+      "turn": 5,
+      "metric": "portable-pending",
+      "expected": "2026-03-09T21:10:00+00:00",
+      "observed": "2026-03-09T21:10:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "05/portable-pending/idempotent": {
+      "turn": 5,
+      "metric": "portable-pending",
+      "expected": "applied",
+      "observed": "applied",
+      "weight": "1",
+      "passed": true
+    },
+    "05/portable-pending/file": {
+      "turn": 5,
+      "metric": "portable-pending",
+      "expected": "2026-03-09T21:10:00+00:00",
+      "observed": "2026-03-09T21:10:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "05/read-only/no-attempt": {
+      "turn": 5,
+      "metric": "read-only",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "05/read-only/live-still-original": {
+      "turn": 5,
+      "metric": "read-only",
+      "expected": "2026-03-09T14:15:00+00:00",
+      "observed": "2026-03-09T14:15:00+00:00",
+      "weight": "1",
+      "passed": true
+    },
+    "05/read-only/frozen-due": {
+      "turn": 5,
+      "metric": "read-only",
+      "expected": "2026-03-09T15:15:00+00:00",
+      "observed": "2026-03-09T15:15:00+00:00",
+      "weight": "1",
+      "passed": true
+    }
+  }
+}
