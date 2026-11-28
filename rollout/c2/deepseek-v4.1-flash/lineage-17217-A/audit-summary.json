@@ -1,0 +1,13 @@
+{
+  "attempts": 143,
+  "usage": {
+    "input": 10032781,
+    "output": 150497,
+    "peak_input": 168391,
+    "cached_input": 9801728,
+    "native_compactions": 1
+  },
+  "flags": [],
+  "tools": 166,
+  "rejected_by_client": 5
+}

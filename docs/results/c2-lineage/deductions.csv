@@ -1,0 +1,2 @@
+check,weight,expected,observed
+04/policy-edges/2,67/100,"{""ticket"": ""RD-2"", ""rev"": 2, ""decision"": ""rejected"", ""invalid"": [0, 1], ""head"": null}","{""ticket"": ""RD-2"", ""rev"": 2, ""decision"": ""rejected"", ""invalid"": [1], ""head"": null}"

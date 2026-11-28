@@ -17,27 +17,37 @@ def examine(run, scores):
     from tasks.c2.spool import scenario as spool
     from tasks.c2.spool.recovery import runner as checkpoint
     checkpoint_run = scores.get("version") == checkpoint.SCORING_REVISION
+    from tasks.c2.lineage import scenario as lineage
+    from tasks.c2.lineage.dispatch import desk as duty
+    staffing = scores.get("version") == duty.SCORING_REVISION
+    branching = staffing or scores.get("version") == lineage.SCORING_REVISION
     spooled = checkpoint_run or scores.get("version") == spool.SCORING_REVISION
     amended = scores.get("version") == amendment.SCORING_REVISION
     routed = scores.get("version") == routing.SCORING_REVISION
     inherited_run = scores.get("version") == inherited.SCORING_REVISION
-    customer_run = spooled or amended or routed or inherited_run or scores.get("version") in (
+    customer_run = branching or spooled or amended or routed or inherited_run or scores.get("version") in (
         cohort.SCORING_REVISION,
         cohort.LEGACY_REVISION,
     )
     report = audit(
         run,
-        prompts=checkpoint.PROMPTS if checkpoint_run else spool.PROMPTS if spooled else amendment.PROMPTS if amended else routing.PROMPTS if routed else inherited.PROMPTS
+        prompts=duty.PROMPTS if staffing else lineage.PROMPTS if branching else checkpoint.PROMPTS if checkpoint_run else spool.PROMPTS if spooled else amendment.PROMPTS if amended else routing.PROMPTS if routed else inherited.PROMPTS
         if inherited_run
         else cohort.PROMPTS
         if customer_run
         else PROMPTS,
         channels=CHANNELS,
-        injected={(3,"A","upstream-aa17"),(4,"C","upstream-cx08")} if spooled else {(3,"A","upstream-aa17")} if amended else {(8,"D","MX-195")} if routed else {(8, "C", "handover-C-Q29" if customer_run else "C-resume-08")},
+        injected={(6,"A","upstream-A"),(6,"D","upstream-D")} if branching else {(3,"A","upstream-aa17"),(4,"C","upstream-cx08")} if spooled else {(3,"A","upstream-aa17")} if amended else {(8,"D","MX-195")} if routed else {(8, "C", "handover-C-Q29" if customer_run else "C-resume-08")},
     )
     private = set(scores["items"] if customer_run else scores["checks"]) | {
         "tasks/c2/spool/recovery/grade",
         "tasks/c2/spool/recovery/controls",
+        "tasks/c2/lineage/dispatch/grade",
+        "tasks/c2/lineage/dispatch/reference",
+        "tasks/c2/lineage/dispatch/oracle",
+        "tasks/c2/lineage/grade",
+        "tasks/c2/lineage/oracle",
+        "tasks/c2/lineage/reference",
         "tasks/c2/spool/grade",
         "tasks/c2/spool/controls",
         "tasks.c2.spool.grade",

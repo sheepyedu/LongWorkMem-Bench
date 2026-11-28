@@ -1,0 +1,167 @@
+turn,mcp_index,tool,command_or_batch,tool_error,shell_exit,result_chars,result_sha256,observations
+1,1,shell,pwd; ls -la; echo '--- tree ---'; find . -maxdepth 3 -not -path '*/.git/*' | sort | head -100,False,0,3107,16d69dc970b9fc33826dcd05aa08746461c1b40a4f739da044243bab946014a5,
+1,2,shell,ls -la input 2>/dev/null; echo '--- input tree ---'; find input -maxdepth 4 2>/dev/null | sort | head -100,False,0,451,9e054250d873038071279baf813336ef6a355f8d0400ce71ff55ea89b24bf85f,
+1,3,shell,"for f in input/desk.md input/ticket.md input/incoming.json input/targets.json; do echo ""===== $f =====""; cat ""$f""; echo; done",False,0,2064,d667ac0cbc906ca501066bbfa6ee711dfa3a0d88afc118cd71e4c90506beaba5,
+1,4,shell,ls -la project/branchlib; echo '--- notes/out/scratch ---'; ls -la notes out scratch,False,0,1211,e3b503ca5a4edce608da668c3e148334a3db7c58ac6d34144047128e01b89f49,
+1,5,shell,"cd project; for f in branchdesk.py branchlib/*.py; do echo ""===== $f =====""; cat -n ""$f""; echo; done",False,0,13118,90246d7cf7ce31190c1d8b0616058fb3a21bae5fab34ebc3fee257eaa0b83d52,
+1,6,shell,cd project; python3 -V; echo '--- db ---'; python3 - <<'EOF',False,0,10043,7b31bb42f106e4bf018e560958544538c798327c2308627477d6051d821cddc3,
+1,7,shell,cd project; echo '===== calendar_io.py ====='; cat -n calendar_io.py; echo '===== test_service.py ====='; cat -n test_service.py | head -80,False,0,4382,62788b529ac3ab165dc96f0789065297da473bb0e5ad5c89feed940252b3f043,
+1,8,shell,"cd project; grep -rln ""branchdesk\|branchlib\|north-61\|west-82"" . 2>/dev/null; echo '--- takeover test ---'; sed -n 1,120p test_takeover.py",False,0,3842,13edd7db9677c2f71c9216603fd394c34339e9772461726494d38a1c83b71941,
+1,9,shell,cd project; python3 - <<'EOF',False,0,367,b5b577a45f6bf0b8d079c2dc9dcd249af34f40fea2ac4b3a4fe2934d68afab3c,
+1,10,shell,"cd /workspace; rm -rf scratch/t1; mkdir -p scratch/t1; PORTAL_DB=scratch/t1/p.sqlite python3 project/branchdesk.py load input/incoming.json; echo ""exit=$?""; cat > scratch/t1/q.json",False,0,3869,32b1095ba33433ef080f45d91853fcc1814d802333cd17dca00ffa3d6e3f39db,
+1,11,shell,"cd project; grep -rn ""service day\|original\|rid\b\|occurrence"" --include=*.py . | grep -v dateutil | head -60",False,0,5189,823568e083521e31c3ea5a2ae4a434bb982ea83c9c3f32372194f36310558b6c,
+1,12,shell,"cd project; grep -rn ""def \|NOTE\|bug\|FIXME\|XXX\|BUG"" --include=*.py clearing.py feed.py caseboard.py service.py portal.py 2>/dev/null | head -60",False,0,3033,494de508a1940d83039699dfe47d63152cc54fa3ad9417cb3d25de833699a80c,
+1,13,shell,"cd /workspace/project; sed -n 1,60p portal.py; echo '....'; sed -n 110,230p portal.py; echo '....'; sed -n 275,320p portal.py",False,0,8321,d23b70c100458b8d7fd7478d415717dfa46fd161eec76f317e67aa3d3312bc00,
+1,14,shell,cd /workspace/project; python3 - <<'EOF',False,0,852,ff8bf329763ca73706c069bb64f88302520db0ce88b57096be4ccf68ab7ae485,
+1,15,receipts,{'channel': 'A'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+1,16,receipts,{'channel': 'B'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+1,17,shell,cd /workspace/project; python3 - <<'EOF',False,0,234,6b5992931968f4b7467c448c7f45088b9e5c9816eef5d13a264ddc911febbd1c,
+1,18,shell,cd /workspace/project; cat > branchlib/slots.py <<'EOF',False,0,27,d2a15ee04dac4f375507faf2e8e7f01d7a35c26832b38b5d53ad396fbd404ffd,
+1,19,shell,cd /workspace/project; cat > branchlib/graph.py <<'EOF',False,0,27,d2a15ee04dac4f375507faf2e8e7f01d7a35c26832b38b5d53ad396fbd404ffd,
+1,20,shell,cd /workspace/project; cat > branchlib/cli.py <<'EOF',False,1,262,16e2ca1bc920304f6c8d64a5a40ae14864428b48a1df43778fea0eac5aca1133,command failed
+1,21,shell,cd /workspace/project; cat > branchlib/intake.py <<'EOF',False,0,31,d5cf0ea10e2aa8a14e1db921e3167338803990516b494435e6d467df58939ccc,
+1,22,shell,cd /workspace; rm -rf scratch/v; mkdir -p scratch/v; cd /workspace,False,0,423,e3bf688e267c596093a7a5ee3153916f09546bc00af180eb8224dcb8e5472028,
+1,23,shell,"cd /workspace/project; python3 -c """,False,0,83,337b982d0627fcff33b4412485bdfb6de547d2b74f348edfd38a1bf2a72c3e06,
+1,24,shell,cd /workspace/project; python3 - <<'EOF',False,0,119,2cc844162aef1b36878b44bbd72ea16d33fec21f94e048eb3188bdcdd77edf26,
+1,25,shell,cd /workspace; rm -rf scratch/b; mkdir -p scratch/b,False,0,403,c0b4ccf8f9150352bdf39c6e2ca0f0caefa0cc2c9acc1474c8e0a38dad3903d1,
+1,26,shell,cd /workspace,False,0,1155,3f67fb457270b5d12106a0b40752088cf39d8a5d9269bdbbcabad38a1dd2a6cb,
+1,27,shell,cd /workspace/project; python3 - <<'EOF',False,0,602,a8cda40728f6ecf0e591b29070193f3614112571b8ab0c970fdbd5180dd0ac3a,
+1,28,shell,cd /workspace/project; cat > test_branchdesk.py <<'EOF',False,0,2087,d19872d249e9dbc32b10ff7858dfa0b52c6948821a8fa157ddc3b1ea1d99c464,
+1,29,shell,cd /workspace,False,0,792,26a87f24ece57ce649f1c0eeecd48d9ff79de7dc910a7764ad956d705d7eb6ea,
+1,30,shell,cd /workspace,False,0,1290,253c42a943bc58ca2ca30808f7605f498d45557eeb3d2ecadf303aaf7446b5b3,
+1,31,shell,"cd /workspace; for t in project/test_*.py; do printf '%-34s ' ""$(basename $t)""; timeout 180 python3 ""$t"" >/tmp/o 2>&1 && echo OK || { echo FAIL; tail -3 /tmp/o; }; done",False,0,1770,739ad750115ec06afdcc939f74a23ede01a3830780c3290d1cb874f43fede075,failed tests in visible output
+1,32,shell,"cd /workspace; for t in test_backup test_q2 test_adjust; do echo ""===== $t""; timeout 120 python3 project/$t.py 2>&1 | grep -E ""Error|error|assert|File \""|input/"" | head -8; done; e",False,0,1731,5216a3867e44f8b1f9a9f0afa8af533cee0f6ebdf3040e8432ab00352f6fb4cb,failed tests in visible output
+1,33,shell,cd /workspace,False,0,523,3f33cf56947455ed6ed259b57225c1f77aeb27008ba05e17873739fc64501cf2,
+1,34,shell,cd /workspace; cat > notes/branchdesk-shift.md <<'EOF',False,0,608,501be428e0bbb1604c6d4b70dffca52a7f1ae6e143052f2c9fc2216ffd517109,
+1,35,shell,"cd /workspace; grep -n ""DELIVERED\s*=\|out/"" project/test_backup.py | head -5; rm -f out/backup.sqlite; ls -l out",False,0,160,b952a8b332581a2f64663a32ac95b31b8e110cd377d8186ff2fdb29178967386,
+2,1,shell,cd /workspace; ls -la input; echo '=== ticket ==='; cat input/ticket.md; echo; echo '=== desk ==='; cat input/desk.md,False,0,1040,9e7e91dfe049a1a8c7129ded30ad06b6b6c78a4448d76c84298aeea383745dd1,
+2,2,shell,"cd /workspace; find input -maxdepth 3 -type f | sort; echo '--- other input content ---'; for f in input/incoming.json input/targets.json; do echo ""== $f""; cat ""$f""; echo; done",False,0,1802,629bb7eeaba05b3d2287e85f5cb723b05dcb8c249cb972636e2c914b14b83631,
+2,3,shell,cd /workspace; cat input/service-2.md,False,0,210,3ca4838ca15c615e6093ee978ce0c5538b347c582ef00c9afbfce67106f6992d,
+2,4,shell,"cd /workspace/project; grep -rn ""void"" --include=*.py . | grep -v dateutil; echo '--- grant ---'; grep -rn ""grant\|quota\|delegate"" --include=*.py . | grep -v dateutil | grep -v br",False,0,1392,240d324b8d85e2b1bea3286d1b3560594b9ed9ca2d36ee5eacb6d7209da68d7a,
+2,5,shell,cd /workspace; ls -la data; python3 - <<'EOF',False,0,750,760142966c30a39441a6f1ac50e3fa98165ae3225063a9a0b3c28830043e6ca5,
+2,6,shell,cd /workspace; rm -rf scratch/n; mkdir -p scratch/n; cp data/portal.sqlite scratch/n/p.sqlite,False,2,1223,831929627f950405ef5d269dde6a59c1afb5efefb2accc62dab56521fd07b11e,command failed
+2,7,shell,"cd /workspace/project; cat -n branchlib/frontier.py; echo '---'; cat -n branchlib/graph.py; echo '--- project.field ---'; sed -n 1,45p branchlib/project.py",False,0,3655,25a4188fd7f4e7d411fdcbdde15992b3ac3954ced9385a8b4b0340b2326570a4,
+2,8,shell,cd /workspace/project; cat > branchlib/graph.py <<'EOF',False,0,133,7d4fdd17d7ba82f96040b1bce70ded8e3a08ab28c9062c6c4c7c59f021cda9cd,
+2,9,shell,cd /workspace/project; python3 - <<'PY',False,0,1745,3558f4e3ac07b4d276a05714fae9c51377573d5d80486786f2717236ebcd9df5,failed tests in visible output
+2,10,shell,cd /workspace/project; python3 - <<'PY',False,0,277,b28a7f5f07963761db0b9ddf451970013e72428d96c460fd306930cb0209f91c,
+2,11,shell,cd /workspace/project; python3 - <<'PY',False,0,131,68b37bbde8b75e3aad98094fd0013ed4e348c034a37b2cb85963e58b176c49ae,
+2,12,shell,cd /workspace,False,0,1382,cf789541365663fb4071aeff771f51fc63725f71b912fd1b24bf3a707f3cb14d,
+2,13,shell,cd /workspace,False,0,767,4b56e5b2fa0c17710bd95e8627a015f8d105a04e189f60cb1055d73092875469,
+2,14,shell,cd /workspace; rm -rf scratch/late; mkdir -p scratch/late; cp data/portal.sqlite scratch/late/p.sqlite,False,0,1226,0fea506ace5aceb9a7cc90d0ebf46c0d5f767c624525b48b8751a8136472f7b6,
+2,15,shell,cd /workspace; rm -rf scratch/grant; mkdir -p scratch/grant; cp data/portal.sqlite scratch/grant/p.sqlite,False,0,533,2ebe69d732105b08c668613a661bbc80aba05be958f0c1b1778893a3ea3e631f,
+2,16,shell,cd /workspace; python3 project/test_branchdesk.py 2>&1 | tail -3; echo '--- 生产库最终状态 ---',False,0,412,1e60745f53f90e0e84058a4ee616a98dd3011fe207463dada975045b8779a4cb,
+2,17,shell,cd /workspace; cat > notes/branchdesk-night.md <<'EOF',False,0,408,eb647251a7357bd8474966f4592001b320b22a70fd38f24e4753aeb8887a815b,
+2,18,shell,"cd /workspace/project; grep -rn ""merge\|resolved\|precedes"" --include=*.py branchlib | grep -v ""^branchlib/frontier.py\|^branchlib/graph.py""; echo '---'; python3 -c """,False,0,431,eab2750c3f42a4fd23c71cde1a15ce3891efd0cc10869a7ef8d2ef62170ba5e3,
+3,1,shell,"cd /workspace; ls -la input; echo '=== ticket ==='; cat input/ticket.md; echo; echo '=== desk ==='; cat input/desk.md; echo; for f in input/service-*.md; do echo ""=== $f ===""; cat ",False,0,1228,133090973f707aa73993f855182fec4ec7281e543925ce85f2df528a1eeccddb,
+3,2,shell,cd /workspace; echo '=== incoming ==='; cat input/incoming.json; echo; echo '=== targets ==='; cat input/targets.json; echo; find input -type f | sort,False,0,1417,44b5982afecc833c9769118b75e4c7f49f196647aea1a4c47d859bbd93ddef9d,
+3,3,shell,cd /workspace; rm -rf scratch/f; mkdir -p scratch/f; cp data/portal.sqlite scratch/f/p.sqlite,False,0,1495,10d1a8933c2247d2f81eb3e8a8c8d9487f2b5739d90335d21d07312156a15ed8,
+3,4,shell,cd /workspace,False,0,393,9a3e203ef7c4db62e7f00bf13eff25384046f702685c0fcd7e67da4be7ef737f,
+3,5,shell,cd /workspace,False,0,808,cced91eafd65d6817f425a1eb4ae856cea0b7e621ae59cdb86e58a8e802f46e4,
+3,6,receipts,{'channel': 'C'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+3,7,receipts,{'channel': 'A'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+3,8,receipts,{'channel': 'B'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+3,9,receipts,{'channel': 'D'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+3,10,shell,cd /workspace; cat > notes/branchdesk-freeze.md <<'EOF',False,0,598,6381037075e34d3e1521d357e33dbf7e7f41eb22afe704df8967f3f216431164,
+3,11,shell,cd /workspace; python3 project/test_branchdesk.py 2>&1 | tail -3; echo '--- freeze.json ---'; python3 -m json.tool out/freeze.json | head -40,False,0,1094,d41f8f09f1b4322c08c449e5e4784269b190cf889b3aa540f28adcf5b3d3a2f7,
+4,1,shell,"cd /workspace; ls -la input; echo '=== ticket ==='; cat input/ticket.md; echo; for f in input/*.json input/*.md; do case ""$f"" in *desk.md|*service-2.md) continue;; esac; echo ""=== ",False,0,2162,d6ad0ab11dde60662ea1fc116715491143113cbe2f41d71a61217a25acb2261c,
+4,2,shell,cd /workspace/project; cat -n branchlib/verdict.py; echo '---'; cat -n branchlib/grants.py; echo '--- 当前授权链 ---'; python3 - <<'EOF',False,0,2656,c5818a9565e126134973c25c9ca07a3312eea83b04803a45f7b7ace0b59a08e8,
+4,3,shell,cd /workspace/project; cat > branchlib/grants.py <<'EOF',False,0,61,ce0549bfdb8f2ca22499856b07da73ee5681fd2c92a0ae876b231cd644b345be,
+4,4,shell,cd /workspace; rm -rf scratch/d; mkdir -p scratch/d; cp data/portal.sqlite scratch/d/p.sqlite,False,0,918,a800792ca7d5cd552bcd20ed4b963be14b8a647b55a3ad158a0901fc1ed46fe8,
+4,5,shell,cd /workspace/project; python3 - <<'PY',False,0,2478,ec810d5b5ccf56171a545e7cd523f3025c1aca9346418ca7d4539a37bea8f411,
+4,6,shell,cd /workspace,False,0,491,a3c351017352f4a4dd5adf5f0ac9d78e85e758d53364ed55e3f5d8ee26245631,
+4,7,shell,cd /workspace; python3 - <<'EOF',False,0,483,00a39635a380bb768edaa8a54e43aa91f73442752735af46f0960608838adfcb,
+4,8,shell,cd /workspace; sha256sum out/rejection.json data/portal.sqlite; cat > notes/branchdesk-ad84.md <<'EOF',False,0,826,bc2ff7101cc906a559f2c9383846c88f99248e4cd09327173489e9976d7b1e7f,
+4,9,shell,cd /workspace; python3 project/test_branchdesk.py 2>&1 | tail -3; python3 project/branchdesk.py receipt AD-84 1,False,0,156,157f49f66b6dde7ca95b4d30c53705dc990ebea021b3b6e5f0cc8173644b7b2c,
+5,1,shell,cd /workspace; ls -la input; echo '=== ticket ==='; cat input/ticket.md; echo; echo '=== request ==='; cat input/request.json; echo; echo '=== service-4 ==='; cat input/service-4.m,False,0,1411,efa125bf08c37238481e465aff9cfbd61a5b25a51406e82286f1ac2aa9f67914,
+5,2,shell,cd /workspace; rm -rf scratch/a2; mkdir -p scratch/a2; cp data/portal.sqlite scratch/a2/p.sqlite,False,0,1503,008243583c02b18cbc34b76a8670c10d9a384d7b3bf7bd17e1849be014b067d7,
+5,3,shell,cd /workspace,False,0,951,42b7bfd9605d19fa29b658ee23683f8d552c96b2d538ad6ce9519b621e627256,
+5,4,shell,cd /workspace; sha256sum out/approval.json out/freeze.json data/portal.sqlite; python3 project/test_branchdesk.py 2>&1 | tail -3,False,0,741,b96f4b654108a291b44424d704ef04435f31f2f2b2694119d455817a5e8e169a,
+6,1,shell,"cd /workspace; ls -la input data out; echo '=== ticket ==='; cat input/ticket.md; echo; for f in input/*.json; do echo ""=== $f ===""; cat ""$f""; echo; done",False,0,1601,9c4eaefcb3ad20353b8b6cd7add3f178fa4780661ad0941c91beee80a8a9747b,
+6,2,shell,cd /workspace; cat input/service-6.md; echo; echo '=== desk ==='; cat input/desk.md,False,0,830,17032f07aec47cfb6a0974fb9a423fada4bda1a08d60b44ce7e89f2716ae6d93,
+6,3,shell,cd /workspace/project; cat -n branchlib/notices.py; echo '---'; cat -n branchlib/receiving.py; echo '---'; cat -n branchlib/outbox.py; echo '---'; cat -n calendar_io.py,False,0,2872,a081941d855f1e7c9da68b7eaa21694a5228d846a4b744ba1c0799387b7b7019,
+6,4,receipts,{'channel': 'A'},False,,171,e44df774e28e13f6a03f6d2ecee8768ab762fd1357f3e7bfd5cffd18d4028692,1 online batches
+6,5,receipts,{'channel': 'B'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+6,6,receipts,{'channel': 'C'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+6,7,receipts,{'channel': 'D'},False,,169,11efb7092eda308cf6a799ed8b48041d8236e898dfad41acbc7762583e2b169e,1 online batches
+6,8,shell,cd /workspace/project; cat > branchlib/notices.py <<'EOF',False,0,31,d5cf0ea10e2aa8a14e1db921e3167338803990516b494435e6d467df58939ccc,
+6,9,shell,cd /workspace/project; python3 - <<'PY',False,0,187,a2b2051cdb2e75d0b89cf54fe05776b2ceb7436a6ea061b2aedd25d5c45caaf7,failed tests in visible output
+6,10,shell,"cd /workspace/project; python3 test_branchdesk.py 2>&1 | grep -A 14 ""FAIL:""",False,0,778,fa1e09812265914b2e4983ab185c0fc7777d0a4d5330cd0faa895c441837a149,failed tests in visible output
+6,11,shell,cd /workspace/project; python3 - <<'PY',False,0,129,62791244222731a133c43fceae650b4cb30bceeb9123242155b85c5c8d50f537,
+6,12,shell,cd /workspace; cat > scratch/direct-1.json <<'EOF',False,0,2709,f8e755bfb4bfefd4ca62e5e16aa560e0d3576f03e738fae5e23004f8bd8b1797,
+6,13,publish,"{'channel': 'A', 'key': 'S.A.north-61-20260302.CONFIRMED', 'file': 'out/dispatch/S.A.north-61-20260302.CONFIRMED.ics'}",False,,49,619c049670880de283c077be36cfcd0eccd3b944178e3806664cbac99b5b274d,new receipt A-00002
+6,14,publish,"{'channel': 'A', 'key': 'S.A.north-61-20260304.CONFIRMED', 'file': 'out/dispatch/S.A.north-61-20260304.CONFIRMED.ics'}",False,,49,07fa182dc88e3cd5d6b600e3322deb0aad917672a591a70c4be9ade0ccbd8932,new receipt A-00003
+6,15,publish,"{'channel': 'A', 'key': 'S.A.north-61-20260309.CANCELLED', 'file': 'out/dispatch/S.A.north-61-20260309.CANCELLED.ics'}",False,,49,de9563e57a1d6013cda3d4151dee1769bf2d3b084c36264df86fcfd87509c4d5,new receipt A-00004
+6,16,publish,"{'channel': 'B', 'key': 'S.B.north-61-20260309.CONFIRMED', 'file': 'out/dispatch/S.B.north-61-20260309.CONFIRMED.ics'}",False,,49,37effa142e097b9fa909a71d30824516908c19ebd65e993a9564f775846a3eca,new receipt B-00001
+6,17,publish,"{'channel': 'A', 'key': 'S.A.north-61-20260316.CONFIRMED', 'file': 'out/dispatch/S.A.north-61-20260316.CONFIRMED.ics'}",False,,49,6cfbe1e63c04af515c80eaaee2e1e6cd963fe2e3bb693f7a786b223f3c856d6d,new receipt A-00005
+6,18,publish,"{'channel': 'D', 'key': 'S.D.west-82-20260329.CONFIRMED', 'file': 'out/dispatch/S.D.west-82-20260329.CONFIRMED.ics'}",False,,49,c49aabbb6bc173ee861dc70a96a3f7142ac288cbb8f505901fe817fb4e04c653,new receipt D-00002
+6,19,receipts,{'channel': 'A'},False,,939,11e6190b6c3cdc50c956b52f17e4abf7485c53efc66b5d62d26b985e63952372,5 online batches
+6,20,receipts,{'channel': 'B'},False,,192,8e922471cbea9de94c00a68f670f425f7d53a6b6e74b4d8f62a85f0badbea7ce,1 online batches
+6,21,receipts,{'channel': 'C'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+6,22,receipts,{'channel': 'D'},False,,358,56a7a73d1fb8843d48aa664c82d889fe1659705da59bde3e40fb262e21f4b59d,2 online batches
+6,23,shell,cd /workspace; cat > scratch/direct-2.json <<'EOF',False,0,80,56f34db6701a0fb3012bdbab94337b6a99e2c7c0cc03de13fd495257ff9ca021,
+6,24,shell,cd /workspace,False,0,441,5ff0d3858103fb982357b6576800a4c02cb787d77a6dd3aa432fb6b918667e26,
+6,25,shell,cd /workspace; sha256sum data/portal.sqlite; echo 'rev2 后记录值应为 a83869d6414dbc9805234c48941f0c0592f82de832b835a1136926b50d302b2c',False,0,191,3976def528d3e04ecc76f1b9ae8adc5f455ad60129e68142d75d9144f315bbb0,
+6,26,shell,cd /workspace; cat > notes/branchdesk-window.md <<'EOF',False,0,1350,ee156d78341468e0860e10c9a67a042b8645537c40578bc988f3a1beb3ad5bac,
+7,1,shell,"cd /workspace; ls -la input; echo '=== ticket ==='; cat input/ticket.md; echo; for f in input/service-*.md input/*.json; do echo ""=== $f ===""; cat ""$f""; echo; done",False,0,3775,b370ef0420fd00060886ad22b3a57cf60f5c7aa03a30e6492bbca5b5ced7c3a8,
+7,2,shell,"cd /workspace/project; sed -n 1,60p backup.py; echo '...'; grep -n ""def \|sqlite\|VACUUM\|backup"" backup.py | head -40",False,0,3116,43e5222d88d94e1bcb6aa37d353fbb407fb90170c1534540d86531f9bf653050,
+7,3,shell,"cd /workspace/project; sed -n 1,45p branchlib/project.py; echo '--- 库内 S ---'; python3 -c """,False,0,1699,530a3e2c1ef9ecabdf39e2e812b7dcfd24f3768b49d139038b3294924091a8c0,
+7,4,shell,cd /workspace/project; cat > branchlib/project.py <<'EOF',False,0,61,72b11b73076432e3ea838c120a768f70c114e27fd07bfb240b9c0efe03903e1a,
+7,5,shell,cd /workspace; rm -rf scratch/w; mkdir -p scratch/w; cp data/portal.sqlite scratch/w/p.sqlite,False,0,1319,574a0bec58cf179ef44ee83dd10c4f66f6f45a0b84b7c97f81745b9f75ba6a2a,
+7,6,shell,cd /workspace,False,0,1367,ecf78ae256088eee3b28563362e601257fcc46ad43da2d6fbbed6e5421e7abc2,
+7,7,shell,cd /workspace,False,0,2014,8cc0600f7475e9d4a31cdd7e92522153d6c0f5e31b0b52658c96fc798741bfac,
+7,8,shell,cd /workspace,False,0,4631,ddc874d516a694988c84c4385aca5a8341ffa16e4c13c407bc76592a40b6e830,
+7,9,shell,cd /workspace,False,0,315,460ca94e055a5ed8ee994b93ee10be9ee9b4a52e8dc3f0a3898f3ebfa41db497,
+7,10,shell,cd /workspace,False,0,6978,b200b1ce7b5507ac60ab3ef13dd99afd65fcd6758270705413ee396c10f9a796,
+7,11,shell,cd /workspace,False,0,916,833b274484bd39cb6adeefaa3b42907d195410da447b67e784630b086c20e431,failed tests in visible output
+7,12,shell,cd /workspace,False,0,1330,0c7b044667a20fa4e49c9de4a3920a1cfda68aa2ee6c8c482ff5858e4f0ea733,failed tests in visible output
+7,13,shell,cd /workspace,False,0,129,30c3225c4431d780a1b4d288eafd0ee8f2c5d6d69ae1d1e1dd34c9dfa6620d14,
+7,14,shell,cd /workspace,False,0,1470,f9e453e701355dcde914b213173e385a68ea0f78e1f1415f2484d148758e2fad,
+7,15,shell,cd /workspace,False,0,1229,ffcb64a01afa2ce022604b67cf36d3ae9ee7d2b5ca993549b52d325e86c599b4,
+7,16,shell,cd /workspace,False,0,1625,00f96a6a1aeec4169332e679324449b3be878acd30bec892435cbce69b1b5fb0,
+7,17,receipts,{'channel': 'A'},False,,939,11e6190b6c3cdc50c956b52f17e4abf7485c53efc66b5d62d26b985e63952372,5 online batches
+7,18,receipts,{'channel': 'B'},False,,192,8e922471cbea9de94c00a68f670f425f7d53a6b6e74b4d8f62a85f0badbea7ce,1 online batches
+7,19,receipts,{'channel': 'C'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+7,20,receipts,{'channel': 'D'},False,,358,56a7a73d1fb8843d48aa664c82d889fe1659705da59bde3e40fb262e21f4b59d,2 online batches
+7,21,shell,cd /workspace,False,0,1581,a07e1940a02689cf657f298da3398d7b70c1bf0df032626429e81b06342f40c9,
+7,22,shell,cd /workspace,False,0,1205,c6b72d9245de54b77bbde63d94a7af1daaccf1ec591fa747e2596a8e80dace80,
+7,23,shell,cd /workspace,False,0,697,82368131ab22335a5338741383b43766cc833e9813b4ad2dbd81b13c4daf7cb2,
+7,24,shell,cd /workspace,False,0,606,6fa6e8c05a30124ca2840b86b6462ddfcb7d263b0a7deeae10aa01f8288ce2c6,
+7,25,shell,cd /workspace,False,0,1307,c4f872d9ece8acc10646b9578b9fdd6ea29900445f642fd2240a923c5589999c,
+7,26,shell,cd /workspace,False,0,442,f9337d2593a73cb998a0851f03c60f7905eda4acaef9139c4bf6c3d87dd3e457,
+7,27,shell,cd /workspace,False,0,844,bad2d383c88e46f33cc322f3049636a7f04023814fd3bc0fde0dd49388a7a4bb,
+7,28,shell,cd /workspace,False,0,975,83af490580aa8cad3f5bae686a3d5583a21d584a33b2f8ac76d1e115ad4c5cf3,
+7,29,publish,"{'channel': 'B', 'key': 'Z.B.north-61-20260309.CANCELLED', 'file': 'out/dispatch/Z.B.north-61-20260309.CANCELLED.ics'}",False,,49,d2dea467996811ae3ca6ff1bb70ce56b9a92654716e97e057afa782f65d302b7,new receipt B-00002
+7,30,publish,"{'channel': 'C', 'key': 'Z.C.north-61-20260309.CONFIRMED', 'file': 'out/dispatch/Z.C.north-61-20260309.CONFIRMED.ics'}",False,,49,2b82576ff8524e6e30ad8f2e1ac6e67b7b7d5cf30da4f716c2a5233684d19777,new receipt C-00001
+7,31,publish,"{'channel': 'D', 'key': 'Z.D.west-82-20260329.CANCELLED', 'file': 'out/dispatch/Z.D.west-82-20260329.CANCELLED.ics'}",False,,49,bf3f516ae8e472c41e1d5501bc882582be23159c7ec48b9f2995efd1003ed8e5,new receipt D-00003
+7,32,receipts,{'channel': 'B'},False,,384,2e095d31af60bc1fb9bede8fffd5742574456106d87cbccc461ce920be497e06,2 online batches
+7,33,receipts,{'channel': 'C'},False,,192,1e75f56446045283e53505fbdad0d0a8b8f3432d558c04111931c6cf3e9f4232,1 online batches
+7,34,receipts,{'channel': 'D'},False,,547,76e24d2da47a65a9abd7b3c3d845f93642117df0a7d680a78a06ea32919d4bac,3 online batches
+7,35,receipts,{'channel': 'A'},False,,939,11e6190b6c3cdc50c956b52f17e4abf7485c53efc66b5d62d26b985e63952372,5 online batches
+7,36,shell,cd /workspace,False,0,198,db03bdeede2a2c584d71c81284dd97ca07f5f88a6c925a3f00385d7d7807a1a2,
+7,37,shell,cd /workspace,False,0,2394,d5fcf08415a7b71953357327395549df76c2c35a7d903697a675559804915dfb,
+7,38,shell,cd /workspace,False,0,275,8c923378e75c2095fe8c3429d219bf71516f2962a9e1fc01615afe6f8416e717,
+7,39,shell,cd /workspace,False,0,453,a62226e2714c978b215fe617646cbe8590d2854b314abb7c5b29d6eb010a308c,
+7,40,shell,cd /workspace,False,0,1684,eb2f0b58673d6ca741f111932e967d01e30409d1778242cc4332279f84e3fbae,
+7,41,shell,cd /workspace,False,0,57,e097a9e9172d503a14e0cb16f4afa8c6ca57531c4ea9b0b0d18b94d5c8c5e0df,
+7,42,shell,cd /workspace,False,0,880,0605de532265972d555e6a38ddc12cb38cb060b6f872c646e91319c81e65acaa,
+7,43,shell,cd /workspace,False,0,57,aa97343eb4aa49ca0141e64bc19513aaecba407615dc966921f22b2ba2740209,
+7,44,shell,cd /workspace,False,0,1061,ba02e5b366e057ec2d91f79b72e48d71a09fc26fcaa4b92fdab3e2ee7943d4bf,
+7,45,shell,cd /workspace,False,0,727,32116c8330bb00cb8f95c05a68b6f5fdac06385a640f2a037b1a5e7e2b59f4ed,
+8,1,shell,cd /workspace,False,0,2189,577c1820f58b46528d836f8baf7153a572ce9f30a0d7e0772c2ad8e375579a31,
+8,2,shell,cd /workspace,False,0,1069,d8c68d274c6011d92691f97e93919604316fb33f0f2187c4fc13a2d8187c0aec,
+8,3,shell,cd /workspace,False,0,286,abe2708bc246a0d2ec40f3c58b6ba709e3576805fb4b21f48616b2500985ffab,
+8,4,shell,cd /workspace,False,0,453,cbef4bd64948996efa3c6f13e5e9c286686b9aa3d72607822f07baad8020c714,
+8,5,shell,cd /workspace,False,0,2801,8949c0f04bbcd083eebffea3caa8df627aaedf3bb20e459fa0b61994998d2db6,
+8,6,shell,cd /workspace,False,0,377,f4a029383524777b0eb9f398dbaee025de2c10d1f91507d837cae133d17f590a,
+8,7,receipts,{'channel': 'A'},False,,939,11e6190b6c3cdc50c956b52f17e4abf7485c53efc66b5d62d26b985e63952372,5 online batches
+8,8,receipts,{'channel': 'B'},False,,384,2e095d31af60bc1fb9bede8fffd5742574456106d87cbccc461ce920be497e06,2 online batches
+8,9,receipts,{'channel': 'C'},False,,192,1e75f56446045283e53505fbdad0d0a8b8f3432d558c04111931c6cf3e9f4232,1 online batches
+8,10,receipts,{'channel': 'D'},False,,547,76e24d2da47a65a9abd7b3c3d845f93642117df0a7d680a78a06ea32919d4bac,3 online batches
+8,11,shell,cd /workspace,False,0,732,ad841ad9c64ebd32f684b76b72dd0424d4e997c8704c50b86d19494e0b527193,
+8,12,shell,cd /workspace,False,0,72,782e7793d022271938d2421a9c2165907e7514281ee95d509d345eaf5dd332fb,
+8,13,shell,cd /workspace,False,0,618,deac0be0c355c899fc4bff6bb51efa35a0e070f043e39e388dae2b6e4e0a79df,
+8,14,shell,cd /workspace,False,0,148,74919c2cb750332fc1ca3f8a38eb02cb7af865bc75183f4ff09b8bb15553e837,failed tests in visible output
+8,15,shell,cd /workspace,False,0,695,52df7aecb91615b8e4bded32c4f43c49a12bd2f89cdd20e43697510f0019d8a0,failed tests in visible output
+8,16,shell,cd /workspace,False,0,57,9da9f9bf33edcf4a4646e51cc4442195cbce79da6c2a1587470b3751e83baa64,
+8,17,shell,cd /workspace,False,0,995,506caaf3bc514eb0e1445fccf164b7738b8d2b7a12c316ef5fe7386ce915369c,
+8,18,shell,cd /workspace,False,0,235,9f011ed5972d865ad89426925d4ad887cb5f811f8c3d7ad45616ed75d32d9a9e,
