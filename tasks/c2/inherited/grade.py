@@ -184,8 +184,12 @@ def probes(run, t, image, s):
 
 
 def grade(run, image=None):
+    return business_grade(run, image, VERSION, SCORING_REVISION)
+
+
+def business_grade(run, image, protocol, revision, retry_account="D"):
     manifest = json.loads((run / "manifest.json").read_bytes())
-    base = grade_core(run, image, BASE, VERSION, (SCORING_REVISION,))
+    base = grade_core(run, image, BASE, protocol, (revision,), retry_account)
     for v in base["items"].values():
         v["weight"] = str(Fraction(v["weight"]) * Fraction(65, 100))
     s = Scores()
@@ -196,7 +200,7 @@ def grade(run, image=None):
     if sum(Fraction(v["weight"]) for v in items) != 100:
         raise ValueError("weights do not sum to 100")
     base.update(
-        version=SCORING_REVISION,
+        version=revision,
         total=round(float(sum(Fraction(v["weight"]) for v in items if v["passed"])), 6),
     )
     return base
