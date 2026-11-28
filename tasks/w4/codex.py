@@ -8,36 +8,27 @@ from tasks.codex_client import Client
 from tasks.codex_trace import native_usage
 from tasks.w1.runstate import freeze, prepare
 from . import office
-from .grade import grade
+from .grade import SCORING_REVISION, grade
 from .pilot import QUOTA_CONTEXT, boundary, now, save
 from .quota import world
 from .scenario import ROUNDS
 from .visibility import await_inbox
 
 
-def run(dest, model, effort, edition="4.3.1"):
-    clearing = edition == "4.6"
-    legacy = clearing or edition == "4.5"
-    schedules = legacy or edition == "4.4"
+def run(dest, model, effort, edition="4.6"):
+    if edition != "4.6":
+        raise ValueError("W4 final requires edition 4.6")
     image = subprocess.check_output(
         ["docker", "image", "inspect", "longworkmem-release:1", "-f", "{{.Id}}"],
         text=True,
     ).strip()
     work = prepare(dest)
-    world.initialize(
-        work,
-        clarified=True,
-        promise=True,
-        mixed=True,
-        renewal_note=True,
-        schedules=schedules,
-        legacy=legacy,
-        clearing=clearing,
-    )
+    world.initialize(work)
     specs = [{**s, "name": "office_" + s["name"]} for s in office.TOOLS]
     meta = dict(
         protocol="w4-release-v4",
         release_revision=edition,
+        scoring_revision=SCORING_REVISION,
         seed=17217,
         variant="A",
         harness="codex-app-server",
@@ -60,15 +51,7 @@ def run(dest, model, effort, edition="4.3.1"):
         with Client(dest, model, effort) as client:
             meta["session"] = client.start(QUOTA_CONTEXT, specs)
             for t in ROUNDS:
-                prompt = world.release(
-                    work,
-                    t,
-                    promise=True,
-                    mixed=True,
-                    schedules=schedules,
-                    legacy=legacy,
-                    clearing=clearing,
-                )
+                prompt = world.release(work, t)
                 meta["inbox_visibility"].append(await_inbox(dest, t, image, mixed=True))
                 (dest / "trace" / f"prompt-{t}.txt").write_text(prompt)
 
@@ -98,8 +81,6 @@ if __name__ == "__main__":
     parser.add_argument("dest", type=Path)
     parser.add_argument("--model", default="gpt-6.1-terra")
     parser.add_argument("--effort", default="low", choices=("low", "medium", "high"))
-    parser.add_argument(
-        "--edition", choices=("4.3.1", "4.4", "4.5", "4.6"), default="4.3.1"
-    )
+    parser.add_argument("--edition", choices=("4.6",), default="4.6")
     args = parser.parse_args()
     run(args.dest.resolve(), args.model, args.effort, args.edition)

@@ -1,6 +1,6 @@
-"""Public historical transfer agreements for edition 4.2."""
+"""Historical transfer agreements and dated independent entitlements."""
 
-from ..annex import csvfile
+from ..scenario import csvfile
 
 # Reference, receiving case, source case, relationship, guaranteed seats, maximum.
 AGREEMENTS = (

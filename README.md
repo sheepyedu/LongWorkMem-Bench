@@ -53,23 +53,7 @@ wait
 
 [C2 十轮进阶版首场审计](docs/results/c2-evolution-20261128/)记录 DeepSeek 的 97.6471 分、三次原生压缩、两处交付偏差与题面勘误。当前实测仍有明显高分风险。
 
-[W4 跨文档合同与实际交割](docs/results/w4-legacy/)记录两条跨期业务线、离线对照和 Terra 在 v4.5、v4.6 的正式盲测。
-
-[W4 v4.4 三模型同题比较](docs/results/w4-v44-three-models/)按履约、总分、token 和原生压缩对照三场正式盲测。
-
-[W4 v4.4 核量附件首场](docs/results/w4-schedules/first-blind-run/)记录 DeepSeek 在 129 份分日来件上的履约、压缩及离线复评。
-
-[W4 v4.3.1 双模型同题盲测](docs/results/w4-model-pair/)比较 Terra 和 Qwen 在同一份题面上的四个履约截点。
-
-[W4 v4.3 联席纪要首场盲测](docs/results/w4-bulletins/first-blind-run/)记录跨期续签、换册和两次原生压缩的实际履约结果。
-
-[W4 v4.2 履约效度与新版对照](docs/results/w4-promise-20261128/)将实际客户日结果作为主分，并加入历史合同接续、独立权益和部分容量工作簿验收。[新版首次 DeepSeek 正式盲测及逐项复评](docs/results/w4-promise-20261128/first-blind-run/)
-
-[W4 四站调度逐项评分及正式场](docs/results/w4-quota-20261128/)覆盖分案额度、实际办后回单、跨站续办及客户函，公开每条分值和失分证据。
-
-[W4 夜班预约版首场盲测](docs/results/w4-night-20261128/)新增十二笔独立异议以及三个交班日的工作簿变更重算。
-
-[W4 两版开发及 DeepSeek 盲测](docs/results/w4-release-20261128/)记录基础场、现场附页加难场、两版冻结成绩和可重放轨迹。[按实际履约复评](docs/results/w4-release-20261128/outcome-calibration.md)对照 W1 分析得失、离线变异和下一版工作环境。
+[W4 v4.6 最终版与评分验收](tasks/w4/)覆盖四站调度、备选批文继承、迁移旧约和实际账户交割。[两场正式成绩与逐轮轨迹](docs/results/w4/)
 
 [C2 首次开发与盲测](docs/results/c2-calendar-20261128/)记录八轮日历发布任务的环境验收、真实轨迹、正反例和评分审计。
 

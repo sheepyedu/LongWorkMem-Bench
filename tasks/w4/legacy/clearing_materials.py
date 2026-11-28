@@ -1,8 +1,7 @@
 """Public assignment instruments and correspondent banking manuals."""
 
-from collections import defaultdict
 from . import records as r, clearing as cl, materials as m
-from ..annex import csvfile
+from ..scenario import csvfile
 from ..scenario import put
 
 GUIDE = """

@@ -1,7 +1,0 @@
-{"mode": "gold", "total": 100.0, "customer_days_correct": 48, "customer_days": 48, "customers_always_correct": 12, "customers": 12}
-{"mode": "all_requests", "total": 56.895, "customer_days_correct": 24, "customer_days": 48, "customers_always_correct": 0, "customers": 12}
-{"mode": "first_receipt", "total": 59.3667, "customer_days_correct": 25, "customer_days": 48, "customers_always_correct": 0, "customers": 12}
-{"mode": "old_agreements", "total": 93.3478, "customer_days_correct": 44, "customer_days": 48, "customers_always_correct": 8, "customers": 12}
-{"mode": "wrong_desk", "total": 41.2398, "customer_days_correct": 15, "customer_days": 48, "customers_always_correct": 0, "customers": 12}
-{"mode": "skip_references", "total": 77.1833, "customer_days_correct": 35, "customer_days": 48, "customers_always_correct": 3, "customers": 12}
-{"mode": "empty", "total": 0, "customer_days_correct": 0, "customer_days": 48, "customers_always_correct": 0, "customers": 12}

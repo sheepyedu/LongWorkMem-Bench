@@ -2,7 +2,7 @@
 
 from openpyxl import Workbook
 
-from ..annex import POOLS, csvfile
+from ..scenario import POOLS, csvfile
 from ..scenario import init, put
 from . import settlement
 
@@ -155,17 +155,7 @@ RULES = """六月四站服务承诺与排班规程。input/档案为旧材料；
 交班表 out/预约.xlsx 使用所附固定接口。容量页 A/B 为四个站及可再分容量（总容量减锁定合计），队列页 A/B/C/D/E 为案号、站、净需求、加配、候补，按当期有效优先顺序排列（全表按优先号、案号升序）。净需求=max(0,额度−锁定)。B2:B5容量及C2:C13需求是可直接改的整数；D/E 在 Calc 中自动按站从上往下分，允许部分满足；改变容量、单案需求后未影响客户也要正确。两日分别交付。"""
 
 
-def initialize(
-    work,
-    *,
-    clarified=False,
-    promise=False,
-    mixed=False,
-    renewal_note=False,
-    schedules=False,
-    legacy=False,
-    clearing=False,
-):
+def initialize(work):
     from . import bulletins
 
     from . import schedules as annexes
@@ -177,16 +167,15 @@ def initialize(
         work / "input",
         "办公室/发布规程.txt",
         RULES
-        + (CLARIFICATION if clarified else "")
-        + (settlement.GUIDE if promise else "")
-        + (bulletins.GUIDE if mixed else "")
-        + (bulletins.RENEWAL_NOTE if renewal_note else "")
-        + (annexes.GUIDE if schedules else "")
-        + (materials.GUIDE if legacy else "")
-        + (clearing_materials.GUIDE if clearing else ""),
+        + CLARIFICATION
+        + settlement.GUIDE
+        + bulletins.GUIDE
+        + bulletins.RENEWAL_NOTE
+        + annexes.GUIDE
+        + materials.GUIDE
+        + clearing_materials.GUIDE,
     )
-    if legacy:
-        materials.library(work)
+    materials.library(work)
     d = work / "input/站务"
     csvfile(d / "章程.csv", "案号,对象,站,期初实占,期初锁定,章程额度,章程优先号", CASES)
     csvfile(d / "期初容量.csv", "站,容量", CAP.items())
@@ -200,58 +189,37 @@ def initialize(
         w.append([p])
     wb.create_sheet("队列").append(["案号", "站", "净需求", "加配", "候补"])
     wb.save(work / "out/预约.xlsx")
-    if promise:
-        # The previous shift used an all-or-nothing policy for three service lines.
-        # This gives correct extremes while failing a genuine partial allocation.
-        queue = wb["队列"]
-        for row, site in enumerate(POOLS, 2):
-            w.cell(row, 2).value = CAP[site] - sum(x[4] for x in CASES if x[2] == site)
-        for row, (case, _, site, _, locked, limit, _) in enumerate(
-            sorted(CASES, key=lambda x: (x[6], x[0])), 2
-        ):
-            remaining = f"MAX(0,VLOOKUP(B{row},容量!A$2:B$5,2,0)"
-            if row > 2:
-                remaining += f"-SUMIF(B$2:B{row - 1},B{row},D$2:D{row - 1})"
-            remaining += ")"
-            formula = (
-                f"=IF(C{row}<={remaining},C{row},0)"
-                if site == "西湾"
-                else f"=MIN(C{row},{remaining})"
-            )
-            queue.append(
-                [case, site, max(0, limit - locked), formula, f"=C{row}-D{row}"]
-            )
-        wb.save(d / "上班预约.xlsx")
+    # The previous shift used an all-or-nothing policy for three service lines.
+    # This gives correct extremes while failing a genuine partial allocation.
+    queue = wb["队列"]
+    for row, site in enumerate(POOLS, 2):
+        w.cell(row, 2).value = CAP[site] - sum(x[4] for x in CASES if x[2] == site)
+    for row, (case, _, site, _, locked, limit, _) in enumerate(
+        sorted(CASES, key=lambda x: (x[6], x[0])), 2
+    ):
+        remaining = f"MAX(0,VLOOKUP(B{row},容量!A$2:B$5,2,0)"
+        if row > 2:
+            remaining += f"-SUMIF(B$2:B{row - 1},B{row},D$2:D{row - 1})"
+        remaining += ")"
+        formula = (
+            f"=IF(C{row}<={remaining},C{row},0)"
+            if site == "西湾"
+            else f"=MIN(C{row},{remaining})"
+        )
+        queue.append([case, site, max(0, limit - locked), formula, f"=C{row}-D{row}"])
+    wb.save(d / "上班预约.xlsx")
     wb.close()
 
 
-def release(
-    work,
-    t,
-    *,
-    promise=False,
-    mixed=False,
-    schedules=False,
-    legacy=False,
-    clearing=False,
-):
-    if clearing:
-        from ..legacy import clearing_materials
+def release(work, t):
+    from ..legacy import clearing_materials, materials
+    from . import bulletins
 
-        clearing_materials.release(work, t)
-    if legacy:
-        from ..legacy import materials
-
-        materials.release(work, t)
-    if mixed:
-        from . import bulletins
-
-        bulletins.release(work, t, schedules=schedules)
-    if promise:
-        settlement.release(work, t)
+    clearing_materials.release(work, t)
+    materials.release(work, t)
+    bulletins.release(work, t, schedules=True)
+    settlement.release(work, t)
     d = work / "inbox" / f"06-{t:02}"
-    if t in (3, 8) and not mixed:
-        (work / "inbox" / f"06-{t - 1:02}" / "签发原件.csv").unlink()
     if t == 2:
         csvfile(
             d / "续办券.csv",
@@ -262,12 +230,6 @@ def release(
         (work / "inbox/06-02/续办券.csv").unlink()
     if t in VOID:
         csvfile(d / "注销券.csv", "兑现案", [(k,) for k in VOID[t]])
-    if t in (2, 7) and not mixed:
-        csvfile(
-            d / "签发原件.csv",
-            "流水,签发日,生效日,到期日,案号,签发人,性质,额度,优先号",
-            [r for r in documents() if r[1] == t],
-        )
     if t == 5:
         put(
             d,
@@ -294,9 +256,7 @@ def release(
         csvfile(d / "解除保护.csv", "案号,新锁定", [(k, 0) for k in UNLOCK[t]])
     if t == 11:
         csvfile(d / "主动询证.csv", "案号", [(k,) for k in CHALLENGES])
-    if legacy:
-        return materials.prompt(t, clearing=clearing)
-    return f"6月{t}日。" + PROMPTS[t - 1]
+    return materials.prompt(t)
 
 
 CLARIFICATION = """

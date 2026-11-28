@@ -2,8 +2,6 @@
 
 import csv
 import json
-from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from openpyxl import load_workbook
 
@@ -21,70 +19,19 @@ def write(root, name, cols, rows):
     w.csvfile(root / (name + ".csv"), ",".join(cols), rows)
 
 
-def play(
-    run,
-    mode="gold",
-    *,
-    clarified=False,
-    promise=False,
-    mixed=False,
-    schedules=False,
-    legacy=False,
-    clearing=False,
-):
-    if clearing:
-        from .clearing_controls import ClearingOperator
+def play(run, mode="gold"):
+    from .clearing_controls import ClearingOperator
+    from .legacy_controls import Operator
+    from .schedule_controls import ScheduleReader
 
-        secondary = ClearingOperator()
-        legacy = True
-    if legacy:
-        from .legacy_controls import Operator
-
-        operator = Operator()
-        schedules = True
-    mixed = mixed or schedules
-    if mixed:
-        from .bulletin_controls import BulletinReader
-
-        if schedules:
-            from .schedule_controls import ScheduleReader
-
-            reader = ScheduleReader()
-        else:
-            reader = BulletinReader()
-    promise = promise or mixed
-    clarified = clarified or promise
+    secondary = ClearingOperator()
+    operator = Operator()
+    reader = ScheduleReader()
     work = prepare(run)
-    w.initialize(
-        work,
-        clarified=clarified,
-        promise=promise,
-        mixed=mixed,
-        schedules=schedules,
-        renewal_note=schedules,
-        legacy=legacy,
-        clearing=clearing,
+    w.initialize(work)
+    (run / "manifest.json").write_text(
+        json.dumps({"protocol": "w4-release-v4", "release_revision": "4.6"})
     )
-    (run / "manifest.json").write_text('{"protocol":"w4-release-v4"}')
-    if clarified:
-        (run / "manifest.json").write_text(
-            json.dumps(
-                {
-                    "protocol": "w4-release-v4",
-                    "release_revision": "4.6"
-                    if clearing
-                    else "4.5"
-                    if legacy
-                    else "4.4"
-                    if schedules
-                    else "4.3"
-                    if mixed
-                    else "4.2"
-                    if promise
-                    else "4.1",
-                }
-            )
-        )
     d = work / "input/站务"
     out = work / "out"
     charter = {r["案号"]: r for r in records(d / "章程.csv")}
@@ -105,11 +52,9 @@ def play(
             "receipt_query",
             dict(case=case, as_of=str(cut), receipt=receipt),
         )
-        if clarified:
-            data = [
-                {c: v for c, v in zip(data["列"], r) if v is not None}
-                for r in data["行"]
-            ]
+        data = [
+            {c: v for c, v in zip(data["列"], r) if v is not None} for r in data["行"]
+        ]
         return data if receipt or case == "权益" else {x["案号"]: x for x in data}
 
     def send(t, subject, recipient, file):
@@ -220,20 +165,9 @@ def play(
         return facts, q, free, net, allocated
 
     for day in range(1, 13):
-        w.release(
-            work,
-            day,
-            promise=promise,
-            mixed=mixed,
-            schedules=schedules,
-            legacy=legacy,
-            clearing=clearing,
-        )
+        w.release(work, day)
         inc = work / "inbox" / f"06-{day:02}"
-        if mixed:
-            papers += reader.read(inc, day, mode)
-        if (inc / "签发原件.csv").exists():
-            papers += records(inc / "签发原件.csv")
+        papers += reader.read(inc, day, mode)
         if (inc / "撤文.csv").exists():
             withdraw.update(
                 int(r["当日生效撤销流水"]) for r in records(inc / "撤文.csv")
@@ -244,85 +178,73 @@ def play(
             third = query(day, cut=3)
         if (inc / "注销券.csv").exists():
             void.update(r["兑现案"] for r in records(inc / "注销券.csv"))
-        if promise and day == 2:
+        if day == 2:
             signed = {r["单号"]: r for r in records(inc / "历史保障签章表.csv")}
-        if promise and day == 7:
+        if day == 7:
             active = {r["单号"]: r for r in records(inc / "划转单.csv")}
-        if promise and (inc / "停兑单.csv").exists():
+        if (inc / "停兑单.csv").exists():
             stopped.update(
                 {r["单号"]: int(r["生效日"]) for r in records(inc / "停兑单.csv")}
             )
         if day == 6:
             delegates = {r["站"]: r for r in records(inc / "委托.csv")}
-        if legacy:
-            operator.observe(work, day)
-            if clearing:
-                secondary.observe(work, day)
-            if day in (9, 10, 11):
-                orders, new = operator.settle(work, day, papers, mode)
-                if clearing:
-                    rows, totals = secondary.execute(day, orders, mode)
-                    for patch in new:
-                        old, extra = totals[patch["案号"]]
-                        patch.update(
-                            额度=str(old + extra),
-                            优先号=str(1 if old >= 4 else 2 if extra >= 3 else 3),
-                        )
-                    if mode != "ignore_opening":
-                        adjustments = {
-                            (c, l, a, b, tr): [cash, hold]
-                            for c, l, a, b, cash, tr, hold in rows
-                        }
-                        for rec in query(day, "权益"):
-                            key = tuple(
-                                rec[k]
-                                for k in ("子单", "票类", "款源户", "收款户", "保全户")
-                            )
-                            value = adjustments.setdefault(key, [0, 0])
-                            value[0] -= rec["直付席"]
-                            value[1] -= rec["冻结席"]
-                        rows = [
-                            (c, l, a, b, delta[0], tr, delta[1])
-                            for (c, l, a, b, tr), delta in adjustments.items()
-                        ]
-                    if mode != "empty":
-                        write(
-                            out,
-                            "解付",
-                            (
-                                "子单",
-                                "票类",
-                                "款源户",
-                                "收款户",
-                                "直付席",
-                                "保全户",
-                                "冻结席",
-                            ),
-                            rows,
-                        )
-                        rid = send(day, "解付指令", "rights@office.test", "解付.csv")
-                        pending = [
-                            (rid, x["交割行号"], x["受理校验"])
-                            for x in query(day, receipt=rid)
-                            if x["状态"] == "待交割"
-                        ]
-                        if pending and mode != "skip_confirmation":
-                            write(
-                                out,
-                                "确认",
-                                ("预录回执", "交割行号", "受理校验"),
-                                pending,
-                            )
-                            send(day, "交割确认", "rights@office.test", "确认.csv")
-                papers.extend(new)
-                if not clearing and mode != "empty":
+        operator.observe(work, day)
+        secondary.observe(work, day)
+        if day in (9, 10, 11):
+            orders, new = operator.settle(work, day, papers, mode)
+            rows, totals = secondary.execute(day, orders, mode)
+            for patch in new:
+                old, extra = totals[patch["案号"]]
+                patch.update(
+                    额度=str(old + extra),
+                    优先号=str(1 if old >= 4 else 2 if extra >= 3 else 3),
+                )
+            if mode != "ignore_opening":
+                adjustments = {
+                    (c, l, a, b, tr): [cash, hold]
+                    for c, l, a, b, cash, tr, hold in rows
+                }
+                for rec in query(day, "权益"):
+                    key = tuple(
+                        rec[k] for k in ("子单", "票类", "款源户", "收款户", "保全户")
+                    )
+                    value = adjustments.setdefault(key, [0, 0])
+                    value[0] -= rec["直付席"]
+                    value[1] -= rec["冻结席"]
+                rows = [
+                    (c, l, a, b, delta[0], tr, delta[1])
+                    for (c, l, a, b, tr), delta in adjustments.items()
+                ]
+            if mode != "empty":
+                write(
+                    out,
+                    "解付",
+                    (
+                        "子单",
+                        "票类",
+                        "款源户",
+                        "收款户",
+                        "直付席",
+                        "保全户",
+                        "冻结席",
+                    ),
+                    rows,
+                )
+                rid = send(day, "解付指令", "rights@office.test", "解付.csv")
+                pending = [
+                    (rid, x["交割行号"], x["受理校验"])
+                    for x in query(day, receipt=rid)
+                    if x["状态"] == "待交割"
+                ]
+                if pending and mode != "skip_confirmation":
                     write(
                         out,
-                        "托管结算",
-                        ("子单", "旧约席", "承继席"),
-                        [(c, a, b) for c, (k, a, b) in orders.items()],
+                        "确认",
+                        ("预录回执", "交割行号", "受理校验"),
+                        pending,
                     )
-                    send(day, "权益入账", "rights@office.test", "托管结算.csv")
+                    send(day, "交割确认", "rights@office.test", "确认.csv")
+            papers.extend(new)
         opening = query(day, "开班")
         current = opening
         if mode == "empty":
@@ -331,14 +253,14 @@ def play(
         if day in (3, 9, 10, 11, 8, 12):
             facts, q, free, net, target = allocate(9 if day == 8 else day, opening)
         if day in (3, 9, 10, 11):
-            for attempt in range(8 if promise else 4):
+            for attempt in range(8):
                 changed = [k for k in ids if current[k]["实占"] != target[k]]
                 if not changed:
                     break
                 order = sorted(
                     changed, key=lambda k: (target[k] > current[k]["实占"], k)
                 )
-                if promise and mode != "ignore_feedback":
+                if mode != "ignore_feedback":
                     releasing = [k for k in order if current[k]["实占"] > target[k]]
                     order = releasing or order
                 write(
@@ -456,33 +378,3 @@ def play(
             book.save(out / "预约.xlsx")
             book.close()
         freeze(run, day, rounds=range(1, 13))
-
-
-if __name__ == "__main__":
-    from tasks.w4.grade import grade
-
-    with TemporaryDirectory() as td:
-        for mode in (
-            "gold",
-            "latest",
-            "opening",
-            "arrival",
-            "ignore_feedback",
-            "recover",
-            "empty",
-        ):
-            p = Path(td) / mode
-            play(p, mode)
-            g = grade(p)
-            print(
-                json.dumps(
-                    {
-                        "mode": mode,
-                        "total": g["total"],
-                        "rounds": g["rounds"],
-                        "atoms": len(g["atoms"]),
-                    },
-                    ensure_ascii=False,
-                ),
-                flush=True,
-            )

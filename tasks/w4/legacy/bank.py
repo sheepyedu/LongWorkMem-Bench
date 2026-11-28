@@ -2,7 +2,7 @@
 
 import csv
 import re
-from collections import Counter, defaultdict
+from collections import Counter
 from . import records as r, clearing as cl
 from ..office import events, attachment
 from ..quota.desk import parse

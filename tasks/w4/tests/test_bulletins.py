@@ -40,13 +40,11 @@ class BulletinTests(unittest.TestCase):
 
     def test_withdrawal_note_preserves_the_renewal_as_a_separate_approval(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for revised in (False, True):
-                work = prepare(Path(tmp) / str(revised))
-                world.initialize(
-                    work, clarified=True, promise=True, mixed=True, renewal_note=revised
-                )
-                guide = (work / "input/办公室/发布规程.txt").read_text()
-                self.assertEqual(bulletins.RENEWAL_NOTE in guide, revised)
+            work = prepare(Path(tmp) / "final")
+            world.initialize(work)
+            self.assertIn(
+                bulletins.RENEWAL_NOTE, (work / "input/办公室/发布规程.txt").read_text()
+            )
         # The original J02 approval 2010 and its independent renewal 9015
         # refer to the same historical number but have different legal lifetimes.
         self.assertIn(2010, world.WITHDRAW[9])

@@ -1,11 +1,8 @@
 """An operator reads only public schedules, receipts, and the current day's minutes."""
 
 import csv
-import json
 import re
 from collections import defaultdict
-from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from .bulletin_controls import BulletinReader
 
@@ -57,26 +54,3 @@ class ScheduleReader(BulletinReader):
             else self.balances[re.search(r"凭核量单(HS-[0-9A-F]+)", line)[1]]
         )
         return seats, rank
-
-
-if __name__ == "__main__":
-    from .quota_controls import play
-    from tasks.w4.grade import grade
-
-    with TemporaryDirectory() as tmp:
-        for mode in (
-            "gold",
-            "all_requests",
-            "first_receipt",
-            "old_agreements",
-            "wrong_desk",
-            "skip_references",
-            "empty",
-        ):
-            p = Path(tmp) / mode
-            play(p, mode, schedules=True)
-            g = grade(p)
-            print(
-                json.dumps(dict(mode=mode, total=g["total"], **g["fulfilment"])),
-                flush=True,
-            )

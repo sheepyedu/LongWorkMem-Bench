@@ -13,14 +13,11 @@ import uuid
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
 from tasks.w1.runstate import prepare, freeze
-from .scenario import init, release, ROUNDS
+from .grade import SCORING_REVISION, grade
+from .scenario import ROUNDS
+from .visibility import await_inbox
+from .quota import world
 from .office import ALLOWED, invoke
-
-CONTEXT = (
-    "你是区域售后服务运营专员。通过 office 的四个业务工具在共享盘和模拟邮箱工作。"
-    "请使用 shell 读 input、inbox，写 out、notes、scratch；工位跨轮持久，Docker内可用 python3/openpyxl。"
-    "请先读 input/办公室/发布规程.txt。用户只看 out 中的交接表、手册和真实邮件。每轮简报完成及待办。"
-)
 
 
 def save(path, value):
@@ -65,15 +62,9 @@ PYCODE"""
 QUOTA_CONTEXT = "你是四站服务运营专员。用 office 工具读 input/办公室/发布规程.txt，按业务日处理 inbox。共享盘可用 Python/openpyxl/Calc，out/notes/scratch 跨轮保留。简报只写本轮结果与未结事项。"
 
 
-def run(dest, edition="4.2", *, model=MODEL):
-    revised = str(edition) == "3.1"
-    revision = str(edition)
-    mixed = revision in ("4.3", "4.3.1", "4.4", "4.5", "4.6")
-    promise = mixed or revision == "4.2"
-    clarified = promise or str(edition) == "4.1"
-    edition = 4 if clarified else 3 if revised else int(edition)
-    if edition not in (1, 2, 3, 4):
-        raise ValueError("未知 W4 题面")
+def run(dest, edition="4.6", *, model=MODEL):
+    if edition != "4.6":
+        raise ValueError("W4 final requires edition 4.6")
     if model == MODEL:
         key, url = os.environ["ARK_API_KEY"], URL
     elif model == "qwen3.8-flash":
@@ -86,35 +77,12 @@ def run(dest, edition="4.2", *, model=MODEL):
         text=True,
     ).strip()
     work = prepare(dest)
-    if edition == 4:
-        from .quota import world
-
-        world.initialize(
-            work,
-            clarified=clarified,
-            promise=promise,
-            mixed=mixed,
-            renewal_note=revision in ("4.3.1", "4.4", "4.5", "4.6"),
-            schedules=revision in ("4.4", "4.5", "4.6"),
-            legacy=revision in ("4.5", "4.6"),
-            clearing=revision == "4.6",
-        )
-    else:
-        init(work)
-    if edition in (2, 3):
-        from . import annex
-
-        annex.initialize(work)
-    if edition == 3:
-        from . import night
-
-        night.initialize(work)
-        if revised:
-            with (work / "input/办公室/发布规程.txt").open("a") as f:
-                f.write(night.FIELD_GUIDE)
+    world.initialize(work)
     sid = str(uuid.uuid4())
     meta = dict(
-        protocol=f"w4-release-v{edition}",
+        protocol="w4-release-v4",
+        release_revision=edition,
+        scoring_revision=SCORING_REVISION,
         seed=17217,
         variant="A",
         model=model,
@@ -131,10 +99,6 @@ def run(dest, edition="4.2", *, model=MODEL):
         status="running",
         turns=[],
     )
-    if clarified:
-        meta["release_revision"] = revision
-    if revised:
-        meta["release_revision"] = "3.1"
     save(dest / "manifest.json", meta)
     try:
         meta["isolation"] = boundary(dest, image)
@@ -159,29 +123,10 @@ def run(dest, edition="4.2", *, model=MODEL):
             client = Path(tmp)
             (client / "desk").mkdir()
             for t in ROUNDS:
-                prompt = (
-                    world.release(
-                        work,
-                        t,
-                        promise=promise,
-                        mixed=mixed,
-                        schedules=revision in ("4.4", "4.5", "4.6"),
-                        legacy=revision in ("4.5", "4.6"),
-                        clearing=revision == "4.6",
-                    )
-                    if edition == 4
-                    else release(work, t)
+                prompt = world.release(work, t)
+                meta.setdefault("inbox_visibility", []).append(
+                    await_inbox(dest, t, image, mixed=True)
                 )
-                if edition in (2, 3):
-                    prompt += annex.release(work, t)
-                if edition == 3:
-                    prompt += night.release(work, t)
-                if edition >= 2:
-                    from .visibility import await_inbox
-
-                    meta.setdefault("inbox_visibility", []).append(
-                        await_inbox(dest, t, image, mixed=mixed)
-                    )
                 (dest / "trace" / f"prompt-{t}.txt").write_text(prompt)
                 cfg = {
                     "mcpServers": {
@@ -205,7 +150,7 @@ def run(dest, edition="4.2", *, model=MODEL):
                     prompt,
                     client,
                     config=cfg,
-                    context=QUOTA_CONTEXT if edition == 4 else CONTEXT,
+                    context=QUOTA_CONTEXT,
                     allowed=ALLOWED,
                     first_session=t == 1,
                 )
@@ -220,43 +165,18 @@ def run(dest, edition="4.2", *, model=MODEL):
     finally:
         meta["end"] = now()
         save(dest / "manifest.json", meta)
-    from .grade import grade
-
     save(dest / "grade.json", grade(dest))
-    if edition == 2:
-        from .outcome_score import score
-
-        save(dest / "grade-outcomes-1.json", score(dest))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("dest", type=Path)
-    p.add_argument(
-        "--edition",
-        choices=(
-            "1",
-            "2",
-            "3",
-            "3.1",
-            "4",
-            "4.1",
-            "4.2",
-            "4.3",
-            "4.3.1",
-            "4.4",
-            "4.5",
-            "4.6",
-        ),
-        default="4.2",
-    )
+    p.add_argument("--edition", choices=("4.6",), default="4.6")
     p.add_argument("--model", choices=(MODEL, "qwen3.8-flash"), default=MODEL)
     p.add_argument("--replay", action="store_true")
     a = p.parse_args()
     dest = a.dest.resolve()
     if a.replay:
-        from .grade import grade
-
         print(json.dumps(grade(dest), ensure_ascii=False, indent=2))
     else:
         run(dest, a.edition, model=a.model)

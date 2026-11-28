@@ -1,10 +1,10 @@
-"""Signed movement receipts and customer service schedules used by edition 4.4."""
+"""Signed movement receipts and schedules for customer authorizations."""
 
 from collections import defaultdict
 from hashlib import sha256
 
 from . import bulletins, world
-from ..annex import csvfile
+from ..scenario import csvfile
 
 DESKS = ("现场预约", "接驳预约", "入场培训")
 TIERS = ("常规", "预约保障", "联合保障", "应急接续")

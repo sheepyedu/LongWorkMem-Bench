@@ -1,11 +1,9 @@
 """Public filing cabinet and dated station releases for the contract migration."""
 
-import csv
 from collections import defaultdict
 from datetime import datetime, timedelta
-from pathlib import Path
 from openpyxl import Workbook
-from ..annex import csvfile
+from ..scenario import csvfile
 from ..scenario import put
 from ..quota import world
 from . import records as r
@@ -340,11 +338,11 @@ NOTES = {
 }
 
 
-def prompt(day, *, clearing=False):
+def prompt(day):
     msg = f"6月{day}日。" + world.PROMPTS[day - 1] + NOTES.get(day, "")
-    if clearing and day in (2, 7):
+    if day in (2, 7):
         msg += "本班借阅法务卷也须接收，含让与原件和付款委托。"
-    if clearing and day in (9, 10, 11):
+    if day in (9, 10, 11):
         msg += (
             "本日按新增结算专章办理两场让与、解付和真实交割，用最终直付席编制现场专签。"
         )

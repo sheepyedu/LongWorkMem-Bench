@@ -11,19 +11,12 @@ class SignedSchedulesTest(unittest.TestCase):
     def test_public_attachments_reconstruct_every_authorization(self):
         with TemporaryDirectory() as tmp:
             work = prepare(Path(tmp) / "run")
-            world.initialize(
-                work,
-                clarified=True,
-                promise=True,
-                mixed=True,
-                renewal_note=True,
-                schedules=True,
-            )
+            world.initialize(work)
             reader = ScheduleReader()
             actual = {}
             references = set()
             for day in range(1, 13):
-                world.release(work, day, promise=True, mixed=True, schedules=True)
+                world.release(work, day)
                 folder = work / "inbox" / f"06-{day:02}"
                 for p in (folder / "核量附件").glob("*客户申请.csv"):
                     rows = read_rows(p)

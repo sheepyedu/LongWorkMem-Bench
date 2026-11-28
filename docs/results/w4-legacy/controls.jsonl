@@ -1,7 +1,0 @@
-{"mode": "gold", "total": 100.0, "rights": {"correct": 288, "applicable": 288}, "seats": {"customer_days_correct": 48, "customer_days": 48, "customers_always_correct": 12, "customers": 12}}
-{"mode": "winners_only", "total": 86.8988, "rights": {"correct": 247, "applicable": 288}, "seats": {"customer_days_correct": 39, "customer_days": 48, "customers_always_correct": 5, "customers": 12}}
-{"mode": "latest_only", "total": 89.6053, "rights": {"correct": 245, "applicable": 288}, "seats": {"customer_days_correct": 40, "customer_days": 48, "customers_always_correct": 7, "customers": 12}}
-{"mode": "submit_time", "total": 81.158, "rights": {"correct": 190, "applicable": 288}, "seats": {"customer_days_correct": 38, "customer_days": 48, "customers_always_correct": 5, "customers": 12}}
-{"mode": "duplicate_parent", "total": 89.674, "rights": {"correct": 271, "applicable": 288}, "seats": {"customer_days_correct": 36, "customer_days": 48, "customers_always_correct": 3, "customers": 12}}
-{"mode": "ignore_clearing", "total": 94.7655, "rights": {"correct": 266, "applicable": 288}, "seats": {"customer_days_correct": 44, "customer_days": 48, "customers_always_correct": 8, "customers": 12}}
-{"mode": "empty", "total": 0, "rights": {"correct": 0, "applicable": 288}, "seats": {"customer_days_correct": 0, "customer_days": 48, "customers_always_correct": 0, "customers": 12}}

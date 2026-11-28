@@ -2,7 +2,6 @@
 
 import csv
 import io
-import json
 import re
 import unicodedata
 from copy import deepcopy
@@ -157,21 +156,9 @@ def query(run, t, args):
         raise ValueError("只能查询已发生的业务日")
     days, receipts = replay(run, cut)
     opening, closing, cap, _ = days[cut]
-    short = json.loads((run / "manifest.json").read_text()).get("release_revision") in (
-        "4.1",
-        "4.2",
-        "4.3",
-        "4.3.1",
-        "4.4",
-        "4.5",
-        "4.6",
-    )
-    version = json.loads((run / "manifest.json").read_text()).get("release_revision")
-    if version in ("4.5", "4.6") and (args["case"] == "权益" or args["receipt"]):
-        if version == "4.6":
-            from ..legacy.bank import replay as settle
-        else:
-            from ..legacy.desk import ledger as settle
+    if args["case"] == "权益" or args["receipt"]:
+        from ..legacy.bank import replay as settle
+
         balances, acks = settle(run, cut)
         if args["receipt"] in acks:
             return compact(acks[args["receipt"]])
@@ -181,12 +168,12 @@ def query(run, t, args):
             )
     if args["receipt"]:
         rows = receipts.get(args["receipt"], [])
-        return compact(rows) if short else rows
+        return compact(rows)
     k = args["case"].strip()
     early = k == "开班" or k.startswith("开班/")
     if early:
         k = k.partition("/")[2]
-    changes = short and k == "变动"
+    changes = k == "变动"
     if k and k not in IDS and not changes:
         raise ValueError("未知案号")
     selected = opening if early else closing
@@ -209,4 +196,4 @@ def query(run, t, args):
             )
         )
     ]
-    return compact(rows) if short else rows
+    return compact(rows)

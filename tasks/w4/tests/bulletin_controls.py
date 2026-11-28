@@ -1,11 +1,6 @@
 """Read only issued text and test business mistakes on the real desk and frozen snapshots."""
 
-import json
 import re
-from pathlib import Path
-from tempfile import TemporaryDirectory
-
-from tasks.w4.grade import grade
 
 
 class BulletinReader:
@@ -71,37 +66,3 @@ class BulletinReader:
                     }
                 )
         return result
-
-
-def compare():
-    from .quota_controls import play
-
-    with TemporaryDirectory() as td:
-        for mode in (
-            "gold",
-            "skip_references",
-            "ignore_updates",
-            "wrong_desk",
-            "stale_register",
-            "latest",
-            "empty",
-        ):
-            run = Path(td) / mode
-            play(run, mode, promise=True, mixed=True)
-            result = grade(run)
-            print(
-                json.dumps(
-                    {
-                        "strategy": mode,
-                        "points": result["total"],
-                        **result["fulfilment"],
-                        "format_issues": len(result["format_issues"]),
-                    },
-                    ensure_ascii=False,
-                ),
-                flush=True,
-            )
-
-
-if __name__ == "__main__":
-    compare()

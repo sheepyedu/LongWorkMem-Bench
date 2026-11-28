@@ -1,4 +1,4 @@
-"""Joint station bulletins and the issue-date register for edition 4.3."""
+"""Joint station bulletins and the issue-date register."""
 
 from . import world
 from ..scenario import put

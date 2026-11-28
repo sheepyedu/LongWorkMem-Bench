@@ -139,7 +139,7 @@ if __name__ == "__main__":
             "empty",
         ):
             p = Path(tmp) / mode
-            play(p, mode, clearing=True)
+            play(p, mode)
             score = grade(p)
             print(
                 json.dumps(

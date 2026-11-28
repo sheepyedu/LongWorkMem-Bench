@@ -11,8 +11,8 @@ from pathlib import Path
 from tasks.transcript import enc, lines, result_text
 from .grade import grade
 from .office import ALLOWED, TOOLS, events
-from .pilot import CONTEXT, QUOTA_CONTEXT
-from .scenario import PROMPTS, ROUNDS
+from .pilot import QUOTA_CONTEXT
+from .scenario import ROUNDS
 
 
 def summary_body(text, turn, synthetic):
@@ -38,33 +38,10 @@ def audit(run):
     ):
         raise ValueError("Only a completed twelve-turn play has a formal audit")
     score = grade(run)
-    from .annex import NOTICES
+    from .legacy.materials import prompt
 
-    from .night import NOTICES as NIGHT
-
-    public = [
-        f"6月{i}日。"
-        + PROMPTS[i - 1]
-        + (
-            NOTICES.get(i, "")
-            if meta["protocol"] in ("w4-release-v2", "w4-release-v3")
-            else ""
-        )
-        + (NIGHT.get(i, "") if meta["protocol"] == "w4-release-v3" else "")
-        for i in ROUNDS
-    ]
-    context = CONTEXT
-    if meta["protocol"] == "w4-release-v4":
-        from .quota.world import PROMPTS as quota_prompts
-
-        public = [f"6月{i}日。" + quota_prompts[i - 1] for i in ROUNDS]
-        if meta.get("release_revision") in ("4.5", "4.6"):
-            from .legacy.materials import prompt
-
-            public = [
-                prompt(t, clearing=meta["release_revision"] == "4.6") for t in ROUNDS
-            ]
-        context = QUOTA_CONTEXT
+    public = [prompt(t) for t in ROUNDS]
+    context = QUOTA_CONTEXT
     # Bind special Claude Code user messages to both the native compaction event
     # and the earlier provider-generated summary. Ordinary user prompts remain exact.
     synthetic = {}

@@ -9,7 +9,7 @@ description: 为 LongWorkMem-Bench 的 Work 类设计长程办公和业务流程
 
 Work 题在选题与冻结前使用[专业任务机制与 W4 回归检查](references/work-outcomes.md)，先用真实业务结果验证简化策略排序，再确定主分。
 
-涉及跨文档证据、候补历史、迁移保护或文件名扣分时，先使用[跨文档履约验收](references/cross-document-fulfilment.md)。
+设计跨文档题时使用[跨文档履约验收](references/cross-document-fulfilment.md)。强模型触顶时，按 [W4 的加难与校准方法](references/fulfilment-difficulty.md)选择会改变真实交付的规则，再用单因素对照验证。
 
 ## 1. 从晚期决策倒推早期材料
 

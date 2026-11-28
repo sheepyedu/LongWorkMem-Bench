@@ -18,7 +18,9 @@ class QuotaTest(unittest.TestCase):
             root = Path(td) / "run"
             work = prepare(root)
             world.initialize(work)
-            (root / "manifest.json").write_text('{"protocol":"w4-release-v4"}')
+            (root / "manifest.json").write_text(
+                '{"protocol":"w4-release-v4","release_revision":"4.6"}'
+            )
 
             def batch(rid, rev, n):
                 p = work / "out/a.csv"
@@ -34,13 +36,14 @@ class QuotaTest(unittest.TestCase):
                         "recipient": "quota@office.test",
                     },
                 )
-                return invoke(
+                ack = invoke(
                     root,
                     3,
                     None,
                     "receipt_query",
                     {"case": "", "as_of": "", "receipt": m["receipt"]},
-                )[0]
+                )
+                return dict(zip(ack["列"], ack["行"][0]))
 
             self.assertEqual(batch("a", 1, 0)["原因"], "承运回传")
             self.assertTrue(batch("a", 1, 0)["重复"])
@@ -74,7 +77,9 @@ class QuotaTest(unittest.TestCase):
             play(root)
             g = score(root)
             self.assertEqual(g["total"], 100)
-            self.assertLess(max(a["maximum"] for a in g["atoms"]), 0.6)
+            self.assertEqual(
+                g["redeemable_rights"], {"correct": 576, "applicable": 576}
+            )
             p = root / "snapshots/10/调度.csv"
             data = list(csv.reader(p.read_text().splitlines()))
             data[1][data[0].index("兑入")] = "999"
@@ -88,13 +93,18 @@ class QuotaTest(unittest.TestCase):
     def test_compact_interface_and_early_customer_notice(self):
         with TemporaryDirectory() as td:
             root = Path(td) / "gold"
-            play(root, clarified=True)
+            play(root)
             g = score(root)
-            self.assertEqual((g["version"], g["total"]), ("release-v4.1", 100))
+            self.assertEqual((g["version"], g["total"]), ("release-v4.6", 100))
             from tasks.w4.office import events
 
+            target = next(
+                x["case"]
+                for x in g["atoms"]
+                if x["field"] == "通知" and x["expected"] == "解释"
+            )
             for e in events(root, 11):
-                if e["turn"] == 11 and e["subject"] == "J02":
+                if e["turn"] == 11 and e["subject"] == target:
                     e["sequence"] = 0
                     (root / "mail/11" / e["receipt"] / "event.json").write_text(
                         json.dumps(e)
@@ -103,7 +113,7 @@ class QuotaTest(unittest.TestCase):
             lost = [
                 x["id"] for x in score(root)["atoms"] if x["earned"] != x["maximum"]
             ]
-            self.assertEqual(lost, ["R11/J02/办后才通知"])
+            self.assertEqual(lost, [f"R11/{target}/办后才通知"])
             v = invoke(
                 root,
                 4,

@@ -8,7 +8,7 @@ import unittest
 
 from tasks.w1.runstate import prepare
 from tasks.w4.pilot import boundary
-from tasks.w4.scenario import init
+from tasks.w4.quota.world import initialize
 
 
 @unittest.skipUnless(
@@ -19,7 +19,10 @@ class DockerTest(unittest.TestCase):
         with TemporaryDirectory(dir=os.environ["W4_TEST_ROOT"]) as tmp:
             run = Path(tmp) / "check"
             work = prepare(run)
-            init(work)
+            initialize(work)
+            (run / "manifest.json").write_text(
+                '{"protocol":"w4-release-v4","release_revision":"4.6"}'
+            )
             img = subprocess.check_output(
                 [
                     "docker",
@@ -62,10 +65,10 @@ class DockerTest(unittest.TestCase):
             call(10, "draft", **args)
             ref = call(10, "deliver", **args)["receipt"]
             call(11, "shell", command="echo new > out/service.md")
-            got = call(12, "receipt_query", case="U01", as_of="10", receipt=ref)
-            self.assertEqual(
-                [(e["status"], e["payload"]) for e in got], [("待确认", "old\n")]
-            )
+            payload = run / "mail/10" / ref / "payload"
+            self.assertEqual(payload.read_text(), "old\n")
+            got = call(12, "receipt_query", case="J01", as_of="10", receipt="")
+            self.assertEqual(dict(zip(got["列"], got["行"][0]))["案号"], "J01")
             self.assertTrue(
                 rpc(
                     10,

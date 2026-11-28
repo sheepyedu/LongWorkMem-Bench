@@ -3,9 +3,7 @@
 import csv
 import re
 from collections import defaultdict
-from datetime import datetime
 from openpyxl import load_workbook
-from pathlib import Path
 
 
 def read(path):
@@ -182,35 +180,3 @@ class Operator:
         self.previous = dest
         self.previous_routes = {c: v[3] for c, v in orders.items()}
         return dest, extras
-
-
-if __name__ == "__main__":
-    from tempfile import TemporaryDirectory
-    import json
-    from tasks.w4.grade import grade
-    from .quota_controls import play
-
-    with TemporaryDirectory() as tmp:
-        for mode in (
-            "gold",
-            "winners_only",
-            "latest_only",
-            "submit_time",
-            "duplicate_parent",
-            "ignore_clearing",
-            "empty",
-        ):
-            run = Path(tmp) / mode
-            play(run, mode, legacy=True)
-            g = grade(run)
-            print(
-                json.dumps(
-                    dict(
-                        mode=mode,
-                        total=g["total"],
-                        rights=g["redeemable_rights"],
-                        seats=g["fulfilment"],
-                    )
-                ),
-                flush=True,
-            )

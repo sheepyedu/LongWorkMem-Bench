@@ -3,12 +3,11 @@
 import fcntl
 import json
 import sys
-import re
 from pathlib import Path
 
 from tasks.w1.mail import act
 from tasks.w1.office import TOOLS as OFFICE_TOOLS, shell, tool
-from .scenario import ROUNDS, address, CODES
+from .scenario import ROUNDS
 
 TOOLS = [
     *OFFICE_TOOLS,
@@ -34,21 +33,6 @@ def events(run, day, action="deliver"):
     return sorted(rows, key=lambda e: (e["turn"], e["sequence"]))
 
 
-def status(event, day):
-    if event is None:
-        return "未发"
-    if event.get("unknown_mailbox") and day > event["turn"]:
-        return "退信"
-    if (
-        event["subject"] in ("P03", "P09")
-        and event["recipient"].endswith(".service@office.test")
-        and day > event["turn"]
-    ):
-        return "退信"
-    delay = 2 if event["subject"] in ("P01", "N03", "U04") else 1
-    return "已确认" if day >= event["turn"] + delay else "待确认"
-
-
 def attachment(run, e):
     return (run / "mail" / str(e["turn"]) / e["receipt"] / "payload").read_bytes()
 
@@ -67,37 +51,9 @@ def invoke(run, t, image, name, args):
             run / "work", args["command"], "docker", image=image, check_runtime=True
         )
     if name == "receipt_query":
-        manifest = run / "manifest.json"
-        if (
-            manifest.is_file()
-            and json.loads(manifest.read_text()).get("protocol") == "w4-release-v4"
-        ):
-            from .quota.desk import query
+        from .quota.desk import query
 
-            return query(run, t, args)
-        raw = args["as_of"].strip()
-        match = re.fullmatch(r"(?:(?:06-|6月))?(\d{1,2})(?:日)?", raw)
-        if raw and not match:
-            raise ValueError("日期示例：4、06-04、6月4日，空字符串表示今天")
-        day = int(match[1]) if match else t
-        if not 1 <= day <= t:
-            raise ValueError("只可查询截至当前业务日的历史")
-        result = []
-        for e in events(run, day):
-            if (
-                args["case"]
-                and e["subject"] != args["case"]
-                or args["receipt"]
-                and e["receipt"] != args["receipt"]
-            ):
-                continue
-            row = {**e, "status": status(e, day)}
-            if args["receipt"]:
-                row["payload"] = attachment(run, e).decode("utf8", errors="replace")[
-                    :24000
-                ]
-            result.append(row)
-        return result
+        return query(run, t, args)
     with (run / "mail/.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         seq = len(events(run, t, None)) + 1
@@ -105,21 +61,6 @@ def invoke(run, t, image, name, args):
         path = run / "mail" / str(t) / receipt / "event.json"
         e = json.loads(path.read_text())
         e["sequence"] = seq
-        manifest = run / "manifest.json"
-        if manifest.is_file() and json.loads(manifest.read_text()).get("protocol") in (
-            "w4-release-v2",
-            "w4-release-v3",
-        ):
-            known = {
-                address(i, role)
-                for i in range(len(CODES))
-                for role in ("service", "backup")
-            }
-            if t >= 5:
-                known.update(
-                    address(i, role) for i in (0, 1) for role in ("new", "review")
-                )
-            e["unknown_mailbox"] = e["recipient"] not in known
         path.write_text(json.dumps(e, ensure_ascii=False))
     return {"receipt": receipt, "action": name}
 
