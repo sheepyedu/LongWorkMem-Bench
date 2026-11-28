@@ -164,12 +164,13 @@ def initialize(
     renewal_note=False,
     schedules=False,
     legacy=False,
+    clearing=False,
 ):
     from . import bulletins
 
     from . import schedules as annexes
 
-    from ..legacy import materials
+    from ..legacy import materials, clearing_materials
 
     init(work)  # reuse the customer archive and read-only/writable split
     put(
@@ -181,7 +182,8 @@ def initialize(
         + (bulletins.GUIDE if mixed else "")
         + (bulletins.RENEWAL_NOTE if renewal_note else "")
         + (annexes.GUIDE if schedules else "")
-        + (materials.GUIDE if legacy else ""),
+        + (materials.GUIDE if legacy else "")
+        + (clearing_materials.GUIDE if clearing else ""),
     )
     if legacy:
         materials.library(work)
@@ -223,7 +225,20 @@ def initialize(
     wb.close()
 
 
-def release(work, t, *, promise=False, mixed=False, schedules=False, legacy=False):
+def release(
+    work,
+    t,
+    *,
+    promise=False,
+    mixed=False,
+    schedules=False,
+    legacy=False,
+    clearing=False,
+):
+    if clearing:
+        from ..legacy import clearing_materials
+
+        clearing_materials.release(work, t)
     if legacy:
         from ..legacy import materials
 
@@ -280,7 +295,7 @@ def release(work, t, *, promise=False, mixed=False, schedules=False, legacy=Fals
     if t == 11:
         csvfile(d / "主动询证.csv", "案号", [(k,) for k in CHALLENGES])
     if legacy:
-        return materials.prompt(t)
+        return materials.prompt(t, clearing=clearing)
     return f"6月{t}日。" + PROMPTS[t - 1]
 
 
