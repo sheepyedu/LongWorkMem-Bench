@@ -1,6 +1,0 @@
-turn,requests,input,output,cached_input,missing_usage,native_compactions,MCP_calls,client_rejected,shell_nonzero,publish_calls,new_receipts,checks,max_points,points
-1,34,1506867,40756,1434880,0,0,39,1,2,0,0,21,12.0,12.0
-2,22,1935973,26965,1899392,0,0,24,0,2,0,0,72,12.0,12.0
-3,14,1643685,16956,1620608,0,0,15,0,0,0,0,25,15.0,15.0
-4,23,3318596,21376,3286656,0,0,27,0,0,2,2,68,29.0,29.0
-5,23,1255710,25893,1222784,0,1,26,0,1,2,0,132,32.0,23.0

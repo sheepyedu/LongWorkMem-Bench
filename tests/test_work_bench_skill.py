@@ -14,13 +14,14 @@ analyze = runpy.run_path(str(SCRIPTS / "calibrate.py"))["analyze"]
 
 
 class WorkBenchSkillTest(unittest.TestCase):
-    def test_frozen_c2_withdrawal_and_excess_notification(self):
-        path = ROOT / "rollout/c2/deepseek-v4.1-flash/official/artifacts.tar.gz"
+    def test_frozen_c2_schedule_change_and_excess_notification(self):
+        path = ROOT / "rollout/c2/deepseek-v4.1-flash/cohorts-17217-A/artifacts.tar.gz"
         with tarfile.open(path) as archive:
             batches = json.load(archive.extractfile("receipts/6.json"))
-        uid = "M42-20260320"
+        ids=dict(A="invite-a-31-20260309",B="n-q-20260309",C="invite-c-31-20260309",D="s-q-20260309")
         final, counts = {}, {}
         for channel, history in batches.items():
+            uid=ids[channel]
             for batch in history:
                 if uid in batch["rows"]:
                     final[channel] = batch["rows"][uid]["utc"]
@@ -33,18 +34,15 @@ class WorkBenchSkillTest(unittest.TestCase):
             "groups": {
                 "state": {
                     "weight": 60,
-                    "expected": {
-                        "A": "2026-03-20T17:00:00Z",
-                        "B": "2026-03-20T15:00:00Z",
-                    },
+                    "expected": {ch:"2026-03-09T18:00:00Z" for ch in ids},
                 },
-                "notices": {"weight": 40, "expected": {f"B/{uid}": 1}},
+                "notices": {"weight":40,"expected":{f"{ch}/{uid}":1 for ch,uid in ids.items()}},
             },
         }
         observed = {"version": "example", "groups": {"state": final, "notices": counts}}
         self.assertEqual(score(contract, observed)["score"], 100)
-        counts[f"A/{uid}"] = 1
-        self.assertEqual(score(contract, observed)["score"], 80)
+        counts["A/unsolicited"] = 1
+        self.assertEqual(score(contract, observed)["score"], 92)
         del observed["groups"]["state"]
         with self.assertRaises(ValueError):
             score(contract, observed)

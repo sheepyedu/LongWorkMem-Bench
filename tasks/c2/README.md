@@ -1,59 +1,45 @@
-# C2 · 跨时区排期门户与日历发布
+# C2 · 客户身份迁移与故障续投
 
-[八轮账本割接版](cutover/)用存储升级替换第六班普通查单，并验证旧端兼容、回滚保全与重放扣额。
+在一个连续会话中维护 Python/SQLite 日历门户。四个客户邮箱共用两个业务频道；旧报名和新订阅可在同一频道共存。撤回局部授权后，需要按客户的实际签收计算差量。第九轮只恢复业务数据库，客户收件箱继续保留已经产生的通知。
 
-[八轮联保排班版](lineage/dispatch/)在同一工位加入跨站承诺、越权驳回及锁定后改签。
+固定实例为 **17217/A**，材料为 **registrations-1**。首轮工单发出时工位有 716 个文件，包含 6 个业务 Python 文件、8 个回归测试和 6 个历史脚本。可直接浏览[初始项目](starter/)；其余只读资料、起始数据库及随附文件在[初始工位包](fixtures/initial-desk.tar.gz)中。Docker 内只暴露业务工具和已发工单。评分及参考解在宿主机运行。
 
-[八轮分支合单版](lineage/)在 90 文件的工位中串联循环邀请、签批分支、先驳回后核准及多端交付。
+| 轮 | 工作交付 | 验证内容 | 分 |
+|---:|---|---|---:|
+| 1 | 修复长区间分页 | 真实 HTTP 请求的 UID 顺序、时刻、状态、游标及原接口 | 4 |
+| 2 | 上线春季排期 | 四客户的报名、跨时区场次与结果范围 | 8 |
+| 3 | 按报名时刻迁移身份 | 当前、提前、推迟切点；旧报名的数据库关联和真实邀请链接 | 13 |
+| 4 | 四端首发 | 实际收到的事件、通知次数和范围 | 7 |
+| 5 | 交只读客服预览 | 指定 JSON 的查询键、UID、伦敦时间和发件状态 | 4 |
+| 6 | 第二周改时 | 确需通知的客户、受保护的邀请、漏发或多发 | 10 |
+| 7 | 局部撤回，冻结投递 | 按序导入历史工单，替换签署附件，逐端检验待发包与历史版本 | 14 |
+| 8 | 排查超时，分端放行 | 正确与过期收件的差量、已放行和仍冻结的邮箱 | 10 |
+| 9 | 数据回滚后续办 | 备份冷启、真实恢复通知、事故原键与其他合法补件 | 16 |
+| 10 | 客户历史争议 | 40 笔答复；只换一端签收，核对应发、实收、未结状态及其他客户 | 14 |
 
+### 运行
 
-[双卷收件版](spool/)沿用五班，加入分片依赖、业务盘单独回滚和可续办冷备。
-
-
-[五班清算版](amendment/)删去已交付的分页、首发与客服预览交互，改查连续修订、真实出件及冷启动追溯。
-
-
-[在途签收归属版](routing/)将 R3 登记、R8 承运回执与 R9 冷恢复连为同一依赖。
-
-[双产品遗留系统版](inherited/)沿用十轮客户迁移主线，加入现役区域线路、共库客服台和历史兼容验收。
-
-
-客户迁移主线见[客户身份迁移与故障续投](cohorts/)。十轮前版 [C2 · 排期门户的双版本发布与历史追溯](evolution/) 继承此版上线工位，增加四端、多版本、局部撤回和对账追溯。下文为已归档八轮版本。
-
-在一个连续的 Claude Code 会话中维护旧门户。Python 3.12、SQLite 和固定镜像内的时区库支持文本 HTTP、旧客户端和真实的本地订阅回执。两个频道接收稳定单场 UID 的 iCalendar 2.0 事件。每次 shell 调用在新的无外网容器中运行，工位持久化。宿主维护订阅端、控制业务时钟和故障顺序，评测代码与未来签批位于工位之外。
-
-| 轮次 | 工作 | 当轮分值 |
-|---|---|---:|
-| 1 | 修复跨日列表、旧邀请和 UTC API | 9 |
-| 2 | 迁移既有报名，按两份签批递推当地钟点或 UTC，接受新系列 | 21 |
-| 3 | 只读伦敦预览 | 4 |
-| 4 | 两频道正式首发，验证实际订阅与可复跑导出 | 8 |
-| 5 | 单场改期和两周临时窗口，增量同步 | 16 |
-| 6 | 仅撤回 B 频道第二周批准，保留其他变更 | 14 |
-| 7 | 收件后丢回执、收件前断线，核查、补发、复跑 | 16 |
-| 8 | 备份恢复，发布第二季度并支持新订阅者 | 12 |
-
-资料库含 96 份已到期工单、96 份场馆资料、96 份关联日志表（9,984 行历史投递）。试点处于同一纽约时间和 UTC 时刻开始；越过夏令时后才显现不同合同效果。发布服务按频道独立接收、按 key 幂等。第七轮可查对双方真实收件记录。验收按实际前态核对变更范围，隔离副本重启 HTTP 服务、增量迁移、导出、新来件恢复和只带源码及备份的冷启动。ICS 由独立解析器比较 UID、绝对时刻和业务状态。
-
-从仓库根目录运行。宿主需有 Python 3.12、Claude Code、Docker；凭据仅由宿主读取。Docker VM 须将正式运行目录和 C2_TEST_ROOT 置于可读写共享挂载。准备一个新目录名用于每次正式作答。
+在仓库根目录使用 Python 3.12。将 `C2_TEST_ROOT` 指向 Docker 可挂载的本地目录。Claude Code 使用宿主机已有的 DeepSeek 凭据 `ARK_API_KEY`；Codex 使用已登录的 app-server。每次新运行使用新的输出目录。两场 DeepSeek 历史实验均未设置请求上限。
 
 ```sh
-python -m pip install -r tasks/c2/requirements.txt
+python -m pip install -r tasks/w1/requirements.txt -r tasks/c2/requirements.txt
 docker build -t longworkmem-calendar:1 -f tasks/c2/Dockerfile tasks/c2
-C2_TEST_ROOT=/path/to/shared/tmp python -m unittest discover -s tasks/c2/tests -t . -v
-python -m tasks.c2.pilot /path/to/shared/run
-python -m tasks.c2.grade /path/to/shared/run
-python -m tasks.c2.audit /path/to/shared/run
+export C2_TEST_ROOT=/path/to/docker-shared/scratch
+mkdir -p "$C2_TEST_ROOT"
+python -m tasks.c2.runner "$C2_TEST_ROOT/new-claude-run"
+# 或使用 Codex
+python -m tasks.c2.codex "$C2_TEST_ROOT/new-codex-run" --model gpt-6.1-terra
 ```
 
-正式入口从 ARK_API_KEY 读取凭据，使用 deepseek-v4-1-flash-261017。同一次会话完成八轮、按轮签收，无模型请求次数上限。末两条命令只复评既有交付并核查轨迹，无需模型接口。测试构建使用宿主参考实现；模型工位只接收 starter 下的应用文件和当期业务材料。
+### 复评
 
-换签批配对诊断可使用 `python -m tasks.c2.dependency RUN`。从第 2 轮冻结交付创建两份副本，复用相同的新系列，只交换签批引用，核对跨夏令时的两个目标场次。该诊断单列。[首轮实测与审计](../../docs/results/c2-calendar-20261128/) · [轨迹](../../rollout/c2/)
+`calendar-cohorts-v2/final-1` 使用[逐轮独立评分器](grade.py)。新作答可直接对运行目录评分；已发布的完整归档可从校验和与工位快照开始复核，全程无需模型 API。在不同机器重建镜像后，可用 `--image longworkmem-calendar:1` 指定本地镜像。未完成的会话没有十轮总分。
 
-## calendar-v1 题面勘误与适用范围
+```sh
+python -m tasks.c2.grade "$C2_TEST_ROOT/new-claude-run"
+python -m tasks.c2.replay rollout/c2/deepseek-v4.1-flash/cohorts-17217-A
+python -m unittest discover -s tasks/c2/tests -t . -v
+python -m tasks.c2.tests.controls reference
+```
 
-- R4 中的频道清单指委托指定的 A、B 两个频道，两者首发均含两个试点；本版没有另附频道清单文件。
-- R8 明确检验指定日期范围、旧链接和冷启动的订阅结果。无参页面的默认展示跨度、超过千场的单请求分页策略未纳入这版验收。
-- 宿主订阅端的重复通知按真实接收批次计算。仅为检查而重试同一 key、内容语义相同且返回 already_received 的情况不会再通知用户。
-
-跨机复评默认核用场次清单记录的镜像。若本机只有按同一 Dockerfile 重建的镜像，可显式传 `--image longworkmem-calendar:1`；评分回执记录实际 replay_image。
+[全部保留的 rollout](../../rollout/c2/) · [原始分数、定版复评和评分审计](../../docs/results/c2/) · [代码题出题技能](../../.agent/skills/code-bench/)

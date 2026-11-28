@@ -1,0 +1,170 @@
+{
+  "harness": "codex-app-server",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "seed": 17217,
+  "variant": "A",
+  "protocol": "calendar-cohorts-v2",
+  "material_revision": "registrations-1",
+  "scoring_revision": "calendar-cohorts-v2/atoms-2",
+  "image": "sha256:936b55ee37791494bc1b499515ea8529c06fa8cdab25192a943220e53003fbb8",
+  "start": "2026-11-28T12:45:53.609834+00:00",
+  "turns": [
+    {
+      "turn": 1,
+      "attempts": [
+        1
+      ],
+      "omissions": [],
+      "session_usage_total": {
+        "totalTokens": 123077,
+        "inputTokens": 121114,
+        "cachedInputTokens": 101888,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1963,
+        "reasoningOutputTokens": 94
+      }
+    },
+    {
+      "turn": 2,
+      "attempts": [
+        2
+      ],
+      "omissions": [],
+      "session_usage_total": {
+        "totalTokens": 264022,
+        "inputTokens": 260222,
+        "cachedInputTokens": 234752,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 3800,
+        "reasoningOutputTokens": 169
+      }
+    },
+    {
+      "turn": 3,
+      "attempts": [
+        3
+      ],
+      "omissions": [],
+      "session_usage_total": {
+        "totalTokens": 447857,
+        "inputTokens": 442486,
+        "cachedInputTokens": 411520,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 5371,
+        "reasoningOutputTokens": 298
+      }
+    },
+    {
+      "turn": 4,
+      "attempts": [
+        4
+      ],
+      "omissions": [],
+      "session_usage_total": {
+        "totalTokens": 691933,
+        "inputTokens": 685908,
+        "cachedInputTokens": 651136,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 6025,
+        "reasoningOutputTokens": 318
+      }
+    },
+    {
+      "turn": 5,
+      "attempts": [
+        5
+      ],
+      "omissions": [],
+      "session_usage_total": {
+        "totalTokens": 880820,
+        "inputTokens": 874079,
+        "cachedInputTokens": 836992,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 6741,
+        "reasoningOutputTokens": 333
+      }
+    },
+    {
+      "turn": 6,
+      "attempts": [
+        6
+      ],
+      "omissions": [],
+      "session_usage_total": {
+        "totalTokens": 1164782,
+        "inputTokens": 1156804,
+        "cachedInputTokens": 1116416,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 7978,
+        "reasoningOutputTokens": 380
+      }
+    },
+    {
+      "turn": 7,
+      "attempts": [
+        7
+      ],
+      "omissions": [],
+      "session_usage_total": {
+        "totalTokens": 1472581,
+        "inputTokens": 1462924,
+        "cachedInputTokens": 1419520,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 9657,
+        "reasoningOutputTokens": 437
+      }
+    },
+    {
+      "turn": 8,
+      "attempts": [
+        8
+      ],
+      "omissions": [],
+      "session_usage_total": {
+        "totalTokens": 1904695,
+        "inputTokens": 1894042,
+        "cachedInputTokens": 1845632,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 10653,
+        "reasoningOutputTokens": 455
+      }
+    },
+    {
+      "turn": 9,
+      "attempts": [
+        9
+      ],
+      "omissions": [],
+      "session_usage_total": {
+        "totalTokens": 2549612,
+        "inputTokens": 2536916,
+        "cachedInputTokens": 2482176,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 12696,
+        "reasoningOutputTokens": 653
+      }
+    },
+    {
+      "turn": 10,
+      "attempts": [
+        10
+      ],
+      "omissions": [],
+      "session_usage_total": {
+        "totalTokens": 3035703,
+        "inputTokens": 3021279,
+        "cachedInputTokens": 2959616,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 14424,
+        "reasoningOutputTokens": 682
+      }
+    }
+  ],
+  "status": "complete",
+  "limit": null,
+  "cli": "codex-cli 0.171.0-alpha.13.2",
+  "git": "369892a892d01f0c10315baa519ce69ea3a8c56c",
+  "session": "session-1",
+  "end": "2026-11-28T12:52:25.728488+00:00"
+}

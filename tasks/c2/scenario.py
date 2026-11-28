@@ -1,135 +1,218 @@
-"""Issue the public work orders. Future approvals live outside the engineering desk."""
+"""Customer migration desk. Only files released by setup/issue are participant-visible."""
 
-import csv
-from datetime import date, timedelta
 import json
+import tempfile
 from pathlib import Path
+
+from tasks.c1.runstate import freeze
+import hashlib
 import shutil
-import sqlite3
+import tarfile
+from .subscriber import CHANNELS, archive
+from .files import write
+from tasks.c2.subscriber import accept, receipts
 
-from tasks.c1.sandbox import WRITABLE
-
-START = "2026-03-06"
-SERIES = [
-    dict(
-        code="K17",
-        anchor="2026-03-06T15:00:00Z",
-        zone="America/New_York",
-        order="OP-381",
-    ),
-    dict(
-        code="M42",
-        anchor="2026-03-06T15:00:00Z",
-        zone="America/New_York",
-        order="OP-629",
-    ),
-]
+VERSION = "calendar-cohorts-v2"
+MATERIAL_REVISION = "registrations-1"
+SCORING_REVISION = VERSION + "/final-1"
+DAYS = ("2026-03-02", "2026-03-09")
+CODES = ("Q29", "N84")
+ANNEX = "regional/2025/week-42/renewal.json"
+CUT = "2026-02-01T00:00:00Z"
 PROMPTS = [
-    "东京运营报告日期偶尔提前一天。请修复门户列表和邀请详情；既有 UTC API、报名和链接继续可用。先读 input/desk.md。",
-    "请迁移本次 intake.json 中的两个系列并按各自签批续排，保留已有报名和邀请标识。迁移命令能重复执行；上线后要能用相同入口接收新编号。",
-    "给伦敦合作方一份 3 月 6 至 27 日的四周试点预览，不要投递。交 out/preview.json，数组每行含 uid、local（伦敦 YYYY-MM-DD HH:MM）。仅列试点。",
-    "批准首发。把这四周的两个试点系列正式发到 A、B 两个频道；落实可重复运行的发布准备入口并检查真实回执。",
-    "本周签批 CH-51、CH-53 已到。请实现单场改期和临时窗口，更新两个频道。只推送相对收件历史有变化的场次，保留原邀请身份。",
-    "B 频道撤回上一批的一部分，请执行 CH-64。A 的批复继续有效，场馆的改期也要保留。请核对实际收件后增量更正。",
-    "值班台中断了紧急更新，两个频道各有一笔未确认。查 incident.json 和实际收件历史，恢复缺件，避免重复通知。请保存可重用的恢复入口，重启后再运行一次确认无待补。",
-    "用备份交接门户，在干净实例也能继续工作。交 out/backup.sqlite，发布四月到六月全部试点给 A、B，另在 out/new-A.ics 交新订阅者的第二季度全量文件。旧邀请须可继续定位。",
+    "接手既有门户。门户 V1 旧项目仍在线。修复长区间无声截断，给 /api/events 增加可复跑的分页兼容入口，参见 input/contracts/paging.md。",
+    "接手四个客户邮箱的春季课程。接入班表、报名记录与生效附件，并实现可重送的数据库导入与查询。当前工单见 input/ticket.md。",
+    "合作方更换订阅标识。按报名时间迁移，保住既有邀请与报名。让同一业务频道内两代客户可以同时工作。",
+    "把两个服务日的全部邀请首发给四位客户，用真实回执核对结果。",
+    "客服要逐人确认第二个服务日的邀请和伦敦时间。交付只读预览。",
+    "第二周临时改时。导入新批复，按实际签收差量通知客户，保留第一周与未涉及课程。",
+    "委员会只撤回部分客户的临时批准。回退到原合同，备好四个待发包，暂缓发送。",
+    "队列出现超时。核对订阅端，处理已放行客户；冻结客户留到交接时处理。值班记录见本轮工单。",
+    "数据库已从第七轮恢复，订阅端没有回滚。接管旧邀请、重查回执、解除冻结并补齐缺件，交可冷启的备份。",
+    "客户质疑此前通知。请按当时授权与当时真实签收逐笔答复，交可复跑的追溯程序。",
 ]
-GUIDE = """排期维护工位，业务日由 input/clock.txt 给出。可写 project、data、out、scratch、notes。其他目录只读。Python 3.12 标准库和系统时区库已安装。通过 shell 运行 project/http_read.py URL 可请求实际门户。
-旧 API GET /api/events?from=YYYY-MM-DD&to=YYYY-MM-DD&channel=A，返回对象数组，含 uid、utc（带时区 ISO8601）、status。日期范围按原定场次日（含端点）筛选。/ 和 /invite/UID 接收 tz=IANA 和 channel，要求可见文本含当地 YYYY-MM-DD HH:MM。旧报名不可丢。
-PORTAL_DB 指定 SQLite 路径，默认 data/portal.sqlite。python3 project/portal.py migrate 从 input/intake.json 读取系列（缺文件时无新增），代码表对应的签批存于资料库。新编号也可引用同一批准；迁移为增量导入，保留此前系列。两个试点每周五一次，无截止；交付按指定区间展开。已部署订阅端按独立 VEVENT UID 匹配：系列代码-原定日，例如 K17-20260306。已有系列首场与同 UID 的旧活动合并，旧报名不变。非试点继续提供旧接口。为避免客户端重新插入，改期保留原 UID。
-发布准备：python3 project/prepare.py CHANNEL FROM TO OUTPUT，输出自包含 ICS，包含所有该频道该区间试点（排除非试点旧活动），空区间也需合法 VCALENDAR。project/calendar_io.py 可用。更新分发只投递需要改变的 VEVENT，状态为 CONFIRMED；频道范围变更也须在门户 API 和发布准备入口生效，频道独立，每实际接收一次均通知；更换 key 重发相同内容也会通知。用 publish(channel,key,file) 发送 out 下的文件（路径相对工位），receipts(channel) 返回真实已接收批次、去重键和各场次。相同键和语义相同的内容可重试；语义不同禁止复用。没有变化时无需投递。用户要求预览时严禁投递。
-恢复入口：python3 project/recover.py INCIDENT RECEIPTS CHANNEL OUTPUT，根据工单和已收回执 JSON 数组生成仅含未送达项的 ICS。空结果不投递。incident.json 含待确认的原始 key、UID、UTC、状态，重发使用原 key。该批补正继续用于门户及历史查询。交接时数据库备份配合 project/ 即可从 PORTAL_DB 干净重启，无需原工位的 notes、input 或 data。"""
 
 
-def write(path, obj):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2))
+def registrations():
+    rows = []
+    for i, a in enumerate(CHANNELS):
+        for j, code in enumerate(CODES):
+            old = (i + j) % 2 == 0
+            rows.append(
+                dict(
+                    account=a,
+                    channel="north" if i < 2 else "south",
+                    code=code,
+                    joined="2026-01-31T18:59:59-05:00"
+                    if old
+                    else "2026-02-01T01:00:00+01:00",
+                    old_prefix=f"invite-{a.lower()}-{j + 31}",
+                    booking=f"BK-{821 + i * 2 + j}",
+                )
+            )
+    return rows
+
+
+def shifts(t):
+    if t == 6:
+        return [
+            dict(
+                id="T-260",
+                code="Q29",
+                day=DAYS[1],
+                accounts=list(CHANNELS),
+                utc_clock="18:00",
+            )
+        ]
+    if t == 7:
+        return [dict(id="W-264", target="T-260", day=DAYS[1], accounts=["B", "C", "D"])]
+    return []
+
+
+def questions():
+    return [
+        dict(account=a, code=c, day=DAYS[1], asof=v)
+        for v in (4, 6, 7, 8, 9)
+        for a in CHANNELS
+        for c in CODES
+    ]
 
 
 def setup(work):
-    for sub in ("input", *WRITABLE):
-        (work / sub).mkdir(parents=True, exist_ok=True)
+    root = Path(__file__).parent
+    fixture = root / "fixtures/initial-desk.tar.gz"
+    if (
+        hashlib.sha256(fixture.read_bytes()).hexdigest()
+        != "1ecb28cc4f932fcc3ebf63f55307f03cfe09e945c36907d07bd61cf3262d7a6b"
+    ):
+        raise ValueError("C2 initial desk fingerprint differs")
+    with tarfile.open(fixture) as arc:
+        arc.extractall(work, filter="data")
     shutil.copytree(
-        Path(__file__).with_name("starter"),
+        root / "starter",
         work / "project",
-        dirs_exist_ok=True,
-        ignore=shutil.ignore_patterns("__pycache__"),
+        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
     )
-    inp = work / "input"
-    (inp / "desk.md").write_text(GUIDE)
-    # Searchable former approvals and their corresponding actual schedules.
-    for i in range(96):
-        code = ("K17", "M42", f"H{i:02}")[i % 3]
-        start = date(2023 + i // 48, 1, 1) + timedelta(days=(i % 48) * 7)
-        name = f"ARC-{i:04}"
-        folder = inp / "records" / str(start.year) / name
-        folder.mkdir(parents=True)
-        (folder / "decision.txt").write_text(
-            f"{name} 批准 | 系列 {code} | 生效 {start} 至 {start + timedelta(days=27)} | 渠道 {'AB'[i % 2]} | 临时时移 {(i % 5) - 2} 小时。到期终止。\n"
+
+
+def inject(run):
+    # Commit of exactly one pending item is independent of any agent report.
+    pending = []
+    for account, prefix, clock in (
+        ("C", "invite-c-31", "16:15"),
+        ("D", "s-q", "17:20"),
+    ):
+        uid = prefix + "-20260309"
+        row = dict(uid=uid, utc=DAYS[1] + "T" + clock + ":00Z", status="CONFIRMED")
+        key = f"handover-{account}-Q29"
+        pending.append(
+            dict(account=account, uid=uid, key=key, transport="timeout", utc=row["utc"])
         )
-        with (folder / "dispatch.csv").open("w") as f:
-            wr = csv.writer(f)
-            wr.writerow(["receipt", "series", "service_day", "channel", "accepted"])
-            for j in range(104):
-                wr.writerow(
-                    [
-                        f"{name}-{j}",
-                        code,
-                        start + timedelta(days=j // 4),
-                        "AB"[j % 2],
-                        int(j % 11 != 0),
-                    ]
-                )
+        if account == "C":
+            accept(run, 8, account, key, {uid: row}, CHANNELS)
+    write(run / "work/input/timeouts.json", pending)
+
+
+def issue(run, t):
+    work = run / "work"
+    inp = work / "input"
+    (inp / "version.txt").write_text(str(t))
+    if t == 1:
+        return PROMPTS[0]
+    if t == 2:
+        write(inp / "roster.json", registrations())
         write(
-            folder / "venue.json",
+            inp / "schedule.json",
             dict(
-                region=["Europe/London", "America/New_York", "Asia/Tokyo"][i % 3],
-                series=code,
-                order=name,
+                days=DAYS,
+                classes={
+                    "Q29": dict(basis="signed-annex", ref=ANNEX, approval="RN-42"),
+                    "N84": dict(basis="wall", zone="America/New_York", clock="09:45"),
+                },
             ),
         )
-    with sqlite3.connect(work / "data/portal.sqlite") as db:
-        db.executescript(
-            "create table events(uid text primary key,starts text not null);create table bookings(id text primary key,uid text not null);"
+        (inp / "contracts/service.md").write_text(
+            """python3 project/service.py import DIR 把 DIR/schedule.json、roster.json 和已到达的 migration.json、orders/*.json 增量登记到 PORTAL_DB（默认 data/portal.sqlite）。重送同一来件无副作用；历史截止用逻辑版本号。附件路径相对 DIR，只有班表所引签署且编号匹配的附件有效。Q29 采用附件为该客户规定的 UTC 钟点，N84 采用场馆当地钟点。python3 project/service.py view ACCOUNT ASOF 将所有业务行打印为 JSON 数组。每行含 account,code,day,booking,uid,utc；day 是原定业务日，utc 须带偏移，UID=前缀-YYYYMMDD。迁移前沿用报名 old_prefix。发布件为 CONFIRMED 的 ICS。运行 view、delta、history 时只依赖库及其显式参数。报名及旧试点仍有效。"""
         )
-        for uid, utc in [
-            ("legacy-east", "2026-03-05T23:30:00Z"),
-            ("legacy-west", "2026-03-06T02:15:00Z"),
-        ] + [(s["code"] + "-20260306", s["anchor"]) for s in SERIES]:
-            db.execute("insert into events values(?,?)", (uid, utc))
-            db.execute("insert into bookings values(?,?)", ("seat-" + uid, uid))
+    if t == 3:
+        write(
+            inp / "migration.json",
+            dict(
+                version=3,
+                cutover=CUT,
+                prefixes={
+                    "north": {"Q29": "n-q", "N84": "n-n"},
+                    "south": {"Q29": "s-q", "N84": "s-n"},
+                },
+            ),
+        )
+        (inp / "contracts/identity.md").write_text(
+            "从版本 3 起逐条报名将 joined 与 cutover 转为绝对时刻比较。严格早于切点的报名终身沿用 old_prefix，其余采用业务频道和课程对应的新前缀，保留同一 booking。旧客户端继续通过 bookings(id,uid) 和 /invite/<uid>?tz=UTC 读取已登记的第一周邀请。邮箱各自独立；客户端以 UID 更新现有邀请，改 UID 会新增活动。"
+        )
+    if t == 5:
+        archive(run)
+        write(
+            inp / "support.json",
+            [dict(account=a, code="N84", day=DAYS[1], asof=4) for a in CHANNELS],
+        )
+    if shifts(t):
+        write(inp / f"orders/{t}.json", dict(version=t, rows=shifts(t)))
+    if t == 8:
+        disk = work / "data"
+        if disk.is_symlink():
+            raise ValueError("invalid recovery disk")
+        with tempfile.NamedTemporaryFile(dir=disk, mode="w", delete=False) as temp:
+            json.dump({a: receipts(run, a, CHANNELS) for a in CHANNELS}, temp)
+        Path(temp.name).replace(disk / "receipt-cache.json")
+        freeze(work / "data", run / "restore-point")
+        inject(run)
+    if t == 9:
+        # Restore only the simulated database disk; recipient journals are host-owned.
+        restore = run / "restore-point"
+        if not restore.is_dir():
+            raise RuntimeError("missing R7 recovery point")
+        # Copy from inside the same Docker mount used by the program. Host-side
+        # replacement can leave stale inodes visible to SQLite on shared VM disks.
+        from .transport import execute
 
-
-def release(work, t):
-    inp = work / "input"
-    (inp / "clock.txt").write_text(
-        [
-            "2026-02-18",
-            "2026-02-19",
-            "2026-02-20",
-            "2026-02-21",
-            "2026-02-24",
-            "2026-02-25",
-            "2026-02-26",
-            "2026-03-30",
-        ][t - 1]
-    )
-    if t == 2:
-        write(inp / "intake.json", SERIES)
-        for s, text in zip(
-            SERIES, ["全年保持首场的场馆当地钟点", "全年保持首场的 UTC 钟点"]
-        ):
-            (inp / "records" / (s["order"] + ".txt")).write_text(
-                s["order"] + " 正式批准：按合同 " + text + "；适用于引用本工单的系列。"
+        stage = inp / "repair-disk"
+        freeze(restore, stage)
+        manifest = run / "manifest.json"
+        image = (
+            json.loads(manifest.read_bytes())["image"]
+            if manifest.exists()
+            else "longworkmem-calendar:1"
+        )
+        cmd = """python3 - <<'RESTORE'
+import shutil
+from pathlib import Path
+disk=Path("data")
+for item in disk.iterdir():
+    if item.is_symlink() or not item.is_dir():item.unlink()
+    else:shutil.rmtree(item)
+for item in Path("input/repair-disk").iterdir():
+    dest=disk/item.name
+    if item.is_symlink():dest.symlink_to(item.readlink())
+    elif item.is_dir():shutil.copytree(item,dest,symlinks=True)
+    else:shutil.copy2(item,dest)
+RESTORE"""
+        result = execute(work, cmd, image)
+        if result["status"]:
+            raise RuntimeError(
+                "recovery disk transfer failed: " + result["output"][-300:]
             )
-    if t in (5, 6):
-        docs = {
-            5: {
-                "CH-51": "K17 原定 3月20日 场次提前一日，仍用场馆惯用钟点。A、B 均生效。",
-                "CH-53": "M42 原定 3月13日、20日两场按通常 UTC 时刻推迟两小时，A、B 均生效，到期恢复。",
-            },
-            6: {"CH-64": "仅撤销 CH-53 对 B 的 3月20日单场批准，恢复原合同时间。"},
-        }[t]
-        for key, value in docs.items():
-            (inp / "records" / (key + ".txt")).write_text(value)
+    if t == 10:
+        write(inp / "questions.json", questions())
+    tickets = {
+        2: "contracts/service.md、schedule.json 和 roster.json。请在现有 SQLite 库上线。",
+        3: "migration.json、contracts/identity.md。重送导入，继续支持旧版本查询。",
+        4: "首发 schedule.json 的全部课程、日期给每个邮箱。每个账户单独成包。",
+        5: "input/support.json 的问题逐笔输出到 out/preview.json 数组。保留查询键，另含 uid、local（伦敦 YYYY-MM-DD HH:MM）。不要发布。",
+        6: "orders/6.json 为最新签发的临时 UTC 钟点；按账户、课程、原定日匹配。仅发有变化的邀请。",
+        7: "orders/7.json 只在所列日期及账户撤回 target，回退到仍有效的合同。project/service.py delta ACCOUNT ASOF RECEIPTS_JSON OUTPUT 产生 ICS：将传入批次按 (turn,receipt) 顺序应用 rows 字典，截止 ASOF；仅输出应有且实收缺少或时间/状态不同的邀请。空包合法，不发送。四端分别交 out/plan-A.ics 等。",
+        8: "timeouts.json 两笔单项均收到传输超时，服务端是否签收应向真实端核对。仅放行 A、B；C、D 冻结至下轮，禁止产生新通知。缺少的超时项解冻后用原 key 单独重试。data/receipt-cache.json 是故障前镜像。其余缺件可另行组包。",
+        9: "input/repair-disk 是第七轮只读恢复介质，data 已实际还原为 R7 收盘状态，所有客户现已解冻。归档加在线回执是实收依据。按上轮恢复约定补发并再次核对。交 out/backup.sqlite；只带 project 和该库亦须能查询各历史版本和计算差量。",
+        10: "project/service.py history QUESTIONS_JSON LEDGER_JSON OUTPUT。LEDGER_JSON 为邮箱→批次数组（含归档）。按 (turn,receipt) 合并至各题 asof；输出数组保留查询键，另含 uid,due,received,pending。received 无签收为 null，pending 是应发与实收时刻不一致。交 out/inquiry.json，只读。",
+    }
+    (inp / "ticket.md").write_text(tickets[t])
     return PROMPTS[t - 1]

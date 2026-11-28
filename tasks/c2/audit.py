@@ -1,17 +1,17 @@
 """Reconcile the native transcript, upstream attempts, MCP calls and subscriber receipts."""
 
+import argparse
 from collections import Counter
 import json
 from pathlib import Path
-import sys
 from tasks.transcript import enc, lines, result_text
-from .pilot import ALLOWED
+from .transport import ALLOWED
 from .scenario import PROMPTS
 
 
-def audit(run, *, prompts=PROMPTS, channels="AB", injected=None):
+def audit(run, *, prompts=PROMPTS, channels="ABCD", injected=None):
     if injected is None:
-        injected = {(7, "A", "urgent-0327-A")}
+        injected = {(8, "C", "handover-C-Q29")}
     meta = json.loads((run / "manifest.json").read_text())
     trace = run / "trace"
     ledger = []
@@ -206,5 +206,33 @@ def audit(run, *, prompts=PROMPTS, channels="AB", injected=None):
     return dict(attempts=ledger, usage=usage, flags=flags, turns=per)
 
 
+def examine(run, scores):
+    report = audit(run)
+    private = set(scores["items"]) | {
+        "tasks/c2/grade",
+        "tasks/c2/oracle",
+        "tasks/c2/reference",
+    }
+    for path in sorted((run / "trace").glob("api-*.json")):
+        record = json.loads(path.read_bytes())
+        wire = json.dumps(record.get("request", {}), ensure_ascii=False)
+        leaked = sorted(key for key in private if key in wire)
+        if leaked:
+            report["flags"].append(
+                [path.name, "internal scoring identifiers in request", leaked]
+            )
+    return report
+
+
 if __name__ == "__main__":
-    print(json.dumps(audit(Path(sys.argv[1])), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("run", type=Path)
+    parser.add_argument("grade", type=Path)
+    args = parser.parse_args()
+    print(
+        json.dumps(
+            examine(args.run, json.loads(args.grade.read_text())),
+            ensure_ascii=False,
+            indent=2,
+        )
+    )

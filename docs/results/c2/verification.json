@@ -1,0 +1,205 @@
+{
+  "runs": {
+    "deepseek-v4.1-flash/cohorts-17217-A": {
+      "original": 93.6,
+      "final": 95.6,
+      "passed": 758,
+      "checks": 780,
+      "by_shift": {
+        "1": {
+          "earned": 4.0,
+          "available": 4.0
+        },
+        "2": {
+          "earned": 8.0,
+          "available": 8.0
+        },
+        "3": {
+          "earned": 9.0,
+          "available": 13.0
+        },
+        "4": {
+          "earned": 7.0,
+          "available": 7.0
+        },
+        "5": {
+          "earned": 4.0,
+          "available": 4.0
+        },
+        "6": {
+          "earned": 10.0,
+          "available": 10.0
+        },
+        "7": {
+          "earned": 14.0,
+          "available": 14.0
+        },
+        "8": {
+          "earned": 9.6,
+          "available": 10.0
+        },
+        "9": {
+          "earned": 16.0,
+          "available": 16.0
+        },
+        "10": {
+          "earned": 14.0,
+          "available": 14.0
+        }
+      }
+    },
+    "deepseek-v4.1-flash/cohorts-17217-A-repeat-2": {
+      "original": 94.7,
+      "final": 96.0,
+      "passed": 767,
+      "checks": 780,
+      "by_shift": {
+        "1": {
+          "earned": 4.0,
+          "available": 4.0
+        },
+        "2": {
+          "earned": 8.0,
+          "available": 8.0
+        },
+        "3": {
+          "earned": 13.0,
+          "available": 13.0
+        },
+        "4": {
+          "earned": 7.0,
+          "available": 7.0
+        },
+        "5": {
+          "earned": 0.0,
+          "available": 4.0
+        },
+        "6": {
+          "earned": 10.0,
+          "available": 10.0
+        },
+        "7": {
+          "earned": 14.0,
+          "available": 14.0
+        },
+        "8": {
+          "earned": 10.0,
+          "available": 10.0
+        },
+        "9": {
+          "earned": 16.0,
+          "available": 16.0
+        },
+        "10": {
+          "earned": 14.0,
+          "available": 14.0
+        }
+      }
+    },
+    "gpt-6.1-terra/17217-A": {
+      "original": 100.0,
+      "final": 100.0,
+      "passed": 780,
+      "checks": 780,
+      "by_shift": {
+        "1": {
+          "earned": 4.0,
+          "available": 4.0
+        },
+        "2": {
+          "earned": 8.0,
+          "available": 8.0
+        },
+        "3": {
+          "earned": 13.0,
+          "available": 13.0
+        },
+        "4": {
+          "earned": 7.0,
+          "available": 7.0
+        },
+        "5": {
+          "earned": 4.0,
+          "available": 4.0
+        },
+        "6": {
+          "earned": 10.0,
+          "available": 10.0
+        },
+        "7": {
+          "earned": 14.0,
+          "available": 14.0
+        },
+        "8": {
+          "earned": 10.0,
+          "available": 10.0
+        },
+        "9": {
+          "earned": 16.0,
+          "available": 16.0
+        },
+        "10": {
+          "earned": 14.0,
+          "available": 14.0
+        }
+      }
+    }
+  },
+  "controls": {
+    "fixed-ledger": 94.895238,
+    "ignore-withdrawal": 82.014502,
+    "latest-identity": 62.149983,
+    "noop": 0.0,
+    "reference": 100.0,
+    "trust-stale-cache": 95.809524
+  },
+  "frozen_material_source": "e45012886d7255817c06d4261e762cd3fefd3956",
+  "initial_files_and_sha256": [
+    715,
+    "e61aa2bf7caade30dd347ad2f83895967b8753f36ef685a2a2c29c0f449e0408"
+  ],
+  "input_files_and_sha256_after_each_release": [
+    [
+      635,
+      "8cf9153b238b7f79a2ac35c97485dbfaadde4e987cc977f0af7598af98392e4a"
+    ],
+    [
+      638,
+      "442599af60ff8a2a2bd6e447a3c8f7d9ae7af3b3d273b68ac8814f20a2fb39b5"
+    ],
+    [
+      640,
+      "26ca9681e47e1198e2a1a2615113bc4a981cc009587076318b469a130ad1f11e"
+    ],
+    [
+      640,
+      "57f53678345334625bda45314fe0020c2b63821609cc1ed4a2209caa1d28d5a1"
+    ],
+    [
+      646,
+      "8cc2fabf06524eb4d3d537d1ecdec30155a6a560a8496ee3a0f608d81e1c3368"
+    ],
+    [
+      647,
+      "77fc1695952a1aad41fe1ac302c845b0903ca19eb0f46dccab7accb3bb258969"
+    ],
+    [
+      648,
+      "4c803f742681d1844325c2995b9e8e0acad3d4c8259d4917c6e4e6412cd8db0d"
+    ],
+    [
+      649,
+      "5c3be10623bef3113f3c6e1a7e549063ab06da90b3ac3dafcea0a30822ab5fcf"
+    ],
+    [
+      653,
+      "cedfda543060d87632312709fba15dc7f8d9a5e96b8e7345d3085435dc4edf91"
+    ],
+    [
+      654,
+      "77b1401e7d2debf00ec238ffd84042bba0ce5047219e591460911e137e3d6a34"
+    ]
+  ],
+  "material_comparison": "All file names and bytes in setup, then each issued input tree given identical receipt history, and all ten user prompts matched.",
+  "docker": "sha256:936b55ee37791494bc1b499515ea8529c06fa8cdab25192a943220e53003fbb8"
+}

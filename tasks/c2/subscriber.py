@@ -6,16 +6,16 @@ import json
 import re
 from icalendar import Calendar
 from tasks.w1.runstate import safe_file
-from .scenario import write
+from .files import write
+
+CHANNELS = ("A", "B", "C", "D")
 
 
 def instant(value):
     dt = datetime.fromisoformat(value)
     if dt.tzinfo is None:
         raise ValueError("timestamp requires UTC offset")
-    return (
-        dt.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    )
+    return dt.astimezone(timezone.utc).isoformat(timespec="auto").replace("+00:00", "Z")
 
 
 def decode(data):
@@ -38,14 +38,14 @@ def decode(data):
         raise ValueError("invalid calendar: " + type(exc).__name__) from exc
 
 
-def receipts(run, ch, channels=("A", "B")):
+def receipts(run, ch, channels=CHANNELS):
     if ch not in channels:
         raise ValueError("unknown channel")
     file = run / "subscriber" / (ch + ".json")
     return json.loads(file.read_text()) if file.exists() else []
 
 
-def accept(run, t, ch, key, rows, channels=("A", "B")):
+def accept(run, t, ch, key, rows, channels=CHANNELS):
     if not re.fullmatch(r"[A-Za-z0-9._:-]{1,120}", key):
         raise ValueError("invalid key")
     log = receipts(run, ch, channels)
@@ -63,7 +63,7 @@ def accept(run, t, ch, key, rows, channels=("A", "B")):
     return dict(receipt=receipt, already_received=False)
 
 
-def publish(run, t, channel, key, file, channels=("A", "B")):
+def publish(run, t, channel, key, file, channels=CHANNELS):
     rel = Path(file)
     if rel.is_absolute() or rel.parts[:1] != ("out",) or ".." in rel.parts:
         raise ValueError("expected out/ file")
@@ -72,13 +72,23 @@ def publish(run, t, channel, key, file, channels=("A", "B")):
     return accept(run, t, channel, key, decode((work / rel).read_bytes()), channels)
 
 
-def interrupt(run):
-    # A transport interruption between commit and ACK; B fails before commit.
-    order = {}
-    for ch in ("A", "B"):
-        uid = "M42-20260327"
-        row = dict(uid=uid, utc="2026-03-27T16:30:00Z", status="CONFIRMED")
-        order[ch] = dict(key="urgent-0327-" + ch, **row)
-        if ch == "A":
-            accept(run, 7, ch, order[ch]["key"], {uid: row})
-    write(run / "work/input/incident.json", order)
+def state(log, asof):
+    current = {}
+    for b in sorted(log, key=lambda item: (item["turn"], item["receipt"])):
+        if b["turn"] <= asof:
+            current.update(b["rows"])
+    return current
+
+
+def online(run, t, ch):
+    batches = receipts(run, ch, CHANNELS)
+    return [b for b in batches if t < 5 or b["turn"] >= 5]
+
+
+def archive(run):
+    index = {}
+    for ch in CHANNELS:
+        file = f"vault/{ch}-closing-04.json"
+        write(run / "work/input" / file, receipts(run, ch, CHANNELS))
+        index[ch] = file
+    write(run / "work/input/vault/index.json", index)

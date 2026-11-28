@@ -1,6 +1,0 @@
-import json,os,sqlite3,sys
-with sqlite3.connect(os.getenv("PORTAL_DB","data/portal.sqlite")) as db:
-    accounts=dict(db.execute("select pool,available from wallet2"))
-    events=[[s,n,json.loads(b),p,d] for s,n,b,p,d in db.execute("select src,no,body,pool,delta from entry2 order by src,no")]
-    batches=[list(r) for r in db.execute("select lane,id,decision from batch2 order by lane,id")]
-    print(json.dumps(dict(accounts=accounts,events=events,batches=batches),sort_keys=True))

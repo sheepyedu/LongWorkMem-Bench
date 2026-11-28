@@ -1,0 +1,10 @@
+{
+  "reason": "stopped_by_user",
+  "model": "qwen3.8-flash",
+  "last_frozen_turn": 6,
+  "interrupted_turn": 7,
+  "no_official_full_run_score": true,
+  "earned": 20,
+  "possible": 44,
+  "scorer_commit": "6e6437eccadc852fa80ed8443e034361c78bb4b4"
+}
