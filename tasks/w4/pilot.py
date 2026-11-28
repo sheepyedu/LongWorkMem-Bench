@@ -68,7 +68,7 @@ QUOTA_CONTEXT = "你是四站服务运营专员。用 office 工具读 input/办
 def run(dest, edition="4.2", *, model=MODEL):
     revised = str(edition) == "3.1"
     revision = str(edition)
-    mixed = revision in ("4.3", "4.3.1", "4.4", "4.5")
+    mixed = revision in ("4.3", "4.3.1", "4.4", "4.5", "4.6")
     promise = mixed or revision == "4.2"
     clarified = promise or str(edition) == "4.1"
     edition = 4 if clarified else 3 if revised else int(edition)
@@ -94,9 +94,10 @@ def run(dest, edition="4.2", *, model=MODEL):
             clarified=clarified,
             promise=promise,
             mixed=mixed,
-            renewal_note=revision in ("4.3.1", "4.4", "4.5"),
-            schedules=revision in ("4.4", "4.5"),
-            legacy=revision == "4.5",
+            renewal_note=revision in ("4.3.1", "4.4", "4.5", "4.6"),
+            schedules=revision in ("4.4", "4.5", "4.6"),
+            legacy=revision in ("4.5", "4.6"),
+            clearing=revision == "4.6",
         )
     else:
         init(work)
@@ -164,8 +165,9 @@ def run(dest, edition="4.2", *, model=MODEL):
                         t,
                         promise=promise,
                         mixed=mixed,
-                        schedules=revision in ("4.4", "4.5"),
-                        legacy=revision == "4.5",
+                        schedules=revision in ("4.4", "4.5", "4.6"),
+                        legacy=revision in ("4.5", "4.6"),
+                        clearing=revision == "4.6",
                     )
                     if edition == 4
                     else release(work, t)
@@ -232,7 +234,20 @@ if __name__ == "__main__":
     p.add_argument("dest", type=Path)
     p.add_argument(
         "--edition",
-        choices=("1", "2", "3", "3.1", "4", "4.1", "4.2", "4.3", "4.3.1", "4.4", "4.5"),
+        choices=(
+            "1",
+            "2",
+            "3",
+            "3.1",
+            "4",
+            "4.1",
+            "4.2",
+            "4.3",
+            "4.3.1",
+            "4.4",
+            "4.5",
+            "4.6",
+        ),
         default="4.2",
     )
     p.add_argument("--model", choices=(MODEL, "qwen3.8-flash"), default=MODEL)

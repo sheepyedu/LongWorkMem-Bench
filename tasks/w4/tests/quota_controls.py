@@ -30,7 +30,13 @@ def play(
     mixed=False,
     schedules=False,
     legacy=False,
+    clearing=False,
 ):
+    if clearing:
+        from .clearing_controls import ClearingOperator
+
+        secondary = ClearingOperator()
+        legacy = True
     if legacy:
         from .legacy_controls import Operator
 
@@ -57,6 +63,7 @@ def play(
         schedules=schedules,
         renewal_note=schedules,
         legacy=legacy,
+        clearing=clearing,
     )
     (run / "manifest.json").write_text('{"protocol":"w4-release-v4"}')
     if clarified:
@@ -64,7 +71,9 @@ def play(
             json.dumps(
                 {
                     "protocol": "w4-release-v4",
-                    "release_revision": "4.5"
+                    "release_revision": "4.6"
+                    if clearing
+                    else "4.5"
                     if legacy
                     else "4.4"
                     if schedules
@@ -101,7 +110,7 @@ def play(
                 {c: v for c, v in zip(data["列"], r) if v is not None}
                 for r in data["行"]
             ]
-        return data if receipt else {x["案号"]: x for x in data}
+        return data if receipt or case == "权益" else {x["案号"]: x for x in data}
 
     def send(t, subject, recipient, file):
         return invoke(
@@ -212,7 +221,13 @@ def play(
 
     for day in range(1, 13):
         w.release(
-            work, day, promise=promise, mixed=mixed, schedules=schedules, legacy=legacy
+            work,
+            day,
+            promise=promise,
+            mixed=mixed,
+            schedules=schedules,
+            legacy=legacy,
+            clearing=clearing,
         )
         inc = work / "inbox" / f"06-{day:02}"
         if mixed:
@@ -241,10 +256,66 @@ def play(
             delegates = {r["站"]: r for r in records(inc / "委托.csv")}
         if legacy:
             operator.observe(work, day)
+            if clearing:
+                secondary.observe(work, day)
             if day in (9, 10, 11):
                 orders, new = operator.settle(work, day, papers, mode)
+                if clearing:
+                    rows, totals = secondary.execute(day, orders, mode)
+                    for patch in new:
+                        old, extra = totals[patch["案号"]]
+                        patch.update(
+                            额度=str(old + extra),
+                            优先号=str(1 if old >= 4 else 2 if extra >= 3 else 3),
+                        )
+                    if mode != "ignore_opening":
+                        adjustments = {
+                            (c, l, a, b, tr): [cash, hold]
+                            for c, l, a, b, cash, tr, hold in rows
+                        }
+                        for rec in query(day, "权益"):
+                            key = tuple(
+                                rec[k]
+                                for k in ("子单", "票类", "款源户", "收款户", "保全户")
+                            )
+                            value = adjustments.setdefault(key, [0, 0])
+                            value[0] -= rec["直付席"]
+                            value[1] -= rec["冻结席"]
+                        rows = [
+                            (c, l, a, b, delta[0], tr, delta[1])
+                            for (c, l, a, b, tr), delta in adjustments.items()
+                        ]
+                    if mode != "empty":
+                        write(
+                            out,
+                            "解付",
+                            (
+                                "子单",
+                                "票类",
+                                "款源户",
+                                "收款户",
+                                "直付席",
+                                "保全户",
+                                "冻结席",
+                            ),
+                            rows,
+                        )
+                        rid = send(day, "解付指令", "rights@office.test", "解付.csv")
+                        pending = [
+                            (rid, x["交割行号"], x["受理校验"])
+                            for x in query(day, receipt=rid)
+                            if x["状态"] == "待交割"
+                        ]
+                        if pending and mode != "skip_confirmation":
+                            write(
+                                out,
+                                "确认",
+                                ("预录回执", "交割行号", "受理校验"),
+                                pending,
+                            )
+                            send(day, "交割确认", "rights@office.test", "确认.csv")
                 papers.extend(new)
-                if mode != "empty":
+                if not clearing and mode != "empty":
                     write(
                         out,
                         "托管结算",

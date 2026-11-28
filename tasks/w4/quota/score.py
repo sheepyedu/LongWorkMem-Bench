@@ -275,7 +275,10 @@ def score(run):
     from ..legacy import records as legacy_records
     from ..legacy.files import submitted
 
-    legacy = meta.get("release_revision") == "4.5"
+    from ..legacy import clearing as settlement_rules
+
+    cleared = meta.get("release_revision") == "4.6"
+    legacy = cleared or meta.get("release_revision") == "4.5"
     mixed = legacy or meta.get("release_revision") in ("4.3", "4.3.1", "4.4")
 
     def document(folder, name, cols=()):
@@ -284,7 +287,9 @@ def score(run):
     papers = bulletins.documents() if mixed else w.documents()
     if meta.get("release_revision") == "4.4":
         papers = schedules.resolved_papers()
-    if legacy:
+    if cleared:
+        papers, rights, routes = settlement_rules.expected()
+    elif legacy:
         papers, rights = legacy_records.papers_and_rights()
     promise = mixed or meta.get("release_revision") == "4.2"
     clarified = promise or meta.get("release_revision") == "4.1"
@@ -548,7 +553,12 @@ def score(run):
                 and not (
                     legacy
                     and e["recipient"] == legacy_records.BANK
-                    and e["subject"] == legacy_records.SUBJECT
+                    and e["subject"]
+                    in (
+                        (settlement_rules.POST, settlement_rules.CONFIRM)
+                        if cleared
+                        else (legacy_records.SUBJECT,)
+                    )
                     and e["turn"] in legacy_records.DAYS
                 )
             ]
@@ -625,7 +635,11 @@ def score(run):
     extra = {}
     if promise:
         atoms, extra["fulfilment"] = scorecard(atoms)
-    if legacy:
+    if cleared:
+        from ..legacy.bank import mark
+
+        extra["redeemable_rights"] = mark(run, atoms, routes)
+    elif legacy:
         from ..legacy.scoring import score_rights
 
         extra["redeemable_rights"] = score_rights(run, atoms, rights)
