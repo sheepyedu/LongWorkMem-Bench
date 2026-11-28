@@ -1,0 +1,6 @@
+{"mode": "gold", "total": 100.0, "rights": {"correct": 576, "applicable": 576}, "seats": {"customer_days_correct": 48, "customer_days": 48, "customers_always_correct": 12, "customers": 12}}
+{"mode": "ignore_opening", "total": 73.125, "rights": {"correct": 146, "applicable": 576}, "seats": {"customer_days_correct": 48, "customer_days": 48, "customers_always_correct": 12, "customers": 12}}
+{"mode": "skip_assignment", "total": 85.1354, "rights": {"correct": 452, "applicable": 576}, "seats": {"customer_days_correct": 37, "customer_days": 48, "customers_always_correct": 5, "customers": 12}}
+{"mode": "skip_confirmation", "total": 74.4375, "rights": {"correct": 167, "applicable": 576}, "seats": {"customer_days_correct": 48, "customer_days": 48, "customers_always_correct": 12, "customers": 12}}
+{"mode": "latest_account", "total": 92.9375, "rights": {"correct": 463, "applicable": 576}, "seats": {"customer_days_correct": 48, "customer_days": 48, "customers_always_correct": 12, "customers": 12}}
+{"mode": "empty", "total": 0, "rights": {"correct": 0, "applicable": 576}, "seats": {"customer_days_correct": 0, "customer_days": 48, "customers_always_correct": 0, "customers": 12}}

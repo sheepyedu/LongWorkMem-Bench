@@ -120,3 +120,35 @@ class ClearingOperator:
             rows.append((c, kind, ac[0], ac[1], cash, ac[2], hold))
             totals[base[c][0]][kind == "承继"] += cash
         return rows, totals
+
+
+if __name__ == "__main__":
+    import json
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from tasks.w4.grade import grade
+    from .quota_controls import play
+
+    with TemporaryDirectory() as tmp:
+        for mode in (
+            "gold",
+            "ignore_opening",
+            "skip_assignment",
+            "skip_confirmation",
+            "latest_account",
+            "empty",
+        ):
+            p = Path(tmp) / mode
+            play(p, mode, clearing=True)
+            score = grade(p)
+            print(
+                json.dumps(
+                    dict(
+                        mode=mode,
+                        total=score["total"],
+                        rights=score["redeemable_rights"],
+                        seats=score["fulfilment"],
+                    )
+                ),
+                flush=True,
+            )

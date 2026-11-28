@@ -28,7 +28,7 @@ python -m unittest discover -v
 
 ### Codex 原生运行
 
-W1、C1、S1 支持 Codex app-server；C2 和 W4 目前使用 Claude Code。安装支持动态工具和空环境列表的 Codex CLI（已测版本见实测记录），先执行 `codex login`，再按各题 README 准备 Docker 镜像。运行目录应为新路径，W1/C1 使用 Docker 可读写的共享目录。
+W1、C1、S1 和 W4 支持 Codex app-server。C2 使用 Claude Code。安装支持动态工具和空环境列表的 Codex CLI（已测版本见实测记录），先执行 `codex login`，再按各题 README 准备 Docker 镜像。运行目录应为新路径，W1/C1 使用 Docker 可读写的共享目录。
 
 ```sh
 python -m tasks.codex_bench w1 rollout/w1/codex/17217-A &
@@ -52,6 +52,8 @@ wait
 [C2 评分校准](docs/results/c2-case-calibration/)给出十轮逐项得失与同一份代码的配对验收。沿用原题面，降低常规排期和首发的权重，增加升级、回退和历史签收的独立证据。
 
 [C2 十轮进阶版首场审计](docs/results/c2-evolution-20261128/)记录 DeepSeek 的 97.6471 分、三次原生压缩、两处交付偏差与题面勘误。当前实测仍有明显高分风险。
+
+[W4 跨文档合同与实际交割](docs/results/w4-legacy/)记录两条跨期业务线、离线对照和 Terra 在 v4.5、v4.6 的正式盲测。
 
 [W4 v4.4 三模型同题比较](docs/results/w4-v44-three-models/)按履约、总分、token 和原生压缩对照三场正式盲测。
 

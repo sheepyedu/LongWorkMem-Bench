@@ -156,3 +156,5 @@ python -m tasks.w4.pilot runs/w4/legacy-terra --replay
 沿用 4.5 的初始权益计算与文件名处理。分时生效的正本可在两场交割中转让旧约或承继权；同一来源不能重复让与。按签署委托分别追溯款源和收款户的有效版本，将应付拆成直付和保全，只有直付进入当前客户现场专签。权益柜有真实历史余额，使用带方向的增记、冲回和按回执确认的交易，检查款源、受益账户与最终余额。零额可明确关账。每个客户日的总权重沿用 4.5，解付按两个票类的直付与保全分别判定。
 
 运行 `python -m tasks.w4.codex runs/w4/clearing-terra --edition 4.6 --model gpt-6.1-terra --effort low`。4.5 和 4.6 各自冻结，复评时由 manifest 选择对应业务合同。
+
+[两条业务线的材料、离线对照与正式盲测](../../docs/results/w4-legacy/)
