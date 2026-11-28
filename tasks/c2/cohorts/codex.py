@@ -11,15 +11,15 @@ from tasks.c1.runstate import freeze
 from tasks.c2 import pilot
 from tasks.c2.scenario import write
 from tasks.c2.subscriber import receipts
-from . import runner as edition
-from .grade import grade
+from . import runner as customer_edition
+from tasks.c2.evolution.grade import grade
 
 
 def timestamp():
     return datetime.now(UTC).isoformat()
 
 
-def run(dest, model, effort):
+def run(dest, model, effort, edition=customer_edition):
     image = subprocess.check_output(
         ["docker", "image", "inspect", "longworkmem-calendar:1", "-f", "{{.Id}}"],
         text=True,
@@ -82,5 +82,8 @@ if __name__ == "__main__":
     parser.add_argument("dest", type=Path)
     parser.add_argument("--model", default="gpt-6.1-terra")
     parser.add_argument("--effort", default="low", choices=["low", "medium", "high"])
+    parser.add_argument("--edition", choices=["cohorts", "inherited"], default="cohorts")
     args = parser.parse_args()
-    print(run(args.dest.resolve(), args.model, args.effort)["total"])
+    from tasks.c2.inherited import runner as inherited
+    edition = inherited if args.edition == "inherited" else customer_edition
+    print(run(args.dest.resolve(), args.model, args.effort, edition)["total"])
