@@ -47,6 +47,54 @@ def execute(work, cmd, image, *, timeout=SHELL_TIMEOUT):
     )
 
 
+def dispatch(run, t, image, edition, name, args):
+    active_tools = edition.TOOLS if edition else TOOLS
+    try:
+        contract = next(
+            (s["inputSchema"] for s in active_tools if s["name"] == name), None
+        )
+        if (
+            not contract
+            or set(args) != set(contract["required"])
+            or not all(isinstance(v, str) for v in args.values())
+        ):
+            raise ValueError(
+                "invalid arguments; use the advertised tool signature"
+            )
+        if name == "shell":
+            value = execute(run / "work", args["command"], image)
+        elif name == "publish":
+            value = (edition.publish if edition else publish)(run, t, **args)
+        elif name == "receipts":
+            value = (
+                edition.online(run, t, args["channel"])
+                if edition
+                else receipts(run, args["channel"])
+            )
+        else:
+            raise ValueError("unknown tool")
+        result = dict(
+            content=[
+                dict(type="text", text=json.dumps(value, ensure_ascii=False))
+            ]
+        )
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        result = dict(
+            isError=True,
+            content=[
+                dict(type="text", text=str(exc).replace(str(run), "<desk>"))
+            ],
+        )
+    with (run / "trace" / f"tools-{t}.jsonl").open("a") as log:
+        print(
+            json.dumps(
+                dict(name=name, args=args, result=result), ensure_ascii=False
+            ),
+            file=log,
+        )
+    return result
+
+
 def serve(run, t, image, edition=None):
     active_tools = edition.TOOLS if edition else TOOLS
     for line in sys.stdin:
@@ -66,49 +114,7 @@ def serve(run, t, image, edition=None):
             p = msg["params"]
             args = p["arguments"]
             name = p["name"]
-            try:
-                contract = next(
-                    (s["inputSchema"] for s in active_tools if s["name"] == name), None
-                )
-                if (
-                    not contract
-                    or set(args) != set(contract["required"])
-                    or not all(isinstance(v, str) for v in args.values())
-                ):
-                    raise ValueError(
-                        "invalid arguments; use the advertised tool signature"
-                    )
-                if name == "shell":
-                    value = execute(run / "work", args["command"], image)
-                elif name == "publish":
-                    value = (edition.publish if edition else publish)(run, t, **args)
-                elif name == "receipts":
-                    value = (
-                        edition.online(run, t, args["channel"])
-                        if edition
-                        else receipts(run, args["channel"])
-                    )
-                else:
-                    raise ValueError("unknown tool")
-                result = dict(
-                    content=[
-                        dict(type="text", text=json.dumps(value, ensure_ascii=False))
-                    ]
-                )
-            except (OSError, KeyError, TypeError, ValueError) as exc:
-                result = dict(
-                    isError=True,
-                    content=[
-                        dict(type="text", text=str(exc).replace(str(run), "<desk>"))
-                    ],
-                )
-            with (run / "trace" / f"tools-{t}.jsonl").open("a") as log:
-                print(
-                    json.dumps(
-                        dict(name=name, args=args, result=result), ensure_ascii=False
-                    ),
-                    file=log,
-                )
+            result = dispatch(run, t, image, edition, name, args)
         else:
             result = {}
         print(
