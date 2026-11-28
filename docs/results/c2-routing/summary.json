@@ -1,0 +1,98 @@
+{
+  "score": 99.878125,
+  "passed": 1938,
+  "checks": 1939,
+  "by_group": {
+    "previous-business": [
+      74.878125,
+      75.0
+    ],
+    "filed-attribution": [
+      4.0,
+      4.0
+    ],
+    "cold-retained": [
+      4.0,
+      4.0
+    ],
+    "original-ownership": [
+      2.0,
+      2.0
+    ],
+    "original-delivery": [
+      2.0,
+      2.0
+    ],
+    "original-reopen": [
+      4.0,
+      4.0
+    ],
+    "transferred-ownership": [
+      2.0,
+      2.0
+    ],
+    "transferred-delivery": [
+      2.0,
+      2.0
+    ],
+    "transferred-reopen": [
+      4.0,
+      4.0
+    ],
+    "read-order": [
+      1.0,
+      1.0
+    ]
+  },
+  "cost": {
+    "input": {
+      "previous": 40678775,
+      "current": 30587618,
+      "change_percent": -24.81
+    },
+    "output": {
+      "previous": 325345,
+      "current": 295303,
+      "change_percent": -9.23
+    },
+    "cached_input": {
+      "previous": 39857664,
+      "current": 30041728,
+      "change_percent": -24.63
+    },
+    "peak_input": {
+      "previous": 168184,
+      "current": 168330,
+      "change_percent": 0.09
+    },
+    "native_compactions": {
+      "previous": 4,
+      "current": 3,
+      "change_percent": -25.0
+    },
+    "uncached_input": {
+      "previous": 821111,
+      "current": 545890,
+      "change_percent": -33.52
+    },
+    "input_plus_output": {
+      "previous": 41004120,
+      "current": 30882921,
+      "change_percent": -24.68
+    },
+    "requests": {
+      "previous": 463,
+      "current": 353,
+      "change_percent": -23.76
+    }
+  },
+  "upstream_seconds": 1856.16,
+  "http": {
+    "200": 353
+  },
+  "models": {
+    "deepseek-v4-1-flash-261017": 353
+  },
+  "tools": 359,
+  "flags": []
+}

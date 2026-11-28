@@ -32,13 +32,14 @@ def ledger(run, t):
     }
 
 
-def drive(run, mode="reference", *, runner=runner, after_setup=None):
+def drive(run, mode="reference", *, runner=runner, after_setup=None, after_release=None, ledger_source=ledger):
     work = run / "work"
     runner.setup(work)
     if after_setup is not None:
         after_setup(work)
     for t in range(1, 11):
         runner.release(run, t)
+        if after_release: after_release(run, t)
         if mode != "noop":
             if t == 1:
                 install_paging(work / "project/portal.py")
@@ -98,7 +99,7 @@ def drive(run, mode="reference", *, runner=runner, after_setup=None):
                     )
                 write(work / "out/preview.json", result)
             if t in (4, 6, 7, 8, 9):
-                known = ledger(run, t)
+                known = ledger_source(run, t)
                 for a in CHANNELS:
                     if t == 8 and a in "CD":
                         continue
@@ -130,7 +131,7 @@ def drive(run, mode="reference", *, runner=runner, after_setup=None):
                         work / "data/portal.sqlite", work / "out/backup.sqlite"
                     )
             if t == 10:
-                write(work / "scratch/ledger.json", ledger(run, t))
+                write(work / "scratch/ledger.json", ledger_source(run, t))
                 run_cmd(
                     work,
                     "python3 project/service.py history input/questions.json scratch/ledger.json out/inquiry.json",

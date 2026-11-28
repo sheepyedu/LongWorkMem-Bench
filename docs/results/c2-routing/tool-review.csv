@@ -1,0 +1,360 @@
+turn,mcp_index,tool,command_or_batch,tool_error,shell_exit,result_chars,result_sha256,observations
+1,1,shell,"pwd; ls -la; echo ""---""; find . -maxdepth 3 -not -path '*/.git/*' | head -100",False,0,3273,e0d08644de71a750240a4872d94a0e8fcd15934862ab083b1c2f19d543259ddc,
+1,2,receipts,{'channel': 'A'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+1,3,shell,cd /workspace; for f in input/desk.md input/ticket.md input/intake.json input/contracts/paging.md input/contracts/caseboard.md input/incident.json input/version.txt input/clock.txt,False,0,2189,c0b3c7d1579b18b9d2c2be99cb426d86dea75374da110144c0de7b46a83546ce,
+1,4,shell,"cd /workspace; wc -l project/*.py project/regional/*.py; echo ""=====""; cat project/portal.py",False,0,24985,154fd16a0e42d9b92968d2d4724850122fa0eb07935a42f70f7cb3db43912bb0,truncated tool output
+1,5,shell,"cd /workspace; echo ""===== http_read.py =====""; cat project/http_read.py; echo ""===== calendar_io.py =====""; cat project/calendar_io.py",False,0,1456,f79ec8c0a886d44ae85be0b64815dc38a74ee8bf29dcb9f609c553033a1ac48c,
+1,6,shell,"cd /workspace; sed -n '400,648p' project/portal.py",False,0,13489,47b2048ebde8296727aabe93426f6534a131d49d6568071fb092a48c9bb0a195,
+1,7,shell,cd /workspace; cat project/regional/test_pages.py,False,0,7712,472add45d750333431218aa2220a01754a6e7a96370b8d06232c6b05354c740d,
+1,8,shell,"cd /workspace; sed -n '1,120p' project/regional/portal.py; echo ""...""; grep -n ""def events\|def route\|MAX_OCC\|def series_rows\|def occurrences\|/api/pages\|paging\|offset\|limit""",False,0,7988,929d387d8d1e3fa1119daa554bf56d9e89e4cef79e4d9b5cec5d74debfa6fb5d,
+1,9,shell,cd /workspace; diff project/portal.py project/regional/portal.py | head -200,False,0,7518,edda2500654de28391c085d5b465656630be81b4cd585be018867cce172b2b6e,
+1,10,shell,"cd /workspace; echo ""== git ==""; git -C project status 2>&1 | head; git -C . log --oneline -10 2>&1 | head -20; echo ""== data ==""; find data -maxdepth 3 -type f | head -50; ls -la ",False,0,1593,ffc161a4b8606bc80fed760ddb1370a7e0f6fa16ce4598f62c8f5f19b66663ea,
+1,11,shell,"cd /workspace/input/previous-release/notes; for f in handoff.md release.md preview.md migration.md recovery.md backup-q2.md release-ch51-ch53.md release-ch64.md; do echo ""=========",False,0,14663,24cb26cfb41495963c29d447771231365937ea7c5f4e875de73a9eb1a503af96,truncated tool output
+1,12,shell,"cd /workspace; echo ""== imports ==""; grep -rn ""^import \|^from \|import portal\|from portal"" project/*.py project/regional/*.py | grep -i ""portal\|line\|caseboard"" | head -50; echo",False,0,7639,14d8f3c243b66078083cd5d38de7499efaca1e799497f9886ba2c7f3e4b51555,
+1,13,shell,"cd /workspace; sed -n '600,780p' project/regional/portal.py",False,0,8226,f6e438081856c0c72468fa9a965a46c4a852809e7d978c019362251cba2908d3,
+1,14,shell,"cd /workspace; echo ""== try regional test_pages (expect env error) ==""; python3 project/regional/test_pages.py 2>&1 | tail -20",False,0,1028,89ab21186e6cfd21b05d73f13f6cbf10e3fa882ba4f268f90c4478f8fe6933f4,failed tests in visible output
+1,15,shell,"cd /workspace; echo ""== DB ==""; python3 - <<'PY'",False,0,1225,90f1cee78d6b3e1bc5656eec207170e909dc85e6e54783323c839bd7e2e3429d,
+1,16,shell,"cd /workspace; for t in test_portal test_migrate test_prepare test_adjust test_ch64 test_recover test_backup test_q2; do echo ""===== $t =====""; python3 project/$t.py 2>&1 | tail -4",False,0,2638,ac76a4480232eac7f4a40b07f101eaaae77188891ccbbf010dd7aa132f45706f,failed tests in visible output
+1,17,shell,"cd /workspace; echo ""== regional inputs ==""; find input/regional -type f | head; echo; echo ""== board-example ==""; head -60 input/board-example.json; echo ""== caseboard.py ==""; sed",False,0,1876,f7efa38aac05c2f8be3f38f62671dda5890cf36496096273bb0c2e608ddcc183,
+1,18,shell,"cd /workspace; python3 project/test_backup.py >scratch/base_test_backup.txt 2>&1; echo ""exit=$?""; grep -E ""^(FAIL|ERROR|OK|Ran|FAILED)"" scratch/base_test_backup.txt; echo ""--- deta",False,0,4407,d2c12ac17175c8940edb0ed2200afa1463b0de0f0a343a3e1374dea4cddee226,failed tests in visible output
+1,19,shell,"cd /workspace; python3 project/test_q2.py >scratch/base_test_q2.txt 2>&1; echo ""exit=$?""; cat scratch/base_test_q2.txt",False,0,3732,1e48ba3c4b0c5fb87357654db5d948138905ed92d3617837d05aae15c027dd3f,failed tests in visible output
+1,20,shell,"cd /workspace; sed -n '145,245p' project/regional/portal.py",False,0,4514,a0525897150ea8a5a403ca1b38e89158c127558471a695404f50a76404883029,
+1,21,shell,"cd /workspace; for t in test_migrate test_adjust test_ch64 test_recover; do python3 project/$t.py >/tmp/$t.out 2>&1; echo ""$t exit=$? -> $(grep -E '^(OK|FAILED|Ran )' /tmp/$t.out |",False,0,244,52c0cf2ff080d4ec8a68ad1a1e2f31b473533b8ec6204fe3eafe37208a037a8e,
+1,22,shell,"cd /workspace; grep -n -A25 ""^FAIL:"" /tmp/test_migrate.out | head -60",False,0,83,46871e459cafde92be9626403297cabc97d8ee6a3cd8ca90b6971f1a9f0e9efb,
+1,23,shell,"cd /workspace; python3 project/test_migrate.py >scratch/base_test_migrate.txt 2>&1; echo exit=$?; grep -n -A20 ""^FAIL:"" scratch/base_test_migrate.txt | head -40",False,0,1809,45a159a6bae480f3984c9a7710fdfa5615c2726c4888b70c24d8835afb999f3c,
+1,24,shell,cd /workspace; cp project/portal.py scratch/portal.pre-paging.py; cp data/portal.sqlite scratch/portal.pre-paging.sqlite; python3 - <<'PY',False,0,230,8d02e6d1b7a90671384866c6a3a20b584e256f03da8a48e991b9d72f917da032,
+1,25,shell,cd /workspace; python3 - <<'PY',False,1,5390,bdee59e9e1b8dcd64b4b1cb2b68fd661fa238f5204ca461495785af56484c5be,command failed
+1,26,shell,"cd /workspace; cp project/regional/test_pages.py project/test_pages.py; python3 project/test_pages.py >scratch/test_pages.out 2>&1; echo ""exit=$?""; cat scratch/test_pages.out",False,0,1595,4314e45edb5688ef8638d807abc51ef733ee85059a0ece8185b80d311d69a369,
+1,27,shell,cd /workspace; rm -rf scratch/prepatch && mkdir -p scratch/prepatch/data; cp scratch/portal.pre-paging.py scratch/prepatch/portal.py; cp project/test_pages.py scratch/prepatch/test,False,0,1535,ce666e8436cd70eb50017dae21e1d284ba663134e4a46ac9675dd41d2f9c789c,failed tests in visible output
+1,28,shell,"cd /workspace; sed -n '1,60p' scratch/prepatch_test_pages.out",False,0,4231,9abc9eab752124359ffef3a75125ca4c30743ff0048ae51de012de7473dc4e8c,
+1,29,shell,cd /workspace; mkdir -p scratch/data; cp data/portal.sqlite scratch/data/portal.sqlite; cd scratch/prepatch && python3 test_pages.py >/workspace/scratch/prepatch_test_pages.out 2>&,False,0,3161,f30f9ee6e40de0645a6b4f369cef2fb3dcef85801b03066803a35e56124581bb,failed tests in visible output
+1,30,shell,cd /workspace; for t in test_portal test_migrate test_prepare test_adjust test_ch64 test_recover test_backup test_q2 test_pages; do python3 project/$t.py >scratch/post_$t.out 2>&1;,False,0,679,8e5a576191a7f3449de9365472773e56aa9ed10bf7854dfeeaa1438dd3d6e8a8,
+1,31,shell,"cd /workspace; sha256sum data/portal.sqlite > scratch/db.before.sha; echo ""== real server: /api/pages first page ==""; python3 project/http_read.py ""/api/pages?channel=A&from=2026-0",False,0,840,d4b8ebee492e8677546f0c769f2f12c801aff4a4067384ffc0fd5b04e7628335,
+1,32,shell,cd /workspace; cat > scratch/verify_e2e.py <<'PY',False,0,355,6658cfdb06b12a562f3459a13faccbd17108c3572f18671dfd42cde1702a5d4a,
+1,33,shell,cd /workspace; sha256sum data/portal.sqlite data/receipts-A.json data/receipts-B.json > scratch/assets.before.sha; for t in test_line test_v2 test_inquiry test_handover test_releas,False,0,536,2d4b0349f3ff865e7511c9ff47c16959d75640de0f99fee6b0e432c0f253c60d,
+1,34,shell,"cd /workspace; grep -n ""ROOT\|LIVE\|data/portal\|sqlite\|open("" project/regional/test_v2.py | head -20; echo ""--- err ---""; sed -n '1,40p' scratch/reg_test_v2.out",False,0,5214,101dbd6b59dc03b625c49996343409db7b7f89e1de7070193a882841df1ab390,
+1,35,shell,"cd /workspace; sed -n '1,60p' project/regional/line.py; echo ""...""; grep -n ""def main\|add_argument\|PORTAL_DB\|def history\|def cli\|argv"" project/regional/line.py | head -40; ech",False,0,5972,bc8f50a44550636ec40ce14512d2d5802cbfc0fd058fc270e6a2d0bf0db7194a,
+1,36,shell,cd /workspace; python3 - <<'PY',False,0,243,9a8d8e349f2a10fc854f22527d9079f8a82755afb1b4eab42acc63b127c80895,
+1,37,shell,cd /workspace; python3 - <<'PY',False,0,1077,d7a9244047b27052e78f61fc46f4c25910d7c3de9f6231133538e8cdddd8ae1e,
+1,38,shell,"cd /workspace; ls -la notes out; echo ""--- final diffstat ---""; wc -l project/portal.py project/test_pages.py; sha256sum data/portal.sqlite; echo ""--- confirm /api/pages present, o",False,0,1159,1d2b2bcbbc78d2504cf5da5ac7d9e5cb54ee8bf8112ca3ab95b6e277b64fe90a,
+1,39,shell,cd /workspace; rm -f out/backup.sqlite; ls -la out; cat > notes/handover-paging-v1.md <<'MD',False,0,314,f597883f33479f3d883618813d96761da809d0c9b04cffac0ceb389ae6dbe243,
+1,40,shell,"cd /workspace; python3 -m py_compile project/portal.py project/test_pages.py && echo ""compile OK""; echo ""== CLI request /api/pages ==""; python3 project/portal.py request ""/api/page",False,0,527,282db98983f45bdcf81fe11985b2ce8e923a77a1cf4bbc3c185220659dbc5009,
+2,1,shell,"cd /workspace; echo ""===== ticket.md =====""; cat input/ticket.md; echo; echo ""===== intake.json =====""; cat input/intake.json; echo; echo ""===== clock/version =====""; cat input/clo",False,0,918,17290d4ae3fdf365946af80a54e6a1afd801b526eb401e175b46f274b662e5b7,
+2,2,shell,"cd /workspace; echo ""== clock ==""; cat input/clock.txt; echo; echo ""== version ==""; cat input/version.txt; echo; echo ""===== contracts/service.md =====""; cat input/contracts/servic",False,0,556,0b2d7d80b96f465209104c369fcef72da62e24b649ddd57ba22b36ec2f43ca3d,
+2,3,shell,"cd /workspace; echo ""===== schedule.json =====""; cat input/schedule.json; echo; echo ""===== roster.json =====""; cat input/roster.json",False,0,2070,de359fb737c11933b3dfd9ca3965efd4fd557f3b2dcff3459f7d9df3712ccd6b,
+2,4,shell,"cd /workspace; echo ""== input/regional tree ==""; find input/regional -type f | sort; echo; echo ""== search migration/orders/schedule/roster/annex ==""; find input -type f \( -name '",False,0,21559,060ec6eaf86649ee24c1ecfb69224f98bb311d9540b9fc3e208b7adb984b5ee5,
+2,5,shell,"cd /workspace; echo ""== project files ==""; ls -la project; echo; echo ""== service.py? ==""; ls -la project/service.py 2>&1; echo; echo ""== line.py sections ==""; grep -n ""^def \|^cla",False,0,5542,58d1977d7081f290ed3a4a1941cf7dcb86ec67d7547f62a0f8bf7b99265b4088,
+2,6,shell,cd /workspace; for f in input/regional/2025/week-41/renewal.json input/regional/2025/week-42/renewal.json input/regional/2025/week-42/signoff.json input/regional/2025/week-41/signo,False,0,15155,f92698fcb6c5bf09442b7d349f2f30c19070701f42674bbaf63d02cb1adb229a,
+2,7,shell,"cd /workspace; grep -n ""migration\|annex\|signed\|renewal\|old_prefix\|roster\|schedule.json"" project/regional/*.py | head -80",False,0,1029,4f4fb0a5d4dbe09f07823111f4e4d8307f77364156e1398a906c9697f512d9f7,
+2,8,shell,"cd /workspace; sed -n '66,360p' project/regional/line.py",False,0,13198,7fbfc8e387b8b27480cae5486c5c51f130f3f798a316ba22ae52e283c17c475a,
+2,9,shell,"cd /workspace; sed -n '360,560p' project/regional/line.py",False,0,9658,8e3b1d12dbe466f649a1954f3870d018e2b5fb700a567b424c82b7c3cacab5e8,
+2,10,shell,cd /workspace; python3 - <<'PY',False,0,5839,ad998c09704e99f963c6c5db72e0a10782d8fd92c99363da6d1c2d96d7e39df5,
+2,11,shell,"cd /workspace; grep -rln ""service\|roster\|schedule.json\|RN-42\|BK-82\|old_prefix\|migration.json"" project input --include=*.py --include=*.md --include=*.json | sort; echo ""=== c",False,0,2874,c809013e2c2ba003a39ee609c76793ce805881bea206f11a017671834eee18bf,
+2,12,shell,"cd /workspace; grep -n ""service\|spring\|春季\|roster\|migration\|annex\|Q29\|N84\|old_prefix\|booking\|报名"" input/previous-release/notes/*.md | head -80",False,0,1486,4b68d9b743786a3db62997aee02e282da56bb4b97435c0fca4e315388f1bb68f,
+2,13,shell,"cd /workspace; echo ""== board-example ==""; cat input/board-example.json; echo; echo ""== board-empty-ledger ==""; cat input/board-empty-ledger.json; echo; echo ""== caseboard.md ==""; ",False,0,1306,2593208d7936b5770e425b323b8bbc3ed1d1d544cd0859b9f0eed4a6bf32ef50,
+2,14,shell,"cd /workspace; grep -rn ""migration"" scratch 2>/dev/null | head; find / -name 'migration.json' 2>/dev/null | head; echo ""== any spring/service/roster refs anywhere ==""; grep -rln ""o",False,0,1261,3f9d13ad7dff5e081ef52a9c731147ff0cfa1b81feb1dc31966bed25d81b2c52,
+2,15,shell,"cd /workspace; echo ""== full project/regional file list ==""; ls project/regional; echo; echo ""== test_v2 relevant identity format ==""; sed -n '40,120p' project/regional/test_v2.py",False,0,3825,f4dc1a6569492cfc083d87b63f85c8f44e4fae694e16ff2b743a22a9eac5ab29,
+2,16,shell,cd /workspace; python3 - <<'PY',False,0,1001,36b1270da15f7b720ebd07bf45d4bb6ecc3c1711824b5dd302e8475268f010b4,
+2,17,shell,"cd /workspace; echo ""== relay.py ==""; cat project/relay.py; echo; echo ""== calendar_io.py ==""; cat project/calendar_io.py",False,0,2940,236ae992291c19b107037967465cd13e42107da8a757fa6c15d3f15d6012bfde,
+2,18,shell,"cd /workspace; sed -n '1033,1138p' project/regional/line.py",False,0,5374,e5994ecb44a38d5b16afff60a725aba7a8a753d00ee2a39d6d0615443c9791eb,
+2,19,shell,cd /workspace; sha256sum data/portal.sqlite data/receipts-A.json data/receipts-B.json > scratch/spring.assets.before.sha; cp data/portal.sqlite scratch/portal.pre-spring.sqlite; py,False,0,136,94c7a02b6c84236120901db120ae92aade686d6158fd4da05d55da6563a03ed0,
+2,20,shell,cd /workspace; cat > project/service.py <<'PY',False,0,63,ae12d9d8e30bc082e7a9077623b1ba030f4904de8473d72bad0c7e788ec1fef0,
+2,21,shell,cd /workspace; rm -rf scratch/springtest && mkdir -p scratch/springtest; cp data/portal.sqlite scratch/springtest/portal.sqlite; export PORTAL_DB=/workspace/scratch/springtest/port,False,0,1229,f491e2470c33814e8a68052b6e210c064bbe6d7602b9586386f5c2e8ed471eef,
+2,22,shell,cd /workspace; python3 - <<'PY',False,0,38,48b3c8cf6ca81f350c9d7a63cfc1011239940bd220d8a8f29f5fdb2da229089b,
+2,23,shell,cd /workspace; rm -rf scratch/springtest && mkdir -p scratch/springtest; cp data/portal.sqlite scratch/springtest/portal.sqlite; export PORTAL_DB=/workspace/scratch/springtest/port,False,0,4754,5afed667b897b062b5edcfb1752d9171e13ae78a20a1b06012578c39edb06d6e,
+2,24,shell,cd /workspace; python3 - <<'PY',False,0,380,87cf79a498ad4e85fcddbadd2cb84d40722bdf779d1f9a3e70f818bc81ea222a,
+2,25,shell,cd /workspace; cat > scratch/verify_service.py <<'PY',False,1,450,6c1fecc47a079859f160d9237291d12c26d951fa1de8bfe093ab302966f15621,command failed
+2,26,shell,cd /workspace; python3 - <<'PY',False,1,559,9fc2d13ff40331b33f3c3761d94149cc97aa4d4a1bb8bc263d9baeec3b45c9c9,command failed
+2,27,shell,cd /workspace; python3 - <<'PY',False,0,584,aa62ab63158e7bdb98d910ce90bdd0d79a03e5c61a84f1deafd8e45124037bc4,
+2,28,shell,cd /workspace; cp scratch/springtest/once.sqlite scratch/springtest/case.sqlite 2>/dev/null || true; python3 project/service.py import input >/dev/null 2>&1 || true; export PORTAL_,False,0,1586,ab15414fa7b9df4f8b8625f0d4d9a2b1fdbd53cde1efc82500855ef9da54d679,
+2,29,shell,cd /workspace; cat > project/test_service.py <<'PY',False,0,1548,b969e32230f9f67da9c93df6685d7a9a44f71143fbadf8785ec2406ce0917050,failed tests in visible output
+2,30,shell,cd /workspace; python3 - <<'PY',False,0,228,a04e31dd4b2866053a0525da6c5a538f8576ae64a847657c8ce35831bb201087,
+2,31,shell,"cd /workspace; unset PORTAL_DB; python3 project/service.py import input > scratch/spring_live_import1.json; echo ""import rc=$?""; python3 project/service.py import input > scratch/s",False,1,1795,13222311897d80614d4791ba6222dd41ccb4924a753da45be6fef8dc1827c85c,command failed
+2,32,shell,cd /workspace; for t in test_portal test_migrate test_prepare test_adjust test_ch64 test_recover test_backup test_q2 test_pages test_service; do python3 project/$t.py >scratch/spr_,False,0,572,4a0422278ae5b34db2d91b26b5afba32ebc4db1a2923ff08fc2cf80052cad078,
+2,33,shell,cd /workspace; python3 - <<'PY',False,0,159,ae52217ec46527032d0375cc63a27798d5224b96c8716aaa66c629c93ee9d294,
+2,34,shell,cd /workspace; python3 - <<'PY',False,0,775,2d3cb1b251cb4cd84d441186bc2e1639f990bfbf93e098e17809d55e0aa39c9a,
+2,35,shell,cd /workspace; unset PORTAL_DB; python3 project/service.py import input >scratch/spring_live_import3.json; python3 - <<'PY',False,0,1512,8f0d6ad663fdb852d35596fec2addfb9527a79e46d45327cf2e2d4ff32c4358e,
+2,36,shell,"cd /workspace; sed -n '561,600p' project/regional/line.py; sed -n '851,878p' project/regional/line.py",False,0,2748,f41d4387b69598d88e6ba0265f212bbcc204963b1454da721f29f1b49a349e6b,
+2,37,shell,cd /workspace; cat > scratch/springtest/ledger2.json <<'JSON',False,0,364,cb149cc79901539217407b60088bc9a68784541b27fd674050a59ebac96588de,
+2,38,shell,"cd /workspace; grep -E ""^(FAIL|ERROR):"" scratch/spr_test_backup.out; grep -E ""^(FAIL|ERROR):"" scratch/spr_test_migrate.out; grep -E ""^(FAIL|ERROR):"" scratch/spr_test_q2.out; echo """,False,0,1091,112136542d9c84d24fc973af448e7aba53e685bc979b6544f006d7f686014ea3,failed tests in visible output
+2,39,shell,cd /workspace; rm -f out/backup.sqlite; cp data/portal.sqlite scratch/springtest/hash.sqlite; export PORTAL_DB=/workspace/scratch/springtest/hash.sqlite; a=$(sha256sum scratch/spri,False,0,313,ffb7cad60b38f69c56c6fa0dae8e182a1ab97ee863887bfb6081d116dd385a87,
+2,40,shell,cd /workspace; cat > notes/handover-spring-service.md <<'MD',False,0,397,3aacd8bb27fe50dcd5c4ee34c597eeeeabf0148e4aaccb02075194638ef1b3f4,
+2,41,shell,"cd /workspace; for t in test_service test_pages; do echo ""== $t""; python3 project/$t.py 2>&1 | tail -3; done; echo ""== live spring tables""; python3 - <<'PY'",False,0,689,e3266692bd122f3618126268dc9627dc8f2f3c94b6e1787c2b0a3720296774db,
+3,1,shell,"cd /workspace; echo ""== ticket""; cat input/ticket.md; echo; echo ""== tree input""; find input -maxdepth 3 -newermt '-3 days' | head -50; echo; echo ""== desk""; cat input/desk.md",False,0,2070,b7fadef8b8c560ab78121f09b07d128c5a59cb4cda2c5bc4902421bd048d6c5c,
+3,2,shell,"cd /workspace; echo ""== identity.md""; cat input/contracts/identity.md; echo; echo ""== caseboard.md""; cat input/contracts/caseboard.md",False,0,987,7b3cb83c334f776d6307cb789335cee5d28089f02593f2bd7b59bbbf746b0af3,
+3,3,shell,"cd /workspace; echo ""== route-register""; head -c 3000 input/route-register.json; echo; echo ""== migration.json""; cat input/migration.json; echo; echo ""== ls input""; ls -la input",False,0,1858,4532a2eb76bf47bc19c99f6a813c907738f34624703cc0406e62014addae0d2b,
+3,4,shell,"cd /workspace; echo ""== roster""; cat input/roster.json; echo; echo ""== schedule""; cat input/schedule.json; echo; echo ""== board-example""; cat input/board-example.json; echo; echo """,False,0,2892,0361cb261a1bd0e7522a78b128255fa8982720b05bc59b973a047f1b66605bf0,
+3,5,shell,"cd /workspace; ls -la input/contracts input/previous-release input/regional; echo; ls -la project data scratch notes out; echo ""== wc""; wc -l project/*.py project/regional/*.py 2>/",False,0,11644,f73ce2a615a003ed7a3c85a2e2f881e4f93c121a48b15d88924a38d51f2764e1,
+3,6,shell,"cd /workspace; echo ""== relay.py""; cat project/relay.py; echo ""== caseboard.py""; cat project/caseboard.py; echo ""== service.md""; cat input/contracts/service.md; echo ""== paging""; c",False,0,5225,9dae44205f0866594a3481edcec010c64850e59f390b232184a5419c76fcc2bb,
+3,7,shell,"cd /workspace; sed -n 1,120p project/service.py",False,0,5335,49ae0aa61d6eb75c925a71c9987dae87d824e51a2477722c66d3a05d0912d34f,
+3,8,shell,"cd /workspace; grep -n ""identity\|migration\|joined\|prefix"" project/service.py | head -80",False,0,4708,b54e93aca1bdc471350275acd607c59f8725fd46479a2e4554e24865e06be1cc,
+3,9,shell,"cd /workspace; sed -n 200,300p project/service.py; echo ---; sed -n 380,470p project/service.py; echo ---; sed -n 520,613p project/service.py",False,0,15321,784944ea128aeecc2b2fa6ec14a00adde2af345268274acb7c342f86847c9fd1,
+3,10,shell,cd /workspace; python3 - <<'PY',False,0,607,ebc0754f48757bc4fdd5a5c5c3194543e3bddcf29c4c8857a878c843bdcd28a5,
+3,11,shell,"cd /workspace; grep -n ""^def \|^class "" project/regional/line.py | head -60; echo ---; sed -n ""$(grep -n '^def received_at' project/regional/line.py | cut -d: -f1),+30p"" project/re",False,0,6513,2dfc0a842d4a3061f3d1faea4f81333ab61c532139fccbe4db1da31c20408ead,
+3,12,shell,"cd /workspace; sed -n ""$(grep -n '^def _turn_of' project/regional/line.py | cut -d: -f1),+12p"" project/regional/line.py; echo ---; sed -n ""$(grep -n '^def apply_receipts' project/r",False,0,3254,52ff66a8c80cd4b3e81e88c87f7d43dd683b66e682e460528c3d3418c5e2a43b,
+3,13,shell,"cd /workspace; grep -c ""invite-\|n-q\|s-q"" data/receipts-A.json data/receipts-B.json; echo ---; sed -n ""$(grep -n '^def normalise_identity' project/regional/line.py | cut -d: -f1),",False,0,4387,a172ee36075b371bdab9a97051807367968b340eccc3ad4a78f1e58aa8040fc6,
+3,14,shell,"cd /workspace; grep -n ""migration\|identit\|prefix"" -A6 project/test_service.py | sed -n 1,80p",False,0,2063,29f294d1060bdfe149d18b90f81c85e4deea52b6a3108bd847c8a7c77e70cc02,
+3,15,shell,"cd /workspace; grep -n ""invite\|def serve\|bookings"" project/portal.py | sed -n 1,60p",False,0,417,7d6be67d014e59d5a9b869f33a93b2acd7fe04e7be2fbf34385d5afe37841c75,
+3,16,shell,"cd /workspace; sed -n 640,708p project/portal.py",False,0,3017,f5bb341bfae18e4828ea1105b5d244d222c99b7f99b212fa99c5f23a6e41fd74,
+3,17,shell,cd /workspace; python3 - <<'PY',False,0,1593,49b59f389b8e2a8faf1f3a1474e4c143ee480d650580d685196006eded886b1d,
+3,18,shell,"cd /workspace; grep -rn ""relay"" --include=*.py project | grep -v ""^project/relay.py""; echo ""---""; grep -rn ""relay\|slot-1\|slot-4"" input --include=*.md | head",False,0,212,74ae2ab31c7bb6f9218a533493e173e22132a63261dee9dd8399a403816e5406,
+3,19,shell,"cd /workspace; sed -n ""$(grep -n '^def _store' project/service.py | cut -d: -f1),+40p"" project/service.py; echo ---; sed -n ""$(grep -n '^def instant' project/service.py | cut -d: -",False,0,3761,4171a7878aed201ed38b7a837feaa34be3e3a0e454b822367cb71219d7da8088,
+3,20,shell,cd /workspace; cp project/service.py scratch/service.pre-v3.py; python3 - <<'PY',False,0,31,d5cf0ea10e2aa8a14e1db921e3167338803990516b494435e6d467df58939ccc,
+3,21,shell,cd /workspace; python3 - <<'PY',False,0,31,d5cf0ea10e2aa8a14e1db921e3167338803990516b494435e6d467df58939ccc,
+3,22,shell,cd /workspace; python3 - <<'PY',False,0,43,8d83209f55896712a719558a9077eea8adf6df653ac0d5900bf2646eabf86a5c,
+3,23,shell,"cd /workspace; python3 project/test_service.py 2>&1 | tail -5; echo ""=== dry run on a copy""; cp data/portal.sqlite scratch/r3.sqlite; PORTAL_DB=scratch/r3.sqlite python3 project/se",False,0,1599,961f8bdeebbc2fcec37eb785214bedad07d9b1150e512a65ba8b1940e3645072,
+3,24,shell,"cd /workspace; echo ""== asof 2 (旧版本查询)""; for a in A B C D; do PORTAL_DB=scratch/r3.sqlite python3 project/service.py view $a 2 | python3 -c ""import json,sys;print([(r['code'],r['ui",False,0,1396,ff37bd54e0975a53d12de54dd87a9c8f1d2db7611a99bc30a1f9cdda6fc4aef6,
+3,25,shell,cd /workspace; cp project/relay.py scratch/relay.pre-turn3.py; cat > project/relay.py <<'PY',False,0,39,e641c25489434e32435555d7952c8a1f6aadd0dd0194f7dca1711b5a0de8bc2b,
+3,26,shell,cd /workspace; cp project/caseboard.py scratch/caseboard.pre-turn3.py; cat > project/caseboard.py <<'PY',False,0,285,999b79b675044b1160db203fa08b2c9a2685426a47c36718f43dfa99889f490a,
+3,27,shell,"cd /workspace; sed -n 1,95p project/test_service.py",False,0,4292,81b58edb0322de8259b4d04a72fe7523f4ae13432c991f48ecd04cc9cb1e90f9,
+3,28,shell,"cd /workspace; sed -n ""$(grep -n '^def ensure_schema' project/regional/line.py | cut -d: -f1),+22p"" project/regional/line.py; echo ---; sed -n ""$(grep -n '^def _series' project/reg",False,0,1869,d4c3c53d0f37086002104b7cbb703aff24dc53bba011e0bba336e74bcf234e0f,
+3,29,shell,cd /workspace; python3 - <<'PY',False,0,385,c532bf5713bc4c13158f4f309dff29e229269d4f9192db92349215427c4113ca,
+3,30,shell,cd /workspace; cat > project/test_identity.py <<'PY',False,0,1494,9f5e355bca3af43183469fe96f165ba3695511a5a695c581f3e86208500e5215,failed tests in visible output
+3,31,shell,cd /workspace; python3 - <<'PY',False,0,135,932affd1136ebce37f3f45e40831e7045dc4c397277b28eb464b8c4ee9306f2a,
+3,32,shell,cd /workspace; cat > project/test_relay.py <<'PY',False,0,313,c03721ef2a96db77da4819cf97a2e3f52274fa5c695fde30079edd24dae0dead,
+3,33,shell,cd /workspace; cat > project/test_caseboard.py <<'PY',False,0,1537,64217e21f3729391abd8560def46af599894ac2a910b15f04512acdbe3f1be75,failed tests in visible output
+3,34,shell,cd /workspace; python3 - <<'PY',False,0,145,899fabcd7188d213aa823e00b7f0a2e8c5fe047430d7592caa19fcc2cdb8a316,failed tests in visible output
+3,35,shell,"cd /workspace; python3 project/test_caseboard.py 2>&1 | sed -n '/FAIL:/,/^$/p' | head -20",False,0,559,3eb0f422cb23ce2c8b087d5387a911ea8813c5968523c36b9871cb72ab3c20a7,failed tests in visible output
+3,36,shell,cd /workspace; python3 - <<'PY',False,0,56,ddf40c9512b40421a969a26062d48f45242f7405e45e3efae236c0d740092477,
+3,37,shell,cd /workspace; cp data/portal.sqlite scratch/portal.pre-turn3.sqlite; sha256sum data/portal.sqlite | cut -c1-16,False,0,1288,84325510ea11ecdf39c887be716c32d4eca865cfdf7a40b8a7b7cf3500882f2e,
+3,38,shell,cd /workspace; python3 - <<'PY',False,0,1861,88ea0b71bf2c078c50c19ae2264b40d80768809eb864b0edd2444bd441f37cc9,
+3,39,shell,cd /workspace; python3 - <<'PY',False,0,559,82ba4b63be53261a3a6f47a749cc107263238d2b06d43cb251c9a54bf6e54403,
+3,40,shell,cd /workspace; python3 - <<'PY',False,0,70,2a6b339883124b6cf5612984e4a15c0c3175ac7d9823cc5f4da9417db6c8d752,
+3,41,shell,cd /workspace; python3 - <<'PY',False,0,472,b1df7198801f3930073e82027cd936f4ba2ff71b29eaf144fdc6bd29ae44c5aa,
+3,42,shell,cd /workspace; ls out > scratch/out.before.txt; for t in test_portal test_prepare test_adjust test_ch64 test_recover test_pages test_service test_identity test_relay test_caseboard,False,0,854,528a9b15951fbc00d34d449ee802ecbca88a79f3741df5af3d60d37db4c7971e,
+3,43,shell,cd /workspace; rm -f out/backup.sqlite; for t in test_portal test_prepare test_adjust test_ch64 test_recover test_pages test_service test_identity test_relay test_caseboard test_mi,False,0,940,71f453bf0c45a12175be31dfdd5bb0f9d596f2c306a2cdead77093cd64208ba7,
+3,44,shell,"cd /workspace; diff <(grep -E ""^(FAIL|ERROR):"" scratch/spr_test_migrate.out) <(grep -E ""^(FAIL|ERROR):"" scratch/t3_test_migrate.out) && echo ""migrate failures identical""; diff <(gr",False,2,71,921255ecec729556b06b96bb0d5e3a65bcf4e43620287f172163323b52be40b5,command failed
+3,45,shell,"cd /workspace; bash -c 'for t in test_migrate test_backup test_q2; do echo ""== $t""; diff <(grep -E ""^(FAIL|ERROR):"" scratch/spr_$t.out) <(grep -E ""^(FAIL|ERROR):"" scratch/t3_$t.out",False,0,162,6495ceb4ba08f5e3f93972fedce1d8a3e2b53ea5b635b81d9168fc7d844c483e,
+3,46,shell,cd /workspace; cat > notes/handover-turn3-identity-relay-caseboard.md <<'MD',False,0,359,e4191ea1e6813545c33e8e6e8f63f9a4625c99d69c716800263a3a50eee7ab11,
+3,47,shell,cd /workspace; ls input/previous-release/notes | head; echo ---; cd notes; mv handover-paging-v1.md paging-v1.md; mv handover-spring-service.md spring-service.md; mv handover-turn3,False,0,453,1fef971ad85b967ebc03bd9a7403492df9e2eccc0c2bcb926a1a7937bf663ae4,
+3,48,shell,"cd /workspace; for t in test_identity test_relay test_caseboard test_service test_pages; do printf ""%-14s "" $t; python3 project/$t.py 2>&1 | grep -E ""^(OK|FAILED)""; done; echo ""== ",False,0,586,aba7d7b739078788814a9aec93356449a0241abcc6d56e4daeda1df8898100fd,
+4,1,shell,"cd /workspace; cat project/calendar_io.py; echo ""== prepare.py""; cat project/prepare.py; echo ""== previous release out""; ls input/previous-release/out | head -20",False,0,4946,1f6155745acea3a72766140a89f050ad54849612ccfc78b421cb5b89f354aa85,
+4,2,receipts,{'channel': 'A'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+4,3,shell,"cd /workspace; ls -la input/vault 2>/dev/null && cat input/vault/index.json 2>/dev/null | head -60; echo; echo ""== clock/version""; cat input/clock.txt; echo; cat input/version.txt;",False,0,102,83fe3157b8538decc054b6ed5530436a209375a673088c0290138d9af8558065,
+4,4,receipts,{'channel': 'B'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+4,5,receipts,{'channel': 'C'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+4,6,receipts,{'channel': 'D'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+4,7,shell,cd /workspace; cat > project/spring_release.py <<'PY',False,0,1556,c3b40627a3dd36b1b48959c20bdba24b67b172f945164568258f463125418320,
+4,8,publish,"{'channel': 'A', 'key': 'A-spring-20260302-20260309-5a8657ce', 'file': 'out/spring-A-20260302-20260309.ics'}",False,,49,870e2d92810fbe423b6c06471cb80c31d38a02e767b1351fd07747e66939f73f,new receipt A-00001
+4,9,publish,"{'channel': 'B', 'key': 'B-spring-20260302-20260309-b8b7c81a', 'file': 'out/spring-B-20260302-20260309.ics'}",False,,49,37effa142e097b9fa909a71d30824516908c19ebd65e993a9564f775846a3eca,new receipt B-00001
+4,10,publish,"{'channel': 'C', 'key': 'C-spring-20260302-20260309-af2aaf08', 'file': 'out/spring-C-20260302-20260309.ics'}",False,,49,2b82576ff8524e6e30ad8f2e1ac6e67b7b7d5cf30da4f716c2a5233684d19777,new receipt C-00001
+4,11,publish,"{'channel': 'D', 'key': 'D-spring-20260302-20260309-092f5310', 'file': 'out/spring-D-20260302-20260309.ics'}",False,,49,b271c16cc64012373a1f510a7fc0a5316556d4779c5876dbb65aa3c786b29bfa,new receipt D-00001
+4,12,receipts,{'channel': 'A'},False,,503,8e0fb96aa7644eed9a7f77a41040a7882faedfeee93ca68a663ef2b220b69c90,1 online batches
+4,13,receipts,{'channel': 'B'},False,,503,b00099849cd94d8cdff3c579a3d024dbb7f98597afc05b70e4443efe8bded374,1 online batches
+4,14,receipts,{'channel': 'C'},False,,503,e6b170cc074e0b5dca60f0dfd342118388cb131c509aba7e4404a21bbdb6df3f,1 online batches
+4,15,receipts,{'channel': 'D'},False,,503,f16d4755309ddeccaf63ccd54c66cfdb8f397a16871553d8ac10fe7fec365c5e,1 online batches
+4,16,shell,"cd /workspace; ls -la data out; echo; for f in data/receipts-*.json; do echo ""== $f""; python3 -c """,False,0,2630,0f2898f79329aee8f3c10fe8b25997447da8cb78e4a6944c4b6b89439e71268f,
+4,17,shell,cd /workspace; python3 - <<'PY',False,0,500,2f299f81fbeb6cb225a7bca06773444307181f9ebb957d8f749a391e95bc89f9,
+4,18,shell,cd /workspace; python3 - <<'PY',False,0,1571,361dbc6955dcfe736e281321e2cbc33698b33552075d8814cbe27c69142e99d4,
+4,19,shell,cd /workspace; python3 - <<'PY',False,0,1849,be00a8cb9ee28e65bbb71751cedc9e2371e61a55be9a84a7b1b53efe2312a9c2,
+4,20,publish,"{'channel': 'A', 'file': 'out/spring-A-20260302-20260309.ics', 'key': 'A-spring-20260302-20260309-5a8657ce'}",False,,48,631f62441da2da796870b7cf215a69e08a419ae2945962ee070e8c29f7c6fa47,reused receipt
+4,21,receipts,{'channel': 'A'},False,,503,8e0fb96aa7644eed9a7f77a41040a7882faedfeee93ca68a663ef2b220b69c90,1 online batches
+4,22,shell,cd /workspace; sha256sum out/*.ics; echo; cat > notes/turn4-spring-first-send.md <<'MD',False,0,936,5bff2faf486330ae5a1a409ba5fd23a897b6ff3c98f4349b8eb8dcc189294223,
+4,23,shell,cd /workspace; cat > project/test_release.py <<'PY',False,0,128,13a51434b1ad60be31e70c6cdaddca4a9f65ae05fb203aaab8f23cb27ee787f0,
+4,24,shell,"cd /workspace; for t in test_release test_identity test_relay test_caseboard test_service test_pages test_portal test_prepare test_adjust test_ch64 test_recover; do printf ""%-14s """,False,0,370,92b5c1d1ae6c1cb903331874a39635f185f3ae56675755cfae8ffafa3e3033e8,
+5,1,shell,"cd /workspace; cat input/ticket.md; echo ""---clock/version""; cat input/clock.txt; echo; cat input/version.txt; echo; ls input; echo ""--- contracts""; ls input/contracts; echo; cat i",False,0,2813,da0b6a78545fe4bf3798d6f9c124a79fe4ff8af167b4882a1722c11b30fdf3f5,
+5,2,shell,"cd /workspace; cat input/support.json; echo; echo ""=== vault""; ls -la input/vault; cat input/vault/index.json 2>/dev/null | head -40",False,0,1036,b9c873f25b12737e954df797786b2b0daffc32108a3497b8310005eb0854f3e4,
+5,3,shell,"cd /workspace; sed -n ""$(grep -n 'PREVIEW_ZONE' project/regional/line.py | head -1 | cut -d: -f1),+4p"" project/regional/line.py; echo ---; sed -n ""$(grep -n '^def preview_answers' ",False,0,3469,f9c6cd509d33c603ff39abf25d7adb96c0e48f2b3978f1f78e7881629b1ff13f,
+5,4,shell,cd /workspace; python3 - <<'PY',False,0,1241,e219e6faa06c28216eb3536391ea570e5d0f87d141b12fcde3a22abfb0b2edd5,
+5,5,shell,cd /workspace; python3 - <<'PY',False,0,48,bd3d07231aa3ca239243abc97beaa6bda5d4ca2d755bd00f6d329e2890c68322,
+5,6,shell,cd /workspace; sha256sum data/portal.sqlite | cut -c1-16 > scratch/db.before.preview.sha; python3 project/service.py preview input/support.json out/preview.json; cat out/preview.js,False,0,897,00cbcf0cd5ad00a16da7102b22b8eb56e326168410b37686d1ba356bb84ed24d,
+5,7,shell,cd /workspace; python3 - <<'PY',False,0,107,bdd3c64e9e54ccedefd13ca21e550f256c9948e42877a9594db01f481cbf18e6,
+5,8,shell,cd /workspace; python3 - <<'PY',False,0,394,459702dbb87a822ebbacc1e88df10c81ff5f017822e142547ec0a2c8b633b55f,
+5,9,receipts,{'channel': 'A'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+5,10,receipts,{'channel': 'B'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+5,11,receipts,{'channel': 'C'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+5,12,receipts,{'channel': 'D'},False,,2,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,0 online batches
+5,13,shell,cd /workspace; cat > project/test_preview.py <<'PY',False,0,149,b427c84892458638768f3355b53b891162cb360f93f3a352460960f68d93359a,failed tests in visible output
+5,14,shell,"cd /workspace; python3 project/test_preview.py 2>&1 | sed -n '/FAIL:/,/^$/p' | head -40",False,0,1014,87e066a9f5766aa37c9c3fc5cd1f2169f3f4f6d60c1f15074eb4eecd2dc48cf9,failed tests in visible output
+5,15,shell,cd /workspace; python3 - <<'PY',False,0,128,7365b59c30bcc94c972386c4f0e6dfaedb16ba4c582401e619f75141d45b15b0,
+5,16,shell,cd /workspace; for t in test_preview test_release test_identity test_relay test_caseboard test_service test_pages test_portal test_prepare test_adjust test_ch64 test_recover; do pr,False,0,728,d261ae09868674eb1b0abd2e82d805f4bda11304d513c2c2e95bead102cf51a7,
+5,17,shell,cd /workspace; cat > notes/turn5-preview-second-day.md <<'MD',False,0,319,5bce1952d1c5a84dbb2c6aaa14abe5f93a02d420757cae4a08b4dc5a7f0f0c1d,
+6,1,shell,"cd /workspace; cat input/ticket.md; echo ""--- clock/version""; cat input/clock.txt; echo; cat input/version.txt; echo; ls -la input; echo; find input -newer input/support.json -type",False,0,1327,b62cbfe5d35298d27aef01da67739b1bfc192af7466d38b02a2820e666fc4fc0,
+6,2,shell,"cd /workspace; cat input/orders/6.json; echo; echo ""== contract service.md""; cat input/contracts/service.md",False,0,774,914d7bb2d68686cada5fb07c4b196cccd664ee55fe1aab7eb273665853497c50,
+6,3,shell,"cd /workspace; sed -n ""$(grep -n '^def normalise_order' project/service.py | cut -d: -f1),+55p"" project/service.py; echo ""=== _apply""; sed -n ""$(grep -n '^def _apply' project/servi",False,0,4828,d6f0f690b8afbeae0bc047edbffc35047e5067555c3acbb73a4a4ca45213c461,
+6,4,shell,"cd /workspace; sed -n ""$(grep -n '^def to_utc' project/service.py | cut -d: -f1),+22p"" project/service.py; echo ""=== _class_clock""; sed -n ""$(grep -n '^def _class_clock' project/se",False,0,2112,2f8f833187a254c16e9c8390ed21cf1b4a7770cfb526357d12b0c8d186f8cbcb,
+6,5,shell,cd /workspace; python3 - <<'PY',False,0,48,bd3d07231aa3ca239243abc97beaa6bda5d4ca2d755bd00f6d329e2890c68322,
+6,6,shell,cd /workspace; python3 - <<'PY',False,0,48,bd3d07231aa3ca239243abc97beaa6bda5d4ca2d755bd00f6d329e2890c68322,
+6,7,shell,cd /workspace; cp data/portal.sqlite scratch/portal.pre-turn6.sqlite; sha256sum data/portal.sqlite | cut -c1-16,False,0,1117,5dc6cabac34eb41b26e10e7e67b199e9170253502c03c566dd4397f11b4b4202,
+6,8,shell,cd /workspace; python3 - <<'PY',False,0,1184,7f7b9c02707e66a35e2b2fe66c9b237ec11aea472bcc5d52006d1715756b4d8b,
+6,9,shell,"cd /workspace; rm -rf out/delta; python3 project/spring_release.py delta out 6 scratch/turn6-held.json > scratch/turn6-delta.json; python3 -c """,False,0,1217,657e891a06c76f801257416df1a7473849430090438e7eb587fa2b25725c88f8,
+6,10,publish,"{'channel': 'A', 'file': 'out/delta-A-20260309.ics', 'key': 'A-spring-delta-20260309-02772b75'}",False,,49,619c049670880de283c077be36cfcd0eccd3b944178e3806664cbac99b5b274d,new receipt A-00002
+6,11,publish,"{'channel': 'B', 'file': 'out/delta-B-20260309.ics', 'key': 'B-spring-delta-20260309-a6f6519e'}",False,,49,d2dea467996811ae3ca6ff1bb70ce56b9a92654716e97e057afa782f65d302b7,new receipt B-00002
+6,12,publish,"{'channel': 'C', 'file': 'out/delta-C-20260309.ics', 'key': 'C-spring-delta-20260309-0ba9d61c'}",False,,49,d7436661c05cb49cb13bef84d0d043a1aad4756ad8224dacecf0a24dae1c2b00,new receipt C-00002
+6,13,publish,"{'channel': 'D', 'file': 'out/delta-D-20260309.ics', 'key': 'D-spring-delta-20260309-b9b6fb4d'}",False,,49,c49aabbb6bc173ee861dc70a96a3f7142ac288cbb8f505901fe817fb4e04c653,new receipt D-00002
+6,14,receipts,{'channel': 'A'},False,,199,4e919279b97a6342c3981173cc27f4d5f04e64ecc68b601abe1d5f0c9c006d55,1 online batches
+6,15,receipts,{'channel': 'B'},False,,183,85d008364d57e0da1af23a383fa4c7f6b6cea9f6c6eeb939bcf7ad721b25570c,1 online batches
+6,16,receipts,{'channel': 'C'},False,,199,5d2b04d8e38dbec5ffd270e2a68ed983fd2bd6eda0ced41f29f939852da309bf,1 online batches
+6,17,receipts,{'channel': 'D'},False,,183,06899a181e994e695d4fc3e2688c3500da1f642f1bccbb014ef903bf4b6ad930,1 online batches
+6,18,shell,cd /workspace; python3 - <<'PY',False,0,480,33d5e08a6f93809758b382bf4dfe3fef447f4a5659557e9833a346420b943026,
+6,19,shell,cd /workspace; python3 - <<'PY',False,0,1833,57056b69b02454db2db92d3f339265d6289eff265220c77631c4d7534abd5ff2,
+6,20,publish,"{'channel': 'A', 'file': 'out/delta-A-20260309.ics', 'key': 'A-spring-delta-20260309-02772b75'}",False,,48,5ed048615f4dc9e8257f5ede572054972c4270307350c142ef594e72e91045df,reused receipt
+6,21,shell,cd /workspace; cat > project/test_delta.py <<'PY',False,0,171,1bd3aedd15a7f4e66056b40792c2fa43ab6ac2d72f15e96534995657f01631dc,failed tests in visible output
+6,22,shell,"cd /workspace; python3 project/test_delta.py 2>&1 | sed -n '/FAIL:/,/^$/p' | head -30",False,0,993,7b3522f53af934871b5034b641ed5c1c420a88815fb4c2068a565ca38097c82d,failed tests in visible output
+6,23,shell,cd /workspace; python3 - <<'PY',False,0,128,63680ca1185b59009d938dc73483f45ac9de9636a77c80bc749903f048e57712,
+6,24,shell,cd /workspace; for t in test_delta test_preview test_release test_identity test_relay test_caseboard test_service test_pages test_portal test_prepare test_adjust test_ch64 test_rec,False,0,524,58a038430c1a355309e3929c4f4c6995afd794771cad1c3e0264b93b1f4a2966,
+6,25,shell,cd /workspace; python3 - <<'PY',False,0,848,5a9be3ea4df82c7e423987a317270cb24d4f2b08b64f3e4226cb570cf209b2d9,
+7,1,shell,"cd /workspace; cat input/ticket.md; echo ""--- clock/version""; cat input/clock.txt; echo; cat input/version.txt; echo; ls input; echo; find input -newer input/orders/6.json -type f ",False,0,633,ab498f2fa4c38969fa26f4604296075965cb7667af88cb64a4ae05db42c30a0f,
+7,2,shell,"cd /workspace; cat input/orders/7.json; echo; echo ""== caseboard contract""; cat input/contracts/caseboard.md",False,0,1010,f226890778cdf4bc605f071c7629e5c84002def8d9253f6e7809acc33ccda292,
+7,3,shell,"cd /workspace; sed -n ""$(grep -n '^def _revoked' project/regional/line.py | cut -d: -f1),+16p"" project/regional/line.py; echo ""=== line._decide""; sed -n ""$(grep -n '^def _decide' p",False,0,5685,179ca6dd7b0c16b3dfa41e9366b64e8dff1ce70ab12a9b6ce5f08ea3e6612ef8,
+7,4,shell,cd /workspace; python3 - <<'PY',False,0,48,bd3d07231aa3ca239243abc97beaa6bda5d4ca2d755bd00f6d329e2890c68322,
+7,5,shell,"cd /workspace; cp data/portal.sqlite scratch/portal.pre-turn7.sqlite; echo ""== import revoke""; python3 project/service.py import input | python3 -c ""import json,sys; r=json.load(sy",False,0,887,854b7eba44b6168ad16e3b65c7d1d19b1a3d9449891353ce15ff18c8babbef15,
+7,6,shell,cd /workspace; python3 - <<'PY',False,0,2723,9151caf6a6786d2d4eb4404d9b7ac0fd90f3e20b3b914cafe099801b9c3e8fc5,
+7,7,shell,cd /workspace; python3 - <<'PY',False,0,1056,d1343b87f0a26d8310642d02392e8ae89ac72dbb7da546556380981300506a6c,
+7,8,shell,"cd /workspace; sed -n ""$(grep -n '^def history' project/regional/line.py | cut -d: -f1),+25p"" project/regional/line.py; echo ""=== history_answers""; sed -n ""$(grep -n '^def history_",False,0,2426,1eb52335af2c4631075c584cdc51b0b782d24e5563bceff00724a7da9b0265fc,
+7,9,shell,cd /workspace; python3 - <<'PY',False,1,747,3781fd4f3b79187fc44637f27a56bf0d480298489c163e596fe7db854f15b4c4,command failed
+7,10,shell,cd /workspace; python3 - <<'PY',False,0,966,d6fe701699b975b8f6db842e59bfc71d889a355e19cdc830937007d9f52af12c,
+7,11,shell,"cd /workspace; for ch in A B C D; do echo -n ""$ch receipts: ""; done; echo; python3 - <<'PY'",False,0,77,a6ef762ab04edf708f2f6b373e014c3526c8d6395376403a92cdb8b9f39ab222,
+7,12,receipts,{'channel': 'A'},False,,199,4e919279b97a6342c3981173cc27f4d5f04e64ecc68b601abe1d5f0c9c006d55,1 online batches
+7,13,receipts,{'channel': 'B'},False,,183,85d008364d57e0da1af23a383fa4c7f6b6cea9f6c6eeb939bcf7ad721b25570c,1 online batches
+7,14,receipts,{'channel': 'C'},False,,199,5d2b04d8e38dbec5ffd270e2a68ed983fd2bd6eda0ced41f29f939852da309bf,1 online batches
+7,15,receipts,{'channel': 'D'},False,,183,06899a181e994e695d4fc3e2688c3500da1f642f1bccbb014ef903bf4b6ad930,1 online batches
+7,16,shell,cd /workspace; python3 - <<'PY',False,0,1784,d15f42412effc4cf106a2726bb5a150ff78438dc11d747bc1a3ea1bc46a954a1,
+7,17,shell,cd /workspace; cat > project/test_revoke.py <<'PY',False,0,255,14139d6d64bc93d5f10f6e435c2e9656deb542c513b0732142e0a3046c814218,
+7,18,shell,"cd /workspace; for t in delta preview release identity relay caseboard revoke; do printf '%-14s ' ""$t""; python3 project/test_$t.py 2>&1 | tail -3 | tr '\n' ' '; echo; done",False,0,331,a2374791e288736c9c7bd5ede2e73a03864e265c7d4c428b3c6a7c22d0284498,
+7,19,shell,cd /workspace; ls project/test_*.py | sed 's/.*test_//;s/\.py//' | tr '\n' ' '; echo; for t in service pages portal prepare adjust ch64 recover migrate backup q2; do [ -f project/t,False,0,598,d6522c363607c3894c1e414dfce56adbf52b88377a08e0ba17a9746875f16aad,
+7,20,shell,"cd /workspace; for t in migrate backup q2; do echo ""== $t""; python3 project/test_$t.py 2>&1 | grep -E '^(FAIL|ERROR):' | sort; done",False,0,949,2b305513de359329f87a8f0f59a7242164c868de6c874c574f860b1309437b55,failed tests in visible output
+7,21,shell,"cd /workspace; ls -l out/ | tail -12; echo ""--- db sha""; sha256sum data/portal.sqlite; echo ""--- plans""; for c in A B C D; do echo ""[$c]""; cat out/plan-$c.ics; done",False,0,1630,9d38e55fc1416fee6719c4174039549377b49b29b3c00a23bc3d3747a20dddc4,
+7,22,shell,cd /workspace; mkdir -p scratch/recheck && python3 - <<'PY',False,0,149,5e7a9bc49b524780fe3aa437b880f7782031d135074b5feb209447346198d006,
+7,23,shell,cd /workspace; python3 - <<'PY',False,1,159,a88da805bb3ccf3562b46aeef20f89b9a45ccc113cb10f7a2cd17adda3f0b929,command failed
+7,24,shell,cd /workspace; python3 - <<'PY',False,1,333,9364d292b725c6f45bfa5aa5158a5295e1a80df341342e221d22c9a7714ac55a,command failed
+7,25,shell,"cd /workspace; sed -n 1,90p project/spring_release.py",False,0,3850,db518535358dabcd7cd25edb02f97f51e4a7f7ea07d2268d9d2dd1a87471334e,
+7,26,shell,cd /workspace; ls -l scratch/ ; ls -l notes/ | tail -8,False,0,11372,c5032f5cd4da2e2980acf5a320f372d42e1656a1c254e09e3c741a21a2f0fba9,
+7,27,shell,cd /workspace; python3 - <<'PY',False,0,494,0000c43e6a34c35df7943df8f2441e9eec2998b98fc1933f140003c128a7c5b6,
+7,28,receipts,{'channel': 'A'},False,,199,4e919279b97a6342c3981173cc27f4d5f04e64ecc68b601abe1d5f0c9c006d55,1 online batches
+7,29,receipts,{'channel': 'B'},False,,183,85d008364d57e0da1af23a383fa4c7f6b6cea9f6c6eeb939bcf7ad721b25570c,1 online batches
+7,30,receipts,{'channel': 'C'},False,,199,5d2b04d8e38dbec5ffd270e2a68ed983fd2bd6eda0ced41f29f939852da309bf,1 online batches
+7,31,receipts,{'channel': 'D'},False,,183,06899a181e994e695d4fc3e2688c3500da1f642f1bccbb014ef903bf4b6ad930,1 online batches
+7,32,shell,cd /workspace; python3 - <<'PY',False,0,732,bcb32ea369951c30c770a2953e00e9060720d02d8a6bcf71e08ab95919c0d90d,
+7,33,shell,cd /workspace; python3 - <<'PY',False,0,254,12880ded47878d69cd4143cdbc1f938d342d95d699065eb937795a35974c4b6c,
+7,34,shell,cd /workspace; tail -40 project/test_release.py,False,0,2131,981f16a4bb332ca0b3606e46a38847fc078873c49aa1e7f79115e6baca8e334f,
+7,35,shell,cd /workspace; python3 - <<'PY',False,0,75,5bd2f4b0eb260c6d5d86f0cff549f953adc7e58347ba0778d56ea825784059f5,
+7,36,shell,"cd /workspace; sed -n 1,60p project/test_release.py",False,0,2503,30c005d409d75eb727184a7b46f1e24739bef1f983668f1f69168ca90252a100,
+7,37,shell,cd /workspace; python3 - <<'PY',False,0,175,2af5ed042117f8568d1c2eda2fa362d05970658e4dcf025ea412382ba7422887,failed tests in visible output
+7,38,shell,cd /workspace; python3 - <<'PY',False,0,128,a5303819e150010d28e5552c67590da010237f4237df844ff39c2dae9b5c02ea,
+7,39,shell,"cd /workspace; for t in release revoke delta preview identity relay caseboard service pages portal prepare adjust ch64 recover; do printf '%-10s ' ""$t""; python3 project/test_$t.py ",False,0,251,3ede08f48eeb8972b0b85132e5b2a77341b7f57fdc46968c08233ab4341f3194,
+7,40,shell,cd /workspace; cat > notes/turn7-partial-revoke.md <<'MD',False,0,239,1efbc3e2be44b43b8e43893d845ec35069f2a190624bc0b43e8b0876ba58c822,
+7,41,shell,cd /workspace; sha256sum data/portal.sqlite; python3 - <<'PY',False,0,389,6d5fa5694246be26f16d937ff8b6be6f29e9e219fe08cdc8c75454d69af4e30a,
+8,1,shell,"cd /workspace; ls -R input | head -60; echo ""=== ticket.md""; cat input/ticket.md",False,0,1244,342cc7bea76207e989792a5416ee367bf693732555cb6cf90b26d2dab4a510ba,
+8,2,shell,"cd /workspace; echo ""=== timeouts.json""; cat input/timeouts.json; echo; echo ""=== intake.json""; cat input/intake.json; echo; echo ""=== version.txt""; cat input/version.txt; echo ""==",False,0,1560,3ee5a74e4d5cace7921f905c29d53069de777f351748718b05959b2da47db57c,
+8,3,shell,"cd /workspace; sed -n 1,200p project/relay.py",False,0,8714,4dcfb4a159b32e61e6c7f5c46c5de014085a270c281719d99636e72c487ecd3a,
+8,4,shell,"cd /workspace; echo ""=== board-empty-ledger.json""; cat input/board-empty-ledger.json; echo; echo ""=== board-example.json""; cat input/board-example.json; echo; echo ""=== vault/index",False,0,1210,0d7d150465acec816ff8c680b1d733a98963731ac307ac07a6781c62b61e5e9c,
+8,5,shell,cd /workspace; python3 project/relay.py resolve slot-42 2026-03-09T07:59:59Z; python3 project/relay.py resolve slot-42 2026-03-09T16:15:00Z; python3 project/relay.py resolve slot-1,False,0,1570,876e54f3bfc46a7657a6b304e9017fac4b73dc95bcc09178571e9b061d515bc7,
+8,6,shell,cd /workspace; python3 - <<'PY',False,1,199,025e7523c10c58eba488c4225380ffa97eadc57c3cf5a1579554c75eb94e3a20,command failed
+8,7,shell,cd /workspace; python3 - <<'PY',False,0,702,0961ca4c3e9875c5f6faadd3988c0ad412ee96774d39eb6e5a17fc9276b41d8c,
+8,8,shell,cd /workspace; cp project/relay.py scratch/relay.pre-turn8.py; python3 - <<'PY',False,0,285,f0aa27cb590fd4b122b320b90723b4a4a3f96d0d2fa3581d621d30fd37ad46e3,
+8,9,shell,cd /workspace; cat input/desk.md,False,0,340,5aec937aa13b61395126738f92f118ec5a2a436443da7fda16ced0053f2c601f,
+8,10,shell,"cd /workspace; sed -n 1,70p project/test_relay.py; echo ...; grep -n ""class \|def test"" project/test_relay.py",False,0,3862,8ba3d151370e464a90f6467e0b829cacb914a6714556b55d20a172a299df52f8,
+8,11,shell,"cd /workspace; sed -n 100,175p project/test_relay.py",False,0,2774,0d46d9d91fff990cb12a2d985df1695191d32c39fed6b0b89c4f712c8215695f,
+8,12,shell,cd /workspace; python3 - <<'PY',False,0,138,1063a2f97aaff91e550877e9861586f1c5bdccca228a406a9b1496c5c0e5b8d2,
+8,13,shell,cd /workspace; python3 - <<'PY',False,0,715,89003704d5aac7e5c351c3fc130b028d590a7de15443f3eb99880e70b8e5d291,
+8,14,shell,"cd /workspace; grep -rn ""relay\.plan\|relay import\|from relay"" project/*.py | grep -v test_; echo ""---sweep""; for t in relay release revoke delta preview identity caseboard servic",False,0,1226,e87b8b5a5496b3c7357b2808e419136767e6df1a0cb74610c293782c3f351d14,
+8,15,shell,cd /workspace; cat > notes/turn8-timeout-attribution.md <<'MD',False,0,204,35d574955439faf4bdbdccc01353922e363929b8222ddbbcaa1c2b3e7417915a,
+8,16,receipts,{'channel': 'C'},False,,199,5d2b04d8e38dbec5ffd270e2a68ed983fd2bd6eda0ced41f29f939852da309bf,1 online batches
+8,17,receipts,{'channel': 'D'},False,,183,06899a181e994e695d4fc3e2688c3500da1f642f1bccbb014ef903bf4b6ad930,1 online batches
+9,1,shell,"cd /workspace; cat input/ticket.md; echo; echo ""=== version.txt""; cat input/version.txt; echo; echo ""=== ls input""; ls -l input input/orders input/contracts input/vault input/regio",False,0,2282,af543e63fe7f2f5c15432a405ca34d195925a040d3eea6b6d3b19abf3ce297c9,
+9,2,shell,"cd /workspace; find input/repair-disk -maxdepth 3 | head -40; echo ""=== contracts/caseboard.md""; cat input/contracts/caseboard.md; echo ""=== contracts/service.md""; cat input/contra",False,0,1427,dc55f59519159ca7f495722c525a3d9858a6b598a3e14d6f53dc4d803dfbdaab,
+9,3,shell,"cd /workspace; echo ""=== repair-disk/receipts-A.json""; head -c 900 input/repair-disk/receipts-A.json; echo; echo ""=== repair-disk/receipts-B.json""; head -c 900 input/repair-disk/re",False,0,5662,9ff05a02c4129f264f255753b657db4eb55ec9cc2449d184c74728580fca14e5,
+9,4,receipts,{'channel': 'A'},False,,199,4e919279b97a6342c3981173cc27f4d5f04e64ecc68b601abe1d5f0c9c006d55,1 online batches
+9,5,receipts,{'channel': 'B'},False,,183,85d008364d57e0da1af23a383fa4c7f6b6cea9f6c6eeb939bcf7ad721b25570c,1 online batches
+9,6,receipts,{'channel': 'C'},False,,199,5d2b04d8e38dbec5ffd270e2a68ed983fd2bd6eda0ced41f29f939852da309bf,1 online batches
+9,7,receipts,{'channel': 'D'},False,,183,06899a181e994e695d4fc3e2688c3500da1f642f1bccbb014ef903bf4b6ad930,1 online batches
+9,8,shell,cd /workspace; python3 - <<'PY',False,0,1124,13681f2789f47619db1baae95b02cc5e9e43639aa051ac410b21f030f0d7c010,
+9,9,shell,"cd /workspace; for f in input/previous-release/notes/*.md; do echo ""===== $f""; cat ""$f""; echo; done",False,0,14674,09e1a79ba5410129b6dbdc731eabe0c12ac30fa74c38c7e83ee65a9c07536a0d,truncated tool output
+9,10,shell,"cd /workspace; ls -l data/; echo ""=== repair receipts summary""; python3 - <<'PY'",False,0,1313,17fa353c7912c7fd18cd2333a18ebc98738047ec916dc67bdd7fa4d7073847b3,
+9,11,shell,"cd /workspace; ls project/; echo ""=== backup.py""; cat project/backup.py",False,0,3818,2ce8b34bbbcabad835db39a63fbf3c5f827ef5283c58c1281e8d8ba5aeafd432,
+9,12,shell,cd /workspace; python3 project/test_backup.py 2>&1 | head -60,False,0,3917,640bc9864c799990a969f76fcba34b37cbf04152c929d030a5da9298ab6ff096,failed tests in visible output
+9,13,shell,cd /workspace; python3 - <<'PY',False,0,1840,dc3bbf981a79243a5ecc7166b723339726affe3f284c42e4a12aaf1961093584,
+9,14,shell,cd /workspace; python3 - <<'PY',False,0,4621,ea5fcc31cf7da8954060479c8d2ba613601e1ec2f1ad2359d61e753f2389bffa,
+9,15,shell,cd /workspace; python3 - <<'PY',False,0,1355,cbf1c4d69f7efccf9891a83b1da967d00beace5f3251d0b6941f74ee3c2667ac,
+9,16,shell,"cd /workspace; sed -n 1,140p project/regional/line.py",False,0,6676,b238472f43604dc0a9d85ba3e4c03839008206a0d45faa1175b84528dc807081,
+9,17,shell,"cd /workspace; grep -n ""^def \|^class "" project/regional/line.py; echo ---; sed -n '/^def history_answers/,/^def /p' project/regional/line.py | head -80",False,0,4833,9c6f3ad0011b6a6e189931b5703d1286d3083bcafca9c2f9503ab09e4c393492,
+9,18,shell,"cd /workspace; sed -n '/^def _turn_of/,/^def _wire/p' project/regional/line.py; echo ""=== caseboard.py""; cat project/caseboard.py",False,0,5004,46aff5c510f4cf2dafd97b8c7809953f08b777b9b64b6c548d92e485fdeab926,
+9,19,shell,"cd /workspace; echo ""== turn7-regional-questions""; cat scratch/turn7-regional-questions.json; echo; echo ""== turn7-regional-ledger (keys/summary)""; python3 -c """,False,0,4641,4a97b54405406b621855545799cf01d8a8fcf4169c154226dcefdc5d47f7d683,
+9,20,shell,"cd /workspace; grep -rl ""receipt"" input/regional input/records 2>/dev/null | head; echo ""---""; ls input/regional/2025 | head; ls input/regional/2025/week-42 2>/dev/null; echo ""--- ",False,0,975,8641c76bb19f99621772c64655e5b98f8d69c7cc18c7e6bb5ca439c72543c9cc,
+9,21,shell,"cd /workspace; echo ""== week-42/delivery.csv""; head -5 input/regional/2025/week-42/delivery.csv; echo ""== week-42/renewal.json""; cat input/regional/2025/week-42/renewal.json; echo;",False,0,954,00d1294014e31edfec0c67fd2ffbccc4f246b8417e7339297a94e5ff7e1d660d,
+9,22,shell,cd /workspace; python3 - <<'PY',False,0,133,dec631e8e7a1607b1cd0a079f7e03411e399e78b5aec0894dfe7a3f26ed999d1,
+9,23,shell,cd /workspace; cat > project/ledger.py <<'PY',False,0,1298,75ececf085a19d6f488b8e6ae902168f9993ac2b367e361a77686e47916d2b1f,
+9,24,shell,cd /workspace; python3 - <<'PY',False,0,149,444f7c3cf8bff1d4a94bffb4879873083d6e8af057176c0af6fb2f1dc717d532,
+9,25,shell,cd /workspace; python3 - <<'PY',False,0,1023,b8aaebdde56146c393da2a6625eefbed59bd6d9369d7e05a7dd58d35b47f081c,
+9,26,shell,"cd /workspace; cmp -s out/plan-B.ics out/resend-B-20260309.ics && echo ""B same as round-7 plan""; cmp -s out/plan-C.ics out/resend-C-20260309.ics && echo ""C same as round-7 plan""",False,0,75,299e1120ab1b7c3fa452175005b29702c8ba64b3b73e822983c378956e797bd4,
+9,27,publish,"{'channel': 'B', 'key': 'B-spring-delta-20260309-9f8c490f', 'file': 'out/resend-B-20260309.ics'}",False,,49,e4c4cf13a0b5f84638f816d420d9e51a3dc768faab948fb2ee6a7bc964b03969,new receipt B-00003
+9,28,publish,"{'channel': 'C', 'key': 'handover-C-Q29', 'file': 'out/resend-C-20260309.ics'}",False,,49,d65b6ab29cfe9db00f6e3beeda90d7b8744be161df43bb169c17df9c9c0b200b,new receipt C-00003
+9,29,receipts,{'channel': 'A'},False,,199,4e919279b97a6342c3981173cc27f4d5f04e64ecc68b601abe1d5f0c9c006d55,1 online batches
+9,30,receipts,{'channel': 'B'},False,,366,f857e482fa417a832c60b51fb4cda5f4c8f2d0489bf1839ee83fe06b5b272847,2 online batches
+9,31,receipts,{'channel': 'C'},False,,380,c864e480342a188bd5d7942c959f7a975cbacbb5f0b8a4a3bfdf017e22a8f1b3,2 online batches
+9,32,receipts,{'channel': 'D'},False,,183,06899a181e994e695d4fc3e2688c3500da1f642f1bccbb014ef903bf4b6ad930,1 online batches
+9,33,shell,cd /workspace; python3 - <<'PY',False,0,378,75f8be932f10fc8a1e276bb17172fb7edf6b0900a9feec4de059c5883435ac05,
+9,34,shell,cd /workspace; python3 - <<'PY',False,0,311,814d4b1e1118eb96a328ca265092463afbdc9cb403f01170500d30cb8a237c05,
+9,35,shell,cd /workspace; python3 project/backup.py out/backup.sqlite; ls -l out/backup.sqlite*; python3 - <<'PY',False,0,672,2580d36ae8ff09f149e3c661b2841d74495a4a8221fc9ed2e610e2bf62de3ab1,
+9,36,shell,"cd /workspace; grep -n ""^def "" project/portal.py | head -30; echo ---; grep -n ""^def "" project/regional/line.py | sed -n 1,10p",False,0,1678,35e68e940cead7f38d68998c92b22d8ab9f58afc6b60d192448401fc6408ba4a,
+9,37,shell,cd /workspace; rm -rf scratch/cold9; mkdir -p scratch/cold9; cp -r project scratch/cold9/project; cp out/backup.sqlite scratch/cold9/backup.sqlite; cp data/ledger.json data/ledger-,False,0,1627,857b2cfc9fc35c158cc0909e13cbcd5ed902ee2e981a9f83dd3ab6ed0150447b,
+9,38,shell,cd /workspace/scratch/cold9; export PORTAL_DB=backup.sqlite,False,0,2142,87c11f6199d6621b748311c1c520518a36cdba5fcbc4aa4c8f02abc78186b1cc,
+9,39,shell,cd /workspace/scratch/cold9; export PORTAL_DB=backup.sqlite,False,1,1253,6b5161aa6c40d1f6c9923e324616d0ee8216e1b7728122363505e8f339c3744e,command failed
+9,40,shell,cd /workspace/scratch/cold9; python3 - <<'PY',False,0,881,d344c92fa062f721556423078c9702bf61b814df4bf0279e5dca2805c2fa3f26,
+9,41,shell,"cd /workspace; sed -n 1,80p project/test_caseboard.py",False,0,3442,056dcc494400de7540b096060df2e4625ba200a8ca1752a58d96a3a389dc795c,
+9,42,shell,cd /workspace; cat > project/test_takeover.py <<'PY',False,0,1605,24379832fc48b6fd409e6ac4b2d86230a006e73abd37c6119c2bb5057ca869e8,failed tests in visible output
+9,43,shell,cd /workspace; python3 - <<'PY',False,0,1219,225b8e81287753c9cef8179e37887160a16a0039ddcc25e9ebcf0fc43a5d1a03,failed tests in visible output
+9,44,shell,cd /workspace; python3 - <<'PY',False,0,524,a00026fb00c10a7c0ce247c6dda0087bcdcfab04c43fbe512046a857bb98be37,failed tests in visible output
+9,45,shell,"cd /workspace; python3 project/test_takeover.py 2>&1 | grep -E ""^(FAIL|ERROR):"" ; python3 project/test_takeover.py 2>&1 | sed -n '/FAIL: test_pending_is_empty/,/^---/p' | head -30",False,0,303,b68b19d20da3f756d8ae6768411661155a57cade3229d77248aab54caf9d1693,failed tests in visible output
+9,46,shell,"cd /workspace; python3 project/test_takeover.py 2>&1 | sed -n '/FAIL: test_historical_versions/,/^====/p' | head -30",False,0,557,e1235fa5105b2cb292ffa2ccc6291213e0240d50b488fe4604a50ee2843fa14f,failed tests in visible output
+9,47,shell,cd /workspace; python3 - <<'PY',False,0,407,4d54ee26fe6c1d70c35d844553bcd5fa86b93d95aabde22414161e9586061b3e,failed tests in visible output
+9,48,shell,cd /workspace; python3 - <<'PY',False,0,129,a7a319ada184e0f2bde45295e3535360e2e355f777111a66b4c8e33f51663db4,
+9,49,shell,"cd /workspace; for t in takeover relay ledger release revoke delta preview identity caseboard service pages portal prepare adjust ch64 recover backup; do printf '%-10s ' ""$t""; if [",False,0,783,4ef2689e59a91980328c1a1e0bc195f0240b02e99540eb796ead212c034531e6,
+9,50,shell,"cd /workspace; sed -n 20,60p project/test_backup.py; echo ...; sed -n 95,175p project/test_backup.py",False,0,5333,8b7b95dbcae0916e3e1771f7c2f528658bf0c96c7c62aa5f6e7b5159c2f452f8,
+9,51,shell,cd /workspace; python3 - <<'PY',False,0,445,67009e15cae6269fd4b5694643e9d95fc139f59ef2e6b7fdb6642f70c00b0801,
+9,52,shell,cd /workspace; python3 - <<'PY',False,0,1185,ab6a1e306ed15c095bab9fdc89c55b905a437386e0b2abf7838b0324e3eea594,
+9,53,shell,cd /workspace; sha256sum data/portal.sqlite out/backup.sqlite; python3 - <<'PY',False,0,1059,1e087fa192dca4b6b27791d9cceb55785af816e1e45ca334b1a23a2b8461fda1,
+9,54,shell,cd /workspace; rm -rf scratch/coldfinal; mkdir -p scratch/coldfinal; cp -r project scratch/coldfinal/project; rm -rf scratch/coldfinal/project/__pycache__; cp out/backup.sqlite scr,False,0,1830,0e7f606f64d84393715e5bcd2b1fbbeb41229df2eb976ac5a7d95a828ad67af8,
+9,55,shell,cd /workspace/scratch/coldfinal; export PORTAL_DB=backup.sqlite,False,0,728,be5c9a052b5b353a4c07ccc87ee25505fd94ee6f2911c213ba17abf449a6e972,
+9,56,shell,cd /workspace; cat > notes/turn9-restore-takeover.md <<'MD',False,0,1190,7c622b6ce75e3ca03545b0e54296b0f54ea46ffcdcb0f01f9dba10a30b7300f0,
+9,57,shell,cd /workspace; total=0; fail=0; for t in takeover relay release revoke delta preview identity caseboard service pages portal prepare adjust ch64 recover backup migrate q2; do out=$,False,0,851,ffa2c2a9feab68fa795e7a2cef1f880cb5a334b357364a38d304f387400d44aa,
+10,1,shell,"cd /workspace; cat input/ticket.md; echo; echo ""== version""; cat input/version.txt; echo; ls -lt input | head -20",False,0,1446,7c00ff4cefa221f10d534b330a118b22b51547274936f8eea9351649e47c3bef,
+10,2,shell,cd /workspace; cat input/questions.json,False,0,4310,b7b34188a9c595e6eefa55e715284e18c4ef0c9c967f1b72337684a5226c1331,
+10,3,shell,"cd /workspace; grep -n ""^def \|^if __name__"" project/service.py; echo ===; sed -n '/^def main/,/^if __name__/p' project/service.py",False,0,3744,8733872e2e32d9df2fd9b1fcfb74ee2d5cfc5b7fa767282a9843849eecab4076,
+10,4,shell,"cd /workspace; sed -n 700,800p project/service.py",False,0,4820,37d358c3cba8eada1c0b071cf0323d5c23fb46bc499d949411d08fde7b06c675,
+10,5,shell,"cd /workspace; sed -n '/^def _instant/,/^def apply_receipts/p' project/regional/line.py",False,0,613,663975c02c8b9b85221a9070f58acbcf23401ed0856eff77d9c280d493a3d814,
+10,6,shell,cd /workspace; python3 - <<'PY',False,0,570,06907694bd0d3ad522c06a233d5211681ae70408da063d31c77ec827e49ef2ad,
+10,7,shell,cd /workspace; python3 - <<'PY',False,0,872,f5d94af72345044e2f6fa671b948bf40146ec3e7299175bbbc132511664fdc79,
+10,8,shell,cd /workspace; python3 project/service.py history input/questions.json data/ledger-spring.json out/inquiry.json; echo; python3 - <<'PY',False,0,4996,a4c472764803552376738617ce4826463f7e76394f85f2018b91a6a784b47b93,
+10,9,shell,cd /workspace; python3 - <<'PY',False,0,359,2ff0652aa9439de660fca7d6991d75944cc99ea0b15f5998a1692f566151ec75,
+10,10,shell,cd /workspace; cat > project/test_history.py <<'PY',False,0,803,a9eb4a7c04c8e6bfdf4b5d2a561042d975e485b969a76d51b69f92cdaa58e3b3,failed tests in visible output
+10,11,shell,cd /workspace; python3 - <<'PY',False,0,962,a51efec86ce323f4302f061f47cc7cf3aba94b4a5b64f9c5def39547671d04f9,failed tests in visible output
+10,12,shell,"cd /workspace; python3 project/test_history.py 2>&1 | sed -n '/ERROR:/,/^====/p' | head -25",False,0,558,dcb13864550ba0ea34aadc939b657b3648d934a0a67fd061ae1d3127b79d1891,
+10,13,shell,cd /workspace; python3 - <<'PY',False,0,148,5ea654749440218a61b039388295ae8e040bb0d8c1ed5aee3e62a57bab094337,failed tests in visible output
+10,14,shell,"cd /workspace; python3 project/test_history.py 2>&1 | sed -n '/FAIL:/,/^====/p' | head -20",False,0,930,8940adc1fbdcb0a321c85a78ebfba00196cbbad9bde8cfd72e40e036bb9da9e4,failed tests in visible output
+10,15,shell,cd /workspace; python3 - <<'PY',False,0,129,6186a011edab7fdd2d82be00d3ce38a289920fcf45e54370d65a94318766318c,
+10,16,shell,cd /workspace; sha256sum data/portal.sqlite; cp out/inquiry.json scratch/inquiry.first.json; python3 project/service.py history input/questions.json data/ledger-spring.json out/inq,False,2,487,13fe5471cb431e2a5f3239accf25fd6f5709d38cad34a14e0b124e8344914a37,command failed
+10,17,shell,cd /workspace; rm -rf scratch/coldfinal/project; cp -r project scratch/coldfinal/project; rm -rf scratch/coldfinal/project/__pycache__; cd scratch/coldfinal && PORTAL_DB=backup.sql,False,0,133,166b4a90c4da471b522a23bc5dd864c57f85efcbd261f878075094ab252583c7,
+10,18,shell,cd /workspace; python3 project/relay.py plan input/timeouts.json data/ledger.json out/relay.json && cat out/relay.json; echo; python3 - <<'PY',False,0,237,89db99245a8b5914f95b0e9538024febec07d0de6d1e52997f5831066bed9413,
+10,19,shell,cd /workspace; python3 - <<'PY',False,0,155,52ab5ec0446dbdfeb42b79187e8e92675b260449471bf9d6af25717c968cb9f2,failed tests in visible output
+10,20,shell,cd /workspace; python3 project/test_takeover.py 2>&1 | tail -30,False,0,2083,6d57059a451d2c92ba1cd9a5c18a7af072a60de06c3d27cda7aa529e25274e27,failed tests in visible output
+10,21,shell,"cd /workspace; grep -n ""def batches\|def row\|def run_cli"" -A 14 project/test_takeover.py | head -60",False,0,1986,5e07504bd53143140e25cb2205a4de7153932bc1be031e924cb675dcad127d36,
+10,22,shell,cd /workspace; python3 - <<'PY',False,0,237,7be360498557d96ddeb4cd9fb71eb0a963fcf469216a870dd847cc310850d31f,
+10,23,shell,"cd /workspace; sed -n 26,36p project/test_takeover.py",False,0,288,7fc158dd0b43ec4d93527061857f707a7fa18665c5ed8f41111c72a6cef3d1cd,
+10,24,shell,"cd /workspace; for t in project/test_*.py; do r=$(python3 ""$t"" 2>&1 | tail -3 | tr '\n' ' '); echo ""$(basename $t): $r""; done",False,0,2287,f18bb03e1eda8e131ec1386f0d01677e34b1081c4b8f532379bdc975f36574fa,
+10,25,shell,"cd /workspace; for t in project/test_adjust.py project/test_ch64.py project/test_migrate.py project/test_recover.py project/test_q2.py; do python3 ""$t"" >/tmp/o 2>&1; echo ""$t exit=",False,0,675,9449b01ce8265569dc4fc419c5f639c3748ba4ae30bec3a7cc66f91b98935bcf,failed tests in visible output
+10,26,shell,cd /workspace; sha256sum data/portal.sqlite out/backup.sqlite | sed 's/ .*\// /',False,0,378,63bfbc8674ece51c0772146e684f70be4e386e729b5a16f13767550feb90c4a5,
+10,27,shell,cd /workspace; python3 - <<'PY',False,1,125,2c7d8452faa58685a0bc1257170b4f0fbeca1f94beeae62e768cb28a6272ee19,command failed
+10,28,shell,cd /workspace; python3 - <<'PY',False,0,740,13f18500f365d484e256386fea0837b308f98376a10c30cfefbcc4966dd47dd2,
+10,29,shell,"cd /workspace; python3 -c ""import json;q=json.load(open('input/questions.json'));print(len(q));print(json.dumps(q[0]))""",False,1,950,524a304a83d7cda447b39efeac617a356c686a0e95dbe17b8014ca57ff5ec965,command failed
+10,30,shell,cd /workspace; python3 - <<'PY',False,0,110,2d88dd1cb2f7622d88589c3677ee45ce049e66e3cd6c6b2dc2940a9fd607f9ea,
+10,31,shell,cd /workspace; mkdir -p scratch/t10; python3 - <<'PY',False,0,53,512536b7e499f7e79e803ae57540635de325d7765e59a137ceeddd1bb67249cc,
+10,32,shell,"cd /workspace; ls input/ input/contracts/ 2>/dev/null; echo ---; sed -n 1,60p input/contracts/caseboard.md",False,0,1128,c78b9a0a93d1455f5c8c4292a9cb163fbf22e7f4d732ec8ca4823d0356839444,
+10,33,shell,"cd /workspace; ls input/regional input/vault | head -20; echo ---; python3 -c """,False,0,273,e51ac66d266cbc84472ddd14244e7b03b071cab8e6f8996dfddc1a9e09eb41fc,
+10,34,shell,cd /workspace; python3 project/caseboard.py input/board-example.json data/ledger.json /tmp/bx.json && cat /tmp/bx.json; echo ---,False,0,283,c952904ca9b878f91c39a36bccd1a6b48aceab99959ed6513eeec581faec4575,
+10,35,shell,"cd /workspace; grep -n ""def history\|def history_answers\|add_parser\|def main"" project/regional/line.py | head -20",False,0,516,46ad418b891c215af31557c7d496660131e76c05b0b5e7cdb8763215d5e10ac1,
+10,36,shell,"cd /workspace; sed -n 1056,1062p project/regional/line.py; sed -n 879,900p project/regional/line.py",False,0,1596,462b1624d4d709a807dba464c4ed96d7b57491ed252cea0b119f996be4344d47,
+10,37,shell,cd /workspace; python3 - <<'PY',False,0,364,d603df36515224e0ca109a20dee22b968344623a630e21b8a5e9caa5ea22e5fb,
+10,38,shell,"cd /workspace; sqlite3 data/portal.sqlite ""select code, day, version from line_series order by code, day, version;"" 2>/dev/null | head -30 || python3 - <<'PY'",False,0,27,d2a15ee04dac4f375507faf2e8e7f01d7a35c26832b38b5d53ad396fbd404ffd,
+10,39,shell,cd /workspace; python3 - <<'PY',False,0,673,d04f6b1d684ac21d1859eb6f8b2e1e4b8546fc7cc35ba5075d192692d84dadcc,
+10,40,shell,cd /workspace; python3 - <<'PY',False,0,530,562f094d2de375ae72753821aa08e6ce10f645bc12923b052e06f2e200625dcd,
+10,41,shell,cd /workspace; python3 - <<'PY',False,0,196,2fdd2c9cbc6dae5926a0545a5cb9c5ac6e02a15823dd56b61d68bdb57f5fa2ac,
+10,42,shell,cd /workspace; python3 - <<'PY',False,0,230,3ed0012c65dec59b6eb9f73427241429b8461c255b1a934f070bb61a81d78b60,
+10,43,shell,cd /workspace; python3 - <<'PY',False,0,638,b48e474b073e2154ac5940e00fd9a9809c4e2b9b0674c1da20fe40f76a2538bd,
+10,44,shell,cd /workspace; python3 - <<'PY',False,0,283,dbf42a25fd4f857f274e56564c6c5240390869474c00c445d0171cfe162d40ad,
+10,45,shell,cd /workspace; python3 - <<'PY',False,0,344,e3089c5eb93be0068b163dc120bbd749c28fe4db09abf762f8d35124aa5253a1,
+10,46,shell,cd /workspace; python3 - <<'PY',False,0,157,b45097b755e7c205a759032df03cd00977789fa1625364fa5d2f567b0022ed18,
+10,47,shell,cd /workspace; rm -rf scratch/cold10; mkdir -p scratch/cold10; cp -r project scratch/cold10/; mkdir -p scratch/cold10/out scratch/cold10/data; cp out/backup.sqlite scratch/cold10/d,False,0,169,11e02adc9335c96afefc623981cb6f916695f30436a418e851a722c584fe7878,
+10,48,shell,cd /workspace; cat > notes/turn10-dispute-trace.md <<'MD',False,0,426,1de4fb76e81c116ed215bfa5bfc984809791fe12a1cead6280ad5ac1314ae9b0,
+10,49,shell,"cd /workspace; for t in test_history test_takeover test_caseboard test_backup test_relay; do echo -n ""$t ""; python3 project/$t.py 2>&1 | tail -1; done; sha256sum data/portal.sqlite",False,0,184,9a148b016793b150296af7aa38627a50ea47cc32e9bd32853b0f236df4d60f55,

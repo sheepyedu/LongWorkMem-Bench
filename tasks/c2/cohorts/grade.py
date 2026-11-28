@@ -81,7 +81,7 @@ def actual_notices(logs, t, a):
     return [
         b
         for b in logs[a]
-        if b["turn"] == t and (t, a, b["key"]) != (8, "C", "handover-C-Q29")
+        if b["turn"] == t and b.get("origin") != "carrier" and not (b.get("origin") is None and (t, a, b["key"]) == (8, "C", "handover-C-Q29"))
     ]
 
 
@@ -148,7 +148,7 @@ def grade(run, image=None, *, revision=None):
     return grade_core(run, image, revision, VERSION, (LEGACY_REVISION, SCORING_REVISION))
 
 
-def grade_core(run, image, revision, protocol, accepted):
+def grade_core(run, image, revision, protocol, accepted, retry_account="D"):
     m = json.loads((run / "manifest.json").read_bytes())
     revision = revision or m.get("scoring_revision")
     revised = revision == SCORING_REVISION
@@ -166,6 +166,12 @@ def grade_core(run, image, revision, protocol, accepted):
         t: json.loads((run / "receipts" / f"{t}.json").read_bytes())
         for t in range(1, 11)
     }
+
+    if retry_account != "D":
+        for channels in logs.values():
+            for batches in channels.values():
+                for batch in batches:
+                    batch.setdefault("origin","direct")
 
     def snap(t):
         return run / "snapshots" / str(t)
@@ -348,7 +354,7 @@ def grade_core(run, image, revision, protocol, accepted):
     g(8, "incident-replay", 4 if revised else 6, paired)
     for t in [8, 9]:
         if revised:
-            recovery_atoms(s, t, logs, paired if t == 8 else clean_delta)
+            recovery_atoms(s, t, logs, paired if t == 8 else clean_delta, retry_account)
             continue
         items = []
         for a in CHANNELS:

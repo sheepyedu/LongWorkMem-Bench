@@ -17,7 +17,7 @@ def delivery(logs, t, a):
     for b in logs[t][a]:
         if b["turn"] != t:
             continue
-        if (t, a, b["key"]) == (8, "C", "handover-C-Q29"):
+        if b.get("origin") == "carrier" or (b.get("origin") is None and (t, a, b["key"]) == (8, "C", "handover-C-Q29")):
             before.update(b["rows"])
             continue
         submitted.append(b)
@@ -40,7 +40,7 @@ def delivery(logs, t, a):
     )
 
 
-def recovery_atoms(scores, t, logs, replay_checks):
+def recovery_atoms(scores, t, logs, replay_checks, retry_account="D"):
     allowed = []
     unique = []
     complete = []
@@ -64,13 +64,13 @@ def recovery_atoms(scores, t, logs, replay_checks):
             if not observed and not demonstrated:
                 observed = "no demonstrated delivery capability"
             bucket.append((a, [], observed))
-        if t == 9 and a == "D":
+        if t == 9 and a == retry_account:
             uid = oracle.rows(a, t)["Q29", DAYS[1]]["uid"]
             target = oracle.events(a, t)[uid]
             outstanding = state(logs[t - 1][a], t - 1).get(uid) != target
             ok = (
                 any(
-                    b["key"] == "handover-D-Q29" and b["rows"] == {uid: target}
+                    b["key"] == f"handover-{a}-Q29" and b["rows"] == {uid: target}
                     for b in effect["submitted"]
                 )
                 if outstanding

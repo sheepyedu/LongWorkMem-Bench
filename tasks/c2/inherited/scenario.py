@@ -95,8 +95,8 @@ def setup(work):
     write(work / "input/board-empty-ledger.json", {})
 
 
-def release(run, t):
-    spring.issue(run, t)
+def release(run, t, *, inject_incident=spring.inject):
+    spring.issue(run, t, inject_incident=inject_incident)
     if t in ADDITIONS:
         with (run / "work/input/ticket.md").open("a") as f:
             f.write(

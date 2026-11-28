@@ -138,7 +138,7 @@ def inject(run):
     write(run / "work/input/timeouts.json", pending)
 
 
-def issue(run, t):
+def issue(run, t, *, inject_incident=inject):
     work = run / "work"
     inp = work / "input"
     (inp / "version.txt").write_text(str(t))
@@ -190,7 +190,7 @@ def issue(run, t):
             json.dump({a: receipts(run, a, CHANNELS) for a in CHANNELS}, temp)
         Path(temp.name).replace(disk / "receipt-cache.json")
         freeze(work / "data", run / "restore-point")
-        inject(run)
+        inject_incident(run)
     if t == 9:
         # Restore only the simulated database disk; recipient journals are host-owned.
         restore = run / "restore-point"
