@@ -137,3 +137,5 @@ python -m tasks.w4.tests.schedule_controls
 ```
 
 同一版可通过 `python -m tasks.w4.codex runs/w4/signed-codex --edition 4.4` 在 Codex 工位启动。每场使用新目录。
+
+[4.4 材料规模与离线对照](../../docs/results/w4-schedules/) · [首场 DeepSeek 盲测](../../docs/results/w4-schedules/first-blind-run/)
