@@ -31,3 +31,7 @@ python -m tasks.c2.cutover.controls NEW_REFERENCE
 ```
 
 本次 Claude Code 试跑以原生请求的累计输入（含缓存命中）加输出核算。可选预算仅用于本次实验；网关在转发前预留当次余量，用上游回执结算。因预算而中断的会话保存原轨迹并单列，不作为八班完整成绩。Docker 镜像、业务种子与工具沿用[联保排班版](../lineage/dispatch/)。
+
+### 评分器版本与实测
+
+首次盲测使用事前冻结的 settlement-1，分数 85.60。其 shell 合并了 stdout 与 stderr，会把有诊断文字的合法 JSON 拒单误读为失败。后续入口默认使用 settlement-1-stdout，业务题面、权重及检查点相同。通用评分入口按 manifest 选择当场版本。对同一归档运行 `python -m tasks.c2.cutover.stdout_audit RUN RESULT.json` 可复核修正读数 100/100。[实测、扣分和预算审计](../../../docs/results/c2-cutover/)

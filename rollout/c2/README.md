@@ -2,6 +2,7 @@
 
 | Claude Code + DeepSeek 4.1 Flash | 记录 |
 |---|---|
+| [八班账本割接](deepseek-v4.1-flash/cutover-17217-A/) | DeepSeek 冻结分 85.60，分离 stdout 后同轨迹 100/100。17,559,962 token，八个业务轮次、一次同会话技术续接。[业务与预算审计](../../docs/results/c2-cutover/) |
 | [八班联保排班](deepseek-v4.1-flash/duty-17217-A/) | DeepSeek 98.036973/100；208 次模型请求、2 次压缩、2,804 项离线可复评。[得失与成本](../../docs/results/c2-duty/) |
 | [八班分支合单](deepseek-v4.1-flash/lineage-17217-A/) | DeepSeek 99.33/100；一次压缩、九份实际投递、449/450 项通过。[分数与验收歧义](../../docs/results/c2-lineage/) |
 | [双卷收件正式场](deepseek-v4.1-flash/spool-17217-A/) | DeepSeek 4.1 Flash，五轮 100/100；含半包、两份实际投递和冷备。[实测与额外故障诊断](../../docs/results/c2-spool/) |

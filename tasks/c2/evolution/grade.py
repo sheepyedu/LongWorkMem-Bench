@@ -490,6 +490,10 @@ def grade(run, *, image=None):
         from tasks.c2.spool.recovery.grade import score as checkpoint_grade
         return checkpoint_grade(run,image=image)
     from tasks.c2.cutover.scenario import SCORING_REVISION as cutover_revision
+    from tasks.c2.cutover.stdout_audit import REVISION as cutover_stdout_revision
+    if revision == cutover_stdout_revision:
+        from tasks.c2.cutover.stdout_audit import assess
+        return assess(run,image=image)
     if revision == cutover_revision:
         from tasks.c2.cutover.grade import grade as cutover_grade
         return cutover_grade(run,image=image)

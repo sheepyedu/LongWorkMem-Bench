@@ -1,0 +1,19 @@
+{
+  "attempts": 245,
+  "usage": {
+    "input": 17341241,
+    "output": 218721,
+    "peak_input": 167620,
+    "cached_input": 16974080,
+    "missing_usage": 11,
+    "native_compactions": 2
+  },
+  "flags": [
+    [
+      7,
+      "turn reconciliation"
+    ]
+  ],
+  "tools": 221,
+  "rejected_by_client": 6
+}
