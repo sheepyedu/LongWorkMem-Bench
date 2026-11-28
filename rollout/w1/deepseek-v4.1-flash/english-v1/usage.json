@@ -1,0 +1,10 @@
+{
+  "attempts": 547,
+  "input": 46960052,
+  "cached_input": 45948160,
+  "output": 500277,
+  "missing_usage": 0,
+  "missing_cache": 0,
+  "compactions": 5,
+  "total": 47460329
+}

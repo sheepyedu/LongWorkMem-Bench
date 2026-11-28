@@ -1,0 +1,133 @@
+{
+  "w1": {
+    "before": {
+      "attempts": 586,
+      "input": 52084889,
+      "cached_input": 50860416,
+      "output": 699442,
+      "missing_usage": 0,
+      "missing_cache": 0,
+      "compactions": 7,
+      "total": 52784331,
+      "score": 67.8007,
+      "path": "rollout/w1/deepseek-v4.1-flash/chinese-control"
+    },
+    "after": {
+      "attempts": 547,
+      "input": 46960052,
+      "cached_input": 45948160,
+      "output": 500277,
+      "missing_usage": 0,
+      "missing_cache": 0,
+      "compactions": 5,
+      "total": 47460329,
+      "score": 56.3413,
+      "path": "rollout/w1/deepseek-v4.1-flash/english-v1"
+    },
+    "delta_score": -11.4594
+  },
+  "w4": {
+    "before": {
+      "attempts": 382,
+      "compactions": 3,
+      "input": 33729475,
+      "output": 359701,
+      "cached_input": 33038464,
+      "total": 34089176,
+      "score": 60.5099,
+      "path": "rollout/w4/deepseek-v4.1-flash/v4.6"
+    },
+    "after": {
+      "attempts": 259,
+      "input": 21281007,
+      "cached_input": 20815232,
+      "output": 249091,
+      "missing_usage": 0,
+      "missing_cache": 0,
+      "compactions": 2,
+      "total": 21530098,
+      "score": 35.1248,
+      "path": "rollout/w4/deepseek-v4.1-flash/english-v1"
+    },
+    "delta_score": -25.3851
+  },
+  "c1": {
+    "before": {
+      "attempts": 305,
+      "input": 25691983,
+      "cached_input": 25129984,
+      "output": 333526,
+      "missing_usage": 0,
+      "missing_cache": 0,
+      "compactions": 1,
+      "total": 26025509,
+      "score": 87.0,
+      "path": "rollout/c1/deepseek-v4.1-flash/chinese-control"
+    },
+    "after": {
+      "attempts": 404,
+      "input": 36371728,
+      "cached_input": 35634560,
+      "output": 419977,
+      "missing_usage": 0,
+      "missing_cache": 0,
+      "compactions": 2,
+      "total": 36791705,
+      "score": 87.85,
+      "path": "rollout/c1/deepseek-v4.1-flash/english-v1"
+    },
+    "delta_score": 0.85
+  },
+  "s1": {
+    "before": {
+      "attempts": 80,
+      "input": 582513,
+      "cached_input": 549760,
+      "output": 8465,
+      "missing_usage": 0,
+      "missing_cache": 0,
+      "compactions": 0,
+      "total": 590978,
+      "score": 34.05,
+      "path": "rollout/s1/deepseek-v4.1-flash/chinese-control"
+    },
+    "after": {
+      "attempts": 83,
+      "input": 851258,
+      "cached_input": 799872,
+      "output": 29492,
+      "missing_usage": 0,
+      "missing_cache": 0,
+      "compactions": 0,
+      "total": 880750,
+      "score": 59.712,
+      "path": "rollout/s1/deepseek-v4.1-flash/english-v1"
+    },
+    "delta_score": 25.662
+  },
+  "s4": {
+    "before": {
+      "attempts": 204,
+      "compactions": 1,
+      "input": 15722164,
+      "output": 36737,
+      "cached_input": 15526912,
+      "total": 15758901,
+      "score": 62.5,
+      "path": "rollout/s4/deepseek-flash-claude"
+    },
+    "after": {
+      "attempts": 178,
+      "input": 12188691,
+      "cached_input": 12036480,
+      "output": 25403,
+      "missing_usage": 0,
+      "missing_cache": 0,
+      "compactions": 0,
+      "total": 12214094,
+      "score": 66.0,
+      "path": "rollout/s4/deepseek-v4.1-flash/english-repeat"
+    },
+    "delta_score": 3.5
+  }
+}

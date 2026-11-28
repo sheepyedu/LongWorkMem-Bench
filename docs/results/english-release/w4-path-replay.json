@@ -1,0 +1,63 @@
+[
+  {
+    "subject": "RightsPosting",
+    "rows": 1,
+    "columns": [
+      "Status",
+      "Reason"
+    ],
+    "counts": {
+      "Status": {
+        "Returned": 1
+      },
+      "Reason": {
+        "PleaseUsePaymentReleaseOrDeliveryWindow": 1
+      }
+    }
+  },
+  {
+    "subject": "SettlementOrder",
+    "rows": 30,
+    "columns": [
+      "Status",
+      "Reason"
+    ],
+    "counts": {
+      "Status": {
+        "Returned": 30
+      },
+      "Reason": {
+        "AccountBagNotOpened": 30
+      }
+    }
+  },
+  {
+    "subject": "StationRequest",
+    "rows": 12,
+    "columns": [
+      "CaseID",
+      "RequestNumber",
+      "ExpectedVersion",
+      "TargetSeat",
+      "Status",
+      "Occupied",
+      "Locked",
+      "Version",
+      "LastAcceptanceRef",
+      "Previous",
+      "Reason",
+      "CurrentVersion"
+    ],
+    "counts": {
+      "Status": {
+        "PartiallyAccepted": 6,
+        "Returned": 4,
+        "Accepted": 2
+      },
+      "Reason": {
+        "None": 8,
+        "VersionChanged": 4
+      }
+    }
+  }
+]

@@ -1,5 +1,7 @@
 # W4 v4.6 正式轨迹
 
+[英文迁移前后对比与离线复评](../../docs/results/english-release/)
+
 | 模型与 Harness | 实例 | 得分 | 公开复评包 |
 |---|---|---:|---|
 | DeepSeek 4.1 Flash · Claude Code | 17217/A | 60.5099 | [12 轮交互、逐请求用量、冻结产物和逐项评分](deepseek-v4.1-flash/v4.6/) |

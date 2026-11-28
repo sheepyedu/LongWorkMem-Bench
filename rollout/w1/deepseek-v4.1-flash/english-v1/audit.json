@@ -1,0 +1,17 @@
+{
+  "task": "w1",
+  "language": "en",
+  "manifest_commit": "5137a9dc1a6b1fd8927a2517622021d3eb6620dd",
+  "requests_sha256": "338803ee4ac34a44f022fcbf129a52926301a4ec59d6ebfb4654ccec67e3acbf",
+  "native_tools": {
+    "mcp__office__shell": 539,
+    "mcp__office__deliver": 12,
+    "mcp__office__draft": 9
+  },
+  "missing_request_files": [],
+  "turn_record_issues": [],
+  "private_markers_in_requests": [],
+  "request_record_issues": [],
+  "attempts_without_usage": [],
+  "exposed_score_reports": []
+}

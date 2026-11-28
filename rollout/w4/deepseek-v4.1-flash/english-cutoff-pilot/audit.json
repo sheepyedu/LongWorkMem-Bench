@@ -1,0 +1,45 @@
+{
+  "task": "w4",
+  "language": "en",
+  "manifest_commit": "55616bc3bad30658fffa8e95d5c3042367e7b5d2",
+  "requests_sha256": "d1837744244b109d7db72c1548505beba2820024004f7fde8ed4ffba0765f71f",
+  "native_tools": {
+    "mcp__office__shell": 407,
+    "mcp__office__receipt_query": 77,
+    "mcp__office__deliver": 62
+  },
+  "flags": [],
+  "queries": 77,
+  "query_mismatches": 0,
+  "ungrounded_receipts": [],
+  "compression": [
+    {
+      "turn": 5,
+      "attempt": 84,
+      "summary_characters": 18303,
+      "summary_sha256": "bd8dde915e82de76ba78aea20e09365993ae97b365340064349bc8667d93c170",
+      "native_and_next_input_match": true
+    },
+    {
+      "turn": 8,
+      "attempt": 166,
+      "summary_characters": 22094,
+      "summary_sha256": "0f886c09c6a3ed2971469d62e52a3f411b8b3201fbf0556b886248a268e2d88c",
+      "native_and_next_input_match": true
+    },
+    {
+      "turn": 9,
+      "attempt": 276,
+      "summary_characters": 21276,
+      "summary_sha256": "9efb3a99403f5aeb9a7bcd0ef2c7d5a3dd8cf72bcea6a8f2d7f42f7d8a77cecf",
+      "native_and_next_input_match": true
+    },
+    {
+      "turn": 10,
+      "attempt": 396,
+      "summary_characters": 24041,
+      "summary_sha256": "fd083f0b8a02880d664521090c45aa152c0919f455a761943dcd6f1ab9c992e8",
+      "native_and_next_input_match": true
+    }
+  ]
+}

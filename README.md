@@ -15,9 +15,11 @@
 
 ## 任务语言
 
-**从下一道新题起，Work、Code、Simulation 三类均使用英文。** 英文覆盖模型实际接触的完整工作流程，包括角色说明、逐轮委托、业务规则、文档和表格、工具说明、状态与错误回执，以及要求交付的文字和字段。候选题（含 W5）正式构建时也按此执行。当前 W1、W4、C1、S1 默认使用英文材料版本 `public-en-v1`。S4 沿用已有英文题面；C2 独立维护。历史分数对应各自的冻结语言、Harness 与运行条件。[英文材料和复评机制](tasks/office_language/)
+**从下一道新题起，Work、Code、Simulation 三类均使用英文。** 英文覆盖模型实际接触的完整工作流程，包括角色说明、逐轮委托、业务规则、文档和表格、工具说明、状态与错误回执，以及要求交付的文字和字段。候选题（含 W5）正式构建时也按此执行。当前 W1、W4、C1、S1 默认使用英文材料。W1 使用已统一项目名称的 `public-en-v1.1`，其余三题为 `public-en-v1`。S4 沿用已有英文题面；C2 独立维护。历史分数对应各自的冻结语言、Harness 与运行条件。[英文材料和复评机制](tasks/office_language/)
 
 参考基准的做法有所不同。腾讯 WorkBuddy Bench 的 Office v1.0 中，按 50 个正式任务目录的 `instruction.md` 统计，49 道用中文布置任务，1 道用英文；OfficeQA Pro V2 的官方数据卡标注为英文，材料来自美国联邦财政收支档案。[WorkBuddy Office 原始题包](https://huggingface.co/datasets/tencent/workbuddy-bench/blob/main/wb-bench-office-v1.0.tar.gz) · [OfficeQA Pro V2 数据卡](https://huggingface.co/datasets/databricks/officeqa-pro-v2)
+
+[DeepSeek 4.1 Flash 中英文迁移实测与逐项复评](docs/results/english-release/)
 
 ## 运行与验证
 
