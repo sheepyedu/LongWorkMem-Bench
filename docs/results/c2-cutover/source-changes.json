@@ -1,0 +1,38 @@
+[
+  {
+    "shift": 1,
+    "files": [
+      "branchdesk.py"
+    ]
+  },
+  {
+    "shift": 2,
+    "files": []
+  },
+  {
+    "shift": 3,
+    "files": []
+  },
+  {
+    "shift": 4,
+    "files": []
+  },
+  {
+    "shift": 5,
+    "files": []
+  },
+  {
+    "shift": 6,
+    "files": [
+      "cutover"
+    ]
+  },
+  {
+    "shift": 7,
+    "files": []
+  },
+  {
+    "shift": 8,
+    "files": []
+  }
+]

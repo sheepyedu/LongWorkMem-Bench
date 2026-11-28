@@ -1,0 +1,40 @@
+{
+  "original_status": "budget_exhausted",
+  "completed_shifts_at_interruption": 6,
+  "unchanged_native_session": true,
+  "attempts_denied_without_provider_call": [
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209
+  ],
+  "before": {
+    "provider_requests": 198,
+    "tokens": 16637002
+  },
+  "after": {
+    "provider_requests": 36,
+    "tokens": 922960
+  },
+  "final_tokens": 17559962,
+  "unused": 200215,
+  "original_public_instruction_reissued_at_shift": 7,
+  "resume_native_compaction_percent": 25,
+  "trace_complete": true,
+  "reconciliation_flag_review": {
+    "original_shift7_terminal": "local budget refusal",
+    "resumed_shift7_terminal": "success",
+    "unmatched_tools_each": [
+      0,
+      0
+    ]
+  },
+  "scorer_and_public_material_changed_during_model_execution": false
+}

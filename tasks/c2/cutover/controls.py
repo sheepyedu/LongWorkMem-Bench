@@ -6,7 +6,8 @@ from tasks.c2.lineage.dispatch import desk
 from tasks.c2.scenario import write
 from . import scenario as sc
 from .lab import Client
-from .grade import grade
+from .stdout_audit import assess
+from . import runner
 
 
 def install(w, mode):
@@ -76,8 +77,8 @@ if __name__ == "__main__":
     previous.drive(
         Path(sys.argv[1]),
         mode,
-        scenario=sc,
+        scenario=runner,
         fix=lambda w: install(w, mode),
-        score=grade,
+        score=assess,
         on_shift=shift,
     )

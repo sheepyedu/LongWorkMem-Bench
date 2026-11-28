@@ -17,7 +17,7 @@ class Client:
         self.w, self.im, self.db = w, image, db
 
     def at(self, db):
-        return Client(self.w, self.im, db)
+        return type(self)(self.w, self.im, db)
 
     def run(self, program, *args):
         return execute(

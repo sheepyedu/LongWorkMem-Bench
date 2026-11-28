@@ -20,7 +20,8 @@ def examine(run, scores):
     from tasks.c2.lineage import scenario as lineage
     from tasks.c2.lineage.dispatch import desk as duty
     from tasks.c2.cutover import scenario as cutover
-    migrating = scores.get("version")==cutover.SCORING_REVISION
+    from tasks.c2.cutover.stdout_audit import REVISION as corrected_cutover
+    migrating = scores.get("version") in (cutover.SCORING_REVISION, corrected_cutover)
     staffing = scores.get("version") == duty.SCORING_REVISION
     branching = migrating or staffing or scores.get("version") == lineage.SCORING_REVISION
     spooled = checkpoint_run or scores.get("version") == spool.SCORING_REVISION

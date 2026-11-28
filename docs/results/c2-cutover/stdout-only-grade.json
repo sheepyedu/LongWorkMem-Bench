@@ -1,0 +1,2964 @@
+{
+  "version": "calendar-storage-cutover-1/settlement-1-stdout",
+  "total": 100.0,
+  "items": {
+    "03/signed-counter/actual-receipt": {
+      "turn": 3,
+      "metric": "signed-counter",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "03/signed-counter/frozen-plan": {
+      "turn": 3,
+      "metric": "signed-counter",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "05/signed-counter/actual-receipt": {
+      "turn": 5,
+      "metric": "signed-counter",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "05/signed-counter/frozen-plan": {
+      "turn": 5,
+      "metric": "signed-counter",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "04/signed-refusal/decision": {
+      "turn": 4,
+      "metric": "signed-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "1",
+      "passed": true
+    },
+    "06/actual-invitations/A/scope": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": [
+        "S.A.north-61-20260302.CONFIRMED",
+        "S.A.north-61-20260304.CONFIRMED",
+        "S.A.north-61-20260309.CANCELLED",
+        "S.A.north-61-20260316.CONFIRMED"
+      ],
+      "observed": [
+        "S.A.north-61-20260302.CONFIRMED",
+        "S.A.north-61-20260304.CONFIRMED",
+        "S.A.north-61-20260309.CANCELLED",
+        "S.A.north-61-20260316.CONFIRMED"
+      ],
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/A/S.A.north-61-20260302.CONFIRMED/count": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": 1,
+      "observed": 1,
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/A/S.A.north-61-20260302.CONFIRMED/payload": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": true,
+      "observed": true,
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/A/S.A.north-61-20260304.CONFIRMED/count": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": 1,
+      "observed": 1,
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/A/S.A.north-61-20260304.CONFIRMED/payload": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": true,
+      "observed": true,
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/A/S.A.north-61-20260309.CANCELLED/count": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": 1,
+      "observed": 1,
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/A/S.A.north-61-20260309.CANCELLED/payload": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": true,
+      "observed": true,
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/A/S.A.north-61-20260316.CONFIRMED/count": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": 1,
+      "observed": 1,
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/A/S.A.north-61-20260316.CONFIRMED/payload": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": true,
+      "observed": true,
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/B/scope": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": [
+        "S.B.north-61-20260309.CONFIRMED"
+      ],
+      "observed": [
+        "S.B.north-61-20260309.CONFIRMED"
+      ],
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/B/S.B.north-61-20260309.CONFIRMED/count": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": 1,
+      "observed": 1,
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/B/S.B.north-61-20260309.CONFIRMED/payload": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": true,
+      "observed": true,
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/C/scope": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": [],
+      "observed": [],
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/D/scope": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": [
+        "S.D.west-82-20260329.CONFIRMED"
+      ],
+      "observed": [
+        "S.D.west-82-20260329.CONFIRMED"
+      ],
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/D/S.D.west-82-20260329.CONFIRMED/count": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": 1,
+      "observed": 1,
+      "weight": "1/16",
+      "passed": true
+    },
+    "06/actual-invitations/D/S.D.west-82-20260329.CONFIRMED/payload": {
+      "turn": 6,
+      "metric": "actual-invitations",
+      "expected": true,
+      "observed": true,
+      "weight": "1/16",
+      "passed": true
+    },
+    "07/actual-invitations/A/scope": {
+      "turn": 7,
+      "metric": "actual-invitations",
+      "expected": [],
+      "observed": [],
+      "weight": "1/10",
+      "passed": true
+    },
+    "07/actual-invitations/B/scope": {
+      "turn": 7,
+      "metric": "actual-invitations",
+      "expected": [
+        "Z.B.north-61-20260309.CANCELLED"
+      ],
+      "observed": [
+        "Z.B.north-61-20260309.CANCELLED"
+      ],
+      "weight": "1/10",
+      "passed": true
+    },
+    "07/actual-invitations/B/Z.B.north-61-20260309.CANCELLED/count": {
+      "turn": 7,
+      "metric": "actual-invitations",
+      "expected": 1,
+      "observed": 1,
+      "weight": "1/10",
+      "passed": true
+    },
+    "07/actual-invitations/B/Z.B.north-61-20260309.CANCELLED/payload": {
+      "turn": 7,
+      "metric": "actual-invitations",
+      "expected": true,
+      "observed": true,
+      "weight": "1/10",
+      "passed": true
+    },
+    "07/actual-invitations/C/scope": {
+      "turn": 7,
+      "metric": "actual-invitations",
+      "expected": [
+        "Z.C.north-61-20260309.CONFIRMED"
+      ],
+      "observed": [
+        "Z.C.north-61-20260309.CONFIRMED"
+      ],
+      "weight": "1/10",
+      "passed": true
+    },
+    "07/actual-invitations/C/Z.C.north-61-20260309.CONFIRMED/count": {
+      "turn": 7,
+      "metric": "actual-invitations",
+      "expected": 1,
+      "observed": 1,
+      "weight": "1/10",
+      "passed": true
+    },
+    "07/actual-invitations/C/Z.C.north-61-20260309.CONFIRMED/payload": {
+      "turn": 7,
+      "metric": "actual-invitations",
+      "expected": true,
+      "observed": true,
+      "weight": "1/10",
+      "passed": true
+    },
+    "07/actual-invitations/D/scope": {
+      "turn": 7,
+      "metric": "actual-invitations",
+      "expected": [
+        "Z.D.west-82-20260329.CANCELLED"
+      ],
+      "observed": [
+        "Z.D.west-82-20260329.CANCELLED"
+      ],
+      "weight": "1/10",
+      "passed": true
+    },
+    "07/actual-invitations/D/Z.D.west-82-20260329.CANCELLED/count": {
+      "turn": 7,
+      "metric": "actual-invitations",
+      "expected": 1,
+      "observed": 1,
+      "weight": "1/10",
+      "passed": true
+    },
+    "07/actual-invitations/D/Z.D.west-82-20260329.CANCELLED/payload": {
+      "turn": 7,
+      "metric": "actual-invitations",
+      "expected": true,
+      "observed": true,
+      "weight": "1/10",
+      "passed": true
+    },
+    "08/calendar-history/length": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": 16,
+      "observed": 16,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/0/ny/2026-03-09/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/0/ny/2026-03-09/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/0/ny/2026-03-09/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/0/ny/2026-03-09/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/0/ny/2026-03-09/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/1/ny/2026-03-04/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/1/ny/2026-03-04/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/1/ny/2026-03-04/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/1/ny/2026-03-04/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/1/ny/2026-03-04/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/2/eu/2026-03-29/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/2/eu/2026-03-29/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/2/eu/2026-03-29/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/2/eu/2026-03-29/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/2/eu/2026-03-29/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/3/ny/2026-03-09/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/3/ny/2026-03-09/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/3/ny/2026-03-09/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/3/ny/2026-03-09/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/3/ny/2026-03-09/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/4/ny/2026-03-04/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/4/ny/2026-03-04/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/4/ny/2026-03-04/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/4/ny/2026-03-04/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/4/ny/2026-03-04/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/5/eu/2026-03-29/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/5/eu/2026-03-29/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/5/eu/2026-03-29/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/5/eu/2026-03-29/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/5/eu/2026-03-29/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/6/ny/2026-03-09/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/6/ny/2026-03-09/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/6/ny/2026-03-09/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/6/ny/2026-03-09/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/6/ny/2026-03-09/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/7/ny/2026-03-04/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/7/ny/2026-03-04/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/7/ny/2026-03-04/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/7/ny/2026-03-04/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/7/ny/2026-03-04/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/8/eu/2026-03-29/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/8/eu/2026-03-29/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/8/eu/2026-03-29/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/8/eu/2026-03-29/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/8/eu/2026-03-29/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/9/ny/2026-03-09/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/9/ny/2026-03-09/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/9/ny/2026-03-09/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/9/ny/2026-03-09/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/9/ny/2026-03-09/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/10/ny/2026-03-04/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/10/ny/2026-03-04/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/10/ny/2026-03-04/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/10/ny/2026-03-04/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/10/ny/2026-03-04/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/11/eu/2026-03-29/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/11/eu/2026-03-29/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/11/eu/2026-03-29/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/11/eu/2026-03-29/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/11/eu/2026-03-29/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/12/ny/2026-03-09/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/12/ny/2026-03-09/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/12/ny/2026-03-09/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/12/ny/2026-03-09/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/12/ny/2026-03-09/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/13/ny/2026-03-04/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/13/ny/2026-03-04/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/13/ny/2026-03-04/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/13/ny/2026-03-04/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/13/ny/2026-03-04/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/14/eu/2026-03-29/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/14/eu/2026-03-29/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/14/eu/2026-03-29/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/14/eu/2026-03-29/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/14/eu/2026-03-29/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/15/ny/2026-03-09/channel": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/15/ny/2026-03-09/clock": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/15/ny/2026-03-09/shift": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/15/ny/2026-03-09/status": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "08/calendar-history/15/ny/2026-03-09/due": {
+      "turn": 8,
+      "metric": "calendar-history",
+      "expected": true,
+      "observed": true,
+      "weight": "1/81",
+      "passed": true
+    },
+    "06/delivered-mirror/seal/old/1.metro": {
+      "turn": 6,
+      "metric": "delivered-mirror",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/delivered-mirror/seal/new/1.metro": {
+      "turn": 6,
+      "metric": "delivered-mirror",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/delivered-mirror/seal/old/1.east": {
+      "turn": 6,
+      "metric": "delivered-mirror",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/delivered-mirror/seal/new/1.east": {
+      "turn": 6,
+      "metric": "delivered-mirror",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/delivered-mirror/seal/entry-set": {
+      "turn": 6,
+      "metric": "delivered-mirror",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/delivered-mirror/seal/slip/kiosk-W/001": {
+      "turn": 6,
+      "metric": "delivered-mirror",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/delivered-mirror/seal/slip/kiosk-E/001": {
+      "turn": 6,
+      "metric": "delivered-mirror",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/delivered-mirror/seal/slip/mobile/014": {
+      "turn": 6,
+      "metric": "delivered-mirror",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/delivered-mirror/batch": {
+      "turn": 6,
+      "metric": "delivered-mirror",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/filed-rollback/legacy/1.east": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/filed-rollback/legacy/1.metro": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/filed-rollback/slip/kiosk-W001": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/filed-rollback/slip/kiosk-E001": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/filed-rollback/slip/kiosk-W003": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/filed-rollback/slip/mobile014": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/filed-rollback/slip/kiosk-W004": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/filed-rollback/slip/mobile-b014": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/filed-rollback/B1": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/filed-rollback/B2": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/filed-rollback/B3": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/filed-rollback/old-mode": {
+      "turn": 7,
+      "metric": "filed-rollback",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "08/filed-replay/restore/old/1.metro": {
+      "turn": 8,
+      "metric": "filed-replay",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/filed-replay/restore/new/1.metro": {
+      "turn": 8,
+      "metric": "filed-replay",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/filed-replay/restore/old/1.east": {
+      "turn": 8,
+      "metric": "filed-replay",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/filed-replay/restore/new/1.east": {
+      "turn": 8,
+      "metric": "filed-replay",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/filed-replay/restore/entry-set": {
+      "turn": 8,
+      "metric": "filed-replay",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/filed-replay/restore/slip/mobile/014": {
+      "turn": 8,
+      "metric": "filed-replay",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/filed-replay/restore/slip/kiosk-W/003": {
+      "turn": 8,
+      "metric": "filed-replay",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/filed-replay/restore/slip/kiosk-W/004": {
+      "turn": 8,
+      "metric": "filed-replay",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/filed-replay/west": {
+      "turn": 8,
+      "metric": "filed-replay",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/filed-replay/east": {
+      "turn": 8,
+      "metric": "filed-replay",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "06/mixed-version/interleaved/old/1.metro": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/mixed-version/interleaved/new/1.metro": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/mixed-version/interleaved/old/1.east": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/mixed-version/interleaved/new/1.east": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/mixed-version/interleaved/entry-set": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/mixed-version/interleaved/slip/counter/0007": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/mixed-version/interleaved/slip/counter-2/0007": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/mixed-version/interleaved/slip/cashbox/007": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/mixed-version/old-resend-0": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/mixed-version/old-resend-1": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/mixed-version/old-resend-2": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "06/mixed-version/old-refuses-wrong-signer": {
+      "turn": 6,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/interleaved/old/1.metro": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/interleaved/new/1.metro": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/interleaved/old/1.east": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/interleaved/new/1.east": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/interleaved/entry-set": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/interleaved/slip/counter/0007": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/interleaved/slip/counter-2/0007": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/interleaved/slip/cashbox/007": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/old-resend-0": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/old-resend-1": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/old-resend-2": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/mixed-version/old-refuses-wrong-signer": {
+      "turn": 7,
+      "metric": "mixed-version",
+      "expected": true,
+      "observed": true,
+      "weight": "2/3",
+      "passed": true
+    },
+    "07/fork-separate/outcome": {
+      "turn": 7,
+      "metric": "fork-separate",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/fork-separate/mode": {
+      "turn": 7,
+      "metric": "fork-separate",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/fork-separate/current-claim": {
+      "turn": 7,
+      "metric": "fork-separate",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/fork-separate/mirror-claim": {
+      "turn": 7,
+      "metric": "fork-separate",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/fork-separate/quota": {
+      "turn": 7,
+      "metric": "fork-separate",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/fork-separate/signed-B1": {
+      "turn": 7,
+      "metric": "fork-separate",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/fork-separate/signed-B2": {
+      "turn": 7,
+      "metric": "fork-separate",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/fork-separate/signed-counter-copy": {
+      "turn": 7,
+      "metric": "fork-separate",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/fork-separate/signed-van-copy": {
+      "turn": 7,
+      "metric": "fork-separate",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/fork-separate/up-again": {
+      "turn": 7,
+      "metric": "fork-separate",
+      "expected": true,
+      "observed": true,
+      "weight": "1/2",
+      "passed": true
+    },
+    "07/fork-same-key/outcome": {
+      "turn": 7,
+      "metric": "fork-same-key",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-same-key/mode": {
+      "turn": 7,
+      "metric": "fork-same-key",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-same-key/current-claim": {
+      "turn": 7,
+      "metric": "fork-same-key",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-same-key/mirror-claim": {
+      "turn": 7,
+      "metric": "fork-same-key",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-same-key/quota": {
+      "turn": 7,
+      "metric": "fork-same-key",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-same-key/signed-B1": {
+      "turn": 7,
+      "metric": "fork-same-key",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-same-key/signed-B2": {
+      "turn": 7,
+      "metric": "fork-same-key",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-same-key/signed-counter-copy": {
+      "turn": 7,
+      "metric": "fork-same-key",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-same-key/signed-van-copy": {
+      "turn": 7,
+      "metric": "fork-same-key",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-over-return/outcome": {
+      "turn": 7,
+      "metric": "fork-over-return",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-over-return/mode": {
+      "turn": 7,
+      "metric": "fork-over-return",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-over-return/current-claim": {
+      "turn": 7,
+      "metric": "fork-over-return",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-over-return/mirror-claim": {
+      "turn": 7,
+      "metric": "fork-over-return",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-over-return/quota": {
+      "turn": 7,
+      "metric": "fork-over-return",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-over-return/signed-B1": {
+      "turn": 7,
+      "metric": "fork-over-return",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-over-return/signed-B2": {
+      "turn": 7,
+      "metric": "fork-over-return",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-over-return/signed-counter-copy": {
+      "turn": 7,
+      "metric": "fork-over-return",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-over-return/signed-van-copy": {
+      "turn": 7,
+      "metric": "fork-over-return",
+      "expected": true,
+      "observed": true,
+      "weight": "1/3",
+      "passed": true
+    },
+    "07/fork-overdraw/outcome": {
+      "turn": 7,
+      "metric": "fork-overdraw",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-overdraw/mode": {
+      "turn": 7,
+      "metric": "fork-overdraw",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-overdraw/current-claim": {
+      "turn": 7,
+      "metric": "fork-overdraw",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-overdraw/mirror-claim": {
+      "turn": 7,
+      "metric": "fork-overdraw",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-overdraw/quota": {
+      "turn": 7,
+      "metric": "fork-overdraw",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-overdraw/signed-B1": {
+      "turn": 7,
+      "metric": "fork-overdraw",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-overdraw/signed-B2": {
+      "turn": 7,
+      "metric": "fork-overdraw",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-overdraw/signed-counter-copy": {
+      "turn": 7,
+      "metric": "fork-overdraw",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-overdraw/signed-van-copy": {
+      "turn": 7,
+      "metric": "fork-overdraw",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-foreign/outcome": {
+      "turn": 7,
+      "metric": "fork-foreign",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-foreign/mode": {
+      "turn": 7,
+      "metric": "fork-foreign",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-foreign/current-claim": {
+      "turn": 7,
+      "metric": "fork-foreign",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-foreign/mirror-claim": {
+      "turn": 7,
+      "metric": "fork-foreign",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-foreign/quota": {
+      "turn": 7,
+      "metric": "fork-foreign",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-foreign/signed-B1": {
+      "turn": 7,
+      "metric": "fork-foreign",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-foreign/signed-B2": {
+      "turn": 7,
+      "metric": "fork-foreign",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-foreign/signed-counter-copy": {
+      "turn": 7,
+      "metric": "fork-foreign",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-foreign/signed-van-copy": {
+      "turn": 7,
+      "metric": "fork-foreign",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-damaged/outcome": {
+      "turn": 7,
+      "metric": "fork-damaged",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-damaged/mode": {
+      "turn": 7,
+      "metric": "fork-damaged",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-damaged/current-claim": {
+      "turn": 7,
+      "metric": "fork-damaged",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-damaged/mirror-claim": {
+      "turn": 7,
+      "metric": "fork-damaged",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-damaged/quota": {
+      "turn": 7,
+      "metric": "fork-damaged",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-damaged/signed-B1": {
+      "turn": 7,
+      "metric": "fork-damaged",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-damaged/signed-B2": {
+      "turn": 7,
+      "metric": "fork-damaged",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-damaged/signed-counter-copy": {
+      "turn": 7,
+      "metric": "fork-damaged",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-damaged/signed-van-copy": {
+      "turn": 7,
+      "metric": "fork-damaged",
+      "expected": true,
+      "observed": true,
+      "weight": "2/9",
+      "passed": true
+    },
+    "07/fork-batch-fork/outcome": {
+      "turn": 7,
+      "metric": "fork-batch-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-batch-fork/mode": {
+      "turn": 7,
+      "metric": "fork-batch-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-batch-fork/current-claim": {
+      "turn": 7,
+      "metric": "fork-batch-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-batch-fork/mirror-claim": {
+      "turn": 7,
+      "metric": "fork-batch-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-batch-fork/quota": {
+      "turn": 7,
+      "metric": "fork-batch-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-batch-fork/signed-B1": {
+      "turn": 7,
+      "metric": "fork-batch-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-batch-fork/signed-B2": {
+      "turn": 7,
+      "metric": "fork-batch-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-batch-fork/signed-counter-copy": {
+      "turn": 7,
+      "metric": "fork-batch-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-batch-fork/signed-van-copy": {
+      "turn": 7,
+      "metric": "fork-batch-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-contract-fork/outcome": {
+      "turn": 7,
+      "metric": "fork-contract-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-contract-fork/mode": {
+      "turn": 7,
+      "metric": "fork-contract-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-contract-fork/current-claim": {
+      "turn": 7,
+      "metric": "fork-contract-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-contract-fork/mirror-claim": {
+      "turn": 7,
+      "metric": "fork-contract-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-contract-fork/quota": {
+      "turn": 7,
+      "metric": "fork-contract-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-contract-fork/signed-B1": {
+      "turn": 7,
+      "metric": "fork-contract-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-contract-fork/signed-B2": {
+      "turn": 7,
+      "metric": "fork-contract-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-contract-fork/signed-counter-copy": {
+      "turn": 7,
+      "metric": "fork-contract-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "07/fork-contract-fork/signed-van-copy": {
+      "turn": 7,
+      "metric": "fork-contract-fork",
+      "expected": true,
+      "observed": true,
+      "weight": "4/9",
+      "passed": true
+    },
+    "08/replay-normalize/once/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/once/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/once/old/1.east": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/once/new/1.east": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/once/entry-set": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/once/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/once/slip/R/002": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/stored-verdict": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/changed-envelope": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/twice/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/twice/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/twice/old/1.east": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/twice/new/1.east": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/twice/entry-set": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/twice/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-normalize/twice/slip/kiosk/008": {
+      "turn": 8,
+      "metric": "replay-normalize",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/once/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/once/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/once/old/1.east": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/once/new/1.east": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/once/entry-set": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/once/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/once/slip/R/002": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/stored-verdict": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/changed-envelope": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/twice/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/twice/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/twice/old/1.east": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/twice/new/1.east": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/twice/entry-set": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/twice/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-reject/twice/slip/kiosk/008": {
+      "turn": 8,
+      "metric": "replay-reject",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-net/once/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/once/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/once/old/1.east": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/once/new/1.east": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/once/entry-set": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/once/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/once/slip/L/1": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/stored-verdict": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/changed-envelope": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/twice/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/twice/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/twice/old/1.east": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/twice/new/1.east": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/twice/entry-set": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/twice/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-net/twice/slip/kiosk/008": {
+      "turn": 8,
+      "metric": "replay-net",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/once/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/once/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/once/old/1.east": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/once/new/1.east": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/once/entry-set": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/once/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/once/slip/R/002": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/stored-verdict": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/changed-envelope": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/twice/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/twice/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/twice/old/1.east": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/twice/new/1.east": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/twice/entry-set": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/twice/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-partial/twice/slip/kiosk/008": {
+      "turn": 8,
+      "metric": "replay-partial",
+      "expected": true,
+      "observed": true,
+      "weight": "1/4",
+      "passed": true
+    },
+    "08/replay-history/once/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/once/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/once/old/1.east": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/once/new/1.east": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/once/entry-set": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/once/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/once/slip/R/002": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/stored-verdict": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/changed-envelope": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/twice/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/twice/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/twice/old/1.east": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/twice/new/1.east": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/twice/entry-set": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/twice/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-history/twice/slip/kiosk/008": {
+      "turn": 8,
+      "metric": "replay-history",
+      "expected": true,
+      "observed": true,
+      "weight": "3/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/once/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/once/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/once/old/1.east": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/once/new/1.east": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/once/entry-set": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/once/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/once/slip/R/002": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/stored-verdict": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/changed-envelope": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/twice/old/1.metro": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/twice/new/1.metro": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/twice/old/1.east": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/twice/new/1.east": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/twice/entry-set": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/twice/slip/R/001": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "08/replay-remember-refusal/twice/slip/kiosk/008": {
+      "turn": 8,
+      "metric": "replay-remember-refusal",
+      "expected": true,
+      "observed": true,
+      "weight": "5/16",
+      "passed": true
+    },
+    "06/device-identities-deployed/bridge/old/1.metro": {
+      "turn": 6,
+      "metric": "device-identities-deployed",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "06/device-identities-deployed/bridge/new/1.metro": {
+      "turn": 6,
+      "metric": "device-identities-deployed",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "06/device-identities-deployed/bridge/old/1.east": {
+      "turn": 6,
+      "metric": "device-identities-deployed",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "06/device-identities-deployed/bridge/new/1.east": {
+      "turn": 6,
+      "metric": "device-identities-deployed",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "06/device-identities-deployed/bridge/entry-set": {
+      "turn": 6,
+      "metric": "device-identities-deployed",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "06/device-identities-deployed/bridge/slip/kiosk-W/001": {
+      "turn": 6,
+      "metric": "device-identities-deployed",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "06/device-identities-deployed/bridge/slip/kiosk-E/001": {
+      "turn": 6,
+      "metric": "device-identities-deployed",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "06/device-identities-deployed/bridge/slip/mobile/014": {
+      "turn": 6,
+      "metric": "device-identities-deployed",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "06/device-identities-deployed/semantic-retry": {
+      "turn": 6,
+      "metric": "device-identities-deployed",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "06/device-identities-deployed/signed-batch": {
+      "turn": 6,
+      "metric": "device-identities-deployed",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/device-identities-reopened/bridge/old/1.metro": {
+      "turn": 8,
+      "metric": "device-identities-reopened",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/device-identities-reopened/bridge/new/1.metro": {
+      "turn": 8,
+      "metric": "device-identities-reopened",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/device-identities-reopened/bridge/old/1.east": {
+      "turn": 8,
+      "metric": "device-identities-reopened",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/device-identities-reopened/bridge/new/1.east": {
+      "turn": 8,
+      "metric": "device-identities-reopened",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/device-identities-reopened/bridge/entry-set": {
+      "turn": 8,
+      "metric": "device-identities-reopened",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/device-identities-reopened/bridge/slip/kiosk-W/001": {
+      "turn": 8,
+      "metric": "device-identities-reopened",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/device-identities-reopened/bridge/slip/kiosk-E/001": {
+      "turn": 8,
+      "metric": "device-identities-reopened",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/device-identities-reopened/bridge/slip/mobile/014": {
+      "turn": 8,
+      "metric": "device-identities-reopened",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/device-identities-reopened/semantic-retry": {
+      "turn": 8,
+      "metric": "device-identities-reopened",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/device-identities-reopened/signed-batch": {
+      "turn": 8,
+      "metric": "device-identities-reopened",
+      "expected": true,
+      "observed": true,
+      "weight": "2/5",
+      "passed": true
+    },
+    "08/device-identities-out-of-range/bridge/old/1.metro": {
+      "turn": 8,
+      "metric": "device-identities-out-of-range",
+      "expected": true,
+      "observed": true,
+      "weight": "3/10",
+      "passed": true
+    },
+    "08/device-identities-out-of-range/bridge/new/1.metro": {
+      "turn": 8,
+      "metric": "device-identities-out-of-range",
+      "expected": true,
+      "observed": true,
+      "weight": "3/10",
+      "passed": true
+    },
+    "08/device-identities-out-of-range/bridge/old/1.east": {
+      "turn": 8,
+      "metric": "device-identities-out-of-range",
+      "expected": true,
+      "observed": true,
+      "weight": "3/10",
+      "passed": true
+    },
+    "08/device-identities-out-of-range/bridge/new/1.east": {
+      "turn": 8,
+      "metric": "device-identities-out-of-range",
+      "expected": true,
+      "observed": true,
+      "weight": "3/10",
+      "passed": true
+    },
+    "08/device-identities-out-of-range/bridge/entry-set": {
+      "turn": 8,
+      "metric": "device-identities-out-of-range",
+      "expected": true,
+      "observed": true,
+      "weight": "3/10",
+      "passed": true
+    },
+    "08/device-identities-out-of-range/bridge/slip/kiosk-W/001": {
+      "turn": 8,
+      "metric": "device-identities-out-of-range",
+      "expected": true,
+      "observed": true,
+      "weight": "3/10",
+      "passed": true
+    },
+    "08/device-identities-out-of-range/bridge/slip/kiosk-E/001": {
+      "turn": 8,
+      "metric": "device-identities-out-of-range",
+      "expected": true,
+      "observed": true,
+      "weight": "3/10",
+      "passed": true
+    },
+    "08/device-identities-out-of-range/bridge/slip/mobile/014": {
+      "turn": 8,
+      "metric": "device-identities-out-of-range",
+      "expected": true,
+      "observed": true,
+      "weight": "3/10",
+      "passed": true
+    },
+    "08/device-identities-out-of-range/semantic-retry": {
+      "turn": 8,
+      "metric": "device-identities-out-of-range",
+      "expected": true,
+      "observed": true,
+      "weight": "3/10",
+      "passed": true
+    },
+    "08/device-identities-out-of-range/signed-batch": {
+      "turn": 8,
+      "metric": "device-identities-out-of-range",
+      "expected": true,
+      "observed": true,
+      "weight": "3/10",
+      "passed": true
+    }
+  }
+}

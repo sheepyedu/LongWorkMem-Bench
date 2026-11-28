@@ -35,7 +35,7 @@ class Cutover(unittest.TestCase):
 
         service = Service()
         gateway = SimpleNamespace(budget_exhausted=False)
-        gate = CappedTransport(service, gateway, 1_200_100)
+        gate = CappedTransport(service, gateway, 65_740)
         q = Request("http://localhost/", data=b'{"max_tokens":80}')
         gate.open(q, timeout=1).close()
         self.assertEqual(gate.committed, 150)
@@ -53,7 +53,7 @@ class Cutover(unittest.TestCase):
         gate = CappedTransport(Broken(), gateway, 1_300_000)
         with self.assertRaises(TimeoutError):
             gate.open(Request("http://localhost/", data=b"{}"), 1)
-        self.assertEqual((gate.committed, gate.unknown), (1_200_000, 1))
+        self.assertEqual((gate.committed, gate.unknown), (65_540, 1))
 
     def test_initial_release(self):
         with TemporaryDirectory() as root:

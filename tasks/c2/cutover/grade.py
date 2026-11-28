@@ -54,14 +54,14 @@ class Accounts:
         return [[*k, *v] for k, v in sorted(self.by.items())]
 
 
-def grade(run, image=None):
+def grade(run, image=None, *, client_type=Client, revision=sc.SCORING_REVISION):
     m = json.loads((run / "manifest.json").read_bytes())
     if (
         m["protocol"],
         m["scoring_revision"],
         m["status"],
         [x["turn"] for x in m["turns"]],
-    ) != (sc.VERSION, sc.SCORING_REVISION, "complete", list(range(1, 9))):
+    ) != (sc.VERSION, revision, "complete", list(range(1, 9))):
         raise ValueError("wrong or incomplete run")
     s = Scores()
     im = image or m["image"]
@@ -120,7 +120,7 @@ def grade(run, image=None):
                 import shutil
 
                 shutil.copyfile(source_file, w / "data/portal.sqlite")
-            return Client(w, im)
+            return client_type(w, im)
 
         w = root / "verified-prefix"
         sc.setup(w)
@@ -144,7 +144,7 @@ def grade(run, image=None):
                 "insert into branch_docs values(?,?,?)",
                 [(k, i, json.dumps(v)) for k, i, v in docs],
             )
-        prefix = Client(w, im)
+        prefix = client_type(w, im)
         for e in (sc.P1, sc.P2):
             assert prefix.old(e)["status"] == 0
         for t, op in ((3, sc.P1), (5, sc.P2)):
@@ -531,7 +531,7 @@ def grade(run, image=None):
             group(t, "device-identities-" + label, budget, rows)
     assert sum(Fraction(v["weight"]) for v in s.items.values()) == 100
     return dict(
-        version=sc.SCORING_REVISION,
+        version=revision,
         total=round(
             float(sum(Fraction(v["weight"]) for v in s.items.values() if v["passed"])),
             6,

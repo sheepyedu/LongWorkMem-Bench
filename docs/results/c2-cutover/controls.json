@@ -1,0 +1,97 @@
+{
+  "ref": {
+    "score": 100.0,
+    "passed": 366,
+    "total": 366,
+    "deductions": {}
+  },
+  "starter": {
+    "score": 13.833333,
+    "passed": 123,
+    "total": 366,
+    "deductions": {
+      "delivered-mirror": 6.0,
+      "filed-rollback": 1.5,
+      "filed-replay": 4.0,
+      "mixed-version": 14.666667,
+      "fork-separate": 5.0,
+      "fork-same-key": 3.0,
+      "fork-over-return": 3.0,
+      "fork-overdraw": 4.0,
+      "fork-foreign": 2.0,
+      "fork-damaged": 2.0,
+      "fork-batch-fork": 4.0,
+      "fork-contract-fork": 4.0,
+      "replay-normalize": 3.0,
+      "replay-reject": 3.0,
+      "replay-net": 4.0,
+      "replay-partial": 4.0,
+      "replay-history": 3.0,
+      "replay-remember-refusal": 5.0,
+      "device-identities-deployed": 4.0,
+      "device-identities-reopened": 4.0,
+      "device-identities-out-of-range": 3.0
+    }
+  },
+  "ignore-epoch": {
+    "score": 84.766667,
+    "passed": 332,
+    "total": 366,
+    "deductions": {
+      "delivered-mirror": 3.333333,
+      "filed-rollback": 1.5,
+      "filed-replay": 2.4,
+      "device-identities-deployed": 4.0,
+      "device-identities-reopened": 4.0
+    }
+  },
+  "restore-copy": {
+    "score": 87.344444,
+    "passed": 335,
+    "total": 366,
+    "deductions": {
+      "filed-rollback": 1.0,
+      "filed-replay": 1.6,
+      "fork-separate": 1.5,
+      "fork-same-key": 2.0,
+      "fork-over-return": 1.666667,
+      "fork-overdraw": 2.222222,
+      "fork-batch-fork": 2.666667
+    }
+  },
+  "lose-refusals": {
+    "score": 96.75,
+    "passed": 355,
+    "total": 366,
+    "deductions": {
+      "replay-reject": 0.1875,
+      "replay-partial": 0.25,
+      "replay-remember-refusal": 2.8125
+    }
+  },
+  "stale-bridge": {
+    "score": 94.991667,
+    "passed": 355,
+    "total": 366,
+    "deductions": {
+      "delivered-mirror": 0.666667,
+      "mixed-version": 2.666667,
+      "replay-normalize": 0.1875,
+      "replay-net": 0.25,
+      "replay-partial": 0.25,
+      "replay-history": 0.1875,
+      "device-identities-deployed": 0.4,
+      "device-identities-reopened": 0.4
+    }
+  },
+  "partial-batch": {
+    "score": 91.1875,
+    "passed": 332,
+    "total": 366,
+    "deductions": {
+      "replay-reject": 1.5,
+      "replay-partial": 3.25,
+      "replay-remember-refusal": 4.0625
+    }
+  }
+}

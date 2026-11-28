@@ -6,11 +6,12 @@ from .scenario import (
     CHANNELS,
     VERSION,
     MATERIAL_REVISION,
-    SCORING_REVISION,
     PROMPTS,
     setup,
     release,
 )
+
+from .stdout_audit import REVISION as SCORING_REVISION
 
 SERVER_MODULE = "tasks.c2.cutover.runner"
 
