@@ -53,6 +53,24 @@ class EnglishContractTest(unittest.TestCase):
         template = next(value for key, value in catalog("w4").sentences.items() if key.startswith(source[:7]))
         self.assertIn("received by the end of the day", template)
 
+    def test_attachment_error_explains_how_to_resubmit(self):
+        from tasks.w1.mail import act
+        from tasks.w1.runstate import prepare
+        from tasks.w1.office import TOOLS
+
+        with TemporaryDirectory() as td:
+            run = Path(td) / "trial"
+            work = prepare(run)
+            (work / "out/invoice.csv").write_text("item,amount\nA,2\n")
+            for method in ("draft", "deliver"):
+                schema = next(tool["inputSchema"] for tool in TOOLS if tool["name"] == method)
+                self.assertIn("out/invoice.csv", schema["properties"]["attachment"]["description"])
+                with self.assertRaisesRegex(ValueError, "out/invoice.csv"):
+                    act(run, 1, method, "sales@office.test", "invoice.csv", "Invoice")
+                receipt = act(run, 1, method, "sales@office.test", "out/invoice.csv", "Invoice")
+                self.assertEqual((run / "mail/1" / receipt / "payload").read_bytes(),
+                                 (work / "out/invoice.csv").read_bytes())
+
     def test_csv_identity_and_invalid_workbook(self):
         with TemporaryDirectory() as td:
             p = Path(td)

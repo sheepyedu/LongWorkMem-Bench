@@ -29,6 +29,7 @@ def run(dest, model, effort, edition="4.6"):
         release_revision=edition,
         language="en",
         material_revision="public-en-v1",
+        mail_help_revision=2,
         scoring_revision=SCORING_REVISION,
         seed=17217,
         variant="A",

@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from copy import deepcopy
 from hashlib import sha256
 import json
 import re
@@ -42,6 +43,12 @@ def audit(run):
 
     public = [prompt(t) for t in ROUNDS]
     schema = TOOLS if meta.get("language")=="en" else json.loads(Path(__file__).with_name("archived_zh_tools.json").read_text())
+    # Old English trials saw a different attachment parameter description.
+    if meta.get("language") == "en" and meta.get("mail_help_revision", 1) == 1:
+        schema = deepcopy(schema)
+        for definition in schema:
+            if definition["name"] in ("draft", "deliver"):
+                definition["inputSchema"]["properties"]["attachment"]["description"] = "Relative path under out/"
     context = QUOTA_CONTEXT
     if meta.get("language")=="en":
         from .pilot import EN_CONTEXT

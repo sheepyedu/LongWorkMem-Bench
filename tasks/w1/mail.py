@@ -17,7 +17,7 @@ def act(run: Path, turn: int, action: str, recipient: str, attachment: str, subj
         raise ValueError("Use one internal @office.test mailbox")
     relative = Path(attachment)
     if relative.is_absolute() or not relative.parts or relative.parts[0] != "out" or ".." in relative.parts:
-        raise ValueError("Attachment must be a file in out/")
+        raise ValueError("Pass a drive-relative path beginning with out/, for example out/invoice.csv")
     source = run / "work" / relative
     safe_file(run / "work/out", source)
     root = run / "mail" / str(turn)

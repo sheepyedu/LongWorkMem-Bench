@@ -93,7 +93,7 @@ def tool(name, description, entries):
 
 
 TOOLS = [tool("shell", "Run a shell command at the department drive root. Python 3 and openpyxl are available. Read input/ and inbox/; write out/, notes/ and scratch/. Each command starts a new process; files persist.", {"command": "shell command"}),
-         *[tool(name, desc, {"recipient": "One internal email address", "attachment": "Relative path under out/", "subject": "Email subject"})
+         *[tool(name, desc, {"recipient": "One internal email address", "attachment": "Drive-relative attachment path including the out/ prefix, for example out/invoice.csv", "subject": "Email subject"})
            for name, desc in [("draft", "Save an internal email draft with its attachment and return its draft ID."),
                               ("deliver", "Deliver an internal email with its attachment and return the receipt. Each call sends one email.")]]]
 
