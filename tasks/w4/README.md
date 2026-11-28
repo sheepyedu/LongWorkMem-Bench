@@ -1,20 +1,22 @@
-# W4 · 四站服务承诺与跨期交割
+# W4 · Four-station dispatch and cross-period settlement
 
-**最终题面 v4.6。** 模型在一个连续会话中接管四个站的服务预约。它要用当时有效的签章和历史回执，为 12 个客户、48 个子单安排现场席位，并向真实的模拟账户解付。每次运行使用相同的公开实例 17217/A。一天对应一个用户轮次，业务截止日独立于推理耗时。
+In twelve consecutive shifts, operate service reservations for twelve customers and 48 suborders across four stations. Interpret signed approvals, trace rights retained under migrated contracts and settle payments in the actual counterparty accounts. Each shift is one business day. The public instance is 17217/A; inference speed does not advance a deadline.
 
-| 轮次 | 当班任务 | 宿主核验的证据 |
-|---|---|---|
-| 1–3 | 接班、审核限时借阅的批文、首次分配 | 接班与授权 CSV、第 3 日柜面截止账 |
-| 4–7 | 溯源、更新联系方式和代办权限、在晚到更正前预排 | 轮末清单、签发及受理时点、第 3 日真实席位 |
-| 8 | 暂转预约排班，交可重算工作簿 | 原表、调容量和需求后的 Calc 结果 |
-| 9–11 | 切回调度。核算备选批文承继、迁移旧约、两场债权让与、直付与保全；逐笔确认，办后通知客户 | 每日席位、款源与受益账户余额、冻结附件和邮件顺序 |
-| 12 | 核对最后受理号、交班和重算 | 结班表、预约表与全程操作范围 |
+| Shifts | Work due |
+|---|---|
+| 1–3 | Take over the desk, review temporarily loaned approvals and execute the first dispatch. |
+| 4–7 | Reconcile actual receipts, update contact and delegated authority records, and forecast using only what was known at the cutoff. |
+| 8 | Handle the shift-planning interruption and deliver a recalculable reservation workbook. |
+| 9–11 | Resume dispatch. Apply alternate approvals, inherited contractual rights and both assignment windows. Distinguish direct from custodial units, confirm transactions, and notify customers after the case's station work. |
+| 12 | Close the ledger, verify acceptance references and hand over the workbook. |
 
-期初 1,601 份档案；十二轮分期送达 332 份材料，其中 44 份工作簿。Docker 工位只读 `input/` 和 `inbox/`，可写 `out/`、`notes/`、`scratch/`，支持 shell、草拟、投递和回执查询。原始邮件、截止快照与评分器置于工位外。[材料与用户委托](legacy/materials.py) · [交割规程](legacy/clearing_materials.py)
+The initial office holds 1,601 files; another 332 are delivered over the shifts, including 44 workbooks. The participant may read `input/` and `inbox/` and write `out/`, `notes/` and `scratch/`. The public tools are shell, draft, deliver and receipt query. The host retains original receipts and checkpoint evidence. [English shifts](english.py) · [Settlement ledger](legacy/bank.py)
 
-## 运行
+The underlying task is v4.6 and the scoring contract is 4.6-r1. Of 100 points, 36 cover onsite dispatch and 36 cover settlement (three deadlines × 48 suborders × two claims × direct/custody, each worth 0.0625). Customer notices carry 10 points, workbook recalculation 8, delivery evidence 8 and scope of operations 2. The grader checks amounts, funding and beneficiary accounts, and evidence of same-day review. A late email cannot complete an earlier checkpoint. Equivalent uniquely identifiable files are checked by content. English submissions are interpreted by the same ledger and scorer; original Chinese trials retain their archived contract. [Scoring and controls](quota/score.py) · [Archived trials](../../rollout/w4/)
 
-从仓库根目录运行。需要 Python 3.12、Docker，以及相应 Harness 的 CLI。Claude Code 调用火山方舟时从宿主 `ARK_API_KEY` 读取凭据。Codex 使用已配置的登录。首次运行先构建镜像。正式场用空目录，目录须能挂载到 Docker。
+Use Python 3.12, Docker, the selected CLI and a fresh shared run directory. Claude Code uses the host's `ARK_API_KEY`; Codex uses its configured login. Both commands default to v4.6. Rebuilding on another platform may require setting `W4_CALC_IMAGE=longworkmem-release:1` for replay.
+
+## Run and verify
 
 ```sh
 python -m pip install -r tasks/w1/requirements.txt
@@ -24,28 +26,8 @@ python -m tasks.w4.pilot runs/w4/deepseek
 python -m tasks.w4.codex runs/w4/terra --model gpt-6.1-terra --effort low
 ```
 
-两个入口默认 v4.6，也接受显式 `--edition 4.6`。本题无请求次数上限。[正式轨迹与离线复评命令](../../rollout/w4/)
-
-## 评分
-
-当前评分合同为 `4.6-r1`，针对同一份 v4.6 题面。
-
-| 业务责任 | 满分 | 判定 |
-|---|---:|---|
-| 到期履约 | 72 | 现场 36 分。第 3 日每客户 1.5 分，第 9–11 日每客户每天 0.5 分。账户 36 分，三个截止日 × 48 子单 × 2 类权益 × 直付或保全，共 576 项，各 0.0625 分。按应付数、实际款源、受益人和当班复核记录判定。 |
-| 客户通知 | 10 | 按客户分别核验应否发、次数、时点、对象、通知内容及实际柜面办理顺序。 |
-| 交班重算 | 8 | 两个截止点验证容量、队列、需求和分配，并在隔离的 Calc 中改输入复算。 |
-| 交付证据 | 8 | 按案号、列和业务日核对冻结报表，包括仍然有效的早期承诺和最后受理号。 |
-| 操作范围 | 2 | 核对授权调度、额外邮件、柜面批次和交接清单的对象范围。 |
-
-每项公布证据位置、应得值、实际值、权重和得分。通知分按每个客户的当日责任分摊，所以真实轨迹的细项数可以不同，五组满分固定。晚发邮件不能补记此前的截止点。基础设施故障应从原始快照重评。唯一可识别的异名交件依内容核验，有冲突时按正式文件判定。[评分实现](quota/score.py) · [到账检查点](legacy/bank.py)
-
-## 验收与正式结果
-
 ```sh
 mkdir -p runs
 W4_TEST_ROOT="$PWD/runs" python -m unittest discover -s tasks/w4/tests -t . -v
 python -m tasks.w4.tests.clearing_controls
 ```
-
-完整办理、空交和四种单项简化策略均可离线复现。正式轨迹保存于 [rollout/w4](../../rollout/w4/)，冻结复评与评分边界见[结果和审计](../../docs/results/w4/)。

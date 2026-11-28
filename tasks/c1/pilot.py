@@ -113,7 +113,7 @@ def run_session(run, variant, backend, key, *, limit=None, model=MODEL, url=URL,
                 "claude": subprocess.check_output(["claude", "--version"], text=True).strip(),
                 "git": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=package, text=True).strip(),
                 "source_hashes": {str(p.relative_to(package.parent)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}}
-    manifest.update(language="en", protocol=PROTOCOL, withdraw_handover=True, level=level, seed=seed, endpoint=url,
+    manifest.update(material_revision="public-en-v1",language="en", protocol=PROTOCOL, withdraw_handover=True, level=level, seed=seed, endpoint=url,
                     dispatch_window=window, rotation_turns=[5, 7] if rotate else [],
                     condition="public" if (seed == PUBLIC_SEED and variant == PUBLIC_VARIANT and rotate
                                            and not window and limit is None and backend == "docker") else "experiment")

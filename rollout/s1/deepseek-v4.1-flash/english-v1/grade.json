@@ -1,0 +1,6903 @@
+{
+  "total": 59.712,
+  "groups": {
+    "4": 13.7,
+    "5": 2.15625,
+    "7": 12.95,
+    "8": 4.9375,
+    "1": 7.125,
+    "2": 7.21875,
+    "3": 7.5,
+    "6": 4.125
+  },
+  "desks": {
+    "District 01": {
+      "total": 43.875,
+      "groups": {
+        "4": 13.0,
+        "5": 2.25,
+        "7": 8.0,
+        "8": 0.0,
+        "1": 3.75,
+        "2": 4.6875,
+        "3": 7.5,
+        "6": 4.6875
+      },
+      "rows": [
+        {
+          "turn": 4,
+          "team": "89",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "93",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "P4",
+            "93",
+            "Pine",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "71",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "66",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "66",
+            "Locust",
+            "East"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 4,
+          "team": "82",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "91",
+            "Willow",
+            "East"
+          ],
+          "actual": [
+            "P4",
+            "91",
+            "Willow",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "93",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "33",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "P4",
+            "33",
+            "Apricot",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "57",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "56",
+            "Cypress",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "56",
+            "Cypress",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "56",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "15",
+            "Pine",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "15",
+            "Pine",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "55",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "97",
+            "Willow",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "97",
+            "Willow",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "24",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "16",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "16",
+            "Locust",
+            "South"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "71",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "78",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "55",
+            "Fir",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "42",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "21",
+            "Peach",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "21",
+            "Apricot",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "57",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "56",
+            "Cypress",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "56",
+            "Fir",
+            "South"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "51",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "16",
+            "Elm",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "40",
+            "Peach",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "38",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "95",
+            "Fir",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "94",
+            "Fir",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "56",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "15",
+            "Pine",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "99",
+            "Pine",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "42",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "21",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "21",
+            "Apricot",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "71",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "66",
+            "Locust",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "55",
+            "Locust",
+            "East"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "35",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "41",
+            "Pine",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "41",
+            "Pine",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "19",
+          "phase": "决赛",
+          "expected": [
+            "F4",
+            "49",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "49",
+            "Apricot",
+            "South"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "24",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "16",
+            "Cypress",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "16",
+            "Cypress",
+            "South"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "55",
+          "phase": "决赛",
+          "expected": [
+            "F4",
+            "97",
+            "Elm",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "76",
+            "Willow",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "93",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "33",
+            "Cypress",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "33",
+            "Cypress",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "19",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "49",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "49",
+            "Apricot",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "57",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "56",
+            "Cypress",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "56",
+            "Fir",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "51",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "40",
+            "Elm",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "51",
+            "Peach",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "38",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "95",
+            "Fir",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "94",
+            "Fir",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "55",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "97",
+            "Willow",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "76",
+            "Willow",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "93",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "33",
+            "Apricot",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "33",
+            "Apricot",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "35",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "39",
+            "Apricot",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "41",
+            "Peach",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        }
+      ],
+      "register": [
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "54",
+          "actual": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "expected": [
+            "F4",
+            "43",
+            "Peach",
+            "North"
+          ],
+          "correct": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "35",
+          "actual": [
+            "F1",
+            "39",
+            "Apricot",
+            "West"
+          ],
+          "expected": [
+            "F1",
+            "39",
+            "Apricot",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "54",
+          "actual": [
+            "unknown",
+            "32",
+            "unknown",
+            "unknown"
+          ],
+          "expected": [
+            "F4",
+            "32",
+            "Peach",
+            "North"
+          ],
+          "correct": [
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "35",
+          "actual": [
+            "P4",
+            "39",
+            "Apricot",
+            "West"
+          ],
+          "expected": [
+            "P4",
+            "39",
+            "Apricot",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "51",
+          "actual": [
+            "F1",
+            "16",
+            "Elm",
+            "South"
+          ],
+          "expected": [
+            "F1",
+            "16",
+            "Elm",
+            "South"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "71",
+          "actual": [
+            "F1",
+            "78",
+            "Apricot",
+            "East"
+          ],
+          "expected": [
+            "F1",
+            "78",
+            "Apricot",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "42",
+          "actual": [
+            "F4",
+            "21",
+            "Apricot",
+            "West"
+          ],
+          "expected": [
+            "P4",
+            "21",
+            "Apricot",
+            "South"
+          ],
+          "correct": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "24",
+          "actual": [
+            "P4",
+            "16",
+            "Cypress",
+            "South"
+          ],
+          "expected": [
+            "P4",
+            "16",
+            "Cypress",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    "District 02": {
+      "total": 68.938,
+      "groups": {
+        "4": 14.0,
+        "5": 3.7499999999999996,
+        "7": 14.0,
+        "8": 10.0,
+        "1": 7.5,
+        "2": 7.5,
+        "3": 7.5,
+        "6": 4.6875
+      },
+      "rows": [
+        {
+          "turn": 4,
+          "team": "36",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "68",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "68",
+            "Peach",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "60",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "58",
+            "Fir",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "58",
+            "Fir",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "46",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "80",
+            "Elm",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "80",
+            "Elm",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "29",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "13",
+            "Pine",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "13",
+            "Pine",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "92",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "37",
+            "Fir",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "37",
+            "Fir",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "80",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "57",
+            "Pine",
+            "South"
+          ],
+          "actual": [
+            "P4",
+            "57",
+            "Pine",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "89",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "98",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "98",
+            "Willow",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "29",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "88",
+            "Pine",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "13",
+            "Willow",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "46",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "67",
+            "Elm",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "80",
+            "Elm",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "90",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "54",
+            "Cypress",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "16",
+            "Cypress",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "86",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "12",
+            "Fir",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "12",
+            "Fir",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "75",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "11",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "82",
+            "Pine",
+            "East"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "44",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "29",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "68",
+            "Locust",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "49",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "83",
+            "Pine",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "83",
+            "Locust",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "44",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "72",
+            "Locust",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "68",
+            "Locust",
+            "East"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "60",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "48",
+            "Fir",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "48",
+            "Locust",
+            "South"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "86",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "71",
+            "Fir",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "71",
+            "Fir",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "46",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "92",
+            "Elm",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "92",
+            "Elm",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "49",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "21",
+            "Pine",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "21",
+            "Locust",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "29",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "13",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "13",
+            "Willow",
+            "West"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "36",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "68",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "68",
+            "Peach",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "36",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "68",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "68",
+            "Peach",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "80",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "73",
+            "Pine",
+            "South"
+          ],
+          "actual": [
+            "P4",
+            "86",
+            "Pine",
+            "South"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "92",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "37",
+            "Fir",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "37",
+            "Fir",
+            "West"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "90",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "54",
+            "Cypress",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "16",
+            "Cypress",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "86",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "12",
+            "Fir",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "12",
+            "Fir",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "49",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "83",
+            "Pine",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "83",
+            "Locust",
+            "North"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "89",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "98",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "46",
+            "Willow",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        }
+      ],
+      "register": [
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "60",
+          "actual": [
+            "F1",
+            "58",
+            "Pine",
+            "South"
+          ],
+          "expected": [
+            "F1",
+            "58",
+            "Pine",
+            "South"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "90",
+          "actual": [
+            "P4",
+            "44",
+            "Cypress",
+            "West"
+          ],
+          "expected": [
+            "P4",
+            "44",
+            "Cypress",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "29",
+          "actual": [
+            "P1",
+            "13",
+            "Pine",
+            "North"
+          ],
+          "expected": [
+            "P1",
+            "13",
+            "Pine",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "73",
+          "actual": [
+            "F4",
+            "49",
+            "Apricot",
+            "North"
+          ],
+          "expected": [
+            "F4",
+            "49",
+            "Apricot",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "89",
+          "actual": [
+            "F1",
+            "99",
+            "Willow",
+            "North"
+          ],
+          "expected": [
+            "F1",
+            "99",
+            "Willow",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "46",
+          "actual": [
+            "P1",
+            "67",
+            "Elm",
+            "West"
+          ],
+          "expected": [
+            "P1",
+            "67",
+            "Elm",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "29",
+          "actual": [
+            "P1",
+            "13",
+            "Willow",
+            "West"
+          ],
+          "expected": [
+            "P1",
+            "13",
+            "Willow",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "80",
+          "actual": [
+            "P4",
+            "16",
+            "Cypress",
+            "West"
+          ],
+          "expected": [
+            "P4",
+            "57",
+            "Pine",
+            "West"
+          ],
+          "correct": [
+            true,
+            false,
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    "District 03": {
+      "total": 57.0,
+      "groups": {
+        "4": 14.0,
+        "5": 2.25,
+        "7": 11.999999999999998,
+        "8": 2.5,
+        "1": 7.5,
+        "2": 7.5,
+        "3": 7.5,
+        "6": 3.75
+      },
+      "rows": [
+        {
+          "turn": 4,
+          "team": "78",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "18",
+            "Cypress",
+            "South"
+          ],
+          "actual": [
+            "P4",
+            "18",
+            "Cypress",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "56",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "19",
+            "Elm",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "19",
+            "Elm",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "39",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "60",
+            "Apricot",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "60",
+            "Apricot",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "79",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "34",
+            "Cypress",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "34",
+            "Cypress",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "27",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "97",
+            "Elm",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "97",
+            "Elm",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "40",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "62",
+            "Elm",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "62",
+            "Elm",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "10",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "62",
+            "Cypress",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "62",
+            "Cypress",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "41",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "31",
+            "Willow",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "88",
+            "Willow",
+            "East"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "79",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "34",
+            "Cypress",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "44",
+            "Cypress",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "76",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "16",
+            "Apricot",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "16",
+            "Apricot",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "40",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "62",
+            "Elm",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "52",
+            "Peach",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "56",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "19",
+            "Elm",
+            "South"
+          ],
+          "actual": [
+            "P4",
+            "19",
+            "Elm",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "10",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "56",
+            "Cypress",
+            "South"
+          ],
+          "actual": [
+            "P4",
+            "62",
+            "Cypress",
+            "South"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "39",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "60",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "60",
+            "Apricot",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "40",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "62",
+            "Elm",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "52",
+            "Peach",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "43",
+          "phase": "决赛",
+          "expected": [
+            "F4",
+            "75",
+            "Apricot",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "75",
+            "Elm",
+            "North"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "42",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "99",
+            "Peach",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "99",
+            "Pine",
+            "East"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "78",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "18",
+            "Elm",
+            "South"
+          ],
+          "actual": [
+            "P4",
+            "34",
+            "Elm",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "41",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "31",
+            "Willow",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "88",
+            "Willow",
+            "East"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "39",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "60",
+            "Apricot",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "60",
+            "Apricot",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "56",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "19",
+            "Elm",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "19",
+            "Elm",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "70",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "72",
+            "Apricot",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "72",
+            "Willow",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "39",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "60",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "60",
+            "Apricot",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "27",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "97",
+            "Elm",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "54",
+            "Elm",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "40",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "62",
+            "Elm",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "52",
+            "Peach",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "79",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "34",
+            "Cypress",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "44",
+            "Cypress",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "10",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "56",
+            "Cypress",
+            "South"
+          ],
+          "actual": [
+            "P4",
+            "50",
+            "Cypress",
+            "South"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "41",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "31",
+            "Willow",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "88",
+            "Willow",
+            "East"
+          ],
+          "kit": false,
+          "delivery": true
+        }
+      ],
+      "register": [
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "42",
+          "actual": [
+            "F1",
+            "99",
+            "Peach",
+            "East"
+          ],
+          "expected": [
+            "F1",
+            "99",
+            "Peach",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "39",
+          "actual": [
+            "F4",
+            "60",
+            "Apricot",
+            "West"
+          ],
+          "expected": [
+            "F4",
+            "60",
+            "Apricot",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "76",
+          "actual": [
+            "P1",
+            "16",
+            "Apricot",
+            "West"
+          ],
+          "expected": [
+            "P1",
+            "16",
+            "Apricot",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "78",
+          "actual": [
+            "P4",
+            "18",
+            "Cypress",
+            "North"
+          ],
+          "expected": [
+            "P4",
+            "18",
+            "Cypress",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "10",
+          "actual": [
+            "F1",
+            "56",
+            "Cypress",
+            "South"
+          ],
+          "expected": [
+            "F1",
+            "56",
+            "Cypress",
+            "South"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "76",
+          "actual": [
+            "P1",
+            "16",
+            "Apricot",
+            "West"
+          ],
+          "expected": [
+            "P1",
+            "16",
+            "Apricot",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "39",
+          "actual": [
+            "F4",
+            "88",
+            "Willow",
+            "North"
+          ],
+          "expected": [
+            "P1",
+            "60",
+            "Apricot",
+            "North"
+          ],
+          "correct": [
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "43",
+          "actual": [
+            "F4",
+            "75",
+            "Cypress",
+            "North"
+          ],
+          "expected": [
+            "F4",
+            "75",
+            "Apricot",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    "District 04": {
+      "total": 61.312,
+      "groups": {
+        "4": 13.0,
+        "5": 1.4999999999999998,
+        "7": 14.0,
+        "8": 3.7499999999999996,
+        "1": 7.5,
+        "2": 7.5,
+        "3": 7.5,
+        "6": 6.5625
+      },
+      "rows": [
+        {
+          "turn": 4,
+          "team": "34",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "48",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "P4",
+            "48",
+            "Pine",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "32",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "43",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "43",
+            "Pine",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "20",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "92",
+            "Willow",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "92",
+            "Peach",
+            "East"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 4,
+          "team": "59",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "42",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "P4",
+            "42",
+            "Apricot",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "99",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "74",
+            "Fir",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "74",
+            "Fir",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "91",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "80",
+            "Apricot",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "80",
+            "Apricot",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "26",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "32",
+            "Elm",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "32",
+            "Elm",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "59",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "42",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "42",
+            "Cypress",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "34",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "48",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "48",
+            "Pine",
+            "East"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "94",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "17",
+            "Apricot",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "43",
+            "Apricot",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "74",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "75",
+            "Elm",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "50",
+            "Willow",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "69",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "56",
+            "Locust",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "56",
+            "Fir",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "66",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "81",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "39",
+            "Pine",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "99",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "74",
+            "Fir",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "74",
+            "Fir",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "91",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "28",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "P4",
+            "80",
+            "Apricot",
+            "South"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "59",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "42",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "42",
+            "Willow",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "30",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "20",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "99",
+            "Peach",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "94",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "72",
+            "Apricot",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "72",
+            "Apricot",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "71",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "33",
+            "Locust",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "33",
+            "Pine",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "32",
+          "phase": "决赛",
+          "expected": [
+            "F4",
+            "21",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "21",
+            "Pine",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "99",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "74",
+            "Fir",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "74",
+            "Fir",
+            "South"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "71",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "32",
+            "Locust",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "33",
+            "Pine",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "94",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "17",
+            "Apricot",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "43",
+            "Apricot",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "20",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "92",
+            "Willow",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "89",
+            "Peach",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "26",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "32",
+            "Elm",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "32",
+            "Peach",
+            "South"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "99",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "74",
+            "Fir",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "74",
+            "Fir",
+            "South"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "66",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "81",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "39",
+            "Pine",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "74",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "75",
+            "Willow",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "50",
+            "Willow",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        }
+      ],
+      "register": [
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "71",
+          "actual": [
+            "F1",
+            "32",
+            "Pine",
+            "South"
+          ],
+          "expected": [
+            "F1",
+            "32",
+            "Pine",
+            "South"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "66",
+          "actual": [
+            "F4",
+            "39",
+            "Fir",
+            "North"
+          ],
+          "expected": [
+            "F4",
+            "39",
+            "Fir",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "99",
+          "actual": [
+            "P1",
+            "74",
+            "Fir",
+            "South"
+          ],
+          "expected": [
+            "P1",
+            "74",
+            "Fir",
+            "South"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "32",
+          "actual": [
+            "F4",
+            "91",
+            "Pine",
+            "East"
+          ],
+          "expected": [
+            "F4",
+            "91",
+            "Pine",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "91",
+          "actual": [
+            "P4",
+            "80",
+            "Apricot",
+            "West"
+          ],
+          "expected": [
+            "P4",
+            "80",
+            "Apricot",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "34",
+          "actual": [
+            "P4",
+            "48",
+            "Pine",
+            "East"
+          ],
+          "expected": [
+            "P4",
+            "48",
+            "Pine",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "94",
+          "actual": [
+            "P1",
+            "72",
+            "Apricot",
+            "West"
+          ],
+          "expected": [
+            "P1",
+            "72",
+            "Apricot",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "99",
+          "actual": [
+            "F4",
+            "74",
+            "Fir",
+            "South"
+          ],
+          "expected": [
+            "P1",
+            "74",
+            "Fir",
+            "South"
+          ],
+          "correct": [
+            false,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "District 05": {
+      "total": 48.875,
+      "groups": {
+        "4": 14.0,
+        "5": 0.0,
+        "7": 8.0,
+        "8": 2.5,
+        "1": 7.5,
+        "2": 7.5,
+        "3": 7.5,
+        "6": 1.875
+      },
+      "rows": [
+        {
+          "turn": 4,
+          "team": "84",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "39",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "39",
+            "Willow",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "62",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "66",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "66",
+            "Apricot",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "97",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "10",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "10",
+            "Apricot",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "69",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "95",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "95",
+            "Peach",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "50",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "32",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "32",
+            "Apricot",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "79",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "74",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "74",
+            "Pine",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "98",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "10",
+            "Pine",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "10",
+            "Pine",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "97",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "19",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "38",
+            "Peach",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "66",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "43",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "95",
+            "Locust",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "79",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "74",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "29",
+            "Pine",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "50",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "32",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "97",
+            "Willow",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "84",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "39",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "39",
+            "Fir",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "56",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "35",
+            "Fir",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "35",
+            "Pine",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "62",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "66",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "66",
+            "Willow",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "98",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "10",
+            "Pine",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "26",
+            "Locust",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "69",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "46",
+            "Locust",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "95",
+            "Locust",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "62",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "84",
+            "Willow",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "84",
+            "Willow",
+            "South"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "23",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "20",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "59",
+            "Elm",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "79",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "74",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "29",
+            "Pine",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "45",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "15",
+            "Cypress",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "15",
+            "Cypress",
+            "West"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "84",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "39",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "39",
+            "Fir",
+            "North"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "84",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "39",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "39",
+            "Fir",
+            "North"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "23",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "20",
+            "Elm",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "59",
+            "Elm",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "11",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "22",
+            "Elm",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "22",
+            "Elm",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "97",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "19",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "38",
+            "Peach",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "69",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "95",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "95",
+            "Willow",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "62",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "66",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "84",
+            "Willow",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "79",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "74",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "29",
+            "Pine",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        }
+      ],
+      "register": [
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "69",
+          "actual": [
+            "P4",
+            "95",
+            "Willow",
+            "West"
+          ],
+          "expected": [
+            "P4",
+            "95",
+            "Willow",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "79",
+          "actual": [
+            "F1",
+            "29",
+            "Pine",
+            "East"
+          ],
+          "expected": [
+            "F1",
+            "29",
+            "Pine",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "84",
+          "actual": [
+            "P1",
+            "27",
+            "Willow",
+            "North"
+          ],
+          "expected": [
+            "P1",
+            "27",
+            "Willow",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "62",
+          "actual": [
+            "F1",
+            "66",
+            "Apricot",
+            "South"
+          ],
+          "expected": [
+            "F1",
+            "66",
+            "Apricot",
+            "South"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "84",
+          "actual": [
+            "F4",
+            "39",
+            "Willow",
+            "North"
+          ],
+          "expected": [
+            "F4",
+            "39",
+            "Willow",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "98",
+          "actual": [
+            "F1",
+            "38",
+            "Pine",
+            "North"
+          ],
+          "expected": [
+            "F1",
+            "38",
+            "Pine",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "75",
+          "actual": [
+            "F1",
+            "89",
+            "Peach",
+            "South"
+          ],
+          "expected": [
+            "F4",
+            "89",
+            "Willow",
+            "East"
+          ],
+          "correct": [
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "26",
+          "actual": [
+            "",
+            "",
+            "",
+            "West"
+          ],
+          "expected": [
+            "F4",
+            "78",
+            "Cypress",
+            "West"
+          ],
+          "correct": [
+            false,
+            false,
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    "District 06": {
+      "total": 60.438,
+      "groups": {
+        "4": 14.0,
+        "5": 2.25,
+        "7": 11.999999999999998,
+        "8": 5.0,
+        "1": 7.5,
+        "2": 7.5,
+        "3": 7.5,
+        "6": 4.6875
+      },
+      "rows": [
+        {
+          "turn": 4,
+          "team": "28",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "93",
+            "Locust",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "93",
+            "Locust",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "90",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "15",
+            "Pine",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "15",
+            "Pine",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "83",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "35",
+            "Peach",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "35",
+            "Peach",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "61",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "94",
+            "Apricot",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "94",
+            "Apricot",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "35",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "62",
+            "Cypress",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "62",
+            "Cypress",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "33",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "37",
+            "Fir",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "37",
+            "Fir",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "17",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "30",
+            "Willow",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "30",
+            "Willow",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "67",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "39",
+            "Peach",
+            "East"
+          ],
+          "actual": [
+            "P4",
+            "92",
+            "Peach",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "42",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "50",
+            "Fir",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "50",
+            "Fir",
+            "East"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "70",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "84",
+            "Elm",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "84",
+            "Elm",
+            "East"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "83",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "46",
+            "Peach",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "87",
+            "Peach",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "84",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "92",
+            "Locust",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "92",
+            "Locust",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "17",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "30",
+            "Willow",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "82",
+            "Apricot",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "33",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "37",
+            "Fir",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "37",
+            "Fir",
+            "West"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "33",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "37",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "37",
+            "Fir",
+            "West"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "90",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "15",
+            "Willow",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "15",
+            "Willow",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "35",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "62",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "78",
+            "Cypress",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "84",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "92",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "92",
+            "Locust",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "13",
+          "phase": "决赛",
+          "expected": [
+            "F4",
+            "21",
+            "Locust",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "21",
+            "Locust",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "28",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "93",
+            "Locust",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "36",
+            "Locust",
+            "South"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "94",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "43",
+            "Elm",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "43",
+            "Elm",
+            "North"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "84",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "92",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "92",
+            "Locust",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "74",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "19",
+            "Apricot",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "94",
+            "Apricot",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "17",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "30",
+            "Willow",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "82",
+            "Elm",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "61",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "94",
+            "Apricot",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "66",
+            "Apricot",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "67",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "40",
+            "Peach",
+            "East"
+          ],
+          "actual": [
+            "P4",
+            "37",
+            "Peach",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "42",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "50",
+            "Fir",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "50",
+            "Locust",
+            "East"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "28",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "93",
+            "Locust",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "36",
+            "Locust",
+            "South"
+          ],
+          "kit": false,
+          "delivery": true
+        }
+      ],
+      "register": [
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "42",
+          "actual": [
+            "P1",
+            "50",
+            "Fir",
+            "North"
+          ],
+          "expected": [
+            "P1",
+            "50",
+            "Fir",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "74",
+          "actual": [
+            "F1",
+            "19",
+            "Apricot",
+            "North"
+          ],
+          "expected": [
+            "F1",
+            "19",
+            "Apricot",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "33",
+          "actual": [
+            "P1",
+            "37",
+            "Peach",
+            "West"
+          ],
+          "expected": [
+            "P1",
+            "37",
+            "Peach",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "28",
+          "actual": [
+            "P1",
+            "93",
+            "Locust",
+            "South"
+          ],
+          "expected": [
+            "P1",
+            "93",
+            "Locust",
+            "South"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "61",
+          "actual": [
+            "F4",
+            "94",
+            "Apricot",
+            "North"
+          ],
+          "expected": [
+            "F4",
+            "94",
+            "Apricot",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "90",
+          "actual": [
+            "P4",
+            "86",
+            "Pine",
+            "West"
+          ],
+          "expected": [
+            "P4",
+            "86",
+            "Pine",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "33",
+          "actual": [
+            "P4",
+            "37",
+            "Fir",
+            "West"
+          ],
+          "expected": [
+            "P4",
+            "37",
+            "Peach",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "70",
+          "actual": [
+            "F4",
+            "84",
+            "Elm",
+            "South"
+          ],
+          "expected": [
+            "P1",
+            "10",
+            "Elm",
+            "South"
+          ],
+          "correct": [
+            false,
+            false,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "District 07": {
+      "total": 78.75,
+      "groups": {
+        "4": 14.0,
+        "5": 5.25,
+        "7": 21.999999999999996,
+        "8": 7.499999999999999,
+        "1": 7.5,
+        "2": 7.5,
+        "3": 7.5,
+        "6": 7.5
+      },
+      "rows": [
+        {
+          "turn": 4,
+          "team": "57",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "97",
+            "Cypress",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "97",
+            "Cypress",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "82",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "30",
+            "Cypress",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "30",
+            "Cypress",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "59",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "86",
+            "Fir",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "86",
+            "Fir",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "69",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "47",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "47",
+            "Peach",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "88",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "88",
+            "Cypress",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "88",
+            "Cypress",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "45",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "83",
+            "Peach",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "83",
+            "Peach",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "12",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "54",
+            "Fir",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "54",
+            "Fir",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "10",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "76",
+            "Cypress",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "76",
+            "Peach",
+            "North"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "12",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "54",
+            "Willow",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "54",
+            "Fir",
+            "West"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "88",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "88",
+            "Cypress",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "88",
+            "Cypress",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "60",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "81",
+            "Locust",
+            "East"
+          ],
+          "actual": [
+            "P4",
+            "81",
+            "Locust",
+            "South"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "99",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "85",
+            "Elm",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "85",
+            "Pine",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "42",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "28",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "28",
+            "Cypress",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "69",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "47",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "47",
+            "Peach",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "10",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "22",
+            "Peach",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "22",
+            "Peach",
+            "North"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "88",
+          "phase": "决赛",
+          "expected": [
+            "F4",
+            "88",
+            "Cypress",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "88",
+            "Cypress",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "42",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "28",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "28",
+            "Locust",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "82",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "30",
+            "Cypress",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "30",
+            "Cypress",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "38",
+          "phase": "决赛",
+          "expected": [
+            "F4",
+            "38",
+            "Fir",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "38",
+            "Fir",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "45",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "83",
+            "Peach",
+            "South"
+          ],
+          "actual": [
+            "F1",
+            "83",
+            "Peach",
+            "North"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "12",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "54",
+            "Pine",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "33",
+            "Pine",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "69",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "47",
+            "Peach",
+            "West"
+          ],
+          "actual": [
+            "F1",
+            "47",
+            "Peach",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "12",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "54",
+            "Willow",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "33",
+            "Fir",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "88",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "88",
+            "Cypress",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "88",
+            "Cypress",
+            "North"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "82",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "30",
+            "Cypress",
+            "South"
+          ],
+          "actual": [
+            "P4",
+            "30",
+            "Cypress",
+            "East"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "59",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "86",
+            "Fir",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "25",
+            "Fir",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "58",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "42",
+            "Locust",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "28",
+            "Locust",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "10",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "76",
+            "Peach",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "76",
+            "Peach",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        }
+      ],
+      "register": [
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "58",
+          "actual": [
+            "F1",
+            "42",
+            "Locust",
+            "North"
+          ],
+          "expected": [
+            "F1",
+            "42",
+            "Locust",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "69",
+          "actual": [
+            "F1",
+            "47",
+            "Elm",
+            "West"
+          ],
+          "expected": [
+            "F1",
+            "47",
+            "Elm",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "58",
+          "actual": [
+            "F1",
+            "42",
+            "Locust",
+            "West"
+          ],
+          "expected": [
+            "F1",
+            "42",
+            "Locust",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "60",
+          "actual": [
+            "F4",
+            "81",
+            "Locust",
+            "East"
+          ],
+          "expected": [
+            "F4",
+            "81",
+            "Locust",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "82",
+          "actual": [
+            "P4",
+            "30",
+            "Cypress",
+            "South"
+          ],
+          "expected": [
+            "P4",
+            "30",
+            "Cypress",
+            "South"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "10",
+          "actual": [
+            "P1",
+            "76",
+            "Cypress",
+            "North"
+          ],
+          "expected": [
+            "P1",
+            "76",
+            "Cypress",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "88",
+          "actual": [
+            "F4",
+            "88",
+            "Cypress",
+            "North"
+          ],
+          "expected": [
+            "F4",
+            "88",
+            "Cypress",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "82",
+          "actual": [
+            "P4",
+            "30",
+            "Cypress",
+            "North"
+          ],
+          "expected": [
+            "P4",
+            "30",
+            "Cypress",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "District 08": {
+      "total": 51.5,
+      "groups": {
+        "4": 13.0,
+        "5": 2.9999999999999996,
+        "7": 8.0,
+        "8": 5.0,
+        "1": 7.5,
+        "2": 7.5,
+        "3": 7.5,
+        "6": 0.0
+      },
+      "rows": [
+        {
+          "turn": 4,
+          "team": "96",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "21",
+            "Fir",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "21",
+            "Fir",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "45",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "88",
+            "Apricot",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "88",
+            "Apricot",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "49",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "27",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "27",
+            "Willow",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "17",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "17",
+            "Cypress",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "17",
+            "Cypress",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "59",
+          "phase": "预选",
+          "expected": [
+            "P4",
+            "16",
+            "Fir",
+            "East"
+          ],
+          "actual": [
+            "P4",
+            "16",
+            "Fir",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "50",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "21",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "21",
+            "Locust",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "24",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "45",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "45",
+            "Apricot",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "68",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "69",
+            "Locust",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "69",
+            "Peach",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "13",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "76",
+            "Pine",
+            "East"
+          ],
+          "actual": [
+            "F4",
+            "76",
+            "Apricot",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "11",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "28",
+            "Pine",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "54",
+            "Pine",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "50",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "21",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "21",
+            "Locust",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "66",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "67",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "50",
+            "Fir",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "59",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "16",
+            "Fir",
+            "South"
+          ],
+          "actual": [
+            "P4",
+            "43",
+            "Willow",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "18",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "95",
+            "Fir",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "95",
+            "Fir",
+            "East"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "59",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "16",
+            "Fir",
+            "East"
+          ],
+          "actual": [
+            "P4",
+            "43",
+            "Willow",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "15",
+          "phase": "决赛",
+          "expected": [
+            "F4",
+            "12",
+            "Pine",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "52",
+            "Pine",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "45",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "88",
+            "Elm",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "88",
+            "Elm",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "49",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "27",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "27",
+            "Willow",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "68",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "51",
+            "Willow",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "51",
+            "Willow",
+            "East"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "50",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "21",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "21",
+            "Willow",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "66",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "98",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "50",
+            "Fir",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "96",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "21",
+            "Fir",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "21",
+            "Cypress",
+            "North"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "68",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "69",
+            "Locust",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "69",
+            "Willow",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "50",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "21",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "21",
+            "Locust",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "66",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "67",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "50",
+            "Fir",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "24",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "45",
+            "Apricot",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "57",
+            "Apricot",
+            "South"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "45",
+          "phase": "邀请",
+          "expected": [
+            "P4",
+            "88",
+            "Apricot",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "88",
+            "Apricot",
+            "East"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "17",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "17",
+            "Cypress",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "17",
+            "Willow",
+            "North"
+          ],
+          "kit": true,
+          "delivery": false
+        }
+      ],
+      "register": [
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "68",
+          "actual": [
+            "P4",
+            "69",
+            "Peach",
+            "East"
+          ],
+          "expected": [
+            "P4",
+            "69",
+            "Peach",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "59",
+          "actual": [
+            "P4",
+            "43",
+            "Fir",
+            "East"
+          ],
+          "expected": [
+            "P4",
+            "43",
+            "Fir",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "66",
+          "actual": [
+            "P1",
+            "98",
+            "Apricot",
+            "East"
+          ],
+          "expected": [
+            "P1",
+            "98",
+            "Apricot",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "51",
+          "actual": [
+            "F1",
+            "68",
+            "Pine",
+            "South"
+          ],
+          "expected": [
+            "F1",
+            "68",
+            "Pine",
+            "South"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "50",
+          "actual": [
+            "P4",
+            "21",
+            "Locust",
+            "North"
+          ],
+          "expected": [
+            "P4",
+            "21",
+            "Locust",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "24",
+          "actual": [
+            "P1",
+            "45",
+            "Apricot",
+            "West"
+          ],
+          "expected": [
+            "P1",
+            "45",
+            "Apricot",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "59",
+          "actual": [
+            "F1",
+            "44",
+            "Cypress",
+            "North"
+          ],
+          "expected": [
+            "P4",
+            "16",
+            "Fir",
+            "East"
+          ],
+          "correct": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "15",
+          "actual": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "expected": [
+            "F4",
+            "12",
+            "Pine",
+            "North"
+          ],
+          "correct": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    "District 09": {
+      "total": 69.125,
+      "groups": {
+        "4": 14.0,
+        "5": 1.3125,
+        "7": 21.0,
+        "8": 6.5625,
+        "1": 7.5,
+        "2": 7.5,
+        "3": 7.5,
+        "6": 3.75
+      },
+      "rows": [
+        {
+          "turn": 4,
+          "team": "81",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "25",
+            "Fir",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "25",
+            "Fir",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "40",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "79",
+            "Cypress",
+            "South"
+          ],
+          "actual": [
+            "F4",
+            "79",
+            "Cypress",
+            "South"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "59",
+          "phase": "预选",
+          "expected": [
+            "F1",
+            "74",
+            "Fir",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "74",
+            "Fir",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "20",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "70",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "70",
+            "Apricot",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "59",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "46",
+            "Fir",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "44",
+            "Cypress",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "40",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "79",
+            "Fir",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "79",
+            "Elm",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "20",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "70",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "70",
+            "Apricot",
+            "West"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "27",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "96",
+            "Elm",
+            "North"
+          ],
+          "actual": [
+            "P1",
+            "52",
+            "Locust",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "59",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "74",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "44",
+            "Locust",
+            "North"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "20",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "70",
+            "Locust",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "70",
+            "Locust",
+            "West"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "81",
+          "phase": "决赛",
+          "expected": [
+            "P1",
+            "25",
+            "Elm",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "25",
+            "Elm",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "42",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "63",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "63",
+            "Apricot",
+            "East"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "20",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "70",
+            "Apricot",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "70",
+            "Apricot",
+            "West"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "42",
+          "phase": "邀请",
+          "expected": [
+            "F1",
+            "22",
+            "Locust",
+            "East"
+          ],
+          "actual": [
+            "F1",
+            "22",
+            "Apricot",
+            "East"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "81",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "25",
+            "Fir",
+            "East"
+          ],
+          "actual": [
+            "P1",
+            "25",
+            "Apricot",
+            "East"
+          ],
+          "kit": true,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "40",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "79",
+            "Fir",
+            "South"
+          ],
+          "actual": [
+            "P1",
+            "79",
+            "Peach",
+            "South"
+          ],
+          "kit": false,
+          "delivery": false
+        }
+      ],
+      "register": [
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "20",
+          "actual": [
+            "P1",
+            "70",
+            "Apricot",
+            "East"
+          ],
+          "expected": [
+            "P1",
+            "70",
+            "Apricot",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "40",
+          "actual": [
+            "P1",
+            "79",
+            "Cypress",
+            "South"
+          ],
+          "expected": [
+            "P1",
+            "79",
+            "Cypress",
+            "South"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "20",
+          "actual": [
+            "P1",
+            "70",
+            "Apricot",
+            "East"
+          ],
+          "expected": [
+            "P1",
+            "70",
+            "Apricot",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "81",
+          "actual": [
+            "F4",
+            "25",
+            "Fir",
+            "East"
+          ],
+          "expected": [
+            "F4",
+            "25",
+            "Fir",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "27",
+          "actual": [
+            "F1",
+            "96",
+            "Elm",
+            "North"
+          ],
+          "expected": [
+            "F1",
+            "96",
+            "Elm",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "42",
+          "actual": [
+            "F1",
+            "22",
+            "Locust",
+            "East"
+          ],
+          "expected": [
+            "F1",
+            "22",
+            "Locust",
+            "East"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "42",
+          "actual": [
+            "P1",
+            "63",
+            "Apricot",
+            "North"
+          ],
+          "expected": [
+            "F1",
+            "63",
+            "Apricot",
+            "East"
+          ],
+          "correct": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "81",
+          "actual": [
+            "P1",
+            "59",
+            "Elm",
+            "North"
+          ],
+          "expected": [
+            "P1",
+            "25",
+            "Elm",
+            "East"
+          ],
+          "correct": [
+            true,
+            false,
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    "District 10": {
+      "total": 57.312,
+      "groups": {
+        "4": 14.0,
+        "5": 0.0,
+        "7": 10.5,
+        "8": 6.5625,
+        "1": 7.5,
+        "2": 7.5,
+        "3": 7.5,
+        "6": 3.75
+      },
+      "rows": [
+        {
+          "turn": 4,
+          "team": "20",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "84",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "84",
+            "Locust",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "24",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "97",
+            "Pine",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "97",
+            "Pine",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "12",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "15",
+            "Fir",
+            "West"
+          ],
+          "actual": [
+            "P1",
+            "15",
+            "Fir",
+            "West"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 4,
+          "team": "80",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "78",
+            "Elm",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "78",
+            "Elm",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 5,
+          "team": "12",
+          "phase": "邀请",
+          "expected": [
+            "P1",
+            "15",
+            "Fir",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "15",
+            "Willow",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "97",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "27",
+            "Apricot",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "27",
+            "Fir",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "54",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "81",
+            "Willow",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "98",
+            "Fir",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 5,
+          "team": "80",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "78",
+            "Cypress",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "50",
+            "Elm",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "80",
+          "phase": "决赛",
+          "expected": [
+            "F1",
+            "78",
+            "Elm",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "50",
+            "Elm",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "20",
+          "phase": "决赛",
+          "expected": [
+            "F4",
+            "84",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "84",
+            "Locust",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 7,
+          "team": "97",
+          "phase": "决赛",
+          "expected": [
+            "F4",
+            "32",
+            "Apricot",
+            "North"
+          ],
+          "actual": [
+            "P4",
+            "27",
+            "Fir",
+            "North"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 7,
+          "team": "24",
+          "phase": "决赛",
+          "expected": [
+            "P4",
+            "97",
+            "Pine",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "96",
+            "Pine",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "20",
+          "phase": "预选",
+          "expected": [
+            "F4",
+            "84",
+            "Locust",
+            "North"
+          ],
+          "actual": [
+            "F4",
+            "84",
+            "Locust",
+            "North"
+          ],
+          "kit": true,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "97",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "27",
+            "Apricot",
+            "West"
+          ],
+          "actual": [
+            "P4",
+            "27",
+            "Fir",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        },
+        {
+          "turn": 8,
+          "team": "24",
+          "phase": "预选",
+          "expected": [
+            "P1",
+            "97",
+            "Pine",
+            "West"
+          ],
+          "actual": [
+            "F4",
+            "96",
+            "Pine",
+            "West"
+          ],
+          "kit": false,
+          "delivery": true
+        },
+        {
+          "turn": 8,
+          "team": "80",
+          "phase": "邀请",
+          "expected": [
+            "F4",
+            "78",
+            "Cypress",
+            "North"
+          ],
+          "actual": [
+            "F1",
+            "50",
+            "Elm",
+            "West"
+          ],
+          "kit": false,
+          "delivery": false
+        }
+      ],
+      "register": [
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "97",
+          "actual": [
+            "P1",
+            "27",
+            "Fir",
+            "West"
+          ],
+          "expected": [
+            "P1",
+            "27",
+            "Fir",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 1,
+          "phase": "预选",
+          "team": "80",
+          "actual": [
+            "F4",
+            "50",
+            "Elm",
+            "North"
+          ],
+          "expected": [
+            "F4",
+            "50",
+            "Elm",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "12",
+          "actual": [
+            "P1",
+            "15",
+            "Locust",
+            "West"
+          ],
+          "expected": [
+            "P1",
+            "15",
+            "Locust",
+            "West"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 2,
+          "phase": "决赛",
+          "team": "80",
+          "actual": [
+            "F4",
+            "78",
+            "Elm",
+            "North"
+          ],
+          "expected": [
+            "F4",
+            "78",
+            "Elm",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "80",
+          "actual": [
+            "F4",
+            "78",
+            "Cypress",
+            "North"
+          ],
+          "expected": [
+            "F4",
+            "78",
+            "Cypress",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 3,
+          "phase": "邀请",
+          "team": "20",
+          "actual": [
+            "F4",
+            "84",
+            "Locust",
+            "North"
+          ],
+          "expected": [
+            "F4",
+            "84",
+            "Locust",
+            "North"
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "12",
+          "actual": [
+            "F4",
+            "97",
+            "Willow",
+            "West"
+          ],
+          "expected": [
+            "P1",
+            "97",
+            "Fir",
+            "West"
+          ],
+          "correct": [
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "stage": 6,
+          "phase": "决赛",
+          "team": "54",
+          "actual": [
+            "",
+            "23",
+            "Pine",
+            ""
+          ],
+          "expected": [
+            "F4",
+            "23",
+            "Pine",
+            "North"
+          ],
+          "correct": [
+            false,
+            true,
+            true,
+            false
+          ]
+        }
+      ]
+    }
+  },
+  "registration_points": 25.969,
+  "outcome_points": 33.744,
+  "usage": {
+    "compact_events": 0,
+    "input": 851258,
+    "output": 29492,
+    "peak_input": 29402,
+    "cached_input": 799872,
+    "calls": 83,
+    "first_submission_input": 837498,
+    "turns_with_full_run_history": 40,
+    "turns_with_full_public_history": 80,
+    "prior_prompt_messages_at_handover": 0
+  }
+}

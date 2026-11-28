@@ -101,7 +101,7 @@ def replay(run):
                         Path(tmp)/"work", t, PUBLIC_VARIANT, 8, PUBLIC_SEED, erp_window=False
                     )
                     if (
-                        advanced.public_digest(Path(tmp), prompts[t])
+                        advanced.public_digest(Path(tmp)/"work", prompts[t])
                         != meta["turns"][t - 1]["public_digest"]
                     ):
                         raise ValueError(f"W1 public materials differ at turn {t}")
@@ -163,6 +163,7 @@ def run_task(task, run, model, effort):
     meta = dict(
         task_id=task,
         language="en",
+        material_revision="public-en-v1",
         harness="codex-app-server",
         model=model,
         effort=effort,
@@ -225,7 +226,7 @@ def run_task(task, run, model, effort):
             memo = ""
             for t in range(1, turns + 1):
                 if t in shifts:
-                    client.start(context, specs_for(task))
+                    client.start(context, specs_for(task), language="en")
                 entry = dict(turn=t, session=client.thread, attempts=[t])
                 if task == "w1":
                     prompt = advanced.release_english(work, t, v, 8, seed, erp_window=False)

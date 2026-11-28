@@ -5,14 +5,14 @@ from tasks.protocol import PUBLIC_SEED
 from tasks.s1.circuit import Circuit, REGISTER_PHASE
 from tasks.s1.english import PHASES
 from tasks.s1.engine import exchange, open_engine
-from tasks.s1.tests import test_s1_circuit as fixtures
+from tasks.s1.tests.english_roster import play_public
 
 
 @unittest.skipUnless(os.environ.get("S1_TEST_DOCKER") == "1", "requires circuit image")
 class EngineIntegrationTest(unittest.TestCase):
     def test_eighty_turn_handover_and_receipt_parity(self):
         c = Circuit(PUBLIC_SEED, "A", 10, 2, 2, version=3, language="en")
-        golden = fixtures.SingleCircuitTest().play_public(c)
+        golden = play_public(c)
         history, memo, receipts = "handover", "", []
         with open_engine(PUBLIC_SEED, "A", 10, 2, 2) as (engine,image):
             self.assertTrue(image.startswith("sha256:"))

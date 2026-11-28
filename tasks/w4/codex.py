@@ -10,7 +10,6 @@ from tasks.w1.runstate import freeze, prepare
 from . import office
 from .grade import SCORING_REVISION, grade
 from .pilot import EN_CONTEXT, english_shift, initialize_english, boundary, now, save
-from .quota import world
 from .scenario import ROUNDS
 from .visibility import await_inbox
 
@@ -29,6 +28,7 @@ def run(dest, model, effort, edition="4.6"):
         protocol="w4-release-v4",
         release_revision=edition,
         language="en",
+        material_revision="public-en-v1",
         scoring_revision=SCORING_REVISION,
         seed=17217,
         variant="A",
@@ -50,7 +50,7 @@ def run(dest, model, effort, edition="4.6"):
     try:
         meta["isolation"] = boundary(dest, image)
         with Client(dest, model, effort) as client:
-            meta["session"] = client.start(EN_CONTEXT, specs)
+            meta["session"] = client.start(EN_CONTEXT, specs, language="en")
             for t in ROUNDS:
                 prompt = english_shift(work,t)
                 meta["inbox_visibility"].append(await_inbox(dest, t, image, mixed=True))

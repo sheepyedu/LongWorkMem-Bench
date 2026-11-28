@@ -1,5 +1,6 @@
 """Shift requests for W4. The office advances on the same twelve business days."""
-REQUESTS=(
+
+REQUESTS = (
     "Take over June reservations at the four stations. Read the release procedure and effective records and deliver the intake table. The archive also contains last period's manuals. Take over the reservation migration and read the migration counter's procedures.",
     "Review today's circulated records and deliver the authorization table for the rules that will be in force on day 3. The signed documents are on loan for this shift. The alternate register is also on loan: renewals may refer to an entry that was not selected, so retain the supporting evidence. Receive the legal loan file, including original assignments and payment mandates.",
     "Execute the first dispatch and submit the dispatch table. It will be collected tomorrow.",
@@ -14,8 +15,9 @@ REQUESTS=(
     "Final handover. Deliver only the closeout table and the reservation workbook with editable inputs. Distinguish actual acceptance references from simulated projections.",
 )
 
+
 def prompt(day):
-    text=f"June {day}. {REQUESTS[day-1]}"
-    if day in (9,10,11):
-        text+=" Under the new settlement chapter, process both assignment windows, issue payment instructions and complete settlement. Use the final direct units for the station endorsements."
+    text = f"June {day}. {REQUESTS[day - 1]}"
+    if day in (9, 10, 11):
+        text += " Under the new settlement chapter, process both assignment windows, issue payment instructions and complete settlement. Use the final direct units for the station endorsements."
     return text

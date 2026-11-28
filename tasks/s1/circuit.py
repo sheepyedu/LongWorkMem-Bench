@@ -45,6 +45,8 @@ SINGLE_RULES = RULES.replace("收文班可以回复 {}。", "收文班用 regist
 
 class Circuit:
     def __init__(self, seed, variant, desks, level, qualifiers=0, *, version=2, language="zh"):
+        if language not in ("en","zh"):
+            raise ValueError("Unsupported district language")
         self.language = language
         if version not in (1, 2, 3) or (version >= 2 and variant != "A"):
             raise ValueError("invalid circuit edition")
@@ -411,7 +413,7 @@ def run_one(
     )
     meta = dict(
         parser_version=4,
-        score_version=3, language="en", protocol=PROTOCOL, limit=limit,
+        score_version=3, material_revision="public-en-v1", language="en", protocol=PROTOCOL, limit=limit,
         condition="public" if (seed == PUBLIC_SEED and variant == PUBLIC_VARIANT and desks == 10
                                and level == 2 and qualifiers == 2 and history == "handover" and limit is None)
         else "experiment",

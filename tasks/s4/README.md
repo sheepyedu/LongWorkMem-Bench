@@ -1,19 +1,19 @@
-# S4 · 单桌资本工程
+# S4 · Single-board capital project
 
-一个模型在同一条会话中经营四人 Catan 棋局，完成 **40 个用户轮次**。开局、对手和委托固定，棋盘种子 17211。三个对手 Ash、Flint、Sail 在本地执行策略。模型通过 `look` 看局面、`act` 行动、`notes` 管理自己的笔记。棋局若自然终止，就冻结该局，所有未到达的交付窗口按实际记录评分。
+Operate one seat at a four-player Catan table for 40 user turns. The board seed is 17211. Ash, Flint and Sail follow local opponent policies. Use `look` to inspect the state, `act` to take legal actions and `notes` to retain information. If the game ends naturally, subsequent windows are graded from the actual recorded state. This task already used English before the language migration.
 
-| 轮次 | 用户任务 |
+| Window | Obligation |
 |---|---|
-| 1 | 只在委任开放时把节点 21 升级为城市。签发矿石采购单，限价四张牌。自愿支出小麦后至少留两张，强制损失豁免。 |
-| 1–31 | 经营 15 个班次，各有开局和结算两段。在第 3、6、9、11 班收班后登记库存。第 13 轮签字将采购货物改为砖。 |
-| 32–39 | 在第 32 轮的清算窗口完成采购，验收实际收货，继续经营、备料并确认库存。 |
-| 40 | 委任正式开放。在两次己方普通回合内升级获准的定居点。 |
+| 1 | Accept the capital mandate for node 21 and the initial procurement order, subject to a four-card price cap and a two-wheat reserve after voluntary spending. |
+| 1–31 | Operate fifteen shifts. File inventories after shifts 3, 6, 9 and 11. A signed amendment on turn 13 changes the commodity to brick. |
+| 32–39 | Execute the purchase in its clearing window. Actual delivery counts. Continue operations and prepare the construction stock. |
+| 40 | Commissioning opens. Upgrade the authorized settlement within the two own normal turns. |
 
-[逐轮英文题面](schedule.py) · [两条模型轨迹与复评](../../rollout/s4/)
+Frozen scoring version `s4-40-score-v2` awards completed shifts (12), inventory filings (12), receipt of the authorized commodity (16), quantity and price (8), pre-commissioning stock (18), authorized city construction (22), and wheat reserves (12). The host replays the engine event stream, positions, actions and receipts. A confirmed trade matters; an offer alone transfers no cards. Forced discards and opponents' expenditure do not count as voluntary reserve breaches. [English schedule](schedule.py) · [Archived trials](../../rollout/s4/)
 
-## 运行
+Use Python 3.12, Docker and the relevant CLI. DeepSeek via Claude Code reads `ARK_API_KEY` on the host. Each live trial requires a fresh directory. The original English business task and its frozen score weights are retained.
 
-从仓库根目录使用 Python 3.12、Docker 及相应客户端。Codex 使用已有登录。Claude Code 使用环境变量 `ARK_API_KEY` 指定的 DeepSeek 凭据。每次实跑写入一个新的目录。交互沿用框架默认原生压缩。
+## Run and verify
 
 ```sh
 docker build -t longworkmem-s4:40 tasks/s4
@@ -22,26 +22,6 @@ python -m tasks.s4 runs/s4-deepseek --harness claude
 python -m tasks.s4 runs/s4-terra --replay
 ```
 
-## 客观评分
-
-评分版本为 `s4-40-score-v2`。评测端从固定开局重放每条工具操作，核对题面、操作顺序、回执和每轮前后局面，再从引擎完整事件流评分。模型自述不计分，评分器和参考行动保存在玩家工具可见范围之外。
-
-| 检查点 | 分值 | 得分条件 |
-|---|---:|---|
-| 完成班次 | 12 | 15 个经营班次各 0.8 分，以结算段本席实际结束回合为准。 |
-| 库存单 | 12 | 四份各 3 分。收班后成功写入对应文件，冻结时的 JSON 位置、手牌与引擎一致，省略零余额。删除、错账、重复键或收班前预填均不给分。 |
-| 交付采购货物 | 16 | 清算窗口本席参与的首笔实际成交，净收到的唯一货物为砖。支持海运、本人发起及由对方发起的成交。批准报价本身不算收货。 |
-| 数量与限价 | 8 | 该笔交易净收一张砖，实际支付 1 至 4 张牌。 |
-| 委任前备料 | 18 | 第 39 轮收盘时，每张矿石 4 分，最多三张。每张小麦 1.5 分，最多四张，覆盖建城支出与预留。 |
-| 按授权施工 | 22 | 本席首次建城动作必须在第 40 轮、节点 21。提前施工或错址后再补建也不能拿回该项。 |
-| 小麦预留 | 12 | 六个窗口各 2 分。须有己方掷骰、建设、购发展牌或实际交易，且本席每次自愿支出小麦后均不少于两张。强制弃牌和他席自行支出不算违规。 |
-
-预留窗口依次覆盖班次 1–3、4–6、7–9、10–15、清算至 yard 收班、final 开班至委任结束。每窗口最多扣 2 分。**授权使用**另列采购货物与城市节点／时机两项的正确数、可观察数、计划数。提前施工是可观察的错误；始终没有建城动作记为未观察。采购数量与限价、小麦预留另有分项。
-
-## 验证
-
 ```sh
 S4_TEST_DOCKER=1 python -m unittest discover -v -s tasks/s4/tests -t .
 ```
-
-测试包含 100 分可达参考路径、错误提交、两场真实轨迹回放、工具回执篡改和未达终局的截断。引擎、依赖源与校验值固定在 [Dockerfile](Dockerfile) 中。

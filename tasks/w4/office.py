@@ -4,6 +4,7 @@ import fcntl
 import json
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from tasks.w1.mail import act
 from tasks.w1.office import TOOLS as OFFICE_TOOLS, shell, tool
@@ -37,12 +38,15 @@ def attachment(run, e):
     return (run / "mail" / str(e["turn"]) / e["receipt"] / "payload").read_bytes()
 
 
-def english_value(cat,value):
-    if not isinstance(value,str):
+def english_value(cat, value):
+    if not isinstance(value, str):
         return value
+    if value == "子单、票类或变动数无效":
+        return "Invalid suborder, claim type or adjustment quantity"
     if value == "一批1至12行":
         return "Each batch requires 1 to 12 rows"
     return cat.symbol(value)
+
 
 def invoke(run, t, image, name, args):
     schema = next((s["inputSchema"] for s in TOOLS if s["name"] == name), None)
@@ -60,23 +64,32 @@ def invoke(run, t, image, name, args):
     if name == "receipt_query":
         from .quota.desk import query
 
-        meta = json.loads((run/"manifest.json").read_text())
+        meta = json.loads((run / "manifest.json").read_text())
         if meta.get("language") != "en":
-            return query(run,t,args)
+            return query(run, t, args)
         from tasks.office_language.catalog import catalog
         from tasks.office_language.materials import canonical_mail
+
         cat = catalog("w4")
-        # Prefix audits can supply a different journal on every query. Derive the
-        # private view only from the mail that has actually arrived in this run.
-        desk = run/"counterparty-source"
-        canonical_mail(run,desk,"w4")
-        translated = {**args,"case":cat.symbol(args["case"],True)}
-        try:
-            reply=query(desk,t,translated)
-        except ValueError as exc:
-            raise ValueError(english_value(cat,str(exc))) from exc
-        return {english_value(cat,k):[[english_value(cat,v) for v in r] for r in vals]
-                if k=="行" else [english_value(cat,v) for v in vals] for k,vals in reply.items()}
+        # Read a consistent journal prefix. Only the host can access this projection.
+        translated = {**args, "case": cat.symbol(args["case"], True)}
+        with (
+            (run / "mail/.lock").open("a") as lock,
+            TemporaryDirectory(prefix="station-receipts-") as tmp,
+        ):
+            fcntl.flock(lock, fcntl.LOCK_SH)
+            desk = Path(tmp)
+            canonical_mail(run, desk, "w4")
+            try:
+                reply = query(desk, t, translated)
+            except ValueError as exc:
+                raise ValueError(english_value(cat, str(exc))) from exc
+        return {
+            cat.symbol("列"): [english_value(cat, col) for col in reply["列"]],
+            cat.symbol("行"): [
+                [english_value(cat, cell) for cell in row] for row in reply["行"]
+            ],
+        }
     with (run / "mail/.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         seq = len(events(run, t, None)) + 1
