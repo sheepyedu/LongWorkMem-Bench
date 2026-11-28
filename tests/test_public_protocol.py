@@ -38,7 +38,9 @@ class PublicProtocolTest(unittest.TestCase):
         fixture = Path(__file__).with_name("public-v1-materials.json")
         self.assertEqual(material_hashes(), json.loads(fixture.read_text()))
         english=fixture.with_name("public-en-v1-materials.json")
-        self.assertEqual(material_hashes("en"),json.loads(english.read_text()))
+        expected = json.loads(english.read_text())
+        expected["w1"] = json.loads(fixture.with_name("public-en-v1.1-w1.json").read_text())
+        self.assertEqual(material_hashes("en"), expected)
 
     def test_c1_default_one_public_instance_no_cap_or_early_dispatch(self):
         with patch("sys.argv", ["calibrate", "dest"]), patch.dict("os.environ", C1_UPSTREAM_KEY="fixture"), patch.object(calibrate, "run_session") as launch:

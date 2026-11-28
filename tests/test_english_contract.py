@@ -53,6 +53,13 @@ class EnglishContractTest(unittest.TestCase):
         template = next(value for key, value in catalog("w4").sentences.items() if key.startswith(source[:7]))
         self.assertIn("received by the end of the day", template)
 
+    def test_w1_project_names_match_the_published_table_values(self):
+        cat = catalog("w1")
+        self.assertEqual((cat.symbol("甲"), cat.symbol("乙")), ("Alpha", "Beta"))
+        for source, text in cat.sentences.items():
+            if "甲" in source or "乙" in source:
+                self.assertNotRegex(text, r"\b[AB]\b", source)
+
     def test_attachment_error_explains_how_to_resubmit(self):
         from tasks.w1.mail import act
         from tasks.w1.runstate import prepare

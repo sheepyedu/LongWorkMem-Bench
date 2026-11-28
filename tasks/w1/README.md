@@ -12,6 +12,8 @@ The nine process checkpoints carry 30 points. The four outcome groups are procur
 
 Run from the repository root with Claude Code, Python 3.12, Docker and LibreOffice. An independent Docker VM needs the run directory on a writable shared mount. DeepSeek uses the host's `ARK_API_KEY`. The optional ERP window and request cap are experimental conditions. The public run has neither.
 
+The current English materials are `public-en-v1.1`. The first English trial used v1, which also called projects Alpha and Beta “A” and “B” in several notices.
+
 ## Run and verify
 
 ```sh

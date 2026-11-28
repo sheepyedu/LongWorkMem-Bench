@@ -140,7 +140,7 @@ def execute(run, work, variant, backend, key, smoke, limit, model=MODEL, url=URL
                 "smoke":smoke,"turns":[], "file_hashes": source_hashes()}
     if level:
         from . import advanced
-        manifest.update(material_revision="public-en-v1",language="en", task="W1-advanced", level=level, seed=seed, protocol=PROTOCOL, erp_window=erp_window,
+        manifest.update(material_revision="public-en-v1.1",language="en", task="W1-advanced", level=level, seed=seed, protocol=PROTOCOL, erp_window=erp_window,
                         condition="public" if seed == PUBLIC_SEED and variant == PUBLIC_VARIANT and not erp_window and limit is None and not smoke and backend == "docker" else "experiment")
     if backend == "docker":
         manifest["docker_image"] = docker_image()

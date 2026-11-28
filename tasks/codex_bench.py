@@ -163,7 +163,7 @@ def run_task(task, run, model, effort):
     meta = dict(
         task_id=task,
         language="en",
-        material_revision="public-en-v1",
+        material_revision="public-en-v1.1" if task == "w1" else "public-en-v1",
         harness="codex-app-server",
         model=model,
         effort=effort,
