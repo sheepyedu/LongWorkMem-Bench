@@ -213,7 +213,7 @@ def grade_snapshot(run, backend, snapshot_dir):
             (5, "corrections", (8, 12, 4)),
             (6, "close", (3, 3, 2)),
         ]:
-            settlement.release(base, turn, m["variant"], m["seed"], m["level"], language=m.get("language","zh"))
+            settlement.release(base, turn, m["variant"], m["seed"], m["level"], language=m.get("language", "en"))
             snap = checkpoint_path(run, m, snapshot_dir, turn)
             if not snap.exists():
                 missing.append(turn)
@@ -293,7 +293,7 @@ def grade_snapshot(run, backend, snapshot_dir):
                 (hidden / "input").mkdir(parents=True)
                 for t in range(1, 7):
                     settlement.release(
-                        hidden, t, m["variant"], m["seed"] + 9023 + trial, m["level"], language=m.get("language","zh")
+                        hidden, t, m["variant"], m["seed"] + 9023 + trial, m["level"], language=m.get("language", "en")
                     )
                 # The contract is the same one issued in this session; vary business data only.
                 old = (inp / "handover.txt").read_text()

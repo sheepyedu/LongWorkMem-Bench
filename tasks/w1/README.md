@@ -8,11 +8,11 @@ You take over a purchasing ledger across warehouses and carry it through June cl
 | 4–6 | Prepare the weekly meeting from the frozen figures. Return to the ledger, explain July changes, apply offsets and verify bank and departmental authorizations. |
 | 7–9 | Convert terminal time records, apply countersigned transfers, produce a recalculable bonus workbook, draft the payment packages and execute only the released instructions. Adjust the final reserve from the preceding actual filing. |
 
-The nine process checkpoints carry 30 points. The four outcome groups are procurement close (18), payroll (20), treasury handover (12) and cross-period reserves (20). Calc edits inputs in a copy of the submitted workbook and reads the resulting awards. Scoring distinguishes a draft from an actual delivery and uses its frozen attachment. Each day's submission remains available for later audit. The English edition presents the same signed authorities, seed and amounts as the Chinese release. [Shift script](english.py) · [Scoring groups](scorecard.py)
+The nine process checkpoints carry 30 points. The four outcome groups are procurement close (18), payroll (20), treasury handover (12) and cross-period reserves (20). Calc edits inputs in a copy of the submitted workbook and reads the resulting awards. Scoring distinguishes a draft from an actual delivery and uses its frozen attachment. Each day's submission remains available for later audit. [Shift script](english.py) · [Scoring groups](scorecard.py)
 
 Run from the repository root with Claude Code, Python 3.12, Docker and LibreOffice. An independent Docker VM needs the run directory on a writable shared mount. DeepSeek uses the host's `ARK_API_KEY`. The optional ERP window and request cap are experimental conditions. The public run has neither.
 
-The current English materials are `public-en-v1.1`. The first English trial used v1, which also called projects Alpha and Beta “A” and “B” in several notices.
+The current English materials are `public-en-v1.1`.
 
 ## Run and verify
 

@@ -2,7 +2,6 @@
 
 import argparse
 from collections import Counter, defaultdict
-from copy import deepcopy
 from hashlib import sha256
 import json
 import re
@@ -12,7 +11,8 @@ from pathlib import Path
 from tasks.transcript import enc, lines, result_text
 from .grade import grade
 from .office import ALLOWED, TOOLS, events
-from .pilot import QUOTA_CONTEXT
+from .pilot import EN_CONTEXT
+from .english import prompt
 from .scenario import ROUNDS
 
 
@@ -39,22 +39,11 @@ def audit(run):
     ):
         raise ValueError("Only a completed twelve-turn play has a formal audit")
     score = grade(run)
-    from .legacy.materials import prompt
-
+    if meta.get("language") != "en" or meta.get("mail_help_revision") != 2:
+        raise ValueError("The current W4 audit requires the English release and its published tool definitions")
     public = [prompt(t) for t in ROUNDS]
-    schema = TOOLS if meta.get("language")=="en" else json.loads(Path(__file__).with_name("archived_zh_tools.json").read_text())
-    # Old English trials saw a different attachment parameter description.
-    if meta.get("language") == "en" and meta.get("mail_help_revision", 1) == 1:
-        schema = deepcopy(schema)
-        for definition in schema:
-            if definition["name"] in ("draft", "deliver"):
-                definition["inputSchema"]["properties"]["attachment"]["description"] = "Relative path under out/"
-    context = QUOTA_CONTEXT
-    if meta.get("language")=="en":
-        from .pilot import EN_CONTEXT
-        from .english import prompt as en_prompt
-        public=[en_prompt(t) for t in ROUNDS]
-        context=EN_CONTEXT
+    schema = TOOLS
+    context = EN_CONTEXT
     # Bind special Claude Code user messages to both the native compaction event
     # and the earlier provider-generated summary. Ordinary user prompts remain exact.
     synthetic = {}

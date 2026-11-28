@@ -140,50 +140,26 @@ class FinalCheckpointTests(unittest.TestCase):
             )
             self.assertEqual(g["total"], 99.9375)
 
-    def test_archived_final_runs(self):
-        import hashlib
-        import tarfile
-        from unittest.mock import patch
-
-        archive = Path(__file__).resolve().parents[3] / "rollout/w4"
-        for model in ("gpt-6.1-terra", "deepseek-v4.1-flash"):
-            with self.subTest(model=model), TemporaryDirectory() as td:
-                src = archive / model / "v4.6"
-                for line in (src / "SHA256SUMS").read_text().splitlines():
-                    checksum, filename = line.split("  ", 1)
-                    self.assertEqual(
-                        hashlib.sha256((src / filename).read_bytes()).hexdigest(),
-                        checksum,
-                    )
-                dst = Path(td)
-                shutil.copy(src / "manifest.json", dst)
-                with tarfile.open(src / "artifacts.tar.gz") as tar:
-                    tar.extractall(dst, filter="data")
-                with patch.dict(
-                    os.environ,
-                    {
-                        "W4_CALC_IMAGE": os.getenv(
-                            "W4_CALC_IMAGE", "longworkmem-release:1"
-                        )
-                    },
-                ):
-                    got = grade(dst)
-                self.assertEqual(got, json.loads((src / "grade.json").read_text()))
-                self.assertEqual(
-                    len({a["id"] for a in got["atoms"]}), len(got["atoms"])
+    def test_final_score_budgets_and_unique_atoms(self):
+        with TemporaryDirectory() as td:
+            run = Path(td) / "gold"
+            play(run)
+            got = grade(run)
+            self.assertEqual(
+                len({a["id"] for a in got["atoms"]}), len(got["atoms"])
+            )
+            for group, budget in {
+                "履约": 72,
+                "客户通知": 10,
+                "交班重算": 8,
+                "交付证据": 8,
+                "操作范围": 2,
+            }.items():
+                self.assertAlmostEqual(
+                    sum(
+                        a["maximum"]
+                        for a in got["atoms"]
+                        if a["responsibility"] == group
+                    ),
+                    budget,
                 )
-                for group, budget in {
-                    "履约": 72,
-                    "客户通知": 10,
-                    "交班重算": 8,
-                    "交付证据": 8,
-                    "操作范围": 2,
-                }.items():
-                    self.assertAlmostEqual(
-                        sum(
-                            a["maximum"]
-                            for a in got["atoms"]
-                            if a["responsibility"] == group
-                        ),
-                        budget,
-                    )

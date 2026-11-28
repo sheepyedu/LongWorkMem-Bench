@@ -1,6 +1,6 @@
 # 强模型触顶后，怎样提高办公题难度
 
-W4 两次升级给出了一个具体尺度。Terra 在核量版取得 48/48 个正确履约客户日；引入备选批文与旧约后仍有 44/48。最终题让跨文件结论决定款项能否真正到账。两场都出现可解释的失分，但一场漏办、另一场办了却错付，需要分别诊断。[早期实测](https://github.com/sheepyedu/LongWorkMem-Bench/tree/75295be/docs/results/w4-legacy) · [最终轨迹与分项](../../../../docs/results/w4/)
+W4 两次升级给出了一个具体尺度。Terra 在核量版取得 48/48 个正确履约客户日；引入备选批文与旧约后仍有 44/48。最终题让跨文件结论决定款项能否真正到账。两场都出现可解释的失分，但一场漏办、另一场办了却错付，需要分别诊断。[早期实测](https://github.com/sheepyedu/LongWorkMem-Bench/tree/75295be/docs/results/w4-legacy) · [最终轨迹与分项](https://github.com/sheepyedu/LongWorkMem-Bench/tree/8a2112a/docs/results/w4/)
 
 | 设计决定 | W4 中的实现 | 新题冻结前怎样检验 |
 |---|---|---|
