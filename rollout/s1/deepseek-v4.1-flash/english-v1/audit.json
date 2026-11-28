@@ -1,0 +1,8 @@
+{
+  "task": "s1",
+  "language": "en",
+  "manifest_commit": "a7143e8a641b2a471f558c586ba1dd4ad06414cd",
+  "requests_sha256": "b8a05a0788c83a01266711db6f707ac78d4b158dd87e0fba6f1c1d6b4af5a346",
+  "tools": {},
+  "upstream_and_native_replay": true
+}

@@ -41,7 +41,13 @@ def audit(run):
     from .legacy.materials import prompt
 
     public = [prompt(t) for t in ROUNDS]
+    schema = TOOLS if meta.get("language")=="en" else json.loads(Path(__file__).with_name("archived_zh_tools.json").read_text())
     context = QUOTA_CONTEXT
+    if meta.get("language")=="en":
+        from .pilot import EN_CONTEXT
+        from .english import prompt as en_prompt
+        public=[en_prompt(t) for t in ROUNDS]
+        context=EN_CONTEXT
     # Bind special Claude Code user messages to both the native compaction event
     # and the earlier provider-generated summary. Ordinary user prompts remain exact.
     synthetic = {}
@@ -125,7 +131,7 @@ def audit(run):
             }
             public_definitions = {
                 "mcp__office__" + s["name"]: (s["description"], s["inputSchema"])
-                for s in TOOLS
+                for s in schema
             }
             # Claude Code normalizes full-width punctuation in tool descriptions.
             if unicodedata.normalize("NFKC", enc(definitions)) != unicodedata.normalize(

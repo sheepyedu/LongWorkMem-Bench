@@ -4,7 +4,7 @@ import json
 import subprocess
 import sys
 
-IMAGE = "longworkmem-circuit:1"
+IMAGE = "longworkmem-circuit:en-v1"
 
 
 def exchange(process, *values):
@@ -40,7 +40,7 @@ def open_engine(seed, variant, desks, level, qualifiers):
 def serve():
     from .circuit import Circuit
     seed, variant, desks, level, qualifiers = sys.argv[1:]
-    circuit = Circuit(int(seed), variant, int(desks), int(level), int(qualifiers), version=3)
+    circuit = Circuit(int(seed), variant, int(desks), int(level), int(qualifiers), version=3, language="en")
     for line in sys.stdin:
         op, *args = json.loads(line)
         try:

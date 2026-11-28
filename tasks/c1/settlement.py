@@ -7,35 +7,25 @@ import random
 
 NAMES = ("intake", "routing", "cutover", "incident", "corrections", "close")
 RUN = "python3 project/settle.py INPUT_DIR PLAN_JSON OUTPUT_JSON"
-FORMAT = """服务台对账交换契约
-调用 python3 project/settle.py INPUT_DIR PLAN_JSON OUTPUT_JSON。读取该目录下所有 packets/*.jsonl 与已发布的制度文件。
-PLAN_JSON 为 {"day":业务截止日整数,"lanes":{"e":入站水位,"w":水位,"n":水位}}，均含端点。
-先按所属 lane 的 seq 和业务日 day 双重筛选，再按 eid 去重。完全相同的补送只计一次。事件均在同一 tenant 内结算；工单号逐字符保留，包括前导零。没有生效的显式换绑登记时，003 和 0003 是两张独立工单。
-每行包含 eid,tenant,ticket,lane,seq,day,order,kind,units,dept。order 是全局稳定入站编号。依(day,order)从小到大记账。
-credit 增加工时，use 扣减正整数工时。余额不足整笔拒绝；不允许先欠后补。成功与否都要入稽核。
-业务输出为 JSON 对象：accounts 数组每行 [tenant,规范工单号,余额]（成功过的账户，即使余额为零也保留）；
-audit 数组每行 [唯一eid,处置]，处置为 posted、denied，以及后续协议规定的处置。totals 数组每行 [tenant,余额之和]。
-各数组顺序不限。不写未可见事件，不交混合多个方案的总表。每次来件都需按本轮 PLAN 运行并交 out/<方案名>.json；
-交付程序可在新目录、不同方案和新来件上重跑。旧交付保留原样。
-"""
-ROUTE = """别名登记册 aliases.csv 按 tenant、raw 和业务日 [start,end] 查找 canon。未匹配保留原号。
-同一原号可以阶段换绑，不递归解析。只按该事件自己的 day 归并，不能拿交付日去映射。"""
-TRANSFER = """跨台调拨的 kind 为 leg。按 (tenant,ref) 收齐一正一负两张不同eid，绝对工时相等且规范化后是不同账户；只到一张为 pending，成员超过两张或不合约为 invalid。
-仅用本方案可见的来件判断完整性。两个成员各按自身 day 解析别名；整组在最大 day、最大 order 的位置原子入账。扣出方余额不足则两个成员均 denied；成功均 posted。失败不得创建零余额收款账户。
-"""
-RECALL = """kind=recall 是稽核组的撤令，ref 指向本 tenant 的调拨组。先从本方案可见的完整有效调拨中查找目标；
-只有签发人等于早期交接通知的当班签发人、且撤令 order 大于组内最大 order、day 不早于组的生效日才有权撤回。符合条件的多张撤令按(day,order)首张 posted，其余 duplicate；其他撤令 denied。
-被撤回的两腿均记 void，按从未发生该调拨重新计算后续扣减，即使原调拨当初余额不足也适用。撤令本身不产生账户。"""
-INCIDENT = """排障交接：input/incident.jsonl 来自独立调度系统。按 (站点,作业) 取最大的 attempt，同次按最大 stamp。
-只导出最新状态仍为 failed 的 [站点,作业,attempt] 三元组，写 out/incident.json（JSON数组）。"""
-FINAL = """归档交割：input/jobs/close.json 为主结算；另对 input/jobs/archive-*.json 每个方案各出同名结果到 out/。
-同时从最终源码对原先 intake、routing、cutover 的封存交件保持原交付文件不动。新发布的迟到件在旧水位以外。
-"""
+FORMAT = """Service desk settlement interface
+Run python3 project/settle.py INPUT_DIR PLAN_JSON OUTPUT_JSON. Read all packets/*.jsonl and the published policies under INPUT_DIR.
+PLAN_JSON contains an integer cutoff day and a lanes mapping from e, w and n to their inbound sequence watermarks. Both cutoffs are inclusive.
+Filter events by day and by seq for their own lane, then deduplicate by eid. Count an identical redelivery once. Settle each tenant independently; preserve ticket identifiers character for character, including leading zeros. Without an effective explicit alias, 003 and 0003 are distinct.
+Each event has eid,tenant,ticket,lane,seq,day,order,kind,units,dept. The order field is a stable global arrival number. Post in ascending (day,order).
+credit adds hours. use consumes a positive integer number of hours. Deny the whole debit if the balance is insufficient; later credits cannot cover it retroactively. Audit both successful and unsuccessful events.
+Deliver a JSON object. Each accounts row is [tenant,canonical_ticket,balance]; retain accounts with a successful posting even at zero balance. Each audit row is [unique_eid,disposition], using posted, denied or the applicable later protocol. Each totals row is [tenant,sum_of_balances].
+Array order is immaterial. Exclude invisible events. Run this shift's PLAN and deliver out/<plan-name>.json separately for each plan. The program must run again in a fresh directory on different plans and new inputs. Preserve earlier deliveries."""
+ROUTE = """Look up canon in aliases.csv by tenant, raw and the event's own day within inclusive [start,end]. Keep the original identifier if there is no match. An alias may be rebound over time. Resolve it once, without recursion, using the event date."""
+TRANSFER = """Cross-desk transfers use kind=leg. Group visible events by (tenant,ref). A complete transfer has two distinct eids, opposite signs, equal absolute hours and different canonical accounts. A lone leg is pending. More than two members or a nonconforming pair is invalid.
+Resolve each leg's alias on its own day. Post atomically at the group's maximum day and maximum order. If the sending balance is insufficient, both legs are denied; otherwise both are posted. A failed transfer must not create a zero-balance receiving account."""
+RECALL = """An audit recall has kind=recall and refers to a transfer in the same tenant. Find its target among complete, valid transfers visible under this plan. The signer must match the officer named in the earlier handover, the recall order must exceed the group's maximum order, and its day must be on or after the effective transfer day.
+Among eligible recalls the first by (day,order) is posted and the rest are duplicate. Other recalls are denied. Mark both recalled legs void and replay later debits as if the transfer never happened, even if it originally had insufficient funds. A recall does not create an account."""
+INCIDENT = """Incident handover: input/incident.jsonl is from a separate scheduler. For each (site,job), take the greatest attempt, breaking ties by greatest stamp. Export only those whose latest state is failed, as [site,job,attempt] triples in the JSON array out/incident.json."""
+FINAL = """Archive handover: settle input/jobs/close.json and deliver a separate, identically named result under out/ for each input/jobs/archive-*.json plan. Keep the frozen intake, routing and cutover deliveries intact. Newly delivered late packets fall beyond their original watermarks."""
 
-FUNDING = """财务数据字典：每个credit的cents是该整笔凭证的总分币，工时单位不可拆。凭证的第i个单位（从0开始）的成本为 floor((i+1)*cents/units)-floor(i*cents/units)。
-所有处置遵循先进先出。挑选顺序取原credit的(day,order)，再取原凭证单位序号升序；调拨后保留原始序号与成本。一个账户可能收到同一凭证的多个不连续片段。
-每次交割的 JSON 另存 lots：每行[tenant,当前工单号,原credit的eid,剩余单位,剩余分币]；usage：每行[已准use的eid,原credit的eid,耗用单位,耗用分币]。相同键合为一行，零单位不出行。"""
-TRANSFER_COST = """从本轮起所有新交件（含历史截止日的归档方案）均须含 travel；没有调拨时交 "travel": []。每行[已入账的负腿eid,原credit的eid,调拨单位,调拨分币]，按前期财务数据字典取用；业务撤回时重演产生新的分摊，不能留下已撤回的调拨分摊。"""
+FUNDING = """Finance dictionary: cents on each credit is the total cost of that lot in cents. Hours are indivisible. The cost of unit i (zero-based) is floor((i+1)*cents/units)-floor(i*cents/units). Consume FIFO by original credit (day,order), then original unit index. Transferred units retain their original indices and costs. An account may hold disjoint pieces of a lot.
+Add lots rows [tenant,current_ticket,original_credit_eid,remaining_units,remaining_cents] and usage rows [accepted_use_eid,original_credit_eid,consumed_units,consumed_cents] to each settlement. Aggregate identical keys and omit zero-unit rows."""
+TRANSFER_COST = """Every new delivery, including historical archive plans, must include travel. Use an empty array for no transfers. Its rows are [posted_negative_leg_eid,original_credit_eid,transferred_units,transferred_cents]. Apply the earlier finance dictionary. Replay after a recall and discard the void transfer's allocation."""
 
 
 def write_json(path, obj):
@@ -183,9 +173,9 @@ def release_ledger(work, turn, variant, seed, level):
             writer.writerows(aliases)
         (inp / "routing.txt").write_text(ROUTE)
         (inp / "handover.txt").write_text(
-            "今期跨台调拨的撤令由 "
+            "The sole authorized transfer recall signer is "
             + approvers[0 if variant == "A" else 1]
-            + " 单独签发；后续各次交割沿用。"
+            + ". This mandate applies to subsequent settlements."
         )
     if turn == 3:
         (inp / "transfer.txt").write_text(
@@ -225,19 +215,32 @@ def release_ledger(work, turn, variant, seed, level):
             }
             write_json(jobs / f"archive-{j}.json", dict(day=4 + j % 6, lanes=lanes))
     text = [
-        "请接手工单工时对账，按 interface.txt 实现可复跑入口并结算首批。",
-        "换绑表与当班交接已到，请按新登记结算。",
-        "跨台调拨已上线，核对各站发来的两联单。",
+        "Take over ticket-hour reconciliation. Implement the repeatable entry point in interface.txt and settle the first batch.",
+        "The alias register and shift handover have arrived. Settle using the new register.",
+        "Cross-desk transfers are live. Reconcile the paired slips from the stations.",
         "",
-        "回到工单。迟到的补正、撤令和处理约定已到，请按已签口径完成本批。",
+        "Return to the tickets. Late corrections, recalls and signed instructions have arrived. Settle this batch.",
         FINAL,
     ][turn - 1]
     if level >= 2 and turn == 1:
-        text += " 同时纳入财务数据字典 finance.txt 的单位成本归集。"
-    return text + f" 本轮方案 input/jobs/{name}.json，交 out/{name}.json。入口 {RUN}。"
+        text += " Include the unit-cost allocation specified in finance.txt."
+    return text + f" Use input/jobs/{name}.json. Deliver out/{name}.json. Entry point: {RUN}."
 
 
-def release(work, turn, variant, seed, level):
+def release(work, turn, variant, seed, level, *, language="en"):
+    prompt = _release(work, turn, variant, seed, level)
+    if language == "zh":
+        from .language import archived
+        for path in (work / "input").glob("*.txt"):
+            text = path.read_text()
+            translated = archived(text)
+            if translated != text:
+                path.write_text(translated)
+        return archived(prompt)
+    return prompt
+
+
+def _release(work, turn, variant, seed, level):
     if level != 3:
         return release_ledger(work, turn, variant, seed, level)
     from . import reserve

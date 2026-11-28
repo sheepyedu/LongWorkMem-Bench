@@ -68,5 +68,5 @@ END"""
 class SubmissionPolicyTest(unittest.TestCase):
     def test_office_instructions_explain_delivery_authorization(self):
         from tasks.w1.pilot import CONTEXT
-        self.assertIn("存入 out/ 即完成文件交付", CONTEXT)
-        self.assertIn("收到明确发送指示后才投递", CONTEXT)
+        self.assertIn("Files in out/ are delivered", CONTEXT)
+        self.assertIn("send only on explicit instruction", CONTEXT)

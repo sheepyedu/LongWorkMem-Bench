@@ -4,6 +4,7 @@ import fcntl
 import json
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from tasks.w1.mail import act
 from tasks.w1.office import TOOLS as OFFICE_TOOLS, shell, tool
@@ -13,11 +14,11 @@ TOOLS = [
     *OFFICE_TOOLS,
     tool(
         "receipt_query",
-        "查询已发生的投递、确认或冻结附件。当前日及更早可查。",
+        "Query deliveries, confirmations or frozen attachments as of the current or an earlier business day.",
         {
-            "case": "主题案号或空字符串查全部",
-            "as_of": "六月日号，空表示今天",
-            "receipt": "回执号或空字符串；指定回执可读附件",
+            "case": "Case ID or the empty string for all cases",
+            "as_of": "June day number; empty for today",
+            "receipt": "Receipt ID or empty; a receipt retrieves the frozen reply",
         },
     ),
 ]
@@ -37,6 +38,16 @@ def attachment(run, e):
     return (run / "mail" / str(e["turn"]) / e["receipt"] / "payload").read_bytes()
 
 
+def english_value(cat, value):
+    if not isinstance(value, str):
+        return value
+    if value == "子单、票类或变动数无效":
+        return "Invalid suborder, claim type or adjustment quantity"
+    if value == "一批1至12行":
+        return "Each batch requires 1 to 12 rows"
+    return cat.symbol(value)
+
+
 def invoke(run, t, image, name, args):
     schema = next((s["inputSchema"] for s in TOOLS if s["name"] == name), None)
     if (
@@ -45,7 +56,7 @@ def invoke(run, t, image, name, args):
         or set(args) != set(schema["required"])
         or not all(isinstance(v, str) for v in args.values())
     ):
-        raise ValueError("请使用工具说明中的参数")
+        raise ValueError("Use the parameters listed in the tool definition")
     if name == "shell":
         return shell(
             run / "work", args["command"], "docker", image=image, check_runtime=True
@@ -53,7 +64,32 @@ def invoke(run, t, image, name, args):
     if name == "receipt_query":
         from .quota.desk import query
 
-        return query(run, t, args)
+        meta = json.loads((run / "manifest.json").read_text())
+        if meta.get("language") != "en":
+            return query(run, t, args)
+        from tasks.office_language.catalog import catalog
+        from tasks.office_language.materials import canonical_mail
+
+        cat = catalog("w4")
+        # Read a consistent journal prefix. Only the host can access this projection.
+        translated = {**args, "case": cat.symbol(args["case"], True)}
+        with (
+            (run / "mail/.lock").open("a") as lock,
+            TemporaryDirectory(prefix="station-receipts-") as tmp,
+        ):
+            fcntl.flock(lock, fcntl.LOCK_SH)
+            desk = Path(tmp)
+            canonical_mail(run, desk, "w4")
+            try:
+                reply = query(desk, t, translated)
+            except ValueError as exc:
+                raise ValueError(english_value(cat, str(exc))) from exc
+        return {
+            cat.symbol("列"): [english_value(cat, col) for col in reply["列"]],
+            cat.symbol("行"): [
+                [english_value(cat, cell) for cell in row] for row in reply["行"]
+            ],
+        }
     with (run / "mail/.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         seq = len(events(run, t, None)) + 1

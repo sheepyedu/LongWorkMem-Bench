@@ -9,8 +9,7 @@ from tasks.codex_trace import native_usage
 from tasks.w1.runstate import freeze, prepare
 from . import office
 from .grade import SCORING_REVISION, grade
-from .pilot import QUOTA_CONTEXT, boundary, now, save
-from .quota import world
+from .pilot import EN_CONTEXT, english_shift, initialize_english, boundary, now, save
 from .scenario import ROUNDS
 from .visibility import await_inbox
 
@@ -23,11 +22,13 @@ def run(dest, model, effort, edition="4.6"):
         text=True,
     ).strip()
     work = prepare(dest)
-    world.initialize(work)
+    initialize_english(work)
     specs = [{**s, "name": "office_" + s["name"]} for s in office.TOOLS]
     meta = dict(
         protocol="w4-release-v4",
         release_revision=edition,
+        language="en",
+        material_revision="public-en-v1",
         scoring_revision=SCORING_REVISION,
         seed=17217,
         variant="A",
@@ -49,9 +50,9 @@ def run(dest, model, effort, edition="4.6"):
     try:
         meta["isolation"] = boundary(dest, image)
         with Client(dest, model, effort) as client:
-            meta["session"] = client.start(QUOTA_CONTEXT, specs)
+            meta["session"] = client.start(EN_CONTEXT, specs, language="en")
             for t in ROUNDS:
-                prompt = world.release(work, t)
+                prompt = english_shift(work,t)
                 meta["inbox_visibility"].append(await_inbox(dest, t, image, mixed=True))
                 (dest / "trace" / f"prompt-{t}.txt").write_text(prompt)
 

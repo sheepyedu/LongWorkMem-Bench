@@ -13,6 +13,7 @@ import tempfile
 import uuid
 
 from tasks.protocol import PUBLIC_SEED, PUBLIC_VARIANT, PROTOCOL
+from . import english
 from .engine import exchange, open_engine
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
@@ -43,7 +44,10 @@ SINGLE_RULES = RULES.replace("收文班可以回复 {}。", "收文班用 regist
 
 
 class Circuit:
-    def __init__(self, seed, variant, desks, level, qualifiers=0, *, version=2):
+    def __init__(self, seed, variant, desks, level, qualifiers=0, *, version=2, language="zh"):
+        if language not in ("en","zh"):
+            raise ValueError("Unsupported district language")
+        self.language = language
         if version not in (1, 2, 3) or (version >= 2 and variant != "A"):
             raise ValueError("invalid circuit edition")
         self.version = version
@@ -63,6 +67,11 @@ class Circuit:
             )
             for i in range(desks)
         }
+        if language == "en":
+            self.rules = english.RULES
+            self.seasons = {key.replace("区", "District "): season for key,season in self.seasons.items()}
+            for season in self.seasons.values():
+                english.localize(season)
         self.schedule = []
         for stage in range(1, 9):
             names = list(self.seasons)
@@ -81,6 +90,8 @@ class Circuit:
         return [first, rng.choice([t for t in season.teams if t != first])]
 
     def prompt(self, turn, history="continuous", memo=""):
+        if self.language == "en":
+            return english.briefing(self,turn,history,memo,REGISTER_PHASE)
         desk, stage = self.schedule[turn - 1]
         season = self.seasons[desk]
         # Exclude the short edition's handover-specific note and capacity notice.
@@ -107,8 +118,10 @@ class Circuit:
             normalized = {}
             for team in teams:
                 row = rows[team]
-                if isinstance(row, dict) and set(row) == {REGISTER_PHASE[stage]}:
-                    row = row[REGISTER_PHASE[stage]]
+                phase = REGISTER_PHASE[stage]
+                label = english.PHASES[phase] if self.language == "en" else phase
+                if isinstance(row, dict) and set(row) == {label}:
+                    row = row[label]
                 if not isinstance(row, list) or len(row) != 4 or not all(type(v) in (int, str) for v in row):
                     raise ValueError(f"队号 {team} 需要四项数组，或以本班赛段名包裹该数组")
                 normalized[team] = row
@@ -220,7 +233,7 @@ def audit(run):
         meta["desks"],
         meta["level"],
         meta.get("qualifiers", 0),
-        version=meta.get("score_version", 1),
+        version=meta.get("score_version", 1), language=meta.get("language","zh"),
     )
     turns = len(circuit.schedule)
     if len(meta["calls"]) != turns:
@@ -360,7 +373,7 @@ def audit(run):
             except ValueError as exc:
                 if circuit.version >= 2 and calls == [t]:
                     raise ValueError(f"R{t}: missing format retry") from exc
-                expected_prompt = f"单据格式未接收：{exc}。请重交本轮单据。"
+                expected_prompt = english.retry_message(exc, circuit.language)
                 continue
             if idx != calls[-1]:
                 raise ValueError("valid submission was retried")
@@ -376,7 +389,7 @@ def audit(run):
 def run_one(
     dest, model, seed, variant, desks, level, history="handover", qualifiers=0, limit=None
 ):
-    circuit = Circuit(seed, variant, desks, level, qualifiers, version=3)
+    circuit = Circuit(seed, variant, desks, level, qualifiers, version=3, language="en")
     total = len(circuit.schedule)
     prefix = history + "-" if history != "continuous" else ""
     if qualifiers:
@@ -400,7 +413,7 @@ def run_one(
     )
     meta = dict(
         parser_version=4,
-        score_version=3, protocol=PROTOCOL, limit=limit,
+        score_version=3, material_revision="public-en-v1", language="en", protocol=PROTOCOL, limit=limit,
         condition="public" if (seed == PUBLIC_SEED and variant == PUBLIC_VARIANT and desks == 10
                                and level == 2 and qualifiers == 2 and history == "handover" and limit is None)
         else "experiment",
@@ -478,7 +491,7 @@ def run_one(
                         )
                         break
                     except ValueError as exc:
-                        prompt = f"单据格式未接收：{exc}。请重交本轮单据。"
+                        prompt = english.retry_message(exc, circuit.language)
                 else:
                     receipt = exchange(engine, "empty", t, history)
                 memo = receipt.get("memo", memo)

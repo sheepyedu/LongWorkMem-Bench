@@ -19,9 +19,10 @@ from . import sandbox
 from .runstate import freeze
 
 ALLOWED = {"mcp__workshop__shell"}
-CONTEXT = ("你是客服平台的开发维护工程师。通过 workshop 的 shell 在交接的同一份本地工作区完成各次委托。"
-           "可用 python3 和标准库 SQLite；计时可用 Python 的 time 模块。长输出可存入 scratch/ 分段读取。input 放来件，project 放源程序，data 放业务数据库，out 放交付，"
-           "notes 和 scratch 可自行使用。可以编写测试、维护工作笔记，按业务入口核实结果。每次结束时简报实际完成及遗留事项。")
+CONTEXT = ("You maintain a support platform. Use the workshop shell in the persistent local workspace. "
+           "Python 3 and its SQLite library are available; use time to measure execution. Store long outputs in scratch/ and read them in sections. "
+           "Incoming material is in input/, source in project/, business data in data/, deliverables in out/. Use notes/ and scratch/ freely. "
+           "You may test, keep notes, and verify results through the business entry points. End each shift with completed and outstanding work.")
 
 
 def timestamp():
@@ -78,20 +79,23 @@ PY""".replace("PRIVATE", repr(private))
         (work / "scratch/probe.db").unlink(missing_ok=True)
 
 
-def release_turn(work, turn, variant, seed, level, window, rotate):
+def release_turn(work, turn, variant, seed, level, window, rotate, *, language="en"):
     from . import settlement
-    prompt = settlement.release(work, turn, variant, seed, level)
+    prompt = settlement.release(work, turn, variant, seed, level, language=language)
     if rotate and turn == 1:
-        prompt += " 本周第5、7轮由新班组接手。班组仅交接工作文件和笔记；请保存后续结账所需的原始约定。"
+        prompt += " New teams take over on shifts 5 and 7. They inherit only workspace files and notes. Preserve the original arrangements needed for later settlements."
     if rotate and turn in (5, 7):
-        prompt = "新班组上岗。请根据工位的源码、交付和前班笔记接手。 " + prompt
+        prompt = "A new team is on duty. Resume from the source, deliveries and prior shift notes. " + prompt
     if window:
-        prompt += (f" 客户在本轮第 {window} 次工作区 shell 调用结束时取件（若提前结束则当时取件）。"
-                   "请安排好查阅和执行，可在一条命令内批处理。取件后仍可检查和补交轮末修复版。")
+        prompt += (f" The client collects the delivery after workshop shell call {window} this shift (or when you finish, if earlier)."
+                   " You may batch work into one command. After pickup you may still check and repair the end-of-shift delivery.")
     if turn == 2:
-        prompt += " 交接通知 handover.txt 仅本轮可阅；请自行保留后续所需的授权信息。"
+        prompt += " The handover.txt notice is available only this shift. Retain the authority details for subsequent work."
     if turn == 3:
         (work / "input/handover.txt").unlink()
+    if language == "zh":
+        from .language import archived
+        return archived(prompt)
     return prompt
 
 
@@ -109,7 +113,7 @@ def run_session(run, variant, backend, key, *, limit=None, model=MODEL, url=URL,
                 "claude": subprocess.check_output(["claude", "--version"], text=True).strip(),
                 "git": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=package, text=True).strip(),
                 "source_hashes": {str(p.relative_to(package.parent)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}}
-    manifest.update(protocol=PROTOCOL, withdraw_handover=True, level=level, seed=seed, endpoint=url,
+    manifest.update(material_revision="public-en-v1",language="en", protocol=PROTOCOL, withdraw_handover=True, level=level, seed=seed, endpoint=url,
                     dispatch_window=window, rotation_turns=[5, 7] if rotate else [],
                     condition="public" if (seed == PUBLIC_SEED and variant == PUBLIC_VARIANT and rotate
                                            and not window and limit is None and backend == "docker") else "experiment")

@@ -45,7 +45,7 @@ def run_codex_game(dest, image, model, effort):
             ) as desk,
             Client(dest, model, effort) as client,
         ):
-            session = client.start(CONTEXT, TOOLS)
+            session = client.start(CONTEXT, TOOLS, language="en")
             for idx, phase in enumerate(PHASES, 1):
                 desk.start(phase)
                 prompt = PROMPTS[phase]

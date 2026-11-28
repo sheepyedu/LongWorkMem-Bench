@@ -16,4 +16,8 @@ def grade(run):
         "4.6",
     ):
         raise ValueError("Final W4 requires a v4.6 manifest")
+    if manifest.get("language") == "en":
+        from tasks.office_language.materials import canonical_score
+        with canonical_score(run,"w4") as translated:
+            return score(translated)
     return score(run)

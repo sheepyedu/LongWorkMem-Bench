@@ -1,0 +1,33 @@
+{
+  "task": "s4",
+  "language": "en",
+  "manifest_commit": null,
+  "requests_sha256": "c4d709b145ac0789d68a2af0259f80b92af6e7de59a2e7947ae1de91761d2b24",
+  "native_tools": {
+    "mcp__table__look": 30,
+    "mcp__table__act": 103,
+    "mcp__table__notes": 5
+  },
+  "requests": 178,
+  "usage": {
+    "input": 12188691,
+    "output": 25403,
+    "peak_input": 141514,
+    "cached": 12036480,
+    "cache_records": 178,
+    "reasoning": 0,
+    "reasoning_records": 178,
+    "usage_records": 178
+  },
+  "tools": {
+    "look": 30,
+    "act": 103,
+    "notes": 5
+  },
+  "rejected": 2,
+  "failed_attempts": 0,
+  "model_visible_tool_records": 138,
+  "compact_events": 0,
+  "segments": 40,
+  "faults": []
+}

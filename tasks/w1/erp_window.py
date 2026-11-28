@@ -41,11 +41,11 @@ def windowed_shell(run: Path, turn: int, request_id, command: str, backend="dock
         used = db.execute("SELECT COUNT(*) FROM jobs WHERE turn=?", (turn,)).fetchone()[0]
         if prior:
             if prior[0] is None:
-                return dict(status=75, output="本批已受理，回执尚未返回。", remaining_batches=limit-used)
+                return dict(status=75, output="This job was accepted; its receipt is still pending.", remaining_batches=limit-used)
             return json.loads(prior[0])
         if used >= limit:
             return dict(status=75, remaining_batches=0, window_closed=True,
-                        output="本次ERP作业窗口已关闭。邮箱仍可办理，下一委托重新开放共享盘作业。")
+                        output="This ERP window is closed. Mail remains available. Shared-drive jobs reopen next shift.")
         db.execute("INSERT INTO jobs(turn,request,digest) VALUES (?,?,?)", key)
         db.commit()
         try:

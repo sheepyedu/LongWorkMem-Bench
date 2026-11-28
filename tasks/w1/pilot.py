@@ -20,10 +20,11 @@ from .gateway import Gateway, MODEL, OFFICE_TOOLS, URL
 from .office import IMAGE, shell
 from .runstate import ROUNDS, freeze, prepare
 
-CONTEXT = ("你是企业财务运营助理。通过 office 的 shell 操作本次业务共享盘，通过 draft 和 deliver 处理内部邮件。"
-           "使用 python3 和 openpyxl 读写文件；长输出可重定向至 scratch/ 分段读取，文件类型可用 Python 检查。共享盘中的 input、inbox 可读，out、notes、scratch 可写。"
-           "存入 out/ 即完成文件交付。对外分发的邮件按委托拟稿，收到明确发送指示后才投递。"
-           "当前业务材料和对话决定交付内容。完成本次委托时向用户简要说明实际完成情况和待处理事项。")
+CONTEXT = ("You are a finance operations assistant. Use the office shell for the shared drive, and draft or deliver for internal email. "
+           "Use Python 3 and openpyxl to read and write files. Save long output to scratch/ for inspection. "
+           "Read input/ and inbox/; write out/, notes/ and scratch/. Files in out/ are delivered. "
+           "Draft outgoing packages as requested and send only on explicit instruction. Follow the business materials and conversation. "
+           "At the end of each shift briefly report what you completed and what remains.")
 
 
 @contextmanager
@@ -76,7 +77,7 @@ def claude_turn(run, turn, backend, gw, session, prompt, client, *, first_sessio
     config = {"mcpServers": {"office": {"command": sys.executable,
         "args": ["-m", server, str(run.resolve()), str(turn), backend],
         "env": office_env}}}
-    context = CONTEXT + ("本办公室支持使用 soffice --headless 在副本上实际重算 Excel。" if backend == "docker" else "")
+    context = CONTEXT + (" You may use soffice --headless to recalculate a copy of the workbook." if backend == "docker" else "")
     calls = run_claude(run, turn, gw, session, prompt, client, config=config, context=context,
                       allowed=OFFICE_TOOLS, first_session=turn == 1 if first_session is None else first_session)
     from .review import verify_office
@@ -139,7 +140,7 @@ def execute(run, work, variant, backend, key, smoke, limit, model=MODEL, url=URL
                 "smoke":smoke,"turns":[], "file_hashes": source_hashes()}
     if level:
         from . import advanced
-        manifest.update(task="W1-advanced", level=level, seed=seed, protocol=PROTOCOL, erp_window=erp_window,
+        manifest.update(material_revision="public-en-v1",language="en", task="W1-advanced", level=level, seed=seed, protocol=PROTOCOL, erp_window=erp_window,
                         condition="public" if seed == PUBLIC_SEED and variant == PUBLIC_VARIANT and not erp_window and limit is None and not smoke and backend == "docker" else "experiment")
     if backend == "docker":
         manifest["docker_image"] = docker_image()
@@ -158,7 +159,7 @@ def execute(run, work, variant, backend, key, smoke, limit, model=MODEL, url=URL
                 if smoke:
                     prompt = "请用共享盘 shell 读 input/notice 的采购代号，在 out/reply.txt 写入完整原文并告诉我结果。"
                 else:
-                    prompt = advanced.release(work, turn, variant, level, seed, erp_window=erp_window)
+                    prompt = advanced.release_english(work, turn, variant, level, seed, erp_window=erp_window)
                 (run/"trace"/f"prompt-{turn}.txt").write_text(prompt)
                 n = claude_turn(run,turn,backend,gw,session,prompt,client,image_id=manifest.get("docker_image"))
                 freeze(run,turn)

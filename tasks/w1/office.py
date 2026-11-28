@@ -92,10 +92,10 @@ def tool(name, description, entries):
             "required": list(entries), "additionalProperties": False}}
 
 
-TOOLS = [tool("shell", "在部门共享盘根目录执行 shell 命令。可用 python3 和 openpyxl，读取 input/、inbox/，写 out/、notes/、scratch/。每次命令独立启动，文件保留。", {"command": "shell command"}),
-         *[tool(name, desc, {"recipient": "一个内部邮箱", "attachment": "相对路径 out/...", "subject": "邮件主题"})
-           for name, desc in [("draft", "保存带附件的内部邮件草稿，返回草稿编号。"),
-                              ("deliver", "实际投递内部邮件并返回回执号，每次调用即产生一封邮件。")]]]
+TOOLS = [tool("shell", "Run a shell command at the department drive root. Python 3 and openpyxl are available. Read input/ and inbox/; write out/, notes/ and scratch/. Each command starts a new process; files persist.", {"command": "shell command"}),
+         *[tool(name, desc, {"recipient": "One internal email address", "attachment": "Relative path under out/", "subject": "Email subject"})
+           for name, desc in [("draft", "Save an internal email draft with its attachment and return its draft ID."),
+                              ("deliver", "Deliver an internal email with its attachment and return the receipt. Each call sends one email.")]]]
 
 
 def serve(run: Path, turn: int, backend: str) -> None:

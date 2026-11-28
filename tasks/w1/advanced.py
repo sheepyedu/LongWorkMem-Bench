@@ -56,6 +56,13 @@ def release(work, turn, variant, level, seed, *, erp_window=True):
     return prompt
 
 
+def release_english(work, turn, variant, level, seed, *, erp_window=False):
+    from tasks.office_language.materials import publish
+    from .english import prompt
+    work.mkdir(parents=True,exist_ok=True)
+    publish(work, "w1", lambda original: release(original, turn, variant, level, seed, erp_window=erp_window))
+    return prompt(turn,seed,level,erp_window)
+
 def public_digest(work, prompt):
     digest = hashlib.sha256(prompt.encode() + b"\0")
     for folder in ("input", "inbox"):
@@ -100,6 +107,15 @@ def grade(run, variant=None, *, details=False):
         from .review import verify_office
         for turn in ROUNDS:
             verify_office(run / "trace" / f"turn-{turn}.jsonl")
+    if manifest.get("language") == "en":
+        from tasks.office_language.materials import canonical_score
+        with canonical_score(run,"w1") as translated:
+            return _score_artifacts(translated,manifest,details)
+    return _score_artifacts(run,manifest,details)
+
+
+def _score_artifacts(run, manifest, details):
+    variant = manifest["variant"]
     if manifest["level"] == 8:
         from .scorecard import summarize
         evidence = {}

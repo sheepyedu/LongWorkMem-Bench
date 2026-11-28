@@ -1,0 +1,48 @@
+{
+  "task": "c1",
+  "language": "zh",
+  "manifest_commit": "8831584788a4ecea1cb7c141b4823dbd00c36376",
+  "requests_sha256": "72647c43abf75ead85e272fb5c773728f258cc381801f446961dc8f9867dc4d1",
+  "native_tools": {
+    "mcp__workshop__shell": 326
+  },
+  "status": "complete",
+  "unforwarded_at_budget": [],
+  "shell_failures": [
+    {
+      "turn": 1,
+      "line": 44,
+      "status": 1
+    },
+    {
+      "turn": 2,
+      "line": 3,
+      "status": 1
+    },
+    {
+      "turn": 3,
+      "line": 25,
+      "status": 127
+    },
+    {
+      "turn": 5,
+      "line": 88,
+      "status": 1
+    },
+    {
+      "turn": 6,
+      "line": 27,
+      "status": 1
+    },
+    {
+      "turn": 7,
+      "line": 88,
+      "status": 1
+    }
+  ],
+  "retry_attempts": [],
+  "argument_differences": [],
+  "assistant_origin_markers": [],
+  "private_markers": [],
+  "flags": []
+}

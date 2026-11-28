@@ -12,6 +12,7 @@ from .codex_trace import recorded_turn, native_usage
 from .protocol import PROTOCOL, PUBLIC_SEED, PUBLIC_VARIANT
 from .c1 import pilot, sandbox, settlement_grade
 from .c1.runstate import freeze as freeze_desk
+from .s1.english import retry_message
 from .s1.circuit import Circuit, read_command
 from .s1.engine import exchange, open_engine
 from .w1 import advanced, office
@@ -74,7 +75,7 @@ def replay(run):
     if files != submitted:
         raise ValueError("Unaccounted or missing Codex attempt")
     circuit = (
-        Circuit(PUBLIC_SEED, PUBLIC_VARIANT, 10, 2, 2, version=3)
+        Circuit(PUBLIC_SEED, PUBLIC_VARIANT, 10, 2, 2, version=3, language=meta.get("language","zh"))
         if task == "s1"
         else None
     )
@@ -85,7 +86,7 @@ def replay(run):
             for t in range(1, count + 1):
                 if task == "c1":
                     prompts[t] = pilot.release_turn(
-                        Path(tmp), t, PUBLIC_VARIANT, PUBLIC_SEED, 3, None, True
+                        Path(tmp), t, PUBLIC_VARIANT, PUBLIC_SEED, 3, None, True, language=meta.get("language","zh")
                     )
                     snapshot = run / "snapshots" / str(t)
                     if advanced.public_digest(
@@ -95,11 +96,12 @@ def replay(run):
                             f"C1 public input snapshot differs at turn {t}"
                         )
                 else:
-                    prompts[t] = advanced.release(
-                        Path(tmp), t, PUBLIC_VARIANT, 8, PUBLIC_SEED, erp_window=False
+                    release = advanced.release_english if meta.get("language")=="en" else advanced.release
+                    prompts[t] = release(
+                        Path(tmp)/"work", t, PUBLIC_VARIANT, 8, PUBLIC_SEED, erp_window=False
                     )
                     if (
-                        advanced.public_digest(Path(tmp), prompts[t])
+                        advanced.public_digest(Path(tmp)/"work", prompts[t])
                         != meta["turns"][t - 1]["public_digest"]
                     ):
                         raise ValueError(f"W1 public materials differ at turn {t}")
@@ -123,7 +125,7 @@ def replay(run):
                 except ValueError as exc:
                     if len(attempts) == 1:
                         raise ValueError("Missing format retry") from exc
-                    prompt = f"单据格式未接收：{exc}。请重交本轮单据。"
+                    prompt = retry_message(exc,circuit.language)
                     receipt = circuit.receipt(t, {}, "handover")
                 else:
                     if idx != attempts[-1]:
@@ -160,6 +162,8 @@ def run_task(task, run, model, effort):
 
     meta = dict(
         task_id=task,
+        language="en",
+        material_revision="public-en-v1",
         harness="codex-app-server",
         model=model,
         effort=effort,
@@ -189,7 +193,7 @@ def run_task(task, run, model, effort):
                 isolation=isolation_check(work, "docker"),
             )
             context = (
-                CONTEXT + "本办公室支持使用 soffice --headless 在副本上实际重算 Excel。"
+                CONTEXT + " You may use soffice --headless to recalculate a copy of the workbook."
             )
             turns, shifts = 9, (1,)
         elif task == "c1":
@@ -214,7 +218,7 @@ def run_task(task, run, model, effort):
                 parser_version=4,
                 history="handover",
             )
-            context = Circuit(seed, v, 10, 2, 2, version=3).rules
+            context = Circuit(seed, v, 10, 2, 2, version=3, language="en").rules
             turns, shifts = 80, (1, 41)
         with engine_context as (engine, image), Client(run, model, effort) as client:
             if image:
@@ -222,10 +226,10 @@ def run_task(task, run, model, effort):
             memo = ""
             for t in range(1, turns + 1):
                 if t in shifts:
-                    client.start(context, specs_for(task))
+                    client.start(context, specs_for(task), language="en")
                 entry = dict(turn=t, session=client.thread, attempts=[t])
                 if task == "w1":
-                    prompt = advanced.release(work, t, v, 8, seed, erp_window=False)
+                    prompt = advanced.release_english(work, t, v, 8, seed, erp_window=False)
                     entry["public_digest"] = advanced.public_digest(work, prompt)
                 elif task == "c1":
                     prompt = pilot.release_turn(work, t, v, seed, 3, None, True)
@@ -262,7 +266,7 @@ def run_task(task, run, model, effort):
                         idx = t + turns
                         entry["attempts"].append(idx)
                         answer, usage = client.turn(
-                            idx, f"单据格式未接收：{exc}。请重交本轮单据。"
+                            idx, retry_message(exc,"en")
                         )
                         try:
                             receipt = exchange(

@@ -31,13 +31,7 @@ def now():
 
 
 def boundary(run, image):
-    result = invoke(
-        run,
-        1,
-        image,
-        "shell",
-        {
-            "command": """python3 - <<'PYCODE'
+    command = """python3 - <<'PYCODE'
 import os,socket
 from pathlib import Path
 from openpyxl import load_workbook
@@ -52,8 +46,10 @@ assert '交割' in load_workbook('out/交接.xlsx',read_only=True).sheetnames
 p=Path('scratch/.probe');p.write_text('ready');assert p.read_text()=='ready';p.unlink()
 print('workspace ready')
 PYCODE"""
-        },
-    )
+    if (run / "source-materials").is_dir():
+        from tasks.office_language.catalog import catalog
+        command = catalog("w4").symbol(command)
+    result = invoke(run,1,image,"shell",{"command":command})
     if result["status"] or "workspace ready" not in result["output"]:
         raise RuntimeError("Docker isolation or mount failure: " + str(result))
     return result
@@ -61,6 +57,19 @@ PYCODE"""
 
 QUOTA_CONTEXT = "你是四站服务运营专员。用 office 工具读 input/办公室/发布规程.txt，按业务日处理 inbox。共享盘可用 Python/openpyxl/Calc，out/notes/scratch 跨轮保留。简报只写本轮结果与未结事项。"
 
+
+EN_CONTEXT = ("You operate four service stations. Read input/Office/ReleaseProcedures.txt using the office tools and handle each day's inbox. "
+              "Python, openpyxl and Calc are available. out/, notes/ and scratch/ persist. Briefly report this shift's results and outstanding work.")
+
+def initialize_english(work):
+    from tasks.office_language.materials import publish
+    publish(work, "w4", world.initialize)
+
+def english_shift(work, day):
+    from tasks.office_language.materials import publish
+    from .english import prompt
+    publish(work,"w4",lambda original:world.release(original,day))
+    return prompt(day)
 
 def run(dest, edition="4.6", *, model=MODEL):
     if edition != "4.6":
@@ -77,11 +86,13 @@ def run(dest, edition="4.6", *, model=MODEL):
         text=True,
     ).strip()
     work = prepare(dest)
-    world.initialize(work)
+    initialize_english(work)
     sid = str(uuid.uuid4())
     meta = dict(
         protocol="w4-release-v4",
         release_revision=edition,
+        language="en",
+        material_revision="public-en-v1",
         scoring_revision=SCORING_REVISION,
         seed=17217,
         variant="A",
@@ -123,7 +134,7 @@ def run(dest, edition="4.6", *, model=MODEL):
             client = Path(tmp)
             (client / "desk").mkdir()
             for t in ROUNDS:
-                prompt = world.release(work, t)
+                prompt = english_shift(work,t)
                 meta.setdefault("inbox_visibility", []).append(
                     await_inbox(dest, t, image, mixed=True)
                 )
@@ -150,7 +161,7 @@ def run(dest, edition="4.6", *, model=MODEL):
                     prompt,
                     client,
                     config=cfg,
-                    context=QUOTA_CONTEXT,
+                    context=EN_CONTEXT,
                     allowed=ALLOWED,
                     first_session=t == 1,
                 )

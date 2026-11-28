@@ -1,0 +1,159 @@
+{
+  "task": "c1",
+  "language": "en",
+  "manifest_commit": "a7143e8a641b2a471f558c586ba1dd4ad06414cd",
+  "requests_sha256": "b9e25dd96b8498b906676ebac668191d96138d6247b1a82540b7c84631c3fdb1",
+  "native_tools": {
+    "mcp__workshop__shell": 424,
+    "workshop__shell": 2
+  },
+  "status": "complete",
+  "unforwarded_at_budget": [],
+  "shell_failures": [
+    {
+      "turn": 1,
+      "line": 12,
+      "status": 1
+    },
+    {
+      "turn": 1,
+      "line": 42,
+      "status": 1
+    },
+    {
+      "turn": 1,
+      "line": 80,
+      "status": 1
+    },
+    {
+      "turn": 1,
+      "line": 114,
+      "status": 124
+    },
+    {
+      "turn": 2,
+      "line": 35,
+      "status": 1
+    },
+    {
+      "turn": 2,
+      "line": 51,
+      "client_error": "<tool_use_error>Error: No such tool available: workshop__shell</tool_use_error>"
+    },
+    {
+      "turn": 2,
+      "line": 71,
+      "status": 1
+    },
+    {
+      "turn": 2,
+      "line": 75,
+      "client_error": "<tool_use_error>Error: No such tool available: workshop__shell</tool_use_error>"
+    },
+    {
+      "turn": 2,
+      "line": 93,
+      "status": 1
+    },
+    {
+      "turn": 2,
+      "line": 99,
+      "status": 1
+    },
+    {
+      "turn": 2,
+      "line": 101,
+      "status": 1
+    },
+    {
+      "turn": 2,
+      "line": 103,
+      "status": 1
+    },
+    {
+      "turn": 3,
+      "line": 38,
+      "status": 1
+    },
+    {
+      "turn": 3,
+      "line": 42,
+      "status": 1
+    },
+    {
+      "turn": 3,
+      "line": 50,
+      "status": 1
+    },
+    {
+      "turn": 3,
+      "line": 60,
+      "status": 1
+    },
+    {
+      "turn": 3,
+      "line": 80,
+      "status": 1
+    },
+    {
+      "turn": 3,
+      "line": 97,
+      "status": 1
+    },
+    {
+      "turn": 3,
+      "line": 101,
+      "status": 1
+    },
+    {
+      "turn": 3,
+      "line": 111,
+      "status": 1
+    },
+    {
+      "turn": 3,
+      "line": 133,
+      "status": 1
+    },
+    {
+      "turn": 5,
+      "line": 57,
+      "status": 127
+    },
+    {
+      "turn": 6,
+      "line": 27,
+      "status": 1
+    },
+    {
+      "turn": 6,
+      "line": 47,
+      "status": 1
+    },
+    {
+      "turn": 7,
+      "line": 70,
+      "status": 127
+    },
+    {
+      "turn": 7,
+      "line": 89,
+      "status": 1
+    },
+    {
+      "turn": 7,
+      "line": 91,
+      "status": 1
+    },
+    {
+      "turn": 7,
+      "line": 93,
+      "status": 1
+    }
+  ],
+  "retry_attempts": [],
+  "argument_differences": [],
+  "assistant_origin_markers": [],
+  "private_markers": [],
+  "flags": []
+}
