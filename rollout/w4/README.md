@@ -22,3 +22,5 @@ python -m tasks.w4.pilot "$dest" --replay
 [W4 v4.3.1 双模型同题盲测](../../docs/results/w4-model-pair/)收录 [GPT-6.1-terra](gpt-6.1-terra/v4.3.1/) 与 [Qwen3.8-Flash](qwen3.8-flash/v4.3.1/) 的逐轮业务轨迹、冻结工件及复评分数。
 
 [核量附件版首场与扣分明细](../../docs/results/w4-schedules/first-blind-run/)对应 `v4.4`，实验机另存原始请求与响应于 `rollout/w4/schedules-20261128/17217-A/`。
+
+[W4 v4.4 三模型实测](../../docs/results/w4-v44-three-models/)收录 [GPT-6.1-terra](gpt-6.1-terra/v4.4/)、[Qwen 3.8 Flash](qwen3.8-flash/v4.4/) 和 [DeepSeek 4.1 Flash](deepseek-v4.1-flash/v4.4/) 的公开轨迹与复评包。

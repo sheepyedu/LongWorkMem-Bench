@@ -15,6 +15,20 @@ from .pilot import CONTEXT, QUOTA_CONTEXT
 from .scenario import PROMPTS, ROUNDS
 
 
+def summary_body(text, turn, synthetic):
+    match = re.search(r"<summary>(.*?)</summary>", text, re.S)
+    if match:
+        return match[1].strip()
+    # Claude can preserve a provider summary that ends without its closing tag.
+    # Bind the entire remaining tagged text to a native event at the same turn.
+    _, opening, rest = text.partition("<summary>")
+    if opening and rest.strip() and "</summary>" not in rest:
+        tagged = (opening + rest).strip()
+        if any(day == turn and tagged in message for message, day in synthetic.items()):
+            return tagged
+    return ""
+
+
 def audit(run):
     run = Path(run)
     trace = run / "trace"
@@ -102,9 +116,8 @@ def audit(run):
                 flags.append([n, "unexpected user context"])
             if is_compression and resp:
                 text = resp["choices"][0]["message"].get("content") or ""
-                match = re.search(r"<summary>(.*?)</summary>", text, re.S)
-                if match and match[1].strip():
-                    body = match[1].strip()
+                body = summary_body(text, t, synthetic)
+                if body:
                     summaries.append(body)
                     compression.append(
                         dict(

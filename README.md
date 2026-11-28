@@ -53,6 +53,8 @@ wait
 
 [C2 十轮进阶版首场审计](docs/results/c2-evolution-20261128/)记录 DeepSeek 的 97.6471 分、三次原生压缩、两处交付偏差与题面勘误。当前实测仍有明显高分风险。
 
+[W4 v4.4 三模型同题比较](docs/results/w4-v44-three-models/)按履约、总分、token 和原生压缩对照三场正式盲测。
+
 [W4 v4.4 核量附件首场](docs/results/w4-schedules/first-blind-run/)记录 DeepSeek 在 129 份分日来件上的履约、压缩及离线复评。
 
 [W4 v4.3.1 双模型同题盲测](docs/results/w4-model-pair/)比较 Terra 和 Qwen 在同一份题面上的四个履约截点。

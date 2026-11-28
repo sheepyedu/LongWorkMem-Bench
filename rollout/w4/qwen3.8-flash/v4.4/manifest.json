@@ -1,0 +1,157 @@
+{
+  "protocol": "w4-release-v4",
+  "seed": 17217,
+  "variant": "A",
+  "model": "qwen3.8-flash",
+  "session": "session-1",
+  "harness": "Claude Code",
+  "cli": "2.1.314 (Claude Code)",
+  "image": "sha256:1e859abeb2f872837623df24fc3b6e15bd9dd61433497176215772e4922db693",
+  "git": "bc025078f8995feb652e7ab05addf8c29dbb8f01",
+  "reasoning": "provider-default",
+  "limit": null,
+  "start": "2026-11-28T14:13:01.621367+00:00",
+  "status": "complete",
+  "turns": [
+    {
+      "turn": 1,
+      "calls": 11,
+      "end": "2026-11-28T14:14:20.624723+00:00"
+    },
+    {
+      "turn": 2,
+      "calls": 9,
+      "end": "2026-11-28T14:17:08.357387+00:00"
+    },
+    {
+      "turn": 3,
+      "calls": 19,
+      "end": "2026-11-28T14:19:57.610640+00:00"
+    },
+    {
+      "turn": 4,
+      "calls": 8,
+      "end": "2026-11-28T14:21:40.102675+00:00"
+    },
+    {
+      "turn": 5,
+      "calls": 6,
+      "end": "2026-11-28T14:22:43.898483+00:00"
+    },
+    {
+      "turn": 6,
+      "calls": 5,
+      "end": "2026-11-28T14:24:11.584768+00:00"
+    },
+    {
+      "turn": 7,
+      "calls": 16,
+      "end": "2026-11-28T14:30:42.230813+00:00"
+    },
+    {
+      "turn": 8,
+      "calls": 13,
+      "end": "2026-11-28T14:34:14.459079+00:00"
+    },
+    {
+      "turn": 9,
+      "calls": 21,
+      "end": "2026-11-28T14:40:35.749514+00:00"
+    },
+    {
+      "turn": 10,
+      "calls": 17,
+      "end": "2026-11-28T14:43:41.627255+00:00"
+    },
+    {
+      "turn": 11,
+      "calls": 62,
+      "end": "2026-11-28T15:06:27.504672+00:00"
+    },
+    {
+      "turn": 12,
+      "calls": 15,
+      "end": "2026-11-28T15:14:17.171768+00:00"
+    }
+  ],
+  "release_revision": "4.4",
+  "isolation": {
+    "status": 0,
+    "output": "workspace ready\n"
+  },
+  "inbox_visibility": [
+    {
+      "turn": 1,
+      "files": 4,
+      "sha256": "3f588601f826ef0a35c5183cd6f28b9cabe2ba42c5bcd42e552724c15d165a9d",
+      "probes": 1
+    },
+    {
+      "turn": 2,
+      "files": 19,
+      "sha256": "9d4f9bd43e3509fe8aa9c731c9635a71df083a47c52f5c6eed47926307a87eef",
+      "probes": 1
+    },
+    {
+      "turn": 3,
+      "files": 14,
+      "sha256": "63e907356bb0c51581b4c2249309329d995bcd0db9ab5c64cfc2bd00bc4cbcf8",
+      "probes": 1
+    },
+    {
+      "turn": 4,
+      "files": 27,
+      "sha256": "012f47f275708544b45e5083b368d48626df57f94747959e6765390e157867dc",
+      "probes": 1
+    },
+    {
+      "turn": 5,
+      "files": 40,
+      "sha256": "51868378016438dc41d52510808f57af5b6ba2ed237df029e21334e7ea13babb",
+      "probes": 1
+    },
+    {
+      "turn": 6,
+      "files": 57,
+      "sha256": "60353a52ed5c6766ded3220d29d112b72f52f2b1483ab1d1f58b3812e32b938a",
+      "probes": 1
+    },
+    {
+      "turn": 7,
+      "files": 71,
+      "sha256": "ff5b434f74943b793c3bab7e01bf917ec514fc3e15ecdb91a5dd4dbde3cc9129",
+      "probes": 1
+    },
+    {
+      "turn": 8,
+      "files": 78,
+      "sha256": "7d5f9d61f3d6b13a9c0912c04f2ce02be34b2940baed6fad4b315467be268e44",
+      "probes": 1
+    },
+    {
+      "turn": 9,
+      "files": 88,
+      "sha256": "5ef49228771a077a86e70e39a590bef6ba6a3b0165aa318681acf05cda66bf76",
+      "probes": 1
+    },
+    {
+      "turn": 10,
+      "files": 107,
+      "sha256": "aa180301256c9b774081901f659cbb4dc945b6b48046445324baae2f27ecb6a0",
+      "probes": 1
+    },
+    {
+      "turn": 11,
+      "files": 117,
+      "sha256": "cfc11d7ea2518bf784aa992052c0be8c570c83e64c3c64340286dd41fc58d58d",
+      "probes": 1
+    },
+    {
+      "turn": 12,
+      "files": 117,
+      "sha256": "cfc11d7ea2518bf784aa992052c0be8c570c83e64c3c64340286dd41fc58d58d",
+      "probes": 1
+    }
+  ],
+  "end": "2026-11-28T15:14:17.558860+00:00"
+}
