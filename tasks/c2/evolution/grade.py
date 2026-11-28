@@ -484,6 +484,10 @@ def grade(run, *, image=None):
     from tasks.c2.inherited.scenario import SCORING_REVISION as inherited_revision
     from tasks.c2.routing.scenario import SCORING_REVISION as routing_revision
     from tasks.c2.amendment.scenario import SCORING_REVISION as amendment_revision
+    from tasks.c2.spool.scenario import SCORING_REVISION as spool_revision
+    if revision == spool_revision:
+        from tasks.c2.spool.grade import score as spool_grade
+        return spool_grade(run,image=image)
     if revision == amendment_revision:
         from tasks.c2.amendment.grade import grade as amendment_grade
         return amendment_grade(run,image=image)

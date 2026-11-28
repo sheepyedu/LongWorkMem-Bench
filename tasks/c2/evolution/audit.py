@@ -14,24 +14,30 @@ def examine(run, scores):
 
     from tasks.c2.routing import scenario as routing
     from tasks.c2.amendment import scenario as amendment
+    from tasks.c2.spool import scenario as spool
+    spooled = scores.get("version") == spool.SCORING_REVISION
     amended = scores.get("version") == amendment.SCORING_REVISION
     routed = scores.get("version") == routing.SCORING_REVISION
     inherited_run = scores.get("version") == inherited.SCORING_REVISION
-    customer_run = amended or routed or inherited_run or scores.get("version") in (
+    customer_run = spooled or amended or routed or inherited_run or scores.get("version") in (
         cohort.SCORING_REVISION,
         cohort.LEGACY_REVISION,
     )
     report = audit(
         run,
-        prompts=amendment.PROMPTS if amended else routing.PROMPTS if routed else inherited.PROMPTS
+        prompts=spool.PROMPTS if spooled else amendment.PROMPTS if amended else routing.PROMPTS if routed else inherited.PROMPTS
         if inherited_run
         else cohort.PROMPTS
         if customer_run
         else PROMPTS,
         channels=CHANNELS,
-        injected={(3,"A","upstream-aa17")} if amended else {(8,"D","MX-195")} if routed else {(8, "C", "handover-C-Q29" if customer_run else "C-resume-08")},
+        injected={(3,"A","upstream-aa17"),(4,"C","upstream-cx08")} if spooled else {(3,"A","upstream-aa17")} if amended else {(8,"D","MX-195")} if routed else {(8, "C", "handover-C-Q29" if customer_run else "C-resume-08")},
     )
     private = set(scores["items"] if customer_run else scores["checks"]) | {
+        "tasks/c2/spool/grade",
+        "tasks/c2/spool/controls",
+        "tasks.c2.spool.grade",
+        "tasks.c2.spool.controls",
         "tasks/c2/amendment/grade",
         "tasks/c2/amendment/controls",
         "tasks/c2/routing/grade",
