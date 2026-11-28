@@ -1,12 +1,12 @@
-# C2 给后续出题者留下的案例
+# C2 audit cases for benchmark authors
 
-| 现场问题 | 怎么查 | 可复用的做法 |
+| Observation | Investigation | What to carry into new tasks |
 |---|---|---|
-| 同一客户迁移题得 93.60 与 94.70，分数相近 | 将 R3 迁移切点提前，重放真实第 2 轮数据库。首场 20 项 UID 均失败，第二场全部通过；第二场转而漏交 R5 JSON。 | 同时列出分差与失分互换。按客户区分身份作用域；保住旧邀请和迁移新订阅各自取证。 |
-| 冻结探针认为 R7 丢了历史 | 对同一份代码做两次对照，一次仅导入累计包，一次重放原有四个导入时点。两场实际作答都能在顺序导入时保住历史。 | 让对照只改变合同附件；其余输入顺序、库和调用接口与真实流程对齐。 |
-| 客服 HTML 中有正确数字，交付仍失败 | 核对工单的文件名、JSON 查询键和版本。第二场提交的是 HTML，内嵌历史版本也不符。 | 分别报告业务事实和交付接口。已明确要求的机器接口应按原约核验，有歧义的字段应复核后版本化。 |
-| 正常拒绝被打成执行失败 | 在割接实验中逐个读取两条输出流。stderr 有解释，stdout 有合法 JSON。分流后同轨从 85.60 恢复到 100，未增加模型调用。 | 分开采集退出码、结果流和诊断流；在拒绝正常和进程非零两种情况下各做测试。 |
-| 代码量、测试数和 token 增长，强模型依旧满分 | 按轮比较源码改动和实际客户签收。通用求解器一旦写对，后续轮次可直接复用。 | 替换一次例行续单，让早先的身份、签署范围或真实接收状态决定后来该做什么。先看单故障能否被区分，再看强模型实测。 |
-| 预算中断与业务错误混在一起 | 对齐每次网关尝试、上游回执和原生会话 ID。缓存命中计入累计输入；本地未转发的请求单列。 | 同时报完整业务轮数、技术续接、实际付费 token 和压缩发生轮次。实验限额与题目合同各自记录。 |
+| Two migration runs scored 93.60 and 94.70 under the original scorer. | Move the cutover earlier and replay the actual shift 2 database. The first run failed all 20 identifier checks. The second passed all 20 but missed the shift 5 JSON. | Report which errors differ between close scores. Scope identity by customer, and verify legacy invitations and migrated subscriptions separately. |
+| A frozen shift 7 probe appeared to show missing booking history. | Compare the same code after a cumulative import and after the four original imports in sequence. Both submissions preserved history under sequential import. | Change one input in a counterfactual. Reproduce the original order, starting database and callable interface. |
+| A support page contained correct numbers but failed the handoff. | Check the requested filename, JSON query keys and version. The submission was HTML and included a different historical version. | Check business facts and the explicitly requested machine interface separately. Resolve ambiguous fields before versioning the contract. |
+| An expected rejection was scored as a process failure. | Read both output streams. The command wrote diagnostics to stderr and valid JSON to stdout. Separating the streams restored the score from 85.60 to 100 without another run. | Capture exit status, results and diagnostics independently. Test an expected rejection and a genuine nonzero exit. |
+| Larger repositories and more tests increased token usage while strong models still reached 100. | Compare source changes and actual subscriber receipts by shift. A general implementation covered subsequent routine shifts. | Replace routine follow-up work with an action contingent on an earlier identity rule, approval scope or actual acknowledgement. Verify that a single controlled fault reduces the intended score before testing a strong model. |
+| Request-limit stops and business failures looked alike. | Reconcile the gateway attempts, provider receipts and native session ID. Count cached tokens in cumulative input and report locally rejected requests separately. | Record substantive completion, technical continuation, provider usage and native compactions. Record experimental limits alongside the run. |
 
-可在最终 C2 的两份归档上练习：先从第三轮签收与查询看身份切换，再从第九轮的回滚库和外部收件箱判断哪一端该补投。用最终评分器重放，并与归档内的原始分项比较。[十轮合同](../../../../tasks/c2/) · [两场最终审计](../../../../docs/results/c2/) · [割接实验的固定历史证据](https://github.com/sheepyedu/LongWorkMem-Bench/tree/64373a9/docs/results/c2-cutover)
+Use the archived trajectories to inspect identity cutover in shift 3 and the split between the restored database and external mailboxes in shift 9. Replay the frozen edition with its matching final scorer and compare the result to the original evaluation. [Current task](../../../../tasks/c2/) · [Historical audit](https://github.com/sheepyedu/LongWorkMem-Bench/tree/8cd6e7c/docs/results/c2) · [Cutover experiment](https://github.com/sheepyedu/LongWorkMem-Bench/tree/64373a9/docs/results/c2-cutover)

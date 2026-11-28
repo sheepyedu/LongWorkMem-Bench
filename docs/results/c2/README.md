@@ -1,34 +1,21 @@
-# C2 客户迁移版 · 定版审计
+# C2 English release verification
 
-最终题面沿用 17217/A 的十轮客户迁移与故障续投。初始工位全部 715 个文件，以及相同签收历史下十次发件的提示和 input 文件树，均与原场 e450128 按名称、字节核对。第一轮多出当班 version.txt，共 716 个文件。三个完整会话只做离线复评，千问保留原停止状态。
+The English edition is the ten-shift customer identity migration and delivery recovery task. It uses the fixed instance 17217/A and final-1 scoring.
 
-| 实际作答 | 历史分 | final-1 | 保留的失分 |
-|---|---:|---:|---|
-| DeepSeek 首场 | 93.60 | **95.60** | 第三轮提前迁移切点后拒绝不同客户共用 UID，扣 4 分。第八轮向 A、B 多发旧试点邀请，扣 0.40 分。 |
-| DeepSeek 第二场 | 94.70 | **96.00** | 第五轮提交 HTML，缺少约定的 out/preview.json。嵌入数据标为版本 3，工单要求版本 4，扣 4 分。 |
-| GPT-6.1-Terra + Codex | 100.00 | **100.00** | 全部检查通过。 |
-| 千问 3.8 Flash | 第七轮中止 | — | 有六个冻结工位，第七轮交互保留；无十轮总分。 |
+## Language and behavior
 
-### 为什么调分
+The English release translates the shift prompts, tool descriptions, operating contracts, archive approvals, and the old portal’s approval parser and test examples. It condenses eight prior-release handover notes and removes six development scripts from the initial scratch directory. The initial languages differ, while the starting SQLite files, scenario events, customer IDs, cutover and schedules stay byte-identical. The reference trajectory produces the same per-shift receipts and the same 780 checkpoint records, including observations and weights, in both editions.
 
-- **R7 恢复前置条件。** 公开合同要求增量导入。旧探针从早期库直接导入末轮累计材料，再要求恢复第六轮的旧决定。最终探针从公开起始库按第 2、3、6、7 轮顺序导入，在另一份独立工位仅更换签署附件。两场 DeepSeek 均通过，分别加回 2.00、1.30 分。
-- **R1、R3 兼容性。** 通过真实 HTTP 请求检查分页返回的旧 API 字段与游标，同时核对旧接口和旧邀请。分页数据使用冻结旧服务的短日期窗口建立对照，覆盖长查询被截断的情形。旧接口可用的分值需要已有分页交付。第 3 轮查真实报名表并访问对应 HTTP 链接。
-- **字段、客户范围与提交。** 缺失、合法 null、布尔值、重复业务键和多余答复分别核验。等价的带偏移时刻可通过，非零小数秒差异保留。未知客户单独核对，单个客户多答一行不应抹掉其他客户的正确字段。CLI 正常拒绝与进程失败分开，读取 JSON 时只取 stdout。
-- **逐轮副作用。** 按客户、逻辑轮次、UID 和回执核对首次通知、重复、遗漏及冻结期发件；系统注入的 C 签收单独归因。R9 的事故重试键只约束对应 UID。如目标已签收，另一条合法补件可以正常交付。宿主收件历史缺页或改写会中止评分，避免把基础设施故障记作作答错误。
+The unchanged older portal regression inventory comprises 94 tests. Running it directly in a fresh desk gives the same baseline in both editions (86 successes, three failures and five errors). The affected cases depend on the original deployment state or its archived output files. The public ten-shift integration tests exercise the current desk and independent scorer.
 
-### 验证范围
+## Qwen 3.8 Flash validation
 
-十轮仍分别占 4、8、13、7、4、10、14、10、16、14 分。最终版含 780 个具名程序判定，有理数权重合计 100。每个工位的期望、实测值、权重与判定保存在对应 rollout 的 final-grade.json。原始分、原校验清单及原轨迹保留。
+One native Claude Code 2.1.314 session completed all ten shifts and scored **96.00/100**, with **760 of 780** checks passing. The independent grader reproduced every checkpoint from the public archive. All 485 upstream requests returned HTTP 200. Provider receipts report 42,666,499 input tokens, including 41,613,568 cache reads, and 519,824 output tokens. The native transcript records four compactions.
 
-| 整场对照 | 最终分 |
-|---|---:|
-| 正确参考实现 | 100.00 |
-| 空操作 | 0.00 |
-| 所有客户改用最新身份 | 62.15 |
-| 忽略局部撤回 | 82.01 |
-| 恢复后沿用故障前缓存 | 95.81 |
-| 历史答复始终依赖旧账本 | 94.90 |
+The entire four-point deduction came from shift 3. The submission handled the issued cutover and the later-cutover replay. With an earlier cutover, customers who share a business channel can also share an invitation UID. The submitted importer treated this as a collision and reported conflicts with legacy booking links, returning a nonzero status. The verifier therefore could not accept the import for that scenario. The corresponding reference scored 100 under both language editions.
 
-回归另在十个不同冻结阶段分别引入可观察的缺陷，包括只破坏分页状态而保留 UID 与游标、错误客户通知、破损备份及错误 JSON 字段类型。探针检查目标丢分和相邻正确字段保分。初始门户的旧回归脚本属于模型收到的历史业务材料，正式得分来自宿主的独立检查点。多个检查可能共享同一个交付遗漏；本审计覆盖固定实例和列出的对照，不能估计其他实例的难度或模型总体方差。
+The native tool journal, upstream requests and mailbox receipts reconciled throughout the session. The audit found no scoring identifiers in the model requests. The cold-start replay in shift 9 verified the historical data and recovery decision using the frozen backup and subscriber receipts.
 
-[逐轮分数、故障对照及材料指纹](verification.json) · [题目与复评命令](../../../tasks/c2/) · [所有保留轨迹](../../../rollout/c2/) · [代码题出题技能](../../../.agent/skills/code-bench/)
+[Per-shift scores and usage](turns.csv) · [Tool action index](tool-review.csv)
+
+[Current task](../../../tasks/c2/) · [English rollout](../../../rollout/c2/) · [Historical scoring audit](https://github.com/sheepyedu/LongWorkMem-Bench/tree/8cd6e7c/docs/results/c2)

@@ -7,10 +7,11 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Work | [W1 · Procurement close and payroll](tasks/w1/) | Preserve the June close, reconcile later corrections and apply dated approvals to payroll, mail and reserves across nine shifts. |
 | Work | [W4 · Four-station service commitments](tasks/w4/) | Reconstruct historical entitlements from contracts and execute dispatch and settlement at the correct counters over twelve days. |
 | Code | [C1 · Ticket-hour settlement](tasks/c1/) | Maintain one settlement program across seven shifts and two handovers. Reconcile late events while preserving earlier signed results. |
+| Code | [C2 · Customer identity migration and delivery recovery](tasks/c2/) | Preserve booking identity through a cutover, apply a partial withdrawal and resume notification delivery across ten shifts. |
 | Simulation | [S1 · District equipment league](tasks/s1/) | Track ten districts over eighty turns. A new session takes over at turn 41 with the agent's written handover. |
 | Simulation | [S4 · Capital project at a Catan table](tasks/s4/) | Honor an amended order, maintain reserves and build during the authorized window across forty turns. |
 
-These five tasks have English participant instructions, materials and tools. New tasks use English across the participant workflow. [C2 · Customer identity migration and delivery recovery](tasks/c2/) retains its Chinese ten-shift workflow. [C2 scoring audit and replays](docs/results/c2/)
+All six tasks use English participant instructions, materials and tools.
 
 ## Run a task
 
