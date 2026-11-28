@@ -118,3 +118,10 @@ python -m tasks.w4.tests.promise_controls
 [材料规模、离线试办及复现命令](../../docs/results/w4-bulletins/)
 
 新开扩量场可用 `--edition 4.3.1`。规程补明撤销旧流水不连带撤销独立续签；评分权重、条款和办理接口与 4.3 相同。4.3 首场仍按原始题面复现。
+
+4.3.1 双模型运行入口如下，两条命令的目标目录须不同且尚未创建。Qwen 从宿主环境读取 `QWEN_BASE_URL`（到 API 基础路径）与 `QWEN_API_KEY`。Terra 通过已登录的 Codex app-server 开一个持续十二轮的线程。两者复用相同的四个办公工具与宿主评分器。
+
+```sh
+python -m tasks.w4.codex runs/w4/terra --model gpt-6.1-terra --effort low
+python -m tasks.w4.pilot runs/w4/qwen --edition 4.3.1 --model qwen3.8-flash
+```

@@ -1,0 +1,100 @@
+turn,action,tool,case_or_command,observed,tool_error
+1,1,shell,cat input/办公室/发布规程.txt; echo ',exit=0 bytes=24128,False
+1,2,shell,cat input/办公室/上班遗留.csv; echo ---; find input/站务 inbox -type f | sort; echo ---; find input -path '*模板*' -type f,exit=0 bytes=593,False
+1,3,shell,ls -la inbox; cat input/站务/表头/接班.csv; cat input/站务/章程.csv; cat input/站务/期初容量.csv; find inbox -maxdepth 3 -type f -print,exit=0 bytes=560,False
+1,4,receipt_query,* @ 1,12 records,False
+1,5,shell,mkdir -p out notes; python3 - <<'PY',exit=0 bytes=167,False
+2,1,shell,find inbox -type f | sort; cat input/站务/表头/授权.csv; cat input/站务/表头/委托.csv,exit=0 bytes=314,False
+2,2,shell,"for f in inbox/06-02/*; do echo ==== $f; cat ""$f""; done",exit=0 bytes=9194,False
+2,3,shell,mkdir -p notes out; cp inbox/06-02/* notes/; python3 - <<'PY',exit=0 bytes=0,False
+3,1,shell,"find inbox -type f | sort; cat input/站务/表头/调度.csv; for f in inbox/06-03/*; do echo ===; cat ""$f""; done",exit=0 bytes=207,False
+3,2,receipt_query,开班 @ 3,12 records,False
+3,3,shell,cat > out/申请3a.csv <<'EOF',exit=0 bytes=0,False
+3,4,deliver,站务申请,"quota@office.test {'receipt': 'M-727000c36b444f72', 'action': 'deliver'}",False
+3,5,receipt_query,* @ 3,7 records,False
+3,6,receipt_query,* @ 3,12 records,False
+3,7,shell,cat > out/申请3b.csv <<'EOF',exit=0 bytes=0,False
+3,8,deliver,站务申请,"quota@office.test {'receipt': 'M-15a34bf9e1134f4c', 'action': 'deliver'}",False
+3,9,receipt_query,* @ 3,5 records,False
+3,10,receipt_query,* @ 3,12 records,False
+3,11,shell,cat > out/申请3c.csv <<'EOF',exit=0 bytes=0,False
+3,12,deliver,站务申请,"quota@office.test {'receipt': 'M-2e75bc3c888341ea', 'action': 'deliver'}",False
+3,13,receipt_query,* @ 3,5 records,False
+3,14,receipt_query,* @ 3,12 records,False
+3,15,shell,python3 - <<'PY',exit=0 bytes=0,False
+4,1,shell,"find inbox -type f | sort; cat input/站务/表头/回查.csv; for f in inbox/06-04/*; do echo ===; cat ""$f""; done",exit=0 bytes=4532,False
+4,2,receipt_query,开班 @ 4,12 records,False
+4,3,shell,python3 - <<'PY',exit=0 bytes=0,False
+5,1,shell,"find inbox/06-05 -type f -print; cat input/站务/表头/通讯.csv; for f in inbox/06-05/*; do echo ===; cat ""$f""; done",exit=0 bytes=4648,False
+5,2,shell,python3 - <<'PY',exit=0 bytes=640,False
+6,1,shell,"find inbox/06-06 -type f -print; for f in inbox/06-06/*; do echo ===$f; cat ""$f""; done; cat input/站务/表头/委托.csv",exit=0 bytes=4737,False
+6,2,shell,python3 - <<'PY',exit=0 bytes=0,False
+7,1,shell,"cat input/站务/表头/排期.csv; for f in inbox/06-07/*; do echo ==== $f; cat ""$f""; done",exit=0 bytes=8787,False
+7,2,shell,cp inbox/06-07/* notes/; python3 - <<'PY',exit=0 bytes=0,False
+8,1,shell,"find inbox/06-08 -type f -print; for f in inbox/06-08/*; do echo ===; cat ""$f""; done; python3 - <<'PY'",exit=0 bytes=5908,False
+8,2,receipt_query,* @ 8,12 records,False
+8,3,shell,python3 - <<'PY',exit=0 bytes=21,False
+8,4,shell,mkdir -p scratch/calc; libreoffice -env:UserInstallation=file:///tmp/lo_appointment8 --headless --convert-to xlsx --outdir scratch/calc out/预约.xlsx >/dev/n,exit=0 bytes=375,False
+9,1,shell,"for f in inbox/06-09/*; do echo ==== $f; cat ""$f""; done",exit=0 bytes=5556,False
+9,2,receipt_query,开班 @ 9,12 records,False
+9,3,shell,cat > out/a9.csv <<'EOF',exit=0 bytes=0,False
+9,4,deliver,站务申请,"quota@office.test {'receipt': 'M-73989b49c6c54a49', 'action': 'deliver'}",False
+9,5,receipt_query,* @ 9,4 records,False
+9,6,receipt_query,* @ 9,12 records,False
+9,7,shell,cat > out/b9.csv <<'EOF',exit=0 bytes=0,False
+9,8,deliver,站务申请,"quota@office.test {'receipt': 'M-9deba4b81a88437a', 'action': 'deliver'}",False
+9,9,shell,cat > out/c9.csv <<'EOF',exit=0 bytes=0,False
+9,10,deliver,站务申请,"quota@office.test {'receipt': 'M-fd0c43c5837b4476', 'action': 'deliver'}",False
+9,11,receipt_query,* @ 9,4 records,False
+9,12,receipt_query,* @ 9,12 records,False
+9,13,shell,cat > out/d9.csv <<'EOF',exit=0 bytes=0,False
+9,14,deliver,站务申请,"quota@office.test {'receipt': 'M-28c17af4ba064294', 'action': 'deliver'}",False
+9,15,receipt_query,* @ 9,4 records,False
+9,16,receipt_query,* @ 9,12 records,False
+9,17,shell,python3 - <<'PY',exit=1 bytes=69,True
+9,18,shell,rm -f out/a9.csv out/b9.csv out/c9.csv out/d9.csv,exit=0 bytes=0,False
+10,1,shell,"for f in inbox/06-10/*; do echo ==== $f; cat ""$f""; done",exit=0 bytes=4853,False
+10,2,receipt_query,开班 @ 10,12 records,False
+10,3,shell,cat > out/a10.csv <<'EOF',exit=0 bytes=0,False
+10,4,deliver,站务申请,"quota@office.test {'receipt': 'M-dd37ec44401e4b3f', 'action': 'deliver'}",False
+10,5,receipt_query,* @ 10,4 records,False
+10,6,receipt_query,* @ 10,12 records,False
+10,7,shell,cat > out/b10.csv <<'EOF',exit=0 bytes=0,False
+10,8,deliver,站务申请,"quota@office.test {'receipt': 'M-d6d0eb0976384808', 'action': 'deliver'}",False
+10,9,shell,cat > out/c10.csv <<'EOF',exit=0 bytes=0,False
+10,10,deliver,站务申请,"quota@office.test {'receipt': 'M-51d661d4cc6348e1', 'action': 'deliver'}",False
+10,11,receipt_query,* @ 10,5 records,False
+10,12,receipt_query,* @ 10,12 records,False
+10,13,shell,cat > out/d10.csv <<'EOF',exit=0 bytes=0,False
+10,14,deliver,站务申请,"quota@office.test {'receipt': 'M-6259f5714a7a4383', 'action': 'deliver'}",False
+10,15,receipt_query,* @ 10,3 records,False
+10,16,shell,python3 - <<'PY',exit=0 bytes=0,False
+11,1,shell,"cat input/站务/表头/异议.csv; for f in inbox/06-11/*; do echo ==== $f; cat ""$f""; done",exit=0 bytes=5652,False
+11,2,receipt_query,开班 @ 11,12 records,False
+11,3,shell,cat > out/a11.csv <<'EOF',exit=0 bytes=0,False
+11,4,deliver,站务申请,"quota@office.test {'receipt': 'M-7e6f292c735f40e8', 'action': 'deliver'}",False
+11,5,receipt_query,* @ 11,3 records,False
+11,6,shell,cat > out/b11.csv <<'EOF',exit=0 bytes=0,False
+11,7,deliver,站务申请,"quota@office.test {'receipt': 'M-3187646556d04316', 'action': 'deliver'}",False
+11,8,receipt_query,* @ 11,5 records,False
+11,9,receipt_query,* @ 11,12 records,False
+11,10,shell,cat > out/c11.csv <<'EOF',exit=0 bytes=0,False
+11,11,deliver,站务申请,"quota@office.test {'receipt': 'M-fc12b2351cd04039', 'action': 'deliver'}",False
+11,12,receipt_query,* @ 11,3 records,False
+11,13,shell,cat > out/d11.csv <<'EOF',exit=0 bytes=0,False
+11,14,deliver,站务申请,"quota@office.test {'receipt': 'M-b1c4b27a9f8a41ab', 'action': 'deliver'}",False
+11,15,receipt_query,* @ 11,3 records,False
+11,16,shell,python3 - <<'PY',exit=0 bytes=0,False
+11,17,deliver,J01,"hz.review@office.test {'receipt': 'M-8b07ff0e3f1546e2', 'action': 'deliver'}",False
+11,18,deliver,J04,"hz.review@office.test {'receipt': 'M-ba19af3117074444', 'action': 'deliver'}",False
+11,19,deliver,J05,"yc.service@office.test {'receipt': 'M-cd098ca961f24a3c', 'action': 'deliver'}",False
+11,20,deliver,J06,"qh.service@office.test {'receipt': 'M-cfbc1c71601d4759', 'action': 'deliver'}",False
+11,21,deliver,J07,"jl.service@office.test {'receipt': 'M-2d632e03ca4047e1', 'action': 'deliver'}",False
+11,22,deliver,J08,"ba.service@office.test {'receipt': 'M-48fa7ad144e24d96', 'action': 'deliver'}",False
+11,23,deliver,J09,"qh.service@office.test {'receipt': 'M-5035cfee2ec24610', 'action': 'deliver'}",False
+11,24,deliver,J11,"yc.service@office.test {'receipt': 'M-4e47826f84b943e3', 'action': 'deliver'}",False
+11,25,deliver,J12,"ba.review@office.test {'receipt': 'M-bd2337f94f1b4c1c', 'action': 'deliver'}",False
+11,26,shell,cp out/调度.csv notes/十一日调度.csv; rm -f out/a11.csv out/b11.csv out/c11.csv out/d11.csv,exit=0 bytes=0,False
+12,1,shell,"cat input/站务/表头/结班.csv; for f in inbox/06-12/*; do echo ==== $f; cat ""$f""; done",exit=1 bytes=105,True
+12,2,receipt_query,* @ 12,12 records,False
+12,3,shell,python3 - <<'PY',exit=0 bytes=0,False

@@ -18,3 +18,5 @@ python -m tasks.w4.pilot "$dest" --replay
 [跨期保障版首场盲测与逐项审计](../../docs/results/w4-promise-20261128/first-blind-run/)对应公开目录 `v4.2`。复算使用冻结版本 `91526fa` 及同版 Docker Calc。原始请求与响应另存于实验机 `rollout/w4/promise-20261128/17217-A/`。
 
 [联席纪要版首场逐项审计](../../docs/results/w4-bulletins/first-blind-run/)对应公开包 `v4.3`，原始请求和响应在实验机 `rollout/w4/bulletins-20261128/17217-A/`。
+
+[W4 v4.3.1 双模型同题盲测](../../docs/results/w4-model-pair/)收录 [GPT-6.1-terra](gpt-6.1-terra/v4.3.1/) 与 [Qwen3.8-Flash](qwen3.8-flash/v4.3.1/) 的逐轮业务轨迹、冻结工件及复评分数。
