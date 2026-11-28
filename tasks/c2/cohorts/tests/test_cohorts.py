@@ -64,7 +64,7 @@ class Integration(unittest.TestCase):
             file.write_text(json.dumps(rows))
             new = grade(path)
             lost = [k for k, i in new["items"].items() if not i["passed"]]
-            self.assertEqual(lost, ["10/historical-file/A/Q29/2026-03-09/4/pending"])
+            self.assertEqual(lost, ["10/file-settled/A/Q29/2026-03-09/4/pending"])
 
     def test_real_mcp_and_restore_boundaries(self):
         with tempfile.TemporaryDirectory(dir=os.environ["C2_TEST_ROOT"]) as tmp:

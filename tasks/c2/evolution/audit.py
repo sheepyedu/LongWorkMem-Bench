@@ -10,7 +10,10 @@ from .scenario import PROMPTS, CHANNELS
 def examine(run, scores):
     from tasks.c2.cohorts import scenario as cohort
 
-    customer_run = scores.get("version") == cohort.SCORING_REVISION
+    customer_run = scores.get("version") in (
+        cohort.SCORING_REVISION,
+        cohort.LEGACY_REVISION,
+    )
     report = audit(
         run,
         prompts=cohort.PROMPTS if customer_run else PROMPTS,

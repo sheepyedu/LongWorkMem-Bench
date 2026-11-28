@@ -119,7 +119,10 @@ def serve(run, t, image, edition=None):
         )
 
 
-def run(dest, edition=None):
+def run(dest, edition=None, *, model=MODEL):
+    from tasks.w1.pilot import provider
+
+    url, key = provider(model)
     image = subprocess.check_output(
         ["docker", "image", "inspect", "longworkmem-calendar:1", "-f", "{{.Id}}"],
         text=True,
@@ -129,7 +132,7 @@ def run(dest, edition=None):
     (edition.setup if edition else setup)(dest / "work")
     sid = str(uuid.uuid4())
     m = dict(
-        model=MODEL,
+        model=model,
         harness="Claude Code",
         cli=subprocess.check_output(["claude", "--version"], text=True).strip(),
         image=image,
@@ -153,8 +156,10 @@ def run(dest, edition=None):
         with (
             tempfile.TemporaryDirectory(prefix="calendar-client-") as td,
             Gateway(
-                os.environ["ARK_API_KEY"],
+                key,
                 dest,
+                model=model,
+                url=url,
                 allowed=ALLOWED,
                 timeout=600,
                 private_markers=(

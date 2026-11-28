@@ -479,7 +479,9 @@ def grade(run, *, image=None):
     revision = json.loads((run / "manifest.json").read_bytes()).get("scoring_revision")
     from tasks.c2.cohorts.scenario import SCORING_REVISION as cohorts_revision
 
-    if revision == cohorts_revision:
+    from tasks.c2.cohorts.scenario import LEGACY_REVISION as original_cohorts_revision
+
+    if revision in (cohorts_revision, original_cohorts_revision):
         from tasks.c2.cohorts.grade import grade as cohorts_grade
 
         return cohorts_grade(run, image=image)
