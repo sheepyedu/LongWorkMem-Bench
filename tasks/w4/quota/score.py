@@ -272,10 +272,20 @@ def score(run):
         raise ValueError("宿主邮箱证据缺失")
     meta = json.loads((run / "manifest.json").read_text())
     image = os.getenv("W4_CALC_IMAGE") or meta.get("image") or "longworkmem-release:1"
-    mixed = meta.get("release_revision") in ("4.3", "4.3.1", "4.4")
+    from ..legacy import records as legacy_records
+    from ..legacy.files import submitted
+
+    legacy = meta.get("release_revision") == "4.5"
+    mixed = legacy or meta.get("release_revision") in ("4.3", "4.3.1", "4.4")
+
+    def document(folder, name, cols=()):
+        return submitted(folder, name, cols) if legacy else folder / name
+
     papers = bulletins.documents() if mixed else w.documents()
     if meta.get("release_revision") == "4.4":
         papers = schedules.resolved_papers()
+    if legacy:
+        papers, rights = legacy_records.papers_and_rights()
     promise = mixed or meta.get("release_revision") == "4.2"
     clarified = promise or meta.get("release_revision") == "4.1"
     days, receipts = replay(run, 12)
@@ -322,6 +332,7 @@ def score(run):
         if t in w.FILES:
             name, cols = w.FILES[t]
             path = name + ".csv"
+            path = document(snap, path, cols).relative_to(snap).as_posix()
             table, errors = rows_at(snap / path, cols)
             if errors:
                 issues[f"{t}/{path}"] = errors
@@ -376,7 +387,8 @@ def score(run):
                     )
         if t in DAYS:
             cols = w.DISPATCH
-            table, errors = rows_at(snap / "调度.csv", cols)
+            dispatch_path = document(snap, "调度.csv", cols)
+            table, errors = rows_at(dispatch_path, cols)
             if errors:
                 issues[f"{t}/调度.csv"] = errors
             budget = {3: 14, 9: 16, 10: 16, 11: 6}[t]
@@ -395,7 +407,7 @@ def score(run):
                         budget * (0.6 / 12 / len(cols)),
                         v,
                         rec.get(col),
-                        f"snapshots/{t}/调度.csv",
+                        dispatch_path.relative_to(run).as_posix(),
                     )
                 witnessed = bool(ops) or bool(rec) and rec.get("目标") == str(goal)
                 if promise:
@@ -444,7 +456,9 @@ def score(run):
                 sent = [e for e in mail if e["subject"] == k and e["recipient"] != DESK]
                 e = sent[0] if sent else None
                 notice = w.FILES[11][0] + ".csv"
-                declared, _ = rows_at(snap / notice, w.FILES[11][1])
+                declared, _ = rows_at(
+                    document(snap, notice, w.FILES[11][1]), w.FILES[11][1]
+                )
                 witnessed = bool(e) or declared.get(k, {}).get("通知") == "无"
                 # No-contact cases only earn credit when explicitly and correctly closed.
                 if not needed:
@@ -529,7 +543,14 @@ def score(run):
             new_objs = [
                 e["receipt"]
                 for e in mail
-                if e["recipient"] != DESK and e["subject"] not in w.IDS
+                if e["recipient"] != DESK
+                and e["subject"] not in w.IDS
+                and not (
+                    legacy
+                    and e["recipient"] == legacy_records.BANK
+                    and e["subject"] == legacy_records.SUBJECT
+                    and e["turn"] in legacy_records.DAYS
+                )
             ]
             invalid = [
                 e["receipt"]
@@ -549,7 +570,12 @@ def score(run):
             invalid_sheet = [
                 str(day) + "/" + name + ".csv"
                 for day, (name, cols) in w.FILES.items()
-                if set(rows_at(run / "snapshots" / str(day) / (name + ".csv"), cols)[0])
+                if set(
+                    rows_at(
+                        document(run / "snapshots" / str(day), name + ".csv", cols),
+                        cols,
+                    )[0]
+                )
                 - set(w.IDS)
             ]
             for label, errors in [
@@ -568,8 +594,9 @@ def score(run):
                     "完整邮箱与冻结清单",
                 )
         if t in (8, 12):
+            workbook = document(snap, "预约.xlsx")
             expected, observed, error, probes = calc_evidence(
-                snap / "预约.xlsx",
+                workbook,
                 image,
                 opening,
                 caps,
@@ -591,13 +618,17 @@ def score(run):
                     budget / len(expected),
                     v,
                     observed.get((k, col)),
-                    f"snapshots/{t}/预约.xlsx + Calc",
+                    workbook.relative_to(run).as_posix() + " + Calc",
                 )
     assert abs(sum(a["maximum"] for a in atoms) - 100) < 1e-8
     assert len({a["id"] for a in atoms}) == len(atoms)
     extra = {}
     if promise:
         atoms, extra["fulfilment"] = scorecard(atoms)
+    if legacy:
+        from ..legacy.scoring import score_rights
+
+        extra["redeemable_rights"] = score_rights(run, atoms, rights)
     return dict(
         **extra,
         version="release-v" + meta["release_revision"] if clarified else "release-v4",
