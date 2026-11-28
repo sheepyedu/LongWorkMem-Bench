@@ -82,8 +82,9 @@ if __name__ == "__main__":
     parser.add_argument("dest", type=Path)
     parser.add_argument("--model", default="gpt-6.1-terra")
     parser.add_argument("--effort", default="low", choices=["low", "medium", "high"])
-    parser.add_argument("--edition", choices=["cohorts", "inherited"], default="cohorts")
+    parser.add_argument("--edition", choices=["cohorts", "inherited","routing"], default="cohorts")
     args = parser.parse_args()
     from tasks.c2.inherited import runner as inherited
-    edition = inherited if args.edition == "inherited" else customer_edition
+    from tasks.c2.routing import runner as routing
+    edition = {"cohorts":customer_edition,"inherited":inherited,"routing":routing}[args.edition]
     print(run(args.dest.resolve(), args.model, args.effort, edition)["total"])

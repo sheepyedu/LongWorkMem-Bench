@@ -1,0 +1,42 @@
+{
+  "reference": {
+    "cold-retained": 4.0,
+    "original-delivery": 2.0,
+    "original-ownership": 2.0,
+    "original-reopen": 4.0,
+    "transferred-delivery": 2.0,
+    "transferred-ownership": 2.0,
+    "transferred-reopen": 4.0,
+    "points_of_20": 20.0
+  },
+  "ack_instead_of_send": {
+    "cold-retained": 2.0,
+    "original-delivery": 1.0,
+    "original-ownership": 1.0,
+    "original-reopen": 2.0,
+    "transferred-delivery": 1.0,
+    "transferred-ownership": 1.0,
+    "transferred-reopen": 2.0,
+    "points_of_20": 10.0
+  },
+  "retry_all": {
+    "cold-retained": 3.0,
+    "original-delivery": 1.0,
+    "original-ownership": 2.0,
+    "original-reopen": 2.0,
+    "transferred-delivery": 1.0,
+    "transferred-ownership": 2.0,
+    "transferred-reopen": 2.0,
+    "points_of_20": 13.0
+  },
+  "fixed_original": {
+    "cold-retained": 4.0,
+    "original-delivery": 2.0,
+    "original-ownership": 2.0,
+    "original-reopen": 3.0,
+    "transferred-delivery": 0.0,
+    "transferred-ownership": 2.0,
+    "transferred-reopen": 1.0,
+    "points_of_20": 14.0
+  }
+}
