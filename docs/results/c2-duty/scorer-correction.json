@@ -1,0 +1,10 @@
+{
+  "pre_correction_score": 97.500973,
+  "changed_checks": [
+    "03/freeze-scope/A",
+    "03/freeze-scope/D"
+  ],
+  "unchanged_weights": true,
+  "reason": "Round 3 says no deliveries today. Compare receipts to round 2 at each recipient, rather than requiring the cumulative ledger to be empty.",
+  "initial_crash": "real-settlement cardinality was checked before applying the protocol weights when some subscribers already held the correct invitation."
+}

@@ -74,9 +74,8 @@ def grade(run, image=None):
     im = image or m["image"]
     s = Scores()
     # Actual invitations and the crew guarantee are independently contracted deliverables.
-    original = assess_desks(run, im)
-    for k, v in original["items"].items():
-        s.items[k] = dict(v, weight=str(Fraction(v["weight"]) * Fraction(2, 5)))
+    original = assess_desks(run, im, Fraction(2, 5))
+    s.items.update(original["items"])
     world = Registry()
     with TemporaryDirectory(dir=os.getenv("C2_TEST_ROOT") or run.parent) as td:
         root = Path(td)
