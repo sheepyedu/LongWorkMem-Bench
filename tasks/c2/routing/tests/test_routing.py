@@ -36,6 +36,9 @@ class Release(unittest.TestCase):
                 after_release=controls.stage,
                 ledger_source=controls.accounted,
             )
+            self.assertIn(
+                "有缺件就当轮实发", (r / "snapshots/8/input/ticket.md").read_text()
+            )
             self.assertTrue((r / "snapshots/3/input/route-register.json").exists())
             self.assertFalse((r / "snapshots/4/input/route-register.json").exists())
             self.assertEqual(

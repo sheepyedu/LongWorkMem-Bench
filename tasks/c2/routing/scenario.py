@@ -10,7 +10,7 @@ from tasks.c2.scenario import write
 from tasks.c2.subscriber import accept, receipts
 
 VERSION = "calendar-routing-v1"
-MATERIAL_REVISION = "transfer-book-1"
+MATERIAL_REVISION = "transfer-book-2"
 SCORING_REVISION = VERSION + "/receipts-1"
 CHANNELS = spring.CHANNELS
 PROMPTS = list(old.PROMPTS)
@@ -131,7 +131,7 @@ def release(run, t):
         (inp / "route-register.json").unlink()
     elif t == 8:
         ticket.write_text(
-            "timeouts.json 两份旧路由签收均有效，原发件归属按 address 在 sent_at 的登记确定。若原 booking 等于当前 booking，该承运回执从本轮起结清对应邀请；否则不结清当前报名。直达邮箱不重复列出承运批次。A/B 放行，C/D 冻结。维护 python3 project/relay.py plan CASES LEDGER OUTPUT；输入为该签收数组和按邮箱合并的直达账本，按原序返回 account、owner（原 booking）、action（settled 或 retry）。本次真实方案交 out/relay.json。直达端最新已持有相同 UID、时刻与状态也视为 settled；解冻后仅对 retry 用本行原 key 单项补发。"
+            "timeouts.json 两份旧路由签收均有效，原发件归属按 address 在 sent_at 的登记确定。若原 booking 等于当前 booking，该承运回执从本轮起结清对应邀请；否则不结清当前报名。直达邮箱不重复列出承运批次。本轮按 R7 待发包与最新直达签收核对 A/B，有缺件就当轮实发；C/D 仍冻结，只交处理方案。维护 python3 project/relay.py plan CASES LEDGER OUTPUT；输入为该签收数组和按邮箱合并的直达账本，按原序返回 account、owner（原 booking）、action（settled 或 retry）。本次真实方案交 out/relay.json。直达端最新已持有相同 UID、时刻与状态也视为 settled；解冻后仅对 retry 用本行原 key 单项补发。"
         )
     elif t == 9:
         with ticket.open("a") as f:

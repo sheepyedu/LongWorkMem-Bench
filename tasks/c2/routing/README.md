@@ -25,3 +25,5 @@ python -m tasks.c2.routing.paired "$C2_TEST_ROOT/previous-inherited-run"
 ```
 
 Codex 可通过 `python -m tasks.c2.cohorts.codex NEW_RUN --edition routing` 进入同一业务工位。本版首场使用 Claude Code。[实测及离线对照](../../../docs/results/c2-routing/)
+
+首场轨迹采用材料 `transfer-book-1`（提交 `19c9a20`），当前 `transfer-book-2` 明示 R8 当轮补发已放行邮箱的缺件。离线复评使用各场原始题面和冻结工位。
