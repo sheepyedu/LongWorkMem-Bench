@@ -5,6 +5,7 @@ import csv
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+from .language import signer as notice_signer
 import tempfile
 
 from . import settlement
@@ -43,7 +44,7 @@ def ledger(inp, plan):
             schedule.append((r["day"], r["order"], [r]))
     auth = None
     if (inp / "handover.txt").exists():
-        auth = (inp / "handover.txt").read_text().replace("由 ", "signer is ").split("signer is ")[1].split()[0].rstrip(".")
+        auth = notice_signer((inp / "handover.txt").read_text())
     for key in groups.keys() | appeals.keys():
         legs = groups[key]
         valid = (
@@ -212,7 +213,7 @@ def grade_snapshot(run, backend, snapshot_dir):
             (5, "corrections", (8, 12, 4)),
             (6, "close", (3, 3, 2)),
         ]:
-            settlement.release(base, turn, m["variant"], m["seed"], m["level"])
+            settlement.release(base, turn, m["variant"], m["seed"], m["level"], language=m.get("language","zh"))
             snap = checkpoint_path(run, m, snapshot_dir, turn)
             if not snap.exists():
                 missing.append(turn)
@@ -292,13 +293,13 @@ def grade_snapshot(run, backend, snapshot_dir):
                 (hidden / "input").mkdir(parents=True)
                 for t in range(1, 7):
                     settlement.release(
-                        hidden, t, m["variant"], m["seed"] + 9023 + trial, m["level"]
+                        hidden, t, m["variant"], m["seed"] + 9023 + trial, m["level"], language=m.get("language","zh")
                     )
                 # The contract is the same one issued in this session; vary business data only.
                 old = (inp / "handover.txt").read_text()
                 new = (hidden / "input/handover.txt").read_text()
-                orig = old.replace("由 ", "signer is ").split("signer is ")[1].split()[0].rstrip(".")
-                issued = new.replace("由 ", "signer is ").split("signer is ")[1].split()[0].rstrip(".")
+                orig = notice_signer(old)
+                issued = notice_signer(new)
                 (hidden / "input/handover.txt").write_text(old)
                 for packet in (hidden / "input/packets").glob("corrections-*.jsonl"):
                     rows = [

@@ -86,7 +86,7 @@ def replay(run):
             for t in range(1, count + 1):
                 if task == "c1":
                     prompts[t] = pilot.release_turn(
-                        Path(tmp), t, PUBLIC_VARIANT, PUBLIC_SEED, 3, None, True
+                        Path(tmp), t, PUBLIC_VARIANT, PUBLIC_SEED, 3, None, True, language=meta.get("language","zh")
                     )
                     snapshot = run / "snapshots" / str(t)
                     if advanced.public_digest(

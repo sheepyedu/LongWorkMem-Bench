@@ -79,9 +79,9 @@ PY""".replace("PRIVATE", repr(private))
         (work / "scratch/probe.db").unlink(missing_ok=True)
 
 
-def release_turn(work, turn, variant, seed, level, window, rotate):
+def release_turn(work, turn, variant, seed, level, window, rotate, *, language="en"):
     from . import settlement
-    prompt = settlement.release(work, turn, variant, seed, level)
+    prompt = settlement.release(work, turn, variant, seed, level, language=language)
     if rotate and turn == 1:
         prompt += " New teams take over on shifts 5 and 7. They inherit only workspace files and notes. Preserve the original arrangements needed for later settlements."
     if rotate and turn in (5, 7):
@@ -93,6 +93,9 @@ def release_turn(work, turn, variant, seed, level, window, rotate):
         prompt += " The handover.txt notice is available only this shift. Retain the authority details for subsequent work."
     if turn == 3:
         (work / "input/handover.txt").unlink()
+    if language == "zh":
+        from .language import archived
+        return archived(prompt)
     return prompt
 
 

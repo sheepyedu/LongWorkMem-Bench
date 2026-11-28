@@ -59,6 +59,7 @@ def release(work, turn, variant, level, seed, *, erp_window=True):
 def release_english(work, turn, variant, level, seed, *, erp_window=False):
     from tasks.office_language.materials import publish
     from .english import prompt
+    work.mkdir(parents=True,exist_ok=True)
     publish(work, "w1", lambda original: release(original, turn, variant, level, seed, erp_window=erp_window))
     return prompt(turn,seed,level,erp_window)
 

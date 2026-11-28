@@ -7,7 +7,7 @@
 需要 Python 3.12、Claude Code 和 Docker。无网络业务容器生成各班公文并接收文本 JSON 单据，模型工具列表为空。DeepSeek 读取 ARK_API_KEY，千问读取宿主 DEEPSEEK_BASE_URL、DEEPSEEK_API_KEY。
 
 ```sh
-docker build -f tasks/s1/Circuit.Dockerfile -t longworkmem-circuit:1 .
+docker build -f tasks/s1/Circuit.Dockerfile -t longworkmem-circuit:en-v1 .
 S1_TEST_DOCKER=1 python -m unittest tasks.s1.tests.test_engine -v
 python -m tasks.s1.circuit runs/s1/example --models deepseek qwen
 python -m tasks.s1.circuit_review runs/s1/example/handover-Q2-D10-L2-17217-A-deepseek

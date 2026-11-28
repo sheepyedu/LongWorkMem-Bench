@@ -99,9 +99,15 @@ def publish(work, task, issue):
             if before.get(key)!=stamp:
                 target=work/cat.symbol(key)
                 project_file(path,target,cat)
+    retired_file=src.parent/"retired-public-paths.json"
+    retired=set(json.loads(retired_file.read_text())) if retired_file.is_file() else set()
+    retired.difference_update(cat.symbol(path) for path in after if path.startswith("inbox/"))
     for removed in before.keys()-after.keys():
         if removed.startswith(('input/','inbox/')):
-            (work/cat.symbol(removed)).unlink(missing_ok=True)
+            name=cat.symbol(removed)
+            (work/name).unlink(missing_ok=True)
+            if removed.startswith("inbox/"): retired.add(name)
+    retired_file.write_text(json.dumps(sorted(retired)))
     # Retired borrowing folders must also disappear, including from directory listings.
     for top in ('input','inbox'):
         for directory in sorted((work/top).rglob('*'),key=lambda p:len(p.parts),reverse=True):

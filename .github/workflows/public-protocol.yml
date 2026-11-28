@@ -16,7 +16,7 @@ jobs:
           python scripts/summarize_audit.py
           git diff --exit-code -- docs/results/advanced-audit-20261127/dispersion.csv docs/results/advanced-audit-20261127/stage-deviations.csv
       - run: |
-          docker build -f tasks/s1/Circuit.Dockerfile -t longworkmem-circuit:1 .
+          docker build -f tasks/s1/Circuit.Dockerfile -t longworkmem-circuit:en-v1 .
           S1_TEST_DOCKER=1 python -m unittest tasks.s1.tests.test_engine
       - run: |
           docker build -t longworkmem-calendar:1 -f tasks/c2/Dockerfile tasks/c2

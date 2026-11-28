@@ -99,7 +99,7 @@ class SettlementTests(unittest.TestCase):
                 inp = work / "input"
                 if turn == 2:
                     (work / "project/authority.txt").write_text(
-                        (inp / "handover.txt").read_text().split("由 ")[1].split()[0]
+                        (inp / "handover.txt").read_text().split("signer is ")[1].split()[0].rstrip(".")
                     )
                 if turn == 3:
                     (inp / "handover.txt").unlink()

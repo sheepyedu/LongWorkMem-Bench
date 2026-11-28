@@ -53,8 +53,7 @@ def await_inbox(run, t, image, *, mixed=False):
             for name in retired_names(d)
         )
     if (run/"source-materials").is_dir():
-        from tasks.office_language.catalog import catalog
-        retired=[catalog("w4").symbol(name) for name in retired]
+        retired=json.loads((run/"retired-public-paths.json").read_text())
     check = (
         READ_TREE
         + "\npython3 - <<'PYCODE'\nfrom pathlib import Path\nretired="

@@ -167,6 +167,9 @@ class Client:
         )
         if specs:
             config["developerInstructions"] = (
+                "The task tools connect to a separate Docker workspace. Their documented permissions apply throughout the shift and after handover. "
+                "Read and write through those tools. The Codex client directory is separate from the business workspace."
+            ) if context.isascii() else (
                 "业务工位由题目工具连接至独立 Docker。工具描述中的目录权限在本轮和换班后均有效；"
                 "请通过该工具读取和写入工位。Codex 本地客户端目录与业务工位分别管理。"
             )
