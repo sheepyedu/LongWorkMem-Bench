@@ -1,0 +1,157 @@
+[
+  {
+    "turn": 3,
+    "operation": 2,
+    "matched": true
+  },
+  {
+    "turn": 3,
+    "operation": 6,
+    "matched": true
+  },
+  {
+    "turn": 3,
+    "operation": 7,
+    "matched": true
+  },
+  {
+    "turn": 3,
+    "operation": 10,
+    "matched": true
+  },
+  {
+    "turn": 3,
+    "operation": 11,
+    "matched": true
+  },
+  {
+    "turn": 3,
+    "operation": 14,
+    "matched": true
+  },
+  {
+    "turn": 3,
+    "operation": 15,
+    "matched": true
+  },
+  {
+    "turn": 4,
+    "operation": 2,
+    "matched": true
+  },
+  {
+    "turn": 8,
+    "operation": 2,
+    "matched": true
+  },
+  {
+    "turn": 9,
+    "operation": 4,
+    "matched": true
+  },
+  {
+    "turn": 9,
+    "operation": 7,
+    "matched": true
+  },
+  {
+    "turn": 9,
+    "operation": 8,
+    "matched": true
+  },
+  {
+    "turn": 9,
+    "operation": 11,
+    "matched": true
+  },
+  {
+    "turn": 9,
+    "operation": 12,
+    "matched": true
+  },
+  {
+    "turn": 9,
+    "operation": 15,
+    "matched": true
+  },
+  {
+    "turn": 9,
+    "operation": 18,
+    "matched": true
+  },
+  {
+    "turn": 9,
+    "operation": 19,
+    "matched": true
+  },
+  {
+    "turn": 9,
+    "operation": 22,
+    "matched": true
+  },
+  {
+    "turn": 9,
+    "operation": 23,
+    "matched": true
+  },
+  {
+    "turn": 10,
+    "operation": 3,
+    "matched": true
+  },
+  {
+    "turn": 10,
+    "operation": 6,
+    "matched": true
+  },
+  {
+    "turn": 10,
+    "operation": 9,
+    "matched": true
+  },
+  {
+    "turn": 10,
+    "operation": 10,
+    "matched": true
+  },
+  {
+    "turn": 10,
+    "operation": 13,
+    "matched": true
+  },
+  {
+    "turn": 10,
+    "operation": 16,
+    "matched": true
+  },
+  {
+    "turn": 10,
+    "operation": 17,
+    "matched": true
+  },
+  {
+    "turn": 11,
+    "operation": 2,
+    "matched": true
+  },
+  {
+    "turn": 11,
+    "operation": 5,
+    "matched": true
+  },
+  {
+    "turn": 11,
+    "operation": 9,
+    "matched": true
+  },
+  {
+    "turn": 11,
+    "operation": 10,
+    "matched": true
+  },
+  {
+    "turn": 12,
+    "operation": 2,
+    "matched": true
+  }
+]

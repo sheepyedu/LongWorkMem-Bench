@@ -1,0 +1,21 @@
+{
+  "score": 93.8808,
+  "attempts": null,
+  "usage": {
+    "usage_updates": 104,
+    "tool_calls": 106,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 7065396,
+    "outputTokens": 17094,
+    "cachedInputTokens": 6959872,
+    "reasoningOutputTokens": 519,
+    "totalTokens": 7082490
+  },
+  "flags": [],
+  "actions": 106,
+  "rejected": 0,
+  "raw_files": 2325,
+  "raw_inventory_sha256": "deae0aef9d20f98633cf437fea3c1503e7357368c8c7cddedfee47072b408dee",
+  "ungrounded_receipts": []
+}
