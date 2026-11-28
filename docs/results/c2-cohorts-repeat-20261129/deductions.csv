@@ -1,0 +1,16 @@
+turn,atom,lost_points,expected,observed
+7,07/annex/v6/B/Q29/2026-03-09/utc,1/20,"""2026-03-09T18:00:00Z""","""missing"""
+7,07/annex/v6/B/scope,1/20,true,false
+7,07/annex/v6/C/Q29/2026-03-09/utc,1/20,"""2026-03-09T18:00:00Z""","""missing"""
+7,07/annex/v6/C/scope,1/20,true,false
+7,07/annex/v6/D/Q29/2026-03-09/utc,1/20,"""2026-03-09T18:00:00Z""","""missing"""
+7,07/annex/v6/D/scope,1/20,true,false
+7,07/annex-pair/D/v6,1,"[""2026-03-09T18:00:00Z"", ""2026-03-09T18:00:00Z""]","[""missing"", ""missing""]"
+5,05/support/A/uid,1/2,"""n-n-20260309""",null
+5,05/support/A/local,1/2,"""2026-03-09 13:45""",null
+5,05/support/B/uid,1/2,"""invite-b-32-20260309""",null
+5,05/support/B/local,1/2,"""2026-03-09 13:45""",null
+5,05/support/C/uid,1/2,"""s-n-20260309""",null
+5,05/support/C/local,1/2,"""2026-03-09 13:45""",null
+5,05/support/D/uid,1/2,"""invite-d-32-20260309""",null
+5,05/support/D/local,1/2,"""2026-03-09 13:45""",null
