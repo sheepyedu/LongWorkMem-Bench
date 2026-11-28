@@ -18,7 +18,9 @@ def examine(run, scores):
     from tasks.c2.spool.recovery import runner as checkpoint
     checkpoint_run = scores.get("version") == checkpoint.SCORING_REVISION
     from tasks.c2.lineage import scenario as lineage
-    branching = scores.get("version") == lineage.SCORING_REVISION
+    from tasks.c2.lineage.dispatch import desk as duty
+    staffing = scores.get("version") == duty.SCORING_REVISION
+    branching = staffing or scores.get("version") == lineage.SCORING_REVISION
     spooled = checkpoint_run or scores.get("version") == spool.SCORING_REVISION
     amended = scores.get("version") == amendment.SCORING_REVISION
     routed = scores.get("version") == routing.SCORING_REVISION
@@ -29,7 +31,7 @@ def examine(run, scores):
     )
     report = audit(
         run,
-        prompts=lineage.PROMPTS if branching else checkpoint.PROMPTS if checkpoint_run else spool.PROMPTS if spooled else amendment.PROMPTS if amended else routing.PROMPTS if routed else inherited.PROMPTS
+        prompts=duty.PROMPTS if staffing else lineage.PROMPTS if branching else checkpoint.PROMPTS if checkpoint_run else spool.PROMPTS if spooled else amendment.PROMPTS if amended else routing.PROMPTS if routed else inherited.PROMPTS
         if inherited_run
         else cohort.PROMPTS
         if customer_run
@@ -40,6 +42,9 @@ def examine(run, scores):
     private = set(scores["items"] if customer_run else scores["checks"]) | {
         "tasks/c2/spool/recovery/grade",
         "tasks/c2/spool/recovery/controls",
+        "tasks/c2/lineage/dispatch/grade",
+        "tasks/c2/lineage/dispatch/reference",
+        "tasks/c2/lineage/dispatch/oracle",
         "tasks/c2/lineage/grade",
         "tasks/c2/lineage/oracle",
         "tasks/c2/lineage/reference",

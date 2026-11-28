@@ -180,7 +180,10 @@ def grade(run, image=None):
         "complete",
     ) or [r["turn"] for r in m["turns"]] != list(range(1, 9)):
         raise ValueError("incomplete lineage session")
-    im = image or m["image"]
+    return assess_desks(run, image or m["image"])
+
+
+def assess_desks(run, im):
     s = Scores()
     world = World()
     qs = sc.targets()

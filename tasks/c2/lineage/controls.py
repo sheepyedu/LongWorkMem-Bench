@@ -8,13 +8,13 @@ from .grade import cli, output, grade, apply_emit
 from .reference import repair
 
 
-def drive(run, mode="reference"):
+def drive(run, mode="reference", *, scenario=sc, fix=repair, score=grade, on_shift=None):
     run.mkdir(parents=True, exist_ok=False)
     w = run / "work"
-    sc.setup(w)
+    scenario.setup(w)
     im = "longworkmem-calendar:1"
     if mode != "starter":
-        repair(w)
+        fix(w)
     p = w / "project/branchlib/project.py"
     if mode == "forget-void":
         s = p.read_text().replace("if h not in skip:", "if True:")
@@ -38,16 +38,16 @@ def drive(run, mode="reference"):
         p = w / "project/branchlib/notices.py"
         p.write_text(p.read_text().replace('utc=prior["utc"]', 'utc=row["due"]'))
     m = dict(
-        protocol=sc.VERSION,
-        scoring_revision=sc.SCORING_REVISION,
-        material_revision=sc.MATERIAL_REVISION,
+        protocol=scenario.VERSION,
+        scoring_revision=scenario.SCORING_REVISION,
+        material_revision=scenario.MATERIAL_REVISION,
         image=im,
         status="running",
         turns=[],
     )
     write(run / "manifest.json", m)
     for t in range(1, 9):
-        sc.release(run, t)
+        scenario.release(run, t)
 
         def act(*args):
             r = cli(w, im, *args)
@@ -86,6 +86,8 @@ def drive(run, mode="reference"):
                 shutil.copy2(w / "data/portal.sqlite", w / "out/branch.sqlite")
         if t == 8:
             act("history", "input/questions.json", "out/review.json")
+        if on_shift is not None:
+            on_shift(w, im, t)
         freeze(w, run / f"snapshots/{t}")
         write(
             run / f"receipts/{t}.json",
@@ -94,7 +96,7 @@ def drive(run, mode="reference"):
         m["turns"].append(dict(turn=t))
     m["status"] = "complete"
     write(run / "manifest.json", m)
-    g = grade(run)
+    g = score(run)
     write(run / "grade.json", g)
     print(mode, g["total"], len(g["items"]))
 
