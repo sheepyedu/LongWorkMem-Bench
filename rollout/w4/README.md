@@ -26,3 +26,5 @@ python -m tasks.w4.pilot "$dest" --replay
 [W4 v4.4 三模型实测](../../docs/results/w4-v44-three-models/)收录 [GPT-6.1-terra](gpt-6.1-terra/v4.4/)、[Qwen 3.8 Flash](qwen3.8-flash/v4.4/) 和 [DeepSeek 4.1 Flash](deepseek-v4.1-flash/v4.4/) 的公开轨迹与复评包。
 
 [W4 跨文档合同与实际交割](../../docs/results/w4-legacy/)收录 Terra 的两场冻结盲测。[v4.5 备选批文与迁移旧约](gpt-6.1-terra/v4.5/) · [v4.6 债权让与和解付](gpt-6.1-terra/v4.6/)
+
+W4 v4.6 的同题比较包括 [DeepSeek 4.1 Flash 轨迹](deepseek-v4.1-flash/v4.6/)、[Terra 轨迹](gpt-6.1-terra/v4.6/)和[跨期履约与用量对照](../../docs/results/w4-legacy/deepseek-v46.md)。

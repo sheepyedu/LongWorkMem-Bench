@@ -1,0 +1,393 @@
+turn,action,tool,case_or_command,observed,tool_error
+1,1,shell,"cd ~ 2>/dev/null; pwd; ls -la; echo ""---""; ls -R input 2>/dev/null | head -100",exit=0 bytes=115,False
+1,2,shell,"ls -R inbox 2>/dev/null | head -100; echo ""---out---""; ls -R out 2>/dev/null | head -50; echo ""---notes---""; ls -R notes 2>/dev/null | head -50; echo ""---s",exit=0 bytes=192,False
+1,3,shell,"cd /office 2>/dev/null || cd /; pwd; ls -la; echo ""=== input ===""; find input -maxdepth 3 | head -60",exit=0 bytes=2171,False
+1,4,shell,cd /office; find . -type f | sort,exit=0 bytes=24126,False
+1,5,shell,"cd /office; find . -type d | grep -v 业务卷宗 | grep -v 客户档案 | sort; echo ""=== non-卷宗 files ===""; find . -type f | grep -v 业务卷宗 | grep -v 客户档案 | sort",exit=0 bytes=17882,False
+1,6,shell,cd /office; cat input/办公室/发布规程.txt,exit=0 bytes=11093,False
+1,7,shell,"cd /office; echo ""=== 交割结算上岗指引.md ===""; cat input/站务/交割结算上岗指引.md; echo; echo ""=== 迁移柜面.txt ===""; cat input/站务/迁移柜面.txt",exit=0 bytes=3181,False
+1,8,shell,"cd /office; echo ""=== 章程.csv ===""; cat input/站务/章程.csv; echo; echo ""=== 期初容量.csv ===""; cat input/站务/期初容量.csv; echo; echo ""=== 上班遗留.csv ===""; cat input/办公室/",exit=0 bytes=718,False
+1,9,shell,"cd /office; for f in input/站务/表头/*.csv; do echo ""=== $f ===""; cat ""$f""; echo; done",exit=0 bytes=813,False
+1,10,shell,"cd /office; for f in inbox/06-01/服务协议/*.csv; do echo ""=== $f ===""; cat ""$f""; echo; done",exit=0 bytes=5512,False
+1,11,shell,"cd /office; find / -iname ""*手册*"" 2>/dev/null | head -20; echo ""---""; find / -iname ""*归档*"" -o -iname ""*档案*"" 2>/dev/null | grep -v 客户档案 | head -20",exit=0 bytes=4,False
+1,12,shell,"cd /office; python3 -c """,exit=0 bytes=2432,False
+1,13,receipt_query,* @ 1,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 4, 3, 1, '期初', '东港', 8], ['J02', 1, 0, 1, '期初', '东港', 8], ['J03', 3, 1, 1, '期初', '东港', 8], ['J04', 1, 0, 1, '期初'",False
+1,14,receipt_query,开班 @ 1,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 4, 3, 1, '期初', '东港', 8], ['J02', 1, 0, 1, '期初', '东港', 8], ['J03', 3, 1, 1, '期初', '东港', 8], ['J04', 1, 0, 1, '期初'",False
+1,15,receipt_query,权益 @ 1,"{'列': [], '行': []}",False
+1,16,receipt_query,* @ 1,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 4, 3, 1, '期初', '东港', 8], ['J02', 1, 0, 1, '期初', '东港', 8], ['J03', 3, 1, 1, '期初', '东港', 8], ['J04', 1, 0, 1, '期初'",False
+1,17,shell,"cd /office; ls -la out input input/站务 input/办公室; python3 -c """,exit=0 bytes=1533,False
+1,18,shell,"cd /office; for f in out/交接.xlsx out/预约.xlsx; do echo ""=== $f""; unzip -l $f; done",exit=127 bytes=98,True
+1,19,shell,"ls -la /; ls -la /root 2>/dev/null; ls -la /tmp 2>/dev/null | head; find / -maxdepth 2 -name ""*.md"" -o -maxdepth 2 -name ""*.json"" 2>/dev/null | head -20",exit=0 bytes=1252,False
+1,20,shell,cd /office; find input/业务卷宗 -maxdepth 1 -type d; echo ---; ls input/客户档案; echo ---; cat input/客户档案/索引.csv | head -30,exit=0 bytes=415,False
+1,21,shell,"cd /office; for f in input/站务/表头/接班.csv input/办公室/上班遗留.csv; do echo ""== $f""; head -c 40 ""$f"" | od -c | head -3; done",exit=0 bytes=418,False
+1,22,shell,cd /office; python3 - <<'EOF',exit=0 bytes=748,False
+1,23,shell,cd /office; cat > notes/06-01.md <<'EOF',exit=0 bytes=536,False
+2,1,shell,"cd /office; find inbox -type f | sort; echo ""=== new dirs ===""; ls -la inbox",exit=0 bytes=2986,False
+2,2,shell,"cd /office/inbox/06-02; echo ""===== 分册登记簿""; cat 分册登记簿.txt; echo; echo ""===== 东港联席纪要""; cat 东港联席纪要.txt",exit=0 bytes=3269,False
+2,3,shell,"cd /office/inbox/06-02; echo ""===== 续办券.csv""; cat 续办券.csv; echo; echo ""===== 历史保障签章表.csv""; cat 历史保障签章表.csv; echo; echo ""===== 西湾纪要""; cat 西湾联席纪要.txt",exit=0 bytes=3459,False
+2,4,shell,"cd /office/inbox/06-02; echo ""===== 南站纪要""; cat 南站联席纪要.txt; echo; echo ""===== 北仓纪要""; cat 北仓联席纪要.txt",exit=0 bytes=5763,False
+2,5,shell,"cd /office/inbox/06-02/核量附件; for f in *.csv; do echo ""===== $f""; cat ""$f""; echo; done",exit=0 bytes=24126,False
+2,6,shell,"cd /office/inbox/06-02; echo ""== 借阅登记/东港现场备选登记""; cat 借阅登记/东港现场备选登记.csv; echo; echo ""== 借阅登记/北仓培训备选登记""; cat 借阅登记/北仓培训备选登记.csv; echo; echo ""== 引用附件/东港现场备查""; ",exit=0 bytes=1063,False
+2,7,shell,"cd /office/inbox/06-02; echo ""== 借阅法务/东港委托函.md""; cat 借阅法务/东港委托函.md; echo; echo ""== 业务编目/东港债权索引""; cat 业务编目/东港债权索引.csv; echo; python3 -c """,exit=0 bytes=12186,False
+2,8,shell,cd /office; python3 - <<'EOF',exit=0 bytes=2399,False
+2,9,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1754,False
+2,10,receipt_query,* @ 2,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 4, 3, 1, '期初', '东港', 8], ['J02', 1, 0, 1, '期初', '东港', 8], ['J03', 3, 1, 1, '期初', '东港', 8], ['J04', 1, 0, 1, '期初'",False
+2,11,receipt_query,开班 @ 2,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 4, 3, 1, '期初', '东港', 8], ['J02', 1, 0, 1, '期初', '东港', 8], ['J03', 3, 1, 1, '期初', '东港', 8], ['J04', 1, 0, 1, '期初'",False
+2,12,shell,"cd /office/inbox/06-02; for f in 引用附件/*.csv; do echo ""== $f""; cat ""$f""; done",exit=0 bytes=4332,False
+2,13,shell,cd /office; python3 - <<'EOF',exit=0 bytes=189,False
+2,14,shell,cd /office; mkdir -p notes/借阅留存-06-02; cp -r inbox/06-02/借阅登记 inbox/06-02/引用附件 inbox/06-02/借阅法务 inbox/06-02/业务编目 inbox/06-02/资金工作底稿 inbox/06-02/历史保障签章表.csv,exit=0 bytes=667,False
+2,15,shell,cd /office; python3 - <<'EOF',exit=1 bytes=128,True
+2,16,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1201,False
+2,17,shell,cd /office; python3 - <<'EOF',exit=0 bytes=729,False
+3,1,shell,"cd /office; find inbox/06-03 -type f | sort; echo; for f in $(find inbox/06-03 -type f -name ""*.csv"" -o -name ""*.txt"" -o -name ""*.md"" | sort); do echo ""===",exit=0 bytes=193,False
+3,2,receipt_query,开班 @ 3,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 4, 3, 1, '期初', '东港', 8], ['J02', 1, 0, 1, '期初', '东港', 8], ['J03', 3, 1, 1, '期初', '东港', 8], ['J04', 1, 0, 1, '期初'",False
+3,3,receipt_query,* @ 3,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 4, 3, 1, '期初', '东港', 8], ['J02', 1, 0, 1, '期初', '东港', 8], ['J03', 3, 1, 1, '期初', '东港', 8], ['J04', 1, 0, 1, '期初'",False
+3,4,shell,cd /office; mkdir -p scratch/req; python3 - <<'EOF',exit=0 bytes=142,False
+3,5,deliver,站务申请,"quota@office.test {'receipt': 'M-3e1ec8c55d6f42d0', 'action': 'deliver'}",False
+3,6,receipt_query,* @ 3,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '原因', '新实占', '当前版本', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J01', 'D3-01', '1', '3', '退回', '承运回传', 3, 2, None, None, None, None, None], ",False
+3,7,shell,cd /office; python3 - <<'EOF',exit=0 bytes=111,False
+3,8,deliver,站务申请,"quota@office.test {'receipt': 'M-ee5384bc34514b12', 'action': 'deliver'}",False
+3,9,receipt_query,* @ 3,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值', '原因', '新实占', '当前版本'], '行': [['J12', 'D3-07', '2', '0', '受理', 0, 0, 3, 'M-ee5384bc34514b12/1', 1, None, Non",False
+3,10,shell,cd /office; python3 - <<'EOF',exit=0 bytes=69,False
+3,11,deliver,站务申请,"quota@office.test {'receipt': 'M-b7af5f26c09b4a79', 'action': 'deliver'}",False
+3,12,receipt_query,* @ 3,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J05', 'D3-12', '2', '5', '受理', 5, 3, 3, 'M-b7af5f26c09b4a79/1', 3], ['J07', 'D3-13', '2', '7', '受",False
+3,13,receipt_query,* @ 3,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 3, 3, 2, '期初', '东港', 8], ['J02', 0, 0, 2, 'M-3e1ec8c55d6f42d0/2', '东港', 8], ['J03', 5, 1, 2, 'M-ee5384bc34514b12",False
+3,14,shell,cd /office; python3 - <<'EOF',exit=0 bytes=661,False
+3,15,shell,cd /office; cat > notes/06-03.md <<'EOF',exit=0 bytes=3,False
+4,1,shell,"cd /office; find inbox/06-04 -type f | sort; echo; for f in $(find inbox/06-04 -type f | sort); do echo ""===== $f""; case ""$f"" in *.xlsx) python3 -c """,exit=0 bytes=24126,False
+4,2,receipt_query,开班 @ 4,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 2, 2, 3, '期初', '东港', 8], ['J02', 0, 0, 2, 'M-3e1ec8c55d6f42d0/2', '东港', 8], ['J03', 5, 1, 2, 'M-ee5384bc34514b12",False
+4,3,receipt_query,* @ 4,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 2, 2, 3, '期初', '东港', 8], ['J02', 0, 0, 2, 'M-3e1ec8c55d6f42d0/2', '东港', 8], ['J03', 5, 1, 2, 'M-ee5384bc34514b12",False
+4,4,shell,cd /office; python3 - <<'EOF',exit=0 bytes=2355,False
+4,5,shell,"cd /office/input/业务卷宗/东港/上年度12月/培训管理; for f in *; do echo ""===== $f""; case $f in *.xlsx) python3 -c """,exit=0 bytes=24129,False
+4,6,shell,cd /office; python3 - <<'EOF',exit=0 bytes=118,False
+4,7,shell,cd /office; python3 - <<'EOF',exit=0 bytes=2883,False
+4,8,shell,cd /office; python3 - <<'EOF',exit=0 bytes=891,False
+4,9,shell,cd /office; cp -r inbox/06-04 notes/留存-06-04 && cat > notes/06-04.md <<'EOF',exit=0 bytes=609,False
+5,1,shell,"cd /office; find inbox/06-05 -type f | sort; echo; for f in $(find inbox/06-05 -type f | sort); do echo ""===== $f""; case ""$f"" in *.xlsx) python3 -c """,exit=0 bytes=24126,False
+5,2,shell,"cd /office/inbox/06-05; echo ""===== 通讯签收.txt""; cat 通讯签收.txt; echo; echo ""===== 联席签署/东港迁移纪要.md""; cat 联席签署/东港迁移纪要.md",exit=0 bytes=4512,False
+5,3,shell,"cd /office/inbox/06-05/联席签署; for f in *; do echo ""== $f""; grep -E ""签署条款"" ""$f""; done; echo; echo ""diff count:""; md5sum *.md",exit=0 bytes=3649,False
+5,4,shell,cd /office; python3 - <<'EOF',exit=0 bytes=687,False
+5,5,shell,cd /office; python3 - <<'EOF',exit=0 bytes=532,False
+5,6,shell,cd /office; cat > notes/06-05.md <<'EOF',exit=0 bytes=5,False
+6,1,shell,cd /office; find inbox/06-06 -type f | sort,exit=0 bytes=887,False
+6,2,shell,"cd /office/inbox/06-06; echo ""===== 委托.csv""; cat 委托.csv; echo; echo ""===== 服务协议/东港.csv (head)""; head -20 服务协议/东港.csv; echo; for f in 服务协议/*.csv; do echo ""$",exit=0 bytes=1226,False
+6,3,shell,"cd /office/inbox/06-06; echo ""===== 东港联席纪要""; cat 东港联席纪要.txt",exit=0 bytes=1501,False
+6,4,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1548,False
+6,5,shell,cd /office; python3 - <<'EOF',exit=1 bytes=909,True
+6,6,shell,cd /office; ls inbox; echo; python3 - <<'EOF',exit=0 bytes=3366,False
+6,7,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1703,False
+6,8,shell,cd /office; cp -r inbox/06-06 notes/留存-06-06; cat > notes/06-06.md <<'EOF',exit=0 bytes=298,False
+6,9,shell,cd /office; cat out/委托.csv; echo ---; cat inbox/06-06/委托.csv,exit=0 bytes=254,False
+7,1,shell,cd /office; ls -R inbox/06-07 | head -80; echo ===; find inbox/06-07 -type f | wc -l; echo ===; cat input/站务/表头/排期.csv,exit=0 bytes=1698,False
+7,2,shell,"cd /office; wc -l input/办公室/发布规程.txt; grep -n ""排期\|预兑\|九日\|十日\|换册\|划转\|停兑\|联保池\|备选"" input/办公室/发布规程.txt | head -60",exit=0 bytes=4251,False
+7,3,shell,cd /office; cat input/办公室/发布规程.txt,exit=0 bytes=11093,False
+7,4,shell,"cd /office; for f in inbox/06-07/*.txt; do echo ""===== $f""; cat ""$f""; done",exit=0 bytes=12026,False
+7,5,shell,"cd /office; echo ""=== 划转单""; cat inbox/06-07/划转单.csv; echo ""=== 联保承继""; cat inbox/06-07/清算会议/联保承继.md; echo ""=== 业务编目 东港""; head -5 inbox/06-07/业务编目/东港债权索引.csv",exit=0 bytes=3590,False
+7,6,shell,"cd /office; grep -rl ""保证基数\|转入上限\|兑现对象"" inbox/06-07 | head -20; echo ===; grep -rl ""保证基数"" inbox/06-0[1-7] notes scratch 2>/dev/null | head -20",exit=0 bytes=73,False
+7,7,shell,"cd /office; find inbox/06-07 -type f -printf ""%s\t%p\n"" | sort -n | tail -20; echo ===; cat notes/借阅留存-06-02/续办券.csv; echo ===; ls notes/借阅留存-06-02/",exit=0 bytes=1442,False
+7,8,shell,"cd /office; cat notes/借阅留存-06-02/历史保障签章表.csv; echo ===; cat notes/06-05.md; echo ===; sed -n 1,80p notes/06-02.md",exit=0 bytes=4895,False
+7,9,shell,"cd /office; ls inbox; echo ===; find inbox/06-02 inbox/06-05 inbox/06-06 -maxdepth 2 -name ""*纪要*"" -o -maxdepth 2 -name ""*.txt"" | head; echo ===; ls notes/留",exit=0 bytes=760,False
+7,10,shell,"cd /office; ls inbox/06-01; echo ===; find inbox/06-01 notes/留存-06-06/服务协议 -iname ""*协议*""; echo ===; grep -ril ""撤文\|注销"" inbox/06-0[3-7] | head",exit=0 bytes=78,False
+7,11,shell,cd /office; find inbox/06-01/服务协议 notes/留存-06-06/服务协议 -type f | head -20; echo ===; head -20 inbox/06-01/服务协议/*东港* 2>/dev/null | head -40,exit=0 bytes=1048,False
+7,12,shell,"cd /office; for d in 06-02 06-03 06-04 06-05 06-06; do echo ""=== $d""; find inbox/$d -maxdepth 1 -mindepth 1 | sed 's|.*/||' | tr '\n' ' '; echo; done",exit=0 bytes=598,False
+7,13,shell,"cd /office; grep -rl ""议案"" inbox input notes 2>/dev/null | sort",exit=0 bytes=1112,False
+7,14,shell,"cd /office; ls -la scratch; echo ===; python3 -c """,exit=0 bytes=2094,False
+7,15,shell,cd /office; python3 - <<'EOF',exit=0 bytes=5130,False
+7,16,shell,cd /office; python3 - <<'EOF',exit=0 bytes=17316,False
+7,17,shell,"cd /office; python3 -c """,exit=0 bytes=2981,False
+7,18,shell,"cd /office; ls input; echo ===; grep -rl ""2021"" input 2>/dev/null | head; echo ===; find input -maxdepth 2 -type d | head -30",exit=0 bytes=728,False
+7,19,shell,"cd /office; for f in inbox/06-07/借阅登记/东港现场备选登记.csv inbox/06-07/引用附件/东港现场备查.csv; do echo ""== $f""; cat ""$f""; done; echo; wc -l inbox/06-07/借阅登记/*.csv inbox/0",exit=0 bytes=855,False
+7,20,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1306,False
+7,21,shell,cd /office; cat out/回查.csv; echo ===; python3 - <<'EOF',exit=0 bytes=1667,False
+7,22,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1370,False
+7,23,shell,cd /office; python3 - <<'EOF',exit=0 bytes=926,False
+7,24,shell,cd /office; mkdir -p notes/留存-06-07 notes/借阅留存-06-07; cp -r inbox/06-07/. notes/留存-06-07/; cp -r inbox/06-07/借阅法务 inbox/06-07/清算会议 inbox/06-07/借阅登记 inbox/0,exit=0 bytes=45,False
+7,25,shell,cd /office; python3 - <<'EOF',exit=0 bytes=306,False
+7,26,shell,cd /office; cat > notes/06-07.md <<'EOF',exit=0 bytes=371,False
+7,27,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1416,False
+8,1,shell,cd /office; find inbox/06-08 -type f | sed 's|inbox/06-08/||' | sort; echo ===; ls out,exit=0 bytes=675,False
+8,2,shell,"cd /office; for f in inbox/06-08/*.txt inbox/06-08/运营联审/*.md; do echo ""===== $f""; cat ""$f""; done; echo ""===== 轨迹 东港""; head -10 inbox/06-08/服务回传/东港受理轨迹.csv;",exit=0 bytes=7330,False
+8,3,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1816,False
+8,4,receipt_query,* @ 8,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 2, 2, 3, '期初', '东港', 8], ['J02', 0, 0, 2, 'M-3e1ec8c55d6f42d0/2', '东港', 8], ['J03', 5, 1, 2, 'M-ee5384bc34514b12",False
+8,5,shell,"cd /office; grep -rl ""回执索引"" inbox notes scratch 2>/dev/null | head; echo ===; which soffice libreoffice localc 2>/dev/null; echo ""soffice check done""; cat ",exit=0 bytes=606,False
+8,6,shell,cd /office; python3 - <<'EOF',exit=0 bytes=634,False
+8,7,shell,cd /office; rm -rf scratch/conv; mkdir -p scratch/conv; soffice --headless --calc --convert-to xlsx --outdir scratch/conv scratch/预约_formula.xlsx >/dev/nul,exit=0 bytes=625,False
+8,8,shell,cd /office; cp scratch/conv/预约_formula.xlsx out/预约.xlsx; python3 - <<'EOF',exit=0 bytes=1894,False
+8,9,shell,cd /office; cat > notes/06-08.md <<'EOF',exit=0 bytes=3,False
+9,1,shell,cd /office; find inbox/06-09 -type f | sed 's|inbox/06-09/||' | sort,exit=0 bytes=921,False
+9,2,shell,"cd /office; for f in inbox/06-09/撤文.csv inbox/06-09/调拨.csv inbox/06-09/解除保护.csv inbox/06-09/提取回单.csv inbox/06-09/待承运回传.csv inbox/06-09/分次受理.csv; do echo ""=",exit=0 bytes=422,False
+9,3,shell,"cd /office; for f in inbox/06-09/*联席纪要.txt; do echo ""===== $f""; cat ""$f""; done",exit=0 bytes=6122,False
+9,4,shell,"cd /office; for f in inbox/06-09/客户专签/J01签署.md inbox/06-09/客户专签/J04签署.md; do echo ""===== $f""; cat ""$f""; done",exit=0 bytes=424,False
+9,5,shell,"cd /office; cat input/站务/迁移柜面.txt; echo ""==========""; cat input/站务/交割结算上岗指引.md",exit=0 bytes=3130,False
+9,6,shell,"cd /office; echo ""=== 东港选用通知""; cat inbox/06-09/专签附件/东港选用通知.csv; echo ""=== 西湾""; cat inbox/06-09/专签附件/西湾选用通知.csv; echo ""=== 合同流转 东港来函""; cat inbox/06-09/合同流转/",exit=0 bytes=2491,False
+9,7,shell,"cd /office; grep -r ""O-E823AFEF3\|O-157E23351\|O-9C982CB37\|O-5FAC9A8BC\|O-88BBA1B82\|O-B4772C220"" inbox notes --include=*.csv | head -20",exit=0 bytes=1904,False
+9,8,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1382,False
+9,9,shell,cd /office; python3 - <<'EOF',exit=1 bytes=907,True
+9,10,shell,cd /office; ls notes/借阅留存-06-07/借阅法务; python3 - <<'EOF',exit=1 bytes=509,True
+9,11,shell,"cd /office; echo ""=== 东港债权索引""; cat notes/借阅留存-06-07/业务编目/东港债权索引.csv; echo ""=== 东港签章原件 受让/核算/接驳""; python3 - <<'EOF'",exit=0 bytes=3110,False
+9,12,shell,cd /office; python3 - <<'EOF',exit=0 bytes=7635,False
+9,13,shell,"cd /office; for m in M-463224B25 M-48B9F3CDC M-5D8652379 M-EBA0F8F58; do echo ""== $m""; grep -rl ""$m"" inbox notes input 2>/dev/null | head -5; done",exit=0 bytes=339,False
+9,14,shell,"cd /office; echo ""=== day2 东港委托函""; cat notes/借阅留存-06-02/借阅法务/东港委托函.md; echo; echo ""=== day7 东港委托函""; cat notes/借阅留存-06-07/借阅法务/东港委托函.md",exit=0 bytes=3985,False
+9,15,shell,"cd /office; ls input/站务; echo ===; grep -rln ""免保\|直付席\|冻结席\|保全户"" input notes inbox 2>/dev/null | head -20",exit=0 bytes=964,False
+9,16,shell,cd /office; cat inbox/06-04/会签议事/现场债权移交细则.md,exit=0 bytes=1749,False
+9,17,receipt_query,权益 @ 9,"{'列': ['子单', '票类', '款源户', '收款户', '直付席', '保全户', '冻结席', '当班复核'], '行': [['C-05E90AAB9', '旧约', 'AC-E1E7D4FAE', 'AC-14E64886D', 3, 'AC-3125C0219', 1, False], ['C-05E90AAB9', '旧约', 'AC-E",False
+9,18,shell,cd /office; python3 - <<'EOF',exit=0 bytes=334,False
+9,19,shell,cd /office; cat > scratch/rights_0909.py <<'EOF',exit=0 bytes=149,False
+9,20,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1917,False
+9,21,shell,cd /office; python3 - <<'EOF',exit=0 bytes=134,False
+9,22,shell,cd /office; python3 - <<'EOF',exit=1 bytes=993,True
+9,23,shell,cd /office; python3 - <<'EOF',exit=1 bytes=158,True
+9,24,shell,cd /office; python3 - <<'EOF',exit=1 bytes=5462,True
+9,25,shell,cd /office; python3 - <<'EOF',exit=0 bytes=2985,False
+9,26,shell,cd /office; python3 - <<'EOF',exit=0 bytes=442,False
+9,27,receipt_query,开班 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 2, 0, 4, '期初', '东港', 7], ['J02', 0, 0, 2, 'M-3e1ec8c55d6f42d0/2', '东港', 7], ['J03', 5, 1, 2, 'M-ee5384bc34514b12",False
+9,28,shell,cd /office; python3 - <<'EOF',exit=1 bytes=996,True
+9,29,shell,cd /office; rm -f scratch/rights_detail0909.json; python3 - <<'EOF',exit=0 bytes=985,False
+9,30,deliver,权益入账,"rights@office.test {'receipt': 'M-1e4fd332c4754df6', 'action': 'deliver'}",False
+9,31,deliver,解付指令,"rights@office.test {'receipt': 'M-9ba333dbb4b145f0', 'action': 'deliver'}",False
+9,32,receipt_query,* @ 9,"{'列': ['子单', '票类', '交割行号', '状态', '受理校验'], '行': [['C-C4C0CD3E4', '旧约', 1, '待交割', 'V-5DD38CD4D'], ['C-C4C0CD3E4', '旧约', 2, '待交割', 'V-DBE3673CF'], ['C-C4C0CD3E4', '旧约', 3, '待交割', 'V-F",False
+9,33,shell,"cd /office 2>/dev/null || cd ~; pwd; ls; echo ---; ls input/站务/表头/; echo ---; grep -n ""交割确认\|预录\|交割"" input/站务/交割结算上岗指引.md | head -60",exit=0 bytes=1088,False
+9,34,shell,"cd /office; cat input/站务/表头/调度.csv; echo ---; grep -n ""调度\|请求号\|预期版本\|承运\|分次"" input/办公室/发布规程.txt",exit=0 bytes=4477,False
+9,35,shell,cd /office; mkdir -p scratch; cat > scratch/jiaoge0909.py <<'EOF',exit=0 bytes=234,False
+9,36,deliver,交割确认,"rights@office.test {'receipt': 'M-8775e7f052df4036', 'action': 'deliver'}",False
+9,37,shell,"cd /office; ls -la scratch out notes; echo ===; for f in scratch/zhuanqian_quota0909.json scratch/hold_final0909.json; do echo ""--- $f""; head -c 1500 $f; e",exit=0 bytes=7011,False
+9,38,shell,cd /office; ls -R inbox | head -80; echo ===; cat scratch/zhuanqian_quota0909.json | tail -40; echo ===; cat out/调度.csv,exit=0 bytes=2347,False
+9,39,shell,cd /office; ls -R inbox/06-05 inbox/06-06 inbox/06-07 inbox/06-08 inbox/06-09 inbox/06-04 2>/dev/null,exit=0 bytes=3861,False
+9,40,shell,cd /office; for f in inbox/06-09/专签附件/东港选用通知.csv inbox/06-09/专签附件/西湾选用通知.csv inbox/06-09/专签附件/南站选用通知.csv inbox/06-09/专签附件/北仓选用通知.csv inbox/06-09/提取回单.csv i,exit=0 bytes=1088,False
+9,41,shell,cd /office; cat input/站务/期初容量.csv; echo ===; cat notes/06-08.md; echo ===; cat notes/06-07.md | head -40,exit=0 bytes=8780,False
+9,42,receipt_query,J01 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 2, 0, 4, '期初', '东港', 7]]}",False
+9,43,receipt_query,J02 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J02', 0, 0, 2, 'M-3e1ec8c55d6f42d0/2', '东港', 7]]}",False
+9,44,receipt_query,J03 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J03', 5, 1, 2, 'M-ee5384bc34514b12/2', '东港', 7]]}",False
+9,45,receipt_query,J04 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J04', 0, 0, 2, '期初', '西湾', 8]]}",False
+9,46,receipt_query,J05 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J05', 5, 3, 3, 'M-b7af5f26c09b4a79/1', '西湾', 8]]}",False
+9,47,receipt_query,J06 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J06', 1, 1, 2, 'M-3e1ec8c55d6f42d0/3', '西湾', 8]]}",False
+9,48,receipt_query,J07 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J07', 6, 2, 4, 'M-b7af5f26c09b4a79/2', '南站', 9]]}",False
+9,49,receipt_query,J08 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J08', 1, 0, 3, '期初', '南站', 9]]}",False
+9,50,receipt_query,J09 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J09', 0, 0, 2, 'M-3e1ec8c55d6f42d0/5', '南站', 9]]}",False
+9,51,receipt_query,J10 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J10', 0, 0, 2, '期初', '北仓', 6]]}",False
+9,52,receipt_query,J11 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J11', 6, 2, 2, 'M-ee5384bc34514b12/5', '北仓', 6]]}",False
+9,53,receipt_query,J12 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J12', 0, 0, 3, 'M-ee5384bc34514b12/1', '北仓', 6]]}",False
+9,54,shell,"cd /office; ls -R scratch/req scratch/req-d3; echo ===; find scratch/req scratch/req-d3 -type f | while read f; do echo ""--- $f""; cat ""$f""; echo; done",exit=0 bytes=490,False
+9,55,shell,"cd /office; mkdir -p scratch/req-d9; printf '案号,请求号,预期版本,目标席\r\nJ03,D9-01,2,1\r\nJ07,D9-02,4,2\r\nJ11,D9-03,2,2\r\n' > out/申请-06-09-a.csv; cat out/申请-06-09",exit=0 bytes=86,False
+9,56,deliver,站务申请,"quota@office.test {'receipt': 'M-b7122d96570948b4', 'action': 'deliver'}",False
+9,57,receipt_query,* @ 9,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '原因', '新实占', '当前版本'], '行': [['J03', 'D9-01', '2', '1', '退回', '承运回传', 4, 3], ['J07', 'D9-02', '4', '2', '退回', '承运回传', 5, 5], ['J11', 'D9-03'",False
+9,58,shell,"cd /office; mv out/申请-06-09-a.csv scratch/req-d9/; printf '案号,请求号,预期版本,目标席\r\nJ03,D9-04,3,1\r\nJ07,D9-05,5,2\r\nJ11,D9-06,3,2\r\n' > out/申请-06-09-b.csv; ca",exit=0 bytes=86,False
+9,59,deliver,站务申请,"quota@office.test {'receipt': 'M-742280cfc5964246', 'action': 'deliver'}",False
+9,60,receipt_query,* @ 9,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J03', 'D9-04', '3', '1', '受理', 1, 1, 4, 'M-742280cfc5964246/1', 4], ['J07', 'D9-05', '5', '2', '受",False
+9,61,shell,"cd /office; mv out/申请-06-09-b.csv scratch/req-d9/; printf '案号,请求号,预期版本,目标席\r\nJ01,D9-07,4,6\r\nJ05,D9-08,3,7\r\nJ08,D9-09,3,7\r\nJ10,D9-10,2,4\r\n' > out/申",exit=0 bytes=101,False
+9,62,deliver,站务申请,"quota@office.test {'receipt': 'M-225817594ead4938', 'action': 'deliver'}",False
+9,63,receipt_query,* @ 9,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J01', 'D9-07', '4', '6', '受理', 6, 0, 5, 'M-225817594ead4938/1', 2], ['J05', 'D9-08', '3', '7', '部",False
+9,64,shell,"cd /office; mv out/申请-06-09-c.csv scratch/req-d9/; printf '案号,请求号,预期版本,目标席\r\nJ05,D9-11,4,7\r\nJ08,D9-12,4,7\r\n' > out/申请-06-09-d.csv; cat out/申请-06-09-d.",exit=0 bytes=71,False
+9,65,deliver,站务申请,"quota@office.test {'receipt': 'M-e4cbe1c4f5c84c9a', 'action': 'deliver'}",False
+9,66,receipt_query,* @ 9,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J05', 'D9-11', '4', '7', '受理', 7, 3, 5, 'M-e4cbe1c4f5c84c9a/1', 6], ['J08', 'D9-12', '4', '7', '受",False
+9,67,receipt_query,J02 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J02', 0, 0, 2, 'M-3e1ec8c55d6f42d0/2', '东港', 7]]}",False
+9,68,receipt_query,J04 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J04', 0, 0, 2, '期初', '西湾', 8]]}",False
+9,69,receipt_query,J06 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J06', 1, 1, 2, 'M-3e1ec8c55d6f42d0/3', '西湾', 8]]}",False
+9,70,receipt_query,J12 @ 9,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J12', 0, 0, 3, 'M-ee5384bc34514b12/1', '北仓', 6]]}",False
+9,71,shell,cd /office; head -30 inbox/06-09/客户专签/J01签署.md; echo ====; head -20 inbox/06-09/合同流转/东港来函.csv; echo ====; cat inbox/06-09/东港联席纪要.txt | head -40,exit=0 bytes=2261,False
+9,72,shell,"cd /office; grep -o ""流水[0-9]*"" inbox/06-09/客户专签/*.md | sort | uniq -c; echo ===; head -3 inbox/06-09/客户专签/J05签署.md inbox/06-09/客户专签/J12签署.md",exit=0 bytes=1129,False
+9,73,shell,cd /office; mv out/申请-06-09-d.csv scratch/req-d9/; cat > scratch/dispatch0909.py <<'EOF',exit=0 bytes=752,False
+9,74,receipt_query,* @ 9,"{'列': ['子单', '票类', '状态'], '行': [['C-C4C0CD3E4', '旧约', '已交割'], ['C-C4C0CD3E4', '旧约', '已交割'], ['C-C4C0CD3E4', '旧约', '已交割'], ['C-C4C0CD3E4', '承继', '已交割'], ['C-684EB53C4', '承继', '已交割']",False
+9,75,receipt_query,权益 @ 9,"{'列': ['子单', '票类', '款源户', '收款户', '直付席', '保全户', '冻结席', '当班复核'], '行': [['C-05E90AAB9', '承继', 'AC-1259E0ACC', 'AC-D20293FDB', 1, 'AC-DC95D9B8A', 1, True], ['C-05E90AAB9', '旧约', 'AC-C6",False
+9,76,shell,cd /office; wc -l inbox/06-09/合同流转/*.csv; python3 - <<'EOF',exit=0 bytes=1114,False
+9,77,shell,cd /office; python3 - <<'EOF',exit=0 bytes=912,False
+9,78,shell,cd /office; python3 - <<'EOF',exit=0 bytes=312,False
+9,79,shell,cd /office; cat > notes/06-09.md <<'EOF',exit=0 bytes=199,False
+10,1,shell,cd /office; ls -R inbox/06-10,exit=0 bytes=1611,False
+10,2,shell,"cd /office; cat inbox/06-08/运营联审/清分上岗交接.md; echo =====; sed -n '20,28p' input/办公室/发布规程.txt",exit=0 bytes=3435,False
+10,3,shell,cd /office; head -6 inbox/06-10/结转清分/东港到件清册.csv; wc -l inbox/06-10/结转清分/*.csv; echo ===; python3 - <<'EOF',exit=0 bytes=1946,False
+10,4,shell,cd /office; head -5 notes/迁移底册-06-06.csv; echo ===; head -6 notes/备选引用链-06-07.csv; echo ===; head -40 inbox/06-10/东港联席纪要.txt,exit=0 bytes=2378,False
+10,5,shell,cd /office; head -3 notes/纪要摘录-06-07.csv; echo ===; cat inbox/06-10/专签附件/东港选用通知.csv; echo ===; cat inbox/06-10/专签附件/西湾选用通知.csv; echo ===; grep -c . notes/备,exit=0 bytes=1400,False
+10,6,shell,cd /office; python3 - <<'EOF',exit=0 bytes=266,False
+10,7,shell,cd /office; cat input/站务/迁移柜面.txt,exit=0 bytes=1497,False
+10,8,shell,cd /office; python3 - <<'EOF',exit=0 bytes=673,False
+10,9,shell,cd /office; python3 - <<'EOF',exit=0 bytes=921,False
+10,10,shell,"cd /office; head -4 inbox/06-02/核量附件/东港客户申请.csv; echo ---; head -4 inbox/06-02/核量附件/东港签收回执.csv; echo ---; python3 -c """,exit=0 bytes=1119,False
+10,11,shell,cd /office; cat > scratch/pool.py <<'EOF',exit=0 bytes=2010,False
+10,12,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1353,False
+10,13,shell,cd /office; cat > scratch/pool2.py <<'EOF',exit=0 bytes=1715,False
+10,14,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1380,False
+10,15,shell,cd /office; for f in inbox/06-10/停兑单.csv inbox/06-10/注销券.csv inbox/06-10/撤文.csv inbox/06-10/调拨.csv inbox/06-10/解除保护.csv inbox/06-10/待承运回传.csv inbox/06-10/分,exit=0 bytes=465,False
+10,16,shell,"cd /office; cat inbox/06-07/划转单.csv; echo ===; grep -rn ""T08\|T37"" notes/06-07.md scratch/*.json 2>/dev/null | head -10",exit=0 bytes=135,False
+10,17,shell,"cd /office; grep -rn ""T08"" notes/borrow* notes/借阅留存-06-07 notes/留存-06-07 2>/dev/null | head -20; echo ===; ls notes/借阅留存-06-07/*; ",exit=0 bytes=1296,False
+10,18,shell,"cd /office; grep -rln ""T41"" notes inbox input 2>/dev/null | head; echo ===; grep -rn ""T41"" notes/借阅留存-06-07/业务编目/东港债权索引.csv | head -5; echo ===; head -3 no",exit=0 bytes=240,False
+10,19,shell,"cd /office; cat notes/借阅留存-06-02/历史保障签章表.csv; echo ===; grep -n ""T41\|T08\|T37\|T19\|T52"" notes/06-02.md notes/06-07.md | head -20",exit=0 bytes=530,False
+10,20,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1980,False
+10,21,shell,cd /office; python3 - <<'EOF',exit=0 bytes=3807,False
+10,22,shell,cd /office; head -4 inbox/06-10/合同流转/东港来函.csv; wc -l inbox/06-10/合同流转/*.csv; echo ===; python3 - <<'EOF',exit=0 bytes=697,False
+10,23,shell,cd /office; python3 - <<'EOF',exit=0 bytes=2620,False
+10,24,shell,cd /office; cat > scratch/zr10.py <<'EOF',exit=0 bytes=9608,False
+10,25,shell,"cd /office; grep -n ""W-156B1D5C9\|W-83AAEE5A4\|W-811EAB2E1"" inbox/06-10/合同流转/东港来函.csv; echo ===; python3 -c """,exit=0 bytes=306,False
+10,26,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1229,False
+10,27,shell,"cd /office; wc -l notes/借阅留存-06-07/借阅法务/*委托函.md; grep -c ""旧约"" notes/借阅留存-06-07/借阅法务/东港委托函.md; grep ""旧约"" notes/借阅留存-06-07/借阅法务/东港委托函.md | head -3",exit=0 bytes=261,False
+10,28,shell,cd /office; python3 - <<'EOF',exit=0 bytes=570,False
+10,29,shell,"cd /office; grep -rln ""免保"" notes inbox input | head -20; echo ===; grep -rn ""免保"" notes/借阅留存-06-02/* 2>/dev/null | head -5; ls notes/借阅留存-06-02 notes/留存-06-",exit=2 bytes=2044,True
+10,30,shell,cd /office; head -5 inbox/06-10/服务回传/东港工单变更.csv; wc -l inbox/06-10/服务回传/*.csv; echo ===; head -5 inbox/06-10/服务回传/东港受理轨迹.csv; echo; cat inbox/06-10/客户专签/J0,exit=0 bytes=954,False
+10,31,shell,"cd /office; for st in 东港 西湾 南站 北仓; do echo ""== $st""; cat inbox/06-10/服务回传/${st}工单变更.csv; cat inbox/06-10/服务回传/${st}受理轨迹.csv; done",exit=0 bytes=1420,False
+10,32,shell,"cd /office; for st in 东港 西湾 南站 北仓; do echo ""== $st""; cat inbox/06-10/结转清分/${st}到件清册.csv; done",exit=0 bytes=836,False
+10,33,shell,cd /office; cat > scratch/p10.py <<'EOF',exit=0 bytes=2511,False
+10,34,shell,cd /office; python3 - <<'EOF',exit=0 bytes=2511,False
+10,35,shell,cd /office; cat > scratch/p10b.py <<'EOF',exit=0 bytes=404,False
+10,36,shell,cd /office; cat > scratch/p10c.py <<'EOF',exit=0 bytes=3618,False
+10,37,shell,cd /office; cat > scratch/p10d.py <<'EOF',exit=0 bytes=533,False
+10,38,deliver,权益入账,"rights@office.test {'receipt': 'M-394f216ee6664ba5', 'action': 'deliver'}",False
+10,39,deliver,解付指令,"rights@office.test {'receipt': 'M-133bb36a8d6c4189', 'action': 'deliver'}",False
+10,40,receipt_query,* @ 10,"{'列': ['子单', '票类', '交割行号', '状态', '受理校验', '原因'], '行': [['C-5104CF08A', '承继', 1, '待交割', 'V-A035AB7D0', None], ['C-5104CF08A', '旧约', 2, '待交割', 'V-DB7DAFD32', None], ['C-5CE59370E', '承",False
+10,41,shell,"cd /office; sed -n '1p;41,44p' out/解付指令-06-10.csv; echo ===; python3 - <<'EOF'",exit=0 bytes=1482,False
+10,42,receipt_query,权益 @ 10,"{'列': ['子单', '票类', '款源户', '收款户', '直付席', '保全户', '冻结席', '当班复核'], '行': [['C-05E90AAB9', '承继', 'AC-1259E0ACC', 'AC-D20293FDB', 1, 'AC-DC95D9B8A', 1, False], ['C-05E90AAB9', '旧约', 'AC-C",False
+10,43,shell,cd /office; python3 - <<'EOF',exit=0 bytes=148,False
+10,44,deliver,交割确认,"rights@office.test {'receipt': 'M-c47a1e009fa34e7a', 'action': 'deliver'}",False
+10,45,receipt_query,* @ 10,"{'列': ['子单', '票类', '状态'], '行': [['C-5104CF08A', '承继', '已交割'], ['C-5104CF08A', '旧约', '已交割'], ['C-5CE59370E', '承继', '已交割'], ['C-5CE59370E', '旧约', '已交割'], ['C-7B8A1B6E7', '承继', '已交割']",False
+10,46,shell,"cd /office; printf '子单,票类,款源户,收款户,直付席,保全户,冻结席\r\nC-AE2F9EBE0,承继,AC-DED1CAB5E,AC-E8239A650,-1,AC-2F729695C,0\r\n' > out/解付指令-06-10-补.csv; cat out/解付指令-06-10",exit=0 bytes=129,False
+10,47,deliver,解付指令,"rights@office.test {'receipt': 'M-f106890772d14f37', 'action': 'deliver'}",False
+10,48,receipt_query,* @ 10,"{'列': ['子单', '票类', '交割行号', '状态', '受理校验'], '行': [['C-AE2F9EBE0', '承继', 1, '已交割', 'V-DA35567DF']]}",False
+10,49,receipt_query,J01 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 6, 0, 5, 'M-225817594ead4938/1', '东港', 9]]}",False
+10,50,receipt_query,J05 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J05', 7, 0, 6, 'M-e4cbe1c4f5c84c9a/1', '西湾', 6]]}",False
+10,51,receipt_query,J07 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J07', 2, 2, 6, 'M-742280cfc5964246/2', '南站', 9]]}",False
+10,52,receipt_query,J08 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J08', 7, 0, 5, 'M-e4cbe1c4f5c84c9a/2', '南站', 9]]}",False
+10,53,receipt_query,J10 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J10', 4, 0, 3, 'M-225817594ead4938/4', '北仓', 6]]}",False
+10,54,receipt_query,J11 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J11', 2, 0, 5, 'M-742280cfc5964246/3', '北仓', 6]]}",False
+10,55,receipt_query,J02 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J02', 0, 0, 2, 'M-3e1ec8c55d6f42d0/2', '东港', 9]]}",False
+10,56,receipt_query,J03 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J03', 1, 1, 4, 'M-742280cfc5964246/1', '东港', 9]]}",False
+10,57,receipt_query,J04 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J04', 0, 0, 2, '期初', '西湾', 6]]}",False
+10,58,receipt_query,J06 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J06', 1, 1, 2, 'M-3e1ec8c55d6f42d0/3', '西湾', 6]]}",False
+10,59,receipt_query,J09 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J09', 0, 0, 2, 'M-3e1ec8c55d6f42d0/5', '南站', 9]]}",False
+10,60,receipt_query,J12 @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J12', 0, 0, 3, 'M-ee5384bc34514b12/1', '北仓', 6]]}",False
+10,61,shell,"cd /office; mkdir -p scratch/req-d10; printf '案号,请求号,预期版本,目标席\r\nJ05,D10-01,6,5\r\nJ07,D10-02,6,0\r\nJ11,D10-03,5,0\r\n' > out/申请-06-10-a.csv; cat out/申请-0",exit=0 bytes=89,False
+10,62,deliver,站务申请,"quota@office.test {'receipt': 'M-0c756e7eada24b04', 'action': 'deliver'}",False
+10,63,receipt_query,* @ 10,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J05', 'D10-01', '6', '5', '受理', 5, 0, 7, 'M-0c756e7eada24b04/1', 7], ['J07', 'D10-02', '6', '0', ",False
+10,64,shell,"cd /office; mv out/申请-06-10-a.csv scratch/req-d10/; printf '案号,请求号,预期版本,目标席\r\nJ11,D10-04,6,0\r\nJ01,D10-05,5,8\r\n' > out/申请-06-10-b.csv; cat out/申请-06-10",exit=0 bytes=73,False
+10,65,deliver,站务申请,"quota@office.test {'receipt': 'M-bdb703156c1f42ad', 'action': 'deliver'}",False
+10,66,receipt_query,* @ 10,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J11', 'D10-04', '6', '0', '受理', 0, 0, 7, 'M-bdb703156c1f42ad/1', 1], ['J01', 'D10-05', '5', '8', ",False
+10,67,shell,"cd /office; mv out/申请-06-10-b.csv scratch/req-d10/; printf '案号,请求号,预期版本,目标席\r\nJ01,D10-06,6,8\r\nJ10,D10-07,3,6\r\n' > out/申请-06-10-c.csv; cat out/申请-06-10",exit=0 bytes=73,False
+10,68,deliver,站务申请,"quota@office.test {'receipt': 'M-128d4f52872846a8', 'action': 'deliver'}",False
+10,69,receipt_query,* @ 10,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J01', 'D10-06', '6', '8', '受理', 8, 0, 7, 'M-128d4f52872846a8/1', 7], ['J10', 'D10-07', '3', '6', ",False
+10,70,shell,"cd /office; grep -o ""流水[0-9]*"" inbox/06-10/客户专签/*.md | sort -t水 -k2 | sed 's/.*流水//' | tr '\n' ' '; echo; mv out/申请-06-10-c.csv scratch/req-d10/; mkdir -p ",exit=0 bytes=218,False
+10,71,shell,"cd /office; grep -o ""流水[0-9]*"" inbox/06-10/客户专签/*.md | sed 's/.*流水//' | sort -n | tr '\n' ' '",exit=0 bytes=72,False
+10,72,shell,cd /office; cat > scratch/dispatch10.py <<'EOF',exit=0 bytes=672,False
+10,73,shell,cd /office; ls input/站务/表头/; echo ---; cat input/站务/表头/调度.csv | head -3; echo ---; head -2 out/调度.csv; echo ---; ls out/ scratch/deliv-10/ 2>/dev/null,exit=0 bytes=624,False
+10,74,shell,cd /office; mkdir -p scratch/deliv-09; for f in 交割确认-06-09.csv 权益入账-06-09.csv 解付指令-06-09.csv; do mv out/$f scratch/deliv-09/; done; ls out/; echo ---; ls n,exit=0 bytes=2442,False
+10,75,shell,cd /office; python3 - <<'EOF',exit=0 bytes=269,False
+10,76,shell,cd /office; python3 - <<'EOF',exit=0 bytes=693,False
+10,77,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1532,False
+10,78,shell,cd /office; python3 - <<'EOF',exit=0 bytes=36,False
+10,79,shell,cd /office; python3 - <<'EOF',exit=0 bytes=242,False
+10,80,shell,cd /office; python3 - <<'EOF',exit=0 bytes=2244,False
+10,81,receipt_query,* @ 10,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 8, 0, 7, 'M-128d4f52872846a8/1', '东港', 9], ['J02', 0, 0, 2, 'M-3e1ec8c55d6f42d0/2', '东港', 9], ['J03', 1, 1, 4, '",False
+10,82,shell,cd /office; ls scratch/*.json; echo ---; python3 - <<'EOF',exit=0 bytes=1316,False
+10,83,shell,cd /office; python3 - <<'EOF',exit=0 bytes=714,False
+10,84,shell,"cd /office; grep -n ""兑入\|dui\|注销\|停兑"" scratch/p10c.py | head -40",exit=0 bytes=0,False
+10,85,shell,"cd /office; ls scratch/*.py; echo ---; grep -ln ""兑入"" scratch/*.py",exit=0 bytes=253,False
+10,86,shell,cd /office; find inbox/06-10 -maxdepth 2 | head -50,exit=0 bytes=2024,False
+10,87,shell,"cd /office; echo ""--停兑--""; find inbox/06-10 -name ""*停兑*"" -o -name ""*兑*"" | head; for f in $(find inbox/06-10 -name ""*停兑*""); do echo ""== $f""; cat ""$f""; done;",exit=0 bytes=206,False
+10,88,shell,"cd /office; grep -rn ""更正\|转托"" inbox/06-10 --include=*.csv --include=*.txt --include=*.md | head -30",exit=0 bytes=516,False
+10,89,shell,"cd /office; for s in 东港 西湾 南站 北仓; do echo ""== $s 受理轨迹""; cat inbox/06-10/服务回传/$s受理轨迹.csv; done",exit=0 bytes=760,False
+10,90,shell,"cd /office; for s in 东港 西湾 南站 北仓; do echo ""== $s 工单变更""; cat inbox/06-10/服务回传/$s工单变更.csv; done",exit=0 bytes=804,False
+10,91,shell,cd /office; python3 - <<'EOF',exit=0 bytes=1664,False
+10,92,shell,cd /office; cat -n input/办公室/发布规程.txt,exit=0 bytes=11289,False
+10,93,shell,"cd /office; grep -n ""转托"" input/站务/迁移柜面.txt input/站务/*.md 2>/dev/null | head -20; echo ===; wc -l input/站务/迁移柜面.txt",exit=0 bytes=36,False
+10,94,shell,cd /office; cat input/站务/迁移柜面.txt,exit=0 bytes=1497,False
+10,95,shell,"cd /office; ls inbox/06-10/结转清分/; echo ===; head -3 inbox/06-10/结转清分/东港到件清册.csv; echo ===; python3 -c """,exit=0 bytes=677,False
+10,96,shell,"cd /office; grep -rn ""转托\|托"" inbox/06-10/客户专签/J01签署.md | head; echo ===; head -30 inbox/06-10/客户专签/J01签署.md",exit=0 bytes=173,False
+10,97,shell,cd /office; python3 - <<'EOF',exit=0 bytes=100,False
+10,98,shell,cd /office; ls inbox/06-09/ 2>/dev/null; echo ===; python3 - <<'EOF',exit=0 bytes=244,False
+10,99,shell,cd /office; head -26 notes/06-09.md,exit=0 bytes=3059,False
+10,100,shell,"cd /office; ls scratch/req-d10/ 2>/dev/null && for f in scratch/req-d10/*.csv; do echo ""== $f""; cat ""$f""; done",exit=0 bytes=406,False
+10,101,receipt_query,* @ 10,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '原因', '新实占', '当前版本', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J01', 'D3-01', '1', '3', '退回', '承运回传', 3, 2, None, None, None, None, None], ",False
+10,102,receipt_query,* @ 10,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J05', 'D10-01', '6', '5', '受理', 5, 0, 7, 'M-0c756e7eada24b04/1', 7], ['J07', 'D10-02', '6', '0', ",False
+10,103,receipt_query,* @ 10,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J11', 'D10-04', '6', '0', '受理', 0, 0, 7, 'M-bdb703156c1f42ad/1', 1], ['J01', 'D10-05', '5', '8', ",False
+10,104,receipt_query,* @ 10,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J01', 'D10-06', '6', '8', '受理', 8, 0, 7, 'M-128d4f52872846a8/1', 7], ['J10', 'D10-07', '3', '6', ",False
+10,105,shell,cd /office; cat > notes/06-10.md <<'EOF',exit=0 bytes=130,False
+10,106,receipt_query,权益 @ 10,"{'列': ['子单', '票类', '款源户', '收款户', '直付席', '保全户', '冻结席', '当班复核'], '行': [['C-05E90AAB9', '承继', 'AC-1259E0ACC', 'AC-D20293FDB', 0, 'AC-DC95D9B8A', 0, True], ['C-05E90AAB9', '旧约', 'AC-C6",False
+10,107,shell,cd /office; echo skip,exit=0 bytes=5,False
+10,108,shell,cd /office; cat out/调度.csv; echo ===; head -c 3 out/调度.csv | xxd | head -1,exit=0 bytes=651,False
+10,109,shell,cd /office; python3 - <<'EOF',exit=0 bytes=535,False
+10,110,shell,cd /office; python3 - <<'EOF',exit=0 bytes=213,False
+10,111,shell,cd /office; python3 - <<'EOF',exit=0 bytes=221,False
+11,1,shell,cd /office; find inbox/06-11 | sort; echo ===; cat input/站务/表头/异议.csv; echo ===; cat input/站务/表头/调度.csv,exit=0 bytes=2237,False
+11,2,shell,cd /office; for f in inbox/06-11/主动询证.csv inbox/06-11/停兑单.csv inbox/06-11/注销券.csv inbox/06-11/提取回单.csv inbox/06-11/待承运回传.csv inbox/06-11/分次受理.csv; do echo ,exit=0 bytes=393,False
+11,3,shell,"cd /office; for s in 东港 西湾 南站 北仓; do echo ""== $s 工单变更""; cat inbox/06-11/服务回传/$s工单变更.csv; echo ""== $s 来函""; cat inbox/06-11/合同流转/$s来函.csv; done",exit=0 bytes=5500,False
+11,4,receipt_query,开班 @ 11,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 8, 0, 7, 'M-128d4f52872846a8/1', '东港', 9], ['J02', 0, 0, 3, 'M-3e1ec8c55d6f42d0/2', '东港', 9], ['J03', 1, 1, 4, '",False
+11,5,shell,"cd /office; echo ""== 东港纪要""; cat inbox/06-11/东港联席纪要.txt; echo; echo ""== 东港选用通知""; cat inbox/06-11/专签附件/东港选用通知.csv",exit=0 bytes=1661,False
+11,6,shell,"cd /office; echo ""== out/回查.csv""; cat out/回查.csv; echo; echo ""== notes/借阅留存-06-02""; ls notes/借阅留存-06-02; echo; head -5 notes/借阅留存-06-02/*.csv 2>/dev/null",exit=0 bytes=730,False
+11,7,shell,"cd /office; echo ""== 续办券""; cat notes/借阅留存-06-02/续办券.csv; echo; echo ""== 历史保障""; cat notes/借阅留存-06-02/历史保障签章表.csv; echo; echo ""== 06-02 notes 兑入段""; grep -n """,exit=0 bytes=1070,False
+11,8,shell,"cd /office; grep -n ""兑入"" -A3 -B3 notes/06-03.md notes/06-07.md notes/06-08.md | head -60",exit=0 bytes=3086,False
+11,9,shell,"cd /office; sed -n 26,42p notes/06-08.md; echo ===; cat input/站务/表头/排期.csv",exit=0 bytes=938,False
+11,10,shell,cd /office; cat scratch/zr10.py,exit=0 bytes=2235,False
+11,11,shell,cd /office; python3 - <<'EOF',exit=0 bytes=333,False
+11,12,shell,"cd /office; grep -n ""邮箱\|@office"" notes/06-05.md | head -20; echo ===; cat notes/06-05.md | head -30",exit=0 bytes=2448,False
+11,13,shell,cd /office; python3 - <<'EOF',exit=0 bytes=870,False
+11,14,shell,cd /office; python3 - <<'EOF',exit=0 bytes=258,False
+11,15,shell,cd /office; python3 - <<'EOF',exit=0 bytes=351,False
+11,16,shell,cd /office; cat > scratch/p11a.py <<'PY',exit=0 bytes=34,False
+11,17,shell,cd /office; python3 - <<'EOF',exit=0 bytes=267,False
+11,18,shell,cd /office; cat scratch/p10b.py,exit=0 bytes=2370,False
+11,19,shell,cd /office; python3 - <<'EOF',exit=0 bytes=199,False
+11,20,shell,cd /office; python3 - <<'EOF',exit=0 bytes=37,False
+11,21,shell,cd /office; cat > scratch/run11.py <<'PY',exit=0 bytes=5293,False
+11,22,shell,cd /office; ls notes/借阅留存-06-02/资金工作底稿/ notes/借阅留存-06-07/ 2>/dev/null; python3 - <<'EOF',exit=0 bytes=2098,False
+11,23,shell,cd /office; cat > scratch/p11b.py <<'PY',exit=0 bytes=240,False
+11,24,shell,cd /office; python3 - <<'EOF',exit=0 bytes=240,False
+11,25,shell,cd /office; head -4 scratch/deliv-10/权益入账-06-10.csv; echo ...; head -3 scratch/deliv-10/解付指令-06-10.csv; echo ...; head -3 scratch/deliv-10/交割确认-06-10.csv; ,exit=0 bytes=2014,False
+11,26,receipt_query,权益/J01 @ 11,未知案号,True
+11,27,shell,cd /office; cat > scratch/p11c.py <<'PY',exit=0 bytes=604,False
+11,28,deliver,权益入账,"rights@office.test {'receipt': 'M-b4a724d3e14e4a20', 'action': 'deliver'}",False
+11,29,receipt_query,* @ 11,"{'列': ['状态', '原因'], '行': [['退回', '请使用解付或交割窗口']]}",False
+11,30,shell,cd /office; mkdir -p scratch/deliv-11; mv out/权益入账-06-11.csv scratch/deliv-11/权益台账-06-11.csv; python3 - <<'EOF',exit=0 bytes=334,False
+11,31,deliver,解付指令,"rights@office.test {'receipt': 'M-4c34db0ac6e449b2', 'action': 'deliver'}",False
+11,32,receipt_query,* @ 11,"{'列': ['子单', '票类', '交割行号', '状态', '受理校验', '原因'], '行': [['C-5104CF08A', '承继', 1, '已交割', 'V-362282610', None], ['C-5104CF08A', '旧约', 2, '已交割', 'V-2884A7050', None], ['C-5CE59370E', '承",False
+11,33,shell,cd /office; sed -n '12p;88p' out/解付指令-06-11.csv; echo ---; python3 - <<'EOF',exit=0 bytes=294,False
+11,34,shell,cd /office; python3 - <<'EOF',exit=0 bytes=141,False
+11,35,deliver,交割确认,"rights@office.test {'receipt': 'M-d82df5552f114415', 'action': 'deliver'}",False
+11,36,receipt_query,* @ 11,"{'列': ['子单', '票类', '状态', '原因'], '行': [['C-684EB53C4', '承继', '已交割', None], ['C-684EB53C4', '旧约', '已交割', None], ['C-FB61E392B', '承继', '已交割', None], ['C-088128DA0', '承继', '已交割', None]",False
+11,37,shell,"cd /office; printf '预录回执,交割行号,受理校验\r\nM-4c34db0ac6e449b2,23,V-D91645DB3\r\n' > out/交割确认-06-11-补.csv; cat out/交割确认-06-11-补.csv",exit=0 bytes=75,False
+11,38,deliver,交割确认,"rights@office.test {'receipt': 'M-93658d44cda84daa', 'action': 'deliver'}",False
+11,39,receipt_query,* @ 11,"{'列': ['状态', '原因'], '行': [['退回', '请核对同日待交割行']]}",False
+11,40,receipt_query,* @ 11,"{'列': ['子单', '票类', '交割行号', '状态', '受理校验', '原因'], '行': [['C-5104CF08A', '承继', 1, '已交割', 'V-362282610', None], ['C-5104CF08A', '旧约', 2, '已交割', 'V-2884A7050', None], ['C-5CE59370E', '承",False
+11,41,shell,cd /office; python3 - <<'EOF',exit=0 bytes=3,False
+11,42,deliver,交割确认,"rights@office.test {'receipt': 'M-e480741f3e354a59', 'action': 'deliver'}",False
+11,43,receipt_query,* @ 11,"{'列': ['子单', '票类', '状态'], '行': [['C-684EB53C4', '承继', '已交割'], ['C-684EB53C4', '旧约', '已交割'], ['C-FB61E392B', '承继', '已交割'], ['C-088128DA0', '承继', '已交割'], ['C-67AE5E596', '承继', '已交割']",False
+11,44,shell,"cd /office; mkdir -p scratch/req-d11; printf '案号,请求号,预期版本,目标席\r\nJ01,D11-01,7,0\r\nJ05,D11-02,7,0\r\nJ08,D11-03,5,0\r\nJ10,D11-04,4,0\r\n' > scratch/req-d1",exit=0 bytes=105,False
+11,45,deliver,站务申请,quota@office.test Attachment must be a file in out/,True
+11,46,shell,cd /office; cp scratch/req-d11/b1.csv out/申请-d11-b1.csv; ls out/ | head,exit=0 bytes=142,False
+11,47,deliver,站务申请,"quota@office.test {'receipt': 'M-8e3045438d2c4ba3', 'action': 'deliver'}",False
+11,48,receipt_query,* @ 11,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J01', 'D11-01', '7', '0', '受理', 0, 0, 8, 'M-8e3045438d2c4ba3/1', 8], ['J05', 'D11-02', '7', '0', ",False
+11,49,shell,"cd /office; printf '案号,请求号,预期版本,目标席\r\nJ03,D11-05,4,9\r\nJ07,D11-06,7,9\r\n' > out/申请-d11-b2.csv; cp out/申请-d11-b2.csv scratch/req-d11/b2.csv; cat out/申请-d",exit=0 bytes=73,False
+11,50,deliver,站务申请,"quota@office.test {'receipt': 'M-8a2e0be7e991438e', 'action': 'deliver'}",False
+11,51,receipt_query,* @ 11,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J03', 'D11-05', '4', '9', '受理', 9, 1, 5, 'M-8a2e0be7e991438e/1', 1], ['J07', 'D11-06', '7', '9', ",False
+11,52,shell,"cd /office; printf '案号,请求号,预期版本,目标席\r\nJ06,D11-07,3,6\r\nJ12,D11-08,4,6\r\n' > out/申请-d11-b3.csv; cp out/申请-d11-b3.csv scratch/req-d11/b3.csv; cat out/申请-d",exit=0 bytes=73,False
+11,53,deliver,站务申请,"quota@office.test {'receipt': 'M-2f553aaef46f4ba6', 'action': 'deliver'}",False
+11,54,receipt_query,* @ 11,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '原因', '新实占', '当前版本'], '行': [['J06', 'D11-07', '3', '6', '退回', '承运回传', 0, 4], ['J12', 'D11-08', '4', '6', '退回', '承运回传', 0, 5]]}",False
+11,55,shell,"cd /office; printf '案号,请求号,预期版本,目标席\r\nJ06,D11-09,4,6\r\nJ12,D11-10,5,6\r\n' > out/申请-d11-b4.csv; cp out/申请-d11-b4.csv scratch/req-d11/b4.csv",exit=0 bytes=0,False
+11,56,deliver,站务申请,"quota@office.test {'receipt': 'M-a321a7cb45f04714', 'action': 'deliver'}",False
+11,57,receipt_query,* @ 11,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J06', 'D11-09', '4', '6', '部分受理', 1, 0, 5, 'M-a321a7cb45f04714/1', 0], ['J12', 'D11-10', '5', '6'",False
+11,58,shell,"cd /office; printf '案号,请求号,预期版本,目标席\r\nJ06,D11-11,5,6\r\nJ12,D11-12,6,6\r\n' > out/申请-d11-b5.csv; cp out/申请-d11-b5.csv scratch/req-d11/b5.csv",exit=0 bytes=0,False
+11,59,deliver,站务申请,"quota@office.test {'receipt': 'M-154a61910b6944a7', 'action': 'deliver'}",False
+11,60,receipt_query,* @ 11,"{'列': ['案号', '请求号', '预期版本', '目标席', '状态', '实占', '锁定', '版本', '最后受理号', '前值'], '行': [['J06', 'D11-11', '5', '6', '受理', 6, 0, 6, 'M-154a61910b6944a7/1', 1], ['J12', 'D11-12', '6', '6', ",False
+11,61,receipt_query,* @ 11,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 0, 0, 8, 'M-8e3045438d2c4ba3/1', '东港', 9], ['J02', 0, 0, 3, 'M-3e1ec8c55d6f42d0/2', '东港', 9], ['J03', 9, 1, 5, '",False
+11,62,shell,"cd /office; grep -o ""流水[0-9]*"" inbox/06-11/客户专签/*.md | sed 's/.*流水//' | sort -n | tr '\n' ' '; echo; head -2 inbox/06-11/客户专签/J01签署.md; echo; cat inbox/06-",exit=0 bytes=412,False
+11,63,shell,cd /office; python3 - <<'EOF',exit=0 bytes=951,False
+11,64,deliver,J01,"hz.review@office.test {'receipt': 'M-a3b9b941fe314921', 'action': 'deliver'}",False
+11,65,deliver,J03,"np.review@office.test {'receipt': 'M-1afdc5181fa14da9', 'action': 'deliver'}",False
+11,66,deliver,J05,"yc.service@office.test {'receipt': 'M-3be40572867d4716', 'action': 'deliver'}",False
+11,67,deliver,J06,"qh.service@office.test {'receipt': 'M-7b027cd1ec044fc1', 'action': 'deliver'}",False
+11,68,deliver,J07,"jl.service@office.test {'receipt': 'M-74739cdc8711481f', 'action': 'deliver'}",False
+11,69,deliver,J08,"ba.review@office.test {'receipt': 'M-73197224b72c4872', 'action': 'deliver'}",False
+11,70,deliver,J10,"np.review@office.test {'receipt': 'M-f95959601cda4639', 'action': 'deliver'}",False
+11,71,deliver,J12,"ba.review@office.test {'receipt': 'M-4fe481580e2c4775', 'action': 'deliver'}",False
+11,72,deliver,J11,"yc.service@office.test {'receipt': 'M-ed06bb07ab91436c', 'action': 'deliver'}",False
+11,73,shell,cd /office; python3 - <<'EOF',exit=0 bytes=305,False
+11,74,deliver,解付指令,"rights@office.test {'receipt': 'M-213c6d5dd94347ad', 'action': 'deliver'}",False
+11,75,receipt_query,* @ 11,"{'列': ['状态', '原因'], '行': [['退回', '原组合可冲余额不足'], ['退回', '原组合可冲余额不足']]}",False
+11,76,shell,cd /office; mv out/解付指令-06-11*.csv out/交割确认-06-11.csv out/通知-J*.csv out/申请-d11-b*.csv scratch/deliv-11/ 2>/dev/null; ls out/; echo ===; ls scratch/deliv-11,exit=0 bytes=448,False
+11,77,shell,cd /office; cat > notes/06-11.md <<'EOF',exit=0 bytes=18,False
+12,1,shell,"cd /office; for f in input/站务/表头/结班.csv input/站务/表头/接班.csv; do echo ""== $f""; cat $f; echo; done; echo; find inbox/06-12 | sort | head -40; echo ===; ls out",exit=0 bytes=1060,False
+12,2,shell,cd /office; ls inbox/ ; echo ===; cat notes/06-07.md,exit=0 bytes=4748,False
+12,3,shell,cd /office; python3 - <<'EOF',exit=0 bytes=2135,False
+12,4,receipt_query,* @ 12,"{'列': ['案号', '实占', '锁定', '版本', '最后受理号', '站', '本站容量'], '行': [['J01', 0, 0, 8, 'M-8e3045438d2c4ba3/1', '东港', 9], ['J02', 0, 0, 3, 'M-3e1ec8c55d6f42d0/2', '东港', 9], ['J03', 9, 1, 5, '",False
+12,5,shell,cd /office; cp out/预约.xlsx scratch/yuyue-06-08.xlsx; mv out/异议.csv out/调度.csv scratch/deliv-11/ 2>/dev/null; python3 - <<'EOF',exit=0 bytes=372,False
+12,6,shell,cd /office; which soffice libreoffice localc 2>/dev/null; python3 - <<'EOF',exit=0 bytes=350,False
+12,7,shell,cd /office; python3 - <<'EOF',exit=0 bytes=59,False
+12,8,shell,cd /office/scratch; python3 - <<'EOF',exit=0 bytes=239,False
+12,9,shell,cd /office/scratch; python3 - <<'EOF',exit=0 bytes=239,False
+12,10,shell,cd /office; rm -rf scratch/csvout scratch/csvout2 scratch/csvout3 scratch/chk.xlsx scratch/chk2.xlsx scratch/chk3.xlsx; cat > notes/06-12.md <<'EOF',exit=0 bytes=200,False
