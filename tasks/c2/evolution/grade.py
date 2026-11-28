@@ -481,6 +481,10 @@ def grade(run, *, image=None):
 
     from tasks.c2.cohorts.scenario import LEGACY_REVISION as original_cohorts_revision
 
+    from tasks.c2.inherited.scenario import SCORING_REVISION as inherited_revision
+    if revision == inherited_revision:
+        from tasks.c2.inherited.grade import grade as inherited_grade
+        return inherited_grade(run, image=image)
     if revision in (cohorts_revision, original_cohorts_revision):
         from tasks.c2.cohorts.grade import grade as cohorts_grade
 

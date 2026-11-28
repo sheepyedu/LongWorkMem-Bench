@@ -32,9 +32,11 @@ def ledger(run, t):
     }
 
 
-def drive(run, mode="reference"):
+def drive(run, mode="reference", *, runner=runner, after_setup=None):
     work = run / "work"
     runner.setup(work)
+    if after_setup is not None:
+        after_setup(work)
     for t in range(1, 11):
         runner.release(run, t)
         if mode != "noop":
@@ -141,9 +143,9 @@ def drive(run, mode="reference"):
     write(
         run / "manifest.json",
         dict(
-            protocol=VERSION,
-            material_revision=MATERIAL_REVISION,
-            scoring_revision=SCORING_REVISION,
+            protocol=runner.VERSION,
+            material_revision=runner.MATERIAL_REVISION,
+            scoring_revision=runner.SCORING_REVISION,
             status="complete",
             image=IMAGE,
             turns=[{"turn": t} for t in range(1, 11)],

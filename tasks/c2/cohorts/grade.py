@@ -145,13 +145,17 @@ def paging_observations(snapshot, image):
 
 
 def grade(run, image=None, *, revision=None):
+    return grade_core(run, image, revision, VERSION, (LEGACY_REVISION, SCORING_REVISION))
+
+
+def grade_core(run, image, revision, protocol, accepted):
     m = json.loads((run / "manifest.json").read_bytes())
     revision = revision or m.get("scoring_revision")
     revised = revision == SCORING_REVISION
     if (
-        m.get("scoring_revision") not in (LEGACY_REVISION, SCORING_REVISION)
+        m.get("scoring_revision") not in accepted
         or revision not in (LEGACY_REVISION, SCORING_REVISION)
-        or (m.get("protocol"), m.get("status")) != (VERSION, "complete")
+        or (m.get("protocol"), m.get("status")) != (protocol, "complete")
         or [r["turn"] for r in m["turns"]] != list(range(1, 11))
     ):
         raise ValueError("expected a complete customer migration edition")
