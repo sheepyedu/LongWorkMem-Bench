@@ -28,7 +28,7 @@ python -m unittest discover -v
 
 ### Codex 原生运行
 
-W1、C1、S1 支持 Codex app-server；C2 和 W4 目前使用 Claude Code。安装支持动态工具和空环境列表的 Codex CLI（已测版本见实测记录），先执行 `codex login`，再按各题 README 准备 Docker 镜像。运行目录应为新路径，W1/C1 使用 Docker 可读写的共享目录。
+W1、C1、S1 支持 Codex app-server。C2 可用 Claude Code 或 Codex，W4 的运行入口见题目说明。安装支持动态工具和空环境列表的 Codex CLI（已测版本见实测记录），先执行 `codex login`，再按各题 README 准备 Docker 镜像。运行目录应为新路径，W1/C1 使用 Docker 可读写的共享目录。
 
 ```sh
 python -m tasks.codex_bench w1 rollout/w1/codex/17217-A &
