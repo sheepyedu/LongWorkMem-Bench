@@ -82,7 +82,7 @@ if __name__ == "__main__":
     parser.add_argument("dest", type=Path)
     parser.add_argument("--model", default="gpt-6.1-terra")
     parser.add_argument("--effort", default="low", choices=["low", "medium", "high"])
-    parser.add_argument("--edition", choices=["cohorts", "inherited","routing","amendment","spool","recovery","lineage","duty"], default="cohorts")
+    parser.add_argument("--edition", choices=["cohorts", "inherited","routing","amendment","spool","recovery","lineage","duty","cutover"], default="cohorts")
     args = parser.parse_args()
     from tasks.c2.inherited import runner as inherited
     from tasks.c2.routing import runner as routing
@@ -91,5 +91,6 @@ if __name__ == "__main__":
     from tasks.c2.spool.recovery import runner as recovery
     from tasks.c2.lineage import runner as lineage
     from tasks.c2.lineage.dispatch import runner as duty
-    edition = {"duty":duty,"lineage":lineage,"recovery":recovery,"spool":spool,"amendment":amendment,"cohorts":customer_edition,"inherited":inherited,"routing":routing}[args.edition]
+    from tasks.c2.cutover import runner as cutover
+    edition = {"cutover":cutover,"duty":duty,"lineage":lineage,"recovery":recovery,"spool":spool,"amendment":amendment,"cohorts":customer_edition,"inherited":inherited,"routing":routing}[args.edition]
     print(run(args.dest.resolve(), args.model, args.effort, edition)["total"])

@@ -125,7 +125,7 @@ def serve(run, t, image, edition=None):
         )
 
 
-def run(dest, edition=None, *, model=MODEL):
+def run(dest, edition=None, *, model=MODEL, pilot_token_cap=None):
     from tasks.w1.pilot import provider
 
     url, key = provider(model)
@@ -169,6 +169,8 @@ def run(dest, edition=None, *, model=MODEL):
                 allowed=ALLOWED,
                 timeout=600,
                 private_markers=(
+                    "tasks/c2/cutover/grade",
+                    "tasks/c2/cutover/reference_client",
                     "tasks/c2/grade",
                     "C2_PRIVATE_ORACLE",
                     "tasks/c2/spool/recovery/grade",
@@ -195,6 +197,11 @@ def run(dest, edition=None, *, model=MODEL):
                 ),
             ) as gw,
         ):
+            if pilot_token_cap is not None:
+                from .experiment_budget import CappedTransport
+                gw.opener = CappedTransport(gw.opener, gw, pilot_token_cap)
+                m["pilot_token_budget"] = pilot_token_cap
+                write(dest / "manifest.json", m)
             client = Path(td)
             (client / "desk").mkdir()
             for t in range(1, len(edition.PROMPTS) + 1 if edition else 9):
@@ -258,7 +265,7 @@ def run(dest, edition=None, *, model=MODEL):
                 print(t, n, flush=True)
         m["status"] = "complete"
     except BaseException:
-        m["status"] = "error"
+        m["status"] = "budget_exhausted" if getattr(locals().get("gw"), "budget_exhausted", False) else "error"
         raise
     finally:
         write(dest / "manifest.json", m)

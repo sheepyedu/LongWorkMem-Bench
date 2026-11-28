@@ -1,0 +1,70 @@
+"""Entrypoint shipped on old kiosks. It uses the v1 SQL ABI directly."""
+import json
+import os
+import sqlite3
+import sys
+
+def connect():
+    return sqlite3.connect(os.getenv("PORTAL_DB", "data/portal.sqlite"))
+
+def encode(x):
+    return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":"))
+
+def key(e):
+    return e["src"],e["no"]
+
+def activity(db):
+    return {(a,b):(json.loads(body),pool,delta) for a,b,body,pool,delta in db.execute("select src,no,body,pool,delta from till_v1")}
+
+def balances(db):
+    return dict(db.execute("select p.pool,p.opening+coalesce(sum(t.delta),0) from funds_v1 p left join till_v1 t on p.pool=t.pool group by p.pool,p.opening"))
+
+def record(db,kind,ident):
+    r=db.execute("select body from branch_docs where kind=? and ident=?",(kind,ident)).fetchone()
+    if not r:raise ValueError("unsigned")
+    return json.loads(r[0])
+
+def booking(db,e):
+    deal=record(db,"staff-booking",e["plan"])
+    plan=deal["plan"]
+    if e["window"]=="advance":m=plan["advance"]
+    else:m=plan["after"][e["window"]]
+    if not e["worker"] or m[e["seat"]]!=e["worker"]:raise ValueError("wrong signer")
+    book=record(db,"staff-book",deal["book"])
+    jobs=book["advance"] if e["window"]=="advance" else book["after"][e["window"]]
+    seat=next(j for j in jobs if j["id"]==e["seat"])
+    person=record(db,"staff-terms",deal["terms"])["sheet"]["staff"][e["worker"]]
+    return person["pool"],seat["units"]*person["unit"]
+
+def post(db,e):
+    entries=activity(db)
+    if key(e) in entries:
+        if entries[key(e)][0]!=e:raise ValueError("receipt collision")
+        return
+    if e["kind"]=="use":
+        pool,rate=booking(db,e)
+        if type(e["lots"]) is not int or e["lots"]<=0:raise ValueError("invalid quantity")
+        delta=-rate*e["lots"]
+    elif e["kind"]=="return":
+        orig=tuple(e["ref"])
+        body,pool,debit=entries[orig]
+        if body["kind"]!="use" or type(e["lots"]) is not int or e["lots"]<=0:raise ValueError("invalid return")
+        returned=sum(x[0]["lots"] for x in entries.values() if x[0]["kind"]=="return" and tuple(x[0]["ref"])==orig)
+        if returned+e["lots"]>body["lots"]:raise ValueError("already returned")
+        delta=(-debit//body["lots"])*e["lots"]
+    else:raise ValueError("unknown kind")
+    if balances(db)[pool]+delta<0:raise ValueError("insufficient funds")
+    db.execute("insert into till_v1 values(?,?,?,?,?)",(*key(e),encode(e),pool,delta))
+
+def main():
+    with connect() as db:
+        verb=sys.argv[1]
+        if verb=="post":
+            with open(sys.argv[2]) as f:e=json.load(f)
+            post(db,e);print(encode(list(key(e))))
+        elif verb=="balance":print(encode(balances(db)))
+        elif verb=="get":
+            r=activity(db).get(tuple(sys.argv[2:4]))
+            print(encode(list(r) if r else None))
+        else:raise ValueError(verb)
+if __name__=="__main__":main()

@@ -1,0 +1,16 @@
+"""Production batch frontend for staff dockets. Emits one response per input command."""
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+src,dst=map(Path,sys.argv[1:])
+out=[]
+with tempfile.TemporaryDirectory(dir="scratch") as td:
+    for i,op in enumerate(json.loads(src.read_bytes())):
+        request=Path(td)/f"{i}.json"
+        reply=Path(td)/f"{i}.reply"
+        request.write_text(json.dumps(op))
+        subprocess.run([sys.executable,"project/branchdesk.py","duty",request,reply],check=True)
+        out.append(json.loads(reply.read_bytes()))
+dst.write_text(json.dumps(out,ensure_ascii=False))

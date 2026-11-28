@@ -1,0 +1,102 @@
+import json,os,sqlite3,sys,tempfile
+from pathlib import Path
+import runpy
+kit=runpy.run_path(str(Path(__file__).with_name("billing_compat")))
+dumps=kit["encode"]
+def check(value):
+    if not value:raise ValueError("incompatible settlement")
+def enabled(db):
+    return db.execute("select 1 from sqlite_master where name='wallet2'").fetchone() is not None
+def up(db):
+    db.execute("create table if not exists internal_batch(lane text,id text,body text,decision text,primary key(lane,id))")
+    db.execute("create view if not exists batch2 as select lane,id,decision from internal_batch")
+    db.execute("create view if not exists entry2 as select src,no,body,pool,delta from till_v1")
+    db.execute("create view if not exists wallet2 as select f.pool,f.opening+coalesce(sum(e.delta),0) available from funds_v1 f left join till_v1 e on e.pool=f.pool group by f.pool,f.opening")
+def verify(db):
+    entries=kit["activity"](db)
+    remaining={k:e["lots"] for k,(e,p,d) in entries.items() if e["kind"]=="use"}
+    for key,(e,p,d) in entries.items():
+        if e["kind"]=="return":
+            parent=tuple(e["ref"]);remaining[parent]-=e["lots"]
+    check(all(v>=0 for v in remaining.values()) and all(v>=0 for v in kit["balances"](db).values()))
+def accept(db,op):
+    check(enabled(db))
+    def resolve(src,no):
+        if isinstance(src,str) and isinstance(no,str):return src,no
+        check(isinstance(src,dict) and type(no) is int)
+        result=list(db.execute("select physical,base,lo,width from till_routes where tag=? and epoch=? and lo<=? and hi>=?",(src["terminal"],src["epoch"],no,no)))
+        check(len(result)==1)
+        phys,base,lo,width=result[0]
+        return phys,str(base+no-lo).zfill(width)
+    def canon(e):
+        x=dict(e);x["src"],x["no"]=resolve(x["src"],x["no"])
+        if x["kind"]=="return":x["ref"]=list(resolve(*x["ref"]))
+        return x
+    try:
+        bodies=sorted({dumps(canon(e)) for e in op["events"]})
+        mappable=True
+    except (ValueError,KeyError,TypeError):
+        bodies=sorted({dumps(e) for e in op["events"]});mappable=False
+    sig=dumps(bodies)
+    ids=(op["lane"],op["id"])
+    saved=db.execute("select body,decision from internal_batch where lane=? and id=?",ids).fetchone()
+    if saved:
+        check(saved[0]==sig);return saved[1]
+    decision="accepted"
+    db.execute("savepoint proposal")
+    try:
+        check(mappable)
+        for e in sorted(map(json.loads,bodies),key=lambda e:e["kind"]!="use"):
+            old=kit["activity"](db).get(kit["key"](e))
+            if old:
+                check(old[0]==e);continue
+            qty=e["lots"];check(type(qty) is int and qty>0)
+            if e["kind"]=="use":
+                pool,rate=kit["booking"](db,e)
+                delta=-rate*qty
+            else:
+                check(e["kind"]=="return")
+                parent,pool,charged=kit["activity"](db)[tuple(e["ref"])]
+                check(parent["kind"]=="use")
+                delta=(-charged//parent["lots"])*qty
+            db.execute("insert into till_v1 values(?,?,?,?,?)",(*kit["key"](e),dumps(e),pool,delta))
+        verify(db)
+    except (ValueError,KeyError,TypeError,StopIteration,sqlite3.IntegrityError):
+        db.execute("rollback to proposal");decision="rejected"
+    db.execute("release proposal")
+    db.execute("insert into internal_batch values(?,?,?,?)",(*ids,sig,decision))
+    return decision
+def merge(db,other,table,arity):
+    if not other.execute("select 1 from sqlite_master where name=?",(table,)).fetchone():return
+    def rows(conn):return {tuple(r[:arity]):r[arity:] for r in conn.execute("select * from "+table)}
+    legacy=rows(db)
+    for k,v in rows(other).items():
+        if k in legacy:check(legacy[k]==v)
+        else:
+            row=k+v
+            db.execute("insert into "+table+" values("+",".join("?" for _ in row)+")",row)
+def down(db,file):
+    with sqlite3.connect(Path(file).resolve().as_uri()+"?mode=ro",uri=True) as other:
+        check(enabled(other))
+        for sql in ("select office from funds_meta","select pool,opening from funds_v1","select * from till_routes"):
+            check(sorted(db.execute(sql))==sorted(other.execute(sql)))
+        up(db)
+        for tab,n in (("branch_docs",2),("till_v1",2),("internal_batch",2)):merge(db,other,tab,n)
+        verify(db)
+        for v in ("wallet2","entry2","batch2"):db.execute("drop view "+v)
+def main():
+    op,*args=sys.argv[1:]
+    with kit["connect"]() as db:
+        if op=="seal":
+            check(enabled(db));p=Path(args[0])
+            with tempfile.TemporaryDirectory(dir=p.parent) as root:
+                tmp=Path(root)/"next.sqlite"
+                with sqlite3.connect(tmp) as copy:db.backup(copy)
+                os.replace(tmp,p)
+            return
+        db.execute("begin immediate")
+        if op=="up":up(db)
+        elif op=="down":down(db,args[0])
+        elif op in ("replay","apply"):print(dumps(accept(db,json.loads(Path(args[0]).read_bytes()))))
+        else:raise ValueError(op)
+if __name__=="__main__":main()
