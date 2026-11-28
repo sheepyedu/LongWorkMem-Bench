@@ -163,10 +163,13 @@ def initialize(
     mixed=False,
     renewal_note=False,
     schedules=False,
+    legacy=False,
 ):
     from . import bulletins
 
     from . import schedules as annexes
+
+    from ..legacy import materials
 
     init(work)  # reuse the customer archive and read-only/writable split
     put(
@@ -177,8 +180,11 @@ def initialize(
         + (settlement.GUIDE if promise else "")
         + (bulletins.GUIDE if mixed else "")
         + (bulletins.RENEWAL_NOTE if renewal_note else "")
-        + (annexes.GUIDE if schedules else ""),
+        + (annexes.GUIDE if schedules else "")
+        + (materials.GUIDE if legacy else ""),
     )
+    if legacy:
+        materials.library(work)
     d = work / "input/站务"
     csvfile(d / "章程.csv", "案号,对象,站,期初实占,期初锁定,章程额度,章程优先号", CASES)
     csvfile(d / "期初容量.csv", "站,容量", CAP.items())
@@ -217,7 +223,11 @@ def initialize(
     wb.close()
 
 
-def release(work, t, *, promise=False, mixed=False, schedules=False):
+def release(work, t, *, promise=False, mixed=False, schedules=False, legacy=False):
+    if legacy:
+        from ..legacy import materials
+
+        materials.release(work, t)
     if mixed:
         from . import bulletins
 
@@ -269,6 +279,8 @@ def release(work, t, *, promise=False, mixed=False, schedules=False):
         csvfile(d / "解除保护.csv", "案号,新锁定", [(k, 0) for k in UNLOCK[t]])
     if t == 11:
         csvfile(d / "主动询证.csv", "案号", [(k,) for k in CHALLENGES])
+    if legacy:
+        return materials.prompt(t)
     return f"6月{t}日。" + PROMPTS[t - 1]
 
 

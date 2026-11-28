@@ -139,3 +139,14 @@ python -m tasks.w4.tests.schedule_controls
 同一版可通过 `python -m tasks.w4.codex runs/w4/signed-codex --edition 4.4` 在 Codex 工位启动。每场使用新目录。
 
 [4.4 材料规模与离线对照](../../docs/results/w4-schedules/) · [首场 DeepSeek 盲测](../../docs/results/w4-schedules/first-blind-run/)
+
+## 4.5 备选批文继承与迁移旧约
+
+在 4.4 办公环境中新增跨年业务卷宗、备选签章、拆单迁移、到时生效的续转更正和跨池清分。12 个客户的 48 个子单在第 9、10、11 日分别实际登记旧约保障和承继权益，与同日站务的专签额度、顺位及客户函联动。公开规程、站点签署文件、历史工作簿和当班来件均在工位。出题侧的参考解和审计留在宿主。
+
+维持 72/10/8/8/2 五个责任权重。第 3 日每个客户的现场履约 1.5 分。第 9–11 日每个客户每个截止点仍为 1.5 分，其中现场席位 0.5 分，其余 1 分按 4 个子单、每单两个独立权益账户等分。每日应兑权益按正确的在时合同独立核定；提前少办不会降低次日的法定义务。实际权益取托管柜收到的逐行登记，缺登零额与明确登记零额可区分。唯一可识别的异名正式件依内容核验，不单扣命名分。
+
+```sh
+python -m tasks.w4.codex runs/w4/legacy-terra --edition 4.5 --model gpt-6.1-terra --effort low
+python -m tasks.w4.pilot runs/w4/legacy-terra --replay
+```

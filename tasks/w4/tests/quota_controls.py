@@ -22,8 +22,20 @@ def write(root, name, cols, rows):
 
 
 def play(
-    run, mode="gold", *, clarified=False, promise=False, mixed=False, schedules=False
+    run,
+    mode="gold",
+    *,
+    clarified=False,
+    promise=False,
+    mixed=False,
+    schedules=False,
+    legacy=False,
 ):
+    if legacy:
+        from .legacy_controls import Operator
+
+        operator = Operator()
+        schedules = True
     mixed = mixed or schedules
     if mixed:
         from .bulletin_controls import BulletinReader
@@ -44,6 +56,7 @@ def play(
         mixed=mixed,
         schedules=schedules,
         renewal_note=schedules,
+        legacy=legacy,
     )
     (run / "manifest.json").write_text('{"protocol":"w4-release-v4"}')
     if clarified:
@@ -51,7 +64,9 @@ def play(
             json.dumps(
                 {
                     "protocol": "w4-release-v4",
-                    "release_revision": "4.4"
+                    "release_revision": "4.5"
+                    if legacy
+                    else "4.4"
                     if schedules
                     else "4.3"
                     if mixed
@@ -196,7 +211,9 @@ def play(
         return facts, q, free, net, allocated
 
     for day in range(1, 13):
-        w.release(work, day, promise=promise, mixed=mixed, schedules=schedules)
+        w.release(
+            work, day, promise=promise, mixed=mixed, schedules=schedules, legacy=legacy
+        )
         inc = work / "inbox" / f"06-{day:02}"
         if mixed:
             papers += reader.read(inc, day, mode)
@@ -222,6 +239,19 @@ def play(
             )
         if day == 6:
             delegates = {r["站"]: r for r in records(inc / "委托.csv")}
+        if legacy:
+            operator.observe(work, day)
+            if day in (9, 10, 11):
+                orders, new = operator.settle(work, day, papers, mode)
+                papers.extend(new)
+                if mode != "empty":
+                    write(
+                        out,
+                        "托管结算",
+                        ("子单", "旧约席", "承继席"),
+                        [(c, a, b) for c, (k, a, b) in orders.items()],
+                    )
+                    send(day, "权益入账", "rights@office.test", "托管结算.csv")
         opening = query(day, "开班")
         current = opening
         if mode == "empty":

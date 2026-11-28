@@ -163,7 +163,20 @@ def query(run, t, args):
         "4.3",
         "4.3.1",
         "4.4",
+        "4.5",
     )
+    if json.loads((run / "manifest.json").read_text()).get(
+        "release_revision"
+    ) == "4.5" and (args["case"] == "权益" or args["receipt"]):
+        from ..legacy.desk import ledger
+
+        balances, acks = ledger(run, cut)
+        if args["receipt"] in acks:
+            return compact(acks[args["receipt"]])
+        if args["case"] == "权益" and not args["receipt"]:
+            return compact(
+                [row for (day, child), row in sorted(balances.items()) if day == cut]
+            )
     if args["receipt"]:
         rows = receipts.get(args["receipt"], [])
         return compact(rows) if short else rows

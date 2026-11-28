@@ -58,6 +58,10 @@ def audit(run):
         from .quota.world import PROMPTS as quota_prompts
 
         public = [f"6月{i}日。" + quota_prompts[i - 1] for i in ROUNDS]
+        if meta.get("release_revision") == "4.5":
+            from .legacy.materials import prompt
+
+            public = [prompt(t) for t in ROUNDS]
         context = QUOTA_CONTEXT
     # Bind special Claude Code user messages to both the native compaction event
     # and the earlier provider-generated summary. Ordinary user prompts remain exact.

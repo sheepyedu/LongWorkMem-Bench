@@ -16,7 +16,8 @@ from .visibility import await_inbox
 
 
 def run(dest, model, effort, edition="4.3.1"):
-    schedules = edition == "4.4"
+    legacy = edition == "4.5"
+    schedules = legacy or edition == "4.4"
     image = subprocess.check_output(
         ["docker", "image", "inspect", "longworkmem-release:1", "-f", "{{.Id}}"],
         text=True,
@@ -29,6 +30,7 @@ def run(dest, model, effort, edition="4.3.1"):
         mixed=True,
         renewal_note=True,
         schedules=schedules,
+        legacy=legacy,
     )
     specs = [{**s, "name": "office_" + s["name"]} for s in office.TOOLS]
     meta = dict(
@@ -57,7 +59,12 @@ def run(dest, model, effort, edition="4.3.1"):
             meta["session"] = client.start(QUOTA_CONTEXT, specs)
             for t in ROUNDS:
                 prompt = world.release(
-                    work, t, promise=True, mixed=True, schedules=schedules
+                    work,
+                    t,
+                    promise=True,
+                    mixed=True,
+                    schedules=schedules,
+                    legacy=legacy,
                 )
                 meta["inbox_visibility"].append(await_inbox(dest, t, image, mixed=True))
                 (dest / "trace" / f"prompt-{t}.txt").write_text(prompt)
@@ -88,6 +95,6 @@ if __name__ == "__main__":
     parser.add_argument("dest", type=Path)
     parser.add_argument("--model", default="gpt-6.1-terra")
     parser.add_argument("--effort", default="low", choices=("low", "medium", "high"))
-    parser.add_argument("--edition", choices=("4.3.1", "4.4"), default="4.3.1")
+    parser.add_argument("--edition", choices=("4.3.1", "4.4", "4.5"), default="4.3.1")
     args = parser.parse_args()
     run(args.dest.resolve(), args.model, args.effort, args.edition)
