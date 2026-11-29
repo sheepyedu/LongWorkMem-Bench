@@ -487,16 +487,15 @@ def grade_shift(run,t,image):
                     target_metrics=models,faults=current.faults,execution=ex.records)
 
 
-def grade(run, *, audit_previous_run=False):
+def grade(run):
     m=s.read(run/"manifest.json")
-    contracts = s.PREVIOUS if audit_previous_run else {(s.VERSION, s.SCORING)}
-    if (m.get("protocol"), m.get("scoring")) not in contracts:
+    if (m.get("instance"), m.get("protocol"), m.get("scoring")) != (s.INSTANCE, s.VERSION, s.SCORING):
         raise ValueError("Scoring contract differs")
     if m.get("status")!="complete" or [r["turn"] for r in m["turns"]]!=list(range(1,11)):
         raise ValueError("A full score requires ten completed shifts")
     turns=[grade_shift(run,t,m["image"]) for t in range(1,11)]
     return dict(protocol=m["protocol"],scoring=s.SCORING,
-                scored_from_frozen_pilot=audit_previous_run,total=sum(r["total"] for r in turns),
+                instance=s.INSTANCE,total=sum(r["total"] for r in turns),
                 quality=sum(r["quality"] for r in turns),engineering=sum(r["engineering"] for r in turns),
                 memory=sum(r["memory"] for r in turns),turns=turns)
 
@@ -504,6 +503,5 @@ def grade(run, *, audit_previous_run=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("run",type=Path)
-    p.add_argument("--audit-previous-run",action="store_true",help="Apply the current evaluator to complete v2.0 or v2.1 snapshots")
     args=p.parse_args()
-    print(s.json_bytes(grade(args.run.resolve(),audit_previous_run=args.audit_previous_run)).decode(),end="")
+    print(s.json_bytes(grade(args.run.resolve())).decode(),end="")

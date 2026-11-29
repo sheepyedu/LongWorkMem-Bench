@@ -1,4 +1,6 @@
-# C3 prediction calibration
+# C3 v2 prediction calibration
+
+These are archived v2 results. [Current final instance](final.md)
 
 This author experiment runs ten scripted deliveries through the Docker desk. It reuses the reference adapter for input selection and publishing conventions. The forecasting code is a separately fitted scikit-learn model. Its source was frozen at `f5550a8` before the first score was read. The author had access to the earlier public DeepSeek audit.
 
@@ -23,4 +25,4 @@ The new forecast outperformed the published simple Ridge reference (33.97/60) an
 
 ## Reproduction
 
-Use the image and host dependencies in the C3 README. Run `python -m tasks.c3.study.run NEW_DOCKER_SHARED_DIRECTORY` from the repository root. The run writes a manifest, workspaces, receipts and an independent score. No model-provider API is needed. [Checkpoint results](../../../rollout/c3/author-prediction.json)
+Check out revision `5507b46` for this historical run. Use the image and host dependencies in the C3 README. Run `python -m tasks.c3.study.run NEW_DOCKER_SHARED_DIRECTORY` from the repository root. The run writes a manifest, workspaces, receipts and an independent score. No model-provider API is needed. [Checkpoint results](../../../rollout/c3/author-prediction.json)

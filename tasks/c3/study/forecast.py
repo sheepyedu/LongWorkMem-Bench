@@ -8,15 +8,23 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-import service
+if __package__:
+    from tasks.c3.wind import reference as service
+else:
+    import service
 
 BLOCKS = ("B0", "B1", "B2", "B3")
 
 
-def design(features, wind):
+def design(features, wind, block=None):
     low = features.get("wind10", features["wind80"])
     w = np.clip(wind, 0, 18)
-    return [w, min(w, 12)**2, min(w, 12)**3, low, low**2, features["temperature"]]
+    result = [w, min(w, 12)**2, min(w, 12)**3, low, low**2, features["temperature"]]
+    if "low0" in features:
+        indices = range(4) if block is None else [block]
+        result.extend([np.mean([features[f"low{i}"] for i in indices]),
+                       np.mean([min(features[f"cubic{i}"], 14)**3 for i in indices])])
+    return result
 
 
 def ridge(alpha):
@@ -29,7 +37,7 @@ def block_models(rows, alpha):
         f, target = row["features"], row["targets"]
         if all(k in target for k in BLOCKS):
             for i,k in enumerate(BLOCKS):
-                X.append(design(f, f[f"wind{i}"]))
+                X.append(design(f, f[f"wind{i}"], i))
                 y.append(target[k])
         else:
             X.append(design(f, f["wind80"]))
@@ -42,7 +50,7 @@ def representation(curve, rows):
     for row in rows:
         f = row["features"]
         for i in range(4):
-            raw.append(design(f, f.get(f"wind{i}", f["wind80"])))
+            raw.append(design(f, f.get(f"wind{i}", f["wind80"]), i))
     blocks = np.clip(curve.predict(raw).reshape(-1,4), -0.05, 1.05)
     return np.column_stack((blocks.mean(axis=1),
                             np.maximum(0,-np.diff(blocks,axis=1).min(axis=1)),
@@ -60,10 +68,16 @@ def train(rows, heads, alpha):
 
 
 def fit(rows, options, path):
+    fit_window(rows, options, path, 84)
+
+
+def fit_window(rows, options, path, history_limit):
     heads = options["targets"]
     models = {}
     for site in sorted({r["site"] for r in rows}):
         local = sorted((r for r in rows if r["site"]==site),key=lambda r:r["date"])
+        if history_limit is not None:
+            local = local[-history_limit:]
         losses = {}
         for strength in (1.,10.,40.):
             errors = []

@@ -7,6 +7,24 @@ from tasks.c3.wind import grade, scenario
 
 
 class ScoringAudit(unittest.TestCase):
+    def test_relative_mae_anchors_and_floor(self):
+        for scale in (0.10, 0.25):
+            scores = [grade.forecast_credit(r * scale, scale) for r in (0, 0.5, 1, 2, 4)]
+            for measured, expected in zip(scores, (1, 16/19, 4/7, 1/4, 1/13)):
+                self.assertAlmostEqual(measured, expected)
+        self.assertEqual(grade.forecast_credit(0.02, 0), grade.forecast_credit(0.02, 0.02))
+
+    def test_annual_desk_uses_only_mature_training_labels(self):
+        for t in range(1, 11):
+            case = scenario.cut_case(t)
+            train,jobs = grade.planned(case)
+            self.assertLessEqual(len(train), scenario.TRAIN_CAP)
+            self.assertLess(max(r["date"] for r in train), min(r["date"] for r in jobs))
+            self.assertTrue(all(r["available_at"] <= case["as_of"] for r in train))
+            self.assertEqual(set(case["history"][0]["features"]), set(scenario.FEATURES[:2] if t<=2 else scenario.FEATURES))
+        self.assertEqual(len(grade.planned(scenario.case(1))[0]),280)
+        self.assertEqual(len(grade.planned(scenario.case(10))[0]),374)
+
     def test_unreleased_truth_removed_before_prepare(self):
         case = scenario.cut_case(7)
         desk = Mock()

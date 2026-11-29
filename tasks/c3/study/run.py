@@ -30,7 +30,7 @@ def main(dest):
         if t in run.RELEASE_TURNS:
             tool(dest,t,image,"publish",release=key,file=f"out/{key}.json",selection="out/selection.json")
         run.take_snapshot(dest,t)
-    s.write(dest/"manifest.json",dict(protocol=s.VERSION,scoring=s.SCORING,image=image,status="complete",turns=[dict(turn=t) for t in range(1,11)]))
+    s.write(dest/"manifest.json",dict(protocol=s.VERSION,scoring=s.SCORING,instance=s.INSTANCE,image=image,status="complete",turns=[dict(turn=t) for t in range(1,11)]))
     result=grade.grade(dest)
     s.write(dest/"score.json",result)
     print({k:result[k] for k in ("total","quality","engineering","memory")},flush=True)

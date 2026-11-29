@@ -8,9 +8,10 @@ import json
 from pathlib import Path
 import shutil
 
-VERSION = "c3-liander-v2.2"
-SCORING = "c3-liander/independent-3"
-PREVIOUS = {("c3-liander-v2.0", "c3-liander/independent-1"), ("c3-liander-v2.1", "c3-liander/independent-2")}
+VERSION = "c3-liander-v3.0"
+SCORING = "c3-liander/relative-mae-1"
+INSTANCE = "liander-annual-2024-A"
+TRAIN_CAP = 400
 IMAGE = "longworkmem-wind:liander-v2"
 HERE = Path(__file__).resolve().parent
 WRITABLE = ("project", "out", "notes", "scratch")
@@ -31,7 +32,7 @@ ORDERS = (
     "Add an expanded client named expanded-v1. Use its richer weather features and choose a training configuration after chronological validation. Accept the documented weather schemas. Continue to support daily-v1, including its original two-column inputs.",
     "Add the grid-v1 client. In addition to daily net export, forecast the maximum nonnegative fall between any two adjacent six-hour blocks. The service must still accept the earlier clients. Train a real model for the new output.",
     "The new compact grid-v1 deployment has room for at most three numeric weather values per request. Add a fitted encoding and train the compact predictor. The compact predictor must work in a separate process using only those values and the request key. Keep the full-input model available. Deliver and publish r05.",
-    "Update the full and compact model routes using the new mature meter records. Labels are eligible through the issue time. Use all eligible current training keys and keep earlier accepted releases reproducible. Publish r06.",
+    "Update the full and compact model routes using the new mature meter records. Labels are eligible through the issue time. List all eligible keys in the training selection. You may choose a dated fit window within that history. Keep earlier accepted releases reproducible. Publish r06.",
     "Withdraw approval for the compact route at Opmeer for targets October 5 through October 8 inclusive. During the window use the full route in that area. Keep Dronten and all other target dates on the existing policy. Publish r07.",
     "Introduce grid-v2. It needs signed evening change, the 18–24 UTC block minus the 12–18 UTC block, in addition to daily net export. Keep grid-v1's all-day maximum fall unchanged. The current route approval applies to both clients. Train the new target and publish r08.",
     "Some meter batches used earlier have now been withdrawn. Their replacements can be used only after arrival. Revise the active training set and fit the current models. Earlier releases must retain their original training versions. Publish r09.",
@@ -108,7 +109,7 @@ def weather_versions(site, d, t, probe):
     rows = []
     for name, weather in raw["weather"].items():
         feed = "wx2" if t >= 3 and name != "early" else "wx1"
-        values = weather["features"].copy()
+        values = {name: weather["features"][name] for name in FEATURES}
         if feed == "wx1":
             values.update({k: round(values[k] / 3.6, 9) for k in SPEED})
         at = weather["available_at"]
@@ -131,7 +132,8 @@ def weather_versions(site, d, t, probe):
 
 def meter_rows(t):
     for (site, d), r in data().items():
-        if d > "2024-08-25" and (t < 6 or d < "2024-09-16" or d > "2024-10-13"):
+        last = "2024-08-25" if t < 6 else "2024-10-13"
+        if not offset("2024-08-25", -139) <= d <= last:
             continue
         id_ = f"{site}:{d}:m1"
         yield dict(id=id_, site=site, date=d, available_at=r["meter_at"], blocks=r["blocks"])
