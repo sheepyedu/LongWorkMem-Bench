@@ -10,6 +10,22 @@ from .revision_operator import play
 
 
 class RevisionsTest(unittest.TestCase):
+    def test_tool_help_matches_the_edition(self):
+        from tasks.w2.office import tool_definitions, REVISION_TOOL_HELP
+
+        before = {v["name"]: v for v in tool_definitions({"edition": 3})}
+        after = {
+            v["name"]: v
+            for v in tool_definitions({"edition": 3, "tool_help": REVISION_TOOL_HELP})
+        }
+        self.assertEqual(set(before), set(after))
+        self.assertIn(
+            "originals",
+            before["query"]["inputSchema"]["properties"]["view"]["description"],
+        )
+        self.assertNotIn("originals", str(after["query"]))
+        self.assertIn("postings", after["query"]["description"])
+
     def test_eight_shifts_and_sensitive_contracts(self):
         docker = bool(os.getenv("W2_TEST_DOCKER"))
         with TemporaryDirectory(dir=os.getenv("W2_TEST_ROOT")) as tmp:

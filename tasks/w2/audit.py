@@ -13,7 +13,7 @@ from tasks.w4.audit import summary_body
 from .desk import filings, read_view, receipts, response, doc_ids
 from .grade import PRIVATE_MARKER
 from .model import prompts, context
-from .office import ALLOWED, TOOLS
+from .office import ALLOWED, tool_definitions
 
 
 def digest(x):
@@ -145,7 +145,8 @@ def audit(run):
                         if isinstance(b, dict) and b.get("type") == "text":
                             synthetic[b["text"]] = t
     definitions = {
-        "mcp__office__" + s["name"]: (s["description"], s["inputSchema"]) for s in TOOLS
+        "mcp__office__" + s["name"]: (s["description"], s["inputSchema"])
+        for s in tool_definitions(meta)
     }
     private = (
         PRIVATE_MARKER,

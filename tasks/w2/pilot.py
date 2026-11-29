@@ -17,7 +17,7 @@ from .credit_grade import VERSION as FRAMEWORK_SCORE
 from .grade import grade, PRIVATE_MARKER, VERSION
 from .materials import release
 from .model import prompts, context, ROUNDS
-from .office import ALLOWED, invoke
+from .office import ALLOWED, invoke, REVISION_TOOL_HELP
 
 IMAGE = "longworkmem-tender:1"
 
@@ -122,6 +122,8 @@ def run(dest, edition=3):
         limit=None,
         start=now(),
     )
+    if edition == 3:
+        meta["tool_help"] = REVISION_TOOL_HELP
     save(dest / "manifest.json", meta)
     try:
         with (
