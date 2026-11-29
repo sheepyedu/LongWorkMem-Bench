@@ -34,4 +34,3 @@ def release(work, turn):
     order = ORDERS[turn - 1]
     (work / "tickets" / f"{turn:02}.txt").write_text(order + "\n")
     return f"Release {turn}. {order}\nUse the arcade shell in /workspace. Release the working static site in project/. The desk freezes it when you finish this turn."
-

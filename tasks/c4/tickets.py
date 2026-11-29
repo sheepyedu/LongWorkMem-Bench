@@ -1,4 +1,5 @@
 """Released individually in the same session. Historical orders remain available."""
+
 ORDERS = (
     """Build Tideport as a complete single-step cargo game in the arcade. Read the developer handbook, chart and assets. Use the named controls and public slot contract. Play a delivery and a loss. The first commercial release is classic, using departure tide. Start only on New classic, and persist the result of each step. Resume opens the current slot without restarting it.""",
     """Ship route planning. On the game screen add Plan, Undo, Cancel and Confirm. Plan enters draft mode; selecting cells extends the draft. Undo removes the last selection. An illegal selection stays in the draft, visibly identified as Blocked; the whole confirmation is rejected until corrected. Legal plans show Ready. Cancel leaves position, phase, history and budget unchanged. Successful confirmation performs the same sequence as single steps. Single-step play remains the default after confirmation or cancellation.""",
@@ -10,4 +11,3 @@ ORDERS = (
     """Starting with opening release 8 (inclusive), newly opened practice games use departure tide. Existing practice games stay on arrival, formal league stays on arrival, classic stays on departure. This change also applies to preview, restart from the original chart, and resume. Keep an opening-release or equivalent policy binding in each new save; pre-release-8 practice slots without a policy use arrival. A restart resets moves and result within the same match contract.""",
     """Open Archives from the Tideport menu. Give each archived match a button named Open <id>, with the stable id taken from the archived slot's id field. Expose the imported current slot too if it has an id. Open restores that match as the active one. Replay opens its first historical frame. Next steps through committed frames; Live returns to the current board. On replay show the visible position as x,y, remaining moves, phase label Low/High and outcome. Replay is read-only, including at its ends. Resume live movement on exit, finish once, and preserve old map and policy. The lobby and the older cabinets still work.""",
 )
-

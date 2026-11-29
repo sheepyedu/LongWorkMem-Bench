@@ -20,13 +20,14 @@ python -m tasks.c4.controls /absolute/path/control-blank blank
 python -m tasks.c4.controls /absolute/path/control-policy global-rollback
 python -m tasks.c4.run /absolute/path/fresh-run
 python -m tasks.c4.grade /absolute/path/fresh-run /absolute/path/fresh-review
+python -m tasks.c4.audit /absolute/path/fresh-run /absolute/path/private-operation-review.json
 ```
 
 The runner prompts privately for the Ark key or reads ARK_API_KEY from the host. Claude Code uses the local Messages gateway with deepseek-v4-1-flash-261017. The public instance uses seed 17217, version tideport-1.0 and no model-request cap. Set DOCKER_HOST for a non-default Docker socket before running so the MCP subprocess receives it. Keep raw runs on the experiment host. The run manifest pins the local browser image ID, session, code revision, CLI and completed turn receipts.
 
 ## Evidence and scoring
 
-Each case drives the shipped page from the lobby in a fresh Chromium context. The browser receives a static site and a chart through HTTP interception. The driver reads the documented JSON slot and observes real input, dialog focus, visible state and terminal outcomes. The host reconstructs historical saves by operating the actual earlier frozen releases and carries the resulting JSON into the later release. A separate imported case remains playable when an early deliverable was missing. Capture the earlier release before changing the historical client.
+Each case drives the shipped page from the lobby in a fresh Chromium context. The browser receives a static site and a chart through HTTP interception. The driver reads the documented JSON slot and observes real input, dialog focus, visible state and terminal outcomes. The host operates the newly frozen R1 and R5 clients and seals the resulting historical player saves. Formal replay verifies their checksums and carries those exact JSON values into the later releases. Development controls without a live receipt reconstruct the saves from their frozen trees. A separate imported case remains playable when an early deliverable was missing. Capture the earlier release before changing the historical client.
 
 | Release | Points | Evidence |
 |---|---:|---|

@@ -50,7 +50,7 @@ async function check(id,group,max,test,{map=chart(),mobile=false}={}){
   rows.push(r);await context.close();
 }
 function capture(name,s){captures[name]=s;}
-function retained(name){const f=path.join(out,'captures',name+'.json');assert.ok(fs.existsSync(f),'Earlier player save unavailable: '+name);return JSON.parse(fs.readFileSync(f));}
+function retained(name){const dir=fs.existsSync(path.join(out,'historical'))?'historical':'captures';const f=path.join(out,dir,name+'.json');assert.ok(fs.existsSync(f),'Earlier player save unavailable: '+name);return JSON.parse(fs.readFileSync(f));}
 async function run(){
   if(turn===1){
     await check('delivery','game',4,async p=>{await fresh(p);await cell(p,1,0);const s=await slot(p);match(s,{x:1,y:0,left:2,phase:1});capture('first',s);
