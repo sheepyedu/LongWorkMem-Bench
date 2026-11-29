@@ -2,6 +2,7 @@
 """Apply task privilege restrictions at exec on PAI's managed Docker daemon."""
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
 
@@ -34,7 +35,7 @@ def parse(args):
 
 
 def main():
-    docker = os.environ["LWM_DOCKER_CLI"]
+    docker = os.environ.get("LWM_DOCKER_CLI") or str(Path(__file__).with_name("docker-board"))
     args = sys.argv[1:]
     if args and args[0] == "run" and "--cap-drop" in args and "--security-opt" in args:
         flags, user, entry, image, command = parse(args[1:])
