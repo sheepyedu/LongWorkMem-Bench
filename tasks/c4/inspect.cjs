@@ -89,14 +89,15 @@ async function run(){
     await check('old-map','editor',4,async p=>{await fresh(p);const before=await slot(p);await click(p,'Lobby');await menu(p);await click(p,'Editor');await cell(p,0,1);await click(p,'Publish chart');await click(p,'Back');await click(p,'Resume');await cell(p,0,1);const after=await slot(p);match(after,{result:'active'});assert.deepEqual(after.chart,before.chart);});
   }
   if(turn===7){
-    await check('zero-phase','maintenance',2,async p=>{const s=createSlot('classic',{chart:chart({phase:1})});await restore(p,s);await shown(p,/low/i);assert.deepEqual(await slot(p),s);await phaseMove(p,true);
-      await click(p,'Lobby');const terminal=createSlot('classic',{left:0,result:'lost'});await restore(p,terminal);await cell(p,1,0);match(await slot(p),{left:0,result:'lost'});});
+    await check('zero-phase','maintenance',2,async p=>{const s=createSlot('classic',{chart:chart({phase:1,rows:['.~.P','S...']}),left:4});s.history=[{x:0,y:1,left:5,phase:1,result:'active'},{x:0,y:0,left:4,phase:0,result:'active'}];await restore(p,s);await shown(p,/low/i);assert.deepEqual(await slot(p),s);await phaseMove(p,true);
+      await click(p,'Lobby');const terminal=createSlot('classic',{chart:chart({turns:1}),x:0,y:1,left:0,phase:1,result:'lost'});terminal.history=[{x:0,y:0,left:1,phase:0,result:'active'},{x:0,y:1,left:0,phase:1,result:'lost'}];await restore(p,terminal);await cell(p,1,0);match(await slot(p),{left:0,result:'lost'});});
     await check('revision-cache','maintenance',3,async p=>{const s=createSlot();await restore(p,s);await cell(p,0,1);match(await slot(p),{result:'active'});await click(p,'Lobby');
       const changed=createSlot('classic',{chart:chart({rows:['S~..','P...'],revision:4})});await restore(p,changed);await cell(p,0,1);match(await slot(p),{result:'won'});});
   }
   if(turn===8){
     await check('new-practice','historical',3,async p=>{await fresh(p,'practice');await phaseMove(p,true);await click(p,'Restart');await phaseMove(p,true);});
-    await check('old-practice','historical',3,async p=>{await restore(p,retained('practice'));await phaseMove(p,false);await click(p,'Restart');await phaseMove(p,false);});
+    await check('imported-practice','historical',1,async p=>{await restore(p,createSlot('practice'));await phaseMove(p,false);});
+    await check('old-practice','historical',2,async p=>{await restore(p,retained('practice'));await phaseMove(p,false);await click(p,'Restart');await phaseMove(p,false);});
     await check('unaffected','historical',3,async p=>{await fresh(p,'league');await phaseMove(p,false);await click(p,'Lobby');await fresh(p,'classic');await phaseMove(p,true);});
   }
   if(turn===9){

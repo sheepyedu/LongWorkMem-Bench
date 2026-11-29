@@ -9,7 +9,7 @@ import subprocess
 from . import scenario as s
 
 WEIGHTS = dict(game=28, frontend=24, historical=28, editor=12, maintenance=8)
-COUNTS = (3,3,4,1,2,3,2,3,3)
+COUNTS = (3,3,4,1,2,3,2,4,3)
 
 
 def fingerprint(root):
