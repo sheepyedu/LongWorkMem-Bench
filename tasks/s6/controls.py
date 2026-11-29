@@ -16,6 +16,18 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
         state = desk.dispatch("look", {})
         phase = state["phase"]
         args = {"op": "leave"}
+        if tactical and desk.game.festival:
+            issue = desk.dispatch("read_file", {"path": state["bulletin"]})["contents"]
+            offers = issue["counter_prices"]
+            preferred = next((k for k in ("Planet-flush", "Planet-pair") if k in offers), None)
+            if "collect" in state["operations"] and preferred and state["cash"] >= 15:
+                desk.dispatch("act", {"version": state["version"], "op": "collect", "item": preferred})
+                continue
+            if phase in ("planetarium", "booster"):
+                args = {"op": "pick", "item": issue["free_pack"][0]}
+            elif phase == "voucher" and state["cash"] >= 5:
+                membership = next(k for k in ("Astronomer", "Patron") if k not in state["memberships"])
+                args = {"op": "join", "item": membership}
         if phase in BLINDS:
             hand = state["hand"]
             choices = (c for n in range(1, 6) for c in combinations(hand, n))
@@ -26,14 +38,14 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
             cards = max(choices, key=chips) if greedy else hand[:1]
             args = {"op": "play", "cards": list(cards)}
             remaining = state["target"] - state["accumulated"]
-            if tactical and chips(cards) < remaining and state["supplies"]:
+            if tactical and chips(cards) < remaining and any(s != "Tarot-Star" for s in state["supplies"]):
 
                 def boosted(supply):
                     return settle(cards, state["jokers"], state["boss"], supply)[
                         "earned"
                     ]
 
-                supply = max(state["supplies"], key=boosted)
+                supply = max((s for s in state["supplies"] if s != "Tarot-Star"), key=boosted)
                 if boosted(supply) > chips(cards):
                     args["item"] = supply
             if (

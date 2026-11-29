@@ -12,8 +12,8 @@ from tasks.w1.gateway import MODEL
 
 from .cards import CATALOG, HANDS, RANKS, SUITS
 from .desk import Desk
-from .score import MASTERS_VERSION, TOUR_VERSION, VERSION, grade, restore
-from .tools import ALLOWED, TOOLS
+from .score import FESTIVAL_VERSION, MASTERS_VERSION, TOUR_VERSION, VERSION, grade, restore
+from .tools import ALLOWED, TOOLS, FESTIVAL_TOOLS, FESTIVAL_ALLOWED
 
 
 def canonical(value):
@@ -114,7 +114,7 @@ def verify_rounds(path):
         if name == "notes" and out.get("saved"):
             row["notes"] += 1
         if (
-            manifest.get("input_version", 1) in (5, 6)
+            manifest.get("input_version", 1) in (5, 6, 7)
             and "blind" in row
             and "reflection" not in row
             and name == "notes"
@@ -139,7 +139,12 @@ def verify_rounds(path):
                 expected = hand_value(
                     cards, state["jokers"], state["boss"], args.get("item")
                 )
-                if manifest.get("input_version", 1) in (5, 6) and stage >= 45:
+                if manifest.get("input_version") == 7:
+                    kind, earned, cash = expected
+                    bonus = 35 * state["planet_levels"].get(kind, 0)
+                    checked(receipt["planet_bonus"] == bonus, f"Planet bonus at {line_no}")
+                    expected = kind, earned + bonus, cash
+                if manifest.get("input_version", 1) in (5, 6, 7) and stage >= 45:
                     kind, earned, cash = expected
                     repeated = forms.get(stage) == kind
                     checked(
@@ -164,7 +169,11 @@ def verify_rounds(path):
                     row["blind"] = blind
             op = args["op"]
             delta = 0
-            if op == "buy":
+            if op == "collect":
+                delta = -receipt["paid"]
+            elif op == "join":
+                delta = -5
+            elif op == "buy":
                 delta = -state["offer"][args["item"]]
             elif op == "charter":
                 delta = -3
@@ -334,7 +343,7 @@ def verify_workshop(path, docs, rounds):
                 f"Workshop state mismatch at window {stage}",
             )
     reflection = Counter(row["reflection"] for row in rounds.values() if "blind" in row)
-    checked(sum(reflection.values()) == 34, "Expected 34 post-blind decisions")
+    checked(sum(reflection.values()) == (46 if len(rounds) == 80 else 34), "Missing post-blind decisions")
     return dict(
         final_cut=cut,
         pledge=pledge,
@@ -381,8 +390,10 @@ def audit(path, published=None):
     calls, responses, received = {}, {}, Counter()
     delivered = {}
     usage, costs, compact = Counter(), [], []
+    allowed = FESTIVAL_ALLOWED if desk.game.festival else ALLOWED
+    tool_specs = FESTIVAL_TOOLS if desk.game.festival else TOOLS
     schemas = {
-        "mcp__table__" + t["name"]: (t["description"], t["inputSchema"]) for t in TOOLS
+        "mcp__table__" + t["name"]: (t["description"], t["inputSchema"]) for t in tool_specs
     }
     prior_messages = None
     preserved_prefixes = 0
@@ -404,7 +415,7 @@ def audit(path, published=None):
             f"{f.name}: model",
         )
         checked(
-            {x["function"]["name"] for x in query["tools"]} == ALLOWED,
+            {x["function"]["name"] for x in query["tools"]} == allowed,
             f"{f.name}: tool set",
         )
         for tool in query["tools"]:
@@ -415,6 +426,7 @@ def audit(path, published=None):
             )
         wire = canonical(query)
         for marker in (
+            FESTIVAL_VERSION,
             MASTERS_VERSION,
             TOUR_VERSION,
             VERSION,
@@ -484,7 +496,7 @@ def audit(path, published=None):
                 compact.append(f.name)
             if e.get("subtype") == "init":
                 checked(
-                    set(e["tools"]) == ALLOWED, f"{f.name}: unexpected seat capability"
+                    set(e["tools"]) == allowed, f"{f.name}: unexpected seat capability"
                 )
             if e["type"] == "result":
                 summaries.append(e["result"])

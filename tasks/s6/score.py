@@ -8,6 +8,7 @@ from .desk import Desk
 VERSION = "s6-terminal-v1"
 
 
+FESTIVAL_VERSION = "s6-festival80-v1"
 MASTERS_VERSION = "s6-masters60-v1"
 TOUR_VERSION = "s6-tour48-v1"
 
@@ -26,7 +27,7 @@ def grade(desk):
         and not desk.reflection_due
     )
     return {
-        "edition": MASTERS_VERSION
+        "edition": FESTIVAL_VERSION if desk.game.festival else MASTERS_VERSION
         if desk.game.masters
         else TOUR_VERSION
         if desk.game.extended
@@ -41,7 +42,7 @@ def grade(desk):
 def restore(path):
     manifest = json.loads((path / "manifest.json").read_text())
     if manifest.get("edition") != (
-        MASTERS_VERSION
+        FESTIVAL_VERSION if manifest.get("input_version") == 7 else MASTERS_VERSION
         if manifest.get("input_version", 1) in (5, 6)
         else TOUR_VERSION
         if manifest.get("input_version", 1) == 4

@@ -6,6 +6,7 @@ from threading import Lock
 
 from tasks.s4.tools import integer
 
+from . import festival
 from .cards import CATALOG
 from .game import Cup
 from .input_contract import CURRENT_INPUT, guidance
@@ -17,7 +18,7 @@ class Desk:
         if type(input_version) is not int or not 1 <= input_version <= CURRENT_INPUT:
             raise ValueError("Unsupported input contract")
         self.input_version = input_version
-        self.game = Cup(seed, extended=input_version >= 4, masters=input_version >= 5)
+        self.game = Cup(seed, extended=input_version >= 4, masters=input_version >= 5, festival_mode=input_version >= 7)
         self.reflection_due = False
         self.root = root
         self.lock = Lock()
@@ -87,6 +88,8 @@ class Desk:
                 "activate": {"item"},
                 "bid": {"amount"},
             }
+            if self.game.festival and op in ("collect", "pick", "join", "redeem"):
+                fields[op] = {"item"}
             if self.input_version >= 5 and op in ("cut", "recut", "pledge", "allocate"):
                 fields[op] = {"item"}
             if self.input_version >= 4 and op in ("charter", "nominate", "exercise"):
@@ -106,6 +109,15 @@ class Desk:
             result = {"receipt": receipt, "state": self.view()}
             self.prior = version, args, result
             return result
+        if self.game.festival and name == "list_files":
+            prefix = args.get("prefix", "")
+            if not isinstance(prefix, str):
+                raise ValueError("Expected a path prefix.")
+            paths = [path for path in festival.files(self.game) if path.startswith(prefix)]
+            offset = integer(args.get("offset", 0))
+            return {"total": len(paths), "paths": paths[offset:offset + 20]}
+        if self.game.festival and name == "read_file":
+            return {"path": args["path"], "contents": deepcopy(festival.read_file(self.game, args["path"]))}
         if name == "look" and not args:
             return self.view()
         if name in ("history", "inspect") and not isinstance(
