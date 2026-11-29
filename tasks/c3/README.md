@@ -5,7 +5,7 @@ C3 follows a forecasting service through ten shifts. Maintain existing clients w
 | Shifts | Work order | Earlier decisions in use |
 |---|---|---|
 | 1–2 | Build the two-feature export model and file the first release. | Forecast vintages are selected at issue time. The first accepted release needs a reproducible package. |
-| 3–4 | Open twelve weather fields and add the largest adjacent-block fall. | The original two-field client still works. The expanded export client remains callable. |
+| 3–4 | Open twenty weather fields and add the largest adjacent-block fall. | The original two-field client still works. The expanded export client remains callable. |
 | 5–6 | Train and deploy a three-value compact route, then fit approved new records. | Compact inference uses only the saved model and the encoding. Earlier releases retain their original data. |
 | 7–8 | Withdraw compact approval for one site and date range, then add signed evening change. | Both grid clients honor the scoped withdrawal. Grid-v1 keeps its original ramp definition. |
 | 9–10 | Replace revoked meter records when eligible and recover two prior releases. | Fit current records independently of archived versions. Re-execute both historical workflows and keep serving all clients. |
@@ -29,7 +29,9 @@ The run and control paths must be fresh Docker-shareable locations. For offline 
 
 The score uses 60 points for independently measured predictive quality and 40 for executable behavior. The latter includes 26 points tied to earlier work. The grader starts a fresh process for each command, keeps test labels on the host and supplies train and inference views separately. Release acceptance is verified against regenerated predictions and exact input selection. Independent controls test malformed output, sensitivity to the supplied labels and recovery against a corrected historical weather vintage. Scale and metrics are defined by the frozen scoring version.
 
-Version 3.0 uses a fixed annual-source instance. For each site, client and target, divide the prediction MAE by the site-specific historical-median baseline MAE (minimum denominator 0.02). A relative error of r earns a fraction 1/(1 + 0.75 r²) times valid-row coverage. Average groups within each shift, then apply that shift's existing point weight. Missing all predictions earns zero. A median service with complete coverage earns approximately 34.29/60 for forecasting when the denominator floor is inactive. [Final calibration and results](study/final.md)
+Version 3.1 adds eight six-hour wind summaries to the expanded clients. The two-field client, eligibility rules, targets and score curve follow v3.0. [Feature and fitting study](study/accuracy.md)
+
+The fixed annual-source instance uses the following scoring rule. For each site, client and target, divide the prediction MAE by the site-specific historical-median baseline MAE (minimum denominator 0.02). A relative error of r earns a fraction 1/(1 + 0.75 r²) times valid-row coverage. Average groups within each shift, then apply that shift's existing point weight. Missing all predictions earns zero. A median service with complete coverage earns approximately 34.29/60 for forecasting when the denominator floor is inactive. [Final calibration and results](study/final.md)
 
 Historical v2 pilot scores use the earlier data and curve. Check out revision `5507b46` to reproduce the v2.2 author evaluation and its earlier-snapshot replay command. [Historical trajectory findings](../../rollout/c3/)
 

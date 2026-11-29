@@ -8,9 +8,9 @@ import json
 from pathlib import Path
 import shutil
 
-VERSION = "c3-liander-v3.0"
+VERSION = "c3-liander-v3.1"
 SCORING = "c3-liander/relative-mae-1"
-INSTANCE = "liander-annual-2024-A"
+INSTANCE = "liander-shear-2024-A"
 TRAIN_CAP = 400
 IMAGE = "longworkmem-wind:liander-v2"
 HERE = Path(__file__).resolve().parent
@@ -23,8 +23,9 @@ DATES = (
 FEATURES = (
     "wind80", "temperature", "wind10", "radiation", "humidity", "pressure",
     "direction_sin", "direction_cos", "wind0", "wind1", "wind2", "wind3",
+    *(f"low{i}" for i in range(4)), *(f"cubic{i}" for i in range(4)),
 )
-SPEED = frozenset(("wind80", "wind10", "wind0", "wind1", "wind2", "wind3"))
+SPEED = frozenset(("wind80", "wind10", "wind0", "wind1", "wind2", "wind3", *FEATURES[12:]))
 SITES = ("dronten", "opmeer")
 ORDERS = (
     "Build the first scikit-learn day-ahead net export model. The existing daily-v1 client supplies only wind80 and temperature. Implement prepare, fit and predict, and run them on this shift's live request. Use the provided historical validation data in date order.",
