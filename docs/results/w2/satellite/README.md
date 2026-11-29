@@ -55,3 +55,5 @@ The original revisions trial scored 78.2778 and the long-record edition scored 8
 The run exceeded the intended calibration range of 30–70. Adding documents and counterparties increased the search and accounting work, and the agent solved nearly all of it with scripts. Six compactions establish exposure to long context; they do not identify a memory failure. A more discriminating future change would make a late ruling alter only part of a previously correct payment or award, then test the affected order and an unaffected neighbor against their earlier frozen states.
 
 The archived run and its score retain the original edition 5 wording. The published **material revision 5.1** clarifies the scope of the concession and the distinction between the two receipt registers. The grader, weights and frozen submission are unchanged. Revision 5.1 was verified offline; no second model run was made on that wording.
+
+A subsequent trial used Codex and GPT-6.1 Terra on the clarified 5.1 materials. It scored **100/100**. [Per-stage comparison and native usage](terra-51.md)
