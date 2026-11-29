@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import shutil
 
-VERSION = "c3-liander-v3.1"
+VERSION = "c3-liander-v3.1.1"
 SCORING = "c3-liander/relative-mae-1"
 INSTANCE = "liander-shear-2024-A"
 TRAIN_CAP = 400
