@@ -543,7 +543,14 @@ def audit(run):
                     positions_exact=matched,
                 )
             )
+    revision_review = {}
+    if revision:
+        from .revisions.audit import inspect
+
+        revision_review = inspect(events, [c["turn"] for c in comp])
+        controls.extend(revision_review["flags"])
     return dict(
+        **({"revisions": revision_review} if revision else {}),
         flags=controls,
         treasury=treasury,
         usage=dict(totals),
