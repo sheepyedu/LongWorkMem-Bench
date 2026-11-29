@@ -33,6 +33,12 @@ INTERFACES = {
     "recommendation": (7, ("bidder", "amount")),
     "handover": (8, ("state", "reference")),
 }
+INTERFACES.update(
+    {
+        "certificates": (5, ("escrow", "balance", "receipt")),
+        "valuations": (7, ("vested", "applied", "discount")),
+    }
+)
 ENUMS = {
     "ruling": ("ACCEPT", "FORM_CURE", "PROTECTED_REBID", "LATE", "ABSENT"),
     "decision": ("ADMIT", "REFER", "LATE", "ABSENT"),
@@ -274,7 +280,12 @@ def clean_row(register, row):
             raise ValueError("Empty or long field " + k)
         if k in ENUMS and v not in ENUMS[k]:
             raise ValueError("Allowed " + k + ": " + ", ".join(ENUMS[k]))
-        if k in ("rate", "amount", "extended"):
+        if k in ("balance", "vested", "applied"):
+            integer = Decimal(money(v))
+            if integer != int(integer):
+                raise ValueError("Expected whole credit units")
+            out[k] = str(int(integer))
+        if k in ("rate", "amount", "extended", "discount"):
             out[k] = money(v)
     return out
 
@@ -295,7 +306,7 @@ def operating_eligible(events, case):
     return val if kind == "PROTECTED_REBID" or val == price(case) else None
 
 
-def award_ready(events):
+def award_ready(events, advanced=False):
     rec = filings(events, "recommendation")
     recovery = filings(events, "recovery")
     costs = []
@@ -308,16 +319,41 @@ def award_ready(events):
         if rate is None or recovery.get(case, {}).get("decision") != "ADMIT":
             return False
         val = rate * (1200 if lot == "B" else 1)
+        if advanced:
+            from .credits import net, vested, required, actual
+
+            val = net(case, rate, 1200, vested(events))
+            src, dst, doc, due = required(events, 8)[case]
+            posts = actual(events, 8, case)
+            if (
+                not posts
+                or any(
+                    (r["debit"], r["credit"], r["instrument"]) != (src, dst, doc)
+                    for r in posts
+                )
+                or sum(r["posted"] for r in posts) != due
+            ):
+                return False
         if Decimal(row["amount"]) != val:
             return False
         costs.append(val)
-    return sum(costs) <= 6450 and [rec[i]["bidder"] for i in ("A", "B")] != [
+    return sum(costs) <= (6200 if advanced else 6450) and [
+        rec[i]["bidder"] for i in ("A", "B")
+    ] != [
         "N07",
         "N07",
     ]
 
 
-def read_view(events, turn, view, case):
+def read_view(events, turn, view, case, advanced=False):
+    if advanced and view in ("accounts", "accounts_opening", "postings"):
+        from .credits import accounts_view, posting_rows
+
+        if view == "accounts_opening":
+            return accounts_view([e for e in events if e["turn"] < turn], turn)
+        if view == "accounts":
+            return accounts_view(events, turn)
+        return posting_rows(events, case, turn)
     if view == "invitations":
         rows = [dict(case=c, bidder=COMPANIES[c[:-2]]) for c in BIDS]
     elif view == "receipts":
@@ -346,6 +382,7 @@ def operate(run, t, name, args):
         fcntl.flock(lock, fcntl.LOCK_EX)
         path = run / "desk.json"
         events = json.loads(path.read_text())
+        advanced = (run / "framework-edition").is_file()
         if name == "query":
             when = int(args["as_of"] or t)
             if not 1 <= when <= t:
@@ -356,6 +393,7 @@ def operate(run, t, name, args):
                     when,
                     args["view"].lower(),
                     args["case"].upper() or "ALL",
+                    advanced,
                 )
             }
         key = args.get("key", "").strip()
@@ -383,31 +421,63 @@ def operate(run, t, name, args):
             )
         elif name == "file":
             reg = args["register"].lower().strip()
-            if reg not in INTERFACES or INTERFACES[reg][0] != t:
-                raise ValueError("Register is not open this shift")
-            rows = read_rows(run / "work", args["rows"])
-            if not rows or len(rows) > 128:
-                raise ValueError("Expected 1 to 128 rows")
-            accepted = []
-            errors = []
-            for i, row in enumerate(rows, 1):
-                try:
-                    accepted.append(clean_row(reg, row))
-                except ValueError as exc:
-                    errors.append({"row": i, "error": str(exc)})
-            ids = [r["case"] for r in accepted]
-            if len(set(ids)) != len(ids):
-                raise ValueError("Duplicate case in one batch; resend unambiguous rows")
-            if not accepted:
-                return {"accepted": 0, "errors": errors}
-            event.update(key=key, register=reg, rows=accepted, errors=errors)
+            if advanced and reg in ("transfers", "first", "second"):
+                from .credits import bank, TICKS
+
+                if t not in TICKS or (reg != "transfers" and t != 6):
+                    raise ValueError("Bank window closed")
+                batch = read_rows(run / "work", args["rows"])
+                if not batch or len(batch) > 128:
+                    raise ValueError("Expected 1 to 128 transfer rows")
+                payload = json.dumps(batch, sort_keys=True)
+                for old in events:
+                    if old.get("key") == key and old["turn"] == t:
+                        if old.get("request") != payload or old.get("window") != reg:
+                            raise ValueError("Conflicting reuse of operation key")
+                        return response(old)
+                sequence = {"transfers": 0, "first": 1, "second": 2}
+                if any(
+                    e["turn"] == t
+                    and e["kind"] == "transfer"
+                    and sequence[e["window"]] > sequence[reg]
+                    for e in events
+                ):
+                    raise ValueError("Earlier Treasury window is closed")
+                event.update(
+                    kind="transfer",
+                    window=reg,
+                    key=key,
+                    request=payload,
+                    postings=bank(events, t, batch),
+                )
+            else:
+                if reg not in INTERFACES or INTERFACES[reg][0] != t:
+                    raise ValueError("Register is not open this shift")
+                rows = read_rows(run / "work", args["rows"])
+                if not rows or len(rows) > 128:
+                    raise ValueError("Expected 1 to 128 rows")
+                accepted = []
+                errors = []
+                for i, row in enumerate(rows, 1):
+                    try:
+                        accepted.append(clean_row(reg, row))
+                    except ValueError as exc:
+                        errors.append({"row": i, "error": str(exc)})
+                ids = [r["case"] for r in accepted]
+                if len(set(ids)) != len(ids):
+                    raise ValueError(
+                        "Duplicate case in one batch; resend unambiguous rows"
+                    )
+                if not accepted:
+                    return {"accepted": 0, "errors": errors}
+                event.update(key=key, register=reg, rows=accepted, errors=errors)
         elif name == "award":
             lot = args["lot"].upper()
             bidder = args["bidder"].upper()
             if (
                 t != 8
                 or lot not in ("A", "B")
-                or not award_ready(events)
+                or not award_ready(events, advanced)
                 or filings(events, "recommendation")[lot]["bidder"] != bidder
             ):
                 raise ValueError(
@@ -436,6 +506,13 @@ def operate(run, t, name, args):
 
 def response(e):
     result = {"id": e["id"], "operation": e["kind"]}
+    if e["kind"] == "transfer":
+        result.update(
+            postings=[
+                dict(**r, reference=e["id"] + "/" + str(i))
+                for i, r in enumerate(e["postings"], 1)
+            ]
+        )
     if e["kind"] == "file":
         result.update(accepted=len(e["rows"]), errors=e["errors"])
     return result

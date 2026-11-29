@@ -24,3 +24,19 @@ Each row below is a fixed budget. Divide a row equally over its listed checks. A
 Original bytes for regulated signed notices are the business object. ZIP member order and filenames are free; every signed document has its own identity. Business registers support named JSON fields or CSV columns, UTF-8 BOM, case-insensitive field names and enums, decimal money and reordered rows. Rejected rows and reasons are visible; correct them in the same shift. Frozen closed windows cannot be reopened by changing a local copy. Portal key replay is idempotent. Duplicate sends are real journal entries. Main scoring uses no model judge. Version future score changes separately and label any development regrade.
 
 The first formal play froze revision 1. A development counterexample subsequently showed that a receipt prefix or a predicted ID in a prematurely sent message could satisfy the substring check. Revision 1.1 narrows the two notice checks and the five B routing checks. A correct send followed by an extra send to an unappointed mailbox no longer passes that position’s routing check. Delivery timeliness remains independently credited. Budgets and the other 209 checks are identical. Keep the as-run grade beside the replay grade.
+
+## Framework edition · w2-framework-score/2
+
+The same five responsibility maxima apply. The base work's atom weights within each group are multiplied by 8/20, 9/24, 8/18, 14/24 and 8/14 respectively. The evaluation and awards now consume the actual, valid credit units; use net cash instead of gross costs. Compare each quantity against all admitted, feasible package alternatives. The remaining fixed points have the following evidence.
+
+| Duty | Points | Atomic unit |
+|---|---:|---|
+| Lodge mobilization credits | 12 | Split across twelve positions. For each, 15% correct debit, 20% correct beneficiary, 20% correct signed instrument, 45% actual correctly routed quantity. |
+| Reserve from a shared pool | 8 | Same four checks per position. Compute the required amount using actual opening holdings, the signed waterfall and the remaining pool. |
+| Opening credit certificates | 7 | Equal points for escrow identity, actual balance and first positive reserve receipt or NONE at each of twelve positions. |
+| Redeem against eligible offers | 6 | Same four transfer checks per position, with commercial eligibility, protected rebid retention and actual balances at the draw window. |
+| First and second novation | 4 | Four source positions in each window: 0.20 for the correct route and authority together and 0.30 for the actual applicable transfer on that route. The second window starts from the first window's actual vested result. |
+| Credit valuation | 10 | Per position check remaining vested units, units applied at the base demand and exact USD discount separately. Use actual post-novation units; held positions cannot offset price. |
+| Return remaining escrow | 6 | Same four transfer checks per position. Use actual remaining cash and the refund role's recognition date. |
+
+This makes 496 individual checks. An unposted case receives zero on the corresponding transfer checks; a contractual zero requires an actual zero disposition. Additional incorrect routes cannot be hidden by submitting another correct route. Distinguish a lawful directive from the amount the bank actually posted. Program constants, reference operator, independent score and the evaluation report remain outside the participant mount.

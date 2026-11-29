@@ -12,7 +12,7 @@ from tasks.transcript import enc, lines, result_text
 from tasks.w4.audit import summary_body
 from .desk import filings, read_view, receipts
 from .grade import PRIVATE_MARKER
-from .model import CONTEXT, PROMPTS
+from .model import prompts, context
 from .office import ALLOWED, TOOLS
 
 
@@ -121,6 +121,9 @@ def audit(run):
     if meta["status"] != "complete":
         raise ValueError("Audit requires a completed run")
     events = json.loads((run / "desk.json").read_text())
+    advanced = meta.get("edition") == 2
+    PROMPTS = prompts(advanced)
+    CONTEXT = context(advanced)
     controls = []
     sources = {}
     feedback = defaultdict(set)
@@ -308,7 +311,12 @@ def audit(run):
                     orig_feedback[ident].add(digest(text))
                     if sig and sig[0] in ALLOWED:
                         actual[enc((sig[0].split("__")[-1], sig[1], text))] += 1
-                    elif sig and b.get("is_error") and "No such tool available" in text and sig[0] not in ALLOWED:
+                    elif (
+                        sig
+                        and b.get("is_error")
+                        and "No such tool available" in text
+                        and sig[0] not in ALLOWED
+                    ):
                         unavailable.append(dict(call=ident, name=sig[0], response=text))
                     else:
                         controls.append([t, "uncorrelated tool result", ident])
@@ -344,6 +352,7 @@ def audit(run):
                     asof,
                     args["view"].lower(),
                     args["case"].upper() or "ALL",
+                    advanced,
                 )
                 if res != {"rows": correct}:
                     controls.append([t, "receipt view differs at call", idx])
@@ -353,7 +362,10 @@ def audit(run):
                     event = events[len(prefix)] if len(prefix) < len(events) else {}
                     if (
                         event.get("id") == ident
-                        and event["kind"] == name
+                        and (
+                            event["kind"] == name
+                            or (name == "file" and event["kind"] == "transfer")
+                        )
                         and event["turn"] == t
                     ):
                         prefix.append(event)

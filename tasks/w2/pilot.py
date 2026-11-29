@@ -15,7 +15,7 @@ from tasks.w1.runstate import prepare, freeze
 from tasks.w4.pilot import now, save
 from .grade import grade, PRIVATE_MARKER, VERSION
 from .materials import release
-from .model import CONTEXT, PROMPTS, ROUNDS
+from .model import prompts, context, ROUNDS
 from .office import ALLOWED, invoke
 
 IMAGE = "longworkmem-tender:1"
@@ -26,7 +26,12 @@ def verify_mount(run, t, image):
     root = work / "inbox" / f"shift-{t:02}"
     files = sorted(str(p.relative_to(work)) for p in root.rglob("*") if p.is_file())
     if t == 1:
-        files += ["input/Loan/Vendor mandates.xlsx", "input/Desk/Operating-guide.md"]
+        files += [
+            str(p.relative_to(work))
+            for folder in ("input/Loan", "input/Desk")
+            for p in (work / folder).rglob("*")
+            if p.is_file()
+        ]
     hashes = {k: hashlib.sha256((work / k).read_bytes()).hexdigest() for k in files}
     cmd = (
         "python3 - <<'PYBOUND'\nimport hashlib,json,os\nfrom pathlib import Path\n"
@@ -50,18 +55,21 @@ def verify_mount(run, t, image):
     raise RuntimeError("Mount visibility failed: " + str(res)[:450])
 
 
-def run(dest):
+def run(dest, edition=2):
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
     work = prepare(dest)
     save(dest / "desk.json", [])
+    if edition == 2:
+        (dest / "framework-edition").write_text("2")
     sid = str(uuid.uuid4())
     meta = dict(
         task="W2",
         protocol="public-en-v1",
-        material_revision="w2-en/1.1",
-        scoring=VERSION,
+        material_revision="w2-en/2" if edition == 2 else "w2-en/1.1",
+        edition=edition,
+        scoring="w2-framework-score/2" if edition == 2 else VERSION,
         seed=17217,
         variant="A",
         status="running",
@@ -93,8 +101,12 @@ def run(dest):
         ):
             client = Path(tmp)
             (client / "desk").mkdir()
-            for t, prompt in enumerate(PROMPTS, 1):
+            for t, prompt in enumerate(prompts(edition == 2), 1):
                 release(work, t)
+                if edition == 2:
+                    from .credits import publish as release_framework
+
+                    release_framework(work, t)
                 hashes = verify_mount(dest, t, image)
                 (dest / "trace" / f"prompt-{t}.txt").write_text(prompt)
                 cfg = {
@@ -119,7 +131,7 @@ def run(dest):
                     prompt,
                     client,
                     config=cfg,
-                    context=CONTEXT,
+                    context=context(edition == 2),
                     allowed=ALLOWED,
                     first_session=t == 1,
                 )
@@ -158,6 +170,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("--replay", action="store_true")
+    p.add_argument("--edition", type=int, choices=(1, 2), default=2)
     args = p.parse_args()
     dest = args.run.resolve()
     if args.replay:
@@ -167,4 +180,4 @@ if __name__ == "__main__":
             )
         )
     else:
-        run(dest)
+        run(dest, args.edition)

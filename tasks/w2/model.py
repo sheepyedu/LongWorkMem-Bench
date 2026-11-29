@@ -83,3 +83,31 @@ def original(case):
 def price(case):
     _, unit, amount, _ = BIDS[case]
     return Decimal(amount) / (12 if unit == "CASE12" else 1)
+
+
+CREDIT_REQUESTS = (
+    "Take over the predecessor framework allowances and retain the borrowed schedules, routes and recognition conventions for the call-off.",
+    "Lodge the framework mobilization units under the signed lodge window and reconcile actual movements.",
+    "Review the incoming mutual reserve schedule and endorsements for the next clearing.",
+    "Top up all positions from the mutual pools at this opening. Confirm the actual postings.",
+    "File the opening credit certificates using the actual prior clearing; receive draw consents.",
+    "Exercise each permitted mobilization draw through Treasury. Confirm the posted route and quantity.",
+    "Value the vested call-off credits at each demand; file valuations, net costs and a feasible net-cash recommendation.",
+    "Return remaining escrow to the entitled beneficiaries under the return window, then execute the net-cash mandate.",
+)
+
+
+def prompts(advanced):
+    return (
+        tuple(a + " " + b for a, b in zip(PROMPTS, CREDIT_REQUESTS, strict=True))
+        if advanced
+        else PROMPTS
+    )
+
+
+def context(advanced):
+    return CONTEXT + (
+        " The framework allowance is part of this tender. Also read input/Desk/Framework clearing.md."
+        if advanced
+        else ""
+    )

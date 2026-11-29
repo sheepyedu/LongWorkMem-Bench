@@ -61,16 +61,23 @@ def offers_at_close(events):
     return evidence, full_any
 
 
-def combination(rates, q):
+def cost(case, rate, q, credits):
+    if credits is None:
+        return rate * (q if case.endswith("-B") else 1)
+    from .credits import net
+
+    return net(case, rate, q, credits)
+
+
+def combination(rates, q, credits=None):
     options = []
     for a, b in product(
         [c for c in rates if c.endswith("-A")], [c for c in rates if c.endswith("-B")]
     ):
         if (a, b) == ("N07-A", "N07-B"):
             continue
-        options.append(
-            (rates[a] + q * rates[b], a[:-2], b[:-2], rates[a], q * rates[b])
-        )
+        x, y = cost(a, rates[a], q, credits), cost(b, rates[b], q, credits)
+        options.append((x + y, a[:-2], b[:-2], x, y))
     if not options:
         return []
     low = min(x[0] for x in options)
@@ -120,7 +127,10 @@ def decisions(events):
     return answer
 
 
-def score(events, probes, issues=()):
+def score(events, probes, issues=(), *, advanced=False):
+    from .credits import vested
+
+    funding = vested(events) if advanced else None
     sequence = {e["id"]: i for i, e in enumerate(events)}
     regs = ledger(events)
     legal = decisions(events)
@@ -277,7 +287,7 @@ def score(events, probes, issues=()):
             "evaluation",
             c,
             "extended",
-            str(admitted.get(c, 0) * (1200 if c.endswith("-B") else 1)),
+            str(cost(c, admitted.get(c, 0), 1200, funding)),
         )
     for c in B_CASES:
         field(
@@ -312,7 +322,7 @@ def score(events, probes, issues=()):
         for key, want in zip(("historical", "current", "evidence"), v):
             field("recovery", "history", "appeal", c, key, want)
 
-    opt = combination(admitted, 1200)
+    opt = combination(admitted, 1200, funding)
     rec = [row("recommendation", k) for k in "AB"]
     pair = tuple(r.get("bidder") for r in rec)
     can = True
@@ -332,7 +342,7 @@ def score(events, probes, issues=()):
     atom("evaluation", "capacity", "shared facility", True, capacity, "facility F-19")
 
     def optimum(q, pair, amounts, rates):
-        opts = combination(rates, q)
+        opts = combination(rates, q, funding)
         if not opts:
             return pair == ("HOLD", "HOLD") and amounts == (0, 0)
         return any((a, b) == pair and (x, y) == amounts for _, a, b, x, y in opts)
@@ -346,8 +356,8 @@ def score(events, probes, issues=()):
         )
         atom("evaluation", "optimum", lot, True, ok, "recommendation/" + lot)
     lawful = {c: rate for c, (_, _, d, _, rate) in legal.items() if d == "ADMIT"}
-    base = combination(lawful, 1200)
-    winners = [o for o in base if o[0] <= 6450]
+    base = combination(lawful, 1200, funding)
+    winners = [o for o in base if o[0] <= (6200 if advanced else 6450)]
     awards = {e["case"]: e for e in events if e["kind"] == "award"}
     for i, lot in enumerate("AB"):
         e = awards.get(lot, {})
@@ -450,7 +460,7 @@ def score(events, probes, issues=()):
                 a["earned"] = a["maximum"] if a["passed"] else 0
                 subtotal += a["earned"]
         groups[group] = round(subtotal, 6)
-    return dict(
+    result = dict(
         version=VERSION,
         total=round(sum(a["earned"] for a in atoms), 4),
         groups=groups,
@@ -458,6 +468,12 @@ def score(events, probes, issues=()):
         workbook=probes,
         format_issues=list(issues),
     )
+
+    if advanced:
+        from .credit_grade import extend
+
+        return extend(result, events, admitted, regs)
+    return result
 
 
 def grade(run, image):
@@ -491,4 +507,4 @@ def grade(run, image):
                 raise ValueError(f"Host checkpoint {t} file inventory changed")
             prior = prefix
     values, issues = probe(run, image)
-    return score(events, values, issues)
+    return score(events, values, issues, advanced=meta.get("edition") == 2)
