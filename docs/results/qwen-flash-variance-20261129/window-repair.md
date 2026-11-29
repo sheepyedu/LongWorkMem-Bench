@@ -27,4 +27,6 @@ At 22:42 Beijing, the live handoff reported eight active sessions including two 
 
 The first real S5 session emitted an automatic boundary at turn 22 (167,306 pre-compaction tokens reported by the CLI). In request 323 the model service counted 168,185 input tokens for summarization. Request 324 adopted the returned summary, had 6,238 input tokens, and received HTTP 200. Both the continuation marker and summary text matched. The [sanitized field receipt](s5-live-compaction.json) includes hashes of the full stored requests.
 
-Pending: inspect terminal grades for the repaired sessions and verify all seven tasks reach the target sample count. Original zero-score outcomes, incomplete sessions and infrastructure errors must stay distinguishable.
+S5/01 completed all 38 deals at 22:53 Beijing. An independent second host replay reproduced the complete grade object, with 39.666666666666664 points. SHA-256 of grade.json is 2eb713c97309ce8260cb72d9853c3d7bac3784269b8fe5e1625cd5b244269908.
+
+Pending: inspect the other repaired sessions and check each task reaches the target sample count. Original zero-score outcomes, incomplete sessions and infrastructure errors must stay distinguishable.
