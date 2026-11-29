@@ -12,6 +12,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Simulation | [S1 · District equipment league](tasks/s1/) | Track ten districts over eighty turns. A new session takes over at turn 41 with the agent's written handover. |
 | Simulation | [S4 · Capital project at a Catan table](tasks/s4/) | Honor an amended order, maintain reserves and build during the authorized window across forty turns. |
 | Simulation | [S5 · Guandan partnership league](tasks/s5/) | Play 24 regular deals and 14 independent review endings with a fixed partner and evolving opponents. |
+| Simulation | [S6 · Joker Club Cup](tasks/s6/) | Carry leases, venue amendments, auction history and an ordered deck build through 36 windows. |
 
 All published tasks use English participant instructions, materials and tools.
 
