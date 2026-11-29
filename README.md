@@ -37,6 +37,8 @@ Each numbered workspace retains its own trace and grade. The status file reports
 
 On PAI DockerBoard, `scripts/variance_docker.py` can be installed as `docker` on the runner's PATH next to a `docker-board` link to the actual CLI. Set `DOCKER_HOST` to the managed socket. The wrapper applies the requested capability drop and no-new-privileges at exec time for daemons that reject those two command-line options. Verify isolation before starting the batch. [H20 Benchmark dashboard](https://clm-rl-observatory.agile-rook-4727.chatgpt.site/benchmark)
 
+The batch's [open maintenance items and diagnostic excerpts](docs/results/qwen-flash-variance-20261129/) document scorer compatibility, sandbox setup and monitoring issues.
+
 ## Design new tasks
 
 Freeze evidence at the deadline and verify that an early decision changes a later business outcome. Report task scores alongside input, cached input, output and observed context compactions. A single successful run cannot establish stability or distinguish task skill from memory management. [Task catalogue](docs/design/session-candidates.md) · [Work task design](docs/work-task-design.md) · [Work authoring skill](.agent/skills/work-bench/SKILL.md) · [Code authoring skill](.agent/skills/code-bench/SKILL.md) · [Simulation authoring skill](.agent/skills/situation-bench/SKILL.md)

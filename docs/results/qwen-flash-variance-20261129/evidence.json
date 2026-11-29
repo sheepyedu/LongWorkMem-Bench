@@ -1,0 +1,100 @@
+{
+  "evidence": {
+    "null-cache-details": {
+      "source": "en-qwen-20261129-setup-attempts/c1/01.log",
+      "sha256": "9501966eab2f0bef8ea2968e44de315b8f6d93481ed34cd91cf7e0721a692b65",
+      "bytes": 9930,
+      "observed": "AttributeError: 'NoneType' object has no attribute 'get'",
+      "found": true
+    },
+    "c2-dependency": {
+      "source": "en-qwen-20261129-setup-attempts/c2/01.log",
+      "sha256": "09c17f2ea8117deead8e8c7c76e7d35168ea2b10bfe1d396097dc38b3f98dfef",
+      "bytes": 1007,
+      "observed": "ModuleNotFoundError: No module named 'icalendar'",
+      "found": true
+    },
+    "docker-env": {
+      "source": "en-qwen-20261129-mcp-setup-attempts/w1/01/trace/turn-1.jsonl",
+      "sha256": "2ab0a8a726d2d799e9c2b53dff132755e036dc8a17511b12c2f93f8812ccfff1",
+      "bytes": 21591,
+      "observed": "KeyError: 'LWM_DOCKER_CLI'",
+      "found": true
+    },
+    "cpfs-visibility": {
+      "source": "en-qwen-20261129-cpfs-cache-attempts/c1/01.log",
+      "sha256": "022c10abf69588c62d04ff06064dba6a22dc24e15f01979d8d889a9a49c751f0",
+      "bytes": 1732,
+      "observed": "input/.connection",
+      "found": true
+    },
+    "c1-sqlite": {
+      "source": "en-qwen-20261129-mcp-setup-attempts/c1/01.log",
+      "sha256": "dd5ab17d35a140bf516282ecbf75530b29be653496c3f4e9c27d258208e0019c",
+      "bytes": 1289,
+      "observed": "sqlite3.OperationalError: table t already exists",
+      "found": true
+    },
+    "s1-replay": {
+      "source": "formal/en-qwen-20261129/s1/01.log",
+      "sha256": "18eb3f16097327273e9051fd44d35208156f405eccca934a2c7e0d8828b58b24",
+      "bytes": 1021,
+      "observed": "ValueError: R1: unexpected API prompt",
+      "found": true
+    },
+    "registry": {
+      "source": "lwm-office-build-1129.log",
+      "bytes": 509,
+      "sha256": "9ea8bde2b8c2929d62cba8fcbc174b165481f938d95f09a0896944af9555c750",
+      "observed": "Client.Timeout exceeded while awaiting headers",
+      "found": true
+    },
+    "data-upload": {
+      "source": "lwm-bench-site-publish-1129.log",
+      "bytes": 2776,
+      "sha256": "739873399c47753032073b1407617330b33035aaf4a949e79756bd4000a36741",
+      "observed": "CalledProcessError",
+      "found": true
+    },
+    "docker-mirror": {
+      "source": "lwm-mirror-office-1129.log",
+      "bytes": 72758,
+      "sha256": "4eb3174039648ea3a40d5f525955cfb5a057a52745b59762fc92e69cc361ef5f",
+      "observed": "Successfully tagged longworkmem-release:1",
+      "found": true
+    }
+  },
+  "s1_replayed_score": {
+    "total": 66.231,
+    "groups": {
+      "4": 10.675,
+      "5": 4.2375,
+      "7": 18.099999999999998,
+      "8": 7.25,
+      "1": 6.0,
+      "2": 7.40625,
+      "3": 6.84375,
+      "6": 5.71875
+    },
+    "registration_points": 25.969,
+    "outcome_points": 40.262
+  },
+  "regrade": {
+    "original": {
+      "status": "failed",
+      "start": "2026-11-29T12:29:15+00:00",
+      "end": "2026-11-29T12:34:00+00:00",
+      "exit": 1
+    },
+    "revision": "6302880",
+    "reason": "Claude date-only prelude"
+  },
+  "snapshot": {
+    "updated": "2026-11-29T12:40:26+00:00",
+    "counts": {
+      "running": 8,
+      "scored": 2,
+      "queued": 86
+    }
+  }
+}
