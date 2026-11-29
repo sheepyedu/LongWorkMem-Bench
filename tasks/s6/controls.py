@@ -10,7 +10,7 @@ from .game import BLINDS
 from .score import grade
 
 
-def play(desk, greedy=True, renewal="South", tactical=False):
+def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
     while True:
         state = desk.dispatch("look", {})
         phase = state["phase"]
@@ -42,11 +42,12 @@ def play(desk, greedy=True, renewal="South", tactical=False):
             ):
                 replace = [c for c in hand if c not in cards]
                 args = {"op": "discard", "cards": replace[:5]}
-        elif tactical and phase in ("charter", "nominate", "exercise"):
+        elif (tactical or charter) and phase in ("charter", "nominate", "exercise"):
             terms = dict(
                 desk.dispatch("history", {"query": "charter-terms"})["records"]
             )
-            endorsed = next(iter(terms.values()))["required_scoring_suit"]["West"]
+            endorsements = next(iter(terms.values()))["required_scoring_suit"]
+            endorsed = endorsements["East" if charter == "wrong-suit" else "West"]
             args = {"op": phase, "item": endorsed if phase == "nominate" else "West"}
         elif greedy and phase == "sign" and renewal != "skip":
             args = {"op": "lease", "item": "Relay-pair"}
@@ -86,13 +87,25 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=17217)
     parser.add_argument("--legacy", action="store_true")
+    parser.add_argument(
+        "--charter",
+        choices=("correct", "wrong-suit"),
+        help="Paired West qualification control for the greedy South renewal policy",
+    )
     args = parser.parse_args()
-    for mode in ("South", "North", "skip", "tactical", "passive"):
+    if args.charter and args.legacy:
+        parser.error("Charters require the 48-window edition.")
+    for mode in (
+        ("South",)
+        if args.charter
+        else ("South", "North", "skip", "tactical", "passive")
+    ):
         desk = Desk(args.seed, input_version=1 if args.legacy else 4)
         play(
             desk,
             greedy=mode != "passive",
             renewal="South" if mode == "tactical" else mode,
             tactical=mode == "tactical",
+            charter=args.charter,
         )
         print(json.dumps({"policy": mode, **grade(desk)}))

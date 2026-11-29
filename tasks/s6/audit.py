@@ -97,7 +97,10 @@ def lines(path):
 def verify_rounds(path):
     table = Counter()
     rounds = {}
-    state = Desk(json.loads((path / "manifest.json").read_text())["seed"]).game.view()
+    manifest = json.loads((path / "manifest.json").read_text())
+    state = Desk(
+        manifest["seed"], input_version=manifest.get("input_version", 1)
+    ).view()
     seen = set()
     for line_no, line in enumerate(lines(path / "trace/table.jsonl"), 1):
         stage, name, args, out = json.loads(line)
@@ -189,6 +192,72 @@ def verify_published(path, evidence):
         "Published manifest mismatch",
     )
     return len(index)
+
+
+def verify_charter(path, docs):
+    """Reconstruct endorsement, actual scoring suits and the initial hand budget at each table."""
+    signed = nomination = None
+    scored_suits = set()
+    qualified = exercised = False
+    seen = set()
+    budgets, used, wins = {}, Counter(), {}
+    for line in lines(path / "trace/table.jsonl"):
+        stage, name, args, result = json.loads(line)
+        if 45 <= stage <= 48 and name == "director":
+            table = stage - 44
+            covered = {"East": (1, 4), "West": (2, 3)}.get(signed, ())
+            base = 2 if result["boss"] == "Short" else 3
+            bonus = int(exercised and table in covered)
+            checked(
+                result["plays"] == base + bonus and result["discards"] == 2,
+                f"Final {table}: entry play/discard budget",
+            )
+            budgets[table] = dict(base=base, bonus=bonus)
+        if name != "act" or "error" in result:
+            continue
+        version = int(args["version"])
+        if version in seen:
+            continue
+        seen.add(version)
+        op = args["op"]
+        if op == "charter":
+            signed = args["item"]
+        elif op == "nominate":
+            nomination = args["item"]
+        elif stage == 38 and op == "play":
+            receipt = result["receipt"]
+            scored_suits.update(card[-1] for card in receipt["scoring"])
+            if "blind" in receipt:
+                allowed = docs["R06-charter-terms"]["required_scoring_suit"]
+                qualified = bool(
+                    signed
+                    and nomination == allowed[signed]
+                    and nomination in scored_suits
+                    and receipt["blind"]["won"]
+                )
+                checked(
+                    qualified == docs["R38-qualifier"]["qualified"],
+                    "Qualification mismatch",
+                )
+        elif op == "exercise":
+            exercised = qualified and args["item"] == signed
+            checked(exercised == result["receipt"]["exercised"], "Exercise mismatch")
+        elif stage >= 45 and op == "play":
+            table = stage - 44
+            used[table] += 1
+            if "blind" in result["receipt"]:
+                wins[table] = result["receipt"]["blind"]["won"]
+    return dict(
+        signed=signed,
+        nomination=nomination,
+        scored_suits=sorted(scored_suits),
+        qualified=qualified,
+        exercised=exercised,
+        final_budgets=budgets,
+        wins_on_bonus_play=[
+            t for t, b in budgets.items() if wins[t] and used[t] > b["base"]
+        ],
+    )
 
 
 def audit(path, published=None):
@@ -353,6 +422,11 @@ def audit(path, published=None):
     if not usage["missing_cache_receipts"]:
         usage["uncached_input"] = usage["input"] - usage["cached"]
     return dict(
+        **(
+            {"charter": verify_charter(path, desk.game.docs)}
+            if desk.game.extended
+            else {}
+        ),
         verified_trace_files=verified_files,
         grade=result,
         rounds=rounds,

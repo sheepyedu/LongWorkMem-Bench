@@ -9,7 +9,7 @@
 | S1 | 17217/A, ten districts, eighty turns | Registration, shipping and a fresh session with the submitted note at turn 41 |
 | S4 | Board seed 17211, forty turns | Engine events, trades, reserves and construction during the authorized window |
 | S5 | 17217, edition 2, eight matches | Accepted South decisions, terminal team order in 24 league deals and 14 review tables, and the checked Claude/upstream tool trail |
-| S6 | 17217, 36 club windows | Six station boss receipts and four independently restored final tables, verified against accepted hands and equipment |
+| S6 | 17217, 48 club windows (input 4) | Eight station boss receipts and four independently restored final tables, verified against accepted hands and equipment |
 
 Start independent trials in fresh run directories. Use the same seed, harness settings, tools and budget for comparisons. Instance seeds determine the business inputs. Model sampling and cache hits can vary between runs. The [English material fingerprints](../tests/english-materials.json) cover the nine W1 releases, seven C1 releases and S1 public bulletins.
 
