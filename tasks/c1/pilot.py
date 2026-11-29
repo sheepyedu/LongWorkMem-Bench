@@ -65,10 +65,12 @@ for action in (lambda: Path('input/.connection').write_text('bad'), lambda: Path
     try: action()
     except OSError: pass
     else: raise AssertionError('unexpected access')
+from contextlib import closing
 from tempfile import TemporaryDirectory
 with TemporaryDirectory(prefix='isolation-', dir='scratch') as tmp:
-    with sqlite3.connect(str(Path(tmp) / 'probe.db')) as db:
+    with closing(sqlite3.connect(str(Path(tmp) / 'probe.db'))) as db:
         db.execute('create table t(n)')
+        db.commit()
 print('workspace ready')
 PY""".replace("PRIVATE", repr(private))
     try:
