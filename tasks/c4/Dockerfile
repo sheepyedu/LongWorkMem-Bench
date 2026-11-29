@@ -5,4 +5,3 @@ RUN mkdir -p /opt/modules/playwright-core /opt/modules/typescript && tar xzf /op
 ENV NODE_PATH=/opt/modules
 COPY browser.cjs /opt/arcade/browser.cjs
 RUN printf '#!/bin/sh\nexec node /opt/arcade/browser.cjs "$@"\n' > /usr/local/bin/arcade-browser && chmod 755 /usr/local/bin/arcade-browser
-

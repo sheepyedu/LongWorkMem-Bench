@@ -93,4 +93,3 @@ function editor(){
   button('Publish chart',()=>{edit.revision++;put('tide.chart',edit);});
   button('Back',()=>mount(home));
 }
-

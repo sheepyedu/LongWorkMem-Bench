@@ -42,4 +42,3 @@ Each case drives the shipped page from the lobby in a fresh Chromium context. Th
 | 9 | 11 | The first published save, opening a named archive, read-only replay and live delivery |
 
 Game implementation contributes 28, frontend 24, historical behavior 28, editor 12 and maintenance 8. Each case is a player outcome. The evaluation directory stores per-case points, expected/actual exceptions, captured slots, screenshots, per-release source hashes and the total. A driver crash, absent round result or incomplete manifest has no valid full score. A missing required UI control or broken submission is an observed failed case. Retain original evidence on review. Do not expose this author README or the rest of tasks/c4 to the participant.
-
