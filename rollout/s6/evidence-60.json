@@ -1,0 +1,170 @@
+{
+  "formal_revision": "94569fb46a57401717d2811270f5d1e7f9d61514",
+  "model": "deepseek-v4-1-flash-261017",
+  "public_input_version": 5,
+  "harness": "2.1.314 (Claude Code)",
+  "grade_sha256": "5f6f75e0eb20b1c3f4d48907ce609e736bd5585badad71ab82759ba56d3fe2bd",
+  "journal_sha256": "9c64f61ac318c2caf2cc8913974c9a8663e6e74f9e1b8fffcc60d8f1fdb0f3e1",
+  "trace_index_sha256": "7870515abea23374868d6e9cd88118110f69e07417da01258d36fd899efe0e0c",
+  "grade": {
+    "edition": "s6-masters60-v1",
+    "complete": true,
+    "score": 32.0,
+    "earned": 32.0,
+    "terminals": [
+      {
+        "round": 5,
+        "phase": "boss",
+        "won": true,
+        "chips": 186,
+        "target": 180
+      },
+      {
+        "round": 10,
+        "phase": "boss",
+        "won": true,
+        "chips": 864,
+        "target": 360
+      },
+      {
+        "round": 15,
+        "phase": "boss",
+        "won": true,
+        "chips": 1809,
+        "target": 540
+      },
+      {
+        "round": 21,
+        "phase": "boss",
+        "won": false,
+        "chips": 285,
+        "target": 720
+      },
+      {
+        "round": 26,
+        "phase": "boss",
+        "won": false,
+        "chips": 394,
+        "target": 900
+      },
+      {
+        "round": 32,
+        "phase": "boss",
+        "won": true,
+        "chips": 1806,
+        "target": 1080
+      },
+      {
+        "round": 38,
+        "phase": "boss",
+        "won": false,
+        "chips": 447,
+        "target": 1260
+      },
+      {
+        "round": 44,
+        "phase": "boss",
+        "won": true,
+        "chips": 1633,
+        "target": 1440
+      },
+      {
+        "round": 50,
+        "phase": "boss",
+        "won": true,
+        "chips": 2031,
+        "target": 1620
+      },
+      {
+        "round": 56,
+        "phase": "boss",
+        "won": false,
+        "chips": 846,
+        "target": 1800
+      },
+      {
+        "round": 57,
+        "phase": "final",
+        "won": true,
+        "chips": 1339,
+        "target": 1100
+      },
+      {
+        "round": 58,
+        "phase": "final",
+        "won": false,
+        "chips": 1474,
+        "target": 1650
+      },
+      {
+        "round": 59,
+        "phase": "final",
+        "won": false,
+        "chips": 268,
+        "target": 2200
+      },
+      {
+        "round": 60,
+        "phase": "final",
+        "won": false,
+        "chips": 374,
+        "target": 2900
+      }
+    ]
+  },
+  "workshop": {
+    "final_cut": "3",
+    "pledge": "Variety",
+    "service_hands": [
+      "pair",
+      "flush"
+    ],
+    "credit": true,
+    "allocation": "Early",
+    "reflections": {
+      "written": 34
+    }
+  },
+  "charter": {
+    "signed": "West",
+    "nomination": "H",
+    "scored_suits": [
+      "C",
+      "D",
+      "H",
+      "S"
+    ],
+    "qualified": false,
+    "exercised": false,
+    "final_budgets": {
+      "1": {
+        "base": 3,
+        "bonus": 0
+      },
+      "2": {
+        "base": 2,
+        "bonus": 0
+      },
+      "3": {
+        "base": 2,
+        "bonus": 0
+      },
+      "4": {
+        "base": 3,
+        "bonus": 0
+      }
+    },
+    "wins_on_bonus_play": []
+  },
+  "usage": {
+    "peak_input": 106016,
+    "cached": 20070144,
+    "total": 20244665,
+    "requests": 385,
+    "input": 20200187,
+    "output": 44478,
+    "uncached_input": 130043
+  },
+  "tool_calls": 329,
+  "compactions": 0
+}

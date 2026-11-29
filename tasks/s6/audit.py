@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter
 from itertools import combinations
 from pathlib import Path
@@ -411,10 +412,10 @@ def audit(path, published=None):
             VERSION,
             "tasks.s6.score",
             "tasks.s6.audit",
-            "20/6",
             str(path.resolve()),
         ):
             checked(marker not in wire, f"{f.name}: private marker")
+        checked(not re.search(r"(?<!\d)20/6(?!\d)", wire), f"{f.name}: private scoring fraction")
         for msg in query["messages"]:
             if msg["role"] == "tool":
                 ident = msg["tool_call_id"]
