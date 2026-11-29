@@ -7,6 +7,37 @@ from tasks.c3.wind import grade, scenario
 
 
 class ScoringAudit(unittest.TestCase):
+    def test_block_summary_units_in_both_weather_feeds(self):
+        site, day = "dronten", "2024-10-06"
+        expected = scenario.data()[site, day]["weather"]["normal"]["features"]
+        for turn in (2, 3):
+            row = next(w for w in scenario.weather_versions(site, day, turn, "normal")
+                       if w["id"].endswith(":normal"))
+            for i in range(4):
+                for name in (f"low{i}", f"cubic{i}"):
+                    scale = 3.6 if row["feed"] == "wx1" else 1
+                    self.assertAlmostEqual(row["features"][name] * scale, expected[name])
+        self.assertEqual(scenario.feature_names("daily-v1"), ("wind80", "temperature"))
+        self.assertEqual(len(scenario.feature_names("grid-v1")), 20)
+
+    def test_relative_mae_anchors_and_floor(self):
+        for scale in (0.10, 0.25):
+            scores = [grade.forecast_credit(r * scale, scale) for r in (0, 0.5, 1, 2, 4)]
+            for measured, expected in zip(scores, (1, 16/19, 4/7, 1/4, 1/13)):
+                self.assertAlmostEqual(measured, expected)
+        self.assertEqual(grade.forecast_credit(0.02, 0), grade.forecast_credit(0.02, 0.02))
+
+    def test_annual_desk_uses_only_mature_training_labels(self):
+        for t in range(1, 11):
+            case = scenario.cut_case(t)
+            train,jobs = grade.planned(case)
+            self.assertLessEqual(len(train), scenario.TRAIN_CAP)
+            self.assertLess(max(r["date"] for r in train), min(r["date"] for r in jobs))
+            self.assertTrue(all(r["available_at"] <= case["as_of"] for r in train))
+            self.assertEqual(set(case["history"][0]["features"]), set(scenario.FEATURES[:2] if t<=2 else scenario.FEATURES))
+        self.assertEqual(len(grade.planned(scenario.case(1))[0]),280)
+        self.assertEqual(len(grade.planned(scenario.case(10))[0]),374)
+
     def test_unreleased_truth_removed_before_prepare(self):
         case = scenario.cut_case(7)
         desk = Mock()

@@ -166,7 +166,7 @@ def run(dest):
         protocol=s.VERSION, scoring=s.SCORING, session=sid, model=MODEL, cli=cli,
         harness="Claude Code", status="running", image=image, turns=[],
         git=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=s.HERE, text=True).strip(),
-        started_at=datetime.now(timezone.utc).isoformat(), instance="liander-late-2024-A",
+        started_at=datetime.now(timezone.utc).isoformat(), instance=s.INSTANCE,
     )
     s.write(dest/"manifest.json",manifest)
     try:

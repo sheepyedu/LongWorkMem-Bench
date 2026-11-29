@@ -78,7 +78,7 @@ PY""")
                     wrong = run.dispatch(path,t,image,"publish",{**args,"file":"out/r01.json"})
                     assert wrong.get("isError"), wrong
         run.take_snapshot(path,t)
-    s.write(path/"manifest.json",dict(protocol=s.VERSION,scoring=s.SCORING,image=image,status="complete",
+    s.write(path/"manifest.json",dict(protocol=s.VERSION,scoring=s.SCORING,instance=s.INSTANCE,image=image,status="complete",
                                       turns=[dict(turn=t) for t in range(1,11)]))
 
 

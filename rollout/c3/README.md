@@ -1,5 +1,7 @@
 # C3 · DeepSeek 4.1 Flash pilot
 
+This pilot used the historical v2 data. [v3.1 data and accuracy results](../../tasks/c3/study/accuracy.md)
+
 One native Claude Code 2.1.314 session completed ten English shifts on November 29, 2026. It used the fixed Liander instance `liander-late-2024-A` and took 32 minutes 26 seconds. The v2.0 run used the scorer frozen at `e8365cd0d939cb403176a1f4e78c3b0fb2550029`. The v2.1 evaluation re-executes the same snapshots with the published training-view correction. It required no additional model requests.
 
 | Evaluation | Total / 100 | Forecast / 60 | Execution / 40 | Prior-work checks / 26 |

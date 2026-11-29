@@ -19,7 +19,7 @@ from tasks.w1.gateway import MODEL, Gateway
 from .desk import Desk
 from .input_contract import CURRENT_INPUT, guidance
 from .public import RULES
-from .score import TOUR_VERSION, VERSION, grade, restore
+from .score import MASTERS_VERSION, TOUR_VERSION, VERSION, grade, restore
 from .tools import ALLOWED
 
 
@@ -42,7 +42,7 @@ def run(path, resume=False):
         (path / "client-location").write_text(str(client))
         meta = dict(
             seed=PUBLIC_SEED,
-            edition=TOUR_VERSION,
+            edition=MASTERS_VERSION,
             input_version=CURRENT_INPUT,
             revision=revision,
             session=str(uuid.uuid4()),
@@ -62,7 +62,12 @@ def run(path, resume=False):
                 path,
                 allowed=ALLOWED,
                 direct_response=True,
-                private_markers=(TOUR_VERSION, VERSION, "tasks.s6.score"),
+                private_markers=(
+                    MASTERS_VERSION,
+                    TOUR_VERSION,
+                    VERSION,
+                    "tasks.s6.score",
+                ),
             ) as gw,
         ):
             gw.count = max(
@@ -83,12 +88,17 @@ def run(path, resume=False):
                 default=0,
             )
             while True:
-                if desk.game.closed:
+                if desk.game.closed and not desk.reflection_due:
                     if desk.game.round == desk.game.length:
                         break
                     desk.next_round()
                 turn += 1
                 prompt = f"Window {desk.game.round}/{desk.game.length}. Play this window to closure. Consult new postings and update your notebook as useful. Stop when closed."
+                if desk.game.masters:
+                    prompt = (
+                        f"Window {desk.game.round}/{desk.game.length}. "
+                        "Complete this window. After a blind closes, finish reflection using notes before ending your reply."
+                    )
                 (path / "trace" / f"prompt-{turn}.txt").write_text(prompt)
                 run_claude(
                     path,

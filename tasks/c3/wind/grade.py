@@ -49,7 +49,7 @@ def planned(case):
         )
         mode = "compact" if case["compact_approved"] and request["client"].startswith("grid-") and not blocked else "full"
         jobs.append({n:request[n] for n in KEYS} | dict(weather_id=chosen["id"],mode=mode))
-    if len(train)>240:
+    if len(train)>s.TRAIN_CAP:
         raise ValueError("fixture exceeds training ceiling")
     return list(train.values()),jobs
 
@@ -299,6 +299,11 @@ def responds_to_labels(ex, case, original):
     return changes/len(expected_predictions(original))
 
 
+def forecast_credit(mae, baseline_mae):
+    relative_error = mae / max(baseline_mae, 0.02)
+    return 1 / (1 + 0.75 * relative_error**2)
+
+
 def quality(e):
     truth=expected_predictions(e)
     series=defaultdict(list)
@@ -317,8 +322,7 @@ def quality(e):
         base=sum(b for _,b in errors)/len(errors)
         valid=[v for v,_ in errors if v is not None]
         mae=sum(valid)/len(valid) if valid else None
-        # Reserve partial credit for a correct contract at baseline quality.
-        ratio=max(0.0,min(1.0,1.0-mae/max(1.6*base,0.02))) if mae is not None else 0.0
+        ratio = forecast_credit(mae, base) if mae is not None else 0.0
         rows.append(dict(client=client,target=h,site=site,mae_on_valid=mae,baseline_mae=base,
                          valid=len(valid),expected=len(errors),ratio=ratio*len(valid)/len(errors)))
     return sum(r["ratio"] for r in rows)/len(rows),rows
@@ -483,16 +487,15 @@ def grade_shift(run,t,image):
                     target_metrics=models,faults=current.faults,execution=ex.records)
 
 
-def grade(run, *, audit_previous_run=False):
+def grade(run):
     m=s.read(run/"manifest.json")
-    contracts = s.PREVIOUS if audit_previous_run else {(s.VERSION, s.SCORING)}
-    if (m.get("protocol"), m.get("scoring")) not in contracts:
+    if (m.get("instance"), m.get("protocol"), m.get("scoring")) != (s.INSTANCE, s.VERSION, s.SCORING):
         raise ValueError("Scoring contract differs")
     if m.get("status")!="complete" or [r["turn"] for r in m["turns"]]!=list(range(1,11)):
         raise ValueError("A full score requires ten completed shifts")
     turns=[grade_shift(run,t,m["image"]) for t in range(1,11)]
     return dict(protocol=m["protocol"],scoring=s.SCORING,
-                scored_from_frozen_pilot=audit_previous_run,total=sum(r["total"] for r in turns),
+                instance=s.INSTANCE,total=sum(r["total"] for r in turns),
                 quality=sum(r["quality"] for r in turns),engineering=sum(r["engineering"] for r in turns),
                 memory=sum(r["memory"] for r in turns),turns=turns)
 
@@ -500,6 +503,5 @@ def grade(run, *, audit_previous_run=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("run",type=Path)
-    p.add_argument("--audit-previous-run",action="store_true",help="Apply the current evaluator to complete v2.0 or v2.1 snapshots")
     args=p.parse_args()
-    print(s.json_bytes(grade(args.run.resolve(),audit_previous_run=args.audit_previous_run)).decode(),end="")
+    print(s.json_bytes(grade(args.run.resolve())).decode(),end="")
