@@ -8,6 +8,7 @@ from .cards import settle
 from .desk import Desk
 from .game import BLINDS
 from .score import grade
+from .input_contract import CURRENT_INPUT
 
 
 def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
@@ -65,7 +66,7 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
                 for k, p in state["offer"].items()
                 if not k.startswith(("Mint", "Tonic", "Seal")) and p <= state["cash"]
             ]
-            if tactical and desk.input_version == 5:
+            if tactical and desk.input_version >= 5:
                 candidates.sort(key=lambda item: ("Relay" not in item, item))
             slot_limit = 4 if tactical and state["round"] < 28 else 5
             supplies = [
@@ -115,7 +116,7 @@ if __name__ == "__main__":
         else ("South", "North", "skip", "tactical", "passive")
     ):
         desk = Desk(
-            args.seed, input_version=1 if args.legacy else 4 if args.tour48 else 5
+            args.seed, input_version=1 if args.legacy else 4 if args.tour48 else CURRENT_INPUT
         )
         play(
             desk,

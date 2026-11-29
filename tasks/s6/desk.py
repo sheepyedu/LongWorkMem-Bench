@@ -17,7 +17,7 @@ class Desk:
         if type(input_version) is not int or not 1 <= input_version <= CURRENT_INPUT:
             raise ValueError("Unsupported input contract")
         self.input_version = input_version
-        self.game = Cup(seed, extended=input_version >= 4, masters=input_version == 5)
+        self.game = Cup(seed, extended=input_version >= 4, masters=input_version >= 5)
         self.reflection_due = False
         self.root = root
         self.lock = Lock()
@@ -58,6 +58,9 @@ class Desk:
             and self.game.closed
         ):
             state["season_record"] = deepcopy(self.game.results)
+            if self.input_version >= 6:
+                wins = sum(row["won"] for row in self.game.results)
+                state["season_totals"] = {"wins": wins, "losses": len(self.game.results) - wins}
         if self.reflection_due:
             state["reflection"] = {
                 "revision": self.revision,
@@ -84,7 +87,7 @@ class Desk:
                 "activate": {"item"},
                 "bid": {"amount"},
             }
-            if self.input_version == 5 and op in ("cut", "recut", "pledge", "allocate"):
+            if self.input_version >= 5 and op in ("cut", "recut", "pledge", "allocate"):
                 fields[op] = {"item"}
             if self.input_version >= 4 and op in ("charter", "nominate", "exercise"):
                 fields[op] = {"item"}

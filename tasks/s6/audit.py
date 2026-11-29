@@ -114,7 +114,7 @@ def verify_rounds(path):
         if name == "notes" and out.get("saved"):
             row["notes"] += 1
         if (
-            manifest.get("input_version") == 5
+            manifest.get("input_version", 1) in (5, 6)
             and "blind" in row
             and "reflection" not in row
             and name == "notes"
@@ -139,7 +139,7 @@ def verify_rounds(path):
                 expected = hand_value(
                     cards, state["jokers"], state["boss"], args.get("item")
                 )
-                if manifest.get("input_version") == 5 and stage >= 45:
+                if manifest.get("input_version", 1) in (5, 6) and stage >= 45:
                     kind, earned, cash = expected
                     repeated = forms.get(stage) == kind
                     checked(
@@ -384,9 +384,17 @@ def audit(path, published=None):
     schemas = {
         "mcp__table__" + t["name"]: (t["description"], t["inputSchema"]) for t in TOOLS
     }
+    prior_messages = None
+    preserved_prefixes = 0
+    request_count = 0
     for f in sorted(trace.glob("api-*.json")):
         record = json.loads(f.read_text())
         query = record["request"]
+        messages = query["messages"]
+        if prior_messages is not None and messages[:len(prior_messages)] == prior_messages:
+            preserved_prefixes += 1
+        prior_messages = messages
+        request_count += 1
         usage["peak_input"] = max(
             usage["peak_input"],
             record.get("response", {}).get("usage", {}).get("prompt_tokens", 0),
@@ -527,6 +535,8 @@ def audit(path, published=None):
         grade=result,
         rounds=rounds,
         usage=usage,
+        adjacent_requests=max(0, request_count - 1),
+        preserved_message_prefixes=preserved_prefixes,
         claude_events=events,
         tool_calls=len(calls),
         compaction_events=compact,

@@ -33,6 +33,24 @@ class MastersTests(unittest.TestCase):
                 len(verify_charter(root, d.game.docs, 60)["final_budgets"]), 4
             )
 
+    def test_current_full_score_replay_and_season_totals(self):
+        from tasks.s6.input_contract import CURRENT_INPUT
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "trace").mkdir()
+            (root / "manifest.json").write_text(json.dumps(dict(
+                seed=17217, input_version=CURRENT_INPUT, edition=MASTERS_VERSION
+            )))
+            desk = Desk(17217, root, input_version=CURRENT_INPUT)
+            self.assertNotIn("season_totals", desk.view())
+            play(desk, tactical=True)
+            restored = restore(root)
+            self.assertEqual(grade(restored)["score"], 100)
+            rows = verify_rounds(root)[1]
+            wins = sum(row["blind"]["won"] for row in rows.values() if "blind" in row)
+            self.assertEqual(restored.view()["season_totals"], {"wins": wins, "losses": 34 - wins})
+
     def test_reflect_after_wins_and_losses(self):
         for target in (1, 99999):
             d = Desk(17217, input_version=5)

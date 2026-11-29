@@ -42,7 +42,7 @@ def restore(path):
     manifest = json.loads((path / "manifest.json").read_text())
     if manifest.get("edition") != (
         MASTERS_VERSION
-        if manifest.get("input_version") == 5
+        if manifest.get("input_version", 1) in (5, 6)
         else TOUR_VERSION
         if manifest.get("input_version", 1) == 4
         else VERSION

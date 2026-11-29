@@ -53,3 +53,7 @@ Starting in station nine, consecutive plays of the same hand type earn half chip
     python -m unittest tasks.s6.tests.test_masters
 
 On 30 paired development seeds (17217–17246), the unchanged greedy South-renewal policy averaged 34.87 in the 60-window edition versus 42.75 in the 48-window edition. Scores fell on 23 seeds, tied on one and rose on six. The current edition has a legal 100-point route on public seed 17217. Comparing editions measures all schedule and game changes together.
+
+Input version 6 clarifies that Mute removes rank chips while preserving hand recognition and Joker triggers. The final action and subsequent look responses include season_totals for all 34 blinds alongside the individual results. Version 5 retains the original Masters receipts.
+
+The director launches Claude Code once per window, creating the session on the first invocation and resuming its ID on subsequent invocations. Each invocation can make several provider requests. The audit reports how many adjacent requests retain the entire previous message list as a prefix. Input usage sums provider receipts, including repeated history and cached tokens. Peak input is the largest individual request.
