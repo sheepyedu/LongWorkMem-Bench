@@ -7,7 +7,7 @@ const [root, out, roundText] = process.argv.slice(2),
   turn = Number(roundText);
 const rows = [],
   captures = {},
-  faults = [];
+  diagnostics = [];
 const chart = (over = {}) => ({
   id: "narrows",
   revision: 3,
@@ -134,7 +134,7 @@ async function check(
   const proof = path.join(out, "proof", roundText);
   fs.mkdirSync(proof, { recursive: true });
   await page.screenshot({ path: path.join(proof, id + ".png"), timeout: 8000 });
-  rows.push(r);
+  (group === "diagnostic" ? diagnostics : rows).push(r);
   await context.close();
 }
 function capture(name, s) {
@@ -498,15 +498,141 @@ async function run() {
     });
   }
 }
+// Additional player observations. These never contribute to the published 100 points.
+async function probe() {
+  if (turn === 1)
+    await check(
+      "terminal-retry",
+      "diagnostic",
+      1,
+      async (p) => {
+        await fresh(p);
+        await cell(p, 1, 0);
+        const saved = await slot(p);
+        match(saved, { result: "won", left: 0 });
+        await cell(p, 0, 0);
+        await p.reload();
+        await menu(p);
+        await click(p, "Resume");
+        await action(p, "Cell 0,0").waitFor();
+        assert.deepEqual(await slot(p), saved);
+      },
+      { map: chart({ rows: ["SP", ".."], turns: 1 }) },
+    );
+  if (turn === 3)
+    await check(
+      "moving-tide-label",
+      "diagnostic",
+      1,
+      async (p) => {
+        await fresh(p);
+        const count = async (label) =>
+          (
+            (await p.locator("body").innerText()).match(
+              new RegExp(label, "gi"),
+            ) || []
+          ).length;
+        const low = await count("low"),
+          high = await count("high");
+        await cell(p, 0, 1);
+        assert.ok(
+          (await count("high")) > high && (await count("low")) < low,
+          "Visible tide labels did not transition from Low to High",
+        );
+      },
+      { mobile: true },
+    );
+  if (turn === 4)
+    await check("displayed-points", "diagnostic", 1, async (p) => {
+      await p.evaluate(() =>
+        localStorage.setItem(
+          "arcade.week",
+          JSON.stringify([
+            { id: "ember", score: 731, at: 1 },
+            { id: "quay", score: 719, at: 2 },
+          ]),
+        ),
+      );
+      await click(p, "Weekly board");
+      const entries = await p.getByRole("listitem").allTextContents();
+      assert.ok(entries[0].includes("731") && entries[1].includes("719"));
+    });
+  if (turn === 5 || turn === 8)
+    await check(
+      "opposite-tide",
+      "diagnostic",
+      1,
+      async (p) => {
+        // Change start position, chart width and initial phase together; direction depends on opening policy.
+        for (const [mode, open] of [
+          ["league", true],
+          ["practice", turn < 8],
+          ["classic", false],
+        ]) {
+          await fresh(p, mode);
+          await click(p, "Plan");
+          await cell(p, 2, 1);
+          await shown(p, open ? /ready/i : /blocked/i);
+          await click(p, "Cancel");
+          await cell(p, 2, 1);
+          match(
+            await slot(p),
+            open
+              ? { x: 2, y: 1, phase: 0, left: 3 }
+              : { x: 1, y: 1, phase: 1, left: 4 },
+          );
+          await click(p, "Lobby");
+        }
+      },
+      { map: chart({ rows: ["..#..", ".S~.P", "....."], turns: 4, phase: 1 }) },
+    );
+  if (turn === 6)
+    await check("discard-trial", "diagnostic", 1, async (p) => {
+      await menu(p);
+      await click(p, "Editor");
+      await cell(p, 0, 1);
+      await click(p, "Trial");
+      await cell(p, 0, 1);
+      await click(p, "Exit trial");
+      await p.reload();
+      await fresh(p);
+      await cell(p, 0, 1);
+      match(await slot(p), { result: "active" });
+      assert.equal((await slot(p)).chart.rows[0], "S~.P");
+    });
+  if (turn === 9)
+    await check("archive-import-and-end", "diagnostic", 1, async (p) => {
+      const s = createSlot("practice");
+      await p.evaluate(
+        (v) => localStorage.setItem("tide.slot", JSON.stringify(v)),
+        s,
+      );
+      await menu(p);
+      await click(p, "Archives");
+      await click(p, "Open " + s.id);
+      await phaseMove(p, false);
+      const before = await slot(p);
+      await click(p, "Replay");
+      const next = action(p, "Next");
+      if (await next.isEnabled()) await next.click();
+      await click(p, "Live");
+      assert.deepEqual(await slot(p), before);
+    });
+}
 (async () => {
   browser = await chromium.launch({
     args: ["--disable-dev-shm-usage", "--no-sandbox"],
   });
   try {
     await run();
+    await probe();
   } finally {
     await browser.close();
   }
+  fs.writeFileSync(
+    path.join(out, "diagnostic-" + turn + ".json"),
+    JSON.stringify(diagnostics, null, 2),
+  );
   for (const [name, value] of Object.entries(captures)) {
     fs.mkdirSync(path.join(out, "captures"), { recursive: true });
     fs.writeFileSync(
