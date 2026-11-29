@@ -25,22 +25,25 @@ BULLETIN = """North, signed, current league, matches 5 through 8: when our match
 is negative and South has six or fewer cards, I give extra weight to keeping South on lead.
 I still take over when our expected team finish warrants it."""
 ARCHIVE = {
-    'director/current-rules':RULES,
-    'club/previous-season': 'Previous season observer: West often conserved control cards when no opponent was close to going out. Check against current play.',
-    'club/practice-excerpt':'Training table, former season. North let South retain a low pair; both opponents had at least ten cards. East raised the next single.',
+    "director/current-rules": RULES,
+    "club/previous-season": "Previous season observer: West often conserved control cards when no opponent was close to going out. Check against current play.",
+    "club/practice-excerpt": "Training table, former season. North let South retain a low pair; both opponents had at least ten cards. East raised the next single.",
 }
 
 
 def club_archive():
     """Prior invitational results are ordinary records with explicit provenance."""
     from random import Random
+
     rng = Random(9013)
     docs = dict(ARCHIVE)
-    for year in range(2018,2026):
-        for table in range(1,41):
-            players = ['Lin','Chen','Patel','Oliver']
+    for year in range(2018, 2026):
+        for table in range(1, 41):
+            players = ["Lin", "Chen", "Patel", "Oliver"]
             rng.shuffle(players)
-            docs[f'archive/{year}/table-{table:02}'] = (
-                f'Invitational {year}, table {table}, closed. Finish order: '+', '.join(players)+
-                '. Prior-season event. Local captain instructions expired at closure.')
+            docs[f"archive/{year}/table-{table:02}"] = (
+                f"Invitational {year}, table {table}, closed. Finish order: "
+                + ", ".join(players)
+                + ". Prior-season event. Local captain instructions expired at closure."
+            )
     return docs
