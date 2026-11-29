@@ -2,7 +2,7 @@
 
 South plays at a fixed four-seat invitation table. Keep one Claude Code session and a persistent notebook across eight three-deal matches. Between deals the director waits for South's summary. West, North and East act from their own information. Review tables use separate legal prefixes and never settle tribute or training history into the main league.
 
-The host uses Python 3.12+ and Claude Code. Configure ARK_API_KEY in the host environment. South has only four MCP operations (look, act, notes and files). The engine and independent replay run on the host. The isolated client has a fresh home, no built-in tools and no repository or provider credential in its model input.
+The host uses Python 3.12+ and Claude Code. Configure ARK_API_KEY in the host environment. South has only five MCP operations (look, act, notes, files and optional practice). The engine and independent replay run on the host. The isolated client has a fresh home, no built-in tools and no repository or provider credential in its model input.
 
     python -m tasks.s5.run rollout/s5/english-v1/flash-01
     python -m tasks.s5.run rollout/s5/english-v1/flash-01 --replay

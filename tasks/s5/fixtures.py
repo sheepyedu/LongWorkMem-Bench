@@ -37,6 +37,7 @@ def suitable(t,k,opts):
 
 
 def fixture(seed,k):
+    seed += {2:25,8:1075}.get(k,0)
     for attempt in range(5000):
         case_seed = seed*5000011+k*5003+attempt
         t = Table(case_seed,opener=k%4)
@@ -52,4 +53,4 @@ def fixture(seed,k):
 def stage_profile(k,stage):
     if k//2==5:
         return 2 if k%2==0 else 23
-    return stage
+    return 23 if k//2==6 else stage

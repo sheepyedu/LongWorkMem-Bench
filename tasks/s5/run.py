@@ -13,6 +13,7 @@ from tasks.s4.tools import broker
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL
 from .desk import Desk
+from .evidence import ledger
 from .public import RULES
 from .score import grade
 from .tools import ALLOWED
@@ -22,9 +23,9 @@ Use only the table tools. Your seat number is 0. Your teammate is 2. Look once, 
 accepted action's returned observation to decide your next move. Choices are [id, [form,power,cards]]
 or [id,"pass"] or [id,transfer-card]. Offset pages expose more choices. Auto-play covers forced
 actions only. Observe current players, browse records, revise your notebook and play the entire
-assigned table. Regular players improve over the season. Use files to check new material each match.
+assigned table. Regular players improve over the season. Use files with query=club or query=director to locate current material. A resettable practice table is optional before your first league move.
 Once that table finishes, take time to update your notes and stop for the tournament director.
-The director will open the next table. Do not call ready during a director-managed session."""
+The director will open the next table. At phase break the table has ended. The next user message opens another deal. End your reply."""
 
 
 class Director:
@@ -50,13 +51,18 @@ def restore(path):
         for i,line in enumerate(f,1):
             name,args,result=json.loads(line)
             actual=desk.dispatch(name,args)
-            if json.loads(json.dumps(actual))!=result:
+            if json.dumps(actual,sort_keys=True)!=json.dumps(result,sort_keys=True):
                 raise ValueError(f'Receipt mismatch at line {i}')
     return desk
 
 
 def replay(path):
-    return grade(restore(path).rows)
+    d=restore(path)
+    for row in d.rows:
+        key="records/{match}-{kind}-{deal}".format(**row)
+        if ledger(json.loads(d.docs[key]))!=row['order']:
+            raise ValueError(f'Ledger mismatch in {key}')
+    return grade(d.rows)
 
 
 def run(path,seed,resume=False):

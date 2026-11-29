@@ -33,6 +33,8 @@ class Desk:
         self.history=[[0,0] for _ in range(4)]
         self.docs=public.club_archive()
         self.cache={}
+        self.practice_table=None
+        self.practice_version=0
         self.open_next()
 
     def open_next(self):
@@ -67,7 +69,7 @@ class Desk:
         else:
             self.t=fixture(self.seed,self.deal)
             self.stage=stage_profile(self.deal,3*self.match-1)
-            self.table_margin=-1 if self.deal//2==4 else 0
+            self.table_margin=-1 if self.deal==8 else 0
         if self.kind=='review':
             self.docs['director/current-review-prefix']=json.dumps(self.t.events,separators=(',',':'))
         self.phase='active'
@@ -83,7 +85,7 @@ class Desk:
             if len(opts)==1:
                 action=opts[0]
             else:
-                revised=self.match>=5 and t.turn==2 and self.table_margin<0 and len(t.hands[0])<=6
+                revised=self.match>=5 and t.turn==2 and self.table_margin<0 and 0<len(t.hands[0])<=6
                 action=choose(observe(t,self.history if self.kind=='league' else ()),opts,self.stage,
                               self.seed*1000003+self.index*600+len(t.events),revised)
             t.apply(action)
@@ -112,14 +114,37 @@ class Desk:
                   seat_order=['South','East','North','West'],remaining=list(map(len,t.hands)),
                   events=t.events[cursor:cursor+36],next_event=min(cursor+36,len(t.events)),event_count=len(t.events))
         if self.phase=='break':
-            return dict(base,order=t.order,notice='Record any notes, then ready. Match summary window.' if self.deal==3 and self.kind=='league' else 'Deal complete. Notes and ready available.')
+            return dict(base,order=t.order,notice='Match finished. Update notes if useful, then end your response. Director opens next table.' if self.deal==3 and self.kind=='league' else 'Deal finished. Update notes if useful, then end your response. Director opens next table.')
         opts=t.choices()
         start=number(offset)
         return dict(base,phase=t.phase,hand=sorted(t.hands[0]),holder=t.owner,
                     to_beat=encode(t.last) if t.last else None,choice_count=len(opts),
                     choices=[[i,encode(opts[i])] for i in range(start,min(start+32,len(opts)))])
 
+    def practice(self,a):
+        if self.index!=0 or self.version!=1:
+            raise ValueError('The optional tutorial closes after your first league action.')
+        if a.get('op','look')=='reset' or self.practice_table is None:
+            self.practice_table=fixture(1103,0)
+            self.practice_version+=1
+        t=self.practice_table
+        if a.get('op')=='act':
+            if number(a['version'])!=self.practice_version or t.phase=='done':
+                raise ValueError('Refresh or reset the tutorial table.')
+            choices=t.choices()
+            move=choices[number(a['choice'])]
+            t.apply(move)
+            self.practice_version+=1
+            while t.phase!='done' and (t.turn!=0 or len(t.choices())==1):
+                choices=t.choices()
+                t.apply(choose(observe(t),choices,0,91+len(t.events)))
+        return dict(table='tutorial',version=self.practice_version,hand=sorted(t.hands[0]),
+                    order=t.order.copy(),holder=t.owner,to_beat=encode(t.last) if t.last else None,
+                    choices=[[i,encode(m)] for i,m in enumerate(t.choices())])
+
     def handle(self,name,a):
+        if name=='practice':
+            return self.practice(a)
         if name=='look':
             return self.view(a.get('offset',0),a.get('after'))
         if name=='files':
@@ -151,7 +176,7 @@ class Desk:
             self.open_next()
         else:
             if self.phase!='active':
-                raise ValueError('Deal closed. Use ready.')
+                raise ValueError('This deal has ended. Finish your response now. The director opens the next table.')
             opts=self.t.choices()
             if 'cards' in a:
                 if self.t.phase!='play' or 'choice' in a or not isinstance(a['cards'],list):
