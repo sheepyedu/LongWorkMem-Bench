@@ -5,6 +5,7 @@ Tracking [issue #1](https://github.com/sheepyedu/LongWorkMem-Bench/issues/1). En
 | Evidence | Observed result |
 |---|---|
 | Original W1/01, Claude Code turns 1–4 | The result event reports a 200,000-token context window and 32,000 maximum output tokens. |
+| W1/01, upstream requests 171–194 | All 24 succeeded with input above 200,000. Request 171 had 200,986 input tokens; request 194 had 229,877 input and 72 output. Native transcripts contained zero compaction boundaries across the attempt. |
 | Same session, upstream request 195 | SGLang counted 230,173 input tokens and reserved 32,000 output tokens. The sum exceeded 262,144 by 29. It returned HTTP 400 before generation. |
 | Snapshot at 22:27 Beijing | 36 errors of this type: W1 9, W4 8, C1 9, C2 8, S4 2. Each original runner log is identified in the [evidence file](window-failures.json). |
 
@@ -17,5 +18,9 @@ The original isolated Claude Code subprocess received neither an auto-compact-wi
 - S5 uses the same local gateway with a fixed public seed, one persistent session, 24 league deals and 14 review deals. The score is taken after host replay of all 38 terminal receipts. Partial runs have no score.
 - The two recovery regressions cover the 112-slot schedule, S5 partial progress, archive preservation, repeat launches and exclusion of unrelated failures. All 13 S5 tests passed locally. Both recovery tests passed on the four-GPU host.
 - The dashboard shows the compaction policy per slot and separates variance by policy when a task has scored samples under both. Treat pooled variance in a mixed cohort as descriptive only.
+
+### Native client control on the four-GPU host
+
+With a local fixture returning increasing synthetic token usage, the same CLI with an explicit window emitted an automatic compaction boundary on turn 13 (reported pre-compaction usage 170,023). The summary request had 24 messages; the next work request had four messages and succeeded. This verifies the client mechanism without GPU inference. It is separate from field validation of real SGLang requests and task scores.
 
 Pending field verification: observe native compaction followed by a successful request, inspect the first repaired long session and its grade, then check the final count of usable runs. Original zero-score outcomes, incomplete sessions and infrastructure errors must stay distinguishable.
