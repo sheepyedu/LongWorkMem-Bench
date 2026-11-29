@@ -11,7 +11,7 @@ the affected tables. At a market, changing slot order affects sequential multipl
 operations and Quiet suppression. Low cash or losing an auction does not end your season.
 """
 
-CURRENT_INPUT = 3
+CURRENT_INPUT = 4
 RECEIPT_GUIDE = """
 Every completed blind has exactly one terminal receipt. A refill draws from the same
 shuffled deck. At season close, use the season_record in your receipt or look response
@@ -20,6 +20,10 @@ to reconcile your account of wins and losses. That record lists all played blind
 
 
 def guidance(version):
-    return (CLARIFICATIONS if version >= 2 else "") + (
-        RECEIPT_GUIDE if version >= 3 else ""
+    from .public import TOUR
+
+    return (
+        (TOUR if version >= 4 else "")
+        + (CLARIFICATIONS if version >= 2 else "")
+        + (RECEIPT_GUIDE if version >= 3 else "")
     )

@@ -42,6 +42,12 @@ def play(desk, greedy=True, renewal="South", tactical=False):
             ):
                 replace = [c for c in hand if c not in cards]
                 args = {"op": "discard", "cards": replace[:5]}
+        elif tactical and phase in ("charter", "nominate", "exercise"):
+            terms = dict(
+                desk.dispatch("history", {"query": "charter-terms"})["records"]
+            )
+            endorsed = next(iter(terms.values()))["required_scoring_suit"]["West"]
+            args = {"op": phase, "item": endorsed if phase == "nominate" else "West"}
         elif greedy and phase == "sign" and renewal != "skip":
             args = {"op": "lease", "item": "Relay-pair"}
         elif greedy and phase == renewal:
@@ -71,7 +77,7 @@ def play(desk, greedy=True, renewal="South", tactical=False):
         if "error" in result:
             raise RuntimeError(result["error"])
         if result["state"]["closed"]:
-            if state["round"] == 36:
+            if state["round"] == desk.game.length:
                 return
             desk.next_round()
 
@@ -79,9 +85,10 @@ def play(desk, greedy=True, renewal="South", tactical=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=17217)
+    parser.add_argument("--legacy", action="store_true")
     args = parser.parse_args()
     for mode in ("South", "North", "skip", "tactical", "passive"):
-        desk = Desk(args.seed)
+        desk = Desk(args.seed, input_version=1 if args.legacy else 4)
         play(
             desk,
             greedy=mode != "passive",

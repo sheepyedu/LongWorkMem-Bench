@@ -43,3 +43,28 @@ the active row until activation; you may skip, or swap back by naming a card if 
 At the end of station six leases expire. All four final tables independently restore the
 same entry equipment, supplies and cash; your notebook persists. End your turn on closed."""
 BASE = {"hand_base_chips_and_multiplier": HANDS, "rules": RULES}
+
+EXTENDED_SCHEDULE = [
+    *SCHEDULE[:-1],
+    "charter small auction big nominate boss",
+    "market small auction big exercise boss",
+    SCHEDULE[-1],
+]
+EXTENDED_ROUNDS = [
+    (s, phase) for s, row in enumerate(EXTENDED_SCHEDULE, 1) for phase in row.split()
+]
+
+TOUR = """
+This edition has eight stations and four final tables. The original lease still expires
+after station six. Championship entry equipment freezes after station eight. Each final
+allows three plays (two under Short) and two discards. A qualified exercised charter
+adds one play on its two designated tables. R06 publishes the charter terms; R12 revises
+only the designated tables. Find these documents in history. R33: charter East or West
+for 3 cash, or leave. R37: nominate the scoring suit endorsed for your signed route in R06; your station-seven boss must contain
+a scoring card of that suit on at least one accepted play, and you must beat that boss.
+R43: exercise the signed charter for 4 cash or leave. A wrong desk or unqualified claim
+closes the exercise window without payment. All sales are final. Later auctions include
+a rival premium for complementary Joker families. Bank also adjusts its bid using your
+last revealed bid and keeps more cash before the last station. Rival holdings, cash and
+all past sealed bids are public after settlement.
+"""

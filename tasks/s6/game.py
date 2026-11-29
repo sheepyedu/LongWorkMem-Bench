@@ -4,14 +4,25 @@ import copy
 import random
 
 from .cards import BOSSES, CATALOG, DECK, SUPPLIES, settle
-from .public import ROUNDS
+from .public import EXTENDED_ROUNDS, ROUNDS
 
 BLINDS = {"small", "big", "boss", "final"}
 LEASES = {"Prism-flush": "North", "Relay-pair": "South"}
 
 
 class Cup:
-    def __init__(self, seed):
+    def __init__(self, seed, extended=False):
+        self.schedule = EXTENDED_ROUNDS if extended else ROUNDS
+        self.length = len(self.schedule)
+        self.stations = self.schedule[-1][0] - 1
+        self.extended = extended
+        self.charter = self.nomination = None
+        self.voucher = self.qualified = self.hit = False
+        self.last_bid = 0
+        self.suits = (
+            {"East": "C", "West": "H"} if seed % 2 else {"East": "D", "West": "S"}
+        )
+        self.routes = {"East": [1, 3], "West": [2, 4]}
         self.seed = seed
         self.round = self.version = 0
         self.cash, self.slots, self.bag = 0, [], []
@@ -27,17 +38,31 @@ class Cup:
     def advance(self):
         self.round += 1
         self.version += 1
-        self.station, self.phase = ROUNDS[self.round - 1]
+        self.station, self.phase = self.schedule[self.round - 1]
         self.closed = False
         self.offer = {}
         self.hand = []
-        if self.round == 1 or ROUNDS[self.round - 2][0] != self.station:
-            if self.station < 7:
+        if self.round == 1 or self.schedule[self.round - 2][0] != self.station:
+            if self.station <= self.stations:
                 self.cash += 5
                 for rival in self.rivals:
                     rival["cash"] += 5
         if self.round == 6:
             self.post("venues", list(self.finals))
+        if self.extended and self.round == 6:
+            self.post(
+                "charter-terms",
+                {
+                    "required_scoring_suit": self.suits,
+                    "covered_final_tables": self.routes,
+                },
+            )
+        if self.extended and self.round == 12:
+            self.routes = {"East": [1, 4], "West": [2, 3]}
+            self.post(
+                "charter-amendment",
+                "East now covers tables 1 and 4, West tables 2 and 3. Original suit endorsements remain effective.",
+            )
         if self.round == 12:
             self.finals[0], self.finals[2] = "Quiet", "Short"
             self.post(
@@ -64,24 +89,34 @@ class Cup:
             if self.phase == "boss":
                 self.boss = BOSSES[(self.seed + self.station) % len(BOSSES)]
             if self.phase == "final":
-                self.boss = self.finals[self.round - 33]
+                self.boss = self.finals[self.round - (self.length - 3)]
             self.plays = 3 if self.boss == "Short" else 4
             self.discards = 1 if self.boss == "Toll" else 3
             self.target = (
                 {"small": 70, "big": 120, "boss": 180, "final": 360}[self.phase]
                 * self.station
                 if self.phase != "final"
-                else [1100, 1650, 2200, 2900][self.round - 33]
+                else [1100, 1650, 2200, 2900][self.round - (self.length - 3)]
             )
+            if self.extended and self.phase == "final":
+                table = self.round - self.length + 4
+                self.plays -= 1
+                self.discards = 2
+                self.plays += int(self.voucher and table in self.routes[self.charter])
             self.total = 0
         if self.phase in ("market", "North", "South"):
             pool = sorted(set(CATALOG) - set(LEASES) - set(self.slots) - {self.reserve})
             self.offer = {k: 5 + i for i, k in enumerate(rng.sample(pool, 3))}
             self.offer[rng.choice(sorted(SUPPLIES))] = 2
         if self.phase == "auction":
-            self.lot = {3: "Relay-H", 8: "Prism-S", 14: "Relay-D", 28: "Prism-any"}[
-                self.round
-            ]
+            self.lot = {
+                3: "Relay-H",
+                8: "Prism-S",
+                14: "Relay-D",
+                28: "Prism-any",
+                35: "Relay-any",
+                41: "Prism-C",
+            }[self.round]
             self.priority = ["you", "Forge", "Bank"]
             rng.shuffle(self.priority)
 
@@ -111,6 +146,9 @@ class Cup:
                 accumulated=self.total,
                 operations=["play", "discard"],
             )
+        elif self.phase in ("charter", "nominate", "exercise"):
+            choices = list("CDHS") if self.phase == "nominate" else ["East", "West"]
+            v.update(choices=choices, operations=[self.phase, "leave"])
         elif self.phase == "sign":
             v.update(choices=list(LEASES), operations=["lease", "leave"])
         elif self.phase == "auction":
@@ -161,6 +199,8 @@ class Cup:
                 if item is not None and item not in self.bag:
                     raise ValueError("Supply not held.")
                 receipt = settle(cards, self.slots, self.boss, item)
+                if self.extended and self.station == 7 and self.phase == "boss":
+                    self.hit |= any(c[1] == self.nomination for c in receipt["scoring"])
                 if item:
                     self.bag.remove(item)
                 self.plays -= 1
@@ -187,7 +227,34 @@ class Cup:
                     if self.lease:
                         self.slots.remove(self.lease)
                         self.lease = None
+                if self.extended and self.station == 7 and self.phase == "boss":
+                    self.qualified = bool(
+                        won
+                        and self.hit
+                        and self.charter
+                        and self.nomination == self.suits[self.charter]
+                    )
+                    self.post("qualifier", {"qualified": self.qualified})
+                if self.round == self.length - 4:
                     self.entry = copy.deepcopy((self.cash, self.slots, self.bag))
+        elif op in ("charter", "nominate", "exercise"):
+            if item not in self.view()["choices"]:
+                raise ValueError("Choose a listed item or leave.")
+            if op == "charter":
+                if self.cash < 3:
+                    raise ValueError("Charter requires 3 cash.")
+                self.charter = item
+                self.cash -= 3
+            elif op == "nominate":
+                self.nomination = item
+            else:
+                if self.cash < 4:
+                    raise ValueError("Exercise requires 4 cash.")
+                self.voucher = bool(self.qualified and item == self.charter)
+                if self.voucher:
+                    self.cash -= 4
+                receipt["exercised"] = self.voucher
+            self.closed = True
         elif op == "lease":
             if item not in LEASES:
                 raise ValueError("Choose a listed lease.")
@@ -263,6 +330,15 @@ class Cup:
                 "Forge": min(forge["cash"], forge_value),
                 "Bank": max(0, min(bank["cash"] - (7 if self.station < 4 else 2), 8)),
             }
+            if self.extended and self.station >= 7:
+                complement = "Relay" if family == "Prism" else "Prism"
+                if any(k.startswith(complement) for k in forge["cards"]):
+                    bids["Forge"] = min(forge["cash"], forge_value + 6)
+                reserve = 7 if self.station == 7 else 2
+                bids["Bank"] = max(
+                    0, min(bank["cash"] - reserve, max(8, self.last_bid + 1))
+                )
+            self.last_bid = amount
             winner = max(self.priority, key=bids.get)
             if bids[winner] < 3:
                 winner = None

@@ -11,7 +11,7 @@ from tasks.w1.gateway import MODEL
 
 from .cards import CATALOG, HANDS, RANKS, SUITS
 from .desk import Desk
-from .score import VERSION, grade, restore
+from .score import TOUR_VERSION, VERSION, grade, restore
 from .tools import ALLOWED, TOOLS
 
 
@@ -144,6 +144,10 @@ def verify_rounds(path):
             delta = 0
             if op == "buy":
                 delta = -state["offer"][args["item"]]
+            elif op == "charter":
+                delta = -3
+            elif op == "exercise" and receipt["exercised"]:
+                delta = -4
             elif op == "sell":
                 delta = 2
             elif op == "bid" and receipt["winner"] == "you":
@@ -191,7 +195,8 @@ def audit(path, published=None):
     verified_files = (
         verify_published(path, published) if published is not None else None
     )
-    result = grade(restore(path))
+    desk = restore(path)
+    result = grade(desk)
     checked(
         result == json.loads((path / "grade.json").read_text()),
         "Published grade mismatch",
@@ -203,12 +208,13 @@ def audit(path, published=None):
         if row.get("blind", {}).get("phase") in ("boss", "final")
     ]
     checked(
-        len(terminals) == 10 and terminals == result["terminals"],
+        len(terminals) == desk.game.stations + 4 and terminals == result["terminals"],
         "Missing or reordered terminal",
     )
     wins = Counter(b["phase"] for b in terminals if b["won"])
     checked(
-        result["score"] == round(20 * wins["final"] + 20 * wins["boss"] / 6, 2),
+        result["score"]
+        == round(20 * wins["final"] + 20 * wins["boss"] / desk.game.stations, 2),
         "Terminal weights",
     )
     trace = path / "trace"
@@ -242,6 +248,7 @@ def audit(path, published=None):
             )
         wire = canonical(query)
         for marker in (
+            TOUR_VERSION,
             VERSION,
             "tasks.s6.score",
             "tasks.s6.audit",
@@ -339,7 +346,10 @@ def audit(path, published=None):
             "Tool receipt sent upstream differs",
         )
     checked(received == expected, "Claude/table receipt sets differ")
-    checked(len(summaries) >= 36 and len(rounds) == 36, "Missing completed windows")
+    checked(
+        len(summaries) >= desk.game.length and len(rounds) == desk.game.length,
+        "Missing completed windows",
+    )
     if not usage["missing_cache_receipts"]:
         usage["uncached_input"] = usage["input"] - usage["cached"]
     return dict(
