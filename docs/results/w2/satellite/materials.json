@@ -69,5 +69,13 @@
     }
   ],
   "source_sha256": "abfe399e2574fefb3c95905396946c2dc9d68215fbee9229ed01eb1475e36320",
-  "two_clean_builds_match": true
+  "two_clean_builds_match": true,
+  "blind_revision": "w2-en/5",
+  "published_errata": {
+    "material_revision": "w2-en/5.1",
+    "changes": "Satellite desk guide clarifies the concession basis and award delivery receipt.",
+    "bytes": 18618180,
+    "source_sha256": "8c8460b977de1bbd995d3611c79127763cf32b7c2f5f3a6dc372c012bbfe4869",
+    "two_clean_builds_match": true
+  }
 }

@@ -532,7 +532,7 @@ def play(run, docker=True, *, bonded=False, satellite=False):
         json.dumps(
             dict(
                 edition=5 if satellite else 4 if bonded else 3,
-                material_revision="w2-en/5"
+                material_revision="w2-en/5.1"
                 if satellite
                 else "w2-en/4"
                 if bonded

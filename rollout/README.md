@@ -3,7 +3,7 @@
 | Task | Completed English evidence on main |
 |---|---|
 | [W1](w1/) | No completed run for the current project-label and mail-interface revision |
-| [W2](w2/) | DeepSeek 4.1 Flash · revisions 78.2778/100, long records 89/100. Earlier editions and replay bundles are indexed separately. |
+| [W2](w2/) | DeepSeek 4.1 Flash · revisions 78.2778/100, long records 89/100, satellite commissions 84.0379/100. Earlier editions and replay bundles are indexed separately. |
 | [W4](w4/) | No completed run for the current mail-interface revision |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |

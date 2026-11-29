@@ -1,8 +1,10 @@
 # W2 · Tender clarifications, bidder rights and award handover
 
-The default is **East Quay Tender and Satellite Commissions**, an eight-shift English procurement session (edition 5, instance 17217/A). Manage the bonded tender and twelve linked port work orders in one continuous conversation. The desk carries earlier signatures, payments and protected quantities into later price, licence and dispatch decisions. Official workbooks must reselect suppliers when the passage or quantity changes.
+The default is **East Quay Tender and Satellite Commissions**, an eight-shift English procurement session (material revision 5.1, instance 17217/A). Manage the bonded tender and twelve linked port work orders in one continuous conversation. The desk carries earlier signatures, payments and protected quantities into later price, licence and dispatch decisions. Official workbooks must reselect suppliers when the passage or quantity changes.
 
 The office releases 3,084 distinct files with 2,072 emails, 653 Markdown documents, 351 workbooks and 170,425 worksheet data rows. Twenty-four additional loan files identify the original satellite casings and delegated powers, and twelve more record interlock configurations. All three series leave before shift 4. The model may keep its own copies, notes and scripts. Private scores, future releases and actual model credentials remain on the host. The public instance has no request cap.
+
+The edition 5 blind run used the original desk guide. Revision 5.1 clarifies the scope of the concession and the meaning of a mail receipt; it uses the same data and score contract.
 
 [Core operating guide](revisions/guide.md) · [Satellite operations](calloffs/desk.md) · [Scoring contract](scoring.md#satellite-commissions--edition-5) · [Edition 5 results](../../docs/results/w2/satellite/)
 

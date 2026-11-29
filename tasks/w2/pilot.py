@@ -114,7 +114,7 @@ def run(dest, edition=5):
             2: "w2-en/2.1",
             3: "w2-en/3.2",
             4: "w2-en/4",
-            5: "w2-en/5",
+            5: "w2-en/5.1",
         }[edition],
         edition=edition,
         scoring=(
