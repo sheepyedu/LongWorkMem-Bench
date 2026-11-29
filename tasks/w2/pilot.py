@@ -78,6 +78,28 @@ def verify_mount(run, t, image):
     raise RuntimeError("Mount visibility failed: " + str(res)[:450])
 
 
+def checkpoint(dest, t, hashes, **observation):
+    freeze(dest, t, rounds=ROUNDS)
+    history = (dest / "desk.json").read_bytes()
+    (dest / "trace" / f"desk-{t}.json").write_bytes(history)
+    snap = dest / "snapshots" / str(t)
+    outputs = {
+        str(p.relative_to(snap)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(snap.rglob("*"))
+        if p.is_file()
+    }
+    return (
+        dict(
+            turn=t,
+            outputs=outputs,
+            **observation,
+            clock=now(),
+            journal_sha256=hashlib.sha256(history).hexdigest(),
+            published=hashes,
+        )
+    )
+
+
 def run(dest, edition=5):
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
@@ -209,25 +231,7 @@ def run(dest, edition=5):
                     allowed=ALLOWED,
                     first_session=t == 1,
                 )
-                freeze(dest, t, rounds=ROUNDS)
-                history = (dest / "desk.json").read_bytes()
-                (dest / "trace" / f"desk-{t}.json").write_bytes(history)
-                snap = dest / "snapshots" / str(t)
-                outputs = {
-                    str(p.relative_to(snap)): hashlib.sha256(p.read_bytes()).hexdigest()
-                    for p in sorted(snap.rglob("*"))
-                    if p.is_file()
-                }
-                meta["turns"].append(
-                    dict(
-                        turn=t,
-                        outputs=outputs,
-                        calls=n,
-                        clock=now(),
-                        journal_sha256=hashlib.sha256(history).hexdigest(),
-                        published=hashes,
-                    )
-                )
+                meta["turns"].append(checkpoint(dest, t, hashes, calls=n))
                 save(dest / "manifest.json", meta)
                 print(f"R{t}/8 {n} requests", flush=True)
             meta["status"] = "complete"
