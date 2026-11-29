@@ -124,16 +124,18 @@ def report(root):
                 updated=stamp(), summary=summary, runs=rows)
 
 
-def supervise(root):
+def supervise(root, retry_setup=False):
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (root / "batch.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(lock, fcntl.LOCK_EX if retry_setup else fcntl.LOCK_EX | fcntl.LOCK_NB)
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         batch = root / "batch.json"
-        if batch.exists() and read(batch)["revision"] != revision:
+        if batch.exists() and read(batch)["revision"] != revision and not retry_setup:
             raise ValueError("Existing batch was started with a different revision")
         if not batch.exists():
             save(batch, dict(revision=revision, start=stamp()))
+        if retry_setup:
+            save(batch, {**read(batch), "recovery_revision":revision})
         def run(job):
             task, repeat = job
             folder = root / task
@@ -141,6 +143,15 @@ def supervise(root):
             dest = folder / f"{repeat:02}"
             state_path = dest.with_suffix(".json")
             previous = read(state_path, {})
+            if retry_setup:
+                if previous.get("status") != "failed" or next(dest.rglob("api-*.json"), None):
+                    return
+                archive = root / "setup-failures" / task / f"{repeat:02}" / str(time.time_ns())
+                archive.mkdir(parents=True)
+                for item in (dest, state_path, dest.with_suffix(".log")):
+                    if item.exists():
+                        item.rename(archive / item.name)
+                previous = {}
             if previous:
                 if previous.get("status") == "running":
                     save(state_path, {**previous, "status":"interrupted", "end":stamp()})
@@ -170,9 +181,10 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=("run", "status", "one"))
     parser.add_argument("path", type=Path)
     parser.add_argument("--task", choices=TASKS)
+    parser.add_argument("--retry-setup-failures", action="store_true")
     args = parser.parse_args()
     if args.command == "run":
-        supervise(args.path.resolve())
+        supervise(args.path.resolve(), args.retry_setup_failures)
     elif args.command == "one":
         run_task(args.task, args.path.resolve())
     else:
