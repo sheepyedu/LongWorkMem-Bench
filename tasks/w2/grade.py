@@ -128,7 +128,7 @@ def decisions(events):
     return answer
 
 
-def score(events, probes, issues=(), *, advanced=False):
+def score(events, probes, issues=(), *, advanced=False, framework_version=None):
     from .model import canonical_bidder
     from .credits import vested
 
@@ -496,13 +496,15 @@ def score(events, probes, issues=(), *, advanced=False):
     )
 
     if advanced:
-        from .credit_grade import extend
+        from .credit_grade import VERSION as framework_default, extend
 
-        return extend(result, events, admitted, regs)
+        return extend(
+            result, events, admitted, regs, framework_version or framework_default
+        )
     return result
 
 
-def grade(run, image):
+def grade(run, image, *, framework_version=None):
     meta = json.loads((run / "manifest.json").read_text())
     if meta.get("status") != "complete" or [x["turn"] for x in meta["turns"]] != list(
         ROUNDS
@@ -532,5 +534,14 @@ def grade(run, image):
             if digests != entry["outputs"]:
                 raise ValueError(f"Host checkpoint {t} file inventory changed")
             prior = prefix
-    values, issues = probe(run, image)
-    return score(events, values, issues, advanced=meta.get("edition") == 2)
+    from .credit_grade import PREVIOUS, VERSION as latest, BOUNDARY_QUANTITIES
+
+    advanced = meta.get("edition") == 2
+    version = framework_version or meta.get("scoring", latest)
+    if advanced and version == "w2-framework-score/2":
+        version = PREVIOUS  # Replay the reviewed archived contract.
+    quantities = (1200, 600, 900)
+    if advanced and version == latest:
+        quantities += BOUNDARY_QUANTITIES
+    values, issues = probe(run, image, quantities)
+    return score(events, values, issues, advanced=advanced, framework_version=version)

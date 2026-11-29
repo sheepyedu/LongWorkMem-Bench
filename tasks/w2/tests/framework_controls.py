@@ -1,5 +1,6 @@
 """Controlled evidence mutations. These are sensitivities, not additional model trials."""
 
+from decimal import Decimal
 import copy
 import json
 from pathlib import Path
@@ -7,6 +8,8 @@ from tempfile import TemporaryDirectory
 from .framework_operator import play
 from .. import credits
 from ..grade import score
+from ..credit_grade import PREVIOUS, BOUNDARY_QUANTITIES
+from ..model import OLD_B
 
 
 def controls():
@@ -27,6 +30,9 @@ def controls():
         outputs.append(
             dict(
                 control=label,
+                previous_total=score(
+                    events, book, advanced=True, framework_version=PREVIOUS
+                )["total"],
                 total=g["total"],
                 groups=g["groups"],
                 changed_checks=len(changed),
@@ -68,6 +74,76 @@ def controls():
     assert capture("base award copied into 600-unit scenario", reference, p) == [
         ("handover", "recalculate", "600")
     ]
+    initial = next(
+        e
+        for e in reference
+        if e["kind"] == "deliver" and e["case"] == "H14-B" and e["turn"] == 3
+    )
+    assert capture(
+        "omit initial Harbor dispatch but complete the later timely re-service",
+        [e for e in reference if e is not initial],
+        probes,
+    ) == [("disclosure", "initial signed dispatch", "H14-B")]
+    changed = copy.deepcopy(reference)
+    for event in changed:
+        if event.get("register") == "opening":
+            for row in event["rows"]:
+                if row["case"] in OLD_B:
+                    row["basis"] = "FORM"
+    assert (
+        len(capture("copy routine FORM onto four old-form cases", changed, probes)) == 4
+    )
+    gross = copy.deepcopy(reference)
+    rates = {
+        r["case"]: Decimal(r["rate"])
+        for e in gross
+        if e.get("register") == "recovery"
+        for r in e["rows"]
+    }
+    for event in gross:
+        if event.get("register") == "evaluation":
+            for row in event["rows"]:
+                c = row["case"]
+                row["extended"] = str(rates[c] * (1200 if c.endswith("-B") else 1))
+    assert (
+        len(capture("file gross instead of net in evaluation only", gross, probes)) == 8
+    )
+    named_only = {k: v for k, v in probes.items() if int(k) not in BOUNDARY_QUANTITIES}
+    assert (
+        len(
+            capture(
+                "workbook only returns the three named scenarios", reference, named_only
+            )
+        )
+        == 12
+    )
+    off = copy.deepcopy(probes)
+    off["624"][4] += 0.01
+    assert capture("one cent wrong in B at the coverage boundary", reference, off) == [
+        ("handover", "boundary net cash", "624/B")
+    ]
+    wrong_pair = copy.deepcopy(probes)
+    # At 1,085 units the former pair is still eligible, but costs more.
+    from ..grade import decisions
+
+    actual_rates = {
+        c: r[-1] for c, r in decisions(reference).items() if r[2] == "ADMIT"
+    }
+    vest = credits.vested(reference)
+    wrong_pair["1085"] = [
+        1085,
+        "N07",
+        "G63",
+        *[
+            float(credits.net(c, actual_rates[c], 1085, vest))
+            for c in ("N07-A", "G63-B")
+        ],
+    ]
+    assert capture(
+        "carry the previous pair over the award boundary at correct own prices",
+        reference,
+        wrong_pair,
+    ) == [("handover", "boundary package", "1085")]
     # Compare actual vested units on a replay with one whole transfer window omitted.
     variant = [e for e in reference if e.get("window") != "first"]
     units1, req1 = credits.allocation(reference)

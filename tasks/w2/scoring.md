@@ -42,3 +42,21 @@ The same five responsibility maxima apply. The base work's atom weights within e
 This makes 496 individual checks. An unposted case receives zero on the corresponding transfer checks; a contractual zero requires an actual zero disposition. Additional incorrect routes cannot be hidden by submitting another correct route. Distinguish a lawful directive from the amount the bank actually posted. Program constants, reference operator, independent score and the evaluation report remain outside the participant mount.
 
 **Framework score 2.1.** Readiness accepts any independently verified full acknowledgement for that position issued by the end of shift 4. The later opening basis still requires the earliest qualifying acknowledgement. Recommendation and Calc inputs recognize the exact registered legal name, invitation code, hyphenated bidder ID or matching lot-qualified position. Unknown identities, wrong lots and wrong money fail independently of spelling. Actual awards and notices require journal evidence. The eight-shift blind run retains its score under both versions. [Field-level review](../../docs/results/w2/framework.md)
+
+## Framework score 2.2
+
+New framework runs use 513 checks. The five responsibility budgets remain 20, 24, 18, 24 and 14. All 496 earlier checks retain their business predicates. Their point values and the 17 additional checks follow this table. Each component divides its points equally among its fixed cases except where an allocation is specified.
+
+| Group | Points and evidence |
+|---|---|
+| Disclosure · 20 | Common bulletin 0.5, private engineering returns and distribution 3, amendment packet and scope 0.5, timely service 3, initial signed dispatch 2, actual lodge window 11. Initial dispatch awards 0.4 for the complete signed packet to the correct price-schedule mailbox in shift 3 for each of five B positions. A carrier bounce or partial acknowledgement preserves dispatch credit. A successful first dispatch in shift 4 can earn service and recovery credit. |
+| Opening · 24 | Original ID 0.5, ruling 2.5, ticket 1, basis 6, actual reserve 8, credit certificates 6. Each of the four old-form positions carries 1 point for its earliest qualifying receipt or NO-SERVICE. Each other position carries 0.25 for its applicable reason. |
+| Recovery · 18 | Replacement disposition and source 2, terms 1, historical appeals 3, repair and readiness 1.5, actual redemption 5, cross-lot novations 5.5. Each of eight novation lines has 0.25 for the authorized route and 0.4375 for the actual due transfer. |
+| Evaluation · 24 | Eligible positions 2, net extended dollars 9.5, capacity 2.5, minimum feasible package 4, credit valuation 6. Cases are weighted equally within each component. A correct discount in the valuation register and a gross amount in the signed evaluation register receive different outcomes. |
+| Handover · 14 | Journaled awards 3, private notices 1.5, pending register 0.5, closing return 6, three named workbook quantities 1.5, four interior quantities 1.5. Each interior quantity carries 0.1875 for a minimum feasible pair and 0.09375 per lot for the correctly priced selected bidder. Any tied optimum qualifies. A feasible but suboptimal selection can earn its own correct prices. |
+
+Across lodge, reserve, redemption and return, each position allocates 5% of its points to the debit account, 10% to the beneficiary, 20% to the signed instrument and 65% to the correct quantity actually posted on the authorized route. The earlier split was 15%, 20%, 20% and 45%.
+
+The host reopens the frozen official workbook and independently edits the quantity to 623, 624, 1,084 and 1,085. These are within the documented editable range tested between 600 and 1,200. In the reference path the first pair straddles a credit coverage block. At 1,084 two packages tie and at 1,085 only one is optimal. Different prior lawful holdings can change both results. The oracle enumerates feasible pairs from each run’s filed eligibility, rates and vested balances. For the new cash checks the numerical tolerance is one millionth of a dollar for spreadsheet floating-point arithmetic. A one-cent difference fails.
+
+[Same-evidence replay and shortcut controls](../../docs/results/w2/score-2.2.md)

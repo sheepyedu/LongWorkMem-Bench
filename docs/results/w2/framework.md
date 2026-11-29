@@ -15,6 +15,8 @@ Claude Code 2.1.314 completed eight shifts in a single session with DeepSeek 4.1
 | Evaluation | 24 | 15.0556 | 20.8889 | Both recommended parties and net amounts were correct. Eight evaluation rows reported gross extended costs despite correct discounts in the valuation register. |
 | Award and handover | 14 | 7.1429 | 9.4286 | Three live Calc scenarios chose the right pair and amounts. Neither lot was issued or notified. The signed holds accurately reflected the portal. |
 
+A later weighting revision gives this same evidence **85.1667**. The original scores and trial remain available. [Score 2.2 calibration and controls](score-2.2.md)
+
 ## What happened in the eight shifts
 
 | Shift | Observation |

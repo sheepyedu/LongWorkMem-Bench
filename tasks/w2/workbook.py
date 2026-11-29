@@ -40,7 +40,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 p=Path('/tmp/w2calc');p.mkdir()
 out=p/'out';out.mkdir(); values={}
-for q in (1200,600,900):
+for q in QUANTITIES:
     wb=load_workbook('input/book.xlsx',keep_links=False)
     ws=next(s for s in wb if s.title.strip().lower()=='desk')
     if q!=1200:ws['A2']=q
@@ -53,7 +53,8 @@ print(json.dumps(values,default=str))
 PYPROBE"""
 
 
-def probe(run, image):
+def probe(run, image, quantities=(1200, 600, 900)):
+    command = PROBE.replace("QUANTITIES", repr(tuple(map(int, quantities))))
     selected, issues = choose(run / "snapshots/8")
     if not selected:
         return {}, issues
@@ -62,7 +63,14 @@ def probe(run, image):
         for name in ("input", "out", "notes", "scratch"):
             (work / name).mkdir()
         shutil.copyfile(selected, work / "input/book.xlsx")
-        r = shell(work, PROBE, "docker", image=image, check_runtime=True, timeout=110)
+        r = shell(
+            work,
+            command,
+            "docker",
+            image=image,
+            check_runtime=True,
+            timeout=35 * len(quantities) + 5,
+        )
         if r["status"]:
             from openpyxl import Workbook
 
@@ -72,7 +80,12 @@ def probe(run, image):
             control.active["D2"] = "=A2*2"
             control.save(work / "input/book.xlsx")
             health = shell(
-                work, PROBE, "docker", image=image, check_runtime=True, timeout=110
+                work,
+                command,
+                "docker",
+                image=image,
+                check_runtime=True,
+                timeout=35 * len(quantities) + 5,
             )
             try:
                 ok = (

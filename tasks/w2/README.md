@@ -29,6 +29,8 @@ python -m tasks.w2.evidence replay rollout/w2/deepseek-v4.1-flash/17217-A /path/
 
 The replay compares **all** recorded checks, including the controlled workbook recalculations. The as-run version and any later scoring review are identified separately in the bundle. [Scoring audit and single-change controls](../../docs/results/w2/)
 
+New framework sessions use score 2.2 with 513 checks. Archived replay preserves the frozen result. The separate rescore command evaluates the same submitted work under the new contract. [Scoring revision and paired evidence](../../docs/results/w2/score-2.2.md)
+
 ## Inspect the generated office
 
 ```sh
