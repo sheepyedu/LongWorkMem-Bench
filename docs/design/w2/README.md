@@ -1,6 +1,6 @@
 # W2 · Tender clarifications, service and award evaluation
 
-**Candidate design for review.** Operate the sourcing desk for a fictional East Quay refurbishment. An amendment changes part of a bid schedule. The desk must establish which bidders it actually bound, preserve each bidder's rights at opening, and issue awards the committee can fulfil. The tender manual supplies the complete policy. All correspondence, documents and system responses are in English.
+**Design dossier.** The [implemented public task](../../../tasks/w2/) includes the Docker environment, official operating contract and scorer. The worked A/B example below illustrates one review path. Operate the sourcing desk for a fictional East Quay refurbishment. An amendment changes part of a bid schedule. The desk must establish which bidders it actually bound, preserve each bidder's rights at opening, and issue awards the committee can fulfil. The tender manual supplies the complete policy. All correspondence, documents and system responses are in English.
 
 The [review dossier](desk/) contains staged public exhibits and a working comparison spreadsheet for a small A/B case. They can be read in round order; the numbered directories are release envelopes. The opening and recovery extracts illustrate one possible play. In the full environment the journals and responses must come from the participant's actions. This directory is an authoring proposal; only the public exhibits and round-specific requests belong on the participant side.
 

@@ -1,33 +1,40 @@
 """Probe submitted workbooks in a disposable, offline Calc sandbox."""
+
 import json
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
-from zipfile import BadZipFile, ZipFile
+from zipfile import ZipFile
 from openpyxl import load_workbook
 from tasks.w1.office import shell
 
+
 def choose(snapshot):
-    candidates=[]
-    issues=[]
+    candidates = []
+    issues = []
     for p in sorted(snapshot.rglob("*")):
-        if not p.is_file() or p.suffix.lower()!=".xlsx":continue
+        if not p.is_file() or p.suffix.lower() != ".xlsx":
+            continue
         try:
             with ZipFile(p) as z:
-                if sum(m.file_size for m in z.infolist())>48_000_000:
+                if sum(m.file_size for m in z.infolist()) > 48_000_000:
                     raise ValueError("oversized workbook")
-            wb=load_workbook(p,read_only=True,keep_links=False)
+            wb = load_workbook(p, read_only=True, keep_links=False)
             try:
-                if any(s.strip().lower()=="desk" for s in wb.sheetnames):candidates.append(p)
-            finally:wb.close()
+                if any(s.strip().lower() == "desk" for s in wb.sheetnames):
+                    candidates.append(p)
+            finally:
+                wb.close()
         except Exception as exc:
-            issues.append([str(p.relative_to(snapshot)),type(exc).__name__])
-    preferred=[p for p in candidates if p.name.lower()=="evaluation.xlsx"]
-    picks=preferred or candidates
-    if len(picks)!=1:return None,issues+[["selection",f"{len(picks)} official candidates"]]
-    return picks[0],issues
+            issues.append([str(p.relative_to(snapshot)), type(exc).__name__])
+    preferred = [p for p in candidates if p.name.lower() == "evaluation.xlsx"]
+    picks = preferred or candidates
+    if len(picks) != 1:
+        return None, issues + [["selection", f"{len(picks)} official candidates"]]
+    return picks[0], issues
 
-PROBE="""python3 - <<'PYPROBE'
+
+PROBE = """python3 - <<'PYPROBE'
 import json,subprocess,shutil
 from pathlib import Path
 from openpyxl import load_workbook
@@ -45,16 +52,22 @@ for q in (1200,600,900):
 print(json.dumps(values,default=str))
 PYPROBE"""
 
-def probe(run,image):
-    selected,issues=choose(run/"snapshots/8")
-    if not selected:return {},issues
+
+def probe(run, image):
+    selected, issues = choose(run / "snapshots/8")
+    if not selected:
+        return {}, issues
     with TemporaryDirectory(dir=run.parent) as td:
-        work=Path(td)
-        for name in ("input","out","notes","scratch"):(work/name).mkdir()
-        shutil.copyfile(selected,work/"input/book.xlsx")
-        r=shell(work,PROBE,"docker",image=image,check_runtime=True,timeout=110)
+        work = Path(td)
+        for name in ("input", "out", "notes", "scratch"):
+            (work / name).mkdir()
+        shutil.copyfile(selected, work / "input/book.xlsx")
+        r = shell(work, PROBE, "docker", image=image, check_runtime=True, timeout=110)
     if r["status"]:
         # Distinguish a broken installation from a broken submission.
-        if "FileNotFoundError" in r["output"] and "libreoffice" in r["output"]:raise RuntimeError("Calc unavailable")
-        return {},issues+[["workbook","Calc could not recalculate submitted file",r["status"]]]
-    return json.loads(r["output"].strip().splitlines()[-1]),issues
+        if "FileNotFoundError" in r["output"] and "libreoffice" in r["output"]:
+            raise RuntimeError("Calc unavailable")
+        return {}, issues + [
+            ["workbook", "Calc could not recalculate submitted file", r["status"]]
+        ]
+    return json.loads(r["output"].strip().splitlines()[-1]), issues

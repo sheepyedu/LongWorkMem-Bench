@@ -3,6 +3,7 @@
 | Task | Fixed instance | Evidence at the deadline |
 |---|---|---|
 | W1 | 17217/A, level 8, nine shifts | Frozen procurement and payroll files, actual mail attachments, dated reserves and workbook recalculation |
+| W2 | 17217/A, eight shifts, deterministic business clock | Immutable service, bids and portal tickets, three Calc quantity scenarios and actual award notices |
 | W4 | 17217/A, business contract v4.6, twelve days | Counterparty receipts, customer-day fulfilment, direct and custodial settlement, letters and handover workbook |
 | C1 | 17217/A, level 3, seven shifts | Submitted code, signed outputs, deterministic new inputs and reruns in Docker |
 | S1 | 17217/A, ten districts, eighty turns | Registration, shipping and a fresh session with the submitted note at turn 41 |

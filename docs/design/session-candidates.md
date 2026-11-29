@@ -4,7 +4,6 @@ The [main task list](../../README.md) links to all published environments. The f
 
 | ID | Candidate workflow |
 |---|---|
-| W2 | [Tender clarifications, service and award evaluation](w2/) · eight-turn design and staged review dossier |
 | W3 | Batch after-sales claims, stock substitutions and expiring reservations |
 | W5 | Subscription migration, revenue restatement and quarterly model handover |
 | C3 | [Day-ahead wind generation forecasting with small scikit-learn models](../../tasks/c3/) · environment and data preview |

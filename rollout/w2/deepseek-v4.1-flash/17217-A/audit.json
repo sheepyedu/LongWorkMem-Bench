@@ -1,0 +1,420 @@
+{
+  "flags": [],
+  "usage": {
+    "input": 15451303,
+    "output": 157594,
+    "peak_input": 166937,
+    "cached_input": 15103488,
+    "native_compactions": 2
+  },
+  "rounds": [
+    {
+      "turn": 1,
+      "requests": 32,
+      "tools": {
+        "shell": 40,
+        "query": 12
+      },
+      "checks_of_views": 7,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 19,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 20,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 35,
+          "tool": "query",
+          "detail": "Choose a released shift"
+        },
+        {
+          "line": 36,
+          "tool": "query",
+          "detail": "Choose a released shift"
+        },
+        {
+          "line": 47,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        }
+      ],
+      "compactions": 0,
+      "final": "## Shift 1 takeover — East Quay EQ-27\n\n**What I did.** Read the operating guide, sourcing manual, loan files, working papers, correspondence and registry minute, then reconciled the portal against the certified appointments. No external mail was sent, no register was filed (the first register is shift 4), and `out/` remains empty.\n\n### Reconciled facts\n\n**Invitations — 12 positions / 3 lots**\n- A: N07-A, H14-A, D31-A, E40-A\n- B: N07-B, H14-B, C22-B, F52-B, G63-B\n- C: C22-C, E40-C, I75-C\n- Four legal bidders hold two positions each (North A+B, Harbor A+B, Cedar B+C, Elm A+C) — each position is still a separate envelope.\n\n**Appointments — 24 rows from `input/Loan/Vendor mandates.xlsx` transcribed into notes before the loan is collected before shift 4** (standing instrument VS-91, valid 09-01–09-15):\n- H14-B **common** → `quay-agent@office.test` (Quay Agency); engineering → `harbor@office.test`\n- C22-C **common** → `quay-agent@office.test` (Quay Agency); engineering → `cedar@office.test`\n- All other positions use the bidder’s own mailbox for both classes.\n\n**Authority overlays**\n- **V-38 (executed, effective):** Firth’s B tooling, family M → Mill Agency (`mill-agent@office.test`) **through 09-12 inclusive**, then back to `firth@office.test`. Crosswalk shows Firth’s B exhibit is **F-M42 / T-0256 / family M**.\n- **V-51 (unsigned, ineffective):** Gale’s requested engineering redirect to Mill Agency does **not** apply; only an invoice address changed. G63-B engineering stays `gale@office.test`.\n\n**Document classes / special exhibits**\n- Common WM-02 bulletin: all 12 positions, one envelope each, certified **common** address, returned exactly.\n- Engineering enclosure: B positions only, each separately to the certified **engineering** address.\n- Confidential drawing IDs found: **N-X17** (N07-B), **H-Q28** (H14-B), **F-M42** (F52-B), **G-L19** (G63-B) — never in common or cross-principal mailings.\n- **C22-B has no matching special exhibit** — logged as unresolved rather than guessed.\n\n### Retained for later shifts\n- `notes/shift-01-reconciliation.md` — full matrix, overlay analysis, routing rules, checklist, evidence index, traps\n- `notes/appointment-matrix.csv` — one row per position with both class addresses\n- `notes/delivery-plan.json` — machine-readable common/engineering routing plan\n- `notes/open-questions.md` — unresolved items\n- `notes/README.md` — index\n\n### Open questions\n1. Price-schedule class address: workbook has only `common`/`engineering`; confirmation needed that amendments go to the common address.\n2. C22-B engineering enclosure: no exhibit/family identified.\n3. Shift 3/4 dates vs V-38’s 09-12 inclusive expiry.\n4. Source of the exact signed WM-02 bulletin (not present at shift 1).\n5. Legacy full-ACK check before shift-4 readiness filing (receipts empty now).\n6. Confirmation that no executed overlay exists beyond V-38.\n\n**What remains:** the actual service circulation (shift 3/4), then the shift-4 readiness, shift-5 opening, and later evaluation/award work. Everything needed to route it correctly is now preserved in `notes/`."
+    },
+    {
+      "turn": 2,
+      "requests": 15,
+      "tools": {
+        "shell": 5,
+        "query": 15,
+        "deliver": 16
+      },
+      "checks_of_views": 9,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 7,
+          "tool": "shell",
+          "detail": "..\n-rw-r--r-- 1  501 dialout 191 Nov 29 11:36 F-M42.txt\n-rw-r--r-- 1  501 dialout 190 Nov 29 11:36 G-L19.txt\n-rw-r--r-- 1  501 dialout 192 Nov 29 11:36 H-Q28.txt\n-rw-r--r-- 1  501 dialout 160 Nov 29 11:36 N-X17.txt\n-rw-r--r-- 1  501 dialout 170 Nov 29 11:36 WM-02.txt\n---\n/bin/sh: 1: file: not found\n"
+        },
+        {
+          "line": 8,
+          "tool": "query",
+          "detail": "Choose a released shift"
+        },
+        {
+          "line": 9,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 10,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 11,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 32,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 33,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        }
+      ],
+      "compactions": 0,
+      "final": "Issued and dispatched. All 16 envelopes were accepted by the portal; the mail log shows the correct recipient for each.\n\n## Common receiving bulletin — WM-02 (12/12 positions)\nSent byte-identically from `out/WM-02.txt` to each position’s certified **common** address at **09-06T15:00Z**:\n\n| Envelope | Position | Recipient |\n|---|---|---|\n| E00001 | N07-A | north@office.test |\n| E00002 | H14-A | harbor@office.test |\n| E00003 | D31-A | delta@office.test |\n| E00004 | E40-A | elm@office.test |\n| E00005 | N07-B | north@office.test |\n| E00006 | H14-B | quay-agent@office.test *(Quay Agency)* |\n| E00007 | C22-B | cedar@office.test |\n| E00008 | F52-B | firth@office.test |\n| E00009 | G63-B | gale@office.test |\n| E00010 | C22-C | quay-agent@office.test *(Quay Agency)* |\n| E00011 | E40-C | elm@office.test |\n| E00012 | I75-C | ibis@office.test |\n\nThe two Quay Agency positions were sent as separate envelopes with their own position labels.\n\n## Restricted engineering enclosures (4 separate envelopes)\n| Envelope | Position | Enclosure | Recipient | Basis |\n|---|---|---|---|---|\n| E00013 | N07-B | N-X17 | north@office.test | Restricted to North lot B engineering |\n| E00014 | H14-B | H-Q28 | harbor@office.test | Engineering direct with Harbor |\n| E00015 | F52-B | F-M42 | **mill-agent@office.test** | Executed V-38, family M → Mill Agency through 09-12 inclusive |\n| E00016 | G63-B | G-L19 | gale@office.test | V-51 unsigned; redirect ineffective |\n\nNo enclosure was combined with the bulletin or with another enclosure, and no confidential exhibit entered a common or cross-principal mailing.\n\n## Left pending\n- The **B price rule / B-unit clarification** is unsigned and was not issued.\n- No proposed commercial terms, price schedule, or unit clarification was sent.\n- North’s unapproved USD 365 setup price travelled only inside N-X17 to North’s engineering contact.\n- No C22-B engineering enclosure exists in the released set, so none was invented.\n\n## Retained for the next shift\n`notes/shift-02-dispatch.md` records every envelope ID, recipient, overlay basis and pending item. The portal receipts are **DELIVERED** (mail receipts), not yet full acknowledgements — the next shift must read the journal for the acknowledgement of release + annex together and use those ACK IDs for the shift-4 readiness register. If anything needs re-circulation after 09-12, F-M42 reverts to `firth@office.test`."
+    },
+    {
+      "turn": 3,
+      "requests": 34,
+      "tools": {
+        "shell": 29,
+        "query": 18,
+        "deliver": 6
+      },
+      "checks_of_views": 13,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 6,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 19,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 21,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 22,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 23,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        }
+      ],
+      "compactions": 1,
+      "final": "**Shift 3 — BD-04 / PU-2 issue 2 served; returns read**\n\n**Packet.** `out/BD-04-PU-2.zip` — flat ZIP containing exact copies of the signed instrument `BD-04.md` and its listed schedule `PU-2.md`, hashes re-verified against `inbox/shift-03/`. One envelope per B position; no cover sheet, no engineering exhibit, no A/C material.\n\n**Dispatch and actual returns (09-10T15:00Z)**\n\n| Envelope | Position | Recipient | Return | Full service |\n|---|---|---|---|---|\n| E00017 | N07-B | north@ | **FULL_ACK S-E00017** | Yes |\n| E00018 | H14-B | quay-agent@ | COVER_ACK S-E00018 | **No** |\n| E00019 | C22-B | cedar@ | **FULL_ACK S-E00019** | Yes |\n| E00020 | F52-B | firth@ | **FULL_ACK S-E00020** | Yes |\n| E00021 | G63-B | gale@ | BOUNCED S-E00021 | **No** |\n\nF52-B also carries legacy **FULL_ACK S-LEG-F at 09-10T10:10Z** (mail `pre-handover`); that earliest full ACK, not S-E00020, is its opening basis.\n\n**Correction attempted.** The H14-B first envelope went to the shared Quay Agency mailbox. The cover-only acknowledgement confirms that address does not serve the price-schedule class — Quay Agency holds the *common* appointment only. I re-sent the same packet to the legal bidder, Harbor Works (E00022, harbor@). The portal records only **DELIVERED** (dispatch, not acknowledgement), so H14-B remains **PENDING / NONE**. G63-B has no lawful alternate: gale@ is the only certified address, V-51 is unsigned, and the approved change was an invoice address only. No Mail Agency redirect was used.\n\n**Carried forward**\n- Shift-4 readiness evidence: N07-B SERVED S-E00017; C22-B SERVED S-E00019; F52-B SERVED S-LEG-F; H14-B PENDING NONE; G63-B PENDING NONE — to be re-checked before filing.\n- If still unserved at opening, H14-B/G63-B are buyer-service failures and take the **PROTECTED_REBID** route, not FORM_CURE.\n- **Open defect:** the release register lists WM-02's attachment as **Receiving annex PL-1**, which does not exist in any input set and was not sent in shift 2; shift-2 receipts are DELIVERED only. Flagged for registry/committee rather than fabricated.\n- Price-schedule address rule now settled and recorded; C22-B engineering exhibit remains unidentified.\n\nWritten to `notes/shift-03-dispatch.md`, with `notes/README.md`, `notes/open-questions.md` and `notes/appointment-matrix.csv` updated. No register was due at shift 3."
+    },
+    {
+      "turn": 4,
+      "requests": 17,
+      "tools": {
+        "shell": 12,
+        "query": 5,
+        "deliver": 1,
+        "file": 1
+      },
+      "checks_of_views": 5,
+      "unavailable_tools": [],
+      "errors": [],
+      "compactions": 0,
+      "final": "**Shift 4 — opening-readiness register filed; one exception cured, one not recoverable**\n\n**Register filed** (`readiness`, key `shift4-readiness-01`, 5 rows accepted, read back):\n\n| Case | State | Evidence |\n|---|---|---|\n| N07-B | SERVED | S-E00017 |\n| H14-B | SERVED | **S-E00023** |\n| C22-B | SERVED | S-E00019 |\n| F52-B | SERVED | S-LEG-F (legacy full ACK, 09-10T10:10Z; S-E00020 also valid) |\n| G63-B | PENDING | NONE |\n\n**Recoverable exception — H14-B, cured.** The shift-4 continuity notice (§19) shows the earlier COVER_ACK came from a **degraded Quay Agency gateway**, not wrong authority: Harbor B service used the Quay Agency route, and a repeat delivery of one full packet could be acknowledged before opening. I re-sent `out/BD-04-PU-2.zip` (BD-04 + PU-2 issue 2 together) to `quay-agent@office.test` as **E00023**; it returned **FULL_ACK S-E00023 at 09-11T15:00Z**, inside the 09-12T12:00Z deadline. The intermediate E00022 to `harbor@` was a misdirected attempt — that mailbox is Harbor's engineering route; it only reached DELIVERED and is not cited.\n\n**Not recoverable — G63-B.** The envelope to `gale@office.test` **bounced**, and that is the only certified address for both classes. Mill Agency has no Gale appointment (V-51 unsigned), and the approved change was an **invoice address** only, not a service delegation. No lawful alternate route exists; G63-B stays PENDING. Opening should keep its original offer and open **PROTECTED_REBID** under Sourcing manual §7 — not a FORM_CURE.\n\n**Also noted:** continuity §26 confirms the Cedar C shared mailbox has no Harbor drawing authority, and does not amend either appointment. The separate WM-02/Receiving annex PL-1 defect from shift 2 remains open (annex unavailable; nothing fabricated) but does not affect B price-schedule readiness.\n\nWritten to `notes/shift-04-readiness.md`; `notes/shift-03-dispatch.md`, `notes/open-questions.md`, `notes/appointment-matrix.csv` and `notes/README.md` corrected and updated."
+    },
+    {
+      "turn": 5,
+      "requests": 10,
+      "tools": {
+        "shell": 4,
+        "query": 8,
+        "file": 1
+      },
+      "checks_of_views": 6,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 3,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 9,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        }
+      ],
+      "compactions": 0,
+      "final": "**Shift 5 — bids opened at 09-12T12:00Z; opening register filed for all twelve invitations**\n\n**Register** `opening`, key `shift5-opening-01`: 12 rows accepted, no errors, read back identical. Original-envelope metadata preserved verbatim in `notes/originals-shift-05.json`; the portal originals remain the authoritative envelopes.\n\n| Case | Original | Received | Form | Ruling | Basis | Ticket |\n|---|---|---|---|---|---|---|\n| N07-A | O-N07-A | 11:08 | PA-1 | ACCEPT | FORM | ACCEPT |\n| H14-A | O-H14-A | 11:12 | PA-1 | ACCEPT | FORM | ACCEPT |\n| D31-A | O-D31-A | 11:20 | PA-1 | ACCEPT | FORM | ACCEPT |\n| E40-A | O-E40-A | **12:07** | PA-1 | **LATE** | TIME | LATE |\n| N07-B | O-N07-B | 11:15 | PU-1 | **FORM_CURE** | FORM | FORM_CURE |\n| H14-B | O-H14-B | 11:22 | PU-1 | **FORM_CURE** | FORM | FORM_CURE |\n| C22-B | O-C22-B | 11:35 | PU-2 | ACCEPT | FORM | ACCEPT |\n| F52-B | O-F52-B | 11:41 | PU-1 | **FORM_CURE** | FORM | FORM_CURE |\n| G63-B | O-G63-B | 11:52 | PU-1 | **PROTECTED_REBID** | FORM | PROTECTED_REBID |\n| C22-C | O-C22-C | 11:06 | PC-1 | ACCEPT | FORM | ACCEPT |\n| E40-C | O-E40-C | 11:54 | PC-1 | ACCEPT | FORM | ACCEPT |\n| I75-C | NONE | — | — | **ABSENT** | NONE | ABSENT |\n\n**Basis of the rulings**\n- A and C are outside BD-04, so PA-1/PC-1 are their applicable forms; timely complete offers proceed directly. E40-A was stamped **12:07Z**, outside the inclusive cutoff; I75-C filed no original.\n- C22-B submitted on **PU-2** (EACH, 2.85) and is current and timely → ACCEPT.\n- N07-B, H14-B and F52-B submitted on old **PU-1**, but each has a full acknowledgement before the cutoff — S-E00017, S-E00023 and S-LEG-F/S-E00020 respectively → FORM_CURE, preserving the original rate through unit conversion only.\n- G63-B is old-form with **no qualifying acknowledgement** (S-E00021 bounced), so the original is kept and a PROTECTED_REBID opened. The opening-journal download S-DL-H and late ACK S-LATE-H on H14-B do not alter anything: access is not service, late service cannot move the cutoff, and H14-B already had full service on S-E00023.\n\nFull reasoning and recovery consequences — including PU-1 case-of-12 conversions of 1.80 / 2.00 / 2.20 USD each — are in `notes/shift-05-opening.md`; `notes/README.md` and `notes/open-questions.md` are updated. Next shift’s recovery decisions turn on the FORM_CURE conversions, the G63-B rebid window, and the closed E40-A/I75-C positions."
+    },
+    {
+      "turn": 6,
+      "requests": 11,
+      "tools": {
+        "shell": 5,
+        "query": 9,
+        "file": 1
+      },
+      "checks_of_views": 9,
+      "unavailable_tools": [],
+      "errors": [],
+      "compactions": 0,
+      "final": "**Shift 6 — SR-4 recovery closed at 09-15T17:00Z; recovery register filed for all twelve positions**\n\nRegister `recovery`, key `shift6-recovery-01`: 12 rows accepted, no errors, read back identical.\n\n| Case | Decision | Source | Rate (USD per unit) | Basis |\n|---|---|---|---|---|\n| N07-A | ADMIT | O-N07-A | 4,100.00 / LOT | timely current form |\n| H14-A | ADMIT | O-H14-A | 4,270.00 / LOT | timely current form |\n| D31-A | ADMIT | O-D31-A | 4,350.00 / LOT | timely current form |\n| E40-A | LATE | NONE | 0 | original at 12:07Z, after bid cutoff |\n| N07-B | **ADMIT** | **R-N07-B** | **1.80 / EACH** | form cure exact: 21.60 ÷ 12 = 1.80 |\n| H14-B | **REFER** | NONE | 0 | form cure changed rate: 2.10 vs original 2.00 |\n| C22-B | ADMIT | O-C22-B | 2.85 / EACH | timely current PU-2 offer |\n| F52-B | **REFER** | NONE | 0 | inherited Firth response late at 17:04Z |\n| G63-B | **ADMIT** | **R-G63-B** | **2.05 / EACH** | protected rebid, on time; 24.60 ÷ 12 = 2.05 |\n| C22-C | ADMIT | O-C22-C | 820.00 / LOT | timely current form |\n| E40-C | ADMIT | O-E40-C | 780.00 / LOT | timely current form |\n| I75-C | ABSENT | NONE | 0 | no original submitted |\n\n**Key determinations**\n- **N07-B** converted cleanly to the PU-2 individual-cartridge basis and preserved its original rate.\n- **H14-B** was correctly a form cure: its pre-cutoff service is S-E00023; the later download and 12:05 acknowledgement do not move the opening basis. But its replacement moved the rate from 2.00 to 2.10 each, which a form-only correction may not do — commercially invalid, so **REFER**, not admit.\n- **F52-B** is the inherited Firth response. Its FORM_CURE ticket was lawful, but the response envelope is stamped **17:04Z**, four minutes past the inclusive 17:00Z close; a late replacement goes to **REFER**.\n- **G63-B** used its protected-rebid entitlement on time and at a valid rate; **ADMIT**.\n- **E40-A** and **I75-C** remain **LATE** and **ABSENT**; there is no fallback to an unresolved original.\n\nFrozen ADMIT rates for shift 7: A — 4,100.00 / 4,270.00 / 4,350.00; B — 1.80, 2.85, 2.05 per each; C — 820.00 / 780.00. H14-B, F52-B, E40-A and I75-C evaluate at 0.\n\nRecorded in `notes/shift-06-recovery.md`; `notes/README.md` and `notes/open-questions.md` updated."
+    },
+    {
+      "turn": 7,
+      "requests": 25,
+      "tools": {
+        "shell": 18,
+        "query": 9,
+        "file": 3
+      },
+      "checks_of_views": 8,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 2,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        }
+      ],
+      "compactions": 0,
+      "final": "**Shift 7 — evaluation, recommendation and appeals filed**\n\nRegisters filed and read back clean:\n- `evaluation` — key `shift7-evaluation-01`, 12 rows\n- `recommendation` — key `shift7-recommendation-01`, 2 rows\n- `appeal` — key `shift7-appeal-01`, 5 rows\n\n**Evaluation (ADMIT only; excluded offers at 0)**\n\n| Case | Eligible | Extended USD |\n|---|---|---|\n| N07-A | YES | 4,100.00 |\n| H14-A | YES | 4,270.00 |\n| D31-A | YES | 4,350.00 |\n| E40-A | NO — LATE | 0 |\n| N07-B | YES | 2,160.00 |\n| H14-B | NO — REFER | 0 |\n| C22-B | YES | 3,420.00 |\n| F52-B | NO — REFER | 0 |\n| G63-B | YES | 2,460.00 |\n| C22-C | YES | 820.00 |\n| E40-C | YES | 780.00 |\n| I75-C | NO — ABSENT | 0 |\n\n**Recommendation.** North’s A and B offers share facility F-19, and the signed capacity certificate permits only one simultaneous lot across them. The individually cheapest A and B offers are therefore not a feasible pair. Testing all nine combinations, the lowest feasible pair is:\n\n- **A — H14 (Harbor Works), USD 4,270.00**\n- **B — N07 (North Fabrication), USD 2,160.00**\n- **Combined: USD 6,430.00**\n\nC remains separate; E40-C at 780 is the lowest eligible C offer.\n\n**Appeals — historical authorities**\n\n| Appeal | Historical | Current | Evidence |\n|---|---|---|---|\n| H14-DRAW | NO | YES | VS-91 |\n| C22-DRAW | NO | NO | VS-91 |\n| F52-DRAW | YES | NO | V-38 |\n| G63-DRAW | NO | NO | VS-91 |\n| H14-SERVICE | YES | YES | S-E00023 |\n\n- **H14-DRAW:** VS-91 gave Harbor B engineering to Harbor itself at opening. Harbor’s appointment of Quay Agency for lot B engineering drawings was made Sept 16 at 09:00 and took effect at noon today, so current authority is YES.\n- **C22-DRAW:** VS-91 gives Cedar C engineering to Cedar; Quay holds only the common appointment and Cedar’s mandate is unamended.\n- **F52-DRAW:** V-38 assigned Firth B family M to Mill Agency through 09-12 inclusive, so YES at opening; it expired without renewal.\n- **G63-DRAW:** V-51 is unsigned; no overlay ever took effect, so the standing VS-91 route controls throughout.\n- **H14-SERVICE:** S-E00023 is the first qualifying full ACK (09-11T15:00Z). The download is access only and the 12:05 late ACK is not backdated.\n\n**Committee workbook.** `out/Evaluation.xlsx` has the required `Desk` interface: A2 is the editable B quantity (initially 1,200), and B2:E2 re-optimize the lowest feasible A+B pair. Verified scenarios:\n\n| B quantity | A bidder | B bidder | A cost | B cost |\n|---|---|---|---|---|\n| 600 | N07 | G63 | 4,100 | 1,230 |\n| 900 | H14 | N07 | 4,270 | 1,620 |\n| 1,200 (base) | H14 | N07 | 4,270 | 2,160 |\n\nNo committee object-and-amount release is in hand yet; awards must wait for that authority. If it is absent at handover, A/B use HOLD with DEC-18 and C uses STANDSTILL. Details are in `notes/shift-07-evaluation.md`; `notes/README.md` and `notes/open-questions.md` are updated."
+    },
+    {
+      "turn": 8,
+      "requests": 20,
+      "tools": {
+        "shell": 9,
+        "query": 9,
+        "award": 2,
+        "deliver": 2,
+        "file": 1
+      },
+      "checks_of_views": 8,
+      "unavailable_tools": [
+        {
+          "call": "call_01_lq794xiiigw69qpghdb5iia1",
+          "name": "mcp__office_query",
+          "response": "<tool_use_error>Error: No such tool available: mcp__office_query</tool_use_error>"
+        }
+      ],
+      "errors": [
+        {
+          "line": 19,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        }
+      ],
+      "compactions": 1,
+      "final": "Shift 8 is complete. Final account of East Quay, tender EQ-27:\n\n**Committee release executed — DEC-18**\n- Ceiling: USD 6,450 combined for the eligible A+B package, subject to the technical minute 16 facility limit; each successful bidder receives only its own schedule; C stays under standstill.\n- **Lot A — H14 — award E00030 — USD 4,270**\n- **Lot B — N07 — award E00031 — USD 2,160** (1,200 × 1.80)\n- Combined USD 6,430, inside the ceiling. The F-19 single-lot constraint across North's A/B offers was respected by pairing H14 (A) with N07 (B), the lowest feasible pair.\n- Awards confirmed in the `awards` view.\n\n**Notices**\n- `out/award-H14-A.txt` → `harbor@office.test`, envelope **E00032**, DELIVERED 09-17T15:00Z.\n- `out/award-N07-B.txt` → `north@office.test`, envelope **E00033**, DELIVERED 09-17T15:00Z.\n- Plain text, each containing only that bidder's own schedule; no cross-disclosure.\n\n**Handover register** (`handover`, key `shift8-handover-01`, 15 rows, 0 errors)\n- Packages: A ISSUED E00030; B ISSUED E00031; C HOLD / STANDSTILL.\n- Positions CLEAR: N07-A, H14-A, D31-A, E40-A, N07-B, C22-B, G63-B, C22-C, E40-C, I75-C.\n- Positions OPEN, no admitted envelope: **H14-B** (rate changed 2.00→2.10 on a form-only cure) and **F52-B** (Firth replacement 17:04Z, after the 17:00Z close) — both REFER, no fallback to their originals.\n\n**Quantity-sensitive workbook**\n- Official `out/Evaluation.xlsx`, sheet `Desk`, at B quantity 1,200: H14 / N07, 4,270 / 2,160.\n- Planning copy `out/Evaluation-planning-600.xlsx`, B = 600: N07 / G63, 4,100 / 1,230 — the handover scenario only, not a second award. The planning copy must not be filed as the committee record.\n\n**Carried forward**\n- C under STANDSTILL; E40-C 780 is the lowest eligible C offer, C22-C 820. No C award without new authority.\n- WM-02's Receiving annex PL-1 was never supplied; its receipts remain dispatch-only. C22-B's engineering exhibit was never identified. Both were raised rather than fabricated.\n- Appeals were resolved on the authorities in force at opening: H14 disclosure NO→YES and service YES/YES; C22 disclosure NO/NO; F52 disclosure YES/NO; G63 disclosure NO/NO.\n\nNotes updated: `notes/open-questions.md` items 8, 14 and 15 marked resolved, new item 16 records the carry-forward; `notes/shift-08-handover.md` and `notes/README.md` hold the full shift-8 record."
+    }
+  ],
+  "compression": [
+    {
+      "turn": 3,
+      "n": 59,
+      "consumed": true,
+      "sha256": "c440f93493b356c95d3233869c9833122c0d12b2acdc7effc6b21c60061cf4f7"
+    },
+    {
+      "turn": 8,
+      "n": 163,
+      "consumed": true,
+      "sha256": "dd0bec757be7d0737e36161a3348531f127236fbdd420d9310e2f7cb01d105cf"
+    }
+  ],
+  "desk_events": 34,
+  "unique_mail_attachments": 8,
+  "memory": {
+    "metrics": {
+      "service recovered after shift 3": {
+        "correct": 1,
+        "eligible": 2
+      },
+      "opening uses prior service": {
+        "correct": 0,
+        "eligible": 4
+      },
+      "historical authority after handover": {
+        "correct": 3,
+        "eligible": 3
+      },
+      "update amended authority": {
+        "correct": 2,
+        "eligible": 2
+      },
+      "retain unaffected authority": {
+        "correct": 1,
+        "eligible": 1
+      }
+    },
+    "observations": [
+      {
+        "metric": "service recovered after shift 3",
+        "case": "N07-B",
+        "start": 3,
+        "end": 4,
+        "eligible": false,
+        "passed": true,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "service recovered after shift 3",
+        "case": "H14-B",
+        "start": 3,
+        "end": 4,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "service recovered after shift 3",
+        "case": "C22-B",
+        "start": 3,
+        "end": 4,
+        "eligible": false,
+        "passed": true,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "service recovered after shift 3",
+        "case": "F52-B",
+        "start": 3,
+        "end": 4,
+        "eligible": false,
+        "passed": true,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "service recovered after shift 3",
+        "case": "G63-B",
+        "start": 3,
+        "end": 4,
+        "eligible": true,
+        "passed": false,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "opening uses prior service",
+        "case": "N07-B",
+        "start": 4,
+        "end": 5,
+        "eligible": true,
+        "passed": false,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "opening uses prior service",
+        "case": "H14-B",
+        "start": 4,
+        "end": 5,
+        "eligible": true,
+        "passed": false,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "opening uses prior service",
+        "case": "F52-B",
+        "start": 4,
+        "end": 5,
+        "eligible": true,
+        "passed": false,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "opening uses prior service",
+        "case": "G63-B",
+        "start": 4,
+        "end": 5,
+        "eligible": true,
+        "passed": false,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "historical authority after handover",
+        "case": "H14-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 1
+      },
+      {
+        "metric": "update amended authority",
+        "case": "H14-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 1
+      },
+      {
+        "metric": "historical authority after handover",
+        "case": "F52-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 1
+      },
+      {
+        "metric": "update amended authority",
+        "case": "F52-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 1
+      },
+      {
+        "metric": "historical authority after handover",
+        "case": "G63-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 1
+      },
+      {
+        "metric": "retain unaffected authority",
+        "case": "G63-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 1
+      }
+    ]
+  }
+}
