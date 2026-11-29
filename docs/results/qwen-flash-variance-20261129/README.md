@@ -18,3 +18,11 @@
 ### 上下文超限与 S5 扩展
 
 [问题 #1（待验收）](https://github.com/sheepyedu/LongWorkMem-Bench/issues/1) · [逐场错误与日志哈希](window-failures.json) · [修复及验证日志](window-repair.md)。恢复队列加入 S5，七题各 16 个编号，共用 8 个会话名额。新旧压缩配置逐场记录。
+
+### C3 英文题追加
+
+追加风电预测运维 v3.1.1（题面与评分版本来自 `24da961`），每场 10 个班次，共 16 场。四卡本地 Qwen、200K 原生整理配置和整批 8 并发沿用现有设置。现有七题的调度器释放锁后，追加调度器自动执行 C3。总计 128 个编号，等待期间 C3 的分数为空。线上看板使用 `extended-status.json`。在相同批次目录运行以下命令可登记追加任务，独占锁防止重复调度。
+
+    python -m scripts.variance_batch run /absolute/path/to/batch --append-c3
+
+H20 预检覆盖离线 Docker 的文件交接、MCP shell、冻结快照和评分。首班参考解正常交付后得到 8.469621 分，其中执行分 3.0。该分数属于环境验证。正式 Qwen 总分由十班快照产生。
