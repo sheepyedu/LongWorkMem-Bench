@@ -41,16 +41,16 @@ def main():
         config = json.loads(subprocess.check_output(
             [docker, "image", "inspect", "-f", "{{json .Config}}", image]
         ))
-        account = user or config["User"] or "0:0"
+        account = user or config.get("User") or "0:0"
         uid, _, gid = account.partition(":")
         if not uid.isdecimal() or (gid and not gid.isdecimal()):
             raise ValueError("Expected a numeric container UID and GID")
         if entry is None:
-            entry = config["Entrypoint"] or []
+            entry = config.get("Entrypoint") or []
         args = ["run", *flags, "--user", "0:0", "--entrypoint", "/usr/bin/setpriv", image,
                 "--bounding-set=-all", "--inh-caps=-all", "--ambient-caps=-all",
                 "--no-new-privs", "--reuid", uid, "--regid", gid or uid,
-                "--clear-groups", *entry, *(command or config["Cmd"] or [])]
+                "--clear-groups", *entry, *(command or config.get("Cmd") or [])]
     os.execv(docker, [docker, *args])
 
 
