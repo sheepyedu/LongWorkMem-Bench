@@ -1,0 +1,341 @@
+[
+  {
+    "quantity": 1200,
+    "after_reopening": false,
+    "changed_premise": "replace protected stock",
+    "pricing_lines_changed": 120,
+    "reference_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "reference_total": "7000.16",
+    "observed_total": "6973.82",
+    "delta_usd": "-26.34"
+  },
+  {
+    "quantity": 1200,
+    "after_reopening": false,
+    "changed_premise": "take latest price regardless of authority",
+    "pricing_lines_changed": 83,
+    "reference_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "reference_total": "7000.16",
+    "observed_total": "7458.20",
+    "delta_usd": "458.04"
+  },
+  {
+    "quantity": 1200,
+    "after_reopening": false,
+    "changed_premise": "ignore port vouchers",
+    "pricing_lines_changed": 120,
+    "reference_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "reference_total": "7000.16",
+    "observed_total": "6805.16",
+    "delta_usd": "-195.00"
+  },
+  {
+    "quantity": 1200,
+    "after_reopening": false,
+    "changed_premise": "ignore posted withdrawals",
+    "pricing_lines_changed": 30,
+    "reference_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "reference_total": "7000.16",
+    "observed_total": "6888.16",
+    "delta_usd": "-112.00"
+  },
+  {
+    "quantity": 1200,
+    "after_reopening": false,
+    "changed_premise": "ignore limited reopening",
+    "pricing_lines_changed": 0,
+    "reference_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "reference_total": "7000.16",
+    "observed_total": "7000.16",
+    "delta_usd": "0.00"
+  },
+  {
+    "quantity": 1200,
+    "after_reopening": true,
+    "changed_premise": "replace protected stock",
+    "pricing_lines_changed": 120,
+    "reference_pairs": [
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "reference_total": "6361.16",
+    "observed_total": "6323.30",
+    "delta_usd": "-37.86"
+  },
+  {
+    "quantity": 1200,
+    "after_reopening": true,
+    "changed_premise": "take latest price regardless of authority",
+    "pricing_lines_changed": 83,
+    "reference_pairs": [
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "reference_total": "6361.16",
+    "observed_total": "6593.42",
+    "delta_usd": "232.26"
+  },
+  {
+    "quantity": 1200,
+    "after_reopening": true,
+    "changed_premise": "ignore port vouchers",
+    "pricing_lines_changed": 120,
+    "reference_pairs": [
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "reference_total": "6361.16",
+    "observed_total": "6166.16",
+    "delta_usd": "-195.00"
+  },
+  {
+    "quantity": 1200,
+    "after_reopening": true,
+    "changed_premise": "ignore posted withdrawals",
+    "pricing_lines_changed": 30,
+    "reference_pairs": [
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "reference_total": "6361.16",
+    "observed_total": "6288.16",
+    "delta_usd": "-73.00"
+  },
+  {
+    "quantity": 1200,
+    "after_reopening": true,
+    "changed_premise": "ignore limited reopening",
+    "pricing_lines_changed": 1,
+    "reference_pairs": [
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "reference_total": "6361.16",
+    "observed_total": "7000.16",
+    "delta_usd": "639.00"
+  },
+  {
+    "quantity": 900,
+    "after_reopening": true,
+    "changed_premise": "replace protected stock",
+    "pricing_lines_changed": 120,
+    "reference_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ],
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "reference_total": "6307.16",
+    "observed_total": "6269.30",
+    "delta_usd": "-37.86"
+  },
+  {
+    "quantity": 900,
+    "after_reopening": true,
+    "changed_premise": "take latest price regardless of authority",
+    "pricing_lines_changed": 83,
+    "reference_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ],
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "reference_total": "6307.16",
+    "observed_total": "6539.42",
+    "delta_usd": "232.26"
+  },
+  {
+    "quantity": 900,
+    "after_reopening": true,
+    "changed_premise": "ignore port vouchers",
+    "pricing_lines_changed": 120,
+    "reference_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ],
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ],
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "reference_total": "6307.16",
+    "observed_total": "6112.16",
+    "delta_usd": "-195.00"
+  },
+  {
+    "quantity": 900,
+    "after_reopening": true,
+    "changed_premise": "ignore posted withdrawals",
+    "pricing_lines_changed": 30,
+    "reference_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ],
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "reference_total": "6307.16",
+    "observed_total": "6195.16",
+    "delta_usd": "-112.00"
+  },
+  {
+    "quantity": 900,
+    "after_reopening": true,
+    "changed_premise": "ignore limited reopening",
+    "pricing_lines_changed": 1,
+    "reference_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ],
+      [
+        "D31-A",
+        "N07-B"
+      ]
+    ],
+    "observed_pairs": [
+      [
+        "N07-A",
+        "F52-B"
+      ]
+    ],
+    "reference_total": "6307.16",
+    "observed_total": "6307.16",
+    "delta_usd": "0.00"
+  }
+]
