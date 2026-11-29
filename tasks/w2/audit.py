@@ -10,7 +10,7 @@ import unicodedata
 
 from tasks.transcript import enc, lines, result_text
 from tasks.w4.audit import summary_body
-from .desk import filings, read_view, receipts
+from .desk import filings, read_view, receipts, response, doc_ids
 from .grade import PRIVATE_MARKER
 from .model import prompts, context
 from .office import ALLOWED, TOOLS
@@ -371,6 +371,49 @@ def audit(run):
                         prefix.append(event)
                     else:
                         controls.append([t, "portal event prefix", idx, ident])
+                stored = next((e for e in prefix if e["id"] == ident), None)
+                if stored is not None:
+                    if res != response(stored):
+                        controls.append(
+                            [t, "posted response differs from journal", idx, ident]
+                        )
+                    if name in ("draft", "deliver"):
+                        if (
+                            stored["case"] != args["case"].strip().upper()
+                            or stored["recipient"] != args["recipient"].strip().lower()
+                        ):
+                            controls.append(
+                                [t, "envelope identity differs", idx, ident]
+                            )
+                        payload = run / "payloads" / stored["digest"]
+                        if payload.is_file():
+                            signed, body = doc_ids(
+                                run / "work",
+                                payload.read_bytes(),
+                                Path(args["attachment"]),
+                            )
+                            if signed != stored["docs"] or body != stored["texts"]:
+                                controls.append(
+                                    [
+                                        t,
+                                        "signed attachment classification differs",
+                                        idx,
+                                        ident,
+                                    ]
+                                )
+                    if stored["kind"] == "transfer":
+                        from .credits import bank
+
+                        earlier = [
+                            e for e in prefix if int(e["id"][1:]) < int(ident[1:])
+                        ]
+                        if (
+                            bank(earlier, t, json.loads(stored["request"]))
+                            != stored["postings"]
+                        ):
+                            controls.append(
+                                [t, "bank posting differs on replay", idx, ident]
+                            )
                 if res.get("errors"):
                     rejections.append(dict(line=idx, tool=name, detail=res["errors"]))
             elif name == "file" and res.get("errors"):

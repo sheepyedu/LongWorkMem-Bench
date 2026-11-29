@@ -63,11 +63,30 @@ def probe(run, image):
             (work / name).mkdir()
         shutil.copyfile(selected, work / "input/book.xlsx")
         r = shell(work, PROBE, "docker", image=image, check_runtime=True, timeout=110)
-    if r["status"]:
-        # Distinguish a broken installation from a broken submission.
-        if "FileNotFoundError" in r["output"] and "libreoffice" in r["output"]:
-            raise RuntimeError("Calc unavailable")
-        return {}, issues + [
-            ["workbook", "Calc could not recalculate submitted file", r["status"]]
-        ]
+        if r["status"]:
+            from openpyxl import Workbook
+
+            control = Workbook()
+            control.active.title = "Desk"
+            control.active["A2"] = 1200
+            control.active["D2"] = "=A2*2"
+            control.save(work / "input/book.xlsx")
+            health = shell(
+                work, PROBE, "docker", image=image, check_runtime=True, timeout=110
+            )
+            try:
+                ok = (
+                    not health["status"]
+                    and json.loads(health["output"].strip().splitlines()[-1])["600"][3]
+                    == 1200
+                )
+            except (ValueError, KeyError, IndexError):
+                ok = False
+            if not ok:
+                raise RuntimeError(
+                    "Host Calc health probe failed; regrade the frozen run"
+                )
+            return {}, issues + [
+                ["workbook", "Calc could not recalculate submitted file", r["status"]]
+            ]
     return json.loads(r["output"].strip().splitlines()[-1]), issues

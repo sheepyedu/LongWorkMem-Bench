@@ -50,6 +50,7 @@ def play(run, docker=False):
         (run / "framework-edition").write_text("2")
         (run / "desk.json").write_text("[]")
         ids = {}
+        reservation = {}
         turns = []
         for t in range(1, 9):
             release(w, t)

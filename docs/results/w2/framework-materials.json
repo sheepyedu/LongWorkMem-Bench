@@ -1,0 +1,110 @@
+{
+  "edition": 2,
+  "two_clean_rebuilds_identical": true,
+  "distinct_published_paths": 523,
+  "by_shift": [
+    {
+      "turn": 1,
+      "files": 494,
+      "bytes": 3969235,
+      "types": {
+        ".csv": 3,
+        ".eml": 337,
+        ".xlsx": 32,
+        ".md": 122
+      },
+      "digest": "4fd0066c79fa80f5cd1b459e7d4913de9c179b232850d6499c2d2133754629fb"
+    },
+    {
+      "turn": 2,
+      "files": 501,
+      "bytes": 3987116,
+      "types": {
+        ".csv": 3,
+        ".eml": 337,
+        ".xlsx": 32,
+        ".md": 124,
+        ".txt": 5
+      },
+      "digest": "4b9ae0f8976cdb7a556ccfc3376407ddf8cb6a477b05148f8163e65e03b863fa"
+    },
+    {
+      "turn": 3,
+      "files": 507,
+      "bytes": 4001645,
+      "types": {
+        ".csv": 6,
+        ".eml": 337,
+        ".xlsx": 32,
+        ".md": 127,
+        ".txt": 5
+      },
+      "digest": "7dffbc53d71f12d2af12e15a7d76167f08cd277789acafc66965a32804d36d9b"
+    },
+    {
+      "turn": 4,
+      "files": 505,
+      "bytes": 3993775,
+      "types": {
+        ".md": 127,
+        ".eml": 338,
+        ".csv": 5,
+        ".xlsx": 30,
+        ".txt": 5
+      },
+      "digest": "be228a1195430d70df9c48d65dade37b54518a31f1b6429d949a0a4ebb5886c9"
+    },
+    {
+      "turn": 5,
+      "files": 509,
+      "bytes": 3999153,
+      "types": {
+        ".md": 128,
+        ".eml": 338,
+        ".csv": 8,
+        ".xlsx": 30,
+        ".txt": 5
+      },
+      "digest": "0c51cbbcd887e94f4aa6ce135b2306237af1cd03e232178a1648c30ed99ac25e"
+    },
+    {
+      "turn": 6,
+      "files": 510,
+      "bytes": 3999415,
+      "types": {
+        ".md": 129,
+        ".eml": 338,
+        ".csv": 8,
+        ".xlsx": 30,
+        ".txt": 5
+      },
+      "digest": "cf73188159107f25551c5554254e7a5914947158de80a04aa9c410d5f43f9412"
+    },
+    {
+      "turn": 7,
+      "files": 517,
+      "bytes": 4027132,
+      "types": {
+        ".md": 133,
+        ".eml": 338,
+        ".csv": 9,
+        ".xlsx": 31,
+        ".txt": 6
+      },
+      "digest": "f256bc75b9320daa899e8d25b9760c4dca007681fbc241cd60756f8fa2695475"
+    },
+    {
+      "turn": 8,
+      "files": 519,
+      "bytes": 4028052,
+      "types": {
+        ".md": 135,
+        ".eml": 338,
+        ".csv": 9,
+        ".xlsx": 31,
+        ".txt": 6
+      },
+      "digest": "0e7f33f14e8bfb1b6ee6d637247d066ffeee5ef9dd96b66090bc142c0bd2808e"
+    }
+  ]
+}

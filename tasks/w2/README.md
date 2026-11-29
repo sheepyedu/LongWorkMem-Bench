@@ -20,3 +20,11 @@ Use an existing Docker-shared parent for the new run. Calc runs inside the image
 ## Framework call-off edition
 
 The default edition 2 adds mobilization credits inherited from predecessor contracts. The office returns early loan documents, applies automatic opening adjustments, operates a shared reserve pool and settles signed cross-lot novations in two ordered windows. The actual credits determine the feasible net-cash recommendation, authorized base awards and remaining money to return. The first edition can be selected with `--edition 1`; its original blind run is archived separately. [Public clearing contract](clearing.md)
+
+To replay a published bundle without a model API, use a Docker-shared temporary parent on your own machine:
+
+```sh
+python -m tasks.w2.evidence replay rollout/w2/deepseek-v4.1-flash/17217-A /path/on/shared/volume
+```
+
+The replay compares **all** recorded checks, including the controlled workbook recalculations. The as-run version and any later scoring review are identified separately in the bundle. [Scoring audit and single-change controls](../../docs/results/w2/)

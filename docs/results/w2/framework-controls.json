@@ -1,0 +1,117 @@
+{
+  "version": "w2-framework-score/2",
+  "atoms": 496,
+  "controls": [
+    {
+      "control": "public-material operator + witnessed counterparty receipts",
+      "total": 100.0,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 24.0,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 14.0
+      },
+      "changed_checks": 0
+    },
+    {
+      "control": "empty",
+      "total": 0.0,
+      "groups": {
+        "disclosure": 0.0,
+        "opening": 0.0,
+        "recovery": 0.0,
+        "evaluation": 0.0,
+        "handover": 0.0
+      },
+      "changed_checks": 496
+    },
+    {
+      "control": "completed paperwork with all monetary postings removed",
+      "total": 39.0738,
+      "groups": {
+        "disclosure": 8.0,
+        "opening": 11.333333,
+        "recovery": 8.0,
+        "evaluation": 10.75,
+        "handover": 0.990476
+      },
+      "changed_checks": 281
+    },
+    {
+      "control": "final workbook absent",
+      "total": 97.7143,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 24.0,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 11.714286
+      },
+      "changed_checks": 3
+    },
+    {
+      "control": "one wrong opening reserve receipt",
+      "total": 99.8056,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 23.805556,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 14.0
+      },
+      "changed_checks": 1
+    },
+    {
+      "control": "base award copied into 600-unit scenario",
+      "total": 99.2381,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 24.0,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 13.238095
+      },
+      "changed_checks": 1
+    }
+  ],
+  "reference_calc": {
+    "600": [
+      600,
+      "N07",
+      "G63",
+      3938.0,
+      780.0
+    ],
+    "900": [
+      900,
+      "N07",
+      "G63",
+      3938.0,
+      1341.0
+    ],
+    "1200": [
+      1200,
+      "D31",
+      "N07",
+      4095.0,
+      1770.0
+    ]
+  },
+  "reference_novation_units": {
+    "first": 20,
+    "second": 18
+  },
+  "without_first_window_changed_vested_positions": [
+    "E40-A",
+    "E40-C",
+    "H14-A",
+    "H14-B",
+    "N07-A",
+    "N07-B"
+  ],
+  "without_first_window_changed_second_entitlements": [
+    "E40-A",
+    "H14-B"
+  ]
+}

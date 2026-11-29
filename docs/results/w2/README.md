@@ -11,7 +11,7 @@ The first play used Claude Code 2.1.314, DeepSeek 4.1 Flash 261017, one session,
 | Award and handover /14 | 14.00 | 14.00 |
 | Total /100 | **96.4667** | **95.9667** |
 
-164 upstream requests, 15,451,303 input tokens (15,103,488 cached), 157,594 output tokens, 15,608,897 total. Peak input was 166,937. The two native compactions occurred in shifts 3 and 8. The initial drive contained 489 files including 337 emails and 30 workbooks. The model indexed and searched the workspace. Volume alone did not separate the hard cases.
+164 upstream requests, 15,451,303 input tokens (15,103,488 cached), 157,594 output tokens, 15,608,897 total. Peak input was 166,937. The two native compactions occurred in shifts 3 and 8. The initial drive contained 488 released input files including 337 emails and 30 workbooks. The model indexed and searched the workspace. Volume alone did not separate the hard cases.
 
 | Shift | What the trace and frozen state establish |
 |---|---|
