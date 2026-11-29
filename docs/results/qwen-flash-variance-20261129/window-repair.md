@@ -21,6 +21,6 @@ The original isolated Claude Code subprocess received neither an auto-compact-wi
 
 ### Native client control on the four-GPU host
 
-With a local fixture returning increasing synthetic token usage, the same CLI with an explicit window emitted an automatic compaction boundary on turn 13 (reported pre-compaction usage 170,023). The summary request had 24 messages; the next work request had four messages and succeeded. This verifies the client mechanism without GPU inference. It is separate from field validation of real SGLang requests and task scores.
+In a paired local fixture returning the same increasing synthetic token usage, the original configuration ran all 26 turns without compaction (52 messages in the last request). The same CLI with the explicit window emitted an automatic compaction boundary on turn 13 (reported pre-compaction usage 170,023). The summary request had 24 messages; the next work request had four messages and succeeded. This verifies the client mechanism without GPU inference. It is separate from field validation of real SGLang requests and task scores.
 
 Pending field verification: observe native compaction followed by a successful request, inspect the first repaired long session and its grade, then check the final count of usable runs. Original zero-score outcomes, incomplete sessions and infrastructure errors must stay distinguishable.
