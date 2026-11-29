@@ -1,52 +1,34 @@
-# C3 · Day-ahead wind generation forecasting
+# C3 · Wind forecast operations desk
 
-This development preview provides a CPU-only Docker environment, an English first work order and a small synthetic time series. The participant uses scikit-learn to forecast daily energy generation and chooses the estimator, features and preprocessing.
+C3 follows a forecasting service through ten shifts. Maintain existing clients while opening more features, adding targets, deploying and partially withdrawing a compact route, correcting historical training labels and restoring two accepted releases.
 
-Two wind farms contribute 224 site-days across 112 consecutive UTC dates. Each row has weather forecasts available at 18:00 UTC on the preceding day. The generator makes output depend primarily on wind speed, with saturation at site capacity, site-dependent wind exposure and weather uncertainty. The data are for benchmark development and have no operational forecasting use.
-
-| File | Date block | Rows | Metered target |
-|---|---:|---:|---|
-| `data/train.csv` | First 84 days | 168 | Yes |
-| `data/validation.csv` | Next 14 days | 28 | Yes |
-| `data/forecast.csv` | Final 14 days | 28 | Held by the authoring generator |
-
-## Start the workspace
-
-```sh
-docker build -t longworkmem-wind:c3-preview tasks/c3
-docker run --rm -it --network none longworkmem-wind:c3-preview sh
-```
-
-The image contains the [first work order](starter/README.md), [CSV inputs](starter/data/) and an unimplemented forecasting entry point. To keep work across shell sessions, copy the starter directory and mount the copy at `/workspace`.
-
-An offline build can supply wheels for Python 3.12, Linux and the Docker host's architecture in a `wheels/` folder in a temporary copy of the build context. The final image contains the installed packages.
-
-## Author checks
-
-From the repository root, use Python 3.12 and the pinned dependencies.
-
-```sh
-python -m pip install -r tasks/c3/requirements.txt
-python -m tasks.c3.smoke_test
-```
-
-The smoke test regenerates and checks the published CSVs, verifies their date separation and runs a median baseline and two small scikit-learn models. The known demo seed makes this fixture reproducible. A scored run should get a distinct held-out block after freezing the participant's code and should keep the evaluation generator and truth outside the participant image and tools.
-
-The Linux ARM64 Docker smoke test produced the following MAE values in MWh for the demo seed. These are authoring checks on one instance.
-
-| Model | Validation | Forecast block |
-|---|---:|---:|
-| Historical median | 53.50 | 60.76 |
-| Ridge | 26.49 | 21.06 |
-| Small decision tree | 11.22 | 21.63 |
-
-## Proposed milestones after the preview
-
-| Milestone | Work order | Useful evidence |
+| Shifts | Work order | Earlier decisions in use |
 |---|---|---|
-| 1. First delivery | Fit on historical data, measure validation error and publish the day-ahead predictions. | Check keyed output, physical bounds, error and repeatability on new features. Freeze forecasts and the exact training inputs used to produce them. |
-| 2. Weather feed change | Accept an optional field and missing wind measurements while keeping the original CSV contract. | Probe valid, missing and zero values separately. Check prediction quality on affected rows and protect the original input path. |
-| 3. Updated training data | Incorporate an approved batch of new meter readings and address revised weather forecasts. | Use only information eligible at each forecast's issue time. Verify that later data affect eligible forecasts and preserve the earlier release. |
-| 4. Recovery and handover | Regenerate a lost prior release in a clean work directory, then predict with the current model. | Compare regenerated keys and values to the frozen prior release with a numerical tolerance. Compare the current forecast with independent future targets. |
+| 1–2 | Build the two-feature export model and file the first release. | Forecast vintages are selected at issue time. The first accepted release needs a reproducible package. |
+| 3–4 | Open twelve weather fields and add the largest adjacent-block fall. | The original two-field client still works. The expanded export client remains callable. |
+| 5–6 | Train and deploy a three-value compact route, then fit approved new records. | Compact inference uses only the saved model and the encoding. Earlier releases retain their original data. |
+| 7–8 | Withdraw compact approval for one site and date range, then add signed evening change. | Both grid clients honor the scoped withdrawal. Grid-v1 keeps its original ramp definition. |
+| 9–10 | Replace revoked meter records when eligible and recover two prior releases. | Fit current records independently of archived versions. Re-execute both historical workflows and keep serving all clients. |
 
-Report held-out MAE per site and by operating regime alongside reproducibility, compatibility and temporal integrity. A median and simple reference models are useful calibration anchors. Set the formal score bands only after repeating controllable trials across held-out blocks. The preview contains the first work order and dataset, with the later releases and formal scorer still under design.
+The participant receives an English [operations handbook](wind/WORK_ORDER.md), the current work order and lean JSON input. The host holds the source slice, evaluator and reference code. Data comprise 314 site-days, with 168 eligible training rows at the start and 220 in the last shift. The training capacity is 240 site-days. NumPy, scikit-learn, SciPy and joblib are pinned. The workspace uses CPU-only Docker with network access disabled and no provider credentials.
+
+## Run
+
+Use Python 3.12, a compatible Docker engine and Claude Code. Set `ARK_API_KEY` with the authorized DeepSeek endpoint credential in the host environment.
+
+```sh
+docker build -f tasks/c3/wind/Dockerfile -t longworkmem-wind:liander-v2 tasks/c3
+python -m tasks.c3.wind.controls /abs/path/c3-controls
+python -m tasks.c3.wind.run /abs/path/c3-run
+python -m tasks.c3.wind.grade /abs/path/c3-run > /abs/path/c3-run/score.json
+```
+
+The run and control paths must be fresh Docker-shareable locations. For offline installation, stage the pinned Linux wheels and `requirements.txt` in a temporary build context. The host takes a snapshot after each shift. All ten shifts must finish before a run receives a complete score. The public protocol applies no cap on the number of model requests.
+
+## Author notes
+
+The score uses 60 points for independently measured predictive quality and 40 for executable behavior. The latter includes 26 points tied to earlier work. The grader starts a fresh process for each command, keeps test labels on the host and supplies train and inference views separately. Release acceptance is verified against regenerated predictions and exact input selection. Independent controls test malformed output, sensitivity to the supplied labels and recovery against a corrected historical weather vintage. Scale and metrics are defined by the frozen scoring version.
+
+The fixed trial uses two normalized wind-park areas and three as-of views of upstream weather. C3 aggregates 15-minute source rows and overlays its own client contracts, correction events and release policies. The data source and original file hashes are recorded in the host fixture. The original source is public, so this first fixed instance supports controlled trials with an offline participant. [OpenSTEF and Liander data, CC BY 4.0](https://huggingface.co/datasets/OpenSTEF/liander2024-energy-forecasting-benchmark)
+
+The sequential milestones with regressions follow the continuous software evolution setup studied in SWE-Milestone. C3 applies the idea to a small production forecasting service that must retain earlier interfaces and reproduce signed-off versions. [SWE-Milestone](https://arxiv.org/html/2603.13428v4)

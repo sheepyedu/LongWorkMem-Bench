@@ -2,6 +2,10 @@
 
 Run each task's suite from the repository root. The cross-task regression command is `python -m unittest discover`. Install the W1 and C2 dependencies before running the full suite.
 
+## C3
+
+Build the CPU image from the [C3 instructions](tasks/c3/), then run `python -m tasks.c3.wind.controls /abs/path/c3-controls`. The control desk runs the ten work orders through Docker, restores the earlier releases, checks idempotent publish and grades both a blank submission and an independent reference implementation. It also checks malformed output, compact input limits, meter availability and a historical weather correction.
+
 ## S5
 
 Use `python -m unittest discover -s tasks/s5/tests -t .` to check the complete league, rule examples, negative controls, recoverable action errors, separate practice state and replay. Use `python -m tasks.s5.verify RUN` on frozen Claude Code evidence. Malformed rows, missing or duplicate terminals and disconnected tool chains carry technical statuses. A partial season has no total score.
