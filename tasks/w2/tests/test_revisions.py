@@ -10,6 +10,27 @@ from .revision_operator import play
 
 
 class RevisionsTest(unittest.TestCase):
+    def test_field_diagnostics_leave_the_business_rules_intact(self):
+        from tasks.w2.revisions.portal import clean
+
+        opening = dict(
+            case=REOPEN,
+            revision=REOPEN,
+            message="MSG-42",
+            basis="E00003/1",
+            locked="24",
+            pack="12",
+            gross="211.76",
+        )
+        self.assertEqual(clean("opening", opening)["basis"], "E00003/1")
+        for field, value in (
+            ("locked", "E00003/1"),
+            ("pack", "0.5"),
+            ("gross", "USD x"),
+        ):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                clean("opening", dict(opening, **{field: value}))
+
     def test_tool_help_matches_the_edition(self):
         from tasks.w2.office import tool_definitions, REVISION_TOOL_HELP
 

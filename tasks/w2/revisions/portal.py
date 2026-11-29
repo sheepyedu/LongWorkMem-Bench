@@ -120,9 +120,15 @@ def clean(reg, row):
         if not v or len(v) > 128:
             raise ValueError("Missing or long " + k)
         if k in MONEY:
-            v = money(v)
+            try:
+                v = money(v)
+            except ValueError as exc:
+                raise ValueError(f"{k}: {exc}") from None
         if k in INTEGER:
-            amt = Decimal(money(v))
+            try:
+                amt = Decimal(money(v))
+            except ValueError:
+                raise ValueError(f"{k} requires nonnegative whole units") from None
             if amt != int(amt):
                 raise ValueError(k + " requires whole units")
             v = str(int(amt))
