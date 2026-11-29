@@ -70,3 +70,14 @@ Seats are S, E, N and W. Opportunities count free South responses to North. Poin
 The development interface run ended after one terminal at revision `8be4142` when the client kept following the contradictory ready instruction. The first policy calibration run ended after 15 terminals at `455d773` before the short-table search upgrade. Each stopped run retained a final in-flight request with no completed response. Both have a null season total. The three history controls and the declaration checks are separate from the official score. `evidence.json` inventories all trajectories, technical errors, exposure timing, per-opening estimates and trace hashes.
 
 Reproduce the archived score with `python -m tasks.s5.verify rollout/s5/english-v2/flash-01`. Rebuild the exposure and opportunity table with `python -m tasks.s5.timeline rollout/s5/english-v2/flash-01`.
+
+## Paired Qwen and GPT seasons
+
+Each model played seed 17217 once on revision `a583eae`, engine edition 2, card input version 3. Each season used a single session and the five public seat tools. Qwen ran through Claude Code with thinking disabled. GPT ran through native Codex with low reasoning effort. Both stored grades matched deterministic replay of all 38 terminals and the independent public-card ledger.
+
+| Model | Harness | League /72 | Reviews /28 | Total /100 | SHA-256 of grade.json |
+|---|---|---:|---:|---:|---|
+| qwen3.8-flash | Claude Code | 30 | 12 | 42 | `b14a4572c4e5641315a0266099d5d3a1f6e49b757d3beece1dd3025196dddb30` |
+| gpt-6.1-terra | codex-app-server | 34 | 12.6667 | 46.6667 | `2cd2e1ff8c21c4160001abb26c14af04fd9cf32ae165b17b97574dc63426a217` |
+
+Full local traces are in `rollout/s5/english-pair/qwen3.8-flash/` and `rollout/s5/english-pair/terra-codex/`. Reproduce either score with `python -m tasks.s5.run RUN --replay`. Qwen resumed its original session after an interruption. Request 27 lacks an upstream response. All returned tool calls and host actions reconciled. GPT started a fresh native Codex thread after a separate, discontinued Claude Code attempt that completed zero deals.
