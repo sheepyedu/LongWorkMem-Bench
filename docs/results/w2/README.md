@@ -1,5 +1,7 @@
 # W2 · DeepSeek 4.1 Flash blind trial
 
+The [revisions trial](revisions/) and [long-record edition](revisions/long-records/) cover price succession and limited bank and award authority.
+
 The [framework trial and two-edition comparison](framework.md) include the second blind run, scoring repairs, cost and per-shift evidence.
 
 The first play used Claude Code 2.1.314, DeepSeek 4.1 Flash 261017, one session, provider-default reasoning, no request cap and fixed instance 17217/A. The frozen participant and original scorer commit is `8ce05bc`. A complete replay independently checks each of eight host journal prefixes, every frozen submission and three isolated Calc scenarios. [Public evidence](../../../rollout/w2/deepseek-v4.1-flash/17217-A/)

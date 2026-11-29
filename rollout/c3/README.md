@@ -41,3 +41,5 @@ The audited result is just above the 30–70 pilot target. A correctly keyed his
 The host retains the unredacted request, native and tool logs, frozen workspaces and checksum manifest. The files below retain the score evidence and usage accounting for this pilot. [Frozen score](frozen-score.json) · [Audited score](audit-score.json) · [Evidence and usage](evidence.json)
 
 A separate ten-shift author calibration scored 35.80/60 on forecasting and 75.76/100 overall. The v2.2 replay of this archived DeepSeek trial scored 70.71/100. [Calibration and evaluator audit](../../tasks/c3/study/README.md)
+
+[Final open-model-selection trials for DeepSeek and Terra](final-harness-pair.md)

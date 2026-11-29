@@ -3,7 +3,7 @@
 | Task | Fixed instance | Evidence at the deadline |
 |---|---|---|
 | W1 | 17217/A, level 8, nine shifts | Frozen procurement and payroll files, actual mail attachments, dated reserves and workbook recalculation |
-| W2 | 17217/A, eight shifts, deterministic business clock | Immutable service, bid opening, six treasury windows, three live Calc scenarios, issued awards and private notices. [Two frozen trials](results/w2/framework.md) |
+| W2 | 17217/A, eight shifts, revisions edition 3 | Frozen reservations, scoped email revisions, 36 limited returns, independently recalculated workbooks and a signed one-line reopening. [Protocol](../tasks/w2/) |
 | W4 | 17217/A, business contract v4.6, twelve days | Counterparty receipts, customer-day fulfilment, direct and custodial settlement, letters and handover workbook |
 | C1 | 17217/A, level 3, seven shifts | Submitted code, signed outputs, deterministic new inputs and reruns in Docker |
 | C3 | liander-shear-2024-A, ten shifts | Independently retrained forecasts, dated routing and meter eligibility, accepted receipts and two re-executed releases |

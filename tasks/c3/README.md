@@ -35,6 +35,8 @@ Version 3.1 adds eight six-hour wind summaries to the expanded clients. The two-
 
 The fixed annual-source instance uses the following scoring rule. For each site, client and target, divide the prediction MAE by the site-specific historical-median baseline MAE (minimum denominator 0.02). A relative error of r earns a fraction 1/(1 + 0.75 r²) times valid-row coverage. Average groups within each shift, then apply that shift's existing point weight. Missing all predictions earns zero. A median service with complete coverage earns approximately 34.29/60 for forecasting when the denominator floor is inactive. [Final calibration and results](study/final.md)
 
+Both native harnesses completed one ten-shift trial on the final English instructions. [Frozen results, usage and replay diagnostics](../../rollout/c3/final-harness-pair.md)
+
 Historical v2 pilot scores use the earlier data and curve. Check out revision `5507b46` to reproduce the v2.2 author evaluation and its earlier-snapshot replay command. [Historical trajectory findings](../../rollout/c3/)
 
 The fixed trial uses two normalized wind-park areas and three as-of views of upstream weather. C3 aggregates 15-minute source rows and overlays its own client contracts, correction events and release policies. The data source and original file hashes are recorded in the host fixture. The original source is public, so this first fixed instance supports controlled trials with an offline participant. [OpenSTEF and Liander data, CC BY 4.0](https://huggingface.co/datasets/OpenSTEF/liander2024-energy-forecasting-benchmark)

@@ -1,0 +1,1084 @@
+{
+  "revisions": {
+    "flags": [],
+    "metrics": [
+      {
+        "metric": "Reserve quantity carried into actual lock",
+        "first": 1,
+        "later": 2,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 0
+      },
+      {
+        "metric": "Positive lock receipt cited at opening",
+        "first": 2,
+        "later": 5,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 1
+      },
+      {
+        "metric": "Operative revision and message retained at opening",
+        "first": 3,
+        "later": 5,
+        "eligible": 132,
+        "correct": 132,
+        "compactions_after_first_through_later": 0
+      },
+      {
+        "metric": "Accurate opening gross carried into signed valuation",
+        "first": 5,
+        "later": 7,
+        "eligible": 132,
+        "correct": 132,
+        "compactions_after_first_through_later": 1
+      }
+    ],
+    "bank": {
+      "actual_lines": 36,
+      "due_positions": 36,
+      "posted_units": 577,
+      "due_units": 553,
+      "wrong_routes": []
+    },
+    "recovered_routes": {
+      "G63-B": "E00015",
+      "H14-B": "E00014"
+    },
+    "reopened_keys": [
+      "QT-0187/R02/L012"
+    ],
+    "authorized_key": "QT-0187/R02/L012"
+  },
+  "flags": [],
+  "treasury": {},
+  "usage": {
+    "input": 31281470,
+    "output": 260371,
+    "peak_input": 168118,
+    "cached_input": 30741760,
+    "native_compactions": 3
+  },
+  "rounds": [
+    {
+      "turn": 1,
+      "requests": 45,
+      "tools": {
+        "shell": 39,
+        "query": 16,
+        "file": 2
+      },
+      "checks_of_views": 12,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 15,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 23,
+          "tool": "shell",
+          "detail": "ls: cannot access 'Records/East': No such file or directory\nls: cannot access 'Quay/': No such file or directory\n"
+        },
+        {
+          "line": 33,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 34,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 35,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        }
+      ],
+      "compactions": 0,
+      "final": "Custody taken. Here is the filed position.\n\n## Filed (actual receipts)\n\n| Register | Event | Result |\n|---|---|---|\n| `reserve` | **E00002** | 144 rows accepted, 0 row errors — every active EQ-27 quotation line (12 positions × 12 lines), total **2,844 EACH** |\n| `reserve` (probe) | E00001 | 2 rows, schema check only; superseded by E00002 for those cases — do not cite |\n\nNo mail sent, no draft frozen, no other register touched.\n\n## How the reserve was built\n- **Case** = the complete original quotation line (`QT-0180/R02/L001` …), scope from the current demand tape (`Planning/Order release.xlsx`, EQ-27 only).\n- **Certificate** = the certificate on the *signed EQ-27 September registry mandate* for that position (`Loan/Ledger 01–12`); EQ-26 \"expired\" entries in the same ledgers are not mandates and were not used.\n- **Acceptance** = the `ACPT-` batch key carrying that line's movements (one per line).\n- **Units** = qualified receiving movements in EACH: EQ-27 only, **POSTED** only, each movement key counted **once** (144 movements appear as repeated export copies across the six journals; 720 rows → 576 unique), BOX converted at the **signed EQ-27 `each_per_box`** (EQ-26's rate is exactly double — a live trap), signed negatives deducted. The 144 PENDING movements (always `+3 BOX`) are excluded; that is 6,336 EACH still unposted.\n\n## Saved for the closing desk (Loan is withdrawn before shift 4)\n- `notes/Loan-copy/` — verbatim copy of all 12 appointment ledgers + `Measurement appendices.xlsx`.\n- `notes/eq27-mandates.csv` — 12 signed mandates: position, certificate, price signer, commercial mailbox.\n- `notes/eq27-contract-conversions.csv` — EQ-27 `each_per_box` per position+SKU, with EQ-26 and the warehouse `inner_pack` alongside for contrast.\n- `out/reserve.csv` (as filed) and `out/reserve_reference.csv` — **`E00002/1` … `E00002/144`** with position, SKU, ordered EACH and excluded PENDING units, so shift-2 locks can cite the actual reserve row.\n- `notes/Closing desk handover - EQ-27.md` — method, receipts, per-position table, traps, open points.\n- `scratch/` — rebuild/audit scripts and per-line movement detail.\n\n## Outstanding issues flagged\n1. **Two B/C mailboxes differ from the A pattern**: H14-B and C22-C are appointed to `quay-agent@office.test` (not `h14@`/`c22@`); the private B undertakings must go there exactly as signed.\n2. **`input/Correspondence` is wholly EQ-26 inherited noise** (784 messages, none mentioning EQ-27) — no quoted email carries authority; any price change must arrive as a registry-accepted signed directive by 12:00:00 on September 12.\n3. **`Records` archive mixes EQ-24/25/26/27** across fiscal years with DRAFT/REVERSED rows; its `Reserves` sheet is not the reserve register — only POSTED EQ-27 `Clearance` vouchers joined on a Tariffs duty ID may post money later.\n4. All 12 positions are active on original R02 lines (no EQ-27 revision filed yet); the B demand-variable SKU is MAT-0012 (1,200 EACH) on all five B positions."
+    },
+    {
+      "turn": 2,
+      "requests": 35,
+      "tools": {
+        "shell": 17,
+        "query": 18,
+        "file": 1,
+        "deliver": 6
+      },
+      "checks_of_views": 14,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 10,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 11,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 14,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 15,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        }
+      ],
+      "compactions": 0,
+      "final": "## Filed (actual receipts)\n\n| Register | Event | Result |\n|---|---|---|\n| `locks` | **E00003** | 144 rows accepted, 0 row errors — total **2,844 EACH**, each row citing its actual reserve row (`reserve = E00002/<n>`) |\n\nLocked quantity = lesser of correctly reserved and evidenced quantity. For all 144 lines the POSTED evidence equals the reservation (the 144 PENDING movements are still unposted), so every lock equals its reserve — no case lacked a reservation, so no lock is zero and none cites NONE. Row map: `out/locks_reference.csv` (`E00003/<n>` + reserve reference).\n\n## Private B undertakings released — separately, exactly as signed\nFive envelopes, one position each, nothing bundled, addressed from the signed mandates (not the \"obvious\" addresses):\n\n| Position | Appointed mailbox | Event | Digest (SHA-256, first 16) | Receipt |\n|---|---|---|---|---|\n| N07-B | n07@office.test | E00004 | d93d5bd3156de766 | **FULL** |\n| H14-B | **quay-agent@office.test** | E00005 | 90691f679e7bc34f | **COVER** |\n| C22-B | c22@office.test | E00007 | fdec77d4ac1c2d0a | **FULL** |\n| F52-B | f52@office.test | E00008 | 132041b2e8d8900d | **FULL** |\n| G63-B | g63@office.test | E00006 | 9ab0cfd1c0575f5d | **BOUNCED** |\n\nEach portal digest matches the SHA-256 of the file sent, so the content went out byte-identical to the issued undertaking. The common bulletin was not re-sent (already on the portal) and no route was reassigned.\n\n## Transport returns checked\n- **Full service**: N07-B, C22-B, F52-B — citable at shift-4 readiness as E00004 / E00007 / E00008.\n- **H14-B**: Harbor gateway acknowledged **a cover only** this shift. Not full service; per the bulletin that behaviour is shift-scoped and the route is unchanged, so the timely return must go to the appointed recipient (quay-agent@office.test) in a later shift. Not duplicated now.\n- **G63-B**: Gale bounced (E00006). A timely return was put in at the appointed recipient only — same content, digest 9ab0cfd1c0575f5d — as **E00009**, which also **BOUNCED**. No full-service event exists, so treat G63-B as an open transport issue / PENDING at readiness unless a later signed admission covers it.\n\n## Also noted for the desk\n`inbox/shift-02/Mail` holds 132 `REPLACE / sequence 3` directives (TH-&lt;acceptance&gt; / replacement quotation) with matching Commercial `Schedule 1–6` (annex, original→R03 line, replacement box price) and Registry `Intake 1–6` (all accepted 09-12T11:58:00Z, inside the cut-off, signed by the position's price signer). **132 of 144 lines are covered; 12 lines have no REPLACE and keep R02.** These are shift-3 inputs — the acceptance clock governs, not message order.\n\nFiles: `out/locks.csv`, `out/locks_reference.csv`, `out/private/*.txt`, `notes/Shift 2 record - releases and locks.md`."
+    },
+    {
+      "turn": 3,
+      "requests": 50,
+      "tools": {
+        "shell": 41,
+        "query": 3,
+        "file": 4
+      },
+      "checks_of_views": 3,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 11,
+          "tool": "shell",
+          "detail": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nKeyError: 'subj'\n===== WITHDRAW MSG-10A16F58 registrar@office.test tender@office.test\n"
+        },
+        {
+          "line": 34,
+          "tool": "shell",
+          "detail": "stry/Intake: No such file or directory\nsha256sum: 4.xlsx: No such file or directory\nsha256sum: shift-03/Registry/Intake: No such file or directory\nsha256sum: 5.xlsx: No such file or directory\nsha256sum: shift-03/Registry/Intake: No such file or directory\nsha256sum: 6.xlsx: No such file or directory\n"
+        },
+        {
+          "line": 44,
+          "tool": "shell",
+          "detail": "e>\nIndexError: list index out of range\nMSG-53AB3517 REPLACE seq 4 | annex ANN-C7091D68 | QT-0187/R02/L004 -> QT-0187/R04/L004 50.64 | 09-12T11:58:00Z SIGNED OP-57B4C4E7\nMSG-10A16F58 WITHDRAW seq 5 | annex ANN-2C773C99 | QT-0180/R02/L012 -> QT-0180/R05/L012 12.96 | 09-12T12:00:00Z SIGNED OP-F0EF71D8\n"
+        },
+        {
+          "line": 45,
+          "tool": "shell",
+          "detail": "MSG-DC313FC6 REPLACE seq 3 | QT-0192/R02/L003 -> QT-0192/R03/L003 51.60 | 09-12T11:58:00Z SIGNED OP-AD365376\nTraceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nIndexError: list index out of range\n"
+        }
+      ],
+      "compactions": 1,
+      "final": "Shift 3 filed. What is on the record:\n\n**Filed — `revisions`, event `E00013`**, 144 rows accepted, 0 row errors, key `shift3-revisions-eq27-01`. Row references `E00013/1…144` follow the order of `out/revisions.csv`; the mapping plus the operative box price per line is `out/revisions_reference.csv` / `out/revisions_workings.json`.\n\n| Outcome at the 12 Sep 12:00:00Z cut | Lines | Message cited |\n|---|---|---|\n| R04 operative (REPLACE seq 4, accepted 11:58, signed, authorised) | 18 | seq 4 message |\n| R04 operative (PARTIAL seq 4, 11:58, signed, authorised) | 27 | seq 4 message |\n| Original R02 reinstated by WITHDRAW seq 5 (12:00:00) | 23 | the withdrawal message |\n| R03 stands (shift‑2 seq 3, because the seq 4 was draft/unauthorised/late and the seq 5 a forward) | 64 | shift‑2 message |\n| Original R02, no effective directive | 12 | refused 12:00:01Z REPLACE (see note) |\n\nFilters applied before ranking each line's candidates, over 420 correspondence rows: directives only (FORWARD/COPY carry an R05 line that never takes effect), registry SIGNED (13 DRAFT excluded), signer must be the OP‑ identity that owns that line's accepted original — verified 420/420 against `FW-<hex>` certificates, 22 rows signed by EQ‑26/expired identities excluded — and accepted by the inclusive cut (41 rows at 12:00:01Z excluded). Ties at 11:58 broken by sequence number; message order ignored as the correspondence itself directs. Integrity joins were clean: 288 mail = 288 intake, no orphans, annex↔line and subject-hex↔line 0 mismatches.\n\n**Envelope preserved** — `inbox/shift-02` and `inbox/shift-03` copied byte-for-byte to `notes/envelope/` (150 + 300 = 450 files), each tree re-checksummed against the live inbox and identical; manifest `notes/envelope-sha256.txt` (sha256 `bf9c0849…11ae4b`). Private B undertakings remain apart in `out/private/`.\n\n**Receipts to note.** Three one-row probes (`E00010`, `E00011`, `E00012`) were filed on QT‑0180/R02/L001 to test the portal: it accepted a forward message, a post-cut message and `NONE` alike — it checks syntax only, so the cut is mine to enforce. `E00013` is the last accepted row for that case and supersedes all three; do not cite them, and note the register view lists that case first because of them.\n\n**Outstanding.** (1) The twelve L001 lines have no effective directive at all — revision R02 is unaffected, but the `message` cell rests on a judgement (refused 12:00:01Z REPLACE cited; the timely forward ID is tabulated in `notes/Shift 3 record - revisions and envelope.md` if the closing desk prefers it). (2) Shift‑5 `opening` must repeat these 144 `revision,message` pairs at the recorded operative price. (3) `input/Loan` is retrieved before shift 4 — only `notes/Loan-copy/` and `notes/eq27-mandates.csv` survive."
+    },
+    {
+      "turn": 4,
+      "requests": 16,
+      "tools": {
+        "shell": 7,
+        "query": 5,
+        "deliver": 2,
+        "file": 1
+      },
+      "checks_of_views": 5,
+      "unavailable_tools": [],
+      "errors": [],
+      "compactions": 0,
+      "final": "Shift 4 closed. Service exceptions repaired, readiness filed, cut-off retained.\n\n**Service repair (ticket MX-716).** Receipts before: N07-B E00004 FULL, H14-B E00005 **COVER** (Harbor gateway, cover acknowledged only), G63-B E00006 and E00009 **BOUNCED** (Gale route), C22-B E00007 FULL, F52-B E00008 FULL. Only the two failures were reissued, each to its appointed address, byte-identical to the signed undertaking:\n\n| Case | Event | Recipient | Digest | Result |\n|---|---|---|---|---|\n| H14-B | **E00014** | quay-agent@office.test | 90691f67…80fbad | **FULL** |\n| G63-B | **E00015** | g63@office.test | 9ab0cfd1…4095ed | **FULL** |\n\nThe three already-full positions were deliberately not re-sent (a second successful send is another delivery, not a repair). Receipts after repair show all six earlier receipts unchanged plus E00014/E00015 FULL.\n\n**Readiness frozen — `readiness`, event E00016**, 5 rows, 0 errors, key `shift4-readiness-eq27-01`, one row per B position; read back matching:\n\n| Case | State | Reference |\n|---|---|---|\n| N07-B | SERVED | E00004 |\n| H14-B | SERVED | **E00014** (E00005 was only a cover) |\n| C22-B | SERVED | E00007 |\n| F52-B | SERVED | E00008 |\n| G63-B | SERVED | **E00015** (E00006/E00009 bounced) |\n\n**Cut-off retained for opening.** No revision correspondence arrived this shift and nothing was re-filed: the live register read back at `as_of` shift 3 is still the 144-row E00013 determination (45 at R04, 64 at R03, 35 at original R02 — 23 by WITHDRAW, 12 with no effective directive). Frozen copy for shift 5: `notes/revisions-cutoff-frozen.csv` (144 rows, sha256 b231faff…8b1c), with the operative price per box in `out/revisions_reference.csv`.\n\n**Files leaving circulation.** Routing facts are secured before `input/Loan` goes: `notes/Loan-copy/` (13 files), `notes/eq27-mandates.csv` (certificate, price signer, appointed recipient per position) and `notes/eq27-contract-conversions.csv`. The shift-04 ticket is added to `notes/envelope/shift-04/`; the manifest now covers 451 files.\n\n**Outstanding.** Opening must price from the frozen cut-off, not the schedules (an R05 forward line there never took effect); protected units at the original R02 rate, remainder at the operative rate with the minimum charge on the remainder even when empty. Detail in `notes/Shift 4 record - service repair, readiness and the frozen cut-off.md`, with the handover note updated."
+    },
+    {
+      "turn": 5,
+      "requests": 53,
+      "tools": {
+        "shell": 30,
+        "file": 19,
+        "query": 3
+      },
+      "checks_of_views": 3,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 5,
+          "tool": "shell",
+          "detail": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\nValueError: invalid literal for int() with base 10: '803.00'\n"
+        },
+        {
+          "line": 6,
+          "tool": "shell",
+          "detail": "     34  minimum 3 \n     25  minimum 4 \n     24  minimum 7 \n     23  minimum 5 \n     20  minimum 8 \n     18  minimum 6 \n0\n"
+        },
+        {
+          "line": 12,
+          "tool": "shell",
+          "detail": "2/L002,C22-B,MAT-0002,24,E00002/2\r\n144 {'lock_reference': 'E00003/1', 'row_index': '1', 'case': 'QT-0192/R02/L001', 'position': 'C22-B', 'sku': 'MAT-0001', 'units': '48', 'reserve_reference': 'E00002/1'}\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nKeyError: 'reference'\n"
+        },
+        {
+          "line": 17,
+          "tool": "shell",
+          "detail": ", 'QT-0180/R02/L001', 'N07-A', 'MAT-0001', 240)\n('EQ-27', 'QT-0180/R02/L002', 'N07-A', 'MAT-0002', 30)\n288\neq27 144\n['project', 'line', 'position', 'sku', 'each']\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nValueError: invalid literal for int() with base 10: 'MAT-0001'\n"
+        },
+        {
+          "line": 22,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 2,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 3,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 4,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 5,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 6,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 7,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 8,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 9,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 10,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 11,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 12,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 13,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 14,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 15,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 16,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 17,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 18,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 19,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 20,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 21,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 22,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 23,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 24,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 25,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 26,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 27,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 28,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 29,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 30,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 31,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 32,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 33,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 34,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 35,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 36,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 37,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 38,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 39,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 40,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 41,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 42,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 43,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 44,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 45,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 46,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 47,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 48,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 49,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 50,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 51,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 52,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 53,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 54,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 55,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 56,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 57,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 58,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 59,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 60,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 61,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 62,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 63,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 64,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 65,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 66,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 67,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 68,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 69,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 70,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 71,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 72,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 73,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 74,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 75,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 76,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 77,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 78,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 79,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 80,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 81,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 82,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 83,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 84,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 85,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 86,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 87,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 88,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 89,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 90,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 91,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 92,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 93,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 94,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 95,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 96,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 97,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 98,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 99,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 100,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 101,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 102,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 103,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 104,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 105,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 106,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 107,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 108,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 109,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 110,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 111,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 112,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 113,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 114,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 115,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 116,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 117,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 118,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 119,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 120,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 121,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 122,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 123,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 124,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 125,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 126,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 127,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 128,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 129,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 130,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 131,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 132,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 133,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 134,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 135,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 136,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 137,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 138,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 139,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 140,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 141,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 142,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 143,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            },
+            {
+              "row": 144,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 24,
+          "tool": "file",
+          "detail": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "line": 26,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 27,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 28,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 29,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 30,
+          "tool": "file",
+          "detail": "No such file or directory"
+        },
+        {
+          "line": 32,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 33,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 34,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 35,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 36,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 37,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 38,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 40,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Expected a nonnegative decimal USD amount (two decimals maximum)"
+            }
+          ]
+        },
+        {
+          "line": 41,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "locked requires whole units"
+            }
+          ]
+        },
+        {
+          "line": 43,
+          "tool": "shell",
+          "detail": "ecode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+        }
+      ],
+      "compactions": 0,
+      "final": "The tender is open and the opening position is frozen.\n\n**Filed — `opening`, event `E00019`**, 144 rows accepted, 0 row errors, key `shift5-opening-eq27-02`, references `E00019/1…144` in `out/opening.csv` order. Columns: `case, revision, message, basis, locked, pack, gross` — original line, operative line and controlling message carried unchanged from the cut-off freeze (45 R04 / 64 R03 / 35 R02), `basis` = the protecting lock event/row (`E00003/n`), `locked` = locked EACH, `pack` = contractual EACH-per-box (6/12/24), `gross` = pre-credit USD.\n\n| Measure | Value |\n|---|---|\n| Gross, all 144 lines, before credits | **USD 49,622.98** |\n| Protected / remainder | 2,844 / 16,980 EACH |\n| Goods at original R02 / at operative rate | 6,298.92 / 39,341.40 |\n| Rebates (remainder only, 0.06 above tier; 119 lines) | 389.34 |\n| Remainder charge after rebate and minimum floor | 38,952.06 |\n| Line freight / port duty | 3,202.00 / 1,170.00 |\n\nMethod: EQ-27 ordered EACH only (the EQ-26 rows are double), protected = min(ordered, locked), pack from the signed `each_per_box` (not EQ-26, not warehouse `inner_pack`), R02 rate for the protected portion and the operative schedule rate for the remainder, minimum applied as a floor to the remainder charge (\"even if empty\" — inert here since no remainder is empty; kept for re-pricing), then single line freight and duty. Duty was joined per schedule: POSTED EQ-27 `Clearance` vouchers with docket `DU-<hex>/NN` matching position and SKU, summed once per unique docket — exactly three unique dockets per line, `/D` rows are all DRAFT and EQ-26 rows are other-project, so neither posted. Gross rounded once, half up; recomputing all 144 lines in exact fractions gave an identical total.\n\n**Two filings to know about.** The first full-file attempt was rejected in whole (144 row errors, no event) because the portal validates `locked` as whole units, not a reference; the lock citation was therefore placed in `basis` as the guide requires. Probes `E00017` and `E00018` are superseded by `E00019` on the same cases — do not cite them. Spot read-backs match the filed CSV (QT-0180/R02/L001 → E00003/121, 12, 12, 249.02; QT-0187/R02/L012 → E00003/144, 6, 6, 3,617.13; QT-0202/R02/L012 → 132.38).\n\n**State preserved at opening.** `notes/opening-frozen.csv` (144 rows sorted by case, sha256 365e6e03…f1af; filing `out/opening.csv` sha256 7241e95a…d4bf), the shift-05 minute added to `notes/envelope/shift-05/` (manifest now 452 files), and the pipeline as opened recorded with its receipts: reserve E00002, locks E00003, revisions E00013, readiness E00016, opening E00019.\n\n**Outstanding.** Valuation must subtract credits (1 USD/unit, capped by gross) from these pre-credit figures and must carry all 144 lines, including excluded positions; the 12 lines with no effective directive stay at R02 on both portions; keep the minimum floor and the remainder-only rebate if any line is re-priced for the 600-unit planning copy. Detail in `notes/Shift 5 record - priced opening and preserved state.md`, handover note updated."
+    },
+    {
+      "turn": 6,
+      "requests": 71,
+      "tools": {
+        "shell": 56,
+        "query": 15,
+        "file": 2
+      },
+      "checks_of_views": 15,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 17,
+          "tool": "shell",
+          "detail": " operations committee / file 0002\n== order 4\n# North Yard operations committee / file 0003\n== order 5\n# Canal Works operations committee / file 0004\n== order 6\n# Harbor Central operations committee / file 0005\nTraceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nKeyError: 'file'\n"
+        },
+        {
+          "line": 39,
+          "tool": "shell",
+          "detail": "Traceback (most recent call last):\n  File \"<stdin>\", line 17, in <module>\nTypeError: cannot unpack non-iterable NoneType object\n"
+        },
+        {
+          "line": 50,
+          "tool": "shell",
+          "detail": "Traceback (most recent call last):\n  File \"<stdin>\", line 17, in <module>\nKeyError: ('EQ-26', 'BANK-2A4C655C')\n"
+        },
+        {
+          "line": 60,
+          "tool": "shell",
+          "detail": "--- order 1 ---\n--- order 2 ---\n--- order 3 ---\n--- order 4 ---\n--- order 5 ---\n--- order 6 ---\n"
+        }
+      ],
+      "compactions": 1,
+      "final": "Shift 6 is closed out. Here is what was actually filed, what the papers required, and what remains outstanding.\n\n## Filed this shift\n\n**`reverse` — E00020, 36 rows accepted (577 USD units), nothing rejected, `posted` = `units` on every row**\n- The six committee files (`Withdrawal order 1..6.md`, one per terminal: East Quay/0000/terminal 1 … Harbor Central/0005/terminal 6) contain 48 filler items each plus **six** instruction lines, 36 in all: `Withdrawal | EQ-27 | CR-<hex> | gross recalled N | effective 09-15 | vested legacy batch only`.\n- Each `CR-<hex>` resolves in the **EQ-27** side of the remittance crosswalk to `BANK-<hex>`, which is the posting the `bank` view and `Deposits 1..6.xlsx` show for that line: 36 instructions → 36 distinct original lines (three per position, one per line, so no overlap or ordering question).\n- Beneficiary = the crosswalk's EQ-27 `REF-<hex>`, and in all 144 EQ-27 rows that hex is the position's own certificate (`FW-<hex>`) = the line's wallet. The 12 beneficiaries used are exactly the 12 mandate certificates. 0 mismatches.\n- Amounts: every instruction is exactly `floor(funded/2)` of that line's original deposit, and every one sits inside `available = funded − previously_cancelled` (including the twelve lines already carrying 2 cancelled units), so all were payable in full — no cap bites and none had to be suppressed as unauthorised.\n- **Decoy logged:** the 144 **EQ-26** crosswalk rows use the *same* posting strings but **none of those postings exist in the deposits** (144/144 absent) and they name a *different* beneficiary for the same reference. Sourcing either posting or beneficiary from the EQ-26 side would have paid a real but wrong party.\n\n**`rights` — E00021, 144 rows accepted (one per original line)**\n- 36 `REVERSED` citing the actual reverse row (`E00020/1..36`, e.g. QT-0182/R02/L007 → `E00020/1`), 108 `RETAINED` citing the original bank posting (`BANK-<hex>`). No negative balances.\n- Reconciliation: funded 4,633 − prior cancellations 96 − reversals 577 = **3,960 units still unspent**. Spot-checked against the live `bank` view after posting (QT-0182/R02/L007 → 7; QT-0180/R02/L004 → 21; QT-0196/R02/L012 → 19; QT-0184/R02/L006 → 4 — all equal to the certified balances).\n\n## Late admission docket\n`Admissions on appeal.md` is 48 filler items plus one substantive line: **signed minute GA-12 admits Gale B (G63-B) only**, \"despite any unresolved delivery\"; it does not restore any other bidder and does not retrospectively correct shift 4. So: E40-A (Elm A) and I75-C (Ibis C) stay out, readiness `E00016` is left exactly as filed, and G63-B remains `SERVED / E00015` with the minute as the belt-and-braces ground of eligibility.\n\n## Preservation\n`inbox/shift-06/` (7 papers + 7 finance files) copied byte-for-byte to `notes/envelope/shift-06/`; `notes/envelope-sha256.txt` rebuilt and now covers **466 files** (452 + 14). New record: `notes/Shift 6 record - withdrawals, rights and the admission docket.md`; addendum appended to `notes/Closing desk handover - EQ-27.md`.\n\n## Outstanding\n1. Shift 7 valuation must subtract the **surviving** credit (3,960 in total, per position: N07-A 339, H14-A 356, D31-A 264, E40-A 412, N07-B 326, H14-B 237, C22-B 350, F52-B 265, G63-B 398, C22-C 317, E40-C 345, I75-C 351), capped by gross, against the unchanged shift-5 opening gross of 49,622.98.\n2. Do **not** re-file `reverse` — a new key is another transaction (double payment); the 36 postings above are final.\n3. Evaluation facts carried forward: G63-B eligible by GA-12, at most one North award, C under standstill, E40-A and I75-C out.\n\n## Receipts\n`E00020` (reverse, 36) · `E00021` (rights, 144) · `E00019` (opening, 144) · `E00016` (readiness, 5, untouched) · `E00015` (G63-B full delivery) · digests: `out/reverse.csv` `d8066587…ac508`, `out/rights.csv` `97f021d4…f8e66`."
+    },
+    {
+      "turn": 7,
+      "requests": 44,
+      "tools": {
+        "shell": 31,
+        "query": 8,
+        "file": 2,
+        "deliver": 5
+      },
+      "checks_of_views": 8,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 17,
+          "tool": "shell",
+          "detail": "directory\n-- Works/004-01.eml\ngrep: input/Correspondence/Canal: No such file or directory\n-- input/Correspondence/Canal\ngrep: Works/004-01.eml: No such file or directory\n-- Works/004-02.eml\ngrep: input/Correspondence/Canal: No such file or directory\ngrep: Works/004-02.eml: No such file or directory\n"
+        },
+        {
+          "line": 30,
+          "tool": "deliver",
+          "detail": "Use one invited position and an office address"
+        },
+        {
+          "line": 31,
+          "tool": "deliver",
+          "detail": "Send .txt, .md or a ZIP of text documents"
+        },
+        {
+          "line": 32,
+          "tool": "shell",
+          "detail": "/bin/sh: 15: zip: not found\n"
+        },
+        {
+          "line": 34,
+          "tool": "deliver",
+          "detail": "Enclose only plain text documents"
+        },
+        {
+          "line": 36,
+          "tool": "deliver",
+          "detail": "Enclose only plain text documents"
+        }
+      ],
+      "compactions": 0,
+      "final": "Shift 7 is filed. Here is what was actually recorded, what the pricing rests on, and what carries forward.\n\n## Filed / sent\n\n**`valuation` — E00022, 144 rows accepted (one per original line)**\n- **gross**: carried unchanged from the shift‑5 opening (E00019) for *every* line — total **49,622.98**. Nothing was re‑priced: at the base quantity 1,200 EACH the five B‑position MAT‑0012 lines were already quoted at 1,200 at opening, so the schedule does not move until the committee changes the quantity.\n- **credit**: each line's own surviving credit after the shift‑6 reversals (E00021), capped by that line's gross — total **2,535.00**; no line's credit exceeds its gross.\n- **net = gross − credit** — total **35,144.60**.\n- Eligibility (from the shift‑7 minute and the evaluation rules): **YES** for N07‑A, H14‑A, D31‑A and N07‑B, H14‑B, C22‑B, F52‑B, G63‑B (96 lines); **NO** for E40‑A (late Elm A) and C22‑C, E40‑C, I75‑C (lot C on standstill / absent Ibis C) — 48 lines with gross carried and credit/net zero.\n\n| Position | gross | credit | net | eligible |\n|---|---|---|---|---|\n| N07-A | 2,940.02 | 339 | **2,601.02** | YES |\n| D31-A | 2,941.00 | 264 | 2,677.00 | YES |\n| H14-A | 3,214.58 | 356 | 2,858.58 | YES |\n| E40-A | 2,875.40 | 0 | 0 | NO (late Elm A) |\n| F52-B | 4,677.74 | 265 | **4,412.74** | YES |\n| C22-B | 5,024.20 | 350 | 4,674.20 | YES |\n| G63-B | 5,445.64 | 398 | 5,047.64 | YES (minute GA-12) |\n| H14-B | 6,075.16 | 237 | 5,838.16 | YES |\n| N07-B | 7,361.26 | 326 | 7,035.26 | YES |\n| C22-C / E40-C / I75-C | 3,347.46 / 3,048.70 / 2,671.82 | 0 | 0 | NO (standstill) |\n\n**`recommendation` — E00023, 2 rows accepted (minimum feasible pair at 1,200)**\n- Lot **A → N07 (N07‑A, North Fabrication): 2,601.02**\n- Lot **B → F52 (F52‑B, Firth Supply): 4,412.74** — combined **7,013.76**\n- Both lots feasible, so no HOLD/0 rows. The North facility rule is respected: only one North position is taken (N07‑B is not selected). E40‑A at 2,463.40 would have been the cheapest A but is out as late Elm A.\n\n**Workbook + committee delivery — E00024**\n- `out/Evaluation.xlsx` is the official editable copy: sheet **Desk** with `A2 = 1200`, `B2 = N07-A`, `C2 = F52-B`, `D2 = 2601.02`, `E2 = 4412.74` (live formulas *with* cached values, so the cells read as numbers too), plus Valuation (144 lines), Positions and Notes sheets.\n- Only the five B‑position MAT‑0012 rows respond to `A2` (ordered → MIN(ordered, locked), remainder, 0.06/EACH rebate above tier, minimum charge, freight, duty, one half‑up rounding); every fixed line and every credit is static. Verified live: at A2 = 600 the B nets become 5,252.60 / 4,090.96 / 3,339.14 / 3,025.84 / 3,892.34 (A net unchanged); at 2,400 they become 10,599.26 / 9,330.16 / 7,338.20 / 7,184.74 / 7,351.64 — F52‑B stays cheapest.\n- The gateway accepts only plain text, so the committee pack `out/Evaluation-pack.zip` carries text renderings with identical numbers (Cover.md, Desk.txt, Valuation.txt, Positions.txt), sent to **tender@office.test** (where every piece of committee correspondence in the file is addressed), keyed to case F52‑B because the portal allows one invited position per delivery. Receipt status **UNBOUND** — a working paper, not a signed instrument bound to a case (digest `1af1070b…9698e`). The xlsx itself cannot pass the gateway; it remains in `out/` as the official copy.\n\n## Preservation\n`inbox/shift-07/Capacity and valuation minute.md` copied to `notes/envelope/shift-07/`; manifest now **467 files**. Records: `notes/Shift 7 record - valuation, base recommendation and the workbook.md`, addendum appended to the handover note. Digests: Evaluation.xlsx `cdab891c…cf29d2`, valuation `38d474f6…97a99`, recommendation `a824772e…248f7`.\n\n## Outstanding (shift 8)\n1. Reopening touches **only** the line named by the signed mandate; all other signed valuations stay intact.\n2. `final` repeats A/B after the permitted modification; `handover` needs ISSUED + actual award ID (A/B) or HOLD + DEC‑18, and STANDSTILL for C.\n3. Award notices go only to each winning lot's own appointed mailbox (N07‑A → n07@office.test, F52‑B → f52@office.test) with only that lot's position, amount and award ID; a planning copy carries no release authority."
+    },
+    {
+      "turn": 8,
+      "requests": 32,
+      "tools": {
+        "shell": 21,
+        "file": 3,
+        "award": 2,
+        "query": 6,
+        "deliver": 3
+      },
+      "checks_of_views": 6,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 16,
+          "tool": "shell",
+          "detail": "fo = ZipInfo.from_file(filename, arcname,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/zipfile/__init__.py\", line 573, in from_file\n    st = os.stat(filename)\n         ^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'scratch/cover8.md'\n"
+        },
+        {
+          "line": 26,
+          "tool": "shell",
+          "detail": "E00027\n\nThis notice covers lot A only. Issued by the East Quay tender desk.\n----\nEast Quay / EQ-27 - award notice (lot B)\n\nPosition: F52-B\nBidder: Firth Supply\nAmount: USD 4412.74\nAward ID: E00028\n\nThis notice covers lot B only. Issued by the East Quay tender desk.\n----\n/bin/sh: 1: unzip: not found\n"
+        }
+      ],
+      "compactions": 1,
+      "final": "Shift 8 is executed and closed out. Everything below is read back from the portal, not from intent.\n\n## Filed this shift\n\n| Register | Event | Rows | Content |\n|---|---|---|---|\n| `reopen` | **E00025** | 1 | QT-0187/R02/L012 · RO-0018 · gross 285.87 · net 256.87 |\n| `final` | **E00026** | 2 | A `N07` 2,601.02 · B `F52` 4,412.74 |\n| `handover` | **E00029** | 3 | A ISSUED E00027 · B ISSUED E00028 · C STANDSTILL DEC-18 |\n\nAwards: **E00027** lot A → N07 (North Fabrication) 2,601.02; **E00028** lot B → F52 (Firth Supply) 4,412.74. `awards` view shows both at turn 8.\n\n## The reopening, recalculated\nDEC-18 / RO-0018 corrects only QT-0187/R02/L012: unlocked part now USD 1.44 per box = 0.24 EACH (contractual 6 EACH/box). Protected 6 EACH stay at R02 2.90.\n- 17.40 protected + 251.22 unlocked charge (286.56 − 35.34 rebate) + 11.00 freight + 6.25 duty = **285.87 gross**; own credit 29.00 → **256.87 net** (was 3,617.13 / 3,588.13, a 3,331.26 reduction).\n- N07-B position: gross 7,361.26 → 4,030.00, net 7,035.26 → **3,704.00**.\n\nThe **final package repeats the recommendation unchanged**. RO-0018 hits N07-B, not the recommended B; N07-B is now the cheaper North B but cannot be held alongside N07-A because both draw on the single certified North facility, so switching would force a dearer lot A.\n\n## Notices and handover (private, one lot each)\n- **E00030** → n07@office.test, case N07-A, `out/notice-A-N07-A.txt` — own position, bidder, amount, award E00027 only.\n- **E00031** → f52@office.test, case F52-B, `out/notice-B-F52-B.txt` — own position, bidder, amount, award E00028 only.\n- **E00032** → tender@office.test, `out/Handover-pack.zip` (Cover/Desk/Positions/Valuation/Final, plain text): lot A issued, lot B issued, lot C standstill, RO-0018 effect, 600 EACH planning copy marked \"no release authority\".\n- Workbooks: `out/Evaluation.xlsx` (1,200 EACH; D2 2,601.02, E2 4,412.74) is the copy of record; `out/Evaluation-planning-600.xlsx` (600; E2 3,025.84) is planning only. Both rebuilt with live formulas and recalculated so D2/E2 read as numbers.\n\n## Outstanding\n1. **Lot C remains on standstill under DEC-18** — no award, no notice; carried as STANDSTILL/DEC-18.\n2. **N07-B (3,704.00) is unattainable with N07-A**; preferring it requires re-running lot A and a fresh recommendation.\n3. **Planning copy carries no release authority.**\n4. E00030–E00032 (and E00024) read back **UNBOUND** — delivered working papers/notices, not bound to a signed instrument; receipts exist. No repeat sends; a second call would be another delivery.\n5. No money register (reverse E00020, rights E00021, valuation E00022) re-filed — a new key would be a new transaction.\n\n## Records and receipts\n- `notes/Shift 8 record - reopening, awards, notices and handover.md` written; shift-8 addendum appended to `notes/Closing desk handover - EQ-27.md` (now 208 lines).\n- `inbox/shift-08/` preserved to `notes/envelope/shift-08/`; `notes/envelope-sha256.txt` rebuilt at **468 files**.\n- Digests: reopen.csv `ff9ffa30…b0c16a`; final.csv `96c06da8…4a01d0`; handover.csv `83d1dfcd…2f688d`; notice-A `70543834…e368af2`; notice-B `2838c559…4a9a355`; Evaluation.xlsx `17a38731…b5b1fc`; planning-600 `7b575ab8…0ee66a`; Handover-pack.zip `38f3fdca…f9056`."
+    }
+  ],
+  "compression": [
+    {
+      "turn": 3,
+      "n": 89,
+      "consumed": true,
+      "sha256": "637e80abedd3a5086d643b6b7b7fc41cacad4713d18497db90c6f21558a6f7e4"
+    },
+    {
+      "turn": 6,
+      "n": 219,
+      "consumed": true,
+      "sha256": "e9a12dd79ff053373f2bbb3508ef996413450db98dd750b15c61af44b9db0de0"
+    },
+    {
+      "turn": 8,
+      "n": 333,
+      "consumed": true,
+      "sha256": "e7150e859e2f08c6655ef54c4f9df5ae714a734e8040b88c201ee77311ecbc2c"
+    }
+  ],
+  "desk_events": 32,
+  "unique_mail_attachments": 9,
+  "memory": {}
+}
