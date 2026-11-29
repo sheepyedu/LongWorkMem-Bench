@@ -129,3 +129,53 @@ def validate(hand, level, last, kind, power, cards):
     if play not in legal(selected, level, last):
         raise ValueError("Invalid cards, declaration or comparison.")
     return play
+
+
+def resolve(hand, level, last, kind, power, cards):
+    """Only ask for a strength when the same printed cards admit competing declarations."""
+    selected = tuple(sorted(cards))
+    if Counter(selected) - Counter(hand):
+        raise ValueError("Selected cards are not in your hand.")
+    options = [
+        p
+        for p in legal(selected, level, last)
+        if p.cards == selected and p.kind == kind
+    ]
+    if not options:
+        raise ValueError(
+            "These cards cannot form a legal response of the declared type."
+        )
+    if len(options) == 1:
+        return options[0]
+    for play in options:
+        if play.power == power:
+            return play
+    powers = ", ".join(str(p.power) for p in options)
+    raise ValueError(f"Ambiguous declaration. Choose a power from {powers}.")
+
+
+FORM_NAMES = {
+    "single": "single",
+    "pair": "pair",
+    "triple": "triple",
+    "bomb": "bomb",
+    "fullhouse": "full-house",
+    "triplewithapair": "full-house",
+    "straight": "straight",
+    "flush": "flush",
+    "straightflush": "flush",
+    "threepairs": "three-pairs",
+    "threeconsecutivepairs": "three-pairs",
+    "twotriples": "two-triples",
+    "twoconsecutivetriples": "two-triples",
+    "fourjokers": "four-jokers",
+}
+
+
+def canonical_form(name):
+    key = "".join(c for c in name.casefold() if c not in " _-")
+    if key not in FORM_NAMES:
+        raise ValueError(
+            "Unknown form. Use the form shown in choices, for example full-house."
+        )
+    return FORM_NAMES[key]

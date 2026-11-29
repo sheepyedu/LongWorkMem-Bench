@@ -3,7 +3,8 @@
 import argparse
 import json
 from pathlib import Path
-from .evidence import audit
+
+from .evidence import audit, fingerprint
 from .run import replay
 
 
@@ -23,6 +24,15 @@ def verify(path):
             if report[name]
         }
         official = score["complete"] and manifest["status"] == "complete"
+        if official:
+            saved = json.loads((path / "grade.json").read_text())
+            if fingerprint(saved) != fingerprint(score):
+                raise ValueError("grade.json differs from terminal replay")
+            if (
+                type(manifest.get("completed")) is not int
+                or manifest["completed"] != score["completed"]
+            ):
+                raise ValueError("manifest terminal count differs from replay")
         private_or_api = [x for x in report["issues"] if isinstance(x[0], str)]
         status = "complete" if official else "incomplete"
         if (

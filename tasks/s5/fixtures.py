@@ -1,8 +1,9 @@
 """Generate independently reachable review tables by playing legal prefixes. Host only."""
 
 from random import Random
+
+from .cards import rank, strength
 from .engine import Table
-from .cards import strength, rank
 
 # Two independently dealt positions per family. Published early/late occurrences are scheduled separately.
 SLOTS = ((), (0,), (1,), (2, 4), (8, 5), (6, 10), (9, 3, 12), (7, 11, 13))

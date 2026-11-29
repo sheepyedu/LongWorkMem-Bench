@@ -2,6 +2,7 @@
 
 import random
 from collections import Counter
+
 from .cards import DECK, RANKS, legal, rank, strength, validate
 
 SEATS = ("South", "East", "North", "West")

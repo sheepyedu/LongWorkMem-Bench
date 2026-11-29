@@ -3,8 +3,9 @@
 import json
 import threading
 from pathlib import Path
+
 from . import public
-from .cards import RANKS, validate
+from .cards import RANKS, canonical_form, resolve, validate
 from .engine import Table
 from .fixtures import fixture, stage_profile
 from .policy import choose, observe
@@ -31,7 +32,8 @@ def number(value):
 
 
 class Desk:
-    def __init__(self, seed, log=None, edition=2):
+    def __init__(self, seed, log=None, edition=2, input_version=3):
+        self.input_version = input_version
         self.edition = edition
         self.seed, self.log = seed, log
         self.index = -1
@@ -268,12 +270,18 @@ class Desk:
                     or not isinstance(a["cards"], list)
                 ):
                     raise ValueError("Specify a legal play or one listed ID")
-                move = validate(
+                declare = resolve if self.input_version >= 2 else validate
+                power = (
+                    None
+                    if self.input_version >= 2 and "power" not in a
+                    else number(a["power"])
+                )
+                move = declare(
                     self.t.hands[0],
                     self.t.level,
                     self.t.last,
-                    a["form"],
-                    number(a["power"]),
+                    canonical_form(a["form"]) if self.input_version >= 3 else a["form"],
+                    power,
                     a["cards"],
                 )
             else:

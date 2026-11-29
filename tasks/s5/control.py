@@ -7,20 +7,22 @@ import sys
 import tempfile
 import uuid
 from pathlib import Path
+
 from tasks.s4.tools import broker
-from tasks.w1.gateway import Gateway, MODEL
 from tasks.w1.claude import run_claude
+from tasks.w1.gateway import MODEL, Gateway
+
 from .desk import Desk
 from .public import BULLETIN
 from .run import CONTEXT, Director, write
-from .score import schedule, margin
+from .score import margin, schedule
 from .tools import ALLOWED
 
 NEUTRAL = "Tournament office, effective this season. The eight match days share the same invitation table. Public deal records use the match number, table type and deal number. A review finish is entered in the separate review ledger."
 
 
-def start(seed, log=None):
-    d = Desk(seed, log)
+def start(seed, log=None, edition=2, input_version=3):
+    d = Desk(seed, log, edition=edition, input_version=input_version)
     d.index = schedule().index((5, "review", 8)) - 1
     d.open_next()
     d.docs = {
@@ -31,7 +33,11 @@ def start(seed, log=None):
 
 def verify(directory):
     meta = json.loads((directory / "manifest.json").read_text())
-    d = start(meta["seed"])
+    d = start(
+        meta["seed"],
+        edition=meta.get("edition", 1),
+        input_version=meta.get("card_input_version", 1),
+    )
     initial = d.view()
     accepted = []
     for i, line in enumerate((directory / "trace/table.jsonl").open(), 1):
@@ -62,6 +68,8 @@ def run(directory, arm, seed):
         dict(
             seed=seed,
             arm=arm,
+            edition=2,
+            card_input_version=3,
             session=session,
             model=MODEL,
             table=[5, "review", 8],
@@ -87,7 +95,7 @@ def run(directory, arm, seed):
             "mcpServers": {
                 "table": {
                     "command": sys.executable,
-                    "args": ["-m", "tasks.s5.tools", addr, token],
+                    "args": ["-m", "tasks.s5.tools", "--semantic", addr, token],
                     "env": {"PYTHONPATH": str(Path(__file__).resolve().parents[2])},
                 }
             }

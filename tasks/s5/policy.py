@@ -3,6 +3,7 @@
 from collections import Counter
 from dataclasses import dataclass
 from random import Random
+
 from .cards import DECK, RANKS, rank, strength
 
 
@@ -126,11 +127,12 @@ def trick_value(view, move, holdings, stage, revised):
     return gains + control * (0.7 + 1 / (1 + view.counts[owner]))
 
 
-def choose(view, choices, stage, seed, revised=False):
+def choose(view, choices, stage, seed, revised=False, *, personality=None):
     if len(choices) == 1:
         return choices[0]
     rng = Random(seed)
     seat = view.seat
+    style = seat if personality is None else personality
     mate = (seat + 2) % 4
     if isinstance(choices[0], str):
         # Avoid breaking valuable holdings among transfers of equal obligation.
@@ -148,7 +150,7 @@ def choose(view, choices, stage, seed, revised=False):
         if not rest:
             return 100
         cost = shape(rest.elements(), view.level)
-        weight = 0.055 if seat == 3 else 0.04
+        weight = 0.055 if style == 3 else 0.04
         value = -cost - weight * max(strength(rank(c), view.level) for c in move.cards)
         if revised and view.owner is None:
             # A short South can more often receive a low lead in a compatible form.
@@ -214,9 +216,9 @@ def choose(view, choices, stage, seed, revised=False):
                     )
                     if higher or can_bomb:
                         win *= 1 - (0.48 + 0.48 * view.activity[i])
-                score = win * (1.7 + (0.35 if seat == 1 else 0)) - (1 - win) * 0.8
+                score = win * (1.7 + (0.35 if style == 1 else 0)) - (1 - win) * 0.8
                 if view.owner == mate:
-                    score -= (0.8 if seat == 2 else 0.45) + (0.5 if revised else 0)
+                    score -= (0.8 if style == 2 else 0.45) + (0.5 if revised else 0)
                     if revised:
                         # Signed change: let short South cash its lead, especially against longer hands.
                         score -= 2.6 + 2.0 / max(1, view.counts[mate])

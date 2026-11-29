@@ -1,0 +1,5 @@
+# Development notes
+
+- S5 first interface run, commit `8be4142`. A terminal advised South to issue a director-only operation. The pilot repeatedly retried a closed table. Commit `455d773` directs South to finish its response and leaves advancement to the host. Check the actual Claude transcript after a terminal whenever changing the seat interface.
+- S5 opponent calibration, commit `c2f4ffa`. More candidate samples alone produced inconsistent per-seat improvements. The later policy compares candidate plays by continuing short hidden-card samples to the team finish. A matched-seat study separately tests East, North and West. Preserve the original edition when replaying older receipts.
+- S5 memory probe, commit `455d773`. The first signed-circular position gave essentially the same returns under both North policies. Replace an insensitive position before grading participants, then verify the direction using independent hidden holdings. The score remains the actual terminal outcome of each played deal.

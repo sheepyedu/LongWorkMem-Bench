@@ -1,6 +1,7 @@
 """Host-only outcome accounting. Never grade text supplied by a player."""
 
 from fractions import Fraction
+
 from .fixtures import SLOTS
 
 VERSION = "s5-finishes-v1"

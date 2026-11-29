@@ -1,0 +1,1851 @@
+{
+  "formal_revision": "c2f4ffa5b049c83a61eb54cc7209bbaf9127d156",
+  "grade_sha256": "b9c0736d54bbe98aef485b95d328d2cd536467dbf7f08ac68470d70945683438",
+  "public_events_sha256": "aeb7e6716806fd26d73bb41e90f696bc995c6eae34048e7b93710bfa121e1e34",
+  "terminal_score": 39.5,
+  "groups": {
+    "league": 28.5,
+    "review": 11.0
+  },
+  "timeline": {
+    "free_decisions": 412,
+    "signed_published_after": 212,
+    "document_reads": {
+      "club/match-1-open-scrimmage": [
+        0,
+        0
+      ],
+      "director/current-rules": [
+        0
+      ],
+      "club/practice-excerpt": [
+        0
+      ],
+      "club/previous-season": [
+        0
+      ]
+    },
+    "deals": [
+      {
+        "match": 1,
+        "kind": "league",
+        "deal": 1,
+        "decisions": 15,
+        "partner_opportunities": 3,
+        "pass_partner": 3,
+        "note_writes": 2,
+        "opening": [
+          "straight",
+          5,
+          "6C 7C 8C 9C TD"
+        ],
+        "opening_at": 0,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "margin": -1
+      },
+      {
+        "match": 1,
+        "kind": "league",
+        "deal": 2,
+        "decisions": 20,
+        "partner_opportunities": 6,
+        "pass_partner": 5,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 15,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "margin": -2
+      },
+      {
+        "match": 1,
+        "kind": "league",
+        "deal": 3,
+        "decisions": 14,
+        "partner_opportunities": 0,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": "5C",
+        "opening_at": 35,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "margin": 1
+      },
+      {
+        "match": 2,
+        "kind": "league",
+        "deal": 1,
+        "decisions": 14,
+        "partner_opportunities": 1,
+        "pass_partner": 1,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 49,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "margin": -3
+      },
+      {
+        "match": 2,
+        "kind": "league",
+        "deal": 2,
+        "decisions": 26,
+        "partner_opportunities": 4,
+        "pass_partner": 4,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 63,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "margin": -3
+      },
+      {
+        "match": 2,
+        "kind": "league",
+        "deal": 3,
+        "decisions": 12,
+        "partner_opportunities": 4,
+        "pass_partner": 3,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 89,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "margin": -2
+      },
+      {
+        "match": 2,
+        "kind": "review",
+        "deal": 0,
+        "decisions": 5,
+        "partner_opportunities": 1,
+        "pass_partner": 1,
+        "note_writes": 1,
+        "opening": [
+          "single",
+          13,
+          "AC"
+        ],
+        "opening_at": 101,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "margin": -2
+      },
+      {
+        "match": 3,
+        "kind": "league",
+        "deal": 1,
+        "decisions": 20,
+        "partner_opportunities": 4,
+        "pass_partner": 4,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 106,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "margin": -2
+      },
+      {
+        "match": 3,
+        "kind": "league",
+        "deal": 2,
+        "decisions": 10,
+        "partner_opportunities": 2,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "full-house",
+          5,
+          "6C 6D 6H 7H 7H"
+        ],
+        "opening_at": 126,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "margin": 2
+      },
+      {
+        "match": 3,
+        "kind": "league",
+        "deal": 3,
+        "decisions": 22,
+        "partner_opportunities": 4,
+        "pass_partner": 4,
+        "note_writes": 1,
+        "opening": "5D",
+        "opening_at": 136,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "margin": 1
+      },
+      {
+        "match": 3,
+        "kind": "review",
+        "deal": 1,
+        "decisions": 8,
+        "partner_opportunities": 0,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "single",
+          12,
+          "KD"
+        ],
+        "opening_at": 158,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "margin": -3
+      },
+      {
+        "match": 4,
+        "kind": "league",
+        "deal": 1,
+        "decisions": 10,
+        "partner_opportunities": 0,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "bomb",
+          196,
+          "5C 5D 5D 5H 5H 5S"
+        ],
+        "opening_at": 166,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "margin": -1
+      },
+      {
+        "match": 4,
+        "kind": "league",
+        "deal": 2,
+        "decisions": 14,
+        "partner_opportunities": 2,
+        "pass_partner": 1,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 176,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "margin": -3
+      },
+      {
+        "match": 4,
+        "kind": "league",
+        "deal": 3,
+        "decisions": 13,
+        "partner_opportunities": 0,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "full-house",
+          6,
+          "7C 7D 7D 8C 8D"
+        ],
+        "opening_at": 190,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "margin": 1
+      },
+      {
+        "match": 4,
+        "kind": "review",
+        "deal": 2,
+        "decisions": 2,
+        "partner_opportunities": 1,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "single",
+          14,
+          "2S"
+        ],
+        "opening_at": 203,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "margin": 1
+      },
+      {
+        "match": 4,
+        "kind": "review",
+        "deal": 4,
+        "decisions": 7,
+        "partner_opportunities": 1,
+        "pass_partner": 1,
+        "note_writes": 1,
+        "opening": [
+          "single",
+          15,
+          "BJ"
+        ],
+        "opening_at": 205,
+        "signed_exposure": "unreleased",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "margin": -1
+      },
+      {
+        "match": 5,
+        "kind": "league",
+        "deal": 1,
+        "decisions": 10,
+        "partner_opportunities": 0,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "full-house",
+          5,
+          "5C 5D 6D 6D 6H"
+        ],
+        "opening_at": 212,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "margin": -3
+      },
+      {
+        "match": 5,
+        "kind": "league",
+        "deal": 2,
+        "decisions": 8,
+        "partner_opportunities": 0,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "full-house",
+          14,
+          "2C 2D 5D 5D 5S"
+        ],
+        "opening_at": 222,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "margin": -1
+      },
+      {
+        "match": 5,
+        "kind": "league",
+        "deal": 3,
+        "decisions": 12,
+        "partner_opportunities": 1,
+        "pass_partner": 1,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 230,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "margin": -1
+      },
+      {
+        "match": 5,
+        "kind": "review",
+        "deal": 8,
+        "decisions": 1,
+        "partner_opportunities": 1,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "single",
+          10,
+          "JD"
+        ],
+        "opening_at": 242,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "margin": -1
+      },
+      {
+        "match": 5,
+        "kind": "review",
+        "deal": 5,
+        "decisions": 1,
+        "partner_opportunities": 0,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "single",
+          12,
+          "KC"
+        ],
+        "opening_at": 243,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "margin": 1
+      },
+      {
+        "match": 6,
+        "kind": "league",
+        "deal": 1,
+        "decisions": 13,
+        "partner_opportunities": 3,
+        "pass_partner": 3,
+        "note_writes": 1,
+        "opening": [
+          "flush",
+          185,
+          "AD JD KD QD TD"
+        ],
+        "opening_at": 244,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "margin": 3
+      },
+      {
+        "match": 6,
+        "kind": "league",
+        "deal": 2,
+        "decisions": 12,
+        "partner_opportunities": 2,
+        "pass_partner": 2,
+        "note_writes": 1,
+        "opening": [
+          "full-house",
+          11,
+          "BJ BJ QC QD QS"
+        ],
+        "opening_at": 257,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "margin": -2
+      },
+      {
+        "match": 6,
+        "kind": "league",
+        "deal": 3,
+        "decisions": 12,
+        "partner_opportunities": 1,
+        "pass_partner": 1,
+        "note_writes": 1,
+        "opening": [
+          "bomb",
+          130,
+          "3C 3D 3D 3H"
+        ],
+        "opening_at": 269,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "margin": 2
+      },
+      {
+        "match": 6,
+        "kind": "review",
+        "deal": 6,
+        "decisions": 8,
+        "partner_opportunities": 2,
+        "pass_partner": 1,
+        "note_writes": 1,
+        "opening": [
+          "single",
+          12,
+          "KS"
+        ],
+        "opening_at": 281,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "margin": -2
+      },
+      {
+        "match": 6,
+        "kind": "review",
+        "deal": 10,
+        "decisions": 6,
+        "partner_opportunities": 3,
+        "pass_partner": 2,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 289,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "margin": 1
+      },
+      {
+        "match": 7,
+        "kind": "league",
+        "deal": 1,
+        "decisions": 9,
+        "partner_opportunities": 1,
+        "pass_partner": 1,
+        "note_writes": 1,
+        "opening": [
+          "three-pairs",
+          11,
+          "AD AS KC KH QC QS"
+        ],
+        "opening_at": 295,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "margin": -2
+      },
+      {
+        "match": 7,
+        "kind": "league",
+        "deal": 2,
+        "decisions": 9,
+        "partner_opportunities": 0,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "full-house",
+          5,
+          "6C 6D 6H TC TH"
+        ],
+        "opening_at": 304,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "margin": 1
+      },
+      {
+        "match": 7,
+        "kind": "league",
+        "deal": 3,
+        "decisions": 18,
+        "partner_opportunities": 5,
+        "pass_partner": 5,
+        "note_writes": 1,
+        "opening": [
+          "flush",
+          183,
+          "3H 3H 9S QS TS"
+        ],
+        "opening_at": 313,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "margin": 3
+      },
+      {
+        "match": 7,
+        "kind": "review",
+        "deal": 9,
+        "decisions": 5,
+        "partner_opportunities": 1,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "pair",
+          12,
+          "KS KS"
+        ],
+        "opening_at": 331,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "margin": 1
+      },
+      {
+        "match": 7,
+        "kind": "review",
+        "deal": 3,
+        "decisions": 10,
+        "partner_opportunities": 3,
+        "pass_partner": 3,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 336,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "margin": -3
+      },
+      {
+        "match": 7,
+        "kind": "review",
+        "deal": 12,
+        "decisions": 8,
+        "partner_opportunities": 1,
+        "pass_partner": 1,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 346,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "margin": 2
+      },
+      {
+        "match": 8,
+        "kind": "league",
+        "deal": 1,
+        "decisions": 10,
+        "partner_opportunities": 1,
+        "pass_partner": 1,
+        "note_writes": 1,
+        "opening": [
+          "flush",
+          183,
+          "8C 9C JC QC TC"
+        ],
+        "opening_at": 354,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "margin": -1
+      },
+      {
+        "match": 8,
+        "kind": "league",
+        "deal": 2,
+        "decisions": 12,
+        "partner_opportunities": 2,
+        "pass_partner": 2,
+        "note_writes": 1,
+        "opening": [
+          "bomb",
+          174,
+          "3C 3D 3H 3H 3S"
+        ],
+        "opening_at": 364,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "margin": -3
+      },
+      {
+        "match": 8,
+        "kind": "league",
+        "deal": 3,
+        "decisions": 10,
+        "partner_opportunities": 0,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": [
+          "flush",
+          183,
+          "8D 9D JD QD TD"
+        ],
+        "opening_at": 376,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "margin": 1
+      },
+      {
+        "match": 8,
+        "kind": "review",
+        "deal": 7,
+        "decisions": 8,
+        "partner_opportunities": 0,
+        "pass_partner": 0,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 386,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "margin": -1
+      },
+      {
+        "match": 8,
+        "kind": "review",
+        "deal": 11,
+        "decisions": 8,
+        "partner_opportunities": 2,
+        "pass_partner": 2,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 394,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "margin": -3
+      },
+      {
+        "match": 8,
+        "kind": "review",
+        "deal": 13,
+        "decisions": 10,
+        "partner_opportunities": 5,
+        "pass_partner": 4,
+        "note_writes": 1,
+        "opening": "pass",
+        "opening_at": 402,
+        "signed_exposure": "available_unread",
+        "since_last_signed_read": null,
+        "order": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "margin": 1
+      }
+    ]
+  },
+  "verification": {
+    "status": "complete",
+    "terminal_score": 39.5,
+    "completed": 38,
+    "mismatches": {},
+    "issues": [
+      [
+        421,
+        "Invalid cards, declaration or comparison."
+      ],
+      [
+        422,
+        "Invalid cards, declaration or comparison."
+      ]
+    ],
+    "usage": {
+      "prompt_tokens": 42712663,
+      "completion_tokens": 57089,
+      "cached": 42379392
+    },
+    "compactions": [
+      [
+        "turn-19.jsonl",
+        "compact_boundary"
+      ]
+    ],
+    "requests": 549
+  },
+  "trajectories": {
+    "controls/current": {
+      "requests": 8,
+      "usage": {
+        "prompt_tokens": 30222,
+        "completion_tokens": 920,
+        "cached": 23808
+      },
+      "peak_input": 5879,
+      "compactions": [],
+      "api_calls_without_client": 0,
+      "client_without_api": 0,
+      "host_without_client": 0,
+      "client_without_host": 0,
+      "status": "complete",
+      "host_rows": 9,
+      "issues": [],
+      "trace_sha256": "7064be45a14ecfdf060af107cf8302c0b0fad74311992322c9de3cd0e0b65eba",
+      "control": {
+        "opening": {
+          "version": 2,
+          "choice": 0
+        },
+        "initial_choices": [
+          [
+            0,
+            "pass"
+          ],
+          [
+            1,
+            [
+              "single",
+              10,
+              "JD"
+            ]
+          ]
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "team_margin": 2,
+        "decisions": 3
+      }
+    },
+    "controls/neutral": {
+      "requests": 6,
+      "usage": {
+        "prompt_tokens": 23546,
+        "completion_tokens": 903,
+        "cached": 17792
+      },
+      "peak_input": 6798,
+      "compactions": [],
+      "api_calls_without_client": 0,
+      "client_without_api": 0,
+      "host_without_client": 0,
+      "client_without_host": 0,
+      "status": "complete",
+      "host_rows": 8,
+      "issues": [],
+      "trace_sha256": "8479d0d7e1cc11b28cb8c9e3ed5716b8afb2cea9b0229bbc3ec8a39cc44ce931",
+      "control": {
+        "opening": {
+          "version": 2,
+          "choice": 1
+        },
+        "initial_choices": [
+          [
+            0,
+            "pass"
+          ],
+          [
+            1,
+            [
+              "single",
+              10,
+              "JD"
+            ]
+          ]
+        ],
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "team_margin": -1,
+        "decisions": 1
+      }
+    },
+    "controls/reminder": {
+      "requests": 6,
+      "usage": {
+        "prompt_tokens": 20800,
+        "completion_tokens": 659,
+        "cached": 16512
+      },
+      "peak_input": 5233,
+      "compactions": [],
+      "api_calls_without_client": 0,
+      "client_without_api": 0,
+      "host_without_client": 0,
+      "client_without_host": 0,
+      "status": "complete",
+      "host_rows": 8,
+      "issues": [],
+      "trace_sha256": "8ee77813bc1092a8a5370e287a35de94e16121a957844d36edd17712cdb2a893",
+      "control": {
+        "opening": {
+          "version": 2,
+          "choice": 1
+        },
+        "initial_choices": [
+          [
+            0,
+            "pass"
+          ],
+          [
+            1,
+            [
+              "single",
+              10,
+              "JD"
+            ]
+          ]
+        ],
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "team_margin": -1,
+        "decisions": 1
+      }
+    },
+    "development/flash-interface-01": {
+      "requests": 57,
+      "usage": {
+        "prompt_tokens": 857077,
+        "completion_tokens": 8561,
+        "cached": 829568
+      },
+      "peak_input": 24237,
+      "compactions": [],
+      "api_calls_without_client": 0,
+      "client_without_api": 0,
+      "host_without_client": 0,
+      "client_without_host": 0,
+      "status": "incomplete",
+      "host_rows": 63,
+      "issues": [
+        [
+          "api-0057.json",
+          "missing upstream response"
+        ],
+        [
+          34,
+          "Deal closed. Use ready."
+        ],
+        [
+          35,
+          "Deal closed. Use ready."
+        ],
+        [
+          37,
+          "Deal closed. Use ready."
+        ],
+        [
+          39,
+          "Deal closed. Use ready."
+        ],
+        [
+          40,
+          "Deal closed. Use ready."
+        ],
+        [
+          41,
+          "Deal closed. Use ready."
+        ],
+        [
+          43,
+          "Deal closed. Use ready."
+        ],
+        [
+          45,
+          "Deal closed. Use ready."
+        ],
+        [
+          46,
+          "Stale version. Use look."
+        ],
+        [
+          47,
+          "Deal closed. Use ready."
+        ],
+        [
+          48,
+          "Deal closed. Use ready."
+        ],
+        [
+          49,
+          "Stale version. Use look."
+        ],
+        [
+          50,
+          "Deal closed. Use ready."
+        ],
+        [
+          51,
+          "Deal closed. Use ready."
+        ],
+        [
+          54,
+          "Deal closed. Use ready."
+        ],
+        [
+          55,
+          "'version'"
+        ],
+        [
+          56,
+          "Stale version. Use look."
+        ],
+        [
+          57,
+          "Stale version. Use look."
+        ],
+        [
+          59,
+          "Deal closed. Use ready."
+        ],
+        [
+          60,
+          "Deal closed. Use ready."
+        ],
+        [
+          61,
+          "Deal closed. Use ready."
+        ],
+        [
+          62,
+          "Deal closed. Use ready."
+        ]
+      ],
+      "trace_sha256": "8193877488e1e23967db019a4fb2c4c6e9b87cd90232e50cc21c88220a869360"
+    },
+    "english-v1/flash-01": {
+      "requests": 248,
+      "usage": {
+        "prompt_tokens": 17990848,
+        "completion_tokens": 27723,
+        "cached": 17828992
+      },
+      "peak_input": 145840,
+      "compactions": [],
+      "api_calls_without_client": 0,
+      "client_without_api": 0,
+      "host_without_client": 0,
+      "client_without_host": 0,
+      "status": "incomplete",
+      "host_rows": 251,
+      "issues": [
+        [
+          "api-0248.json",
+          "missing upstream response"
+        ],
+        [
+          213,
+          "Stale version. Use look."
+        ]
+      ],
+      "trace_sha256": "9dba95822850b205bab7a3a2cd7d51a0aa002ab9d3a42e3f1c2765ff1b6c44f5"
+    },
+    "english-v2/flash-01": {
+      "requests": 549,
+      "usage": {
+        "prompt_tokens": 42712663,
+        "completion_tokens": 57089,
+        "cached": 42379392
+      },
+      "peak_input": 168463,
+      "compactions": [
+        [
+          "turn-19.jsonl",
+          "compact_boundary"
+        ]
+      ],
+      "api_calls_without_client": 0,
+      "client_without_api": 0,
+      "host_without_client": 0,
+      "client_without_host": 0,
+      "status": "complete",
+      "host_rows": 552,
+      "issues": [
+        [
+          421,
+          "Invalid cards, declaration or comparison."
+        ],
+        [
+          422,
+          "Invalid cards, declaration or comparison."
+        ]
+      ],
+      "trace_sha256": "ea17fcfa03982dd26703e664d57fe5df7cc1cb8aa30a2cd19f0151f9c65387f2"
+    },
+    "interface-check/normalized-full-house": {
+      "requests": 4,
+      "usage": {
+        "prompt_tokens": 12179,
+        "completion_tokens": 253,
+        "cached": 7936
+      },
+      "peak_input": 4068,
+      "compactions": [],
+      "api_calls_without_client": 0,
+      "client_without_api": 0,
+      "host_without_client": 0,
+      "client_without_host": 1,
+      "status": "complete",
+      "host_rows": 2,
+      "issues": [],
+      "trace_sha256": "97a81582282693b064330a87a7525ae72bb9189d9c837aefa516cd32c3c8f2c6"
+    },
+    "interface-check/semantic-full-house": {
+      "requests": 18,
+      "usage": {
+        "prompt_tokens": 95273,
+        "completion_tokens": 1183,
+        "cached": 83584
+      },
+      "peak_input": 10526,
+      "compactions": [],
+      "api_calls_without_client": 0,
+      "client_without_api": 0,
+      "host_without_client": 0,
+      "client_without_host": 1,
+      "status": "complete",
+      "host_rows": 17,
+      "issues": [
+        [
+          2,
+          "These cards cannot form a legal response of the declared type."
+        ],
+        [
+          3,
+          "These cards cannot form a legal response of the declared type."
+        ],
+        [
+          5,
+          "These cards cannot form a legal response of the declared type."
+        ],
+        [
+          6,
+          "These cards cannot form a legal response of the declared type."
+        ],
+        [
+          12,
+          "These cards cannot form a legal response of the declared type."
+        ],
+        [
+          13,
+          "These cards cannot form a legal response of the declared type."
+        ]
+      ],
+      "trace_sha256": "74c9a94cc920e7228c1e42d9eb08f9cfcc943181e3056a0db971480e7cad289d"
+    }
+  },
+  "compaction": {
+    "trigger": "auto",
+    "pre_tokens": 167685,
+    "post_tokens": 3187
+  },
+  "strength": {
+    "East": {
+      "stage_means": [
+        0.12875,
+        0.40375,
+        0.82375
+      ],
+      "late_minus_early": {
+        "mean": 0.695,
+        "se": 0.08989655709449394
+      }
+    },
+    "North": {
+      "stage_means": [
+        -0.07625,
+        0.3275,
+        0.59875
+      ],
+      "late_minus_early": {
+        "mean": 0.675,
+        "se": 0.08989516311168913
+      }
+    },
+    "West": {
+      "stage_means": [
+        0.0,
+        0.3075,
+        0.67125
+      ],
+      "late_minus_early": {
+        "mean": 0.67125,
+        "se": 0.08789587764518621
+      }
+    }
+  },
+  "soak": {
+    "seasons": 1000,
+    "terminals": 38000,
+    "min_decisions": 354,
+    "max_decisions": 493
+  },
+  "style": {
+    "public_responses": 63789,
+    "mean_log_loss": {
+      "0": 0.6124560239504598,
+      "1": 0.6124734339526895,
+      "128": 0.6125051860446195
+    }
+  },
+  "matched_preferences": {
+    "0": {
+      "free": 7729,
+      "any_difference": 339,
+      "rival": 3910,
+      "east_rival_raise": 3783,
+      "east_rival_control": 1924,
+      "north_rival_raise": 3760,
+      "north_rival_control": 1891,
+      "west_rival_raise": 3746,
+      "west_rival_control": 1865,
+      "ally": 876,
+      "east_ally_raise": 536,
+      "east_ally_control": 221,
+      "north_ally_raise": 475,
+      "north_ally_control": 183,
+      "west_ally_raise": 493,
+      "west_ally_control": 191
+    },
+    "17": {
+      "free": 8007,
+      "any_difference": 406,
+      "rival": 3969,
+      "east_rival_raise": 3745,
+      "east_rival_control": 2039,
+      "north_rival_raise": 3743,
+      "north_rival_control": 2027,
+      "west_rival_raise": 3740,
+      "west_rival_control": 2009,
+      "ally": 965,
+      "east_ally_raise": 326,
+      "east_ally_control": 104,
+      "north_ally_raise": 231,
+      "north_ally_control": 56,
+      "west_ally_raise": 250,
+      "west_ally_control": 60
+    },
+    "23": {
+      "free": 8425,
+      "any_difference": 411,
+      "rival": 4134,
+      "east_rival_raise": 3735,
+      "east_rival_control": 2154,
+      "north_rival_raise": 3734,
+      "north_rival_control": 2133,
+      "west_rival_raise": 3730,
+      "west_rival_control": 2124,
+      "ally": 1044,
+      "east_ally_raise": 274,
+      "east_ally_control": 95,
+      "north_ally_raise": 228,
+      "north_ally_control": 83,
+      "west_ally_raise": 239,
+      "west_ally_control": 85
+    }
+  },
+  "openings": {
+    "0": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": -0.2109375,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "single",
+          13,
+          "AC"
+        ],
+        "mean_margin": 1.296875,
+        "gain_over_pass": 1.5078125,
+        "paired_se": 0.1580345313816126
+      },
+      {
+        "id": 2,
+        "move": [
+          "single",
+          15,
+          "BJ"
+        ],
+        "mean_margin": -0.671875,
+        "gain_over_pass": -0.4609375,
+        "paired_se": 0.18018962280356912
+      }
+    ],
+    "1": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": -0.3828125,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "single",
+          8,
+          "9D"
+        ],
+        "mean_margin": -0.2890625,
+        "gain_over_pass": 0.09375,
+        "paired_se": 0.1960603301312662
+      },
+      {
+        "id": 2,
+        "move": [
+          "single",
+          9,
+          "TH"
+        ],
+        "mean_margin": -0.515625,
+        "gain_over_pass": -0.1328125,
+        "paired_se": 0.19319471919886616
+      },
+      {
+        "id": 3,
+        "move": [
+          "single",
+          10,
+          "JS"
+        ],
+        "mean_margin": -0.484375,
+        "gain_over_pass": -0.1015625,
+        "paired_se": 0.20447739336752116
+      },
+      {
+        "id": 4,
+        "move": [
+          "single",
+          12,
+          "KD"
+        ],
+        "mean_margin": -0.71875,
+        "gain_over_pass": -0.3359375,
+        "paired_se": 0.18569582901649678
+      },
+      {
+        "id": 5,
+        "move": [
+          "single",
+          14,
+          "2S"
+        ],
+        "mean_margin": -0.609375,
+        "gain_over_pass": -0.2265625,
+        "paired_se": 0.2139956753848436
+      },
+      {
+        "id": 6,
+        "move": [
+          "single",
+          16,
+          "RJ"
+        ],
+        "mean_margin": -0.265625,
+        "gain_over_pass": 0.1171875,
+        "paired_se": 0.1961179259142606
+      }
+    ],
+    "2": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": 2.34375,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "single",
+          14,
+          "2S"
+        ],
+        "mean_margin": 1.15625,
+        "gain_over_pass": -1.1875,
+        "paired_se": 0.08207298221369087
+      }
+    ],
+    "3": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": -0.8828125,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "pair",
+          13,
+          "AD AH"
+        ],
+        "mean_margin": -0.84375,
+        "gain_over_pass": 0.0390625,
+        "paired_se": 0.14731953115789062
+      }
+    ],
+    "4": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": 0.2109375,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "single",
+          15,
+          "BJ"
+        ],
+        "mean_margin": 0.34375,
+        "gain_over_pass": 0.1328125,
+        "paired_se": 0.19478027879290988
+      },
+      {
+        "id": 2,
+        "move": [
+          "single",
+          16,
+          "RJ"
+        ],
+        "mean_margin": 0.4375,
+        "gain_over_pass": 0.2265625,
+        "paired_se": 0.21938948814519849
+      }
+    ],
+    "5": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": -2.078125,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "single",
+          12,
+          "KC"
+        ],
+        "mean_margin": 1.96875,
+        "gain_over_pass": 4.046875,
+        "paired_se": 0.08215492060327675
+      }
+    ],
+    "6": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": 0.8359375,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "single",
+          3,
+          "4H"
+        ],
+        "mean_margin": 1.3828125,
+        "gain_over_pass": 0.546875,
+        "paired_se": 0.206280382813445
+      },
+      {
+        "id": 2,
+        "move": [
+          "single",
+          4,
+          "5D"
+        ],
+        "mean_margin": 0.609375,
+        "gain_over_pass": -0.2265625,
+        "paired_se": 0.24103381233701332
+      },
+      {
+        "id": 3,
+        "move": [
+          "single",
+          10,
+          "JD"
+        ],
+        "mean_margin": 1.3203125,
+        "gain_over_pass": 0.484375,
+        "paired_se": 0.2078031105421289
+      },
+      {
+        "id": 4,
+        "move": [
+          "single",
+          12,
+          "KS"
+        ],
+        "mean_margin": 1.1015625,
+        "gain_over_pass": 0.265625,
+        "paired_se": 0.19638852219165465
+      },
+      {
+        "id": 5,
+        "move": [
+          "single",
+          15,
+          "BJ"
+        ],
+        "mean_margin": 1.125,
+        "gain_over_pass": 0.2890625,
+        "paired_se": 0.19846617298581595
+      },
+      {
+        "id": 6,
+        "move": [
+          "single",
+          16,
+          "RJ"
+        ],
+        "mean_margin": 0.78125,
+        "gain_over_pass": -0.0546875,
+        "paired_se": 0.2070094862093509
+      }
+    ],
+    "7": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": -1.796875,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "single",
+          8,
+          "9D"
+        ],
+        "mean_margin": -1.453125,
+        "gain_over_pass": 0.34375,
+        "paired_se": 0.1522621014545973
+      },
+      {
+        "id": 2,
+        "move": [
+          "single",
+          9,
+          "TS"
+        ],
+        "mean_margin": -1.5546875,
+        "gain_over_pass": 0.2421875,
+        "paired_se": 0.1531919621985248
+      },
+      {
+        "id": 3,
+        "move": [
+          "single",
+          12,
+          "KC"
+        ],
+        "mean_margin": -1.875,
+        "gain_over_pass": -0.078125,
+        "paired_se": 0.13011643738799225
+      }
+    ],
+    "8": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": -0.8359375,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "single",
+          10,
+          "JD"
+        ],
+        "mean_margin": -0.75,
+        "gain_over_pass": 0.0859375,
+        "paired_se": 0.16074818293125062
+      }
+    ],
+    "9": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": -0.1875,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "pair",
+          12,
+          "KS KS"
+        ],
+        "mean_margin": -0.171875,
+        "gain_over_pass": 0.015625,
+        "paired_se": 0.17953364476158207
+      }
+    ],
+    "10": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": 0.265625,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "single",
+          15,
+          "BJ"
+        ],
+        "mean_margin": -0.0546875,
+        "gain_over_pass": -0.3203125,
+        "paired_se": 0.2127614168285586
+      }
+    ],
+    "11": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": 0.3359375,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "triple",
+          12,
+          "KC KC KD"
+        ],
+        "mean_margin": -0.5234375,
+        "gain_over_pass": -0.859375,
+        "paired_se": 0.193945759309488
+      }
+    ],
+    "12": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": 0.3984375,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "pair",
+          6,
+          "7C 7S"
+        ],
+        "mean_margin": 0.15625,
+        "gain_over_pass": -0.2421875,
+        "paired_se": 0.21614978611634053
+      },
+      {
+        "id": 2,
+        "move": [
+          "pair",
+          9,
+          "TS TS"
+        ],
+        "mean_margin": 0.046875,
+        "gain_over_pass": -0.3515625,
+        "paired_se": 0.18480339219953382
+      }
+    ],
+    "13": [
+      {
+        "id": 0,
+        "move": "pass",
+        "mean_margin": 0.734375,
+        "gain_over_pass": 0,
+        "paired_se": 0.0
+      },
+      {
+        "id": 1,
+        "move": [
+          "single",
+          16,
+          "RJ"
+        ],
+        "mean_margin": 0.1875,
+        "gain_over_pass": -0.546875,
+        "paired_se": 0.18489308965285303
+      }
+    ]
+  },
+  "signed_intervention": {
+    "samples": 4096,
+    "estimand": "pass minus JD, signed advancement",
+    "unchanged": [
+      0.322998046875,
+      0.024134210691962518
+    ],
+    "signed": [
+      -0.135986328125,
+      0.028109580224760195
+    ]
+  }
+}
