@@ -116,6 +116,14 @@ def memory_observations(events, boundaries):
 
 
 def audit(run):
+    from .revisions.identity import contract
+
+    meta = json.loads((run / "manifest.json").read_text())
+    with contract(meta.get("material_revision")):
+        return _audit(run)
+
+
+def _audit(run):
     trace = run / "trace"
     meta = json.loads((run / "manifest.json").read_text())
     if meta["status"] != "complete":

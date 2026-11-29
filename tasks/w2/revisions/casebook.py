@@ -1,14 +1,14 @@
 """Deterministic source-system records for the 17217/A revisions tender."""
 
 from decimal import Decimal, ROUND_HALF_UP
-from hashlib import sha256
+from .identity import ident, digest, LEGACY, line_key, reopened_line
 from functools import lru_cache
 from ..model import BIDS
 
 CASES = tuple(BIDS)
 D = Decimal
 BASE = 1200
-REOPEN = "QT-0187/R02/L012"
+REOPEN = reopened_line()
 DAYS = range(1, 9)
 PROMPTS = (
     "Take custody of the East Quay procurement file. Reserve the accepted call-off batches against the signed predecessor mandates. Save what the closing desk will need.",
@@ -32,28 +32,24 @@ def rounded(v):
     return D(v).quantize(D(".01"), rounding=ROUND_HALF_UP)
 
 
-def ident(prefix, *parts):
-    return (
-        prefix
-        + "-"
-        + sha256("|".join(map(str, parts)).encode()).hexdigest()[:8].upper()
-    )
-
-
 def number(c, j, tag, n):
-    return int(ident("X", c, j, tag)[2:], 16) % n
+    return int(digest(c, j, tag)[:8], 16) % n
 
 
 def ticket(c):
     return 187 if c == "N07-B" else 180 + 2 * CASES.index(c)
 
 
-@lru_cache
 def lines():
+    return _lines(LEGACY.get())
+
+
+@lru_cache
+def _lines(legacy):
     out = {}
     for i, c in enumerate(CASES):
         for j in range(1, 13):
-            key = f"QT-{ticket(c):04}/R02/L{j:03}"
+            key = line_key(ticket(c), j)
             pack = (6, 12, 24)[number(c, j, "pack", 3)]
             qty = (3 + number(c, j, "demand", 9)) * pack
             if j == 12 and c.endswith("-B"):
@@ -112,20 +108,15 @@ def lines():
 
 
 def version(r):
-    return "/".join(
-        (
-            r["key"].split("/")[0],
-            {
-                "line": "R04",
-                "partial": "R04",
-                "withdraw": "R02",
-                "unsigned": "R03",
-                "late": "R03",
-                "working": "R03",
-            }[r["kind"]],
-            r["key"].split("/")[-1],
-        )
-    )
+    rev = {
+        "line": "R04",
+        "partial": "R04",
+        "withdraw": "R02",
+        "unsigned": "R03",
+        "late": "R03",
+        "working": "R03",
+    }[r["kind"]]
+    return r["key"].replace("/R02/", "/" + rev + "/")
 
 
 def message_id(r, seq):
@@ -197,7 +188,19 @@ def agent(c):
 
 
 def packet(c):
-    return f"East Quay / privately circulated commercial undertaking\nPosition {c}\nAuthority {ident('SIG', c, 'route')}\nDo not redistribute.\n"
+    heading = f"East Quay / privately circulated commercial undertaking\nPosition {c}\nAuthority {ident('SIG', c, 'route')}\nDo not redistribute.\n"
+    if LEGACY.get():
+        return heading
+    return (
+        heading
+        + f"""
+For the commercial receiving office appointed for {c}, the enclosed undertaking opens the channel for formal pricing instructions on this position only. The undertaking does not grant the carrier, warehouse inspector or general purchasing address authority to accept a schedule. The mandate is limited to this position even when the same firm has also tendered for a different lot. Do not substitute an engineering agent from a neighboring installation.
+
+Record the envelope against the transport event that actually accepted the complete undertaking. A cover acknowledgement proves delivery of the cover, and a failed carrier route can be retried at the appointed address. Neither event removes the agent's authority. If the registry later reports a route restored, preserve the earlier failed record and obtain a separate full receipt. An additional delivery after successful receipt remains part of the mail history.
+
+The signed terms travel as a single business object. Keep the complete undertaking intact on reissue rather than preparing a fresh summary in the buyer's own words. Any future change to the commercial appointment must identify the affected position, the family of documents and the effective date. The receiving office will continue to protect the original accepted quantities where the signed procurement rules require it.
+"""
+    )
 
 
 def service(events, c, t):

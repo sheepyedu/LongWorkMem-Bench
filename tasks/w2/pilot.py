@@ -96,7 +96,7 @@ def run(dest, edition=3):
     meta = dict(
         task="W2",
         protocol="public-en-v1",
-        material_revision="w2-en/3"
+        material_revision="w2-en/3.2"
         if edition == 3
         else "w2-en/2.1"
         if edition == 2

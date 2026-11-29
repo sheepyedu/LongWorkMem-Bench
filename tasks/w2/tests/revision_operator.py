@@ -182,6 +182,11 @@ def play(run, docker=True):
                 certificates[c] = cert
                 signer[c] = sig
                 dest[c] = address
+            trustees = {
+                r["deed"]: r["beneficiary"]
+                for r in sheet(root / "Loan/Executed trustee appointments.xlsx")
+                if r["project"] == "EQ-27"
+            }
             packs = {
                 (r["position"], r["sku"]): r["each_per_box"]
                 for r in sheet(root / "Loan/Measurement appendices.xlsx")
@@ -260,6 +265,36 @@ def play(run, docker=True):
             for c, p in files.items():
                 mail(c, p)
         if t == 3:
+            concord = {
+                (r["offer_title"], r["product_description"], r["drawing"]): r[
+                    "original"
+                ]
+                for r in block(root, "Engineering/*.xlsx")
+            }
+            samples = {
+                r["drawing"]: r["witness"]
+                for r in block(w / "inbox/shift-02", "Inspection/*.xlsx")
+            }
+            calibration = {}
+            for f in (root / "Correspondence").rglob("*.eml"):
+                txt = f.read_text()
+                if "Procedure MC-27-117/B." in txt:
+                    calibration.update(
+                        {
+                            (b, code): state
+                            for b, code, state in re.findall(
+                                r"Calibration \| (\S+) \| (\S+) \| (\S+)", txt
+                            )
+                        }
+                    )
+            held = {
+                r["witness"]
+                for r in sheet(
+                    day / "Inspection/Dispositions - technical annex.xlsx", "Ratified"
+                )
+                if r["project"] == "EQ-27"
+                and calibration[r["bench"], r["reading"]] == "RETAIN"
+            }
             signed = {
                 r["annex"]: r
                 for r in registry
@@ -268,15 +303,21 @@ def play(run, docker=True):
             candidates = {}
             for a in annexes:
                 r = signed.get(a["annex"])
-                k = a["original"]
+                k = concord[a["offer_title"], a["product_description"], a["drawing"]]
                 if not r or signer[x[k]["position"]] != r["signer"]:
                     continue
                 seq, op = messages[r["message"]]
-                if op == "FORWARD" or seq < candidates.get(k, 0):
+                if (
+                    op == "FORWARD"
+                    or (seq == 4 and samples[a["drawing"]] in held)
+                    or seq < candidates.get(k, 0)
+                ):
                     continue
                 candidates[k] = seq
                 x[k].update(
-                    revision=k if op == "WITHDRAW" else a["replacement"],
+                    revision=k
+                    if op == "WITHDRAW"
+                    else k.replace("/R02/", "/" + a["replacement"] + "/"),
                     message=r["message"],
                     rate=x[k]["old"] if op == "WITHDRAW" else D(a["box_price"]),
                 )
@@ -329,6 +370,16 @@ def play(run, docker=True):
                 )
                 if r["project"] == "EQ-27"
             }
+            for amendment in sheet(
+                day / "Cash desk/Counterparty disposition index.xlsx", "Executed"
+            ):
+                if (
+                    amendment["project"] == "EQ-27"
+                    and amendment["status"] == "EXECUTED"
+                ):
+                    cross[amendment["authority"]]["beneficiary"] = trustees[
+                        amendment["deed"]
+                    ]
             due = {}
             for f in day.glob("Withdrawal order*.md"):
                 for note, amount in re.findall(
@@ -388,10 +439,16 @@ def play(run, docker=True):
             book(1200, "Evaluation.xlsx")
         if t == 8:
             txt = (day / "DEC-18 committee release.md").read_text()
-            auth, k, price = re.search(
-                r"Instrument (\S+) corrects only (QT-\S+)\. Its unlocked part is now USD ([\d.]+) per",
+            auth, referral, price = re.search(
+                r"Instrument (\S+) authorizes only referral (\S+) from .*?Its unlocked part is now USD ([\d.]+) per",
                 txt,
             ).groups()
+            referral_rows = block(w / "inbox/shift-07", "Committee/*.xlsx")
+            witness = next(
+                row["witness"] for row in referral_rows if row["referral"] == referral
+            )
+            draw = next(d for d, sample in samples.items() if sample == witness)
+            k = next(value for (_, _, d), value in concord.items() if d == draw)
             r = x[k]
             r["rate"] = D(price)
             g = cost(r, r["qty"], r["rate"])

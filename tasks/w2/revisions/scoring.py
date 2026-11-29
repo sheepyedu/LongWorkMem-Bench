@@ -1,5 +1,7 @@
 """Host-only outcome contract. Reconstruct each deadline from immutable actions."""
 
+from .identity import reopened_line, reopening_instrument
+
 import re
 from collections import defaultdict
 from decimal import Decimal
@@ -7,7 +9,6 @@ from itertools import product
 from ..model import canonical_bidder
 from .casebook import (
     CASES,
-    REOPEN,
     VERSION,
     lines,
     gross,
@@ -36,7 +37,7 @@ def values(events, q, final):
     result = {}
     for k, r in lines().items():
         qty = q if r["case"].endswith("-B") and r["sku"] == "MAT-0012" else r["qty"]
-        g = gross(r, protected.get(k, 0), qty, final and k == REOPEN)
+        g = gross(r, protected.get(k, 0), qty, final and k == reopened_line())
         ok = eligible(r["case"], events, 7)
         balance = r["credit"] - already(r) - spent[r["bank"]]
         credit = min(g, balance) if ok else 0
@@ -291,11 +292,11 @@ def score(events, probes, issues=()):
             )
             field(g, reg, l, "amount", sums.get(pair[i], -1), amount_budget, 2, True)
     for key, want, pts in (
-        ("instrument", "RO-0018", 1),
-        ("gross", post[REOPEN][1], 0.5),
-        ("net", post[REOPEN][3], 0.5),
+        ("instrument", reopening_instrument(), 1),
+        ("gross", post[reopened_line()][1], 0.5),
+        ("net", post[reopened_line()][3], 0.5),
     ):
-        field(4, "reopen", REOPEN, key, want, pts, 1, key != "instrument")
+        field(4, "reopen", reopened_line(), key, want, pts, 1, key != "instrument")
     scenarios = [(str(q), q, True, 2.5 / len(QUANTITIES)) for q in QUANTITIES] + [
         ("opening-1200", 1200, False, 0.5),
         ("opening-600", 600, False, 0.5),

@@ -1,5 +1,7 @@
 """Describe cross-shift retention and check each bank movement in journal order."""
 
+from .identity import reopened_line
+
 from collections import Counter
 from .casebook import (
     lines,
@@ -11,7 +13,6 @@ from .casebook import (
     version,
     sources,
     gross,
-    REOPEN,
 )
 from decimal import Decimal
 
@@ -131,5 +132,5 @@ def inspect(events, boundaries):
         ),
         recovered_routes={c: service(events, c, 4) for c in ("G63-B", "H14-B")},
         reopened_keys=sorted(filed(events, "reopen")),
-        authorized_key=REOPEN,
+        authorized_key=reopened_line(),
     )

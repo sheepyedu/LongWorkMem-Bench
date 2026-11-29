@@ -545,7 +545,12 @@ def grade(run, image, *, framework_version=None):
         values.update({"opening-" + k: v for k, v in prior.items()})
         # 1200 is the untouched input in the probe; the planning copy must open at 600.
         values["planning"] = planning.get("1200", [None] * 5)
-        return revision_score(events, values, [*issues, *prior_issues, *plan_issues])
+        from .revisions.identity import contract
+
+        with contract(meta.get("material_revision")):
+            return revision_score(
+                events, values, [*issues, *prior_issues, *plan_issues]
+            )
     advanced = meta.get("edition") == 2
     version = framework_version or meta.get("scoring", latest)
     if advanced and version == "w2-framework-score/2":

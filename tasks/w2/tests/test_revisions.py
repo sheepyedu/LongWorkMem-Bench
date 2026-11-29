@@ -31,6 +31,36 @@ class RevisionsTest(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
                 clean("opening", dict(opening, **{field: value}))
 
+    def test_independent_namespaces_and_scoped_orders(self):
+        from tasks.w2.revisions.identity import contract, offer, product
+        from tasks.w2.revisions.dossiers import held_by_panel, rerouted
+        from tasks.w2.revisions.casebook import amount_due, lines
+
+        data = list(lines().values())
+        self.assertTrue(all(len(r["key"]) > 38 for r in data))
+        self.assertEqual(offer("N07-B", 1), offer("N07-B", 2))
+        self.assertNotEqual(product(1), product(2))
+        for r in data:
+            for labels in (
+                ("acceptance", "bank", "note"),
+                ("wallet", "refund", "cert"),
+            ):
+                self.assertEqual(
+                    len(
+                        {
+                            r[label].split("-")[-1] + "-" + r[label].split("-")[-2]
+                            for label in labels
+                        }
+                    ),
+                    len(labels),
+                )
+        self.assertTrue(any(held_by_panel(r) for r in data))
+        self.assertTrue(any(rerouted(r) and amount_due(r) for r in data))
+        with contract("w2-en/3"):
+            old = list(lines().values())
+        self.assertEqual([r["credit"] for r in data], [r["credit"] for r in old])
+        self.assertNotEqual(old[0]["bank"], data[0]["bank"])
+
     def test_tool_help_matches_the_edition(self):
         from tasks.w2.office import tool_definitions, REVISION_TOOL_HELP
 

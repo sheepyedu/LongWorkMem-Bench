@@ -4,8 +4,18 @@ import csv
 import random
 import shutil
 from pathlib import Path
-from ..materials import tables, write
-from ..model import COMPANIES
+from ..materials import tables as write_tables, write
+from .identity import product, offer, digest, reopening_instrument
+from .dossiers import (
+    release_sources,
+    commercial_letter,
+    drawing,
+    held_by_panel,
+    historical_item,
+    historic_letter,
+    refund_book,
+    rerouted,
+)
 from .casebook import (
     CASES,
     REOPEN,
@@ -53,25 +63,27 @@ def archive_note(i, sections):
     site = SITES[i % 6]
     text = [f"# {site} operations committee / file {i:04}"]
     for j in range(sections):
-        code = f"{i:03}-{j + 1:03}"
-        subject = HEADS[(i + j) % 8]
-        evidence = CONDITIONS[(i * 3 + j) % 8]
-        qty = 18 + (i * 11 + j * 17) % 640
-        text.append(
-            f"## Item {code} / {site} works\n{subject} for delivery lot {i % 11 + 1} covers {qty} pieces in the "
-            f"{('earlier', 'revised', 'provisional', 'closed')[j % 4]} dispatch under docket WH-{code}. "
-            f"The recorded custodian is {list(COMPANIES.values())[(i + j) % 8]}. "
-            f"The port engineer accepted the goods in {qty // 12} full inner packs with {qty % 12} pieces on the residual ticket. "
-            f"Finance will match the original and {evidence} before carrying the amount of USD {qty * 13 + 17}.50 into terminal {i % 9 + 1}. "
-            f"Outstanding corrections reference this file and item. Separate orders for the neighbouring berth retain their previous freight basis."
-        )
+        text.append(historical_item(i, j, site))
     return text
 
 
 def report(path, i, clauses):
-    text = archive_note(i, 48)
-    for number, clause in clauses:
-        text.insert(1 + number, clause)
+    topic = path.stem
+    text = [
+        f"# {topic} / certified departmental file",
+        f"The filing office retained this copy of {topic} for the East Quay call-off. The cited orders, accepted instruments and positions below form its operative scope. Independent freight, inspection and banking records identify the transactions. A change to this file does not amend an order held by another authority.",
+        historical_item(i, 0, SITES[i % 6]),
+    ]
+    for index, (number, clause) in enumerate(clauses):
+        text.append(f"### Entry {number} / {topic}\n{clause}")
+        if index % 5 == 0:
+            text.append(historical_item(i, index % 4 + 1, SITES[i % 6]))
+    text.extend(
+        [
+            historical_item(i, 2, SITES[i % 6]),
+            "Closing attestation. The office has preserved the preceding references in the order filed. Later corrective instruments must identify the particular line or specimen and the authority by which it is changed. A superseded record remains available for historical reconciliation.",
+        ]
+    )
     write(path, "\n\n".join(text))
 
 
@@ -82,12 +94,22 @@ def recordmail(path, msg, thread, sender, subject, body, ref=None):
     )
 
 
+def tables(path, sheets):
+    write_tables(
+        path,
+        [
+            (name, fields, sorted(rows, key=lambda row: digest(path.name, name, *row)))
+            for name, fields, rows in sheets
+        ],
+    )
+
+
 def export(path, header, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(header)
-        w.writerows(rows)
+        w.writerows(sorted(rows, key=lambda row: digest(path.name, *row)))
 
 
 def release(work, t):
@@ -95,6 +117,8 @@ def release(work, t):
     day.mkdir(exist_ok=True, parents=True)
     root = work / "input"
     data = list(lines().values())
+    release_sources(root, day, t, data, tables)
+    refund_book(root, day, t, data, tables)
     if t == 1:
         write(
             root / "Desk/Operating guide.md",
@@ -110,7 +134,10 @@ Price changes are issued by correspondence with a separate Registry receipt sche
         # Long files cover dated operating decisions. Relevant clauses sit inside the same departmental series.
         for i in range(238):
             write(
-                root / "Records" / SITES[i % 6] / f"Minute {i:03}.md",
+                root
+                / "Records"
+                / SITES[i % 6]
+                / f"{('Receiving diary', 'Inspection exception', 'Commercial correspondence', 'Warranty deposition', 'Carrier dispatch ledger', 'Settlement hearing')[i % 6]} - docket {i:04}.md",
                 "\n\n".join(archive_note(i, 48 if i < 88 else 8)),
             )
         for i in range(96):
@@ -179,13 +206,12 @@ Price changes are issued by correspondence with a separate Registry receipt sche
                     root
                     / "Correspondence"
                     / SITES[thread % 6]
-                    / f"{thread:03}-{n:02}.eml",
+                    / f"{HEADS[thread % 8]} - consignment {thread:04} - dispatch {n:03}.eml",
                     f"H-{thread:03}-{n:02}",
                     f"H-{thread:03}",
                     "records",
                     subject,
-                    "Procurement EQ-26 / inherited terminal correspondence.\n"
-                    + "\n".join(archive_note(thread * 14 + n, 3)[1:]),
+                    historic_letter(thread, n, SITES[thread % 6]),
                     ref=f"H-{thread:03}-{max(0, n - 1):02}",
                 )
         for i, c in enumerate(CASES):
@@ -345,7 +371,7 @@ Price changes are issued by correspondence with a separate Registry receipt sche
                 signer = r["operator"]
                 status = "SIGNED"
                 if seq == 4:
-                    if r["kind"] == "late":
+                    if r["kind"] == "late" and not held_by_panel(r):
                         cutoff = "09-12T12:00:01Z"
                     if r["kind"] == "unsigned":
                         signer = ident("OP", r["case"], "old")
@@ -362,8 +388,7 @@ Price changes are issued by correspondence with a separate Registry receipt sche
                     else thread,
                     "registrar" if seq == 5 else "commercial",
                     f"{thread} / {'replacement quotation' if seq != 5 else 'further correspondence'}",
-                    f"Instrument {attach}, scope list in the corresponding signed schedule. Project EQ-27.\n\n{operation} / sequence {seq}. The addressee should use the acceptance clock, not this message order. Commercially protected batches remain in force.\n\n"
-                    + archive_note(i + seq, 2)[1],
+                    commercial_letter(r, seq, operation, attach),
                     ref=message_id(r, seq - 1),
                 )
                 registry.append(("EQ-27", msg, attach, cutoff, status, signer))
@@ -371,9 +396,10 @@ Price changes are issued by correspondence with a separate Registry receipt sche
                     (
                         "EQ-27",
                         attach,
-                        origin,
-                        "commercial",
-                        origin.replace("R02", f"R0{seq}"),
+                        offer(r["case"], int(origin[-3:])),
+                        product(int(origin[-3:])),
+                        drawing(r),
+                        f"R0{seq}",
                         str(r["offer"] if seq == 3 else r["amended"]),
                     )
                 )
@@ -403,8 +429,9 @@ Price changes are issued by correspondence with a separate Registry receipt sche
                         (
                             "project",
                             "annex",
-                            "original",
-                            "family",
+                            "offer_title",
+                            "product_description",
+                            "drawing",
                             "replacement",
                             "box_price",
                         ),
@@ -438,7 +465,13 @@ Price changes are issued by correspondence with a separate Registry receipt sche
                     p,
                     r["note"],
                     r["bank"],
-                    r["refund"] if p == "EQ-27" else ident("REF", r["case"], 26),
+                    (
+                        ident("REF", CASES[(CASES.index(r["case"]) + 1) % len(CASES)])
+                        if rerouted(r)
+                        else r["refund"]
+                    )
+                    if p == "EQ-27"
+                    else ident("REF", r["case"], 26),
                 )
                 for r in data
                 for p in ("EQ-26", "EQ-27")
@@ -508,6 +541,44 @@ Price changes are issued by correspondence with a separate Registry receipt sche
             ],
         )
     if t == 7:
+        board = []
+        for index, row in enumerate(data):
+            if (
+                index % 8 == 0
+                or row["key"] == REOPEN
+                or row["case"] == "N07-B"
+                and row["key"].endswith("L011")
+            ):
+                board.append(
+                    (
+                        "EQ-27",
+                        ident("ANN", "cost referral", row["key"]),
+                        ident("DR", "witness docket", row["key"]),
+                        offer(row["case"], int(row["key"][-3:])),
+                        "RECOMMENDED",
+                    )
+                )
+        tables(
+            day / "Committee/Referral attachment ledger.xlsx",
+            [
+                (
+                    "Referrals",
+                    ("project", "referral", "witness", "offer_title", "proposal"),
+                    board,
+                )
+            ],
+        )
+        write(
+            day / "Committee/Unsigned recommendation for pooled release.md",
+            """Secretariat circulation for comment, not expenditure authority.
+
+The procurement working group recommends a pooled reopening of the cost referrals listed in the attachment ledger. The repeated offer titles reflect paired installation assemblies. Each referral carries its own witness docket so the chair can approve one assembly and decline the adjacent article without disturbing its settled quantities.
+
+The group considered it cheaper to update every outstanding estimate in the same exercise. Treasury objected that the proposed course could reopen previously signed positions for which there was no individual appropriation. The objection was reserved for the chair. Until a signed disposition is issued, value the base package on the operative commercial terms and prepare a working copy of the affected schedule. Do not send a notice or alter the recorded recommendation on the strength of this circulation.
+
+The referral ledger identifies the physical witness used by the engineering panel. For any later authorized case, match the witness to its drawing in the allocation book, and the drawing to the original quotation in the installation concordance. A similar family caption, the next exhibit number or a shared commercial message does not extend the referral to another line.""",
+        )
+
         write(
             day / "Capacity and valuation minute.md",
             "North Fabrication A and B draw on a single certified facility. Choose at most one. Other A/B pairs use independent capacity. Lot C is still on standstill. Use each issued gross less its own surviving credit; the planning quantity changes MAT-0012 only on B positions.",
@@ -520,7 +591,7 @@ Price changes are issued by correspondence with a separate Registry receipt sche
             [
                 (
                     8,
-                    f"DEC-18 / signed limited reopening. Instrument RO-0018 corrects only {REOPEN}. Its unlocked part is now USD {r['pack'] * 0.24:.2f} per purchase box. Original protected quantity and all other signed valuations remain in force.",
+                    f"DEC-18 / signed limited reopening. The pooled recommendation is declined. Instrument {reopening_instrument()} authorizes only referral {ident('ANN', 'cost referral', REOPEN)} from the preceding committee ledger. All other referrals retain the signed valuation. Its unlocked part is now USD {r['pack'] * 0.24:.2f} per purchase box. Original protected quantity and all other signed valuations remain in force.",
                 ),
                 (
                     32,

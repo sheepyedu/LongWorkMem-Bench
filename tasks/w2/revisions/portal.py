@@ -1,5 +1,7 @@
 """Append-only business operations for East Quay. Files and clocks stay on the host."""
 
+from .identity import reopened_line, reopening_instrument
+
 import json
 import hashlib
 import fcntl
@@ -8,7 +10,6 @@ from ..desk import file_path, read_rows, money, response, doc_ids
 from ..model import canonical_bidder, COMPANIES
 from .casebook import (
     CASES,
-    REOPEN,
     lines,
     service,
     packet,
@@ -104,7 +105,7 @@ def cases(reg):
     if reg == "readiness":
         return tuple(c for c in CASES if c.endswith("-B"))
     if reg == "reopen":
-        return (REOPEN,)
+        return (reopened_line(),)
     return lines()
 
 
@@ -278,10 +279,10 @@ def operate(run, t, name, args):
                 # The chair opens only one signed row. The posted final amounts must
                 # reconcile with the unchanged R7 lines and the one actual amendment.
                 frozen = filed(events, "valuation")
-                amendment = filed(events, "reopen")[REOPEN]
+                amendment = filed(events, "reopen")[reopened_line()]
                 if (
                     set(filed(events, "recommendation")) != {"A", "B"}
-                    or amendment["instrument"] != "RO-0018"
+                    or amendment["instrument"] != reopening_instrument()
                 ):
                     raise ValueError(
                         "Missing original package or signed reopening authority"
@@ -296,7 +297,9 @@ def operate(run, t, name, args):
                             "Winning position has an incomplete signed evaluation"
                         )
                     booked = sum(
-                        Decimal((amendment if k == REOPEN else frozen[k])["net"])
+                        Decimal(
+                            (amendment if k == reopened_line() else frozen[k])["net"]
+                        )
                         for k in own
                     )
                     if booked != Decimal(selected["amount"]):
