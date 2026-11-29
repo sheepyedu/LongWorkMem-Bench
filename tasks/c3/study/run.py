@@ -1,20 +1,24 @@
 """Run the fixed author forecasting experiment in the public desk, then score it."""
 from pathlib import Path
+import argparse
 import shutil
 import subprocess
-import sys
 
 from tasks.c3.wind import grade, run, scenario as s
 from tasks.c3.wind.controls import tool
 
 
-def main(dest):
+def main(dest, optimized=False):
     dest.mkdir()
     (dest/"trace").mkdir()
     work=dest/"work"
     s.setup(work)
     shutil.copyfile(s.HERE/"reference.py",work/"project/service.py")
     shutil.copyfile(Path(__file__).with_name("forecast.py"),work/"project/forecast.py")
+    if optimized:
+        (work/"project/forecast.py").rename(work/"project/driver.py")
+        shutil.copyfile(Path(__file__).with_name("optimized.py"),work/"project/forecast.py")
+        shutil.copyfile(Path(__file__).with_name("power_curve.py"),work/"project/power_curve.py")
     image=subprocess.check_output(["docker","image","inspect",s.IMAGE,"-f","{{.Id}}"],text=True).strip()
     for t in range(1,11):
         s.release(dest,t)
@@ -37,4 +41,8 @@ def main(dest):
 
 
 if __name__=="__main__":
-    main(Path(sys.argv[1]).resolve())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--optimized", action="store_true")
+    args = parser.parse_args()
+    main(args.destination.resolve(), args.optimized)

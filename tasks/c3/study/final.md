@@ -1,4 +1,6 @@
-# C3 final calibration · v3.0
+# C3 calibration · v3.0
+
+This is the archived v3.0 calibration, reproducible at commit `2b13575`. [Current accuracy study](accuracy.md)
 
 Two runnable CPU forecasting services reached the mid-80s on the ten-shift annual-source desk. The site-specific wind-curve model scored **86.38/100** (46.42/60 forecast, 39.96/40 engineering). The existing pooled Ridge/PCA control scored **86.20/100**, and an empty submission scored zero. These are scripted author runs. The small difference between the two working services leaves model-to-model discrimination open. The earlier DeepSeek trial used v2.
 

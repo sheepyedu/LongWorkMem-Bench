@@ -12,7 +12,7 @@ from tasks.c3.study import window_study
 from tasks.c3.wind import scenario as s
 
 DEV=("2024-06-10","2024-07-08","2024-07-29","2024-08-19")
-CHECK=("2024-10-24","2024-11-12","2024-12-02","2024-12-23")
+CHECK=("2024-10-28","2024-11-12","2024-12-02","2024-12-23")
 
 
 def paired(records,origin,pack):

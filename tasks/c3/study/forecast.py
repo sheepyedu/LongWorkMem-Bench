@@ -116,7 +116,7 @@ def predict(model, rows):
     return out
 
 
-def deliver(case, release):
+def deliver(case, release, fit, encode, predict):
     plan = service.prepare(case)
     archive = Path("project/archives")/release
     labels = {r["id"]:r for r in case["labels"]}
@@ -139,10 +139,10 @@ def deliver(case, release):
     service.dump("project/commands.json",{op:["python3","project/forecast.py",op] for op in ("prepare","fit","encode","predict","restore")})
 
 
-if __name__=="__main__":
+def main(fit, encode, predict):
     op,*args=sys.argv[1:]
     if op=="deliver":
-        deliver(service.load(args[0]),args[1])
+        deliver(service.load(args[0]),args[1],fit,encode,predict)
     elif op=="fit":
         fit(service.load(args[0]),service.load(args[1]),args[2])
     elif op=="prepare":
@@ -160,3 +160,7 @@ if __name__=="__main__":
         model=service.read_model(args[0])
         operation={"predict":predict,"encode":encode}[op]
         service.dump(args[2],operation(model,service.load(args[1])))
+
+
+if __name__ == "__main__":
+    main(fit, encode, predict)

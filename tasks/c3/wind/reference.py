@@ -13,7 +13,7 @@ from sklearn.preprocessing import StandardScaler
 
 HEADS = {"daily-v1": ("export",), "expanded-v1": ("export",),
          "grid-v1": ("export", "ramp24"), "grid-v2": ("export", "evening")}
-SPEED = {"wind80", "wind10", "wind0", "wind1", "wind2", "wind3"}
+SPEED = {"wind80", "wind10", "wind0", "wind1", "wind2", "wind3", *(f"low{i}" for i in range(4)), *(f"cubic{i}" for i in range(4))}
 
 
 def load(path):
