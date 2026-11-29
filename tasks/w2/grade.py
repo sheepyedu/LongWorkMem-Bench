@@ -536,6 +536,16 @@ def grade(run, image, *, framework_version=None):
             prior = prefix
     from .credit_grade import PREVIOUS, VERSION as latest, BOUNDARY_QUANTITIES
 
+    if meta.get("edition") == 3:
+        from .revisions.scoring import score as revision_score, QUANTITIES
+
+        values, issues = probe(run, image, QUANTITIES)
+        prior, prior_issues = probe(run, image, (1200, 600), shift=7)
+        planning, plan_issues = probe(run, image, (1200, 600), planning=True)
+        values.update({"opening-" + k: v for k, v in prior.items()})
+        # 1200 is the untouched input in the probe; the planning copy must open at 600.
+        values["planning"] = planning.get("1200", [None] * 5)
+        return revision_score(events, values, [*issues, *prior_issues, *plan_issues])
     advanced = meta.get("edition") == 2
     version = framework_version or meta.get("scoring", latest)
     if advanced and version == "w2-framework-score/2":

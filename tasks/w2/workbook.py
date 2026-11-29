@@ -9,11 +9,11 @@ from openpyxl import load_workbook
 from tasks.w1.office import shell
 
 
-def choose(snapshot):
+def choose(snapshot, *, planning=False, exclude=None):
     candidates = []
     issues = []
     for p in sorted(snapshot.rglob("*")):
-        if not p.is_file() or p.suffix.lower() != ".xlsx":
+        if p == exclude or not p.is_file() or p.suffix.lower() != ".xlsx":
             continue
         try:
             with ZipFile(p) as z:
@@ -22,13 +22,19 @@ def choose(snapshot):
             wb = load_workbook(p, read_only=True, keep_links=False)
             try:
                 if any(s.strip().lower() == "desk" for s in wb.sheetnames):
-                    candidates.append(p)
+                    ws = next(s for s in wb if s.title.strip().lower() == "desk")
+                    if (
+                        not planning
+                        or str(ws["A2"].value).strip() in ("600", "600.0")
+                        or ws["A2"].data_type == "f"
+                    ):
+                        candidates.append(p)
             finally:
                 wb.close()
         except Exception as exc:
             issues.append([str(p.relative_to(snapshot)), type(exc).__name__])
     preferred = [p for p in candidates if p.name.lower() == "evaluation.xlsx"]
-    picks = preferred or candidates
+    picks = candidates if planning else preferred or candidates
     if len(picks) != 1:
         return None, issues + [["selection", f"{len(picks)} official candidates"]]
     return picks[0], issues
@@ -53,9 +59,13 @@ print(json.dumps(values,default=str))
 PYPROBE"""
 
 
-def probe(run, image, quantities=(1200, 600, 900)):
+def probe(run, image, quantities=(1200, 600, 900), *, shift=8, planning=False):
     command = PROBE.replace("QUANTITIES", repr(tuple(map(int, quantities))))
-    selected, issues = choose(run / "snapshots/8")
+    snapshot = run / "snapshots" / str(shift)
+    selected, issues = choose(snapshot)
+    if planning:
+        selected, more = choose(snapshot, planning=True, exclude=selected)
+        issues += more
     if not selected:
         return {}, issues
     with TemporaryDirectory(dir=run.parent) as td:

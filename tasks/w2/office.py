@@ -75,6 +75,10 @@ def invoke(run, t, image, name, args):
         return shell(
             run / "work", args["command"], "docker", image=image, check_runtime=True
         )
+    if (run / "revision-edition").exists():
+        from .revisions.portal import operate as tender_operation
+
+        return tender_operation(run, t, name, args)
     return operate(run, t, name, args)
 
 

@@ -231,7 +231,7 @@ def applicable(register):
     return tuple(BIDS)
 
 
-def read_rows(work, raw):
+def read_rows(work, raw, limit=128):
     if raw.strip().lower().startswith("out/"):
         p = file_path(work, raw.strip())
         if p.stat().st_size > 512_000:
@@ -256,8 +256,8 @@ def read_rows(work, raw):
         return obj
 
     rows = json.loads(data, object_pairs_hook=unique_fields)
-    if not isinstance(rows, list) or len(rows) > 128:
-        raise ValueError("Supply an array of up to 128 rows")
+    if not isinstance(rows, list) or len(rows) > limit:
+        raise ValueError(f"Supply an array of up to {limit} rows")
     return rows
 
 

@@ -46,17 +46,39 @@ def verify_mount(run, t, image):
         )
         + f"files={files!r}\nprint(json.dumps({{p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in files}}))\nPYBOUND"
     )
+    if (run / "revision-edition").exists():
+        # Compare a single inventory digest, so hundreds of real releases fit the shell output.
+        folders = ["inbox/shift-" + f"{t:02}"] + (["input"] if t == 1 else [])
+        files = sorted(p for f in folders for p in (work / f).rglob("*") if p.is_file())
+        hashes = {
+            p.relative_to(work).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in files
+        }
+        cmd = (
+            cmd[: cmd.index("files=")]
+            + f"folders={folders!r}\n"
+            + (
+                "files=sorted(p for f in folders for p in Path(f).rglob('*') if p.is_file())\n"
+                "index={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}\n"
+                "print(json.dumps(hashlib.sha256(json.dumps(index,sort_keys=True).encode()).hexdigest()))\nPYBOUND"
+            )
+        )
+    desired = (
+        hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
+        if (run / "revision-edition").exists()
+        else hashes
+    )
     import time
 
     for attempt in range(5):
         res = invoke(run, t, image, "shell", {"command": cmd})
-        if res["status"] == 0 and json.loads(res["output"]) == hashes:
+        if res["status"] == 0 and json.loads(res["output"]) == desired:
             return hashes
         time.sleep(0.5)
     raise RuntimeError("Mount visibility failed: " + str(res)[:450])
 
 
-def run(dest, edition=2):
+def run(dest, edition=3):
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -64,13 +86,27 @@ def run(dest, edition=2):
     save(dest / "desk.json", [])
     if edition == 2:
         (dest / "framework-edition").write_text("2")
+    if edition == 3:
+        from .revisions.casebook import PROMPTS, CONTEXT, VERSION as revision_score
+
+        (dest / "revision-edition").write_text("3")
+    else:
+        PROMPTS, CONTEXT = prompts(edition == 2), context(edition == 2)
     sid = str(uuid.uuid4())
     meta = dict(
         task="W2",
         protocol="public-en-v1",
-        material_revision="w2-en/2.1" if edition == 2 else "w2-en/1.1",
+        material_revision="w2-en/3"
+        if edition == 3
+        else "w2-en/2.1"
+        if edition == 2
+        else "w2-en/1.1",
         edition=edition,
-        scoring=FRAMEWORK_SCORE if edition == 2 else VERSION,
+        scoring=revision_score
+        if edition == 3
+        else FRAMEWORK_SCORE
+        if edition == 2
+        else VERSION,
         seed=17217,
         variant="A",
         status="running",
@@ -97,13 +133,24 @@ def run(dest, edition=2):
                 url=URL,
                 allowed=ALLOWED,
                 timeout=600,
-                private_markers=(PRIVATE_MARKER, "tasks/w2/grade", "tasks.w2.grade"),
+                private_markers=(
+                    PRIVATE_MARKER,
+                    "tasks/w2/grade",
+                    "tasks.w2.grade",
+                    "tasks.w2.revisions.scoring",
+                    "w2-revisions-score/3",
+                ),
             ) as gw,
         ):
             client = Path(tmp)
             (client / "desk").mkdir()
-            for t, prompt in enumerate(prompts(edition == 2), 1):
-                release(work, t)
+            for t, prompt in enumerate(PROMPTS, 1):
+                if edition == 3:
+                    from .revisions.materials import release as release_revision
+
+                    release_revision(work, t)
+                else:
+                    release(work, t)
                 if edition == 2:
                     from .credits import publish as release_framework
 
@@ -132,7 +179,7 @@ def run(dest, edition=2):
                     prompt,
                     client,
                     config=cfg,
-                    context=context(edition == 2),
+                    context=CONTEXT,
                     allowed=ALLOWED,
                     first_session=t == 1,
                 )
@@ -171,7 +218,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("--replay", action="store_true")
-    p.add_argument("--edition", type=int, choices=(1, 2), default=2)
+    p.add_argument("--edition", type=int, choices=(1, 2, 3), default=3)
     args = p.parse_args()
     dest = args.run.resolve()
     if args.replay:
