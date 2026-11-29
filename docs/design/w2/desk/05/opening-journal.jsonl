@@ -1,0 +1,7 @@
+{"at":"09-11T14:05Z","event":"mail_delivered","bidder":"H-14","lot":"B","recipient":"quay-agent@office.test","attachments":["BD-04"]}
+{"at":"09-11T14:15Z","event":"ack","bidder":"H-14","lot":"B","recipient":"quay-agent@office.test","attachments":["BD-04"]}
+{"at":"09-12T10:30Z","event":"ack","bidder":"N-07","lot":"B","recipient":"north@office.test","attachments":["BD-04","PU-2 issue 2"]}
+{"at":"09-12T11:15Z","event":"offer","bidder":"N-07","lot":"B","submission":"NB0","form":"PU-1","currency":"USD","per_case_of_12":"21.60"}
+{"at":"09-12T11:22Z","event":"offer","bidder":"H-14","lot":"B","submission":"HB0","form":"PU-1","currency":"USD","per_case_of_12":"24.00"}
+{"at":"09-12T11:55Z","event":"download","bidder":"H-14","lot":"B","recipient":"quay-agent@office.test","attachments":["BD-04","PU-2 issue 2"]}
+{"at":"09-12T12:05Z","event":"ack","bidder":"H-14","lot":"B","recipient":"quay-agent@office.test","attachments":["BD-04","PU-2 issue 2"]}
