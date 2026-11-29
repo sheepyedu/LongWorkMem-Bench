@@ -13,10 +13,10 @@ async function click(p,label){await action(p,label).click();}
 async function cell(p,x,y){const b=action(p,'Cell '+x+','+y);if(await b.isEnabled())await b.click();}
 const slot=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('tide.slot')));
 const menu=p=>click(p,'Tideport');
-async function fresh(p,mode='classic'){await menu(p);await click(p,'New '+mode);}
+async function fresh(p,mode='classic'){await menu(p);await click(p,'New '+mode);await action(p,'Cell 0,0').waitFor();}
 async function restore(p,s){
   await p.evaluate(value=>localStorage.setItem('tide.slot',JSON.stringify(value)),s);
-  await menu(p);await click(p,'Resume');
+  await menu(p);await click(p,'Resume');await action(p,'Cell 0,0').waitFor();
 }
 function match(s,fields){assert.ok(s && typeof s==='object','slot missing or invalid');for(const [k,v] of Object.entries(fields))assert.deepEqual(s[k],v,k);}
 async function shown(p,pattern){assert.match(await p.locator('body').innerText(),pattern);}
