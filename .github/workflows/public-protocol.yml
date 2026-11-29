@@ -25,6 +25,7 @@ jobs:
           python -m tasks.c3.wind.controls "$RUNNER_TEMP/c3-controls"
       - run: |
           docker build -t longworkmem-office:1 -f tasks/w1/Office.Dockerfile .
+          W5_TEST_DOCKER=1 W5_TEST_ROOT="$RUNNER_TEMP" python -m unittest discover -s tasks/w5/tests -t . -v
           docker build -t longworkmem-tender:1 -f tasks/w2/Tender.Dockerfile tasks/w2
           W2_TEST_DOCKER=1 W2_TEST_ROOT="$RUNNER_TEMP" python -m unittest discover -s tasks/w2/tests -t . -v
           docker build -t longworkmem-release:1 -f tasks/w4/Release.Dockerfile tasks/w4

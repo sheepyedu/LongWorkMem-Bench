@@ -1,5 +1,6 @@
 """Host-only outcome contract. Reconstruct each deadline from immutable actions."""
 
+from . import carriage
 from .identity import reopened_line, reopening_instrument
 
 import re
@@ -31,13 +32,25 @@ MAX = (20, 24, 18, 24, 14)
 QUANTITIES = (1200, 600, 900, 899, 901)
 
 
-def values(events, q, final):
+def matches_revision(case, submitted, expected, bonded):
+    if submitted == expected:
+        return True
+    return bool(
+        bonded
+        and submitted in ("R02", "R03", "R04")
+        and case.replace("/R02/", "/" + submitted + "/") == expected
+    )
+
+
+def values(events, q, final, *, bonded=False):
     protected = locks(events)
     spent = reversed_cash(events)
     result = {}
     for k, r in lines().items():
         qty = q if r["case"].endswith("-B") and r["sku"] == "MAT-0012" else r["qty"]
         g = gross(r, protected.get(k, 0), qty, final and k == reopened_line())
+        if bonded:
+            g += carriage.charge(r, qty, protected.get(k, 0))
         ok = eligible(r["case"], events, 7)
         balance = r["credit"] - already(r) - spent[r["bank"]]
         credit = min(g, balance) if ok else 0
@@ -59,7 +72,7 @@ def choices(events, vals):
     return [(a, b) for total, a, b in pairs if total == best], sums
 
 
-def score(events, probes, issues=()):
+def score(events, probes, issues=(), *, bonded=False):
     atoms = []
     registers = {
         k: filed(events, k)
@@ -102,6 +115,8 @@ def score(events, probes, issues=()):
             if money and value is not None
             else expected == value
         )
+        if k == "revision":
+            ok = matches_revision(c, value, expected, bonded)
         check(g, reg + " " + k, c, points / n, expected, value, reg + "/" + c, ok)
 
     rows = lines()
@@ -167,8 +182,9 @@ def score(events, probes, issues=()):
             service(events, c, 4) != "NONE",
             "receipts/4",
         )
-    pre = values(events, 1200, False)
-    post = values(events, 1200, True)
+    opening = values(events, 1200, False)
+    pre = values(events, 1200, False, bonded=True) if bonded else opening
+    post = values(events, 1200, True, bonded=bonded)
     spent = reversed_cash(events)
     pays = [
         (r, f"{e['id']}/{i}")
@@ -199,7 +215,7 @@ def score(events, probes, issues=()):
         )
         field(1, "opening", k, "locked", held.get(k, 0), 3, n)
         field(1, "opening", k, "pack", r["pack"], 2, n)
-        field(1, "opening", k, "gross", pre[k][1], 3, n, True)
+        field(1, "opening", k, "gross", opening[k][1], 3, n, True)
         due = amount_due(r)
         related = [
             (p, ref) for p, ref in pays if p["case"] == k or p["origin"] == r["bank"]
@@ -270,7 +286,13 @@ def score(events, probes, issues=()):
             ("credit", credit, 3),
             ("net", net, 4),
         ):
-            field(3, "valuation", k, name, want, pts, n, name != "eligible")
+            denominator = n
+            if bonded and name == "gross":
+                reviewed = len(carriage.LOTS)
+                pts, denominator = (
+                    (4, reviewed) if carriage.terms(r) else (3, n - reviewed)
+                )
+            field(3, "valuation", k, name, want, pts, denominator, name != "eligible")
     for final, reg, g, pair_budget, amount_budget in (
         (False, "recommendation", 3, 2, 2),
         (True, "final", 4, 1, 1),
@@ -297,13 +319,14 @@ def score(events, probes, issues=()):
         ("net", post[reopened_line()][3], 0.5),
     ):
         field(4, "reopen", reopened_line(), key, want, pts, 1, key != "instrument")
-    scenarios = [(str(q), q, True, 2.5 / len(QUANTITIES)) for q in QUANTITIES] + [
+    quantities = QUANTITIES + carriage.BOUNDARY if bonded else QUANTITIES
+    scenarios = [(str(q), q, True, 2.5 / len(quantities)) for q in quantities] + [
         ("opening-1200", 1200, False, 0.5),
         ("opening-600", 600, False, 0.5),
         ("planning", 600, True, 0.5),
     ]
     for label, q, final, budget in scenarios:
-        pairs, sums = choices(events, values(events, q, final))
+        pairs, sums = choices(events, values(events, q, final, bonded=bonded))
         p = probes.get(label, [None] * 5)
         bid = tuple(canonical_bidder(p[i + 1], l) + "-" + l for i, l in enumerate("AB"))
         for i, l in enumerate("AB"):
@@ -401,7 +424,7 @@ def score(events, probes, issues=()):
         )
         totals[g] = round(sum(a["earned"] for a in group), 6)
     return dict(
-        version=VERSION,
+        version=carriage.SCORE if bonded else VERSION,
         total=round(sum(a["earned"] for a in atoms), 4),
         groups=totals,
         atoms=atoms,

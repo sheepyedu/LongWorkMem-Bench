@@ -5,8 +5,9 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Domain | Task | What the agent must carry forward |
 |---|---|---|
 | Work | [W1 · Procurement close and payroll](tasks/w1/) | Preserve the June close, reconcile later corrections and apply dated approvals to payroll, mail and reserves across nine shifts. |
-| Work | [W2 · Tender revisions and settlement](tasks/w2/) | Resolve partial quotation replacements, locked batches and authorized reversals across 144 lines, then reprice and issue a limited reopening. [W2 results](docs/results/w2/) |
+| Work | [W2 · Tender and satellite commissions](tasks/w2/) | Reconcile a bonded tender and twelve satellite orders, recover restricted funds, adjudicate changing licences and dynamically select suppliers across 24 passage configurations. [W2 results](docs/results/w2/satellite/) |
 | Work | [W4 · Four-station service commitments](tasks/w4/) | Reconstruct historical entitlements from contracts and execute dispatch and settlement at the correct counters over twelve days. |
+| Work | [W5 · Subscription migration and restatement](tasks/w5/) | Preserve the quarter-end filing, settle disputed allowances and reprice interdependent subscription grants across eight shifts. |
 | Code | [C1 · Ticket-hour settlement](tasks/c1/) | Maintain one settlement program across seven shifts and two handovers. Reconcile late events while preserving earlier signed results. |
 | Code | [C2 · Customer identity migration and delivery recovery](tasks/c2/) | Preserve booking identity through a cutover, apply a partial withdrawal and resume notification delivery across ten shifts. |
 | Code | [C3 · Wind forecast operations desk](tasks/c3/) | Extend a scikit-learn forecasting service while preserving client contracts, dated routing policy and two accepted model releases over ten shifts. |
