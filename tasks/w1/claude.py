@@ -16,6 +16,11 @@ def run_claude(run, turn, gw, session, prompt, client, *, config, context, allow
            "DISABLE_ERROR_REPORTING":"1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY":"1",
            "CLAUDE_CODE_ATTRIBUTION_HEADER":"0", "ENABLE_TOOL_SEARCH":"false",
            "NO_PROXY":"127.0.0.1,localhost", "LANG": "en_US.UTF-8"}
+    if "LWM_AUTO_COMPACT_WINDOW" in os.environ:
+        window = int(os.environ["LWM_AUTO_COMPACT_WINDOW"])
+        if not 100_000 <= window <= 1_000_000:
+            raise ValueError("Native auto-compact window must be 100000 to 1000000")
+        env["CLAUDE_CODE_AUTO_COMPACT_WINDOW"] = str(window)
     if compact_percent is not None:
         if type(compact_percent) is not int or not 1 <= compact_percent <= 100:
             raise ValueError("Expected a compaction percentage from 1 to 100")
