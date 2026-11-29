@@ -14,13 +14,15 @@ The original isolated Claude Code subprocess received neither an auto-compact-wi
 ## Changes and verification
 
 - The local variance runner now passes an explicit 200,000-token window to the isolated Claude Code process. The endpoint, 32,000-token output reservation, task inputs, public seed and graders remain as recorded. This is an experiment setting.
-- The supervisor waits for the original batch lock and runs up to eight English sessions. It preserves scored slots and stores new attempts under a separate recovery directory. Only original failures matching the recorded window error are automatically eligible. Runtime source revision and compaction window are recorded per new slot.
+- For normal recovery, the supervisor waits for the original batch lock. For a live handoff, the predecessor must defer all unclaimed slots; each still-running predecessor occupies one of the eight worker slots until it terminates. It preserves scored slots and stores new attempts under a separate recovery directory. Only original failures matching the recorded window error are automatically eligible. Runtime source revision and compaction window are recorded per new slot.
 - S5 uses the same local gateway with a fixed public seed, one persistent session, 24 league deals and 14 review deals. The score is taken after host replay of all 38 terminal receipts. Partial runs have no score.
-- The two recovery regressions cover the 112-slot schedule, S5 partial progress, archive preservation, repeat launches and exclusion of unrelated failures. All 13 S5 tests passed locally. Both recovery tests passed on the four-GPU host.
+- The recovery regressions cover the 112-slot schedule, S5 partial progress, archive preservation, repeat launches and exclusion of unrelated failures. All 13 S5 tests passed locally. Both recovery tests passed on the four-GPU host.
 - The dashboard shows the compaction policy per slot and separates variance by policy when a task has scored samples under both. Treat pooled variance in a mixed cohort as descriptive only.
 
 ### Native client control on the four-GPU host
 
 In a paired local fixture returning the same increasing synthetic token usage, the original configuration ran all 26 turns without compaction (52 messages in the last request). The same CLI with the explicit window emitted an automatic compaction boundary on turn 13 (reported pre-compaction usage 170,023). The summary request had 24 messages; the next work request had four messages and succeeded. This verifies the client mechanism without GPU inference. It is separate from field validation of real SGLang requests and task scores.
+
+At 22:42 Beijing, the live handoff reported eight active sessions including two original sessions, 112 slots and 19 scored. S5/01 was in progress on the local Qwen service, public seed 17217, with HTTP 200 on its first two real requests. The 112-slot snapshot was accepted by the existing dashboard.
 
 Pending field verification: observe native compaction followed by a successful request, inspect the first repaired long session and its grade, then check the final count of usable runs. Original zero-score outcomes, incomplete sessions and infrastructure errors must stay distinguishable.

@@ -1,6 +1,7 @@
 """Run 16 independent English sessions per task, alternating tasks in eight slots."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from datetime import UTC, datetime
 import fcntl
 import json
@@ -152,9 +153,15 @@ def window_failure(dest):
 
 def supervise(root, retry_setup=False, recover_window=False, handoff=False):
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
-    lockname = "recovery.lock" if handoff else "batch.lock"
-    with (root / lockname).open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX if retry_setup or recover_window else fcntl.LOCK_EX | fcntl.LOCK_NB)
+    if handoff and not recover_window:
+        raise ValueError("Live handoff requires window recovery")
+    with ExitStack() as opened:
+        if recover_window:
+            recovery_lock = opened.enter_context((root / "recovery.lock").open("a"))
+            fcntl.flock(recovery_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if not handoff:
+            lock = opened.enter_context((root / "batch.lock").open("a"))
+            fcntl.flock(lock, fcntl.LOCK_EX if retry_setup or recover_window else fcntl.LOCK_EX | fcntl.LOCK_NB)
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         batch = root / "batch.json"
         if batch.exists() and read(batch)["revision"] != revision and not (retry_setup or recover_window):
@@ -165,8 +172,6 @@ def supervise(root, retry_setup=False, recover_window=False, handoff=False):
             save(batch, {**read(batch), "recovery_revision":revision})
         work = list(jobs())
         if handoff:
-            if not recover_window:
-                raise ValueError("Live handoff requires window recovery")
             # Only the six-task predecessor may still own workers. All other old
             # slots must already be terminal or explicitly deferred by its owner.
             active = []

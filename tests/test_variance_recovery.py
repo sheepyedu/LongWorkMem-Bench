@@ -23,6 +23,13 @@ class VarianceRecovery(unittest.TestCase):
             self.assertEqual((row["turns"], row["plannedTurns"], row["score"]), (5, 38, None))
             self.assertIsNone(batch.report(root)["summary"][-1]["variance"])
 
+    def test_handoff_refuses_unclaimed_legacy_slot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "has not deferred"):
+                batch.supervise(root, recover_window=True, handoff=True)
+            self.assertFalse((root / "recovery").exists())
+
     def test_only_window_failures_are_retried_and_original_is_preserved(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
