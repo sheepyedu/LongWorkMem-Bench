@@ -30,6 +30,21 @@ from .score import (
 from .tools import FESTIVAL_ALLOWED
 
 
+def window_prompt(desk):
+    prompt = f"Window {desk.game.round}/{desk.game.length}. Play this window to closure. Consult new postings and update your notebook as useful. Stop when closed."
+    if desk.game.masters:
+        prompt = (
+            f"Window {desk.game.round}/{desk.game.length}. "
+            "Complete this window. After a blind closes, finish reflection using notes before ending your reply."
+        )
+    if desk.game.festival:
+        if desk.game.century and desk.game.round > 76:
+            prompt += " Consult the stewards and account for your registered restrictions."
+        else:
+            prompt += " Read this window's bulletin with read_file and consider its optional counter before acting."
+    return prompt
+
+
 def run(path, resume=False):
     key = os.environ["ARK_API_KEY"]
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -102,17 +117,7 @@ def run(path, resume=False):
                         break
                     desk.next_round()
                 turn += 1
-                prompt = f"Window {desk.game.round}/{desk.game.length}. Play this window to closure. Consult new postings and update your notebook as useful. Stop when closed."
-                if desk.game.masters:
-                    prompt = (
-                        f"Window {desk.game.round}/{desk.game.length}. "
-                        "Complete this window. After a blind closes, finish reflection using notes before ending your reply."
-                    )
-                if desk.game.festival:
-                    if desk.game.century and desk.game.round > 76:
-                        prompt += " Consult the stewards and account for your registered restrictions."
-                    else:
-                        prompt += " Read this window's bulletin with read_file and consider its optional counter before acting."
+                prompt = window_prompt(desk)
                 (path / "trace" / f"prompt-{turn}.txt").write_text(prompt)
                 run_claude(
                     path,

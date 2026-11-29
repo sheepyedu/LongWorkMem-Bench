@@ -13,10 +13,11 @@ MODEL = "gpt-6.1-sol"
 
 
 class Client:
-    def __init__(self, run, model=MODEL, effort="low"):
+    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None):
         self.run = run
         self.model = model
         self.effort = effort
+        self.provider_url = provider_url
         self.sequence = 0
         self.thread = None
 
@@ -34,7 +35,7 @@ class Client:
             source = Path(os.getenv("CODEX_HOME", Path.home() / ".codex"))
             # Only the CLI's login is shared. Never load the operator's hooks,
             # projects, instructions, plugins, or previously recorded conversations.
-            if (source / "auth.json").is_file():
+            if not self.provider_url and (source / "auth.json").is_file():
                 (home / "auth.json").symlink_to(source / "auth.json")
             env = {
                 k: v
@@ -57,6 +58,13 @@ class Client:
             }
             env.update(CODEX_HOME=str(home), HOME=str(root))
             argv = [shutil.which("codex") or "codex", "app-server", "--stdio"]
+            if self.provider_url:
+                env["OPENAI_API_KEY"] = os.environ["OPENAI_API_KEY"]
+                argv.extend(["-c", 'model_provider="experiment"',
+                             "-c", 'model_providers.experiment.name="Experiment endpoint"',
+                             "-c", "model_providers.experiment.base_url=" + json.dumps(self.provider_url),
+                             "-c", 'model_providers.experiment.env_key="OPENAI_API_KEY"',
+                             "-c", 'model_providers.experiment.wire_api="responses"'])
             for feature in (
                 "apps",
                 "plugins",
@@ -146,7 +154,7 @@ class Client:
                     f"Unexpected server request during {method}: {msg.get('method')}"
                 )
 
-    def start(self, context, specs, *, language="zh"):
+    def start(self, context, specs, *, language="zh", seat_instructions=None):
         self.specs = {s["name"]: s for s in specs}
         sandbox = "workspace-write" if specs else "read-only"
         config = dict(
@@ -166,7 +174,7 @@ class Client:
             ],
         )
         if specs:
-            config["developerInstructions"] = (
+            config["developerInstructions"] = seat_instructions or (
                 "The task tools connect to a separate Docker workspace. Their documented permissions apply throughout the shift and after handover. "
                 "Read and write through those tools. The Codex client directory is separate from the business workspace."
             ) if language=="en" else (
