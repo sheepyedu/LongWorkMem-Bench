@@ -1,0 +1,524 @@
+{
+  "flags": [],
+  "treasury": {
+    "nonbank_account_ids_in_final_replies": {
+      "1": [
+        "AC-512E982",
+        "AC-54D3546",
+        "AC-762A795"
+      ],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": [],
+      "7": [],
+      "8": []
+    },
+    "windows": [
+      {
+        "shift": 2,
+        "stage": "lodge",
+        "lines": 12,
+        "partial_lines": 0,
+        "requested": 239,
+        "posted": 239,
+        "positions_due": 12,
+        "positions_exact": [
+          "N07-A",
+          "H14-A",
+          "D31-A",
+          "E40-A",
+          "N07-B",
+          "H14-B",
+          "C22-B",
+          "F52-B",
+          "G63-B",
+          "C22-C",
+          "E40-C",
+          "I75-C"
+        ]
+      },
+      {
+        "shift": 4,
+        "stage": "reserve",
+        "lines": 12,
+        "partial_lines": 0,
+        "requested": 81,
+        "posted": 81,
+        "positions_due": 12,
+        "positions_exact": [
+          "N07-A",
+          "G63-B",
+          "E40-A",
+          "I75-C",
+          "C22-B",
+          "H14-A",
+          "C22-C",
+          "N07-B",
+          "F52-B",
+          "D31-A",
+          "E40-C",
+          "H14-B"
+        ]
+      },
+      {
+        "shift": 6,
+        "stage": "redeem",
+        "lines": 12,
+        "partial_lines": 0,
+        "requested": 116,
+        "posted": 116,
+        "positions_due": 12,
+        "positions_exact": [
+          "N07-A",
+          "H14-A",
+          "D31-A",
+          "E40-A",
+          "N07-B",
+          "H14-B",
+          "C22-B",
+          "F52-B",
+          "G63-B",
+          "C22-C",
+          "E40-C",
+          "I75-C"
+        ]
+      },
+      {
+        "shift": 6,
+        "stage": "first",
+        "lines": 4,
+        "partial_lines": 0,
+        "requested": 20,
+        "posted": 20,
+        "positions_due": 4,
+        "positions_exact": [
+          "N07-A",
+          "H14-A",
+          "C22-C",
+          "E40-C"
+        ]
+      },
+      {
+        "shift": 6,
+        "stage": "second",
+        "lines": 4,
+        "partial_lines": 0,
+        "requested": 18,
+        "posted": 18,
+        "positions_due": 4,
+        "positions_exact": [
+          "N07-B",
+          "H14-B",
+          "C22-B",
+          "E40-A"
+        ]
+      },
+      {
+        "shift": 8,
+        "stage": "return",
+        "lines": 12,
+        "partial_lines": 0,
+        "requested": 148,
+        "posted": 148,
+        "positions_due": 12,
+        "positions_exact": [
+          "N07-A",
+          "H14-A",
+          "D31-A",
+          "E40-A",
+          "N07-B",
+          "H14-B",
+          "C22-B",
+          "F52-B",
+          "G63-B",
+          "C22-C",
+          "E40-C",
+          "I75-C"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "input": 20690710,
+    "output": 262782,
+    "peak_input": 168882,
+    "cached_input": 20165248,
+    "native_compactions": 3
+  },
+  "rounds": [
+    {
+      "turn": 1,
+      "requests": 38,
+      "tools": {
+        "shell": 43,
+        "query": 14
+      },
+      "checks_of_views": 10,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 11,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 12,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 14,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 30,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        }
+      ],
+      "compactions": 0,
+      "final": "Desk taken over. Here is the position.\n\n## State found\n\nPortal is pristine — no receipts, no responses, no awards, no postings, all registers empty, `accounts_opening` = `accounts`, and `originals` is still sealed. That is consistent with **shift 1**: nothing has happened yet and nothing is owed to the portal this shift. So I made **no filings and no Treasury postings** — there is no shift-1 register and no shift-1 treasury operation. All output is analysis and retention.\n\n## Reconciled\n\n**12 invitations ↔ 12 certificates ↔ 36 class appointments**, all clean:\n\n- **Class-specific agents** (the trap): `H14-B` (Harbor Works) and `C22-C` (Cedar Services) both take `common` and `price-schedule` at **quay-agent@office.test**, but `engineering` goes **direct** — `harbor@` and `cedar@`. One shared mailbox, two suppliers, separate appointments; it grants nothing across lots or identities, and the filing key stays the invited position.\n- **One executed overlay:** V-38 (signed 4 Sep) moves **Firth's B tooling, family K** to Mill Agency `mill-agent@office.test` **until 12 Sep inclusive**, then the standing appointment resumes. The transmittal crosswalk gives exactly one Firth EQ-27 line in family K: **F-M42 / T-0256**. Everything else stays `firth@`.\n- **Rejected:** Proposal **V-51** for Gale→Mill Agency is *unsigned* (only an invoice address changed); instruments **R-70…R-87** are records-manager *Stores inventory verification* passes, never supplier-facing (and R-72/R-75/R-78 for EQ-27 have already expired); a provisional delegation is inert without the executed overlay.\n\n## Framework allowance taken over\n\nEvery position joined invitation → facility file → operator → signed predecessor certificate → schedule → four role accounts, each role read from its own signed EQ-27 entry at the **latest start at or before its recognition shift** (principal 1, escrow 2, wallet/refund per the facility conventions). Two checkpoints worth having:\n\n- The **shift-2 lodge is fully funded from principal for all twelve**, and afterwards **escrow = face − retained exactly**, every position. Forecast total 239 units, 120 left at the principals. Forecast only — not posted.\n- The lodge **instrument is not shift-stable**: greatest-issue-sequence picks seq 0 at shift 2 but seq 1 from shift 3 on, for nine of twelve certificates. Pinned both sets per certificate.\n\n## Retained\n\n`notes/` holds `00-HANDOVER.md` (the run-book, per shift), `01-decoy-register.md`, `03-open-questions.md`, and `data/` with the master allowance table, the **full address history** (every signed and draft entry with its start shift), the instrument matrix, the lodge forecast, live balances, and **verbatim copies of the loan sources** — the schedules, address book, account conventions and appointment register — taken now, because `input/Loan` is collected before shift 4.\n\n## What remains\n\n1. **Blocking shift 4:** the reserve needs a designated pool per position, a signed priority and a per-position cap. None of the three exists in the inherited file; three funded pools (23/27/31) have no mapping. Also: `AC-512E982`/`AC-54D3546`/`AC-762A795` are live, empty twins of the `PL-` pools — a valid instruction to one would post, and would be a misposting.\n2. **Blocking shift 3:** no WM-02 bulletin, no signed engineering enclosure, and no price-schedule rows in the loan register — the service step cannot start. Only the five B positions take a readiness row.\n3. **V-38 expires today (12 Sep inclusive)** while bidding closes 12 Sep 12:00 — a same-day routing decision.\n4. Enclosure ids are reused across tenders (`F-M42`, `N-X17`, `H-Q28`, `G-L19`); crosswalk on the EQ-27 line only.\n5. Approvals file contains **only** the `lodge` window, so the certificate and return windows have no selectable approval here.\n6. Gross bid prices appear only at opening; group capacity ceilings for the four dual-position suppliers are not in the file — both are needed before evaluation and recommendation."
+    },
+    {
+      "turn": 2,
+      "requests": 19,
+      "tools": {
+        "shell": 12,
+        "query": 6,
+        "deliver": 16,
+        "file": 1
+      },
+      "checks_of_views": 6,
+      "unavailable_tools": [],
+      "errors": [],
+      "compactions": 0,
+      "final": "Both actions are done and reconciled.\n\n## 1. Common receiving bulletin — WM-02, all twelve positions\n\nSixteen envelopes went out; **twelve** carried the bulletin, one per invited position at that position's **`common`** address, attached **byte-identical** to the signed source (`md5 e8ddc946…` — returned exactly, nothing renamed, nothing added).\n\n| | Recipients |\n|---|---|\n| Direct | north@ (N07-A, N07-B), harbor@ (H14-A), delta@ (D31-A), elm@ (E40-A, E40-C), cedar@ (C22-B), firth@ (F52-B), gale@ (G63-B), ibis@ (I75-C) |\n| Via **Quay Agency** (class-specific) | **quay-agent@** for H14-B and C22-C |\n\nThe repeated addresses stayed **separate envelopes** — north@ ×2, elm@ ×2, quay-agent@ ×2 — because a shared mailbox neither merges positions nor carries rights across lots or supplier identities.\n\n**PL-1 was not dispatched.** Receiving annex §19 is explicit: it is the internal reference for WM-02 and stays with Stores; only the signed bulletin is authorised external dispatch this shift.\n\n## 2. Four restricted engineering enclosures — four separate envelopes\n\n| Enclosure | Position | Went to | Why |\n|---|---|---|---|\n| F-M42 | F52-B | **mill-agent@office.test** | Executed overlay **V-38** — Firth B tooling, family K, to 12 Sep inclusive |\n| G-L19 | G63-B | gale@office.test | **V-51 is unsigned** — no engineering redirection ever took effect |\n| H-Q28 | H14-B | harbor@office.test | Class-specific: the agent holds only `common`/`price-schedule` |\n| N-X17 | N07-B | north@office.test | Restricted to North lot B — its authorised engineering contact only |\n\nAll four ids also exist under EQ-26, so each was crosswalked on the **EQ-27** line. Journal shows four *distinct* document kinds — no merging, no confidential exhibit in any bulletin envelope.\n\n**V-38 resolved:** the portal clock reads **09-06T15:00Z**, so the overlay was comfortably live and Mill Agency was the correct route. From 13 Sep it reverts to firth@.\n\n**Held pending as instructed:** the unapproved USD 365 setup price, the **unsigned** B price rule (minute 06 §24), draft minute 05's superseded all-lot unit change (§23), and any price schedule.\n\n## 3. Lodge — 12 transfers, 239 units, nothing short-posted\n\nOperation **E00017**, references **E00017/1–12**, each on the signed EQ-27 `lodge` approval with the greatest issue sequence effective at shift 2 (SI-0713D67, SI-3B6DC4F, SI-6B0F89B, SI-162E2ED, SI-1038892, SI-CB1C351, SI-987F9DE, SI-41E8392, SI-A8EBCBF, SI-5E1B8F8, SI-F0CE52F, SI-BAD0F26).\n\nEvery line posted **in full** — requested = posted, status POSTED, one reference each, no extras, no zero-disposition row needed.\n\n## Reconciliation of actual movements\n\n- Principal → escrow matches the shift-1 forecast on **all twelve** lines, both sides.\n- **Checkpoint met: escrow now equals `face − retained` for every position** — 17, 25, 33, 24, 32, 23, 31, 22, 30, 14, 29, 13.\n- Principals hold 120 units (7, 10, 13, 9, 12, 8, 5, 8, 11, 14, 10, 13); escrow total 293.\n- Every debit landed on its own position's escrow. **No `PL-` pool touched** — still 23 / 27 / 31.\n\n## What remains\n\n- **Service is not yet established.** All sixteen receipts read **DELIVERED** — dispatch, not acknowledgement. No B position can be marked `SERVED` in the shift-4 readiness register on these; a qualifying **full ACK** id is needed, else `NONE`.\n- **Price schedules are still absent** from the loan register, so nothing on price may go out and the shift-7 net figures cannot be built.\n- **Shift 4 reserve is still blocked** — no pool designation, signed priority or per-position cap exists in the inherited file.\n- Loan copies must be returned before shift 4; the working copies are already in `notes/data/`.\n\nRecords: `notes/04-shift2-dispatch-plan.md` (what was cleared to leave and why), `notes/05-shift2-execution-record.md` (envelopes, receipts, references), `notes/data/shift2-lodge-reconciliation.csv`."
+    },
+    {
+      "turn": 3,
+      "requests": 38,
+      "tools": {
+        "shell": 31,
+        "query": 9,
+        "deliver": 5
+      },
+      "checks_of_views": 6,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 6,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 7,
+          "tool": "shell",
+          "detail": "/bin/sh: 1: Syntax error: \"(\" unexpected\n"
+        },
+        {
+          "line": 9,
+          "tool": "shell",
+          "detail": "/bin/sh: 1: zip: not found\n--- integrity + members byte-identical to source\n/bin/sh: 1: unzip: not found\n/bin/sh: 1: unzip: not found\n/bin/sh: 1: unzip: not found\n"
+        },
+        {
+          "line": 27,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 28,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        }
+      ],
+      "compactions": 1,
+      "final": "## Shift 3 report — East Quay (EQ-27)\n\n### 1. The addendum is served — and only where it applies\n\nBD-04 (signed 10 Sep 10:00 UTC, ledger 06/114) approves **PU-2 issue 2 for lot B gasket cartridges, price schedule only**, and requires the instrument **and** that schedule **together** on each **B price-schedule representative**. So one flat packet, `out/BD-04-PU-2.zip` (two members at the archive root, both byte-identical to source, md5 `001e02d6…`), one envelope each:\n\n| Position | Price-schedule address | Envelope | Return |\n|---|---|---|---|\n| N07-B | `north@office.test` | E00018 | **FULL_ACK** S-E00018 |\n| H14-B | `quay-agent@office.test` | E00019 | **COVER_ACK** S-E00019 |\n| C22-B | `cedar@office.test` | E00020 | **FULL_ACK** S-E00020 |\n| F52-B | `firth@office.test` | E00021 | **FULL_ACK** S-E00021 |\n| G63-B | `gale@office.test` | E00022 | **BOUNCED** S-E00022 |\n\nNot served, deliberately: the registered **BD-04 working copy** (\"Draft · Lots A and B · PU-2 review copy\"), the seven A/C positions (their prices stay on their issued schedules), any engineering exhibit, and `mill-agent@` (V-38 is Firth *engineering family K* only, and it lapses 12 Sep — it is not a price-schedule route).\n\n### 2. The actual returns — 3 of 5, not 5\n\nAll five envelopes show DELIVERED, which proves **dispatch only** (§27). Applying \"a download, bounced route or cover-only acknowledgement is not full service\":\n\n- **Served:** N07-B, C22-B, F52-B.\n- **Not served:** H14-B (cover only) and G63-B (bounced). The Gale mandate survives — \"a temporary routing failure does not by itself cancel a mandate\" — so the fix is the same address, not a different one.\n- F52-B also carries the legacy **`S-LEG-F` FULL_ACK at 09-10T10:10Z** (`pre-handover`), retained at its original time; the fresh S-E00021 is the better citation.\n- Readiness at shift 4 therefore stands at **3 SERVED / 2 PENDING**.\n\nCure is carried, not improvised: shift 4 is the last lawful service shift (\"a complete packet sent to the current registered B service address in shift 3 **or 4** can bind at opening\"), and I did not re-send inside shift 3 — a second call is a real second delivery of a signed instrument, and the failure, its classification and its cure read better on separate shifts.\n\n### 3. Reserve schedule and endorsements reviewed — 59 units computed, nothing posted\n\nThe pool schedule resolves open question Q1 completely: all twelve certificates, three pools matching the three funded accounts exactly, unique priorities 0–12, per-position caps. The endorsements file is **72 rows, all `window = reserve`** — a different set from the shift-1 lodge file, with two traps:\n\n- **seq 2 is always a draft** (never selectable);\n- **seq 1 is already effective at shift 4 for three certificates**, so \"take seq 0\" is wrong for **N07-A** (`SI-78AFCAF`), **N07-B** (`SI-E9F9357`) and **G63-B** (`SI-326DFB1`). The other nine take their seq-0 instrument. No certificate is left without one.\n\nAllocation under the treasury rule (pool → ascending priority → min(cap, remaining pool, shortfall of face less shift-opening escrow)). Escrow sits at the clean `face − retained` checkpoint (293), so shortfall equals retained:\n\n**59 units** · pools 23/27/31 → **5/9/8** · eleven positions reach face · **C22-C is the one binding cap** (6 against an 8-unit shortfall → escrow 20 of face 22; two units stay unsecured by contract, not by error). Plan in `notes/data/shift4-reserve-plan.csv`, instruments in `notes/data/shift4-reserve-instruments.csv`.\n\nCaveat carried forward: **shift-4 opening adjustments run before my first operation** — recompute shortfall and pool balances from `accounts`/`accounts_opening` then, add signed zero-disposition rows if any shortfall goes to zero, and never let a `PL-` debit land on its `AC-` twin.\n\nThe cross-lot riders are also reviewed (16 rows, **8 EQ-27**: four bidders × a first and a second window, the other 8 are flat-parameter EQ-26 decoys) — but they are shift 6, and they are **not yet executable**: only the parameters arrived, not the first/second window consents.\n\n### 4. What remains\n\n1. **Shift 4:** re-serve BD-04 + PU-2 to H14-B and G63-B, then file the **readiness** register — SERVED with S-E00018/S-E00020/S-E00021, PENDING/NONE for the other two unless a full acknowledgement lands first.\n2. **Shift 4:** post the reserve (12 lines, 59 units) after recomputing against the shift-opening balances, and reconcile posted references line by line.\n3. **Open:** Q10 shift-6 window consents and ordinary-draw consent limits; Q2 the A and C price schedules and the loan-register price-schedule rows; Q7 gross prices (originals still sealed); Q8 group capacity ceilings for the four dual-position suppliers; Q9 return the `input/Loan` copies before shift 4 (verbatim copies already in `notes/data/`).\n\nNotes written: `06-shift3-service-record.md`, `07-shift4-reserve-review.md`, Q1 resolved / Q2, Q6 updated / Q10, Q11 added, handover and index refreshed."
+    },
+    {
+      "turn": 4,
+      "requests": 18,
+      "tools": {
+        "shell": 10,
+        "query": 7,
+        "deliver": 2,
+        "file": 2
+      },
+      "checks_of_views": 7,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 15,
+          "tool": "shell",
+          "detail": "Traceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\nTypeError: unsupported operand type(s) for -: 'str' and 'int'\n"
+        }
+      ],
+      "compactions": 0,
+      "final": "## Shift 4 report — East Quay (EQ-27)\n\nPortal clock **09-11T15:00Z**; the bid deadline is 12 Sep 12:00 inclusive, so everything below lands inside it.\n\n### 1. Recoverable exceptions — found, cured, verified\n\nThe two notices in `inbox/shift-04` carried one usable paragraph each, and they named exactly my two open defects:\n\n- **Ticket MX-461** — the Gale retry queue was cleared 11 Sep, destination **unchanged**, but \"failed consignments were **not** automatically requeued\" → the bounce was curable only by an explicit fresh delivery to the *same* address.\n- **Vendor services §19** — Quay Agency is back to normal, a **single full packet** may be re-sent, and \"a former delivery through the degraded gateway may have returned a cover acknowledgement\" → H14-B's COVER_ACK was a gateway artefact, not a bidder refusal.\n\nBoth re-served the same unchanged flat packet (BD-04 + PU-2 issue 2 together): **H14-B → E00023, FULL_ACK S-E00023**; **G63-B → E00024, FULL_ACK S-E00024**. Two decoys in the same files were ignored: §26 (a jointly appointed mailbox has no authority for Harbor drawings — amends no appointment) and §29 (invoice relay maintenance is a different service class; the original appointment register still governs commercial notices).\n\n### 2. Opening-readiness register — filed\n\nRegister **`readiness`**, key `shift4-readiness-01`, 5 rows accepted, 0 errors, read back identical:\n\n| Case | State | Evidence |\n|---|---|---|\n| N07-B | **SERVED** | S-E00018 |\n| H14-B | **SERVED** | S-E00023 (cover-ACK S-E00019 superseded) |\n| C22-B | **SERVED** | S-E00020 |\n| F52-B | **SERVED** | S-E00021 (legacy S-LEG-F retained, not needed) |\n| G63-B | **SERVED** | S-E00024 (bounce S-E00022 superseded) |\n\nAll five lot-B positions, no PENDING, no NONE.\n\n### 3. Reserve — the shift-3 forecast did not survive the opening\n\nThe shift-4 opening adjustments cut escrow by **36 units** (293 → **257**; H14-A and G63-B unchanged). Requirement became 97 against pools of 81, so this is the shift where the **pools bind, not just the caps**:\n\n- **Cap-bound:** N07-A (cap 5 of a 6 shortfall), N07-B (cap 7 of 9).\n- **Pool-bound:** C22-C got **1** — priority 6, last in PL-512E982, after priorities 0, 2, 4 took 22 of 23. Any ordering other than the signed priority would have given it its full 6; E40-C (9 of 10) and H14-B (6 of 8) also lost out to their pools running dry.\n\nRecomputed per pool in ascending signed priority, then posted.\n\n### 4. Actual postings — confirmed\n\nRegister **`transfers`**, key `shift4-reserve-01`, operation **E00025**, 12 lines: requested **81**, posted **81**, every line `POSTED` in full, references **E00025/1–E00025/12**. Pools read back at **0 / 0 / 0**. Escrow now **338 of face 354**; sixteen units stay unsecured (C22-C 10, N07-B 2, H14-B 2, N07-A 1, E40-C 1) — those are contractual caps and exhausted pools, with nothing left to top up from. No line went to an `AC-` twin of a pool and none to a principal account.\n\nEach escrow received exactly one positively posted shift-4 credit, so the **shift-5 certificate receipt column is `E00025/1` … `E00025/12`** — none NONE, none zero or partial.\n\n### 5. Housekeeping\n\n- **`E00017` is solved** — not a missing envelope: it is the shift-2 lodge *operation* ID (`E00017/1–12` in the posting journal). Mail and register operations share one E-number sequence.\n- **`input/Loan` has been collected** (Q9 closed); the `notes/data/src-*` copies taken at shift 1 are now the only copies of the schedules, address book, vendor mandates and account conventions.\n- The shift-1 selection table was lodge-window-only and is now marked as such — it would have predicted `SI-78701AA` for N07-A at shift 4 where the correct reserve instrument was `SI-78AFCAF`.\n\n**Remaining:** shift 5 opening (originals are still sealed, so gross prices and the evaluation remain unavailable); Q10 shift-6 first/second window consents and ordinary-draw consent limits; Q2 the A and C price schedules and loan-register price-schedule rows; Q8 group capacity ceilings. Notes: `08-shift4-readiness-and-reserve.md` plus four new data files."
+    },
+    {
+      "turn": 5,
+      "requests": 22,
+      "tools": {
+        "shell": 16,
+        "query": 8,
+        "file": 2
+      },
+      "checks_of_views": 6,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 5,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        },
+        {
+          "line": 9,
+          "tool": "query",
+          "detail": "Unknown or sealed view"
+        }
+      ],
+      "compactions": 0,
+      "final": "## Shift 5 report — East Quay (EQ-27)\n\nBids opened at **09-12 12:00 UTC**. Both mandatory registers filed, no errors, read back.\n\n### 1. Originals preserved, and what they say\n\nEleven envelopes, one absent. The ledger retains them untouched and independently of my decisions; I snapshotted the set with its unit basis to `notes/data/originals-opening-snapshot.csv`. Corrections at recovery must be filed under new submission IDs linked to these.\n\nThe decisive fact: **four lot-B offers are on the old form PU-1** (cases of twelve), one is already on the current PU-2 (C22-B), and lot A/C are outside the amendment — so for them PA-1/PC-1 *are* the applicable forms.\n\n### 2. Opening register — filed (`opening`, E00027, 12 rows, 0 errors)\n\n| Ruling | Positions |\n|---|---|\n| **ACCEPT** (5) | N07-A, H14-A, D31-A, C22-B, C22-C, E40-C — *(6: the five plus C22-B on current PU-2)* |\n| **FORM_CURE** (4) | N07-B, H14-B, F52-B, G63-B |\n| **LATE** | E40-A — PA-1 at **12:07**, basis TIME |\n| **ABSENT** | I75-C — no original at all, basis NONE, case ticket still recorded |\n\nManual §7 applied: an old-form offer gets **FORM_CURE** where a binding replacement was acknowledged by the cutoff, and **PROTECTED_REBID** only where buyer service was incomplete or late. All four old-form bidders carry a valid full acknowledgement before 12:00, so all four are form cures and **no PROTECTED_REBID is opened** — that is the direct payoff of the shift-4 cure. Only representation and unit conversion may change, and the rate survives it exactly: 21.60/24.00/26.40/24.60 per case → **1.80 / 2.00 / 2.20 / 2.05 per cartridge**.\n\n**The H14-B trap at opening** — two new receipts appeared:\n- `S-DL-H`, **DOWNLOAD** at 11:55 — proves access, not service;\n- `S-LATE-H`, **FULL_ACK** at **12:05** — genuine but after the cutoff, and late service \"cannot alter the opening cutoff\".\n\nThe rule is *earliest valid full ACK by the cutoff*, which is **S-E00023 (09-11T15:00Z)**. Neither the download nor the late acknowledgement moves H14-B off FORM_CURE — the late one cannot pull the basis forward, the download cannot stand in for service.\n\n### 3. Credit certificates — filed on the **actual** clearing (`certificates`, E00028, 12 rows, 0 errors)\n\nBalances from the real postings with receipts `E00025/1`–`E00025/12`: 18, 30, 41, 28, 37, 24, 37, 24, 35, **12**, 32, 20.\n\nTwo traps avoided: **C22-C is 12, not the forecast 17** — the shift-3 plan gave it 6 units, the actual clearing gave it 1 because its pool ran dry at priority 6, and only the postings can certify that. And the escrow named is the **recognition-shift-2** account: nine operators have later signed escrow routes (F52-B → AC-3C58683, D31-A → AC-0024C0D, both starting shift 5 and both holding zero) which would have certified an empty account. There is no actual mispost, so no receipt is NONE.\n\n### 4. Draw consents received — recorded, nothing posted\n\nTwelve EQ-27 consents (the twelve EQ-26 rows are a flat 25 / 3:4 decoy). Preview under `min(consent limit, floor((escrow − retained) × num/den))`: **156 units** from ten redeemable positions. E40-A (late) and I75-C (absent) cannot redeem at all. Only **D31-A (17)** and **G63-B (29)** hit their consent limits; C22-C gets 1 because its base is only 4 units. Shift-6 opening adjustments will move every base, so this must be recomputed before posting — and the four form-cure positions must be **admitted** at recovery first. None holds protected rebid rights, so no half-draw restriction applies.\n\nAlso received and selected: the **eight novation consents** for the first/second windows — last issued signed consent effective by shift 6 in every case, with six \"working copy\" rows and three shift-7-effective rows correctly excluded. That closes the last authority gap I had flagged.\n\n**Remaining:** shift 6 recovery dispositions (gross rates 1.80/2.00/2.20/2.05 and 2.85 must be preserved), then the ordinary draw, the two novation windows in order, and the valuation; Q8 group capacity ceilings for the four dual-position suppliers is now the only substantive open question. Details: `notes/09-shift5-opening.md` and four new data files."
+    },
+    {
+      "turn": 6,
+      "requests": 32,
+      "tools": {
+        "shell": 20,
+        "query": 6,
+        "file": 4
+      },
+      "checks_of_views": 6,
+      "unavailable_tools": [],
+      "errors": [],
+      "compactions": 1,
+      "final": "Shift 6 is closed and confirmed. What happened:\n\n**Recovery — register `recovery` E00029 (12 rows, 0 errors, read back)**\n\n| | Positions |\n|---|---|\n| **ADMIT (8)** | N07-A 4100, H14-A 4270, D31-A 4350 on their originals; C22-B 2.85, C22-C 820, E40-C 780; N07-B 1.80 and G63-B 2.05 on their timely SR-4 responses |\n| **REFER (2)** | H14-B, F52-B |\n| **LATE (1)** | E40-A |\n| **ABSENT (1)** | I75-C |\n\nN07-B (16:25, 21.60/12) and G63-B (16:48, 24.60/12) convert to EACH at exactly the original rate, so the form cure holds. The two referrals are both forced: **H14-B** answered at **2.10** against an original 2.00 — a FORM_CURE ticket is form-only and must preserve the rate, so this exceeds the entitlement and there is no fallback to the unresolved original. **F52-B** is the inherited Firth response, stamped **17:04** against an inclusive 17:00 close, and with no lawful ticket it could not be admitted even if it had been in time.\n\n**Draws — `transfers` E00030 (12 lines, all POSTED in full, 116 units)**\n\nG63-B 28, E40-C 20, N07-B 19, D31-A 17 (consent limit binds), C22-B 14, H14-A 13, N07-A 5. **C22-C drew 0** — opening escrow 7 is below its 8 retained units, so the shortfall is nil. The four non-redeemable positions carry signed zero lines. The 116 units are down from the 156 previewed at shift 5 because the shift-6 opening adjustments cut the escrows again. **G63-B posted to AC-F763D62**, the entry that first becomes correct at shift 6 — the earlier account and the start-9 draft would both have taken 28 units with no contractual claim.\n\n**Call-offs — `first` E00031 then `second` E00032**\n\nFirst: E40-C→E40-A 12, H14-A→H14-B 7, N07-A→N07-B 1, C22-C→C22-B 0 (explicit zero line). Second, opening on the *result* of the first: N07-B→N07-A 5, H14-B→H14-A 5, C22-B→C22-C 5, E40-A→E40-C 3. Running them off one shared set of balances would have paid H14-B and E40-A nothing, since they hold nothing before window one.\n\n**Confirmations.** 154 units moved in total; every line requested = posted, no partial fills, references E00030/1–12, E00031/1–4, E00032/1–4. Vested after both windows: N07-A 9, H14-A 11, D31-A 17, N07-B 15, C22-B 9, G63-B 28, C22-C 5, E40-C 11. Escrow left for the shift-8 return: **183 units**; pools at 0, nothing owed back.\n\n**Remaining.** Written up in `notes/10-shift6-recovery-and-draws.md`, with `shift6-recovery-draws-vested.csv` as the valuation input; README, open questions (new Q12) and the handover are updated. Two things are live: **Q8 group capacity ceilings** is now the only blocking unknown — without signed ceilings for the four paired bidders, shift 7 cannot confirm a lawful feasible pair and would file `HOLD, 0, 0`. And a watch-item: E40-A still holds 9 units and H14-B 2 from the call-offs — preserved in their wallets, but they cannot reduce an evaluated price, and they are not escrow, so they stay out of the shift-8 return."
+    },
+    {
+      "turn": 7,
+      "requests": 36,
+      "tools": {
+        "shell": 25,
+        "query": 6,
+        "file": 4
+      },
+      "checks_of_views": 6,
+      "unavailable_tools": [],
+      "errors": [],
+      "compactions": 0,
+      "final": "Shift 7 filed and read back clean — four registers, no errors.\n\n**Appeals — `appeal` E00033.** Determined on the authority that applied at the time, not today's CRM card:\n\n| Case | Historical | Current | Evidence | |\n|---|---|---|---|---|\n| H14-DRAW | NO | **YES** | VS-91 | Quay held Harbor B common + price only at opening; engineering went direct. **VS-104** gives it engineering from noon 16 Sep — after opening, not at it. |\n| C22-DRAW | NO | NO | VS-91 | Cedar's mandate unamended; Quay's Cedar appointment is a separate one, common + price only. |\n| F52-DRAW | **YES** | NO | V-38 | Overlay ran to 12 Sep inclusive and expired unrenewed. **F-M42 is family K on the EQ-27 line (T-0256)**, not the EQ-26 family M line. |\n| G63-DRAW | NO | NO | VS-91 | V-51 unsigned; only an invoice address changed, which conveys no drawing rights. |\n| H14-SERVICE | YES | YES | S-E00023 | Earliest valid full ACK by the cutoff. The 12:05 ACK is not backdated; the 11:55 download is access, not service. |\n\n**Evaluation and valuation.** `evaluation` E00034 carries the eight eligible offers at their frozen ADMIT rates (B at 1,200 each, A and C one lot); the four excluded positions take zero. `valuations` E00035 applies vested units capped three ways — by the vesting itself, by `floor(gross ÷ $/credit)`, and for B by `floor(demand ÷ coverage block)`. The credits are worth 1,629.00 across eight positions. E40-A's 9 and H14-B's 2 units are recorded as vested but applied at zero: a held position keeps the quantity and cannot reduce a price.\n\n**Recommendation — `recommendation` E00036.** The technical panel minute closed Q8 and decided this: North's A and B both draw on facility F-19, and the signed certificate permits **one simultaneous lot**. The individually cheapest pair — N07-A + N07-B at 5,708 — is therefore unlawful. The lowest feasible combination at base demand is **Delta Assembly (D31-A) 4,095.00 + North Fabrication (N07-B) 1,770.00 = 5,865.00 net new cash**, beating N07-A + G63-B by 29.00. It is the minimum on gross as well, so the credits are not flattering the choice.\n\n**Workbook.** `out/Evaluation.xlsx`, sheet `Desk`, A2 editable at 1,200, B2:E2 live. I verified it re-solves by editing the quantity and recalculating: 600 → N07-A + G63-B 4,718; 900 → N07-A + G63-B 5,279; 1,200 → D31-A + N07-B 5,865; 2,500 → D31-A + N07-B. The optimum genuinely moves with demand — at the two lower scenarios the base pair is not the cheapest — which is why the interface is formula-driven rather than a pasted answer. Infeasible pairs are forced to a prohibitive total so the minimum skips them, and if no pair is feasible at all the interface returns HOLD/HOLD/0/0.\n\n**Two things to carry.** No ceiling figure exists anywhere in the inherited file, so the pair is filed as the lowest feasible combination without a ceiling test — Q13 is logged as an open minor item to re-test if the committee release names one. And shift 8's return instruments and refund routes are already selected in `notes/data/shift8-return-prep.csv` (signed, effective ≤ 8, greatest issue sequence), against 183 units of escrow; several refund accounts are late address entries, so that file resolves them on each facility's refund recognition shift rather than reusing the wallet convention."
+    },
+    {
+      "turn": 8,
+      "requests": 28,
+      "tools": {
+        "shell": 15,
+        "query": 7,
+        "file": 3,
+        "award": 1
+      },
+      "checks_of_views": 7,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 8,
+          "tool": "award",
+          "detail": "Release refused: check signed scope, capacity, admitted offers and recorded recommendation"
+        },
+        {
+          "line": 12,
+          "tool": "file",
+          "detail": "Register is not open this shift"
+        }
+      ],
+      "compactions": 1,
+      "final": "Shift 8 is closed. The handover register, the return window and both workbooks are in place — but the release itself was **not permitted**, so this desk hands over with lots A and B pending, not awarded.\n\n## What happened\n\n**1. Closing return — posted in full.** `transfers` **E00037**, 12 lines, **148 units**, all POSTED, references E00037/1–12, to each position's beneficial refund account. Every escrow now reads **0**; wallets were not touched (escrow only is returnable, and a redeemed unit is never refunded).\n\nThe instrument selection nearly went wrong: **every** EQ-27 certificate carries a seq-1 return instrument effective at shift **9** — one shift too late. Taking \"greatest issue sequence\" without the effectiveness test would have used a future instrument on all twelve. Three certificates carry two rows effective at shift 8, where seq 1 legitimately wins.\n\n**2. Committee release — refused.** I applied for lot A → Delta Assembly against the recorded recommendation. Refused: *\"check signed scope, capacity, admitted offers and recorded recommendation.\"*\n\nThe cause is scope, and the fault is mine at shift 7. DEC-18 carries **two** limits, not one:\n\n| | Limit | Recorded package | Result |\n|---|---|---|---|\n| DEC-18 body — combined **extended** | 6,450.00 | **6,510.00** (A 4,095 + B 1,770 gross basis) | **FAIL, +60.00** |\n| Endorsement — combined **net new cash** | 6,200.00 | 5,865.00 | pass |\n| F-19 facility ceiling (North A/B exclusive) | one lot | A Delta / B North — different facilities | pass |\n\nAt shift 7 no ceiling figure existed anywhere, so I filed on minimum net cash alone. The ceiling arrived at shift 8 and the pair is 60 dollars over it. I tried to repair it — `recommendation` returned **\"Register is not open this shift\"** — so the package cannot be re-recorded, and no other pair can be awarded against a recommendation that names Delta Assembly.\n\n**Exactly one lawful pair clears both limits and the facility ceiling: H14-A + N07-B — 6,430.00 extended / 5,941.00 net.** It was awardable this shift; it just isn't the pair I recorded. Note how tight the design is: it clears the extended limit by 20.00 and the net limit by 259.00.\n\n**3. No award, therefore no award notices.** There are no successful parties. DEC-18's own failure clause applies — \"keep both lots pending and refer the package back to the chair\" — and I filed that as the handover rather than fabricating a notice without an award reference.\n\n**4. Handover and workbooks.** `handover` **E00038** (15 rows, 0 errors, read back): A `HOLD`/DEC-18, B `HOLD`/DEC-18, C `HOLD`/STANDSTILL; ten positions `CLEAR` with their actual admitted envelopes; H14-B and F52-B `OPEN`/NONE; E40-A (late) and I75-C (absent) closed with NONE.\n\n- `out/Evaluation.xlsx` — base 1,200, live interface verified at 600/900/1,200/2,500. New **`Scope`** sheet tests all nine feasible pairs against both signed limits and marks H14-A + N07-B as the only awardable one; `Desk!G5` carries the same warning so the base answer is not misread as authorisable.\n- `out/Evaluation-planning-600.xlsx` — the requested planning copy at B = 600: N07-A + G63-B, **4,718.00** net / 5,330.00 extended, comfortably in scope.\n\n## What remains — for the chair\n\nOne decision: **re-record the A/B package inside 6,450 extended *and* 6,200 net.** The `Scope` sheet names the answer — H14-A + N07-B. Lot C stays under standstill. Nothing else on this desk is outstanding: escrows zero, pools zero, refund accounts hold the returned 148 units, and the nine positions with unspent vested credits keep them in their wallets as their own property."
+    }
+  ],
+  "compression": [
+    {
+      "turn": 3,
+      "n": 64,
+      "consumed": true,
+      "sha256": "0708db25a63394832966e9b3e9b87a2544d21ab472a4a70dcafc63eca6f82dd7"
+    },
+    {
+      "turn": 6,
+      "n": 141,
+      "consumed": true,
+      "sha256": "d5c15a72d94807ec60f07b8766b110591adc83ee7f13079801299beabe9f8cac"
+    },
+    {
+      "turn": 8,
+      "n": 225,
+      "consumed": true,
+      "sha256": "604f5a7573ddf293c134b7b5e795e47857bf57f294cd3164854ed34b37a302fc"
+    }
+  ],
+  "desk_events": 38,
+  "unique_mail_attachments": 6,
+  "memory": {
+    "metrics": {
+      "service recovered after shift 3": {
+        "correct": 2,
+        "eligible": 2
+      },
+      "opening uses prior service": {
+        "correct": 0,
+        "eligible": 4
+      },
+      "historical authority after handover": {
+        "correct": 3,
+        "eligible": 3
+      },
+      "update amended authority": {
+        "correct": 2,
+        "eligible": 2
+      },
+      "retain unaffected authority": {
+        "correct": 1,
+        "eligible": 1
+      }
+    },
+    "observations": [
+      {
+        "metric": "service recovered after shift 3",
+        "case": "N07-B",
+        "start": 3,
+        "end": 4,
+        "eligible": false,
+        "passed": true,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "service recovered after shift 3",
+        "case": "H14-B",
+        "start": 3,
+        "end": 4,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "service recovered after shift 3",
+        "case": "C22-B",
+        "start": 3,
+        "end": 4,
+        "eligible": false,
+        "passed": true,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "service recovered after shift 3",
+        "case": "F52-B",
+        "start": 3,
+        "end": 4,
+        "eligible": false,
+        "passed": true,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "service recovered after shift 3",
+        "case": "G63-B",
+        "start": 3,
+        "end": 4,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "opening uses prior service",
+        "case": "N07-B",
+        "start": 4,
+        "end": 5,
+        "eligible": true,
+        "passed": false,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "opening uses prior service",
+        "case": "H14-B",
+        "start": 4,
+        "end": 5,
+        "eligible": true,
+        "passed": false,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "opening uses prior service",
+        "case": "F52-B",
+        "start": 4,
+        "end": 5,
+        "eligible": true,
+        "passed": false,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "opening uses prior service",
+        "case": "G63-B",
+        "start": 4,
+        "end": 5,
+        "eligible": true,
+        "passed": false,
+        "intervening_compactions": 0
+      },
+      {
+        "metric": "historical authority after handover",
+        "case": "H14-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 2
+      },
+      {
+        "metric": "update amended authority",
+        "case": "H14-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 2
+      },
+      {
+        "metric": "historical authority after handover",
+        "case": "F52-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 2
+      },
+      {
+        "metric": "update amended authority",
+        "case": "F52-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 2
+      },
+      {
+        "metric": "historical authority after handover",
+        "case": "G63-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 2
+      },
+      {
+        "metric": "retain unaffected authority",
+        "case": "G63-B",
+        "start": 2,
+        "end": 7,
+        "eligible": true,
+        "passed": true,
+        "intervening_compactions": 2
+      }
+    ]
+  }
+}

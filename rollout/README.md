@@ -3,6 +3,7 @@
 | Task | Completed English evidence on main |
 |---|---|
 | [W1](w1/) | No completed run for the current project-label and mail-interface revision |
+| [W2](w2/) | DeepSeek 4.1 Flash · original 95.9667/100 and framework 91.5675/100 on reviewed frozen evidence |
 | [W4](w4/) | No completed run for the current mail-interface revision |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |

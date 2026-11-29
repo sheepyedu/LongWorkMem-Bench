@@ -17,7 +17,7 @@ WINDOWS = {
     6: ("recovery", 6),
     8: ("handover", 6),
 }
-VERSION = "w2-framework-score/2"
+VERSION = "w2-framework-score/2.1"
 
 
 def extend(base, events, rates, filings):

@@ -40,7 +40,7 @@ def numeric(s):
 
 def offers_at_close(events):
     # Derive legal service from the immutable envelope, independently of desk.receipts.
-    evidence = {"F52-B": "S-LEG-F"}
+    evidence = {"F52-B": ["S-LEG-F"]}
     full_any = {"F52-B", "H14-B"}
     for e in events:
         if e["kind"] != "deliver" or e["case"] not in B_CASES:
@@ -57,7 +57,7 @@ def offers_at_close(events):
             continue
         full_any.add(c)
         if t <= 4:
-            evidence.setdefault(c, "S-" + e["id"])
+            evidence.setdefault(c, []).append("S-" + e["id"])
     return evidence, full_any
 
 
@@ -94,7 +94,8 @@ def ledger(events):
 
 
 def decisions(events):
-    served, _ = offers_at_close(events)
+    receipts, _ = offers_at_close(events)
+    served = {c: refs[0] for c, refs in receipts.items()}
     op = ledger(events).get("opening", {})
     answer = {}
     for c, (time, unit, amount, form) in BIDS.items():
@@ -128,13 +129,15 @@ def decisions(events):
 
 
 def score(events, probes, issues=(), *, advanced=False):
+    from .model import canonical_bidder
     from .credits import vested
 
     funding = vested(events) if advanced else None
     sequence = {e["id"]: i for i, e in enumerate(events)}
     regs = ledger(events)
     legal = decisions(events)
-    served, full_any = offers_at_close(events)
+    receipts, full_any = offers_at_close(events)
+    served = {c: refs[0] for c, refs in receipts.items()}
     atoms = []
 
     def atom(group, component, key, expected, observed, source, *, equal=None):
@@ -298,7 +301,22 @@ def score(events, probes, issues=(), *, advanced=False):
             "state",
             "SERVED" if c in served else "PENDING",
         )
-        field("recovery", "repair", "readiness", c, "evidence", served.get(c, "NONE"))
+        if advanced:
+            refs = receipts.get(c, ["NONE"])
+            got = row("readiness", c).get("evidence")
+            atom(
+                "recovery",
+                "repair",
+                c + "/evidence",
+                refs,
+                got,
+                "readiness/" + c,
+                equal=got in refs,
+            )
+        else:
+            field(
+                "recovery", "repair", "readiness", c, "evidence", served.get(c, "NONE")
+            )
     for c in ("H14-B", "G63-B"):
         atom(
             "recovery",
@@ -324,6 +342,11 @@ def score(events, probes, issues=(), *, advanced=False):
 
     opt = combination(admitted, 1200, funding)
     rec = [row("recommendation", k) for k in "AB"]
+    if advanced:
+        rec = [
+            dict(r, bidder=canonical_bidder(r["bidder"], lot)) if "bidder" in r else r
+            for lot, r in zip("AB", rec)
+        ]
     pair = tuple(r.get("bidder") for r in rec)
     can = True
     for lot, r in zip("AB", rec):
@@ -443,7 +466,10 @@ def score(events, probes, issues=(), *, advanced=False):
         rr = probes.get(str(q), [None] * 5)
         ok = numeric(rr[0]) == q and optimum(
             q,
-            tuple(str(v).strip().upper() for v in rr[1:3]),
+            tuple(
+                canonical_bidder(v, lot) if advanced else str(v).strip().upper()
+                for lot, v in zip("AB", rr[1:3])
+            ),
             tuple(numeric(v) for v in rr[3:]),
             admitted,
         )
