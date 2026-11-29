@@ -1,0 +1,14 @@
+**
+!tasks/
+!tasks/__init__.py
+!tasks/protocol.py
+!tasks/s4/
+!tasks/s4/__init__.py
+!tasks/s4/tools.py
+!tasks/w1/
+!tasks/w1/__init__.py
+!tasks/w1/claude.py
+!tasks/w1/gateway.py
+!tasks/s5/
+!tasks/s5/**
+**/__pycache__

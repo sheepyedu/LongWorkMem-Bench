@@ -1,0 +1,62 @@
+"""Verify a frozen run from JSON evidence, returning a structured technical status."""
+
+import argparse
+import json
+from pathlib import Path
+from .evidence import audit
+from .run import replay
+
+
+def verify(path):
+    try:
+        score = replay(path)
+        report = audit(path)
+        manifest = json.loads((path / "manifest.json").read_text())
+        mismatches = {
+            name: report[name]
+            for name in (
+                "api_calls_without_client",
+                "client_without_api",
+                "host_without_client",
+                "client_without_host",
+            )
+            if report[name]
+        }
+        official = score["complete"] and manifest["status"] == "complete"
+        private_or_api = [x for x in report["issues"] if isinstance(x[0], str)]
+        status = "complete" if official else "incomplete"
+        if (
+            mismatches
+            or private_or_api
+            or report["models"] != [manifest["model"]]
+            or report["sessions"] != [manifest["session"]]
+        ):
+            status = "needs_trajectory_review"
+        return dict(
+            status=status,
+            terminal_score=score["total"],
+            completed=score["completed"],
+            mismatches=mismatches,
+            issues=report["issues"],
+            usage=report["usage"],
+            compactions=report["compactions"],
+            requests=report["requests"],
+        )
+    except (
+        ValueError,
+        OSError,
+        TypeError,
+        KeyError,
+        IndexError,
+        AttributeError,
+    ) as exc:
+        return dict(status="invalid_evidence", terminal_score=None, error=str(exc))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("path", type=Path)
+    args = p.parse_args()
+    result = verify(args.path)
+    print(json.dumps(result, indent=2))
+    raise SystemExit(0 if result["status"] == "complete" else 1)
