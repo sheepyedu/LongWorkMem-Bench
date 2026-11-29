@@ -21,3 +21,26 @@ class DeskTest(unittest.TestCase):
                 fingerprint(work / "project"), fingerprint(work / "project")
             )
             self.assertEqual(sum(WEIGHTS.values()), 100)
+
+    def test_frozen_edition(self):
+        import hashlib
+        import json
+
+        expected = json.loads((s.HERE / "materials.json").read_text())
+        self.assertEqual(expected["protocol"], s.VERSION)
+        self.assertEqual(
+            expected["orders"],
+            [hashlib.sha256(t.encode()).hexdigest() for t in s.ORDERS],
+        )
+        files = [
+            "public/" + str(f.relative_to(s.HERE / "public"))
+            for f in (s.HERE / "public").rglob("*")
+            if f.is_file()
+        ]
+        files.extend(("legacy.zip", "studio.zip"))
+        self.assertEqual(set(expected["files"]), set(files))
+        for filename, digest in expected["files"].items():
+            with self.subTest(filename=filename):
+                self.assertEqual(
+                    hashlib.sha256((s.HERE / filename).read_bytes()).hexdigest(), digest
+                )
