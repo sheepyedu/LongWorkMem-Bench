@@ -31,6 +31,8 @@ Run each experiment on independently selected seeds. The press/pass probes sampl
     python -m tasks.s5.style --train 3600 --test 1200
     python -m tasks.s5.control rollout/s5/controls/new-reminder reminder
 
+The same-position personality comparison is available with `python -m tasks.s5.dispositions --count 200`. The raw chronological exposure report is available with `python -m tasks.s5.timeline RUN`.
+
 The strength comparison replaces one seat at a time at stages 0, 17 and 23. It uses two hand assignments per seed, fixed middle-strength peers and team-signed advancement. The public-history diagnostic predicts pass, ordinary raise or bomb raise from public counts, position and previous public actions. The independent controls open the same review deal in fresh sessions with current information, an unrelated circular or the signed reminder.
 
 ## Archived run and interface revisions
