@@ -1,7 +1,4 @@
 *
-!Dockerfile
 !requirements.txt
-!starter/
-!starter/**
 !wheels/
 !wheels/*.whl

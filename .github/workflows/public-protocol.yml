@@ -20,6 +20,9 @@ jobs:
           docker build -t longworkmem-calendar:1 -f tasks/c2/Dockerfile tasks/c2
           C2_TEST_ROOT="$RUNNER_TEMP" python -m unittest discover -s tasks/c2/tests -t . -v
       - run: |
+          docker build -t longworkmem-wind:liander-v2 -f tasks/c3/wind/Dockerfile tasks/c3
+          python -m tasks.c3.wind.controls "$RUNNER_TEMP/c3-controls"
+      - run: |
           docker build -t longworkmem-office:1 -f tasks/w1/Office.Dockerfile .
           docker build -t longworkmem-tender:1 -f tasks/w2/Tender.Dockerfile tasks/w2
           W2_TEST_DOCKER=1 W2_TEST_ROOT="$RUNNER_TEMP" python -m unittest discover -s tasks/w2/tests -t . -v

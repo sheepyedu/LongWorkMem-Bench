@@ -1,1 +1,1 @@
-"""C3 wind forecasting authoring preview."""
+"""C3 wind forecast operations desk."""

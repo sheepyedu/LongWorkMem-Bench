@@ -6,7 +6,6 @@ The [main task list](../../README.md) links to all published environments. The f
 |---|---|
 | W3 | Batch after-sales claims, stock substitutions and expiring reservations |
 | W5 | Subscription migration, revenue restatement and quarterly model handover |
-| C3 | [Day-ahead wind generation forecasting with small scikit-learn models](../../tasks/c3/) · environment and data preview |
 | S2 | Warehouse navigation with partial visibility and oversized returns |
 | S3 | Equipment preparation, loans and recalls across multiple batches |
 
