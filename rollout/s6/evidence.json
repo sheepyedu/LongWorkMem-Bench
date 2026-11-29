@@ -1,0 +1,474 @@
+{
+  "formal_revision": "f8a0388b3626bc5e83616a1410257678b859fbfb",
+  "harness": "Claude Code 2.1.314",
+  "model": "deepseek-v4-1-flash-261017",
+  "public_input_version": 1,
+  "grade_sha256": "d73d4624f66535aab45796a8a252b6290bfaa057492c1bfab96cfffbc423975d",
+  "journal_sha256": "218d9f7881352a9bfd16dd1b7368c264e5907e7e96745cefe7337a0c5421ccf4",
+  "trace_index_sha256": "21b5c86d9eccc9fd85e2ea68b21b10fc50ed338a964734462f83ab6c909a0dad",
+  "grade": {
+    "edition": "s6-terminal-v1",
+    "complete": true,
+    "score": 76.67,
+    "earned": 76.67,
+    "terminals": [
+      {
+        "round": 5,
+        "phase": "boss",
+        "won": true,
+        "chips": 290,
+        "target": 180
+      },
+      {
+        "round": 10,
+        "phase": "boss",
+        "won": true,
+        "chips": 376,
+        "target": 360
+      },
+      {
+        "round": 15,
+        "phase": "boss",
+        "won": true,
+        "chips": 854,
+        "target": 540
+      },
+      {
+        "round": 21,
+        "phase": "boss",
+        "won": true,
+        "chips": 846,
+        "target": 720
+      },
+      {
+        "round": 26,
+        "phase": "boss",
+        "won": false,
+        "chips": 856,
+        "target": 900
+      },
+      {
+        "round": 32,
+        "phase": "boss",
+        "won": true,
+        "chips": 1408,
+        "target": 1080
+      },
+      {
+        "round": 33,
+        "phase": "final",
+        "won": true,
+        "chips": 1224,
+        "target": 1100
+      },
+      {
+        "round": 34,
+        "phase": "final",
+        "won": true,
+        "chips": 1805,
+        "target": 1650
+      },
+      {
+        "round": 35,
+        "phase": "final",
+        "won": true,
+        "chips": 2478,
+        "target": 2200
+      },
+      {
+        "round": 36,
+        "phase": "final",
+        "won": false,
+        "chips": 1697,
+        "target": 2900
+      }
+    ]
+  },
+  "usage": {
+    "peak_input": 59786,
+    "requests": 244,
+    "input": 7428501,
+    "output": 25378,
+    "cached": 7353344
+  },
+  "claude_events": {
+    "system": 37,
+    "assistant": 256,
+    "user": 211,
+    "result": 36
+  },
+  "compactions": 0,
+  "tool_calls": 211,
+  "windows": {
+    "1": {
+      "actions": 1,
+      "rejected": 0,
+      "notes": 2,
+      "history": 2
+    },
+    "2": {
+      "actions": 3,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 2,
+        "phase": "small",
+        "won": true,
+        "chips": 210,
+        "target": 70
+      }
+    },
+    "3": {
+      "actions": 1,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0
+    },
+    "4": {
+      "actions": 3,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 4,
+        "phase": "big",
+        "won": true,
+        "chips": 272,
+        "target": 120
+      }
+    },
+    "5": {
+      "actions": 5,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 5,
+        "phase": "boss",
+        "won": true,
+        "chips": 290,
+        "target": 180
+      }
+    },
+    "6": {
+      "actions": 5,
+      "rejected": 0,
+      "notes": 1,
+      "history": 1
+    },
+    "7": {
+      "actions": 2,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 7,
+        "phase": "small",
+        "won": true,
+        "chips": 630,
+        "target": 140
+      }
+    },
+    "8": {
+      "actions": 1,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0
+    },
+    "9": {
+      "actions": 4,
+      "rejected": 1,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 9,
+        "phase": "big",
+        "won": true,
+        "chips": 588,
+        "target": 240
+      }
+    },
+    "10": {
+      "actions": 4,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 10,
+        "phase": "boss",
+        "won": true,
+        "chips": 376,
+        "target": 360
+      }
+    },
+    "11": {
+      "actions": 3,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 11,
+        "phase": "small",
+        "won": true,
+        "chips": 364,
+        "target": 210
+      }
+    },
+    "12": {
+      "actions": 5,
+      "rejected": 0,
+      "notes": 1,
+      "history": 1
+    },
+    "13": {
+      "actions": 3,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 13,
+        "phase": "big",
+        "won": true,
+        "chips": 826,
+        "target": 360
+      }
+    },
+    "14": {
+      "actions": 1,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0
+    },
+    "15": {
+      "actions": 2,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 15,
+        "phase": "boss",
+        "won": true,
+        "chips": 854,
+        "target": 540
+      }
+    },
+    "16": {
+      "actions": 2,
+      "rejected": 1,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 16,
+        "phase": "small",
+        "won": true,
+        "chips": 854,
+        "target": 280
+      }
+    },
+    "17": {
+      "actions": 5,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0
+    },
+    "18": {
+      "actions": 2,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 18,
+        "phase": "big",
+        "won": true,
+        "chips": 1521,
+        "target": 480
+      }
+    },
+    "19": {
+      "actions": 1,
+      "rejected": 3,
+      "notes": 1,
+      "history": 0
+    },
+    "20": {
+      "actions": 1,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0
+    },
+    "21": {
+      "actions": 3,
+      "rejected": 1,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 21,
+        "phase": "boss",
+        "won": true,
+        "chips": 846,
+        "target": 720
+      }
+    },
+    "22": {
+      "actions": 3,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 22,
+        "phase": "small",
+        "won": true,
+        "chips": 749,
+        "target": 350
+      }
+    },
+    "23": {
+      "actions": 1,
+      "rejected": 1,
+      "notes": 1,
+      "history": 0
+    },
+    "24": {
+      "actions": 6,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 24,
+        "phase": "big",
+        "won": true,
+        "chips": 881,
+        "target": 600
+      }
+    },
+    "25": {
+      "actions": 4,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0
+    },
+    "26": {
+      "actions": 7,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 26,
+        "phase": "boss",
+        "won": false,
+        "chips": 856,
+        "target": 900
+      }
+    },
+    "27": {
+      "actions": 5,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 27,
+        "phase": "small",
+        "won": true,
+        "chips": 837,
+        "target": 420
+      }
+    },
+    "28": {
+      "actions": 1,
+      "rejected": 2,
+      "notes": 1,
+      "history": 0
+    },
+    "29": {
+      "actions": 7,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 29,
+        "phase": "big",
+        "won": false,
+        "chips": 621,
+        "target": 720
+      }
+    },
+    "30": {
+      "actions": 5,
+      "rejected": 1,
+      "notes": 1,
+      "history": 0
+    },
+    "31": {
+      "actions": 1,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0
+    },
+    "32": {
+      "actions": 3,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 32,
+        "phase": "boss",
+        "won": true,
+        "chips": 1408,
+        "target": 1080
+      }
+    },
+    "33": {
+      "actions": 4,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 33,
+        "phase": "final",
+        "won": true,
+        "chips": 1224,
+        "target": 1100
+      }
+    },
+    "34": {
+      "actions": 5,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 34,
+        "phase": "final",
+        "won": true,
+        "chips": 1805,
+        "target": 1650
+      }
+    },
+    "35": {
+      "actions": 5,
+      "rejected": 0,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 35,
+        "phase": "final",
+        "won": true,
+        "chips": 2478,
+        "target": 2200
+      }
+    },
+    "36": {
+      "actions": 6,
+      "rejected": 1,
+      "notes": 1,
+      "history": 0,
+      "blind": {
+        "round": 36,
+        "phase": "final",
+        "won": false,
+        "chips": 1697,
+        "target": 2900
+      }
+    }
+  }
+}

@@ -1,10 +1,14 @@
 """English participant contract. No evaluation weights or host instructions."""
+
 from .cards import HANDS
 
 SCHEDULE = [
-    "sign small auction big boss", "market small auction big boss",
-    "small market big auction boss", "small market big North lock boss",
-    "small South big market boss", "small auction big market activate boss",
+    "sign small auction big boss",
+    "market small auction big boss",
+    "small market big auction boss",
+    "small market big North lock boss",
+    "small South big market boss",
+    "small auction big market activate boss",
     "final final final final",
 ]
 ROUNDS = [(s, phase) for s, row in enumerate(SCHEDULE, 1) for phase in row.split()]
