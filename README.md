@@ -21,6 +21,21 @@ Use Python 3.12 and Docker. Start from the task README above for the image, depe
 
 Each rollout has its own directory. The index links to completed English runs, their scores and replay instructions. [Rollouts](rollout/) · [Public protocol](docs/protocol.md)
 
+## Fixed-instance variance batch
+
+The English batch alternates W1, W4, C1, C2, S1 and S4 in eight worker slots. It runs each task sixteen times with fresh workspaces and sessions, for 96 jobs. The runners retain the task's published seed, tools, scoring and usual endpoint settings. The Qwen server must advertise `qwen38-flash-next-fp8` at `http://127.0.0.1:19148/v1`. This batch uses its direct response mode.
+
+Install both `tasks/w1/requirements.txt` and `tasks/c2/requirements.txt`. Prepare the Docker images listed in the six task READMEs and make the batch and temporary directories writable by the Docker host. W1 needs Calc on the host, or a sandboxed Calc wrapper set in `W1_SOFFICE`. Then run:
+
+```sh
+scripts/variance_launch.sh /path/to/shared/en-qwen-batch
+python -m scripts.variance_batch status /path/to/shared/en-qwen-batch
+```
+
+Each numbered workspace retains its own trace and grade. The status file reports scored, failed, interrupted, running and queued jobs. Dispersion includes the sample variance and standard deviation, plus distances from the mean to the observed minimum and maximum. Only valid scores enter these statistics. The setup recovery command `python -m scripts.variance_batch run BATCH --retry-setup-failures` waits for the batch lock, preserves the original artifacts and runs only failed slots with no provider request record.
+
+On PAI DockerBoard, `scripts/variance_docker.py` can be installed as `docker` on the runner's PATH next to a `docker-board` link to the actual CLI. Set `DOCKER_HOST` to the managed socket. The wrapper applies the requested capability drop and no-new-privileges at exec time for daemons that reject those two command-line options. Verify isolation before starting the batch. [H20 Benchmark dashboard](https://clm-rl-observatory.agile-rook-4727.chatgpt.site/benchmark)
+
 ## Design new tasks
 
 Freeze evidence at the deadline and verify that an early decision changes a later business outcome. Report task scores alongside input, cached input, output and observed context compactions. A single successful run cannot establish stability or distinguish task skill from memory management. [Task catalogue](docs/design/session-candidates.md) · [Work task design](docs/work-task-design.md) · [Work authoring skill](.agent/skills/work-bench/SKILL.md) · [Code authoring skill](.agent/skills/code-bench/SKILL.md) · [Simulation authoring skill](.agent/skills/situation-bench/SKILL.md)
