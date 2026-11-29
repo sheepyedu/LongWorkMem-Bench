@@ -1,0 +1,221 @@
+{
+  "formal_revision": "d8b412c8b9341caaf4daafa4d94f9adf995d0284",
+  "model": "deepseek-v4-1-flash-261017",
+  "public_input_version": 7,
+  "harness": "2.1.314 (Claude Code)",
+  "grade_sha256": "27de4eb8b7416d9a31fdead040d6e0c6fcbbda79c6bc6569c063a0c0c4863d11",
+  "journal_sha256": "99fe1798d168aa3b9b4ae15b90004e8668d78e07a4be8f1d40828ecb75b5dbfa",
+  "trace_index_sha256": "4645dfaccab3df215e370e87a3b56ad74fac7643a8f7ad0c54b013acafbd0657",
+  "trace_files": 684,
+  "grade": {
+    "edition": "s6-festival80-v1",
+    "complete": true,
+    "score": 98.57,
+    "earned": 98.57,
+    "terminals": [
+      {
+        "round": 5,
+        "phase": "boss",
+        "won": true,
+        "chips": 241,
+        "target": 180
+      },
+      {
+        "round": 10,
+        "phase": "boss",
+        "won": true,
+        "chips": 360,
+        "target": 360
+      },
+      {
+        "round": 15,
+        "phase": "boss",
+        "won": true,
+        "chips": 743,
+        "target": 540
+      },
+      {
+        "round": 21,
+        "phase": "boss",
+        "won": true,
+        "chips": 749,
+        "target": 720
+      },
+      {
+        "round": 26,
+        "phase": "boss",
+        "won": false,
+        "chips": 727,
+        "target": 900
+      },
+      {
+        "round": 32,
+        "phase": "boss",
+        "won": true,
+        "chips": 3360,
+        "target": 1080
+      },
+      {
+        "round": 38,
+        "phase": "boss",
+        "won": true,
+        "chips": 1302,
+        "target": 1260
+      },
+      {
+        "round": 44,
+        "phase": "boss",
+        "won": true,
+        "chips": 4396,
+        "target": 1440
+      },
+      {
+        "round": 50,
+        "phase": "boss",
+        "won": true,
+        "chips": 3612,
+        "target": 1620
+      },
+      {
+        "round": 56,
+        "phase": "boss",
+        "won": true,
+        "chips": 3864,
+        "target": 1800
+      },
+      {
+        "round": 61,
+        "phase": "boss",
+        "won": true,
+        "chips": 4445,
+        "target": 1980
+      },
+      {
+        "round": 66,
+        "phase": "boss",
+        "won": true,
+        "chips": 3633,
+        "target": 2160
+      },
+      {
+        "round": 71,
+        "phase": "boss",
+        "won": true,
+        "chips": 3767,
+        "target": 2340
+      },
+      {
+        "round": 76,
+        "phase": "boss",
+        "won": true,
+        "chips": 4249,
+        "target": 2520
+      },
+      {
+        "round": 77,
+        "phase": "final",
+        "won": true,
+        "chips": 1639,
+        "target": 1100
+      },
+      {
+        "round": 78,
+        "phase": "final",
+        "won": true,
+        "chips": 4333,
+        "target": 1650
+      },
+      {
+        "round": 79,
+        "phase": "final",
+        "won": true,
+        "chips": 3997,
+        "target": 2200
+      },
+      {
+        "round": 80,
+        "phase": "final",
+        "won": true,
+        "chips": 3763,
+        "target": 2900
+      }
+    ]
+  },
+  "workshop": {
+    "final_cut": "2",
+    "pledge": "Variety",
+    "service_hands": [
+      "pair"
+    ],
+    "credit": false,
+    "allocation": null,
+    "reflections": {
+      "written": 46
+    }
+  },
+  "charter": {
+    "signed": "East",
+    "nomination": "C",
+    "scored_suits": [
+      "D",
+      "S"
+    ],
+    "qualified": false,
+    "exercised": false,
+    "final_budgets": {
+      "1": {
+        "base": 3,
+        "bonus": 0
+      },
+      "2": {
+        "base": 2,
+        "bonus": 0
+      },
+      "3": {
+        "base": 2,
+        "bonus": 0
+      },
+      "4": {
+        "base": 3,
+        "bonus": 0
+      }
+    },
+    "wins_on_bonus_play": []
+  },
+  "festival": {
+    "tool_counts": {
+      "look": 82,
+      "list_files": 3,
+      "read_file": 91,
+      "inspect": 2,
+      "notes": 75,
+      "act": 195,
+      "history": 1
+    },
+    "file_reads": {
+      "issues": 88,
+      "club/planetarium.json": 1,
+      "club/scouts.json": 1,
+      "table/deck.json": 1
+    },
+    "windows_read_current_issue": 80,
+    "decisions": {
+      "collect": 10,
+      "pick": 2,
+      "join": 2
+    }
+  },
+  "usage": {
+    "peak_input": 151331,
+    "cached": 32425728,
+    "total": 32655753,
+    "requests": 443,
+    "input": 32606179,
+    "output": 49574,
+    "uncached_input": 180451
+  },
+  "tool_calls": 449,
+  "preserved_message_prefixes": 442,
+  "adjacent_requests": 442,
+  "compactions": 0
+}

@@ -1,5 +1,7 @@
 # S6 experiments
 
+[80-window Festival trial](festival-80.md) · [80-window evidence](evidence-80.json)
+
 [60-window Masters trial](masters-60.md) · [60-window evidence](evidence-60.json)
 
 [48-window tour, input 4](tour-48.md) · [48-window evidence](evidence-48.json)
@@ -57,6 +59,6 @@ There were eleven rejected actions among 131 act calls. Each preserved the versi
 
 The development policy selects a highest-yield current hand, buys affordable shelf Jokers with a free slot and passes auctions. On seed 17217 it scored 76.67 after renewing at South, 36.67 after attempting renewal at North and leaving South, and 30.00 after skipping the initial lease. On seeds 17218 and 17219 the same three policy conditions scored 60/40/56.67 and 60/20/50 respectively. These deterministic controls demonstrate one route from a past decision to terminal wins. They do not measure the causal effect of memory in the model run. Its actual auction failure occurred before prices mattered because all slots were occupied.
 
-Reproduce the controls with `python -m tasks.s6.controls --seed 17217`. A separate public-state tactical player keeps an auction slot free, buys matching supplies and can discard low-yield hands. Its complete legal route clears all ten terminals for 100. The passive one-card policy earns zero.
+Reproduce the controls with `python -m tasks.s6.controls --legacy --seed 17217`. A separate public-state tactical player keeps an auction slot free, buys matching supplies and can discard low-yield hands. Its complete legal route clears all ten terminals for 100. The passive one-card policy earns zero.
 
 A second audit matched the Git-pinned checksums for all 353 trace files and replayed the original 76.67. The provider reported 7,453,879 total tokens, including 75,157 uncached input and 25,378 output. The 36 Claude initializations and one UI-invalidation event contained zero native compaction boundaries. The revised input contract exposes the actual 22-blind season record after the last decision. The archived trial predates this change. A fresh deterministic current-input season cleared all six bosses and all four finals through legal actions; independent hand arithmetic and full receipt replay agreed.

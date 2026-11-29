@@ -59,6 +59,35 @@ TOOLS = [
         },
     ),
 ]
+REVISION_TOOL_HELP = "east-quay-portal/3.1"
+
+
+def tool_definitions(meta):
+    if meta.get("tool_help") != REVISION_TOOL_HELP:
+        return TOOLS
+    revised = {
+        "query": tool(
+            "query",
+            "Read a released register or invitations, receipts, mail, awards, bank or postings. The bank and postings open at shift 6.",
+            {
+                "view": "Public view or register from the operating guide",
+                "case": "Original quotation line, position, lot, or ALL",
+                "as_of": "Released shift number, or empty for the current shift",
+            },
+        ),
+        "file": tool(
+            "file",
+            "File a batch in an open register. A new reversal key posts another transaction. Inspect row errors and read back results.",
+            {
+                "register": "Register named in the operating guide",
+                "rows": "JSON array or an out/ CSV or JSON file",
+                "key": "Unique transaction key; reuse only for an identical retry",
+            },
+        ),
+    }
+    return [revised.get(s["name"], s) for s in TOOLS]
+
+
 ALLOWED = {"mcp__office__" + s["name"] for s in TOOLS}
 
 
@@ -75,10 +104,18 @@ def invoke(run, t, image, name, args):
         return shell(
             run / "work", args["command"], "docker", image=image, check_runtime=True
         )
+    if (run / "revision-edition").exists():
+        from .revisions.portal import operate as tender_operation
+
+        return tender_operation(run, t, name, args)
     return operate(run, t, name, args)
 
 
 def serve(run, t, image):
+    manifest = run / "manifest.json"
+    definitions = tool_definitions(
+        json.loads(manifest.read_text()) if manifest.exists() else {}
+    )
     for line in sys.stdin:
         msg = json.loads(line)
         if "id" not in msg:
@@ -91,7 +128,7 @@ def serve(run, t, image):
                 serverInfo={"name": "office", "version": "1"},
             )
         elif method == "tools/list":
-            result = {"tools": TOOLS}
+            result = {"tools": definitions}
         elif method == "tools/call":
             p = msg["params"]
             try:

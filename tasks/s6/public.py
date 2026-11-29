@@ -78,6 +78,21 @@ MASTERS_SCHEDULE = [
 MASTERS_ROUNDS = [
     (s, phase) for s, row in enumerate(MASTERS_SCHEDULE, 1) for phase in row.split()
 ]
+FESTIVAL_ROUNDS = [
+    (s, phase)
+    for s, row in enumerate(
+        [
+            *MASTERS_SCHEDULE[:-1],
+            *(
+                f"{desk} small market big boss"
+                for desk in ("booster", "voucher", "planetarium", "voucher")
+            ),
+            SCHEDULE[-1],
+        ],
+        1,
+    )
+    for phase in row.split()
+]
 MASTERS = """
 After every blind win or loss pause at the reflection desk before ending your reply.
 Use notes(op="append",revision=N,text="...") to write your own concrete lesson about

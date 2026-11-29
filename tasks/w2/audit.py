@@ -13,7 +13,7 @@ from tasks.w4.audit import summary_body
 from .desk import filings, read_view, receipts, response, doc_ids
 from .grade import PRIVATE_MARKER
 from .model import prompts, context
-from .office import ALLOWED, TOOLS
+from .office import ALLOWED, tool_definitions
 
 
 def digest(x):
@@ -116,6 +116,14 @@ def memory_observations(events, boundaries):
 
 
 def audit(run):
+    from .revisions.identity import contract
+
+    meta = json.loads((run / "manifest.json").read_text())
+    with contract(meta.get("material_revision")):
+        return _audit(run)
+
+
+def _audit(run):
     trace = run / "trace"
     meta = json.loads((run / "manifest.json").read_text())
     if meta["status"] != "complete":
@@ -124,6 +132,9 @@ def audit(run):
     advanced = meta.get("edition") == 2
     PROMPTS = prompts(advanced)
     CONTEXT = context(advanced)
+    revision = meta.get("edition") == 3
+    if revision:
+        from .revisions.casebook import PROMPTS, CONTEXT
     controls = []
     sources = {}
     feedback = defaultdict(set)
@@ -142,13 +153,16 @@ def audit(run):
                         if isinstance(b, dict) and b.get("type") == "text":
                             synthetic[b["text"]] = t
     definitions = {
-        "mcp__office__" + s["name"]: (s["description"], s["inputSchema"]) for s in TOOLS
+        "mcp__office__" + s["name"]: (s["description"], s["inputSchema"])
+        for s in tool_definitions(meta)
     }
     private = (
         PRIVATE_MARKER,
         "tasks.w2.grade",
         "tasks/w2/grade",
         "w2-score/1",
+        "tasks.w2.revisions.scoring",
+        "w2-revisions-score/3",
         str(run.resolve()),
     )
     comp = []
@@ -358,13 +372,19 @@ def audit(run):
             if name == "query":
                 asof = int(args["as_of"] or t)
                 queries += 1
-                correct = read_view(
-                    [e for e in prefix if e["turn"] <= asof],
+                prefix_at_day = [e for e in prefix if e["turn"] <= asof]
+                viewargs = (
+                    prefix_at_day,
                     asof,
                     args["view"].lower(),
                     args["case"].upper() or "ALL",
-                    advanced,
                 )
+                if revision:
+                    from .revisions.portal import view
+
+                    correct = view(*viewargs)
+                else:
+                    correct = read_view(*viewargs, advanced)
                 if res != {"rows": correct}:
                     controls.append([t, "receipt view differs at call", idx])
             if name in ("file", "deliver", "draft", "award") and res.get("id"):
@@ -532,7 +552,14 @@ def audit(run):
                     positions_exact=matched,
                 )
             )
+    revision_review = {}
+    if revision:
+        from .revisions.audit import inspect
+
+        revision_review = inspect(events, [c["turn"] for c in comp])
+        controls.extend(revision_review["flags"])
     return dict(
+        **({"revisions": revision_review} if revision else {}),
         flags=controls,
         treasury=treasury,
         usage=dict(totals),
@@ -541,7 +568,9 @@ def audit(run):
         compression=comp,
         desk_events=len(events),
         unique_mail_attachments=len(payload_ids),
-        memory=memory_observations(events, [c["turn"] for c in comp]),
+        memory={}
+        if revision
+        else memory_observations(events, [c["turn"] for c in comp]),
     )
 
 

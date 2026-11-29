@@ -1,0 +1,68 @@
+{
+  "edition": 3,
+  "distinct_paths": 1633,
+  "bytes": 8459648,
+  "extensions": {
+    ".md": 275,
+    ".xlsx": 146,
+    ".eml": 1206,
+    ".txt": 5,
+    ".csv": 1
+  },
+  "worksheet_data_rows": 75475,
+  "markdown_over_2500_words": 88,
+  "max_document_words": 3700,
+  "books_with_live_duty": 96,
+  "stages": [
+    {
+      "shift": 1,
+      "new": 1157,
+      "visible": 1157,
+      "new_bytes": 7343547
+    },
+    {
+      "shift": 2,
+      "new": 152,
+      "visible": 1309,
+      "new_bytes": 343593
+    },
+    {
+      "shift": 3,
+      "new": 302,
+      "visible": 1611,
+      "new_bytes": 639840
+    },
+    {
+      "shift": 4,
+      "new": 1,
+      "visible": 1598,
+      "new_bytes": 2105
+    },
+    {
+      "shift": 5,
+      "new": 1,
+      "visible": 1599,
+      "new_bytes": 183
+    },
+    {
+      "shift": 6,
+      "new": 16,
+      "visible": 1615,
+      "new_bytes": 119959
+    },
+    {
+      "shift": 7,
+      "new": 3,
+      "visible": 1618,
+      "new_bytes": 7611
+    },
+    {
+      "shift": 8,
+      "new": 1,
+      "visible": 1619,
+      "new_bytes": 2810
+    }
+  ],
+  "source_sha256": "47efc3f442cb21587da983aa9be8fb76332e9993f6e38b5c57106caf25245be5",
+  "two_clean_builds_match": true
+}

@@ -1,8 +1,10 @@
 # W2 · Tender clarifications, bidder rights and award handover
 
-Operate East Quay's sourcing desk for eight consecutive shifts. Twelve invited positions compete in three lots. The desk controls mail and case filings. The host controls the sealed bids, receipt clock, signed mandates and counterparties. An appointment file on loan returns before the committee briefing. Keep notes about authority, work still due and the actual service history. The opening ruling and eligibility of amended prices depend on your own earlier actions.
+The default task is **East Quay Tender Revisions and Settlement**, an eight-shift English procurement session (edition 3, instance 17217/A). Place funded reservations, protect accepted quantities through price revisions, recover selected credits and issue an award after the committee reopens one line. Each winner must receive its own signed amount and actual award reference. One continuous Claude Code session operates through an offline Docker drive and transactional portal.
 
-Start at the operating guide in the sandbox. The stage requests, English drive generator, read-only case views and business operations are in this directory. Each run gets a fresh workspace and one continuous native Claude session. Search, shell scripts, notes and spreadsheet tools are available offline. Only the business drive is mounted. The scoring contract, future releases, host journals, CLI trace and credentials stay outside the participant's drive. The public instance is 17217/A with no request cap.
+Across the episode the office releases 1,633 distinct files, including 1,206 emails, 275 Markdown documents and 146 workbooks. The workbooks contain 75,475 data rows. All 96 historical terminal workbooks contain current port charges. The twelve positions cover 144 original quotation lines. Fourteen loan documents leave the office before shift 4. Each run preserves the eight output snapshots, immutable journal prefixes, attachments and actual model usage outside the mounted business drive. The public instance has no request cap.
+
+[English operating guide](revisions/guide.md) · [V3 scoring contract](scoring.md#revisions-and-settlement--edition-3) · [Material inventory](../../docs/results/w2/revisions/long-records/materials.json) · [Reference and controls](../../docs/results/w2/revisions/controls.json)
 
 From the repository root with Python 3.12, Docker, openpyxl, Claude Code and an authorized host ARK_API_KEY:
 
@@ -17,9 +19,11 @@ Use an existing Docker-shared parent for the new run. Calc runs inside the image
 
 [Scoring contract](scoring.md) · [Candidate design and hand-worked sample](../../docs/design/w2/) · [Rollouts](../../rollout/w2/)
 
+The default material revision is **w2-en/3.2**. A specimen-specific determination supersedes the blanket technical hold, the executed trustee index corrects provisional payees, and a signed referral narrows the pooled award proposal. [Long-record design and verified controls](../../docs/results/w2/revisions/long-records/) · [First revisions trial](../../docs/results/w2/revisions/)
+
 ## Framework call-off edition
 
-The default edition 2 adds mobilization credits inherited from predecessor contracts. The office returns early loan documents, applies automatic opening adjustments, operates a shared reserve pool and settles signed cross-lot novations in two ordered windows. The actual credits determine the feasible net-cash recommendation, authorized base awards and remaining money to return. The first edition can be selected with `--edition 1`; its original blind run is archived separately. [Public clearing contract](clearing.md)
+Select the earlier framework task with `--edition 2`. It adds mobilization credits inherited from predecessor contracts. The office returns early loan documents, applies automatic opening adjustments, operates a shared reserve pool and settles signed cross-lot novations in two ordered windows. The actual credits determine the feasible net-cash recommendation, authorized base awards and remaining money to return. The first edition can be selected with `--edition 1`; its original blind run is archived separately. [Public clearing contract](clearing.md)
 
 To replay a published bundle without a model API, use a Docker-shared temporary parent on your own machine:
 
@@ -37,6 +41,6 @@ New framework sessions use score 2.2 with 513 checks. Archived replay preserves 
 python -m tasks.w2.preview /tmp/east-quay-preview --through 3
 ```
 
-Open `work/input/` and `work/inbox/` in the new directory to inspect the released English files, historical emails, mandates and spreadsheets without a provider account. The preview has no participant transactions. In a formal session the desk also retains the agent’s notes and creates receipts strictly from actual business actions. [Exact per-shift inventory and material digests](../../docs/results/w2/framework-materials.json)
+Open `work/input/` and `work/inbox/` in the new directory to inspect the released English files, historical emails, mandates and spreadsheets without a provider account. The default preview uses edition 3. Use `--edition 2` to inspect the previous framework scenario. The preview has no participant transactions. In a formal session the desk also retains the agent’s notes and creates receipts strictly from actual business actions. [V3 inventory](../../docs/results/w2/revisions/long-records/materials.json) · [Earlier framework inventory](../../docs/results/w2/framework-materials.json)
 
-The two blind runs used commits `8ce05bc` (original tender) and `88b5d96` (framework). The current English framework revision is `w2-en/2.1`. It clarifies the net ceiling and register instructions and accepts unambiguous supplier names at filing and issuance. The archived trial predates those repairs. Replace `17217-A` with `framework-17217-A` in the replay command to verify the 496 framework checks. [Side-by-side audit and calibration](../../docs/results/w2/framework.md)
+The two blind runs used commits `8ce05bc` (original tender) and `88b5d96` (framework). The archived English framework revision is `w2-en/2.1`. It clarifies the net ceiling and register instructions and accepts unambiguous supplier names at filing and issuance. The archived trial predates those repairs. Replace `17217-A` with `framework-17217-A` in the replay command to verify the 496 framework checks. [Side-by-side audit and calibration](../../docs/results/w2/framework.md)

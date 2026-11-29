@@ -5,7 +5,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Domain | Task | What the agent must carry forward |
 |---|---|---|
 | Work | [W1 · Procurement close and payroll](tasks/w1/) | Preserve the June close, reconcile later corrections and apply dated approvals to payroll, mail and reserves across nine shifts. |
-| Work | [W2 · Tender clarifications and bidder rights](tasks/w2/) | Carry service rights, inherited credits and two ordered cross-lot transfers into net-cost evaluation and actual awards over eight shifts. [Blind trials and scoring review](docs/results/w2/framework.md) |
+| Work | [W2 · Tender revisions and settlement](tasks/w2/) | Resolve partial quotation replacements, locked batches and authorized reversals across 144 lines, then reprice and issue a limited reopening. [W2 results](docs/results/w2/) |
 | Work | [W4 · Four-station service commitments](tasks/w4/) | Reconstruct historical entitlements from contracts and execute dispatch and settlement at the correct counters over twelve days. |
 | Code | [C1 · Ticket-hour settlement](tasks/c1/) | Maintain one settlement program across seven shifts and two handovers. Reconcile late events while preserving earlier signed results. |
 | Code | [C2 · Customer identity migration and delivery recovery](tasks/c2/) | Preserve booking identity through a cutover, apply a partial withdrawal and resume notification delivery across ten shifts. |
@@ -13,7 +13,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Simulation | [S1 · District equipment league](tasks/s1/) | Track ten districts over eighty turns. A new session takes over at turn 41 with the agent's written handover. |
 | Simulation | [S4 · Capital project at a Catan table](tasks/s4/) | Honor an amended order, maintain reserves and build during the authorized window across forty turns. |
 | Simulation | [S5 · Guandan partnership league](tasks/s5/) | Play 24 regular deals and 14 independent review endings with a fixed partner and evolving opponents. |
-| Simulation | [S6 · Joker Club Cup](tasks/s6/) | Manage leases, changing venues and rival bids across 60 windows; manage deck cuts, qualify final-table benefits and reflect after each blind. |
+| Simulation | [S6 · Joker Club Cup](tasks/s6/) | Manage leases, changing venues and rival bids across 80 windows. Read club files, draft planet upgrades, spend tarot and qualify for final-table benefits. |
 
 All published tasks use English participant instructions, materials and tools.
 
