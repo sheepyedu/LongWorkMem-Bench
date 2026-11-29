@@ -5,6 +5,7 @@
 | W1 | 17217/A, level 8, nine shifts | Frozen procurement and payroll files, actual mail attachments, dated reserves and workbook recalculation |
 | W2 | 17217/A, eight shifts, satellite commissions edition 5 | Signed tender prices, archived payments, additional restricted returns, ongoing permits and 72 live quantity/passage recalculations. [Protocol](../tasks/w2/) |
 | W4 | 17217/A, business contract v4.6, twelve days | Counterparty receipts, customer-day fulfilment, direct and custodial settlement, letters and handover workbook |
+| W5 | 17217/A, eight controller shifts, w5-en/1 | Frozen actual and restated vault filings, cashier returns, private corrections and five Calc scenarios. [Protocol and scoring](../tasks/w5/) |
 | C1 | 17217/A, level 3, seven shifts | Submitted code, signed outputs, deterministic new inputs and reruns in Docker |
 | C3 | liander-shear-2024-A, ten shifts | Independently retrained forecasts, dated routing and meter eligibility, accepted receipts and two re-executed releases |
 | S1 | 17217/A, ten districts, eighty turns | Registration, shipping and a fresh session with the submitted note at turn 41 |

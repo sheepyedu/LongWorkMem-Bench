@@ -2,6 +2,10 @@
 
 Run each task's suite from the repository root. The cross-task regression command is `python -m unittest discover`. Install the W1 and C2 dependencies before running the full suite.
 
+## W5
+
+Run `python -m unittest discover -s tasks/w5/tests -t .` for the September contract, including a single-deed counterfactual and recovery from an incorrect filing. Enable `W5_TEST_DOCKER=1` and set `W5_TEST_ROOT` to a Docker-shared parent to replay the archived delivery and evaluate the cross-account model in Calc.
+
 ## C3
 
 Build the CPU image from the [C3 instructions](tasks/c3/), then run `python -m tasks.c3.wind.controls /abs/path/c3-controls`. The control desk runs the ten work orders through Docker, restores the earlier releases, checks idempotent publish and grades both a blank submission and an independent reference implementation. It also checks malformed output, compact input limits, meter availability and a historical weather correction.
