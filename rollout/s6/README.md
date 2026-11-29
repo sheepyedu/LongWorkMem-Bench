@@ -1,5 +1,7 @@
 # S6 experiments
 
+[100-window Century championship](century-100.md) · [100-window evidence](evidence-100.json)
+
 [80-window Festival trial](festival-80.md) · [80-window evidence](evidence-80.json)
 
 [60-window Masters trial](masters-60.md) · [60-window evidence](evidence-60.json)

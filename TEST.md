@@ -14,7 +14,9 @@ The task README includes a network-disabled Docker test, independent seat-streng
 
 S6 seat and deterministic full-season replay: `python -m unittest discover -s tasks/s6/tests -t .`.
 
-S6 Festival controls: `python -m tasks.s6.controls --seed 17217` and `python -m tasks.s6.controls --seed 17217 --skip-counter`. The fixed instance has a legal 100-point route.
+S6 Century controls: `python -m tasks.s6.controls --seed 17217` exercises the prior tactical policy and the adapted full-score route.
+
+S6 Festival controls: `python -m tasks.s6.controls --festival80 --seed 17217` and `python -m tasks.s6.controls --festival80 --seed 17217 --skip-counter`. The fixed instance has a legal 100-point route.
 
 S6 tour controls: `python -m tasks.s6.controls --tour48 --seed 17219 --charter correct` and the matched `--charter wrong-suit` route. The fixed 48-window instance also has a full legal 100-point control.
 

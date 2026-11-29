@@ -9,7 +9,7 @@ from tasks.s4.tools import integer
 from . import festival
 from .cards import CATALOG
 from .game import Cup
-from .input_contract import CURRENT_INPUT, guidance
+from .input_contract import CURRENT_INPUT, guidance, rules
 from .public import BASE
 
 
@@ -23,6 +23,7 @@ class Desk:
             extended=input_version >= 4,
             masters=input_version >= 5,
             festival_mode=input_version >= 7,
+            century_mode=input_version >= 8,
         )
         self.reflection_due = False
         self.root = root
@@ -96,6 +97,8 @@ class Desk:
                 "activate": {"item"},
                 "bid": {"amount"},
             }
+            if self.game.century and op in ("register", "load"):
+                fields[op] = {"item"}
             if self.game.festival and op in ("collect", "pick", "join", "redeem"):
                 fields[op] = {"item"}
             if self.input_version >= 5 and op in ("cut", "recut", "pledge", "allocate"):
@@ -150,6 +153,7 @@ class Desk:
             query = args.get("query", "").lower()
             return {
                 **BASE,
+                "rules": rules(self.input_version),
                 **(
                     {"clarifications": guidance(self.input_version)}
                     if self.input_version >= 2

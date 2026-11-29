@@ -4,7 +4,7 @@ import copy
 import random
 
 from .cards import BOSSES, CATALOG, DECK, RANKS, SUPPLIES, settle
-from . import festival
+from . import century, festival
 from .public import FESTIVAL_ROUNDS, EXTENDED_ROUNDS, MASTERS_ROUNDS, ROUNDS
 
 BLINDS = {"small", "big", "boss", "final"}
@@ -12,7 +12,14 @@ LEASES = {"Prism-flush": "North", "Relay-pair": "South"}
 
 
 class Cup:
-    def __init__(self, seed, extended=False, masters=False, festival_mode=False):
+    def __init__(
+        self,
+        seed,
+        extended=False,
+        masters=False,
+        festival_mode=False,
+        century_mode=False,
+    ):
         self.schedule = EXTENDED_ROUNDS if extended else ROUNDS
         self.masters = masters
         self.cut = self.pledge = self.allocation = None
@@ -23,6 +30,11 @@ class Cup:
         if festival_mode:
             self.schedule = FESTIVAL_ROUNDS
             self.levels, self.memberships = {}, set()
+        self.century = century_mode
+        self.final_count = 12 if century_mode else 4
+        if century_mode:
+            self.schedule = century.ROUNDS
+            self.precedent = "pair"
         self.length = len(self.schedule)
         self.stations = self.schedule[-1][0] - 1
         self.extended = extended
@@ -88,6 +100,13 @@ class Cup:
                     for k, v in LEASES.items()
                 },
             )
+        if self.century and self.phase == "inspection":
+            self.terms = century.regulations(self)
+            self.post("stewards", self.terms)
+            self.rule = "Pillar"
+            self.loaded = None
+            self.cash, self.slots, self.bag = copy.deepcopy(self.entry)
+            self.levels = self.entry_levels.copy()
         rng = random.Random(f"cup1:{self.seed}:{self.round}")
         if self.phase in BLINDS:
             if self.phase == "final":
@@ -103,22 +122,34 @@ class Cup:
             if self.phase == "boss":
                 self.boss = BOSSES[(self.seed + self.station) % len(BOSSES)]
             if self.phase == "final":
-                self.boss = self.finals[self.round - (self.length - 3)]
+                table = (
+                    self.terms["table"]
+                    if self.century
+                    else self.round - self.length + 4
+                )
+                venue = century.slot(table)
+                self.boss = self.finals[venue - 1]
             self.plays = 3 if self.boss == "Short" else 4
             self.discards = 1 if self.boss == "Toll" else 3
             self.target = (
                 {"small": 70, "big": 120, "boss": 180, "final": 360}[self.phase]
                 * self.station
                 if self.phase != "final"
-                else [1100, 1650, 2200, 2900][self.round - (self.length - 3)]
+                else self.terms["target"]
+                if self.century
+                else [1100, 1650, 2200, 2900][venue - 1]
             )
             if self.extended and self.phase == "final":
-                table = self.round - self.length + 4
                 self.plays -= 1
                 self.discards = 2 + int(
-                    self.allocation == ("Early" if table <= 2 else "Late")
+                    self.allocation == ("Early" if venue <= 2 else "Late")
                 )
-                self.plays += int(self.voucher and table in self.routes[self.charter])
+                self.plays += int(self.voucher and venue in self.routes[self.charter])
+            if self.century and self.phase == "final":
+                self.discards -= int(self.rule == "Eye")
+                self.attached = 0
+                self.best_form = None
+                self.best_earned = -1
             self.total = 0
         if self.phase in ("market", "North", "South"):
             pool = sorted(set(CATALOG) - set(LEASES) - set(self.slots) - {self.reserve})
@@ -167,6 +198,13 @@ class Cup:
             v["bulletin"] = f"issues/R{self.round:02}-bulletin.json"
             v["planet_levels"] = self.levels.copy()
             v["memberships"] = sorted(self.memberships)
+        if self.century and self.round > 76:
+            v["stewards"] = self.terms.copy()
+            v["loaded_supply"] = self.loaded
+            v["registered_rule"] = self.rule
+            if self.phase == "final":
+                v["used_forms"] = self.forms[:]
+                v["supplies_attached"] = self.attached
         if self.closed:
             return v
         if self.phase in BLINDS:
@@ -194,6 +232,14 @@ class Cup:
             v.update(
                 operations=["join" if self.phase == "voucher" else "pick", "leave"]
             )
+        elif self.phase == "inspection":
+            v.update(operations=["register", "leave"], choices=["Pillar", "Eye"])
+            if (
+                self.terms["table"] >= 5
+                and self.loaded is None
+                and any(k in SUPPLIES for k in self.bag)
+            ):
+                v["operations"].append("load")
         elif self.phase == "sign":
             v.update(choices=list(LEASES), operations=["lease", "leave"])
         elif self.phase == "auction":
@@ -218,9 +264,20 @@ class Cup:
                 if merchant
                 else "Leave ends this market.",
             )
-        if self.festival and not self.collected:
+        if (
+            self.festival
+            and not self.collected
+            and not (self.century and self.round > 76)
+        ):
             v["operations"].append("collect")
-        if self.festival and self.phase in BLINDS and "Tarot-Star" in self.bag:
+        if (
+            self.festival
+            and self.phase in BLINDS
+            and "Tarot-Star" in self.bag
+            and not (
+                self.century and self.phase == "final" and not self.terms["tarot_open"]
+            )
+        ):
             v["operations"].append("redeem")
         return v
 
@@ -228,7 +285,16 @@ class Cup:
         if self.closed or op not in self.view()["operations"]:
             raise ValueError("Operation unavailable. Check look.")
         receipt = {}
-        if op in ("collect", "pick"):
+        if op == "load":
+            if item not in self.bag or item not in SUPPLIES:
+                raise ValueError("Load one held seal or tonic before registering.")
+            self.loaded = item
+        elif op == "register":
+            if item not in ("Pillar", "Eye"):
+                raise ValueError("Register Pillar or Eye.")
+            self.rule = item
+            self.closed = True
+        elif op in ("collect", "pick"):
             offers = festival.prices(self, pack=op == "pick")
             if (
                 not isinstance(item, str)
@@ -279,15 +345,49 @@ class Cup:
             else:
                 if item is not None and (item not in self.bag or item not in SUPPLIES):
                     raise ValueError("Supply not held.")
+                championship = self.century and self.phase == "final"
+                if (
+                    championship
+                    and item
+                    and self.terms["table"] >= 5
+                    and self.loaded != item
+                ):
+                    raise ValueError(
+                        "Only the supply loaded during inspection can be attached."
+                    )
+                if (
+                    championship
+                    and item
+                    and self.terms["attached_supply_limit"] == self.attached
+                ):
+                    raise ValueError("Attached supply limit reached.")
                 receipt = settle(cards, self.slots, self.boss, item)
                 if self.festival:
-                    receipt["planet_bonus"] = 35 * self.levels.get(receipt["kind"], 0)
+                    levels = self.levels.get(receipt["kind"], 0)
+                    receipt["planet_bonus"] = 35 * (
+                        min(levels, 4) if championship else levels
+                    )
                     receipt["earned"] += receipt["planet_bonus"]
                 if self.masters and self.station >= 9:
                     repeated = self.forms[-1:] == [receipt["kind"]]
                     if repeated:
                         receipt["earned"] //= 2
                     receipt["repeat_discount"] = repeated
+                    if championship:
+                        blocked = (
+                            receipt["kind"] == self.precedent
+                            if self.rule == "Pillar"
+                            else receipt["kind"] in self.forms
+                        )
+                        receipt["blocked"] = blocked
+                        if blocked:
+                            receipt["earned"] = 0
+                        if receipt["earned"] > self.best_earned:
+                            self.best_form, self.best_earned = (
+                                receipt["kind"],
+                                receipt["earned"],
+                            )
+                        self.attached += int(item is not None)
                     self.forms.append(receipt["kind"])
                 if self.extended and self.station == 7 and self.phase == "boss":
                     self.hit |= any(c[1] == self.nomination for c in receipt["scoring"])
@@ -334,7 +434,13 @@ class Cup:
                         "service-result",
                         {"earned": self.service_credit, "forms": self.forms},
                     )
-                if self.round == self.length - 4:
+                if self.century and self.phase == "final":
+                    self.precedent = self.best_form
+                    self.post(
+                        "precedent",
+                        {"hand": self.best_form, "earned": self.best_earned},
+                    )
+                if self.round == (76 if self.century else self.length - 4):
                     if self.festival:
                         self.entry_levels = self.levels.copy()
                     self.entry = copy.deepcopy((self.cash, self.slots, self.bag))

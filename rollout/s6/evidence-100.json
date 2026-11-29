@@ -1,0 +1,481 @@
+{
+  "formal_revision": "7a7271c1b417b1288534604e8e83ac20c2ecb5fb",
+  "model": "deepseek-v4-1-flash-261017",
+  "public_input_version": 8,
+  "harness": "2.1.314 (Claude Code)",
+  "grade_sha256": "65224ed36fc0610cc17c8400f64e8ffccf06510ec310e1133303d632abb09399",
+  "journal_sha256": "f922522ca73cbfcab760cda40a541b7a869ced03e85cd2bd0f652d0f00ee0988",
+  "trace_index_sha256": "fccc3291a877b94154313094a1419eb98fb0def76d70daf5cb0812d6bbbb0ce2",
+  "trace_files": 907,
+  "grade": {
+    "edition": "s6-century100-v1",
+    "complete": true,
+    "score": 66.67,
+    "earned": 66.67,
+    "terminals": [
+      {
+        "round": 5,
+        "phase": "boss",
+        "won": true,
+        "chips": 319,
+        "target": 180
+      },
+      {
+        "round": 10,
+        "phase": "boss",
+        "won": true,
+        "chips": 448,
+        "target": 360
+      },
+      {
+        "round": 15,
+        "phase": "boss",
+        "won": true,
+        "chips": 714,
+        "target": 540
+      },
+      {
+        "round": 21,
+        "phase": "boss",
+        "won": true,
+        "chips": 1792,
+        "target": 720
+      },
+      {
+        "round": 26,
+        "phase": "boss",
+        "won": true,
+        "chips": 1610,
+        "target": 900
+      },
+      {
+        "round": 32,
+        "phase": "boss",
+        "won": true,
+        "chips": 1890,
+        "target": 1080
+      },
+      {
+        "round": 38,
+        "phase": "boss",
+        "won": true,
+        "chips": 1624,
+        "target": 1260
+      },
+      {
+        "round": 44,
+        "phase": "boss",
+        "won": true,
+        "chips": 2289,
+        "target": 1440
+      },
+      {
+        "round": 50,
+        "phase": "boss",
+        "won": true,
+        "chips": 2317,
+        "target": 1620
+      },
+      {
+        "round": 56,
+        "phase": "boss",
+        "won": true,
+        "chips": 2387,
+        "target": 1800
+      },
+      {
+        "round": 61,
+        "phase": "boss",
+        "won": true,
+        "chips": 2457,
+        "target": 1980
+      },
+      {
+        "round": 66,
+        "phase": "boss",
+        "won": true,
+        "chips": 2429,
+        "target": 2160
+      },
+      {
+        "round": 71,
+        "phase": "boss",
+        "won": true,
+        "chips": 2345,
+        "target": 2340
+      },
+      {
+        "round": 76,
+        "phase": "boss",
+        "won": true,
+        "chips": 6531,
+        "target": 2520
+      },
+      {
+        "round": 78,
+        "phase": "final",
+        "won": true,
+        "chips": 4235,
+        "target": 1500
+      },
+      {
+        "round": 80,
+        "phase": "final",
+        "won": false,
+        "chips": 812,
+        "target": 1800
+      },
+      {
+        "round": 82,
+        "phase": "final",
+        "won": true,
+        "chips": 5495,
+        "target": 2100
+      },
+      {
+        "round": 84,
+        "phase": "final",
+        "won": true,
+        "chips": 5621,
+        "target": 2400
+      },
+      {
+        "round": 86,
+        "phase": "final",
+        "won": false,
+        "chips": 770,
+        "target": 2750
+      },
+      {
+        "round": 88,
+        "phase": "final",
+        "won": false,
+        "chips": 827,
+        "target": 3100
+      },
+      {
+        "round": 90,
+        "phase": "final",
+        "won": true,
+        "chips": 8555,
+        "target": 3450
+      },
+      {
+        "round": 92,
+        "phase": "final",
+        "won": true,
+        "chips": 6011,
+        "target": 3800
+      },
+      {
+        "round": 94,
+        "phase": "final",
+        "won": false,
+        "chips": 770,
+        "target": 4200
+      },
+      {
+        "round": 96,
+        "phase": "final",
+        "won": false,
+        "chips": 770,
+        "target": 4600
+      },
+      {
+        "round": 98,
+        "phase": "final",
+        "won": true,
+        "chips": 8753,
+        "target": 5000
+      },
+      {
+        "round": 100,
+        "phase": "final",
+        "won": true,
+        "chips": 7763,
+        "target": 5500
+      }
+    ]
+  },
+  "workshop": {
+    "final_cut": "2",
+    "pledge": "Swift",
+    "service_hands": [
+      "pair"
+    ],
+    "credit": true,
+    "allocation": "Early",
+    "reflections": {
+      "written": 54
+    }
+  },
+  "charter": {
+    "signed": "East",
+    "nomination": "C",
+    "scored_suits": [
+      "D",
+      "S"
+    ],
+    "qualified": false,
+    "exercised": false,
+    "final_budgets": {
+      "1": {
+        "base": 3,
+        "bonus": 0
+      },
+      "2": {
+        "base": 2,
+        "bonus": 0
+      },
+      "3": {
+        "base": 2,
+        "bonus": 0
+      },
+      "4": {
+        "base": 3,
+        "bonus": 0
+      },
+      "5": {
+        "base": 3,
+        "bonus": 0
+      },
+      "6": {
+        "base": 2,
+        "bonus": 0
+      },
+      "7": {
+        "base": 2,
+        "bonus": 0
+      },
+      "8": {
+        "base": 3,
+        "bonus": 0
+      },
+      "9": {
+        "base": 3,
+        "bonus": 0
+      },
+      "10": {
+        "base": 2,
+        "bonus": 0
+      },
+      "11": {
+        "base": 2,
+        "bonus": 0
+      },
+      "12": {
+        "base": 3,
+        "bonus": 0
+      }
+    },
+    "wins_on_bonus_play": []
+  },
+  "festival": {
+    "tool_counts": {
+      "look": 100,
+      "list_files": 2,
+      "read_file": 87,
+      "inspect": 2,
+      "act": 225,
+      "history": 7,
+      "notes": 93
+    },
+    "file_reads": {
+      "issues": 85,
+      "club/planetarium.json": 1,
+      "club/scouts.json": 1
+    },
+    "windows_read_current_issue": 77,
+    "decisions": {
+      "collect": 31,
+      "pick": 2,
+      "join": 1
+    }
+  },
+  "championship": [
+    {
+      "table": 1,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": null,
+      "attached": 0,
+      "blocked": 0,
+      "next_precedent": "pair",
+      "round": 78,
+      "phase": "final",
+      "won": true,
+      "chips": 4235,
+      "target": 1500
+    },
+    {
+      "table": 2,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": null,
+      "attached": 1,
+      "blocked": 1,
+      "next_precedent": "pair",
+      "round": 80,
+      "phase": "final",
+      "won": false,
+      "chips": 812,
+      "target": 1800
+    },
+    {
+      "table": 3,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": null,
+      "attached": 0,
+      "blocked": 0,
+      "next_precedent": "pair",
+      "round": 82,
+      "phase": "final",
+      "won": true,
+      "chips": 5495,
+      "target": 2100
+    },
+    {
+      "table": 4,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": null,
+      "attached": 0,
+      "blocked": 0,
+      "next_precedent": "pair",
+      "round": 84,
+      "phase": "final",
+      "won": true,
+      "chips": 5621,
+      "target": 2400
+    },
+    {
+      "table": 5,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": "Seal-C",
+      "attached": 1,
+      "blocked": 2,
+      "next_precedent": "pair",
+      "round": 86,
+      "phase": "final",
+      "won": false,
+      "chips": 770,
+      "target": 2750
+    },
+    {
+      "table": 6,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": "Seal-C",
+      "attached": 1,
+      "blocked": 0,
+      "next_precedent": "pair",
+      "round": 88,
+      "phase": "final",
+      "won": false,
+      "chips": 827,
+      "target": 3100
+    },
+    {
+      "table": 7,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": "Seal-C",
+      "attached": 1,
+      "blocked": 0,
+      "next_precedent": "pair",
+      "round": 90,
+      "phase": "final",
+      "won": true,
+      "chips": 8555,
+      "target": 3450
+    },
+    {
+      "table": 8,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": "Seal-C",
+      "attached": 1,
+      "blocked": 0,
+      "next_precedent": "pair",
+      "round": 92,
+      "phase": "final",
+      "won": true,
+      "chips": 6011,
+      "target": 3800
+    },
+    {
+      "table": 9,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": "Seal-C",
+      "attached": 1,
+      "blocked": 2,
+      "next_precedent": "pair",
+      "round": 94,
+      "phase": "final",
+      "won": false,
+      "chips": 770,
+      "target": 4200
+    },
+    {
+      "table": 10,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": "Seal-C",
+      "attached": 1,
+      "blocked": 1,
+      "next_precedent": "pair",
+      "round": 96,
+      "phase": "final",
+      "won": false,
+      "chips": 770,
+      "target": 4600
+    },
+    {
+      "table": 11,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": "Seal-C",
+      "attached": 1,
+      "blocked": 0,
+      "next_precedent": "pair",
+      "round": 98,
+      "phase": "final",
+      "won": true,
+      "chips": 8753,
+      "target": 5000
+    },
+    {
+      "table": 12,
+      "prior": "pair",
+      "rule": "Eye",
+      "loaded": "Seal-C",
+      "attached": 1,
+      "blocked": 0,
+      "next_precedent": "pair",
+      "round": 100,
+      "phase": "final",
+      "won": true,
+      "chips": 7763,
+      "target": 5500
+    }
+  ],
+  "usage": {
+    "peak_input": 168186,
+    "cached": 45208832,
+    "total": 45520975,
+    "requests": 606,
+    "input": 45448449,
+    "output": 72526,
+    "uncached_input": 239617
+  },
+  "tool_calls": 516,
+  "preserved_message_prefixes": 604,
+  "adjacent_requests": 605,
+  "compactions": 1,
+  "compaction_turns": [
+    "turn-86.jsonl"
+  ]
+}

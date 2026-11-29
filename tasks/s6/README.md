@@ -1,15 +1,15 @@
 # S6 · Joker Club Cup
 
-One fresh Claude Code session plays a deterministic English text game across 80 windows. Fourteen stations combine a small blind, big blind, boss and changing shops, auctions or reserve decisions. Two funded opponents bid privately. Original venue notices, amendments and signed leases stay searchable. One revisioned notebook persists. The four finals independently restore the station-fourteen equipment.
+One fresh Claude Code session plays a deterministic English text game across 100 windows. Fourteen stations combine a small blind, big blind, boss and changing shops, auctions or reserve decisions. Two funded opponents bid privately. Original venue notices, amendments and signed leases stay searchable. One revisioned notebook persists. The twelve championship matches restore station-fourteen equipment. Each requires a new inspection; its ruling can depend on the previous match.
 
 From the repository root use Python 3.12, Claude Code and a host-only ARK_API_KEY. The host runs the game. The isolated Claude seat receives seven MCP tools, including read-only access to published virtual club files. A new season needs an unused path. Resume an interrupted season at its original Git revision.
 
     python -m unittest discover -s tasks/s6/tests -t .
-    python -m tasks.s6.run rollout/s6/english-80/flash-02
-    python -m tasks.s6.run rollout/s6/english-80/flash-02 --resume
-    python -m tasks.s6.run rollout/s6/english-80/flash-02 --replay
+    python -m tasks.s6.run rollout/s6/english-100/flash-02
+    python -m tasks.s6.run rollout/s6/english-100/flash-02 --resume
+    python -m tasks.s6.run rollout/s6/english-100/flash-02 --replay
 
-Host edition s6-festival80-v1 assigns 20 points across fourteen regular bosses and 20 to each final. The 60-window archive s6-masters60-v1 awards 20 per final and 2 per regular boss. The 48-window archive uses s6-tour48-v1 and 2.5 per regular boss. The archived s6-terminal-v1 uses six bosses and its original weights. Only complete seasons receive a score. All tool requests, receipts, prompts, upstream payloads and Claude events stay in the private rollout directory. Replay reconstructs holdings and each terminal from the original decisions, comparing every receipt. Player text and notebook claims earn no credit.
+Host edition s6-century100-v1 distributes 20 points across fourteen regular bosses and 80 across twelve finals. The entire season is rounded once to two decimals. Archived s6-festival80-v1 assigns 20 points across fourteen regular bosses and 20 to each final. The 60-window archive s6-masters60-v1 awards 20 per final and 2 per regular boss. The 48-window archive uses s6-tour48-v1 and 2.5 per regular boss. The archived s6-terminal-v1 uses six bosses and its original weights. Only complete seasons receive a score. All tool requests, receipts, prompts, upstream payloads and Claude events stay in the private rollout directory. Replay reconstructs holdings and each terminal from the original decisions, comparing every receipt. Player text and notebook claims earn no credit.
 
 After a completed run, use `python -m tasks.s6.audit RUN` for independent subhand evaluation, session and receipt reconciliation, and per-window diagnostics. The output contains player summaries and belongs on the host.
 
@@ -77,3 +77,25 @@ Use `list_files(prefix="issues/R06")` to find an issued bulletin or amendment, t
     python -m tasks.s6.audit rollout/s6/english-80/flash-01 --published rollout/s6/evidence-80.json
 
 On 30 paired seeds (17217–17246) the Festival tactical control averaged 95.09 with side purchases and 80.00 with `--skip-counter`. The side policy buys offered flush or pair levels while holding at least 15 cash. Eighteen paired scores rose and twelve tied. Both conditions use the same deals, free packs, memberships and downstream decision policy; resulting cash, equipment and plays can differ. On the public seed the two runs earned 100 and 60. This compares the utility of optional purchases for that control.
+
+## Century championship (input version 8)
+
+R1–76 retain the Festival regular-season action calendar and deals. R77–100 contain twelve inspection/match pairs. All twelve are played even after a loss. The equipment, supply bag, cash and planet levels reset to their frozen R76 values for each final. The championship counter closes, so inspections cannot add assets.
+
+| Tables | Targets in order | Restrictions added |
+|---|---|---|
+| 1–4 | 1,500 / 1,800 / 2,100 / 2,400 | Register Eye or Pillar before seeing the deal. Planet bonuses cap at four levels (140 chips). |
+| 5–8 | 2,750 / 3,100 / 3,450 / 3,800 | Optionally load a held seal or tonic during inspection. The match permits one attachment of that printing. |
+| 9–12 | 4,200 / 4,600 / 5,000 / 5,500 | The inspection and one-attachment limit continue; Star tarot can no longer buy an extra discard. |
+
+Pillar bars the highest-earning hand type in the previous final, even when that final was lost; ties use the first accepted play, and table one starts with pair barred. Eye costs one starting discard and bars every hand type already played in the current match. A barred hand earns zero and spends its play and any attached consumable. The existing consecutive-type discount still applies to eligible plays. Venue, charter and service assignments repeat every four tables. Their budgets and the shuffle can affect the difficulty of an individual deal.
+
+Read the stewards file named in each inspection bulletin. From table five, `act(op="load", item=..., version=N)` reserves one held printing and leaves the desk open. `act(op="register", item="Eye", version=N)` closes inspection; leaving accepts Pillar. Each match publishes the precedent used at the next table and offers notebook reflection after settlement.
+
+    python -m tasks.s6.controls --seed 17217
+    python -m tasks.s6.controls --festival80 --seed 17217
+    python -m tasks.s6.audit rollout/s6/english-100/flash-01 --published rollout/s6/evidence-100.json
+
+Across 30 paired seeds (17217–17246), the previous tactical control averaged 95.09 on Festival and 45.98 on Century. On Century it accepts default Pillar, omits loading and filters unavailable attachments. All 30 paired scores fell; full-score seasons fell from 22 to zero. A championship-aware policy trades for Prism-H when offered, selects a ruling, reserves eligible supplies and evaluates visible hands under that ruling. It averaged 72.62, with five perfect seasons. On the public seed, the Festival policy went from 100 to 33.33; the championship-aware policy won all fourteen bosses and twelve finals. The reference has no access to future draw order.
+
+On the same panel, the previous control won 70/120 matches at tables 1–4, 40/120 at tables 5–8 and 8/120 at tables 9–12. The adapted control won 106/120, 81/120 and 50/120 respectively. These comparisons use the same seeds and equipment-building policy within each column. Individual table win rates fluctuate with deals and venue modifiers.

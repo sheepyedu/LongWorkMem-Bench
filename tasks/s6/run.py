@@ -17,9 +17,9 @@ from tasks.w1.claude import run_claude
 from tasks.w1.gateway import MODEL, Gateway
 
 from .desk import Desk
-from .input_contract import CURRENT_INPUT, guidance
-from .public import RULES
+from .input_contract import CURRENT_INPUT, guidance, rules
 from .score import (
+    CENTURY_VERSION,
     FESTIVAL_VERSION,
     MASTERS_VERSION,
     TOUR_VERSION,
@@ -49,7 +49,7 @@ def run(path, resume=False):
         (path / "client-location").write_text(str(client))
         meta = dict(
             seed=PUBLIC_SEED,
-            edition=FESTIVAL_VERSION,
+            edition=CENTURY_VERSION,
             input_version=CURRENT_INPUT,
             revision=revision,
             session=str(uuid.uuid4()),
@@ -70,6 +70,7 @@ def run(path, resume=False):
                 allowed=FESTIVAL_ALLOWED,
                 direct_response=True,
                 private_markers=(
+                    CENTURY_VERSION,
                     FESTIVAL_VERSION,
                     MASTERS_VERSION,
                     TOUR_VERSION,
@@ -108,7 +109,10 @@ def run(path, resume=False):
                         "Complete this window. After a blind closes, finish reflection using notes before ending your reply."
                     )
                 if desk.game.festival:
-                    prompt += " Read this window's bulletin with read_file and consider its optional counter before acting."
+                    if desk.game.century and desk.game.round > 76:
+                        prompt += " Consult the stewards and account for your registered restrictions."
+                    else:
+                        prompt += " Read this window's bulletin with read_file and consider its optional counter before acting."
                 (path / "trace" / f"prompt-{turn}.txt").write_text(prompt)
                 run_claude(
                     path,
@@ -118,7 +122,7 @@ def run(path, resume=False):
                     prompt,
                     client,
                     config=config,
-                    context=RULES + guidance(desk.input_version),
+                    context=rules(desk.input_version) + guidance(desk.input_version),
                     allowed=FESTIVAL_ALLOWED,
                     first_session=turn == 1,
                 )
