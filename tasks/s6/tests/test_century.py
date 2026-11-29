@@ -5,6 +5,7 @@ import unittest
 
 from tasks.s6.audit import (
     verify_charter,
+    verify_century,
     verify_festival,
     verify_rounds,
     verify_workshop,
@@ -43,3 +44,33 @@ class CenturyTest(unittest.TestCase):
                     len(verify_charter(path, desk.game.docs, 100)["final_budgets"]), 12
                 )
                 verify_festival(path, desk.game.docs)
+                self.assertEqual(len(verify_century(path)), 12)
+
+    def test_late_loading_and_zero_chip_play(self):
+        desk = Desk(17217, input_version=8)
+        game = desk.game
+        game.entry = (12, [], ["Seal-S", "Tonic-D", "Tarot-Star"])
+        game.entry_levels = {"pair": 20}
+        game.round = 92
+        game.advance()
+
+        def act(op, **fields):
+            return desk.dispatch("act", dict(version=game.version, op=op, **fields))
+
+        self.assertIn("error", act("load", item="Seal-C"))
+        call = dict(version=game.version, op="load", item="Seal-S")
+        receipt = desk.dispatch("act", call)
+        self.assertEqual(receipt, desk.dispatch("act", call))
+        self.assertIn("error", act("load", item="Tonic-D"))
+        act("register", item="Pillar")
+        desk.next_round()
+        game.hand[:2] = ["3S", "3D"]
+        before = (game.plays, game.version, game.bag.copy())
+        self.assertIn("error", act("redeem", item="Tarot-Star"))
+        self.assertIn("error", act("play", cards=game.hand[:2], item="Tonic-D"))
+        self.assertEqual(before, (game.plays, game.version, game.bag))
+        result = act("play", cards=game.hand[:2], item="Seal-S")["receipt"]
+        self.assertTrue(result["blocked"])
+        self.assertEqual((result["planet_bonus"], result["earned"]), (140, 0))
+        self.assertEqual(game.plays, before[0] - 1)
+        self.assertNotIn("Seal-S", game.bag)

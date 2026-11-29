@@ -466,6 +466,89 @@ def verify_festival(path, docs):
     )
 
 
+def verify_century(path):
+    """Independently follow registration, supply use and the precedent across matches."""
+    from .century import TARGETS
+
+    previous = "pair"
+    tables = []
+    seen = set()
+    for line in lines(path / "trace/table.jsonl"):
+        stage, name, args, result = json.loads(line)
+        if stage < 77 or "error" in result:
+            continue
+        table = (stage - 75) // 2
+        if name == "director" and stage % 2:
+            terms = result["stewards"]
+            checked(
+                terms["table"] == table
+                and terms["target"] == TARGETS[table - 1]
+                and terms["pillar_barred"] == previous,
+                f"Wrong stewards notice at {stage}",
+            )
+            rule, loaded = "Pillar", None
+            forms = []
+            payouts = []
+            attached = blocked = 0
+        if name == "director" and not stage % 2:
+            checked(
+                result["registered_rule"] == rule
+                and result["loaded_supply"] == loaded
+                and result["target"] == TARGETS[table - 1],
+                f"Final registration at {stage}",
+            )
+        if name != "act" or int(args["version"]) in seen:
+            continue
+        seen.add(int(args["version"]))
+        op = args["op"]
+        if op == "register":
+            checked(
+                stage % 2 and args["item"] in ("Eye", "Pillar"),
+                f"Bad registration at {stage}",
+            )
+            rule = args["item"]
+        elif op == "load":
+            checked(
+                stage % 2 and table >= 5 and loaded is None, f"Bad loading at {stage}"
+            )
+            loaded = args["item"]
+        elif op == "redeem":
+            checked(table < 9, f"Late tarot at {stage}")
+        elif op == "play":
+            receipt = result["receipt"]
+            form = receipt["kind"]
+            barred = form in forms if rule == "Eye" else form == previous
+            checked(receipt["blocked"] == barred, f"Wrong ruling at {stage}")
+            if args.get("item"):
+                attached += 1
+                checked(
+                    table < 5 or (attached == 1 and args["item"] == loaded),
+                    f"Undeclared attachment at {stage}",
+                )
+            forms.append(form)
+            payouts.append(receipt["earned"])
+            blocked += int(barred)
+            if "blind" in receipt:
+                next_form = forms[payouts.index(max(payouts))]
+                tables.append(
+                    dict(
+                        table=table,
+                        prior=previous,
+                        rule=rule,
+                        loaded=loaded,
+                        attached=attached,
+                        blocked=blocked,
+                        next_precedent=next_form,
+                        **receipt["blind"],
+                    )
+                )
+                previous = next_form
+    checked(
+        [r["table"] for r in tables] == list(range(1, 13)), "Incomplete championship"
+    )
+    return tables
+
+
 def audit(path, published=None):
     verified_files = (
         verify_published(path, published) if published is not None else None
@@ -684,6 +767,7 @@ def audit(path, published=None):
             if desk.game.masters
             else {}
         ),
+        **({"championship": verify_century(path)} if desk.game.century else {}),
         verified_trace_files=verified_files,
         grade=result,
         rounds=rounds,

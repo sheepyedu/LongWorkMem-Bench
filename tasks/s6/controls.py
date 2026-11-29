@@ -107,7 +107,9 @@ def play(
                     k for k in ("Astronomer", "Patron") if k not in state["memberships"]
                 )
                 args = {"op": "join", "item": membership}
-        if phase in BLINDS:
+        if championship and phase in ("inspection", "final"):
+            args = final_action(state)
+        elif phase in BLINDS:
             hand = state["hand"]
             choices = (c for n in range(1, 6) for c in combinations(hand, n))
 
@@ -117,20 +119,24 @@ def play(
             cards = max(choices, key=chips) if greedy else hand[:1]
             args = {"op": "play", "cards": list(cards)}
             remaining = state["target"] - state["accumulated"]
+            attachments = [s for s in state["supplies"] if s != "Tarot-Star"]
             if (
-                tactical
-                and chips(cards) < remaining
-                and any(s != "Tarot-Star" for s in state["supplies"])
+                phase == "final"
+                and state.get("stewards", {}).get("attached_supply_limit") == 1
             ):
+                attachments = [
+                    s
+                    for s in attachments
+                    if s == state["loaded_supply"] and state["supplies_attached"] == 0
+                ]
+            if tactical and chips(cards) < remaining and attachments:
 
                 def boosted(supply):
                     return settle(cards, state["jokers"], state["boss"], supply)[
                         "earned"
                     ]
 
-                supply = max(
-                    (s for s in state["supplies"] if s != "Tarot-Star"), key=boosted
-                )
+                supply = max(attachments, key=boosted)
                 if boosted(supply) > chips(cards):
                     args["item"] = supply
             if (
@@ -201,8 +207,6 @@ def play(
                     }
                 else:
                     args = {"op": "buy", "item": "Prism-H"}
-        if championship and phase in ("inspection", "final"):
-            args = final_action(state)
         if (
             championship
             and phase != "inspection"
