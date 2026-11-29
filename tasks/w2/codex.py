@@ -2,17 +2,18 @@
 
 import argparse
 import csv
-import json
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 from tasks.codex_client import Client
 from tasks.codex_trace import native_usage, recorded_turn
 from tasks.w1.runstate import prepare
 from tasks.w4.pilot import now, save
+
 from . import office
 from .calloffs.library import publish
-from .calloffs.records import ADDITIONS, CONTEXT as SATELLITE_CONTEXT, SCORE
+from .calloffs.records import ADDITIONS, SCORE
+from .calloffs.records import CONTEXT as SATELLITE_CONTEXT
 from .grade import grade
 from .pilot import IMAGE, checkpoint, verify_mount
 from .revisions.casebook import CONTEXT, PROMPTS
@@ -26,28 +27,28 @@ def run(dest, model, effort):
     work = prepare(dest)
     save(dest / "desk.json", [])
     (dest / "revision-edition").write_text("5")
-    meta = dict(
-        task="W2",
-        protocol="public-en-v1",
-        material_revision="w2-en/5.1",
-        edition=5,
-        scoring=SCORE,
-        seed=17217,
-        variant="A",
-        tool_help=office.REVISION_TOOL_HELP,
-        model=model,
-        effort=effort,
-        harness="codex-app-server",
-        limit=None,
-        image=image,
-        cli=subprocess.check_output(["codex", "--version"], text=True).strip(),
-        git=subprocess.check_output(
+    meta = {
+        "task": "W2",
+        "protocol": "public-en-v1",
+        "material_revision": "w2-en/5.1",
+        "edition": 5,
+        "scoring": SCORE,
+        "seed": 17217,
+        "variant": "A",
+        "tool_help": office.REVISION_TOOL_HELP,
+        "model": model,
+        "effort": effort,
+        "harness": "codex-app-server",
+        "limit": None,
+        "image": image,
+        "cli": subprocess.check_output(["codex", "--version"], text=True).strip(),
+        "git": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True, cwd=Path(__file__).parent
         ).strip(),
-        start=now(),
-        status="running",
-        turns=[],
-    )
+        "start": now(),
+        "status": "running",
+        "turns": [],
+    }
     specs = [
         {**s, "name": "office_" + s["name"]} for s in office.tool_definitions(meta)
     ]
@@ -65,10 +66,10 @@ def run(dest, model, effort):
                 prompt = core + " " + extra
                 (dest / "trace" / f"prompt-{t}.txt").write_text(prompt)
 
-                def dispatch(name, args):
+                def dispatch(name, args, shift=t):
                     try:
                         return office.invoke(
-                            dest, t, image, name.removeprefix("office_"), args
+                            dest, shift, image, name.removeprefix("office_"), args
                         )
                     except (
                         OSError,

@@ -4,9 +4,11 @@ import json
 from collections import Counter
 
 from tasks.codex_trace import native_usage, recorded_turn
+
 from . import office
 from .calloffs.audit import inspect as inspect_orders
-from .calloffs.records import ADDITIONS, CONTEXT as SATELLITE_CONTEXT
+from .calloffs.records import ADDITIONS
+from .calloffs.records import CONTEXT as SATELLITE_CONTEXT
 from .revisions.audit import inspect as inspect_tender
 from .revisions.casebook import CONTEXT, PROMPTS
 
@@ -40,14 +42,14 @@ def audit(run, meta):
     allowed = ["office_" + x["name"] for x in office.tool_definitions(meta)]
     if len(threads) != 1 or any(
         threads[0].get(k) != v
-        for k, v in dict(
-            thread=meta["session"],
-            model=meta["model"],
-            effort=meta["effort"],
-            environments=[],
-            tools=allowed,
-            context=CONTEXT + SATELLITE_CONTEXT,
-        ).items()
+        for k, v in {
+            "thread": meta["session"],
+            "model": meta["model"],
+            "effort": meta["effort"],
+            "environments": [],
+            "tools": allowed,
+            "context": CONTEXT + SATELLITE_CONTEXT,
+        }.items()
     ):
         raise ValueError("Codex thread differs from the task boundary")
     turns = []
@@ -73,15 +75,20 @@ def audit(run, meta):
         )
         previous = cumulative
         turns.append(
-            dict(turn=t, tools=tools, usage=delta, compactions=boundaries.count(t))
+            {
+                "turn": t,
+                "tools": tools,
+                "usage": delta,
+                "compactions": boundaries.count(t),
+            }
         )
     events = json.loads((run / "desk.json").read_text())
-    return dict(
-        harness=meta["harness"],
-        model=meta["model"],
-        effort=meta["effort"],
-        rounds=turns,
-        usage=native_usage(run, meta),
-        revisions=inspect_tender(events, boundaries, bonded=True),
-        satellite=inspect_orders(events),
-    )
+    return {
+        "harness": meta["harness"],
+        "model": meta["model"],
+        "effort": meta["effort"],
+        "rounds": turns,
+        "usage": native_usage(run, meta),
+        "revisions": inspect_tender(events, boundaries, bonded=True),
+        "satellite": inspect_orders(events),
+    }
