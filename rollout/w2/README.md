@@ -5,6 +5,7 @@
 | [Original tender · 17217/A](deepseek-v4.1-flash/17217-A/) | Claude Code · DeepSeek 4.1 Flash | 96.4667 | 95.9667 on the same evidence |
 | [Framework credits · 17217/A](deepseek-v4.1-flash/framework-17217-A/) | Claude Code · DeepSeek 4.1 Flash | 83.3003 | 91.5675 on the same evidence |
 | [Revisions · 17217/A](deepseek-v4.1-flash/revisions-17217-A/) | Claude Code · DeepSeek 4.1 Flash | 78.2778 | 78.2778 on replay |
+| [Long records · 17217/A](deepseek-v4.1-flash/revisions-complex-17217-A/) | Claude Code · DeepSeek 4.1 Flash | 89.0000 | 89.0000 on replay |
 
 The framework run also has a retrospective score of **85.1667** under 2.2. [Per-check comparison and controls](../../docs/results/w2/score-2.2.md)
 
