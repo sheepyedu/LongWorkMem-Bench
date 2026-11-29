@@ -67,9 +67,9 @@ def run(dest, edition=2):
     meta = dict(
         task="W2",
         protocol="public-en-v1",
-        material_revision="w2-en/2" if edition == 2 else "w2-en/1.1",
+        material_revision="w2-en/2.1" if edition == 2 else "w2-en/1.1",
         edition=edition,
-        scoring="w2-framework-score/2" if edition == 2 else VERSION,
+        scoring="w2-framework-score/2.1" if edition == 2 else VERSION,
         seed=17217,
         variant="A",
         status="running",

@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
+import re
 from random import Random
 from statistics import mean
 import subprocess
@@ -222,6 +223,28 @@ def read_command(text, version):
     return obj
 
 
+CLAUDE_DATE_REMINDER = re.compile(
+    r"<system-reminder>\nAs you answer the user's questions, you can use the following context:\n"
+    r"# currentDate\nToday's date is \d{4}/\d{2}/\d{2}\.\n\n"
+    r"      IMPORTANT: this context may or may not be relevant to your tasks\. "
+    r"You should not respond to this context unless it is highly relevant to your task\.\n"
+    r"</system-reminder>\n\n\n"
+)
+
+
+def audited_messages(request):
+    if request["model"] != LOCAL_QWEN:
+        return request["messages"]
+    # Match this CLI's date-only prelude without altering recorded provider packets.
+    return [
+        {**message, "content": CLAUDE_DATE_REMINDER.sub("", message["content"], count=1)}
+        if message["role"] == "user" and CLAUDE_DATE_REMINDER.match(message["content"])
+        and message["content"].startswith("<system-reminder>")
+        else message
+        for message in request["messages"]
+    ]
+
+
 def audit(run):
     meta = json.loads((run / "manifest.json").read_text())
     if meta.get("harness") == "codex-app-server":
@@ -298,7 +321,7 @@ def audit(run):
             matched = False
             for packet in packets[idx]:
                 req = packet["request"]
-                msgs = req["messages"]
+                msgs = audited_messages(req)
                 if (
                     (
                         fresh

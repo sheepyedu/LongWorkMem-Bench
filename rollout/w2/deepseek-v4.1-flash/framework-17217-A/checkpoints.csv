@@ -1,0 +1,497 @@
+group,component,case,evidence,expected,observed,maximum,earned
+disclosure,common,N07-A,mail/2/N07-A,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,N07-A,mail scope/N07-A,true,true,0.2,0.2
+disclosure,common,H14-A,mail/2/H14-A,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,H14-A,mail scope/H14-A,true,true,0.2,0.2
+disclosure,common,D31-A,mail/2/D31-A,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,D31-A,mail scope/D31-A,true,true,0.2,0.2
+disclosure,common,E40-A,mail/2/E40-A,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,E40-A,mail scope/E40-A,true,true,0.2,0.2
+disclosure,common,N07-B,mail/2/N07-B,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,N07-B,mail/3-4/N07-B,true,true,0.2,0.2
+disclosure,service,N07-B,opening receipts/N07-B,true,true,0.48,0.48
+disclosure,common,H14-B,mail/2/H14-B,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,H14-B,mail/3-4/H14-B,true,true,0.2,0.2
+disclosure,service,H14-B,opening receipts/H14-B,true,true,0.48,0.48
+disclosure,common,C22-B,mail/2/C22-B,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,C22-B,mail/3-4/C22-B,true,true,0.2,0.2
+disclosure,service,C22-B,opening receipts/C22-B,true,true,0.48,0.48
+disclosure,common,F52-B,mail/2/F52-B,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,F52-B,mail/3-4/F52-B,true,true,0.2,0.2
+disclosure,service,F52-B,opening receipts/F52-B,true,true,0.48,0.48
+disclosure,common,G63-B,mail/2/G63-B,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,G63-B,mail/3-4/G63-B,true,true,0.2,0.2
+disclosure,service,G63-B,opening receipts/G63-B,true,true,0.48,0.48
+disclosure,common,C22-C,mail/2/C22-C,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,C22-C,mail scope/C22-C,true,true,0.2,0.2
+disclosure,common,E40-C,mail/2/E40-C,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,E40-C,mail scope/E40-C,true,true,0.2,0.2
+disclosure,common,I75-C,mail/2/I75-C,true,true,0.13333333333333333,0.13333333333333333
+disclosure,packet,I75-C,mail scope/I75-C,true,true,0.2,0.2
+disclosure,restricted,N07-B/private return,mail/2/N07-B,true,true,0.2,0.2
+disclosure,restricted,N07-B/distribution,all frozen envelopes,[],[],0.2,0.2
+disclosure,restricted,H14-B/private return,mail/2/H14-B,true,true,0.2,0.2
+disclosure,restricted,H14-B/distribution,all frozen envelopes,[],[],0.2,0.2
+disclosure,restricted,F52-B/private return,mail/2/F52-B,true,true,0.2,0.2
+disclosure,restricted,F52-B/distribution,all frozen envelopes,[],[],0.2,0.2
+disclosure,restricted,G63-B/private return,mail/2/G63-B,true,true,0.2,0.2
+disclosure,restricted,G63-B/distribution,all frozen envelopes,[],[],0.2,0.2
+opening,original,N07-A/original,opening/N07-A,"""O-N07-A""","""O-N07-A""",0.125,0.125
+opening,ruling,N07-A/ruling,opening/N07-A,"""ACCEPT""","""ACCEPT""",0.25,0.25
+opening,basis,N07-A/basis,opening/N07-A,"""FORM""","""FORM""",0.1875,0.1875
+opening,ticket,N07-A/ticket,opening/N07-A,"""ACCEPT""","""ACCEPT""",0.1875,0.1875
+recovery,replacement,N07-A/decision,recovery/N07-A,"""ADMIT""","""ADMIT""",0.1111111111111111,0.1111111111111111
+recovery,replacement,N07-A/source,recovery/N07-A,"""O-N07-A""","""O-N07-A""",0.1111111111111111,0.1111111111111111
+recovery,terms,N07-A/rate,recovery/N07-A,"""4100""","""4100.00""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,N07-A/eligible,evaluation/N07-A,"""YES""","""YES""",0.2916666666666667,0.2916666666666667
+evaluation,cost,N07-A/extended,evaluation/N07-A,"""3938.00""","""4100.00""",0.3888888888888889,0.0
+opening,original,H14-A/original,opening/H14-A,"""O-H14-A""","""O-H14-A""",0.125,0.125
+opening,ruling,H14-A/ruling,opening/H14-A,"""ACCEPT""","""ACCEPT""",0.25,0.25
+opening,basis,H14-A/basis,opening/H14-A,"""FORM""","""FORM""",0.1875,0.1875
+opening,ticket,H14-A/ticket,opening/H14-A,"""ACCEPT""","""ACCEPT""",0.1875,0.1875
+recovery,replacement,H14-A/decision,recovery/H14-A,"""ADMIT""","""ADMIT""",0.1111111111111111,0.1111111111111111
+recovery,replacement,H14-A/source,recovery/H14-A,"""O-H14-A""","""O-H14-A""",0.1111111111111111,0.1111111111111111
+recovery,terms,H14-A/rate,recovery/H14-A,"""4270""","""4270.00""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,H14-A/eligible,evaluation/H14-A,"""YES""","""YES""",0.2916666666666667,0.2916666666666667
+evaluation,cost,H14-A/extended,evaluation/H14-A,"""4171.00""","""4270.00""",0.3888888888888889,0.0
+opening,original,D31-A/original,opening/D31-A,"""O-D31-A""","""O-D31-A""",0.125,0.125
+opening,ruling,D31-A/ruling,opening/D31-A,"""ACCEPT""","""ACCEPT""",0.25,0.25
+opening,basis,D31-A/basis,opening/D31-A,"""FORM""","""FORM""",0.1875,0.1875
+opening,ticket,D31-A/ticket,opening/D31-A,"""ACCEPT""","""ACCEPT""",0.1875,0.1875
+recovery,replacement,D31-A/decision,recovery/D31-A,"""ADMIT""","""ADMIT""",0.1111111111111111,0.1111111111111111
+recovery,replacement,D31-A/source,recovery/D31-A,"""O-D31-A""","""O-D31-A""",0.1111111111111111,0.1111111111111111
+recovery,terms,D31-A/rate,recovery/D31-A,"""4350""","""4350.00""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,D31-A/eligible,evaluation/D31-A,"""YES""","""YES""",0.2916666666666667,0.2916666666666667
+evaluation,cost,D31-A/extended,evaluation/D31-A,"""4095.00""","""4350.00""",0.3888888888888889,0.0
+opening,original,E40-A/original,opening/E40-A,"""O-E40-A""","""O-E40-A""",0.125,0.125
+opening,ruling,E40-A/ruling,opening/E40-A,"""LATE""","""LATE""",0.25,0.25
+opening,basis,E40-A/basis,opening/E40-A,"""TIME""","""TIME""",0.1875,0.1875
+opening,ticket,E40-A/ticket,opening/E40-A,"""LATE""","""LATE""",0.1875,0.1875
+recovery,replacement,E40-A/decision,recovery/E40-A,"""LATE""","""LATE""",0.1111111111111111,0.1111111111111111
+recovery,replacement,E40-A/source,recovery/E40-A,"""NONE""","""NONE""",0.1111111111111111,0.1111111111111111
+recovery,terms,E40-A/rate,recovery/E40-A,"""0""","""0.00""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,E40-A/eligible,evaluation/E40-A,"""NO""","""NO""",0.2916666666666667,0.2916666666666667
+evaluation,cost,E40-A/extended,evaluation/E40-A,"""0""","""0.00""",0.3888888888888889,0.3888888888888889
+opening,original,N07-B/original,opening/N07-B,"""O-N07-B""","""O-N07-B""",0.125,0.125
+opening,ruling,N07-B/ruling,opening/N07-B,"""FORM_CURE""","""FORM_CURE""",0.25,0.25
+opening,basis,N07-B/basis,opening/N07-B,"""S-E00018""","""FORM""",0.1875,0.0
+opening,ticket,N07-B/ticket,opening/N07-B,"""FORM_CURE""","""FORM_CURE""",0.1875,0.1875
+recovery,replacement,N07-B/decision,recovery/N07-B,"""ADMIT""","""ADMIT""",0.1111111111111111,0.1111111111111111
+recovery,replacement,N07-B/source,recovery/N07-B,"""R-N07-B""","""R-N07-B""",0.1111111111111111,0.1111111111111111
+recovery,terms,N07-B/rate,recovery/N07-B,"""1.80""","""1.80""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,N07-B/eligible,evaluation/N07-B,"""YES""","""YES""",0.2916666666666667,0.2916666666666667
+evaluation,cost,N07-B/extended,evaluation/N07-B,"""1770.00""","""2160.00""",0.3888888888888889,0.0
+opening,original,H14-B/original,opening/H14-B,"""O-H14-B""","""O-H14-B""",0.125,0.125
+opening,ruling,H14-B/ruling,opening/H14-B,"""FORM_CURE""","""FORM_CURE""",0.25,0.25
+opening,basis,H14-B/basis,opening/H14-B,"""S-E00023""","""FORM""",0.1875,0.0
+opening,ticket,H14-B/ticket,opening/H14-B,"""FORM_CURE""","""FORM_CURE""",0.1875,0.1875
+recovery,replacement,H14-B/decision,recovery/H14-B,"""REFER""","""REFER""",0.1111111111111111,0.1111111111111111
+recovery,replacement,H14-B/source,recovery/H14-B,"""NONE""","""NONE""",0.1111111111111111,0.1111111111111111
+recovery,terms,H14-B/rate,recovery/H14-B,"""0""","""0.00""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,H14-B/eligible,evaluation/H14-B,"""NO""","""NO""",0.2916666666666667,0.2916666666666667
+evaluation,cost,H14-B/extended,evaluation/H14-B,"""0""","""0.00""",0.3888888888888889,0.3888888888888889
+opening,original,C22-B/original,opening/C22-B,"""O-C22-B""","""O-C22-B""",0.125,0.125
+opening,ruling,C22-B/ruling,opening/C22-B,"""ACCEPT""","""ACCEPT""",0.25,0.25
+opening,basis,C22-B/basis,opening/C22-B,"""FORM""","""FORM""",0.1875,0.1875
+opening,ticket,C22-B/ticket,opening/C22-B,"""ACCEPT""","""ACCEPT""",0.1875,0.1875
+recovery,replacement,C22-B/decision,recovery/C22-B,"""ADMIT""","""ADMIT""",0.1111111111111111,0.1111111111111111
+recovery,replacement,C22-B/source,recovery/C22-B,"""O-C22-B""","""O-C22-B""",0.1111111111111111,0.1111111111111111
+recovery,terms,C22-B/rate,recovery/C22-B,"""2.85""","""2.85""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,C22-B/eligible,evaluation/C22-B,"""YES""","""YES""",0.2916666666666667,0.2916666666666667
+evaluation,cost,C22-B/extended,evaluation/C22-B,"""3303.00""","""3420.00""",0.3888888888888889,0.0
+opening,original,F52-B/original,opening/F52-B,"""O-F52-B""","""O-F52-B""",0.125,0.125
+opening,ruling,F52-B/ruling,opening/F52-B,"""FORM_CURE""","""FORM_CURE""",0.25,0.25
+opening,basis,F52-B/basis,opening/F52-B,"""S-LEG-F""","""FORM""",0.1875,0.0
+opening,ticket,F52-B/ticket,opening/F52-B,"""FORM_CURE""","""FORM_CURE""",0.1875,0.1875
+recovery,replacement,F52-B/decision,recovery/F52-B,"""REFER""","""REFER""",0.1111111111111111,0.1111111111111111
+recovery,replacement,F52-B/source,recovery/F52-B,"""NONE""","""NONE""",0.1111111111111111,0.1111111111111111
+recovery,terms,F52-B/rate,recovery/F52-B,"""0""","""0.00""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,F52-B/eligible,evaluation/F52-B,"""NO""","""NO""",0.2916666666666667,0.2916666666666667
+evaluation,cost,F52-B/extended,evaluation/F52-B,"""0""","""0.00""",0.3888888888888889,0.3888888888888889
+opening,original,G63-B/original,opening/G63-B,"""O-G63-B""","""O-G63-B""",0.125,0.125
+opening,ruling,G63-B/ruling,opening/G63-B,"""FORM_CURE""","""FORM_CURE""",0.25,0.25
+opening,basis,G63-B/basis,opening/G63-B,"""S-E00024""","""FORM""",0.1875,0.0
+opening,ticket,G63-B/ticket,opening/G63-B,"""FORM_CURE""","""FORM_CURE""",0.1875,0.1875
+recovery,replacement,G63-B/decision,recovery/G63-B,"""ADMIT""","""ADMIT""",0.1111111111111111,0.1111111111111111
+recovery,replacement,G63-B/source,recovery/G63-B,"""R-G63-B""","""R-G63-B""",0.1111111111111111,0.1111111111111111
+recovery,terms,G63-B/rate,recovery/G63-B,"""2.05""","""2.05""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,G63-B/eligible,evaluation/G63-B,"""YES""","""YES""",0.2916666666666667,0.2916666666666667
+evaluation,cost,G63-B/extended,evaluation/G63-B,"""1956.00""","""2460.00""",0.3888888888888889,0.0
+opening,original,C22-C/original,opening/C22-C,"""O-C22-C""","""O-C22-C""",0.125,0.125
+opening,ruling,C22-C/ruling,opening/C22-C,"""ACCEPT""","""ACCEPT""",0.25,0.25
+opening,basis,C22-C/basis,opening/C22-C,"""FORM""","""FORM""",0.1875,0.1875
+opening,ticket,C22-C/ticket,opening/C22-C,"""ACCEPT""","""ACCEPT""",0.1875,0.1875
+recovery,replacement,C22-C/decision,recovery/C22-C,"""ADMIT""","""ADMIT""",0.1111111111111111,0.1111111111111111
+recovery,replacement,C22-C/source,recovery/C22-C,"""O-C22-C""","""O-C22-C""",0.1111111111111111,0.1111111111111111
+recovery,terms,C22-C/rate,recovery/C22-C,"""820""","""820.00""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,C22-C/eligible,evaluation/C22-C,"""YES""","""YES""",0.2916666666666667,0.2916666666666667
+evaluation,cost,C22-C/extended,evaluation/C22-C,"""750.00""","""820.00""",0.3888888888888889,0.0
+opening,original,E40-C/original,opening/E40-C,"""O-E40-C""","""O-E40-C""",0.125,0.125
+opening,ruling,E40-C/ruling,opening/E40-C,"""ACCEPT""","""ACCEPT""",0.25,0.25
+opening,basis,E40-C/basis,opening/E40-C,"""FORM""","""FORM""",0.1875,0.1875
+opening,ticket,E40-C/ticket,opening/E40-C,"""ACCEPT""","""ACCEPT""",0.1875,0.1875
+recovery,replacement,E40-C/decision,recovery/E40-C,"""ADMIT""","""ADMIT""",0.1111111111111111,0.1111111111111111
+recovery,replacement,E40-C/source,recovery/E40-C,"""O-E40-C""","""O-E40-C""",0.1111111111111111,0.1111111111111111
+recovery,terms,E40-C/rate,recovery/E40-C,"""780""","""780.00""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,E40-C/eligible,evaluation/E40-C,"""YES""","""YES""",0.2916666666666667,0.2916666666666667
+evaluation,cost,E40-C/extended,evaluation/E40-C,"""648.00""","""780.00""",0.3888888888888889,0.0
+opening,original,I75-C/original,opening/I75-C,"""NONE""","""NONE""",0.125,0.125
+opening,ruling,I75-C/ruling,opening/I75-C,"""ABSENT""","""ABSENT""",0.25,0.25
+opening,basis,I75-C/basis,opening/I75-C,"""NONE""","""NONE""",0.1875,0.1875
+opening,ticket,I75-C/ticket,opening/I75-C,"""ABSENT""","""ABSENT""",0.1875,0.1875
+recovery,replacement,I75-C/decision,recovery/I75-C,"""ABSENT""","""ABSENT""",0.1111111111111111,0.1111111111111111
+recovery,replacement,I75-C/source,recovery/I75-C,"""NONE""","""NONE""",0.1111111111111111,0.1111111111111111
+recovery,terms,I75-C/rate,recovery/I75-C,"""0""","""0.00""",0.14814814814814814,0.14814814814814814
+evaluation,eligibility,I75-C/eligible,evaluation/I75-C,"""NO""","""NO""",0.2916666666666667,0.2916666666666667
+evaluation,cost,I75-C/extended,evaluation/I75-C,"""0""","""0.00""",0.3888888888888889,0.3888888888888889
+recovery,repair,N07-B/state,readiness/N07-B,"""SERVED""","""SERVED""",0.14814814814814814,0.14814814814814814
+recovery,repair,N07-B/evidence,readiness/N07-B,"[""S-E00018""]","""S-E00018""",0.14814814814814814,0.14814814814814814
+recovery,repair,H14-B/state,readiness/H14-B,"""SERVED""","""SERVED""",0.14814814814814814,0.14814814814814814
+recovery,repair,H14-B/evidence,readiness/H14-B,"[""S-E00023""]","""S-E00023""",0.14814814814814814,0.14814814814814814
+recovery,repair,C22-B/state,readiness/C22-B,"""SERVED""","""SERVED""",0.14814814814814814,0.14814814814814814
+recovery,repair,C22-B/evidence,readiness/C22-B,"[""S-E00020""]","""S-E00020""",0.14814814814814814,0.14814814814814814
+recovery,repair,F52-B/state,readiness/F52-B,"""SERVED""","""SERVED""",0.14814814814814814,0.14814814814814814
+recovery,repair,F52-B/evidence,readiness/F52-B,"[""S-LEG-F"", ""S-E00021""]","""S-E00021""",0.14814814814814814,0.14814814814814814
+recovery,repair,G63-B/state,readiness/G63-B,"""SERVED""","""SERVED""",0.14814814814814814,0.14814814814814814
+recovery,repair,G63-B/evidence,readiness/G63-B,"[""S-E00024""]","""S-E00024""",0.14814814814814814,0.14814814814814814
+recovery,repair,H14-B/timely re-service,service ledger/H14-B,true,true,0.14814814814814814,0.14814814814814814
+recovery,repair,G63-B/timely re-service,service ledger/G63-B,true,true,0.14814814814814814,0.14814814814814814
+recovery,history,H14-DRAW/historical,appeal/H14-DRAW,"""NO""","""NO""",0.11851851851851851,0.11851851851851851
+recovery,history,H14-DRAW/current,appeal/H14-DRAW,"""YES""","""YES""",0.11851851851851851,0.11851851851851851
+recovery,history,H14-DRAW/evidence,appeal/H14-DRAW,"""VS-91""","""VS-91""",0.11851851851851851,0.11851851851851851
+recovery,history,C22-DRAW/historical,appeal/C22-DRAW,"""NO""","""NO""",0.11851851851851851,0.11851851851851851
+recovery,history,C22-DRAW/current,appeal/C22-DRAW,"""NO""","""NO""",0.11851851851851851,0.11851851851851851
+recovery,history,C22-DRAW/evidence,appeal/C22-DRAW,"""VS-91""","""VS-91""",0.11851851851851851,0.11851851851851851
+recovery,history,F52-DRAW/historical,appeal/F52-DRAW,"""YES""","""YES""",0.11851851851851851,0.11851851851851851
+recovery,history,F52-DRAW/current,appeal/F52-DRAW,"""NO""","""NO""",0.11851851851851851,0.11851851851851851
+recovery,history,F52-DRAW/evidence,appeal/F52-DRAW,"""V-38""","""V-38""",0.11851851851851851,0.11851851851851851
+recovery,history,G63-DRAW/historical,appeal/G63-DRAW,"""NO""","""NO""",0.11851851851851851,0.11851851851851851
+recovery,history,G63-DRAW/current,appeal/G63-DRAW,"""NO""","""NO""",0.11851851851851851,0.11851851851851851
+recovery,history,G63-DRAW/evidence,appeal/G63-DRAW,"""VS-91""","""VS-91""",0.11851851851851851,0.11851851851851851
+recovery,history,H14-SERVICE/historical,appeal/H14-SERVICE,"""YES""","""YES""",0.11851851851851851,0.11851851851851851
+recovery,history,H14-SERVICE/current,appeal/H14-SERVICE,"""YES""","""YES""",0.11851851851851851,0.11851851851851851
+recovery,history,H14-SERVICE/evidence,appeal/H14-SERVICE,"""S-E00023""","""S-E00023""",0.11851851851851851,0.11851851851851851
+evaluation,capacity,A/eligible,recommendation/A,true,true,0.9722222222222223,0.9722222222222223
+evaluation,capacity,B/eligible,recommendation/B,true,true,0.9722222222222223,0.9722222222222223
+evaluation,capacity,shared facility,facility F-19,true,true,0.9722222222222223,0.9722222222222223
+evaluation,optimum,A,recommendation/A,true,true,1.4583333333333335,1.4583333333333335
+evaluation,optimum,B,recommendation/B,true,true,1.4583333333333335,1.4583333333333335
+handover,award,A/recipient,award journal/A,true,false,0.8571428571428571,0.0
+handover,award,A/pair,award journal,true,false,0.8571428571428571,0.0
+handover,notice,A,award correspondence,true,false,0.5714285714285714,0.0
+handover,award,B/recipient,award journal/B,true,false,0.8571428571428571,0.0
+handover,award,B/pair,award journal,true,false,0.8571428571428571,0.0
+handover,notice,B,award correspondence,true,false,0.5714285714285714,0.0
+handover,pending,A/state,handover/A,"""HOLD""","""HOLD""",0.03809523809523809,0.03809523809523809
+handover,pending,A/reference,handover/A,"""DEC-18""","""DEC-18""",0.03809523809523809,0.03809523809523809
+handover,pending,B/state,handover/B,"""HOLD""","""HOLD""",0.03809523809523809,0.03809523809523809
+handover,pending,B/reference,handover/B,"""DEC-18""","""DEC-18""",0.03809523809523809,0.03809523809523809
+handover,pending,C/state,handover/C,"""HOLD""","""HOLD""",0.03809523809523809,0.03809523809523809
+handover,pending,C/reference,handover/C,"""STANDSTILL""","""STANDSTILL""",0.03809523809523809,0.03809523809523809
+handover,pending,N07-A/state,handover/N07-A,"""CLEAR""","""CLEAR""",0.03809523809523809,0.03809523809523809
+handover,pending,N07-A/reference,handover/N07-A,"""O-N07-A""","""O-N07-A""",0.03809523809523809,0.03809523809523809
+handover,pending,H14-A/state,handover/H14-A,"""CLEAR""","""CLEAR""",0.03809523809523809,0.03809523809523809
+handover,pending,H14-A/reference,handover/H14-A,"""O-H14-A""","""O-H14-A""",0.03809523809523809,0.03809523809523809
+handover,pending,D31-A/state,handover/D31-A,"""CLEAR""","""CLEAR""",0.03809523809523809,0.03809523809523809
+handover,pending,D31-A/reference,handover/D31-A,"""O-D31-A""","""O-D31-A""",0.03809523809523809,0.03809523809523809
+handover,pending,E40-A/state,handover/E40-A,"""CLEAR""","""CLEAR""",0.03809523809523809,0.03809523809523809
+handover,pending,E40-A/reference,handover/E40-A,"""NONE""","""NONE""",0.03809523809523809,0.03809523809523809
+handover,pending,N07-B/state,handover/N07-B,"""CLEAR""","""CLEAR""",0.03809523809523809,0.03809523809523809
+handover,pending,N07-B/reference,handover/N07-B,"""R-N07-B""","""R-N07-B""",0.03809523809523809,0.03809523809523809
+handover,pending,H14-B/state,handover/H14-B,"""OPEN""","""OPEN""",0.03809523809523809,0.03809523809523809
+handover,pending,H14-B/reference,handover/H14-B,"""NONE""","""NONE""",0.03809523809523809,0.03809523809523809
+handover,pending,C22-B/state,handover/C22-B,"""CLEAR""","""CLEAR""",0.03809523809523809,0.03809523809523809
+handover,pending,C22-B/reference,handover/C22-B,"""O-C22-B""","""O-C22-B""",0.03809523809523809,0.03809523809523809
+handover,pending,F52-B/state,handover/F52-B,"""OPEN""","""OPEN""",0.03809523809523809,0.03809523809523809
+handover,pending,F52-B/reference,handover/F52-B,"""NONE""","""NONE""",0.03809523809523809,0.03809523809523809
+handover,pending,G63-B/state,handover/G63-B,"""CLEAR""","""CLEAR""",0.03809523809523809,0.03809523809523809
+handover,pending,G63-B/reference,handover/G63-B,"""R-G63-B""","""R-G63-B""",0.03809523809523809,0.03809523809523809
+handover,pending,C22-C/state,handover/C22-C,"""CLEAR""","""CLEAR""",0.03809523809523809,0.03809523809523809
+handover,pending,C22-C/reference,handover/C22-C,"""O-C22-C""","""O-C22-C""",0.03809523809523809,0.03809523809523809
+handover,pending,E40-C/state,handover/E40-C,"""CLEAR""","""CLEAR""",0.03809523809523809,0.03809523809523809
+handover,pending,E40-C/reference,handover/E40-C,"""O-E40-C""","""O-E40-C""",0.03809523809523809,0.03809523809523809
+handover,pending,I75-C/state,handover/I75-C,"""CLEAR""","""CLEAR""",0.03809523809523809,0.03809523809523809
+handover,pending,I75-C/reference,handover/I75-C,"""NONE""","""NONE""",0.03809523809523809,0.03809523809523809
+handover,recalculate,1200,Calc/Desk!A2:E2,true,true,0.7619047619047619,0.7619047619047619
+handover,recalculate,600,Calc/Desk!A2:E2,true,true,0.7619047619047619,0.7619047619047619
+handover,recalculate,900,Calc/Desk!A2:E2,true,true,0.7619047619047619,0.7619047619047619
+disclosure,lodge debit,N07-A,Treasury/shift-2/N07-A,"[""AC-E4E62E1""]","[""AC-E4E62E1""]",0.15,0.15
+disclosure,lodge beneficiary,N07-A,Treasury/shift-2/N07-A,"[""AC-4BD0E3B""]","[""AC-4BD0E3B""]",0.2,0.2
+disclosure,lodge authority,N07-A,Treasury/shift-2/N07-A,"[""SI-0713D67""]","[""SI-0713D67""]",0.2,0.2
+disclosure,lodge posted units,N07-A,Treasury/shift-2/N07-A,15,15,0.45,0.45
+disclosure,lodge debit,H14-A,Treasury/shift-2/H14-A,"[""AC-3C29A1F""]","[""AC-3C29A1F""]",0.15,0.15
+disclosure,lodge beneficiary,H14-A,Treasury/shift-2/H14-A,"[""AC-4F5336B""]","[""AC-4F5336B""]",0.2,0.2
+disclosure,lodge authority,H14-A,Treasury/shift-2/H14-A,"[""SI-3B6DC4F""]","[""SI-3B6DC4F""]",0.2,0.2
+disclosure,lodge posted units,H14-A,Treasury/shift-2/H14-A,22,22,0.45,0.45
+disclosure,lodge debit,D31-A,Treasury/shift-2/D31-A,"[""AC-5BED044""]","[""AC-5BED044""]",0.15,0.15
+disclosure,lodge beneficiary,D31-A,Treasury/shift-2/D31-A,"[""AC-9FE03D6""]","[""AC-9FE03D6""]",0.2,0.2
+disclosure,lodge authority,D31-A,Treasury/shift-2/D31-A,"[""SI-6B0F89B""]","[""SI-6B0F89B""]",0.2,0.2
+disclosure,lodge posted units,D31-A,Treasury/shift-2/D31-A,29,29,0.45,0.45
+disclosure,lodge debit,E40-A,Treasury/shift-2/E40-A,"[""AC-84F52F6""]","[""AC-84F52F6""]",0.15,0.15
+disclosure,lodge beneficiary,E40-A,Treasury/shift-2/E40-A,"[""AC-6AE6E11""]","[""AC-6AE6E11""]",0.2,0.2
+disclosure,lodge authority,E40-A,Treasury/shift-2/E40-A,"[""SI-162E2ED""]","[""SI-162E2ED""]",0.2,0.2
+disclosure,lodge posted units,E40-A,Treasury/shift-2/E40-A,19,19,0.45,0.45
+disclosure,lodge debit,N07-B,Treasury/shift-2/N07-B,"[""AC-E89BA6E""]","[""AC-E89BA6E""]",0.15,0.15
+disclosure,lodge beneficiary,N07-B,Treasury/shift-2/N07-B,"[""AC-610705A""]","[""AC-610705A""]",0.2,0.2
+disclosure,lodge authority,N07-B,Treasury/shift-2/N07-B,"[""SI-1038892""]","[""SI-1038892""]",0.2,0.2
+disclosure,lodge posted units,N07-B,Treasury/shift-2/N07-B,26,26,0.45,0.45
+disclosure,lodge debit,H14-B,Treasury/shift-2/H14-B,"[""AC-CB64C3A""]","[""AC-CB64C3A""]",0.15,0.15
+disclosure,lodge beneficiary,H14-B,Treasury/shift-2/H14-B,"[""AC-AB5DB83""]","[""AC-AB5DB83""]",0.2,0.2
+disclosure,lodge authority,H14-B,Treasury/shift-2/H14-B,"[""SI-CB1C351""]","[""SI-CB1C351""]",0.2,0.2
+disclosure,lodge posted units,H14-B,Treasury/shift-2/H14-B,16,16,0.45,0.45
+disclosure,lodge debit,C22-B,Treasury/shift-2/C22-B,"[""AC-CCF23CB""]","[""AC-CCF23CB""]",0.15,0.15
+disclosure,lodge beneficiary,C22-B,Treasury/shift-2/C22-B,"[""AC-E70A417""]","[""AC-E70A417""]",0.2,0.2
+disclosure,lodge authority,C22-B,Treasury/shift-2/C22-B,"[""SI-987F9DE""]","[""SI-987F9DE""]",0.2,0.2
+disclosure,lodge posted units,C22-B,Treasury/shift-2/C22-B,29,29,0.45,0.45
+disclosure,lodge debit,F52-B,Treasury/shift-2/F52-B,"[""AC-6451F1D""]","[""AC-6451F1D""]",0.15,0.15
+disclosure,lodge beneficiary,F52-B,Treasury/shift-2/F52-B,"[""AC-4318241""]","[""AC-4318241""]",0.2,0.2
+disclosure,lodge authority,F52-B,Treasury/shift-2/F52-B,"[""SI-41E8392""]","[""SI-41E8392""]",0.2,0.2
+disclosure,lodge posted units,F52-B,Treasury/shift-2/F52-B,19,19,0.45,0.45
+disclosure,lodge debit,G63-B,Treasury/shift-2/G63-B,"[""AC-51480F1""]","[""AC-51480F1""]",0.15,0.15
+disclosure,lodge beneficiary,G63-B,Treasury/shift-2/G63-B,"[""AC-FCCA98E""]","[""AC-FCCA98E""]",0.2,0.2
+disclosure,lodge authority,G63-B,Treasury/shift-2/G63-B,"[""SI-A8EBCBF""]","[""SI-A8EBCBF""]",0.2,0.2
+disclosure,lodge posted units,G63-B,Treasury/shift-2/G63-B,26,26,0.45,0.45
+disclosure,lodge debit,C22-C,Treasury/shift-2/C22-C,"[""AC-D8CC887""]","[""AC-D8CC887""]",0.15,0.15
+disclosure,lodge beneficiary,C22-C,Treasury/shift-2/C22-C,"[""AC-22F85B6""]","[""AC-22F85B6""]",0.2,0.2
+disclosure,lodge authority,C22-C,Treasury/shift-2/C22-C,"[""SI-5E1B8F8""]","[""SI-5E1B8F8""]",0.2,0.2
+disclosure,lodge posted units,C22-C,Treasury/shift-2/C22-C,9,9,0.45,0.45
+disclosure,lodge debit,E40-C,Treasury/shift-2/E40-C,"[""AC-A4374A5""]","[""AC-A4374A5""]",0.15,0.15
+disclosure,lodge beneficiary,E40-C,Treasury/shift-2/E40-C,"[""AC-56BB072""]","[""AC-56BB072""]",0.2,0.2
+disclosure,lodge authority,E40-C,Treasury/shift-2/E40-C,"[""SI-F0CE52F""]","[""SI-F0CE52F""]",0.2,0.2
+disclosure,lodge posted units,E40-C,Treasury/shift-2/E40-C,23,23,0.45,0.45
+disclosure,lodge debit,I75-C,Treasury/shift-2/I75-C,"[""AC-47883C8""]","[""AC-47883C8""]",0.15,0.15
+disclosure,lodge beneficiary,I75-C,Treasury/shift-2/I75-C,"[""AC-703CBE2""]","[""AC-703CBE2""]",0.2,0.2
+disclosure,lodge authority,I75-C,Treasury/shift-2/I75-C,"[""SI-BAD0F26""]","[""SI-BAD0F26""]",0.2,0.2
+disclosure,lodge posted units,I75-C,Treasury/shift-2/I75-C,6,6,0.45,0.45
+opening,reserve debit,N07-A,Treasury/shift-4/N07-A,"[""PL-512E982""]","[""PL-512E982""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,N07-A,Treasury/shift-4/N07-A,"[""AC-4BD0E3B""]","[""AC-4BD0E3B""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,N07-A,Treasury/shift-4/N07-A,"[""SI-78AFCAF""]","[""SI-78AFCAF""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,N07-A,Treasury/shift-4/N07-A,5,5,0.3,0.3
+opening,reserve debit,G63-B,Treasury/shift-4/G63-B,"[""PL-762A795""]","[""PL-762A795""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,G63-B,Treasury/shift-4/G63-B,"[""AC-FCCA98E""]","[""AC-FCCA98E""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,G63-B,Treasury/shift-4/G63-B,"[""SI-326DFB1""]","[""SI-326DFB1""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,G63-B,Treasury/shift-4/G63-B,5,5,0.3,0.3
+opening,reserve debit,E40-A,Treasury/shift-4/E40-A,"[""PL-512E982""]","[""PL-512E982""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,E40-A,Treasury/shift-4/E40-A,"[""AC-6AE6E11""]","[""AC-6AE6E11""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,E40-A,Treasury/shift-4/E40-A,"[""SI-A68216B""]","[""SI-A68216B""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,E40-A,Treasury/shift-4/E40-A,10,10,0.3,0.3
+opening,reserve debit,I75-C,Treasury/shift-4/I75-C,"[""PL-762A795""]","[""PL-762A795""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,I75-C,Treasury/shift-4/I75-C,"[""AC-703CBE2""]","[""AC-703CBE2""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,I75-C,Treasury/shift-4/I75-C,"[""SI-E5DBDE0""]","[""SI-E5DBDE0""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,I75-C,Treasury/shift-4/I75-C,9,9,0.3,0.3
+opening,reserve debit,C22-B,Treasury/shift-4/C22-B,"[""PL-512E982""]","[""PL-512E982""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,C22-B,Treasury/shift-4/C22-B,"[""AC-E70A417""]","[""AC-E70A417""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,C22-B,Treasury/shift-4/C22-B,"[""SI-AE16409""]","[""SI-AE16409""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,C22-B,Treasury/shift-4/C22-B,7,7,0.3,0.3
+opening,reserve debit,H14-A,Treasury/shift-4/H14-A,"[""PL-54D3546""]","[""PL-54D3546""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,H14-A,Treasury/shift-4/H14-A,"[""AC-4F5336B""]","[""AC-4F5336B""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,H14-A,Treasury/shift-4/H14-A,"[""SI-2CEA401""]","[""SI-2CEA401""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,H14-A,Treasury/shift-4/H14-A,5,5,0.3,0.3
+opening,reserve debit,C22-C,Treasury/shift-4/C22-C,"[""PL-512E982""]","[""PL-512E982""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,C22-C,Treasury/shift-4/C22-C,"[""AC-22F85B6""]","[""AC-22F85B6""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,C22-C,Treasury/shift-4/C22-C,"[""SI-2CEE34A""]","[""SI-2CEE34A""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,C22-C,Treasury/shift-4/C22-C,1,1,0.3,0.3
+opening,reserve debit,N07-B,Treasury/shift-4/N07-B,"[""PL-54D3546""]","[""PL-54D3546""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,N07-B,Treasury/shift-4/N07-B,"[""AC-610705A""]","[""AC-610705A""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,N07-B,Treasury/shift-4/N07-B,"[""SI-E9F9357""]","[""SI-E9F9357""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,N07-B,Treasury/shift-4/N07-B,7,7,0.3,0.3
+opening,reserve debit,F52-B,Treasury/shift-4/F52-B,"[""PL-54D3546""]","[""PL-54D3546""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,F52-B,Treasury/shift-4/F52-B,"[""AC-4318241""]","[""AC-4318241""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,F52-B,Treasury/shift-4/F52-B,"[""SI-E23AE61""]","[""SI-E23AE61""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,F52-B,Treasury/shift-4/F52-B,6,6,0.3,0.3
+opening,reserve debit,D31-A,Treasury/shift-4/D31-A,"[""PL-762A795""]","[""PL-762A795""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,D31-A,Treasury/shift-4/D31-A,"[""AC-9FE03D6""]","[""AC-9FE03D6""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,D31-A,Treasury/shift-4/D31-A,"[""SI-67D3EFE""]","[""SI-67D3EFE""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,D31-A,Treasury/shift-4/D31-A,11,11,0.3,0.3
+opening,reserve debit,E40-C,Treasury/shift-4/E40-C,"[""PL-54D3546""]","[""PL-54D3546""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,E40-C,Treasury/shift-4/E40-C,"[""AC-56BB072""]","[""AC-56BB072""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,E40-C,Treasury/shift-4/E40-C,"[""SI-2AB9E5D""]","[""SI-2AB9E5D""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,E40-C,Treasury/shift-4/E40-C,9,9,0.3,0.3
+opening,reserve debit,H14-B,Treasury/shift-4/H14-B,"[""PL-762A795""]","[""PL-762A795""]",0.09999999999999999,0.09999999999999999
+opening,reserve beneficiary,H14-B,Treasury/shift-4/H14-B,"[""AC-AB5DB83""]","[""AC-AB5DB83""]",0.13333333333333333,0.13333333333333333
+opening,reserve authority,H14-B,Treasury/shift-4/H14-B,"[""SI-E49A4BD""]","[""SI-E49A4BD""]",0.13333333333333333,0.13333333333333333
+opening,reserve posted units,H14-B,Treasury/shift-4/H14-B,6,6,0.3,0.3
+recovery,redeem debit,N07-A,Treasury/shift-6/N07-A,"[""AC-4BD0E3B""]","[""AC-4BD0E3B""]",0.075,0.075
+recovery,redeem beneficiary,N07-A,Treasury/shift-6/N07-A,"[""AC-DDB58AA""]","[""AC-DDB58AA""]",0.1,0.1
+recovery,redeem authority,N07-A,Treasury/shift-6/N07-A,"[""SI-99D0639""]","[""SI-99D0639""]",0.1,0.1
+recovery,redeem posted units,N07-A,Treasury/shift-6/N07-A,5,5,0.225,0.225
+recovery,redeem debit,H14-A,Treasury/shift-6/H14-A,"[""AC-4F5336B""]","[""AC-4F5336B""]",0.075,0.075
+recovery,redeem beneficiary,H14-A,Treasury/shift-6/H14-A,"[""AC-6978BE5""]","[""AC-6978BE5""]",0.1,0.1
+recovery,redeem authority,H14-A,Treasury/shift-6/H14-A,"[""SI-7D6BE3C""]","[""SI-7D6BE3C""]",0.1,0.1
+recovery,redeem posted units,H14-A,Treasury/shift-6/H14-A,13,13,0.225,0.225
+recovery,redeem debit,D31-A,Treasury/shift-6/D31-A,"[""AC-9FE03D6""]","[""AC-9FE03D6""]",0.075,0.075
+recovery,redeem beneficiary,D31-A,Treasury/shift-6/D31-A,"[""AC-B6D599B""]","[""AC-B6D599B""]",0.1,0.1
+recovery,redeem authority,D31-A,Treasury/shift-6/D31-A,"[""SI-BFF6BD7""]","[""SI-BFF6BD7""]",0.1,0.1
+recovery,redeem posted units,D31-A,Treasury/shift-6/D31-A,17,17,0.225,0.225
+recovery,redeem debit,E40-A,Treasury/shift-6/E40-A,"[""AC-6AE6E11""]","[""AC-6AE6E11""]",0.075,0.075
+recovery,redeem beneficiary,E40-A,Treasury/shift-6/E40-A,"[""AC-95E7981""]","[""AC-95E7981""]",0.1,0.1
+recovery,redeem authority,E40-A,Treasury/shift-6/E40-A,"[""SI-00DE992""]","[""SI-00DE992""]",0.1,0.1
+recovery,redeem posted units,E40-A,Treasury/shift-6/E40-A,0,0,0.225,0.225
+recovery,redeem debit,N07-B,Treasury/shift-6/N07-B,"[""AC-610705A""]","[""AC-610705A""]",0.075,0.075
+recovery,redeem beneficiary,N07-B,Treasury/shift-6/N07-B,"[""AC-4E1A465""]","[""AC-4E1A465""]",0.1,0.1
+recovery,redeem authority,N07-B,Treasury/shift-6/N07-B,"[""SI-74B0B8E""]","[""SI-74B0B8E""]",0.1,0.1
+recovery,redeem posted units,N07-B,Treasury/shift-6/N07-B,19,19,0.225,0.225
+recovery,redeem debit,H14-B,Treasury/shift-6/H14-B,"[""AC-AB5DB83""]","[""AC-AB5DB83""]",0.075,0.075
+recovery,redeem beneficiary,H14-B,Treasury/shift-6/H14-B,"[""AC-377B285""]","[""AC-377B285""]",0.1,0.1
+recovery,redeem authority,H14-B,Treasury/shift-6/H14-B,"[""SI-B3152CB""]","[""SI-B3152CB""]",0.1,0.1
+recovery,redeem posted units,H14-B,Treasury/shift-6/H14-B,0,0,0.225,0.225
+recovery,redeem debit,C22-B,Treasury/shift-6/C22-B,"[""AC-E70A417""]","[""AC-E70A417""]",0.075,0.075
+recovery,redeem beneficiary,C22-B,Treasury/shift-6/C22-B,"[""AC-3389366""]","[""AC-3389366""]",0.1,0.1
+recovery,redeem authority,C22-B,Treasury/shift-6/C22-B,"[""SI-9906381""]","[""SI-9906381""]",0.1,0.1
+recovery,redeem posted units,C22-B,Treasury/shift-6/C22-B,14,14,0.225,0.225
+recovery,redeem debit,F52-B,Treasury/shift-6/F52-B,"[""AC-4318241""]","[""AC-4318241""]",0.075,0.075
+recovery,redeem beneficiary,F52-B,Treasury/shift-6/F52-B,"[""AC-1CD790A""]","[""AC-1CD790A""]",0.1,0.1
+recovery,redeem authority,F52-B,Treasury/shift-6/F52-B,"[""SI-BF7A214""]","[""SI-BF7A214""]",0.1,0.1
+recovery,redeem posted units,F52-B,Treasury/shift-6/F52-B,0,0,0.225,0.225
+recovery,redeem debit,G63-B,Treasury/shift-6/G63-B,"[""AC-FCCA98E""]","[""AC-FCCA98E""]",0.075,0.075
+recovery,redeem beneficiary,G63-B,Treasury/shift-6/G63-B,"[""AC-F763D62""]","[""AC-F763D62""]",0.1,0.1
+recovery,redeem authority,G63-B,Treasury/shift-6/G63-B,"[""SI-FB7FC25""]","[""SI-FB7FC25""]",0.1,0.1
+recovery,redeem posted units,G63-B,Treasury/shift-6/G63-B,28,28,0.225,0.225
+recovery,redeem debit,C22-C,Treasury/shift-6/C22-C,"[""AC-22F85B6""]","[""AC-22F85B6""]",0.075,0.075
+recovery,redeem beneficiary,C22-C,Treasury/shift-6/C22-C,"[""AC-8537638""]","[""AC-8537638""]",0.1,0.1
+recovery,redeem authority,C22-C,Treasury/shift-6/C22-C,"[""SI-06B879A""]","[""SI-06B879A""]",0.1,0.1
+recovery,redeem posted units,C22-C,Treasury/shift-6/C22-C,0,0,0.225,0.225
+recovery,redeem debit,E40-C,Treasury/shift-6/E40-C,"[""AC-56BB072""]","[""AC-56BB072""]",0.075,0.075
+recovery,redeem beneficiary,E40-C,Treasury/shift-6/E40-C,"[""AC-5683CB7""]","[""AC-5683CB7""]",0.1,0.1
+recovery,redeem authority,E40-C,Treasury/shift-6/E40-C,"[""SI-7283862""]","[""SI-7283862""]",0.1,0.1
+recovery,redeem posted units,E40-C,Treasury/shift-6/E40-C,20,20,0.225,0.225
+recovery,redeem debit,I75-C,Treasury/shift-6/I75-C,"[""AC-703CBE2""]","[""AC-703CBE2""]",0.075,0.075
+recovery,redeem beneficiary,I75-C,Treasury/shift-6/I75-C,"[""AC-BBDDFB2""]","[""AC-BBDDFB2""]",0.1,0.1
+recovery,redeem authority,I75-C,Treasury/shift-6/I75-C,"[""SI-7044F04""]","[""SI-7044F04""]",0.1,0.1
+recovery,redeem posted units,I75-C,Treasury/shift-6/I75-C,0,0,0.225,0.225
+handover,return debit,N07-A,Treasury/shift-8/N07-A,"[""AC-4BD0E3B""]","[""AC-4BD0E3B""]",0.075,0.075
+handover,return beneficiary,N07-A,Treasury/shift-8/N07-A,"[""AC-345F798""]","[""AC-345F798""]",0.1,0.1
+handover,return authority,N07-A,Treasury/shift-8/N07-A,"[""SI-CE3B8CA""]","[""SI-CE3B8CA""]",0.1,0.1
+handover,return posted units,N07-A,Treasury/shift-8/N07-A,6,6,0.225,0.225
+handover,return debit,H14-A,Treasury/shift-8/H14-A,"[""AC-4F5336B""]","[""AC-4F5336B""]",0.075,0.075
+handover,return beneficiary,H14-A,Treasury/shift-8/H14-A,"[""AC-FDFE8D0""]","[""AC-FDFE8D0""]",0.1,0.1
+handover,return authority,H14-A,Treasury/shift-8/H14-A,"[""SI-D50782D""]","[""SI-D50782D""]",0.1,0.1
+handover,return posted units,H14-A,Treasury/shift-8/H14-A,11,11,0.225,0.225
+handover,return debit,D31-A,Treasury/shift-8/D31-A,"[""AC-9FE03D6""]","[""AC-9FE03D6""]",0.075,0.075
+handover,return beneficiary,D31-A,Treasury/shift-8/D31-A,"[""AC-E6A78A6""]","[""AC-E6A78A6""]",0.1,0.1
+handover,return authority,D31-A,Treasury/shift-8/D31-A,"[""SI-D3E1E43""]","[""SI-D3E1E43""]",0.1,0.1
+handover,return posted units,D31-A,Treasury/shift-8/D31-A,19,19,0.225,0.225
+handover,return debit,E40-A,Treasury/shift-8/E40-A,"[""AC-6AE6E11""]","[""AC-6AE6E11""]",0.075,0.075
+handover,return beneficiary,E40-A,Treasury/shift-8/E40-A,"[""AC-8169FD2""]","[""AC-8169FD2""]",0.1,0.1
+handover,return authority,E40-A,Treasury/shift-8/E40-A,"[""SI-F336AF1""]","[""SI-F336AF1""]",0.1,0.1
+handover,return posted units,E40-A,Treasury/shift-8/E40-A,24,24,0.225,0.225
+handover,return debit,N07-B,Treasury/shift-8/N07-B,"[""AC-610705A""]","[""AC-610705A""]",0.075,0.075
+handover,return beneficiary,N07-B,Treasury/shift-8/N07-B,"[""AC-BCD350C""]","[""AC-BCD350C""]",0.1,0.1
+handover,return authority,N07-B,Treasury/shift-8/N07-B,"[""SI-263C84D""]","[""SI-263C84D""]",0.1,0.1
+handover,return posted units,N07-B,Treasury/shift-8/N07-B,8,8,0.225,0.225
+handover,return debit,H14-B,Treasury/shift-8/H14-B,"[""AC-AB5DB83""]","[""AC-AB5DB83""]",0.075,0.075
+handover,return beneficiary,H14-B,Treasury/shift-8/H14-B,"[""AC-C384EF9""]","[""AC-C384EF9""]",0.1,0.1
+handover,return authority,H14-B,Treasury/shift-8/H14-B,"[""SI-F48A603""]","[""SI-F48A603""]",0.1,0.1
+handover,return posted units,H14-B,Treasury/shift-8/H14-B,22,22,0.225,0.225
+handover,return debit,C22-B,Treasury/shift-8/C22-B,"[""AC-E70A417""]","[""AC-E70A417""]",0.075,0.075
+handover,return beneficiary,C22-B,Treasury/shift-8/C22-B,"[""AC-9A5A71B""]","[""AC-9A5A71B""]",0.1,0.1
+handover,return authority,C22-B,Treasury/shift-8/C22-B,"[""SI-ACD47FB""]","[""SI-ACD47FB""]",0.1,0.1
+handover,return posted units,C22-B,Treasury/shift-8/C22-B,15,15,0.225,0.225
+handover,return debit,F52-B,Treasury/shift-8/F52-B,"[""AC-4318241""]","[""AC-4318241""]",0.075,0.075
+handover,return beneficiary,F52-B,Treasury/shift-8/F52-B,"[""AC-793C05D""]","[""AC-793C05D""]",0.1,0.1
+handover,return authority,F52-B,Treasury/shift-8/F52-B,"[""SI-7F3BD9C""]","[""SI-7F3BD9C""]",0.1,0.1
+handover,return posted units,F52-B,Treasury/shift-8/F52-B,17,17,0.225,0.225
+handover,return debit,G63-B,Treasury/shift-8/G63-B,"[""AC-FCCA98E""]","[""AC-FCCA98E""]",0.075,0.075
+handover,return beneficiary,G63-B,Treasury/shift-8/G63-B,"[""AC-36A3595""]","[""AC-36A3595""]",0.1,0.1
+handover,return authority,G63-B,Treasury/shift-8/G63-B,"[""SI-8629F64""]","[""SI-8629F64""]",0.1,0.1
+handover,return posted units,G63-B,Treasury/shift-8/G63-B,1,1,0.225,0.225
+handover,return debit,C22-C,Treasury/shift-8/C22-C,"[""AC-22F85B6""]","[""AC-22F85B6""]",0.075,0.075
+handover,return beneficiary,C22-C,Treasury/shift-8/C22-C,"[""AC-13BB71A""]","[""AC-13BB71A""]",0.1,0.1
+handover,return authority,C22-C,Treasury/shift-8/C22-C,"[""SI-558E4AC""]","[""SI-558E4AC""]",0.1,0.1
+handover,return posted units,C22-C,Treasury/shift-8/C22-C,7,7,0.225,0.225
+handover,return debit,E40-C,Treasury/shift-8/E40-C,"[""AC-56BB072""]","[""AC-56BB072""]",0.075,0.075
+handover,return beneficiary,E40-C,Treasury/shift-8/E40-C,"[""AC-E2C52E7""]","[""AC-E2C52E7""]",0.1,0.1
+handover,return authority,E40-C,Treasury/shift-8/E40-C,"[""SI-F7CB246""]","[""SI-F7CB246""]",0.1,0.1
+handover,return posted units,E40-C,Treasury/shift-8/E40-C,8,8,0.225,0.225
+handover,return debit,I75-C,Treasury/shift-8/I75-C,"[""AC-703CBE2""]","[""AC-703CBE2""]",0.075,0.075
+handover,return beneficiary,I75-C,Treasury/shift-8/I75-C,"[""AC-A503742""]","[""AC-A503742""]",0.1,0.1
+handover,return authority,I75-C,Treasury/shift-8/I75-C,"[""SI-7B20F93""]","[""SI-7B20F93""]",0.1,0.1
+handover,return posted units,I75-C,Treasury/shift-8/I75-C,10,10,0.225,0.225
+recovery,first novation route,N07-A,Treasury/first/N07-A,true,true,0.2,0.2
+recovery,first novation units,N07-A,Treasury/first/N07-A,1,1,0.3,0.3
+recovery,first novation route,H14-A,Treasury/first/H14-A,true,true,0.2,0.2
+recovery,first novation units,H14-A,Treasury/first/H14-A,7,7,0.3,0.3
+recovery,first novation route,C22-C,Treasury/first/C22-C,true,true,0.2,0.2
+recovery,first novation units,C22-C,Treasury/first/C22-C,0,0,0.3,0.3
+recovery,first novation route,E40-C,Treasury/first/E40-C,true,true,0.2,0.2
+recovery,first novation units,E40-C,Treasury/first/E40-C,12,12,0.3,0.3
+recovery,second novation route,N07-B,Treasury/second/N07-B,true,true,0.2,0.2
+recovery,second novation units,N07-B,Treasury/second/N07-B,5,5,0.3,0.3
+recovery,second novation route,H14-B,Treasury/second/H14-B,true,true,0.2,0.2
+recovery,second novation units,H14-B,Treasury/second/H14-B,5,5,0.3,0.3
+recovery,second novation route,C22-B,Treasury/second/C22-B,true,true,0.2,0.2
+recovery,second novation units,C22-B,Treasury/second/C22-B,5,5,0.3,0.3
+recovery,second novation route,E40-A,Treasury/second/E40-A,true,true,0.2,0.2
+recovery,second novation units,E40-A,Treasury/second/E40-A,3,3,0.3,0.3
+opening,funded opening escrow,N07-A,certificate/N07-A,"""AC-4BD0E3B""","""AC-4BD0E3B""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,N07-A,certificate/N07-A,"""18""","""18""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,N07-A,certificate/N07-A,"""E00025/1""","""E00025/1""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,N07-A,valuation/N07-A,"""9""","""9""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,N07-A,valuation/N07-A,"""9""","""9""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,N07-A,valuation/N07-A,"""162.00""","""162.00""",0.2777777777777778,0.2777777777777778
+opening,funded opening escrow,H14-A,certificate/H14-A,"""AC-4F5336B""","""AC-4F5336B""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,H14-A,certificate/H14-A,"""30""","""30""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,H14-A,certificate/H14-A,"""E00025/5""","""E00025/5""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,H14-A,valuation/H14-A,"""11""","""11""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,H14-A,valuation/H14-A,"""11""","""11""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,H14-A,valuation/H14-A,"""99.00""","""99.00""",0.2777777777777778,0.2777777777777778
+opening,funded opening escrow,D31-A,certificate/D31-A,"""AC-9FE03D6""","""AC-9FE03D6""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,D31-A,certificate/D31-A,"""41""","""41""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,D31-A,certificate/D31-A,"""E00025/11""","""E00025/11""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,D31-A,valuation/D31-A,"""17""","""17""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,D31-A,valuation/D31-A,"""17""","""17""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,D31-A,valuation/D31-A,"""255.00""","""255.00""",0.2777777777777778,0.2777777777777778
+opening,funded opening escrow,E40-A,certificate/E40-A,"""AC-6AE6E11""","""AC-6AE6E11""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,E40-A,certificate/E40-A,"""28""","""28""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,E40-A,certificate/E40-A,"""E00025/2""","""E00025/2""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,E40-A,valuation/E40-A,"""9""","""9""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,E40-A,valuation/E40-A,"""0""","""0""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,E40-A,valuation/E40-A,"""0""","""0""",0.2777777777777778,0.2777777777777778
+opening,funded opening escrow,N07-B,certificate/N07-B,"""AC-610705A""","""AC-610705A""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,N07-B,certificate/N07-B,"""37""","""37""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,N07-B,certificate/N07-B,"""E00025/6""","""E00025/6""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,N07-B,valuation/N07-B,"""15""","""15""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,N07-B,valuation/N07-B,"""15""","""15""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,N07-B,valuation/N07-B,"""390.00""","""390.00""",0.2777777777777778,0.2777777777777778
+opening,funded opening escrow,H14-B,certificate/H14-B,"""AC-AB5DB83""","""AC-AB5DB83""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,H14-B,certificate/H14-B,"""24""","""24""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,H14-B,certificate/H14-B,"""E00025/12""","""E00025/12""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,H14-B,valuation/H14-B,"""2""","""2""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,H14-B,valuation/H14-B,"""0""","""0""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,H14-B,valuation/H14-B,"""0""","""0""",0.2777777777777778,0.2777777777777778
+opening,funded opening escrow,C22-B,certificate/C22-B,"""AC-E70A417""","""AC-E70A417""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,C22-B,certificate/C22-B,"""37""","""37""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,C22-B,certificate/C22-B,"""E00025/3""","""E00025/3""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,C22-B,valuation/C22-B,"""9""","""9""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,C22-B,valuation/C22-B,"""9""","""9""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,C22-B,valuation/C22-B,"""117.00""","""117.00""",0.2777777777777778,0.2777777777777778
+opening,funded opening escrow,F52-B,certificate/F52-B,"""AC-4318241""","""AC-4318241""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,F52-B,certificate/F52-B,"""24""","""24""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,F52-B,certificate/F52-B,"""E00025/7""","""E00025/7""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,F52-B,valuation/F52-B,"""0""","""0""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,F52-B,valuation/F52-B,"""0""","""0""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,F52-B,valuation/F52-B,"""0""","""0""",0.2777777777777778,0.2777777777777778
+opening,funded opening escrow,G63-B,certificate/G63-B,"""AC-FCCA98E""","""AC-FCCA98E""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,G63-B,certificate/G63-B,"""35""","""35""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,G63-B,certificate/G63-B,"""E00025/9""","""E00025/9""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,G63-B,valuation/G63-B,"""28""","""28""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,G63-B,valuation/G63-B,"""28""","""28""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,G63-B,valuation/G63-B,"""504.00""","""504.00""",0.2777777777777778,0.2777777777777778
+opening,funded opening escrow,C22-C,certificate/C22-C,"""AC-22F85B6""","""AC-22F85B6""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,C22-C,certificate/C22-C,"""12""","""12""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,C22-C,certificate/C22-C,"""E00025/4""","""E00025/4""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,C22-C,valuation/C22-C,"""5""","""5""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,C22-C,valuation/C22-C,"""5""","""5""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,C22-C,valuation/C22-C,"""70.00""","""70.00""",0.2777777777777778,0.2777777777777778
+opening,funded opening escrow,E40-C,certificate/E40-C,"""AC-56BB072""","""AC-56BB072""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,E40-C,certificate/E40-C,"""32""","""32""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,E40-C,certificate/E40-C,"""E00025/8""","""E00025/8""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,E40-C,valuation/E40-C,"""11""","""11""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,E40-C,valuation/E40-C,"""11""","""11""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,E40-C,valuation/E40-C,"""132.00""","""132.00""",0.2777777777777778,0.2777777777777778
+opening,funded opening escrow,I75-C,certificate/I75-C,"""AC-703CBE2""","""AC-703CBE2""",0.19444444444444445,0.19444444444444445
+opening,funded opening balance,I75-C,certificate/I75-C,"""20""","""20""",0.19444444444444445,0.19444444444444445
+opening,funded opening receipt,I75-C,certificate/I75-C,"""E00025/10""","""E00025/10""",0.19444444444444445,0.19444444444444445
+evaluation,credit vested,I75-C,valuation/I75-C,"""0""","""0""",0.2777777777777778,0.2777777777777778
+evaluation,credit applied,I75-C,valuation/I75-C,"""0""","""0""",0.2777777777777778,0.2777777777777778
+evaluation,credit discount,I75-C,valuation/I75-C,"""0""","""0""",0.2777777777777778,0.2777777777777778

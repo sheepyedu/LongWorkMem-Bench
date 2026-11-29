@@ -28,3 +28,13 @@ python -m tasks.w2.evidence replay rollout/w2/deepseek-v4.1-flash/17217-A /path/
 ```
 
 The replay compares **all** recorded checks, including the controlled workbook recalculations. The as-run version and any later scoring review are identified separately in the bundle. [Scoring audit and single-change controls](../../docs/results/w2/)
+
+## Inspect the generated office
+
+```sh
+python -m tasks.w2.preview /tmp/east-quay-preview --through 3
+```
+
+Open `work/input/` and `work/inbox/` in the new directory to inspect the released English files, historical emails, mandates and spreadsheets without a provider account. The preview has no participant transactions. In a formal session the desk also retains the agent’s notes and creates receipts strictly from actual business actions. [Exact per-shift inventory and material digests](../../docs/results/w2/framework-materials.json)
+
+The two blind runs used commits `8ce05bc` (original tender) and `88b5d96` (framework). The current English framework revision is `w2-en/2.1`. It clarifies the net ceiling and register instructions and accepts unambiguous supplier names at filing and issuance. The archived trial predates those repairs. Replace `17217-A` with `framework-17217-A` in the replay command to verify the 496 framework checks. [Side-by-side audit and calibration](../../docs/results/w2/framework.md)

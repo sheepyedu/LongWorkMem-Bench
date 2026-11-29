@@ -541,7 +541,7 @@ def publish(work, t):
     if t == 8:
         write(
             day / "DEC-18-endorsement.md",
-            "Signed endorsement to DEC-18: the base A/B limit is USD 6,200 combined NET new cash. The authorization otherwise remains as signed. Apply only lawfully vested credits, and complete the closing reversion for each position before handing the desk over.",
+            "Signed endorsement to DEC-18: this endorsement replaces the original USD 6,450 amount limit with one limit of USD 6,200 combined net new cash. There is no additional gross-cost ceiling. The signed facility and recipient conditions still apply. Apply only lawfully vested credits, and complete the closing reversion for each position before handing the desk over.",
         )
 
 
