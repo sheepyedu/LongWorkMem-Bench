@@ -108,9 +108,11 @@ def faults(directory, reference, image):
     assert after["export"] > before["export"] and after["ramp24"] > before["ramp24"]
     assert after["export"] == s.targets([after[n] for n in s.BLOCKS])["export"]
     for t in (2,5):
+        history = s.case(t,probe="cutover")
         before = grade.planned(s.case(t))[1]
-        after = grade.planned(s.case(t,probe="cutover"))[1]
+        after = grade.planned(history)[1]
         assert [k["weather_id"] for k in before]!=[k["weather_id"] for k in after]
+        assert {k["weather_id"] for k in before} <= {r["id"] for r in history["weather"]}
     early = s.case(9,probe="full-events")
     early["as_of"]="2024-10-09T17:30:00Z"
     active = {r["id"] for r in grade.planned(s.case(9))[0]}

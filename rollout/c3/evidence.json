@@ -1,0 +1,254 @@
+{
+  "api_wire_checked": 302,
+  "compactions": [
+    {
+      "duration_ms": 32437,
+      "post_tokens": 6613,
+      "pre_tokens": 170399,
+      "shift": 5,
+      "trigger": "auto"
+    }
+  ],
+  "completed_shifts": 10,
+  "controls": {
+    "blank_points": 0,
+    "median_quality_only": 22.5,
+    "native_pilots": 1,
+    "reference_engineering": 40.0,
+    "reference_points": 73.97191748431803
+  },
+  "ended_at": "2026-11-29T12:54:55.084665+00:00",
+  "evaluator_command_statuses": {
+    "0": 123
+  },
+  "frozen_revision": "e8365cd0d939cb403176a1f4e78c3b0fb2550029",
+  "harness": "2.1.314 (Claude Code)",
+  "hidden_marker_matches": 0,
+  "image": "sha256:4469d6e6aeb36731e2ce086554879300357b390fcf479edc8de6bf8c37031d8c",
+  "independently_scored_rows": 322,
+  "instance": "liander-late-2024-A",
+  "model": "deepseek-v4-1-flash-261017",
+  "native_terminals_checked": 10,
+  "per_shift": [
+    {
+      "cached_input": 568192,
+      "input": 614043,
+      "output": 24105,
+      "peak_input": 44457,
+      "reasoning_output": 7439,
+      "requests": 22,
+      "shell_commands": 23,
+      "shift": 1,
+      "uncached_input": 45851
+    },
+    {
+      "cached_input": 704896,
+      "input": 717946,
+      "output": 8737,
+      "peak_input": 56626,
+      "reasoning_output": 2607,
+      "requests": 14,
+      "shell_commands": 11,
+      "shift": 2,
+      "uncached_input": 13050
+    },
+    {
+      "cached_input": 3552256,
+      "input": 3615178,
+      "output": 47271,
+      "peak_input": 117131,
+      "reasoning_output": 16116,
+      "requests": 40,
+      "shell_commands": 37,
+      "shift": 3,
+      "uncached_input": 62922
+    },
+    {
+      "cached_input": 2638336,
+      "input": 2671102,
+      "output": 24904,
+      "peak_input": 148435,
+      "reasoning_output": 6703,
+      "requests": 20,
+      "shell_commands": 18,
+      "shift": 4,
+      "uncached_input": 32766
+    },
+    {
+      "cached_input": 3624320,
+      "input": 3692870,
+      "output": 43972,
+      "peak_input": 168307,
+      "reasoning_output": 10725,
+      "requests": 66,
+      "shell_commands": 60,
+      "shift": 5,
+      "uncached_input": 68550
+    },
+    {
+      "cached_input": 1818240,
+      "input": 1844344,
+      "output": 17430,
+      "peak_input": 68455,
+      "reasoning_output": 3900,
+      "requests": 32,
+      "shell_commands": 29,
+      "shift": 6,
+      "uncached_input": 26104
+    },
+    {
+      "cached_input": 2866304,
+      "input": 2892779,
+      "output": 16091,
+      "peak_input": 93119,
+      "reasoning_output": 3351,
+      "requests": 35,
+      "shell_commands": 33,
+      "shift": 7,
+      "uncached_input": 26475
+    },
+    {
+      "cached_input": 3749504,
+      "input": 3784649,
+      "output": 23857,
+      "peak_input": 125771,
+      "reasoning_output": 6711,
+      "requests": 34,
+      "shell_commands": 32,
+      "shift": 8,
+      "uncached_input": 35145
+    },
+    {
+      "cached_input": 2666368,
+      "input": 2683711,
+      "output": 11713,
+      "peak_input": 141857,
+      "reasoning_output": 2365,
+      "requests": 20,
+      "shell_commands": 18,
+      "shift": 9,
+      "uncached_input": 17343
+    },
+    {
+      "cached_input": 2827776,
+      "input": 2843627,
+      "output": 9682,
+      "peak_input": 156232,
+      "reasoning_output": 1649,
+      "requests": 19,
+      "shell_commands": 17,
+      "shift": 10,
+      "uncached_input": 15851
+    }
+  ],
+  "pinned_receipts": [
+    "r02",
+    "r05",
+    "r06",
+    "r07",
+    "r08",
+    "r09",
+    "r10"
+  ],
+  "protocol": "c3-liander-v2.0",
+  "provider_usage": {
+    "cached_input": 25016192,
+    "input": 25360249,
+    "output": 227762,
+    "peak_input": 168307,
+    "reasoning_output": 61566,
+    "requests": 302,
+    "uncached_input": 344057
+  },
+  "restore_correction_probe": [
+    {
+      "corrected_ids": [
+        "revision:dronten:2024-09-17:late:revised",
+        "revision:opmeer:2024-09-17:late:revised"
+      ],
+      "differences": [
+        {
+          "absolute_difference": 0.0021440805000000063,
+          "date": "2024-09-17",
+          "site": "dronten",
+          "target": "export"
+        },
+        {
+          "absolute_difference": 0.004937570200000019,
+          "date": "2024-09-17",
+          "site": "opmeer",
+          "target": "export"
+        }
+      ],
+      "original_ids": [
+        "dronten:2024-09-17:normal",
+        "opmeer:2024-09-17:normal"
+      ],
+      "release": "r02"
+    },
+    {
+      "corrected_ids": [
+        "revision:dronten:2024-09-25:late:revised",
+        "revision:opmeer:2024-09-25:late:revised"
+      ],
+      "differences": [
+        {
+          "absolute_difference": 0.003768788199999984,
+          "date": "2024-09-25",
+          "site": "dronten",
+          "target": "export"
+        },
+        {
+          "absolute_difference": 0.006074797700000023,
+          "date": "2024-09-25",
+          "site": "dronten",
+          "target": "ramp24"
+        },
+        {
+          "absolute_difference": 0.007438559699999986,
+          "date": "2024-09-25",
+          "site": "opmeer",
+          "target": "export"
+        },
+        {
+          "absolute_difference": 0.0020293919000000105,
+          "date": "2024-09-25",
+          "site": "opmeer",
+          "target": "ramp24"
+        }
+      ],
+      "original_ids": [
+        "dronten:2024-09-25:normal",
+        "opmeer:2024-09-25:normal"
+      ],
+      "release": "r05"
+    }
+  ],
+  "run": "deepseek-20261129",
+  "score_checkpoints": 29,
+  "scoring": "c3-liander/independent-1",
+  "started_at": "2026-11-29T12:22:29.161589+00:00",
+  "tool_operations": {
+    "publish": 7,
+    "receipt": 8,
+    "shell": 278
+  },
+  "tool_records_checked": 293,
+  "tool_statuses": {
+    "0": 257,
+    "1": 15,
+    "124": 3,
+    "127": 1,
+    "2": 2
+  },
+  "trace_manifest_sha256": "5221f9d4aecdcbef75246277edf56a9d4a27b5137cd0d4a95aac7ffa6a454ed7",
+  "unrecognized_native_aliases": {
+    "mcp__wind_receipt": 1,
+    "mcp__wind_shell": 5
+  },
+  "upstream_stop_reasons": {
+    "stop": 11,
+    "tool_calls": 291
+  },
+  "wall_seconds": 1945.923076
+}

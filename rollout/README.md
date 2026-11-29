@@ -7,6 +7,7 @@
 | [W4](w4/) | No completed run for the current mail-interface revision |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
+| [C3](c3/) | DeepSeek 4.1 Flash · 69.94/100 frozen v2.0 · 70.71/100 on v2.1 replay |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |
 | [S5](s5/) | DeepSeek 4.1 Flash · 39.5/100 · all 38 terminals verified |
