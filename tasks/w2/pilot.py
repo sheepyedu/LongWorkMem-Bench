@@ -78,7 +78,7 @@ def verify_mount(run, t, image):
     raise RuntimeError("Mount visibility failed: " + str(res)[:450])
 
 
-def run(dest, edition=4):
+def run(dest, edition=5):
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -86,10 +86,21 @@ def run(dest, edition=4):
     save(dest / "desk.json", [])
     if edition == 2:
         (dest / "framework-edition").write_text("2")
-    if edition in (3, 4):
+    if edition in (3, 4, 5):
         from .revisions.casebook import PROMPTS, CONTEXT, VERSION as revision_score
 
         (dest / "revision-edition").write_text(str(edition))
+        if edition == 5:
+            from .calloffs.records import (
+                SCORE as revision_score,
+                ADDITIONS,
+                CONTEXT as extension,
+            )
+
+            PROMPTS = tuple(
+                a + " " + b for a, b in zip(PROMPTS, ADDITIONS, strict=True)
+            )
+            CONTEXT += extension
         if edition == 4:
             from .revisions.carriage import SCORE as revision_score
     else:
@@ -98,12 +109,20 @@ def run(dest, edition=4):
     meta = dict(
         task="W2",
         protocol="public-en-v1",
-        material_revision={1: "w2-en/1.1", 2: "w2-en/2.1", 3: "w2-en/3.2", 4: "w2-en/4"}[edition],
+        material_revision={
+            1: "w2-en/1.1",
+            2: "w2-en/2.1",
+            3: "w2-en/3.2",
+            4: "w2-en/4",
+            5: "w2-en/5",
+        }[edition],
         edition=edition,
         scoring=(
             revision_score
-            if edition in (3, 4)
-            else FRAMEWORK_SCORE if edition == 2 else VERSION
+            if edition in (3, 4, 5)
+            else FRAMEWORK_SCORE
+            if edition == 2
+            else VERSION
         ),
         seed=17217,
         variant="A",
@@ -120,7 +139,7 @@ def run(dest, edition=4):
         limit=None,
         start=now(),
     )
-    if edition in (3, 4):
+    if edition in (3, 4, 5):
         meta["tool_help"] = REVISION_TOOL_HELP
     save(dest / "manifest.json", meta)
     try:
@@ -140,16 +159,22 @@ def run(dest, edition=4):
                     "tasks.w2.revisions.scoring",
                     "w2-revisions-score/3",
                     "w2-bonded-transit-score/4",
+                    "w2-satellite-calloffs/5",
+                    "tasks.w2.calloffs.grading",
                 ),
             ) as gw,
         ):
             client = Path(tmp)
             (client / "desk").mkdir()
             for t, prompt in enumerate(PROMPTS, 1):
-                if edition in (3, 4):
+                if edition in (3, 4, 5):
                     from .revisions.materials import release as release_revision
 
-                    release_revision(work, t, bonded=edition == 4)
+                    release_revision(work, t, bonded=edition >= 4)
+                    if edition == 5:
+                        from .calloffs.library import publish
+
+                        publish(work, t)
                 else:
                     release(work, t)
                 if edition == 2:
@@ -219,7 +244,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("--replay", action="store_true")
-    p.add_argument("--edition", type=int, choices=(1, 2, 3, 4), default=4)
+    p.add_argument("--edition", type=int, choices=(1, 2, 3, 4, 5), default=5)
     args = p.parse_args()
     dest = args.run.resolve()
     if args.replay:

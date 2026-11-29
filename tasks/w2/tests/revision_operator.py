@@ -33,9 +33,14 @@ def block(root, pattern):
     ]
 
 
-def play(run, docker=True, *, bonded=False):
+def play(run, docker=True, *, bonded=False, satellite=False):
+    if satellite:
+        from .calloff_operator import Clerk
+
+        clerk = Clerk()
+        bonded = True
     w = prepare(run)
-    (run / "revision-edition").write_text("4" if bonded else "3")
+    (run / "revision-edition").write_text("5" if satellite else "4" if bonded else "3")
     (run / "desk.json").write_text("[]")
     x = {}
     turn_info = []
@@ -168,6 +173,10 @@ def play(run, docker=True, *, bonded=False):
     certificates = {}
     for t in range(1, 9):
         release(w, t, bonded=bonded)
+        if satellite:
+            from tasks.w2.calloffs.library import publish
+
+            publish(w, t)
         if docker:
             verify_mount(run, t, IMAGE)
         day = w / "inbox" / f"shift-{t:02}"
@@ -515,13 +524,19 @@ def play(run, docker=True, *, bonded=False):
             )
             book(1200, "Evaluation.xlsx")
             book(600, "Planning.xlsx")
+        if satellite:
+            clerk.run(w, t, submit, act)
         freeze(run, t, rounds=range(1, 9))
         turn_info.append(dict(turn=t))
     (run / "manifest.json").write_text(
         json.dumps(
             dict(
-                edition=4 if bonded else 3,
-                material_revision="w2-en/4" if bonded else "w2-en/3.2",
+                edition=5 if satellite else 4 if bonded else 3,
+                material_revision="w2-en/5"
+                if satellite
+                else "w2-en/4"
+                if bonded
+                else "w2-en/3.2",
                 status="complete",
                 turns=turn_info,
             )

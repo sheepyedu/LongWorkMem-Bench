@@ -26,7 +26,7 @@ def memory_observations(events, boundaries):
     from .grade import decisions
 
     observed = {}
-    for t in (3, 4):
+    for t in (3, 4, 5):
         observed[t] = {}
         for r in receipts(events, t):
             if r["status"] == "FULL_ACK":
@@ -132,9 +132,14 @@ def _audit(run):
     advanced = meta.get("edition") == 2
     PROMPTS = prompts(advanced)
     CONTEXT = context(advanced)
-    revision = meta.get("edition") in (3, 4)
+    revision = meta.get("edition") in (3, 4, 5)
     if revision:
         from .revisions.casebook import PROMPTS, CONTEXT
+    if meta.get("edition") == 5:
+        from .calloffs.records import ADDITIONS, CONTEXT as extension
+
+        PROMPTS = tuple(a + " " + b for a, b in zip(PROMPTS, ADDITIONS, strict=True))
+        CONTEXT += extension
     controls = []
     sources = {}
     feedback = defaultdict(set)
@@ -164,6 +169,8 @@ def _audit(run):
         "tasks.w2.revisions.scoring",
         "w2-revisions-score/3",
         "w2-bonded-transit-score/4",
+        "w2-satellite-calloffs/5",
+        "tasks.w2.calloffs.grading",
         str(run.resolve()),
     )
     comp = []
@@ -383,7 +390,7 @@ def _audit(run):
                 if revision:
                     from .revisions.portal import view
 
-                    correct = view(*viewargs)
+                    correct = view(*viewargs, satellite=meta["edition"] == 5)
                 else:
                     correct = read_view(*viewargs, advanced)
                 if res != {"rows": correct}:
@@ -558,7 +565,7 @@ def _audit(run):
         from .revisions.audit import inspect
 
         revision_review = inspect(
-            events, [c["turn"] for c in comp], bonded=meta["edition"] == 4
+            events, [c["turn"] for c in comp], bonded=meta["edition"] >= 4
         )
         controls.extend(revision_review["flags"])
     return dict(

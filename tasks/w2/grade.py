@@ -536,12 +536,12 @@ def grade(run, image, *, framework_version=None):
             prior = prefix
     from .credit_grade import PREVIOUS, VERSION as latest, BOUNDARY_QUANTITIES
 
-    if meta.get("edition") in (3, 4):
+    if meta.get("edition") in (3, 4, 5):
         from .revisions.scoring import score as revision_score, QUANTITIES
 
         from .revisions.carriage import BOUNDARY
 
-        quantities = QUANTITIES + BOUNDARY if meta["edition"] == 4 else QUANTITIES
+        quantities = QUANTITIES + BOUNDARY if meta["edition"] >= 4 else QUANTITIES
         values, issues = probe(run, image, quantities)
         prior, prior_issues = probe(run, image, (1200, 600), shift=7)
         planning, plan_issues = probe(run, image, (1200, 600), planning=True)
@@ -551,12 +551,18 @@ def grade(run, image, *, framework_version=None):
         from .revisions.identity import contract
 
         with contract(meta.get("material_revision")):
-            return revision_score(
+            result = revision_score(
                 events,
                 values,
                 [*issues, *prior_issues, *plan_issues],
-                bonded=meta["edition"] == 4,
+                bonded=meta["edition"] >= 4,
             )
+            if meta["edition"] == 5:
+                from .calloffs.grading import calc, extend
+
+                satellite, more_issues = calc(run, image)
+                return extend(result, events, satellite, more_issues)
+            return result
     advanced = meta.get("edition") == 2
     version = framework_version or meta.get("scoring", latest)
     if advanced and version == "w2-framework-score/2":

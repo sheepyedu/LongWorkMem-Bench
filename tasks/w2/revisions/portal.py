@@ -39,7 +39,19 @@ MONEY = {"gross", "credit", "net", "amount"}
 INTEGER = {"units", "balance", "locked", "pack"}
 
 
-def view(events, t, name, case):
+def view(events, t, name, case, satellite=False):
+    if satellite:
+        from ..calloffs.records import REGISTERS
+
+        if name in REGISTERS and REGISTERS[name][0] <= t:
+            rows = [
+                dict(**r, reference=f"{e['id']}/{i}")
+                for e in events
+                if e.get("register") == name
+                for i, r in enumerate(e["rows"], 1)
+            ]
+            return [r for r in rows if case == "ALL" or r["case"] == case]
+
     if name == "invitations":
         rows = [dict(case=c, bidder=COMPANIES[c[:-2]]) for c in CASES]
     elif name == "receipts":
@@ -149,6 +161,10 @@ def operate(run, t, name, args):
         fcntl.flock(lock, fcntl.LOCK_EX)
         path = run / "desk.json"
         events = json.loads(path.read_text())
+        satellite = (run / "revision-edition").read_text().strip() == "5"
+        from ..calloffs.records import REGISTERS
+        from ..calloffs.operations import parse, validate_bank, post_rows
+
         if name == "query":
             day = int(args["as_of"] or t)
             if not 1 <= day <= t:
@@ -159,6 +175,7 @@ def operate(run, t, name, args):
                     day,
                     args["view"].lower(),
                     args["case"].upper() or "ALL",
+                    satellite,
                 )
             }
         e = dict(kind=name, turn=t)
@@ -186,7 +203,11 @@ def operate(run, t, name, args):
                 raise ValueError("Provide an operation key")
             reg = args.get("register", "").lower()
             if name == "file":
-                if reg not in SCHEMAS or SCHEMAS[reg][0] != t:
+                if (
+                    REGISTERS.get(reg, ())
+                    if satellite and reg in REGISTERS
+                    else SCHEMAS.get(reg, ())
+                )[:1] != (t,):
                     raise ValueError("Register is closed")
                 batch = read_rows(run / "work", args["rows"], 144)
                 if not isinstance(batch, list) or not 1 <= len(batch) <= 144:
@@ -218,7 +239,12 @@ def operate(run, t, name, args):
                 bank = {r["bank"]: r for r in lines().values()}
                 for i, rawrow in enumerate(batch, 1):
                     try:
-                        row = clean(reg, rawrow)
+                        if satellite and reg in REGISTERS:
+                            row = parse(reg, rawrow, events)
+                            if reg == "sat_return":
+                                validate_bank(row)
+                        else:
+                            row = clean(reg, rawrow)
                         c = row["case"]
                         if c in seen:
                             raise ValueError("Duplicate key within batch")
@@ -257,6 +283,8 @@ def operate(run, t, name, args):
                         errors.append(dict(row=i, error=str(exc)))
                 if not valid:
                     return {"accepted": 0, "errors": errors}
+                if satellite:
+                    post_rows(reg, valid, events)
                 e.update(register=reg, rows=valid, errors=errors)
             else:
                 lot, bid = json.loads(request)
