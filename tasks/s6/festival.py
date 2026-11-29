@@ -65,6 +65,12 @@ def bulletin(game):
         "planet_flat_chips_per_level": 35,
         "counter_limit": 1,
     }
+    if game.century and game.round > 76:
+        data.update(
+            counter_limit=0,
+            counter_prices={},
+            stewards_file=f"issues/R{game.round if game.phase == 'inspection' else game.round - 1:02}-stewards.json",
+        )
     if game.phase in ("booster", "planetarium"):
         data["free_pack"] = list(prices(game, True))
     if game.phase == "voucher":

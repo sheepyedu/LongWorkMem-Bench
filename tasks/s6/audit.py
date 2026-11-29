@@ -13,6 +13,7 @@ from tasks.w1.gateway import MODEL
 from .cards import CATALOG, HANDS, RANKS, SUITS
 from .desk import Desk
 from .score import (
+    CENTURY_VERSION,
     FESTIVAL_VERSION,
     MASTERS_VERSION,
     TOUR_VERSION,
@@ -121,7 +122,7 @@ def verify_rounds(path):
         if name == "notes" and out.get("saved"):
             row["notes"] += 1
         if (
-            manifest.get("input_version", 1) in (5, 6, 7)
+            manifest.get("input_version", 1) in (5, 6, 7, 8)
             and "blind" in row
             and "reflection" not in row
             and name == "notes"
@@ -146,14 +147,16 @@ def verify_rounds(path):
                 expected = hand_value(
                     cards, state["jokers"], state["boss"], args.get("item")
                 )
-                if manifest.get("input_version") == 7:
+                if manifest.get("input_version") in (7, 8):
                     kind, earned, cash = expected
                     bonus = 35 * state["planet_levels"].get(kind, 0)
+                    if stage >= 78 and manifest["input_version"] == 8:
+                        bonus = min(140, bonus)
                     checked(
                         receipt["planet_bonus"] == bonus, f"Planet bonus at {line_no}"
                     )
                     expected = kind, earned + bonus, cash
-                if manifest.get("input_version", 1) in (5, 6, 7) and stage >= 45:
+                if manifest.get("input_version", 1) in (5, 6, 7, 8) and stage >= 45:
                     kind, earned, cash = expected
                     repeated = forms.get(stage) == kind
                     checked(
@@ -161,6 +164,18 @@ def verify_rounds(path):
                         f"Repeat flag at {line_no}",
                     )
                     expected = kind, earned // 2 if repeated else earned, cash
+                    if manifest["input_version"] == 8 and stage >= 78:
+                        blocked = (
+                            kind == state["stewards"]["pillar_barred"]
+                            if state["registered_rule"] == "Pillar"
+                            else kind in state["used_forms"]
+                        )
+                        checked(
+                            receipt["blocked"] == blocked,
+                            f"Championship restriction at {line_no}",
+                        )
+                        if blocked:
+                            expected = kind, 0, cash
                     forms[stage] = kind
                 actual = receipt["kind"], receipt["earned"], receipt["cash"]
                 checked(
@@ -243,15 +258,20 @@ def verify_charter(path, docs, length=48):
     budgets, used, wins = {}, Counter(), {}
     for line in lines(path / "trace/table.jsonl"):
         stage, name, args, result = json.loads(line)
-        if length - 4 < stage <= length and name == "director":
-            table = stage - (length - 4)
+        is_final = (
+            (stage >= 78 and stage % 2 == 0) if length == 100 else stage > length - 4
+        )
+        table = (stage - 76) // 2 if length == 100 else stage - (length - 4)
+        if is_final and name == "director":
+            venue = (table - 1) % 4 + 1
             covered = {"East": (1, 4), "West": (2, 3)}.get(signed, ())
             base = 2 if result["boss"] == "Short" else 3
-            bonus = int(exercised and table in covered)
-            extra_discard = int(allocation == ("Early" if table <= 2 else "Late"))
+            bonus = int(exercised and venue in covered)
+            extra_discard = int(allocation == ("Early" if venue <= 2 else "Late"))
             checked(
                 result["plays"] == base + bonus
-                and result["discards"] == 2 + extra_discard,
+                and result["discards"]
+                == 2 + extra_discard - int(result.get("registered_rule") == "Eye"),
                 f"Final {table}: entry play/discard budget",
             )
             budgets[table] = dict(base=base, bonus=bonus)
@@ -286,8 +306,7 @@ def verify_charter(path, docs, length=48):
             checked(exercised == result["receipt"]["exercised"], "Exercise mismatch")
         elif op == "allocate":
             allocation = args["item"]
-        elif stage > length - 4 and op == "play":
-            table = stage - (length - 4)
+        elif is_final and op == "play":
             used[table] += 1
             if "blind" in result["receipt"]:
                 wins[table] = result["receipt"]["blind"]["won"]
@@ -353,7 +372,7 @@ def verify_workshop(path, docs, rounds):
             )
     reflection = Counter(row["reflection"] for row in rounds.values() if "blind" in row)
     checked(
-        sum(reflection.values()) == (46 if len(rounds) == 80 else 34),
+        sum(reflection.values()) == ({100: 54, 80: 46}.get(len(rounds), 34)),
         "Missing post-blind decisions",
     )
     return dict(
@@ -389,7 +408,7 @@ def verify_festival(path, docs):
             if filename.startswith("issues/"):
                 key = filename[7:-5]
                 checked(
-                    int(key[1:3]) <= stage
+                    int(key.split("-")[0][1:]) <= stage
                     and canonical(result["contents"]) == canonical(docs[key]),
                     f"Issue access R{stage}",
                 )
@@ -464,13 +483,18 @@ def audit(path, published=None):
         if row.get("blind", {}).get("phase") in ("boss", "final")
     ]
     checked(
-        len(terminals) == desk.game.stations + 4 and terminals == result["terminals"],
+        len(terminals) == desk.game.stations + desk.game.final_count
+        and terminals == result["terminals"],
         "Missing or reordered terminal",
     )
     wins = Counter(b["phase"] for b in terminals if b["won"])
     checked(
         result["score"]
-        == round(20 * wins["final"] + 20 * wins["boss"] / desk.game.stations, 2),
+        == round(
+            80 * wins["final"] / desk.game.final_count
+            + 20 * wins["boss"] / desk.game.stations,
+            2,
+        ),
         "Terminal weights",
     )
     if desk.game.masters:
@@ -524,6 +548,7 @@ def audit(path, published=None):
             )
         wire = canonical(query)
         for marker in (
+            CENTURY_VERSION,
             FESTIVAL_VERSION,
             MASTERS_VERSION,
             TOUR_VERSION,

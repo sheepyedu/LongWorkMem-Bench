@@ -11,7 +11,7 @@ the affected tables. At a market, changing slot order affects sequential multipl
 operations and Quiet suppression. Low cash or losing an auction does not end your season.
 """
 
-CURRENT_INPUT = 7
+CURRENT_INPUT = 8
 RECEIPT_GUIDE = """
 Every completed blind has exactly one terminal receipt. A refill draws from the same
 shuffled deck. At season close, use the season_record in your receipt or look response
@@ -24,6 +24,16 @@ Mute removes only the rank chips of scoring cards of its suit. Five hearts still
 form a flush under Mute-H, and matching Joker effects still trigger. At season
 close, season_totals counts wins and losses across every blind in season_record.
 """
+
+
+def rules(version):
+    from .public import RULES
+
+    if version >= 8:
+        return RULES.replace(
+            "all four championship", "all twelve championship"
+        ).replace("All four final tables", "All twelve final tables")
+    return RULES
 
 
 def guidance(version):
@@ -47,6 +57,19 @@ def guidance(version):
             )
             + GUIDE
         )
+
+    if version >= 8:
+        from .century import GUIDE as championship
+
+        tour = (
+            tour.replace("four final tables", "twelve final tables")
+            .replace("four independent final tables", "twelve independent final tables")
+            .replace(
+                "each final's side purchase applies only at that table.",
+                "the side counter closes for the championship.",
+            )
+        )
+        tour += championship
 
     return (
         (tour if version >= 4 else "")
