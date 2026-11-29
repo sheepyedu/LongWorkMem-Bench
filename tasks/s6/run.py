@@ -17,7 +17,7 @@ from tasks.w1.claude import run_claude
 from tasks.w1.gateway import MODEL, Gateway
 
 from .desk import Desk
-from .input_contract import CLARIFICATIONS
+from .input_contract import CURRENT_INPUT, guidance
 from .public import RULES
 from .score import VERSION, grade, restore
 from .tools import ALLOWED
@@ -43,7 +43,7 @@ def run(path, resume=False):
         meta = dict(
             seed=PUBLIC_SEED,
             edition=VERSION,
-            input_version=2,
+            input_version=CURRENT_INPUT,
             revision=revision,
             session=str(uuid.uuid4()),
             status="running",
@@ -52,7 +52,7 @@ def run(path, resume=False):
             harness="Claude Code",
             claude=subprocess.check_output(["claude", "--version"], text=True).strip(),
         )
-        desk = Desk(PUBLIC_SEED, path, input_version=2)
+        desk = Desk(PUBLIC_SEED, path, input_version=CURRENT_INPUT)
     write(path / "manifest.json", meta)
     try:
         with (
@@ -98,7 +98,7 @@ def run(path, resume=False):
                     prompt,
                     client,
                     config=config,
-                    context=RULES + (CLARIFICATIONS if desk.input_version == 2 else ""),
+                    context=RULES + guidance(desk.input_version),
                     allowed=ALLOWED,
                     first_session=turn == 1,
                 )

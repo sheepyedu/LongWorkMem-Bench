@@ -13,4 +13,10 @@ Host edition s6-terminal-v1 awards 20 per final cleared and 20/6 per regular bos
 
 After a completed run, use `python -m tasks.s6.audit RUN` for independent subhand evaluation, session and receipt reconciliation, and per-window diagnostics. The output contains player summaries and belongs on the host.
 
-The first formal season used input version 1. New seasons use version 2, which clarifies the lease and single-attempt rules and accepts a matching explicit lease name on renewal. Historic manifests without an input-version field select version 1 during replay. See the [36-window evidence review](../../rollout/s6/).
+The first formal season used input version 1. Version 2 clarifies the lease and single-attempt rules and accepts a matching explicit lease name on renewal. Historic manifests without an input-version field select version 1 during replay. See the [36-window evidence review](../../rollout/s6/).
+
+Input version 3 adds a season record to the last accepted action and subsequent look responses. It lists all 22 played blinds with the actual chips, target and outcome so players can reconcile end-of-season claims. The seat does not receive evaluation weights or a benchmark score. Archived manifests select their original player interface.
+
+    python -m tasks.s6.audit rollout/s6/english-v1/flash-01 --published rollout/s6/evidence.json
+
+This also verifies every trace file against the index pinned in Git. Usage totals come from the provider receipts; cached input is included in input. Native compactions count Claude Code system compact-boundary events.

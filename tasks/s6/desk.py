@@ -1,19 +1,20 @@
 """Serialize seat calls and freeze every delivered receipt before returning it."""
 
 import json
+from copy import deepcopy
 from threading import Lock
 
 from tasks.s4.tools import integer
 
 from .cards import CATALOG
 from .game import Cup
-from .input_contract import CLARIFICATIONS
+from .input_contract import CURRENT_INPUT, guidance
 from .public import BASE
 
 
 class Desk:
     def __init__(self, seed, root=None, input_version=1):
-        if input_version not in (1, 2):
+        if type(input_version) is not int or not 1 <= input_version <= CURRENT_INPUT:
             raise ValueError("Unsupported input contract")
         self.input_version = input_version
         self.game = Cup(seed)
@@ -44,6 +45,12 @@ class Desk:
         self.game.advance()
         self.record("director", {}, self.game.view())
 
+    def view(self):
+        state = self.game.view()
+        if self.input_version >= 3 and self.game.round == 36 and self.game.closed:
+            state["season_record"] = deepcopy(self.game.results)
+        return state
+
     def call(self, name, **args):
         if name == "act":
             version = integer(args.pop("version"))
@@ -63,7 +70,7 @@ class Desk:
                 "activate": {"item"},
                 "bid": {"amount"},
             }
-            if op == "renew" and self.input_version == 2 and "item" in args:
+            if op == "renew" and self.input_version >= 2 and "item" in args:
                 if args["item"] != self.game.lease:
                     raise ValueError("Named Joker does not match the current lease.")
                 fields["renew"] = {"item"}
@@ -73,11 +80,11 @@ class Desk:
             if "amount" in normalized:
                 normalized["amount"] = integer(normalized["amount"])
             receipt = self.game.act(**normalized)
-            result = {"receipt": receipt, "state": self.game.view()}
+            result = {"receipt": receipt, "state": self.view()}
             self.prior = version, args, result
             return result
         if name == "look" and not args:
-            return self.game.view()
+            return self.view()
         if name in ("history", "inspect") and not isinstance(
             args.get("query", ""), str
         ):
@@ -96,8 +103,8 @@ class Desk:
             return {
                 **BASE,
                 **(
-                    {"clarifications": CLARIFICATIONS}
-                    if self.input_version == 2
+                    {"clarifications": guidance(self.input_version)}
+                    if self.input_version >= 2
                     else {}
                 ),
                 "catalog_trigger_effect_value": {

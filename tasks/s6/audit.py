@@ -1,6 +1,7 @@
 """Reconcile evidence and verify hand arithmetic using an independent evaluator."""
 
 import argparse
+import hashlib
 import json
 from collections import Counter
 from itertools import combinations
@@ -11,7 +12,7 @@ from tasks.w1.gateway import MODEL
 from .cards import CATALOG, HANDS, RANKS, SUITS
 from .desk import Desk
 from .score import VERSION, grade, restore
-from .tools import ALLOWED
+from .tools import ALLOWED, TOOLS
 
 
 def canonical(value):
@@ -88,12 +89,17 @@ def checked(ok, detail):
         raise ValueError(detail)
 
 
+def lines(path):
+    with path.open() as stream:
+        yield from stream
+
+
 def verify_rounds(path):
     table = Counter()
     rounds = {}
     state = Desk(json.loads((path / "manifest.json").read_text())["seed"]).game.view()
     seen = set()
-    for line_no, line in enumerate((path / "trace/table.jsonl").open(), 1):
+    for line_no, line in enumerate(lines(path / "trace/table.jsonl"), 1):
         stage, name, args, out = json.loads(line)
         row = rounds.setdefault(
             stage, dict(actions=0, rejected=[], notes=0, history=0, earned=0)
@@ -154,7 +160,37 @@ def verify_rounds(path):
     return table, rounds
 
 
-def audit(path):
+def verify_published(path, evidence):
+    def digest(file):
+        return hashlib.sha256(file.read_bytes()).hexdigest()
+
+    index_path = path / "trace-checksums.json"
+    checked(
+        digest(index_path) == evidence["trace_index_sha256"], "Trace index checksum"
+    )
+    index = json.loads(index_path.read_text())
+    trace = path / "trace"
+    checked(set(index) == {f.name for f in trace.iterdir()}, "Trace inventory mismatch")
+    for name, value in index.items():
+        checked(digest(trace / name) == value, f"{name}: checksum mismatch")
+    checked(digest(path / "grade.json") == evidence["grade_sha256"], "Grade checksum")
+    checked(
+        digest(trace / "table.jsonl") == evidence["journal_sha256"], "Journal checksum"
+    )
+    meta = json.loads((path / "manifest.json").read_text())
+    checked(
+        meta["revision"] == evidence["formal_revision"]
+        and meta.get("input_version", 1) == evidence["public_input_version"]
+        and meta["model"] == evidence["model"],
+        "Published manifest mismatch",
+    )
+    return len(index)
+
+
+def audit(path, published=None):
+    verified_files = (
+        verify_published(path, published) if published is not None else None
+    )
     result = grade(restore(path))
     checked(
         result == json.loads((path / "grade.json").read_text()),
@@ -180,6 +216,9 @@ def audit(path):
     calls, responses, received = {}, {}, Counter()
     delivered = {}
     usage, costs, compact = Counter(), [], []
+    schemas = {
+        "mcp__table__" + t["name"]: (t["description"], t["inputSchema"]) for t in TOOLS
+    }
     for f in sorted(trace.glob("api-*.json")):
         record = json.loads(f.read_text())
         query = record["request"]
@@ -195,6 +234,12 @@ def audit(path):
             {x["function"]["name"] for x in query["tools"]} == ALLOWED,
             f"{f.name}: tool set",
         )
+        for tool in query["tools"]:
+            fn = tool["function"]
+            checked(
+                (fn["description"], fn["parameters"]) == schemas[fn["name"]],
+                f"{f.name}: unexpected tool description or schema",
+            )
         wire = canonical(query)
         for marker in (
             VERSION,
@@ -227,11 +272,21 @@ def audit(path):
         response = record["response"]
         checked(response["model"] == MODEL, f"{f.name}: response model")
         u = response["usage"]
+        checked(
+            u["total_tokens"] == u["prompt_tokens"] + u["completion_tokens"],
+            f"{f.name}: inconsistent token total",
+        )
+        cached = (u.get("prompt_tokens_details") or {}).get("cached_tokens")
+        if cached is None:
+            usage["missing_cache_receipts"] += 1
+        else:
+            checked(0 <= cached <= u["prompt_tokens"], f"{f.name}: invalid cache usage")
+            usage["cached"] += cached
         usage.update(
+            total=u["total_tokens"],
             requests=1,
             input=u["prompt_tokens"],
             output=u["completion_tokens"],
-            cached=u.get("prompt_tokens_details", {}).get("cached_tokens", 0),
         )
         checked(
             bool(record.get("request_id")),
@@ -240,16 +295,17 @@ def audit(path):
         msg = response["choices"][0]["message"]
         for c in msg.get("tool_calls") or []:
             fn = c["function"]
+            checked(c["id"] not in calls, f"{f.name}: repeated provider call ID")
             calls[c["id"]] = (fn["name"], json.loads(fn["arguments"]))
     observed_calls = set()
     events = Counter()
     summaries = []
     for f in sorted(trace.glob("turn-*.jsonl"), key=lambda p: int(p.stem[5:])):
-        for line in f.open():
+        for line in lines(f):
             e = json.loads(line)
             events[e["type"]] += 1
             checked(e["session_id"] == meta["session"], f"{f.name}: session mismatch")
-            if e.get("subtype") == "compact_boundary":
+            if e["type"] == "system" and e.get("subtype") == "compact_boundary":
                 compact.append(f.name)
             if e.get("subtype") == "init":
                 checked(
@@ -284,7 +340,10 @@ def audit(path):
         )
     checked(received == expected, "Claude/table receipt sets differ")
     checked(len(summaries) >= 36 and len(rounds) == 36, "Missing completed windows")
+    if not usage["missing_cache_receipts"]:
+        usage["uncached_input"] = usage["input"] - usage["cached"]
     return dict(
+        verified_trace_files=verified_files,
         grade=result,
         rounds=rounds,
         usage=usage,
@@ -299,4 +358,11 @@ def audit(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("path", type=Path)
-    print(json.dumps(audit(parser.parse_args().path), indent=2))
+    parser.add_argument(
+        "--published",
+        type=Path,
+        help="Verify this run against the published evidence JSON",
+    )
+    args = parser.parse_args()
+    evidence = json.loads(args.published.read_text()) if args.published else None
+    print(json.dumps(audit(args.path, evidence), indent=2))

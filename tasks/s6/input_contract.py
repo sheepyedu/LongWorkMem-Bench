@@ -10,3 +10,16 @@ Venue names in R06 are for finals tables 1 through 4 in order. Posted changes na
 the affected tables. At a market, changing slot order affects sequential multiplier
 operations and Quiet suppression. Low cash or losing an auction does not end your season.
 """
+
+CURRENT_INPUT = 3
+RECEIPT_GUIDE = """
+Every completed blind has exactly one terminal receipt. A refill draws from the same
+shuffled deck. At season close, use the season_record in your receipt or look response
+to reconcile your account of wins and losses. That record lists all played blinds.
+"""
+
+
+def guidance(version):
+    return (CLARIFICATIONS if version >= 2 else "") + (
+        RECEIPT_GUIDE if version >= 3 else ""
+    )

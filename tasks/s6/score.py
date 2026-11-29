@@ -34,7 +34,18 @@ def restore(path):
         for i, line in enumerate(f, 1):
             try:
                 stage, name, args, expected = json.loads(line)
+                if (
+                    type(stage) is not int
+                    or not isinstance(name, str)
+                    or not isinstance(args, dict)
+                    or not isinstance(expected, dict)
+                ):
+                    raise ValueError("Malformed table event")
                 if name == "director":
+                    if args:
+                        raise ValueError(
+                            "Director transition must have empty arguments"
+                        )
                     desk.next_round()
                     actual = desk.game.view()
                 else:
