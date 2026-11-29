@@ -93,6 +93,33 @@ class FormatTests(unittest.TestCase):
                 ).read_text(),
             )
 
+    def test_missing_host_evidence_is_not_a_business_zero(self):
+        from hashlib import sha256
+        from tasks.w2.grade import grade
+
+        with TemporaryDirectory() as td:
+            r = Path(td) / "run"
+            prepare(r)
+            (r / "desk.json").write_text("[]")
+            turns = []
+            for t in range(1, 9):
+                (r / "snapshots" / str(t)).mkdir()
+                (r / "trace" / f"desk-{t}.json").write_text("[]")
+                turns.append(
+                    {
+                        "turn": t,
+                        "journal_sha256": sha256(b"[]").hexdigest(),
+                        "outputs": {},
+                    }
+                )
+            (r / "manifest.json").write_text(
+                json.dumps({"task": "W2", "status": "complete", "turns": turns})
+            )
+            self.assertEqual(grade(r, "unused")["total"], 0)
+            (r / "trace/desk-3.json").write_text("[{}]")
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                grade(r, "unused")
+
     def test_equivalent_workbook_and_ambiguity(self):
         with TemporaryDirectory() as td:
             p = Path(td)

@@ -11,7 +11,7 @@ import tempfile
 import uuid
 
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, MODEL, URL
+from tasks.w1.gateway import LOCAL_QWEN, Gateway, MODEL, URL
 from tasks.w1.runstate import prepare, freeze
 from .grade import SCORING_REVISION, grade
 from .scenario import ROUNDS
@@ -76,7 +76,7 @@ def run(dest, edition="4.6", *, model=MODEL):
         raise ValueError("W4 final requires edition 4.6")
     if model == MODEL:
         key, url = os.environ["ARK_API_KEY"], URL
-    elif model == "qwen3.8-flash":
+    elif model in ("qwen3.8-flash", LOCAL_QWEN):
         key = os.environ["QWEN_API_KEY"]
         url = os.environ["QWEN_BASE_URL"].rstrip("/") + "/chat/completions"
     else:
@@ -105,7 +105,7 @@ def run(dest, edition="4.6", *, model=MODEL):
         git=subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=Path(__file__).parent, text=True
         ).strip(),
-        reasoning="provider-default",
+        reasoning="disabled" if model == LOCAL_QWEN else "provider-default",
         limit=None,
         start=now(),
         status="running",
@@ -123,6 +123,7 @@ def run(dest, edition="4.6", *, model=MODEL):
                 url=url,
                 allowed=ALLOWED,
                 timeout=600,
+                direct_response=model == LOCAL_QWEN,
                 private_markers=(
                     "tasks/w4/grade",
                     "W4_NIGHT_GRADER_3a9",

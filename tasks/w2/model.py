@@ -111,3 +111,17 @@ def context(advanced):
         if advanced
         else ""
     )
+
+
+def canonical_bidder(value, lot):
+    """Return a registered identity only on an exact, lot-compatible match."""
+    text = " ".join(str(value).strip().upper().split())
+    for code, legal_name in COMPANIES.items():
+        if text in (
+            code,
+            legal_name.upper(),
+            code + "-" + lot,
+            code[0] + "-" + code[1:],
+        ):
+            return code
+    return text

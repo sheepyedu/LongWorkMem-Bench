@@ -388,5 +388,5 @@ def play(run, docker=False):
                 float(outcome(best(q)[1], q)[2]),
                 float(outcome(best(q)[2], q)[2]),
             ]
-            for q in (600, 900, 1200)
+            for q in (600, 900, 1200, 623, 624, 1084, 1085)
         }

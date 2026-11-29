@@ -16,7 +16,7 @@ import tempfile
 import uuid
 
 from .claude import run_claude
-from .gateway import Gateway, MODEL, OFFICE_TOOLS, URL
+from .gateway import LOCAL_QWEN, Gateway, MODEL, OFFICE_TOOLS, URL
 from .office import IMAGE, shell
 from .runstate import ROUNDS, freeze, prepare
 
@@ -151,7 +151,7 @@ def execute(run, work, variant, backend, key, smoke, limit, model=MODEL, url=URL
     gw = None
     try:
         manifest["isolation"] = isolation_check(work, backend)
-        with tempfile.TemporaryDirectory(prefix="office-client-") as tmp, Gateway(key, run,limit,model=model,url=url) as gw:
+        with tempfile.TemporaryDirectory(prefix="office-client-") as tmp, Gateway(key, run,limit,model=model,url=url, direct_response=model == LOCAL_QWEN, timeout=600 if model == LOCAL_QWEN else 180) as gw:
             client = Path(tmp); (client/"desk").mkdir()
             if smoke:
                 (work/"input"/"notice").write_text("采购代号 "+secrets.token_hex(4))
@@ -183,7 +183,7 @@ def execute(run, work, variant, backend, key, smoke, limit, model=MODEL, url=URL
 
 def provider(model):
     url, key_name = URL, "ARK_API_KEY"
-    if model == "qwen3.8-flash":
+    if model in ("qwen3.8-flash", LOCAL_QWEN):
         from urllib.parse import urlsplit
         base = os.environ.get("DEEPSEEK_BASE_URL", "").rstrip("/")
         parts = urlsplit(base)

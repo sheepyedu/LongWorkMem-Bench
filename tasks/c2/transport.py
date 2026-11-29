@@ -10,7 +10,7 @@ import uuid
 
 from tasks.c1.runstate import freeze
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, MODEL
+from tasks.w1.gateway import LOCAL_QWEN, Gateway, MODEL
 from tasks.w1.office import SHELL_TIMEOUT, shell, tool
 from tasks.c1.sandbox import WRITABLE
 from .files import write
@@ -154,6 +154,7 @@ def run(dest, edition, *, model=MODEL):
                 url=url,
                 allowed=ALLOWED,
                 timeout=600,
+                direct_response=model == LOCAL_QWEN,
                 private_markers=(
                     "tasks/c2/grade",
                     "tasks/c2/reference",

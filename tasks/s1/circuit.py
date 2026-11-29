@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
+import re
 from random import Random
 from statistics import mean
 import subprocess
@@ -16,7 +17,7 @@ from tasks.protocol import PUBLIC_SEED, PUBLIC_VARIANT, PROTOCOL
 from . import english
 from .engine import exchange, open_engine
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, MODEL, URL
+from tasks.w1.gateway import LOCAL_QWEN, Gateway, MODEL, URL
 from .relay import Season, WEIGHTS, decode, grade, submit, unique_fields
 
 def write(path, value):
@@ -222,6 +223,28 @@ def read_command(text, version):
     return obj
 
 
+CLAUDE_DATE_REMINDER = re.compile(
+    r"<system-reminder>\nAs you answer the user's questions, you can use the following context:\n"
+    r"# currentDate\nToday's date is \d{4}/\d{2}/\d{2}\.\n\n"
+    r"      IMPORTANT: this context may or may not be relevant to your tasks\. "
+    r"You should not respond to this context unless it is highly relevant to your task\.\n"
+    r"</system-reminder>\n\n\n"
+)
+
+
+def audited_messages(request):
+    if request["model"] != LOCAL_QWEN:
+        return request["messages"]
+    # Match this CLI's date-only prelude without altering recorded provider packets.
+    return [
+        {**message, "content": CLAUDE_DATE_REMINDER.sub("", message["content"], count=1)}
+        if message["role"] == "user" and CLAUDE_DATE_REMINDER.match(message["content"])
+        and message["content"].startswith("<system-reminder>")
+        else message
+        for message in request["messages"]
+    ]
+
+
 def audit(run):
     meta = json.loads((run / "manifest.json").read_text())
     if meta.get("harness") == "codex-app-server":
@@ -298,7 +321,7 @@ def audit(run):
             matched = False
             for packet in packets[idx]:
                 req = packet["request"]
-                msgs = req["messages"]
+                msgs = audited_messages(req)
                 if (
                     (
                         fresh
@@ -320,7 +343,7 @@ def audit(run):
                 direct = (
                     req.get("thinking") == {"type": "disabled"}
                     if req["model"] == MODEL
-                    else req["model"] == "qwen3.8-flash"
+                    else req["model"] in ("qwen3.8-flash", LOCAL_QWEN)
                     and req.get("enable_thinking") is False
                     and req.get("chat_template_kwargs", {}).get("enable_thinking")
                     is False
@@ -402,7 +425,7 @@ def run_one(
     else:
         gpt = model == "gpt-6.1-sol"
         prefix = "OPENAI" if gpt else "DEEPSEEK"
-        name = model if gpt else "qwen3.8-flash"
+        name = model if gpt or model == LOCAL_QWEN else "qwen3.8-flash"
         key = os.environ[f"{prefix}_API_KEY"]
         url = os.environ[f"{prefix}_BASE_URL"].rstrip("/") + "/chat/completions"
     session = str(uuid.uuid4())

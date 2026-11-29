@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from . import transport as pilot
+from tasks.w1.gateway import LOCAL_QWEN
 from .subscriber import online
 from .subscriber import publish as dispatch
 
@@ -58,7 +59,7 @@ if __name__ == "__main__":
         parser = argparse.ArgumentParser()
         parser.add_argument("dest", type=Path)
         parser.add_argument(
-            "--model", choices=(pilot.MODEL, "qwen3.8-flash"), default=pilot.MODEL
+            "--model", choices=(pilot.MODEL, "qwen3.8-flash", LOCAL_QWEN), default=pilot.MODEL
         )
         args = parser.parse_args()
         pilot.run(args.dest.resolve(), edition, model=args.model)

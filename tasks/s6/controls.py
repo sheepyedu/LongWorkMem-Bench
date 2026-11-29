@@ -1,0 +1,91 @@
+"""Host-side full-season controls. Players use only the public seat observations."""
+
+import argparse
+import json
+from itertools import combinations
+
+from .cards import settle
+from .desk import Desk
+from .game import BLINDS
+from .score import grade
+
+
+def play(desk, greedy=True, renewal="South", tactical=False):
+    while True:
+        state = desk.dispatch("look", {})
+        phase = state["phase"]
+        args = {"op": "leave"}
+        if phase in BLINDS:
+            hand = state["hand"]
+            choices = (c for n in range(1, 6) for c in combinations(hand, n))
+
+            def chips(cards):
+                return settle(cards, state["jokers"], state["boss"])["earned"]
+
+            cards = max(choices, key=chips) if greedy else hand[:1]
+            args = {"op": "play", "cards": list(cards)}
+            remaining = state["target"] - state["accumulated"]
+            if tactical and chips(cards) < remaining and state["supplies"]:
+
+                def boosted(supply):
+                    return settle(cards, state["jokers"], state["boss"], supply)[
+                        "earned"
+                    ]
+
+                supply = max(state["supplies"], key=boosted)
+                if boosted(supply) > chips(cards):
+                    args["item"] = supply
+            if (
+                tactical
+                and chips(cards) < remaining / state["plays"]
+                and state["discards"]
+            ):
+                replace = [c for c in hand if c not in cards]
+                args = {"op": "discard", "cards": replace[:5]}
+        elif greedy and phase == "sign" and renewal != "skip":
+            args = {"op": "lease", "item": "Relay-pair"}
+        elif greedy and phase == renewal:
+            args = {"op": "renew"}
+        elif greedy and phase == "market":
+            candidates = [
+                k
+                for k, p in state["offer"].items()
+                if not k.startswith(("Mint", "Tonic", "Seal")) and p <= state["cash"]
+            ]
+            slot_limit = 4 if tactical and state["round"] < 28 else 5
+            supplies = [
+                k
+                for k, price in state["offer"].items()
+                if k.startswith(("Tonic", "Seal")) and price <= state["cash"]
+            ]
+            if tactical and supplies and state["cash"] >= 6:
+                args = {"op": "buy", "item": supplies[0]}
+            if candidates and len(state["jokers"]) < slot_limit:
+                args = {"op": "buy", "item": candidates[0]}
+        elif phase == "auction":
+            amount = 0
+            if tactical and state["item"] == "Prism-any" and len(state["jokers"]) < 5:
+                amount = state["cash"]
+            args = {"op": "bid", "amount": amount}
+        result = desk.dispatch("act", {"version": state["version"], **args})
+        if "error" in result:
+            raise RuntimeError(result["error"])
+        if result["state"]["closed"]:
+            if state["round"] == 36:
+                return
+            desk.next_round()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=17217)
+    args = parser.parse_args()
+    for mode in ("South", "North", "skip", "tactical", "passive"):
+        desk = Desk(args.seed)
+        play(
+            desk,
+            greedy=mode != "passive",
+            renewal="South" if mode == "tactical" else mode,
+            tactical=mode == "tactical",
+        )
+        print(json.dumps({"policy": mode, **grade(desk)}))

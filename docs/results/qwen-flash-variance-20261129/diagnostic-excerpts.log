@@ -1,0 +1,40 @@
+[SGLang usage is null] en-qwen-20261129-setup-attempts/c1/01.log
+cached = usage.get("prompt_tokens_details", {}).get("cached_tokens", 0)
+AttributeError: 'NoneType' object has no attribute 'get'
+
+[C2 host requirements] en-qwen-20261129-setup-attempts/c2/01.log
+from icalendar import Calendar
+ModuleNotFoundError: No module named 'icalendar'
+
+[C1 CPFS SQLite probe] en-qwen-20261129-mcp-setup-attempts/c1/01.log
+RuntimeError: Workspace isolation check failed: {'status': 1, 'output': 'Traceback (most recent call last):\n  File "<stdin>", line 12, in <module>\nsqlite3.OperationalError: table t already exists\n'}
+
+[C1 CPFS workspace refresh] en-qwen-20261129-cpfs-cache-attempts/c1/01.log
+RuntimeError: Workspace isolation check failed: {'status': 1, 'output': 'Traceback (most recent call last):\n  File "<stdin>", line 4, in <module>\n  File "/usr/local/lib/python3.12/pathlib.py", line 1027, in read_text\n    with self.open(mode=\'r\', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/pathlib.py", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: \'input/.connection\'\n'}
+
+[W1 CPFS workspace refresh] en-qwen-20261129-cpfs-cache-attempts/w1/01.log
+RuntimeError: Office boundary failed: {'status': 1, 'output': 'Traceback (most recent call last):\n  File "<stdin>", line 4, in <module>\n  File "/usr/local/lib/python3.12/pathlib.py", line 1027, in read_text\n    with self.open(mode=\'r\', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/pathlib.py", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: \'input/.boundary-check\'\n'}
+
+[S1 replay] formal/en-qwen-20261129/s1/01.log
+ValueError: R1: unexpected API prompt
+
+[Site ingest from PAI] benchmark-publish.log
+HTTPError 403
+
+[W1 sanitized MCP PATH] en-qwen-20261129-mcp-setup-attempts/w1/01/trace/turn-1.jsonl
+KeyError: 'LWM_DOCKER_CLI'
+
+[S1 replay receipt] formal/en-qwen-20261129/s1/01/regrade.json
+Original status: failed
+Replay reason: Claude date-only prelude
+Replayed score: 66.231
+
+[Docker build registry] lwm-office-build-1129.log
+Get "https://registry-1.docker.io/v2/": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
+
+[DockerBoard isolation option probes] bench host diagnostic
+--cap-drop ALL and --security-opt no-new-privileges independently returned "authorization denied by plugin authZ: Permission denied".
+Exec-time hardening on the accepted sandbox launch returned:
+CapEff: 0000000000000000
+CapBnd: 0000000000000000
+NoNewPrivs: 1

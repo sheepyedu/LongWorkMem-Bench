@@ -14,7 +14,7 @@ import tempfile
 import uuid
 
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, MODEL, URL
+from tasks.w1.gateway import LOCAL_QWEN, Gateway, MODEL, URL
 from . import sandbox
 from .runstate import freeze
 
@@ -65,8 +65,12 @@ for action in (lambda: Path('input/.connection').write_text('bad'), lambda: Path
     try: action()
     except OSError: pass
     else: raise AssertionError('unexpected access')
-with sqlite3.connect('scratch/probe.db') as db:
-    db.execute('create table t(n)')
+from contextlib import closing
+from tempfile import TemporaryDirectory
+with TemporaryDirectory(prefix='isolation-', dir='scratch') as tmp:
+    with closing(sqlite3.connect(str(Path(tmp) / 'probe.db'))) as db:
+        db.execute('create table t(n)')
+        db.commit()
 print('workspace ready')
 PY""".replace("PRIVATE", repr(private))
     try:
@@ -76,7 +80,6 @@ PY""".replace("PRIVATE", repr(private))
         return result
     finally:
         marker.unlink(missing_ok=True)
-        (work / "scratch/probe.db").unlink(missing_ok=True)
 
 
 def release_turn(work, turn, variant, seed, level, window, rotate, *, language="en"):
@@ -132,7 +135,7 @@ def run_session(run, variant, backend, key, *, limit=None, model=MODEL, url=URL,
             if backend == "docker":
                 env["C1_IMAGE"] = manifest["image"]
             with tempfile.TemporaryDirectory(prefix="service-client-") as tmp, Gateway(
-                    key, run, limit, allowed=ALLOWED, model=model, url=url, private_markers=(str(package), "c1-grade/", ".claude-manager/worktrees/")) as gateway:
+                    key, run, limit, allowed=ALLOWED, model=model, url=url, direct_response=model == LOCAL_QWEN, timeout=600 if model == LOCAL_QWEN else 180, private_markers=(str(package), "c1-grade/", ".claude-manager/worktrees/")) as gateway:
                 client = Path(tmp)
                 (client / "desk").mkdir()
                 for index, turn in enumerate(turns):

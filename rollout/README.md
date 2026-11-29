@@ -3,11 +3,13 @@
 | Task | Completed English evidence on main |
 |---|---|
 | [W1](w1/) | No completed run for the current project-label and mail-interface revision |
+| [W2](w2/) | DeepSeek 4.1 Flash · original 95.9667/100 and framework 91.5675/100 on reviewed frozen evidence |
 | [W4](w4/) | No completed run for the current mail-interface revision |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |
 | [S5](s5/) | DeepSeek 4.1 Flash · 39.5/100 · all 38 terminals verified |
+| [S6](s6/) | DeepSeek 4.1 Flash · 76.67/100 · all 36 windows reviewed |
 
 See each task directory for the evidence bundle and replay instructions.

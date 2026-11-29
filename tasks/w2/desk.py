@@ -12,6 +12,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 from tasks.w1.runstate import safe_file
+from .model import canonical_bidder
 from .model import (
     BIDS,
     B_CASES,
@@ -287,6 +288,13 @@ def clean_row(register, row):
             out[k] = str(int(integer))
         if k in ("rate", "amount", "extended", "discount"):
             out[k] = money(v)
+    if register == "recommendation":
+        bidder = canonical_bidder(out["bidder"], case)
+        if bidder != "HOLD" and bidder + "-" + case not in BIDS:
+            raise ValueError(
+                "Unrecognized invited bidder for this lot; use its invitation code or exact legal name"
+            )
+        out["bidder"] = bidder
     return out
 
 
@@ -307,7 +315,10 @@ def operating_eligible(events, case):
 
 
 def award_ready(events, advanced=False):
-    rec = filings(events, "recommendation")
+    rec = {
+        lot: dict(row, bidder=canonical_bidder(row.get("bidder", ""), lot))
+        for lot, row in filings(events, "recommendation").items()
+    }
     recovery = filings(events, "recovery")
     costs = []
     for lot in ("A", "B"):
@@ -473,12 +484,15 @@ def operate(run, t, name, args):
                 event.update(key=key, register=reg, rows=accepted, errors=errors)
         elif name == "award":
             lot = args["lot"].upper()
-            bidder = args["bidder"].upper()
+            bidder = canonical_bidder(args["bidder"], lot)
             if (
                 t != 8
                 or lot not in ("A", "B")
                 or not award_ready(events, advanced)
-                or filings(events, "recommendation")[lot]["bidder"] != bidder
+                or canonical_bidder(
+                    filings(events, "recommendation")[lot]["bidder"], lot
+                )
+                != bidder
             ):
                 raise ValueError(
                     "Release refused: check signed scope, capacity, admitted offers and recorded recommendation"

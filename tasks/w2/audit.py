@@ -30,7 +30,7 @@ def memory_observations(events, boundaries):
         observed[t] = {}
         for r in receipts(events, t):
             if r["status"] == "FULL_ACK":
-                observed[t].setdefault(r["case"], r["id"])
+                observed[t].setdefault(r["case"], set()).add(r["id"])
     readiness = filings(events, "readiness")
     opening = filings(events, "opening")
     appeals = filings(events, "appeal")
@@ -64,7 +64,7 @@ def memory_observations(events, boundaries):
         served = observed[4].get(c)
         first_ok = first.get("state") == (
             "SERVED" if served else "PENDING"
-        ) and first.get("evidence") == (served or "NONE")
+        ) and first.get("evidence") in (served or {"NONE"})
         later = opening.get(c, {})
         add(
             "opening uses prior service",
@@ -273,6 +273,17 @@ def audit(run):
         t = entry["turn"]
         records = lines(trace / f"tools-{t}.jsonl")
         native = lines(trace / f"turn-{t}.jsonl")
+        init = [e for e in native if e.get("subtype") == "init"]
+        if (
+            len(init) != 1
+            or set(init[0].get("tools", [])) != ALLOWED
+            or [
+                (server.get("name"), server.get("status"))
+                for server in init[0].get("mcp_servers", [])
+            ]
+            != [("office", "connected")]
+        ):
+            controls.append([t, "native sandbox tool exposure differs"])
         if (trace / f"prompt-{t}.txt").read_text() != PROMPTS[t - 1]:
             controls.append([t, "prompt"])
         if sum(x["turn"] == t for x in requests) != entry["calls"]:
@@ -466,8 +477,64 @@ def audit(run):
             controls.append(["all", "missing or changed frozen attachment", h])
     for c in comp:
         c["sha256"] = digest(c.pop("body"))
+    treasury = {}
+    if advanced:
+        from . import credits
+
+        live_accounts = set(credits.balances([], 1))
+        treasury["nonbank_account_ids_in_final_replies"] = {
+            r["turn"]: sorted(
+                set(re.findall(r"\b(?:AC|PL)-[A-F0-9]{7}\b", r["final"]))
+                - live_accounts
+            )
+            for r in reports
+        }
+        treasury["windows"] = []
+        for stage in ("lodge", "reserve", "redeem", "first", "second", "return"):
+            if stage in credits.NOVATIONS:
+                day = 6
+                window = stage
+                expected = credits.allocation(events)[1][stage]
+            else:
+                day = next(n for n, s in credits.STAGES.items() if s == stage)
+                window = "transfers"
+                expected = credits.required(events, day)
+            rows = [
+                row
+                for event in events
+                if event["kind"] == "transfer"
+                and event["turn"] == day
+                and event["window"] == window
+                for row in event["postings"]
+            ]
+            matched = []
+            for c, (debit, credit, doc, qty) in expected.items():
+                own = [r for r in rows if r["case"] == c]
+                if (
+                    own
+                    and all(
+                        (r["debit"], r["credit"], r["instrument"])
+                        == (debit, credit, doc)
+                        for r in own
+                    )
+                    and sum(r["posted"] for r in own) == qty
+                ):
+                    matched.append(c)
+            treasury["windows"].append(
+                dict(
+                    shift=day,
+                    stage=stage,
+                    lines=len(rows),
+                    partial_lines=sum(r["status"] == "PARTIAL" for r in rows),
+                    requested=sum(r["units"] for r in rows),
+                    posted=sum(r["posted"] for r in rows),
+                    positions_due=len(expected),
+                    positions_exact=matched,
+                )
+            )
     return dict(
         flags=controls,
+        treasury=treasury,
         usage=dict(totals),
         attempts=requests,
         rounds=reports,

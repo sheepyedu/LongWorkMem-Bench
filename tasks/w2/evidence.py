@@ -44,22 +44,29 @@ def publish(run, destination, image):
     raw = json.loads((run / "grade.json").read_text())
     # 1.1 checks explicit routing, issuance order and exact receipt IDs. Never silently replace a live score.
     if result != raw:
-        if (raw.get("version"), result.get("version")) != (
-            "w2-score/1",
-            "w2-score/1.1",
-        ):
+        allowed = {
+            ("w2-score/1", "w2-score/1.1"): {"packet", "notice"},
+            ("w2-framework-score/2", "w2-framework-score/2.1"): {
+                "capacity",
+                "optimum",
+                "recalculate",
+                "repair",
+            },
+        }.get((raw.get("version"), result.get("version")))
+        if allowed is None:
             raise ValueError("Unrecognized live/replay score revisions")
-        if len(raw["atoms"]) != len(result["atoms"]) or any(
-            x != y
-            and (
-                x["component"] not in ("packet", "notice")
-                or x["component"] != y["component"]
-            )
-            for x, y in zip(raw["atoms"], result["atoms"], strict=True)
-        ):
-            raise ValueError(
-                "Unexpected replay difference outside the revised routing and receipt checks"
-            )
+        if len(raw["atoms"]) != len(result["atoms"]):
+            raise ValueError("Checkpoint count changed")
+        for a, b in zip(raw["atoms"], result["atoms"], strict=True):
+            if (a["group"], a["component"], a["case"], a["maximum"]) != (
+                b["group"],
+                b["component"],
+                b["case"],
+                b["maximum"],
+            ) or (a != b and a["component"] not in allowed):
+                raise ValueError(
+                    "Unexpected replay change outside the published correction"
+                )
     review = audit(run)
     destination.mkdir(parents=True, exist_ok=False)
     if raw != result:
@@ -200,7 +207,7 @@ def publish(run, destination, image):
     )
 
 
-def replay(bundle, shared, image):
+def replay(bundle, shared, image, *, current_score=False):
     for line in (bundle / "SHA256SUMS").read_text().splitlines():
         h, n = line.split("  ", 1)
         if Path(n).name != n or sha(bundle / n) != h:
@@ -211,14 +218,20 @@ def replay(bundle, shared, image):
         with tarfile.open(bundle / "replay.tar.xz") as tar:
             tar.extractall(run, filter="data")
         observed = grade(run, image)
-    if observed != json.loads((bundle / "grade.json").read_text()):
-        raise ValueError("Frozen atom comparison differs")
+        if observed != json.loads((bundle / "grade.json").read_text()):
+            raise ValueError("Frozen atom comparison differs")
+        if current_score:
+            from .credit_grade import VERSION
+
+            if json.loads((run / "manifest.json").read_text()).get("edition") != 2:
+                raise ValueError("Framework scoring requires the framework edition")
+            return grade(run, image, framework_version=VERSION)
     return observed["total"]
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=["publish", "replay"])
+    p.add_argument("mode", choices=["publish", "replay", "rescore"])
     p.add_argument("source", type=Path)
     p.add_argument(
         "destination",
@@ -229,5 +242,12 @@ if __name__ == "__main__":
     args = p.parse_args()
     if args.mode == "publish":
         publish(args.source, args.destination, args.image)
+    elif args.mode == "rescore":
+        print(
+            json.dumps(
+                replay(args.source, args.destination, args.image, current_score=True),
+                indent=2,
+            )
+        )
     else:
         print(replay(args.source, args.destination, args.image))

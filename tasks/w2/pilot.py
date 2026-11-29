@@ -13,6 +13,7 @@ from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
 from tasks.w1.runstate import prepare, freeze
 from tasks.w4.pilot import now, save
+from .credit_grade import VERSION as FRAMEWORK_SCORE
 from .grade import grade, PRIVATE_MARKER, VERSION
 from .materials import release
 from .model import prompts, context, ROUNDS
@@ -67,9 +68,9 @@ def run(dest, edition=2):
     meta = dict(
         task="W2",
         protocol="public-en-v1",
-        material_revision="w2-en/2" if edition == 2 else "w2-en/1.1",
+        material_revision="w2-en/2.1" if edition == 2 else "w2-en/1.1",
         edition=edition,
-        scoring="w2-framework-score/2" if edition == 2 else VERSION,
+        scoring=FRAMEWORK_SCORE if edition == 2 else VERSION,
         seed=17217,
         variant="A",
         status="running",
