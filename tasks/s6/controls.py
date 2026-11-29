@@ -42,6 +42,12 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
             ):
                 replace = [c for c in hand if c not in cards]
                 args = {"op": "discard", "cards": replace[:5]}
+        elif tactical and phase in ("cut", "pledge", "allocate"):
+            if phase != "allocate" or state["credit_earned"]:
+                args = {
+                    "op": phase,
+                    "item": {"cut": "2", "pledge": "Swift", "allocate": "Late"}[phase],
+                }
         elif (tactical or charter) and phase in ("charter", "nominate", "exercise"):
             terms = dict(
                 desk.dispatch("history", {"query": "charter-terms"})["records"]
@@ -59,6 +65,8 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
                 for k, p in state["offer"].items()
                 if not k.startswith(("Mint", "Tonic", "Seal")) and p <= state["cash"]
             ]
+            if tactical and desk.input_version == 5:
+                candidates.sort(key=lambda item: ("Relay" not in item, item))
             slot_limit = 4 if tactical and state["round"] < 28 else 5
             supplies = [
                 k
