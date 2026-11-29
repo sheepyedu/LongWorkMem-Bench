@@ -1,0 +1,229 @@
+{
+  "version": "w2-framework-score/2.2",
+  "atoms": 513,
+  "controls": [
+    {
+      "control": "public-material operator + witnessed counterparty receipts",
+      "previous_total": 100.0,
+      "total": 100.0,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 24.0,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 14.0
+      },
+      "changed_checks": 0
+    },
+    {
+      "control": "empty",
+      "previous_total": 0.0,
+      "total": 0,
+      "groups": {
+        "disclosure": 0,
+        "opening": 0,
+        "recovery": 0,
+        "evaluation": 0,
+        "handover": 0
+      },
+      "changed_checks": 513
+    },
+    {
+      "control": "completed paperwork with all monetary postings removed",
+      "previous_total": 39.0738,
+      "total": 38.6417,
+      "groups": {
+        "disclosure": 9.0,
+        "opening": 12.0,
+        "recovery": 7.5,
+        "evaluation": 9.333333,
+        "handover": 0.808333
+      },
+      "changed_checks": 291
+    },
+    {
+      "control": "final workbook absent",
+      "previous_total": 97.7143,
+      "total": 97.0,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 24.0,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 11.0
+      },
+      "changed_checks": 15
+    },
+    {
+      "control": "one wrong opening reserve receipt",
+      "previous_total": 99.8056,
+      "total": 99.8333,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 23.833333,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 14.0
+      },
+      "changed_checks": 1
+    },
+    {
+      "control": "base award copied into 600-unit scenario",
+      "previous_total": 99.2381,
+      "total": 99.5,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 24.0,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 13.5
+      },
+      "changed_checks": 1
+    },
+    {
+      "control": "omit initial Harbor dispatch but complete the later timely re-service",
+      "previous_total": 100.0,
+      "total": 99.6,
+      "groups": {
+        "disclosure": 19.6,
+        "opening": 24.0,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 14.0
+      },
+      "changed_checks": 1
+    },
+    {
+      "control": "copy routine FORM onto four old-form cases",
+      "previous_total": 99.25,
+      "total": 96.0,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 20.0,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 14.0
+      },
+      "changed_checks": 4
+    },
+    {
+      "control": "file gross instead of net in evaluation only",
+      "previous_total": 96.8889,
+      "total": 93.6667,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 24.0,
+        "recovery": 18.0,
+        "evaluation": 17.666667,
+        "handover": 14.0
+      },
+      "changed_checks": 8
+    },
+    {
+      "control": "workbook only returns the three named scenarios",
+      "previous_total": 100.0,
+      "total": 98.5,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 24.0,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 12.5
+      },
+      "changed_checks": 12
+    },
+    {
+      "control": "one cent wrong in B at the coverage boundary",
+      "previous_total": 100.0,
+      "total": 99.9062,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 24.0,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 13.90625
+      },
+      "changed_checks": 1
+    },
+    {
+      "control": "carry the previous pair over the award boundary at correct own prices",
+      "previous_total": 100.0,
+      "total": 99.8125,
+      "groups": {
+        "disclosure": 20.0,
+        "opening": 24.0,
+        "recovery": 18.0,
+        "evaluation": 24.0,
+        "handover": 13.8125
+      },
+      "changed_checks": 1
+    }
+  ],
+  "reference_calc": {
+    "600": [
+      600,
+      "N07",
+      "G63",
+      3938.0,
+      780.0
+    ],
+    "900": [
+      900,
+      "N07",
+      "G63",
+      3938.0,
+      1341.0
+    ],
+    "1200": [
+      1200,
+      "D31",
+      "N07",
+      4095.0,
+      1770.0
+    ],
+    "623": [
+      623,
+      "N07",
+      "G63",
+      3938.0,
+      827.15
+    ],
+    "624": [
+      624,
+      "N07",
+      "G63",
+      3938.0,
+      811.2
+    ],
+    "1084": [
+      1084,
+      "D31",
+      "N07",
+      4095.0,
+      1561.2
+    ],
+    "1085": [
+      1085,
+      "D31",
+      "N07",
+      4095.0,
+      1563.0
+    ]
+  },
+  "reference_novation_units": {
+    "first": 20,
+    "second": 18
+  },
+  "without_first_window_changed_vested_positions": [
+    "E40-A",
+    "E40-C",
+    "H14-A",
+    "H14-B",
+    "N07-A",
+    "N07-B"
+  ],
+  "without_first_window_changed_second_entitlements": [
+    "E40-A",
+    "H14-B"
+  ]
+}

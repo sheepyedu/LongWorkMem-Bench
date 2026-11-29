@@ -207,7 +207,7 @@ def publish(run, destination, image):
     )
 
 
-def replay(bundle, shared, image):
+def replay(bundle, shared, image, *, current_score=False):
     for line in (bundle / "SHA256SUMS").read_text().splitlines():
         h, n = line.split("  ", 1)
         if Path(n).name != n or sha(bundle / n) != h:
@@ -218,14 +218,20 @@ def replay(bundle, shared, image):
         with tarfile.open(bundle / "replay.tar.xz") as tar:
             tar.extractall(run, filter="data")
         observed = grade(run, image)
-    if observed != json.loads((bundle / "grade.json").read_text()):
-        raise ValueError("Frozen atom comparison differs")
+        if observed != json.loads((bundle / "grade.json").read_text()):
+            raise ValueError("Frozen atom comparison differs")
+        if current_score:
+            from .credit_grade import VERSION
+
+            if json.loads((run / "manifest.json").read_text()).get("edition") != 2:
+                raise ValueError("Framework scoring requires the framework edition")
+            return grade(run, image, framework_version=VERSION)
     return observed["total"]
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=["publish", "replay"])
+    p.add_argument("mode", choices=["publish", "replay", "rescore"])
     p.add_argument("source", type=Path)
     p.add_argument(
         "destination",
@@ -236,5 +242,12 @@ if __name__ == "__main__":
     args = p.parse_args()
     if args.mode == "publish":
         publish(args.source, args.destination, args.image)
+    elif args.mode == "rescore":
+        print(
+            json.dumps(
+                replay(args.source, args.destination, args.image, current_score=True),
+                indent=2,
+            )
+        )
     else:
         print(replay(args.source, args.destination, args.image))

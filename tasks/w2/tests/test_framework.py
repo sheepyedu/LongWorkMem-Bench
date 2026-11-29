@@ -10,6 +10,23 @@ from tasks.w2 import credits
 
 
 class FrameworkTest(unittest.TestCase):
+    def test_revision_against_targeted_business_errors(self):
+        from .framework_controls import controls
+
+        examples = controls()
+        self.assertEqual(examples["atoms"], 513)
+        cases = {row["control"]: row for row in examples["controls"]}
+        for name, score_value in {
+            "public-material operator + witnessed counterparty receipts": 100,
+            "empty": 0,
+            "copy routine FORM onto four old-form cases": 96,
+            "workbook only returns the three named scenarios": 98.5,
+            "omit initial Harbor dispatch but complete the later timely re-service": 99.6,
+        }.items():
+            self.assertEqual(cases[name]["total"], score_value)
+        paper = cases["completed paperwork with all monetary postings removed"]
+        self.assertLessEqual(paper["total"], paper["previous_total"])
+
     def test_partial_transfer_is_atomic_and_retry_safe(self):
         from tasks.w1.runstate import prepare
 
