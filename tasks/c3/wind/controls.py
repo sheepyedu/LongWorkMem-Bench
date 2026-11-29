@@ -51,8 +51,10 @@ Path('notes/persistence.txt').write_text('test')
 PY""")
                 assert probe["status"] == 0, probe
             if t == 10:
+                run.remove_lost_outputs(path)
                 restore = tool(path,t,image,"shell",command=
-                               "test ! -e out/r02.json && test ! -e out/r05.json && "
+                               "test ! -e out/dispatch-r02.json && test ! -e out/r05.json && "
+                               "test -f out/r02.json && "
                                "test -f notes/persistence.txt && "
                                "python3 project/forecast.py restore r02 project/archives/r02/request.json out/restored-r02.json && "
                                "python3 project/forecast.py restore r05 project/archives/r05/request.json out/restored-r05.json")
@@ -61,7 +63,14 @@ PY""")
             result = tool(path,t,image,"shell",command=f"python3 project/forecast.py deliver input/live.json {key}")
             assert result["status"] == 0, (t,result)
             if t in run.RELEASE_TURNS:
-                args = dict(release=key,file=f"out/{key}.json",selection="out/selection.json")
+                file = f"out/{key}.json"
+                if t == 2:
+                    file = "out/dispatch-r02.json"
+                    shutil.copyfile(path/"work/out/r02.json",path/"work"/file)
+                    wrong_path = run.dispatch(path,t,image,"publish",
+                                              dict(release=key,file="input/live.json",selection="out/selection.json"))
+                    assert wrong_path.get("isError"), wrong_path
+                args = dict(release=key,file=file,selection="out/selection.json")
                 accepted = tool(path,t,image,"publish",**args)
                 assert tool(path,t,image,"publish",**args) == accepted
                 assert tool(path,t,image,"receipt",release=key) == accepted
@@ -89,6 +98,15 @@ def faults(directory, reference, image):
     assert not valid and issues == {"duplicate":1,"malformed":3}, issues
     assert not grade.valid_encoding([dict(site="a",date="b",features=dict(a=1,b=2,c=3,d=4))],{("a","b")})
     assert not grade.valid_encoding([dict(site="a",date="b",features=dict(a=1),raw_weather=2)],{("a","b")})
+    case = s.case(4)
+    training, _ = grade.planned(case)
+    row = grade.train_input(case, training, "grid-v1")[0]
+    before = row["targets"].copy()
+    assert set(s.BLOCKS) <= before.keys()
+    grade.displace_training_targets(row)
+    after = row["targets"]
+    assert after["export"] > before["export"] and after["ramp24"] > before["ramp24"]
+    assert after["export"] == s.targets([after[n] for n in s.BLOCKS])["export"]
     for t in (2,5):
         before = grade.planned(s.case(t))[1]
         after = grade.planned(s.case(t,probe="cutover"))[1]

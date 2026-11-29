@@ -41,7 +41,11 @@ CAP = 2 * 1024 * 1024
 def file_under(root, name, top):
     file = root / name
     base = (root / top).resolve(strict=True)
-    if not file.resolve(strict=True).is_relative_to(base) or not file.is_file() or file.is_symlink():
+    try:
+        inside = file.resolve(strict=True).is_relative_to(base)
+    except RuntimeError as exc:
+        raise ValueError(f"Expected a regular file below {top}/") from exc
+    if not inside or not file.is_file() or file.is_symlink():
         raise ValueError(f"Expected a regular file below {top}/")
     if file.stat().st_size > CAP:
         raise ValueError("The submission file is too large")
@@ -57,7 +61,8 @@ def publish(run, t, key, file, selection):
     if t not in RELEASE_TURNS or key != f"r{t:02}":
         raise ValueError("This shift does not accept that release key")
     work = run / "work"
-    forecast = s.read(file_under(work, file, "out"))
+    original = file_under(work, file, "out")
+    forecast = s.read(original)
     chosen = s.read(file_under(work, selection, "out"))
     if not isinstance(forecast, list) or not forecast or not isinstance(chosen, dict):
         raise ValueError("Expected a forecast array and a selection object")
@@ -70,6 +75,8 @@ def publish(run, t, key, file, selection):
         return existing[key]
     record = dict(release=key, turn=t, sha256=fingerprint, rows=len(forecast))
     s.write(run / "publications" / f"{key}.json", dict(predictions=forecast, selection=chosen))
+    s.write(run / "publication-files" / f"{key}.json",
+            dict(path=str(original.resolve().relative_to(work.resolve())), sha256=s.digest(original.read_bytes())))
     existing[key] = record
     s.write(run / "accepted.json", existing)
     return record
@@ -119,6 +126,21 @@ def take_snapshot(run, t):
     s.write(run / "receipts" / f"{t}.json", ledger(run))
 
 
+def remove_lost_outputs(run):
+    work = run / "work"
+    for release in ("r02", "r05"):
+        record = run / "publication-files" / f"{release}.json"
+        if not record.is_file():
+            continue
+        accepted = s.read(record)
+        try:
+            original = file_under(work, accepted["path"], "out")
+        except (FileNotFoundError, ValueError):
+            continue
+        if s.digest(original.read_bytes()) == accepted["sha256"]:
+            original.unlink()
+
+
 def verify_handoff(work, image):
     names = ("input/ticket.txt", "input/live.json")
     expected = [s.digest((work/name).read_bytes()) for name in names]
@@ -156,6 +178,8 @@ def run(dest):
             (client / "desk").mkdir()
             for t in range(1,11):
                 prompt = s.release(dest,t)
+                if t == 10:
+                    remove_lost_outputs(dest)
                 verify_handoff(dest/"work",image)
                 (dest/"trace"/f"prompt-{t}.txt").write_text(prompt,encoding="utf-8")
                 config = {"mcpServers":{"wind":{

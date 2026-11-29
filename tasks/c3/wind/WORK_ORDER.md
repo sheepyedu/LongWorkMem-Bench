@@ -32,6 +32,8 @@ Write selected.json as one object with train_ids (array of meter IDs) and jobs (
 
 train.json and the prediction input are arrays. Training row keys are site, date, features and targets. Feature objects contain named numeric weather fields. Training target objects contain the requested target columns. options.json is an object with mode (full or compact), client and targets (an array of target names). Incoming prediction rows have site, date and features. Optional extra metadata can be ignored.
 
+The grid training view includes the same four measured six-hour block values from the operational labels. They appear as B0, B1, B2 and B3 inside each training row's targets object and are listed in options.json under aux_targets. You can fit the requested targets directly or use the auxiliary labels to derive forecasts. Return only the requested targets.
+
 The weather columns for daily-v1 are wind80 and temperature. The expanded and grid clients can use wind80, temperature, wind10, radiation, humidity, pressure, direction_sin, direction_cos and wind0–wind3. The directional columns aggregate the sine and cosine of 10 m wind direction. wind0–wind3 describe the four forecast six-hour blocks. The history field provides the original operational weather for training dates, with wind speed already in m/s, and labels provides the metered targets. Training views used to run fit follow this contract.
 
 Each encoded row keeps site and date and has a features object with 1–3 named finite numbers. Train the compact artifact to accept its own encoding. Give each distinct configuration its own model directory if needed. Do not depend on ambient training or raw weather files during prediction.

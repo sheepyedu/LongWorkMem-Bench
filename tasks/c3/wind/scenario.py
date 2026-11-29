@@ -8,11 +8,13 @@ import json
 from pathlib import Path
 import shutil
 
-VERSION = "c3-liander-v2.0"
-SCORING = "c3-liander/independent-1"
+VERSION = "c3-liander-v2.1"
+SCORING = "c3-liander/independent-2"
+PREVIOUS = ("c3-liander-v2.0", "c3-liander/independent-1")
 IMAGE = "longworkmem-wind:liander-v2"
 HERE = Path(__file__).resolve().parent
 WRITABLE = ("project", "out", "notes", "scratch")
+BLOCKS = ("B0", "B1", "B2", "B3")
 DATES = (
     "2024-09-15", "2024-09-16", "2024-09-18", "2024-09-21", "2024-09-24",
     "2024-10-01", "2024-10-04", "2024-10-05", "2024-10-09", "2024-10-14",
@@ -210,7 +212,4 @@ def release(run, t):
                 examples.append(dict(site=site,date=d,features=values,
                                      target=targets(r["blocks"])["export"]))
         (work / "input" / "validation.json").write_bytes(json_bytes(examples))
-    if t == 10:
-        for old in (2, 5):
-            (work / "out" / f"r{old:02}.json").unlink(missing_ok=True)
     return PROMPTS[t-1]

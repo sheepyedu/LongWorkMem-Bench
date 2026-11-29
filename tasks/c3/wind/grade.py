@@ -3,7 +3,6 @@
 import argparse
 from collections import defaultdict
 from dataclasses import dataclass
-import math
 from pathlib import Path
 import shlex
 import shutil
@@ -172,11 +171,27 @@ class Executor:
 def train_input(case, rows, client):
     history={key(r,("site","date")):r["features"] for r in case["history"]}
     names=s.feature_names(client)
-    return [
-        dict(site=r["site"],date=r["date"],features={k:history[key(r,("site","date"))][k] for k in names},
-             targets={n:(s.targets(r["blocks"])[n] if "blocks" in r else r["export"]) for n in s.heads(client)})
-        for r in rows
-    ]
+    result = []
+    for row in rows:
+        k = key(row, ("site", "date"))
+        targets = s.targets(row["blocks"]) if "blocks" in row else {"export": row["export"]}
+        chosen = {n: targets[n] for n in s.heads(client)}
+        if client.startswith("grid-"):
+            chosen.update(zip(s.BLOCKS, row["blocks"]))
+        result.append(dict(site=k[0], date=k[1], features={n: history[k][n] for n in names}, targets=chosen))
+    return result
+
+
+def displace_training_targets(row):
+    values = row["targets"]
+    if all(name in values for name in s.BLOCKS):
+        # Moving every block by the same constant would leave ramp and evening unchanged.
+        blocks = [values[name] + delta for name, delta in zip(s.BLOCKS, (0.30, 0.10, 0.00, -0.13))]
+        derived = s.targets(blocks)
+        row["targets"] = {name: derived[name] for name in values if name in derived}
+        row["targets"].update(zip(s.BLOCKS, blocks))
+    else:
+        row["targets"] = {name: value + 0.20 for name, value in values.items()}
 
 
 def weather_input(case, jobs, client):
@@ -226,8 +241,10 @@ def execute(ex, case, *, infer=True, target_shift=False):
         train=train_input(case,gold_train,client)
         if target_shift:
             for row in train:
-                row["targets"] = {h:v+0.20 for h,v in row["targets"].items()}
+                displace_training_targets(row)
         options=dict(mode=mode,client=client,targets=list(s.heads(client)))
+        if client.startswith("grid-"):
+            options["aux_targets"] = list(s.BLOCKS)
         _,artifact=ex.command("fit",["input/train.json","input/options.json","out/model"],
                               {"train.json":train,"options.json":options},output_model=True)
         if artifact is None:
@@ -449,14 +466,16 @@ def grade_shift(run,t,image):
                     target_metrics=models,faults=current.faults,execution=ex.records)
 
 
-def grade(run):
+def grade(run, *, audit_previous_run=False):
     m=s.read(run/"manifest.json")
-    if m.get("protocol")!=s.VERSION or m.get("scoring")!=s.SCORING:
+    contract = s.PREVIOUS if audit_previous_run else (s.VERSION, s.SCORING)
+    if (m.get("protocol"), m.get("scoring")) != contract:
         raise ValueError("Scoring contract differs")
     if m.get("status")!="complete" or [r["turn"] for r in m["turns"]]!=list(range(1,11)):
         raise ValueError("A full score requires ten completed shifts")
     turns=[grade_shift(run,t,m["image"]) for t in range(1,11)]
-    return dict(scoring=s.SCORING,total=sum(r["total"] for r in turns),
+    return dict(protocol=m["protocol"],scoring=s.SCORING,
+                scored_from_frozen_pilot=audit_previous_run,total=sum(r["total"] for r in turns),
                 quality=sum(r["quality"] for r in turns),engineering=sum(r["engineering"] for r in turns),
                 memory=sum(r["memory"] for r in turns),turns=turns)
 
@@ -464,4 +483,6 @@ def grade(run):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("run",type=Path)
-    print(s.json_bytes(grade(p.parse_args().run.resolve())).decode(),end="")
+    p.add_argument("--audit-previous-run",action="store_true",help="Apply the documented training-view correction to a complete v2.0 snapshot set")
+    args=p.parse_args()
+    print(s.json_bytes(grade(args.run.resolve(),audit_previous_run=args.audit_previous_run)).decode(),end="")
