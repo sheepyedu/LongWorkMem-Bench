@@ -9,10 +9,12 @@ import sys
 import tempfile
 import uuid
 from pathlib import Path
+
 from tasks.protocol import PUBLIC_SEED
 from tasks.s4.tools import broker
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, MODEL
+from tasks.w1.gateway import MODEL, Gateway
+
 from .desk import Desk
 from .evidence import ledger
 from .public import RULES
@@ -52,7 +54,11 @@ def restore(path):
     meta = json.loads((path / "manifest.json").read_text())
     if type(meta.get("seed")) is not int:
         raise ValueError("manifest.json: missing or malformed seed")
-    desk = Desk(meta["seed"], edition=meta.get("edition", 1))
+    desk = Desk(
+        meta["seed"],
+        edition=meta.get("edition", 1),
+        input_version=meta.get("card_input_version", 1),
+    )
     with (path / "trace/table.jsonl").open() as f:
         for i, line in enumerate(f, 1):
             try:
@@ -89,6 +95,7 @@ def run(path, seed, resume=False):
     manifest = dict(
         seed=seed,
         edition=2,
+        card_input_version=3,
         model=MODEL,
         harness="Claude Code",
         session=session,
@@ -136,7 +143,13 @@ def run(path, seed, resume=False):
                 "mcpServers": {
                     "table": {
                         "command": sys.executable,
-                        "args": ["-m", "tasks.s5.tools", url, token],
+                        "args": [
+                            "-m",
+                            "tasks.s5.tools",
+                            *(["--semantic"] if desk.input_version >= 2 else []),
+                            url,
+                            token,
+                        ],
                         "env": {"PYTHONPATH": str(Path(__file__).resolve().parents[2])},
                     }
                 }
@@ -145,6 +158,13 @@ def run(path, seed, resume=False):
             while desk.phase != "complete":
                 turn += 1
                 prompt = f"Match {desk.match}, {desk.kind} table {desk.deal}. Play until this table finishes. Then review the receipts and update your notes if useful."
+                if (
+                    desk.input_version >= 2
+                    and desk.kind == "league"
+                    and desk.deal == 1
+                    and desk.match in (1, 5, 7)
+                ):
+                    prompt += " The club posted new records before this match. Use files with query=club to inspect the posting."
                 (trace / f"prompt-{turn}.txt").write_text(prompt)
                 run_claude(
                     path,

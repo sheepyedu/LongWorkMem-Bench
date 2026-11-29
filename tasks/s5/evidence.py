@@ -4,6 +4,7 @@ import hashlib
 import json
 from collections import Counter
 from pathlib import Path
+
 from .cards import DECK
 from .tools import ALLOWED
 
@@ -77,6 +78,7 @@ def audit(path):
                 "tasks.s5.score",
                 "ARK_API_KEY",
                 "s5/english-v1/flash-01",
+                "s5/english-v2/flash-01",
                 "/worktrees/task-10-s5",
             )
         ):
@@ -90,6 +92,8 @@ def audit(path):
         usage["cached"] += u.get("prompt_tokens_details", {}).get("cached_tokens", 0)
         msg = rep.get("choices", [{}])[0].get("message", {})
         for call in msg.get("tool_calls", []):
+            if call["function"]["name"] not in ALLOWED:
+                issues.append([f.name, "unauthorized tool requested"])
             try:
                 requested[
                     (
@@ -117,6 +121,8 @@ def audit(path):
         for line in f.open():
             event = json.loads(line)
             sessions.add(event.get("session_id"))
+            if event.get("subtype") == "init" and set(event.get("tools", [])) - ALLOWED:
+                issues.append([f.name, "non-table tool available to Claude"])
             if "compact" in event.get("subtype", ""):
                 compactions.append([f.name, event.get("subtype")])
             for b in (

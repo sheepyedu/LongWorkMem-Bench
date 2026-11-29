@@ -8,5 +8,6 @@
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |
+| [S5](s5/) | DeepSeek 4.1 Flash · 39.5/100 · all 38 terminals verified |
 
 See each task directory for the evidence bundle and replay instructions.

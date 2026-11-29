@@ -2,6 +2,7 @@
 
 from collections import Counter
 from random import Random
+
 from .cards import rank, strength
 from .engine import Table
 from .policy import shape

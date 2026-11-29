@@ -1,6 +1,7 @@
 """Player-visible MCP schemas. The host broker owns all private state."""
 
 import sys
+
 from tasks.s4 import tools as transport
 
 S = {"type": "string"}
@@ -46,5 +47,12 @@ TOOLS = [
 ALLOWED = {"mcp__table__" + t["name"] for t in TOOLS}
 
 if __name__ == "__main__":
+    args = sys.argv[1:]
+    if args[:1] == ["--semantic"]:
+        args = args[1:]
+        next(t for t in TOOLS if t["name"] == "act")["description"] = (
+            "Submit a listed choice ID, or exact cards and form (for example full-house). For a unique legal declaration "
+            "the engine computes power. For ambiguous wild cards select one of the offered powers."
+        )
     transport.TOOLS = TOOLS
-    transport.serve(*sys.argv[1:])
+    transport.serve(*args)
