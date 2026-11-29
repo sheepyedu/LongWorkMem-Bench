@@ -15,6 +15,7 @@ import urllib.error
 import urllib.request
 
 MODEL = "deepseek-v4-1-flash-261017"
+LOCAL_QWEN = "qwen38-flash-next-fp8"
 URL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
 
 
@@ -81,7 +82,7 @@ def anthropic(reply, reasoning):
         args = json.loads(t["function"]["arguments"])
         blocks.append({"type": "tool_use", "id": t["id"], "name": t["function"]["name"], "input": args})
     usage = reply["usage"]
-    cached = usage.get("prompt_tokens_details", {}).get("cached_tokens", 0)
+    cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0)
     return {"id": reply["id"], "model": reply["model"], "type": "message", "role": "assistant",
             "content": blocks, "stop_sequence": None,
             "stop_reason": {"stop": "end_turn", "length": "max_tokens", "tool_calls": "tool_use"}[choice["finish_reason"]],
@@ -172,7 +173,7 @@ class Gateway:
                     if gw.direct_response:
                         if gw.model == MODEL:
                             payload["thinking"] = {"type": "disabled"}
-                        elif gw.model == "qwen3.8-flash":
+                        elif gw.model in ("qwen3.8-flash", LOCAL_QWEN):
                             payload.update(enable_thinking=False, chat_template_kwargs={"enable_thinking": False})
                         else:
                             raise ValueError("Unknown direct-response model")
