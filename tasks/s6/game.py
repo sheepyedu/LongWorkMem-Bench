@@ -191,7 +191,9 @@ class Cup:
             choices = list("CDHS") if self.phase == "nominate" else ["East", "West"]
             v.update(choices=choices, operations=[self.phase, "leave"])
         elif self.phase in ("booster", "planetarium", "voucher"):
-            v.update(operations=["join" if self.phase == "voucher" else "pick", "leave"])
+            v.update(
+                operations=["join" if self.phase == "voucher" else "pick", "leave"]
+            )
         elif self.phase == "sign":
             v.update(choices=list(LEASES), operations=["lease", "leave"])
         elif self.phase == "auction":
@@ -228,8 +230,14 @@ class Cup:
         receipt = {}
         if op in ("collect", "pick"):
             offers = festival.prices(self, pack=op == "pick")
-            if not isinstance(item, str) or item not in offers or self.cash < offers[item]:
-                raise ValueError("Choose an affordable printing from the current bulletin.")
+            if (
+                not isinstance(item, str)
+                or item not in offers
+                or self.cash < offers[item]
+            ):
+                raise ValueError(
+                    "Choose an affordable printing from the current bulletin."
+                )
             self.cash -= offers[item]
             festival.apply_printing(self, item)
             receipt.update(printing=item, paid=offers[item])
@@ -243,7 +251,11 @@ class Cup:
             self.bag.remove(item)
             self.discards += 1
         elif op == "join":
-            if item not in ("Patron", "Astronomer") or item in self.memberships or self.cash < 5:
+            if (
+                item not in ("Patron", "Astronomer")
+                or item in self.memberships
+                or self.cash < 5
+            ):
                 raise ValueError("Choose a new membership for 5 cash, or leave.")
             self.cash -= 5
             self.memberships.add(item)

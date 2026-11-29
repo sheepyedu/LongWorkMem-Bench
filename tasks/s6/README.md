@@ -1,15 +1,15 @@
 # S6 · Joker Club Cup
 
-One fresh Claude Code session plays a deterministic English text game across 60 windows. Ten stations combine a small blind, big blind, boss and changing shops, auctions or reserve decisions. Two funded opponents bid privately. Original venue notices, amendments and signed leases stay searchable. One revisioned notebook persists. The four finals independently restore the station-ten equipment.
+One fresh Claude Code session plays a deterministic English text game across 80 windows. Fourteen stations combine a small blind, big blind, boss and changing shops, auctions or reserve decisions. Two funded opponents bid privately. Original venue notices, amendments and signed leases stay searchable. One revisioned notebook persists. The four finals independently restore the station-fourteen equipment.
 
-From the repository root use Python 3.12, Claude Code and a host-only ARK_API_KEY. The host runs the game. The isolated Claude seat receives only five MCP tools, without shell or file access. A new season needs an unused path. Resume an interrupted season at its original Git revision.
+From the repository root use Python 3.12, Claude Code and a host-only ARK_API_KEY. The host runs the game. The isolated Claude seat receives seven MCP tools, including read-only access to published virtual club files. A new season needs an unused path. Resume an interrupted season at its original Git revision.
 
     python -m unittest discover -s tasks/s6/tests -t .
-    python -m tasks.s6.run rollout/s6/english-60/flash-01
-    python -m tasks.s6.run rollout/s6/english-60/flash-01 --resume
-    python -m tasks.s6.run rollout/s6/english-60/flash-01 --replay
+    python -m tasks.s6.run rollout/s6/english-80/flash-02
+    python -m tasks.s6.run rollout/s6/english-80/flash-02 --resume
+    python -m tasks.s6.run rollout/s6/english-80/flash-02 --replay
 
-Host edition s6-masters60-v1 awards 20 per final and 2 per regular boss. The 48-window archive uses s6-tour48-v1 and 2.5 per regular boss. The archived s6-terminal-v1 uses six bosses and its original weights. Only complete seasons receive a score. All tool requests, receipts, prompts, upstream payloads and Claude events stay in the private rollout directory. Replay reconstructs holdings and each terminal from the original decisions, comparing every receipt. Player text and notebook claims earn no credit.
+Host edition s6-festival80-v1 assigns 20 points across fourteen regular bosses and 20 to each final. The 60-window archive s6-masters60-v1 awards 20 per final and 2 per regular boss. The 48-window archive uses s6-tour48-v1 and 2.5 per regular boss. The archived s6-terminal-v1 uses six bosses and its original weights. Only complete seasons receive a score. All tool requests, receipts, prompts, upstream payloads and Claude events stay in the private rollout directory. Replay reconstructs holdings and each terminal from the original decisions, comparing every receipt. Player text and notebook claims earn no credit.
 
 After a completed run, use `python -m tasks.s6.audit RUN` for independent subhand evaluation, session and receipt reconciliation, and per-window diagnostics. The output contains player summaries and belongs on the host.
 
@@ -52,8 +52,28 @@ Starting in station nine, consecutive plays of the same hand type earn half chip
     python -m tasks.s6.controls --tour48
     python -m unittest tasks.s6.tests.test_masters
 
-On 30 paired development seeds (17217–17246), the unchanged greedy South-renewal policy averaged 34.87 in the 60-window edition versus 42.75 in the 48-window edition. Scores fell on 23 seeds, tied on one and rose on six. The current edition has a legal 100-point route on public seed 17217. Comparing editions measures all schedule and game changes together.
+On 30 paired development seeds (17217–17246), the unchanged greedy South-renewal policy averaged 34.87 in the 60-window edition versus 42.75 in the 48-window edition. Scores fell on 23 seeds, tied on one and rose on six. The Masters edition has a legal 100-point route on public seed 17217. Comparing editions measures all schedule and game changes together.
 
 Input version 6 clarifies that Mute removes rank chips while preserving hand recognition and Joker triggers. The final action and subsequent look responses include season_totals for all 34 blinds alongside the individual results. Version 5 retains the original Masters receipts.
 
 The director launches Claude Code once per window, creating the session on the first invocation and resuming its ID on subsequent invocations. Each invocation can make several provider requests. The audit reports how many adjacent requests retain the entire previous message list as a prefix. Input usage sums provider receipts, including repeated history and cached tokens. Peak input is the largest individual request.
+
+## Festival edition (input version 7)
+
+The first 56 windows retain the Masters calendar. Every window from R1 to R80 opens a side counter, with two named planets, one suit seal and one Star tarot. Each competes for the same one-purchase allowance. Purchases use the same cash as leases, auctions and supplies. A planet permanently adds 35 earnings to its exact hand type before the repeat discount. A Star tarot trades one consumable for another discard during an open blind. Both counter prices and free pack contents are frozen in that window's dated bulletin.
+
+| Windows | Decisions |
+|---|---|
+| 57–61 | Draft one free booster printing, then play small, market, big and boss windows. |
+| 62–66 | Buy a Patron discount or Astronomer double-level membership for 5, or leave. Small, market, big and boss follow. |
+| 67–71 | Draft again at the planetarium. Memberships apply to free planet upgrades. |
+| 72–76 | Buy the other membership or save cash. The final regular boss freezes entry cash, levels, active Jokers and supplies. |
+| 77–80 | Four independent finals, each with its own side counter. Inside each of the 46 blind windows the player may reflect or skip after settlement. |
+
+Use `list_files(prefix="issues/R06")` to find an issued bulletin or amendment, then `read_file(path=...)` to read it. The current bulletin path is also in `look`. The live deck register lists unseen cards grouped by suit with no draw order. The scout ledger exposes completed auction prices, buyers and current rival inventories. The planetarium catalog lists owned levels and hand bases. Reads are free and use public names only. The host freezes read receipts alongside game actions.
+
+    python -m tasks.s6.controls
+    python -m tasks.s6.controls --masters60
+    python -m tasks.s6.audit rollout/s6/english-80/flash-01 --published rollout/s6/evidence-80.json
+
+On 30 paired seeds (17217–17246) the Festival tactical control averaged 95.09 with side purchases and 80.00 with `--skip-counter`. The side policy buys offered flush or pair levels while holding at least 15 cash. Eighteen paired scores rose and twelve tied. Both conditions use the same deals, free packs, memberships and downstream decision policy; resulting cash, equipment and plays can differ. On the public seed the two runs earned 100 and 60. This compares the utility of optional purchases for that control.

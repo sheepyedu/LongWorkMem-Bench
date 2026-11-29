@@ -19,7 +19,14 @@ from tasks.w1.gateway import MODEL, Gateway
 from .desk import Desk
 from .input_contract import CURRENT_INPUT, guidance
 from .public import RULES
-from .score import FESTIVAL_VERSION, MASTERS_VERSION, TOUR_VERSION, VERSION, grade, restore
+from .score import (
+    FESTIVAL_VERSION,
+    MASTERS_VERSION,
+    TOUR_VERSION,
+    VERSION,
+    grade,
+    restore,
+)
 from .tools import FESTIVAL_ALLOWED
 
 

@@ -40,7 +40,13 @@ def guidance(version):
 
     if version >= 7:
         from .festival import GUIDE
-        tour = tour.replace("ten stations", "fourteen stations").replace("after station ten", "after station fourteen") + GUIDE
+
+        tour = (
+            tour.replace("ten stations", "fourteen stations").replace(
+                "after station ten", "after station fourteen"
+            )
+            + GUIDE
+        )
 
     return (
         (tour if version >= 4 else "")

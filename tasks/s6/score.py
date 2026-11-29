@@ -27,7 +27,9 @@ def grade(desk):
         and not desk.reflection_due
     )
     return {
-        "edition": FESTIVAL_VERSION if desk.game.festival else MASTERS_VERSION
+        "edition": FESTIVAL_VERSION
+        if desk.game.festival
+        else MASTERS_VERSION
         if desk.game.masters
         else TOUR_VERSION
         if desk.game.extended
@@ -42,7 +44,9 @@ def grade(desk):
 def restore(path):
     manifest = json.loads((path / "manifest.json").read_text())
     if manifest.get("edition") != (
-        FESTIVAL_VERSION if manifest.get("input_version") == 7 else MASTERS_VERSION
+        FESTIVAL_VERSION
+        if manifest.get("input_version") == 7
+        else MASTERS_VERSION
         if manifest.get("input_version", 1) in (5, 6)
         else TOUR_VERSION
         if manifest.get("input_version", 1) == 4

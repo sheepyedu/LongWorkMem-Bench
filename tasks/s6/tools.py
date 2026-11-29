@@ -34,8 +34,17 @@ TOOLS = [
 ALLOWED = {"mcp__table__" + t["name"] for t in TOOLS}
 
 FESTIVAL_TOOLS = TOOLS + [
-    transport.spec("list_files", "List published club files, filtered by path prefix; pages of 20.", {"prefix": S, "offset": N}),
-    transport.spec("read_file", "Read one public JSON file by exact path: a window bulletin, deck register, scouting ledger or planetarium catalog.", {"path": S}, ("path",)),
+    transport.spec(
+        "list_files",
+        "List published club files, filtered by path prefix; pages of 20.",
+        {"prefix": S, "offset": N},
+    ),
+    transport.spec(
+        "read_file",
+        "Read one public JSON file by exact path: a window bulletin, deck register, scouting ledger or planetarium catalog.",
+        {"path": S},
+        ("path",),
+    ),
 ]
 FESTIVAL_ALLOWED = {"mcp__table__" + tool["name"] for tool in FESTIVAL_TOOLS}
 

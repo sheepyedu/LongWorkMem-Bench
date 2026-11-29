@@ -11,7 +11,9 @@ from .score import grade
 from .input_contract import CURRENT_INPUT
 
 
-def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
+def play(
+    desk, greedy=True, renewal="South", tactical=False, charter=None, use_counter=True
+):
     while True:
         state = desk.dispatch("look", {})
         phase = state["phase"]
@@ -19,14 +21,26 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
         if tactical and desk.game.festival:
             issue = desk.dispatch("read_file", {"path": state["bulletin"]})["contents"]
             offers = issue["counter_prices"]
-            preferred = next((k for k in ("Planet-flush", "Planet-pair") if k in offers), None)
-            if "collect" in state["operations"] and preferred and state["cash"] >= 15:
-                desk.dispatch("act", {"version": state["version"], "op": "collect", "item": preferred})
+            preferred = next(
+                (k for k in ("Planet-flush", "Planet-pair") if k in offers), None
+            )
+            if (
+                use_counter
+                and "collect" in state["operations"]
+                and preferred
+                and state["cash"] >= 15
+            ):
+                desk.dispatch(
+                    "act",
+                    {"version": state["version"], "op": "collect", "item": preferred},
+                )
                 continue
             if phase in ("planetarium", "booster"):
                 args = {"op": "pick", "item": issue["free_pack"][0]}
             elif phase == "voucher" and state["cash"] >= 5:
-                membership = next(k for k in ("Astronomer", "Patron") if k not in state["memberships"])
+                membership = next(
+                    k for k in ("Astronomer", "Patron") if k not in state["memberships"]
+                )
                 args = {"op": "join", "item": membership}
         if phase in BLINDS:
             hand = state["hand"]
@@ -38,14 +52,20 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
             cards = max(choices, key=chips) if greedy else hand[:1]
             args = {"op": "play", "cards": list(cards)}
             remaining = state["target"] - state["accumulated"]
-            if tactical and chips(cards) < remaining and any(s != "Tarot-Star" for s in state["supplies"]):
+            if (
+                tactical
+                and chips(cards) < remaining
+                and any(s != "Tarot-Star" for s in state["supplies"])
+            ):
 
                 def boosted(supply):
                     return settle(cards, state["jokers"], state["boss"], supply)[
                         "earned"
                     ]
 
-                supply = max((s for s in state["supplies"] if s != "Tarot-Star"), key=boosted)
+                supply = max(
+                    (s for s in state["supplies"] if s != "Tarot-Star"), key=boosted
+                )
                 if boosted(supply) > chips(cards):
                     args["item"] = supply
             if (
@@ -92,7 +112,14 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
                 args = {"op": "buy", "item": candidates[0]}
         elif phase == "auction":
             amount = 0
-            if tactical and state["item"] == "Prism-any" and len(state["jokers"]) < 5:
+            if (
+                tactical
+                and state["item"] == "Prism-any"
+                and len(state["jokers"]) < 5
+                and state["item"] not in state["jokers"]
+                and state["item"] != state["reserve"]
+                and state["cash"] >= 3
+            ):
                 amount = state["cash"]
             args = {"op": "bid", "amount": amount}
         result = desk.dispatch("act", {"version": state["version"], **args})
@@ -112,13 +139,20 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=17217)
-    parser.add_argument("--legacy", action="store_true")
+    editions = parser.add_mutually_exclusive_group()
+    editions.add_argument("--legacy", action="store_true")
+    editions.add_argument("--masters60", action="store_true")
     parser.add_argument(
         "--charter",
         choices=("correct", "wrong-suit"),
         help="Paired West qualification control for the greedy South renewal policy",
     )
-    parser.add_argument("--tour48", action="store_true")
+    editions.add_argument("--tour48", action="store_true")
+    parser.add_argument(
+        "--skip-counter",
+        action="store_true",
+        help="Omit optional side purchases in the tactical Festival control",
+    )
     args = parser.parse_args()
     if args.charter and args.legacy:
         parser.error("Charters require the 48-window edition.")
@@ -128,7 +162,14 @@ if __name__ == "__main__":
         else ("South", "North", "skip", "tactical", "passive")
     ):
         desk = Desk(
-            args.seed, input_version=1 if args.legacy else 4 if args.tour48 else CURRENT_INPUT
+            args.seed,
+            input_version=1
+            if args.legacy
+            else 4
+            if args.tour48
+            else 6
+            if args.masters60
+            else CURRENT_INPUT,
         )
         play(
             desk,
@@ -136,5 +177,6 @@ if __name__ == "__main__":
             renewal="South" if mode == "tactical" else mode,
             tactical=mode == "tactical",
             charter=args.charter,
+            use_counter=not args.skip_counter,
         )
         print(json.dumps({"policy": mode, **grade(desk)}))

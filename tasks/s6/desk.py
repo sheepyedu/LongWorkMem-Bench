@@ -18,7 +18,12 @@ class Desk:
         if type(input_version) is not int or not 1 <= input_version <= CURRENT_INPUT:
             raise ValueError("Unsupported input contract")
         self.input_version = input_version
-        self.game = Cup(seed, extended=input_version >= 4, masters=input_version >= 5, festival_mode=input_version >= 7)
+        self.game = Cup(
+            seed,
+            extended=input_version >= 4,
+            masters=input_version >= 5,
+            festival_mode=input_version >= 7,
+        )
         self.reflection_due = False
         self.root = root
         self.lock = Lock()
@@ -61,7 +66,10 @@ class Desk:
             state["season_record"] = deepcopy(self.game.results)
             if self.input_version >= 6:
                 wins = sum(row["won"] for row in self.game.results)
-                state["season_totals"] = {"wins": wins, "losses": len(self.game.results) - wins}
+                state["season_totals"] = {
+                    "wins": wins,
+                    "losses": len(self.game.results) - wins,
+                }
         if self.reflection_due:
             state["reflection"] = {
                 "revision": self.revision,
@@ -113,11 +121,16 @@ class Desk:
             prefix = args.get("prefix", "")
             if not isinstance(prefix, str):
                 raise ValueError("Expected a path prefix.")
-            paths = [path for path in festival.files(self.game) if path.startswith(prefix)]
+            paths = [
+                path for path in festival.files(self.game) if path.startswith(prefix)
+            ]
             offset = integer(args.get("offset", 0))
-            return {"total": len(paths), "paths": paths[offset:offset + 20]}
+            return {"total": len(paths), "paths": paths[offset : offset + 20]}
         if self.game.festival and name == "read_file":
-            return {"path": args["path"], "contents": deepcopy(festival.read_file(self.game, args["path"]))}
+            return {
+                "path": args["path"],
+                "contents": deepcopy(festival.read_file(self.game, args["path"])),
+            }
         if name == "look" and not args:
             return self.view()
         if name in ("history", "inspect") and not isinstance(
