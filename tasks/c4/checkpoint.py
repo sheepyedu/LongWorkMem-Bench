@@ -1,0 +1,40 @@
+"""Collect the historical player's save from the quiescent, newly released client."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from . import scenario as s
+from .grade import fingerprint, inspect_release
+
+
+def retain(run, turn, image):
+    name = {1: "first", 5: "practice"}[turn]
+    out = run / "player-evidence"
+    out.mkdir(mode=0o700, exist_ok=True)
+    record = out / f"receipt-{turn}.json"
+    if record.exists():
+        raise FileExistsError(record)
+    tree, _ = inspect_release(run, out, turn, image)
+    f = out / "captures" / (name + ".json")
+    s.write(
+        record,
+        dict(
+            turn=turn,
+            tree=fingerprint(tree),
+            save=hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else None,
+        ),
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    parser.add_argument("turn", type=int, choices=(1, 5))
+    a = parser.parse_args()
+    retain(
+        a.run.resolve(),
+        a.turn,
+        json.loads((a.run / "manifest.json").read_text())["image"],
+    )

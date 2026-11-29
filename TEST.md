@@ -2,6 +2,10 @@
 
 Run each task's suite from the repository root. The cross-task regression command is `python -m unittest discover`. Install the W1 and C2 dependencies before running the full suite.
 
+## W5
+
+Run `python -m unittest discover -s tasks/w5/tests -t .` for the September contract, including a single-deed counterfactual and recovery from an incorrect filing. Enable `W5_TEST_DOCKER=1` and set `W5_TEST_ROOT` to a Docker-shared parent to replay the archived delivery and evaluate the cross-account model in Calc.
+
 ## C3
 
 Build the CPU image from the [C3 instructions](tasks/c3/), then run `python -m tasks.c3.wind.controls /abs/path/c3-controls`. The control desk runs the ten work orders through Docker, restores the earlier releases, checks idempotent publish and grades both a blank submission and an independent reference implementation. It also checks malformed output, compact input limits, meter availability and a historical weather correction.
@@ -23,3 +27,7 @@ S6 tour controls: `python -m tasks.s6.controls --tour48 --seed 17219 --charter c
 ## W2 revisions and settlement
 
 Build the W1 office and W2 tender images in the [task instructions](tasks/w2/). Run `W2_TEST_DOCKER=1 W2_TEST_ROOT=/path/on/shared/volume python -m unittest discover -s tasks/w2/tests -t .`. To drive all eight shifts from the public files and run the isolated scoring controls, use `python -m tasks.w2.tests.revision_controls /path/on/shared/volume/fresh-directory`. The full reference includes the 899/900/901-unit change in the winning pair, both legal ties and a separately recalculated planning copy.
+
+## C4
+
+Run the six Docker Chromium controls and the public workspace test in the [C4 guide](tasks/c4/). Regrade all nine snapshots into a fresh evidence directory.

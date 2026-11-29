@@ -5,11 +5,12 @@ The [main task list](../../README.md) links to all published environments. The f
 | ID | Candidate workflow |
 |---|---|
 | W3 | Batch after-sales claims, stock substitutions and expiring reservations |
-| W5 | Subscription migration, revenue restatement and quarterly model handover |
 | S2 | Warehouse navigation with partial visibility and oversized returns |
 | S3 | Equipment preparation, loans and recalls across multiple batches |
 
-## W5 design brief
+## W5 · released
+
+The eight-shift subscription desk, scoring and deterministic replay are available in [W5](../../tasks/w5/). The original design brief follows.
 
 The workspace contains contracts and amendments, CRM account histories, billing and credit records, a previously filed workbook and an internal mailbox. Freeze the quarter-end filing using the evidence available at the cutoff. Process late signatures, withdrawals and customer disputes, repair a cross-sheet reference and hand over a recalculable model.
 
