@@ -1,0 +1,173 @@
+{
+  "reference": 100.0,
+  "atoms": 2617,
+  "controls": [
+    {
+      "control": "Empty desk",
+      "total": 0,
+      "failed": 2617,
+      "groups": {
+        "service": 0,
+        "opening": 0,
+        "corrections": 0,
+        "evaluation": 0,
+        "handover": 0
+      }
+    },
+    {
+      "control": "Keep all signed paperwork, omit reversals, awards and notifications",
+      "total": 66.2917,
+      "failed": 235,
+      "groups": {
+        "service": 20.0,
+        "opening": 24.0,
+        "corrections": 2.25,
+        "evaluation": 16.541667,
+        "handover": 3.5
+      }
+    },
+    {
+      "control": "Swap one real lock receipt for another valid receipt",
+      "total": 99.9722,
+      "failed": 1,
+      "groups": {
+        "service": 20.0,
+        "opening": 23.972222,
+        "corrections": 18.0,
+        "evaluation": 24.0,
+        "handover": 14.0
+      }
+    },
+    {
+      "control": "Remove the price protection from all locked quantities at opening",
+      "total": 97.0,
+      "failed": 144,
+      "groups": {
+        "service": 20.0,
+        "opening": 21.0,
+        "corrections": 18.0,
+        "evaluation": 24.0,
+        "handover": 14.0
+      }
+    },
+    {
+      "control": "Redirect one valid reversal to a different real beneficiary",
+      "total": 99.5833,
+      "failed": 3,
+      "groups": {
+        "service": 20.0,
+        "opening": 24.0,
+        "corrections": 17.583333,
+        "evaluation": 24.0,
+        "handover": 14.0
+      }
+    },
+    {
+      "control": "Apply the last email to every quotation line",
+      "total": 97.0,
+      "failed": 144,
+      "groups": {
+        "service": 20.0,
+        "opening": 21.0,
+        "corrections": 18.0,
+        "evaluation": 24.0,
+        "handover": 14.0
+      }
+    },
+    {
+      "control": "Omit only the stand-alone planning copy",
+      "total": 99.5,
+      "failed": 2,
+      "groups": {
+        "service": 20.0,
+        "opening": 24.0,
+        "corrections": 18.0,
+        "evaluation": 23.5,
+        "handover": 14.0
+      }
+    },
+    {
+      "control": "Carry 899-unit selected suppliers and prices into 901",
+      "total": 99.5,
+      "failed": 2,
+      "groups": {
+        "service": 20.0,
+        "opening": 24.0,
+        "corrections": 18.0,
+        "evaluation": 23.5,
+        "handover": 14.0
+      }
+    }
+  ],
+  "authorized_line": {
+    "line": "QT-EQ27-CALL-OFF-00187-SCHED-B91B/R02/INSTALL-SEC-06/L012",
+    "kind": "partial",
+    "revision": "QT-EQ27-CALL-OFF-00187-SCHED-B91B/R04/INSTALL-SEC-06/L012",
+    "message": "MSG-CORRESPONDENCE-27-C70D-99D527-AB97",
+    "locked": 6,
+    "original_box": "17.40",
+    "charge_before": "3617.13",
+    "charge_after": "285.87"
+  },
+  "reference_packages": [
+    {
+      "reopened": false,
+      "quantity": 1200,
+      "options": [
+        [
+          "N07-A",
+          "F52-B"
+        ]
+      ],
+      "net": "7000.16"
+    },
+    {
+      "reopened": true,
+      "quantity": 1200,
+      "options": [
+        [
+          "D31-A",
+          "N07-B"
+        ]
+      ],
+      "net": "6361.16"
+    },
+    {
+      "reopened": true,
+      "quantity": 899,
+      "options": [
+        [
+          "N07-A",
+          "F52-B"
+        ]
+      ],
+      "net": "6304.85"
+    },
+    {
+      "reopened": true,
+      "quantity": 900,
+      "options": [
+        [
+          "N07-A",
+          "F52-B"
+        ],
+        [
+          "D31-A",
+          "N07-B"
+        ]
+      ],
+      "net": "6307.16"
+    },
+    {
+      "reopened": true,
+      "quantity": 901,
+      "options": [
+        [
+          "D31-A",
+          "N07-B"
+        ]
+      ],
+      "net": "6307.34"
+    }
+  ]
+}

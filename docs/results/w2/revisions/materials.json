@@ -64,5 +64,6 @@
     }
   ],
   "source_sha256": "2d611f00bd098e33cc6df94a6402183586752ca8a920ec0e80a872d50b54567d",
-  "two_clean_builds_match": true
+  "two_clean_builds_match": true,
+  "blind_revision": "w2-en/3"
 }
