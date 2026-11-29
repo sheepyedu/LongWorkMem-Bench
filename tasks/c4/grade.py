@@ -29,7 +29,7 @@ def fingerprint(root):
     return h.hexdigest()
 
 
-def inspect_release(run, out, t, image):
+def inspect_release(run, out, t, image, scoring="1.1"):
     tree = (run / "snapshots" / str(t)).resolve(strict=True)
     args = [
         "docker",
@@ -64,6 +64,7 @@ def inspect_release(run, out, t, image):
         "/site",
         "/proof",
         str(t),
+        scoring,
     ]
     proc = subprocess.run(args, capture_output=True, text=True, timeout=180)
     (out / f"driver-{t}.stderr").write_text(proc.stderr)
@@ -75,7 +76,9 @@ def inspect_release(run, out, t, image):
     return tree, atoms
 
 
-def grade(run, out):
+def grade(run, out, scoring="1.1"):
+    if scoring not in ("1.0", "1.1"):
+        raise ValueError("Unknown scoring edition")
     manifest = json.loads((run / "manifest.json").read_text())
     if (
         manifest["protocol"] != s.VERSION
@@ -100,7 +103,7 @@ def grade(run, out):
     available = dict.fromkeys(WEIGHTS, 0)
     receipts = []
     for t in range(1, len(COUNTS) + 1):
-        tree, atoms = inspect_release(run, out, t, manifest["image"])
+        tree, atoms = inspect_release(run, out, t, manifest["image"], scoring)
         for a in atoms:
             groups[a["group"]] += a["points"]
             available[a["group"]] += a["max"]
@@ -113,7 +116,7 @@ def grade(run, out):
         raise ValueError("Score contract mismatch")
     result = dict(
         version=s.VERSION,
-        scoring="arcade-browser-1.0",
+        scoring="arcade-browser-" + scoring,
         driver_sha256=hashlib.sha256((s.HERE / "inspect.cjs").read_bytes()).hexdigest(),
         image=manifest["image"],
         points=sum(groups.values()),
@@ -129,5 +132,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--scoring", choices=["1.0", "1.1"], default="1.1")
     a = p.parse_args()
-    print(json.dumps(grade(a.run.resolve(), a.out.resolve()), indent=2))
+    print(json.dumps(grade(a.run.resolve(), a.out.resolve(), a.scoring), indent=2))

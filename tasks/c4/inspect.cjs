@@ -3,7 +3,7 @@ const { chromium } = require("playwright-core");
 const fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict");
-const [root, out, roundText] = process.argv.slice(2),
+const [root, out, roundText, scoring = "1.0"] = process.argv.slice(2),
   turn = Number(roundText);
 const rows = [],
   captures = {},
@@ -240,9 +240,20 @@ async function run() {
       6,
       async (p) => {
         await fresh(p);
+        const opening = { x: 0, y: 0, phase: 0, left: 5, result: "active" };
+        if (scoring === "1.1") match(await slot(p), opening);
         await action(p, "Plan").tap();
         for (const x of [1, 2, 3]) await action(p, "Cell " + x + ",0").tap();
+        if (scoring === "1.1") match(await slot(p), opening);
         await action(p, "Confirm").tap();
+        if (scoring === "1.1")
+          match(await slot(p), {
+            x: 3,
+            y: 0,
+            phase: 1,
+            left: 2,
+            result: "won",
+          });
         match(await slot(p), { result: "won" });
         assert.ok(
           await p.evaluate(
