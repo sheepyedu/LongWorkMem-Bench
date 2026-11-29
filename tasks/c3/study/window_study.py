@@ -19,7 +19,7 @@ def fold(data, start, window, rich, directory, *, flatten_wind=False):
     for record in data:
         f = record["weather"]["normal"]["features"]
         features = {k: (v / 3.6 if k.startswith(("wind","low","cubic")) else v)
-                    for k,v in f.items() if rich or not k.startswith(("low","cubic"))}
+                    for k,v in f.items() if k in s.FEATURES[:12] or (rich and k.startswith(("low","cubic")))}
         if flatten_wind:
             for i in range(4):
                 features[f"wind{i}"] = features["wind80"]

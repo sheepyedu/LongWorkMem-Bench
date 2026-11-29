@@ -26,9 +26,14 @@ def features(block):
     means = block.groupby(block.index.hour // 6)["wind80"].mean()
     low = block.groupby(block.index.hour // 6)["wind10"].mean()
     cubic = block.wind80.pow(3).groupby(block.index.hour // 6).mean().pow(1 / 3)
+    by_block = block.groupby(block.index.hour // 6)
+    context = {f"{prefix}{i}": value for column,prefix in
+               (("direction_sin","ds"), ("direction_cos","dc"), ("radiation","sun"))
+               for i,value in by_block[column].mean().items()}
     return {k: round(float(v), 7) for k, v in (
         *[(k, mean[k]) for k in NUMERIC[:8]],
         *[(k, means[i]) for i, k in enumerate(NUMERIC[8:])],
+        *context.items(),
         *[(f"low{i}", low[i]) for i in range(4)],
         *[(f"cubic{i}", cubic[i]) for i in range(4)],
     )}
