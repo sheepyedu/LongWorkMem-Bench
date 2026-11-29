@@ -33,9 +33,9 @@ def block(root, pattern):
     ]
 
 
-def play(run, docker=True):
+def play(run, docker=True, *, bonded=False):
     w = prepare(run)
-    (run / "revision-edition").write_text("3")
+    (run / "revision-edition").write_text("4" if bonded else "3")
     (run / "desk.json").write_text("[]")
     x = {}
     turn_info = []
@@ -65,8 +65,11 @@ def play(run, docker=True):
         protected = min(qty, r["locked"])
         rem = qty - protected
         floor, freight, tier, rebate = r["tariff"]
+        capacity, fare = r.get("crossing", (1, 0))
+        crossing = ((rem + capacity - 1) // capacity) * fare
         return (
-            protected * r["old"] / r["pack"]
+            crossing
+            + protected * r["old"] / r["pack"]
             + max(floor, rem * rate / r["pack"] - max(0, rem - tier) * rebate)
             + freight
         ).quantize(D(".01"), rounding=ROUND_HALF_UP)
@@ -124,6 +127,7 @@ def play(run, docker=True):
             )
             f, fr, tier, reb = r["tariff"]
             rem = f"MAX(0,B{n}-C{n})"
+            capacity, fare = r.get("crossing", (1, 0))
             rows.append(
                 [
                     r["position"],
@@ -137,7 +141,7 @@ def play(run, docker=True):
                     float(f),
                     float(fr),
                     r["balance"],
-                    f"=MAX(0,ROUND(MIN(B{n},C{n})*E{n}/D{n}+MAX(I{n},{rem}*F{n}/D{n}-MAX(0,{rem}-G{n})*H{n})+J{n},2)-K{n})",
+                    f"=MAX(0,ROUND(MIN(B{n},C{n})*E{n}/D{n}+MAX(I{n},{rem}*F{n}/D{n}-MAX(0,{rem}-G{n})*H{n})+J{n}+ROUNDUP({rem}/{capacity},0)*{fare},2)-K{n})",
                 ]
             )
         positions = sorted({r["position"] for r in x.values() if r["eligible"]})
@@ -163,7 +167,7 @@ def play(run, docker=True):
     signer = {}
     certificates = {}
     for t in range(1, 9):
-        release(w, t)
+        release(w, t, bonded=bonded)
         if docker:
             verify_mount(run, t, IMAGE)
         day = w / "inbox" / f"shift-{t:02}"
@@ -187,6 +191,14 @@ def play(run, docker=True):
                 for r in sheet(root / "Loan/Executed trustee appointments.xlsx")
                 if r["project"] == "EQ-27"
             }
+            if bonded:
+                frames = {
+                    row["frame seal"]: row
+                    for row in sheet(
+                        root / "Loan/Berth examiner - lifting frame survey.xlsx"
+                    )
+                    if row["job"] == "EQ-27" and row["inspection"] == "AS BUILT"
+                }
             packs = {
                 (r["position"], r["sku"]): r["each_per_box"]
                 for r in sheet(root / "Loan/Measurement appendices.xlsx")
@@ -418,6 +430,33 @@ def play(run, docker=True):
                 )
             submit("rights", rights)
         if t == 7:
+            if bonded:
+
+                def csv_rows(path):
+                    with path.open() as stream:
+                        return list(csv.DictReader(stream))
+
+                fares = {
+                    row["tariff series"]: D(row["per occupied cradle"])
+                    for row in csv_rows(
+                        root
+                        / "Records/East Quay/Ferry office - duplicate counterfoils.csv"
+                    )
+                    if (row["service"], row["currency"], row["countersignature"])
+                    == ("freight", "USD", "East Quay")
+                }
+                by_drawing = {draw: k for (_, _, draw), k in concord.items()}
+                for award in csv_rows(
+                    w
+                    / "inbox/shift-06/Carrier settlement/Arbitration exhibits - signed dispositions.csv"
+                ):
+                    frame = frames[award["frame seal"]]
+                    r = x[by_drawing[frame["drawing"]]]
+                    if award["decision"] == "CALL":
+                        r["crossing"] = (
+                            frame["boxes per cradle"] * r["pack"],
+                            fares[award["tariff series"]],
+                        )
             vals = []
             for k, r in x.items():
                 g = cost(r, r["qty"], r["rate"])
@@ -479,5 +518,12 @@ def play(run, docker=True):
         freeze(run, t, rounds=range(1, 9))
         turn_info.append(dict(turn=t))
     (run / "manifest.json").write_text(
-        json.dumps(dict(edition=3, status="complete", turns=turn_info))
+        json.dumps(
+            dict(
+                edition=4 if bonded else 3,
+                material_revision="w2-en/4" if bonded else "w2-en/3.2",
+                status="complete",
+                turns=turn_info,
+            )
+        )
     )

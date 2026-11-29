@@ -11,10 +11,10 @@ from .materials import release
 def prepare_preview(destination, through, edition):
     work = prepare(destination)
     for turn in range(1, through + 1):
-        if edition == 3:
+        if edition in (3, 4):
             from .revisions.materials import release as release_revision
 
-            release_revision(work, turn)
+            release_revision(work, turn, bonded=edition == 4)
             continue
         release(work, turn)
         if edition == 2:
@@ -26,6 +26,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("destination", type=Path, help="New directory")
     p.add_argument("--through", type=int, choices=range(1, 9), default=1)
-    p.add_argument("--edition", type=int, choices=(1, 2, 3), default=3)
+    p.add_argument("--edition", type=int, choices=(1, 2, 3, 4), default=4)
     args = p.parse_args()
     print(prepare_preview(args.destination.resolve(), args.through, args.edition))

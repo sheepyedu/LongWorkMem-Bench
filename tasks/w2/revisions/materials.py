@@ -112,11 +112,15 @@ def export(path, header, rows):
         w.writerows(sorted(rows, key=lambda row: digest(path.name, *row)))
 
 
-def release(work, t):
+def release(work, t, *, bonded=False):
     day = work / "inbox" / f"shift-{t:02}"
     day.mkdir(exist_ok=True, parents=True)
     root = work / "input"
     data = list(lines().values())
+    if bonded:
+        from .carriage import publish
+
+        publish(work, t, data)
     release_sources(root, day, t, data, tables)
     refund_book(root, day, t, data, tables)
     if t == 1:

@@ -132,7 +132,7 @@ def _audit(run):
     advanced = meta.get("edition") == 2
     PROMPTS = prompts(advanced)
     CONTEXT = context(advanced)
-    revision = meta.get("edition") == 3
+    revision = meta.get("edition") in (3, 4)
     if revision:
         from .revisions.casebook import PROMPTS, CONTEXT
     controls = []
@@ -163,6 +163,7 @@ def _audit(run):
         "w2-score/1",
         "tasks.w2.revisions.scoring",
         "w2-revisions-score/3",
+        "w2-bonded-transit-score/4",
         str(run.resolve()),
     )
     comp = []
@@ -556,7 +557,9 @@ def _audit(run):
     if revision:
         from .revisions.audit import inspect
 
-        revision_review = inspect(events, [c["turn"] for c in comp])
+        revision_review = inspect(
+            events, [c["turn"] for c in comp], bonded=meta["edition"] == 4
+        )
         controls.extend(revision_review["flags"])
     return dict(
         **({"revisions": revision_review} if revision else {}),

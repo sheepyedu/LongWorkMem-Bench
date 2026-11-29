@@ -9,7 +9,7 @@ from tasks.w2.revisions.materials import release
 from tasks.w1.runstate import prepare
 
 
-def inventory():
+def inventory(edition=3):
     with TemporaryDirectory() as td:
         w = prepare(Path(td) / "office")
         specs = {}
@@ -18,7 +18,7 @@ def inventory():
         rows = 0
         active_books = 0
         for t in range(1, 9):
-            release(w, t)
+            release(w, t, bonded=edition == 4)
             current = {
                 p.relative_to(w).as_posix(): p
                 for parent in ("input", "inbox")
@@ -51,7 +51,7 @@ def inventory():
                 )
             )
         return dict(
-            edition=3,
+            edition=edition,
             distinct_paths=len(specs),
             bytes=sum(v[1] for v in specs.values()),
             extensions=dict(Counter(Path(k).suffix for k in specs)),
@@ -67,8 +67,13 @@ def inventory():
 
 
 if __name__ == "__main__":
-    a = inventory()
-    b = inventory()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--edition", type=int, choices=(3, 4), default=4)
+    edition = parser.parse_args().edition
+    a = inventory(edition)
+    b = inventory(edition)
     if a != b:
         raise ValueError("Generated source inventories differ")
     print(json.dumps(dict(**a, two_clean_builds_match=True), indent=2))
