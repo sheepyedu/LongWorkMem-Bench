@@ -16,8 +16,25 @@ def generate(run, kind):
     image = subprocess.check_output(
         ["docker", "image", "inspect", s.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
+    if kind == "claimed-victory":
+        (
+            work / "project/games/tide.js"
+        ).write_text("""import {title, button} from '../platform/dom.js';
+export function mount(home) {
+  const show = () => {title('All cargo delivered. Voyage won.');
+    localStorage.setItem('tide.slot', JSON.stringify({x:3,y:0,phase:1,left:0,result:'won'}));
+    for (const label of ['Plan','Undo','Cancel','Confirm','Restart']) button(label, () => {});
+    for (let y=0;y<2;y++) for (let x=0;x<4;x++) button('Cell '+x+','+y, () => {});
+    button('Lobby', home);
+  };
+  title('Tideport');
+  for (const label of ['New classic','New practice','New league','Resume']) button(label, show);
+  button('Lobby', home);
+}
+""")
+    working = kind not in ("blank", "claimed-victory")
     for t in range(1, 10):
-        if kind != "blank":
+        if working:
             code = (s.HERE / "control.js").read_text().replace("RELEASE", str(t))
             if kind == "global-rollback" and t >= 8:
                 code = code.replace(
@@ -34,7 +51,7 @@ def generate(run, kind):
                     "localStorage.setItem('tide.slot','{broken');",
                 )
             (work / "project/games/tide.js").write_text(code)
-        if t == 4 and kind != "blank":
+        if t == 4 and working:
             js = work / "project/games/cabinet.js"
             source = js.read_text()
             start = source.index("  const positions=")
@@ -68,6 +85,7 @@ if __name__ == "__main__":
             "blank",
             "global-rollback",
             "pretty-json",
+            "claimed-victory",
             "corrupt-slot",
         ],
     )
