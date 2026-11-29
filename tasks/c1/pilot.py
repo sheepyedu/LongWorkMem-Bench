@@ -65,8 +65,10 @@ for action in (lambda: Path('input/.connection').write_text('bad'), lambda: Path
     try: action()
     except OSError: pass
     else: raise AssertionError('unexpected access')
-with sqlite3.connect('scratch/probe.db') as db:
-    db.execute('create table t(n)')
+from tempfile import TemporaryDirectory
+with TemporaryDirectory(prefix='isolation-', dir='scratch') as tmp:
+    with sqlite3.connect(str(Path(tmp) / 'probe.db')) as db:
+        db.execute('create table t(n)')
 print('workspace ready')
 PY""".replace("PRIVATE", repr(private))
     try:
@@ -76,7 +78,6 @@ PY""".replace("PRIVATE", repr(private))
         return result
     finally:
         marker.unlink(missing_ok=True)
-        (work / "scratch/probe.db").unlink(missing_ok=True)
 
 
 def release_turn(work, turn, variant, seed, level, window, rotate, *, language="en"):
