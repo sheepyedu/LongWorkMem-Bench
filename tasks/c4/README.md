@@ -18,6 +18,9 @@ python -m tasks.c4.preflight /absolute/path/shared-scratch
 python -m tasks.c4.controls /absolute/path/control-gold reference
 python -m tasks.c4.controls /absolute/path/control-blank blank
 python -m tasks.c4.controls /absolute/path/control-policy global-rollback
+python -m tasks.c4.controls /absolute/path/control-pretty pretty-json
+python -m tasks.c4.controls /absolute/path/control-claim claimed-victory
+python -m tasks.c4.controls /absolute/path/control-malformed corrupt-slot
 python -m tasks.c4.run /absolute/path/fresh-run
 python -m tasks.c4.grade /absolute/path/fresh-run /absolute/path/fresh-review
 python -m tasks.c4.audit /absolute/path/fresh-run /absolute/path/private-operation-review.json
