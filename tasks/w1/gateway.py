@@ -15,6 +15,7 @@ import urllib.error
 import urllib.request
 
 MODEL = "deepseek-v4-1-flash-261017"
+LOCAL_QWEN = "qwen38-flash-next-fp8"
 URL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
 
 
@@ -172,7 +173,7 @@ class Gateway:
                     if gw.direct_response:
                         if gw.model == MODEL:
                             payload["thinking"] = {"type": "disabled"}
-                        elif gw.model == "qwen3.8-flash":
+                        elif gw.model in ("qwen3.8-flash", LOCAL_QWEN):
                             payload.update(enable_thinking=False, chat_template_kwargs={"enable_thinking": False})
                         else:
                             raise ValueError("Unknown direct-response model")

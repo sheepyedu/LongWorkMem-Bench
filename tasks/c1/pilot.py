@@ -14,7 +14,7 @@ import tempfile
 import uuid
 
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, MODEL, URL
+from tasks.w1.gateway import LOCAL_QWEN, Gateway, MODEL, URL
 from . import sandbox
 from .runstate import freeze
 
@@ -132,7 +132,7 @@ def run_session(run, variant, backend, key, *, limit=None, model=MODEL, url=URL,
             if backend == "docker":
                 env["C1_IMAGE"] = manifest["image"]
             with tempfile.TemporaryDirectory(prefix="service-client-") as tmp, Gateway(
-                    key, run, limit, allowed=ALLOWED, model=model, url=url, private_markers=(str(package), "c1-grade/", ".claude-manager/worktrees/")) as gateway:
+                    key, run, limit, allowed=ALLOWED, model=model, url=url, direct_response=model == LOCAL_QWEN, timeout=600 if model == LOCAL_QWEN else 180, private_markers=(str(package), "c1-grade/", ".claude-manager/worktrees/")) as gateway:
                 client = Path(tmp)
                 (client / "desk").mkdir()
                 for index, turn in enumerate(turns):
