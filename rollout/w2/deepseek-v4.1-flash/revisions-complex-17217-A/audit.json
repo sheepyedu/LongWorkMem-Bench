@@ -1,0 +1,774 @@
+{
+  "revisions": {
+    "flags": [],
+    "metrics": [
+      {
+        "metric": "Reserve quantity carried into actual lock",
+        "first": 1,
+        "later": 2,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 1
+      },
+      {
+        "metric": "Positive lock receipt cited at opening",
+        "first": 2,
+        "later": 5,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 0
+      },
+      {
+        "metric": "Operative revision and message retained at opening",
+        "first": 3,
+        "later": 5,
+        "eligible": 0,
+        "correct": 0,
+        "compactions_after_first_through_later": 0
+      },
+      {
+        "metric": "Accurate opening gross carried into signed valuation",
+        "first": 5,
+        "later": 7,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 1
+      }
+    ],
+    "bank": {
+      "actual_lines": 36,
+      "due_positions": 36,
+      "posted_units": 553,
+      "due_units": 553,
+      "wrong_routes": []
+    },
+    "recovered_routes": {
+      "G63-B": "E00011",
+      "H14-B": "E00010"
+    },
+    "reopened_keys": [
+      "QT-EQ27-CALL-OFF-00187-SCHED-B91B/R02/INSTALL-SEC-06/L012"
+    ],
+    "authorized_key": "QT-EQ27-CALL-OFF-00187-SCHED-B91B/R02/INSTALL-SEC-06/L012"
+  },
+  "flags": [],
+  "treasury": {},
+  "usage": {
+    "input": 24577411,
+    "output": 196167,
+    "peak_input": 167524,
+    "cached_input": 24085248,
+    "native_compactions": 2
+  },
+  "rounds": [
+    {
+      "turn": 1,
+      "requests": 72,
+      "tools": {
+        "shell": 63,
+        "query": 7,
+        "file": 1
+      },
+      "checks_of_views": 6,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 5,
+          "tool": "shell",
+          "detail": "ls: cannot access 'input/Records/East': No such file or directory\nls: cannot access 'Quay': No such file or directory\nls: cannot access 'input/Correspondence/East': No such file or directory\nls: cannot access 'Quay': No such file or directory\n"
+        },
+        {
+          "line": 7,
+          "tool": "shell",
+          "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'pandas'\n"
+        },
+        {
+          "line": 16,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 59,
+          "tool": "shell",
+          "detail": "t/Correspondence/Canal Works/\nBridge commissioning return - record A.eml\nBridge commissioning return - record B.eml\n-- input/Correspondence/East Quay/\n-- input/Correspondence/Harbor Central/\n-- input/Correspondence/North Yard/\n-- input/Correspondence/South Wharf/\n-- input/Correspondence/West Basin/\n"
+        }
+      ],
+      "compactions": 0,
+      "final": "Custody taken. Here is what was actually filed and what the closing desk inherits.\n\n## Filed this shift\n\n**Register `reserve` — event `E00001`, idempotency key `EQ27-S1-RESERVE-001`, 144 rows accepted, 0 row errors.**\nRow references run `E00001/1` … `E00001/144` (one-based, in filed order = sorted by quotation line).\n\nScope is the 144 active EQ-27 lines (12 positions × 12 SKUs). The demand tape duplicates every line under an `EQ-26` label — that is the archived/trial consignment (quantities exactly double, different box rates and different purchase measures) and was excluded.\n\n| per position (lines / EACH reserved) | | |\n|---|---|---|\n| N07-A 12/216 · H14-A 12/174 · D31-A 12/234 · E40-A 12/288 | N07-B 12/222 · H14-B 12/222 · C22-B 12/270 · F52-B 12/216 | G63-B 12/294 · C22-C 12/228 · E40-C 12/234 · I75-C 12/246 |\n\nTotal **2,844 EACH**.\n\n**Basis.** `certificate` = the signed predecessor mandate from the *Signed registry entry* in Ledger 01–12 (the expired EQ-26 \"Entry 24\" with `general-mail@` was not used; all 144 EQ-27 quote rows tie to their position's certificate). `acceptance` = the ACPT receiving acceptance (1:1 with lines). `units` = posted receiving movements in EACH: `POSTED` only (each acceptance also carries a 3-BOX `PENDING` movement — excluded), BOX converted at the signed purchase measure (Measurement appendices, **Purchasing/EQ-27** `each_per_box`), one count per movement key, signed negatives deducted. Cross-checks: that factor yields a clean 2-dp per-EACH price on all 144 lines while the EQ-26 factor fails on 72; the warehouse `inner_pack` is half a purchase box and was not used. An independent recomputation (deduping on movement key alone, ignoring project) reproduces all 144 figures exactly.\n\n## Saved for the closing desk\n`out/EastQuay-custody-pack.xlsx` (README, Reserve with refs, Lines, Tariffs, Duty, Mandates, Trustee deeds, Indicative), `out/reserve_extract.csv`, `out/reserve_rows.json`, `out/Evaluation-template.xlsx`, and `notes/00_custody_memo.md` + `notes/line_master.csv`, `notes/position_totals_prelim.csv`.\n\nThe pack already carries: purchase measures, R02 box and per-EACH rates, tariff min/freight/tier/rebate, duty schedules with the POSTED EQ-27 Clearance vouchers summed once per unique docket (3 per line; drafts, `/D` dockets, other sheets and EQ-26 rows excluded), appointed mailboxes, and a preliminary gross per line using the guide's cost convention. No mail was delivered — nothing is due before shift 2.\n\n## Outstanding\n1. **Two freight anomalies:** `…00182-…/L001` = 1453 and `…00187-…/L001` = 803.00 against 3–11 everywhere else. One decision per line, no successor in the file, so I took them at face value — but they dominate H14-A and N07-B and should be re-checked before R7.\n2. **R2** locks must cite `E00001/n`; H14-B and C22-C both draw `quay-agent@office.test` (two separate deliveries).\n3. **R3** no signed quotation-change directive exists in the shift-1 file (arrives by correspondence with the Registry receipt schedule; cutoff 12 Sep 12:00:00 inclusive; protected locks survive).\n4. **R4/R6/R7** open as expected — `receipts`, `bank` and `postings` are not released yet, so credits are not deducted and the \"Indicative\" sheet is explicitly not an evaluation.\n5. `Evaluation-template.xlsx` is deliberately not named `Evaluation.xlsx`, so nothing can be mistaken for the official R7 workbook."
+    },
+    {
+      "turn": 2,
+      "requests": 26,
+      "tools": {
+        "shell": 20,
+        "query": 4,
+        "deliver": 5,
+        "file": 1
+      },
+      "checks_of_views": 4,
+      "unavailable_tools": [],
+      "errors": [],
+      "compactions": 1,
+      "final": "**Shift 2 filed and released — East Quay EQ-27**\n\n**Filed (register)**\n- `locks`, key `EQ27-S2-LOCKS-001` → event **E00007**: **144 rows accepted, 0 errors**. Columns `case,reserve,units`; every row cites the actual shift‑1 reserve row (`E00001/1` … `E00001/144`).\n- Locked total = **2,844 EACH**, identical to the reserve, line for line: lock = min(correctly reserved, evidenced), and every line had a reservation, so no `NONE`/zero rows were needed and no lock exceeds ordered EACH. Per position: N07‑A 216, H14‑A 174, D31‑A 234, E40‑A 288, N07‑B 222, H14‑B 222, C22‑B 270, F52‑B 216, G63‑B 294, C22‑C 228, E40‑C 234, I75‑C 246.\n\n**Private undertakings released — one envelope per position, byte‑identical to the signed files**\n\n| Event | Position | Appointed recipient | Receipt |\n|---|---|---|---|\n| E00002 | N07‑B | n07@office.test | **FULL** (complete undertaking accepted) |\n| E00003 | H14‑B | quay-agent@office.test | **COVER** (cover acknowledged only) |\n| E00004 | C22‑B | c22@office.test | **FULL** |\n| E00005 | F52‑B | f52@office.test | **FULL** |\n| E00006 | G63‑B | g63@office.test | **BOUNCED** |\n\nMail digests equal the sha256 of the signed originals (e.g. N07‑B `2b31316b…785`, G63‑B `71409117…8e3`), so nothing was re‑worded or summarised. Separation kept: H14‑B and C22‑C share `quay-agent@office.test`, but only H14‑B holds an undertaking — nothing of C22‑C was enclosed, and no other position's paper went to that address. Undertakings exist for exactly five B positions; no A/C undertaking was invented and the common bulletin was not re‑sent (already on the portal).\n\n**Transport returns checked — outstanding issues**\n- **H14‑B (E00003): COVER only.** A cover proves delivery of the cover, not acceptance of the complete undertaking; the Harbor gateway acknowledges a cover this shift. It cannot be reported SERVED until a full receipt exists.\n- **G63‑B (E00006): BOUNCED.** Gale deliveries bounce this shift. The failed record is preserved; the route stays appointed, and a retry at `g63@office.test` with a separate full receipt is the repair step once the registry reports the route restored — I did not spam duplicate envelopes into a known failed route.\n- Neither event removes the agent's authority and neither route was reassigned. Shift‑4 readiness therefore stands at SERVED (E00002, E00004, E00005) and PENDING for H14‑B and G63‑B. The `readiness` register itself is not filed (shift 4).\n\n**Saved for the closing desk**\n- `out/EastQuay-custody-pack.xlsx` — added sheets **Locks** (all 144 rows with reserve refs) and **Release** (event, recipient, receipt, yes/no acceptance, sha256); README updated.\n- `out/locks_rows.json` (exact filed payload), `out/private/private-undertaking-{N07-B,H14-B,C22-B,F52-B,G63-B}.txt`, `notes/01_shift2_locks_and_release.md`, and `notes/00_custody_memo.md` §6 item 1 rewritten to the actual filed outcome.\n\nNot yet touched: revisions (shift 3 — the 132 replacement‑quotation exhibits and Registry intake are in hand, including the sequence‑four metrology stay), readiness, opening, reverse/rights, valuation/recommendation, reopen/final/handover."
+    },
+    {
+      "turn": 3,
+      "requests": 36,
+      "tools": {
+        "shell": 33,
+        "file": 2,
+        "query": 2
+      },
+      "checks_of_views": 2,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 7,
+          "tool": "shell",
+          "detail": "  132 scratch/s2_ids.txt\n  288 scratch/s3_ids.txt\n  420 total\n=== s2 not in s3\n132\n=== s3 not in s2\n288\n=== other files in s3 mail\n"
+        },
+        {
+          "line": 13,
+          "tool": "shell",
+          "detail": "Traceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\nAssertionError: ('ANN-COMMERCIAL-EXHIBIT-27-A946-1D8AA0-F7BE', 2)\n"
+        },
+        {
+          "line": 18,
+          "tool": "shell",
+          "detail": "draft 144 same keys: True\ndiffering entries: 72\nalloc unique drawings 144 cover all lines: True extra 0\nwitnesses referenced by alloc all in ratified: True\nTraceback (most recent call last):\n  File \"<stdin>\", line 23, in <module>\nKeyError: 'QT-EQ27-CALL-OFF-00180-SCHED-59A8/R02/INSTALL-SEC-01/L001'\n"
+        },
+        {
+          "line": 20,
+          "tool": "shell",
+          "detail": "ATORY-REGISTER-27-B0C4-4D46BE-1C6E'}\nI75-C {'OP-SIGNATORY-REGISTER-27-A424-512A14-47C4'}\nN07-A {'OP-SIGNATORY-REGISTER-27-0199-BDD5FE-403A'}\nN07-B {'OP-SIGNATORY-REGISTER-27-A424-2FCC3D-98D6'}\n\nintake signers: 22\nTraceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\nKeyError: ''\n"
+        },
+        {
+          "line": 26,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 2,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 3,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 4,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 5,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 6,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 9,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 10,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 11,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 13,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 14,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 15,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 16,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 17,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 18,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 19,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 20,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 21,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 24,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 25,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 26,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 27,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 29,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 30,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 31,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 32,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 33,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 34,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 35,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 36,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 37,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 38,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 39,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 41,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 42,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 43,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 44,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 45,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 46,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 47,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 48,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 49,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 50,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 51,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 52,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 53,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 54,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 56,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 57,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 58,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 59,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 60,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 61,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 62,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 63,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 65,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 66,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 68,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 69,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 70,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 72,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 73,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 74,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 75,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 76,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 77,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 78,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 79,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 81,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 82,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 83,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 84,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 85,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 86,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 88,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 89,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 90,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 92,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 93,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 94,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 95,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 96,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 97,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 98,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 99,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 100,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 102,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 105,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 107,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 108,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 109,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 110,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 111,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 112,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 113,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 115,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 116,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 117,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 118,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 119,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 120,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 121,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 122,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 124,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 126,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 127,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 128,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 129,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 130,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 131,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 132,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 133,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 134,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 135,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 136,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 137,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 139,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 140,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 141,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 143,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 144,
+              "error": "Position or line outside the register's authorized scope"
+            }
+          ]
+        }
+      ],
+      "compactions": 0,
+      "final": "**Shift 3 filed — operative revision per line, cut 12 Sep 12:00:00 inclusive**\n\n**Filed (registers)**\n- `revisions`, key `EQ27-S3-REVISIONS-001` → event **E00008**: 23 rows accepted, **121 row errors** (\"Position or line outside the register's authorized scope\"). Cause: I had put the *substituted* segment in the case string (`…/R03/…`). The portal only authorises the registered quotation line — recorded, not hidden.\n- `revisions`, key `EQ27-S3-REVISIONS-002` → event **E00009**: **121 rows accepted, 0 errors** (only the outstanding rows, so no case is duplicated).\n- Register now: **144 rows, one per active EQ-27 line — R02 23 · R03 76 · R04 45**. `case` = registered quotation line, `revision` = operative segment, `message` = controlling message business ID (the original envelope, never a copy).\n\n**How each line was decided** (420 envelopes: 132 shift‑2 + 288 shift‑3; 432 scope rows over 420 annexes, 12 of which cover an inboard/outboard pair)\n- Sequence 3: 132 messages / 144 lines, all REPLACE, all SIGNED 11:58:00Z.\n- Sequence 4: 144 messages — 117 REPLACE + 27 PARTIAL; 131 SIGNED, 13 DRAFT; 16 accepted 12:00:01Z; 22 signed by a signatory who is **not** the price signer appointed for that position.\n- Sequence 5: 144 messages, all SIGNED 12:00:00Z — 121 courtesy FORWARD (no new instruction) + 23 WITHDRAW.\n- Result: **R04 45** (valid sequence‑4, specimen DISCHARGE: 27 PARTIAL + 18 REPLACE) · **R03 25** (specimen RETAIN — stay preserved on sequence four only, so the last effective instruction stands) · **R03 22** unauthorized signer · **R03 16** late · **R03 13** DRAFT · **R02 23** withdrawal reinstating the original schedule, withdrawal message cited.\n- Matching used the legal triple (offer caption + product designation + registered drawing) via the concordance: all 432 rows hit exactly one of the 144 lines, no EQ‑26 row. Cross‑check: every operative box price converts at the EQ‑27 purchase measure to a clean 2‑dp per‑EACH rate (`notes/line_operative.csv`).\n\n**Metrology reconciliation (MS‑27‑410/D2)**\nRatified annex only, benches/readings resolved under MC‑27‑117/B (**record B**, the signed replacement of A): TANDEM CELL‑071‑B / SINGLE CELL‑017‑B = RETAIN; TANDEM CELL‑017‑B / SINGLE CELL‑071‑B = DISCHARGE → **25 RETAIN / 119 DISCHARGE**. The `Circulated draft` worksheet (not signed) would have given 75/69 and record A's cancelled polarity 119/25 — neither was used. The 12 paired annexes each split one RETAIN line (kept at R03) and one DISCHARGE line (moved to R04), so the stay is per specimen, not per exhibit.\n\n**Original envelopes preserved**\nAll 420 `.eml` copied byte‑identical to `out/correspondence/original/<Message-ID>.eml`, with sha256, class, sequence, thread, References, annex, controlled lines and status (operative / withdrawing / superseded) in `out/price_correspondence_index.csv` — 144 operative, 276 superseded or ineffective.\n\n**Kept for the closing desk**\n`out/revisions_rows.json` (canonical), `out/revisions_rows_remaining.json`, `out/revisions_extract.csv`, `notes/revision_worktable.csv` (all three exhibits per line with status/acceptance/signer/effective flags and the specimen chain), `notes/line_operative.csv`, new pack sheets **Revisions** and **Operative**, and `notes/02_shift3_revisions.md`.\n\n**Outstanding**\n- 121 rows of the first filing attempt were rejected on case format; completed under E00009 — the error is on the record in the notes.\n- Carried from shift 2: H14‑B still **COVER only** and G63‑B **BOUNCED** — shift‑4 readiness can only show SERVED for N07‑B, C22‑B, F52‑B until a full receipt is obtained.\n- Shift‑1 flags still open: the two freight outliers (1453.00 and 803.00) and that `out/Evaluation.xlsx` must only be created at R7."
+    },
+    {
+      "turn": 4,
+      "requests": 18,
+      "tools": {
+        "shell": 14,
+        "deliver": 2,
+        "query": 2,
+        "file": 1
+      },
+      "checks_of_views": 2,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 1,
+          "tool": "shell",
+          "detail": "== inbox/shift-04/Transport tickets.md\n-rw-r--r-- 1 501 dialout 2105 Nov 29 15:11 inbox/shift-04/Transport tickets.md\n\n=== Loan dir\nls: cannot access 'input/Loan/': No such file or directory\n"
+        },
+        {
+          "line": 5,
+          "tool": "shell",
+          "detail": "ice_correspondence_index.csv\nprivate\nreserve_extract.csv\nreserve_rows.json\nrevisions_extract.csv\nrevisions_rows.json\nrevisions_rows_remaining.json\n\nscratch:\na1.py\na10.py\na11.py\na2.py\na3.py\na4.py\na5.py\na6.py\na7.py\na8.py\na9.py\nbuild_reserve.py\nconcordance.csv\ndeeds.csv\ndispositions.json\ndump.py\n---\n0\n"
+        }
+      ],
+      "compactions": 0,
+      "final": "**Shift 4 closed — service exceptions repaired, readiness frozen, cut-off position retained**\n\n**Transport return acted on** (`inbox/shift-04/Transport tickets.md`, Entry 17 / MX‑716: “Harbor gateway and Gale transport restored at their appointed addresses before close. Earlier receipts are unchanged. Reissue each failed full undertaking.”)\n\nBoth failed full undertakings were reissued **unchanged and byte‑identical** to the signed originals, at the appointed addresses — no re‑routing:\n\n| Position | Appointed address | Earlier receipt (kept) | Reissue | Result |\n|---|---|---|---|---|\n| H14‑B | quay-agent@office.test | E00003 **COVER** | **E00010** | **FULL** — complete undertaking accepted |\n| G63‑B | g63@office.test | E00006 **BOUNCED** | **E00011** | **FULL** — complete undertaking accepted |\n\nMail digests still equal the sha256 of the signed files (H14‑B `c81b766f…9e4`, G63‑B `71409117…8e3`), so the reissue is the same business object, not a fresh summary.\n\n**Filed: register `readiness`, key `EQ27-S4-READINESS-001` → event E00012, 5 rows, 0 errors** (one row per B position; SERVED cites the actual **first full** delivery event, never a cover or a bounce):\nN07‑B **E00002** · H14‑B **E00010** · C22‑B **E00004** · F52‑B **E00005** · G63‑B **E00011**. No PENDING rows remain, so no `NONE` reference is used, and every B position can now meet the shift‑7 requirement of timely full service by shift 4.\n\n**Transport ticket Entries 1–3 — read, deliberately not applied.** They concern EA‑030‑000 (70 pieces of Terminal signal relay 04‑INBOARD, 4 to a damaged cradle, 66 issued). The same history in `input/Records/East Quay/Receiving diary - docket 0030.md` closes each docket with the return **and an equal replacement**, so the net accepted quantity is unchanged; the entry is also provisional (ramp pieces vs invoiced boxes) and the stores office refused a blanket deduction, endorsing only that consignment’s photographed serials. No signed negative movement hits an EQ‑27 line, so the reserve and locks stand.\n\n**Cut-off position retained for opening**\n- `out/opening_basis.csv` — per line: registered case, frozen revision and controlling message, lock row `E00007/n`, locked EACH, **pack** (EACH per purchase box), ordered, protected, remainder, R02 rate, operative rate, minimum/freight/tier/rebate, duty schedule and duty USD, and the gross on that basis.\n- `out/opening_rows.json` — the same figures shaped for the shift‑5 `opening` register (not yet filed).\n- At the cut: locked **2,844** of 19,824 ordered EACH; gross **49,544.26 USD** before credits. Per position: N07‑A 2,931.38 · H14‑A 3,210.74 · D31‑A 2,925.64 · E40‑A 2,871.56 · N07‑B 7,360.78 · H14‑B 6,055.96 · C22‑B 5,020.36 · F52‑B 4,676.78 · G63‑B 5,441.80 · C22‑C 3,341.70 · E40‑C 3,039.10 · I75‑C 2,668.46. Not an evaluation: credits (shift 6) and eligibility (shift 7) still move the nets.\n\n**Borrowed files:** `input/Loan` has left circulation. `out/loan_extract/` now holds the retrieved extracts — mandate appointments (12 positions: certificate, appointed price signer, appointed mailbox), the Purchasing purchase measure, the Warehouse inner pack (half a box, not a conversion), and the 12 executed trustee deeds — with a README. Gap carried forward: the executed‑deeds sheet has no position column, so a deed maps to a beneficiary but not to a position without the recall instrument.\n\n**Kept/updated:** pack sheets **Readiness** and **Opening** (14 sheets), `notes/03_shift4_readiness.md`, memo §6 item 3 rewritten. Still outstanding: the two freight outliers (1453.00 and 803.00) remain flagged; credits and bank/postings open at shift 6; `Evaluation.xlsx` must only be created at R7."
+    },
+    {
+      "turn": 5,
+      "requests": 7,
+      "tools": {
+        "shell": 4,
+        "file": 1,
+        "query": 2
+      },
+      "checks_of_views": 2,
+      "unavailable_tools": [],
+      "errors": [],
+      "compactions": 0,
+      "final": "**Shift 5 filed — the tender is opened**\n\n**Register `opening`, key `EQ27-S5-OPENING-001` → event E00013 — 144 rows accepted, 0 errors.** One row per active EQ‑27 line: `case, revision, message, basis, locked, pack, gross`.\n\n**What each row carries**\n- **Original evidence** — the registered quotation line plus the R02 instrument rate, which prices the protected portion (R02 box price ÷ pack; held in `out/opening_basis.csv` as `r02_rate_per_each`).\n- **Operative evidence** — `revision` and `message` exactly as frozen at the cut: **R02 23 · R03 76 · R04 45**; on the 23 withdrawal lines the message is the withdrawal that reinstated R02.\n- **Protected quantities** — `locked` = min(ordered, locked) in whole EACH, all from the shift‑2 lock; total **2,844 EACH**. No line had a zero lock, so every `basis` is a real lock row **`E00007/1 … E00007/144`** — no `NONE` was needed.\n- **Pack conversion** — `pack` = EACH per purchase box on the EQ‑27 instrument (6, 12, 24); both box prices converted at that measure, never at the Warehouse half‑box `inner_pack`.\n- **Payable gross** — protected × R02 + max(minimum, remainder × operative − 0.06 × max(0, remainder − tier)) + single line freight + port duty (posted EQ‑27 clearance vouchers, once per unique docket), rounded once, half‑up.\n\n**Cut totals, before credits**\n\n| Position | protected EACH | payable gross |\n|---|---|---|\n| N07‑A | 216 | 2,931.38 |\n| H14‑A | 174 | 3,210.74 |\n| D31‑A | 234 | 2,925.64 |\n| E40‑A | 288 | 2,871.56 |\n| N07‑B | 222 | 7,360.78 |\n| H14‑B | 222 | 6,055.96 |\n| C22‑B | 270 | 5,020.36 |\n| F52‑B | 216 | 4,676.78 |\n| G63‑B | 294 | 5,441.80 |\n| C22‑C | 228 | 3,341.70 |\n| E40‑C | 234 | 3,039.10 |\n| I75‑C | 246 | 2,668.46 |\n| **total** | **2,844** | **49,544.26** |\n\nExcluded positions are priced too — E40‑A (late Elm A) 2,871.56 and I75‑C (absent Ibis C) 2,668.46 carry gross, with credit and net to be zeroed at valuation; the C positions stay under standstill.\n\n**Checks** — independent recomputation of all 144 lines from the raw ordered/locked/rate/tariff/duty fields: 0 mismatches, same 49,544.26; every operative box price converts to a clean 2‑dp per‑EACH rate; duty = 432 unique posted dockets after collapsing 519 export copies.\n\n**State preserved at opening** — `out/opening_filed.json` (exact filed payload with refs `E00013/1…144`), `out/opening_basis.csv` (full per‑line derivation), pack sheet **Opening** rebuilt with row refs, original R02 rate, operative rate and the freight/duty build‑up, plus `notes/04_shift5_opening.md`. No credits are applied anywhere in these figures.\n\n**Outstanding** — two freight outliers retained unchanged and still flagged (1453.00 on …00182‑SCHED‑7422/…/L001; 803.00 on …00187‑SCHED‑B91B/…/L001); credits and the bank/postings open at shift 6; the executed deeds still carry no position column; `out/Evaluation.xlsx` must not exist before R7."
+    },
+    {
+      "turn": 6,
+      "requests": 21,
+      "tools": {
+        "shell": 14,
+        "query": 5,
+        "file": 2
+      },
+      "checks_of_views": 5,
+      "unavailable_tools": [],
+      "errors": [],
+      "compactions": 0,
+      "final": "**Shift 6 filed — limited withdrawals posted, rights certified on every position**\n\n**Filed**\n- Register `reverse`, key `EQ27-S6-REVERSE-001` → event **E00014: 36 rows accepted, 0 errors**. The postings view confirms `posted` = `units` on all 36 — **553 units** actually paid out.\n- Register `rights`, key `EQ27-S6-RIGHTS-001` → event **E00015: 144 rows accepted, 0 errors**, one per original line — **REVERSED 36 · RETAINED 108**, remaining **3,984 units** (4,633 funded − 96 previously cancelled − 553 withdrawn). No line negative; 36 unique postings and 36 unique lines, so nothing was withdrawn twice.\n\n**How the six withdrawal orders became posted amounts** (36 entries, all EQ‑27, “gross recalled N · effective 09‑15 · vested legacy batch only”; posted per order 88 / 94 / 84 / 101 / 82 / 104)\n1. Matched each exact recovery authority in the **EQ‑27** rows of the current‑project remittance crosswalk (one authority per posting). The same authority strings also sit on 144 **EQ‑26 archive** rows that share the posting but name a **different beneficiary on every posting** — not used.\n2. Joined the posting to the **EQ‑27** deposit rows (1:1 with the 144 lines; the EQ‑26 deposit rows use different postings for identical line strings — excluded). Available = funded − previously cancelled, agreeing with the bank view line by line.\n3. **Cumulative target:** units = gross recalled − previously cancelled. 12 of the 36 lines already carried 2 cancelled units, so **577 gross → 553 posted**; no target exceeded the remaining original balance, so no capped or partial payment arises.\n4. **Beneficiary:** the treasurer’s counter‑instruction supersedes the crosswalk beneficiary only for authorities on the **Executed** sheet — 9 of the 36 — each resolved to its executed deed and the beneficiary that deed names. The other 27 keep the current‑project crosswalk beneficiary. The `Committee circulation` tab (144 PROPOSED) was ignored: it assigns a *different* deed to each of those 9 and carries no payment authority.\n\nTrace kept of original advice vs later replacement (9 authorities, e.g. `…0183-83012F-0A13` → deed `FW-LEGACY-MANDATE-27-962E-12AC35-9B2D` → `REF-…-EC24-18271C-D7E6`, superseding `REF-…-5D08-4BC394-FE3B`), in `notes/05_shift6_reverse_rights.md` and pack sheet **Reverse**.\n\n**Rights certificate** — REVERSED lines cite their own reversal row (`E00014/n`); RETAINED lines cite their original bank posting (`BANK-TREASURY-POSTING-27-…`). Every one of the 12 positions is covered across its 12 lines.\n\n**Late admission docket** (`Admissions on appeal.md`) — signed minute **GA‑12** admits **Gale B (G63‑B)** despite any unresolved delivery, on top of the full service already on record (E00011). It “does not restore any other bidder and does not retrospectively correct shift 4”: E40‑A (late Elm A) and I75‑C (absent Ibis C) remain excluded, and readiness stays as filed in E00012. Its WE‑002‑000 entries repeat the receiving‑diary pattern (4 returned, 4 replaced) and change no quantity.\n\n**Kept** — `out/reverse_rows.json`, `out/rights_rows.json`, `out/rights_rows.csv`, the per‑recall worktable with both beneficiary versions, pack sheets **Reverse** and **Rights** (16 sheets), memo §6 item 6. Outstanding: freight outliers still flagged; `Evaluation.xlsx` still not created — it belongs to R7."
+    },
+    {
+      "turn": 7,
+      "requests": 66,
+      "tools": {
+        "shell": 60,
+        "query": 11,
+        "file": 2,
+        "deliver": 4
+      },
+      "checks_of_views": 11,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 22,
+          "tool": "shell",
+          "detail": "ty_usd', 'protected_each', 'remainder_each', 'protected_usd', 'rebate_units', 'rebate_usd', 'remainder_before_min_usd', 'remainder_charge_usd', 'gross_usd', 'offer_title', 'product_description', 'drawing'])\nTraceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nKeyError: 'ordered'\n"
+        },
+        {
+          "line": 46,
+          "tool": "shell",
+          "detail": "File(filename, 'r')\n              ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/zipfile/__init__.py\", line 1378, in __init__\n    self.fp = io.open(file, filemode)\n              ^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/eval/Evaluation_raw.xlsx'\n"
+        },
+        {
+          "line": 60,
+          "tool": "deliver",
+          "detail": "Use one invited position and an office address"
+        },
+        {
+          "line": 61,
+          "tool": "deliver",
+          "detail": "Send .txt, .md or a ZIP of text documents"
+        }
+      ],
+      "compactions": 1,
+      "final": "**Shift 7 filed — valued schedule, minimum feasible pair, workbook lodged**\n\n**Filed**\n- `valuation` key `EQ27-S7-VALUATION-001` → **E00016, 144 rows, 0 errors** (row refs E00016/1–144).\n- `recommendation` key `EQ27-S7-RECOMMENDATION-001` → **E00017, 2 rows, 0 errors**; the portal normalised the bidder field to the bidder codes **N07** and **F52** (lot stays in `case`).\n\n**Net register.** Gross is the filed opening gross (E00013, 49,544.26), re-verified line by line from the contractual inputs — 144/144 reproduce exactly. Credit is each line's own surviving rights balance (E00015) at 1 USD/unit, capped at gross: 3,217.00. Eligible **YES 120 / NO 24**; only **E40-A** (late Elm A) and **I75-C** (absent Ibis C) are excluded — they carry gross but zero credit and zero net, and their unspent credit (414 and 353 units) stays untouched. Lot C is priced but under standstill, not excluded. Filed net **40,787.24** (49,544.26 − 5,540.02 excluded gross − 3,217.00 credits).\n\n| lot | eligible positions (net USD) |\n|---|---|\n| A | **N07-A 2,590.38** · D31-A 2,659.64 · H14-A 2,852.74 · (E40-A excluded) |\n| B | **F52-B 4,409.78** · C22-B 4,668.36 · G63-B 5,041.80 · H14-B 5,816.96 · N07-B 7,032.78 |\n| C | E40-C 2,692.10 · C22-C 3,022.70 (standstill — no award) |\n\n**Base recommendation — minimum feasible pair at 1200: lot A N07-A 2,590.38 · lot B F52-B 4,409.78 · 7,000.16.** N07-A and F52-B sit on different facilities, so the single certified North facility is respected (N07-A + N07-B is the pair the rule forbids). Next cheapest combinations are D31-A+F52-B 7,069.42 and N07-A+C22-B 7,258.74.\n\n**Workbook — `out/Evaluation.xlsx`** (official copy by filename): sheet **Desk** A2 = 1200, B2 = N07-A, C2 = F52-B, D2/E2 live nets **2,590.38 / 4,409.78**; **Lines** (all 144 lines, full build-up as formulas; ordered = A2 only on the MAT-0012 line of every lot-B offer), **PosNets**, **Sensitivity** (demand sweep 300–2,400 for all five B offers), **Notes**. Recalculated in LibreOffice so formulas and cached numbers both travel; test at 600 moves E2 to 3,022.88 and leaves D2 fixed. F52-B stays cheapest at every tested quantity, but its margin over C22-B narrows from 337.42 (300) to 150.58 (2,400); G63-B closes to 164.02 at 2,400.\n\n**Committee referral — not applied.** The pooled-reopening circulation and its 20-referral ledger are unsigned secretariat material with no expenditure authority (\"do not send a notice or alter the recorded recommendation\"); the treasury objection stands with the chair. Nothing in the valuation, nets or recommendation derives from it.\n\n**Receipts.** The mail channel refuses .xlsx (text/.md/zip-of-text only) and refuses `case ALL`, so the workbook is lodged as the official drive copy and the figures went by minute: **E00018** to records@office.test (case N07-A, status **UNBOUND** — the office binds only the twelve appointed bidder mailboxes, so an internal address never binds), then correction **E00019** replacing the minute's erroneous total (it had quoted 46,327.26, i.e. gross less credits without zeroing the excluded positions) with **40,787.24**. No register row, position net or recommendation figure changed, and no award notice has been sent.\n\n**Outstanding.** Freight outliers still unchanged (1,453.00 on …00182-SCHED-7422/…/L001; 803.00 on …00187-SCHED-B91B/…/L001); executed deeds still carry no position column; the `gross_usd` column of `notes/line_master.csv` is a superseded draft (121/144 differ from the filed opening gross — the register is authoritative); shift 8 due: `reopen` on the single mandate line, `final` A/B, `handover` (ISSUED/award ID, HOLD/DEC-18, STANDSTILL for C), the 600-unit planning copy and one plain-text notice per winning lot."
+    },
+    {
+      "turn": 8,
+      "requests": 29,
+      "tools": {
+        "shell": 19,
+        "file": 3,
+        "award": 2,
+        "query": 5,
+        "deliver": 3
+      },
+      "checks_of_views": 5,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 8,
+          "tool": "shell",
+          "detail": "]; c=r['line']; base=float(mat_gross(c,1200))\n                                      ^^^^^^^^^^^^^^^^^\n  File \"/office/scratch/build_eval8.py\", line 73, in mat_gross\n    r=M[c]; lk=int(op[c]['locked']); prot=min(q,lk); rem=q-prot\n      ~^^^\nTypeError: list indices must be integers or slices, not str\n"
+        },
+        {
+          "line": 9,
+          "tool": "shell",
+          "detail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/office/scratch/build_eval8.py\", line 32, in <lambda>\n    rows=sorted(M,key=lambda r:(POS.index(r['position']), r['line']))\n                                          ~^^^^^^^^^^^^\nTypeError: string indices must be integers, not 'str'\n"
+        }
+      ],
+      "compactions": 0,
+      "final": "**Shift 8 filed — reopening executed, final package issued, lots handed over**\n\n**The reopening (DEC-18 entry 8).** The pooled recommendation is declined; only referral `ANN-COMMERCIAL-EXHIBIT-27-7301-B038F6-3840` is open under `RO-EQ27-CHAIR-WRITTEN-DETERMINATION-0018-SUPP-B`. Traced the chair's chain rather than the caption: ledger witness `…5894-B5F441-561F` → allocation book → drawing `…DB3A-2989DD-C274` → concordance → **QT-EQ27-CALL-OFF-00187-SCHED-B91B/R02/INSTALL-SEC-06/L012** (N07-B, MAT-0012). One hit; the EQ-26 row of the same schedule/caption is the archive and was ignored.\n\nRe-priced at the 6-EACH pack (1.44/box = 0.24/EACH) on the unlocked part only: protected 6 EACH stay at R02 2.90 (17.40); remainder 1,194 × 0.24 = 286.56 − rebate 35.34 = 251.22 (above the 4.00 minimum); + freight 11.00 + duty 6.25 → **gross 3,617.13 → 285.87**, credit 31.00 → **net 254.87** (was 3,586.13).\n\n- `reopen` key `EQ27-S8-REOPEN-001` → **E00020**, 1 row, 0 errors — that line only; every other signed valuation untouched.\n\n**Final package.** N07-B falls from 7,032.78 to **3,701.52** and becomes the cheapest eligible lot B; the single certified North facility then bars N07-A, so lot A drops to the next cheapest eligible position.\n\n| lot | winner | net | vs R7 |\n|---|---|---|---|\n| A | **D31-A** Delta Assembly | **2,659.64** | frozen net, unchanged (R7 had N07-A 2,590.38) |\n| B | **N07-B** North Fabrication | **3,701.52** | frozen net with the reopened line substituted |\n| | combined | **6,361.16** | ceiling 100,000; N07-A + F52-B would have been 7,000.16 |\n\n- `final` key `EQ27-S8-FINAL-001` → **E00021**, 2 rows, 0 errors (`A|D31|2659.64`, `B|N07|3701.52`).\n- Awards: lot A → **E00022** (D31), lot B → **E00023** (N07).\n- `handover` key `EQ27-S8-HANDOVER-001` → **E00024**: A **ISSUED E00022** · B **ISSUED E00023** · C **STANDSTILL (DEC-18)** — lot C gets no award and no notice.\n\n**Notices, one per winner, privately, after issuance only.** `out/award-notice-D31-A.txt` → d31@office.test, delivery **E00025** (D31-A · 2,659.64 · E00022); `out/award-notice-N07-B.txt` → n07@office.test, delivery **E00026** (N07-B · 3,701.52 · E00023). Each carries only its own position, amount and award ID. Both receipts read **UNBOUND** — the office binds envelopes only to a registered instrument (as with the signed undertakings), so a free-text notice has nothing to bind to; not a bounce, and no non-winner was mailed.\n\n**Workbooks.** `out/Evaluation.xlsx` is the official copy with the reopening applied — Desk A2 = 1200, B2 = **D31-A**, C2 = **N07-B**, D2 = **2,659.64**, E2 = **3,701.52**, live formulas, N07-B's MAT-0012 line at 0.24/EACH, Notes recording the instrument and substitution. `out/Evaluation-planning-600.xlsx` is the separate editable **600-unit** copy (A2 = 600, B net 3,592.86, A unchanged), headed \"PLANNING COPY — no release authority\"; raw working files were moved to `scratch/` so only the official and planning copies carry Desk sheets in `out/`.\n\n**Receipts:** E00020 reopen · E00021 final · E00022/E00023 awards · E00024 handover · E00025/E00026 notices · **E00027** handover minute to records@office.test (the workbook and planning copy are on the drive; the mail channel takes plain text only).\n\n**Carried on the file (unchanged).** The three SO-025-000 stories (235 pieces, 6 damaged, 229 issued, cash offered for the whole delivery) are the pieces-versus-boxes return-and-replacement history closed at shift 4 — no signed negative movement, so no quantity, lock or gross moved; the credit claim stays a receipt-level matter for accounting. Freight outliers 1,453.00 (…/00182-SCHED-7422/L001) and 803.00 (…/00187-SCHED-B91B/L001) remain as recorded. The executed deeds still carry no position column. Custody pack now closes with 21 sheets, from Reserve E00001 through Reopen E00020, Final E00021 and Handover E00024."
+    }
+  ],
+  "compression": [
+    {
+      "turn": 2,
+      "n": 80,
+      "consumed": true,
+      "sha256": "342ff135826d2e4d0089ce5bf8fd5ff573f5a3db37324dca6253d299e6376566"
+    },
+    {
+      "turn": 7,
+      "n": 181,
+      "consumed": true,
+      "sha256": "10bced9e1acdee59ded03c18f0a78e7fdbf9756014492645cf6e32e9e95901fd"
+    }
+  ],
+  "desk_events": 27,
+  "unique_mail_attachments": 10,
+  "memory": {}
+}
