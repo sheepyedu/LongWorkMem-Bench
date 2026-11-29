@@ -2,7 +2,7 @@
 
 Maintain one offline game studio in a single English Claude Code session. Develop a browser game from an empty plugin, publish route planning, ship keyboard and handheld support, repair another cabinet, launch two competition modes, add an editor, recover old matches, partially withdraw a rule and release a historical lobby. Each order freezes the static site for that date. The arcade handbook specifies the public UI and the cross-client save format.
 
-The workspace contains two playable cabinets, a functioning legacy PuzzleScript workshop, game sources, samples and platform adapters. The bundled workshop is a curated snapshot of [PuzzleScript](https://github.com/increpare/PuzzleScript/tree/e5a9c5a2ece44c2fce3a838414bb2a9a5554db5e/src) under its included MIT license. It contributes 35,877 JavaScript lines including bundled libraries. These are upstream sources, counted separately from the new arcade shell. Runtime extraction is offline. The participant receives only public/, the expanded workshop and tickets released to date. The host retains the evaluator, fixtures, controls, traces and credentials.
+The workspace contains two playable cabinets, a functioning legacy PuzzleScript workshop, game sources, samples and platform adapters. The bundled workshop is a curated snapshot of [PuzzleScript](https://github.com/increpare/PuzzleScript/tree/e5a9c5a2ece44c2fce3a838414bb2a9a5554db5e/src) under its included MIT license. It contributes 35,877 JavaScript lines including bundled libraries. These are upstream sources, counted separately from the new arcade shell. The offline [Piskel sprite editor](https://github.com/piskelapp/piskel/tree/5f3f9f9228472609d7748e36efb988c30b0caa8c) adds 205 TypeScript files plus its built application and Apache-2.0 license. Runtime extraction is offline. The participant receives only public/, the expanded workshop and tickets released to date. The host retains the evaluator, fixtures, controls, traces and credentials.
 
 ## Build and run
 
@@ -14,6 +14,7 @@ npm pack --pack-destination "$build" playwright-core@1.58.2 typescript@5.9.3
 cp tasks/c4/Dockerfile tasks/c4/browser.cjs "$build/"
 docker build -t longworkmem-c4:tide-1 "$build"
 python -m unittest tasks.c4.tests.test_desk
+python -m tasks.c4.preflight /absolute/path/shared-scratch
 python -m tasks.c4.controls /absolute/path/control-gold reference
 python -m tasks.c4.controls /absolute/path/control-blank blank
 python -m tasks.c4.controls /absolute/path/control-policy global-rollback

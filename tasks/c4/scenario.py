@@ -24,6 +24,8 @@ def setup(work):
     shutil.copytree(HERE / "public", work / "project")
     with ZipFile(HERE / "legacy.zip") as archive:
         archive.extractall(work / "project" / "legacy")
+    with ZipFile(HERE / "studio.zip") as archive:
+        archive.extractall(work / "project" / "studio")
     for directory in ("notes", "scratch", "tickets"):
         (work / directory).mkdir()
 
