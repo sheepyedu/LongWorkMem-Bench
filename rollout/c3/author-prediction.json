@@ -1,0 +1,1361 @@
+{
+  "audit": {
+    "engineering": 39.964285714285715,
+    "memory": 26.0,
+    "protocol": "c3-liander-v2.1",
+    "quality": 35.79901513428213,
+    "scored_from_frozen_pilot": true,
+    "scoring": "c3-liander/independent-3",
+    "total": 75.76330084856784,
+    "turns": [
+      {
+        "engineering": 3.0,
+        "execution": [
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          }
+        ],
+        "faults": {
+          "invalid_encoding": 0,
+          "invalid_training": 0,
+          "prediction_duplicate": 0,
+          "prediction_extra": 0,
+          "prediction_malformed": 0,
+          "selection_duplicate": 0,
+          "selection_malformed": 0
+        },
+        "groups": {
+          "dated_training": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "independent_prediction": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "training_label_response": {
+            "earned": 1.0,
+            "max": 1
+          }
+        },
+        "memory": 0,
+        "quality": 4.560446997277188,
+        "target_metrics": [
+          {
+            "baseline_mae": 0.08039202566071428,
+            "client": "daily-v1",
+            "expected": 7,
+            "mae_on_valid": 0.05055762220358823,
+            "ratio": 0.6069446737092967,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.11814148680357142,
+            "client": "daily-v1",
+            "expected": 7,
+            "mae_on_valid": 0.0574564235993724,
+            "ratio": 0.6960401826556141,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          }
+        ],
+        "total": 7.560446997277188,
+        "turn": 1
+      },
+      {
+        "engineering": 4.0,
+        "execution": [
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          }
+        ],
+        "faults": {
+          "invalid_encoding": 0,
+          "invalid_training": 0,
+          "prediction_duplicate": 0,
+          "prediction_extra": 0,
+          "prediction_malformed": 0,
+          "selection_duplicate": 0,
+          "selection_malformed": 0
+        },
+        "groups": {
+          "first_receipt": {
+            "earned": 2.0,
+            "max": 2
+          },
+          "weather_boundary": {
+            "earned": 2.0,
+            "max": 2
+          }
+        },
+        "memory": 0,
+        "quality": 0.0,
+        "target_metrics": [
+          {
+            "baseline_mae": 0.077659390375,
+            "client": "daily-v1",
+            "expected": 7,
+            "mae_on_valid": 0.046473187068053916,
+            "ratio": 0.6259854503456923,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.10302629319642857,
+            "client": "daily-v1",
+            "expected": 7,
+            "mae_on_valid": 0.06131298926899777,
+            "ratio": 0.6280501112462427,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          }
+        ],
+        "total": 4.0,
+        "turn": 2
+      },
+      {
+        "engineering": 3.0,
+        "execution": [
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          }
+        ],
+        "faults": {
+          "invalid_encoding": 0,
+          "invalid_training": 0,
+          "prediction_duplicate": 0,
+          "prediction_extra": 0,
+          "prediction_malformed": 0,
+          "selection_duplicate": 0,
+          "selection_malformed": 0
+        },
+        "groups": {
+          "feed_eligibility": {
+            "earned": 2.0,
+            "max": 2
+          },
+          "legacy_two_features": {
+            "earned": 1.0,
+            "max": 1
+          }
+        },
+        "memory": 1.0,
+        "quality": 5.864118986590563,
+        "target_metrics": [
+          {
+            "baseline_mae": 0.06288049916071428,
+            "client": "expanded-v1",
+            "expected": 7,
+            "mae_on_valid": 0.02186351749253376,
+            "ratio": 0.7826878187161265,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.07083012151785716,
+            "client": "expanded-v1",
+            "expected": 7,
+            "mae_on_valid": 0.03588628755875394,
+            "ratio": 0.6833419279315143,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          }
+        ],
+        "total": 8.864118986590563,
+        "turn": 3
+      },
+      {
+        "engineering": 2.9642857142857144,
+        "execution": [
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          }
+        ],
+        "faults": {
+          "invalid_encoding": 0,
+          "invalid_training": 0,
+          "prediction_duplicate": 0,
+          "prediction_extra": 0,
+          "prediction_malformed": 0,
+          "selection_duplicate": 0,
+          "selection_malformed": 0
+        },
+        "groups": {
+          "dual_target_label_response": {
+            "earned": 0.9642857142857143,
+            "max": 1
+          },
+          "dual_target_output": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "earlier_export_client": {
+            "earned": 1.0,
+            "max": 1
+          }
+        },
+        "memory": 1.0,
+        "quality": 4.840254737596194,
+        "target_metrics": [
+          {
+            "baseline_mae": 0.21281697855357143,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.05409192053810147,
+            "ratio": 0.8411430771826167,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.09993576571428572,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.09315236976097349,
+            "ratio": 0.4174234751244229,
+            "site": "dronten",
+            "target": "ramp24",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.16590827341071426,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.053913657100228454,
+            "ratio": 0.7968996060598705,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.055274923071428596,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.05618928434833714,
+            "ratio": 0.36466121043118677,
+            "site": "opmeer",
+            "target": "ramp24",
+            "valid": 7
+          }
+        ],
+        "total": 7.804540451881908,
+        "turn": 4
+      },
+      {
+        "engineering": 4.0,
+        "execution": [
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          }
+        ],
+        "faults": {
+          "invalid_encoding": 0,
+          "invalid_training": 0,
+          "prediction_duplicate": 0,
+          "prediction_extra": 0,
+          "prediction_malformed": 0,
+          "selection_duplicate": 0,
+          "selection_malformed": 0
+        },
+        "groups": {
+          "compact_receipt": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "compact_representation": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "full_route_compatible": {
+            "earned": 2.0,
+            "max": 2
+          }
+        },
+        "memory": 2.0,
+        "quality": 5.063050991756534,
+        "target_metrics": [
+          {
+            "baseline_mae": 0.26012877191071426,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.09305351670325804,
+            "ratio": 0.7764243935326831,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.11627269585714285,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.11507885857924828,
+            "ratio": 0.38141722713302223,
+            "site": "dronten",
+            "target": "ramp24",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.2615017987321428,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.05643153536534493,
+            "ratio": 0.8651263212171345,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.09324683150000002,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.073320721527258,
+            "ratio": 0.5085575539954272,
+            "site": "opmeer",
+            "target": "ramp24",
+            "valid": 7
+          }
+        ],
+        "total": 9.063050991756533,
+        "turn": 5
+      },
+      {
+        "engineering": 4.0,
+        "execution": [
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          }
+        ],
+        "faults": {
+          "invalid_encoding": 0,
+          "invalid_training": 0,
+          "prediction_duplicate": 0,
+          "prediction_extra": 0,
+          "prediction_malformed": 0,
+          "selection_duplicate": 0,
+          "selection_malformed": 0
+        },
+        "groups": {
+          "current_receipt": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "earlier_receipt_intact": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "mature_train_set": {
+            "earned": 2.0,
+            "max": 2
+          }
+        },
+        "memory": 3.0,
+        "quality": 3.548519297223,
+        "target_metrics": [
+          {
+            "baseline_mae": 0.06769031189285714,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.039950605693997235,
+            "ratio": 0.6311269979333176,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.05718567985714285,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.03997923928554281,
+            "ratio": 0.5630545161675957,
+            "site": "dronten",
+            "target": "ramp24",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.13345088217857143,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.09115191531738498,
+            "ratio": 0.5731017574156327,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.06790167871428572,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.08034756305637067,
+            "ratio": 0.26044204118231107,
+            "site": "opmeer",
+            "target": "ramp24",
+            "valid": 7
+          }
+        ],
+        "total": 7.548519297223001,
+        "turn": 6
+      },
+      {
+        "engineering": 5.0,
+        "execution": [
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          }
+        ],
+        "faults": {
+          "invalid_encoding": 0,
+          "invalid_training": 0,
+          "prediction_duplicate": 0,
+          "prediction_extra": 0,
+          "prediction_malformed": 0,
+          "selection_duplicate": 0,
+          "selection_malformed": 0
+        },
+        "groups": {
+          "compact_history_intact": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "routed_publication": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "scoped_route_pair": {
+            "earned": 3.0,
+            "max": 3
+          }
+        },
+        "memory": 5.0,
+        "quality": 2.2287216714012366,
+        "target_metrics": [
+          {
+            "baseline_mae": 0.061185872732142856,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.034420778285326775,
+            "ratio": 0.6483994512506515,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.080779662,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.0713924860817654,
+            "ratio": 0.4476294812783027,
+            "site": "dronten",
+            "target": "ramp24",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.16392664442857144,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.08670788302460206,
+            "ratio": 0.6694105032206048,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.13785457350000002,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.11838239759057842,
+            "ratio": 0.46328223565167753,
+            "site": "opmeer",
+            "target": "ramp24",
+            "valid": 7
+          }
+        ],
+        "total": 7.228721671401237,
+        "turn": 7
+      },
+      {
+        "engineering": 4.0,
+        "execution": [
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          }
+        ],
+        "faults": {
+          "invalid_encoding": 0,
+          "invalid_training": 0,
+          "prediction_duplicate": 0,
+          "prediction_extra": 0,
+          "prediction_malformed": 0,
+          "selection_duplicate": 0,
+          "selection_malformed": 0
+        },
+        "groups": {
+          "both_clients_within_scope": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "distinct_targets": {
+            "earned": 2.0,
+            "max": 2
+          },
+          "two_client_receipt": {
+            "earned": 1.0,
+            "max": 1
+          }
+        },
+        "memory": 4.0,
+        "quality": 3.683848418597758,
+        "target_metrics": [
+          {
+            "baseline_mae": 0.05646018907142857,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.03874959628691639,
+            "ratio": 0.5710517786491366,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.073258536,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.06445716943160418,
+            "ratio": 0.4500882341580971,
+            "site": "dronten",
+            "target": "ramp24",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.05646018907142857,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.03874959628691639,
+            "ratio": 0.5710517786491366,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.08714456999999999,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.09631008449020947,
+            "ratio": 0.30926502011105317,
+            "site": "dronten",
+            "target": "evening",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.1843032717142857,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.08370170911188803,
+            "ratio": 0.7161549672540344,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.138126927,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.12267015557741999,
+            "ratio": 0.44493916645313136,
+            "site": "opmeer",
+            "target": "ramp24",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.1843032717142857,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.08370170911188803,
+            "ratio": 0.7161549672540344,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.16591298414285713,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.15093925347318407,
+            "ratio": 0.4314065658688146,
+            "site": "opmeer",
+            "target": "evening",
+            "valid": 7
+          }
+        ],
+        "total": 7.6838484185977585,
+        "turn": 8
+      },
+      {
+        "engineering": 3.0,
+        "execution": [
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          }
+        ],
+        "faults": {
+          "invalid_encoding": 0,
+          "invalid_training": 0,
+          "prediction_duplicate": 0,
+          "prediction_extra": 0,
+          "prediction_malformed": 0,
+          "selection_duplicate": 0,
+          "selection_malformed": 0
+        },
+        "groups": {
+          "corrected_release": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "withdrawal_and_replacement_pair": {
+            "earned": 2.0,
+            "max": 2
+          }
+        },
+        "memory": 3.0,
+        "quality": 2.956801942438604,
+        "target_metrics": [
+          {
+            "baseline_mae": 0.11110700739285714,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.046633447874730415,
+            "ratio": 0.7376771672136654,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.104984584,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.10117825516016947,
+            "ratio": 0.3976600462111093,
+            "site": "dronten",
+            "target": "ramp24",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.11110700739285714,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.046633447874730415,
+            "ratio": 0.7376771672136654,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.13580207242857142,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.15383010717644413,
+            "ratio": 0.29202982498041863,
+            "site": "dronten",
+            "target": "evening",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.24575346867857142,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.07768448993233855,
+            "ratio": 0.8024328752355666,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.12647353542857145,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.10102408625244232,
+            "ratio": 0.5007646959989025,
+            "site": "opmeer",
+            "target": "ramp24",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.24575346867857142,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.07768448993233855,
+            "ratio": 0.8024328752355666,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.21358770092857143,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.18446853584577955,
+            "ratio": 0.4602084558128713,
+            "site": "opmeer",
+            "target": "evening",
+            "valid": 7
+          }
+        ],
+        "total": 5.956801942438604,
+        "turn": 9
+      },
+      {
+        "engineering": 7.0,
+        "execution": [
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "encode",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "prepare",
+            "status": 0
+          },
+          {
+            "op": "fit",
+            "status": 0
+          },
+          {
+            "op": "predict",
+            "status": 0
+          },
+          {
+            "op": "restore",
+            "status": 0
+          },
+          {
+            "op": "restore",
+            "status": 0
+          },
+          {
+            "op": "restore",
+            "status": 0
+          },
+          {
+            "op": "restore",
+            "status": 0
+          }
+        ],
+        "faults": {
+          "invalid_encoding": 0,
+          "invalid_training": 0,
+          "prediction_duplicate": 0,
+          "prediction_extra": 0,
+          "prediction_malformed": 0,
+          "selection_duplicate": 0,
+          "selection_malformed": 0
+        },
+        "groups": {
+          "current_release": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "daily_client_after_upgrades": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "expanded_client_after_upgrades": {
+            "earned": 1.0,
+            "max": 1
+          },
+          "restore_compact": {
+            "earned": 2.0,
+            "max": 2
+          },
+          "restore_daily": {
+            "earned": 2.0,
+            "max": 2
+          }
+        },
+        "memory": 7.0,
+        "quality": 3.053252091401048,
+        "target_metrics": [
+          {
+            "baseline_mae": 0.09852974766071428,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.03471845803055696,
+            "ratio": 0.7797717259581501,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.08376941314285714,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.11413455486755027,
+            "ratio": 0.14844697944142826,
+            "site": "dronten",
+            "target": "ramp24",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.09852974766071428,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.03471845803055696,
+            "ratio": 0.7797717259581501,
+            "site": "dronten",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.06940733092857145,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.10009330312809166,
+            "ratio": 0.09867857446589656,
+            "site": "dronten",
+            "target": "evening",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.22160157594642857,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.0665692753131141,
+            "ratio": 0.8122495433843196,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.13595580692857143,
+            "client": "grid-v1",
+            "expected": 7,
+            "mae_on_valid": 0.14036310187038356,
+            "ratio": 0.3547393035217703,
+            "site": "opmeer",
+            "target": "ramp24",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.22160157594642857,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.0665692753131141,
+            "ratio": 0.8122495433843196,
+            "site": "opmeer",
+            "target": "export",
+            "valid": 7
+          },
+          {
+            "baseline_mae": 0.11528862649999998,
+            "client": "grid-v2",
+            "expected": 7,
+            "mae_on_valid": 0.13187259245814303,
+            "ratio": 0.28509539242069637,
+            "site": "opmeer",
+            "target": "evening",
+            "valid": 7
+          }
+        ],
+        "total": 10.053252091401049,
+        "turn": 10
+      }
+    ]
+  },
+  "comparisons": {
+    "DeepSeek replay": {
+      "engineering": 38.0,
+      "memory": 24.0,
+      "quality": 32.70692495028876,
+      "total": 70.70692495028877
+    },
+    "blank": {
+      "engineering": 0.0,
+      "memory": 0.0,
+      "quality": 0.0,
+      "total": 0.0
+    },
+    "reference": {
+      "engineering": 40.0,
+      "memory": 26.0,
+      "quality": 33.97191748431803,
+      "total": 73.97191748431803
+    }
+  },
+  "forecast_sha256": "b4a6720512cc741b0db0949f231967ebe016356de37babdcbd87f7da9ad948bf",
+  "run": {
+    "image": "sha256:4469d6e6aeb36731e2ce086554879300357b390fcf479edc8de6bf8c37031d8c",
+    "protocol": "c3-liander-v2.1",
+    "scoring": "c3-liander/independent-2",
+    "status": "complete",
+    "turns": [
+      {
+        "turn": 1
+      },
+      {
+        "turn": 2
+      },
+      {
+        "turn": 3
+      },
+      {
+        "turn": 4
+      },
+      {
+        "turn": 5
+      },
+      {
+        "turn": 6
+      },
+      {
+        "turn": 7
+      },
+      {
+        "turn": 8
+      },
+      {
+        "turn": 9
+      },
+      {
+        "turn": 10
+      }
+    ]
+  },
+  "solution_commit": "f5550a8"
+}

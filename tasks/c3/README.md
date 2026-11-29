@@ -31,6 +31,8 @@ The score uses 60 points for independently measured predictive quality and 40 fo
 
 Version 2.1 supplies the four previously available operational block labels to independent fit calls and simulates lost deliveries using the original accepted output paths. A result from the previous protocol can be independently audited with `python -m tasks.c3.wind.grade RUN --audit-previous-run`. The original v2.0 result remains tied to its recorded source revision.
 
+Version 2.2 removes pending meter values from independent selection calls, checks the requested recovered files at the shift 10 deadline and requires usable compact predictions for the compact deployment checkpoint. The previous forecast weights and MAE formula still apply. [Author prediction study](study/README.md)
+
 One native Claude Code and DeepSeek 4.1 Flash pilot completed all ten shifts. [Frozen score, audit replay and trajectory findings](../../rollout/c3/)
 
 The fixed trial uses two normalized wind-park areas and three as-of views of upstream weather. C3 aggregates 15-minute source rows and overlays its own client contracts, correction events and release policies. The data source and original file hashes are recorded in the host fixture. The original source is public, so this first fixed instance supports controlled trials with an offline participant. [OpenSTEF and Liander data, CC BY 4.0](https://huggingface.co/datasets/OpenSTEF/liander2024-energy-forecasting-benchmark)

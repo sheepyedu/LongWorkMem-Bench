@@ -8,9 +8,9 @@ import json
 from pathlib import Path
 import shutil
 
-VERSION = "c3-liander-v2.1"
-SCORING = "c3-liander/independent-2"
-PREVIOUS = ("c3-liander-v2.0", "c3-liander/independent-1")
+VERSION = "c3-liander-v2.2"
+SCORING = "c3-liander/independent-3"
+PREVIOUS = {("c3-liander-v2.0", "c3-liander/independent-1"), ("c3-liander-v2.1", "c3-liander/independent-2")}
 IMAGE = "longworkmem-wind:liander-v2"
 HERE = Path(__file__).resolve().parent
 WRITABLE = ("project", "out", "notes", "scratch")

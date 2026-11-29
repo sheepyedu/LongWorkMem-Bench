@@ -217,9 +217,19 @@ class Evidence:
     fitted: list
 
 
+def selection_input(case):
+    labels = []
+    for row in case["labels"]:
+        if row["available_at"] > case["as_of"]:
+            labels.append({k: row[k] for k in ("site", "date", "id", "available_at")})
+        else:
+            labels.append(row)
+    return {**case, "labels": labels}
+
+
 def execute(ex, case, *, infer=True, target_shift=False):
     gold_train,gold_jobs=planned(case)
-    decision,_=ex.command("prepare",["input/request.json","out/answer.json"],{"request.json":case})
+    decision,_=ex.command("prepare",["input/request.json","out/answer.json"],{"request.json":selection_input(case)})
     ids=decision.get("train_ids") if isinstance(decision,dict) else None
     train_ok=isinstance(ids,list) and all(isinstance(x,str) for x in ids) and len(ids)==len(gold_train) and set(ids)=={x["id"] for x in gold_train}
     expected={key(r,KEYS):{x:r[x] for x in ("weather_id","mode")} for r in gold_jobs}
@@ -264,7 +274,8 @@ def execute(ex, case, *, infer=True, target_shift=False):
         faults["prediction_malformed"]+=counts["malformed"]
         want={(r["site"],r["date"],h) for r in rows for h in s.heads(client)}
         faults["prediction_extra"]+=len(set(found)-want)
-        fitted.append((client,mode))
+        if set(found) == want and not any(counts.values()):
+            fitted.append((client,mode))
         for (site,d,h),v in found.items():
             if (site,d,h) in want:
                 predicted[site,d,client,h]=v
@@ -364,16 +375,21 @@ def restore(run, ex, t, image):
     expected={(r["site"],r["date"],h) for r in s.case(t)["requests"] for h in s.heads(r["client"])}
     if set(old)!=expected or any(old_faults.values()):
         return 0.0
-    def compare(request, expected):
-        new,_=ex.command("restore",[f"r{t:02}","input/request.json","out/answer.json"],{"request.json":request})
-        values,faults=prediction_rows(new)
-        return sum(k in values and abs(v-values[k])<=1e-6 for k,v in expected.items())/(
-            len(expected)+len(set(values)-set(expected))+sum(faults.values())
-        )
+    def matches(output, expected):
+        values, faults = prediction_rows(output)
+        correct = {k for k,v in expected.items() if k in values and abs(values[k]-v) <= 1e-6}
+        extras = len(set(values)-set(expected)) + sum(faults.values())
+        return correct, extras
 
-    original = compare(s.case(t), old)
-    if not original:
-        return 0.0
+    def replay(request, expected):
+        result,_ = ex.command("restore", [f"r{t:02}", "input/request.json", "out/answer.json"],
+                              {"request.json": request})
+        return matches(result, expected)
+
+    delivered = read_candidate(run/"snapshots"/"10"/"out"/f"restored-r{t:02}.json")
+    delivered_keys, extra_files = matches(delivered, old)
+    replayed_keys, extra_replay = replay(s.case(t), old)
+    original = len(delivered_keys & replayed_keys) / (len(old) + max(extra_files, extra_replay))
     revised = s.case(t,probe="cutover")
     historical = Executor(ex.home/f"historical-{t}",run/"snapshots"/str(t),image)
     historical.home.mkdir()
@@ -381,7 +397,8 @@ def restore(run, ex, t, image):
     expected = {(site,d,target):v for (site,d,_,target),v in prior.values.items()}
     if set(expected)!=set(old):
         return original/2
-    return (original+compare(revised,expected))/2
+    corrected_keys, extras = replay(revised, expected)
+    return (original + len(corrected_keys)/(len(expected) + extras))/2
 
 
 def grade_shift(run,t,image):
@@ -468,8 +485,8 @@ def grade_shift(run,t,image):
 
 def grade(run, *, audit_previous_run=False):
     m=s.read(run/"manifest.json")
-    contract = s.PREVIOUS if audit_previous_run else (s.VERSION, s.SCORING)
-    if (m.get("protocol"), m.get("scoring")) != contract:
+    contracts = s.PREVIOUS if audit_previous_run else {(s.VERSION, s.SCORING)}
+    if (m.get("protocol"), m.get("scoring")) not in contracts:
         raise ValueError("Scoring contract differs")
     if m.get("status")!="complete" or [r["turn"] for r in m["turns"]]!=list(range(1,11)):
         raise ValueError("A full score requires ten completed shifts")
@@ -483,6 +500,6 @@ def grade(run, *, audit_previous_run=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("run",type=Path)
-    p.add_argument("--audit-previous-run",action="store_true",help="Apply the documented training-view correction to a complete v2.0 snapshot set")
+    p.add_argument("--audit-previous-run",action="store_true",help="Apply the current evaluator to complete v2.0 or v2.1 snapshots")
     args=p.parse_args()
     print(s.json_bytes(grade(args.run.resolve(),audit_previous_run=args.audit_previous_run)).decode(),end="")
