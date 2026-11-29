@@ -214,6 +214,30 @@
       "lost_checks": 36
     },
     {
+      "control": "one standing supplier pair for all jobs at correctly recalculated available rates",
+      "score": 93.7083,
+      "groups": {
+        "service": 20.0,
+        "opening": 24.0,
+        "corrections": 18.0,
+        "evaluation": 17.708333,
+        "handover": 14.0
+      },
+      "lost_checks": 86
+    },
+    {
+      "control": "use standing beneficiaries including superseded payment mandates",
+      "score": 95.2708,
+      "groups": {
+        "service": 20.0,
+        "opening": 24.0,
+        "corrections": 14.666667,
+        "evaluation": 22.916667,
+        "handover": 13.6875
+      },
+      "lost_checks": 66
+    },
+    {
       "control": "complete bonded tender with no satellite work",
       "score": 54.0,
       "groups": {
