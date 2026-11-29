@@ -12,8 +12,9 @@ import subprocess
 import sys
 import time
 
-TASKS = ("w1", "w4", "c1", "c2", "s1", "s4")
-TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40)))
+TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5")
+TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38)))
+COMPACT_WINDOW = 200_000
 MODEL = "qwen38-flash-next-fp8"
 
 
@@ -42,6 +43,7 @@ def run_task(task, dest):
     key = "local-sglang"
     os.environ.update(DEEPSEEK_BASE_URL=base, DEEPSEEK_API_KEY=key,
                       QWEN_BASE_URL=base, QWEN_API_KEY=key)
+    os.environ["LWM_AUTO_COMPACT_WINDOW"] = str(COMPACT_WINDOW)
     if task == "w1":
         from tasks.w1 import pilot, advanced
         pilot.play(dest, "A", "docker", key, model=MODEL, url=url)
@@ -70,6 +72,13 @@ def run_task(task, dest):
         from tasks.s4.runtime import replay, run_claude_game
         run_claude_game(dest, key, url, IMAGE, model=MODEL)
         grade = replay(dest, IMAGE)
+    elif task == "s5":
+        from tasks.protocol import PUBLIC_SEED
+        from tasks.s5.run import run
+        run(dest, PUBLIC_SEED, model=MODEL, upstream=url, key=key)
+        grade = read(dest / "grade.json")
+        if not grade["complete"]:
+            raise ValueError("S5 tournament incomplete")
     save(dest / "grade.json", grade)
     points = grade.get("total", grade.get("score"))
     if grade.get("valid", True) is False or not isinstance(points, (int, float)) or not math.isfinite(points):
@@ -79,13 +88,16 @@ def run_task(task, dest):
 
 def jobs():
     for repeat in range(1, 17):
-        for i in range(6):
-            task = TASKS[(i + repeat - 1) % 6]
+        for i in range(len(TASKS)):
+            task = TASKS[(i + repeat - 1) % len(TASKS)]
             yield task, repeat
 
 
 def read_job(root, task, repeat):
     dest = root / task / f"{repeat:02}"
+    repaired = root / "recovery" / task / dest.name
+    if repaired.with_suffix(".json").is_file():
+        dest = repaired
     state = read(dest.with_suffix(".json"), {})
     grade = read(dest / "grade.json", {})
     manifest = read(dest / "manifest.json", {})
@@ -98,11 +110,14 @@ def read_job(root, task, repeat):
     turns = len(manifest.get("turns", manifest.get("calls", [])))
     if task == "s4":
         turns = sum("last_request" in row for row in manifest.get("blocks", []))
+    if task == "s5":
+        turns = read(dest / "partial.json", {}).get("completed", manifest.get("completed", 0))
     if status == "scored":
         turns = TURNS[task]
     return dict(task=task.upper(), repeat=repeat, status=status,
                 score=score if status == "scored" else None,
                 turns=turns, plannedTurns=TURNS[task],
+                compactWindow=state.get("compactWindow"), revision=state.get("revision"),
                 start=state.get("start"), end=state.get("end"))
 
 
@@ -124,17 +139,28 @@ def report(root):
                 updated=stamp(), summary=summary, runs=rows)
 
 
-def supervise(root, retry_setup=False):
+def window_failure(dest):
+    log = dest.with_suffix(".log")
+    if not log.exists():
+        return False
+    with log.open("rb") as stream:
+        stream.seek(max(0, log.stat().st_size - 4096))
+        tail = stream.read().decode(errors="replace")
+    return ("API Error: 400" in tail and "maximum context length of 262144 tokens" in tail
+            and "tokens for the completion" in tail)
+
+
+def supervise(root, retry_setup=False, recover_window=False):
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (root / "batch.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX if retry_setup else fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(lock, fcntl.LOCK_EX if retry_setup or recover_window else fcntl.LOCK_EX | fcntl.LOCK_NB)
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         batch = root / "batch.json"
-        if batch.exists() and read(batch)["revision"] != revision and not retry_setup:
+        if batch.exists() and read(batch)["revision"] != revision and not (retry_setup or recover_window):
             raise ValueError("Existing batch was started with a different revision")
         if not batch.exists():
             save(batch, dict(revision=revision, start=stamp()))
-        if retry_setup:
+        if retry_setup or recover_window:
             save(batch, {**read(batch), "recovery_revision":revision})
         def run(job):
             task, repeat = job
@@ -143,6 +169,17 @@ def supervise(root, retry_setup=False):
             dest = folder / f"{repeat:02}"
             state_path = dest.with_suffix(".json")
             previous = read(state_path, {})
+            if recover_window:
+                status = previous.get("status")
+                if status == "failed" and not window_failure(dest):
+                    return
+                if status not in (None, "failed", "queued"):
+                    return
+                folder = root / "recovery" / task
+                folder.mkdir(parents=True, exist_ok=True)
+                dest = folder / dest.name
+                state_path = dest.with_suffix(".json")
+                previous = read(state_path, {})
             if retry_setup:
                 if previous.get("status") != "failed" or next(dest.rglob("api-*.json"), None):
                     return
@@ -157,14 +194,15 @@ def supervise(root, retry_setup=False):
                     save(state_path, {**previous, "status":"interrupted", "end":stamp()})
                 return
             started = stamp()
-            save(state_path, dict(status="running", start=started))
+            metadata = dict(start=started, revision=revision, compactWindow=COMPACT_WINDOW)
+            save(state_path, dict(status="running", **metadata))
             with dest.with_suffix(".log").open("x") as log:
                 run_result = subprocess.run(
                     [sys.executable, "-u", "-m", "scripts.variance_batch",
                      "one", str(dest), "--task", task], stdout=log, stderr=subprocess.STDOUT
                 )
             save(state_path, dict(status="scored" if run_result.returncode == 0 else "failed",
-                                  start=started, end=stamp(), exit=run_result.returncode))
+                                  end=stamp(), exit=run_result.returncode, **metadata))
 
         with ThreadPoolExecutor(max_workers=8) as pool:
             pending = [pool.submit(run, job) for job in jobs()]
@@ -181,10 +219,13 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=("run", "status", "one"))
     parser.add_argument("path", type=Path)
     parser.add_argument("--task", choices=TASKS)
-    parser.add_argument("--retry-setup-failures", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--retry-setup-failures", action="store_true")
+    mode.add_argument("--recover-window", action="store_true",
+                      help="Wait for the current supervisor, retain completed slots and retry window failures in fresh directories")
     args = parser.parse_args()
     if args.command == "run":
-        supervise(args.path.resolve(), args.retry_setup_failures)
+        supervise(args.path.resolve(), args.retry_setup_failures, args.recover_window)
     elif args.command == "one":
         run_task(args.task, args.path.resolve())
     else:

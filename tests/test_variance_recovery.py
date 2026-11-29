@@ -1,0 +1,51 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import variance_batch as batch
+from tasks.s5.score import schedule
+
+
+class VarianceRecovery(unittest.TestCase):
+    def test_schedule_and_unscored_partial(self):
+        jobs = list(batch.jobs())
+        self.assertEqual(len(set(jobs)), 112)
+        self.assertEqual(len(jobs), 112)
+        self.assertEqual(batch.TURNS["s5"], len(schedule()))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dest = root / "recovery/s5/01"
+            dest.mkdir(parents=True)
+            batch.save(dest.with_suffix(".json"), {"status": "running"})
+            batch.save(dest / "partial.json", {"completed": 5, "total": None})
+            row = batch.read_job(root, "s5", 1)
+            self.assertEqual((row["turns"], row["plannedTurns"], row["score"]), (5, 38, None))
+            self.assertIsNone(batch.report(root)["summary"][-1]["variance"])
+
+    def test_only_window_failures_are_retried_and_original_is_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for task, status in (("w1", "failed"), ("c1", "scored"), ("c2", "failed")):
+                dest = root / task / "01"
+                dest.mkdir(parents=True)
+                batch.save(dest.with_suffix(".json"), {"status": status})
+                batch.save(dest / "grade.json", {"total": 41})
+                dest.with_suffix(".log").write_text("other error" if task != "w1" else
+                    "API Error: 400 maximum context length of 262144 tokens; 32000 tokens for the completion")
+            def run(args, **kwargs):
+                dest = Path(args[5])
+                dest.mkdir()
+                batch.save(dest / "grade.json", {"total": 61})
+                return type("Result", (), {"returncode": 0})()
+            with patch.object(batch, "jobs", return_value=(("w1",1),("c1",1),("c2",1),("s5",1))), \
+                 patch.object(batch.subprocess, "check_output", return_value="revision"), \
+                 patch.object(batch.subprocess, "run", side_effect=run), patch.object(batch.time, "sleep"):
+                batch.supervise(root, recover_window=True)
+                batch.supervise(root, recover_window=True)
+            self.assertEqual(batch.read_job(root, "w1", 1)["score"], 61)
+            self.assertEqual(batch.read(root/"w1/01.json")["status"], "failed")
+            self.assertEqual(batch.read_job(root, "c1", 1)["score"], 41)
+            self.assertEqual(batch.read_job(root, "c2", 1)["status"], "failed")
+            self.assertFalse((root/"recovery/c1/01.json").exists())
+            self.assertEqual(batch.read_job(root, "s5", 1)["score"], 61)
