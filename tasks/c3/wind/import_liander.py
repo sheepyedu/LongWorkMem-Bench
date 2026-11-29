@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 SITES = ("dronten", "opmeer")
-FIRST, LAST = "2024-06-03", "2024-11-07"
+FIRST, LAST = "2024-01-01", "2024-12-31"
 NUMERIC = (
     "wind80", "temperature", "wind10", "radiation", "humidity", "pressure",
     "direction_sin", "direction_cos", "wind0", "wind1", "wind2", "wind3",
@@ -24,9 +24,13 @@ def timestamp(stamp):
 def features(block):
     mean = block.mean(numeric_only=True)
     means = block.groupby(block.index.hour // 6)["wind80"].mean()
+    low = block.groupby(block.index.hour // 6)["wind10"].mean()
+    cubic = block.wind80.pow(3).groupby(block.index.hour // 6).mean().pow(1 / 3)
     return {k: round(float(v), 7) for k, v in (
         *[(k, mean[k]) for k in NUMERIC[:8]],
         *[(k, means[i]) for i, k in enumerate(NUMERIC[8:])],
+        *[(f"low{i}", low[i]) for i in range(4)],
+        *[(f"cubic{i}", cubic[i]) for i in range(4)],
     )}
 
 
@@ -74,7 +78,7 @@ def build(root, dest):
         source_hashes={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
         records=sorted((r for site in SITES for r in site_data(root, site)), key=lambda r: (r["date"], r["site"])),
     )
-    assert len(data["records"]) <= 320
+    assert 0 < len(data["records"]) <= 732
     dest.write_bytes(gzip.compress(json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode(), mtime=0))
     print(len(data["records"]), dest.stat().st_size)
 

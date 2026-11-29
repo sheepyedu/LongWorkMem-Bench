@@ -49,7 +49,7 @@ def planned(case):
         )
         mode = "compact" if case["compact_approved"] and request["client"].startswith("grid-") and not blocked else "full"
         jobs.append({n:request[n] for n in KEYS} | dict(weather_id=chosen["id"],mode=mode))
-    if len(train)>240:
+    if len(train)>s.TRAIN_CAP:
         raise ValueError("fixture exceeds training ceiling")
     return list(train.values()),jobs
 
@@ -299,6 +299,11 @@ def responds_to_labels(ex, case, original):
     return changes/len(expected_predictions(original))
 
 
+def forecast_credit(mae, baseline_mae):
+    relative_error = mae / max(baseline_mae, 0.02)
+    return 1 / (1 + 0.75 * relative_error**2)
+
+
 def quality(e):
     truth=expected_predictions(e)
     series=defaultdict(list)
@@ -317,8 +322,7 @@ def quality(e):
         base=sum(b for _,b in errors)/len(errors)
         valid=[v for v,_ in errors if v is not None]
         mae=sum(valid)/len(valid) if valid else None
-        # Reserve partial credit for a correct contract at baseline quality.
-        ratio=max(0.0,min(1.0,1.0-mae/max(1.6*base,0.02))) if mae is not None else 0.0
+        ratio = forecast_credit(mae, base) if mae is not None else 0.0
         rows.append(dict(client=client,target=h,site=site,mae_on_valid=mae,baseline_mae=base,
                          valid=len(valid),expected=len(errors),ratio=ratio*len(valid)/len(errors)))
     return sum(r["ratio"] for r in rows)/len(rows),rows
