@@ -8,6 +8,7 @@ from .cards import settle
 from .desk import Desk
 from .game import BLINDS
 from .score import grade
+from .input_contract import CURRENT_INPUT
 
 
 def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
@@ -42,6 +43,12 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
             ):
                 replace = [c for c in hand if c not in cards]
                 args = {"op": "discard", "cards": replace[:5]}
+        elif tactical and phase in ("cut", "pledge", "allocate"):
+            if phase != "allocate" or state["credit_earned"]:
+                args = {
+                    "op": phase,
+                    "item": {"cut": "2", "pledge": "Swift", "allocate": "Late"}[phase],
+                }
         elif (tactical or charter) and phase in ("charter", "nominate", "exercise"):
             terms = dict(
                 desk.dispatch("history", {"query": "charter-terms"})["records"]
@@ -59,6 +66,8 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
                 for k, p in state["offer"].items()
                 if not k.startswith(("Mint", "Tonic", "Seal")) and p <= state["cash"]
             ]
+            if tactical and desk.input_version >= 5:
+                candidates.sort(key=lambda item: ("Relay" not in item, item))
             slot_limit = 4 if tactical and state["round"] < 28 else 5
             supplies = [
                 k
@@ -77,6 +86,11 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
         result = desk.dispatch("act", {"version": state["version"], **args})
         if "error" in result:
             raise RuntimeError(result["error"])
+        if "reflection" in result["state"]:
+            desk.dispatch(
+                "notes",
+                {"op": "skip", "revision": result["state"]["reflection"]["revision"]},
+            )
         if result["state"]["closed"]:
             if state["round"] == desk.game.length:
                 return
@@ -92,6 +106,7 @@ if __name__ == "__main__":
         choices=("correct", "wrong-suit"),
         help="Paired West qualification control for the greedy South renewal policy",
     )
+    parser.add_argument("--tour48", action="store_true")
     args = parser.parse_args()
     if args.charter and args.legacy:
         parser.error("Charters require the 48-window edition.")
@@ -100,7 +115,9 @@ if __name__ == "__main__":
         if args.charter
         else ("South", "North", "skip", "tactical", "passive")
     ):
-        desk = Desk(args.seed, input_version=1 if args.legacy else 4)
+        desk = Desk(
+            args.seed, input_version=1 if args.legacy else 4 if args.tour48 else CURRENT_INPUT
+        )
         play(
             desk,
             greedy=mode != "passive",

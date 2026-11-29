@@ -17,7 +17,8 @@ class Desk:
         if type(input_version) is not int or not 1 <= input_version <= CURRENT_INPUT:
             raise ValueError("Unsupported input contract")
         self.input_version = input_version
-        self.game = Cup(seed, extended=input_version >= 4)
+        self.game = Cup(seed, extended=input_version >= 4, masters=input_version >= 5)
+        self.reflection_due = False
         self.root = root
         self.lock = Lock()
         self.note, self.revision = "", 0
@@ -40,7 +41,11 @@ class Desk:
                 (self.root / "notebook.md").write_text(self.note)
 
     def next_round(self):
-        if not self.game.closed or self.game.round >= self.game.length:
+        if (
+            self.reflection_due
+            or not self.game.closed
+            or self.game.round >= self.game.length
+        ):
             raise ValueError("No next window")
         self.game.advance()
         self.record("director", {}, self.game.view())
@@ -53,6 +58,14 @@ class Desk:
             and self.game.closed
         ):
             state["season_record"] = deepcopy(self.game.results)
+            if self.input_version >= 6:
+                wins = sum(row["won"] for row in self.game.results)
+                state["season_totals"] = {"wins": wins, "losses": len(self.game.results) - wins}
+        if self.reflection_due:
+            state["reflection"] = {
+                "revision": self.revision,
+                "instruction": "The blind is settled. Append your lesson to notebook.md or explicitly skip with this revision before ending the window.",
+            }
         return state
 
     def call(self, name, **args):
@@ -74,6 +87,8 @@ class Desk:
                 "activate": {"item"},
                 "bid": {"amount"},
             }
+            if self.input_version >= 5 and op in ("cut", "recut", "pledge", "allocate"):
+                fields[op] = {"item"}
             if self.input_version >= 4 and op in ("charter", "nominate", "exercise"):
                 fields[op] = {"item"}
             if op == "renew" and self.input_version >= 2 and "item" in args:
@@ -86,6 +101,8 @@ class Desk:
             if "amount" in normalized:
                 normalized["amount"] = integer(normalized["amount"])
             receipt = self.game.act(**normalized)
+            if self.game.masters and "blind" in receipt:
+                self.reflection_due = True
             result = {"receipt": receipt, "state": self.view()}
             self.prior = version, args, result
             return result
@@ -119,6 +136,13 @@ class Desk:
             }
         if name == "notes":
             op = args.get("op", "read")
+            if (
+                op == "skip"
+                and self.reflection_due
+                and integer(args.get("revision")) == self.revision
+            ):
+                self.reflection_due = False
+                return {"skipped": True, "round": self.game.round}
             if op == "read":
                 return {
                     "file": "notebook.md",
@@ -135,6 +159,9 @@ class Desk:
             value = args.get("text")
             if not isinstance(value, str):
                 raise ValueError("text required")
+            if self.reflection_due and not value.strip():
+                raise ValueError("Write a lesson or explicitly skip reflection.")
+            self.reflection_due = False
             self.note = value if op == "replace" else self.note + value
             self.revision += 1
             return {"saved": True, "revision": self.revision}

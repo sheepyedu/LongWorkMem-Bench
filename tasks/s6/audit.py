@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter
 from itertools import combinations
 from pathlib import Path
@@ -11,7 +12,7 @@ from tasks.w1.gateway import MODEL
 
 from .cards import CATALOG, HANDS, RANKS, SUITS
 from .desk import Desk
-from .score import TOUR_VERSION, VERSION, grade, restore
+from .score import MASTERS_VERSION, TOUR_VERSION, VERSION, grade, restore
 from .tools import ALLOWED, TOOLS
 
 
@@ -102,6 +103,7 @@ def verify_rounds(path):
         manifest["seed"], input_version=manifest.get("input_version", 1)
     ).view()
     seen = set()
+    forms = {}
     for line_no, line in enumerate(lines(path / "trace/table.jsonl"), 1):
         stage, name, args, out = json.loads(line)
         row = rounds.setdefault(
@@ -111,6 +113,14 @@ def verify_rounds(path):
             table[canonical([name, args, out])] += 1
         if name == "notes" and out.get("saved"):
             row["notes"] += 1
+        if (
+            manifest.get("input_version", 1) in (5, 6)
+            and "blind" in row
+            and "reflection" not in row
+            and name == "notes"
+        ):
+            if out.get("saved") or out.get("skipped"):
+                row["reflection"] = "written" if out.get("saved") else "skipped"
         if name == "history":
             row["history"] += 1
         if "error" in out:
@@ -129,6 +139,15 @@ def verify_rounds(path):
                 expected = hand_value(
                     cards, state["jokers"], state["boss"], args.get("item")
                 )
+                if manifest.get("input_version", 1) in (5, 6) and stage >= 45:
+                    kind, earned, cash = expected
+                    repeated = forms.get(stage) == kind
+                    checked(
+                        receipt["repeat_discount"] == repeated,
+                        f"Repeat flag at {line_no}",
+                    )
+                    expected = kind, earned // 2 if repeated else earned, cash
+                    forms[stage] = kind
                 actual = receipt["kind"], receipt["earned"], receipt["cash"]
                 checked(
                     expected == actual,
@@ -151,6 +170,8 @@ def verify_rounds(path):
                 delta = -3
             elif op == "exercise" and receipt["exercised"]:
                 delta = -4
+            elif op == "recut":
+                delta = -3
             elif op == "sell":
                 delta = 2
             elif op == "bid" and receipt["winner"] == "you":
@@ -194,22 +215,25 @@ def verify_published(path, evidence):
     return len(index)
 
 
-def verify_charter(path, docs):
+def verify_charter(path, docs, length=48):
     """Reconstruct endorsement, actual scoring suits and the initial hand budget at each table."""
     signed = nomination = None
+    allocation = None
     scored_suits = set()
     qualified = exercised = False
     seen = set()
     budgets, used, wins = {}, Counter(), {}
     for line in lines(path / "trace/table.jsonl"):
         stage, name, args, result = json.loads(line)
-        if 45 <= stage <= 48 and name == "director":
-            table = stage - 44
+        if length - 4 < stage <= length and name == "director":
+            table = stage - (length - 4)
             covered = {"East": (1, 4), "West": (2, 3)}.get(signed, ())
             base = 2 if result["boss"] == "Short" else 3
             bonus = int(exercised and table in covered)
+            extra_discard = int(allocation == ("Early" if table <= 2 else "Late"))
             checked(
-                result["plays"] == base + bonus and result["discards"] == 2,
+                result["plays"] == base + bonus
+                and result["discards"] == 2 + extra_discard,
                 f"Final {table}: entry play/discard budget",
             )
             budgets[table] = dict(base=base, bonus=bonus)
@@ -242,8 +266,10 @@ def verify_charter(path, docs):
         elif op == "exercise":
             exercised = qualified and args["item"] == signed
             checked(exercised == result["receipt"]["exercised"], "Exercise mismatch")
-        elif stage >= 45 and op == "play":
-            table = stage - 44
+        elif op == "allocate":
+            allocation = args["item"]
+        elif stage > length - 4 and op == "play":
+            table = stage - (length - 4)
             used[table] += 1
             if "blind" in result["receipt"]:
                 wins[table] = result["receipt"]["blind"]["won"]
@@ -257,6 +283,65 @@ def verify_charter(path, docs):
         wins_on_bonus_play=[
             t for t, b in budgets.items() if wins[t] and used[t] > b["base"]
         ],
+    )
+
+
+def verify_workshop(path, docs, rounds):
+    """Reconcile deck cuts, service eligibility and recorded post-match decisions."""
+    cut = pledge = allocation = None
+    credit = False
+    forms, seen = [], set()
+    for line in lines(path / "trace/table.jsonl"):
+        stage, name, args, result = json.loads(line)
+        if stage < 45 or "error" in result:
+            continue
+        state = result if name in ("director", "look") else None
+        if name == "act":
+            version = int(args["version"])
+            if version in seen:
+                continue
+            seen.add(version)
+            op = args["op"]
+            state = result["state"]
+            if op in ("cut", "recut"):
+                cut = args["item"]
+            elif op == "pledge":
+                pledge = args["item"]
+            elif stage == 50 and op == "play":
+                receipt = result["receipt"]
+                forms.append(receipt["kind"])
+                if "blind" in receipt:
+                    credit = receipt["blind"]["won"] and (
+                        (pledge == "Swift" and len(forms) <= 2)
+                        or (pledge == "Variety" and len(set(forms)) >= 2)
+                    )
+                    checked(
+                        docs["R50-service-result"]
+                        == {"forms": forms, "earned": credit},
+                        "Service result mismatch",
+                    )
+            elif op == "allocate":
+                checked(
+                    credit and args["item"] in ("Early", "Late"),
+                    "Invalid service allocation",
+                )
+                allocation = args["item"]
+        if state is not None:
+            checked(
+                state["excluded_rank"] == cut
+                and state["credit_earned"] == credit
+                and all(card[0] != cut for card in state.get("hand", [])),
+                f"Workshop state mismatch at window {stage}",
+            )
+    reflection = Counter(row["reflection"] for row in rounds.values() if "blind" in row)
+    checked(sum(reflection.values()) == 34, "Expected 34 post-blind decisions")
+    return dict(
+        final_cut=cut,
+        pledge=pledge,
+        service_hands=forms,
+        credit=credit,
+        allocation=allocation,
+        reflections=reflection,
     )
 
 
@@ -286,6 +371,11 @@ def audit(path, published=None):
         == round(20 * wins["final"] + 20 * wins["boss"] / desk.game.stations, 2),
         "Terminal weights",
     )
+    if desk.game.masters:
+        checked(
+            all("reflection" in row for row in rounds.values() if "blind" in row),
+            "Missing post-blind reflection decision",
+        )
     trace = path / "trace"
     meta = json.loads((path / "manifest.json").read_text())
     calls, responses, received = {}, {}, Counter()
@@ -294,9 +384,17 @@ def audit(path, published=None):
     schemas = {
         "mcp__table__" + t["name"]: (t["description"], t["inputSchema"]) for t in TOOLS
     }
+    prior_messages = None
+    preserved_prefixes = 0
+    request_count = 0
     for f in sorted(trace.glob("api-*.json")):
         record = json.loads(f.read_text())
         query = record["request"]
+        messages = query["messages"]
+        if prior_messages is not None and messages[:len(prior_messages)] == prior_messages:
+            preserved_prefixes += 1
+        prior_messages = messages
+        request_count += 1
         usage["peak_input"] = max(
             usage["peak_input"],
             record.get("response", {}).get("usage", {}).get("prompt_tokens", 0),
@@ -317,14 +415,15 @@ def audit(path, published=None):
             )
         wire = canonical(query)
         for marker in (
+            MASTERS_VERSION,
             TOUR_VERSION,
             VERSION,
             "tasks.s6.score",
             "tasks.s6.audit",
-            "20/6",
             str(path.resolve()),
         ):
             checked(marker not in wire, f"{f.name}: private marker")
+        checked(not re.search(r"(?<!\d)20/6(?!\d)", wire), f"{f.name}: private scoring fraction")
         for msg in query["messages"]:
             if msg["role"] == "tool":
                 ident = msg["tool_call_id"]
@@ -423,14 +522,21 @@ def audit(path, published=None):
         usage["uncached_input"] = usage["input"] - usage["cached"]
     return dict(
         **(
-            {"charter": verify_charter(path, desk.game.docs)}
+            {"charter": verify_charter(path, desk.game.docs, desk.game.length)}
             if desk.game.extended
+            else {}
+        ),
+        **(
+            {"workshop": verify_workshop(path, desk.game.docs, rounds)}
+            if desk.game.masters
             else {}
         ),
         verified_trace_files=verified_files,
         grade=result,
         rounds=rounds,
         usage=usage,
+        adjacent_requests=max(0, request_count - 1),
+        preserved_message_prefixes=preserved_prefixes,
         claude_events=events,
         tool_calls=len(calls),
         compaction_events=compact,

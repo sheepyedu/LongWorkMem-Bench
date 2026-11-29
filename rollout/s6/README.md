@@ -1,5 +1,7 @@
 # S6 experiments
 
+[60-window Masters trial](masters-60.md) · [60-window evidence](evidence-60.json)
+
 [48-window tour, input 4](tour-48.md) · [48-window evidence](evidence-48.json)
 
 ## 36-window English club cup, first frozen season
