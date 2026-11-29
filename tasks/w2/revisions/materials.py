@@ -126,7 +126,8 @@ def release(work, t, *, bonded=False):
     if t == 1:
         write(
             root / "Desk/Operating guide.md",
-            Path(__file__).with_name("guide.md").read_text(),
+            Path(__file__).with_name("guide.md").read_text()
+            + ("\nFor revisions and opening, the revision column accepts either the full operative quotation line or its R02/R03/R04 revision segment when filed against the full original case. This shorthand applies only to that same line.\n" if bonded else ""),
         )
         write(
             root / "Desk/Records catalogue.md",

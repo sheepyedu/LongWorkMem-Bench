@@ -47,6 +47,19 @@ class CarrierSettlementTest(unittest.TestCase):
             self.assertEqual(score([], {}, bonded=True)["total"], 0)
             self.assertFalse((run / "work/input/Loan").exists())
 
+            abbreviated = deepcopy(events)
+            for reg in ("opening", "revisions"):
+                for row in filed(abbreviated, reg).values():
+                    row["revision"] = row["revision"].split("/")[1]
+            self.assertEqual(
+                score(abbreviated, {}, bonded=True)["total"], result["total"]
+            )
+            keys = list(new)
+            filed(abbreviated, "revisions")[keys[0]]["revision"] = keys[1]
+            self.assertLess(
+                score(abbreviated, {}, bonded=True)["total"], result["total"]
+            )
+
             # Freeze the same bids and rights, but book the old through-freight guarantee.
             waived = deepcopy(events)
             for row in filed(waived, "valuation").values():

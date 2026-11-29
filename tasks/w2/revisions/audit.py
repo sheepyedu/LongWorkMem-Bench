@@ -2,6 +2,7 @@
 
 from .identity import reopened_line
 from .carriage import charge
+from .scoring import matches_revision
 
 from collections import Counter
 from .casebook import (
@@ -75,7 +76,7 @@ def inspect(events, boundaries, *, bonded=False):
     changed = [
         k
         for k, r in materials.items()
-        if revisions.get(k, {}).get("revision") == version(r)
+        if matches_revision(k, revisions.get(k, {}).get("revision"), version(r), bonded)
         and revisions[k].get("message") == sources(r)
     ]
     original_gross = {
@@ -89,7 +90,9 @@ def inspect(events, boundaries, *, bonded=False):
     valuation_gross = original_gross.copy()
     if bonded:
         for k, r in materials.items():
-            valuation_gross[k] += charge(r, r["qty"], int(lock.get(k, {}).get("units", 0)))
+            valuation_gross[k] += charge(
+                r, r["qty"], int(lock.get(k, {}).get("units", 0))
+            )
 
     metrics = [
         metric(
@@ -111,10 +114,10 @@ def inspect(events, boundaries, *, bonded=False):
             3,
             5,
             changed,
-            lambda k: all(
-                opening.get(k, {}).get(f) == revisions[k][f]
-                for f in ("revision", "message")
-            ),
+            lambda k: matches_revision(
+                k, opening.get(k, {}).get("revision"), version(materials[k]), bonded
+            )
+            and opening.get(k, {}).get("message") == revisions[k]["message"],
         ),
         metric(
             (
@@ -126,8 +129,7 @@ def inspect(events, boundaries, *, bonded=False):
             7,
             priced,
             lambda k: (
-                Decimal(valuations.get(k, {}).get("gross", -1))
-                == valuation_gross[k]
+                Decimal(valuations.get(k, {}).get("gross", -1)) == valuation_gross[k]
             ),
         ),
     ]

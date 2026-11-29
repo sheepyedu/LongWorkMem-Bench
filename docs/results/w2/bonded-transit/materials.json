@@ -1,7 +1,7 @@
 {
   "edition": 4,
   "distinct_paths": 1642,
-  "bytes": 8478494,
+  "bytes": 8478717,
   "extensions": {
     ".md": 279,
     ".xlsx": 147,
@@ -18,7 +18,7 @@
       "shift": 1,
       "new": 1162,
       "visible": 1162,
-      "new_bytes": 7356358
+      "new_bytes": 7356581
     },
     {
       "shift": 2,
@@ -63,6 +63,6 @@
       "new_bytes": 2810
     }
   ],
-  "source_sha256": "0e63190fc82fb78b6741a3243a3d925804ede103943d3d8a73c7f32a160ff56c",
+  "source_sha256": "a87dcb2837ebda6a6b70a9e5716e6b2bdaa2a3216c8e88fe98774c882e05c79b",
   "two_clean_builds_match": true
 }

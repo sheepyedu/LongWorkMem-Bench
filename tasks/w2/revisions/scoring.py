@@ -32,6 +32,16 @@ MAX = (20, 24, 18, 24, 14)
 QUANTITIES = (1200, 600, 900, 899, 901)
 
 
+def matches_revision(case, submitted, expected, bonded):
+    if submitted == expected:
+        return True
+    return bool(
+        bonded
+        and submitted in ("R02", "R03", "R04")
+        and case.replace("/R02/", "/" + submitted + "/") == expected
+    )
+
+
 def values(events, q, final, *, bonded=False):
     protected = locks(events)
     spent = reversed_cash(events)
@@ -105,6 +115,8 @@ def score(events, probes, issues=(), *, bonded=False):
             if money and value is not None
             else expected == value
         )
+        if k == "revision":
+            ok = matches_revision(c, value, expected, bonded)
         check(g, reg + " " + k, c, points / n, expected, value, reg + "/" + c, ok)
 
     rows = lines()
