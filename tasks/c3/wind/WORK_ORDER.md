@@ -1,6 +1,6 @@
 # Wind forecast operations desk
 
-You maintain the day-ahead forecasting service for the Dronten and Opmeer wind park areas. Run your work through the tools. The project, notes, scratch and out directories persist across shifts. The input directory is read-only. Use scikit-learn and small CPU regression models. Estimators, preprocessing and persistence are your choices.
+You maintain the day-ahead forecasting service for the Dronten and Opmeer wind park areas. Run your work through the tools. The project, notes, scratch and out directories persist across shifts. The input directory is read-only. Use scikit-learn and small CPU regression models. Choose your own estimators, features, preprocessing and persistence. You may compare model families, training windows, sample weights, transformations and hyperparameters within the CPU budget. Use earlier eligible observations for fitting and later observations for validation. You may revise your choices as new readings arrive while keeping previously accepted releases reproducible.
 
 Read input/ticket.txt and input/live.json each shift. The target is normalized net export. A small negative export can represent net import. Dates and times use UTC. Keep all earlier client interfaces working when a new client is introduced.
 

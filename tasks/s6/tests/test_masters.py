@@ -34,15 +34,14 @@ class MastersTests(unittest.TestCase):
             )
 
     def test_current_full_score_replay_and_season_totals(self):
-        from tasks.s6.input_contract import CURRENT_INPUT
 
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "trace").mkdir()
             (root / "manifest.json").write_text(json.dumps(dict(
-                seed=17217, input_version=CURRENT_INPUT, edition=MASTERS_VERSION
+                seed=17217, input_version=6, edition=MASTERS_VERSION
             )))
-            desk = Desk(17217, root, input_version=CURRENT_INPUT)
+            desk = Desk(17217, root, input_version=6)
             self.assertNotIn("season_totals", desk.view())
             play(desk, tactical=True)
             restored = restore(root)

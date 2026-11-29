@@ -12,8 +12,15 @@ from tasks.w1.gateway import MODEL
 
 from .cards import CATALOG, HANDS, RANKS, SUITS
 from .desk import Desk
-from .score import MASTERS_VERSION, TOUR_VERSION, VERSION, grade, restore
-from .tools import ALLOWED, TOOLS
+from .score import (
+    FESTIVAL_VERSION,
+    MASTERS_VERSION,
+    TOUR_VERSION,
+    VERSION,
+    grade,
+    restore,
+)
+from .tools import ALLOWED, TOOLS, FESTIVAL_TOOLS, FESTIVAL_ALLOWED
 
 
 def canonical(value):
@@ -114,7 +121,7 @@ def verify_rounds(path):
         if name == "notes" and out.get("saved"):
             row["notes"] += 1
         if (
-            manifest.get("input_version", 1) in (5, 6)
+            manifest.get("input_version", 1) in (5, 6, 7)
             and "blind" in row
             and "reflection" not in row
             and name == "notes"
@@ -139,7 +146,14 @@ def verify_rounds(path):
                 expected = hand_value(
                     cards, state["jokers"], state["boss"], args.get("item")
                 )
-                if manifest.get("input_version", 1) in (5, 6) and stage >= 45:
+                if manifest.get("input_version") == 7:
+                    kind, earned, cash = expected
+                    bonus = 35 * state["planet_levels"].get(kind, 0)
+                    checked(
+                        receipt["planet_bonus"] == bonus, f"Planet bonus at {line_no}"
+                    )
+                    expected = kind, earned + bonus, cash
+                if manifest.get("input_version", 1) in (5, 6, 7) and stage >= 45:
                     kind, earned, cash = expected
                     repeated = forms.get(stage) == kind
                     checked(
@@ -164,7 +178,11 @@ def verify_rounds(path):
                     row["blind"] = blind
             op = args["op"]
             delta = 0
-            if op == "buy":
+            if op == "collect":
+                delta = -receipt["paid"]
+            elif op == "join":
+                delta = -5
+            elif op == "buy":
                 delta = -state["offer"][args["item"]]
             elif op == "charter":
                 delta = -3
@@ -334,7 +352,10 @@ def verify_workshop(path, docs, rounds):
                 f"Workshop state mismatch at window {stage}",
             )
     reflection = Counter(row["reflection"] for row in rounds.values() if "blind" in row)
-    checked(sum(reflection.values()) == 34, "Expected 34 post-blind decisions")
+    checked(
+        sum(reflection.values()) == (46 if len(rounds) == 80 else 34),
+        "Missing post-blind decisions",
+    )
     return dict(
         final_cut=cut,
         pledge=pledge,
@@ -342,6 +363,87 @@ def verify_workshop(path, docs, rounds):
         credit=credit,
         allocation=allocation,
         reflections=reflection,
+    )
+
+
+def verify_festival(path, docs):
+    """Reconcile issues, counter prices, holdings and the four independent entries."""
+    tools, reads, decisions = Counter(), Counter(), Counter()
+    read_windows, counter_windows, seen = set(), set(), set()
+    levels, memberships = {}, set()
+    entry = None
+    for line in lines(path / "trace/table.jsonl"):
+        stage, name, args, result = json.loads(line)
+        if name != "director":
+            tools[name] += 1
+        if name == "director" and stage >= 77:
+            levels = entry["planet_levels"].copy()
+            checked(
+                all(result[k] == v for k, v in entry.items()), f"Final entry R{stage}"
+            )
+        if "error" in result:
+            continue
+        if name == "read_file":
+            filename = args["path"]
+            reads["issues" if filename.startswith("issues/") else filename] += 1
+            if filename.startswith("issues/"):
+                key = filename[7:-5]
+                checked(
+                    int(key[1:3]) <= stage
+                    and canonical(result["contents"]) == canonical(docs[key]),
+                    f"Issue access R{stage}",
+                )
+            if filename == f"issues/R{stage:02}-bulletin.json":
+                read_windows.add(stage)
+        if name != "act" or int(args["version"]) in seen:
+            continue
+        seen.add(int(args["version"]))
+        op, item = args["op"], args.get("item")
+        state, receipt = result["state"], result["receipt"]
+        issue = docs[f"R{stage:02}-bulletin"]
+        if op in ("collect", "pick"):
+            decisions[op] += 1
+            if op == "collect":
+                checked(stage not in counter_windows, f"Duplicate counter R{stage}")
+                counter_windows.add(stage)
+                checked(
+                    receipt["paid"] == issue["counter_prices"][item],
+                    f"Issue price R{stage}",
+                )
+            else:
+                checked(
+                    item in issue["free_pack"] and receipt["paid"] == 0,
+                    f"Free pack R{stage}",
+                )
+            if item.startswith("Planet-"):
+                form = item.removeprefix("Planet-")
+                levels[form] = levels.get(form, 0) + 1 + ("Astronomer" in memberships)
+            else:
+                checked(item in state["supplies"], f"Missing printing R{stage}")
+        elif op == "join":
+            checked(
+                item in issue["memberships"] and item not in memberships,
+                f"Membership R{stage}",
+            )
+            memberships.add(item)
+            decisions[op] += 1
+        elif op == "redeem":
+            decisions[op] += 1
+        checked(
+            levels == state["planet_levels"]
+            and sorted(memberships) == state["memberships"],
+            f"Festival inventory R{stage}",
+        )
+        if stage == 76 and state["closed"]:
+            entry = {
+                k: state[k]
+                for k in ("cash", "jokers", "supplies", "planet_levels", "memberships")
+            }
+    return dict(
+        tool_counts=tools,
+        file_reads=reads,
+        windows_read_current_issue=len(read_windows),
+        decisions=decisions,
     )
 
 
@@ -381,9 +483,13 @@ def audit(path, published=None):
     calls, responses, received = {}, {}, Counter()
     delivered = {}
     usage, costs, compact = Counter(), [], []
+    allowed = FESTIVAL_ALLOWED if desk.game.festival else ALLOWED
+    tool_specs = FESTIVAL_TOOLS if desk.game.festival else TOOLS
     schemas = {
-        "mcp__table__" + t["name"]: (t["description"], t["inputSchema"]) for t in TOOLS
+        "mcp__table__" + t["name"]: (t["description"], t["inputSchema"])
+        for t in tool_specs
     }
+    turn_usage = {}
     prior_messages = None
     preserved_prefixes = 0
     request_count = 0
@@ -391,7 +497,10 @@ def audit(path, published=None):
         record = json.loads(f.read_text())
         query = record["request"]
         messages = query["messages"]
-        if prior_messages is not None and messages[:len(prior_messages)] == prior_messages:
+        if (
+            prior_messages is not None
+            and messages[: len(prior_messages)] == prior_messages
+        ):
             preserved_prefixes += 1
         prior_messages = messages
         request_count += 1
@@ -404,7 +513,7 @@ def audit(path, published=None):
             f"{f.name}: model",
         )
         checked(
-            {x["function"]["name"] for x in query["tools"]} == ALLOWED,
+            {x["function"]["name"] for x in query["tools"]} == allowed,
             f"{f.name}: tool set",
         )
         for tool in query["tools"]:
@@ -415,6 +524,7 @@ def audit(path, published=None):
             )
         wire = canonical(query)
         for marker in (
+            FESTIVAL_VERSION,
             MASTERS_VERSION,
             TOUR_VERSION,
             VERSION,
@@ -423,7 +533,10 @@ def audit(path, published=None):
             str(path.resolve()),
         ):
             checked(marker not in wire, f"{f.name}: private marker")
-        checked(not re.search(r"(?<!\d)20/6(?!\d)", wire), f"{f.name}: private scoring fraction")
+        checked(
+            not re.search(rf"(?<!\d)20/(?:6|{desk.game.stations})(?!\d)", wire),
+            f"{f.name}: private scoring fraction",
+        )
         for msg in query["messages"]:
             if msg["role"] == "tool":
                 ident = msg["tool_call_id"]
@@ -447,6 +560,16 @@ def audit(path, published=None):
         response = record["response"]
         checked(response["model"] == MODEL, f"{f.name}: response model")
         u = response["usage"]
+        turn = record["turn"]
+        row = turn_usage.setdefault(
+            turn,
+            dict(
+                requests=0, first_input=u["prompt_tokens"], peak_input=0, last_input=0
+            ),
+        )
+        row["requests"] += 1
+        row["peak_input"] = max(row["peak_input"], u["prompt_tokens"])
+        row["last_input"] = u["prompt_tokens"]
         checked(
             u["total_tokens"] == u["prompt_tokens"] + u["completion_tokens"],
             f"{f.name}: inconsistent token total",
@@ -484,7 +607,7 @@ def audit(path, published=None):
                 compact.append(f.name)
             if e.get("subtype") == "init":
                 checked(
-                    set(e["tools"]) == ALLOWED, f"{f.name}: unexpected seat capability"
+                    set(e["tools"]) == allowed, f"{f.name}: unexpected seat capability"
                 )
             if e["type"] == "result":
                 summaries.append(e["result"])
@@ -522,6 +645,11 @@ def audit(path, published=None):
         usage["uncached_input"] = usage["input"] - usage["cached"]
     return dict(
         **(
+            {"festival": verify_festival(path, desk.game.docs)}
+            if desk.game.festival
+            else {}
+        ),
+        **(
             {"charter": verify_charter(path, desk.game.docs, desk.game.length)}
             if desk.game.extended
             else {}
@@ -535,6 +663,7 @@ def audit(path, published=None):
         grade=result,
         rounds=rounds,
         usage=usage,
+        turn_usage=turn_usage,
         adjacent_requests=max(0, request_count - 1),
         preserved_message_prefixes=preserved_prefixes,
         claude_events=events,

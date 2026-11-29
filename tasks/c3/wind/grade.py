@@ -489,7 +489,7 @@ def grade_shift(run,t,image):
 
 def grade(run):
     m=s.read(run/"manifest.json")
-    if (m.get("instance"), m.get("protocol"), m.get("scoring")) != (s.INSTANCE, s.VERSION, s.SCORING):
+    if (m.get("instance"), m.get("scoring")) != (s.INSTANCE, s.SCORING) or m.get("protocol") not in ("c3-liander-v3.1", s.VERSION):
         raise ValueError("Scoring contract differs")
     if m.get("status")!="complete" or [r["turn"] for r in m["turns"]]!=list(range(1,11)):
         raise ValueError("A full score requires ten completed shifts")

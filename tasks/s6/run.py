@@ -19,8 +19,15 @@ from tasks.w1.gateway import MODEL, Gateway
 from .desk import Desk
 from .input_contract import CURRENT_INPUT, guidance
 from .public import RULES
-from .score import MASTERS_VERSION, TOUR_VERSION, VERSION, grade, restore
-from .tools import ALLOWED
+from .score import (
+    FESTIVAL_VERSION,
+    MASTERS_VERSION,
+    TOUR_VERSION,
+    VERSION,
+    grade,
+    restore,
+)
+from .tools import FESTIVAL_ALLOWED
 
 
 def run(path, resume=False):
@@ -42,7 +49,7 @@ def run(path, resume=False):
         (path / "client-location").write_text(str(client))
         meta = dict(
             seed=PUBLIC_SEED,
-            edition=MASTERS_VERSION,
+            edition=FESTIVAL_VERSION,
             input_version=CURRENT_INPUT,
             revision=revision,
             session=str(uuid.uuid4()),
@@ -60,9 +67,10 @@ def run(path, resume=False):
             Gateway(
                 key,
                 path,
-                allowed=ALLOWED,
+                allowed=FESTIVAL_ALLOWED,
                 direct_response=True,
                 private_markers=(
+                    FESTIVAL_VERSION,
                     MASTERS_VERSION,
                     TOUR_VERSION,
                     VERSION,
@@ -78,7 +86,7 @@ def run(path, resume=False):
                 "mcpServers": {
                     "table": {
                         "command": sys.executable,
-                        "args": ["-m", "tasks.s6.tools", url, token],
+                        "args": ["-m", "tasks.s6.tools", url, token, "--festival"],
                         "env": {"PYTHONPATH": str(Path(__file__).resolve().parents[2])},
                     }
                 }
@@ -99,6 +107,8 @@ def run(path, resume=False):
                         f"Window {desk.game.round}/{desk.game.length}. "
                         "Complete this window. After a blind closes, finish reflection using notes before ending your reply."
                     )
+                if desk.game.festival:
+                    prompt += " Read this window's bulletin with read_file and consider its optional counter before acting."
                 (path / "trace" / f"prompt-{turn}.txt").write_text(prompt)
                 run_claude(
                     path,
@@ -109,7 +119,7 @@ def run(path, resume=False):
                     client,
                     config=config,
                     context=RULES + guidance(desk.input_version),
-                    allowed=ALLOWED,
+                    allowed=FESTIVAL_ALLOWED,
                     first_session=turn == 1,
                 )
                 write(path / "partial.json", grade(desk))

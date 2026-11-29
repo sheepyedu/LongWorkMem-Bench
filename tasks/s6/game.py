@@ -4,20 +4,25 @@ import copy
 import random
 
 from .cards import BOSSES, CATALOG, DECK, RANKS, SUPPLIES, settle
-from .public import EXTENDED_ROUNDS, MASTERS_ROUNDS, ROUNDS
+from . import festival
+from .public import FESTIVAL_ROUNDS, EXTENDED_ROUNDS, MASTERS_ROUNDS, ROUNDS
 
 BLINDS = {"small", "big", "boss", "final"}
 LEASES = {"Prism-flush": "North", "Relay-pair": "South"}
 
 
 class Cup:
-    def __init__(self, seed, extended=False, masters=False):
+    def __init__(self, seed, extended=False, masters=False, festival_mode=False):
         self.schedule = EXTENDED_ROUNDS if extended else ROUNDS
         self.masters = masters
         self.cut = self.pledge = self.allocation = None
         self.service_credit = False
         if masters:
             self.schedule = MASTERS_ROUNDS
+        self.festival = festival_mode
+        if festival_mode:
+            self.schedule = FESTIVAL_ROUNDS
+            self.levels, self.memberships = {}, set()
         self.length = len(self.schedule)
         self.stations = self.schedule[-1][0] - 1
         self.extended = extended
@@ -44,6 +49,7 @@ class Cup:
         self.round += 1
         self.version += 1
         self.station, self.phase = self.schedule[self.round - 1]
+        self.collected = False
         self.closed = False
         self.offer = {}
         self.hand = []
@@ -85,6 +91,8 @@ class Cup:
         rng = random.Random(f"cup1:{self.seed}:{self.round}")
         if self.phase in BLINDS:
             if self.phase == "final":
+                if self.festival:
+                    self.levels = self.entry_levels.copy()
                 self.cash, self.slots, self.bag = copy.deepcopy(self.entry)
             self.forms = []
             self.draw = [card for card in DECK if card[0] != self.cut]
@@ -129,6 +137,9 @@ class Cup:
             self.priority = ["you", "Forge", "Bank"]
             rng.shuffle(self.priority)
 
+        if self.festival:
+            self.post("bulletin", festival.bulletin(self))
+
     def view(self):
         v = dict(
             round=self.round,
@@ -152,6 +163,10 @@ class Cup:
             )
             if self.phase in BLINDS:
                 v["previous_hand_type"] = self.forms[-1] if self.forms else None
+        if self.festival:
+            v["bulletin"] = f"issues/R{self.round:02}-bulletin.json"
+            v["planet_levels"] = self.levels.copy()
+            v["memberships"] = sorted(self.memberships)
         if self.closed:
             return v
         if self.phase in BLINDS:
@@ -175,6 +190,10 @@ class Cup:
         elif self.phase in ("charter", "nominate", "exercise"):
             choices = list("CDHS") if self.phase == "nominate" else ["East", "West"]
             v.update(choices=choices, operations=[self.phase, "leave"])
+        elif self.phase in ("booster", "planetarium", "voucher"):
+            v.update(
+                operations=["join" if self.phase == "voucher" else "pick", "leave"]
+            )
         elif self.phase == "sign":
             v.update(choices=list(LEASES), operations=["lease", "leave"])
         elif self.phase == "auction":
@@ -199,13 +218,49 @@ class Cup:
                 if merchant
                 else "Leave ends this market.",
             )
+        if self.festival and not self.collected:
+            v["operations"].append("collect")
+        if self.festival and self.phase in BLINDS and "Tarot-Star" in self.bag:
+            v["operations"].append("redeem")
         return v
 
     def act(self, op, item=None, cards=None, amount=None):
         if self.closed or op not in self.view()["operations"]:
             raise ValueError("Operation unavailable. Check look.")
         receipt = {}
-        if op in ("play", "discard"):
+        if op in ("collect", "pick"):
+            offers = festival.prices(self, pack=op == "pick")
+            if (
+                not isinstance(item, str)
+                or item not in offers
+                or self.cash < offers[item]
+            ):
+                raise ValueError(
+                    "Choose an affordable printing from the current bulletin."
+                )
+            self.cash -= offers[item]
+            festival.apply_printing(self, item)
+            receipt.update(printing=item, paid=offers[item])
+            if op == "collect":
+                self.collected = True
+            else:
+                self.closed = True
+        elif op == "redeem":
+            if item != "Tarot-Star":
+                raise ValueError("Redeem a held Tarot-Star for one discard.")
+            self.bag.remove(item)
+            self.discards += 1
+        elif op == "join":
+            if (
+                item not in ("Patron", "Astronomer")
+                or item in self.memberships
+                or self.cash < 5
+            ):
+                raise ValueError("Choose a new membership for 5 cash, or leave.")
+            self.cash -= 5
+            self.memberships.add(item)
+            self.closed = True
+        elif op in ("play", "discard"):
             if not isinstance(cards, list) or not all(
                 isinstance(c, str) for c in cards
             ):
@@ -222,9 +277,12 @@ class Cup:
                     raise ValueError("Discard unavailable or unexpected supply.")
                 self.discards -= 1
             else:
-                if item is not None and item not in self.bag:
+                if item is not None and (item not in self.bag or item not in SUPPLIES):
                     raise ValueError("Supply not held.")
                 receipt = settle(cards, self.slots, self.boss, item)
+                if self.festival:
+                    receipt["planet_bonus"] = 35 * self.levels.get(receipt["kind"], 0)
+                    receipt["earned"] += receipt["planet_bonus"]
                 if self.masters and self.station >= 9:
                     repeated = self.forms[-1:] == [receipt["kind"]]
                     if repeated:
@@ -277,6 +335,8 @@ class Cup:
                         {"earned": self.service_credit, "forms": self.forms},
                     )
                 if self.round == self.length - 4:
+                    if self.festival:
+                        self.entry_levels = self.levels.copy()
                     self.entry = copy.deepcopy((self.cash, self.slots, self.bag))
         elif op in ("cut", "recut", "pledge", "allocate"):
             if item not in self.view()["choices"]:
