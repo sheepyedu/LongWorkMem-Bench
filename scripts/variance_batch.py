@@ -150,9 +150,10 @@ def window_failure(dest):
             and "tokens for the completion" in tail)
 
 
-def supervise(root, retry_setup=False, recover_window=False):
+def supervise(root, retry_setup=False, recover_window=False, handoff=False):
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
-    with (root / "batch.lock").open("a") as lock:
+    lockname = "recovery.lock" if handoff else "batch.lock"
+    with (root / lockname).open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX if retry_setup or recover_window else fcntl.LOCK_EX | fcntl.LOCK_NB)
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         batch = root / "batch.json"
@@ -162,6 +163,25 @@ def supervise(root, retry_setup=False, recover_window=False):
             save(batch, dict(revision=revision, start=stamp()))
         if retry_setup or recover_window:
             save(batch, {**read(batch), "recovery_revision":revision})
+        work = list(jobs())
+        if handoff:
+            if not recover_window:
+                raise ValueError("Live handoff requires window recovery")
+            # Only the six-task predecessor may still own workers. All other old
+            # slots must already be terminal or explicitly deferred by its owner.
+            active = []
+            for task, repeat in work:
+                if task == "s5":
+                    continue
+                state = read(root / task / f"{repeat:02}.json", {})
+                status = state.get("status")
+                if status == "running":
+                    active.append((task, repeat))
+                elif status not in ("scored", "failed", "interrupted") and not (
+                    status == "queued" and state.get("handoff") is True
+                ):
+                    raise ValueError(f"Predecessor has not deferred {task}/{repeat:02}")
+            work = active + [job for job in work if job not in active]
         def run(job):
             task, repeat = job
             folder = root / task
@@ -169,6 +189,10 @@ def supervise(root, retry_setup=False, recover_window=False):
             dest = folder / f"{repeat:02}"
             state_path = dest.with_suffix(".json")
             previous = read(state_path, {})
+            if handoff:
+                while previous.get("status") == "running":
+                    time.sleep(1)
+                    previous = read(state_path, {})
             if recover_window:
                 status = previous.get("status")
                 if status == "failed" and not window_failure(dest):
@@ -205,13 +229,13 @@ def supervise(root, retry_setup=False, recover_window=False):
                                   end=stamp(), exit=run_result.returncode, **metadata))
 
         with ThreadPoolExecutor(max_workers=8) as pool:
-            pending = [pool.submit(run, job) for job in jobs()]
+            pending = [pool.submit(run, job) for job in work]
             while not all(future.done() for future in pending):
-                save(root / "status.json", report(root))
+                save(root / ("recovery-status.json" if handoff else "status.json"), report(root))
                 time.sleep(5)
             for future in pending:
                 future.result()
-        save(root / "status.json", report(root))
+        save(root / ("recovery-status.json" if handoff else "status.json"), report(root))
 
 
 if __name__ == "__main__":
@@ -223,9 +247,10 @@ if __name__ == "__main__":
     mode.add_argument("--retry-setup-failures", action="store_true")
     mode.add_argument("--recover-window", action="store_true",
                       help="Wait for the current supervisor, retain completed slots and retry window failures in fresh directories")
+    parser.add_argument("--handoff", action="store_true", help="Reserve worker slots for active jobs from a drained six-task predecessor")
     args = parser.parse_args()
     if args.command == "run":
-        supervise(args.path.resolve(), args.retry_setup_failures, args.recover_window)
+        supervise(args.path.resolve(), args.retry_setup_failures, args.recover_window, args.handoff)
     elif args.command == "one":
         run_task(args.task, args.path.resolve())
     else:
