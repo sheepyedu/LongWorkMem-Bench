@@ -1,4 +1,5 @@
 """Run the satellite tender in a single native Codex thread."""
+
 import argparse
 import csv
 import json
@@ -26,20 +27,36 @@ def run(dest, model, effort):
     save(dest / "desk.json", [])
     (dest / "revision-edition").write_text("5")
     meta = dict(
-        task="W2", protocol="public-en-v1", material_revision="w2-en/5.1",
-        edition=5, scoring=SCORE, seed=17217, variant="A",
-        tool_help=office.REVISION_TOOL_HELP, model=model, effort=effort,
-        harness="codex-app-server", limit=None, image=image,
+        task="W2",
+        protocol="public-en-v1",
+        material_revision="w2-en/5.1",
+        edition=5,
+        scoring=SCORE,
+        seed=17217,
+        variant="A",
+        tool_help=office.REVISION_TOOL_HELP,
+        model=model,
+        effort=effort,
+        harness="codex-app-server",
+        limit=None,
+        image=image,
         cli=subprocess.check_output(["codex", "--version"], text=True).strip(),
-        git=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True,
-                                    cwd=Path(__file__).parent).strip(),
-        start=now(), status="running", turns=[],
+        git=subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, cwd=Path(__file__).parent
+        ).strip(),
+        start=now(),
+        status="running",
+        turns=[],
     )
-    specs = [{**s, "name": "office_" + s["name"]} for s in office.tool_definitions(meta)]
+    specs = [
+        {**s, "name": "office_" + s["name"]} for s in office.tool_definitions(meta)
+    ]
     save(dest / "manifest.json", meta)
     try:
         with Client(dest, model, effort) as client:
-            meta["session"] = client.start(CONTEXT + SATELLITE_CONTEXT, specs, language="en")
+            meta["session"] = client.start(
+                CONTEXT + SATELLITE_CONTEXT, specs, language="en"
+            )
             save(dest / "manifest.json", meta)
             for t, (core, extra) in enumerate(zip(PROMPTS, ADDITIONS, strict=True), 1):
                 release(work, t, bonded=True)
@@ -50,15 +67,31 @@ def run(dest, model, effort):
 
                 def dispatch(name, args):
                     try:
-                        return office.invoke(dest, t, image, name.removeprefix("office_"), args)
-                    except (OSError, ValueError, TypeError, KeyError, OverflowError, csv.Error) as exc:
+                        return office.invoke(
+                            dest, t, image, name.removeprefix("office_"), args
+                        )
+                    except (
+                        OSError,
+                        ValueError,
+                        TypeError,
+                        KeyError,
+                        OverflowError,
+                        csv.Error,
+                    ) as exc:
                         msg = exc.strerror if isinstance(exc, OSError) else str(exc)
-                        raise ValueError(str(msg).replace(str(dest), "<office>")[:400]) from None
+                        raise ValueError(
+                            str(msg).replace(str(dest), "<office>")[:400]
+                        ) from None
 
                 answer, usage = client.turn(t, prompt, dispatch)
-                if recorded_turn(dest, t, client.thread, prompt, client.specs) != answer:
+                if (
+                    recorded_turn(dest, t, client.thread, prompt, client.specs)
+                    != answer
+                ):
                     raise ValueError(f"Transcript differs at shift {t}")
-                meta["turns"].append(checkpoint(dest, t, hashes, attempts=[t], session_usage_total=usage))
+                meta["turns"].append(
+                    checkpoint(dest, t, hashes, attempts=[t], session_usage_total=usage)
+                )
                 save(dest / "manifest.json", meta)
                 print(f"R{t}/8 complete", flush=True)
         meta["status"] = "complete"

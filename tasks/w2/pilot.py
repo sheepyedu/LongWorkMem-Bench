@@ -88,15 +88,13 @@ def checkpoint(dest, t, hashes, **observation):
         for p in sorted(snap.rglob("*"))
         if p.is_file()
     }
-    return (
-        dict(
-            turn=t,
-            outputs=outputs,
-            **observation,
-            clock=now(),
-            journal_sha256=hashlib.sha256(history).hexdigest(),
-            published=hashes,
-        )
+    return dict(
+        turn=t,
+        outputs=outputs,
+        clock=now(),
+        journal_sha256=hashlib.sha256(history).hexdigest(),
+        published=hashes,
+        **observation,
     )
 
 

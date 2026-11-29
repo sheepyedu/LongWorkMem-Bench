@@ -21,6 +21,16 @@ Use an existing Docker-shared parent for the new run. Calc runs inside the image
 
 [Scoring contract](scoring.md) · [Candidate design and hand-worked sample](../../docs/design/w2/) · [Rollouts](../../rollout/w2/)
 
+Alternatively, use the native Codex app-server with the same instance, business tools and eight releases. The default reasoning effort is low. A Codex login must be available on the host.
+
+```sh
+python -m tasks.w2.codex /path/on/shared/volume/new-codex-run --model gpt-6.1-terra --effort low
+python -m tasks.w2.evidence publish /path/on/shared/volume/new-codex-run /path/to/new-bundle
+python -m tasks.w2.evidence replay /path/to/new-bundle /path/on/shared/volume
+```
+
+Codex reports cumulative token totals and native compactions. The published bundle includes per-shift token deltas and the business transcript. Provider request counts are unavailable from this transport.
+
 Select **w2-en/4** with `--edition 4`. A borrowed lifting survey, an archived counterfoil and a later carrier ruling determine the price of the unprotected return journey. The opening figures remain signed. The fee changes the winning pair across adjacent quantities. [Reference prices and verification](../../docs/results/w2/bonded-transit/)
 
 Select **w2-en/3.2** with `--edition 3`. A specimen-specific determination supersedes the blanket technical hold, the executed trustee index corrects provisional payees, and a signed referral narrows the pooled award proposal. [Long-record design and verified controls](../../docs/results/w2/revisions/long-records/) · [First revisions trial](../../docs/results/w2/revisions/)
