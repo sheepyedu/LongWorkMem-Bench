@@ -8,10 +8,25 @@ from tasks.s5.score import schedule
 
 
 class VarianceRecovery(unittest.TestCase):
+    def test_append_c3_waits_for_live_predecessor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with (root / "recovery.lock").open("a") as owner:
+                batch.fcntl.flock(owner, batch.fcntl.LOCK_EX)
+                with patch.object(batch.time, "sleep", side_effect=TimeoutError), self.assertRaises(TimeoutError):
+                    batch.supervise(root, append_c3=True)
+            state = batch.read(root / "extended-status.json")
+            c3 = [row for row in state["runs"] if row["task"] == "C3"]
+            self.assertEqual(len(c3), 16)
+            self.assertTrue(all(row["status"] == "queued" and row["score"] is None for row in c3))
+            self.assertFalse((root / "c3").exists())
+
     def test_schedule_and_unscored_partial(self):
         jobs = list(batch.jobs())
-        self.assertEqual(len(set(jobs)), 112)
-        self.assertEqual(len(jobs), 112)
+        self.assertEqual(len(set(jobs)), 128)
+        self.assertEqual(len(jobs), 128)
+        self.assertEqual([r for task,r in jobs if task == "c3"], list(range(1,17)))
+        self.assertEqual(batch.TURNS["c3"], 10)
         self.assertEqual(batch.TURNS["s5"], len(schedule()))
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -13,8 +13,8 @@ import subprocess
 import sys
 import time
 
-TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5")
-TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38)))
+TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3")
+TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10)))
 COMPACT_WINDOW = 200_000
 MODEL = "qwen38-flash-next-fp8"
 
@@ -63,6 +63,11 @@ def run_task(task, dest):
         from tasks.c2 import runner
         from tasks.c2.transport import run
         run(dest, runner, model=MODEL)
+        grade = score(dest)
+    elif task == "c3":
+        from tasks.c3.wind.run import run
+        from tasks.c3.wind.grade import grade as score
+        run(dest, model=MODEL)
         grade = score(dest)
     elif task == "s1":
         from tasks.s1.circuit import run_one
@@ -151,32 +156,48 @@ def window_failure(dest):
             and "tokens for the completion" in tail)
 
 
-def supervise(root, retry_setup=False, recover_window=False, handoff=False):
+def supervise(root, retry_setup=False, recover_window=False, handoff=False, append_c3=False):
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     if handoff and not recover_window:
         raise ValueError("Live handoff requires window recovery")
+    snapshot = root / ("extended-status.json" if append_c3 else "recovery-status.json" if handoff else "status.json")
     with ExitStack() as opened:
+        if append_c3:
+            # Publish the added slots immediately. Both predecessor locks must be
+            # held before starting a model process, including during handoff.
+            owner = opened.enter_context((root / "c3-extension.lock").open("a"))
+            fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            for filename in ("recovery.lock", "batch.lock"):
+                lease = opened.enter_context((root / filename).open("a"))
+                while True:
+                    try:
+                        fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        break
+                    except BlockingIOError:
+                        save(snapshot, report(root))
+                        time.sleep(10)
+
         if recover_window:
             recovery_lock = opened.enter_context((root / "recovery.lock").open("a"))
             fcntl.flock(recovery_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if not handoff:
+        if not handoff and not append_c3:
             lock = opened.enter_context((root / "batch.lock").open("a"))
             fcntl.flock(lock, fcntl.LOCK_EX if retry_setup or recover_window else fcntl.LOCK_EX | fcntl.LOCK_NB)
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         batch = root / "batch.json"
-        if batch.exists() and read(batch)["revision"] != revision and not (retry_setup or recover_window):
+        if batch.exists() and read(batch)["revision"] != revision and not (retry_setup or recover_window or append_c3):
             raise ValueError("Existing batch was started with a different revision")
         if not batch.exists():
             save(batch, dict(revision=revision, start=stamp()))
         if retry_setup or recover_window:
             save(batch, {**read(batch), "recovery_revision":revision})
-        work = list(jobs())
+        work = [job for job in jobs() if not append_c3 or job[0] == "c3"]
         if handoff:
             # Only the six-task predecessor may still own workers. All other old
             # slots must already be terminal or explicitly deferred by its owner.
             active = []
             for task, repeat in work:
-                if task == "s5":
+                if task in ("s5", "c3"):
                     continue
                 state = read(root / task / f"{repeat:02}.json", {})
                 status = state.get("status")
@@ -236,11 +257,11 @@ def supervise(root, retry_setup=False, recover_window=False, handoff=False):
         with ThreadPoolExecutor(max_workers=8) as pool:
             pending = [pool.submit(run, job) for job in work]
             while not all(future.done() for future in pending):
-                save(root / ("recovery-status.json" if handoff else "status.json"), report(root))
+                save(snapshot, report(root))
                 time.sleep(5)
             for future in pending:
                 future.result()
-        save(root / ("recovery-status.json" if handoff else "status.json"), report(root))
+        save(snapshot, report(root))
 
 
 if __name__ == "__main__":
@@ -252,10 +273,11 @@ if __name__ == "__main__":
     mode.add_argument("--retry-setup-failures", action="store_true")
     mode.add_argument("--recover-window", action="store_true",
                       help="Wait for the current supervisor, retain completed slots and retry window failures in fresh directories")
+    mode.add_argument("--append-c3", action="store_true", help="Append sixteen C3 slots after the existing batch releases its workers")
     parser.add_argument("--handoff", action="store_true", help="Reserve worker slots for active jobs from a drained six-task predecessor")
     args = parser.parse_args()
     if args.command == "run":
-        supervise(args.path.resolve(), args.retry_setup_failures, args.recover_window, args.handoff)
+        supervise(args.path.resolve(), args.retry_setup_failures, args.recover_window, args.handoff, args.append_c3)
     elif args.command == "one":
         run_task(args.task, args.path.resolve())
     else:
