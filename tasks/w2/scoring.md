@@ -82,3 +82,17 @@ Material contract `w2-en/4`, score `w2-bonded-transit-score/4`. The five respons
 Within the seven existing valuation-gross points, four are shared equally among the three adjudicated lines and three among the other 141 lines. Each line has one gross check. The committee also tests the two sides of a transport threshold at 1,194 and 1,195 pieces, sharing the existing final-workbook budget across seven quantities. The older edition keeps its five quantities, gross weights and score version. The same frozen receipts determine actual locks, eligibility and available cash at every quantity.
 
 A filed full original case plus the correct revision segment uniquely identifies the operative line. Edition 4 accepts that representation at shifts 3 and 5, or the full operative line. A different full line, wrong revision, missing case or incorrect controlling message still fails its applicable check. The raw submission is retained.
+
+## Satellite commissions · edition 5
+
+Each frozen episode uses the same eight deadlines and seed 17217/A. The bonded tender retains 54 points across the five responsibilities. Twelve satellite commissions consume the actual signed valuation and the authorized reopening. The remaining 46 points measure the additional obligations. Every row of the score output records the business key, expected value, observed value, evidence source and points.
+
+| Responsibility | Bonded task retained | Additional evidence |
+|---|---:|---|
+| Service, 20 | 16 | The 12 interim permits carry 4 points for the correct state and actual warrant in equal parts. |
+| Opening, 24 | 12 | The 36 satellite segments carry 5 points at R3 and 7 at R5. Each segment has separate checks for the effective version (30%), cents (40%) and original signed endorsement (30%). A late or unauthorized appeal preserves the earlier decision. |
+| Corrections, 18 | 8 | The 36 bank origins carry 3 points for proper origin and payee, 3 for the correct total instruction and 4 for the amount actually posted there. Reusing an origin under a different business case cannot hide a misdirected transfer. |
+| Evaluation, 24 | 12 | In each of 24 passage windows the host sets both the slot and demand on the official workbook and recalculates at three distinct loads. Six points cover valid minimum pairs, and six cover the separate cash values of the selected suppliers. A nonoptimal eligible pair can earn its two correct own prices. |
+| Handover, 14 | 6 | Final licences and their authorities carry 3 points. The 12 electronic dispatches carry 5 points divided between state and authority (1), destination (1), pair (1.5) and the two individual prices (1.5). Each order can be issued once. Stops and estimates have distinct content and go to the designated internal archive. |
+
+The 72 workbook probes use the published scheduled load, a short lift and an overflow load for each passage. The host reads the participant's actual signed market totals, accepted opening changes and posted credits. The derived tariff, scope, capacity and successor-payee rules come from the frozen source contract. All tied optimal pairs qualify. Missing business evidence receives the corresponding partial score. A failed infrastructure health probe invalidates the replay. The 3,269 individual checks include linked observations of the same work and should not be interpreted as independent memory trials. [Participant filing contract](calloffs/desk.md) · [Evidence and controls](../../docs/results/w2/satellite/)

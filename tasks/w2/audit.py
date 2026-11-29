@@ -568,7 +568,14 @@ def _audit(run):
             events, [c["turn"] for c in comp], bonded=meta["edition"] >= 4
         )
         controls.extend(revision_review["flags"])
+    satellite_review = {}
+    if meta.get("edition") == 5:
+        from .calloffs.audit import inspect as review_calloffs
+
+        satellite_review = review_calloffs(events)
+        controls.extend(satellite_review["flags"])
     return dict(
+        **({"satellite": satellite_review} if satellite_review else {}),
         **({"revisions": revision_review} if revision else {}),
         flags=controls,
         treasury=treasury,
