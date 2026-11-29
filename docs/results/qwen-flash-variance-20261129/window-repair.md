@@ -25,4 +25,6 @@ In a paired local fixture returning the same increasing synthetic token usage, t
 
 At 22:42 Beijing, the live handoff reported eight active sessions including two original sessions, 112 slots and 19 scored. S5/01 was in progress on the local Qwen service, public seed 17217, with HTTP 200 on its first two real requests. The 112-slot snapshot was accepted by the existing dashboard.
 
-Pending field verification: observe native compaction followed by a successful request, inspect the first repaired long session and its grade, then check the final count of usable runs. Original zero-score outcomes, incomplete sessions and infrastructure errors must stay distinguishable.
+The first real S5 session emitted an automatic boundary at turn 22 (167,306 pre-compaction tokens reported by the CLI). In request 323 the model service counted 168,185 input tokens for summarization. Request 324 adopted the returned summary, had 6,238 input tokens, and received HTTP 200. Both the continuation marker and summary text matched. The [sanitized field receipt](s5-live-compaction.json) includes hashes of the full stored requests.
+
+Pending: inspect terminal grades for the repaired sessions and verify all seven tasks reach the target sample count. Original zero-score outcomes, incomplete sessions and infrastructure errors must stay distinguishable.
