@@ -14,7 +14,7 @@ The participant receives an English [operations handbook](wind/WORK_ORDER.md), t
 
 ## Run
 
-Use Python 3.12, a compatible Docker engine and Claude Code. Set `ARK_API_KEY` with the authorized DeepSeek endpoint credential in the host environment.
+Use Python 3.12 and Docker. For the Claude Code runner, set `ARK_API_KEY` to the DeepSeek endpoint credential on the host. For the Codex runner, use a logged-in Codex CLI with access to the requested model.
 
 ```sh
 docker build -f tasks/c3/wind/Dockerfile -t longworkmem-wind:liander-v2 tasks/c3
@@ -22,6 +22,8 @@ python -m tasks.c3.wind.controls /abs/path/c3-controls
 python -m tasks.c3.wind.run /abs/path/c3-run
 python -m tasks.c3.wind.grade /abs/path/c3-run > /abs/path/c3-run/score.json
 ```
+
+For a Codex trial, run `python -m tasks.c3.wind.codex /abs/path/c3-codex --model gpt-6.1-terra --effort low` and pass that run directory to the same grader. Both runners give the participant the English work order and the wind desk's shell, publish and receipt operations. Protocol v3.1.1 explicitly permits chronological exploration of models, features, training windows and hyperparameters.
 
 The run and control paths must be fresh Docker-shareable locations. For offline installation, stage the pinned Linux wheels and `requirements.txt` in a temporary build context. The host takes a snapshot after each shift. All ten shifts must finish before a run receives a complete score. The public protocol applies no cap on the number of model requests.
 
