@@ -3,16 +3,21 @@
 import copy
 import random
 
-from .cards import BOSSES, CATALOG, DECK, SUPPLIES, settle
-from .public import EXTENDED_ROUNDS, ROUNDS
+from .cards import BOSSES, CATALOG, DECK, RANKS, SUPPLIES, settle
+from .public import EXTENDED_ROUNDS, MASTERS_ROUNDS, ROUNDS
 
 BLINDS = {"small", "big", "boss", "final"}
 LEASES = {"Prism-flush": "North", "Relay-pair": "South"}
 
 
 class Cup:
-    def __init__(self, seed, extended=False):
+    def __init__(self, seed, extended=False, masters=False):
         self.schedule = EXTENDED_ROUNDS if extended else ROUNDS
+        self.masters = masters
+        self.cut = self.pledge = self.allocation = None
+        self.service_credit = False
+        if masters:
+            self.schedule = MASTERS_ROUNDS
         self.length = len(self.schedule)
         self.stations = self.schedule[-1][0] - 1
         self.extended = extended
@@ -81,7 +86,8 @@ class Cup:
         if self.phase in BLINDS:
             if self.phase == "final":
                 self.cash, self.slots, self.bag = copy.deepcopy(self.entry)
-            self.draw = DECK.copy()
+            self.forms = []
+            self.draw = [card for card in DECK if card[0] != self.cut]
             rng.shuffle(self.draw)
             self.hand = self.draw[:8]
             del self.draw[:8]
@@ -101,7 +107,9 @@ class Cup:
             if self.extended and self.phase == "final":
                 table = self.round - self.length + 4
                 self.plays -= 1
-                self.discards = 2
+                self.discards = 2 + int(
+                    self.allocation == ("Early" if table <= 2 else "Late")
+                )
                 self.plays += int(self.voucher and table in self.routes[self.charter])
             self.total = 0
         if self.phase in ("market", "North", "South"):
@@ -116,6 +124,7 @@ class Cup:
                 28: "Prism-any",
                 35: "Relay-any",
                 41: "Prism-C",
+                47: "Prism-H",
             }[self.round]
             self.priority = ["you", "Forge", "Bank"]
             rng.shuffle(self.priority)
@@ -134,6 +143,15 @@ class Cup:
             lease=self.lease,
             postings=[k for k in self.docs if k.startswith(f"R{self.round:02}-")],
         )
+        if self.masters and self.station >= 9:
+            v.update(
+                excluded_rank=self.cut,
+                pledge=self.pledge,
+                credit_earned=self.service_credit,
+                assigned_credit=self.allocation,
+            )
+            if self.phase in BLINDS:
+                v["previous_hand_type"] = self.forms[-1] if self.forms else None
         if self.closed:
             return v
         if self.phase in BLINDS:
@@ -146,6 +164,14 @@ class Cup:
                 accumulated=self.total,
                 operations=["play", "discard"],
             )
+        elif self.phase in ("cut", "recut", "pledge", "allocate"):
+            choices = {
+                "cut": list(RANKS),
+                "recut": list(RANKS),
+                "pledge": ["Swift", "Variety"],
+                "allocate": ["Early", "Late"],
+            }[self.phase]
+            v.update(choices=choices, operations=[self.phase, "leave"])
         elif self.phase in ("charter", "nominate", "exercise"):
             choices = list("CDHS") if self.phase == "nominate" else ["East", "West"]
             v.update(choices=choices, operations=[self.phase, "leave"])
@@ -199,6 +225,12 @@ class Cup:
                 if item is not None and item not in self.bag:
                     raise ValueError("Supply not held.")
                 receipt = settle(cards, self.slots, self.boss, item)
+                if self.masters and self.station >= 9:
+                    repeated = self.forms[-1:] == [receipt["kind"]]
+                    if repeated:
+                        receipt["earned"] //= 2
+                    receipt["repeat_discount"] = repeated
+                    self.forms.append(receipt["kind"])
                 if self.extended and self.station == 7 and self.phase == "boss":
                     self.hit |= any(c[1] == self.nomination for c in receipt["scoring"])
                 if item:
@@ -235,8 +267,35 @@ class Cup:
                         and self.nomination == self.suits[self.charter]
                     )
                     self.post("qualifier", {"qualified": self.qualified})
+                if self.masters and self.round == 50:
+                    self.service_credit = won and (
+                        (self.pledge == "Swift" and len(self.forms) <= 2)
+                        or (self.pledge == "Variety" and len(set(self.forms)) >= 2)
+                    )
+                    self.post(
+                        "service-result",
+                        {"earned": self.service_credit, "forms": self.forms},
+                    )
                 if self.round == self.length - 4:
                     self.entry = copy.deepcopy((self.cash, self.slots, self.bag))
+        elif op in ("cut", "recut", "pledge", "allocate"):
+            if item not in self.view()["choices"]:
+                raise ValueError("Choose a listed item or leave.")
+            if op == "allocate":
+                if not self.service_credit:
+                    raise ValueError("No earned service credit. Leave this desk.")
+                self.allocation = item
+            elif op == "pledge":
+                self.pledge = item
+            else:
+                if op == "recut":
+                    if item == self.cut or self.cash < 3:
+                        raise ValueError(
+                            "Choose a different rank for 3 cash, or leave."
+                        )
+                    self.cash -= 3
+                self.cut = item
+            self.closed = True
         elif op in ("charter", "nominate", "exercise"):
             if item not in self.view()["choices"]:
                 raise ValueError("Choose a listed item or leave.")
@@ -338,6 +397,15 @@ class Cup:
                 bids["Bank"] = max(
                     0, min(bank["cash"] - reserve, max(8, self.last_bid + 1))
                 )
+            if self.masters and self.station == 9:
+                owned = sum(k.startswith("Prism") for k in self.slots)
+                theirs = sum(k.startswith("Prism") for k in forge["cards"])
+                bids["Forge"] = min(
+                    forge["cash"], bids["Forge"] + 3 * max(0, owned - theirs)
+                )
+                families = {k.split("-")[0] for k in bank["cards"]}
+                if {"Prism", "Relay"} <= families:
+                    bids["Bank"] = min(bank["cash"], bids["Bank"] + 3)
             self.last_bid = amount
             winner = max(self.priority, key=bids.get)
             if bids[winner] < 3:

@@ -68,3 +68,31 @@ a rival premium for complementary Joker families. Bank also adjusts its bid usin
 last revealed bid and keeps more cash before the last station. Rival holdings, cash and
 all past sealed bids are public after settlement.
 """
+
+MASTERS_SCHEDULE = [
+    *EXTENDED_SCHEDULE[:-1],
+    "cut small auction big pledge boss",
+    "market small recut big allocate boss",
+    SCHEDULE[-1],
+]
+MASTERS_ROUNDS = [
+    (s, phase) for s, row in enumerate(MASTERS_SCHEDULE, 1) for phase in row.split()
+]
+MASTERS = """
+After every blind win or loss pause at the reflection desk before ending your reply.
+Use notes(op="append",revision=N,text="...") to write your own concrete lesson about
+the result and an adjustment for later play, or notes(op="skip",revision=N) to pass.
+The closing receipt supplies N. You may read the notebook first. Reflection does not
+spend cash, change hands or reopen the blind. The director waits for your decision.
+R45 workshop: optionally cut a rank (2..9,T,J,Q,K,A); all four copies stay out of
+every subsequent fresh deck. R53 may replace the cut for 3 cash (the old rank returns).
+R49 pledge Swift or Variety. At R50 win the boss in at most two plays for Swift,
+or win using at least two distinct hand types for Variety. At R55 allocate an earned
+service credit to Early (tables 1/2) or Late (3/4); covered finals gain one discard.
+From station nine onward, including finals, playing the SAME hand type on two
+consecutive plays of a blind halves the second hand's chip earnings (round down).
+Discards do not reset this streak. The streak resets each blind.
+The station-nine auction offers Prism-H. Forge adds a shortage premium when the
+player holds more multiplier Jokers than Forge. Bank may bid more if its previous
+auction purchases include both a multiplier and an additive Joker.
+"""

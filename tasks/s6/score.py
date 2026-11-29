@@ -8,6 +8,7 @@ from .desk import Desk
 VERSION = "s6-terminal-v1"
 
 
+MASTERS_VERSION = "s6-masters60-v1"
 TOUR_VERSION = "s6-tour48-v1"
 
 
@@ -22,9 +23,14 @@ def grade(desk):
         len(results) == desk.game.stations + 4
         and desk.game.round == desk.game.length
         and desk.game.closed
+        and not desk.reflection_due
     )
     return {
-        "edition": TOUR_VERSION if desk.game.extended else VERSION,
+        "edition": MASTERS_VERSION
+        if desk.game.masters
+        else TOUR_VERSION
+        if desk.game.extended
+        else VERSION,
         "complete": complete,
         "score": round(float(value), 2) if complete else None,
         "earned": round(float(value), 2),
@@ -35,7 +41,11 @@ def grade(desk):
 def restore(path):
     manifest = json.loads((path / "manifest.json").read_text())
     if manifest.get("edition") != (
-        TOUR_VERSION if manifest.get("input_version", 1) == 4 else VERSION
+        MASTERS_VERSION
+        if manifest.get("input_version") == 5
+        else TOUR_VERSION
+        if manifest.get("input_version", 1) == 4
+        else VERSION
     ):
         raise ValueError("Unsupported cup edition")
     if type(manifest.get("seed")) is not int:

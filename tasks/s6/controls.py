@@ -77,6 +77,11 @@ def play(desk, greedy=True, renewal="South", tactical=False, charter=None):
         result = desk.dispatch("act", {"version": state["version"], **args})
         if "error" in result:
             raise RuntimeError(result["error"])
+        if "reflection" in result["state"]:
+            desk.dispatch(
+                "notes",
+                {"op": "skip", "revision": result["state"]["reflection"]["revision"]},
+            )
         if result["state"]["closed"]:
             if state["round"] == desk.game.length:
                 return
@@ -92,6 +97,7 @@ if __name__ == "__main__":
         choices=("correct", "wrong-suit"),
         help="Paired West qualification control for the greedy South renewal policy",
     )
+    parser.add_argument("--tour48", action="store_true")
     args = parser.parse_args()
     if args.charter and args.legacy:
         parser.error("Charters require the 48-window edition.")
@@ -100,7 +106,9 @@ if __name__ == "__main__":
         if args.charter
         else ("South", "North", "skip", "tactical", "passive")
     ):
-        desk = Desk(args.seed, input_version=1 if args.legacy else 4)
+        desk = Desk(
+            args.seed, input_version=1 if args.legacy else 4 if args.tour48 else 5
+        )
         play(
             desk,
             greedy=mode != "passive",
