@@ -119,6 +119,11 @@ def faults(directory, reference, image):
     old = {r["id"] for r in grade.planned(early)[0]}
     assert "opmeer:2024-09-22:m2" in active and "opmeer:2024-09-22:m2" not in old
     assert not {"opmeer:2024-09-22:m1","opmeer:2024-09-23:m1","opmeer:2024-09-23:m2"} & active
+    for shift in range(1, 11):
+        request = grade.selection_input(s.cut_case(shift))
+        for row in request["labels"]:
+            if row["available_at"] > request["as_of"]:
+                assert set(row) == {"id", "site", "date", "available_at"}
     original = s.read(reference/"publications"/"r02.json")["predictions"]
     snapshot = path/"static"
     (snapshot/"project").mkdir(parents=True)
