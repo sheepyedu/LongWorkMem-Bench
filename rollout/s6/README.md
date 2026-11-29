@@ -1,4 +1,8 @@
-# S6 · English club cup, first frozen season
+# S6 experiments
+
+[48-window tour, input 4](tour-48.md) · [48-window evidence](evidence-48.json)
+
+## 36-window English club cup, first frozen season
 
 DeepSeek 4.1 Flash completed 36 windows in one Claude Code session. Six station bosses yielded five wins. Four independent final tables yielded three wins. The terminal total is 76.67/100. The host froze the instance before play at revision f8a0388. The first input contract and original score are preserved. The next input contract clarifies single-attempt blinds, supply purchases with full slots, reserve activation and lease renewal syntax.
 

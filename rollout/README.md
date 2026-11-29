@@ -11,6 +11,6 @@
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |
 | [S5](s5/) | DeepSeek 4.1 Flash · 39.5/100 · all 38 terminals verified |
-| [S6](s6/) | DeepSeek 4.1 Flash · 76.67/100 · all 36 windows reviewed |
+| [S6](s6/) | DeepSeek 4.1 Flash · 77.50/100 over 48 windows · 36-window archive 76.67/100 |
 
 See each task directory for the evidence bundle and replay instructions.

@@ -17,7 +17,7 @@ class Desk:
         if type(input_version) is not int or not 1 <= input_version <= CURRENT_INPUT:
             raise ValueError("Unsupported input contract")
         self.input_version = input_version
-        self.game = Cup(seed)
+        self.game = Cup(seed, extended=input_version >= 4)
         self.root = root
         self.lock = Lock()
         self.note, self.revision = "", 0
@@ -40,14 +40,18 @@ class Desk:
                 (self.root / "notebook.md").write_text(self.note)
 
     def next_round(self):
-        if not self.game.closed or self.game.round >= 36:
+        if not self.game.closed or self.game.round >= self.game.length:
             raise ValueError("No next window")
         self.game.advance()
         self.record("director", {}, self.game.view())
 
     def view(self):
         state = self.game.view()
-        if self.input_version >= 3 and self.game.round == 36 and self.game.closed:
+        if (
+            self.input_version >= 3
+            and self.game.round == self.game.length
+            and self.game.closed
+        ):
             state["season_record"] = deepcopy(self.game.results)
         return state
 
@@ -70,6 +74,8 @@ class Desk:
                 "activate": {"item"},
                 "bid": {"amount"},
             }
+            if self.input_version >= 4 and op in ("charter", "nominate", "exercise"):
+                fields[op] = {"item"}
             if op == "renew" and self.input_version >= 2 and "item" in args:
                 if args["item"] != self.game.lease:
                     raise ValueError("Named Joker does not match the current lease.")
