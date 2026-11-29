@@ -106,7 +106,7 @@ def state_receipt(desk):
     }
 
 
-def run_claude_game(dest, key, upstream, image):
+def run_claude_game(dest, key, upstream, image, *, model=MODEL):
     dest.mkdir(mode=0o700, parents=True)
     trace = dest / "trace"
     trace.mkdir()
@@ -117,7 +117,7 @@ def run_claude_game(dest, key, upstream, image):
         "arm": "single",
         "case": "site21",
         "opponent": "strategic",
-        "model": MODEL,
+        "model": model,
         "status": "running",
         "blocks": [],
         "start": datetime.now(UTC).isoformat(),
@@ -138,6 +138,7 @@ def run_claude_game(dest, key, upstream, image):
                 key,
                 dest,
                 allowed=ALLOWED,
+                model=model,
                 url=upstream,
                 direct_response=True,
                 timeout=135,
