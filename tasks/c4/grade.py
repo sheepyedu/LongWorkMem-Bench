@@ -113,6 +113,9 @@ def grade(run, out):
         raise ValueError("Score contract mismatch")
     result = dict(
         version=s.VERSION,
+        scoring="arcade-browser-1.0",
+        driver_sha256=hashlib.sha256((s.HERE / "inspect.cjs").read_bytes()).hexdigest(),
+        image=manifest["image"],
         points=sum(groups.values()),
         groups=groups,
         maxima=available,
