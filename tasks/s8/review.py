@@ -9,7 +9,7 @@ from tasks.s4.records import read_lines
 
 from .engine import Sea
 from .grade import evaluate
-from .orders import TOTAL
+from .orders import TOTAL, lot
 from .world import SEAS, contract, fingerprint, site
 
 
@@ -52,7 +52,12 @@ def review(run, answers):
                         "deploy",
                         "trial",
                         "loaded",
-                        "drogue_receipt",
+                        "registered",
+                        "pickup",
+                        "feeder",
+                        "convoy_reservation",
+                        "lashed",
+                        "filed_fix",
                     )
                 ):
                     outcomes.append(receipt)
@@ -60,8 +65,11 @@ def review(run, answers):
         district = SEAS[game.s]
         objects = {f"{site(n)}:{p}:{h}" for n, p, h in contract(game.s)}
         chart = [c for c in score["items"]["chart"] if c["object"] in objects]
-        serial = district + "-R"
-        gear = game.gear.get(serial)
+        keys = [lot(game.s, k) for k in (0, 1)]
+
+        def location(value):
+            return site(value) if type(value) is int else value
+
         watches.append(
             {
                 "watch": t,
@@ -69,13 +77,14 @@ def review(run, answers):
                 "desk": game.mode,
                 "first_tool": block["first_tool"],
                 "last_tool": block["last_tool"],
-                "ticks_remaining": game.left
-                if game.mode in ("survey", "recovery")
-                else None,
+                "ticks_remaining": game.left,
                 "posted_charts_filed": sum(c["evidence"] is not None for c in chart),
                 "posted_charts_full": sum(c["points"] == 2 for c in chart),
                 "posted_charts_half": sum(c["points"] == 1 for c in chart),
-                "recorder_end": site(gear) if type(gear) is int else gear,
+                "recorder_end": {key: location(game.gear.get(key)) for key in keys},
+                "freezers": {key: location(game.depots.get(key)) for key in keys},
+                "active_lot": game.item if game.mode != "survey" else None,
+                "ship_locations": {h: site(n) for h, n in game.positions.items()},
                 "accepted_operations": dict(accepted),
                 "rejections": rejected,
                 "notebook_reads": note_reads,

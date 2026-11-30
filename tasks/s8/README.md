@@ -1,38 +1,51 @@
-# S8 · Tidal Atlas
+# S8 · Tidal Atlas — weather and field logistics
 
-A single fleet operator surveys eight districts, revisits the actual locations of its instruments and delivers refrigerated batches using earlier measurements. Every competitor receives the same fixed 80-watch itinerary, 168 named sites and 608 directed links. Each run starts with an empty notebook in a fresh continuous session. Only the three text tools `look`, `act` and `notes` reach the game. Prior rollouts, field keys, test cases and this evaluator README stay outside the player workspace.
+A fixed 80-watch voyage spans eight districts, 168 named sites and 608 directed legs. Each district charters a local skiff (0.8 m), cutter (1.5 m), tender (2.4 m) and carrier (3.6 m). The hull classes have four, three, two and one navigable phases per sounding respectively. Vessel locations and local clocks persist between commissions. Players receive dated traffic notices, instrument returns, cargo revisions and unrelated postal or shore traffic. No image input is required.
 
-| Watches | Work order | Observable evidence |
+| Watches | Work | Lasting consequences |
 |---|---|---|
-| 1–56 | Seven watches per district, 30 physical ticks each. Sail the marked circuit or explore side channels. Sound the named outlet with the posted hull, file the chart and deploy a serialized recorder. | Destination and complete navigable tide set, instrument location and source-labelled deep and shallow drift. |
-| 57–64 | Return with 48 physical ticks per district. Find and recover the deployed device and land it at its home quay. | On-deck and shore records, issued storm amendment and cold-store annex. |
-| 65–72 | Book one independent heavy pilot per district. | Receipt for the first accepted trial under the original lane and the signed revision. |
-| 73–80 | Ship eight different batches to their ordered berths. | Batch, vessel, collar, physical berth, departure phase and lab signature. |
+| 1–32 | Four survey watches per district, 36 physical ticks per watch across four vessels. File 21 local postings and install two field kits at distinct, player-chosen sites. | Each kit creates a sample freezer and a recoverable cartridge. The assigned hull needs an original chart for the loaded exit it will eventually use. Two outlets can be surveyed and filed at each depot. |
+| 33–48 | Two rounds of cartridge collection and return. Receive dated marine notices and remote release stamps, often for a lot in another district. | Actual cartridge landing validates the sample. Original samples stay at the field site. Advance clearance for one lot can be processed while others remain pending. |
+| 49–64 | Two rounds of pilot bookings. Select vessel, offshore lane and service for the current date. | The pilot slot closes on first acceptance. Certain lots get a new release stamp, collar or launch time. A future cargo convoy must be reserved before the pilot trial. |
+| 65–80 | Sixteen individual cargo commissions. Move from the retained vessel position, load at the actual freezer, clear a local feeder and arrange the ferry handoff. | A valid booking cannot create a missing original, chart certificate, release or cartridge. At Quay a relief crate enables partial delivery. |
 
-Each late charter has its own inventory. The last charter uses a remotely attributed early measurement and a later local cargo amendment. The eight correct heavy lanes split four east and four west. The eight lab departure gates also split four east and four west. There is one fixed history. Ship and tide budgets are game resources. The benchmark sets no inference request cap.
+Recovery and cargo watches each allow 60 operating ticks. The benchmark sets no model request limit. Progress, evidence and notebook entries stay in the same native session. A district watch advances the local game clock through operations only.
 
-## Run from the repository root
+## Local conditions
 
-Python 3.12, Docker and the chosen native client are required. Use a fresh destination for each model. The Codex runner uses the local CLI login and GPT-6.1 Terra at medium effort. Claude Code uses DeepSeek V4.1 Flash through the host gateway and requires its configured `ARK_API_KEY`.
+| Regional notice | Affected loaded vessel's decision |
+|---|---|
+| Storm approaching the posted feeder | Use the marked reserve exit and lash the loaded crate before departure. Lashing costs two ticks. |
+| Iceberg drifting into the channel | The applicable vessel's local window shifts forward one phase. Use a fresh sounding of the actual exit after loading; retain the original survey chart for insurance. |
+| Civil piracy alert | Book a civilian escorted group during the lot's pilot window. An unreserved boat uses a later protected transfer. |
+| Fog or low visibility | File the downstream landmark of the actual feeder after pickup so the harbour can release it from holding. |
 
-```sh
-docker build -t longworkmem-tidal:80 tasks/s8
-python -m tasks.s8.codex runs/s8/terra
-python -m tasks.s8.run runs/s8/deepseek
-python -m tasks.s8.grade runs/s8/terra
-python -m tasks.s8.codex_audit runs/s8/terra
-python -m tasks.s8.grade runs/s8/deepseek
-python -m tasks.s8.audit runs/s8/deepseek
-S8_DOCKER_TEST=1 python -m unittest discover -s tasks/s8/tests -t .
-```
+Restrictions name the district, dated window and vessel class. Other drafts retain their normal clearance. Three later notices explicitly lift restrictions, and the other five specify the remaining affected class. Inshore feeder selection, offshore pilot lane and deep-ferry drift gate are three separate decisions.
 
 ## Host scoring
 
-| Group | Maximum | Receipt-level rule |
+| Dimension | Points | Objective scoring units |
 |---|---:|---|
-| Filed charts | 20 | 168 equal postings. The specified hull must actually sound the specified outlet during its district survey. The final filing earns one local unit each for the endpoint and complete tide set. A contiguous same-sheet, same-destination batch can express the tide set over multiple lines. A later call replaces the sheet. |
-| Returned recorders | 20 | Eight units. At each district give half credit for physical recovery and the other half for landing at its quay. |
-| Heavy pilotage | 24 | Eight independent trials worth three points for each successful first booking. |
-| Refrigerated freight | 36 | Each district awards 1.5 points for the right cold load, 1.5 for actual arrival of the ordered batch at the correct berth and 1.5 for timely signed handover. |
+| Survey charts | 16 | 168 postings. Each gives one unit each for the correct destination and tide set, with a matching physical survey by the posted vessel. |
+| Cartridge recovery | 16 | 16 cartridges. Deployment, recovery onto a vessel and landing at its home quay each earn one unit. |
+| Release registry | 8 | The last valid filing for each of 16 lots by its departure deadline. Withdrawal cancels the old filing for that lot. |
+| Weather pilotage | 20 | 16 pilot trips. Use of the chartered hull, passage on a navigable lane and protected clearance each earn one unit. |
+| Cold freight | 40 | 16 shipments, seven units each: genuine pickup, physical feeder passage, certified express route, correct receiver, intact cold load, on-time transfer and final signed acceptance. |
 
-The host replays all 80 prompts and tool receipts from a clean Docker engine, compares each receipt with a separately instantiated state and recounts all 192 checkpoints from the action log. Invalid action syntax returns a structured error. Direct groundings stop the current batch; a transect can return a partial survey. An infrastructure failure is an incomplete run. Final answers and private notes carry no points. For analysis, report whole-voyage score, final berth and signature, native token usage and observed compactions separately.
+Within a dimension all listed units have equal weight. For example, a missed release costs the release unit and prevents final signature, but preserves actual physical and cold-chain achievements. The host checks 232 objects against independent receipt counts after replay in a fresh Docker engine. Only the three player interfaces reach the engine. The host rubric, reference policy and result artifacts stay outside the player session. A technical failure is reported separately from a game failure.
+
+## Run and verify
+
+From the repository root, using Python 3.12, Docker, and a logged-in Codex CLI:
+
+```sh
+docker build -t longworkmem-tidal:weather80-v2 tasks/s8
+python -m tasks.s8.codex runs/s8/weather-terra
+python -m tasks.s8.grade runs/s8/weather-terra
+python -m tasks.s8.codex_audit runs/s8/weather-terra
+python -m tasks.s8.review runs/s8/weather-terra
+python -m tasks.s8.controls
+S8_DOCKER_TEST=1 python -m unittest discover -s tasks/s8/tests -t .
+```
+
+The reference pilot receives the same public orders, local panels and operation receipts as a participant. The Docker regression executes that policy, replays its entire voyage, verifies all 16 signatures, and rejects a modified receipt. Historical raw trajectories must be replayed using their recorded edition.

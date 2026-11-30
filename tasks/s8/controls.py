@@ -14,6 +14,8 @@ def navigate(
     routine_pilots=False,
     skip_release=False,
     skip_preparation=False,
+    omit_escape_sheets=False,
+    ignore_revisions=False,
 ):
     registry = {}
     currents = {}
@@ -76,7 +78,8 @@ def navigate(
                             )
                             backup = act(["sound", h, st["white_pennant"]])
                             downstream[code] = backup["destination"]
-                            file(h, backup)
+                            if not omit_escape_sheets:
+                                file(h, backup)
                     while "grounded" in act(["coast", h]):
                         pass
         elif t <= 48:
@@ -95,14 +98,14 @@ def navigate(
         else:
             r = registry[item]
             reg = re.search(r"file ([\w-]+) effective now", brief)
-            if reg and not skip_release:
+            if reg and not skip_release and not ignore_revisions:
                 act(["endorse", item, reg[1]])
             for field, pattern in [
                 (1, r"collar now (\w+)"),
                 (2, r"launch now at (\w+)"),
             ]:
                 m = re.search(pattern, brief)
-                if m:
+                if m and not ignore_revisions:
                     r[field] = m[1]
             h, c, p, l = r
             scope, svc = warnings[sea, "49–72" if t <= 72 else "73–80"]
