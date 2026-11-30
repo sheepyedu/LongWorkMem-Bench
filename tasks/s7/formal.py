@@ -1,5 +1,6 @@
 """Run the released single-seat casebook with the Ark Claude Code harness."""
 
+from contextlib import closing
 import argparse
 import getpass
 import json
@@ -105,7 +106,7 @@ def run(
             }
         }
     }
-    with Gateway(
+    with closing(source), closing(game.db), Gateway(
         key,
         path,
         allowed=tool,
@@ -139,7 +140,7 @@ def run(
                 allowed=tool,
                 first_session=turn == 1,
             )
-    result = game.replay()
+        result = game.replay()
     (path / "grade.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result))
 
