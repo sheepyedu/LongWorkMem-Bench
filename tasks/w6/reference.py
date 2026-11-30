@@ -6,8 +6,6 @@ import re
 from collections import defaultdict
 from decimal import Decimal as D
 
-from tasks.protocol import W6_SCORING
-
 from .invoices import read_document
 from .records import money, published_eps, transfers
 
@@ -75,7 +73,7 @@ def schedules(run):
         if match and match[1] in books:
             docs[match[1]][path.parent.name] = text
     scoring = json.loads((run / "manifest.json").read_text())["scoring"]
-    public_value = published_eps(run, exact=scoring == W6_SCORING)
+    public_value = published_eps(run, exact=scoring != "w6-close-score/1")
     first = transfers(run, 3)
     later = transfers(run, 10)
     from openpyxl import load_workbook

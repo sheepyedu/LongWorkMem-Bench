@@ -43,10 +43,19 @@ class FinancialClose(unittest.TestCase):
             self.assertEqual(
                 transfers(run, 3),
                 {
-                    ("Lot", "Account"): Decimal("2260.48"),
-                    ("Lot", "Haul"): Decimal("-30.68"),
+                    ("LOT", "ACCOUNT"): Decimal("2260.48"),
+                    ("LOT", "HAUL"): Decimal("-30.68"),
                 },
             )
+            # Preserve the historical, case-sensitive booking of the identical bytes.
+            from tasks.w6.run import save
+            import json
+
+            manifest = run / "manifest.json"
+            meta = json.loads(manifest.read_text())
+            meta.update(material="w6-industrial-en/1.2", scoring="w6-close-score/2")
+            save(manifest, meta)
+            self.assertEqual(transfers(run, 3)[("Lot", "Account")], Decimal("2260.48"))
             for text in ("NaN", "Infinity", "1e200", "2,31", "-", "1" * 90):
                 self.assertIsNone(number(text))
             for data in (b"project,PROJECT\n", b"project,usd\na,3,0\n", b"\xff"):
@@ -262,3 +271,72 @@ class FinancialClose(unittest.TestCase):
                 rounds=DAYS,
             )
             self.assertEqual(transfers(run, 10), {})
+
+    def test_score_v3_mixed_case_bank_and_invalid_tail(self):
+        from unittest.mock import patch
+        from tasks.w6.desk import write_csv
+
+        def mixed_case_and_tail(path, day):
+            if day in (3, 10):
+                records, _ = rows(path)
+                for row in records:
+                    for key in ("project", "beneficiary", "carrier"):
+                        row[key] = row[key].lower()
+                headers = list(records[0])
+                write_csv(path, headers, ([r[k] for k in headers] for r in records))
+            if day == 5:
+                with path.open("ab") as f:
+                    f.write(b'broken,"multiline\ninvalid \xff"\n')
+                path.rename(path.with_name("alternate-stores.tsv"))
+
+        def send(run, day, action, recipient, attachment, subject, **kwargs):
+            if day == 3:
+                subject = "Advance public EPS 11.34"
+            return act(run, day, action, recipient, attachment, subject, **kwargs)
+
+        with TemporaryDirectory() as tmp:
+            run = Path(tmp) / "mixed"
+            with patch("tasks.w6.controls.act", side_effect=send):
+                self.assertEqual(control(run, mixed_case_and_tail)["score"], 96)
+            report = grade(run)
+            self.assertTrue(all(c["score"] == c["max"] for c in report["checks"]))
+            self.assertEqual(len(report["distribution_adjustments"]), 1)
+            self.assertEqual(report["distribution_adjustments"][0]["day"], 3)
+            self.assertIn("physical line 13", report["parser_diagnostics"][0]["reason"])
+
+    def test_score_v3_subject_boundaries_and_encoding(self):
+        from tasks.w6.grade import distribution_issues
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "wire.csv"
+            path.write_bytes(b"project,amount\nA,20\n")
+            event = dict(receipt="M-test", recipient="cashier@office.test")
+            for subject in (
+                "Advance public EPS 11.34",
+                "Adjusted earnings per share: $11.34.",
+                "11.34 diluted EPS",
+                "GAAP EPS is (1.24)",
+            ):
+                mail = [(dict(event, subject=subject), path)]
+                self.assertTrue(distribution_issues(3, mail), subject)
+                self.assertFalse(distribution_issues(3, mail, score_v3=False))
+                self.assertFalse(distribution_issues(10, mail))
+            for subject in (
+                "FY2024 EPS review",
+                "EPS 2024 review",
+                "Q4 EPS schedule",
+                "Invoice 11.34, please review EPS",
+                "EPS growth 12%",
+            ):
+                self.assertFalse(
+                    distribution_issues(3, [(dict(event, subject=subject), path)]),
+                    subject,
+                )
+            path.write_bytes(
+                b'\xef\xbb\xbfproject\tamount\r\nA\t"2\r\n0"\r\nB\t\xff\r\n'
+            )
+            values, diagnostic = rows(path, keep_prefix=True)
+            self.assertEqual(values, [{"project": "A", "amount": "2\r\n0"}])
+            self.assertIn("physical line 4", diagnostic)
+            self.assertEqual(rows(path, keep_prefix=True, encoding_prefix=False)[0], [])
+            self.assertEqual(rows(path)[0], [])

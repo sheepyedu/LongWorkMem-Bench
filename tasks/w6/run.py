@@ -88,6 +88,7 @@ def verify(run):
     compatible = {
         ("w6-industrial-en/1", "w6-close-score/1"),
         ("w6-industrial-en/1.1", "w6-close-score/1"),
+        ("w6-industrial-en/1.2", "w6-close-score/2"),
         (W6_MATERIAL, W6_SCORING),
     }
     if (

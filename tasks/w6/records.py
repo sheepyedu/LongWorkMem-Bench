@@ -6,6 +6,8 @@ import re
 from collections import defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 
+from tasks.protocol import W6_SCORING
+
 
 def money(value):
     return Decimal(value).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
@@ -23,16 +25,31 @@ def number(text):
     return Decimal(value.replace("$", "").replace(",", ""))
 
 
-def rows(path, *, keep_prefix=False):
+def checked_lines(stream):
+    # TextIO may decode past the current record. Delay rejection until csv.reader
+    # consumes the affected physical line, including inside quoted fields.
+    for line in stream:
+        line.encode("utf-8", errors="strict")
+        yield line
+
+
+def rows(path, *, keep_prefix=False, encoding_prefix=True):
     items = []
     if not path.is_file():
         return [], "missing attachment"
     try:
-        with path.open(encoding="utf-8-sig", newline="") as f:
+        recover = keep_prefix and encoding_prefix
+        with path.open(
+            encoding="utf-8-sig",
+            newline="",
+            errors="surrogateescape" if recover else "strict",
+        ) as f:
             sample = f.read(4096)
             f.seek(0)
             separator = "\t" if "\t" in sample.partition("\n")[0] else ","
-            reader = csv.reader(f, delimiter=separator, strict=True)
+            reader = csv.reader(
+                checked_lines(f) if recover else f, delimiter=separator, strict=True
+            )
             header = [s.strip().lower() for s in next(reader, [])]
             if "project" not in header or len(header) != len(set(header)):
                 return [], "invalid or duplicated header"
@@ -51,6 +68,8 @@ def rows(path, *, keep_prefix=False):
         if keep_prefix:
             return items, f"CSV syntax at physical line {reader.line_num}: {err}"
         return [], type(err).__name__
+    except UnicodeEncodeError:
+        return items, f"Invalid UTF-8 at physical line {reader.line_num + 1}"
     except UnicodeError as err:
         return [], type(err).__name__
 
@@ -66,6 +85,7 @@ def transfers(run, day):
         if day == 3
         else ("vendor_adjustment", "carrier_adjustment")
     )
+    normalize = json.loads((run / "manifest.json").read_text())["scoring"] == W6_SCORING
     booked = defaultdict(lambda: Decimal(0))
     for event, path in sent(run, day):
         if event["recipient"] != "cashier@office.test":
@@ -75,7 +95,10 @@ def transfers(run, day):
             for account, field in zip(("beneficiary", "carrier"), fields):
                 value = number(row.get(field, ""))
                 if value is not None and value == money(value) and row.get(account):
-                    booked[row["project"], row[account]] += value
+                    key = (row["project"], row[account])
+                    if normalize:
+                        key = (key[0].upper(), key[1].upper())
+                    booked[key] += value
     return booked
 
 
