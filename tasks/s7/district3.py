@@ -156,7 +156,7 @@ class Inquiry(prev.Inquiry):
                 pairs = []
                 for entry in entries:
                     if not isinstance(entry, dict):
-                        raise ValueError("Each entry needs slot and choice")
+                        raise TypeError("Each entry needs slot and choice")
                     pairs.append((entry.get("slot"), entry.get("choice")))
             else:
                 values = prev.selections(

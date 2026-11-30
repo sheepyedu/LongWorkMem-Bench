@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--district", action="store_true")
     parser.add_argument("--district-v2", action="store_true")
+    parser.add_argument("--district-v3", action="store_true")
     args = parser.parse_args()
     run = args.run.resolve()
     assets = args.assets.resolve()
@@ -42,9 +43,10 @@ def main():
         (run / "session-id").write_text(sid)
     from . import district as old
     from . import district2 as new
+    from . import district3 as sealed
 
-    selected = new if args.district_v2 else old
-    args.district = args.district or args.district_v2
+    selected = sealed if args.district_v3 else new if args.district_v2 else old
+    args.district = args.district or args.district_v2 or args.district_v3
 
     db = run / "receipts.sqlite"
     if args.resume:
@@ -65,7 +67,7 @@ def main():
                 )
                 if args.district and selected.EDITION != edition:
                     parser.error("Requested edition differs from save")
-                selected = new if edition == new.EDITION else old
+                selected = {d.EDITION: d for d in (old, new, sealed)}[edition]
         if args.district and not saved_district:
             parser.error("Requested district inquiry on a casebook save")
         args.district = saved_district
