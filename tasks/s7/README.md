@@ -66,3 +66,5 @@ S7_DB=.claude-manager/resources/s7/game.db S7_ASSETS=.claude-manager/resources/s
 ```
 
 Controls cover complete and incorrect filings, stale writes, early access attempts, image transport over MCP, source coverage, a fresh-process replay and a partial session. No formal model rollout has been published for this edition.
+
+The host-side candidate bank in `tasks/s7/questions.py` provides twelve English choice-and-fill forms and deterministic evidence grading for the planned longitudinal edition. Run `python -m unittest tasks.s7.tests.test_questions -v` for its controls. Set `S7_DB` to the pinned database to audit source addresses and chapter availability. The casebook-1 player and its frozen scores keep their original format.
