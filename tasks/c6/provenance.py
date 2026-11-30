@@ -23,6 +23,9 @@ def inspect(run):
     numbers=[]
     schemas=Counter()
     transformations=[]
+    interruptions=[]
+    interruption=manifest.get("technical_continuation",{})
+    interrupted_calls=set()
     for f in sorted(trace.glob("api-*.json")):
         data=f.read_bytes()
         a=json.loads(data)
@@ -62,6 +65,8 @@ def inspect(run):
                     continue
                 sources[call["id"]]=(call["function"]["name"],args)
                 calls.append(call["id"])
+        if n==interruption.get("after_request") and t==interruption.get("shift"):
+            interrupted_calls.update(calls)
         attempts.append(dict(attempt=n,shift=t,status=a.get("status"),usage=u,calls=calls,
                              failure=a.get("failure_kind"),response_id=r.get("id")))
     if numbers!=list(range(1,len(numbers)+1)):
@@ -111,10 +116,20 @@ def inspect(run):
                     try:
                         result=json.loads(feedback)
                     except ValueError:
-                        flags.append([t,cid,"non-JSON tool return"])
-                        continue
+                        stored=re.search(r"Output has been saved to [^\n]+/tool-results/(mcp-harbor-shell-[0-9]+\.txt)",feedback)
+                        spill=run/"native"/"tool-results"/stored[1] if stored else None
+                        if spill is None or not spill.is_file() or spill.is_symlink():
+                            flags.append([t,cid,"non-JSON tool return"])
+                            continue
+                        result=json.loads(spill.read_bytes())
+                        transformations.append(dict(shift=t,id=cid,kind="native output size limit",file=spill.name,
+                                                    saved_sha256=hashlib.sha256(spill.read_bytes()).hexdigest()))
                     entry=enc([name.split("__")[-1],args,result])
                     actual[entry]-=1
+        for cid in interrupted_calls.intersection(native):
+            if t==interruption.get("shift") and not any(actual.values()):
+                native.pop(cid)
+                interruptions.append(dict(shift=t,id=cid,kind="host interrupted before tool receipt"))
         if any(actual.values()) or native:
             flags.append([t,"unmatched native/host calls",sum(abs(n) for n in actual.values()),len(native)])
         if not finals or finals[-1] not in answers.get(t,[]):
@@ -127,4 +142,4 @@ def inspect(run):
     if len(schemas)>1:
         flags.append(["provider","tool descriptions or schema changed",len(schemas)])
     return dict(attempts=attempts,turns=per,usage=totals,flags=flags,tool_schema_digests=schemas,
-                transport_transformations=transformations)
+                transport_transformations=transformations,technical_interruptions=interruptions)
