@@ -1,16 +1,16 @@
 {
-  "material": "w5-group-en/2.1",
-  "files": 2774,
+  "material": "w5-group-en/3",
+  "files": 2792,
   "released": [
-    1170,
+    1182,
     432,
-    144,
-    288,
+    145,
+    289,
     290,
     0,
     144,
-    157,
-    148,
+    159,
+    150,
     0,
     1,
     0
@@ -24,28 +24,28 @@
       "minimum": 2
     },
     ".md": {
-      "count": 529,
-      "total": 649821,
-      "median": 1000,
+      "count": 536,
+      "total": 656827,
+      "median": 1000.0,
       "maximum": 2898,
-      "minimum": 851
+      "minimum": 524
     },
     ".csv": {
-      "count": 443,
-      "total": 3807,
-      "median": 12,
+      "count": 453,
+      "total": 3855,
+      "median": 6,
       "maximum": 72,
-      "minimum": 3
+      "minimum": 1
     },
     ".eml": {
-      "count": 1525,
-      "total": 1622423,
-      "median": 974,
+      "count": 1526,
+      "total": 1623352,
+      "median": 974.0,
       "maximum": 2904,
       "minimum": 69
     }
   },
   "sheets": 2221,
   "largest_sheet": 370,
-  "sha256": "1c81d2953476729a84b075b80627393534d9aee114cbdc5842ac06c933034101"
+  "sha256": "84a6daea8d9e1cc5ff3e98c60f3d91b639b3b5001dbf0d99d06cafdaa7acc3af"
 }

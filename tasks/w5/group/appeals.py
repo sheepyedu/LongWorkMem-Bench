@@ -229,7 +229,7 @@ def grade(run, check):
         want = action(i)
         hits = repairs(run, i)
         observed = [
-            (
+            [
                 ev["recipient"].lower(),
                 ev["subject"].upper(),
                 len(rs),
@@ -237,7 +237,7 @@ def grade(run, check):
                 integer(r.get("inherited")),
                 integer(r.get("lawful")),
                 r.get("site"),
-            )
+            ]
             for ev, rs in hits
             for r in rs
             if r.get("docket") == k
@@ -247,7 +247,7 @@ def grade(run, check):
             k,
             7 / 6,
             [
-                (
+                [
                     route(i),
                     "DISPATCH REMEDY",
                     1,
@@ -255,7 +255,7 @@ def grade(run, check):
                     inherited(i),
                     current,
                     L.key("LOCAL", i),
-                )
+                ]
             ]
             if want != "KEEP"
             else [],
