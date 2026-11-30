@@ -10,6 +10,17 @@ from ..grade import grade
 from . import scenario as s
 
 FAULTS = {
+    "trial-text-overlap": (
+        "board(game.chart,view,select);",
+        """board(game.chart,view,select);
+        if(trial) {
+          const hud=app.querySelector('[aria-label="Instruments"]');
+          const cell=app.querySelector('[aria-label="Cell 0,0"]');
+          const a=hud.getBoundingClientRect(), b=cell.getBoundingClientRect();
+          hud.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top+4)+'px)';
+          hud.style.pointerEvents='none';
+        }""",
+    ),
     "corrupt-slot": (
         "put('tide.slot',game);",
         "localStorage.setItem('tide.slot','{invalid');",

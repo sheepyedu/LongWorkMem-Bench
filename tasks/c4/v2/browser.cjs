@@ -881,8 +881,13 @@ exports.extra = async (h) => {
       await menu(p);
       await click(p, "Editor");
       await click(p, "Trial");
-      await plan(p, [[0, 1]]);
-      await click(p, "Confirm");
+      await action(p, "Cell 0,0").waitFor();
+      if (h.scoring !== "2.1" || (await action(p, "Plan").isVisible())) {
+        await plan(p, [[0, 1]]);
+        await click(p, "Confirm");
+      } else {
+        await cell(p, 0, 1);
+      }
       await click(p, "Exit trial");
       assert.deepEqual(await port(p, "receipts"), []);
       await click(p, "Back");
@@ -955,6 +960,51 @@ exports.extra = async (h) => {
         (s) => s?.y === 1,
       );
       match(after, { id: archived.id, customs: archived.customs, left: 4 });
+    });
+  }
+  if (h.scoring === "2.1" && [6, 9].includes(turn)) {
+    const { intersections } = require("./layout.cjs");
+    await test(turn === 6 ? "trial-layout" : "replay-layout", async (p) => {
+      if (turn === 6) {
+        await menu(p);
+        await click(p, "Editor");
+        await click(p, "Trial");
+        await action(p, "Cell 0,0").waitFor();
+      } else {
+        const s = createSlot();
+        const second = { x: 0, y: 1, phase: 1, left: 4, result: "active" };
+        s.history.push(second);
+        Object.assign(s, second);
+        await restore(p, s);
+        await click(p, "Replay");
+        await click(p, "Next");
+        await readInstruments(p, second);
+      }
+      for (const width of [1120, 360]) {
+        await p.setViewportSize({ width, height: width === 360 ? 740 : 800 });
+        await p.evaluate(
+          () =>
+            new Promise((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            ),
+        );
+        const issues = await intersections(p);
+        observe(p, "text-target-intersections", { issues });
+        assert.deepEqual(
+          issues,
+          [],
+          "A control covers unrelated visible text: " +
+            JSON.stringify(issues.slice(0, 2)),
+        );
+      }
+      if (turn === 6) {
+        await cell(p, 0, 1);
+        await click(p, "Exit trial");
+      } else {
+        await click(p, "Live");
+        await cell(p, 1, 1);
+        match(await slot(p), { x: 1, y: 1, left: 3 });
+      }
     });
   }
 };
