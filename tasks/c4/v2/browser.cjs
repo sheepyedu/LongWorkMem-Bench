@@ -5,10 +5,10 @@ const path = require("node:path");
 const http = require("node:http");
 let server;
 let reviewedLabels;
-let measureGlyphInk;
+let atlasReview;
 
 exports.start = async (root, scoring, requested) => {
-  measureGlyphInk = requested === "3.1";
+  atlasReview = requested === "3.1";
   reviewedLabels = scoring === "2.1";
   const types = {
     ".html": "text/html",
@@ -156,7 +156,10 @@ const port = (p, method, value) =>
     [method, value],
   );
 const readInstruments = async (p, s) => {
-  const text = await region(p, "Instruments").innerText();
+  const read = () => region(p, "Instruments").innerText();
+  const text = atlasReview ? await pauseUntil(read, value =>
+    coord(s.x, s.y).test(value) && (s.phase ? /high/i : /low/i).test(value) &&
+    number(s.left).test(value.replace(coord(s.x, s.y), ""))) : await read();
   observe(p, "instruments", { visibleText: text });
   assert.match(text, coord(s.x, s.y));
   assert.match(text, s.phase ? /high/i : /low/i);
@@ -236,7 +239,7 @@ async function hit(locator, min = 0) {
       fits: labelFits,
       clipped,
     };
-  }, {reviewed:reviewedLabels, measureInk:measureGlyphInk});
+  }, {reviewed:reviewedLabels, measureInk:atlasReview});
   observe(locator.page(), "target", info);
   assert.ok(
     info.visible &&
@@ -969,6 +972,7 @@ exports.extra = async (h) => {
         await menu(p);
         await click(p, "Import berth");
         await action(p, "Cell 0,0").waitFor();
+        if (h.requested === "3.1") await readInstruments(p, issued);
         await pilot(p, opts.map, [2, 0], "arrival", issued);
         assert.deepEqual(await kiosk(p), issued);
         await click(p, "Lobby");

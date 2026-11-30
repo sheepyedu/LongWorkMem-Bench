@@ -36,7 +36,7 @@ let reviewReadouts = false;
 
 // Match the complete displayed number. IDs and accessible control names retain
 // their own contracts; the typography allowance applies only to human readouts.
-function checkNumber(text, label, expected) {
+function showsNumber(text, label, expected) {
   const pattern = new RegExp(
     "(?:^|[^\\p{L}\\p{N}_])" +
       label +
@@ -44,17 +44,24 @@ function checkNumber(text, label, expected) {
     "iu",
   );
   const found = text.match(pattern);
-  assert.ok(
-    found && Number(found[1]) === expected,
-    label + " expected " + expected + " in " + text,
-  );
+  return found && Number(found[1]) === expected;
 }
 const has = async (loc, token) => {
   const text = await loc.innerText();
   if (reviewReadouts) {
     const readout =
       /^(Edition|Turnaround|Minute|Total|Planned|Load) (\d+)$/.exec(token);
-    if (readout) return checkNumber(text, readout[1], Number(readout[2]));
+    if (readout) {
+      const deadline = Date.now() + 1800;
+      let value = text;
+      const [, label, digits] = readout;
+      while (!showsNumber(value, label, Number(digits))) {
+        assert.ok(Date.now() < deadline, label + " expected " + digits + " in " + value);
+        await new Promise(resolve => setTimeout(resolve, 40));
+        value = await loc.innerText();
+      }
+      return;
+    }
   }
   assert.ok(text.includes(token), token);
 };
