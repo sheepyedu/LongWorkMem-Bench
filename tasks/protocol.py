@@ -15,3 +15,4 @@ C4_ATLAS_CLARIFIED = "tideport-3.1"
 S7_DISTRICT_REVIEW_EDITION = "martinaise-district-inquiry-2"
 
 S7_DISTRICT_SEALED_EDITION = "martinaise-district-inquiry-3"
+C4_HARBOR_MATERIAL = "tideport-4.0"

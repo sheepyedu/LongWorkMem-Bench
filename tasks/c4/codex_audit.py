@@ -11,6 +11,7 @@ from tasks.codex_trace import native_usage, recorded_turn
 from .audit import MARKERS
 from .grade import fingerprint
 from .run import CONTEXT
+from .v4 import scenario as watch
 from .v3 import scenario, clarified
 
 
@@ -23,7 +24,7 @@ def check_visible_record(raw, turn):
 
 def audit(run):
     meta = json.loads((run / "manifest.json").read_bytes())
-    desk = clarified if meta["protocol"] == clarified.VERSION else scenario
+    desk = {scenario.VERSION: scenario, clarified.VERSION: clarified, watch.VERSION: watch}[meta["protocol"]]
     trace = run / "trace"
     if meta["status"] != "complete":
         frozen = {row["turn"]: row for row in meta["turns"]}
