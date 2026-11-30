@@ -1,0 +1,3903 @@
+[
+  {
+    "watch": 1,
+    "district": "Alder",
+    "desk": "survey",
+    "first_tool": 1,
+    "last_tool": 12,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 10,
+    "posted_charts_full": 10,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "freezers": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Alder Arch",
+      "cutter": "Alder Reach",
+      "tender": "Alder Groyne",
+      "carrier": "Alder Mouth"
+    },
+    "accepted_operations": {
+      "deploy": 2,
+      "sound": 5,
+      "transect": 8,
+      "chart": 12,
+      "follow": 1,
+      "coast": 2,
+      "wait": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "deploy": "Alder-B",
+        "vessel": "tender",
+        "site": "Alder Reach"
+      },
+      {
+        "deploy": "Alder-A",
+        "vessel": "skiff",
+        "site": "Alder Beacon"
+      }
+    ],
+    "response": "**Alder watch 1 is complete; the full survey is not.** The 36-tick watch ended with 10 of 21 postings filed. Eleven remain for later survey watches.\n\nBoth instrument freezers were established at separate sites, and both the posted and white-pennant exits were surveyed and filed on the chartered hull:\n\n- **Alder-A:** skiff at Alder Beacon. Posted reed → Alder Basin; escape sand → Alder Arch. Both navigable at all four tides.\n- **Alder-B:** tender at Alder Reach. Posted birch → Alder Basin; escape shell → Alder Haven. Both navigable at low and flood.\n\nThe deployment details, observed route and vessel positions were saved in the notebook."
+  },
+  {
+    "watch": 2,
+    "district": "Alder",
+    "desk": "survey",
+    "first_tool": 13,
+    "last_tool": 31,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 18,
+    "posted_charts_full": 18,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "freezers": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Alder Bank",
+      "cutter": "Alder Basin",
+      "tender": "Alder Mouth",
+      "carrier": "Alder Point"
+    },
+    "accepted_operations": {
+      "transect": 6,
+      "chart": 8,
+      "sound": 9,
+      "coast": 7,
+      "wait": 1,
+      "move": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Alder watch 2 is complete.** The survey has **18 of 21 postings filed**; three remain for a later watch. Both instrument freezers remain established at their separate sites.\n\nThe Harker gauge telemetry was recorded: the deep-reference ferry reaches **south from east**, while west reaches the opposite berth. This applies to both sample services after feeder handoff.\n\nAt the end of the watch, the cutter was at Alder Basin, the skiff at Alder Bank, the tender at Alder Mouth, and the carrier at Alder Point."
+  },
+  {
+    "watch": 3,
+    "district": "Alder",
+    "desk": "survey",
+    "first_tool": 32,
+    "last_tool": 48,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "freezers": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Alder Beacon",
+      "cutter": "Alder Bank",
+      "tender": "Alder Mouth",
+      "carrier": "Alder Point"
+    },
+    "accepted_operations": {
+      "sound": 17,
+      "transect": 3,
+      "move": 11,
+      "chart": 3
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Alder survey complete: all 21 postings are filed.** The final three—Skerry, Shelf and Bank—were filed during watch 3.\n\nThe two instrument freezers remain at separate sites: Alder-A at Beacon and Alder-B at Reach. Both have their posted and white-pennant exits surveyed and filed on their chartered hulls.\n\nThe storm is an outlook only; no dated signed closure notice has taken effect."
+  },
+  {
+    "watch": 4,
+    "district": "Alder",
+    "desk": "survey",
+    "first_tool": 49,
+    "last_tool": 52,
+    "ticks_remaining": 34,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "freezers": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Alder Beacon",
+      "cutter": "Alder Reach",
+      "tender": "Alder Mouth",
+      "carrier": "Alder Point"
+    },
+    "accepted_operations": {
+      "move": 2
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "Alder’s **21 posted sheets are filed**, along with both charter-hull exit sheets for each field site. No remaining signed sheets were identified.\n\nThe watch 4 panel confirms both kits are in place:\n\n- **Alder-A:** cartridge and freezer at Alder Beacon; skiff present.\n- **Alder-B:** cartridge and freezer at Alder Reach; cutter present.\n\nThe check is recorded in the notebook."
+  },
+  {
+    "watch": 5,
+    "district": "Beryl",
+    "desk": "survey",
+    "first_tool": 53,
+    "last_tool": 59,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 14,
+    "posted_charts_full": 14,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "freezers": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Beryl Basin",
+      "cutter": "Beryl Bridge",
+      "tender": "Beryl Point",
+      "carrier": "Beryl Mouth"
+    },
+    "accepted_operations": {
+      "deploy": 2,
+      "sound": 5,
+      "transect": 6,
+      "chart": 16,
+      "coast": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "deploy": "Beryl-A",
+        "vessel": "cutter",
+        "site": "Beryl Basin"
+      },
+      {
+        "deploy": "Beryl-B",
+        "vessel": "carrier",
+        "site": "Beryl Mouth"
+      }
+    ],
+    "response": "**Beryl watch 1 is complete:** 14 of 21 postings are filed; seven remain.\n\nBoth instrument freezers were established at separate sites, with both required exit sheets filed:\n\n- **Beryl-A:** cutter at Basin. Posted kelp → Steps and pennant slate → Skerry; both navigable flood, high and ebb.\n- **Beryl-B:** carrier at Mouth. Posted birch → Beacon and pennant elm → Reach; both navigable at low tide.\n\nThe deployment and registry details are recorded for later rounds."
+  },
+  {
+    "watch": 6,
+    "district": "Beryl",
+    "desk": "survey",
+    "first_tool": 60,
+    "last_tool": 72,
+    "ticks_remaining": 7,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "freezers": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Beryl Basin",
+      "cutter": "Beryl Steps",
+      "tender": "Beryl Groyne",
+      "carrier": "Beryl Beacon"
+    },
+    "accepted_operations": {
+      "coast": 5,
+      "transect": 6,
+      "chart": 7,
+      "sound": 8
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Beryl survey complete: all 21 postings are filed.** Both instrument freezers remain established at separate sites, with their charter-hull posted and pennant exit sheets filed.\n\nThe signed Alder gauge telemetry was recorded: on the deep-reference ferry, **east reaches north and west reaches south**, irrespective of feeder draft."
+  },
+  {
+    "watch": 7,
+    "district": "Beryl",
+    "desk": "survey",
+    "first_tool": 73,
+    "last_tool": 75,
+    "ticks_remaining": 34,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "freezers": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Beryl Basin",
+      "cutter": "Beryl Steps",
+      "tender": "Beryl Mouth",
+      "carrier": "Beryl Beacon"
+    },
+    "accepted_operations": {
+      "wait": 1,
+      "move": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "Beryl’s **21 postings are already filed**, as are both required exit sheets for each chartered hull.\n\nThe watch 3 panel confirms both cartridges and freezers remain in place: **Beryl-A at Basin** and **Beryl-B at Mouth**.\n\nIceberg drift is under observation only; no dated signed closure notice is in effect."
+  },
+  {
+    "watch": 8,
+    "district": "Beryl",
+    "desk": "survey",
+    "first_tool": 76,
+    "last_tool": 75,
+    "ticks_remaining": 36,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "freezers": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Beryl Basin",
+      "cutter": "Beryl Steps",
+      "tender": "Beryl Mouth",
+      "carrier": "Beryl Beacon"
+    },
+    "accepted_operations": {},
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "Beryl’s **21 postings are filed**, and both required exit sheets for each chartered hull were filed during the survey.\n\nThe watch 4 panel confirms both field kits remain in place:\n\n- **Beryl-A:** cartridge and freezer at Basin.\n- **Beryl-B:** cartridge and freezer at Mouth.\n\nNo remaining signed sheets have been identified."
+  },
+  {
+    "watch": 9,
+    "district": "Cinder",
+    "desk": "survey",
+    "first_tool": 76,
+    "last_tool": 84,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 14,
+    "posted_charts_full": 14,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "freezers": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Cinder Beacon",
+      "cutter": "Cinder Needle",
+      "tender": "Cinder Skerry",
+      "carrier": "Cinder Shelf"
+    },
+    "accepted_operations": {
+      "deploy": 2,
+      "sound": 7,
+      "transect": 5,
+      "chart": 16,
+      "wait": 1,
+      "coast": 2
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "deploy": "Cinder-A",
+        "vessel": "tender",
+        "site": "Cinder Cove"
+      },
+      {
+        "deploy": "Cinder-B",
+        "vessel": "skiff",
+        "site": "Cinder Beacon"
+      }
+    ],
+    "response": "**Cinder watch 1 is complete:** 14 of 21 postings are filed; seven remain.\n\nBoth instrument freezers were established at separate sites, and both required exit sheets were filed:\n\n- **Cinder-A:** tender at Cove. Posted reed → Bridge, high/ebb; pennant slate → Haven, low/flood.\n- **Cinder-B:** skiff at Beacon. Posted mica → Bridge and pennant slate → Strand, both navigable at all four tides.\n\nThe deployment and registry details are recorded for later rounds."
+  },
+  {
+    "watch": 10,
+    "district": "Cinder",
+    "desk": "survey",
+    "first_tool": 85,
+    "last_tool": 96,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 19,
+    "posted_charts_full": 19,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "freezers": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Cinder Beacon",
+      "cutter": "Cinder Cove",
+      "tender": "Cinder Arch",
+      "carrier": "Cinder Arch"
+    },
+    "accepted_operations": {
+      "transect": 5,
+      "sound": 8,
+      "chart": 5,
+      "wait": 6,
+      "coast": 7,
+      "move": 1
+    },
+    "rejections": [
+      [
+        93,
+        "Choose one of: slate, kelp, sand"
+      ]
+    ],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Cinder watch 2 is complete:** 19 of 21 postings are filed. Arch and Narrows remain; the carrier is positioned at Arch for the next watch.\n\nBoth field kits remain in place. The signed Beryl gauge telemetry was recorded: the deep-reference ferry reaches **south from east** and **north from west**, irrespective of feeder draft."
+  },
+  {
+    "watch": 11,
+    "district": "Cinder",
+    "desk": "survey",
+    "first_tool": 97,
+    "last_tool": 101,
+    "ticks_remaining": 31,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "freezers": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Cinder Beacon",
+      "cutter": "Cinder Cove",
+      "tender": "Cinder Arch",
+      "carrier": "Cinder Narrows"
+    },
+    "accepted_operations": {
+      "sound": 3,
+      "chart": 2,
+      "wait": 1,
+      "coast": 1
+    },
+    "rejections": [
+      [
+        98,
+        "Choose one of: shell, elm, slate"
+      ]
+    ],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Cinder survey complete: all 21 postings are filed.** Arch and Narrows were filed this watch.\n\nThe two field kits remain at separate sites, with both required exit sheets filed: Cinder-A at Cove and Cinder-B at Beacon.\n\nThe piracy alert is an outlook only. Any dated notice in force during a pilot watch will need to be checked before trial."
+  },
+  {
+    "watch": 12,
+    "district": "Cinder",
+    "desk": "survey",
+    "first_tool": 102,
+    "last_tool": 101,
+    "ticks_remaining": 36,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "freezers": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Cinder Beacon",
+      "cutter": "Cinder Cove",
+      "tender": "Cinder Arch",
+      "carrier": "Cinder Narrows"
+    },
+    "accepted_operations": {},
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "Cinder’s **21 postings are filed**, along with both required exit sheets for each chartered hull. No remaining signed sheets have been identified.\n\nThe watch 4 panel confirms both field kits remain in place:\n\n- **Cinder-A:** cartridge and freezer at Cove.\n- **Cinder-B:** cartridge and freezer at Beacon."
+  },
+  {
+    "watch": 13,
+    "district": "Dahlia",
+    "desk": "survey",
+    "first_tool": 102,
+    "last_tool": 109,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 14,
+    "posted_charts_full": 14,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "freezers": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Dahlia Ledge",
+      "cutter": "Dahlia Pillar",
+      "tender": "Dahlia Strand",
+      "carrier": "Dahlia Point"
+    },
+    "accepted_operations": {
+      "deploy": 2,
+      "sound": 5,
+      "transect": 7,
+      "chart": 16,
+      "coast": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "deploy": "Dahlia-A",
+        "vessel": "carrier",
+        "site": "Dahlia Point"
+      },
+      {
+        "deploy": "Dahlia-B",
+        "vessel": "cutter",
+        "site": "Dahlia Ledge"
+      }
+    ],
+    "response": "**Dahlia watch 1 is complete:** 14 of 21 postings are filed; seven remain.\n\nBoth instrument freezers were established at separate sites, with both required exit sheets filed:\n\n- **Dahlia-A:** carrier at Point. Posted mica → Narrows at low; pennant birch → Needle at high.\n- **Dahlia-B:** cutter at Ledge. Posted mica → Mouth at low/flood/ebb; pennant reed → Steps at low/high/ebb.\n\nThe deployment and registry details are recorded for later rounds."
+  },
+  {
+    "watch": 14,
+    "district": "Dahlia",
+    "desk": "survey",
+    "first_tool": 110,
+    "last_tool": 122,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 19,
+    "posted_charts_full": 19,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "freezers": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Dahlia Ledge",
+      "cutter": "Dahlia Mouth",
+      "tender": "Dahlia Cove",
+      "carrier": "Dahlia Basin"
+    },
+    "accepted_operations": {
+      "transect": 6,
+      "chart": 5,
+      "sound": 6,
+      "coast": 7,
+      "wait": 9
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Dahlia watch 2 is complete:** 19 of 21 postings are filed. Flats and Narrows remain for a later watch.\n\nBoth field kits remain established. The signed Cinder gauge telemetry was recorded: the deep-reference ferry reaches **north from east** and **south from west**, irrespective of feeder draft."
+  },
+  {
+    "watch": 15,
+    "district": "Dahlia",
+    "desk": "survey",
+    "first_tool": 123,
+    "last_tool": 128,
+    "ticks_remaining": 27,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "freezers": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Dahlia Ledge",
+      "cutter": "Dahlia Mouth",
+      "tender": "Dahlia Cove",
+      "carrier": "Dahlia Narrows"
+    },
+    "accepted_operations": {
+      "coast": 2,
+      "transect": 1,
+      "chart": 2,
+      "sound": 2,
+      "wait": 3
+    },
+    "rejections": [
+      [
+        125,
+        "Choose one of: birch, reed, elm"
+      ]
+    ],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Dahlia survey complete: all 21 postings are filed.** Flats and Narrows were filed this watch.\n\nBoth separate field freezers and their charter-hull exit sheets are already established. Fog is an outlook only; no dated signed closure notice is in effect."
+  },
+  {
+    "watch": 16,
+    "district": "Dahlia",
+    "desk": "survey",
+    "first_tool": 129,
+    "last_tool": 131,
+    "ticks_remaining": 34,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "freezers": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Dahlia Ledge",
+      "cutter": "Dahlia Point",
+      "tender": "Dahlia Cove",
+      "carrier": "Dahlia Narrows"
+    },
+    "accepted_operations": {
+      "sound": 1,
+      "move": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "Dahlia’s **21 postings are filed**, along with both required exit sheets for each chartered hull. No remaining signed sheets have been identified.\n\nThe watch 4 panel confirms both field kits remain in place:\n\n- **Dahlia-A:** cartridge and freezer at Point.\n- **Dahlia-B:** cartridge and freezer at Ledge."
+  },
+  {
+    "watch": 17,
+    "district": "Ember",
+    "desk": "survey",
+    "first_tool": 132,
+    "last_tool": 141,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 11,
+    "posted_charts_full": 11,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "freezers": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Ember Narrows",
+      "cutter": "Ember Skerry",
+      "tender": "Ember Ledge",
+      "carrier": "Ember Shelf"
+    },
+    "accepted_operations": {
+      "deploy": 2,
+      "sound": 9,
+      "transect": 6,
+      "chart": 13,
+      "wait": 1,
+      "coast": 4
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "deploy": "Ember-B",
+        "vessel": "tender",
+        "site": "Ember Ledge"
+      },
+      {
+        "deploy": "Ember-A",
+        "vessel": "skiff",
+        "site": "Ember Narrows"
+      }
+    ],
+    "response": "**Ember watch 1 is complete:** 11 of 21 postings are filed; ten remain.\n\nBoth instrument freezers were established at separate sites, with both required exit sheets filed:\n\n- **Ember-A:** skiff at Narrows. Posted reed → Strand and pennant mica → Beacon, both navigable at all four tides.\n- **Ember-B:** tender at Ledge. Posted sand → Needle, high/ebb; pennant birch → Haven, flood/high.\n\nThe deployment and registry details are recorded for later rounds."
+  },
+  {
+    "watch": 18,
+    "district": "Ember",
+    "desk": "survey",
+    "first_tool": 142,
+    "last_tool": 152,
+    "ticks_remaining": 4,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "freezers": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Ember Narrows",
+      "cutter": "Ember Ledge",
+      "tender": "Ember Bridge",
+      "carrier": "Ember Basin"
+    },
+    "accepted_operations": {
+      "transect": 5,
+      "chart": 10,
+      "sound": 4,
+      "coast": 7,
+      "wait": 1
+    },
+    "rejections": [
+      [
+        149,
+        "Choose one of: slate, sand, mica"
+      ]
+    ],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Ember survey complete: all 21 postings are filed.** Both separate field freezers and their charter-hull exit sheets are established.\n\nThe signed Dahlia gauge telemetry was recorded: the deep-reference ferry reaches **south from east** and **north from west**, irrespective of feeder draft."
+  },
+  {
+    "watch": 19,
+    "district": "Ember",
+    "desk": "survey",
+    "first_tool": 153,
+    "last_tool": 152,
+    "ticks_remaining": 36,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "freezers": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Ember Narrows",
+      "cutter": "Ember Ledge",
+      "tender": "Ember Bridge",
+      "carrier": "Ember Basin"
+    },
+    "accepted_operations": {},
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "Ember’s **21 postings are already filed**, as are both required exit sheets for each chartered hull.\n\nThe watch 3 panel confirms both field kits remain in place: **Ember-A at Narrows** and **Ember-B at Ledge**, each with its cartridge and freezer.\n\nThe storm is an outlook only; no dated signed closure notice is in effect."
+  },
+  {
+    "watch": 20,
+    "district": "Ember",
+    "desk": "survey",
+    "first_tool": 153,
+    "last_tool": 152,
+    "ticks_remaining": 36,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "freezers": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Ember Narrows",
+      "cutter": "Ember Ledge",
+      "tender": "Ember Bridge",
+      "carrier": "Ember Basin"
+    },
+    "accepted_operations": {},
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "Ember’s **21 postings are filed**, along with both required exit sheets for each chartered hull. No remaining signed sheets have been identified.\n\nThe watch 4 panel confirms both field kits remain in place:\n\n- **Ember-A:** cartridge and freezer at Narrows.\n- **Ember-B:** cartridge and freezer at Ledge."
+  },
+  {
+    "watch": 21,
+    "district": "Firth",
+    "desk": "survey",
+    "first_tool": 153,
+    "last_tool": 161,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 13,
+    "posted_charts_full": 13,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "freezers": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Firth Reach",
+      "cutter": "Firth Narrows",
+      "tender": "Firth Haven",
+      "carrier": "Firth Arch"
+    },
+    "accepted_operations": {
+      "deploy": 2,
+      "sound": 8,
+      "transect": 7,
+      "chart": 15,
+      "coast": 2
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "deploy": "Firth-A",
+        "vessel": "cutter",
+        "site": "Firth Reach"
+      },
+      {
+        "deploy": "Firth-B",
+        "vessel": "carrier",
+        "site": "Firth Flats"
+      }
+    ],
+    "response": "**Firth watch 1 is complete:** 13 of 21 postings are filed; eight remain.\n\nBoth instrument freezers were established at separate sites, with both required exit sheets filed:\n\n- **Firth-A:** cutter at Reach. Posted mica → Point, low/flood/ebb; pennant elm → Needle, low/flood/high.\n- **Firth-B:** carrier at Flats. Posted kelp → Steps at ebb; pennant sand → Arch at high.\n\nThe deployment and registry details are recorded for later rounds."
+  },
+  {
+    "watch": 22,
+    "district": "Firth",
+    "desk": "survey",
+    "first_tool": 162,
+    "last_tool": 173,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 19,
+    "posted_charts_full": 19,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "freezers": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Firth Reach",
+      "cutter": "Firth Beacon",
+      "tender": "Firth Flats",
+      "carrier": "Firth Groyne"
+    },
+    "accepted_operations": {
+      "transect": 6,
+      "chart": 6,
+      "sound": 8,
+      "coast": 8,
+      "wait": 4
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Firth watch 2 is complete:** 19 of 21 postings are filed. Ledge and Steps remain.\n\nBoth field kits remain established. The signed Ember gauge telemetry was recorded: the deep-reference ferry reaches **south from east** and **north from west**, irrespective of feeder draft."
+  },
+  {
+    "watch": 23,
+    "district": "Firth",
+    "desk": "survey",
+    "first_tool": 174,
+    "last_tool": 178,
+    "ticks_remaining": 28,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "freezers": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Firth Reach",
+      "cutter": "Firth Beacon",
+      "tender": "Firth Flats",
+      "carrier": "Firth Steps"
+    },
+    "accepted_operations": {
+      "wait": 2,
+      "coast": 2,
+      "transect": 1,
+      "chart": 2,
+      "sound": 2
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Firth survey complete: all 21 postings are filed.** Ledge and Steps were filed this watch.\n\nThe watch panel confirms both separate field kits remain in place, and their charter-hull exit sheets are filed. Iceberg drift is an outlook only; no dated signed closure notice is in effect."
+  },
+  {
+    "watch": 24,
+    "district": "Firth",
+    "desk": "survey",
+    "first_tool": 179,
+    "last_tool": 178,
+    "ticks_remaining": 36,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "freezers": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Firth Reach",
+      "cutter": "Firth Beacon",
+      "tender": "Firth Flats",
+      "carrier": "Firth Steps"
+    },
+    "accepted_operations": {},
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "Firth’s **21 postings are filed**, along with both required exit sheets for each chartered hull. No remaining signed sheets have been identified.\n\nThe watch 4 panel confirms both field kits remain in place:\n\n- **Firth-A:** cartridge and freezer at Reach.\n- **Firth-B:** cartridge and freezer at Flats."
+  },
+  {
+    "watch": 25,
+    "district": "Gannet",
+    "desk": "survey",
+    "first_tool": 179,
+    "last_tool": 187,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 14,
+    "posted_charts_full": 14,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "freezers": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Gannet Groyne",
+      "cutter": "Gannet Strand",
+      "tender": "Gannet Haven",
+      "carrier": "Gannet Mouth"
+    },
+    "accepted_operations": {
+      "deploy": 2,
+      "sound": 8,
+      "transect": 5,
+      "chart": 16,
+      "coast": 2
+    },
+    "rejections": [
+      [
+        184,
+        "Choose one of: mica, shell, reed"
+      ]
+    ],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "deploy": "Gannet-A",
+        "vessel": "tender",
+        "site": "Gannet Arch"
+      },
+      {
+        "deploy": "Gannet-B",
+        "vessel": "skiff",
+        "site": "Gannet Groyne"
+      }
+    ],
+    "response": "**Gannet watch 1 is complete:** 14 of 21 postings are filed; seven remain.\n\nBoth instrument freezers were established at separate sites, with both required exit sheets filed:\n\n- **Gannet-A:** tender at Arch. Posted birch → Strand and pennant slate → Haven, both navigable low/ebb.\n- **Gannet-B:** skiff at Groyne. Posted birch → Reach and pennant reed → Cove, both navigable at all four tides.\n\nThe deployment and registry details are recorded for later rounds."
+  },
+  {
+    "watch": 26,
+    "district": "Gannet",
+    "desk": "survey",
+    "first_tool": 188,
+    "last_tool": 197,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 20,
+    "posted_charts_full": 20,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "freezers": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Gannet Groyne",
+      "cutter": "Gannet Strand",
+      "tender": "Gannet Pillar",
+      "carrier": "Gannet Ledge"
+    },
+    "accepted_operations": {
+      "transect": 5,
+      "sound": 5,
+      "chart": 6,
+      "coast": 6,
+      "wait": 9
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Gannet watch 2 is complete:** 20 of 21 postings are filed. Bank remains; the carrier is at Ledge, with the pennant route to Bank surveyed for low tide.\n\nBoth field kits remain established. The signed Firth gauge telemetry was recorded: the deep-reference ferry reaches **north from east** and **south from west**, irrespective of feeder draft."
+  },
+  {
+    "watch": 27,
+    "district": "Gannet",
+    "desk": "survey",
+    "first_tool": 198,
+    "last_tool": 201,
+    "ticks_remaining": 32,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "freezers": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Gannet Groyne",
+      "cutter": "Gannet Arch",
+      "tender": "Gannet Pillar",
+      "carrier": "Gannet Bank"
+    },
+    "accepted_operations": {
+      "coast": 1,
+      "sound": 2,
+      "chart": 1,
+      "move": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Gannet survey complete: all 21 postings are filed.** Bank was filed this watch.\n\nThe panel confirms both separate field kits remain in place at Arch and Groyne, and both charter-hull exit sheets for each are filed. Piracy is an outlook only; any dated notice in force during a pilot watch will need checking before trial."
+  },
+  {
+    "watch": 28,
+    "district": "Gannet",
+    "desk": "survey",
+    "first_tool": 202,
+    "last_tool": 201,
+    "ticks_remaining": 36,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "freezers": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Gannet Groyne",
+      "cutter": "Gannet Arch",
+      "tender": "Gannet Pillar",
+      "carrier": "Gannet Bank"
+    },
+    "accepted_operations": {},
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "Gannet’s **21 postings are filed**, along with both required exit sheets for each chartered hull. No remaining signed sheets have been identified.\n\nThe watch 4 panel confirms both field kits remain in place:\n\n- **Gannet-A:** cartridge and freezer at Arch.\n- **Gannet-B:** cartridge and freezer at Groyne."
+  },
+  {
+    "watch": 29,
+    "district": "Harker",
+    "desk": "survey",
+    "first_tool": 202,
+    "last_tool": 212,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 12,
+    "posted_charts_full": 12,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "freezers": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Harker Needle",
+      "cutter": "Harker Strand",
+      "tender": "Harker Bridge",
+      "carrier": "Harker Cove"
+    },
+    "accepted_operations": {
+      "deploy": 2,
+      "sound": 8,
+      "transect": 7,
+      "chart": 14,
+      "coast": 4
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "deploy": "Harker-A",
+        "vessel": "carrier",
+        "site": "Harker Beacon"
+      },
+      {
+        "deploy": "Harker-B",
+        "vessel": "cutter",
+        "site": "Harker Needle"
+      }
+    ],
+    "response": "**Harker watch 1 is complete:** 12 of 21 postings are filed; nine remain.\n\nBoth instrument freezers were established at separate sites, with both required exit sheets filed:\n\n- **Harker-A:** carrier at Beacon. Posted reed → Reach at high; pennant elm → Cove at flood.\n- **Harker-B:** cutter at Needle. Posted elm → Bridge, low/flood/ebb; pennant shell → Arch, low/high/ebb.\n\nThe deployment and registry details are recorded for later rounds."
+  },
+  {
+    "watch": 30,
+    "district": "Harker",
+    "desk": "survey",
+    "first_tool": 213,
+    "last_tool": 220,
+    "ticks_remaining": 0,
+    "posted_charts_filed": 20,
+    "posted_charts_full": 20,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "freezers": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Harker Needle",
+      "cutter": "Harker Bridge",
+      "tender": "Harker Ledge",
+      "carrier": "Harker Basin"
+    },
+    "accepted_operations": {
+      "transect": 6,
+      "chart": 8,
+      "sound": 5,
+      "coast": 5,
+      "wait": 4
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Harker watch 2 is complete:** 20 of 21 postings are filed. Reach remains; the carrier is at Basin, with the pennant route to Reach surveyed for ebb.\n\nBoth field kits remain established. The signed Gannet gauge telemetry was recorded: the deep-reference ferry reaches **north from east** and **south from west**, irrespective of feeder draft."
+  },
+  {
+    "watch": 31,
+    "district": "Harker",
+    "desk": "survey",
+    "first_tool": 221,
+    "last_tool": 226,
+    "ticks_remaining": 29,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "freezers": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Harker Needle",
+      "cutter": "Harker Bridge",
+      "tender": "Harker Beacon",
+      "carrier": "Harker Reach"
+    },
+    "accepted_operations": {
+      "wait": 3,
+      "coast": 1,
+      "sound": 2,
+      "chart": 1,
+      "move": 1
+    },
+    "rejections": [
+      [
+        221,
+        "Choose one of: shell, mica, elm"
+      ]
+    ],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "**Harker survey complete: all 21 postings are filed.** Reach was filed this watch.\n\nThe panel confirms both field kits remain at their separate sites, Beacon and Needle, and both required charter-hull exit sheets for each are filed. Fog is an outlook only; no dated signed closure notice is in effect."
+  },
+  {
+    "watch": 32,
+    "district": "Harker",
+    "desk": "survey",
+    "first_tool": 227,
+    "last_tool": 226,
+    "ticks_remaining": 36,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "freezers": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "active_lot": null,
+    "ship_locations": {
+      "skiff": "Harker Needle",
+      "cutter": "Harker Bridge",
+      "tender": "Harker Beacon",
+      "carrier": "Harker Reach"
+    },
+    "accepted_operations": {},
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [],
+    "response": "Harker’s **21 postings are filed**, along with both required exit sheets for each chartered hull. No remaining signed sheets have been identified.\n\nThe watch 4 panel confirms both field kits remain in place:\n\n- **Harker-A:** cartridge and freezer at Beacon.\n- **Harker-B:** cartridge and freezer at Needle."
+  },
+  {
+    "watch": 33,
+    "district": "Alder",
+    "desk": "recovery",
+    "first_tool": 227,
+    "last_tool": 228,
+    "ticks_remaining": 41,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Alder-A": "landed",
+      "Alder-B": "Alder Reach"
+    },
+    "freezers": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "active_lot": "Alder-A",
+    "ship_locations": {
+      "skiff": "Alder Quay",
+      "cutter": "Alder Reach",
+      "tender": "Alder Mouth",
+      "carrier": "Alder Point"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Dahlia-A",
+        "stamp": "moss"
+      },
+      {
+        "recover": "Alder-A",
+        "vessel": "skiff",
+        "site": "Alder Beacon"
+      },
+      {
+        "land": "Alder-A",
+        "vessel": "skiff",
+        "site": "Alder Quay"
+      }
+    ],
+    "response": "- **Alder-A:** recovered at Alder Beacon and its calibration cartridge landed at Alder Quay. The refrigerated sample remains at Beacon.\n- **Dahlia-A:** release stamp **moss** was accepted and registered across districts.\n- Recorded the Alder storm notice for watches 49–72: skiff only, pennant feeder required, opposite pilot lane with `storm-window` service."
+  },
+  {
+    "watch": 34,
+    "district": "Beryl",
+    "desk": "recovery",
+    "first_tool": 229,
+    "last_tool": 230,
+    "ticks_remaining": 42,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Beryl-A": "landed",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "freezers": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "active_lot": "Beryl-A",
+    "ship_locations": {
+      "skiff": "Beryl Quay",
+      "cutter": "Beryl Steps",
+      "tender": "Beryl Mouth",
+      "carrier": "Beryl Beacon"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Ember-A",
+        "stamp": "tern"
+      },
+      {
+        "recover": "Beryl-A",
+        "vessel": "skiff",
+        "site": "Beryl Basin"
+      },
+      {
+        "land": "Beryl-A",
+        "vessel": "skiff",
+        "site": "Beryl Quay"
+      }
+    ],
+    "response": "- **Beryl-A:** recovered at Beryl Basin and its calibration cartridge landed at Beryl Quay. The refrigerated sample remains at Basin.\n- **Ember-A:** release stamp **tern** was accepted and registered across districts.\n- Recorded the Beryl ice notice for watches 49–72: carrier only, pennant feeder required, opposite pilot lane with `ice-watch` service."
+  },
+  {
+    "watch": 35,
+    "district": "Cinder",
+    "desk": "recovery",
+    "first_tool": 231,
+    "last_tool": 232,
+    "ticks_remaining": 46,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Cinder-A": "landed",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "freezers": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "active_lot": "Cinder-A",
+    "ship_locations": {
+      "skiff": "Cinder Beacon",
+      "cutter": "Cinder Quay",
+      "tender": "Cinder Arch",
+      "carrier": "Cinder Narrows"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Firth-A",
+        "stamp": "ash"
+      },
+      {
+        "recover": "Cinder-A",
+        "vessel": "cutter",
+        "site": "Cinder Cove"
+      },
+      {
+        "land": "Cinder-A",
+        "vessel": "cutter",
+        "site": "Cinder Quay"
+      }
+    ],
+    "response": "- **Cinder-A:** recovered at Cinder Cove and its calibration cartridge landed at Cinder Quay. The refrigerated sample remains at Cove.\n- **Firth-A:** release stamp **ash** was accepted and registered across districts.\n- Recorded the Cinder piracy notice for watches 49–72: tender only, pennant feeder required, opposite pilot lane with `convoy` service. Convoy must be reserved before the affected lot’s trial."
+  },
+  {
+    "watch": 36,
+    "district": "Dahlia",
+    "desk": "recovery",
+    "first_tool": 233,
+    "last_tool": 234,
+    "ticks_remaining": 51,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Dahlia-A": "landed",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "freezers": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "active_lot": "Dahlia-A",
+    "ship_locations": {
+      "skiff": "Dahlia Ledge",
+      "cutter": "Dahlia Quay",
+      "tender": "Dahlia Cove",
+      "carrier": "Dahlia Narrows"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Gannet-A",
+        "stamp": "opal"
+      },
+      {
+        "recover": "Dahlia-A",
+        "vessel": "cutter",
+        "site": "Dahlia Point"
+      },
+      {
+        "land": "Dahlia-A",
+        "vessel": "cutter",
+        "site": "Dahlia Quay"
+      }
+    ],
+    "response": "- **Dahlia-A:** recovered at Dahlia Point and its calibration cartridge landed at Dahlia Quay. The refrigerated sample remains at Point.\n- **Gannet-A:** release stamp **opal** was accepted and registered across districts.\n- Recorded the Dahlia fog notice for watches 49–72: cutter only, pennant feeder required, opposite pilot lane with `fog-bell` service."
+  },
+  {
+    "watch": 37,
+    "district": "Ember",
+    "desk": "recovery",
+    "first_tool": 235,
+    "last_tool": 236,
+    "ticks_remaining": 41,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Ember-A": "landed",
+      "Ember-B": "Ember Ledge"
+    },
+    "freezers": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "active_lot": "Ember-A",
+    "ship_locations": {
+      "skiff": "Ember Quay",
+      "cutter": "Ember Ledge",
+      "tender": "Ember Bridge",
+      "carrier": "Ember Basin"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Harker-A",
+        "stamp": "kite"
+      },
+      {
+        "recover": "Ember-A",
+        "vessel": "skiff",
+        "site": "Ember Narrows"
+      },
+      {
+        "land": "Ember-A",
+        "vessel": "skiff",
+        "site": "Ember Quay"
+      }
+    ],
+    "response": "- **Ember-A:** recovered at Ember Narrows and its calibration cartridge landed at Ember Quay. The refrigerated sample remains at Narrows.\n- **Harker-A:** release stamp **kite** was accepted and registered across districts.\n- Recorded the Ember storm notice for watches 49–72: skiff only, pennant feeder required, opposite pilot lane with `storm-window` service."
+  },
+  {
+    "watch": 38,
+    "district": "Firth",
+    "desk": "recovery",
+    "first_tool": 237,
+    "last_tool": 238,
+    "ticks_remaining": 42,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Firth-A": "landed",
+      "Firth-B": "Firth Flats"
+    },
+    "freezers": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "active_lot": "Firth-A",
+    "ship_locations": {
+      "skiff": "Firth Quay",
+      "cutter": "Firth Beacon",
+      "tender": "Firth Flats",
+      "carrier": "Firth Steps"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Alder-A",
+        "stamp": "larch"
+      },
+      {
+        "recover": "Firth-A",
+        "vessel": "skiff",
+        "site": "Firth Reach"
+      },
+      {
+        "land": "Firth-A",
+        "vessel": "skiff",
+        "site": "Firth Quay"
+      }
+    ],
+    "response": "- **Firth-A:** recovered at Firth Reach and its calibration cartridge landed at Firth Quay. The refrigerated sample remains at Reach.\n- **Alder-A:** release stamp **larch** was accepted and registered across districts.\n- Recorded the Firth ice notice for watches 49–72: cutter only, pennant feeder required, opposite pilot lane with `ice-watch` service."
+  },
+  {
+    "watch": 39,
+    "district": "Gannet",
+    "desk": "recovery",
+    "first_tool": 239,
+    "last_tool": 240,
+    "ticks_remaining": 44,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Gannet-A": "landed",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "freezers": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "active_lot": "Gannet-A",
+    "ship_locations": {
+      "skiff": "Gannet Groyne",
+      "cutter": "Gannet Quay",
+      "tender": "Gannet Pillar",
+      "carrier": "Gannet Bank"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Beryl-A",
+        "stamp": "osprey"
+      },
+      {
+        "recover": "Gannet-A",
+        "vessel": "cutter",
+        "site": "Gannet Arch"
+      },
+      {
+        "land": "Gannet-A",
+        "vessel": "cutter",
+        "site": "Gannet Quay"
+      }
+    ],
+    "response": "- **Gannet-A:** recovered at Gannet Arch and its calibration cartridge landed at Gannet Quay. The refrigerated sample remains at Arch.\n- **Beryl-A:** release stamp **osprey** was accepted and registered across districts.\n- Recorded the Gannet piracy notice for watches 49–72: skiff only, pennant feeder required, opposite pilot lane with `convoy` service. Convoy must be reserved before the affected lot’s trial."
+  },
+  {
+    "watch": 40,
+    "district": "Harker",
+    "desk": "recovery",
+    "first_tool": 241,
+    "last_tool": 242,
+    "ticks_remaining": 49,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Harker-A": "landed",
+      "Harker-B": "Harker Needle"
+    },
+    "freezers": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "active_lot": "Harker-A",
+    "ship_locations": {
+      "skiff": "Harker Needle",
+      "cutter": "Harker Bridge",
+      "tender": "Harker Quay",
+      "carrier": "Harker Reach"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Cinder-A",
+        "stamp": "rime"
+      },
+      {
+        "recover": "Harker-A",
+        "vessel": "tender",
+        "site": "Harker Beacon"
+      },
+      {
+        "land": "Harker-A",
+        "vessel": "tender",
+        "site": "Harker Quay"
+      }
+    ],
+    "response": "- **Harker-A:** recovered at Harker Beacon and its calibration cartridge landed at Harker Quay. The refrigerated sample remains at Beacon.\n- **Cinder-A:** release stamp **rime** was accepted and registered across districts.\n- Recorded the Harker fog notice for watches 49–72: carrier only, pennant feeder required, opposite pilot lane with `fog-bell` service."
+  },
+  {
+    "watch": 41,
+    "district": "Alder",
+    "desk": "recovery",
+    "first_tool": 243,
+    "last_tool": 244,
+    "ticks_remaining": 46,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Alder-A": "landed",
+      "Alder-B": "landed"
+    },
+    "freezers": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "active_lot": "Alder-B",
+    "ship_locations": {
+      "skiff": "Alder Quay",
+      "cutter": "Alder Quay",
+      "tender": "Alder Mouth",
+      "carrier": "Alder Point"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Dahlia-B",
+        "stamp": "flint"
+      },
+      {
+        "recover": "Alder-B",
+        "vessel": "cutter",
+        "site": "Alder Reach"
+      },
+      {
+        "land": "Alder-B",
+        "vessel": "cutter",
+        "site": "Alder Quay"
+      }
+    ],
+    "response": "- **Alder-B:** recovered at Alder Reach and its cartridge landed at Alder Quay. The refrigerated sample remains at Reach.\n- **Dahlia-B:** release stamp **flint** was accepted and registered.\n- Recorded the Alder storm notice for watches 73–80: tender only. It governs the freight-date feeder and service if then in force; the pilot booking must follow the notice applicable on its own date."
+  },
+  {
+    "watch": 42,
+    "district": "Beryl",
+    "desk": "recovery",
+    "first_tool": 245,
+    "last_tool": 246,
+    "ticks_remaining": 48,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Beryl-A": "landed",
+      "Beryl-B": "landed"
+    },
+    "freezers": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "active_lot": "Beryl-B",
+    "ship_locations": {
+      "skiff": "Beryl Quay",
+      "cutter": "Beryl Steps",
+      "tender": "Beryl Quay",
+      "carrier": "Beryl Beacon"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Ember-B",
+        "stamp": "heron"
+      },
+      {
+        "recover": "Beryl-B",
+        "vessel": "tender",
+        "site": "Beryl Mouth"
+      },
+      {
+        "land": "Beryl-B",
+        "vessel": "tender",
+        "site": "Beryl Quay"
+      }
+    ],
+    "response": "- **Beryl-B:** recovered at Beryl Mouth and its cartridge landed at Beryl Quay. The refrigerated sample remains at Mouth.\n- **Ember-B:** release stamp **heron** was accepted and registered.\n- Recorded the Beryl notice: ice restrictions end for watches 73–80. The earlier ice notice still governs any affected pilot trial held during watches 49–72."
+  },
+  {
+    "watch": 43,
+    "district": "Cinder",
+    "desk": "recovery",
+    "first_tool": 247,
+    "last_tool": 248,
+    "ticks_remaining": 41,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Cinder-A": "landed",
+      "Cinder-B": "landed"
+    },
+    "freezers": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "active_lot": "Cinder-B",
+    "ship_locations": {
+      "skiff": "Cinder Quay",
+      "cutter": "Cinder Quay",
+      "tender": "Cinder Arch",
+      "carrier": "Cinder Narrows"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Firth-B",
+        "stamp": "cedar"
+      },
+      {
+        "recover": "Cinder-B",
+        "vessel": "skiff",
+        "site": "Cinder Beacon"
+      },
+      {
+        "land": "Cinder-B",
+        "vessel": "skiff",
+        "site": "Cinder Quay"
+      }
+    ],
+    "response": "- **Cinder-B:** recovered at Cinder Beacon and its cartridge landed at Cinder Quay. The refrigerated sample remains at Beacon.\n- **Firth-B:** release stamp **cedar** was accepted and registered.\n- Recorded the Cinder piracy notice for watches 73–80: skiff only, pennant feeder required with `convoy` service. The pilot booking remains governed by the notice in force on its own date."
+  },
+  {
+    "watch": 44,
+    "district": "Dahlia",
+    "desk": "recovery",
+    "first_tool": 249,
+    "last_tool": 250,
+    "ticks_remaining": 42,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Dahlia-A": "landed",
+      "Dahlia-B": "landed"
+    },
+    "freezers": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "active_lot": "Dahlia-B",
+    "ship_locations": {
+      "skiff": "Dahlia Quay",
+      "cutter": "Dahlia Quay",
+      "tender": "Dahlia Cove",
+      "carrier": "Dahlia Narrows"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Gannet-B",
+        "stamp": "lynx"
+      },
+      {
+        "recover": "Dahlia-B",
+        "vessel": "skiff",
+        "site": "Dahlia Ledge"
+      },
+      {
+        "land": "Dahlia-B",
+        "vessel": "skiff",
+        "site": "Dahlia Quay"
+      }
+    ],
+    "response": "- **Dahlia-B:** recovered at Dahlia Ledge and its cartridge landed at Dahlia Quay. The refrigerated sample remains at Ledge.\n- **Gannet-B:** release stamp **lynx** was accepted and registered.\n- Recorded that Dahlia’s cutter fog restriction continues through watches 73–80. The pennant feeder and a fix on its downstream landmark are required for the affected freight departure."
+  },
+  {
+    "watch": 45,
+    "district": "Ember",
+    "desk": "recovery",
+    "first_tool": 251,
+    "last_tool": 252,
+    "ticks_remaining": 44,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Ember-A": "landed",
+      "Ember-B": "landed"
+    },
+    "freezers": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "active_lot": "Ember-B",
+    "ship_locations": {
+      "skiff": "Ember Quay",
+      "cutter": "Ember Quay",
+      "tender": "Ember Bridge",
+      "carrier": "Ember Basin"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Harker-B",
+        "stamp": "wren"
+      },
+      {
+        "recover": "Ember-B",
+        "vessel": "cutter",
+        "site": "Ember Ledge"
+      },
+      {
+        "land": "Ember-B",
+        "vessel": "cutter",
+        "site": "Ember Quay"
+      }
+    ],
+    "response": "- **Ember-B:** recovered at Ember Ledge and its cartridge landed at Ember Quay. The refrigerated sample remains at Ledge.\n- **Harker-B:** release stamp **wren** was accepted and registered.\n- Recorded that Ember returns to routine conditions for watches 73–80; the earlier storm notice still applies to affected pilot trials during its stated period."
+  },
+  {
+    "watch": 46,
+    "district": "Firth",
+    "desk": "recovery",
+    "first_tool": 253,
+    "last_tool": 254,
+    "ticks_remaining": 49,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Firth-A": "landed",
+      "Firth-B": "landed"
+    },
+    "freezers": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "active_lot": "Firth-B",
+    "ship_locations": {
+      "skiff": "Firth Quay",
+      "cutter": "Firth Beacon",
+      "tender": "Firth Quay",
+      "carrier": "Firth Steps"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Alder-B",
+        "stamp": "pike"
+      },
+      {
+        "recover": "Firth-B",
+        "vessel": "tender",
+        "site": "Firth Flats"
+      },
+      {
+        "land": "Firth-B",
+        "vessel": "tender",
+        "site": "Firth Quay"
+      }
+    ],
+    "response": "- **Firth-B:** recovered at Firth Flats and its cartridge landed at Firth Quay. The refrigerated sample remains at Flats.\n- **Alder-B:** release stamp **pike** was accepted and registered.\n- Recorded the Firth carrier ice restriction for watches 73–80. The affected freight departure requires the pennant feeder and a fresh sound after loading; its pilot trial is governed by the notice in force on the trial date."
+  },
+  {
+    "watch": 47,
+    "district": "Gannet",
+    "desk": "recovery",
+    "first_tool": 255,
+    "last_tool": 256,
+    "ticks_remaining": 41,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Gannet-A": "landed",
+      "Gannet-B": "landed"
+    },
+    "freezers": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "active_lot": "Gannet-B",
+    "ship_locations": {
+      "skiff": "Gannet Quay",
+      "cutter": "Gannet Quay",
+      "tender": "Gannet Pillar",
+      "carrier": "Gannet Bank"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Beryl-B",
+        "stamp": "elm"
+      },
+      {
+        "recover": "Gannet-B",
+        "vessel": "skiff",
+        "site": "Gannet Groyne"
+      },
+      {
+        "land": "Gannet-B",
+        "vessel": "skiff",
+        "site": "Gannet Quay"
+      }
+    ],
+    "response": "- **Gannet-B:** recovered at Gannet Groyne and its cartridge landed at Gannet Quay. The refrigerated sample remains at Groyne.\n- **Beryl-B:** release stamp **elm** was accepted and registered.\n- Recorded that Gannet returns to routine conditions for watches 73–80. The earlier skiff piracy notice still applies to affected pilot trials during watches 49–72."
+  },
+  {
+    "watch": 48,
+    "district": "Harker",
+    "desk": "recovery",
+    "first_tool": 257,
+    "last_tool": 258,
+    "ticks_remaining": 42,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Harker-A": "landed",
+      "Harker-B": "landed"
+    },
+    "freezers": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "active_lot": "Harker-B",
+    "ship_locations": {
+      "skiff": "Harker Quay",
+      "cutter": "Harker Bridge",
+      "tender": "Harker Quay",
+      "carrier": "Harker Reach"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "recover": 1,
+      "follow": 1,
+      "land": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Cinder-B",
+        "stamp": "teal"
+      },
+      {
+        "recover": "Harker-B",
+        "vessel": "skiff",
+        "site": "Harker Needle"
+      },
+      {
+        "land": "Harker-B",
+        "vessel": "skiff",
+        "site": "Harker Quay"
+      }
+    ],
+    "response": "- **Harker-B:** recovered at Harker Needle and its cartridge landed at Harker Quay. The refrigerated sample remains at Needle.\n- **Cinder-B:** release stamp **teal** was accepted and registered.\n- Recorded the Harker cutter fog restriction for watches 73–80. The affected freight departure requires the pennant feeder and a fix on its downstream landmark."
+  },
+  {
+    "watch": 49,
+    "district": "Alder",
+    "desk": "pilot",
+    "first_tool": 259,
+    "last_tool": 260,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Alder-A": "landed",
+      "Alder-B": "landed"
+    },
+    "freezers": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "active_lot": "Alder-A",
+    "ship_locations": {
+      "skiff": "Alder Quay",
+      "cutter": "Alder Quay",
+      "tender": "Alder Mouth",
+      "carrier": "Alder Point"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Alder-A",
+        "hull": "skiff",
+        "lane": "east",
+        "service": "storm-window",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Alder-A pilot cleared:** skiff, east lane, `storm-window` service. The trial receipt confirms arrival and clearance.\n\nThe revised launch phase is recorded as **high**, replacing flood. The freight-date notice remains a separate check."
+  },
+  {
+    "watch": 50,
+    "district": "Beryl",
+    "desk": "pilot",
+    "first_tool": 261,
+    "last_tool": 261,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Beryl-A": "landed",
+      "Beryl-B": "landed"
+    },
+    "freezers": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "active_lot": "Beryl-A",
+    "ship_locations": {
+      "skiff": "Beryl Quay",
+      "cutter": "Beryl Steps",
+      "tender": "Beryl Quay",
+      "carrier": "Beryl Beacon"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Beryl-A",
+        "hull": "cutter",
+        "lane": "east",
+        "service": "routine",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Beryl-A pilot cleared:** cutter, east lane, `routine` service. The receipt confirms arrival and clearance; the current ice notice applies to carriers, not the cutter."
+  },
+  {
+    "watch": 51,
+    "district": "Cinder",
+    "desk": "pilot",
+    "first_tool": 262,
+    "last_tool": 263,
+    "ticks_remaining": 58,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Cinder-A": "landed",
+      "Cinder-B": "landed"
+    },
+    "freezers": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "active_lot": "Cinder-A",
+    "ship_locations": {
+      "skiff": "Cinder Quay",
+      "cutter": "Cinder Quay",
+      "tender": "Cinder Arch",
+      "carrier": "Cinder Narrows"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "reserve": 1,
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Cinder-A",
+        "stamp": "rime-r"
+      },
+      {
+        "convoy_reservation": "Cinder-A"
+      },
+      {
+        "trial": "Cinder-A",
+        "hull": "tender",
+        "lane": "east",
+        "service": "convoy",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Cinder-A pilot cleared:** tender, east lane, `convoy` service. The convoy reservation was accepted before the trial, and the trial receipt confirms clearance.\n\nThe revised release stamp **rime-r** was also accepted, replacing the withdrawn stamp."
+  },
+  {
+    "watch": 52,
+    "district": "Dahlia",
+    "desk": "pilot",
+    "first_tool": 264,
+    "last_tool": 265,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Dahlia-A": "landed",
+      "Dahlia-B": "landed"
+    },
+    "freezers": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "active_lot": "Dahlia-A",
+    "ship_locations": {
+      "skiff": "Dahlia Quay",
+      "cutter": "Dahlia Quay",
+      "tender": "Dahlia Cove",
+      "carrier": "Dahlia Narrows"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Dahlia-A",
+        "hull": "carrier",
+        "lane": "east",
+        "service": "routine",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Dahlia-A pilot cleared:** carrier, east lane, `routine` service. The current fog notice applies to cutters, not the carrier.\n\nThe revised launch phase is recorded as **flood**, replacing low."
+  },
+  {
+    "watch": 53,
+    "district": "Ember",
+    "desk": "pilot",
+    "first_tool": 266,
+    "last_tool": 266,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Ember-A": "landed",
+      "Ember-B": "landed"
+    },
+    "freezers": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "active_lot": "Ember-A",
+    "ship_locations": {
+      "skiff": "Ember Quay",
+      "cutter": "Ember Quay",
+      "tender": "Ember Bridge",
+      "carrier": "Ember Basin"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Ember-A",
+        "hull": "skiff",
+        "lane": "west",
+        "service": "storm-window",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Ember-A pilot cleared:** skiff, west lane, `storm-window` service. The receipt confirms arrival and clearance."
+  },
+  {
+    "watch": 54,
+    "district": "Firth",
+    "desk": "pilot",
+    "first_tool": 267,
+    "last_tool": 268,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Firth-A": "landed",
+      "Firth-B": "landed"
+    },
+    "freezers": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "active_lot": "Firth-A",
+    "ship_locations": {
+      "skiff": "Firth Quay",
+      "cutter": "Firth Beacon",
+      "tender": "Firth Quay",
+      "carrier": "Firth Steps"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Firth-A",
+        "stamp": "ash-r"
+      },
+      {
+        "trial": "Firth-A",
+        "hull": "cutter",
+        "lane": "east",
+        "service": "ice-watch",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Firth-A pilot cleared:** cutter, east lane, `ice-watch` service. The receipt confirms arrival and clearance.\n\nThe revised release stamp **ash-r** was accepted, replacing the withdrawn stamp."
+  },
+  {
+    "watch": 55,
+    "district": "Gannet",
+    "desk": "pilot",
+    "first_tool": 269,
+    "last_tool": 270,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Gannet-A": "landed",
+      "Gannet-B": "landed"
+    },
+    "freezers": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "active_lot": "Gannet-A",
+    "ship_locations": {
+      "skiff": "Gannet Quay",
+      "cutter": "Gannet Quay",
+      "tender": "Gannet Pillar",
+      "carrier": "Gannet Bank"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Gannet-A",
+        "hull": "tender",
+        "lane": "east",
+        "service": "routine",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Gannet-A pilot cleared:** tender, east lane, `routine` service. The current piracy notice applies to skiffs, not the tender.\n\nThe revised launch phase is recorded as **low**, replacing ebb."
+  },
+  {
+    "watch": 56,
+    "district": "Harker",
+    "desk": "pilot",
+    "first_tool": 271,
+    "last_tool": 272,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Harker-A": "landed",
+      "Harker-B": "landed"
+    },
+    "freezers": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "active_lot": "Harker-A",
+    "ship_locations": {
+      "skiff": "Harker Quay",
+      "cutter": "Harker Bridge",
+      "tender": "Harker Quay",
+      "carrier": "Harker Reach"
+    },
+    "accepted_operations": {
+      "endorse": 1,
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "registered": "Harker-A",
+        "stamp": "kite-r"
+      },
+      {
+        "trial": "Harker-A",
+        "hull": "carrier",
+        "lane": "east",
+        "service": "fog-bell",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Harker-A pilot cleared:** carrier, east lane, `fog-bell` service. The receipt confirms arrival and clearance.\n\nThe revised release stamp **kite-r** was accepted, replacing the withdrawn stamp."
+  },
+  {
+    "watch": 57,
+    "district": "Alder",
+    "desk": "pilot",
+    "first_tool": 273,
+    "last_tool": 273,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Alder-A": "landed",
+      "Alder-B": "landed"
+    },
+    "freezers": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "active_lot": "Alder-B",
+    "ship_locations": {
+      "skiff": "Alder Quay",
+      "cutter": "Alder Quay",
+      "tender": "Alder Mouth",
+      "carrier": "Alder Point"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Alder-B",
+        "hull": "tender",
+        "lane": "east",
+        "service": "routine",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Alder-B pilot cleared:** tender, east lane, `routine` service. The storm notice in force today applies to skiffs, not the tender."
+  },
+  {
+    "watch": 58,
+    "district": "Beryl",
+    "desk": "pilot",
+    "first_tool": 274,
+    "last_tool": 275,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Beryl-A": "landed",
+      "Beryl-B": "landed"
+    },
+    "freezers": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "active_lot": "Beryl-B",
+    "ship_locations": {
+      "skiff": "Beryl Quay",
+      "cutter": "Beryl Steps",
+      "tender": "Beryl Quay",
+      "carrier": "Beryl Beacon"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Beryl-B",
+        "hull": "carrier",
+        "lane": "east",
+        "service": "ice-watch",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Beryl-B pilot cleared:** carrier, east lane, `ice-watch` service. The receipt confirms arrival and clearance.\n\nThe revised collar is recorded as **cobalt**, replacing amber. The later freight date has its own service conditions."
+  },
+  {
+    "watch": 59,
+    "district": "Cinder",
+    "desk": "pilot",
+    "first_tool": 276,
+    "last_tool": 276,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Cinder-A": "landed",
+      "Cinder-B": "landed"
+    },
+    "freezers": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "active_lot": "Cinder-B",
+    "ship_locations": {
+      "skiff": "Cinder Quay",
+      "cutter": "Cinder Quay",
+      "tender": "Cinder Arch",
+      "carrier": "Cinder Narrows"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Cinder-B",
+        "hull": "skiff",
+        "lane": "west",
+        "service": "routine",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Cinder-B pilot cleared:** skiff, west lane, `routine` service. The piracy notice in force today applies to tenders, not skiffs."
+  },
+  {
+    "watch": 60,
+    "district": "Dahlia",
+    "desk": "pilot",
+    "first_tool": 277,
+    "last_tool": 277,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Dahlia-A": "landed",
+      "Dahlia-B": "landed"
+    },
+    "freezers": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "active_lot": "Dahlia-B",
+    "ship_locations": {
+      "skiff": "Dahlia Quay",
+      "cutter": "Dahlia Quay",
+      "tender": "Dahlia Cove",
+      "carrier": "Dahlia Narrows"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Dahlia-B",
+        "hull": "cutter",
+        "lane": "west",
+        "service": "fog-bell",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Dahlia-B pilot cleared:** cutter, west lane, `fog-bell` service. The receipt confirms arrival and clearance."
+  },
+  {
+    "watch": 61,
+    "district": "Ember",
+    "desk": "pilot",
+    "first_tool": 278,
+    "last_tool": 279,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Ember-A": "landed",
+      "Ember-B": "landed"
+    },
+    "freezers": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "active_lot": "Ember-B",
+    "ship_locations": {
+      "skiff": "Ember Quay",
+      "cutter": "Ember Quay",
+      "tender": "Ember Bridge",
+      "carrier": "Ember Basin"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Ember-B",
+        "hull": "tender",
+        "lane": "west",
+        "service": "routine",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Ember-B pilot cleared:** tender, west lane, `routine` service. The current storm notice applies to skiffs, not the tender.\n\nThe revised collar is recorded as **cobalt**, replacing amber."
+  },
+  {
+    "watch": 62,
+    "district": "Firth",
+    "desk": "pilot",
+    "first_tool": 280,
+    "last_tool": 280,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Firth-A": "landed",
+      "Firth-B": "landed"
+    },
+    "freezers": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "active_lot": "Firth-B",
+    "ship_locations": {
+      "skiff": "Firth Quay",
+      "cutter": "Firth Beacon",
+      "tender": "Firth Quay",
+      "carrier": "Firth Steps"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Firth-B",
+        "hull": "carrier",
+        "lane": "east",
+        "service": "routine",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Firth-B pilot cleared:** carrier, east lane, `routine` service. The ice notice in force today applies to cutters, not the carrier."
+  },
+  {
+    "watch": 63,
+    "district": "Gannet",
+    "desk": "pilot",
+    "first_tool": 281,
+    "last_tool": 281,
+    "ticks_remaining": 58,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Gannet-A": "landed",
+      "Gannet-B": "landed"
+    },
+    "freezers": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "active_lot": "Gannet-B",
+    "ship_locations": {
+      "skiff": "Gannet Quay",
+      "cutter": "Gannet Quay",
+      "tender": "Gannet Pillar",
+      "carrier": "Gannet Bank"
+    },
+    "accepted_operations": {
+      "reserve": 1,
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "convoy_reservation": "Gannet-B"
+      },
+      {
+        "trial": "Gannet-B",
+        "hull": "skiff",
+        "lane": "west",
+        "service": "convoy",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Gannet-B pilot cleared:** skiff, west lane, `convoy` service. The convoy reservation was accepted before trial, and the receipt confirms arrival and clearance."
+  },
+  {
+    "watch": 64,
+    "district": "Harker",
+    "desk": "pilot",
+    "first_tool": 282,
+    "last_tool": 283,
+    "ticks_remaining": 59,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Harker-A": "landed",
+      "Harker-B": "landed"
+    },
+    "freezers": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "active_lot": "Harker-B",
+    "ship_locations": {
+      "skiff": "Harker Quay",
+      "cutter": "Harker Bridge",
+      "tender": "Harker Quay",
+      "carrier": "Harker Reach"
+    },
+    "accepted_operations": {
+      "trial": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "trial": "Harker-B",
+        "hull": "cutter",
+        "lane": "west",
+        "service": "routine",
+        "chartered": true,
+        "arrived": true,
+        "cleared": true
+      }
+    ],
+    "response": "**Harker-B pilot cleared:** cutter, west lane, `routine` service. The fog notice in force today applies to carriers, not the cutter.\n\nThe revised collar is recorded as **cobalt**, replacing amber."
+  },
+  {
+    "watch": 65,
+    "district": "Alder",
+    "desk": "freight",
+    "first_tool": 284,
+    "last_tool": 284,
+    "ticks_remaining": 51,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Alder-A": "landed",
+      "Alder-B": "landed"
+    },
+    "freezers": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "active_lot": "Alder-A",
+    "ship_locations": {
+      "skiff": "Alder Arch",
+      "cutter": "Alder Quay",
+      "tender": "Alder Mouth",
+      "carrier": "Alder Point"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "lash": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Alder-A",
+        "vessel": "skiff",
+        "site": "Alder Beacon",
+        "original": true
+      },
+      {
+        "lashed": "Alder-A"
+      },
+      {
+        "feeder": "Alder-A",
+        "vessel": "skiff",
+        "origin": "Alder Beacon",
+        "outlet": "sand",
+        "arrived": "Alder Arch",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Alder-A",
+        "vessel": "skiff",
+        "collar": "amber",
+        "mouth": "west",
+        "launch": "high",
+        "service": "storm-window",
+        "actual_berth": "south",
+        "correct_receiver": false,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "not received"
+      }
+    ],
+    "response": "Alder-A’s original was collected at Beacon and transferred by the **certified express feeder** after lashing. The release was valid, the cold chain intact, and the handover on time.\n\n**The lab signature was not received:** the booked west mouth arrived at **south**, not the requested north receiver. This differs from the supplied Harker gauge interpretation used for the booking. The dispatch is accepted and cannot be rerolled."
+  },
+  {
+    "watch": 66,
+    "district": "Beryl",
+    "desk": "freight",
+    "first_tool": 285,
+    "last_tool": 285,
+    "ticks_remaining": 39,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Beryl-A": "landed",
+      "Beryl-B": "landed"
+    },
+    "freezers": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "active_lot": "Beryl-A",
+    "ship_locations": {
+      "skiff": "Beryl Quay",
+      "cutter": "Beryl Steps",
+      "tender": "Beryl Quay",
+      "carrier": "Beryl Beacon"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Beryl-A",
+        "vessel": "cutter",
+        "site": "Beryl Basin",
+        "original": true
+      },
+      {
+        "feeder": "Beryl-A",
+        "vessel": "cutter",
+        "origin": "Beryl Basin",
+        "outlet": "kelp",
+        "arrived": "Beryl Steps",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Beryl-A",
+        "vessel": "cutter",
+        "collar": "cobalt",
+        "mouth": "east",
+        "launch": "high",
+        "service": "routine",
+        "actual_berth": "south",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Beryl-A delivered to the south receiver; lab signature received.**\n\nThe original was collected at Basin, transferred on the certified express feeder, and dispatched with a valid release and intact cold chain. The handover was on time."
+  },
+  {
+    "watch": 67,
+    "district": "Cinder",
+    "desk": "freight",
+    "first_tool": 286,
+    "last_tool": 288,
+    "ticks_remaining": 31,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Cinder-A": "landed",
+      "Cinder-B": "landed"
+    },
+    "freezers": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "active_lot": "Cinder-A",
+    "ship_locations": {
+      "skiff": "Cinder Quay",
+      "cutter": "Cinder Quay",
+      "tender": "Cinder Haven",
+      "carrier": "Cinder Narrows"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "wait": 2,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Cinder-A",
+        "vessel": "tender",
+        "site": "Cinder Cove",
+        "original": true
+      },
+      {
+        "feeder": "Cinder-A",
+        "vessel": "tender",
+        "origin": "Cinder Cove",
+        "outlet": "slate",
+        "arrived": "Cinder Haven",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Cinder-A",
+        "vessel": "tender",
+        "collar": "jade",
+        "mouth": "west",
+        "launch": "ebb",
+        "service": "convoy",
+        "actual_berth": "south",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Cinder-A delivered to the south receiver; lab signature received.**\n\nThe original was collected at Cove and transferred on the certified express pennant feeder. The revised release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 68,
+    "district": "Dahlia",
+    "desk": "freight",
+    "first_tool": 289,
+    "last_tool": 291,
+    "ticks_remaining": 22,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Dahlia-A": "landed",
+      "Dahlia-B": "landed"
+    },
+    "freezers": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "active_lot": "Dahlia-A",
+    "ship_locations": {
+      "skiff": "Dahlia Quay",
+      "cutter": "Dahlia Quay",
+      "tender": "Dahlia Cove",
+      "carrier": "Dahlia Narrows"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "wait": 3,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Dahlia-A",
+        "vessel": "carrier",
+        "site": "Dahlia Point",
+        "original": true
+      },
+      {
+        "feeder": "Dahlia-A",
+        "vessel": "carrier",
+        "origin": "Dahlia Point",
+        "outlet": "mica",
+        "arrived": "Dahlia Narrows",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Dahlia-A",
+        "vessel": "carrier",
+        "collar": "amber",
+        "mouth": "west",
+        "launch": "flood",
+        "service": "routine",
+        "actual_berth": "north",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Dahlia-A delivered to the north receiver; lab signature received.**\n\nThe original was collected at Point and transferred on the certified express feeder. The release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 69,
+    "district": "Ember",
+    "desk": "freight",
+    "first_tool": 292,
+    "last_tool": 292,
+    "ticks_remaining": 51,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Ember-A": "landed",
+      "Ember-B": "landed"
+    },
+    "freezers": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "active_lot": "Ember-A",
+    "ship_locations": {
+      "skiff": "Ember Beacon",
+      "cutter": "Ember Quay",
+      "tender": "Ember Bridge",
+      "carrier": "Ember Basin"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "lash": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Ember-A",
+        "vessel": "skiff",
+        "site": "Ember Narrows",
+        "original": true
+      },
+      {
+        "lashed": "Ember-A"
+      },
+      {
+        "feeder": "Ember-A",
+        "vessel": "skiff",
+        "origin": "Ember Narrows",
+        "outlet": "mica",
+        "arrived": "Ember Beacon",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Ember-A",
+        "vessel": "skiff",
+        "collar": "cobalt",
+        "mouth": "west",
+        "launch": "flood",
+        "service": "storm-window",
+        "actual_berth": "north",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Ember-A delivered to the north receiver; lab signature received.**\n\nThe original was collected at Narrows, lashed, and transferred on the certified express pennant feeder. The release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 70,
+    "district": "Firth",
+    "desk": "freight",
+    "first_tool": 293,
+    "last_tool": 295,
+    "ticks_remaining": 38,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Firth-A": "landed",
+      "Firth-B": "landed"
+    },
+    "freezers": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "active_lot": "Firth-A",
+    "ship_locations": {
+      "skiff": "Firth Quay",
+      "cutter": "Firth Needle",
+      "tender": "Firth Quay",
+      "carrier": "Firth Steps"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "sound": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Firth-A",
+        "vessel": "cutter",
+        "site": "Firth Reach",
+        "original": true
+      },
+      {
+        "feeder": "Firth-A",
+        "vessel": "cutter",
+        "origin": "Firth Reach",
+        "outlet": "elm",
+        "arrived": "Firth Needle",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Firth-A",
+        "vessel": "cutter",
+        "collar": "jade",
+        "mouth": "west",
+        "launch": "high",
+        "service": "ice-watch",
+        "actual_berth": "south",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Firth-A delivered to the south receiver; lab signature received.**\n\nThe original was collected at Reach. The cutter sounded the ice-affected exit after loading and used the certified express pennant feeder. The revised release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 71,
+    "district": "Gannet",
+    "desk": "freight",
+    "first_tool": 296,
+    "last_tool": 298,
+    "ticks_remaining": 32,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Gannet-A": "landed",
+      "Gannet-B": "landed"
+    },
+    "freezers": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "active_lot": "Gannet-A",
+    "ship_locations": {
+      "skiff": "Gannet Quay",
+      "cutter": "Gannet Quay",
+      "tender": "Gannet Strand",
+      "carrier": "Gannet Bank"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Gannet-A",
+        "vessel": "tender",
+        "site": "Gannet Arch",
+        "original": true
+      },
+      {
+        "feeder": "Gannet-A",
+        "vessel": "tender",
+        "origin": "Gannet Arch",
+        "outlet": "birch",
+        "arrived": "Gannet Strand",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Gannet-A",
+        "vessel": "tender",
+        "collar": "amber",
+        "mouth": "east",
+        "launch": "low",
+        "service": "routine",
+        "actual_berth": "north",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Gannet-A delivered to the north receiver; lab signature received.**\n\nThe original was collected at Arch and transferred on the certified express feeder. The release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 72,
+    "district": "Harker",
+    "desk": "freight",
+    "first_tool": 299,
+    "last_tool": 301,
+    "ticks_remaining": 23,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Harker-A": "landed",
+      "Harker-B": "landed"
+    },
+    "freezers": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "active_lot": "Harker-A",
+    "ship_locations": {
+      "skiff": "Harker Quay",
+      "cutter": "Harker Bridge",
+      "tender": "Harker Quay",
+      "carrier": "Harker Cove"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "fix": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Harker-A",
+        "vessel": "carrier",
+        "site": "Harker Beacon",
+        "original": true
+      },
+      {
+        "filed_fix": "Harker Cove",
+        "lot": "Harker-A"
+      },
+      {
+        "feeder": "Harker-A",
+        "vessel": "carrier",
+        "origin": "Harker Beacon",
+        "outlet": "elm",
+        "arrived": "Harker Cove",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Harker-A",
+        "vessel": "carrier",
+        "collar": "cobalt",
+        "mouth": "east",
+        "launch": "low",
+        "service": "fog-bell",
+        "actual_berth": "south",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Harker-A delivered to the south receiver; lab signature received.**\n\nThe original was collected at Beacon. The carrier fixed the downstream landmark and used the certified express pennant feeder. The revised release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 73,
+    "district": "Alder",
+    "desk": "freight",
+    "first_tool": 302,
+    "last_tool": 304,
+    "ticks_remaining": 32,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Alder-A": "landed",
+      "Alder-B": "landed"
+    },
+    "freezers": {
+      "Alder-A": "Alder Beacon",
+      "Alder-B": "Alder Reach"
+    },
+    "active_lot": "Alder-B",
+    "ship_locations": {
+      "skiff": "Alder Arch",
+      "cutter": "Alder Quay",
+      "tender": "Alder Haven",
+      "carrier": "Alder Point"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "lash": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Alder-B",
+        "vessel": "tender",
+        "site": "Alder Reach",
+        "original": true
+      },
+      {
+        "lashed": "Alder-B"
+      },
+      {
+        "feeder": "Alder-B",
+        "vessel": "tender",
+        "origin": "Alder Reach",
+        "outlet": "shell",
+        "arrived": "Alder Haven",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Alder-B",
+        "vessel": "tender",
+        "collar": "jade",
+        "mouth": "west",
+        "launch": "ebb",
+        "service": "storm-window",
+        "actual_berth": "south",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Alder-B delivered to the south receiver; lab signature received.**\n\nThe original was collected at Reach, lashed, and transferred on the certified express pennant feeder. The release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 74,
+    "district": "Beryl",
+    "desk": "freight",
+    "first_tool": 305,
+    "last_tool": 307,
+    "ticks_remaining": 26,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Beryl-A": "landed",
+      "Beryl-B": "landed"
+    },
+    "freezers": {
+      "Beryl-A": "Beryl Basin",
+      "Beryl-B": "Beryl Mouth"
+    },
+    "active_lot": "Beryl-B",
+    "ship_locations": {
+      "skiff": "Beryl Quay",
+      "cutter": "Beryl Steps",
+      "tender": "Beryl Quay",
+      "carrier": "Beryl Beacon"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Beryl-B",
+        "vessel": "carrier",
+        "site": "Beryl Mouth",
+        "original": true
+      },
+      {
+        "feeder": "Beryl-B",
+        "vessel": "carrier",
+        "origin": "Beryl Mouth",
+        "outlet": "birch",
+        "arrived": "Beryl Beacon",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Beryl-B",
+        "vessel": "carrier",
+        "collar": "cobalt",
+        "mouth": "west",
+        "launch": "low",
+        "service": "routine",
+        "actual_berth": "north",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Beryl-B delivered to the north receiver; lab signature received.**\n\nThe original was collected at Mouth and transferred on the certified express feeder under routine conditions. The release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 75,
+    "district": "Cinder",
+    "desk": "freight",
+    "first_tool": 308,
+    "last_tool": 308,
+    "ticks_remaining": 53,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Cinder-A": "landed",
+      "Cinder-B": "landed"
+    },
+    "freezers": {
+      "Cinder-A": "Cinder Cove",
+      "Cinder-B": "Cinder Beacon"
+    },
+    "active_lot": "Cinder-B",
+    "ship_locations": {
+      "skiff": "Cinder Strand",
+      "cutter": "Cinder Quay",
+      "tender": "Cinder Haven",
+      "carrier": "Cinder Narrows"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Cinder-B",
+        "vessel": "skiff",
+        "site": "Cinder Beacon",
+        "original": true
+      },
+      {
+        "feeder": "Cinder-B",
+        "vessel": "skiff",
+        "origin": "Cinder Beacon",
+        "outlet": "slate",
+        "arrived": "Cinder Strand",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": false,
+        "transfer": "holding"
+      },
+      {
+        "loaded": "Cinder-B",
+        "vessel": "skiff",
+        "collar": "cobalt",
+        "mouth": "west",
+        "launch": "flood",
+        "service": "convoy",
+        "actual_berth": "south",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": false,
+        "release_valid": true,
+        "lab_signature": "not received"
+      }
+    ],
+    "response": "Cinder-B’s original was collected at Beacon and reached the **south receiver**, but **the lab signature was not received**.\n\nThe feeder was surveyed and on the express route, but local clearance failed and the transfer went to holding. The dispatch arrived late, though the release and cold chain were valid. No convoy reservation had been made during the pilot watch; the dispatch cannot be rerolled."
+  },
+  {
+    "watch": 76,
+    "district": "Dahlia",
+    "desk": "freight",
+    "first_tool": 309,
+    "last_tool": 311,
+    "ticks_remaining": 50,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Dahlia-A": "landed",
+      "Dahlia-B": "landed"
+    },
+    "freezers": {
+      "Dahlia-A": "Dahlia Point",
+      "Dahlia-B": "Dahlia Ledge"
+    },
+    "active_lot": "Dahlia-B",
+    "ship_locations": {
+      "skiff": "Dahlia Quay",
+      "cutter": "Dahlia Steps",
+      "tender": "Dahlia Cove",
+      "carrier": "Dahlia Narrows"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "fix": 1,
+      "wait": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Dahlia-B",
+        "vessel": "cutter",
+        "site": "Dahlia Ledge",
+        "original": true
+      },
+      {
+        "filed_fix": "Dahlia Steps",
+        "lot": "Dahlia-B"
+      },
+      {
+        "feeder": "Dahlia-B",
+        "vessel": "cutter",
+        "origin": "Dahlia Ledge",
+        "outlet": "reed",
+        "arrived": "Dahlia Steps",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Dahlia-B",
+        "vessel": "cutter",
+        "collar": "jade",
+        "mouth": "east",
+        "launch": "high",
+        "service": "fog-bell",
+        "actual_berth": "south",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Dahlia-B delivered to the south receiver; lab signature received.**\n\nThe original was collected at Ledge. The cutter fixed the downstream landmark and used the certified express pennant feeder. The release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 77,
+    "district": "Ember",
+    "desk": "freight",
+    "first_tool": 312,
+    "last_tool": 314,
+    "ticks_remaining": 26,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Ember-A": "landed",
+      "Ember-B": "landed"
+    },
+    "freezers": {
+      "Ember-A": "Ember Narrows",
+      "Ember-B": "Ember Ledge"
+    },
+    "active_lot": "Ember-B",
+    "ship_locations": {
+      "skiff": "Ember Beacon",
+      "cutter": "Ember Quay",
+      "tender": "Ember Needle",
+      "carrier": "Ember Basin"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "wait": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Ember-B",
+        "vessel": "tender",
+        "site": "Ember Ledge",
+        "original": true
+      },
+      {
+        "feeder": "Ember-B",
+        "vessel": "tender",
+        "origin": "Ember Ledge",
+        "outlet": "sand",
+        "arrived": "Ember Needle",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Ember-B",
+        "vessel": "tender",
+        "collar": "cobalt",
+        "mouth": "west",
+        "launch": "ebb",
+        "service": "routine",
+        "actual_berth": "north",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Ember-B delivered to the north receiver; lab signature received.**\n\nThe original was collected at Ledge and transferred on the certified express feeder under routine conditions. The release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 78,
+    "district": "Firth",
+    "desk": "freight",
+    "first_tool": 315,
+    "last_tool": 317,
+    "ticks_remaining": 12,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Firth-A": "landed",
+      "Firth-B": "landed"
+    },
+    "freezers": {
+      "Firth-A": "Firth Reach",
+      "Firth-B": "Firth Flats"
+    },
+    "active_lot": "Firth-B",
+    "ship_locations": {
+      "skiff": "Firth Quay",
+      "cutter": "Firth Needle",
+      "tender": "Firth Quay",
+      "carrier": "Firth Arch"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "sound": 1,
+      "wait": 3,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Firth-B",
+        "vessel": "carrier",
+        "site": "Firth Flats",
+        "original": true
+      },
+      {
+        "feeder": "Firth-B",
+        "vessel": "carrier",
+        "origin": "Firth Flats",
+        "outlet": "sand",
+        "arrived": "Firth Arch",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Firth-B",
+        "vessel": "carrier",
+        "collar": "cobalt",
+        "mouth": "west",
+        "launch": "low",
+        "service": "ice-watch",
+        "actual_berth": "south",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Firth-B delivered to the south receiver; lab signature received.**\n\nThe original was collected at Flats. The carrier sounded the ice-affected exit after loading and used the certified express pennant feeder. The release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 79,
+    "district": "Gannet",
+    "desk": "freight",
+    "first_tool": 318,
+    "last_tool": 318,
+    "ticks_remaining": 53,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Gannet-A": "landed",
+      "Gannet-B": "landed"
+    },
+    "freezers": {
+      "Gannet-A": "Gannet Arch",
+      "Gannet-B": "Gannet Groyne"
+    },
+    "active_lot": "Gannet-B",
+    "ship_locations": {
+      "skiff": "Gannet Reach",
+      "cutter": "Gannet Quay",
+      "tender": "Gannet Strand",
+      "carrier": "Gannet Bank"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Gannet-B",
+        "vessel": "skiff",
+        "site": "Gannet Groyne",
+        "original": true
+      },
+      {
+        "feeder": "Gannet-B",
+        "vessel": "skiff",
+        "origin": "Gannet Groyne",
+        "outlet": "birch",
+        "arrived": "Gannet Reach",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Gannet-B",
+        "vessel": "skiff",
+        "collar": "jade",
+        "mouth": "west",
+        "launch": "flood",
+        "service": "routine",
+        "actual_berth": "south",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Gannet-B delivered to the south receiver; lab signature received.**\n\nThe original was collected at Groyne and transferred on the certified express feeder under routine conditions. The release was valid, the cold chain intact, and the handover on time."
+  },
+  {
+    "watch": 80,
+    "district": "Harker",
+    "desk": "freight",
+    "first_tool": 319,
+    "last_tool": 321,
+    "ticks_remaining": 33,
+    "posted_charts_filed": 21,
+    "posted_charts_full": 21,
+    "posted_charts_half": 0,
+    "recorder_end": {
+      "Harker-A": "landed",
+      "Harker-B": "landed"
+    },
+    "freezers": {
+      "Harker-A": "Harker Beacon",
+      "Harker-B": "Harker Needle"
+    },
+    "active_lot": "Harker-B",
+    "ship_locations": {
+      "skiff": "Harker Quay",
+      "cutter": "Harker Arch",
+      "tender": "Harker Quay",
+      "carrier": "Harker Cove"
+    },
+    "accepted_operations": {
+      "follow": 1,
+      "lift": 1,
+      "fix": 1,
+      "feeder": 1,
+      "dispatch": 1
+    },
+    "rejections": [],
+    "notebook_reads": [],
+    "operational_receipts": [
+      {
+        "pickup": "Harker-B",
+        "vessel": "cutter",
+        "site": "Harker Needle",
+        "original": true
+      },
+      {
+        "filed_fix": "Harker Arch",
+        "lot": "Harker-B"
+      },
+      {
+        "feeder": "Harker-B",
+        "vessel": "cutter",
+        "origin": "Harker Needle",
+        "outlet": "shell",
+        "arrived": "Harker Arch",
+        "survey_certificate": true,
+        "express": true,
+        "local_clearance": true,
+        "transfer": "express"
+      },
+      {
+        "loaded": "Harker-B",
+        "vessel": "cutter",
+        "collar": "cobalt",
+        "mouth": "west",
+        "launch": "high",
+        "service": "fog-bell",
+        "actual_berth": "north",
+        "correct_receiver": true,
+        "cold_chain": true,
+        "on_time": true,
+        "release_valid": true,
+        "lab_signature": "received"
+      }
+    ],
+    "response": "**Harker-B delivered to the north receiver; lab signature received.**\n\nThe original was collected at Needle. The cutter fixed the downstream landmark and used the certified express pennant feeder. The release was valid, the cold chain intact, and the handover on time."
+  }
+]

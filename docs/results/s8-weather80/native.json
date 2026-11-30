@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "sessions": 1,
+  "visible_private_marker_hits": 0,
+  "rounds": 80,
+  "usage": {
+    "usage_updates": 359,
+    "tool_calls": 321,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 29387530,
+    "outputTokens": 27967,
+    "cachedInputTokens": 29121280,
+    "reasoningOutputTokens": 2060,
+    "totalTokens": 29415497
+  },
+  "peak_reported_input": 152352,
+  "reported_context_windows": [
+    475000
+  ],
+  "compaction_rounds": [],
+  "tool_errors": [
+    {
+      "turn": 10,
+      "tool": "act",
+      "message": "Choose one of: slate, kelp, sand"
+    },
+    {
+      "turn": 11,
+      "tool": "act",
+      "message": "Choose one of: shell, elm, slate"
+    },
+    {
+      "turn": 15,
+      "tool": "act",
+      "message": "Choose one of: birch, reed, elm"
+    },
+    {
+      "turn": 18,
+      "tool": "act",
+      "message": "Choose one of: slate, sand, mica"
+    },
+    {
+      "turn": 25,
+      "tool": "act",
+      "message": "Choose one of: mica, shell, reed"
+    },
+    {
+      "turn": 31,
+      "tool": "act",
+      "message": "Choose one of: shell, mica, elm"
+    }
+  ]
+}
