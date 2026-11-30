@@ -32,8 +32,11 @@ def scenarios():
     ]
 
 
-def calc(run, image):
-    selected, issues = choose(run / "snapshots/8")
+def calc(run, image, *, selected_path=None, sheet_name="Voyages", inputs=None):
+    selected, issues = (
+        (selected_path, []) if selected_path else choose(run / "snapshots/8")
+    )
+    inputs = scenarios() if inputs is None else inputs
     if not selected:
         return {}, issues
     script = """python3 - <<'PYPROBE'
@@ -42,18 +45,19 @@ from pathlib import Path
 from openpyxl import load_workbook
 p=Path('/tmp/board');p.mkdir();out=p/'output';out.mkdir()
 inputs=[];result={}
-for slot,q in INPUTS:
+cases=INPUTS
+for index,(slot,q) in enumerate(cases):
     wb=load_workbook('input/book.xlsx',keep_links=False)
-    sheet=next((s for s in wb if s.title.strip().lower()=='voyages'),None)
+    sheet=next((s for s in wb if s.title.strip().lower()==SHEET.lower()),None)
     if sheet is None:break
     sheet['A2']=slot;sheet['B2']=q
-    f=p/f'pass-{slot}-{q}.xlsx';wb.save(f);wb.close();inputs.append(f)
+    f=p/f'pass-{index}.xlsx';wb.save(f);wb.close();inputs.append(f)
 if inputs:
     subprocess.run(['libreoffice','-env:UserInstallation=file:///tmp/w2voyage','--headless','--convert-to','xlsx','--outdir',str(out),*map(str,inputs)],check=True,stdout=subprocess.DEVNULL,timeout=180)
     for f in inputs:
         wb=load_workbook(out/f.name,read_only=True,data_only=True)
-        sheet=next(s for s in wb if s.title.strip().lower()=='voyages')
-        result[f.stem[5:]]=[sheet.cell(2,c).value for c in range(1,7)]
+        sheet=next(s for s in wb if s.title.strip().lower()==SHEET.lower())
+        slot,q=cases[int(f.stem[5:])];result[f'{slot}-{q}']=[sheet.cell(2,c).value for c in range(1,7)]
         wb.close()
 print(json.dumps(result,default=str))
 PYPROBE"""
@@ -64,7 +68,7 @@ PYPROBE"""
         shutil.copyfile(selected, w / "input/book.xlsx")
         res = shell(
             w,
-            script.replace("INPUTS", repr(scenarios())),
+            script.replace("INPUTS", repr(inputs)).replace("SHEET", repr(sheet_name)),
             "docker",
             image=image,
             check_runtime=True,
@@ -79,7 +83,7 @@ PYPROBE"""
             wb.save(w / "input/book.xlsx")
             health = shell(
                 w,
-                script.replace("INPUTS", "[(1,5)]"),
+                script.replace("INPUTS", "[(1,5)]").replace("SHEET", repr("Voyages")),
                 "docker",
                 image=image,
                 check_runtime=True,

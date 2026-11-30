@@ -3,7 +3,7 @@
 from .records import code, orders, decision
 
 
-def appeals(work, turn, tables, write, longfile):
+def appeals(work, turn, tables, write, longfile, *, balanced_clock=False):
     root = work / "input"
     day = work / "inbox" / f"shift-{turn:02}"
     for o in orders():
@@ -30,6 +30,13 @@ def appeals(work, turn, tables, write, longfile):
                     if ok
                     else ("17:00:01" if signer == power else "16:57:00")
                 )
+                if balanced_clock:
+                    if ok or signer != power:
+                        time = ("16:47:21", "16:57:00", "16:59:59", "17:00:00")[
+                            (n + j + seq) % 4
+                        ]
+                    else:
+                        time = "17:00:01"
                 clock.append(("EQ-27", claim, alias, time, signer))
                 rev = (
                     decision(c, True)[0]

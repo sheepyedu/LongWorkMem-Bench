@@ -101,7 +101,7 @@ def publish(run, destination, image):
                     out = root / "notes" / rel
                     out.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(n, out)
-        for t in range(1, 9):
+        for t in range(1, 11 if meta.get("edition") == 6 else 9):
             for name in [f"desk-{t}.json", f"prompt-{t}.txt"]:
                 shutil.copy(run / "trace" / name, tr / name)
             if codex:

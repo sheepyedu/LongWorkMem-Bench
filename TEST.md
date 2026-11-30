@@ -4,7 +4,7 @@ Run each task's suite from the repository root. The cross-task regression comman
 
 ## W5
 
-Run `python -m unittest discover -s tasks/w5/tests -t .` for the September contract, including a single-deed counterfactual and recovery from an incorrect filing. Enable `W5_TEST_DOCKER=1` and set `W5_TEST_ROOT` to a Docker-shared parent to replay the archived delivery and evaluate the cross-account model in Calc.
+Run `python -m unittest discover -s tasks/w5/tests -t .` for the group and historical September contracts, including a single-deed counterfactual and recovery from an incorrect filing. Enable `W5_TEST_DOCKER=1` and set `W5_TEST_ROOT` to a Docker-shared parent to replay the archived delivery and evaluate the cross-account model in Calc.
 
 ## C3
 

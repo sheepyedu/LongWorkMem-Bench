@@ -20,19 +20,30 @@ from .revisions.casebook import CONTEXT, PROMPTS
 from .revisions.materials import release
 
 
-def run(dest, model, effort):
+def script(edition):
+    prompts = tuple(a + " " + b for a, b in zip(PROMPTS, ADDITIONS, strict=True))
+    context = CONTEXT + SATELLITE_CONTEXT
+    if edition == 6:
+        from .performance.materials import brief
+
+        return brief(prompts, context)
+    return prompts, context
+
+
+def run(dest, model, effort, edition=6):
+    prompts, context = script(edition)
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
     work = prepare(dest)
     save(dest / "desk.json", [])
-    (dest / "revision-edition").write_text("5")
+    (dest / "revision-edition").write_text(str(edition))
     meta = {
         "task": "W2",
         "protocol": "public-en-v1",
-        "material_revision": "w2-en/5.1",
-        "edition": 5,
-        "scoring": SCORE,
+        "material_revision": "w2-en/6" if edition == 6 else "w2-en/5.1",
+        "edition": edition,
+        "scoring": "w2-performance/6" if edition == 6 else SCORE,
         "seed": 17217,
         "variant": "A",
         "tool_help": office.REVISION_TOOL_HELP,
@@ -55,15 +66,17 @@ def run(dest, model, effort):
     save(dest / "manifest.json", meta)
     try:
         with Client(dest, model, effort) as client:
-            meta["session"] = client.start(
-                CONTEXT + SATELLITE_CONTEXT, specs, language="en"
-            )
+            meta["session"] = client.start(context, specs, language="en")
             save(dest / "manifest.json", meta)
-            for t, (core, extra) in enumerate(zip(PROMPTS, ADDITIONS, strict=True), 1):
-                release(work, t, bonded=True)
-                publish(work, t)
+            for t, prompt in enumerate(prompts, 1):
+                if t <= 8:
+                    release(work, t, bonded=True)
+                    publish(work, t, balanced_clock=edition == 6)
+                if edition == 6:
+                    from .performance.materials import publish as perform
+
+                    perform(work, t)
                 hashes = verify_mount(dest, t, image)
-                prompt = core + " " + extra
                 (dest / "trace" / f"prompt-{t}.txt").write_text(prompt)
 
                 def dispatch(name, args, shift=t):
@@ -91,10 +104,17 @@ def run(dest, model, effort):
                 ):
                     raise ValueError(f"Transcript differs at shift {t}")
                 meta["turns"].append(
-                    checkpoint(dest, t, hashes, attempts=[t], session_usage_total=usage)
+                    checkpoint(
+                        dest,
+                        t,
+                        hashes,
+                        rounds=range(1, len(prompts) + 1),
+                        attempts=[t],
+                        session_usage_total=usage,
+                    )
                 )
                 save(dest / "manifest.json", meta)
-                print(f"R{t}/8 complete", flush=True)
+                print(f"R{t}/{len(prompts)} complete", flush=True)
         meta["status"] = "complete"
     except BaseException:
         meta["status"] = "error"
@@ -111,5 +131,6 @@ if __name__ == "__main__":
     parser.add_argument("dest", type=Path)
     parser.add_argument("--model", default="gpt-6.1-terra")
     parser.add_argument("--effort", choices=("low", "medium", "high"), default="low")
+    parser.add_argument("--edition", type=int, choices=(5, 6), default=6)
     args = parser.parse_args()
-    run(args.dest.resolve(), args.model, args.effort)
+    run(args.dest.resolve(), args.model, args.effort, args.edition)

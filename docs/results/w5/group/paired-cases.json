@@ -1,0 +1,137 @@
+{
+  "printing": {
+    "exchange_changes": {
+      "EXHIBIT-F89C199D4": {
+        "baseline": [
+          "2120",
+          "ENTITY-18E1A5B60",
+          "2120",
+          "2120",
+          "2120",
+          "0",
+          [
+            [
+              "accounts.desk-0c09e1880@office.test",
+              "PRICE",
+              "2120"
+            ]
+          ]
+        ],
+        "changed": [
+          "2780",
+          "ENTITY-18E1A5B60",
+          "2780",
+          "2780",
+          "2780",
+          "0",
+          [
+            [
+              "accounts.desk-0c09e1880@office.test",
+              "PRICE",
+              "2780"
+            ]
+          ]
+        ]
+      }
+    },
+    "group_changes": {},
+    "protected_exchange": 5,
+    "protected_group": 48
+  },
+  "service_day": {
+    "exchange_changes": {
+      "EXHIBIT-1A72AA818": {
+        "baseline": [
+          "2080",
+          "ENTITY-18E1A5B60",
+          "2080",
+          "2080",
+          "2120",
+          "40",
+          []
+        ],
+        "changed": [
+          "2120",
+          "ENTITY-18E1A5B60",
+          "2120",
+          "2120",
+          "2120",
+          "0",
+          [
+            [
+              "accounts.desk-0c09e1880@office.test",
+              "PRICE",
+              "2120"
+            ]
+          ]
+        ]
+      }
+    },
+    "group_changes": {},
+    "protected_exchange": 5,
+    "protected_group": 48
+  },
+  "bank_receipt": {
+    "exchange_changes": {},
+    "group_changes": {
+      "INSTALL-244D19298": {
+        "baseline": [
+          "16289",
+          "16289",
+          "15569",
+          "-720",
+          [
+            [
+              "registrar.desk-334eba830@office.test",
+              "-720",
+              "15569"
+            ]
+          ]
+        ],
+        "changed": [
+          "16289",
+          "16289",
+          "15809",
+          "-480",
+          [
+            [
+              "registrar.desk-334eba830@office.test",
+              "-480",
+              "15809"
+            ]
+          ]
+        ]
+      },
+      "INSTALL-C1A022021": {
+        "baseline": [
+          "7780",
+          "7780",
+          "6831",
+          "-949",
+          [
+            [
+              "accounts.desk-54eb9e8ba@office.test",
+              "-949",
+              "6831"
+            ]
+          ]
+        ],
+        "changed": [
+          "7780",
+          "7780",
+          "7095",
+          "-685",
+          [
+            [
+              "accounts.desk-54eb9e8ba@office.test",
+              "-685",
+              "7095"
+            ]
+          ]
+        ]
+      }
+    },
+    "protected_exchange": 6,
+    "protected_group": 46
+  }
+}
