@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from scripts import variance_batch as batch
 
 TASK = "w2"
-PREDECESSORS = {"w2": ("extended-status.json", 144), "w5": ("w2-status.json", 160)}
+PREDECESSORS = {"w2": ("extended-status.json", 144), "w5": ("w2-status.json", 160), "w6": ("w5-status.json", 176)}
 
 
 def claim(work, owner, task=TASK):
