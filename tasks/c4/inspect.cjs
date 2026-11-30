@@ -34,6 +34,10 @@ function action(p, label) {
   return p.getByRole("button", { name: label, exact: true });
 }
 async function click(p, label) {
+  if (requested === "3.1" && label === "Replay" && !await action(p, label).isVisible()) {
+    const archives = action(p, "Archives");
+    if (await archives.isVisible()) await archives.click();
+  }
   await action(p, label).click();
   if (requested === "3.1" && label === "Editor") {
     await p.getByRole("region", { name: "Chart draft", exact: true }).waitFor();

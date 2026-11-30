@@ -561,10 +561,19 @@ module.exports = async ({ turn, check, capture, retained, scoring }) => {
       ),
       edition(3, rows, 1),
     ];
+    async function visitSecondEdition(p) {
+      await click(p, "Previous edition");
+      if (reviewReadouts && !await bar(p, "Relief").isVisible() &&
+          showsNumber(await region(p, "Board status").innerText(), "Edition", 3)) {
+        // A draft can precede the newest publication in the navigation order.
+        await click(p, "Previous edition");
+      }
+      if (reviewReadouts) await bar(p, "Relief").waitFor();
+      else await status(p, "Edition 2");
+    }
     await test("change-register", async (p) => {
       await open(p, { editions: history });
-      await click(p, "Previous edition");
-      await status(p, "Edition 2");
+      await visitSecondEdition(p);
       const list = region(p, "Change register");
       const labels = ["Changed E7", "Removed F2", "Added Relief"];
       const items = list.getByRole("listitem");
@@ -589,13 +598,15 @@ module.exports = async ({ turn, check, capture, retained, scoring }) => {
       await click(p, "Previous edition");
       await selection(p, ["E7", "F2", "J9", "K6"], 20);
       await click(p, "Next edition");
-      await status(p, "Edition 2");
+      if (reviewReadouts) await bar(p, "Relief").waitFor();
+      else await status(p, "Edition 2");
       assert.deepEqual(await book(p), history);
     });
     await test("historical-profile", async (p) => {
       await open(p, { editions: history });
       await scrub(p, 2, 0, 0);
-      await click(p, "Previous edition");
+      if (reviewReadouts) await visitSecondEdition(p);
+      else await click(p, "Previous edition");
       await scrub(p, 2, 6, 0);
       await scrub(p, 10, 21, 0);
       await click(p, "Live board");
