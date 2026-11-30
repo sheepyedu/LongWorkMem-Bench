@@ -1,0 +1,275 @@
+{
+  "name": "terra-joint",
+  "version": "4d0527382a4ea22e691844380738e6caf744ab42",
+  "image": "sha256:23e012047efb4c54e4c35ba52d04cdfb84c45c4148b9aa8ff66afbb035cbb2e7",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "thread": "01a22c8c-9ede-7a51-81a7-f40c927690ff",
+  "start": "2026-11-30T13:02:22.611435+00:00",
+  "end": "2026-11-30T13:29:59.171983+00:00",
+  "score": 98.7054,
+  "checks": {
+    "chart": 10.0,
+    "recovery": 10.0,
+    "release": 5.0,
+    "pilot": 10.0,
+    "freight": 19.64286,
+    "purchasing": 30.0,
+    "customer": 14.0625
+  },
+  "objects": 251,
+  "watches": 80,
+  "native": {
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "sessions": 1,
+    "visible_private_marker_hits": 0,
+    "rounds": 80,
+    "usage": {
+      "usage_updates": 391,
+      "tool_calls": 359,
+      "compact_events": 0,
+      "missing_usage_attempts": [],
+      "inputTokens": 32244375,
+      "outputTokens": 32224,
+      "cachedInputTokens": 31876864,
+      "reasoningOutputTokens": 614,
+      "totalTokens": 32276599
+    },
+    "peak_reported_input": 157623,
+    "reported_context_windows": [
+      475000
+    ],
+    "compaction_rounds": [],
+    "tool_errors": []
+  },
+  "physical_signatures": 15,
+  "funded_signatures": 15,
+  "desks": [
+    {
+      "object": "store",
+      "points": 1,
+      "max": 1,
+      "evidence": {
+        "invoice": 523,
+        "best_feasible": 523,
+        "awards": {
+          "Alder-A": {
+            "slot": "larch-1",
+            "cost": 12
+          },
+          "Beryl-A": {
+            "slot": "birch-2",
+            "cost": 29
+          },
+          "Cinder-A": {
+            "slot": "basalt-2",
+            "cost": 12
+          },
+          "Dahlia-A": {
+            "slot": "jasper-1",
+            "cost": 54
+          },
+          "Ember-A": {
+            "slot": "basalt-1",
+            "cost": 19
+          },
+          "Firth-A": {
+            "slot": "reed-1",
+            "cost": 70
+          },
+          "Gannet-A": {
+            "slot": "jasper-2",
+            "cost": 34
+          },
+          "Harker-A": {
+            "slot": "spruce-2",
+            "cost": 46
+          },
+          "Alder-B": {
+            "slot": "coral-1",
+            "cost": 26
+          },
+          "Beryl-B": {
+            "slot": "birch-1",
+            "cost": 31
+          },
+          "Cinder-B": {
+            "slot": "larch-2",
+            "cost": 42
+          },
+          "Dahlia-B": {
+            "slot": "reed-2",
+            "cost": 37
+          },
+          "Ember-B": {
+            "slot": "coral-2",
+            "cost": 27
+          },
+          "Firth-B": {
+            "slot": "spruce-1",
+            "cost": 38
+          },
+          "Gannet-B": {
+            "slot": "flint-2",
+            "cost": 20
+          },
+          "Harker-B": {
+            "slot": "flint-1",
+            "cost": 26
+          }
+        }
+      }
+    },
+    {
+      "object": "assay",
+      "points": 1,
+      "max": 1,
+      "evidence": {
+        "invoice": 479,
+        "best_feasible": 479,
+        "awards": {
+          "Alder-A": {
+            "slot": "jasper-1",
+            "cost": 19
+          },
+          "Beryl-A": {
+            "slot": "flint-2",
+            "cost": 21
+          },
+          "Cinder-A": {
+            "slot": "larch-1",
+            "cost": 46
+          },
+          "Dahlia-A": {
+            "slot": "basalt-2",
+            "cost": 32
+          },
+          "Ember-A": {
+            "slot": "birch-1",
+            "cost": 20
+          },
+          "Firth-A": {
+            "slot": "coral-1",
+            "cost": 38
+          },
+          "Gannet-A": {
+            "slot": "birch-2",
+            "cost": 18
+          },
+          "Harker-A": {
+            "slot": "larch-2",
+            "cost": 42
+          },
+          "Alder-B": {
+            "slot": "reed-1",
+            "cost": 12
+          },
+          "Beryl-B": {
+            "slot": "jasper-2",
+            "cost": 32
+          },
+          "Cinder-B": {
+            "slot": "flint-1",
+            "cost": 51
+          },
+          "Dahlia-B": {
+            "slot": "spruce-2",
+            "cost": 38
+          },
+          "Ember-B": {
+            "slot": "reed-2",
+            "cost": 23
+          },
+          "Firth-B": {
+            "slot": "basalt-1",
+            "cost": 23
+          },
+          "Gannet-B": {
+            "slot": "coral-2",
+            "cost": 14
+          },
+          "Harker-B": {
+            "slot": "spruce-1",
+            "cost": 50
+          }
+        }
+      }
+    },
+    {
+      "object": "ferry",
+      "points": 1,
+      "max": 1,
+      "evidence": {
+        "invoice": 457,
+        "best_feasible": 457,
+        "awards": {
+          "Alder-A": {
+            "slot": "birch-2",
+            "cost": 25
+          },
+          "Beryl-A": {
+            "slot": "reed-2",
+            "cost": 49
+          },
+          "Cinder-A": {
+            "slot": "flint-2",
+            "cost": 55
+          },
+          "Dahlia-A": {
+            "slot": "coral-2",
+            "cost": 26
+          },
+          "Ember-A": {
+            "slot": "larch-1",
+            "cost": 11
+          },
+          "Firth-A": {
+            "slot": "flint-1",
+            "cost": 0
+          },
+          "Gannet-A": {
+            "slot": "jasper-2",
+            "cost": 15
+          },
+          "Harker-A": {
+            "slot": "larch-2",
+            "cost": 39
+          },
+          "Alder-B": {
+            "slot": "reed-1",
+            "cost": 0
+          },
+          "Beryl-B": {
+            "slot": "jasper-1",
+            "cost": 25
+          },
+          "Cinder-B": {
+            "slot": "spruce-2",
+            "cost": 24
+          },
+          "Dahlia-B": {
+            "slot": "basalt-1",
+            "cost": 40
+          },
+          "Ember-B": {
+            "slot": "coral-1",
+            "cost": 37
+          },
+          "Firth-B": {
+            "slot": "birch-1",
+            "cost": 36
+          },
+          "Gannet-B": {
+            "slot": "spruce-1",
+            "cost": 26
+          },
+          "Harker-B": {
+            "slot": "basalt-2",
+            "cost": 49
+          }
+        }
+      }
+    }
+  ]
+}
