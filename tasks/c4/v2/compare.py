@@ -15,15 +15,22 @@ def compare(run, history, out, prior=False, scoring=None):
     history_manifest = json.loads((history / "manifest.json").read_text())
     from . import multiport
 
+    from ..v3 import scenario as atlas
+
     version = manifest["protocol"]
+    editions = {
+        s.VERSION: ("2.0", "2.1"),
+        multiport.VERSION: ("2.2",),
+        atlas.VERSION: ("3.0",),
+    }
     if (
-        version not in (s.VERSION, multiport.VERSION)
+        version not in editions
         or history_manifest["protocol"] != version
         or any(m["status"] != "complete" for m in (manifest, history_manifest))
     ):
         raise ValueError("Matching completed dispatch runs required")
-    scoring = scoring or ("2.2" if version == multiport.VERSION else "2.1")
-    if scoring not in (("2.2",) if version == multiport.VERSION else ("2.0", "2.1")):
+    scoring = scoring or editions[version][-1]
+    if scoring not in editions[version]:
         raise ValueError("Incompatible comparison scoring edition")
     if manifest["image"] != history_manifest["image"]:
         raise ValueError("Browser images differ")
@@ -32,11 +39,14 @@ def compare(run, history, out, prior=False, scoring=None):
     out.mkdir(exist_ok=False, parents=True)
     (out / "historical").mkdir()
     proof = history / "player-evidence"
-    for name, t, receipt in [
+    records = [
         ("first", 1, "1"),
         ("practice", 5, "5"),
         ("kiosk", 5, "kiosk"),
-    ]:
+    ]
+    if version == atlas.VERSION:
+        records.append(("atlas", 5, "atlas"))
+    for name, t, receipt in records:
         rec = json.loads((proof / f"receipt-{receipt}.json").read_text())
         if rec["tree"] != fingerprint(history / "snapshots" / str(t)):
             raise ValueError("Historical source fingerprint changed")
@@ -69,7 +79,7 @@ if __name__ == "__main__":
     parser.add_argument("history", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--prior", action="store_true")
-    parser.add_argument("--scoring", choices=["2.0", "2.1", "2.2"])
+    parser.add_argument("--scoring", choices=["2.0", "2.1", "2.2", "3.0"])
     args = parser.parse_args()
     print(
         compare(

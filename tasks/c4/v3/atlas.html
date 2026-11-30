@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Signal Atlas</title
+  ><link rel="stylesheet" href="atlas.css" />
+  <header>
+    <a href="/">Harbour Arcade</a>
+    <h1>Signal Atlas</h1>
+  </header>
+  <main>
+    <div id="controls"></div>
+    <section aria-label="Board status" id="status"></section>
+    <section aria-label="Timetable">
+      <h2>Berth timetable</h2>
+      <div id="viewport"><div id="drawing"></div></div>
+    </section>
+    <section aria-label="Load profile" id="profile">
+      <h2>Load profile</h2>
+      <canvas
+        id="plot"
+        tabindex="0"
+        role="img"
+        aria-label="Cargo profile"
+      ></canvas
+      ><output id="reading"></output>
+    </section>
+    <div class="panels">
+      <section aria-label="Voyage inspector">
+        <h2>Voyage inspector</h2>
+        <output id="detail"></output>
+        <div id="editing"></div>
+      </section>
+      <section aria-label="Manifest">
+        <h2>Manifest</h2>
+        <output id="load"></output>
+        <ul id="manifest"></ul>
+      </section>
+      <section aria-label="Carrier index">
+        <h2>Carrier index</h2>
+        <ul id="carriers"></ul>
+      </section>
+      <section aria-label="Change register">
+        <h2>Change register</h2>
+        <ul id="changes"></ul>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="atlas.js"></script>
+</html>

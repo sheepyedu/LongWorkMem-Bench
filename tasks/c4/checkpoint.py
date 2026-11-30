@@ -27,7 +27,19 @@ def retain(run, turn, image, scoring="1.1"):
         ),
     )
 
-    if scoring == "2.0" and turn == 5:
+    if scoring == "3.0" and turn == 5:
+        board = out / "captures/atlas.json"
+        s.write(
+            out / "receipt-atlas.json",
+            dict(
+                tree=fingerprint(tree),
+                save=hashlib.sha256(board.read_bytes()).hexdigest()
+                if board.exists()
+                else None,
+            ),
+        )
+
+    if scoring in ("2.0", "3.0") and turn == 5:
         seal_kiosk(run, out)
 
 
@@ -52,11 +64,7 @@ if __name__ == "__main__":
     parser.add_argument("run", type=Path)
     parser.add_argument("turn", type=int, choices=(1, 5))
     a = parser.parse_args()
-    retain(
-        a.run.resolve(),
-        a.turn,
-        json.loads((a.run / "manifest.json").read_text())["image"],
-        "1.1"
-        if json.loads((a.run / "manifest.json").read_text())["protocol"] == s.VERSION
-        else "2.0",
-    )
+    run = a.run.resolve()
+    manifest = json.loads((run / "manifest.json").read_text())
+    scoring = {s.VERSION: "1.1", "tideport-3.0": "3.0"}.get(manifest["protocol"], "2.0")
+    retain(run, a.turn, manifest["image"], scoring)

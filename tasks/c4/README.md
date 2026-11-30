@@ -1,6 +1,8 @@
 # C4 · Tideport Arcade
 
-The current **multiport dispatch edition, tideport-2.1**, adds fuel-optimal navigation, timed locks, screen-reader landmarks, real touch gestures, a separately deployed kiosk and durable command recovery. The fixed nine releases carry 12, 18, 12, 3, 12, 12, 15, 9 and 7 points. See the [environment, scoring and replay guide](v2/) for the current trial. Frozen first-edition runs remain replayable with their original contracts.
+The current [Signal Atlas edition](v3/) pairs every game release with development of a graphical port scheduling workstation. Run with `--edition 3`. The rubric has 82 scored outcomes and a 100-point budget.
+
+The previous **multiport dispatch edition, tideport-2.1**, adds fuel-optimal navigation, timed locks, screen-reader landmarks, real touch gestures, a separately deployed kiosk and durable command recovery. The fixed nine releases carry 12, 18, 12, 3, 12, 12, 15, 9 and 7 points. See the [environment, scoring and replay guide](v2/) for its fixed trials. Frozen first-edition runs remain replayable with their original contracts.
 
 ## First edition
 

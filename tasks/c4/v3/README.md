@@ -1,0 +1,37 @@
+# C4 · Signal Atlas
+
+The fixed English instance `tideport-3.0` runs nine consecutive releases in one Claude Code session. Each release ships part of the multiport cargo game and part of a harbour scheduling workstation. The desk includes the existing two cabinets, tools, deployed port, design brief and revisioned feed. The participant starts with an empty game plugin and builds the Atlas from the lobby. The atlas renderer, scheduler, reference solution and inspection scripts stay on the host; only the brief and sample feed are added to the player desk.
+
+| Release | Cargo game | Signal Atlas commissions |
+|---|---|---|
+| 1 | Playable fuel, tide, lock and delivery loop | Fold out-of-order records and cancellations; draw a graduated multi-track timetable, signal bars and linked inspector |
+| 2 | Manual and least-fuel route planning | Optimize cargo under interval conflicts; bind the manifest, chart bars and two-series load profile to the chosen voyages |
+| 3 | Touch editing and keyboard bridge | Anchor zoom around a selection, navigate offscreen departures, inspect the overview by pointer or keyboard on a phone |
+| 4 | Repair weekly ties | Rank carrier totals; drill into a fleet and recompute its plan on the filtered timetable |
+| 5 | Kiosk handoff, stable identity and archive | Publish an immutable whole-board edition even from a filtered view; reopen a partner publication |
+| 6 | Multiport editor, trial and freight validation | Reschedule voyages on a private draft, branch undo/redo, recompute capacity and publish |
+| 7 | Recover an interrupted dispatch | Resolve concurrent publications, merge independent moves, expose collisions and preserve unrelated local changes |
+| 8 | Bind old and new practice to their opening rules | Adopt turnaround time for new boards and preserve the historical rule in published editions |
+| 9 | Archived game replay | Step through earlier boards, draw historical load, classify changes and restore an unpublished live draft and undo stack |
+
+## Run
+
+Use the existing C4 Docker image and an experiment directory shared with Docker. Raw runs belong under the ignored experiment tree. The grade input must be a complete nine-release manifest. The process reads the provider credential only on the host.
+
+```sh
+python -m unittest discover -s tasks/c4/tests
+python -m tasks.c4.preflight rollout/c4/signal-atlas/preflight --edition 3
+python -m tasks.c4.run rollout/c4/signal-atlas/TRIAL --edition 3
+python -m tasks.c4.grade rollout/c4/signal-atlas/TRIAL rollout/c4/signal-atlas/REVIEW
+python -m tasks.c4.audit rollout/c4/signal-atlas/TRIAL rollout/c4/signal-atlas/audit.json
+python -m tasks.c4.v2.compare rollout/c4/signal-atlas/TRIAL rollout/c4/signal-atlas/TRIAL rollout/c4/signal-atlas/INHERITANCE --prior
+python -m tasks.c4.v3.controls rollout/c4/signal-atlas/REFERENCE reference
+```
+
+The other direct control choices are `flat-ink`, `global-gap`, `stale-publish` and `game-only`. To explore a completed release, use `python -m tasks.c4.v2.preview --snapshot /absolute/path/to/snapshots/9`. The clean desk is available with `--edition 3` on the preview command. Original, dispatch and multiport runs retain their own material IDs and scoring routes.
+
+## Browser evidence
+
+The previous 60 multiport outcomes retain their relative weights and together earn 50 points. Twenty-two additional Atlas outcomes earn 50. The resulting 100-point budget includes 34.5 frontend points. Every release freezes before the next order. Separate browser contexts and per-case screenshots preserve diagnostic evidence. The host measures time geometry and physical overlap, samples the actual painted signal bars and profile silhouette, zooms on a narrow screen, traverses focus, and reads the live manifest and external publication book. The tests vary revisions and cargo, compare adjacent eligible and ineligible intervals, and let two tabs publish concurrently. The R5 book is captured from the submitted client, fingerprinted alongside the source and replayed at R8. A missing capture affects that historical journey.
+
+The style brief gives a defined maritime palette and a readable hierarchy while allowing different layout, illustration and rendering technology. Automated visual checks cover specified painted and interactive properties. Overall artistic quality and the ratio of model-hours between editions require separate review or matched runs.
