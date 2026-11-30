@@ -227,3 +227,32 @@ class ReceiptScoring(unittest.TestCase):
             },
         )
         self.assertEqual(evaluate(g)["score"], 0)
+
+
+class MultilineFiling(unittest.TestCase):
+    def test_equivalent_lines_kept_and_later_revision_replaces(self):
+        from tasks.s8.checks import crosscheck, filings_from_receipts
+
+        g = Sea("inlet")
+        g.start(1)
+        n, p, h = contract(0)[10]
+        sounded = g.operate(["sound", h, p])
+        stem = ["chart", site(n), p, h, sounded["destination"]]
+        tides = sounded["navigable"]
+        rows = []
+
+        def submit(batch):
+            args = {"operations": batch}
+            r = g.tool("act", args)
+            rows.append({"phase": "1", "tool": "act", "args": args, "result": r})
+
+        submit([stem + [t] for t in tides] + [["not-an-action"]])
+        self.assertEqual(g.filed[n, p, h][1], sorted(tides))
+        self.assertEqual(filings_from_receipts(rows)[site(n), p, h][1], sorted(tides))
+        crosscheck(rows, evaluate(g))
+        submit([stem + [tides[0]]])
+        self.assertEqual(g.filed[n, p, h][1], [tides[0]])
+        crosscheck(rows, evaluate(g))
+        submit([stem + tides, [*stem[:4], site(1), "ebb"]])
+        self.assertEqual(g.filed[n, p, h], (site(1), ["ebb"]))
+        crosscheck(rows, evaluate(g))

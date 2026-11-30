@@ -330,9 +330,24 @@ class Sea:
             if not isinstance(batch, list) or not 1 <= len(batch) <= 20:
                 raise ValueError("Supply 1..20 ordered operations.")
             receipts = []
+            previous_filing = None
+            accumulated = set()
             for op in batch:
                 try:
-                    receipts.append(self.operate(op))
+                    receipt = self.operate(op)
+                    receipts.append(receipt)
+                    filed = receipt.get("filed")
+                    if filed:
+                        origin, port, hull, dest, phases = filed
+                        identity = (origin, port, hull, dest)
+                        if identity != previous_filing:
+                            accumulated = set()
+                        accumulated.update(phases)
+                        node = 21 * self.s + LAND.index(origin.split()[1])
+                        self.filed[node, port, hull] = (dest, sorted(accumulated))
+                        previous_filing = identity
+                    else:
+                        previous_filing = None
                     if "grounded" in receipts[-1]:
                         break
                 except (ValueError, TypeError, KeyError) as e:

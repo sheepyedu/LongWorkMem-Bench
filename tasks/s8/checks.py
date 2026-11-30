@@ -1,11 +1,29 @@
 """Independently recount scoring units from externally visible game receipts."""
 
+from itertools import groupby
+
 from .orders import destination
 from .world import MAP, SEAS, contract, passable, site
 
 
-def crosscheck(rows, score):
+def filings_from_receipts(rows):
     entries = {}
+    for row in rows:
+        if row["tool"] != "act":
+            continue
+        records = row["result"].get("receipts", [])
+        for key, parts in groupby(
+            records, lambda r: tuple(r["filed"][:4]) if "filed" in r else None
+        ):
+            if key is not None:
+                origin, port, hull, dest = key
+                tides = {t for rec in parts for t in rec["filed"][4]}
+                entries[origin, port, hull] = [dest, sorted(tides)]
+    return entries
+
+
+def crosscheck(rows, score):
+    entries = filings_from_receipts(rows)
     gear = {}
     trials = {}
     lab = {}
@@ -14,9 +32,6 @@ def crosscheck(rows, score):
         if row["tool"] != "act":
             continue
         for r in row["result"].get("receipts", []):
-            if "filed" in r:
-                a, p, h, b, ts = r["filed"]
-                entries[a, p, h] = [b, sorted(ts)]
             for verb in ("deploy", "recover", "land"):
                 if verb in r:
                     gear[r[verb]] = verb

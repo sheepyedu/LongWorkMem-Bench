@@ -58,7 +58,7 @@ def evaluate(game, short=False):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-3",
+        "rubric": "tidal-3.1",
         "scope": "final-order" if short else "campaign",
         "score": round(sum(checks.values()), 4),
         "maximum": 100,

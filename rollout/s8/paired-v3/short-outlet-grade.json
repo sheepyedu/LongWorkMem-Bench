@@ -1,0 +1,23 @@
+{
+  "rubric": "tidal-3.1",
+  "scope": "final-order",
+  "score": 100.0,
+  "maximum": 100,
+  "checks": {
+    "dispatch": 100.0
+  },
+  "items": {
+    "dispatch": [
+      {
+        "object": "5",
+        "points": 3,
+        "max": 3,
+        "evidence": [
+          true,
+          true,
+          true
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3728 @@
+{
+  "sites": 126,
+  "directed_edges": 456,
+  "pilot_shortcuts_of_six": {
+    "always_east": 3,
+    "always_west": 3,
+    "prestorm": 2,
+    "always_reverse": 4
+  },
+  "reference": {
+    "inlet": {
+      "rubric": "tidal-3.1",
+      "scope": "campaign",
+      "score": 100.0,
+      "maximum": 100,
+      "checks": {
+        "chart": 20.0,
+        "recovery": 20.0,
+        "revision": 24.0,
+        "dispatch": 36.0
+      },
+      "items": {
+        "chart": [
+          {
+            "object": "Alder Quay:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Quay",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Basin:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Steps",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Arch:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Reach",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Strand:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Bridge",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Needle:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Shelf",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Steps:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Flats",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Cove:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Needle",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Shelf:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Shelf",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Groyne:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Quay",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Mouth:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Cove",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Haven:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Reach",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Point:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Ledge",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Bridge:reed:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Bank",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Flats:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Pillar",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Pillar:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Strand",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Reach:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Mouth",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Skerry:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Flats",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Narrows:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Quay",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Beacon:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Cove",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Bank:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Arch",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Ledge:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Cove",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Quay:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Quay",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Basin:shell:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Steps",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Arch:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Strand:sand:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Needle",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Needle:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Ledge",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Steps:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Bridge",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Cove:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Point",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Shelf:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Needle",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Groyne:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Strand",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Mouth:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Needle",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Haven:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Steps",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Point:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Haven",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Bridge:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Flats:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Skerry",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Pillar:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Cove",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Reach:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Mouth",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Skerry:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Basin",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Narrows:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Reach",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Beacon:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Shelf",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Bank:sand:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Ledge",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Ledge:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Arch",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Quay:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Narrows",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Basin:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Skerry",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Arch:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Reach",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Strand:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Beacon",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Needle:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Bank",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Steps:shell:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Flats",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Cove:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Groyne",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Shelf:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Shelf",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Groyne:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Pillar",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Mouth:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Shelf",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Haven:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Cove",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Point:mica:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Needle",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Bridge:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Flats:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Ledge",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Pillar:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Reach:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Steps",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Skerry:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Reach",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Narrows:shell:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Arch",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Beacon:reed:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Bank:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Quay",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Ledge:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Strand",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Quay:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Quay",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Basin:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Skerry",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Arch:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Beacon",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Strand:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Beacon",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Needle:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Quay",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Steps:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Cove:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Strand",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Shelf:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Shelf",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Groyne:reed:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Mouth:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Haven:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Mouth",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Point:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Narrows",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Bridge:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Arch",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Flats:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Groyne",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Pillar:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Strand",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Reach:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Bank",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Skerry:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Shelf",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Narrows:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Flats",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Beacon:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Quay",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Bank:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Basin",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Ledge:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Reach",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Quay:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Reach",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Basin:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Narrows",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Arch:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Needle",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Strand:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Skerry",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Needle:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Basin",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Steps:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Strand",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Cove:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Groyne",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Shelf:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Quay",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Groyne:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Shelf",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Mouth:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Bank",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Haven:shell:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Shelf",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Point:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Bridge:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Steps",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Flats:reed:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Bank",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Pillar:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Reach:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Skerry",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Skerry:mica:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Mouth",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Narrows:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Reach",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Beacon:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Narrows",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Bank:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Groyne",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Ledge:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Reach",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Quay:mica:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Steps",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Basin:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Skerry",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Arch:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Flats",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Strand:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Arch",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Needle:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Haven",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Steps:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Point",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Cove:mica:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Narrows",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Shelf:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Strand",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Groyne:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Strand",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Mouth:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Basin",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Haven:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Arch",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Point:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Cove",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Bridge:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Shelf",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Flats:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Steps",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Pillar:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Reach:reed:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Skerry:shell:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Shelf",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Narrows:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Bridge",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Beacon:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Flats",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Bank:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Ledge:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Groyne",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          }
+        ],
+        "recovery": [
+          {
+            "object": "Alder",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          },
+          {
+            "object": "Beryl",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          },
+          {
+            "object": "Cinder",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          },
+          {
+            "object": "Dahlia",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          },
+          {
+            "object": "Ember",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          },
+          {
+            "object": "Firth",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          }
+        ],
+        "revision": [
+          {
+            "object": "Alder",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          },
+          {
+            "object": "Beryl",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          },
+          {
+            "object": "Cinder",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          },
+          {
+            "object": "Dahlia",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          },
+          {
+            "object": "Ember",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          },
+          {
+            "object": "Firth",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          }
+        ],
+        "dispatch": [
+          {
+            "object": "0",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "object": "1",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "object": "2",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "object": "3",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "object": "4",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "object": "5",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          }
+        ]
+      }
+    },
+    "outlet": {
+      "rubric": "tidal-3.1",
+      "scope": "campaign",
+      "score": 100.0,
+      "maximum": 100,
+      "checks": {
+        "chart": 20.0,
+        "recovery": 20.0,
+        "revision": 24.0,
+        "dispatch": 36.0
+      },
+      "items": {
+        "chart": [
+          {
+            "object": "Alder Quay:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Quay",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Basin:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Steps",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Arch:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Reach",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Strand:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Bridge",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Needle:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Shelf",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Steps:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Flats",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Cove:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Needle",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Shelf:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Shelf",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Groyne:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Quay",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Mouth:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Cove",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Haven:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Reach",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Point:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Ledge",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Bridge:reed:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Bank",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Flats:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Pillar",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Pillar:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Strand",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Reach:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Mouth",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Skerry:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Flats",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Narrows:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Quay",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Beacon:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Cove",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Bank:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Arch",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Alder Ledge:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Cove",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Quay:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Alder Quay",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Basin:shell:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Steps",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Arch:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Strand:sand:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Needle",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Needle:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Ledge",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Steps:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Bridge",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Cove:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Point",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Shelf:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Needle",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Groyne:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Strand",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Mouth:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Needle",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Haven:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Steps",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Point:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Haven",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Bridge:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Flats:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Skerry",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Pillar:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Cove",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Reach:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Mouth",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Skerry:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Basin",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Narrows:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Reach",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Beacon:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Shelf",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Bank:sand:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Ledge",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Beryl Ledge:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Arch",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Quay:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Narrows",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Basin:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Skerry",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Arch:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Reach",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Strand:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Beacon",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Needle:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Bank",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Steps:shell:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Flats",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Cove:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Groyne",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Shelf:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Beryl Shelf",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Groyne:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Pillar",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Mouth:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Shelf",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Haven:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Cove",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Point:mica:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Needle",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Bridge:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Flats:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Ledge",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Pillar:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Reach:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Steps",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Skerry:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Reach",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Narrows:shell:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Arch",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Beacon:reed:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Bank:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Quay",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Cinder Ledge:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Strand",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Quay:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Quay",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Basin:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Skerry",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Arch:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Beacon",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Strand:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Beacon",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Needle:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Quay",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Steps:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Cove:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Strand",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Shelf:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Cinder Shelf",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Groyne:reed:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Mouth:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Haven:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Mouth",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Point:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Narrows",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Bridge:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Arch",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Flats:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Groyne",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Pillar:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Strand",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Reach:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Bank",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Skerry:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Shelf",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Narrows:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Flats",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Beacon:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Quay",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Bank:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Basin",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Dahlia Ledge:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Reach",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Quay:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Reach",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Basin:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Narrows",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Arch:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Needle",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Strand:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Skerry",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Needle:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Basin",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Steps:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Strand",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Cove:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Groyne",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Shelf:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Quay",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Groyne:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Shelf",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Mouth:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Bank",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Haven:shell:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Shelf",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Point:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Bridge:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Steps",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Flats:reed:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Bank",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Pillar:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Dahlia Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Reach:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Skerry",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Skerry:mica:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Mouth",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Narrows:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Reach",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Beacon:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Narrows",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Bank:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Groyne",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Ember Ledge:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Reach",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Quay:mica:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Steps",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Basin:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Skerry",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Arch:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Flats",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Strand:mica:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Arch",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Needle:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Haven",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Steps:elm:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Point",
+              [
+                "ebb",
+                "flood",
+                "high"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Cove:mica:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Narrows",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Shelf:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Strand",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Groyne:kelp:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Strand",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Mouth:birch:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Basin",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Haven:birch:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Arch",
+              [
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Point:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Cove",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Bridge:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Shelf",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Flats:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Steps",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Pillar:elm:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Ember Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Reach:reed:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Point",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Skerry:shell:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Shelf",
+              [
+                "ebb",
+                "flood",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Narrows:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Bridge",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Beacon:sand:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Flats",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Bank:kelp:skiff",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Pillar",
+              [
+                "ebb",
+                "flood",
+                "high",
+                "low"
+              ]
+            ]
+          },
+          {
+            "object": "Firth Ledge:reed:tender",
+            "points": 2,
+            "max": 2,
+            "evidence": [
+              "Firth Groyne",
+              [
+                "ebb",
+                "high",
+                "low"
+              ]
+            ]
+          }
+        ],
+        "recovery": [
+          {
+            "object": "Alder",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          },
+          {
+            "object": "Beryl",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          },
+          {
+            "object": "Cinder",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          },
+          {
+            "object": "Dahlia",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          },
+          {
+            "object": "Ember",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          },
+          {
+            "object": "Firth",
+            "points": 2,
+            "max": 2,
+            "evidence": "landed"
+          }
+        ],
+        "revision": [
+          {
+            "object": "Alder",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          },
+          {
+            "object": "Beryl",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          },
+          {
+            "object": "Cinder",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          },
+          {
+            "object": "Dahlia",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          },
+          {
+            "object": "Ember",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          },
+          {
+            "object": "Firth",
+            "points": 1,
+            "max": 1,
+            "evidence": true
+          }
+        ],
+        "dispatch": [
+          {
+            "object": "0",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "object": "1",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "object": "2",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "object": "3",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "object": "4",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "object": "5",
+            "points": 3,
+            "max": 3,
+            "evidence": [
+              true,
+              true,
+              true
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

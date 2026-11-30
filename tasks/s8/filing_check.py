@@ -94,16 +94,15 @@ def diagnostic(dest, explicit, upstream):
             }
             meta["blocks"] = [b]
             meta["status"] = "complete"
-            actual = None
-            for line in (trace / "mcp.jsonl").read_text().splitlines():
-                for result in json.loads(line)["result"].get("receipts", []):
-                    filing = result.get("filed", [])
-                    if filing[:3] == [
-                        tender["site"],
-                        tender["outlet_to_chart"],
-                        "tender",
-                    ]:
-                        actual = filing[3:]
+            from .checks import filings_from_receipts
+
+            rows = [
+                json.loads(line)
+                for line in (trace / "mcp.jsonl").read_text().splitlines()
+            ]
+            actual = filings_from_receipts(rows).get(
+                (tender["site"], tender["outlet_to_chart"], "tender")
+            )
             n, depth = MAP[10][tender["outlet_to_chart"]]
             expected = [site(n), sorted(passable(depth, "tender"))]
             write(
