@@ -102,14 +102,36 @@ def evaluate(game):
             1,
             {"contracted": contracts, "signed": lab},
         )
+    for key in ex.LOTS:
+        original = key in game.custody.field
+        filed = game.custody.archived.get(key)
+        attached = key in game.custody.attached
+        add(
+            "custody",
+            key,
+            int(key in game.custody.commissions)
+            + int(original)
+            + int(bool(filed))
+            + int(bool(filed and filed[1]))
+            + int(attached),
+            5,
+            {
+                "commissioned": key in game.custody.commissions,
+                "witness": original,
+                "filed": bool(filed),
+                "original_lodged": bool(filed and filed[1]),
+                "attached": attached,
+            },
+        )
     weights = {
-        "chart": 10,
-        "recovery": 10,
-        "release": 5,
-        "pilot": 10,
-        "freight": 20,
-        "purchasing": 30,
-        "customer": 15,
+        "chart": 4,
+        "recovery": 4,
+        "release": 3,
+        "pilot": 5,
+        "freight": 9,
+        "purchasing": 13,
+        "customer": 7,
+        "custody": 55,
     }
     checks = {
         k: round(
@@ -118,7 +140,7 @@ def evaluate(game):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-exchange-3",
+        "rubric": "tidal-custody-4",
         "scope": "campaign",
         "as_of_watch": game.turn,
         "score": round(sum(checks.values()), 4),

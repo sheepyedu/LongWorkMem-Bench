@@ -20,6 +20,7 @@ def navigate(
     ignore_revisions=False,
     alternate_sites=False,
     procurement="optimal",
+    witness_policy="complete",
 ):
     registry = {}
     currents = {}
@@ -44,7 +45,44 @@ def navigate(
     offers = {}
     docks = {}
     last_awards = {}
+    diary = {}
     for t, brief in watches:
+        for ticket, key, instrument, start, archive in re.findall(
+            r"Field order (QC-\d+) for ([\w/-]+): book (\w+), field window starts (\d+); archive window starts (\d+)",
+            brief,
+        ):
+            diary[ticket] = {
+                "case": key,
+                "docket": ticket,
+                "kind": instrument,
+                "original": int(start),
+                "due": int(start),
+                "archive": int(archive),
+            }
+        for ticket, inspector, registrar, panel in re.findall(
+            r"Routing (QC-\d+): inspector (\w+); registrar (\w+); result panel (\w+)",
+            brief,
+        ):
+            diary[ticket].update(inspector=inspector, registrar=registrar, panel=panel)
+        for ticket, shift in re.findall(
+            r"Roster (QC-\d+): move field start by ([+-]\d+)", brief
+        ):
+            diary[ticket]["due"] = diary[ticket]["original"] + int(shift)
+        look_lot = look()["consignment"] if t >= 65 else None
+        for r in diary.values():
+            key = r["case"]
+            if t == r["due"] - 4 and witness_policy == "complete":
+                act(["commission", key, r["inspector"], r["docket"]])
+            if t == r["due"] and witness_policy == "complete":
+                r["return"] = act(["attend", key, r["inspector"], r["kind"]])[
+                    "field_return"
+                ]
+            if t == r["archive"] and witness_policy != "ignore":
+                r["document"] = act(
+                    ["lodge", key, r["registrar"], r.get("return", "duplicate")]
+                )["archive_return"]
+            if t >= 65 and look_lot == key.split("/")[0] and "document" in r:
+                act(["attach", key, r["document"], r["panel"]])
         public = look()["clearing"]
         for awards in public["final_awards"].values():
             last_awards = {k: v["slot"] for k, v in awards.items()}

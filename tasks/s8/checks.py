@@ -158,6 +158,18 @@ def crosscheck(rows, score):
         )
         for i, key in enumerate(ex.LOTS)
     }
+    custody_units = {k: 0 for k in ex.LOTS}
+    for row in rows:
+        for rec in row["result"].get("receipts", []):
+            if "commissioned_case" in rec:
+                custody_units[rec["commissioned_case"]] += 1
+            if "witness_case" in rec:
+                custody_units[rec["witness_case"]] += 1
+            if "lodged_case" in rec:
+                custody_units[rec["lodged_case"]] += 1 + int(rec["primary_record"])
+            if "attached_case" in rec:
+                custody_units[rec["attached_case"]] += 1
+    expected["custody"] = custody_units
     for group, values in expected.items():
         items = score["items"][group]
         actual = {a["object"]: a["points"] for a in items}

@@ -34,6 +34,7 @@ def pick(x, choices):
     return matches[norm(x)]
 
 
+from .custody import Custody
 from .exchange import Exchange
 
 
@@ -51,6 +52,7 @@ class Sea:
         self.issued = set()
         self.trials = {}
         self.exchange = Exchange()
+        self.custody = Custody()
         self.convoys = set()
         self.freight = {}
 
@@ -325,6 +327,8 @@ class Sea:
             raise ValueError("Operation must be a nonempty JSON array.")
         args = [norm(x) for x in args]
         op, *a = args
+        if op in ("commission", "attend", "lodge", "attach"):
+            return self.custody.operate(self.turn, op, a, self.item, self.closed)
         if op == "tender" and len(a) == 3:
             return self.exchange.register(self.turn, *a)
         if op == "endorse":
