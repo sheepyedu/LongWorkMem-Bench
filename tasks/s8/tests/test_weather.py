@@ -4,10 +4,18 @@ from tasks.s8 import orders
 from tasks.s8.controls import reference
 from tasks.s8.engine import Sea
 from tasks.s8.grade import evaluate
-from tasks.s8.world import HULLS, passable
+from tasks.s8.world import HULLS, passable, site
 
 
 class Weather(unittest.TestCase):
+    def test_different_feasible_depots_change_every_shipment_origin(self):
+        first = reference()
+        other = reference(alternate_sites=True)
+        self.assertEqual(evaluate(other)["score"], 100)
+        for key, dep in other.depots.items():
+            self.assertNotEqual(dep, first.depots[key])
+            self.assertEqual(other.freight[key]["exit"]["origin"], site(dep))
+
     def test_scopes_and_expiry(self):
         for s in range(8):
             for k in (0, 1):

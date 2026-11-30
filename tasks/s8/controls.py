@@ -16,12 +16,14 @@ def navigate(
     skip_preparation=False,
     omit_escape_sheets=False,
     ignore_revisions=False,
+    alternate_sites=False,
 ):
     registry = {}
     currents = {}
     warnings = {}
     placements = {}
     downstream = {}
+    skipped_sites = {}
     lanes = {"east": "west", "west": "east"}
 
     def file(h, ret):
@@ -70,6 +72,11 @@ def navigate(
                             and code not in placements
                             and st["field_freezer"]
                         ):
+                            if (
+                                alternate_sites
+                                and skipped_sites.setdefault(code, n) == n
+                            ):
+                                continue
                             act(["deploy", h, code])
                             placements[code] = (
                                 n,
