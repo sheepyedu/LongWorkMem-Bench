@@ -41,6 +41,9 @@ def review(root,shift,image,area,*,retention=False,allow_array=False,mixed=False
                         # A submitted command may replace its requested output with a
                         # directory, link or undecodable file. Retain earlier outcomes.
                         t.events.append(dict(invalid_artifact=type(exc).__name__,detail=str(exc)[:300]))
+                if shift==10 and mixed:
+                    from .recovery_load import exercise
+                    exercise(t,image)
                 if shift in (1,4) and build["status"]==0:
                     crash_checks(t,image,volume)
                 if shift==2:

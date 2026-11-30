@@ -68,3 +68,5 @@ Review 1.2 accepts both equivalent top-level JSON shapes for S6. Original and 1.
 Edition 2 retains the 44 leaves and the curve anchors. A regional workload alternates 1 MiB dispatches of 128-byte status values with 1 MiB dispatches of 1024-byte documents. It writes 1,382,400 values in 21,600 commit batches, restarts at the midpoint, and compacts every 16 MiB. Both kinds of traffic share the same appliance, disk and 64 MiB limit. Reopen original receipts with their recorded evaluation edition.
 
 The mixed regional judge uses a separate fixed traffic seed from the public practice client. Each successful measurement records the actual private seed for offline replay of the same load.
+
+The regional S10 historical-query leaf also restores a nonterminal cutoff on an 80 MiB logical suffix containing repeated updates and a torn final frame. The restorer has a 64 MiB cgroup and 180 seconds. The installed old inspector independently checks the requested marker and a protected S4 base value, outside the recovery cgroup.

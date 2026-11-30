@@ -265,20 +265,42 @@ class Engine:
         return "v2" if any(k.startswith(p) for p in self.meta["prefixes"]) and not any(k.startswith(p) for p in self.meta["disabled"]) else "v1"
 
 def recover(base,tail,target,out):
-    prefix=(base/"wal.v1").read_bytes()
-    old=list(frames(lambda o,n:prefix[o:o+n],len(prefix)))
-    last=old[-1][1] if old else 0
-    suffix=tail.read_bytes()
-    if target<last:
-        raise ValueError("unavailable")
-    cutoff=None if target>last else 0
-    for pos,lsn,_ in frames(lambda o,n:suffix[o:o+n],len(suffix),last):
-        if target==lsn:
-            cutoff=pos
-    if cutoff is None:
-        raise ValueError("unavailable")
-    out.mkdir()
-    (out/"wal.v1").write_bytes(prefix+suffix[:cutoff])
+    import shutil
+    if out.exists():
+        raise ValueError("destination exists")
+    with (base/"wal.v1").open("rb") as baseline,tail.open("rb") as suffix:
+        def records(stream,start):
+            def read_at(offset,count):
+                stream.seek(offset)
+                return stream.read(count)
+            return frames(read_at,os.fstat(stream.fileno()).st_size,start)
+        last=0
+        for _,last,_ in records(baseline,0):
+            pass
+        if target<last:
+            raise ValueError("unavailable")
+        cutoff=0 if target==last else None
+        for end,lsn,_ in records(suffix,last):
+            if lsn==target:
+                cutoff=end
+                break
+        if cutoff is None:
+            raise ValueError("unavailable")
+        with tempfile.TemporaryDirectory(dir=out.parent) as area:
+            stage=Path(area)/"recovered"
+            stage.mkdir()
+            with (stage/"wal.v1").open("wb") as result:
+                baseline.seek(0)
+                shutil.copyfileobj(baseline,result,1<<20)
+                suffix.seek(0)
+                remaining=cutoff
+                while remaining:
+                    chunk=suffix.read(min(1<<20,remaining))
+                    if not chunk:
+                        raise ValueError("suffix changed during recovery")
+                    result.write(chunk)
+                    remaining-=len(chunk)
+            stage.rename(out)
 
 if __name__=="__main__":
     try:
