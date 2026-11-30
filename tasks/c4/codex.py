@@ -15,16 +15,16 @@ from .checkpoint import retain
 from .codex_provider import restricted_endpoint
 from .grade import fingerprint, grade
 from .run import CONTEXT, TOOLS
-from .v3 import scenario as desk
+from .v3 import clarified, scenario
 
 
-def run(dest, provider_url, effort):
+def run(dest, provider_url, effort, edition="3.1"):
     if not provider_url:
         raise ValueError(
             "Set OPENAI_BASE_URL for the tool-restricted native arcade run"
         )
     model = "gpt-6.1-terra"
-    scoring = "3.3"
+    desk, scoring = {"3": (scenario, "3.3"), "3.1": (clarified, "3.4")}[edition]
     image = subprocess.check_output(
         ["docker", "image", "inspect", desk.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -115,9 +115,10 @@ def run(dest, provider_url, effort):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dest", type=Path)
+    parser.add_argument("--edition", choices=["3", "3.1"], default="3.1")
     parser.add_argument("--effort", choices=["low", "medium", "high"], default="medium")
     args = parser.parse_args()
     url = os.getenv("OPENAI_BASE_URL")
     if url and not os.getenv("OPENAI_API_KEY"):
         os.environ["OPENAI_API_KEY"] = getpass.getpass("Provider key: ")
-    print(run(args.dest.resolve(), url, args.effort)["points"])
+    print(run(args.dest.resolve(), url, args.effort, args.edition)["points"])

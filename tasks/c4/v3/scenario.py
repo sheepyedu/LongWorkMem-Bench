@@ -30,7 +30,7 @@ def setup(work):
     shutil.copytree(HERE / "public", work / "project", dirs_exist_ok=True)
 
 
-def release(work, turn):
-    ticket = ORDERS[turn - 1]
+def release(work, turn, *, orders=ORDERS):
+    ticket = orders[turn - 1]
     (work / "tickets" / f"{turn:02}.txt").write_text(ticket + "\n")
     return f"Release {turn}. {ticket}\nUse the arcade shell in /workspace. Ship the static site in project/. This turn freezes at handoff."

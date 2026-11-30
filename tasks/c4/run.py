@@ -77,7 +77,9 @@ def serve(run, turn, image):
 
 
 def run(dest, edition="1", isolated_turn=None):
-    if edition == "3":
+    if edition == "3.1":
+        from .v3 import clarified as desk
+    elif edition == "3":
         from .v3 import scenario as desk
     elif edition == "2.1":
         from .v2 import multiport as desk
@@ -132,6 +134,7 @@ def run(dest, edition="1", isolated_turn=None):
                 timeout=600,
                 private_markers=(
                     "TIDEPORT_HOST_ONLY",
+                    "v3/rubric-3.4.json",
                     "tasks/c4/grade.py",
                     "tasks/c4/control.js",
                 ),
@@ -180,7 +183,7 @@ def run(dest, edition="1", isolated_turn=None):
                 )
                 if turn in (1, 5):
                     retain(
-                        dest, turn, image, {"1": "1.1", "3": "3.0"}.get(edition, "2.0")
+                        dest, turn, image, {"1": "1.1", "3": "3.0", "3.1": "3.4"}.get(edition, "2.0")
                     )
                 manifest["turns"].append(
                     dict(turn=turn, requests=count, omitted=omitted)
@@ -202,7 +205,7 @@ if __name__ == "__main__":
     else:
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("dest", type=Path)
-        parser.add_argument("--edition", choices=("1", "2", "2.1", "3"), default="1")
+        parser.add_argument("--edition", choices=("1", "2", "2.1", "3", "3.1"), default="1")
         parser.add_argument("--isolated-turn", type=int, choices=(7, 8))
         args = parser.parse_args()
         run(args.dest.resolve(), args.edition, args.isolated_turn)
