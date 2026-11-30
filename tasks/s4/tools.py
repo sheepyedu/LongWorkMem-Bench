@@ -218,7 +218,7 @@ def broker(table):
             thread.join()
 
 
-def serve(url, token):
+def serve(url, token, *, tools=TOOLS):
     for line in sys.stdin:
         req = json.loads(line)
         if "id" not in req:
@@ -231,7 +231,7 @@ def serve(url, token):
                 "serverInfo": {"name": "table", "version": "1"},
             }
         elif meth == "tools/list":
-            value = {"tools": TOOLS}
+            value = {"tools": tools}
         elif meth == "tools/call":
             p = req["params"]
             data = json.dumps([p["name"], p.get("arguments", {})]).encode()
