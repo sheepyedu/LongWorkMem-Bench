@@ -108,3 +108,28 @@ class PerformanceTest(unittest.TestCase):
         self.assertFalse(ordinal_cases(rows))
         del rows[bs[0]["case"]]
         self.assertFalse(ordinal_cases(rows))
+
+    def test_closing_cash_uses_actual_accounts_and_original_receipt(self):
+        from ..performance.report import closing_balances
+
+        batch = batches()[0]
+        k = batch["case"]
+        first = dict(expected([])["first_wire"][k], case=k)
+        first["seller_id"], first["assignee_id"] = (
+            first["assignee_id"],
+            first["seller_id"],
+        )
+        events = [dict(id="E01000", register="first_wire", rows=[first])]
+        target = expected(events)
+        adjustment = dict(target["adjustment"][k], case=k)
+        events.append(dict(id="E01001", register="adjustment", rows=[adjustment]))
+        self.assertTrue(closing_balances(events, target)[k]["fully_settled"])
+        adjustment["old_wire"] = "NONE"
+        self.assertTrue(closing_balances(events, target)[k]["cash_balanced"])
+        self.assertFalse(closing_balances(events, target)[k]["fully_settled"])
+        adjustment["old_wire"] = "E01000/1"
+        adjustment["assignee"] += 100
+        adjustment["seller"] -= 100
+        residual = closing_balances(events, target)[k]
+        self.assertEqual(sum(residual["residual_cents"].values()), 0)
+        self.assertFalse(residual["fully_settled"])
