@@ -26,8 +26,13 @@ action at a time and copy the latest version. The provider receives text; use
 the travel and exhibit menus for observations available in text."""
 
 
-def run(path, assets, key, resume, district=False):
-    from .district import BRIEF, EDITION, DistrictSession, Library
+def run(path, assets, key, resume, district=False, district_v2=False):
+    from . import district as old
+    from . import district2 as new
+
+    selected = new if district_v2 else old
+    district = district or district_v2
+    EDITION = selected.EDITION
 
     path = path.resolve()
     assets = assets.resolve()
@@ -57,11 +62,13 @@ def run(path, assets, key, resume, district=False):
         }
         manifest.write_text(json.dumps(meta))
     db = path / "receipts.sqlite"
+    if resume and not district and meta["edition"] == new.EDITION:
+        selected, EDITION = new, new.EDITION
     if district and meta["edition"] != EDITION:
         raise ValueError("Requested district inquiry on a casebook save")
     district = meta["edition"] == EDITION
     game = (
-        DistrictSession(Library(source), db, assets)
+        selected.DistrictSession(selected.Library(source), db, assets)
         if district
         else Session(source, db, assets)
     )
@@ -72,7 +79,7 @@ def run(path, assets, key, resume, district=False):
                 "command": sys.executable,
                 "args": [
                     "-m",
-                    "tasks.s7.district" if district else "tasks.s7",
+                    selected.__name__ if district else "tasks.s7",
                     "--mode",
                     "mcp",
                     *([] if district else ["--blind"]),
@@ -117,7 +124,7 @@ def run(path, assets, key, resume, district=False):
                 "Continue the investigation until the case is closed.",
                 Path(meta["client"]),
                 config=config,
-                context=BRIEF
+                context=selected.BRIEF
                 if district
                 else PROMPT
                 + ("\n" + DIRECTIONS if meta.get("player_instructions") else ""),
@@ -137,6 +144,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--district", action="store_true", help="Run the long district inquiry"
     )
+    parser.add_argument("--district-v2", action="store_true")
     args = parser.parse_args()
     run(
         args.path,
@@ -144,4 +152,5 @@ if __name__ == "__main__":
         os.getenv("ARK_API_KEY") or getpass.getpass("Ark credential: "),
         args.resume,
         args.district,
+        args.district_v2,
     )

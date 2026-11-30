@@ -10,3 +10,5 @@ W6_MATERIAL = "w6-industrial-en/1.2"
 W6_SCORING = "w6-close-score/2"
 
 C4_ATLAS_MATERIAL = "tideport-3.0"
+
+S7_DISTRICT_REVIEW_EDITION = "martinaise-district-inquiry-2"
