@@ -85,10 +85,15 @@ def seal(run, meta, day, calls):
 
 def verify(run):
     meta = json.loads((run / "manifest.json").read_text())
-    if meta["material"] not in {"w6-industrial-en/1", W6_MATERIAL} or (
-        meta["scoring"],
-        meta["status"],
-    ) != (W6_SCORING, "complete"):
+    compatible = {
+        ("w6-industrial-en/1", "w6-close-score/1"),
+        ("w6-industrial-en/1.1", "w6-close-score/1"),
+        (W6_MATERIAL, W6_SCORING),
+    }
+    if (
+        meta["status"] != "complete"
+        or (meta["material"], meta["scoring"]) not in compatible
+    ):
         raise ValueError("Incomplete or incompatible run")
     if [r["turn"] for r in meta["turns"]] != list(DAYS) or digest(
         run / "work/input"
@@ -106,6 +111,8 @@ def verify(run):
             ]
         ):
             raise ValueError(f"Historical evidence changed at {d}")
+
+    return meta
 
 
 def config(run, day, image):

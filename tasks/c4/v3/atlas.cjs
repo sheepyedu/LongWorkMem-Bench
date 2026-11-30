@@ -32,8 +32,39 @@ const region = (p, name) => p.getByRole("region", { name, exact: true });
 const btn = (p, name) => p.getByRole("button", { name, exact: true });
 const bar = (p, id) => btn(region(p, "Timetable"), id);
 const click = (p, name) => btn(p, name).click();
-const has = async (loc, token) =>
-  assert.ok((await loc.innerText()).includes(token), token);
+let reviewReadouts = false;
+
+// Match the complete displayed number. IDs and accessible control names retain
+// their own contracts; the typography allowance applies only to human readouts.
+function showsNumber(text, label, expected) {
+  const pattern = new RegExp(
+    "(?:^|[^\\p{L}\\p{N}_])" +
+      label +
+      "(?:\\s*[:=：]\\s*|\\s+)([+-]?\\d+(?:\\.\\d+)?)(?![\\p{L}\\p{N}_.]|,\\d)",
+    "iu",
+  );
+  const found = text.match(pattern);
+  return found && Number(found[1]) === expected;
+}
+const has = async (loc, token) => {
+  const text = await loc.innerText();
+  if (reviewReadouts) {
+    const readout =
+      /^(Edition|Turnaround|Minute|Total|Planned|Load) (\d+)$/.exec(token);
+    if (readout) {
+      const deadline = Date.now() + 1800;
+      let value = text;
+      const [, label, digits] = readout;
+      while (!showsNumber(value, label, Number(digits))) {
+        assert.ok(Date.now() < deadline, label + " expected " + digits + " in " + value);
+        await new Promise(resolve => setTimeout(resolve, 40));
+        value = await loc.innerText();
+      }
+      return;
+    }
+  }
+  assert.ok(text.includes(token), token);
+};
 const status = (p, text) => has(region(p, "Board status"), text);
 const book = (p) =>
   p.evaluate(
@@ -45,7 +76,12 @@ function edition(n, records, gap) {
   return { edition: n, rows: records, ...(gap === undefined ? {} : { gap }) };
 }
 async function open(p, { data = feed, editions } = {}) {
-  await p.route("**/atlas-feed.json", (route) => route.fulfill({ json: data }));
+  const feedURL = reviewReadouts
+    ? (url) =>
+        url.origin === "http://127.0.0.1:8134" &&
+        url.pathname === "/atlas-feed.json"
+    : "**/atlas-feed.json";
+  await p.route(feedURL, (route) => route.fulfill({ json: data }));
   if (editions)
     await p.evaluate(
       (e) =>
@@ -75,12 +111,30 @@ async function selection(p, ids, total) {
   const manifest = region(p, "Manifest");
   const chosen = await manifest.getByRole("listitem").allTextContents();
   assert.deepEqual(chosen.map((s) => s.trim()).sort(), [...ids].sort());
-  assert.match(
-    await manifest.innerText(),
-    new RegExp("Load\\s+" + total + "\\b", "i"),
-  );
+  if (reviewReadouts) await has(manifest, "Load " + total);
+  else
+    assert.match(
+      await manifest.innerText(),
+      new RegExp("Load\\s+" + total + "\\b", "i"),
+    );
   for (const id of ids)
     assert.equal(await bar(p, id).getAttribute("aria-pressed"), "true");
+}
+async function emptyPlan(p) {
+  const manifest = region(p, "Manifest");
+  const items = manifest.getByRole("listitem");
+  if (!reviewReadouts) {
+    assert.equal(await items.count(), 0);
+    return;
+  }
+  await has(manifest, "Load 0");
+  const text = (await items.allInnerTexts()).join(" ");
+  for (const row of rows)
+    assert.ok(!text.includes(row.id), "still listed: " + row.id);
+  assert.equal(
+    await region(p, "Timetable").getByRole("button", { pressed: true }).count(),
+    0,
+  );
 }
 async function aligned(p) {
   const table = region(p, "Timetable");
@@ -189,10 +243,12 @@ async function scrub(p, m, total, planned) {
     ["Total", total],
     ["Planned", planned],
   ])
-    assert.match(
-      await region(p, "Load profile").innerText(),
-      new RegExp(label + "\\s+" + n + "\\b", "i"),
-    );
+    if (reviewReadouts) await has(region(p, "Load profile"), label + " " + n);
+    else
+      assert.match(
+        await region(p, "Load profile").innerText(),
+        new RegExp(label + "\\s+" + n + "\\b", "i"),
+      );
   return plot;
 }
 async function second(p) {
@@ -202,7 +258,8 @@ async function second(p) {
   await open(q);
   return q;
 }
-module.exports = async ({ turn, check, capture, retained }) => {
+module.exports = async ({ turn, check, capture, retained, scoring }) => {
+  reviewReadouts = scoring === "3.1";
   const test = (id, fn, opts) => check("atlas-" + id, "atlas", 1, fn, opts);
   if (turn === 1) {
     await test("feed", async (p) => {
@@ -220,8 +277,14 @@ module.exports = async ({ turn, check, capture, retained }) => {
           r.end,
           r.cargo,
           r.signal,
-        ])
-          await has(panel, String(v));
+        ]) {
+          if (reviewReadouts && v === r.signal) {
+            assert.match(
+              await panel.innerText(),
+              new RegExp("\\b" + r.signal + "\\b", "i"),
+            );
+          } else await has(panel, String(v));
+        }
       }
     });
     await test("time-scale", async (p) => {
@@ -247,10 +310,7 @@ module.exports = async ({ turn, check, capture, retained }) => {
       await open(p);
       await selection(p, ["E7", "F2", "J9", "K6"], 20);
       await click(p, "Clear plan");
-      assert.equal(
-        await region(p, "Manifest").getByRole("listitem").count(),
-        0,
-      );
+      await emptyPlan(p);
     });
     await test("silhouette", async (p) => {
       await open(p);
@@ -348,10 +408,7 @@ module.exports = async ({ turn, check, capture, retained }) => {
         await click(p, "Optimize");
         await click(p, "Delta");
         assert.equal(await bar(p, "E7").count(), 0);
-        assert.equal(
-          await region(p, "Manifest").getByRole("listitem").count(),
-          0,
-        );
+        await emptyPlan(p);
         await selection(p, ["F2", "J9", "K6"], 14);
         await click(p, "All carriers");
         await aligned(p);
@@ -411,7 +468,10 @@ module.exports = async ({ turn, check, capture, retained }) => {
     await test("edit-effects", async (p) => {
       await open(p);
       await setMove(p, "F2", 40, 5);
-      await status(p, "Invalid");
+      if (reviewReadouts) {
+        await has(p.locator("body"), "Invalid");
+        await selection(p, ["E7", "F2", "J9", "K6"], 20);
+      } else await status(p, "Invalid");
       await setMove(p, "F2", 33, 46);
       await has(region(p, "Voyage inspector"), "46");
       await selection(p, ["R4", "F2", "J9", "K6"], 26);
@@ -453,6 +513,9 @@ module.exports = async ({ turn, check, capture, retained }) => {
       await click(p, "Publish board");
       await published(p, 1);
       await click(q, "Rebase");
+      if (reviewReadouts) {
+        await region(q, "Board status").filter({hasText:/Collision/i}).waitFor();
+      }
       await status(q, "Collision");
       await status(q, "F2");
       const pub = btn(q, "Publish board");
@@ -498,24 +561,52 @@ module.exports = async ({ turn, check, capture, retained }) => {
       ),
       edition(3, rows, 1),
     ];
+    async function visitSecondEdition(p) {
+      await click(p, "Previous edition");
+      if (reviewReadouts && !await bar(p, "Relief").isVisible() &&
+          showsNumber(await region(p, "Board status").innerText(), "Edition", 3)) {
+        // A draft can precede the newest publication in the navigation order.
+        await click(p, "Previous edition");
+      }
+      if (reviewReadouts) await bar(p, "Relief").waitFor();
+      else await status(p, "Edition 2");
+    }
     await test("change-register", async (p) => {
       await open(p, { editions: history });
-      await click(p, "Previous edition");
-      await status(p, "Edition 2");
+      await visitSecondEdition(p);
       const list = region(p, "Change register");
-      for (const word of ["Changed E7", "Removed F2", "Added Relief"])
-        await has(list, word);
-      assert.equal(await list.getByRole("listitem").count(), 3);
+      const labels = ["Changed E7", "Removed F2", "Added Relief"];
+      const items = list.getByRole("listitem");
+      assert.equal(await items.count(), labels.length);
+      if (reviewReadouts) {
+        // Each change must be readable in its own visible row.
+        const lines = [];
+        for (const item of await items.all()) {
+          assert.ok(await item.isVisible());
+          lines.push(await item.innerText());
+        }
+        const matched = labels.map(label => {
+          const [kind, id] = label.split(" ");
+          const pattern = new RegExp("\\b" + kind + "(?:\\s*[:：]\\s*|\\s+)" + id + "\\b", "i");
+          return lines.findIndex(line => pattern.test(line) && line.includes(id));
+        });
+        assert.ok(!matched.includes(-1) && new Set(matched).size === labels.length,
+          "Expected one change per row: " + JSON.stringify(lines));
+      } else {
+        for (const label of labels) await has(list, label);
+      }
       await click(p, "Previous edition");
       await selection(p, ["E7", "F2", "J9", "K6"], 20);
       await click(p, "Next edition");
-      await status(p, "Edition 2");
+      if (reviewReadouts) await bar(p, "Relief").waitFor();
+      else await status(p, "Edition 2");
       assert.deepEqual(await book(p), history);
     });
     await test("historical-profile", async (p) => {
       await open(p, { editions: history });
       await scrub(p, 2, 0, 0);
-      await click(p, "Previous edition");
+      if (reviewReadouts) await visitSecondEdition(p);
+      else await click(p, "Previous edition");
       await scrub(p, 2, 6, 0);
       await scrub(p, 10, 21, 0);
       await click(p, "Live board");

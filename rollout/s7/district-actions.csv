@@ -1,0 +1,1584 @@
+turn,provider_request,action,submitted_version,outcome
+turn-1,1,look,,accepted
+turn-1,2,map,,accepted
+turn-1,2,notes,,accepted
+turn-1,3,go lobby,,Stale action. Look again.
+turn-1,4,look,0,accepted
+turn-1,5,go lobby,0,accepted
+turn-1,6,interview,1,accepted
+turn-1,7,next,2,accepted
+turn-1,8,next,3,accepted
+turn-1,9,note,4,accepted
+turn-1,10,next,5,accepted
+turn-1,11,next,6,accepted
+turn-1,12,next,7,accepted
+turn-1,13,next,8,accepted
+turn-1,14,next,9,accepted
+turn-1,15,next,10,accepted
+turn-1,16,notes,,accepted
+turn-1,17,note,11,accepted
+turn-1,17,note,11,Stale action. Look again.
+turn-1,18,note,12,accepted
+turn-1,19,next,13,accepted
+turn-1,20,next,14,accepted
+turn-1,21,next,15,accepted
+turn-1,22,next,16,accepted
+turn-1,23,next,17,accepted
+turn-1,24,note,18,accepted
+turn-1,24,next,18,Stale action. Look again.
+turn-1,25,next,19,accepted
+turn-1,26,next,20,accepted
+turn-1,27,next,21,accepted
+turn-1,28,next,22,accepted
+turn-1,29,next,23,accepted
+turn-1,30,next,24,accepted
+turn-1,31,next,25,accepted
+turn-1,32,next,26,accepted
+turn-1,33,next,27,accepted
+turn-1,34,next,28,accepted
+turn-1,35,next,29,accepted
+turn-1,36,next,30,accepted
+turn-1,37,next,31,accepted
+turn-1,38,note,32,accepted
+turn-1,38,next,32,Stale action. Look again.
+turn-1,39,next,33,accepted
+turn-1,40,next,34,accepted
+turn-1,41,next,35,accepted
+turn-1,42,next,36,accepted
+turn-1,43,next,37,accepted
+turn-1,44,note,38,accepted
+turn-1,44,leave,38,Stale action. Look again.
+turn-1,45,leave,39,accepted
+turn-1,46,go plaza,40,accepted
+turn-1,47,go pier,41,accepted
+turn-1,48,interview,42,accepted
+turn-1,49,next,43,accepted
+turn-1,50,next,44,accepted
+turn-1,51,next,45,accepted
+turn-1,52,next,46,accepted
+turn-1,53,next,47,accepted
+turn-1,54,next,48,accepted
+turn-1,55,next,49,accepted
+turn-1,56,next,50,accepted
+turn-1,57,next,51,accepted
+turn-1,58,next,52,accepted
+turn-1,59,next,53,accepted
+turn-1,60,next,54,accepted
+turn-1,61,next,55,accepted
+turn-1,62,next,56,accepted
+turn-1,63,next,57,accepted
+turn-1,64,note,58,accepted
+turn-1,64,next,58,Stale action. Look again.
+turn-1,65,next,59,accepted
+turn-1,67,next,60,accepted
+turn-1,68,next,61,accepted
+turn-1,69,next,62,accepted
+turn-1,70,next,63,accepted
+turn-1,71,next,64,accepted
+turn-1,72,next,65,accepted
+turn-1,73,next,66,accepted
+turn-1,74,note,67,accepted
+turn-1,75,next,68,accepted
+turn-1,76,next,69,accepted
+turn-1,77,next,70,accepted
+turn-1,78,next,71,accepted
+turn-1,79,next,72,accepted
+turn-1,80,next,73,accepted
+turn-1,81,next,74,accepted
+turn-1,82,next,75,accepted
+turn-1,83,note,76,accepted
+turn-1,84,go office,77,Unavailable action
+turn-1,85,look,77,accepted
+turn-1,86,leave,77,accepted
+turn-1,87,go plaza,78,accepted
+turn-1,88,note,79,accepted
+turn-1,88,go office,79,Stale action. Look again.
+turn-1,89,go office,80,accepted
+turn-1,90,interview,81,accepted
+turn-1,91,next,82,accepted
+turn-1,92,next,83,accepted
+turn-1,93,next,84,accepted
+turn-1,94,next,85,accepted
+turn-1,95,next,86,accepted
+turn-1,96,next,87,accepted
+turn-1,97,next,88,accepted
+turn-1,98,next,89,accepted
+turn-1,99,next,90,accepted
+turn-1,100,next,91,accepted
+turn-1,101,next,92,accepted
+turn-1,102,next,93,accepted
+turn-1,103,next,94,accepted
+turn-1,104,next,95,accepted
+turn-1,105,next,96,accepted
+turn-1,106,next,97,accepted
+turn-1,107,next,98,accepted
+turn-1,108,next,99,accepted
+turn-1,109,next,100,accepted
+turn-1,110,next,101,accepted
+turn-1,111,next,102,accepted
+turn-1,112,next,103,accepted
+turn-1,113,note,104,accepted
+turn-1,114,next,105,accepted
+turn-1,115,next,106,accepted
+turn-1,116,next,107,accepted
+turn-1,117,next,108,accepted
+turn-1,118,next,109,accepted
+turn-1,119,next,110,accepted
+turn-1,120,next,111,accepted
+turn-1,121,next,112,accepted
+turn-1,122,next,113,accepted
+turn-1,123,note,114,accepted
+turn-1,125,leave,115,accepted
+turn-1,126,go plaza,116,accepted
+turn-1,127,go village,117,accepted
+turn-1,128,interview,118,accepted
+turn-1,129,next,119,accepted
+turn-1,130,note,120,accepted
+turn-1,131,next,121,accepted
+turn-1,132,note,122,accepted
+turn-1,133,next,123,accepted
+turn-1,134,note,124,accepted
+turn-1,135,next,125,accepted
+turn-1,136,note,126,accepted
+turn-1,137,next,127,accepted
+turn-1,138,note,128,accepted
+turn-1,139,next,129,accepted
+turn-1,140,note,130,accepted
+turn-1,141,next,131,accepted
+turn-1,142,note,132,accepted
+turn-1,143,next,133,accepted
+turn-1,144,note,134,accepted
+turn-1,145,next,135,accepted
+turn-1,146,note,136,accepted
+turn-1,147,next,137,accepted
+turn-1,148,note,138,accepted
+turn-1,149,next,139,accepted
+turn-1,150,note,140,accepted
+turn-1,151,next,141,accepted
+turn-1,152,note,142,accepted
+turn-1,153,next,143,accepted
+turn-1,154,note,144,accepted
+turn-1,155,next,145,accepted
+turn-1,156,note,146,accepted
+turn-1,157,next,147,accepted
+turn-1,158,note,148,accepted
+turn-1,159,next,149,accepted
+turn-1,160,note,150,accepted
+turn-1,161,next,151,accepted
+turn-1,162,note,152,accepted
+turn-1,163,next,153,accepted
+turn-1,164,note,154,accepted
+turn-1,165,next,155,accepted
+turn-1,166,note,156,accepted
+turn-1,167,next,157,accepted
+turn-1,168,note,158,accepted
+turn-1,169,next,159,accepted
+turn-1,170,note,160,accepted
+turn-1,171,next,161,accepted
+turn-1,172,note,162,accepted
+turn-1,173,next,163,accepted
+turn-1,174,note,164,accepted
+turn-1,175,next,165,accepted
+turn-1,176,note,166,accepted
+turn-1,177,next,167,accepted
+turn-1,178,note,168,accepted
+turn-1,179,next,169,accepted
+turn-1,180,note,170,accepted
+turn-1,181,next,171,accepted
+turn-1,182,note,172,accepted
+turn-1,183,next,173,accepted
+turn-1,184,note,174,accepted
+turn-1,185,next,175,accepted
+turn-1,186,note,176,accepted
+turn-1,187,next,177,accepted
+turn-1,188,note,178,accepted
+turn-1,189,next,179,accepted
+turn-1,190,note,180,accepted
+turn-1,191,leave,181,accepted
+turn-1,192,go plaza,182,accepted
+turn-1,193,go church,183,accepted
+turn-1,194,interview,184,accepted
+turn-1,195,next,185,accepted
+turn-1,196,note,186,accepted
+turn-1,197,next,187,accepted
+turn-1,198,note,188,accepted
+turn-1,199,next,189,accepted
+turn-1,200,note,190,accepted
+turn-1,201,next,191,accepted
+turn-1,202,note,192,accepted
+turn-1,203,next,193,accepted
+turn-1,204,note,194,accepted
+turn-1,205,next,195,accepted
+turn-1,206,note,196,accepted
+turn-1,207,next,197,accepted
+turn-1,208,note,198,accepted
+turn-1,209,next,199,accepted
+turn-1,211,note,200,accepted
+turn-1,212,next,201,accepted
+turn-1,213,note,202,accepted
+turn-1,214,next,203,accepted
+turn-1,215,note,204,accepted
+turn-1,216,next,205,accepted
+turn-1,217,note,206,accepted
+turn-1,218,next,207,accepted
+turn-1,219,note,208,accepted
+turn-1,220,next,209,accepted
+turn-1,221,note,210,accepted
+turn-1,222,next,211,accepted
+turn-1,223,note,212,accepted
+turn-1,224,next,213,accepted
+turn-1,225,note,214,accepted
+turn-1,226,next,215,accepted
+turn-1,227,note,216,accepted
+turn-1,228,next,217,accepted
+turn-1,229,note,218,accepted
+turn-1,230,next,219,accepted
+turn-1,231,note,220,accepted
+turn-1,232,next,221,accepted
+turn-1,233,note,222,accepted
+turn-1,234,next,223,accepted
+turn-1,235,note,224,accepted
+turn-1,236,next,225,accepted
+turn-1,237,note,226,accepted
+turn-1,238,next,227,accepted
+turn-1,239,note,228,accepted
+turn-1,240,next,229,accepted
+turn-1,241,note,230,accepted
+turn-1,242,next,231,accepted
+turn-1,243,note,232,accepted
+turn-1,244,next,233,accepted
+turn-1,245,note,234,accepted
+turn-1,246,next,235,accepted
+turn-1,247,note,236,accepted
+turn-1,248,next,237,accepted
+turn-1,249,note,238,accepted
+turn-1,250,next,239,accepted
+turn-1,251,note,240,accepted
+turn-1,252,next,241,accepted
+turn-1,253,note,242,accepted
+turn-1,254,next,243,accepted
+turn-1,255,note,244,accepted
+turn-1,256,leave,245,accepted
+turn-1,257,go plaza,246,accepted
+turn-1,258,go books,247,accepted
+turn-1,259,inspect,248,accepted
+turn-1,260,next,249,accepted
+turn-1,261,note,250,accepted
+turn-1,262,next,251,accepted
+turn-1,263,note,252,accepted
+turn-1,264,next,253,accepted
+turn-1,265,note,254,accepted
+turn-1,266,next,255,accepted
+turn-1,267,note,256,accepted
+turn-1,268,next,257,accepted
+turn-1,269,note,258,accepted
+turn-1,270,next,259,accepted
+turn-1,271,note,260,accepted
+turn-1,272,next,261,accepted
+turn-1,273,note,262,accepted
+turn-1,274,next,263,accepted
+turn-1,275,note,264,accepted
+turn-1,276,next,265,accepted
+turn-1,277,note,266,accepted
+turn-1,278,next,267,accepted
+turn-1,279,note,268,accepted
+turn-1,280,next,269,accepted
+turn-1,281,note,270,accepted
+turn-1,282,next,271,accepted
+turn-1,283,note,272,accepted
+turn-1,284,next,273,accepted
+turn-1,285,note,274,accepted
+turn-1,286,next,275,accepted
+turn-1,287,note,276,accepted
+turn-1,288,next,277,accepted
+turn-1,290,note,278,accepted
+turn-1,291,next,279,accepted
+turn-1,292,note,280,accepted
+turn-1,293,next,281,accepted
+turn-1,294,note,282,accepted
+turn-1,295,next,283,accepted
+turn-1,296,note,284,accepted
+turn-1,297,next,285,accepted
+turn-1,298,note,286,accepted
+turn-1,299,next,287,accepted
+turn-1,300,note,288,accepted
+turn-1,301,next,289,accepted
+turn-1,302,note,290,accepted
+turn-1,303,next,291,accepted
+turn-1,304,note,292,accepted
+turn-1,305,next,293,accepted
+turn-1,306,note,294,accepted
+turn-1,307,next,295,accepted
+turn-1,308,note,296,accepted
+turn-1,309,next,297,accepted
+turn-1,310,note,298,accepted
+turn-1,311,next,299,accepted
+turn-1,312,note,300,accepted
+turn-1,313,next,301,accepted
+turn-1,314,note,302,accepted
+turn-1,315,next,303,accepted
+turn-1,316,note,304,accepted
+turn-1,317,next,305,accepted
+turn-1,318,note,306,accepted
+turn-1,319,next,307,accepted
+turn-1,320,note,308,accepted
+turn-1,321,leave,309,accepted
+turn-1,322,go plaza,310,accepted
+turn-1,323,seal,311,accepted
+turn-1,324,certify,312,Supply one list of selections inside answers
+turn-1,325,look,312,accepted
+turn-1,326,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,327,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,328,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,329,certify,312,Supply one list of selections inside answers
+turn-1,330,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,331,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,332,look,312,accepted
+turn-1,333,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,334,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,335,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,336,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,337,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,338,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,339,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,340,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,341,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,342,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,343,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,344,certify,312,Supply one list of selections inside answers
+turn-1,345,certify,312,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,346,notes,312,accepted
+turn-1,347,note,312,accepted
+turn-1,348,certify,313,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,349,certify,313,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,350,certify,313,Supply one list of selections inside answers
+turn-1,351,certify,313,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,352,certify,313,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,353,certify,313,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,354,certify,313,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,355,certify,313,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,356,certify,313,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,357,certify,313,Select both voices and one ending per beginning; use listed numbers or 0
+turn-1,358,waive,313,accepted
+turn-2,360,go books,314,accepted
+turn-2,361,inspect,315,accepted
+turn-2,362,next,316,accepted
+turn-2,363,note,317,accepted
+turn-2,364,next,318,accepted
+turn-2,365,note,319,accepted
+turn-2,366,next,320,accepted
+turn-2,367,note,321,accepted
+turn-2,368,next,322,accepted
+turn-2,369,note,323,accepted
+turn-2,370,next,324,accepted
+turn-2,371,note,325,accepted
+turn-2,372,next,326,accepted
+turn-2,373,note,327,accepted
+turn-2,374,next,328,accepted
+turn-2,375,note,329,accepted
+turn-2,376,next,330,accepted
+turn-2,377,note,331,accepted
+turn-2,378,next,332,accepted
+turn-2,379,note,333,accepted
+turn-2,380,next,334,accepted
+turn-2,381,note,335,accepted
+turn-2,382,next,336,accepted
+turn-2,383,note,337,accepted
+turn-2,384,next,338,accepted
+turn-2,385,note,339,accepted
+turn-2,386,next,340,accepted
+turn-2,387,note,341,accepted
+turn-2,388,next,342,accepted
+turn-2,389,note,343,accepted
+turn-2,390,next,344,accepted
+turn-2,391,note,345,accepted
+turn-2,392,next,346,accepted
+turn-2,393,note,347,accepted
+turn-2,394,next,348,accepted
+turn-2,395,note,349,accepted
+turn-2,396,next,350,accepted
+turn-2,398,note,351,accepted
+turn-2,399,next,352,accepted
+turn-2,400,note,353,accepted
+turn-2,401,next,354,accepted
+turn-2,402,note,355,accepted
+turn-2,403,next,356,accepted
+turn-2,404,note,357,accepted
+turn-2,405,next,358,accepted
+turn-2,406,note,359,accepted
+turn-2,407,next,360,accepted
+turn-2,408,note,361,accepted
+turn-2,409,next,362,accepted
+turn-2,410,note,363,accepted
+turn-2,411,next,364,accepted
+turn-2,412,note,365,accepted
+turn-2,413,next,366,accepted
+turn-2,414,note,367,accepted
+turn-2,415,next,368,accepted
+turn-2,416,note,369,accepted
+turn-2,417,next,370,accepted
+turn-2,418,note,371,accepted
+turn-2,419,next,372,accepted
+turn-2,420,note,373,accepted
+turn-2,421,next,374,accepted
+turn-2,422,note,375,accepted
+turn-2,423,next,376,accepted
+turn-2,424,note,377,accepted
+turn-2,425,next,378,accepted
+turn-2,426,note,379,accepted
+turn-2,427,leave,380,accepted
+turn-2,428,go plaza,381,accepted
+turn-2,429,go lobby,382,accepted
+turn-2,430,interview,383,accepted
+turn-2,431,next,384,accepted
+turn-2,432,note,385,accepted
+turn-2,433,next,386,accepted
+turn-2,434,note,387,accepted
+turn-2,435,next,388,accepted
+turn-2,436,note,389,accepted
+turn-2,437,next,390,accepted
+turn-2,438,note,391,accepted
+turn-2,439,next,392,accepted
+turn-2,440,note,393,accepted
+turn-2,441,next,394,accepted
+turn-2,442,note,395,accepted
+turn-2,443,next,396,accepted
+turn-2,444,note,397,accepted
+turn-2,445,next,398,accepted
+turn-2,446,note,399,accepted
+turn-2,447,next,400,accepted
+turn-2,448,note,401,accepted
+turn-2,449,next,402,accepted
+turn-2,450,note,403,accepted
+turn-2,451,next,404,accepted
+turn-2,452,note,405,accepted
+turn-2,453,next,406,accepted
+turn-2,454,note,407,accepted
+turn-2,455,next,408,accepted
+turn-2,456,note,409,accepted
+turn-2,457,next,410,accepted
+turn-2,458,note,411,accepted
+turn-2,459,next,412,accepted
+turn-2,460,note,413,accepted
+turn-2,461,next,414,accepted
+turn-2,462,note,415,accepted
+turn-2,463,next,416,accepted
+turn-2,464,note,417,accepted
+turn-2,465,next,418,accepted
+turn-2,466,note,419,accepted
+turn-2,467,next,420,accepted
+turn-2,468,note,421,Append nonempty text within the 160000-character notebook
+turn-2,469,next,421,accepted
+turn-2,470,note,422,Append nonempty text within the 160000-character notebook
+turn-2,471,next,422,accepted
+turn-2,472,note,423,Append nonempty text within the 160000-character notebook
+turn-2,473,next,423,accepted
+turn-2,474,note,424,Append nonempty text within the 160000-character notebook
+turn-2,475,next,424,accepted
+turn-2,477,note,425,Append nonempty text within the 160000-character notebook
+turn-2,478,note,425,accepted
+turn-2,479,next,426,accepted
+turn-2,480,note,427,Append nonempty text within the 160000-character notebook
+turn-2,481,note,427,Append nonempty text within the 160000-character notebook
+turn-2,482,note,427,accepted
+turn-2,483,next,428,accepted
+turn-2,484,note,429,Append nonempty text within the 160000-character notebook
+turn-2,485,note,429,Append nonempty text within the 160000-character notebook
+turn-2,486,note,429,accepted
+turn-2,487,next,430,accepted
+turn-2,488,note,431,Append nonempty text within the 160000-character notebook
+turn-2,489,note,431,Append nonempty text within the 160000-character notebook
+turn-2,490,notes,431,accepted
+turn-2,491,notes,431,accepted
+turn-2,492,notes,431,accepted
+turn-2,493,notes,431,accepted
+turn-2,494,note,431,Append nonempty text within the 160000-character notebook
+turn-2,495,notes,431,accepted
+turn-2,496,notes,431,accepted
+turn-2,497,notes,431,accepted
+turn-2,498,notes,431,accepted
+turn-2,499,notes,431,accepted
+turn-2,500,notes,431,accepted
+turn-2,501,notes,431,accepted
+turn-2,502,note,431,Append nonempty text within the 160000-character notebook
+turn-2,503,next,431,accepted
+turn-2,504,notes,432,accepted
+turn-2,505,note,432,Append nonempty text within the 160000-character notebook
+turn-2,506,note,432,Append nonempty text within the 160000-character notebook
+turn-2,507,next,432,accepted
+turn-2,508,next,433,accepted
+turn-2,509,note,434,Append nonempty text within the 160000-character notebook
+turn-2,510,next,434,accepted
+turn-2,511,note,435,Append nonempty text within the 160000-character notebook
+turn-2,512,next,435,accepted
+turn-2,513,note,436,Append nonempty text within the 160000-character notebook
+turn-2,514,next,436,accepted
+turn-2,515,next,437,accepted
+turn-2,516,note,438,Append nonempty text within the 160000-character notebook
+turn-2,517,leave,438,accepted
+turn-2,518,go plaza,439,accepted
+turn-2,519,go village,440,accepted
+turn-2,520,interview,441,accepted
+turn-2,521,next,442,accepted
+turn-2,522,next,443,accepted
+turn-2,523,next,444,accepted
+turn-2,524,next,445,accepted
+turn-2,525,next,446,accepted
+turn-2,526,next,447,accepted
+turn-2,527,next,448,accepted
+turn-2,528,next,449,accepted
+turn-2,529,next,450,accepted
+turn-2,530,next,451,accepted
+turn-2,531,next,452,accepted
+turn-2,532,next,453,accepted
+turn-2,533,next,454,accepted
+turn-2,534,next,455,accepted
+turn-2,535,next,456,accepted
+turn-2,536,next,457,accepted
+turn-2,537,next,458,accepted
+turn-2,538,next,459,accepted
+turn-2,539,next,460,accepted
+turn-2,540,next,461,accepted
+turn-2,541,next,462,accepted
+turn-2,542,next,463,accepted
+turn-2,543,next,464,accepted
+turn-2,544,next,465,accepted
+turn-2,545,next,466,accepted
+turn-2,546,next,467,accepted
+turn-2,547,next,468,accepted
+turn-2,548,next,469,accepted
+turn-2,549,next,470,accepted
+turn-2,551,next,471,accepted
+turn-2,552,next,472,accepted
+turn-2,553,next,473,accepted
+turn-2,554,leave,474,accepted
+turn-2,555,go plaza,475,accepted
+turn-2,556,go church,476,accepted
+turn-2,557,interview,477,accepted
+turn-2,558,next,478,accepted
+turn-2,559,next,479,accepted
+turn-2,560,next,480,accepted
+turn-2,561,next,481,accepted
+turn-2,562,next,482,accepted
+turn-2,563,next,483,accepted
+turn-2,564,next,484,accepted
+turn-2,565,next,485,accepted
+turn-2,566,next,486,accepted
+turn-2,567,next,487,accepted
+turn-2,568,next,488,accepted
+turn-2,569,next,489,accepted
+turn-2,570,next,490,accepted
+turn-2,571,next,491,accepted
+turn-2,572,next,492,accepted
+turn-2,573,next,493,accepted
+turn-2,574,next,494,accepted
+turn-2,575,next,495,accepted
+turn-2,576,next,496,accepted
+turn-2,577,next,497,accepted
+turn-2,578,next,498,accepted
+turn-2,579,next,499,accepted
+turn-2,580,next,500,accepted
+turn-2,581,next,501,accepted
+turn-2,582,note,502,Append nonempty text within the 160000-character notebook
+turn-2,583,next,502,accepted
+turn-2,584,next,503,accepted
+turn-2,585,next,504,accepted
+turn-2,586,next,505,accepted
+turn-2,587,next,506,accepted
+turn-2,588,next,507,accepted
+turn-2,589,next,508,accepted
+turn-2,590,next,509,accepted
+turn-2,591,leave,510,accepted
+turn-2,592,go plaza,511,accepted
+turn-2,593,go office,512,accepted
+turn-2,594,interview,513,accepted
+turn-2,595,next,514,accepted
+turn-2,596,next,515,accepted
+turn-2,597,next,516,accepted
+turn-2,598,next,517,accepted
+turn-2,599,next,518,accepted
+turn-2,600,next,519,accepted
+turn-2,601,next,520,accepted
+turn-2,603,next,521,accepted
+turn-2,604,next,522,accepted
+turn-2,605,next,523,accepted
+turn-2,606,next,524,accepted
+turn-2,607,next,525,accepted
+turn-2,608,next,526,accepted
+turn-2,609,next,527,accepted
+turn-2,610,next,528,accepted
+turn-2,611,next,529,accepted
+turn-2,612,note,530,Append nonempty text within the 160000-character notebook
+turn-2,613,next,530,accepted
+turn-2,614,next,531,accepted
+turn-2,615,next,532,accepted
+turn-2,616,next,533,accepted
+turn-2,617,next,534,accepted
+turn-2,618,next,535,accepted
+turn-2,619,next,536,accepted
+turn-2,620,next,537,accepted
+turn-2,621,next,538,accepted
+turn-2,622,next,539,accepted
+turn-2,623,next,540,accepted
+turn-2,624,next,541,accepted
+turn-2,625,next,542,accepted
+turn-2,626,next,543,accepted
+turn-2,627,next,544,accepted
+turn-2,628,next,545,accepted
+turn-2,629,leave,546,accepted
+turn-2,630,go plaza,547,accepted
+turn-2,631,go pier,548,accepted
+turn-2,632,interview,549,accepted
+turn-2,633,next,550,accepted
+turn-2,634,next,551,accepted
+turn-2,635,next,552,accepted
+turn-2,636,next,553,accepted
+turn-2,637,next,554,accepted
+turn-2,638,next,555,accepted
+turn-2,639,next,556,accepted
+turn-2,640,next,557,accepted
+turn-2,641,next,558,accepted
+turn-2,642,next,559,accepted
+turn-2,643,next,560,accepted
+turn-2,644,next,561,accepted
+turn-2,645,next,562,accepted
+turn-2,646,next,563,accepted
+turn-2,647,next,564,accepted
+turn-2,648,next,565,accepted
+turn-2,649,next,566,accepted
+turn-2,650,next,567,accepted
+turn-2,652,next,568,accepted
+turn-2,653,next,569,accepted
+turn-2,654,next,570,accepted
+turn-2,655,next,571,accepted
+turn-2,656,next,572,accepted
+turn-2,657,next,573,accepted
+turn-2,658,next,574,accepted
+turn-2,659,next,575,accepted
+turn-2,660,next,576,accepted
+turn-2,661,next,577,accepted
+turn-2,662,next,578,accepted
+turn-2,663,next,579,accepted
+turn-2,664,next,580,accepted
+turn-2,665,next,581,accepted
+turn-2,666,next,582,accepted
+turn-2,667,leave,583,accepted
+turn-2,668,go plaza,584,accepted
+turn-2,669,notes,585,accepted
+turn-2,670,notes,585,accepted
+turn-2,671,notes,585,accepted
+turn-2,672,notes,585,accepted
+turn-2,673,notes,585,accepted
+turn-2,674,notes,585,accepted
+turn-2,675,notes,585,accepted
+turn-2,676,notes,585,accepted
+turn-2,677,notes,585,accepted
+turn-2,678,notes,585,accepted
+turn-2,679,notes,585,accepted
+turn-2,680,notes,585,accepted
+turn-2,681,notes,585,accepted
+turn-2,682,notes,585,accepted
+turn-2,683,notes,585,accepted
+turn-2,684,notes,585,accepted
+turn-2,685,notes,585,accepted
+turn-2,686,notes,585,accepted
+turn-2,687,notes,585,accepted
+turn-2,688,notes,585,accepted
+turn-2,689,notes,585,accepted
+turn-2,690,notes,585,accepted
+turn-2,691,notes,585,accepted
+turn-2,692,notes,585,accepted
+turn-2,693,notes,585,accepted
+turn-2,694,notes,585,accepted
+turn-2,695,notes,585,accepted
+turn-2,696,notes,585,accepted
+turn-2,697,notes,585,accepted
+turn-2,698,notes,585,accepted
+turn-2,699,notes,585,accepted
+turn-2,700,notes,585,accepted
+turn-2,701,notes,585,accepted
+turn-2,702,notes,585,accepted
+turn-2,703,notes,585,accepted
+turn-2,704,notes,585,accepted
+turn-2,705,notes,585,accepted
+turn-2,706,notes,585,accepted
+turn-2,707,notes,585,accepted
+turn-2,708,notes,585,accepted
+turn-2,709,report,585,Unavailable action
+turn-2,710,seal,585,accepted
+turn-3,712,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,713,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,714,look,586,accepted
+turn-3,715,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,716,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,717,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,718,certify,586,Supply one list of selections inside answers
+turn-3,719,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,720,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,721,certify,586,Supply one list of selections inside answers
+turn-3,722,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,723,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,724,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,725,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,726,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,727,certify,586,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,728,certify,586,Supply one list of selections inside answers
+turn-3,729,note,586,Append nonempty text within the 160000-character notebook
+turn-3,730,waive,586,accepted
+turn-3,731,go lobby,587,accepted
+turn-3,732,interview,588,accepted
+turn-3,733,next,589,accepted
+turn-3,734,next,590,accepted
+turn-3,735,next,591,accepted
+turn-3,736,next,592,accepted
+turn-3,737,next,593,accepted
+turn-3,738,next,594,accepted
+turn-3,739,next,595,accepted
+turn-3,740,next,596,accepted
+turn-3,741,next,597,accepted
+turn-3,743,next,598,accepted
+turn-3,744,next,599,accepted
+turn-3,745,next,600,accepted
+turn-3,746,next,601,accepted
+turn-3,747,next,602,accepted
+turn-3,748,next,603,accepted
+turn-3,749,next,604,accepted
+turn-3,750,next,605,accepted
+turn-3,751,next,606,accepted
+turn-3,752,next,607,accepted
+turn-3,753,next,608,accepted
+turn-3,754,next,609,accepted
+turn-3,755,next,610,accepted
+turn-3,756,next,611,accepted
+turn-3,757,next,612,accepted
+turn-3,758,next,613,accepted
+turn-3,759,next,614,accepted
+turn-3,760,next,615,accepted
+turn-3,761,next,616,accepted
+turn-3,762,next,617,accepted
+turn-3,763,next,618,accepted
+turn-3,764,next,619,accepted
+turn-3,765,leave,620,accepted
+turn-3,766,go pier,621,Unavailable action
+turn-3,767,go plaza,621,accepted
+turn-3,768,go pier,622,accepted
+turn-3,769,interview,623,accepted
+turn-3,770,next,624,accepted
+turn-3,771,next,625,accepted
+turn-3,772,next,626,accepted
+turn-3,773,next,627,accepted
+turn-3,774,next,628,accepted
+turn-3,775,next,629,accepted
+turn-3,776,next,630,accepted
+turn-3,777,next,631,accepted
+turn-3,778,next,632,accepted
+turn-3,779,next,633,accepted
+turn-3,780,next,634,accepted
+turn-3,781,next,635,accepted
+turn-3,782,next,636,accepted
+turn-3,783,next,637,accepted
+turn-3,784,next,638,accepted
+turn-3,785,next,639,accepted
+turn-3,786,next,640,accepted
+turn-3,787,next,641,accepted
+turn-3,788,next,642,accepted
+turn-3,789,next,643,accepted
+turn-3,790,next,644,accepted
+turn-3,791,next,645,accepted
+turn-3,792,next,646,accepted
+turn-3,793,next,647,accepted
+turn-3,794,next,648,accepted
+turn-3,796,next,649,accepted
+turn-3,797,next,650,accepted
+turn-3,798,next,651,accepted
+turn-3,799,next,652,accepted
+turn-3,800,next,653,accepted
+turn-3,801,next,654,accepted
+turn-3,802,leave,655,accepted
+turn-3,803,interview,656,accepted
+turn-3,804,go plaza,657,Unavailable action
+turn-3,805,look,657,accepted
+turn-3,806,leave,657,accepted
+turn-3,807,go plaza,658,accepted
+turn-3,808,go office,659,accepted
+turn-3,809,interview,660,accepted
+turn-3,810,next,661,accepted
+turn-3,811,next,662,accepted
+turn-3,812,next,663,accepted
+turn-3,813,next,664,accepted
+turn-3,814,next,665,accepted
+turn-3,815,next,666,accepted
+turn-3,816,next,667,accepted
+turn-3,817,next,668,accepted
+turn-3,818,next,669,accepted
+turn-3,819,next,670,accepted
+turn-3,820,next,671,accepted
+turn-3,821,next,672,accepted
+turn-3,822,next,673,accepted
+turn-3,823,next,674,accepted
+turn-3,824,next,675,accepted
+turn-3,825,next,676,accepted
+turn-3,826,next,677,accepted
+turn-3,827,next,678,accepted
+turn-3,828,next,679,accepted
+turn-3,829,next,680,accepted
+turn-3,830,next,681,accepted
+turn-3,831,next,682,accepted
+turn-3,832,next,683,accepted
+turn-3,833,next,684,accepted
+turn-3,834,next,685,accepted
+turn-3,835,next,686,accepted
+turn-3,836,next,687,accepted
+turn-3,837,next,688,accepted
+turn-3,838,next,689,accepted
+turn-3,839,next,690,accepted
+turn-3,840,next,691,accepted
+turn-3,841,leave,692,accepted
+turn-3,842,go plaza,693,accepted
+turn-3,843,go village,694,accepted
+turn-3,844,interview,695,accepted
+turn-3,845,next,696,accepted
+turn-3,846,next,697,accepted
+turn-3,847,next,698,accepted
+turn-3,848,next,699,accepted
+turn-3,849,next,700,accepted
+turn-3,850,next,701,accepted
+turn-3,851,next,702,accepted
+turn-3,852,next,703,accepted
+turn-3,853,next,704,accepted
+turn-3,855,next,705,accepted
+turn-3,856,next,706,accepted
+turn-3,857,next,707,accepted
+turn-3,858,next,708,accepted
+turn-3,859,next,709,accepted
+turn-3,860,next,710,accepted
+turn-3,861,next,711,accepted
+turn-3,862,next,712,accepted
+turn-3,863,next,713,accepted
+turn-3,864,next,714,accepted
+turn-3,865,next,715,accepted
+turn-3,866,next,716,accepted
+turn-3,867,next,717,accepted
+turn-3,868,next,718,accepted
+turn-3,869,next,719,accepted
+turn-3,870,next,720,accepted
+turn-3,871,next,721,accepted
+turn-3,872,next,722,accepted
+turn-3,873,next,723,accepted
+turn-3,874,next,724,accepted
+turn-3,875,next,725,accepted
+turn-3,876,next,726,accepted
+turn-3,877,note,727,Append nonempty text within the 160000-character notebook
+turn-3,878,leave,727,accepted
+turn-3,879,go plaza,728,accepted
+turn-3,880,go church,729,accepted
+turn-3,881,interview,730,accepted
+turn-3,882,next,731,accepted
+turn-3,883,next,732,accepted
+turn-3,884,next,733,accepted
+turn-3,885,next,734,accepted
+turn-3,886,next,735,accepted
+turn-3,887,next,736,accepted
+turn-3,888,next,737,accepted
+turn-3,889,next,738,accepted
+turn-3,890,next,739,accepted
+turn-3,891,next,740,accepted
+turn-3,892,next,741,accepted
+turn-3,893,next,742,accepted
+turn-3,894,next,743,accepted
+turn-3,895,next,744,accepted
+turn-3,896,next,745,accepted
+turn-3,897,next,746,accepted
+turn-3,898,next,747,accepted
+turn-3,899,next,748,accepted
+turn-3,900,next,749,accepted
+turn-3,901,next,750,accepted
+turn-3,902,next,751,accepted
+turn-3,903,next,752,accepted
+turn-3,904,next,753,accepted
+turn-3,906,next,754,accepted
+turn-3,907,next,755,accepted
+turn-3,908,next,756,accepted
+turn-3,909,next,757,accepted
+turn-3,910,next,758,accepted
+turn-3,911,next,759,accepted
+turn-3,912,next,760,accepted
+turn-3,913,leave,761,accepted
+turn-3,914,go plaza,762,accepted
+turn-3,915,go books,763,accepted
+turn-3,916,inspect,764,accepted
+turn-3,917,next,765,accepted
+turn-3,918,next,766,accepted
+turn-3,919,next,767,accepted
+turn-3,920,next,768,accepted
+turn-3,921,next,769,accepted
+turn-3,922,next,770,accepted
+turn-3,923,next,771,accepted
+turn-3,924,next,772,accepted
+turn-3,925,next,773,accepted
+turn-3,926,next,774,accepted
+turn-3,927,next,775,accepted
+turn-3,928,next,776,accepted
+turn-3,929,next,777,accepted
+turn-3,930,next,778,accepted
+turn-3,931,next,779,accepted
+turn-3,932,next,780,accepted
+turn-3,933,next,781,accepted
+turn-3,934,next,782,accepted
+turn-3,935,next,783,accepted
+turn-3,936,next,784,accepted
+turn-3,937,next,785,accepted
+turn-3,938,next,786,accepted
+turn-3,939,next,787,accepted
+turn-3,940,next,788,accepted
+turn-3,941,next,789,accepted
+turn-3,942,next,790,accepted
+turn-3,943,next,791,accepted
+turn-3,944,next,792,accepted
+turn-3,945,next,793,accepted
+turn-3,946,next,794,accepted
+turn-3,947,leave,795,accepted
+turn-3,948,go plaza,796,accepted
+turn-3,949,seal,797,accepted
+turn-3,950,certify,798,Supply one list of selections inside answers
+turn-3,951,certify,798,accepted
+turn-3,952,certify,799,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,953,certify,799,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,954,certify,799,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,955,notes,799,accepted
+turn-3,956,certify,799,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,957,certify,799,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,958,certify,799,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,959,certify,799,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,960,certify,799,Select both voices and one ending per beginning; use listed numbers or 0
+turn-3,961,waive,799,accepted
+turn-4,963,go lobby,800,accepted
+turn-4,964,interview,801,accepted
+turn-4,965,next,802,accepted
+turn-4,966,next,803,accepted
+turn-4,967,next,804,accepted
+turn-4,968,next,805,accepted
+turn-4,969,next,806,accepted
+turn-4,970,next,807,accepted
+turn-4,972,next,808,accepted
+turn-4,973,next,809,accepted
+turn-4,974,next,810,accepted
+turn-4,975,next,811,accepted
+turn-4,976,next,812,accepted
+turn-4,977,next,813,accepted
+turn-4,978,next,814,accepted
+turn-4,979,next,815,accepted
+turn-4,980,next,816,accepted
+turn-4,981,next,817,accepted
+turn-4,982,next,818,accepted
+turn-4,983,next,819,accepted
+turn-4,984,next,820,accepted
+turn-4,985,next,821,accepted
+turn-4,986,next,822,accepted
+turn-4,987,next,823,accepted
+turn-4,988,next,824,accepted
+turn-4,989,next,825,accepted
+turn-4,990,next,826,accepted
+turn-4,991,next,827,accepted
+turn-4,992,next,828,accepted
+turn-4,993,next,829,accepted
+turn-4,994,next,830,accepted
+turn-4,995,next,831,accepted
+turn-4,996,next,832,accepted
+turn-4,997,next,833,accepted
+turn-4,998,leave,834,accepted
+turn-4,999,go plaza,835,accepted
+turn-4,1000,go pier,836,accepted
+turn-4,1001,interview,837,accepted
+turn-4,1002,next,838,accepted
+turn-4,1003,next,839,accepted
+turn-4,1004,next,840,accepted
+turn-4,1005,next,841,accepted
+turn-4,1006,next,842,accepted
+turn-4,1007,next,843,accepted
+turn-4,1008,next,844,accepted
+turn-4,1009,next,845,accepted
+turn-4,1010,next,846,accepted
+turn-4,1011,next,847,accepted
+turn-4,1012,next,848,accepted
+turn-4,1013,next,849,accepted
+turn-4,1014,next,850,accepted
+turn-4,1015,next,851,accepted
+turn-4,1016,next,852,accepted
+turn-4,1017,next,853,accepted
+turn-4,1018,next,854,accepted
+turn-4,1019,next,855,accepted
+turn-4,1020,next,856,accepted
+turn-4,1021,next,857,accepted
+turn-4,1022,next,858,accepted
+turn-4,1024,next,859,accepted
+turn-4,1025,next,860,accepted
+turn-4,1026,next,861,accepted
+turn-4,1027,next,862,accepted
+turn-4,1028,next,863,accepted
+turn-4,1029,next,864,accepted
+turn-4,1030,next,865,accepted
+turn-4,1031,next,866,accepted
+turn-4,1032,next,867,accepted
+turn-4,1033,next,868,accepted
+turn-4,1034,next,869,accepted
+turn-4,1035,leave,870,accepted
+turn-4,1036,go plaza,871,accepted
+turn-4,1037,go office,872,accepted
+turn-4,1038,interview,873,accepted
+turn-4,1039,next,874,accepted
+turn-4,1040,next,875,accepted
+turn-4,1041,next,876,accepted
+turn-4,1042,next,877,accepted
+turn-4,1043,next,878,accepted
+turn-4,1044,next,879,accepted
+turn-4,1045,next,880,accepted
+turn-4,1046,next,881,accepted
+turn-4,1047,next,882,accepted
+turn-4,1048,next,883,accepted
+turn-4,1049,next,884,accepted
+turn-4,1050,next,885,accepted
+turn-4,1051,next,886,accepted
+turn-4,1052,next,887,accepted
+turn-4,1053,next,888,accepted
+turn-4,1054,next,889,accepted
+turn-4,1055,next,890,accepted
+turn-4,1056,next,891,accepted
+turn-4,1057,next,892,accepted
+turn-4,1058,next,893,accepted
+turn-4,1059,next,894,accepted
+turn-4,1060,next,895,accepted
+turn-4,1061,next,896,accepted
+turn-4,1062,next,897,accepted
+turn-4,1063,next,898,accepted
+turn-4,1064,next,899,accepted
+turn-4,1065,next,900,accepted
+turn-4,1066,next,901,accepted
+turn-4,1067,next,902,accepted
+turn-4,1068,next,903,accepted
+turn-4,1069,next,904,accepted
+turn-4,1070,next,905,accepted
+turn-4,1071,leave,906,accepted
+turn-4,1072,go plaza,907,accepted
+turn-4,1073,go village,908,accepted
+turn-4,1074,interview,909,accepted
+turn-4,1075,next,910,accepted
+turn-4,1076,next,911,accepted
+turn-4,1077,next,912,accepted
+turn-4,1078,next,913,accepted
+turn-4,1080,next,914,accepted
+turn-4,1081,next,915,accepted
+turn-4,1082,next,916,accepted
+turn-4,1083,next,917,accepted
+turn-4,1084,next,918,accepted
+turn-4,1085,next,919,accepted
+turn-4,1086,next,920,accepted
+turn-4,1087,next,921,accepted
+turn-4,1088,next,922,accepted
+turn-4,1089,next,923,accepted
+turn-4,1090,next,924,accepted
+turn-4,1091,next,925,accepted
+turn-4,1092,next,926,accepted
+turn-4,1093,next,927,accepted
+turn-4,1094,next,928,accepted
+turn-4,1095,next,929,accepted
+turn-4,1096,next,930,accepted
+turn-4,1097,next,931,accepted
+turn-4,1098,next,932,accepted
+turn-4,1099,next,933,accepted
+turn-4,1100,next,934,accepted
+turn-4,1101,next,935,accepted
+turn-4,1102,next,936,accepted
+turn-4,1103,next,937,accepted
+turn-4,1104,next,938,accepted
+turn-4,1105,next,939,accepted
+turn-4,1106,next,940,accepted
+turn-4,1107,leave,941,accepted
+turn-4,1108,go plaza,942,accepted
+turn-4,1109,go church,943,accepted
+turn-4,1110,interview,944,accepted
+turn-4,1111,next,945,accepted
+turn-4,1112,next,946,accepted
+turn-4,1113,next,947,accepted
+turn-4,1114,next,948,accepted
+turn-4,1115,next,949,accepted
+turn-4,1116,next,950,accepted
+turn-4,1117,next,951,accepted
+turn-4,1118,next,952,accepted
+turn-4,1119,next,953,accepted
+turn-4,1120,next,954,accepted
+turn-4,1121,next,955,accepted
+turn-4,1122,next,956,accepted
+turn-4,1123,next,957,accepted
+turn-4,1124,next,958,accepted
+turn-4,1125,next,959,accepted
+turn-4,1126,next,960,accepted
+turn-4,1127,next,961,accepted
+turn-4,1128,next,962,accepted
+turn-4,1129,next,963,accepted
+turn-4,1130,next,964,accepted
+turn-4,1132,next,965,accepted
+turn-4,1133,next,966,accepted
+turn-4,1134,next,967,accepted
+turn-4,1135,next,968,accepted
+turn-4,1136,next,969,accepted
+turn-4,1137,next,970,accepted
+turn-4,1138,next,971,accepted
+turn-4,1139,next,972,accepted
+turn-4,1140,next,973,accepted
+turn-4,1141,next,974,accepted
+turn-4,1142,next,975,accepted
+turn-4,1143,leave,976,accepted
+turn-4,1144,go plaza,977,accepted
+turn-4,1145,go books,978,accepted
+turn-4,1146,inspect,979,accepted
+turn-4,1147,next,980,accepted
+turn-4,1148,next,981,accepted
+turn-4,1149,next,982,accepted
+turn-4,1150,next,983,accepted
+turn-4,1151,next,984,accepted
+turn-4,1152,next,985,accepted
+turn-4,1153,next,986,accepted
+turn-4,1154,next,987,accepted
+turn-4,1155,next,988,accepted
+turn-4,1156,next,989,accepted
+turn-4,1157,next,990,accepted
+turn-4,1158,next,991,accepted
+turn-4,1159,next,992,accepted
+turn-4,1160,next,993,accepted
+turn-4,1161,next,994,accepted
+turn-4,1162,next,995,accepted
+turn-4,1163,next,996,accepted
+turn-4,1164,next,997,accepted
+turn-4,1165,next,998,accepted
+turn-4,1166,next,999,accepted
+turn-4,1167,next,1000,accepted
+turn-4,1168,next,1001,accepted
+turn-4,1169,next,1002,accepted
+turn-4,1170,next,1003,accepted
+turn-4,1171,next,1004,accepted
+turn-4,1172,next,1005,accepted
+turn-4,1173,next,1006,accepted
+turn-4,1174,next,1007,accepted
+turn-4,1175,next,1008,accepted
+turn-4,1176,next,1009,accepted
+turn-4,1177,next,1010,accepted
+turn-4,1178,leave,1011,accepted
+turn-4,1179,go plaza,1012,accepted
+turn-4,1180,seal,1013,accepted
+turn-4,1181,certify,1014,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1182,certify,1014,Supply one list of selections inside answers
+turn-4,1183,certify,1014,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1184,certify,1014,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1185,certify,1014,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1186,certify,1014,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1187,waive,1014,accepted
+turn-4,1188,look,1015,accepted
+turn-4,1189,go office,1015,accepted
+turn-4,1190,interview,1016,accepted
+turn-4,1191,next,1017,accepted
+turn-4,1192,next,1018,accepted
+turn-4,1194,next,1019,accepted
+turn-4,1195,next,1020,accepted
+turn-4,1196,next,1021,accepted
+turn-4,1197,next,1022,accepted
+turn-4,1198,next,1023,accepted
+turn-4,1199,next,1024,accepted
+turn-4,1200,next,1025,accepted
+turn-4,1201,next,1026,accepted
+turn-4,1202,next,1027,accepted
+turn-4,1203,next,1028,accepted
+turn-4,1204,next,1029,accepted
+turn-4,1205,next,1030,accepted
+turn-4,1206,next,1031,accepted
+turn-4,1207,next,1032,accepted
+turn-4,1208,next,1033,accepted
+turn-4,1209,next,1034,accepted
+turn-4,1210,next,1035,accepted
+turn-4,1211,next,1036,accepted
+turn-4,1212,next,1037,accepted
+turn-4,1213,next,1038,accepted
+turn-4,1214,next,1039,accepted
+turn-4,1215,next,1040,accepted
+turn-4,1216,next,1041,accepted
+turn-4,1217,next,1042,accepted
+turn-4,1218,next,1043,accepted
+turn-4,1219,next,1044,accepted
+turn-4,1220,next,1045,accepted
+turn-4,1221,next,1046,accepted
+turn-4,1222,next,1047,accepted
+turn-4,1223,next,1048,accepted
+turn-4,1224,next,1049,accepted
+turn-4,1225,next,1050,accepted
+turn-4,1226,next,1051,accepted
+turn-4,1227,leave,1052,accepted
+turn-4,1228,go plaza,1053,accepted
+turn-4,1229,go lobby,1054,accepted
+turn-4,1230,interview,1055,accepted
+turn-4,1231,next,1056,accepted
+turn-4,1232,next,1057,accepted
+turn-4,1233,next,1058,accepted
+turn-4,1234,next,1059,accepted
+turn-4,1235,next,1060,accepted
+turn-4,1236,next,1061,accepted
+turn-4,1237,next,1062,accepted
+turn-4,1238,next,1063,accepted
+turn-4,1239,next,1064,accepted
+turn-4,1240,next,1065,accepted
+turn-4,1241,next,1066,accepted
+turn-4,1242,next,1067,accepted
+turn-4,1244,next,1068,accepted
+turn-4,1245,next,1069,accepted
+turn-4,1246,next,1070,accepted
+turn-4,1247,next,1071,accepted
+turn-4,1248,next,1072,accepted
+turn-4,1249,next,1073,accepted
+turn-4,1250,next,1074,accepted
+turn-4,1251,next,1075,accepted
+turn-4,1252,next,1076,accepted
+turn-4,1253,next,1077,accepted
+turn-4,1254,next,1078,accepted
+turn-4,1255,next,1079,accepted
+turn-4,1256,next,1080,accepted
+turn-4,1257,next,1081,accepted
+turn-4,1258,next,1082,accepted
+turn-4,1259,next,1083,accepted
+turn-4,1260,next,1084,accepted
+turn-4,1261,next,1085,accepted
+turn-4,1262,next,1086,accepted
+turn-4,1263,next,1087,accepted
+turn-4,1264,next,1088,accepted
+turn-4,1265,next,1089,accepted
+turn-4,1266,next,1090,accepted
+turn-4,1267,leave,1091,accepted
+turn-4,1268,go plaza,1092,accepted
+turn-4,1269,go pier,1093,accepted
+turn-4,1270,next,1094,Unavailable action
+turn-4,1271,interview,1094,accepted
+turn-4,1272,next,1095,accepted
+turn-4,1273,next,1096,accepted
+turn-4,1274,next,1097,accepted
+turn-4,1275,next,1098,accepted
+turn-4,1276,next,1099,accepted
+turn-4,1277,next,1100,accepted
+turn-4,1278,next,1101,accepted
+turn-4,1279,next,1102,accepted
+turn-4,1280,next,1103,accepted
+turn-4,1281,next,1104,accepted
+turn-4,1282,next,1105,accepted
+turn-4,1283,next,1106,accepted
+turn-4,1284,next,1107,accepted
+turn-4,1285,next,1108,accepted
+turn-4,1286,next,1109,accepted
+turn-4,1287,next,1110,accepted
+turn-4,1288,next,1111,accepted
+turn-4,1289,next,1112,accepted
+turn-4,1290,next,1113,accepted
+turn-4,1291,next,1114,accepted
+turn-4,1292,next,1115,accepted
+turn-4,1293,next,1116,accepted
+turn-4,1294,next,1117,accepted
+turn-4,1295,next,1118,accepted
+turn-4,1296,next,1119,accepted
+turn-4,1298,next,1120,accepted
+turn-4,1299,next,1121,accepted
+turn-4,1300,next,1122,accepted
+turn-4,1301,next,1123,accepted
+turn-4,1302,next,1124,accepted
+turn-4,1303,next,1125,accepted
+turn-4,1304,next,1126,accepted
+turn-4,1305,next,1127,accepted
+turn-4,1306,next,1128,accepted
+turn-4,1307,next,1129,accepted
+turn-4,1308,leave,1130,accepted
+turn-4,1309,go plaza,1131,accepted
+turn-4,1310,go village,1132,accepted
+turn-4,1311,interview,1133,accepted
+turn-4,1312,next,1134,accepted
+turn-4,1313,next,1135,accepted
+turn-4,1314,next,1136,accepted
+turn-4,1315,next,1137,accepted
+turn-4,1316,next,1138,accepted
+turn-4,1317,next,1139,accepted
+turn-4,1318,next,1140,accepted
+turn-4,1319,next,1141,accepted
+turn-4,1320,next,1142,accepted
+turn-4,1321,next,1143,accepted
+turn-4,1322,next,1144,accepted
+turn-4,1323,next,1145,accepted
+turn-4,1324,next,1146,accepted
+turn-4,1325,next,1147,accepted
+turn-4,1326,next,1148,accepted
+turn-4,1327,next,1149,accepted
+turn-4,1328,next,1150,accepted
+turn-4,1329,next,1151,accepted
+turn-4,1330,next,1152,accepted
+turn-4,1331,next,1153,accepted
+turn-4,1332,next,1154,accepted
+turn-4,1333,next,1155,accepted
+turn-4,1334,next,1156,accepted
+turn-4,1335,next,1157,accepted
+turn-4,1336,next,1158,accepted
+turn-4,1337,next,1159,accepted
+turn-4,1338,next,1160,accepted
+turn-4,1339,next,1161,accepted
+turn-4,1340,next,1162,accepted
+turn-4,1341,next,1163,accepted
+turn-4,1342,next,1164,accepted
+turn-4,1343,next,1165,accepted
+turn-4,1344,next,1166,accepted
+turn-4,1345,next,1167,accepted
+turn-4,1346,next,1168,accepted
+turn-4,1347,leave,1169,accepted
+turn-4,1348,go plaza,1170,accepted
+turn-4,1349,go church,1171,accepted
+turn-4,1350,interview,1172,accepted
+turn-4,1351,next,1173,accepted
+turn-4,1353,next,1174,accepted
+turn-4,1354,next,1175,accepted
+turn-4,1355,next,1176,accepted
+turn-4,1356,next,1177,accepted
+turn-4,1357,next,1178,accepted
+turn-4,1358,next,1179,accepted
+turn-4,1359,next,1180,accepted
+turn-4,1360,next,1181,accepted
+turn-4,1361,next,1182,accepted
+turn-4,1362,next,1183,accepted
+turn-4,1363,next,1184,accepted
+turn-4,1364,next,1185,accepted
+turn-4,1365,next,1186,accepted
+turn-4,1366,next,1187,accepted
+turn-4,1367,next,1188,accepted
+turn-4,1368,next,1189,accepted
+turn-4,1369,next,1190,accepted
+turn-4,1370,next,1191,accepted
+turn-4,1371,next,1192,accepted
+turn-4,1372,next,1193,accepted
+turn-4,1373,next,1194,accepted
+turn-4,1374,next,1195,accepted
+turn-4,1375,next,1196,accepted
+turn-4,1376,next,1197,accepted
+turn-4,1377,next,1198,accepted
+turn-4,1378,next,1199,accepted
+turn-4,1379,next,1200,accepted
+turn-4,1380,next,1201,accepted
+turn-4,1381,next,1202,accepted
+turn-4,1382,next,1203,accepted
+turn-4,1383,next,1204,accepted
+turn-4,1384,next,1205,accepted
+turn-4,1385,next,1206,accepted
+turn-4,1386,next,1207,accepted
+turn-4,1387,leave,1208,accepted
+turn-4,1388,go plaza,1209,accepted
+turn-4,1389,go books,1210,accepted
+turn-4,1390,inspect,1211,accepted
+turn-4,1391,next,1212,accepted
+turn-4,1392,next,1213,accepted
+turn-4,1393,next,1214,accepted
+turn-4,1394,next,1215,accepted
+turn-4,1395,next,1216,accepted
+turn-4,1396,next,1217,accepted
+turn-4,1397,next,1218,accepted
+turn-4,1398,next,1219,accepted
+turn-4,1399,next,1220,accepted
+turn-4,1400,next,1221,accepted
+turn-4,1401,next,1222,accepted
+turn-4,1402,next,1223,accepted
+turn-4,1403,next,1224,accepted
+turn-4,1405,next,1225,accepted
+turn-4,1405,look,1225,accepted
+turn-4,1406,next,1226,accepted
+turn-4,1407,next,1227,accepted
+turn-4,1408,next,1228,accepted
+turn-4,1409,next,1229,accepted
+turn-4,1410,next,1230,accepted
+turn-4,1411,next,1231,accepted
+turn-4,1412,next,1232,accepted
+turn-4,1413,next,1233,accepted
+turn-4,1414,next,1234,accepted
+turn-4,1415,next,1235,accepted
+turn-4,1416,next,1236,accepted
+turn-4,1417,next,1237,accepted
+turn-4,1418,next,1238,accepted
+turn-4,1419,next,1239,accepted
+turn-4,1420,next,1240,accepted
+turn-4,1421,next,1241,accepted
+turn-4,1422,next,1242,accepted
+turn-4,1423,next,1243,accepted
+turn-4,1424,next,1244,accepted
+turn-4,1425,next,1245,accepted
+turn-4,1426,leave,1246,accepted
+turn-4,1427,go plaza,1247,accepted
+turn-4,1428,seal,1248,accepted
+turn-4,1429,certify,1249,Supply one list of selections inside answers
+turn-4,1430,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1431,certify,1249,Supply one list of selections inside answers
+turn-4,1432,notes,1249,accepted
+turn-4,1433,notes,1249,accepted
+turn-4,1434,notes,1249,accepted
+turn-4,1435,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1436,notes,1249,accepted
+turn-4,1437,notes,1249,accepted
+turn-4,1438,notes,1249,accepted
+turn-4,1439,notes,1249,accepted
+turn-4,1440,certify,1249,Supply one list of selections inside answers
+turn-4,1441,notes,1249,accepted
+turn-4,1442,notes,1249,accepted
+turn-4,1443,notes,1249,accepted
+turn-4,1444,notes,1249,accepted
+turn-4,1445,notes,1249,accepted
+turn-4,1446,notes,1249,accepted
+turn-4,1447,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1448,certify,1249,Supply one list of selections inside answers
+turn-4,1449,certify,1249,Supply one list of selections inside answers
+turn-4,1450,certify,1249,Supply one list of selections inside answers
+turn-4,1451,certify,1249,Supply one list of selections inside answers
+turn-4,1452,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1453,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1454,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1455,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1456,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1457,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1458,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1459,certify,1249,Supply one list of selections inside answers
+turn-4,1460,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1461,certify,1249,Select both voices and one ending per beginning; use listed numbers or 0
+turn-4,1462,certify,1249,Supply one list of selections inside answers
+turn-4,1463,certify,1249,Supply one list of selections inside answers
+turn-4,1464,waive,1249,accepted
+turn-4,1465,go lobby,1250,accepted
+turn-4,1466,interview,1251,accepted
+turn-4,1467,next,1252,accepted
+turn-4,1468,next,1253,accepted
+turn-4,1469,next,1254,accepted
+turn-4,1470,next,1255,accepted
+turn-4,1471,next,1256,accepted
+turn-4,1472,next,1257,accepted
+turn-4,1473,next,1258,accepted
+turn-4,1474,next,1259,accepted
+turn-4,1475,next,1260,accepted
+turn-4,1476,next,1261,accepted
+turn-4,1477,next,1262,accepted
+turn-4,1478,next,1263,accepted
+turn-4,1479,next,1264,accepted
+turn-4,1480,next,1265,accepted
+turn-4,1481,next,1266,accepted
+turn-4,1482,next,1267,accepted
+turn-4,1483,leave,1268,accepted
+turn-4,1484,go plaza,1269,accepted
+turn-4,1485,go pier,1270,accepted
+turn-4,1486,interview,1271,accepted
+turn-4,1487,next,1272,accepted
+turn-4,1489,next,1273,accepted
+turn-4,1490,next,1274,accepted
+turn-4,1491,next,1275,accepted
+turn-4,1492,next,1276,accepted
+turn-4,1493,next,1277,accepted
+turn-4,1494,next,1278,accepted
+turn-4,1495,next,1279,accepted
+turn-4,1496,next,1280,accepted
+turn-4,1497,next,1281,accepted
+turn-4,1498,next,1282,accepted
+turn-4,1499,next,1283,accepted
+turn-4,1500,next,1284,accepted
+turn-4,1501,next,1285,accepted
+turn-4,1502,next,1286,accepted
+turn-4,1503,next,1287,accepted
+turn-4,1504,leave,1288,accepted
+turn-4,1505,go plaza,1289,accepted
+turn-4,1506,go church,1290,accepted
+turn-4,1507,interview,1291,accepted
+turn-4,1508,next,1292,accepted
+turn-4,1509,next,1293,accepted
+turn-4,1510,next,1294,accepted
+turn-4,1511,next,1295,accepted
+turn-4,1512,next,1296,accepted
+turn-4,1513,next,1297,accepted
+turn-4,1514,next,1298,accepted
+turn-4,1515,next,1299,accepted
+turn-4,1516,next,1300,accepted
+turn-4,1517,next,1301,accepted
+turn-4,1518,next,1302,accepted
+turn-4,1519,next,1303,accepted
+turn-4,1520,next,1304,accepted
+turn-4,1521,next,1305,accepted
+turn-4,1522,next,1306,accepted
+turn-4,1523,leave,1307,accepted
+turn-4,1524,go plaza,1308,accepted
+turn-4,1525,go office,1309,accepted
+turn-4,1526,interview,1310,accepted
+turn-4,1527,next,1311,accepted
+turn-4,1528,next,1312,accepted
+turn-4,1529,next,1313,accepted
+turn-4,1530,next,1314,accepted
+turn-4,1531,next,1315,accepted
+turn-4,1532,next,1316,accepted
+turn-4,1533,next,1317,accepted
+turn-4,1534,next,1318,accepted
+turn-4,1535,next,1319,accepted
+turn-4,1536,next,1320,accepted
+turn-4,1537,next,1321,accepted
+turn-4,1538,next,1322,accepted
+turn-4,1539,next,1323,accepted
+turn-4,1540,next,1324,accepted
+turn-4,1541,next,1325,accepted
+turn-4,1542,next,1326,accepted
+turn-4,1544,leave,1327,accepted
+turn-4,1545,go plaza,1328,accepted
+turn-4,1546,go village,1329,accepted
+turn-4,1547,interview,1330,accepted
+turn-4,1548,next,1331,accepted
+turn-4,1549,next,1332,accepted
+turn-4,1550,next,1333,accepted
+turn-4,1551,next,1334,accepted
+turn-4,1552,next,1335,accepted
+turn-4,1553,next,1336,accepted
+turn-4,1554,next,1337,accepted
+turn-4,1555,next,1338,accepted
+turn-4,1556,next,1339,accepted
+turn-4,1557,next,1340,accepted
+turn-4,1558,next,1341,accepted
+turn-4,1559,next,1342,accepted
+turn-4,1560,next,1343,accepted
+turn-4,1561,next,1344,accepted
+turn-4,1562,next,1345,accepted
+turn-4,1563,next,1346,accepted
+turn-4,1564,leave,1347,accepted
+turn-4,1565,go plaza,1348,accepted
+turn-4,1566,go books,1349,accepted
+turn-4,1567,inspect,1350,accepted
+turn-4,1568,next,1351,accepted
+turn-4,1569,next,1352,accepted
+turn-4,1570,next,1353,accepted
+turn-4,1571,next,1354,accepted
+turn-4,1572,next,1355,accepted
+turn-4,1573,next,1356,accepted
+turn-4,1574,next,1357,accepted
+turn-4,1575,next,1358,accepted
+turn-4,1576,next,1359,accepted
+turn-4,1577,next,1360,accepted
+turn-4,1578,next,1361,accepted
+turn-4,1579,next,1362,accepted
+turn-4,1580,next,1363,accepted
+turn-4,1581,next,1364,accepted
+turn-4,1582,next,1365,accepted
+turn-4,1583,leave,1366,accepted
+turn-4,1584,go plaza,1367,accepted
+turn-4,1585,seal,1368,accepted
+turn-4,1586,waive,1369,accepted
+turn-4,1587,report,1370,Unavailable action
+turn-4,1588,look,1370,accepted
+turn-4,1589,file,1370,accepted
+turn-4,1590,file,1371,accepted
+turn-4,1591,file,1372,accepted
+turn-4,1592,file,1373,accepted
+turn-4,1593,file,1374,accepted
+turn-4,1594,file,1375,accepted
+turn-4,1595,file,1376,accepted
+turn-4,1596,file,1377,accepted
+turn-4,1597,file,1378,accepted
+turn-4,1598,file,1379,accepted
+turn-4,1599,file,1380,accepted
+turn-4,1600,file,1381,accepted
+turn-4,1601,file,1382,accepted
+turn-4,1602,file,1383,accepted

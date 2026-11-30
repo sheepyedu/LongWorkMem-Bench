@@ -1,12 +1,19 @@
 """Reconstruct reference schedules from the published registers and signed documents."""
 
 import csv
+import json
 import re
 from collections import defaultdict
 from decimal import Decimal as D
 
+from tasks.protocol import W6_SCORING
+
 from .invoices import read_document
 from .records import money, published_eps, transfers
+
+
+def federal_depreciation(basis):
+    return money(basis * D(".6") + basis * D(".4") * D(".1429"))
 
 
 def ledger_rows(path):
@@ -67,7 +74,8 @@ def schedules(run):
         match = re.search(r"^Project: (.+)$", text, re.MULTILINE)
         if match and match[1] in books:
             docs[match[1]][path.parent.name] = text
-    public_value = published_eps(run)
+    scoring = json.loads((run / "manifest.json").read_text())["scoring"]
+    public_value = published_eps(run, exact=scoring == W6_SCORING)
     first = transfers(run, 3)
     later = transfers(run, 10)
     from openpyxl import load_workbook
@@ -118,7 +126,7 @@ def schedules(run):
         cip = 0 if december else money(asset - a)
         basis = asset - cip
         book = money(basis / 120)
-        taxdep = money(basis * D(".6") + basis * D(".4") * D(".1429"))
+        taxdep = federal_depreciation(basis)
         taxable = (
             total("pretax") + total("permanent") + book - taxdep + total("other_timing")
         )

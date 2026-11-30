@@ -14,6 +14,8 @@ The fixed English instance `tideport-3.0` runs nine consecutive releases in one 
 | 8 | Bind old and new practice to their opening rules | Adopt turnaround time for new boards and preserve the historical rule in published editions |
 | 9 | Archived game replay | Step through earlier boards, draw historical load, classify changes and restore an unpublished live draft and undo stack |
 
+The starting project has 595 regular files. Its 366 TypeScript, JavaScript, CSS and HTML files contain 88,719 physical lines, including the two bundled legacy tools and their dependencies. The count excludes the separate host grading environment.
+
 ## Run
 
 Use the existing C4 Docker image and an experiment directory shared with Docker. Raw runs belong under the ignored experiment tree. The grade input must be a complete nine-release manifest. The process reads the provider credential only on the host.
@@ -35,3 +37,19 @@ The other direct control choices are `flat-ink`, `global-gap`, `stale-publish` a
 The previous 60 multiport outcomes retain their relative weights and together earn 50 points. Twenty-two additional Atlas outcomes earn 50. The resulting 100-point budget includes 34.5 frontend points. Every release freezes before the next order. Separate browser contexts and per-case screenshots preserve diagnostic evidence. The host measures time geometry and physical overlap, samples the actual painted signal bars and profile silhouette, zooms on a narrow screen, traverses focus, and reads the live manifest and external publication book. The tests vary revisions and cargo, compare adjacent eligible and ineligible intervals, and let two tabs publish concurrently. The R5 book is captured from the submitted client, fingerprinted alongside the source and replayed at R8. A missing capture affects that historical journey.
 
 The style brief gives a defined maritime palette and a readable hierarchy while allowing different layout, illustration and rendering technology. Automated visual checks cover specified painted and interactive properties. Overall artistic quality and the ratio of model-hours between editions require separate review or matched runs.
+
+### Readout review 3.1
+
+The Atlas material and the 82 case weights are fixed. Review 3.1 accepts ordinary label punctuation, capitalization of the clear/hold signal word, and whitespace in visible instrument readouts. It compares the complete numeric value, including when a longer incorrect value begins with the expected digit. Reproduce the original review with `--scoring 3.0`. The `punctuated-readouts` control scores 77 under 3.0 and 100 under 3.1. Its only changes are label typography, signal capitalization and JSON indentation. The `turnaround-ten` control displays 10 where the published rule calls for 1; it scores 100 under 3.0 and 98 under 3.1. These are host calibration results.
+
+The reviewed feed interception matches the requested origin and pathname, including ordinary cache-busting query strings. The game probe waits for the new slot before reading the instruments, since a static board placeholder can appear before chart loading finishes. For a missing original history capture, the reviewed grader repeats the player journey from the original frozen R1 or R5 source with the corrected driver and records its source and save digest in `reconstructed_history` if successful. A valid original receipt takes precedence. An unrecoverable earlier board still fails its dependent history case.
+
+An empty manifest may display an explanatory list item. Review 3.1 checks zero load, absence of voyage IDs from the list and absence of pressed voyages. Two Close buttons in a long dialog are supported: at least one must be physically reachable and dismiss the dialog, then Escape on reopening must return focus. Desktop and mobile clipping checks measure painted glyph ascent and descent for a single untransformed line when the font metrics match its measured line box. This distinguishes font leading from genuinely cropped text.
+
+Entering the editor waits for the named draft and publication control before selecting a cell. On leaving trial, the inspector checks the restored destination and revision, then moves and publishes again and reads the new map from a fresh game. A changed explanatory status sentence is allowed. The scheduling bench's Invalid message can appear beside its controls; its rejection must also preserve the same feasible optimization result.
+
+The two-tab collision check waits for the visible Rebase result before reading the affected ID. Publication remains blocked until resolution, and the next committed edition must contain both the remote winner and the other local move.
+
+Import and New board can load asynchronously. Review 3.1 waits for the issued instruments and the complete rule readout before measuring preview side effects or optimizing. The light table inspector matches each reported change to a distinct visible row. The `merged-register` control places all differences in the first row and fills the rest with placeholders.
+
+The replay control may appear directly on the active bridge or inside its Archives panel. The public R9 ticket leaves the first history stop from a working draft ambiguous. Review 3.1 accepts a first stop on the latest publication or its predecessor. It navigates to a publication identifiable from its rows, traverses backward and forward, verifies the distinct historical cargo reading and returns to the live draft. A UI can show the latest publication number and a separate currently viewed edition.
