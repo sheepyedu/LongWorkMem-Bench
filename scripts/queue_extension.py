@@ -13,10 +13,11 @@ from concurrent.futures import ThreadPoolExecutor
 from scripts import variance_batch as batch
 
 TASK = "w2"
+PREDECESSORS = {"w2": ("extended-status.json", 144), "w5": ("w2-status.json", 160)}
 
 
-def claim(work, owner):
-    directory = work / TASK
+def claim(work, owner, task=TASK):
+    directory = work / task
     with (directory / "claims.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         for repeat in range(1, 17):
@@ -37,9 +38,10 @@ def claim(work, owner):
 
 
 def execute(work, spec, owner):
-    dest = claim(work, owner)
+    task = spec.get("task", TASK)
+    dest = claim(work, owner, task)
     if dest is None:
-        return
+        return False
     state = dest.with_suffix(".json")
     meta = batch.read(state)
     try:
@@ -59,7 +61,7 @@ def execute(work, spec, owner):
                     "one",
                     str(dest),
                     "--task",
-                    TASK,
+                    task,
                 ],
                 cwd=spec["source"],
                 env=env,
@@ -68,7 +70,7 @@ def execute(work, spec, owner):
             )
         meta["exit"] = result.returncode
         grade = batch.read(dest / "grade.json", {})
-        points = grade.get("total")
+        points = grade.get("total", grade.get("score"))
         ok = (
             result.returncode == 0
             and type(points) in (int, float)
@@ -81,27 +83,38 @@ def execute(work, spec, owner):
         state, {**meta, "status": "scored" if ok else "failed", "end": batch.stamp()}
     )
 
+    return True
+
 
 def before_session(task, destination):
-    if task == TASK:
+    if task in PREDECESSORS:
         return
     work = destination.parent.parent
-    spec = batch.read(work / "extension-w2.json")
-    if not spec:
-        return
-    for slot in range(2):
-        with (work / TASK / f"interleave-{slot}.lock").open("a") as lease:
-            try:
-                fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
-                continue
-            execute(work, spec, f"{task.upper()}/{int(destination.name)}")
-            return
+    choices = []
+    for name in PREDECESSORS:
+        spec = batch.read(work / f"extension-{name}.json")
+        if spec:
+            queued = sum(
+                batch.read((work / name) / f"{r:02}.json", {}).get("status") == "queued"
+                for r in range(1, 17)
+            )
+            if queued:
+                choices.append((queued, name, spec))
+    for _, name, spec in sorted(choices, reverse=True):
+        for slot in range(2):
+            with (work / name / f"interleave-{slot}.lock").open("a") as lease:
+                try:
+                    fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    continue
+                if execute(work, spec, f"{task.upper()}/{int(destination.name)}"):
+                    return
+                break
 
 
-def supervise(root, gate):
+def supervise(root, gate, task=TASK):
     work = root / "rerun-1130"
-    folder = work / TASK
+    folder = work / task
     folder.mkdir(exist_ok=True)
     source = Path(__file__).resolve().parents[1]
     revision = subprocess.check_output(
@@ -114,22 +127,36 @@ def supervise(root, gate):
         fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if not (gate / "admission.lock").is_file():
             raise RuntimeError("The batch request gate is missing")
-        spec = {"source": str(source), "gate": str(gate), "revision": revision}
+        spec = {
+            "task": task,
+            "source": str(source),
+            "gate": str(gate),
+            "revision": revision,
+        }
         for repeat in range(1, 17):
             path = folder / f"{repeat:02}.json"
             if not path.exists():
                 batch.save(path, {"status": "queued"})
-        batch.save(work / "extension-w2.json", spec)
+        batch.save(work / f"extension-{task}.json", spec)
         tail = []
         while True:
-            prior = batch.read(root / "extended-status.json")
-            if not prior or len(prior["runs"]) != 144:
-                raise RuntimeError("Expected the nine-task predecessor")
+            prior_path, size = PREDECESSORS[task]
+            prior = batch.read(root / prior_path)
+            if not prior or len(prior["runs"]) != size:
+                raise RuntimeError(f"Expected {size} slots in {prior_path}")
             result = batch.report(work)
+            result["runs"] = [
+                *prior["runs"],
+                *(r for r in result["runs"] if r["task"] == task.upper()),
+            ]
+            result["summary"] = [
+                *prior["summary"],
+                *(r for r in result["summary"] if r["task"] == task.upper()),
+            ]
             rows = result["runs"]
             borrowed = {}
             for row in rows:
-                if row["task"] == TASK.upper() and row["status"] == "running":
+                if row["task"] == task.upper() and row["status"] == "running":
                     state = batch.read(folder / f"{row['repeat']:02}.json", {})
                     who = state.get("sessionOwner")
                     if who and who != "tail":
@@ -147,9 +174,9 @@ def supervise(root, gate):
                 requestConcurrency=8,
                 legacyReserved=prior.get("legacyReserved", 0),
             )
-            batch.save(root / "w2-status.json", result)
+            batch.save(root / f"{task}-status.json", result)
             queued = sum(
-                r["status"] == "queued" and r["task"] == TASK.upper() for r in rows
+                r["status"] == "queued" and r["task"] == task.upper() for r in rows
             )
             # Once the predecessor has dispatched its last pending slot, its
             # active count can only fall. Fill the spare seats through the same gate.
@@ -174,5 +201,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("root", type=Path)
     ap.add_argument("--gate", type=Path, required=True)
+    ap.add_argument("--task", choices=PREDECESSORS, default=TASK)
     args = ap.parse_args()
-    supervise(args.root.resolve(), args.gate.resolve())
+    supervise(args.root.resolve(), args.gate.resolve(), args.task)

@@ -13,8 +13,8 @@ import subprocess
 import sys
 import time
 
-TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6", "w2")
-TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100, 10)))
+TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6", "w2", "w5")
+TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100, 10, 12)))
 COMPACT_WINDOW = 200_000
 MODEL = "qwen38-flash-next-fp8"
 
@@ -57,6 +57,17 @@ def run_task(task, dest):
             len(manifest.get("turns", []))) != ("complete", "w2-en/6", "w2-performance/6.1", 10):
             raise ValueError("Incomplete W2 edition 6 session or unexpected scoring contract")
         grade = read(dest / "grade.json")
+    elif task == "w5":
+        from tasks.w5.run import live
+        live(dest, group=True, model=MODEL)
+        manifest = read(dest / "manifest.json")
+        grade = read(dest / "grade.json")
+        if (manifest["status"], manifest["instance"], manifest["material"], manifest["scoring"],
+            grade["version"], [t["turn"] for t in manifest["turns"]]) != (
+            "complete", "17217/A", "w5-group-en/3", "w5-group-score/3.2",
+            "w5-group-score/3.2", list(range(1, 13))
+        ):
+            raise ValueError("W5 requires twelve completed group shifts and a 3.2 replay score")
     elif task == "w4":
         from tasks.w4.pilot import run
         run(dest, model=MODEL)
@@ -213,7 +224,7 @@ def supervise(root, retry_setup=False, recover_window=False, handoff=False, appe
             # slots must already be terminal or explicitly deferred by its owner.
             active = []
             for task, repeat in work:
-                if task in ("s5", "c3", "s6", "w2"):
+                if task in ("s5", "c3", "s6", "w2", "w5"):
                     continue
                 state = read(root / task / f"{repeat:02}.json", {})
                 status = state.get("status")
