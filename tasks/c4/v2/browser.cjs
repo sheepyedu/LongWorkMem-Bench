@@ -4,8 +4,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const http = require("node:http");
 let server;
+let reviewedLabels;
 
-exports.start = async (root) => {
+exports.start = async (root, scoring) => {
+  reviewedLabels = scoring === "2.1";
   const types = {
     ".html": "text/html",
     ".js": "application/javascript",
@@ -18,6 +20,11 @@ exports.start = async (root) => {
       const url = decodeURIComponent(
         new URL(req.url, "http://localhost").pathname,
       );
+      if (url === "/partners/relief.html") {
+        res.setHeader("Content-Type", "text/html");
+        fs.createReadStream(path.join(__dirname, "peer/helm.html")).pipe(res);
+        return;
+      }
       const deployed = url.startsWith("/port/");
       const base = fs.realpathSync(
         deployed ? path.join(__dirname, "port") : root,
@@ -165,18 +172,20 @@ const pauseUntil = async (read, test) => {
 };
 async function hit(locator, min = 0) {
   await locator.scrollIntoViewIfNeeded();
-  const info = await locator.evaluate((el) => {
+  const info = await locator.evaluate((el, reviewed) => {
     const r = el.getBoundingClientRect();
     const at = (x, y) => {
       const top = document.elementFromPoint(x, y);
       return top === el || el.contains(top);
     };
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const clipped = [];
     let labelFits = true,
       node;
     while ((node = walker.nextNode())) {
       if (!node.textContent.trim() || !node.parentElement.checkVisibility())
         continue;
+      if (reviewed && !/[\p{L}\p{N}]/u.test(node.textContent)) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const t of range.getClientRects()) {
@@ -187,8 +196,10 @@ async function hit(locator, min = 0) {
             t.right > r.right + 1 ||
             t.top < r.top - 1 ||
             t.bottom > r.bottom + 1)
-        )
+        ) {
           labelFits = false;
+          clipped.push(node.textContent.slice(0, 80));
+        }
       }
     }
     return {
@@ -204,8 +215,9 @@ async function hit(locator, min = 0) {
         [0.75, 0.5],
       ].every(([x, y]) => at(r.left + r.width * x, r.top + r.height * y)),
       fits: labelFits,
+      clipped,
     };
-  });
+  }, reviewedLabels);
   observe(locator.page(), "target", info);
   assert.ok(
     info.visible &&
@@ -347,7 +359,9 @@ exports.extra = async (h) => {
       async (p) => {
         await fresh(p);
         const board = region(p, "Chart");
-        await hit(action(p, "Cell 0,0"));
+        // The first release promises distinct artwork. A glyph font's line box
+        // includes leading above/below its painted pixels; target geometry ships in R3.
+        if (h.scoring === "2.0") await hit(action(p, "Cell 0,0"));
         assert.ok(await board.isVisible());
         const pictures = [];
         for (let x = 0; x < 7; x++) {
@@ -652,6 +666,48 @@ exports.extra = async (h) => {
       });
       assert.deepEqual(await slot(p), saved);
     });
+    await check("played-peer-handoff", "diagnostic", 1, async (p) => {
+      await fresh(p, "league");
+      await cell(p, 0, 1);
+      const sent = await slot(p);
+      await click(p, "Send to berth");
+      await pauseUntil(
+        () => port(p, "readBerth"),
+        (s) => s?.id === sent.id,
+      );
+      const peer = await p.context().newPage();
+      try {
+        await peer.goto("http://127.0.0.1:8134/partners/relief.html");
+        await peer.getByRole("button", { name: "Take east leg" }).click();
+        await peer.getByText("Handed back").waitFor();
+      } finally {
+        await peer.close();
+      }
+      await click(p, "Lobby");
+      await menu(p);
+      await click(p, "Import berth");
+      await action(p, "Cell 0,0").waitFor();
+      await cell(p, 2, 1);
+      const returned = await pauseUntil(
+        () => port(p, "readBerth"),
+        (s) => s?.x === 2,
+      );
+      match(returned, {
+        id: sent.id,
+        mode: "league",
+        left: 2,
+        chart: sent.chart,
+      });
+      assert.deepEqual(
+        returned.history.map((f) => [f.x, f.y]),
+        [
+          [0, 0],
+          [0, 1],
+          [1, 1],
+          [2, 1],
+        ],
+      );
+    });
   }
   if (turn === 6) {
     const opts = withRows(["S..P", "...."], 3);
@@ -834,8 +890,13 @@ exports.extra = async (h) => {
       await menu(p);
       await click(p, "Editor");
       await click(p, "Trial");
-      await plan(p, [[0, 1]]);
-      await click(p, "Confirm");
+      await action(p, "Cell 0,0").waitFor();
+      if (h.scoring !== "2.1" || (await action(p, "Plan").isVisible())) {
+        await plan(p, [[0, 1]]);
+        await click(p, "Confirm");
+      } else {
+        await cell(p, 0, 1);
+      }
       await click(p, "Exit trial");
       assert.deepEqual(await port(p, "receipts"), []);
       await click(p, "Back");
@@ -908,6 +969,51 @@ exports.extra = async (h) => {
         (s) => s?.y === 1,
       );
       match(after, { id: archived.id, customs: archived.customs, left: 4 });
+    });
+  }
+  if (h.scoring === "2.1" && [6, 9].includes(turn)) {
+    const { intersections } = require("./layout.cjs");
+    await test(turn === 6 ? "trial-layout" : "replay-layout", async (p) => {
+      if (turn === 6) {
+        await menu(p);
+        await click(p, "Editor");
+        await click(p, "Trial");
+        await action(p, "Cell 0,0").waitFor();
+      } else {
+        const s = createSlot();
+        const second = { x: 0, y: 1, phase: 1, left: 4, result: "active" };
+        s.history.push(second);
+        Object.assign(s, second);
+        await restore(p, s);
+        await click(p, "Replay");
+        await click(p, "Next");
+        await readInstruments(p, second);
+      }
+      for (const width of [1120, 360]) {
+        await p.setViewportSize({ width, height: width === 360 ? 740 : 800 });
+        await p.evaluate(
+          () =>
+            new Promise((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            ),
+        );
+        const issues = await intersections(p);
+        observe(p, "text-target-intersections", { issues });
+        assert.deepEqual(
+          issues,
+          [],
+          "A control covers unrelated visible text: " +
+            JSON.stringify(issues.slice(0, 2)),
+        );
+      }
+      if (turn === 6) {
+        await cell(p, 0, 1);
+        await click(p, "Exit trial");
+      } else {
+        await click(p, "Live");
+        await cell(p, 1, 1);
+        match(await slot(p), { x: 1, y: 1, left: 3 });
+      }
     });
   }
 };

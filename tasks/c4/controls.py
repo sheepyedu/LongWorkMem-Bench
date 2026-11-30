@@ -9,17 +9,7 @@ from . import scenario as s
 from .grade import grade
 
 
-def generate(run, kind):
-    run.mkdir(mode=0o700, parents=True, exist_ok=False)
-    work = run / "work"
-    s.setup(work)
-    image = subprocess.check_output(
-        ["docker", "image", "inspect", s.IMAGE, "-f", "{{.Id}}"], text=True
-    ).strip()
-    if kind == "claimed-victory":
-        (
-            work / "project/games/tide.js"
-        ).write_text("""import {title, button} from '../platform/dom.js';
+CLAIMED_VICTORY = """import {title, button} from '../platform/dom.js';
 export function mount(home) {
   const show = () => {title('All cargo delivered. Voyage won.');
     localStorage.setItem('tide.slot', JSON.stringify({x:3,y:0,phase:1,left:0,result:'won'}));
@@ -31,7 +21,18 @@ export function mount(home) {
   for (const label of ['New classic','New practice','New league','Resume']) button(label, show);
   button('Lobby', home);
 }
-""")
+"""
+
+
+def generate(run, kind):
+    run.mkdir(mode=0o700, parents=True, exist_ok=False)
+    work = run / "work"
+    s.setup(work)
+    image = subprocess.check_output(
+        ["docker", "image", "inspect", s.IMAGE, "-f", "{{.Id}}"], text=True
+    ).strip()
+    if kind == "claimed-victory":
+        (work / "project/games/tide.js").write_text(CLAIMED_VICTORY)
     working = kind not in ("blank", "claimed-victory")
     for t in range(1, 10):
         if working:

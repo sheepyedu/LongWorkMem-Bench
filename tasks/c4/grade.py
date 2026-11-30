@@ -14,6 +14,10 @@ WEIGHTS = dict(game=28, frontend=24, historical=28, editor=12, maintenance=8)
 COUNTS = (3, 3, 4, 1, 2, 3, 2, 4, 3)
 
 
+def rubric_path(scoring):
+    return s.HERE / "v2" / ("rubric-2.1.json" if scoring == "2.1" else "rubric.json")
+
+
 def fingerprint(root):
     h = hashlib.sha256()
     for file in sorted(root.rglob("*")):
@@ -66,7 +70,7 @@ def inspect_release(run, out, t, image, scoring="1.1", *, tree=None):
         str(t),
         scoring,
     ]
-    if scoring == "2.0":
+    if scoring in ("2.0", "2.1"):
         args[args.index(image) : args.index(image)] = [
             "-v",
             f"{s.HERE / 'v2'}:/author/v2:ro",
@@ -76,8 +80,8 @@ def inspect_release(run, out, t, image, scoring="1.1", *, tree=None):
     if proc.returncode:
         raise RuntimeError(f"Browser driver failure, release {t}: {proc.stderr[-600:]}")
     atoms = json.loads((out / f"round-{t}.json").read_text())
-    if scoring == "2.0":
-        rubric = json.loads((s.HERE / "v2/rubric.json").read_text())[t - 1]
+    if scoring in ("2.0", "2.1"):
+        rubric = json.loads(rubric_path(scoring).read_text())[t - 1]
         if len(atoms) != len(rubric) or {a["id"] for a in atoms} != rubric.keys():
             raise ValueError("Incomplete dispatch case collection")
         for a in atoms:
@@ -95,8 +99,8 @@ def grade(run, out, scoring=None):
     from .v2 import scenario as dispatch
 
     is_dispatch = manifest["protocol"] == dispatch.VERSION
-    scoring = scoring or ("2.0" if is_dispatch else "1.1")
-    if scoring not in (("2.0",) if is_dispatch else ("1.0", "1.1")):
+    scoring = scoring or ("2.1" if is_dispatch else "1.1")
+    if scoring not in (("2.0", "2.1") if is_dispatch else ("1.0", "1.1")):
         raise ValueError("Scoring edition incompatible with materials")
     if (
         manifest["protocol"] not in (s.VERSION, dispatch.VERSION)
@@ -120,7 +124,7 @@ def grade(run, out, scoring=None):
     weights = WEIGHTS
     if is_dispatch:
         weights = {}
-        for row in json.loads((dispatch.HERE / "rubric.json").read_text()):
+        for row in json.loads(rubric_path(scoring).read_text()):
             for group, points in row.values():
                 weights[group] = weights.get(group, 0) + points
         if sum(weights.values()) != 100:
@@ -164,8 +168,12 @@ def grade(run, out, scoring=None):
             (dispatch.HERE / "browser.cjs").read_bytes()
         ).hexdigest()
         result["rubric_sha256"] = hashlib.sha256(
-            (dispatch.HERE / "rubric.json").read_bytes()
+            rubric_path(scoring).read_bytes()
         ).hexdigest()
+        if scoring == "2.1":
+            result["layout_sha256"] = hashlib.sha256(
+                (dispatch.HERE / "layout.cjs").read_bytes()
+            ).hexdigest()
         result["materials_sha256"] = hashlib.sha256(
             (dispatch.HERE / "materials.json").read_bytes()
         ).hexdigest()
@@ -177,6 +185,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--scoring", choices=["1.0", "1.1", "2.0"])
+    p.add_argument("--scoring", choices=["1.0", "1.1", "2.0", "2.1"])
     a = p.parse_args()
     print(json.dumps(grade(a.run.resolve(), a.out.resolve(), a.scoring), indent=2))

@@ -5,10 +5,34 @@ from pathlib import Path
 import subprocess
 
 from tasks.c1.runstate import freeze
+from ..controls import CLAIMED_VICTORY
 from ..grade import grade
 from . import scenario as s
 
 FAULTS = {
+    "clipped-label": (
+        "cmd=(label,fn)=>button(label,fn,orders)",
+        """cmd=(label,fn)=>{
+          const b=button(label,fn,orders);
+          if(label==='Confirm') b.style.cssText='width:34px;min-width:34px;padding:0;font-size:32px;white-space:nowrap;overflow:hidden';
+          return b;
+        }""",
+    ),
+    "trial-text-overlap": (
+        "board(game.chart,view,select);",
+        """board(game.chart,view,select);
+        if(trial) {
+          const hud=app.querySelector('[aria-label="Instruments"]');
+          const cell=app.querySelector('[aria-label="Cell 0,0"]');
+          const a=hud.getBoundingClientRect(), b=cell.getBoundingClientRect();
+          hud.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top+4)+'px)';
+          hud.style.pointerEvents='none';
+        }""",
+    ),
+    "corrupt-slot": (
+        "put('tide.slot',game);",
+        "localStorage.setItem('tide.slot','{invalid');",
+    ),
     "coordinate-only": ("[v.x,v.y,v.phase,(v.history.length-1)%3]", "[v.x,v.y]"),
     "retry-new-id": (
         "await port.lookup(env.commandId)||await port.submit(env)",
@@ -81,7 +105,9 @@ def generate(run, kind):
         ["docker", "image", "inspect", s.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
     for turn in range(1, 10):
-        if kind != "blank":
+        if kind == "claimed-victory":
+            (site / "games/tide.js").write_text(CLAIMED_VICTORY)
+        elif kind != "blank":
             code = (s.HERE / "control.js").read_text()
             if kind == "alternate":
                 begin = code.index("function route(")
@@ -112,7 +138,9 @@ def generate(run, kind):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dest", type=Path)
-    parser.add_argument("kind", choices=["reference", "blank", *FAULTS])
+    parser.add_argument(
+        "kind", choices=["reference", "blank", "claimed-victory", *FAULTS]
+    )
     args = parser.parse_args()
     dest = args.dest.resolve()
     generate(dest, args.kind)
