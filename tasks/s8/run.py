@@ -119,7 +119,7 @@ def engine(trace, image, history):
                 raise RuntimeError("Engine failed")
 
 
-def run(d, history, short, upstream, key):
+def run(d, history, short, upstream, key, *, checkpoint=None):
     d.mkdir(parents=True, mode=0o700)
     trace = d / "trace"
     trace.mkdir()
@@ -164,6 +164,11 @@ def run(d, history, short, upstream, key):
         ):
             client = Path(tmp)
             (client / "desk").mkdir()
+            if checkpoint:
+                from .prefix import restore
+
+                sid = restore(*checkpoint, meta, desk, client, gw, d)
+                write(d / "manifest.json", meta)
             cfg = {
                 "mcpServers": {
                     "table": {
@@ -174,6 +179,8 @@ def run(d, history, short, upstream, key):
                 }
             }
             for i, t in enumerate(([0, TOTAL] if short else range(1, TOTAL + 1)), 1):
+                if checkpoint and i <= 48:
+                    continue
                 panel = desk.start(t)
                 task = order(t, history, short, panel)
                 (trace / f"prompt-{i}.txt").write_text(task)
