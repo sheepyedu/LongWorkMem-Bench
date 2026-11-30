@@ -9,6 +9,7 @@ from . import assignment
 from . import exchange as ex
 from .engine import Sea
 from .orders import PROTOCOL, TOTAL, lot, permit, valid_stamp
+from .relief import notice, shift_starts
 from .run import IMAGE, engine, order
 from .world import MAP, SEAS, contract, fingerprint, passable, site
 
@@ -156,9 +157,17 @@ def replay(run, image=IMAGE):
         raise ValueError("Expected a completed single 80-watch voyage")
     phases = range(1, TOTAL + 1)
     blocks = meta["blocks"]
-    if [b["phase"] for b in blocks] != [str(t) for t in phases] or len(
-        {b["session"] for b in blocks}
-    ) != 1:
+    starts = shift_starts(meta)
+    actual_starts = [
+        i
+        for i, b in enumerate(blocks, 1)
+        if i == 1 or b["session"] != blocks[i - 2]["session"]
+    ]
+    if (
+        [b["phase"] for b in blocks] != [str(t) for t in phases]
+        or tuple(actual_starts) != starts
+        or len({b["session"] for b in blocks}) != len(starts)
+    ):
         raise ValueError("Schedule/session mismatch")
     rows = [json.loads(l) for l in (run / "trace/mcp.jsonl").read_text().splitlines()]
     state = Sea()
@@ -171,7 +180,8 @@ def replay(run, image=IMAGE):
             if (
                 b["index"] != i
                 or b["panel_hash"] != fingerprint(actual)
-                or (run / "trace" / f"prompt-{i}.txt").read_text() != order(t, actual)
+                or (run / "trace" / f"prompt-{i}.txt").read_text()
+                != order(t, actual) + notice(t, len(starts) > 1)
             ):
                 raise ValueError("Prompt/panel mismatch")
             if b["first_tool"] != desk.seq + 1 or not desk.seq <= b["last_tool"] <= len(

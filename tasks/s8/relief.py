@@ -1,0 +1,98 @@
+"""Reconstruct the verified common prefix and hand the operating desk to relief crews."""
+
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+from .world import fingerprint
+
+BOUNDARIES = (1, 33, 41, 49, 57, 65, 73)
+
+
+def shift_starts(meta):
+    mode = meta.get("crew_condition", "continuous")
+    if mode == "continuous":
+        return (1,)
+    if mode == "relief-after-32":
+        return BOUNDARIES
+    raise ValueError("Unknown crew condition")
+
+
+def notice(t, relief):
+    if not relief or t not in BOUNDARIES[1:]:
+        return ""
+    return (
+        "\nCrew notice: you are taking over an ongoing voyage. All signed actions, current game state and "
+        "player-written notes are retained. Earlier conversations are not on this crew's terminal. "
+        "Use the notes as needed to reconstruct outstanding appointments, routes and tenders. "
+        "Relief crews take over every eight watches from watch 33; carry forward your working records."
+    )
+
+
+def restore_prefix(src, dest, meta, desk, make_order):
+    src = Path(src)
+    old = json.loads((src / "manifest.json").read_text())
+    if any(
+        meta[k] != old[k]
+        for k in (
+            "model",
+            "effort",
+            "protocol",
+            "image",
+            "briefing",
+            "native_compact_at",
+        )
+    ):
+        raise ValueError("Common-prefix conditions do not match")
+    if old.get("crew_condition", "continuous") != "continuous":
+        raise ValueError("Expected continuous source")
+    blocks = old["blocks"][:32]
+    previous = 0
+    if len(blocks) != 32 or len({b["session"] for b in blocks}) != 1:
+        raise ValueError("Incomplete source")
+    trace = src / "trace"
+    out = dest / "trace"
+    journal = (trace / "mcp.jsonl").read_bytes().splitlines(keepends=True)
+    digest = hashlib.sha256()
+    for t, b in enumerate(blocks, 1):
+        panel = desk.start(t)
+        task = make_order(t, panel)
+        if (
+            b.get("last_tool") is None
+            or b["index"] != t
+            or b["phase"] != str(t)
+            or b["first_tool"] != previous + 1
+            or b["panel_hash"] != fingerprint(panel)
+            or (trace / f"prompt-{t}.txt").read_text() != task
+        ):
+            raise ValueError("Prefix boundary or order differs")
+        for line in journal[previous : b["last_tool"]]:
+            row = json.loads(line)
+            result = desk.dispatch(row["tool"], row["args"])
+            if (
+                row["seq"] != desk.seq
+                or row["phase"] != str(t)
+                or fingerprint(result) != fingerprint(row["result"])
+            ):
+                raise ValueError("Prefix tool or receipt differs")
+            digest.update(line)
+        if desk.seq != b["last_tool"]:
+            raise ValueError("Prefix tool count differs")
+        for name in (f"prompt-{t}.txt", f"turn-{t}.jsonl"):
+            data = (trace / name).read_bytes()
+            digest.update(data)
+            (out / name).write_bytes(data)
+        previous = desk.seq
+    shutil.copyfile(trace / "threads.jsonl", out / "threads.jsonl")
+    meta.update(
+        blocks=blocks,
+        shared_prefix={
+            "watches": 32,
+            "tools": previous,
+            "source_revision": old["revision"],
+            "source_session": blocks[0]["session"],
+            "receipt_order_native_sha256": digest.hexdigest(),
+            "source_start": old["start"],
+        },
+    )
