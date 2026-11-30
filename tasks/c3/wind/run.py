@@ -154,6 +154,14 @@ def verify_handoff(work, image):
     raise RuntimeError("Docker could not read the frozen shift handoff")
 
 
+def prepare_shift(run, t, image):
+    prompt = s.release(run, t)
+    if t == len(s.PROMPTS):
+        remove_lost_outputs(run)
+    verify_handoff(run / "work", image)
+    return prompt
+
+
 def run(dest):
     dest.mkdir(parents=True, exist_ok=False, mode=0o700)
     (dest / "trace").mkdir()
@@ -177,10 +185,7 @@ def run(dest):
             client = Path(path)
             (client / "desk").mkdir()
             for t in range(1,11):
-                prompt = s.release(dest,t)
-                if t == 10:
-                    remove_lost_outputs(dest)
-                verify_handoff(dest/"work",image)
+                prompt = prepare_shift(dest, t, image)
                 (dest/"trace"/f"prompt-{t}.txt").write_text(prompt,encoding="utf-8")
                 config = {"mcpServers":{"wind":{
                     "command":sys.executable,

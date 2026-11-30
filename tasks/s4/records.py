@@ -1,7 +1,7 @@
 import json
 
 
-def read_lines(path):
+def read_lines(path, *, row_type=dict):
     with path.open() as stream:
         for no, line in enumerate(stream, 1):
             if line.strip():
@@ -9,8 +9,9 @@ def read_lines(path):
                     row = json.loads(line)
                 except json.JSONDecodeError as exc:
                     raise ValueError(f"Unreadable {path.name} line {no}") from exc
-                if not isinstance(row, dict):
-                    raise ValueError(f"Expected an object in {path.name} line {no}")
+                if not isinstance(row, row_type):
+                    label = "an object" if row_type is dict else "an array"
+                    raise ValueError(f"Expected {label} in {path.name} line {no}")
                 yield row
 
 

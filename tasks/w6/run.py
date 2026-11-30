@@ -22,6 +22,9 @@ from .materials import release
 from .records import transfers
 
 
+CONTEXT = "Operate the North Fork Industrial US controller desk. Read input/Controller charter.txt and the assigned portfolio. Use only the office tools. Maintain workpapers and carry actual receipts forward."
+
+
 def save(path, obj):
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(obj, indent=2) + "\n")
@@ -126,6 +129,28 @@ def config(run, day, image):
     }
 
 
+def play_shifts(run, meta, submit, *, stop_after=None):
+    if stop_after is not None and not 1 <= stop_after <= len(DAYS):
+        raise ValueError("W6 shift limit is out of range")
+    for day in DAYS[:stop_after]:
+        advance(run, day)
+        health = shell(
+            run / "work",
+            f"test -r inbox/{day:02}/Work-order.txt && test -w out && test ! -e ../manifest.json",
+            "docker",
+            image=meta["image"],
+            check_runtime=True,
+        )
+        if health["status"]:
+            raise RuntimeError("Office mount verification failed")
+        request = prompt(day)
+        (run / "trace" / f"prompt-{day}.txt").write_text(request)
+        seal(run, meta, day, submit(day, request))
+    if meta["status"] != "complete":
+        meta["status"] = "short"
+        save(run / "manifest.json", meta)
+
+
 def live(run, route="ark"):
     from urllib.parse import urlsplit
 
@@ -186,20 +211,9 @@ def live(run, route="ark"):
         ):
             client = Path(tmp)
             (client / "desk").mkdir()
-            for day in DAYS:
-                advance(run, day)
-                health = shell(
-                    run / "work",
-                    f"test -r inbox/{day:02}/Work-order.txt && test -w out && test ! -e ../manifest.json",
-                    "docker",
-                    image=image,
-                    check_runtime=True,
-                )
-                if health["status"]:
-                    raise RuntimeError("Office mount verification failed")
+
+            def submit(day, request):
                 cfg = config(run, day, image)
-                request = prompt(day)
-                (run / "trace" / f"prompt-{day}.txt").write_text(request)
                 calls = run_claude(
                     run,
                     day,
@@ -209,11 +223,13 @@ def live(run, route="ark"):
                     client,
                     config=cfg,
                     allowed=OFFICE_TOOLS,
-                    context="Operate the North Fork Industrial US controller desk. Read input/Controller charter.txt and the assigned portfolio. Use only the office tools. Maintain workpapers and carry actual receipts forward.",
+                    context=CONTEXT,
                     first_session=day == 1,
                 )
                 verify_office(run / "trace" / f"turn-{day}.jsonl")
-                seal(run, meta, day, calls)
+                return calls
+
+            play_shifts(run, meta, submit)
     except BaseException:
         meta["status"] = "error"
         save(run / "manifest.json", meta)

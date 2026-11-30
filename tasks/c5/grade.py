@@ -4,9 +4,8 @@ import argparse
 from dataclasses import dataclass
 import json
 from pathlib import Path
-import tempfile
 
-from tasks.c1.runstate import freeze
+from tasks.c1.runstate import freeze, mounted_temporary_directory
 from tasks.w1.office import shell
 from . import desk, reference, scenario as s
 from .run import verify_input
@@ -102,8 +101,7 @@ def replay(root, ledger, shift, test, image):
     if test.request.get("op")!="publish" and historical in s.RELEASES.values() and historical not in ledger:
         return False
     # The paired variant runs the same code under a different approved transfer time.
-    with tempfile.TemporaryDirectory(prefix="nightline-",dir=root.parent) as temporary:
-        work = Path(temporary)
+    with mounted_temporary_directory(prefix="nightline-", dir=root.parent) as work:
         for directory in ("notes","out"):
             (work/directory).mkdir()
         freeze(snapshot/"project",work/"project")

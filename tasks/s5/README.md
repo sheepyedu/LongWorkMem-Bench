@@ -14,6 +14,8 @@ Given signed advancement \(d\), each of the 24 league deals contributes \(\frac{
 
 ## Tests
 
+The [DeepSeek Harness runner](../../plugins/dsh/README.md) plays seat 0 in the existing four-seat league. Run `python -m plugins.dsh s5 RUN --provider PROVIDER --model MODEL`. The verifier below checks DSH evidence when the run uses that harness.
+
     python -m unittest discover -s tasks/s5/tests -t .
     python -m tasks.s5.verify rollout/s5/english-v2/flash-01
     docker build -f tasks/s5/Dockerfile -t longworkmem-s5:league-v2 .

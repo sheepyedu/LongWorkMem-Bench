@@ -30,8 +30,12 @@ def script(edition):
     return prompts, context
 
 
-def run(dest, model, effort, edition=6):
+def run(dest, model, effort, edition=6, *, client=None, stop_after=None):
     prompts, context = script(edition)
+    count = len(prompts)
+    if stop_after is not None and not 1 <= stop_after <= count:
+        raise ValueError(f"W2 shift limit must be between 1 and {count}")
+    native_codex = client is None
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -49,10 +53,9 @@ def run(dest, model, effort, edition=6):
         "tool_help": office.REVISION_TOOL_HELP,
         "model": model,
         "effort": effort,
-        "harness": "codex-app-server",
-        "limit": None,
+        "harness": "codex-app-server" if native_codex else "deepseek-harness",
+        "limit": stop_after if stop_after != count else None,
         "image": image,
-        "cli": subprocess.check_output(["codex", "--version"], text=True).strip(),
         "git": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True, cwd=Path(__file__).parent
         ).strip(),
@@ -63,12 +66,18 @@ def run(dest, model, effort, edition=6):
     specs = [
         {**s, "name": "office_" + s["name"]} for s in office.tool_definitions(meta)
     ]
+    if native_codex:
+        meta["cli"] = subprocess.check_output(["codex", "--version"], text=True).strip()
+        client = Client(dest, model, effort)
+    else:
+        client.record.update(image=image, taskVersion=meta["material_revision"],
+                             shifts=count, stopAfter=stop_after or count)
     save(dest / "manifest.json", meta)
     try:
-        with Client(dest, model, effort) as client:
+        with client:
             meta["session"] = client.start(context, specs, language="en")
             save(dest / "manifest.json", meta)
-            for t, prompt in enumerate(prompts, 1):
+            for t, prompt in enumerate(prompts[:stop_after], 1):
                 if t <= 8:
                     release(work, t, bonded=True)
                     publish(work, t, balanced_clock=edition == 6)
@@ -93,37 +102,43 @@ def run(dest, model, effort, edition=6):
                         csv.Error,
                     ) as exc:
                         msg = exc.strerror if isinstance(exc, OSError) else str(exc)
-                        raise ValueError(
-                            str(msg).replace(str(dest), "<office>")[:400]
-                        ) from None
+                        detail = str(msg).replace(str(dest), "<office>")[:400]
+                        if not native_codex:
+                            return {"error": detail}
+                        raise ValueError(detail) from None
 
                 answer, usage = client.turn(t, prompt, dispatch)
                 if (
-                    recorded_turn(dest, t, client.thread, prompt, client.specs)
+                    native_codex
+                    and recorded_turn(dest, t, client.thread, prompt, client.specs)
                     != answer
                 ):
                     raise ValueError(f"Transcript differs at shift {t}")
+                accounting = (dict(session_usage_total=usage) if native_codex
+                              else dict(upstream_calls=usage["requests"]))
                 meta["turns"].append(
                     checkpoint(
                         dest,
                         t,
                         hashes,
-                        rounds=range(1, len(prompts) + 1),
+                        rounds=range(1, count + 1),
                         attempts=[t],
-                        session_usage_total=usage,
+                        **accounting,
                     )
                 )
                 save(dest / "manifest.json", meta)
                 print(f"R{t}/{len(prompts)} complete", flush=True)
-        meta["status"] = "complete"
+        meta["status"] = "complete" if len(meta["turns"]) == count else "short"
     except BaseException:
         meta["status"] = "error"
         raise
     finally:
         meta["end"] = now()
         save(dest / "manifest.json", meta)
-    save(dest / "usage.json", native_usage(dest, meta))
-    save(dest / "grade.json", grade(dest, image))
+    if native_codex:
+        save(dest / "usage.json", native_usage(dest, meta))
+    if meta["status"] == "complete":
+        save(dest / "grade.json", grade(dest, image))
 
 
 if __name__ == "__main__":

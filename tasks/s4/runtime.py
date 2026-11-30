@@ -106,6 +106,27 @@ def state_receipt(desk):
     }
 
 
+def play_phases(desk, dest, meta, session, turn, limit=len(PHASES)):
+    trace = dest / "trace"
+    manifest = dest / "manifest.json"
+    for index, phase in enumerate(PHASES[:limit], 1):
+        desk.start(phase)
+        prompt = PROMPTS[phase]
+        (trace / f"prompt-{index}.txt").write_text(prompt)
+        block = dict(index=index, phase=phase, table=desk.label, session=session,
+                     before=state_receipt(desk), first_tool=desk.seq + 1)
+        meta["blocks"].append(block)
+        write(manifest, meta)
+        turn(index, prompt, desk.dispatch)
+        block.update(after=state_receipt(desk), last_tool=desk.seq)
+        write(manifest, meta)
+        print(f"{index} {phase} — position {block['after']['position']}, tools {desk.seq}",
+              flush=True)
+        if desk.active.state["finished"]:
+            return True
+    return limit == len(PHASES)
+
+
 def run_claude_game(dest, key, upstream, image, *, model=MODEL):
     dest.mkdir(mode=0o700, parents=True)
     trace = dest / "trace"

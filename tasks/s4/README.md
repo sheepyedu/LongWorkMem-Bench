@@ -25,3 +25,5 @@ python -m tasks.s4 runs/s4-terra --replay
 ```sh
 S4_TEST_DOCKER=1 python -m unittest discover -v -s tasks/s4/tests -t .
 ```
+
+The [DeepSeek Harness runner](../../plugins/dsh/README.md) opens the same board and action schedule. Run `python -m plugins.dsh s4 RUN --provider PROVIDER --model MODEL` and use `python -m plugins.dsh s4 RUN --replay` to reconcile the native receipts with the engine replay.

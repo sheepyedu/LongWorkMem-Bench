@@ -1,13 +1,15 @@
+import { createHash } from 'node:crypto';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { createConnection } from 'node:net';
 import { isDeepStrictEqual } from 'node:util';
 
 export const name = 'longworkmem-tools';
-export const inject = ['tools', 'llm', 'systemPrompt'];
+export const inject = ['tools', 'llm', 'systemPrompt', 'attachments'];
+const byName = (left, right) => left.name.localeCompare(right.name);
 
 async function dispatch(path, request, signal) {
   const socket = createConnection({ path, allowHalfOpen: true, signal });
-  socket.setTimeout(75_000, () => socket.destroy(new Error('Benchmark tool timed out')));
+  socket.setTimeout(150_000, () => socket.destroy(new Error('Benchmark tool timed out')));
   socket.setEncoding('utf8');
   try {
     socket.write(JSON.stringify(request) + '\n');
@@ -24,7 +26,17 @@ async function dispatch(path, request, signal) {
 export function apply(ctx, config) {
   const schemas = config.specs.map(({ name, description, inputSchema }) => ({
     name, description, parameters: inputSchema,
-  }));
+  })).sort(byName);
+  let imageCapable = false;
+  async function requireImageInput(signal) {
+    if (imageCapable) return;
+    const info = await ctx.llm.resolveModelInfo(config.provider, config.model, signal);
+    if (!info.inputModalities?.includes('image')) {
+      throw new Error(`Model ${config.model} must declare image input for this benchmark task`);
+    }
+    imageCapable = true;
+  }
+
   ctx.on('agent/created', ({ agent }) => {
     if (agent.session.id !== config.sessionId) return;
     // The benchmark already gives the model the path to its Docker workspace.
@@ -39,12 +51,23 @@ export function apply(ctx, config) {
         ...schema,
         output: {
           schema: { type: 'object' },
-          render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
+          render: (_args, value) => [value.block],
+          presentationMeta: (_args, value) => value.meta ?? null,
         },
-        execute: (args, exec) => dispatch(config.socket, {
-          sessionId: agent.session.id, callId: exec.callId, name: schema.name, args,
-          shift: Number(readFileSync(config.shiftFile, 'utf8')),
-        }, exec.signal),
+        async execute(args, exec) {
+          const value = await dispatch(config.socket, {
+            sessionId: agent.session.id, callId: exec.callId, name: schema.name, args,
+            shift: Number(readFileSync(config.shiftFile, 'utf8')),
+          }, exec.signal);
+          if (value?.type === 'image' && typeof value.data === 'string') {
+            await requireImageInput(exec.signal);
+            const data = Buffer.from(value.data, 'base64');
+            const attachment = await ctx.attachments.saveImage({ data, mediaType: value.mimeType });
+            return { block: { type: 'image', attachment },
+                     meta: { sourceSha256: createHash('sha256').update(data).digest('hex') } };
+          }
+          return { block: { type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value) } };
+        },
       });
     }
   });
@@ -60,9 +83,10 @@ export function apply(ctx, config) {
     const start = Date.now();
     try {
       if (sessionId !== config.sessionId || provider !== config.provider || model !== config.model
-          || (!purpose && !isDeepStrictEqual(options.tools, schemas))) {
+          || (!purpose && !isDeepStrictEqual([...(options.tools ?? [])].sort(byName), schemas))) {
         throw new Error('Unexpected benchmark model route or tool schema');
       }
+      if (config.requiresImages) await requireImageInput(options.signal);
       for await (const chunk of next()) {
         if (chunk.type === 'usage' && Object.values(chunk.usage).some(value => value > 0)) {
           row.usage = chunk.usage;

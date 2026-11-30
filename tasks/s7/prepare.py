@@ -31,17 +31,24 @@ def fetch(url, path, expected):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--database-only", action="store_true",
+                        help="prepare the pinned dialogue corpus for play with schematic PNGs")
     args = parser.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
     fetch(DB_URL, args.directory / "game.db", DB_SHA)
+    if not args.database_only:
+        prepare_portraits(args.directory)
+    print(args.directory.resolve())
+
+
+def prepare_portraits(directory):
     from .portrait_hashes import HASHES
 
     def image(name):
-        fetch(IMAGE_URL + name, args.directory / name, HASHES[name])
+        fetch(IMAGE_URL + name, directory / name, HASHES[name])
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(image, PORTRAITS.values()))
-    print(args.directory.resolve())
 
 
 if __name__ == "__main__":

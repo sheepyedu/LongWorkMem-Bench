@@ -6,7 +6,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from tasks.c1.runstate import freeze
+from tasks.c1.runstate import freeze, mounted_temporary_directory
 from .files import read
 from .transport import execute
 from .files import write
@@ -18,10 +18,10 @@ from .scenario import ANNEX, CHANNELS, CUT, DAYS, registrations, setup
 
 
 def replay(run, t, image, mode):
-    with tempfile.TemporaryDirectory(
+    with mounted_temporary_directory(
         dir=os.getenv("C2_TEST_ROOT") or run.parent
     ) as root:
-        work = Path(root) / "desk"
+        work = root / "desk"
         snap = run / "snapshots" / str(t)
         freeze(snap, work)
         if mode in ("early", "late"):
@@ -36,7 +36,7 @@ def replay(run, t, image, mode):
         elif mode in ("annex", "signed"):
             shutil.rmtree(work / "data")
             (work / "data").mkdir()
-            seed = Path(root) / "seed"
+            seed = root / "seed"
             setup(seed)
             shutil.copyfile(seed / "data/portal.sqlite", work / "data/portal.sqlite")
             path = work / "input" / ANNEX
@@ -159,8 +159,8 @@ def replay(run, t, image, mode):
 
 
 def http_probe(work, image, urls):
-    with tempfile.TemporaryDirectory(dir=work / "scratch") as temp:
-        path = Path(temp).relative_to(work)
+    with mounted_temporary_directory(dir=work / "scratch") as temp:
+        path = temp.relative_to(work)
         write(work / path / "requests.json", urls)
         cmd = (
             f"python3 - {path}/requests.json {path}/response.json <<'HTTP_PROBE'\n"
@@ -179,10 +179,10 @@ def http_probe(work, image, urls):
 
 
 def paging_probe(snapshot, image):
-    with tempfile.TemporaryDirectory(
+    with mounted_temporary_directory(
         dir=os.getenv("C2_TEST_ROOT") or snapshot.parents[2]
     ) as tmp:
-        work = Path(tmp) / "desk"
+        work = tmp / "desk"
         freeze(snapshot, work)
         urls = {
             f"p{n}": f"/api/pages?channel=A&from=2026-03-06&to=2046-02-09&limit=7&offset={n}"

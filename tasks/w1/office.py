@@ -14,6 +14,7 @@ import sys
 import tempfile
 
 from .mail import act
+from .runstate import ROUNDS
 
 IMAGE = "longworkmem-office:1"
 WRITABLE = ("out", "notes", "scratch")
@@ -98,6 +99,15 @@ TOOLS = [tool("shell", "Run a shell command at the department drive root. Python
                               ("deliver", "Deliver an internal email with its attachment and return the receipt. Each call sends one email.")]]]
 
 
+def invoke(run, turn, backend, name, args, *, rounds=ROUNDS, image=None):
+    if name == "shell":
+        return shell(run / "work", args["command"], backend, image=image,
+                     check_runtime=image is not None)
+    if name in ("draft", "deliver"):
+        return {"receipt": act(run, turn, name, **args, rounds=rounds)}
+    raise ValueError("Unknown business tool")
+
+
 def serve(run: Path, turn: int, backend: str, *, rounds=None) -> None:
     for line in sys.stdin:
         request = json.loads(line)
@@ -113,13 +123,8 @@ def serve(run: Path, turn: int, backend: str, *, rounds=None) -> None:
                 result = {"tools": TOOLS}
             elif method == "tools/call":
                 params = request["params"]
-                name, args = params["name"], params["arguments"]
-                if name == "shell":
-                    value = shell(run / "work", args["command"], backend)
-                elif name in ("draft", "deliver"):
-                    value = {"receipt": act(run, turn, name, **args, **({"rounds": rounds} if rounds is not None else {}))}
-                else:
-                    raise ValueError("Unknown business tool")
+                value = invoke(run, turn, backend, params["name"], params["arguments"],
+                               rounds=ROUNDS if rounds is None else rounds)
                 result = {"content": [{"type": "text", "text": json.dumps(value, ensure_ascii=False)}]}
             elif method == "ping":
                 result = {}

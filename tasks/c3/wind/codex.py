@@ -28,10 +28,7 @@ def run(dest, model, effort):
         with Client(dest,model,effort) as client:
             meta["session"] = client.start(desk.CONTEXT,tools,language="en")
             for t in range(1,len(s.PROMPTS)+1):
-                prompt = s.release(dest,t)
-                if t == 10:
-                    desk.remove_lost_outputs(dest)
-                desk.verify_handoff(work,image)
+                prompt = desk.prepare_shift(dest, t, image)
                 (trace/f"prompt-{t}.txt").write_text(prompt)
 
                 def call(name,args):

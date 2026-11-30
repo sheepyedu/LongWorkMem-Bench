@@ -13,6 +13,8 @@ Host edition s6-century100-v1 distributes 20 points across fourteen regular boss
 
 After a completed run, use `python -m tasks.s6.audit RUN` for independent subhand evaluation, session and receipt reconciliation, and per-window diagnostics. The output contains player summaries and belongs on the host.
 
+The [DeepSeek Harness runner](../../plugins/dsh/README.md) opens the same Century edition. Run `python -m plugins.dsh s6 RUN --provider PROVIDER --model MODEL`. The independent audit also reconciles DSH receipts.
+
 The first formal season used input version 1. Version 2 clarifies the lease and single-attempt rules and accepts a matching explicit lease name on renewal. Historic manifests without an input-version field select version 1 during replay. See the [36-window evidence review](../../rollout/s6/).
 
 Input version 3 adds a season record to the last accepted action and subsequent look responses. It lists all 22 played blinds with the actual chips, target and outcome so players can reconcile end-of-season claims. The seat does not receive evaluation weights or a benchmark score. Archived manifests select their original player interface.

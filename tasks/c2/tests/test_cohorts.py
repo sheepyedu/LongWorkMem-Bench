@@ -7,6 +7,8 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
+from tasks.c1.runstate import mounted_temporary_directory
+
 from .. import runner
 from ..grade import fields_by_key, grade
 from ..scenario import CHANNELS
@@ -41,8 +43,7 @@ class Scoring(unittest.TestCase):
 @unittest.skipUnless(os.getenv("C2_TEST_ROOT"), "requires Docker shared scratch")
 class Integration(unittest.TestCase):
     def test_full_release_and_local_deductions(self):
-        with tempfile.TemporaryDirectory(dir=os.environ["C2_TEST_ROOT"]) as d:
-            path = Path(d)
+        with mounted_temporary_directory(dir=os.environ["C2_TEST_ROOT"]) as path:
             drive(path)
             from ..grade import grade as dispatch_grade
 
@@ -67,8 +68,7 @@ class Integration(unittest.TestCase):
             self.assertEqual(lost, ["10/historical-file/A/Q29/2026-03-09/4/pending"])
 
     def test_real_mcp_and_restore_boundaries(self):
-        with tempfile.TemporaryDirectory(dir=os.environ["C2_TEST_ROOT"]) as tmp:
-            p = Path(tmp)
+        with mounted_temporary_directory(dir=os.environ["C2_TEST_ROOT"]) as p:
             runner.setup(p / "work")
             (p / "trace").mkdir()
             for t in range(1, 9):
@@ -100,7 +100,7 @@ class Integration(unittest.TestCase):
                     "-m",
                     runner.SERVER_MODULE,
                     "--serve",
-                    tmp,
+                    str(p),
                     "9",
                     "longworkmem-calendar:1",
                 ],

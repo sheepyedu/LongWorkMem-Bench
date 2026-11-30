@@ -589,6 +589,9 @@ def audit(path, published=None):
     if meta.get("harness") == "codex-app-server":
         from .codex_audit import verify_native
         harness = verify_native(path, meta)
+    elif meta.get("harness") == "deepseek-harness":
+        from .dsh import verify_native
+        harness = verify_native(path, meta)
     else:
         harness = verify_claude(path, meta, desk, expected, rounds)
     return dict(

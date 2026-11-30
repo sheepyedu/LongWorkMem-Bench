@@ -6,9 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import shlex
 import shutil
-import tempfile
-
-from tasks.c1.runstate import freeze
+from tasks.c1.runstate import freeze, mounted_temporary_directory
 from tasks.w1.office import shell
 from . import scenario as s
 
@@ -407,8 +405,8 @@ def restore(run, ex, t, image):
 
 def grade_shift(run,t,image):
     snapshot=run/"snapshots"/str(t)
-    with tempfile.TemporaryDirectory(dir=run.parent,prefix="wind-eval-") as path:
-        ex=Executor(Path(path),snapshot,image)
+    with mounted_temporary_directory(dir=run.parent,prefix="wind-eval-") as path:
+        ex=Executor(path,snapshot,image)
         task=s.cut_case(t)
         current=execute(ex,task)
         score,models=quality(current)

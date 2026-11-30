@@ -8,10 +8,8 @@ import subprocess
 
 from tasks.codex_bench import native_usage, recorded_turn
 from tasks.codex_client import Client
-from tasks.c1.runstate import freeze
 from . import transport as pilot
 from .files import write
-from tasks.c2.subscriber import receipts
 from . import runner as customer_edition
 from .grade import grade
 
@@ -68,14 +66,7 @@ def run(dest, model, effort, edition=customer_edition):
                     return json.loads(text)
 
                 answer, usage = client.turn(t, prompt, call)
-                omissions = freeze(work, dest / "snapshots" / str(t))
-                write(
-                    dest / "receipts" / f"{t}.json",
-                    {
-                        ch: receipts(dest, ch, edition.CHANNELS)
-                        for ch in edition.CHANNELS
-                    },
-                )
+                omissions = pilot.take_snapshot(dest, t, edition)
                 meta["turns"].append(
                     dict(
                         turn=t,

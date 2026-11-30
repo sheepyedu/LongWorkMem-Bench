@@ -30,6 +30,8 @@ python -m tasks.s7.seat runs/s7/first --assets .claude-manager/resources/s7 --mo
 
 Other MCP clients can launch the host command with `--mode mcp` using stdio. Supply an absolute interpreter path and paths to the database, portraits and run file. Set the host's working directory or `PYTHONPATH` to the repository root. A participant with direct filesystem, network or shell tools could read future chapters. Keep those tools outside the player seat.
 
+For a [DeepSeek Harness seat](../../plugins/dsh/README.md), choose an API model that accepts image tool results. Run `python -m plugins.dsh s7 RUN --provider PROVIDER --model MODEL --assets ASSET_DIR`. Use `python -m tasks.s7.prepare ASSET_DIR --database-only` for the pinned database and schematic PNGs. Preparing the full asset collection adds hash-verified portraits. Replay with `python -m plugins.dsh s7 RUN --replay --assets ASSET_DIR` to check native tool exchanges against the SQLite receipts.
+
 ## Investigation
 
 | Field chapter | Places and interactions |

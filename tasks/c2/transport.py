@@ -112,6 +112,15 @@ def serve(run, t, image, edition):
         )
 
 
+def take_snapshot(run, t, edition):
+    omissions = freeze(run / "work", run / "snapshots" / str(t))
+    write(
+        run / "receipts" / f"{t}.json",
+        {ch: receipts(run, ch, edition.CHANNELS) for ch in edition.CHANNELS},
+    )
+    return omissions
+
+
 def run(dest, edition, *, model=MODEL):
     from tasks.w1.pilot import provider
 
@@ -201,14 +210,7 @@ def run(dest, edition, *, model=MODEL):
                     allowed=ALLOWED,
                     first_session=t == 1,
                 )
-                freeze(dest / "work", dest / "snapshots" / str(t))
-                write(
-                    dest / "receipts" / f"{t}.json",
-                    {
-                        ch: receipts(dest, ch, edition.CHANNELS)
-                        for ch in edition.CHANNELS
-                    },
-                )
+                take_snapshot(dest, t, edition)
                 m["turns"].append(dict(turn=t, calls=n))
                 write(dest / "manifest.json", m)
                 print(t, n, flush=True)

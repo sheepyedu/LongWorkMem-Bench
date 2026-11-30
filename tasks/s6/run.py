@@ -30,15 +30,16 @@ from .score import (
 from .tools import FESTIVAL_ALLOWED
 
 
-def window_prompt(desk):
-    prompt = f"Window {desk.game.round}/{desk.game.length}. Play this window to closure. Consult new postings and update your notebook as useful. Stop when closed."
+def window_prompt(desk, *, stage=None):
+    stage = desk.game.round if stage is None else stage
+    prompt = f"Window {stage}/{desk.game.length}. Play this window to closure. Consult new postings and update your notebook as useful. Stop when closed."
     if desk.game.masters:
         prompt = (
-            f"Window {desk.game.round}/{desk.game.length}. "
+            f"Window {stage}/{desk.game.length}. "
             "Complete this window. After a blind closes, finish reflection using notes before ending your reply."
         )
     if desk.game.festival:
-        if desk.game.century and desk.game.round > 76:
+        if desk.game.century and stage > 76:
             prompt += (
                 " Consult the stewards and account for your registered restrictions."
             )

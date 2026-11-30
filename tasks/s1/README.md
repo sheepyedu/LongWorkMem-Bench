@@ -17,3 +17,5 @@ python -m unittest discover -s tasks/s1/tests -t . -v
 ```
 
 The native Codex entry point is `python -m tasks.codex_bench s1 RUN`. Use `--replay` on the same directory to verify its recorded run.
+
+The [DeepSeek Harness runner](../../plugins/dsh/README.md) uses the fixed English schedule and starts a fresh session at turn 41. Run `python -m plugins.dsh s1 RUN --provider PROVIDER --model MODEL` and use `python -m plugins.dsh s1 RUN --replay` to check the submissions, handover and receipts.

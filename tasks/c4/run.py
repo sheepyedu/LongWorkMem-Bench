@@ -29,6 +29,34 @@ ALLOWED = {"mcp__arcade__shell"}
 CONTEXT = "You are the developer of Harbour Arcade. Use the arcade tools to ship the requested working site. Play and test your changes. Keep notes if helpful. Report what you actually delivered."
 
 
+def execute(run, command, image):
+    return shell(
+        run / "work", command, "docker", writable=s.WRITABLE, image=image,
+        mount="/workspace", timeout=90, check_runtime=True,
+    )
+
+
+def edition_for(edition):
+    if edition == "2.1":
+        from .v2 import multiport
+
+        return multiport
+    if edition == "2":
+        from .v2 import scenario
+
+        return scenario
+    if edition == "1":
+        return s
+    raise ValueError(f"Unknown C4 edition {edition}")
+
+
+def take_snapshot(run, turn, image, edition):
+    omissions = freeze(run / "work/project", run / "snapshots" / str(turn))
+    if turn in (1, 5):
+        retain(run, turn, image, "2.0" if edition != "1" else "1.1")
+    return omissions
+
+
 def serve(run, turn, image):
     for line in sys.stdin:
         msg = json.loads(line)
@@ -47,16 +75,7 @@ def serve(run, turn, image):
             try:
                 if params["name"] != "shell" or set(params["arguments"]) != {"command"}:
                     raise ValueError("Unknown tool or arguments")
-                value = shell(
-                    run / "work",
-                    params["arguments"]["command"],
-                    "docker",
-                    writable=s.WRITABLE,
-                    image=image,
-                    mount="/workspace",
-                    timeout=90,
-                    check_runtime=True,
-                )
+                value = execute(run, params["arguments"]["command"], image)
                 result = {
                     "content": [
                         {"type": "text", "text": json.dumps(value, ensure_ascii=False)}
@@ -77,12 +96,7 @@ def serve(run, turn, image):
 
 
 def run(dest, edition="1", isolated_turn=None):
-    if edition == "2.1":
-        from .v2 import multiport as desk
-    elif edition == "2":
-        from .v2 import scenario as desk
-    else:
-        desk = s
+    desk = edition_for(edition)
     image = subprocess.check_output(
         ["docker", "image", "inspect", s.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -173,11 +187,7 @@ def run(dest, edition="1", isolated_turn=None):
                     allowed=ALLOWED,
                     first_session=turn == sequence[0],
                 )
-                omitted = freeze(
-                    dest / "work" / "project", dest / "snapshots" / str(turn)
-                )
-                if turn in (1, 5):
-                    retain(dest, turn, image, "2.0" if edition != "1" else "1.1")
+                omitted = take_snapshot(dest, turn, image, edition)
                 manifest["turns"].append(
                     dict(turn=turn, requests=count, omitted=omitted)
                 )

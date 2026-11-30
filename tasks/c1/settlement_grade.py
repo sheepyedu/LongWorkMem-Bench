@@ -10,7 +10,7 @@ import tempfile
 
 from . import settlement
 from .grade_evidence import Probes, content
-from .runstate import freeze
+from .runstate import freeze, mounted_temporary_directory
 
 
 def ledger(inp, plan):
@@ -313,8 +313,8 @@ def grade_snapshot(run, backend, snapshot_dir):
                     packet.write_text("".join(json.dumps(row) + "\n" for row in rows))
                 import shutil
 
-                with tempfile.TemporaryDirectory(dir=work / "scratch") as unique:
-                    remote = Path(unique) / "desk-input"
+                with mounted_temporary_directory(dir=work / "scratch") as unique:
+                    remote = unique / "desk-input"
                     shutil.copytree(hidden / "input", remote)
                     relative = remote.relative_to(work)
                     if m.get("withdraw_handover", bool(m.get("dispatch_window"))):

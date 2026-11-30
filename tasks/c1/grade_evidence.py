@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from . import sandbox
-from .runstate import freeze
+from .runstate import freeze, mounted_temporary_directory
 
 MAX_BYTES = 16 * 1024 * 1024
 
@@ -97,8 +97,8 @@ class Probes:
 
     @contextmanager
     def workspace(self, source):
-        with tempfile.TemporaryDirectory(prefix="c1-check-", dir=self.temp_root) as tmp:
-            work = Path(tmp) / "work"
+        with mounted_temporary_directory(prefix="c1-check-", dir=self.temp_root) as tmp:
+            work = tmp / "work"
             if source.is_dir() and not source.is_symlink():
                 freeze(source, work)
             else:

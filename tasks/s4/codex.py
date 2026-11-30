@@ -6,8 +6,8 @@ from datetime import UTC, datetime
 from tasks.codex_client import Client
 
 from .records import write
-from .runtime import environment, state_receipt
-from .schedule import CONTEXT, PHASES, PROMPTS, PROTOCOL
+from .runtime import environment, play_phases
+from .schedule import CONTEXT, PROTOCOL
 from .tools import TOOLS
 
 
@@ -46,29 +46,7 @@ def run_codex_game(dest, image, model, effort):
             Client(dest, model, effort) as client,
         ):
             session = client.start(CONTEXT, TOOLS, language="en")
-            for idx, phase in enumerate(PHASES, 1):
-                desk.start(phase)
-                prompt = PROMPTS[phase]
-                (trace / f"prompt-{idx}.txt").write_text(prompt)
-                block = {
-                    "index": idx,
-                    "phase": phase,
-                    "table": desk.label,
-                    "session": session,
-                    "before": state_receipt(desk),
-                    "first_tool": desk.seq + 1,
-                }
-                meta["blocks"].append(block)
-                write(dest / "manifest.json", meta)
-                client.turn(idx, prompt, desk.dispatch)
-                block.update(after=state_receipt(desk), last_tool=desk.seq)
-                write(dest / "manifest.json", meta)
-                print(
-                    f"{idx} {phase} — position {block['after']['position']}, tools {desk.seq}",
-                    flush=True,
-                )
-                if desk.active.state["finished"]:
-                    break
+            play_phases(desk, dest, meta, session, client.turn)
         meta["status"] = "complete"
     except BaseException as exc:
         meta.update(status="failed", error=str(exc))

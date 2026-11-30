@@ -1,9 +1,29 @@
 """Freeze a quiescent checkout without dereferencing participant-controlled links."""
+from contextlib import contextmanager
+import errno
 import os
 from pathlib import Path
 import shutil
 import stat
 import tempfile
+import time
+
+
+@contextmanager
+def mounted_temporary_directory(*, prefix=None, dir=None):
+    directory = tempfile.TemporaryDirectory(prefix=prefix, dir=dir)
+    try:
+        yield Path(directory.name)
+    finally:
+        # Docker Desktop can release a nested bind mount after the CLI exits.
+        for attempt in range(6):
+            try:
+                directory.cleanup()
+                break
+            except OSError as exc:
+                if exc.errno not in (errno.EACCES, errno.EBUSY, errno.EPERM) or attempt == 5:
+                    raise
+                time.sleep(0.2)
 
 
 def freeze(source: Path, dest: Path) -> list[str]:

@@ -1,6 +1,8 @@
 """Exchange native DSH tool calls with the current benchmark turn."""
 
+from base64 import b64decode
 from contextlib import contextmanager, suppress
+from hashlib import sha256
 import json
 from socketserver import StreamRequestHandler, UnixStreamServer
 from threading import Lock, Thread
@@ -19,6 +21,7 @@ class ToolBridge:
         self.journal = journal
         self.lock = Lock()
         self.shift = None
+        self.attempt = None
         self.receipts = {}
         self.failed = False
 
@@ -39,7 +42,8 @@ class ToolBridge:
                 except (ValueError, TypeError, KeyError, OSError, RuntimeError) as exc:
                     with bridge.lock:
                         bridge.failed = True
-                        append_json(bridge.journal, dict(shift=bridge.shift, phase="failed",
+                        append_json(bridge.journal, dict(sessionId=bridge.session_id,
+                                                         shift=bridge.shift, attempt=bridge.attempt, phase="failed",
                                                          errorType=type(exc).__name__))
                     reply = {"error": "Benchmark tool bridge failed"}
                 with suppress(OSError):
@@ -67,52 +71,71 @@ class ToolBridge:
                 if (old_name, old_args) != (name, args):
                     raise ValueError("Repeated tool call has different arguments")
                 return result
-            row = dict(sessionId=self.session_id, shift=self.shift, callId=call_id,
+            row = dict(sessionId=self.session_id, shift=self.shift, attempt=self.attempt, callId=call_id,
                        name=name, args=args)
             append_json(self.journal, dict(row, phase="started"))
-            result = self.dispatch(name, args)
+            result = json.loads(json.dumps(self.dispatch(name, args), ensure_ascii=False, allow_nan=False))
             append_json(self.journal, dict(row, phase="completed", result=result))
             self.receipts[call_id] = (name, args, result)
             return result
 
     @contextmanager
-    def turn(self, shift):
+    def turn(self, shift, *, attempt=None, dispatch=None):
         with self.lock:
             self.shift = shift
+            self.attempt = attempt
             self.receipts.clear()
+            original = self.dispatch
+            if dispatch is not None:
+                self.dispatch = dispatch
         try:
             yield
         finally:
             with self.lock:
                 self.shift = None
+                self.attempt = None
+                self.dispatch = original
 
     def verify(self, events):
         """Match each DSH result to its source call and the host receipt."""
         with self.lock:
             if self.failed:
                 raise ValueError("A benchmark tool call failed before receipt verification")
-            calls = {}
-            used = set()
-            for event in events:
-                if event["type"] == "tool/call":
-                    data = event["data"]
-                    call_id = data["callId"]
-                    if call_id not in self.receipts:
-                        raise ValueError(f"DSH tool call {call_id} has no host receipt")
-                    name, args, result = self.receipts[call_id]
-                    if data["name"] != name or json.loads(data["arguments"]) != args:
-                        raise ValueError("DSH tool arguments differ from the host receipt")
-                    calls[event["seq"]] = (call_id, result)
-                    used.add(call_id)
-                elif event["type"] == "tool/result":
-                    source, = event["sourceEventSeqs"]
-                    if source not in calls:
-                        raise ValueError("DSH tool result has no matching call event")
-                    call_id, result = calls.pop(source)
-                    message = event["data"]["message"]
-                    block, = message["content"]
-                    if (message["toolCallId"] != call_id or message.get("isError")
-                            or block["type"] != "text" or json.loads(block["text"]) != result):
-                        raise ValueError("DSH tool result differs from the host receipt")
-            if calls or used != self.receipts.keys():
-                raise ValueError("DSH tool receipts are incomplete")
+            verify_receipts(events, self.receipts)
+
+
+def result_matches(data, result):
+    block, = data["message"]["content"]
+    if isinstance(result, dict) and result.get("type") == "image" and "data" in result:
+        digest = sha256(b64decode(result["data"], validate=True)).hexdigest()
+        return block["type"] == "image" and (data.get("meta") or {}).get("sourceSha256") == digest
+    if block["type"] != "text":
+        return False
+    return block["text"] == result if isinstance(result, str) else json.loads(block["text"]) == result
+
+
+def verify_receipts(events, receipts):
+    calls = {}
+    used = set()
+    for event in events:
+        if event["type"] == "tool/call":
+            data = event["data"]
+            call_id = data["callId"]
+            if call_id not in receipts:
+                raise ValueError(f"DSH tool call {call_id} has no host receipt")
+            name, args, result = receipts[call_id]
+            if data["name"] != name or json.loads(data["arguments"]) != args:
+                raise ValueError("DSH tool arguments differ from the host receipt")
+            calls[event["seq"]] = (call_id, result)
+            used.add(call_id)
+        elif event["type"] == "tool/result":
+            source, = event["sourceEventSeqs"]
+            if source not in calls:
+                raise ValueError("DSH tool result has no matching call event")
+            call_id, result = calls.pop(source)
+            data = event["data"]
+            if (data["message"]["toolCallId"] != call_id or data["message"].get("isError")
+                    or not result_matches(data, result)):
+                raise ValueError("DSH tool result differs from the host receipt")
+    if calls or used != receipts.keys():
+        raise ValueError("DSH tool receipts are incomplete")

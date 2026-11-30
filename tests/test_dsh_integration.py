@@ -157,8 +157,8 @@ class ToolBridgeReceiptTest(unittest.TestCase):
     def test_repeat_is_scoped_to_the_current_shift(self):
         from plugins.dsh.bridge import ToolBridge
 
-        result = {"status": 0, "output": ""}
-        dispatch = Mock(return_value=result)
+        result = {"status": 0, "output": "", "choices": ["one", "two"]}
+        dispatch = Mock(return_value={**result, "choices": ("one", "two")})
         request = {"sessionId": "seat", "shift": 1, "callId": "call_1", "name": TOOL["name"],
                    "args": {"command": WRITE}}
         with TemporaryDirectory() as tmp:
@@ -250,6 +250,11 @@ class DshIntegrationTest(unittest.TestCase):
             record = scenario.read(run / "dsh/run.json")
             self.assertEqual((record["taskVersion"], record["provider"], record["status"]),
                              (scenario.VERSION, route, "short"))
+            from plugins.dsh.runner import DshEvidence
+
+            evidence = DshEvidence(run)
+            for shift, ticket in enumerate(tickets, 1):
+                evidence.verify_turn(shift, record["sessionId"], ticket, [TOOL])
             self.assertEqual(record["model"], queries[0]["model"])
             self.assertEqual(record["requestsMissingUsage"], int(last_reply.get("usage") is False))
             self.assertEqual(record["requests"], 4)
@@ -290,6 +295,68 @@ class DshIntegrationTest(unittest.TestCase):
     def test_stream_ending_before_terminal_stays_unsealed(self):
         reply = list(messages_stream(text="partial", index=1))[:-1]
         self.assert_unsealed("/v1/messages", "deepseek-official", reply, "error")
+
+    def native_route(self, base, *, image=False):
+        from plugins.dsh.config import Route
+
+        model = {"id": "model-b", "contextWindow": 64000, "maxTokens": 4096}
+        if image:
+            model["input"] = ["text", "image"]
+        return Route("lab-chat", "model-b", "BENCH_LAB_KEY", {
+            "api": "openai-completions", "baseURL": f"{base}/v1",
+            "apiKeyEnv": "BENCH_LAB_KEY", "models": [model],
+            "retryPolicy": {"mode": "normal", "maxRetries": 0},
+        })
+
+    def test_tool_free_turn_retry_and_fresh_handover(self):
+        from plugins.dsh.runner import DshClient, verify_turn
+
+        replies = [chat_stream(text=text, index=idx) for idx, text in enumerate(("one", "two", "three"))]
+        with TemporaryDirectory() as tmp, fake_api("/v1/chat/completions", replies) as (base, requests):
+            root = Path(tmp)
+            with patch.dict(os.environ, {"BENCH_LAB_KEY": TEST_KEY}), DshClient(root, self.native_route(base)) as client:
+                first = client.start("First seat", [])
+                self.assertEqual(client.turn(1, "original input")[1]["requests"], 1)
+                self.assertEqual(client.turn(1, "retry input")[0], "two")
+                second = client.start("Replacement seat", [])
+                self.assertEqual(client.turn(41, "allowed handover")[0], "three")
+            self.assertNotEqual(first, second)
+            self.assertEqual(list(user_texts(requests[-1][1])), ["allowed handover"])
+            self.assertTrue(all(not query.get("tools") for _, query in requests))
+            self.assertEqual(verify_turn(root, 1, first, "original input", [], attempt=1), "one")
+            self.assertEqual(verify_turn(root, 1, first, "retry input", []), "two")
+            self.assertEqual(verify_turn(root, 41, second, "allowed handover", []), "three")
+            with self.assertRaisesRegex(ValueError, "different prompt"):
+                verify_turn(root, 41, second, "unexpected prompt", [])
+
+    def test_tool_images_use_native_attachments_and_verify(self):
+        from plugins.dsh.runner import DshClient, verify_turn
+
+        png = ("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAE"
+               "hQGAhKmMIQAAAABJRU5ErkJggg==")
+        image = {"type": "image", "mimeType": "image/png", "data": png}
+        tools = [TOOL, {**TOOL, "name": "alternate_tool"}]
+        replies = [chat_stream(command="map", index=1), chat_stream(text="map received", index=2)]
+        with TemporaryDirectory() as tmp, fake_api("/v1/chat/completions", replies) as (base, requests):
+            root = Path(tmp)
+            with patch.dict(os.environ, {"BENCH_LAB_KEY": TEST_KEY}), DshClient(root, self.native_route(base, image=True)) as client:
+                session = client.start("Inspect the map", tools, requires_images=True)
+                reply, usage = client.turn(1, "Show the map.", lambda _name, _args: image)
+            self.assertEqual((reply, usage["requests"]), ("map received", 2))
+            wire_tools = {tool["function"]["name"] for tool in requests[0][1]["tools"]}
+            self.assertEqual(wire_tools, {tool["name"] for tool in tools})
+            self.assertIn("data:image/png;base64,", json.dumps(requests[-1][1]))
+            self.assertEqual(verify_turn(root, 1, session, "Show the map.", tools), reply)
+
+    def test_image_task_rejects_text_only_model_before_sending_prompt(self):
+        from plugins.dsh.runner import DshClient
+
+        with TemporaryDirectory() as tmp, fake_api("/v1/chat/completions", []) as (base, requests):
+            with patch.dict(os.environ, {"BENCH_LAB_KEY": TEST_KEY}), DshClient(Path(tmp), self.native_route(base)) as client:
+                client.start("Inspect the map", [TOOL], requires_images=True)
+                with self.assertRaisesRegex(RuntimeError, "ended with error"):
+                    client.turn(1, "Show the map.", Mock())
+            self.assertEqual(requests, [])
 
     @unittest.skipUnless(os.environ.get("DSH_TEST_FULL") == "1"
                          and os.environ.get("DSH_TEST_DOCKER") == "1",

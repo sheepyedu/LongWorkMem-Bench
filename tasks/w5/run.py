@@ -108,13 +108,39 @@ def verify(run, material=MATERIAL, scoring=SCORING, days=DAYS):
 
 
 GPT_MODELS = ("gpt-6.1-terra", "gpt-6.1-sol")
+CONTEXT = "Operate the North Reach subscription office. Read input/Controller/Operating-charter.md. Use the office tools. Preserve your working notes across shifts."
 
 
-def live(run, group=False, model=MODEL):
+def play_shifts(run, meta, submit, *, group=False, stop_after=None):
     from .group import ledger
     from .group.desk import advance as group_advance
 
     days = ledger.DAYS if group else DAYS
+    prompts = ledger.PROMPTS if group else PROMPTS
+    if stop_after is not None and not 1 <= stop_after <= len(days):
+        raise ValueError("W5 shift limit is out of range")
+    for t in days[:stop_after]:
+        prompt = prompts[t - 1]
+        (group_advance if group else advance)(run, t)
+        health = shell(
+            run / "work",
+            f"test -r input/Controller/Operating-charter.md && test -d inbox/shift-{t:02} && test -w out && test ! -e ../manifest.json",
+            "docker",
+            image=meta["image"],
+            check_runtime=True,
+        )
+        if health["status"]:
+            raise RuntimeError("W5 drive visibility check failed")
+        (run / "trace" / f"prompt-{t}.txt").write_text(prompt)
+        seal(run, meta, t, submit(t, prompt), days)
+    if meta["status"] != "complete":
+        meta["status"] = "short"
+        save(run / "manifest.json", meta)
+
+
+def live(run, group=False, model=MODEL):
+    from .group import ledger
+
     if model in GPT_MODELS:
         key = os.environ["OPENAI_API_KEY"]
         url = os.environ["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions"
@@ -159,17 +185,8 @@ def live(run, group=False, model=MODEL):
         ):
             client = Path(tmp)
             (client / "desk").mkdir()
-            for t, prompt in enumerate(ledger.PROMPTS if group else PROMPTS, 1):
-                (group_advance if group else advance)(run, t)
-                health = shell(
-                    run / "work",
-                    f"test -r input/Controller/Operating-charter.md && test -d inbox/shift-{t:02} && test -w out && test ! -e ../manifest.json",
-                    "docker",
-                    image=image,
-                    check_runtime=True,
-                )
-                if health["status"]:
-                    raise RuntimeError("W5 drive visibility check failed")
+
+            def submit(t, prompt):
                 config = {
                     "mcpServers": {
                         "office": {
@@ -191,8 +208,7 @@ def live(run, group=False, model=MODEL):
                         }
                     }
                 }
-                (run / "trace" / f"prompt-{t}.txt").write_text(prompt)
-                calls = run_claude(
+                return run_claude(
                     run,
                     t,
                     gw,
@@ -200,11 +216,12 @@ def live(run, group=False, model=MODEL):
                     prompt,
                     client,
                     config=config,
-                    context="Operate the North Reach subscription office. Read input/Controller/Operating-charter.md. Use the office tools. Preserve your working notes across shifts.",
+                    context=CONTEXT,
                     allowed=OFFICE_TOOLS,
                     first_session=t == 1,
                 )
-                seal(run, meta, t, calls, days)
+
+            play_shifts(run, meta, submit, group=group)
     except BaseException:
         meta["status"] = "error"
         save(run / "manifest.json", meta)

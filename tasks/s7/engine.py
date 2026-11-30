@@ -13,12 +13,13 @@ from .images import PORTRAITS, plate, portrait
 DB_SHA = "c921a43a5e54b9b5a245906025cbbd952f2b672ffd94a9f6d3ba36a49850604e"
 
 
-def corpus(path):
+def corpus(path, *, check_same_thread=True):
     path = Path(path).resolve(strict=True)
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != DB_SHA:
             raise ValueError("Unexpected dialogue edition")
-    db = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)
+    db = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True,
+                         check_same_thread=check_same_thread)
     depositions.prepare_index(db)
     return db
 
@@ -373,7 +374,7 @@ class Casebook:
 class Session:
     """Serialize requests and commit their evidence and state together."""
 
-    def __init__(self, source, path, asset_dir=None):
+    def __init__(self, source, path, asset_dir=None, *, check_same_thread=True):
         self.asset_dir = asset_dir
         if asset_dir:
             from .portrait_hashes import HASHES
@@ -386,7 +387,7 @@ class Session:
                 ):
                     raise ValueError("Incomplete or changed portrait collection")
         self.source = source
-        self.log = sqlite3.connect(path, timeout=20)
+        self.log = sqlite3.connect(path, timeout=20, check_same_thread=check_same_thread)
         with self.log:
             self.log.execute(
                 "CREATE TABLE IF NOT EXISTS run(id INTEGER PRIMARY KEY, edition TEXT, state TEXT)"
@@ -408,6 +409,11 @@ class Session:
                 "INSERT OR IGNORE INTO run VALUES(1,?,?)",
                 (EDITION, json.dumps(initial())),
             )
+
+    def progress(self):
+        raw, = self.log.execute("SELECT state FROM run WHERE id=1").fetchone()
+        state = json.loads(raw)
+        return len(state["filings"]), state["version"]
 
     def request(self, args):
         with self.log:

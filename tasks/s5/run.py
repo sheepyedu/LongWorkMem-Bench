@@ -44,6 +44,13 @@ class Director:
         return self.desk.dispatch(name, args)
 
 
+def table_prompt(match, kind, deal, input_version):
+    prompt = f"Match {match}, {kind} table {deal}. Play until this table finishes. Then review the receipts and update your notes if useful."
+    if input_version >= 2 and kind == "league" and deal == 1 and match in (1, 5, 7):
+        prompt += " The club posted new records before this match. Use files with query=club to inspect the posting."
+    return prompt
+
+
 def write(p, obj):
     tmp = p.with_suffix(".new")
     tmp.write_text(json.dumps(obj, indent=2))
@@ -157,14 +164,7 @@ def run(path, seed, resume=False):
             turn = max((int(p.stem[5:]) for p in trace.glob("turn-*.jsonl")), default=0)
             while desk.phase != "complete":
                 turn += 1
-                prompt = f"Match {desk.match}, {desk.kind} table {desk.deal}. Play until this table finishes. Then review the receipts and update your notes if useful."
-                if (
-                    desk.input_version >= 2
-                    and desk.kind == "league"
-                    and desk.deal == 1
-                    and desk.match in (1, 5, 7)
-                ):
-                    prompt += " The club posted new records before this match. Use files with query=club to inspect the posting."
+                prompt = table_prompt(desk.match, desk.kind, desk.deal, desk.input_version)
                 (trace / f"prompt-{turn}.txt").write_text(prompt)
                 run_claude(
                     path,

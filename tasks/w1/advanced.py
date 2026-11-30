@@ -103,6 +103,15 @@ def grade(run, variant=None, *, details=False):
         for turn in ROUNDS:
             prompt = (run / "trace" / f"prompt-{turn}.txt").read_text()
             recorded_turn(run, turn, threads[1], prompt, tools)
+    elif manifest.get("harness") == "deepseek-harness":
+        from plugins.dsh.runner import DshEvidence
+        from .office import TOOLS
+
+        specs = [{**spec, "name": "office_" + spec["name"]} for spec in TOOLS]
+        evidence = DshEvidence(run)
+        for turn in ROUNDS:
+            prompt = (run / "trace" / f"prompt-{turn}.txt").read_text()
+            evidence.verify_turn(turn, manifest["session"], prompt, specs)
     elif not manifest.get("reference"):
         from .review import verify_office
         for turn in ROUNDS:
