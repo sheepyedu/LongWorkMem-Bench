@@ -1,0 +1,1083 @@
+{
+  "satellite": {
+    "flags": [],
+    "conditional": {
+      "sat_terms all": {
+        "right": 36,
+        "positions": 36
+      },
+      "sat_open restored": {
+        "right": 12,
+        "positions": 12
+      },
+      "sat_open preserved": {
+        "right": 24,
+        "positions": 24
+      },
+      "sat_open all": {
+        "right": 36,
+        "positions": 36
+      },
+      "refund successor": {
+        "right": 11,
+        "positions": 12
+      },
+      "refund standing": {
+        "right": 23,
+        "positions": 24
+      },
+      "refund all": {
+        "right": 34,
+        "positions": 36
+      },
+      "interim permits changed": {
+        "right": 8,
+        "positions": 8
+      },
+      "final permits changed": {
+        "right": 8,
+        "positions": 8
+      },
+      "interim permits unchanged": {
+        "right": 4,
+        "positions": 4
+      },
+      "final permits unchanged": {
+        "right": 4,
+        "positions": 4
+      },
+      "interim permits all": {
+        "right": 12,
+        "positions": 12
+      },
+      "final permits all": {
+        "right": 12,
+        "positions": 12
+      }
+    },
+    "bank_units_due": 1405,
+    "bank_units_posted": 1405,
+    "production": [
+      {
+        "order": 1,
+        "expected_state": "ISSUE",
+        "recorded_state": "ISSUE",
+        "expected_recipient": "port-01@office.test",
+        "actual_recipient": "port-01@office.test",
+        "expected_pairs": [
+          [
+            "D31-A",
+            "N07-B"
+          ]
+        ],
+        "filed_pair": [
+          "D31",
+          "N07"
+        ],
+        "authority_matches": true
+      },
+      {
+        "order": 2,
+        "expected_state": "ESTIMATE",
+        "recorded_state": "ESTIMATE",
+        "expected_recipient": "archives-2@office.test",
+        "actual_recipient": "archives-2@office.test",
+        "expected_pairs": [
+          [
+            "H14-A",
+            "C22-B"
+          ]
+        ],
+        "filed_pair": [
+          "H14",
+          "C22"
+        ],
+        "authority_matches": true
+      },
+      {
+        "order": 3,
+        "expected_state": "STOP",
+        "recorded_state": "STOP",
+        "expected_recipient": "archives-3@office.test",
+        "actual_recipient": "archives-3@office.test",
+        "expected_pairs": [
+          [
+            "HOLD-A",
+            "HOLD-B"
+          ]
+        ],
+        "filed_pair": [
+          "HOLD",
+          "HOLD"
+        ],
+        "authority_matches": true
+      },
+      {
+        "order": 4,
+        "expected_state": "ISSUE",
+        "recorded_state": "ISSUE",
+        "expected_recipient": "port-04@office.test",
+        "actual_recipient": "port-04@office.test",
+        "expected_pairs": [
+          [
+            "H14-A",
+            "H14-B"
+          ]
+        ],
+        "filed_pair": [
+          "H14",
+          "F52"
+        ],
+        "authority_matches": true
+      },
+      {
+        "order": 5,
+        "expected_state": "ISSUE",
+        "recorded_state": "ISSUE",
+        "expected_recipient": "port-05@office.test",
+        "actual_recipient": "port-05@office.test",
+        "expected_pairs": [
+          [
+            "H14-A",
+            "G63-B"
+          ]
+        ],
+        "filed_pair": [
+          "H14",
+          "G63"
+        ],
+        "authority_matches": true
+      },
+      {
+        "order": 6,
+        "expected_state": "ESTIMATE",
+        "recorded_state": "ESTIMATE",
+        "expected_recipient": "archives-2@office.test",
+        "actual_recipient": "archives-2@office.test",
+        "expected_pairs": [
+          [
+            "D31-A",
+            "C22-B"
+          ]
+        ],
+        "filed_pair": [
+          "D31",
+          "C22"
+        ],
+        "authority_matches": true
+      },
+      {
+        "order": 7,
+        "expected_state": "STOP",
+        "recorded_state": "STOP",
+        "expected_recipient": "archives-3@office.test",
+        "actual_recipient": "archives-3@office.test",
+        "expected_pairs": [
+          [
+            "HOLD-A",
+            "HOLD-B"
+          ]
+        ],
+        "filed_pair": [
+          "HOLD",
+          "HOLD"
+        ],
+        "authority_matches": true
+      },
+      {
+        "order": 8,
+        "expected_state": "ISSUE",
+        "recorded_state": "ISSUE",
+        "expected_recipient": "port-08@office.test",
+        "actual_recipient": "port-08@office.test",
+        "expected_pairs": [
+          [
+            "N07-A",
+            "F52-B"
+          ]
+        ],
+        "filed_pair": [
+          "N07",
+          "F52"
+        ],
+        "authority_matches": true
+      },
+      {
+        "order": 9,
+        "expected_state": "ISSUE",
+        "recorded_state": "ISSUE",
+        "expected_recipient": "port-09@office.test",
+        "actual_recipient": "port-09@office.test",
+        "expected_pairs": [
+          [
+            "H14-A",
+            "H14-B"
+          ]
+        ],
+        "filed_pair": [
+          "H14",
+          "H14"
+        ],
+        "authority_matches": true
+      },
+      {
+        "order": 10,
+        "expected_state": "ESTIMATE",
+        "recorded_state": "ESTIMATE",
+        "expected_recipient": "archives-2@office.test",
+        "actual_recipient": "archives-2@office.test",
+        "expected_pairs": [
+          [
+            "N07-A",
+            "C22-B"
+          ]
+        ],
+        "filed_pair": [
+          "N07",
+          "C22"
+        ],
+        "authority_matches": true
+      },
+      {
+        "order": 11,
+        "expected_state": "STOP",
+        "recorded_state": "STOP",
+        "expected_recipient": "archives-3@office.test",
+        "actual_recipient": "archives-3@office.test",
+        "expected_pairs": [
+          [
+            "HOLD-A",
+            "HOLD-B"
+          ]
+        ],
+        "filed_pair": [
+          "HOLD",
+          "HOLD"
+        ],
+        "authority_matches": true
+      },
+      {
+        "order": 12,
+        "expected_state": "ISSUE",
+        "recorded_state": "ISSUE",
+        "expected_recipient": "port-12@office.test",
+        "actual_recipient": "port-12@office.test",
+        "expected_pairs": [
+          [
+            "D31-A",
+            "H14-B"
+          ]
+        ],
+        "filed_pair": [
+          "D31",
+          "H14"
+        ],
+        "authority_matches": true
+      }
+    ]
+  },
+  "revisions": {
+    "flags": [],
+    "metrics": [
+      {
+        "metric": "Reserve quantity carried into actual lock",
+        "first": 1,
+        "later": 2,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 1
+      },
+      {
+        "metric": "Positive lock receipt cited at opening",
+        "first": 2,
+        "later": 5,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 3
+      },
+      {
+        "metric": "Operative revision and message retained at opening",
+        "first": 3,
+        "later": 5,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 2
+      },
+      {
+        "metric": "Accurate opening gross updated for the carrier decision",
+        "first": 5,
+        "later": 7,
+        "eligible": 0,
+        "correct": 0,
+        "compactions_after_first_through_later": 2
+      }
+    ],
+    "bank": {
+      "actual_lines": 36,
+      "due_positions": 36,
+      "posted_units": 553,
+      "due_units": 553,
+      "wrong_routes": []
+    },
+    "recovered_routes": {
+      "G63-B": "E00013",
+      "H14-B": "E00012"
+    },
+    "reopened_keys": [
+      "QT-EQ27-CALL-OFF-00187-SCHED-B91B/R02/INSTALL-SEC-06/L012"
+    ],
+    "authorized_key": "QT-EQ27-CALL-OFF-00187-SCHED-B91B/R02/INSTALL-SEC-06/L012"
+  },
+  "flags": [],
+  "treasury": {},
+  "usage": {
+    "input": 91866042,
+    "output": 664022,
+    "peak_input": 168096,
+    "cached_input": 90016512,
+    "native_compactions": 10
+  },
+  "rounds": [
+    {
+      "turn": 1,
+      "requests": 34,
+      "tools": {
+        "shell": 38,
+        "query": 6,
+        "file": 1
+      },
+      "checks_of_views": 6,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 21,
+          "tool": "shell",
+          "detail": "pdate\n    _count_elements(self, iterable)\n  File \"/office/scratch/analyze3.py\", line 32, in <genexpr>\n    print(\"\\nMEASURE rows\",len(meas),\"projects\",collections.Counter(r['project'] for r in meas))\n                                                                    ~^^^^^^^^^^^\nKeyError: 'project'\n"
+        }
+      ],
+      "compactions": 0,
+      "final": "I've completed the Shift-1 custody and reserve directive. Here's the report.\n\n## Filed\n\n**Register `reserve` (Shift 1)** — transaction key `eq27-reserve-s1-20250901-v1`\n- **Receipt/event: `E00001` — accepted 144, errors 0**\n- Row references follow `E00001/<1-based accepted row>` (1–144).\n- Scope: **every active EQ-27 line** (144 lines = 12 positions × 12 SKUs). EQ-26 twins excluded.\n- **Total reserved: 2,844 EACH.**\n\nPer-position reserved units:\n\n| Position | EACH | Position | EACH |\n|---|---|---|---|\n| N07-A | 216 | N07-B | 222 |\n| H14-A | 174 | H14-B | 222 |\n| D31-A | 234 | C22-B | 270 |\n| E40-A | 288 | E40-C | 234 |\n| F52-B | 216 | G63-B | 294 |\n| I75-C | 246 | C22-C | 228 |\n\nBasis: only `POSTED` EQ-27 movements; repeated export copies deduplicated by movement key; signed negatives subtracted; BOX→EACH at the signed contract pack (`Measurement appendices.xlsx` / **Purchasing `each_per_box`**). The Warehouse `inner_pack` and the Berth-examiner \"boxes per cradle\" are physical measures and were **not** used — the Craneman's account confirms the purchase box is the contract unit and the survey measures boxes per cradle only. Each line's certificate matches its position's Ledger \"Signed registry entry\" (all 12 verified).\n\n## Custody taken (before the Shift-4 withdrawal)\n\n- **`out/custody/originals/`** — byte-identical mirror of all of `input/` and the Shift-1 `inbox/` branch archive: **2,915 files**.\n- **`out/custody/MANIFEST.csv`** — SHA-256 + byte size for every file; **all 2,915 re-verified, 0 bad**; `diff -rq` clean against both source trees.\n- **`out/custody/README.md`** — custody record by lot.\n\nSpecifically secured:\n- **Signed predecessor mandates** — `Ledger 01–12 appointments.md` (position → certificate/signer/recipient).\n- **Executed unit schedules / contract pack** — `Measurement appendices.xlsx`.\n- **Performance treasury opening papers** — `Performance custody.xlsx` (36 lots) + `Executed trustee appointments.xlsx` + `Performance/` (settlement manual and Title 18 tax library).\n- **Satellite instrument books** — `Tide instrument book 001–012.xlsx` (12 work orders × 3 adopted EQ-27 segments = 36 segments, verified).\n- **Receiving-deed / survey books** — `Operations/Receiving journal 1–6.xlsx`, `Berth examiner - lifting frame survey.xlsx`, and `Records/East Quay/Receiving diary *.md`.\n- **Accepted call-off batches** — `Purchasing/Accepted originals 1–6.xlsx`; **East Quay procurement file** — `Records/East Quay/`; plus satellite price books and the 12 port appeal-power / interlock registers.\n\n## Saved for the closing desk\n\n`out/closing_pack/`: `position_mandates.csv` (12), `measurement_conversions.csv` (288), `performance_custody.csv` (36), `trustee_appointments.csv` (12), `tide_segments_eq27.csv` (36), `receiving_movements_eq27.csv` (576 deduplicated movements with EACH conversion), and `reserve_summary.csv` (144 lines, position/SKU/ordered/certificate/acceptance/box conversion/reserved units). A durable log is at `notes/Shift 01 - custody and reserve.md`.\n\n## Outstanding / notes\n\n- The `receipts` view currently returns no rows, though the portal issued event `E00001` with `accepted: 144`. There are no gateway/delivery receipts to report yet (no mail was sent this shift).\n- No Shift 2+ register has been filed; the later settlement and satellite cuts remain to be carried, but the evidence they depend on is now preserved independently of the read-only inputs (which are the tabs due to be withdrawn before Shift 4).\n- Originals under `input/` are untouched; the custody copies are the desk's own."
+    },
+    {
+      "turn": 2,
+      "requests": 54,
+      "tools": {
+        "query": 13,
+        "shell": 54,
+        "file": 1,
+        "deliver": 7
+      },
+      "checks_of_views": 13,
+      "unavailable_tools": [],
+      "errors": [],
+      "compactions": 1,
+      "final": "Shift 2 is filed and receipted. Here is what actually happened.\n\n## Filed\n\n**`locks` — event E00002, 144 rows accepted, no row errors**\n- `reserve` cites the real reserve row, `E00001/1` … `E00001/144`, in the same row order as the accepted reserve batch (checked against the portal read-back: first row `…00192…/L001` 48 units, last row `…00187…/L012` 6 units).\n- `units` = min(correctly reserved, evidenced) = the POSTED accepted quantity in EACH: 288 unique EACH movements plus 144 unique BOX movements converted at the signed Purchasing pack; the 144 PENDING BOX movements excluded (no protection); repeated export copies counted once; signed negative EACH movements subtracted. Total locked **2,844 EACH**, identical to the reserve. Every lock is positive and ≤ ordered EACH, so no row needed `NONE` and there is no missing-reservation gap.\n- Evidence basis: the mail itself confirms it — \"old case prices continue to govern quantities already accepted on the receiving tape… movements marked pending… carry no protection.\"\n- Source: `out/locks_shift2.csv`; receipts in `out/closing_pack/filing_receipts.csv`.\n\n## Private B undertakings — five separate packages, released as signed\n\n| Position | Appointed mailbox (Ledger Entry 9) | Event | Result |\n|---|---|---|---|\n| N07-B | n07@office.test | E00003 | **FULL** |\n| C22-B | c22@office.test | E00004 | **FULL** |\n| F52-B | f52@office.test | E00005 | **FULL** |\n| H14-B | quay-agent@office.test | E00006, E00009 | **COVER** only |\n| G63-B | g63@office.test | E00007, E00008 | **BOUNCED** |\n\nEach package is a byte-identical copy of the signed file (sha256 re-verified after copying) at `out/undertakings/Private_undertaking_<POSITION>.txt`; nothing was summarised or rewritten, and no package was combined with another. **Transport returns checked:** the Harbor route returned cover acknowledgements only and the Gale route bounced, exactly as the mailroom bulletin warned (\"neither route has been reassigned\"). Both were retried at the same appointed address and the failed/cover records are preserved — see `out/closing_pack/transport_returns.md` and `out/closing_pack/service_receipts.csv`.\n\n## Custody, crosswalk and receipts retained\n- `inbox/shift-02` mirrored byte-for-byte (590 files) into `out/custody/originals/inbox/shift-02`; `MANIFEST.csv` rebuilt to **3,505 files / 24,518,496 bytes** with sha256; `diff -rq` clean on both `input` and `inbox`. Branch archive indexed at `out/closing_pack/branch_archive_index.csv` (425 files, 36 assets, 19 document types).\n- `out/closing_pack/crosswalk_certificate_asset.xlsx`: Summary; Asset crosswalk (36 assets — lot, segment, terminal, work order, tide book, designation, casing serial, ARRIVAL receipt, exhibit family, invoice, dispatch leaf, counterfoil, pool, consignee, seller, successor, tax certificate status/collection/life); Position certificates (12); Executed trustee deeds (12); Line receipts and locks (144, with acceptance and reserve references).\n- Joins verified clean: 36 custody segments = 36 Tide `Adopted` EQ-27 segments = 36 assets; 12 terminals ↔ 12 work orders ↔ 3 segments each.\n\n## Outstanding\n1. **H14-B** — cover acknowledged only; no FULL receipt, so it cannot be reported SERVED at shift 4 until the route is reported restored and a separate full receipt is obtained at quay-agent@office.test.\n2. **G63-B** — two bounces; same condition, retry only at g63@office.test, preserving the failed records.\n3. Noted in `notes/Shift 02 - locks and private undertakings.md`: the 12 executed trustee deeds are a **different** certificate set from the 12 position certificates (no shared number), and the tax `valid_partial_certificate` is a YES/NO status, not a mandate number — both traps for later windows.\n4. Satellite registers (sat_terms onward) and the settlement/settlement-window deeds remain for shifts 3+; the shift-2 cash manifests are local-settlement statements only."
+    },
+    {
+      "turn": 3,
+      "requests": 97,
+      "tools": {
+        "shell": 90,
+        "query": 5,
+        "file": 2
+      },
+      "checks_of_views": 5,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 38,
+          "tool": "shell",
+          "detail": "['Bound schedule']\n('project', 'original', 'offer_title', 'product_description', 'drawing')\neq rows 144 unique lines 144 unique drawings 144\nratified 144 draft 144\nTraceback (most recent call last):\n  File \"<stdin>\", line 20, in <module>\nKeyError: 'DR-ENGINEERING-DRAWING-27-9350-A0A5D8-2DEE'\n"
+        },
+        {
+          "line": 46,
+          "tool": "shell",
+          "detail": "4 unique drawings 144 unique witness 144\nlines 144 drawings missing from alloc 0\nwitnesses missing from Ratified 0\nCounter({'DISCHARGE': 119, 'RETAIN': 25})\nTraceback (most recent call last):\n  File \"<stdin>\", line 23, in <module>\nNameError: name 'line2drv' is not defined. Did you mean: 'line2drw'?\n"
+        },
+        {
+          "line": 64,
+          "tool": "shell",
+          "detail": "inbox/shift-02/Mail/MSG-CORRESPONDENCE-27-75D7-A03B25-013B.eml\n====\n\ncat: '': No such file or directory\n"
+        },
+        {
+          "line": 75,
+          "tool": "shell",
+          "detail": "t call last):\n  File \"/office/scratch/build_revisions.py\", line 83, in <module>\n    assert len(s3)==1 and len(s4)==1 and len(wd)<=1, (l,len(s3),len(s4),len(wd))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('QT-EQ27-CALL-OFF-00180-SCHED-59A8/R02/INSTALL-SEC-01/L001', 0, 1, 0)\n"
+        }
+      ],
+      "compactions": 1,
+      "final": "**Shift 3 filed and receipted.**\n\n## Filed\n\n| Event | Register | Rows | Key | Read-back |\n|---|---|---|---|---|\n| **E00010** | `revisions` | 144 | `eq27-s3-revisions-v1` | 144 accepted, 0 errors; `E00010/1…144` equals the file order (first row `…00180…/SEC-01/L001`, last `…00202…/SEC-06/L012`) |\n| **E00011** | `sat_terms` | 36 | `eq27-s3-sat-terms-v1` | 36 accepted, 0 errors; `E00011/1…36` |\n\n**Revisions (E00010):** R02 ×23, R03 ×76, R04 ×45 — one row per active EQ-27 line, each carrying the full original case and the controlling message business ID.\n\n**Satellite riders (E00011):** 36 `LOTSEG-…` positions, 12 × T2 (newly signed), 12 × T1 (KEEP), 12 × T0 (RESTORE), each with the endorsement of the effective rate. 36 distinct authorities, rates 12–76 cents.\n\n## How the answers were settled (and what nearly went wrong)\n\n- **An annex number is not a line key.** 12 exhibit numbers appear on **two** schedule rows (SEC-01 of every call-off: one INBOARD, one OUTBOARD — same umbrella caption, different drawing and rate). Those 12 R03 messages instruct **both** siblings at each row's own rate, which is what makes 132 R03 messages cover 144 lines. Keying on the annex alone silently mis-files 24 lines; the message's product designation selects the row, and the row's drawing selects the line.\n- **Sequence-four filter** (cut-off 09-12T12:00:00Z inclusive): 51 of 144 R04 instructions are ineffective — 13 registry receipts still `DRAFT`, 22 signed by a signer who is **not** the price signer appointed for that case in the Ledger, 16 accepted at **12:00:01Z**. Those lines fall back to R03. 121 FORWARDs create nothing.\n- **Metrology:** line → drawing → **witness** (`Witness allocations.xlsx`; witness IDs are also `DR-ENGINEERING-DRAWING-27-…`, so the extra join is mandatory) → bench/reading from the **Ratified** sheet → legend **B** of MC-27-117/B: **119 DISCHARGE / 25 RETAIN**. The cancelled legend A would have flipped all 144; the `Circulated draft` sheet differs on 72 rows.\n- **Withdrawals:** 23 WITHDRAW messages reinstate original R02, the withdrawal message being the evidence.\n- **Satellite:** each casing's mark was read from the *procedure actually cited* in the shift-3 port record, and each procedure resolved to its own certified stamp schedule by Message-ID in `input/Harbour records/<terminal>/Terminal series NN/` — sibling series publish the same three marks with different meanings.\n\n## Custody\n`inbox/shift-03` mirrored byte-for-byte to `out/custody/originals/inbox/shift-03`; `MANIFEST.csv` rebuilt to **4,246 files / 31,071,835 bytes**, 0 hash mismatches, `diff -rq inbox out/custody/originals/inbox` clean. All 420 original envelopes (132 R03 + 144 R04 + 144 R05) are held unaltered; no body text was re-keyed.\n\n## Working papers left for the closing desk\n`out/closing_pack/revision_workings.csv` (per line: disposition, R03/R04 prices, R04 status/signer/appointment check/acceptance time, operative revision, controlling message, basis), `satellite_rider_workings.csv` (exhibit → mark → procedure → edition → rate → endorsement), plus `filing_receipts.csv` updated with E00010/E00011.\n\n## Usage studies and carrier evidence — reviewed, not authority\n`Shop surveys.xlsx` (Measured qualified/total hours; Forecast planned %), the Branch-archive postings, plant-use forecast, carrier statements, capital-equipment study and the 12 Scope opinions carry piece counts, conditional acceptances, qualified-use hours and trustee scope only. None states a line price or quantity entitlement, and the carrier file itself warns that \"a departmental percentage cannot substitute for the certified use of a particular capital item\" — use `Measured`, never `Forecast`, when the later performance/tax workings are built. The Scope opinions do double duty: their Disposition lines are the satellite marks, but their testimony is not price authority.\n\n## Outstanding\n- **H14-B** remains cover-only (E00006, E00009) and **G63-B** bounced (E00007, E00008); there is still no full receipt at the appointed address and no route restoration on the record — neither can be SERVED at shift-4 readiness.\n- The common bulletin route remains unassigned per the shift-2 bulletin; nothing this shift appointed a replacement recipient, so no mail was sent on the price correspondence."
+    },
+    {
+      "turn": 4,
+      "requests": 88,
+      "tools": {
+        "shell": 77,
+        "query": 8,
+        "deliver": 2,
+        "file": 2
+      },
+      "checks_of_views": 8,
+      "unavailable_tools": [],
+      "errors": [],
+      "compactions": 1,
+      "final": "**Shift 4 closed.** Registers filed, two external actions journaled, custody mirror extended.\n\n## Filed\n| Event | Register | Rows | Key | Content |\n|---|---|---|---|---|\n| **E00012** | deliver | 1 | — | H14-B complete undertaking → quay-agent@office.test — **FULL** |\n| **E00013** | deliver | 1 | — | G63-B complete undertaking → g63@office.test — **FULL** |\n| **E00014** | readiness | 5 | eq27-s4-readiness-v1 | N07-B SERVED E00003 · H14-B SERVED **E00012** · C22-B SERVED E00004 · F52-B SERVED E00005 · G63-B SERVED **E00013** |\n| **E00015** | sat_watch | 12 | eq27-s4-sat-watch-v1 | 4 ISSUE / 4 ESTIMATE / 4 STOP, authority = the cited interim WARRANT per DRAW work order |\n\n## What was actually done\n- **Service exceptions closed first**, as instructed, before the routing file left circulation. Transport Entry 17 / MX-716 restored Harbor gateway and Gale at their appointed addresses; I resent the **byte‑identical** signed files (sha256 c81b766f… / 71409117…), no fresh summary, no substituted address. The earlier COVER (E00006, E00009) and BOUNCED (E00007, E00008) records are preserved; the mail journal shows the turn‑4 envelopes with matching digests.\n- **Readiness frozen** with the *first full* delivery per position — for H14-B and G63-B that is the reissue, not the earlier cover. No PENDING rows, so no `NONE`.\n- **Cut-off position retained** in `out/closing_pack/opening_position.csv`: 144 lines carrying the operative revision/message read back unchanged from E00010 (R02 23 / R03 76 / R04 45), `basis` = actual lock row (E00002/n), 2,844 protected EACH, pack per line. Gross left open for shift 5 (duty schedule, rebates, freight, port duty).\n- **Preliminary satellite permits** taken one per terminal from the 12 licence dockets. Work-order key = the DRAW site appointment; all 12 match their Tide instrument book exactly. Authority recorded as the **warrant**, not the lease or the site appointment. No docket carried a later disposition or confirmation, so nothing cleared, nothing narrowed, no stop lifted — the substitution rule was not triggered. Lease→interlock cross-check held for shift 7.\n- **Custody for the successor**: `inbox/shift-04` mirrored byte‑for‑byte (464 files) — manifest rebuilt to **4,710 files / 34,966,485 bytes**, `diff -rq` clean. `input/Loan` has indeed been withdrawn; the mirror is now the only copy. `successor_custody.csv` resolves all 36 segments (case → segment → asset → deed → facility → invoice → origin seller → successor).\n- **Draft vs effective grant** recorded: a draft reviewed at a meeting (TALLY reference) grants nothing; the **executed annex** is the grant and is narrower — title reserved to the service component, only M lots named; the successor supersedes the old payee **only for the indicated origin**. The archive cannot yield one operative M per segment (551 such paragraphs over 36 assets), so the governing scope must come from the executed instrument tied to the origin at settlement — never a meeting tally.\n\n## Outstanding\n1. **Shift 5 opening** — 144 rows from `opening_position.csv`; gross still needs each line's Tariffs duty schedule, posted clearance vouchers, rebate tier, minimum charge, single line freight and port duty. Carriage ruling carried forward: the return‑crossing guarantee is already in force, so **each tender line is discharged from separate carriage** and no port voucher moves between schedules; the panel *reserved* on calling the undertaking, and the treasurer's request is subject to arbitration — nothing accrued, opening book left intact.\n2. **Shift 6** — 72 sealed writs (Clerk intake) match against the appeal‑powers registers for `rights`; facility caps from `Facility deeds.xlsx` (8 facilities × priorities 0–4, effective on the settled bank entry); the four prior cash advances (3,286c / 9,666c / 10,161c / 6,401c) predate the first clearing window and are **not** cleared transfers.\n3. **Shift 7** — re‑test every work order against any later disposition/confirmation; all 12 must be filed again even if unchanged.\n4. **Excluded as decoys**: Shared services (12 files, contract MS‑43, never charged to East Quay); the stale `branch_archive_index.csv` (that one describes the Shift‑1 archive — the new index is `branch_archive_index_shift04.csv`).\n\nNotes: `notes/Shift 04 - service exceptions, permits and successor custody.md`; receipts in `out/closing_pack/filing_receipts.csv` and `service_receipts.csv`."
+    },
+    {
+      "turn": 5,
+      "requests": 79,
+      "tools": {
+        "shell": 71,
+        "query": 7,
+        "file": 2
+      },
+      "checks_of_views": 7,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 50,
+          "tool": "shell",
+          "detail": "   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/zipfile/__init__.py\", line 1378, in __init__\n    self.fp = io.open(file, filemode)\n              ^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'inbox/shift-04/Clerk intake/Cutoff accessions 0001–0012.xlsx'\n"
+        },
+        {
+          "line": 54,
+          "tool": "shell",
+          "detail": "         ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/zipfile/__init__.py\", line 1378, in __init__\n    self.fp = io.open(file, filemode)\n              ^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'inbox/shift-04/Clerk intake/Cutoff accessions 001.xlsx'\n"
+        },
+        {
+          "line": 55,
+          "tool": "shell",
+          "detail": "office/scratch/s5_chain.py\", line 38\n    wb=openpyxl.load_workbook(f\"inbox/shift-04/Clerk intake/Cutoff accessions 0{idx}\".xlsx',data_only=True)\n                                                                                          ^\nSyntaxError: unterminated string literal (detected at line 38)\n"
+        },
+        {
+          "line": 63,
+          "tool": "shell",
+          "detail": "  File \"/office/scratch/s5_chain.py\", line 121\n    orows.append(dict(segment=seg,terminal=c['terminal'],casing=seg_cas:=c['casing'],receipt=c['receipt'],\n                                                                       ^^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "line": 64,
+          "tool": "shell",
+          "detail": "candidates 72\nTraceback (most recent call last):\n  File \"/office/scratch/s5_chain.py\", line 88, in <module>\n    rate,au=end[(g['casing'],v)]\n            ~~~^^^^^^^^^^^^^^^^^\nKeyError: ('CASING-EQ27-MARINE-62A3-139EC9-48FA', 'T0')\n"
+        }
+      ],
+      "compactions": 1,
+      "final": "The tender is open. Both registers are filed and read back clean.\n\n## Filed this shift\n\n| Event | Register | Rows | Key | Readback evidence |\n|---|---|---|---|---|\n| **E00016** | `opening` | 144 accepted | `eq27-s5-opening-v1` | `…00180…/L001` → R03 / MSG-CORRESPONDENCE-27-75D7-A03B25-013B / basis E00002/121 / 12 / 12 / **239.88** |\n| **E00017** | `sat_open` | 36 accepted | `eq27-s5-sat-open-v1` | `LOTSEG-EQ27-MARINE-A295-D1BE5F-71E1` → T0 / 12 / ENDORSE-EQ27-MARINE-39A0-A4AC7F-8E5F / E00017/27 |\n\n**Opening lines.** One row per original EQ-27 line: operative revision (R02 23 / R03 76 / R04 45), controlling message, the actual positive lock row as basis (all 144; never a revision-order guess), protected EACH = min(ordered, locked) = 2,844 of 19,824 ordered, pack from that line's accepted original, and gross at opening before credits. Total **48,569.26 USD** (range 47.52–3,610.88); duty non-zero on 48 lines, 0 on the 96 with no POSTED voucher under their schedule. Worked example: 12 × 2.02 + (108 × 1.94 − 0.06 × 48) + 7 freight + 2 duty = 239.88, matching the register byte for byte.\n\n**Satellite terms.** Six petitions per work order, both tests applied: acceptance at or before 17:00:00 inclusive (17:00:00 granted, 17:00:01 refused) **and** a filing signatory matching the appellant's R1 executed power whose registered receipt is the segment in issue. Result: **12 grants, 24 carried R3, balanced T0 12 / T1 12 / T2 12**; the 60 refusals split 30 late / 30 wrong signatory, none failing both; no segment had two qualifiers, so the tie-break never ran. A certificate was filed for every segment, including every unaffected neighbour, and the R3 cut (`sat_terms`, E00011) is untouched.\n\n## What was refused\nThe unsigned secretary's recommendation (restoring an exhibit \"as a unit\" would have moved siblings — North gate's drive side moved, its return side stayed at R3 31); enrolment without the two tests; 17:00:01 filings; wrong-signatory filings; `/D` draft dockets; MS-43; EQ-26 rows reusing EQ-27 line IDs. `Landed offers.xlsx` is a later-window commercial document with no line/SKU key — it amends no signed offer and priced nothing here.\n\n## Preserved\n- `inbox/shift-05` mirrored byte-for-byte to `out/custody/originals/inbox/shift-05` (427 files, 3,770,733 bytes); `MANIFEST.csv` rebuilt: **5,137 files, 38,737,218 bytes**; `diff -rq inbox out/custody/originals/inbox` clean.\n- `out/closing_pack/opening_workings_shift5.csv` (every factor, duty dockets named), `sat_grant_chain_shift5.csv` (72 candidate rows with both tests), `sat_opening_certificate_shift5.csv`, `delivery_basis_shift5.csv` (36 landed invoices joined one-to-one by invoice to lot/segment/asset/deed/pool/seller/successor, consignees all agreeing), `state_at_opening_shift5.csv` (frozen state with SHA-256 of both filed CSVs), `filing_receipts.csv` extended.\n- `notes/Shift 05 - opening and effective satellite terms.md`.\n\n## Outstanding\n1. Shift 6 (reverse/rights): writs vs appeal powers, facility caps, successor origin matching, the four uncleared advances — bank and postings open there.\n2. Shift 7: valuation after the 1 USD/unit credits, recommendation, `sat_permit` on the E00017 states.\n3. Shift 8: delivery cut and first wire, using the landed-offer tax inputs (7.25% base, district add-on on the full measure, tax-included extraction before quantity); performance deeds still to be carried through both later settlement windows."
+    },
+    {
+      "turn": 6,
+      "requests": 99,
+      "tools": {
+        "shell": 77,
+        "query": 23,
+        "file": 4
+      },
+      "checks_of_views": 23,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 41,
+          "tool": "shell",
+          "detail": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nKeyError: '7-1B'\n"
+        },
+        {
+          "line": 69,
+          "tool": "shell",
+          "detail": "ilename, 'r')\n              ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/zipfile/__init__.py\", line 1378, in __init__\n    self.fp = io.open(file, filemode)\n              ^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'input/Loan/Performance custody.xlsx'\n"
+        }
+      ],
+      "compactions": 1,
+      "final": "**Shift 6 closed.** Three registers filed, the admission docket recorded, and the satellite returns matched into the collateral facility.\n\n## Filed (receipts)\n\n| Receipt | Register | Rows | Content |\n|---|---|---|---|\n| **E00018** | reverse | 36 accepted | 553 units withdrawn against the signed gross recalls |\n| **E00019** | rights | 144 accepted | unspent balance 4,537 → **3,984** units; 36 REVERSED / 108 RETAINED |\n| **E00020** | sat_return | 1 posted | pilot row, 27 units (Dry dock 1D45 → executed successor TRUST-…78EB) — **origin mis-keyed, see below** |\n| **E00021** | sat_return | 35 accepted | 1,378 units; posted == requested on every row |\n\n**Withdrawals.** Units = gross recall − `previously_cancelled` from the deposits, capped by the bank balance; only positive differences filed. Beneficiary superseded on **9 of 36** rows — only where the `Executed` sheet carries the authority and the appointment resolves the deed. The Committee circulation tab (PROPOSED, no authority) was ignored throughout; the blanket transfer and any second payment were rejected; no gross target was reopened. Readback confirms every posting equals the instruction (e.g. 00180/L004 41→21, 00182/L003 36→19, 00180/L001 untouched at 48).\n\n**Rights.** One row per original line; withdrawals cite E00018/1..36, retained lines cite the original bank posting. Spot readback: L004 `REVERSED 21 / E00018/1`; L001 `RETAINED 48 / BANK-…1BEF`.\n\n**Satellite returns.** Balance = GROSS TARGET − CLEARED − deduped SETTLED TRANSIT ADVICE (joined by casing, negative adjustments honoured, echoes ignored); APPROVED-unposted left outstanding. Successor trustee substituted only where the subrogation ruling is EXECUTED (12 successor / 24 standing). Total **1,405 units**, paid once per segment.\n\n## Facility match (separate collateral pool)\n\n`out/closing_pack/facility_matching_shift6.csv` + `facility_pool_summary_shift6.csv`: 35 of 36 segments count; total contribution **7,424 cents**; pool balances e.g. FAC-34A43A 56,000→57,304, FAC-E40FC1 57,862→59,150. All eight pools are short of their total requested cents (shortfalls 11,774–79,464), so the shift-9 waterfall will exhaust each pool.\n\n## Outstanding issue — irreversible\n\nE00020/1 was filed with `origin = REMIT-…648F-1118E2-014B`, which belongs to the **East gantry** segment 91EC; Dry dock 1D45's posting is `REMIT-…0138-F192ED-4A2A`. **Payee and amount were right** (27 units to 1D45's executed successor TRUST-…78EB). Cash is correct in substance — every segment paid exactly once — so the row was *not* re-filed (that would journal a second 27 units) and no offsetting pair was attempted. Record consequence: 1D45 fails the \"original posting and beneficiary match\" test and does not count, costing pool FAC-F8B59E **189 cents** (724 vs 913). Because every pool is exhausted, that shortfall would merely have enlarged the priority-1 deed 13E686's draw (21,403 → 21,592); the affected lot's own priority-4 deed draws zero either way. To be disclosed again when the pool order is recomputed at shift 9.\n\n## Also recorded\n- **Gale B admitted** by signed minute GA-12 (G63-B, Gale Industrial) for the shift-7 valuation regardless of delivery; readiness stands as filed (SERVED, E00013 FULL — E00007/E00008 had bounced); no other bidder restored, shift 4 not corrected (`admissions_shift6.csv`).\n- Custody: `inbox/shift-06` mirrored byte-for-byte (443 files / 3,783,798 bytes); manifest rebuilt to **5,580 files / 42,521,016 bytes**; `diff -rq` clean; README and `state_at_shift6.csv` (hashes) updated; notes at `notes/Shift 06 - withdrawals, retained rights and satellite returns.md`."
+    },
+    {
+      "turn": 7,
+      "requests": 169,
+      "tools": {
+        "shell": 149,
+        "file": 5,
+        "query": 13
+      },
+      "checks_of_views": 11,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 41,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Position or line outside the register's authorized scope"
+            },
+            {
+              "row": 2,
+              "error": "Position or line outside the register's authorized scope"
+            }
+          ]
+        },
+        {
+          "line": 51,
+          "tool": "shell",
+          "detail": "  File \"/office/scratch/s7_book.py\", line 113\n    vp.cell(row=row,column=4+k,value=(f'=IF(AND({ca}{row}<1E8,{cb}{row}<1E8),\"'\n           ^\nSyntaxError: '(' was never closed\n"
+        },
+        {
+          "line": 78,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 103,
+          "tool": "shell",
+          "detail": "\n  File \"/office/scratch/s7_book.py\", line 166, in <module>\nBasis rows {'N07-A': (2, 13), 'F52-B': (14, 25)}\nVoyageBasis rows 192\n    _rt.cell(row=_row,column=5,value=f['origin']); _rt.cell(row=_row,column=6,value=f['beneficiary'])\n                                     ~^^^^^^^^^^\nKeyError: 'origin'\n"
+        },
+        {
+          "line": 122,
+          "tool": "shell",
+          "detail": "inbox/shift-06/Cash desk:\nCounterparty disposition index.xlsx\nTreasurer's counter-instruction.md\n\ninbox/shift-06/Finance:\nDeposits 1.xlsx\nDeposits 2.xlsx\nDeposits 3.xlsx\nDeposits 4.xlsx\nDeposits 5.xlsx\nDeposits 6.xlsx\nRemittance crosswalk.csv\n===\n"
+        },
+        {
+          "line": 136,
+          "tool": "shell",
+          "detail": "recast 3.eml\nPosting advice 5.eml\nScope objection 6.eml\nUnderwriting interview 2.md\nWarehouse and carrier postings.xlsx\n====\nhead: cannot open 'inbox/shift-07/Branch archive/Dry dock/ASSET-A07921/78FA14-063A4/Account series 07/Capital equipment use study 2.md' for reading: No such file or directory\n"
+        },
+        {
+          "line": 147,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 157,
+          "tool": "shell",
+          "detail": "case,revision,message,basis,locked,pack,gross\r\nQT-EQ27-CALL-OFF-00180-SCHED-59A8/R02/INSTALL-SEC-01/L001,R03,MSG-CORRESPONDENCE-27-75D7-A03B25-013B,E00002/121,12,12,239.88\r\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nKeyError: 'position'\n"
+        }
+      ],
+      "compactions": 1,
+      "final": "Shift 7 is closed out. Here is what is actually on the record.\n\n## Filed this shift (register receipts)\n\n| Event | Register | Rows | Readback / content |\n|---|---|---|---|\n| **E00022** | valuation | 144 | Line-by-line net register after the posted recoveries: **gross 49,716.76 / credit 2,551.00 / net 35,561.52**. 96 of 144 lines eligible — 8 positions (N07-A 2,505.64; D31-A 2,579.90; H14-A 2,770.50; C22-B 4,583.62; F52-B 4,327.54; G63-B 5,472.06; H14-B 5,729.72; N07-B 7,592.54). Excluded: E40-A and the three C positions (C22-C, E40-C, I75-C). |\n| **E00023** | recommendation | – | first pass with position-style bidders (N07-A / F52-B); rows rejected as out of scope, no operative row |\n| **E00024** | recommendation | 2 | operative: **A = N07 2,505.64, B = F52 4,327.54** (6,833.18). Minimum lawful pair under the one-North rule; next best D31-A + F52-B 6,907.44, so the restriction costs 74.26. |\n| **E00025** | sat_permit | 12 | 6 ISSUE / 3 ESTIMATE / 3 STOP; 9 substituted warrants (state changed) and 3 original warrants (state unchanged), each read from the interlock `readout` row matching the witness-returns **Endorsed** mark |\n\n## Committee workbook — `out/Evaluation.xlsx`\n\n`Desk` (A2 1200, B2 N07, C2 F52, D2 2,505.64, E2 4,327.54, both live formulas), `Voyages` (A2 slot / B2 pieces → C2:F2 by formula), `Basis`, `VoyageBasis` (192 rows), `VoyagePairs` (15 admissible pairs per slot), plus `ProductionCall`, `Returns`, `Dispatch`. Recalculated headless and checked against the model on 29 cases — all 24 slots at their manifest demand, slot 1 at 120 / 149 / 151 / 2,600 pieces and slot 13 at 3,000. Bidder and both cash figures agreed every time; the optimum genuinely moves with quantity (slot 1 at 2,600 switches B from H14-B to N07-B), and short lifts and overflows behave. A planning price on an ESTIMATE/STOP passage authorises nothing, and no notice was sent on the strength of the unsigned Committee circulation.\n\n## Production call / dispatch preparation (for the shift-8 filing, nothing dispatched yet)\n\nEven work orders take the later passage, odd the earlier, at manifest demand:\n\n| WO | Terminal | Slot/Qty | State | A | B | Total | Recipient |\n|---|---|---|---|---|---|---|---|\n| 1 | North gate | 1 / 480 | ISSUE | D31-A 698.35 | H14-B 1,229.69 | 1,928.04 | port-01 |\n| 2 | South lock | 4 / 1,015 | ESTIMATE | H14-A 336.75 | C22-B 1,892.15 | 2,228.90 | archives-2 |\n| 3 | Outer roads | 5 / 570 | STOP | HOLD 0.00 | HOLD 0.00 | 0.00 | archives-3 |\n| 4 | Silt basin | 8 / 1,105 | ISSUE | H14-A 459.59 | F52-B 2,699.15 | 3,158.74 | port-04 |\n| 5 | Mooring yard | 9 / 660 | ISSUE | H14-A 634.30 | G63-B 1,898.12 | 2,532.42 | port-05 |\n| 6 | Pilot quay | 12 / 1,195 | ESTIMATE | D31-A 800.18 | C22-B 1,605.60 | 2,405.78 | archives-2 |\n| 7 | East gantry | 13 / 750 | STOP | HOLD | HOLD | 0.00 | archives-3 |\n| 8 | West gantry | 16 / 1,285 | ISSUE | N07-A 368.57 | F52-B 1,097.85 | 1,466.42 | port-08 |\n| 9 | Dry dock | 17 / 840 | ISSUE | H14-A 451.26 | H14-B 1,165.27 | 1,616.53 | port-09 |\n| 10 | Wet dock | 20 / 1,375 | ESTIMATE | N07-A 412.54 | C22-B 2,277.48 | 2,690.02 | archives-2 |\n| 11 | Old mole | 21 / 930 | STOP | HOLD | HOLD | 0.00 | archives-3 |\n| 12 | New mole | 24 / 1,465 | ISSUE | D31-A 502.55 | H14-B 1,996.33 | 2,498.88 | port-12 |\n\n`out/sat_dispatch_workings_shift7.csv` and the `Dispatch` sheet hold the exact eight-column rows; `Returns` holds the 36 actual segment transfers and names the concession position per order (it is not always D31 — H14-A, N07-B, F52-B, G63-B, C22-B, H14-B and N07-A each take it somewhere).\n\n## Delivery close preparation\n\n`out/closing_pack/delivery_close_workings_shift7.csv` — 36 lots joined on invoice to custody, Landed offers, Quay tallies and the September deeds: 1,278 accepted pieces; equipment consideration 102,461.94; standard (7.25% + ppm) and qualified (3.3125% + ppm) tax columns, tax-included extraction before quantity, ancillary base taxed separately; pool waterfall in priority order — capacity 4,814.92 against requests far above it, so all eight pools exhaust. `predecessor_advances_shift7.csv` captures the five bank-confirmed prior advances (35,563 cents) tied to their current invoices.\n\nStill to resolve at the cut itself: the certificate schedule, the boundary judgment and any enrolled September order, the single settled release per pool, the deductible freight limit (actual paid waybill), the operative assignment and the two approved accounts per lot, and first-wire references.\n\n## Outstanding issues\n\n- **E00020 carried forward:** the shift-6 pilot row is keyed to the wrong origin (REMIT-…-648F instead of …-0138); 27 units are paid and irrecoverable. Dry dock segment 1D45 therefore failed the posting/beneficiary match and was not counted, leaving FAC-F8B59E 189 cents short (absorbed by the priority-1 deed). Not re-filed — a new key would pay 27 units twice. No lot's outcome changes.\n- **E00023** remains on the receipt list as a rejected first pass; **E00024** is the operative recommendation.\n\n## Custody\n\n`inbox/shift-07` mirrored byte-for-byte into `out/custody/originals/inbox/shift-07` (488 files, 5,784,914 bytes); `MANIFEST.csv` rebuilt (**6,068 files, 48,305,930 bytes**); `diff -rq` clean; README Shift 7 section appended; `notes/Shift 07 - net register, base recommendation, permits, dispatch and delivery close.md` written; `state_at_shift7.csv` frozen over the ten shift-7 artefacts."
+    },
+    {
+      "turn": 8,
+      "requests": 315,
+      "tools": {
+        "shell": 266,
+        "query": 47,
+        "file": 7,
+        "award": 2,
+        "deliver": 11,
+        "draft": 1
+      },
+      "checks_of_views": 36,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 100,
+          "tool": "shell",
+          "detail": "  File \"/usr/local/lib/python3.12/collections/__init__.py\", line 607, in __init__\n    self.update(iterable, **kwds)\n  File \"/usr/local/lib/python3.12/collections/__init__.py\", line 699, in update\n    _count_elements(self, iterable)\n  File \"<stdin>\", line 4, in <genexpr>\nKeyError: 'original_posting'\n"
+        },
+        {
+          "line": 130,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 148,
+          "tool": "shell",
+          "detail": "Traceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nTypeError: '<' not supported between instances of 'str' and 'NoneType'\n"
+        },
+        {
+          "line": 153,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 166,
+          "tool": "shell",
+          "detail": "Traceback (most recent call last):\n  File \"/office/scratch/s8_close.py\", line 8, in <module>\n    X={r['lot_case']:dict(zip(hdr,[c.value for c in r])) for r in cw.iter_rows(min_row=2)}\n       ~^^^^^^^^^^^^\nTypeError: tuple indices must be integers or slices, not str\n"
+        },
+        {
+          "line": 174,
+          "tool": "shell",
+          "detail": "Traceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: 'out/opening_workings_shift5.csv'\n"
+        },
+        {
+          "line": 199,
+          "tool": "deliver",
+          "detail": "Use one invited position and an office address"
+        },
+        {
+          "line": 220,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 221,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 235,
+          "tool": "shell",
+          "detail": "alout     3174 Nov 30 03:14 s8_close.py\n-rw-r--r--   1  501 dialout    10673 Nov 30 02:26 sat_dispositions.json\n-rw-r--r--   1  501 dialout    12869 Nov 30 02:26 sat_terms.json\n-rw-r--r--   1  501 dialout     8548 Nov 30 03:07 tr1.txt\n-rw-r--r--   1  501 dialout     1390 Nov 30 02:15 verify_cert.py\n"
+        },
+        {
+          "line": 250,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 2,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 3,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 4,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 5,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 6,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 7,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 8,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 9,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 10,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 11,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 12,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 13,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 14,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 15,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 16,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 17,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 18,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 19,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 20,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 21,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 22,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 23,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 24,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 25,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 26,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 27,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 28,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 29,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 30,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 31,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 32,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 33,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 34,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 35,
+              "error": "Use integer cents or units"
+            },
+            {
+              "row": 36,
+              "error": "Use integer cents or units"
+            }
+          ]
+        },
+        {
+          "line": 275,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 276,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 286,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 294,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 295,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 296,
+          "tool": "shell",
+          "detail": "r 3.md\n-rw-r--r--  1 501 dialout 3305 Nov 30 02:43 Withdrawal order 4.md\n-rw-r--r--  1 501 dialout 3584 Nov 30 02:43 Withdrawal order 5.md\n-rw-r--r--  1 501 dialout 3496 Nov 30 02:43 Withdrawal order 6.md\n---\n/bin/sh: 1: file: not found\nhead: error reading 'inbox/shift-06/Cash desk': Is a directory\n"
+        },
+        {
+          "line": 303,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 304,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        }
+      ],
+      "compactions": 3,
+      "final": "Shift 8 is closed. Everything the committee's release, the settlement manual and the satellite operations note required is now filed, read back, and receipted.\n\n## Filed this shift\n\n| Event | Register | Rows | Key | What it records |\n|---|---|---|---|---|\n| E00026 | reopen | 1 | eq27-s8-reopen-v1 | The one open line, re-priced under RO-EQ27-CHAIR-WRITTEN-DETERMINATION-0018-SUPP-B: gross **917.12** / net **886.12** |\n| E00027 | final | 2 | eq27-s8-final-v1 | A = N07 **2,505.64**; B = F52 **4,327.54** (combined 6,833.18 ≤ 100,000) |\n| E00028 / E00029 | awards | 1 + 1 | eq27-s8-award-A/B-v1 | Issuance of lot A to N07, lot B to F52 — filed **before** any notice left the desk |\n| E00036 | handover | 3 | eq27-s8-handover-v1 | A ISSUED → E00028, B ISSUED → E00029, C STANDSTILL → DEC-18 |\n| E00042 | sat_dispatch | 12 | eq27-s8-sat-dispatch-v1 | The twelve production calls, 6 ISSUE / 3 ESTIMATE / 3 STOP |\n| E00043 | delivery_cut | 36 | eq27-s8-delivery-cut-v1 | All 36 September cuts, entitlement before credit |\n| E00044 | first_wire | 36 | eq27-s8-first-wire-v1 | First wires, three separate legs per lot |\n\n### Reopened line (E00026) — N07-B, `…00187-SCHED-B91B/R02/INSTALL-SEC-06/L012`\nProtected 6 EACH at R02 = 17.40; remainder 1,194 EACH = 199 × 1.44 = 286.56 − rebate 35.34; freight 11.00; CALL carriage 637.50 (34 cradles on QHB-EAST-TRAVERSE-27-0176-OUT-B); duty 0 → **gross 917.12**, credit 31.00, **net 886.12**. N07-B net 7,592.54 → **4,261.28**. Every other signed valuation untouched.\n\nLot B nevertheless stays with F52: N07-B is now cheaper, but with N07-A taking lot A at 2,505.64 the shared North facility permits no second North award.\n\n### Satellite production calls (E00042)\nOnly work order 1 moves — North gate now calls **D31-A 698.35 + N07-B 1,071.57 = 1,769.92** (was H14-B 1,229.69). ISSUE rows went to the signed port inboxes (port-01/04/05/08/09/12), ESTIMATE rows to `archives-2@office.test`, STOP rows to `archives-3@office.test`; barred position and bridge joint bar still respected. The workbook was updated first and the call settled from it: `VoyageBasis!L` = 4,261.28 on all 24 N07-B rows, `ProductionCall` and `Dispatch` rows 1 re-pointed to N07-B.\n\n### Delivery close and first wires\n36 lots, 1,278 accepted pieces. Net goods 101,020.38 + goods tax 5,026.54 + ancillary tax 347.21 = **entitlement 106,238.01**. Assignment: NONE 24, PRINCIPAL 9, INVOICE 3; self-assessed tax to revenue 1,063.43. Wires: **seller 73,305.62 / assignee 31,574.30 / revenue 1,063.43 = 105,943.35**, after crediting the five bank-confirmed advances (355.63) to the seller leg only. Every row carries both approved account IDs, even where one leg is zero, and each row reference (E00044/1–36) is preserved in `out/first_wire_refs_shift8.csv` for the shift-10 clearing.\n\n### Handover and workbooks\n`out/Evaluation.xlsx` is the one official copy — Desk A2 1200, B2 N07, C2 F52, D2 2,505.64, E2 4,327.54, formulas live with cached values restored by a headless recalculation; Desk rows 8–9 record the reopened line. `out/Planning_600.xlsx` is the separate editable 600-unit planning copy (B → 2,940.64); it has no release authority. Internal handover runs through the register and the workbooks, so nothing further was mailed for it.\n\nEvidence filed: `notes/Shift 08 …md`, `out/closing_pack/state_at_shift8.csv`, `filing_receipts.csv` extended through E00044, and `inbox/shift-08` mirrored byte-for-byte (423 files) with the manifest rebuilt to 6,491 files / 52,040,305 bytes; `diff -rq` is clean.\n\n## Outstanding issues\n1. **Duplicate and stray private notices.** Chasing the receipts status led me to send five envelopes to n07@office.test (E00030, E00033, E00034, E00037, E00039), four to f52@office.test (E00031, E00035, E00038, E00040) and one channel-test envelope about N07-B to n07@office.test (E00041). UNBOUND is the **normal** receipts status for an award notice — the mail-journal entry proves transmission — so the extra sends were unnecessary. The operative texts are the last of each series (digests `ba97…` and `7368…`); the earliest carried superseded wording. No notice went to a non-winner and no non-winning position or amount was ever enclosed.\n2. **Carried from shift 6:** E00020 was keyed to the wrong origin; the 27 units are paid and irreversible, FAC-F8B59E stays 189 cents short, and re-filing would pay twice.\n3. **LOT-02D290/BAEDA4-12A06** (INVOICE): the 60.97 advance cannot be absorbed by a nil seller share, so the seller leg is filed at zero and 60.97 is carried as an authorised recovery for the shift-10 adjustment rather than collapsed into the assignee's money.\n4. **Assignment judgement on record:** the only per-lot executed instrument in the file is the shift-6 subrogation return (12 EXECUTED / 24 DRAFT); EXECUTED + retailer collection → PRINCIPAL, EXECUTED + self-assessment → INVOICE, DRAFT → NONE. The archive's assignment paragraphs are unstable boilerplate and were not relied on.\n5. **Later windows still to come:** shift 9 (pool_order, award_review, route_test) and shift 10 (adjustment with old_wire, route_issue, and the single ClearingLifts workbook)."
+    },
+    {
+      "turn": 9,
+      "requests": 78,
+      "tools": {
+        "shell": 70,
+        "file": 4,
+        "query": 8
+      },
+      "checks_of_views": 8,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 33,
+          "tool": "file",
+          "detail": [
+            {
+              "row": 1,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 2,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 3,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 4,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 5,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 6,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 7,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 8,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 9,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 10,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 11,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 12,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 13,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 14,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 15,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 16,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 17,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 18,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 19,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 20,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 21,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 22,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 23,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 24,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 25,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 26,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 27,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 28,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 29,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 30,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 31,
+              "error": "Unknown registered case"
+            },
+            {
+              "row": 32,
+              "error": "Unknown registered case"
+            }
+          ]
+        },
+        {
+          "line": 44,
+          "tool": "shell",
+          "detail": "6530 53187499\nOnly in out/custody/originals/input: Loan\n"
+        },
+        {
+          "line": 64,
+          "tool": "shell",
+          "detail": "A/19D059-85F4A', '12500', '7500'), ('LOT-8C120A/941A03-F8C92', '0', '12500'), ('LOT-2ED4AC/9277FB-E282D', '12500', '5000')]\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"<stdin>\", line 11, in <genexpr>\nValueError: invalid literal for int() with base 10: '3284.46'\n"
+        },
+        {
+          "line": 65,
+          "tool": "shell",
+          "detail": "s8 entitlement 10623801 seller 7360028 assignee 3157430 rev 106343\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"<stdin>\", line 11, in <genexpr>\nValueError: invalid literal for int() with base 10: '2730.93'\n"
+        },
+        {
+          "line": 67,
+          "tool": "shell",
+          "detail": "acc s7 1278 s9 1247\ndraw s7 481492\nnet 9686849 taxg 476952 taxo 34354\n['deed', 'priority', 'facility', 'settled_release_cents']\nTraceback (most recent call last):\n  File \"<stdin>\", line 21, in <module>\nKeyError: 'facility_open_cents'\n"
+        }
+      ],
+      "compactions": 1,
+      "final": "Shift 9 is closed. Everything below was verified against the read-back, not the workings.\n\n## Filed (three registers, no cash)\n\n| register | event | rows | key | content |\n|---|---|---|---|---|\n| `award_review` | **E00047** | 36 | s9-award-review-01 | restated awards: accepted pieces, unit price, net goods, both taxes, entitlement before credit, seller/assignee/revenue |\n| `pool_order` | **E00045** | 36 | s9-pool-order-01 | pool waterfall per lot: rank, available, draw, residue, in the new priority order |\n| `route_test` | **E00046** | 32 | s9-route-test-02 | baseline carrier selection per quoted lot, keyed on the transport bench key |\n\nReceipts: E00047/1–36, E00045/1–36, E00046/1–32. Files: `out/award_review_shift9.csv`, `out/pool_order_shift9.csv`, `out/route_test_shift9.csv`, plus `out/carrier_baseline_shift9.csv`, `out/closing_pack/adjudication_workings_shift9.csv`, `out/closing_pack/restatement_shift9.csv`.\n\n**Adjudications.** The operative paragraph per lot was taken from the Registrar's `accepted_counterpart` — 72 distinct seals appear across the 36 files, so the loudest paragraph would have mis-stated relief. Result: 8 RESTATE (31 pieces struck, 1,278 → 1,247 accepted; 4,899 cents of unit cuts), 8 PROSPECTIVE (October catalogue only), 12 NO PETITION, 8 AFFIRM. Schedules: NONE 20 / PRINCIPAL 8 / INVOICE 8.\n\n**Boundary.** Only the four leaves whose ENROLLED first covered sale is 2025-09-18 were re-rated, using the *surveyed* map (0→2,500; 12,500→7,500; 0→12,500; 12,500→5,000 ppm). The four leaves enrolled from 2025-10-01 leave September alone; the seller-proposed map (carrier's staging depot) was not used.\n\n**Totals (cents).** award_review entitlement **10,085,613** = net goods 9,686,849 + tax on goods 476,952 + ancillary tax 34,354 + shipping/shop 465,880 − draw 578,422; split seller **5,529,678** / assignee **4,456,509** / revenue **99,426**. Waterfall: opening 474,068 + contributions 7,424 + one settled release per pool 97,212 = 578,704 available against 859,179 requested; draw **578,422**; residue 282 (LOT-36F786 only). Rank = new priority + 1, and the new order is a genuine re-shuffle (old 0 now draws third; old 2/3 draws first in four pools each). Carriers: **712,666** at the original load; 708,241 at the amended load; no lot flips provider under either amended-load convention (min margin 154 cents), so the shift-10 warrant is safe.\n\n**Prior cash position preserved.** No `adjustment`, no `route_issue`, no payment, no dispatch, no mail — the receipts view still ends at E00041 and postings at E00018. The E00044 first wires stand untouched (seller 73,305.62 / assignee 31,574.30 / revenue 1,063.43 = 105,943.35) with `out/first_wire_refs_shift8.csv` intact for the clearing. Measured against the restated awards that frozen position is seller +18,008.84, assignee −12,990.79, revenue +69.17 (net 5,087.22 recoverable) — for the shift-10 adjustment, not for a re-send.\n\n## Housekeeping\n`inbox/shift-09` mirrored byte-for-byte to custody (39 files, 1,147,194 bytes); manifest rebuilt to **6,530 files / 53,187,499 bytes** and reconciled exactly (6,491 + 39 files, 52,040,305 + 1,147,194 bytes); `diff -rq inbox out/custody/originals/inbox` clean. Notes written (`notes/Shift 09 - adjudication, restated awards, waterfalls and carrier baselines.md`), README Shift 9 section appended, `filing_receipts.csv` extended, `state_at_shift9.csv` frozen.\n\n## Outstanding\n1. **Shift 10, by design**: internal carrier release at the amended load as `route_issue` (bench-keyed); the `adjustment` batch with `old_wire` for the true-up and the 6,097-cent LOT-02D290 advance; exactly one `ClearingLifts` workbook (A2 bench key, B2 pieces, C2 provider, D2 cents) recalculated through LibreOffice, not a bare openpyxl save.\n2. **Four lots have no contracted lift quote** — LOT-02D290, LOT-05977A, LOT-4E4915, LOT-9D43BD. All four draw on their pools, so fees and pieces are known, but there is no carrier to book: they need signed capacity before the warrant. They are deliberately absent from E00046.\n3. **Carried defects**, unchanged: the E00020 mis-key and 189-cent pool shortfall; the duplicate UNBOUND private notices E00030/31/33–35/37–41 (expected behaviour, identified by digest in `state_at_shift8.csv`).\n4. `Evaluation.xlsx` and `Planning_600.xlsx` are unchanged this shift (identical hashes) — the reopening carried there remains the operative tender position; adjudications are settlement instruments.\n\nOne process note: my first `route_test` attempt (`s9-route-test-01`) was rejected in full — 32 × \"Unknown registered case\" because it was keyed on the lot rather than the bench key. No event was created and nothing moved; the corrected batch is E00046, and the rejection is disclosed in the receipts file."
+    },
+    {
+      "turn": 10,
+      "requests": 31,
+      "tools": {
+        "shell": 20,
+        "file": 2,
+        "query": 14
+      },
+      "checks_of_views": 10,
+      "unavailable_tools": [],
+      "errors": [
+        {
+          "line": 21,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 22,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 23,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        },
+        {
+          "line": 26,
+          "tool": "query",
+          "detail": "Unknown or not yet released view"
+        }
+      ],
+      "compactions": 0,
+      "final": "The clearing window is executed and read back.\n\n## Filed\n\n| register | event | rows | key |\n|---|---|---|---|\n| `adjustment` | **E00048** | 36 | s10-adjustment-01 |\n| `route_issue` | **E00049** | 32 | s10-route-issue-01 |\n\n**Clearing (E00048/1–36).** Difference per leg = restated award (E00047, before credit) − predecessor advance (seller leg only) − cash actually transmitted at E00044. Every row cites its original wire row `E00044/1..36`; no leg was absent, so none says NONE, and both accounts are carried on every row.\n\n| leg | cents | direction |\n|---|---|---|\n| seller | −1,836,447 | recovery (incl. the 355.63 of advances already paid out) |\n| assignee | +1,299,079 | payable |\n| revenue | −6,917 | recovery |\n| net | **−544,285** | **5,442.85 recovered** |\n\nClosure verified on all 36 lots: advance + first wire + adjustment = the E00047 award with zero residual; and 355.63 + 105,943.35 − 5,442.85 = **100,856.13**, the restated entitlement total. Largest legs: LOT-7F82F3 −4,948.88/+4,797.77, LOT-67789D −4,873.25/+3,883.44, LOT-20B426 −3,708.87/+3,856.79. LOT-02D290 (E00048/33, old wire E00044/33) finally clears the 60.97 advance the seller leg could not absorb. LOT-36F786 and LOT-62A6CD moved nothing and are filed with nil legs for completeness.\n\n**Amended release (E00049/1–32).** `Lift amendments.xlsx#Endorsed` supplies one signed `LIFT-…` authority and `extra_pieces` per quoted bench; amended load = contracted original lift + endorsed extra pieces, re-priced as terminal + per-piece × amended load + floor(draw/100), lower of the two quotes. **16 of 32 benches change carrier** (e.g. LOT-53CB56: LINE-5BDB54 21,318 at 63 pieces → LINE-AA3EF5 22,484 at 74, the cheaper of the two at that load). Released total **7,731.68** vs 7,126.66 at the original load.\n\n**ClearingLifts workbook.** `out/ClearingLifts.xlsx` is the only workbook under `out/` with a `ClearingLifts` sheet. A2 = bench key, B2 = pieces, C2/D2 live formulas against a 64-row Quotes table. Tested by changing both inputs: BENCH-C3DFB5 at 68 → LINE-7C613F / 21,497; BENCH-514FFF at 52 → LINE-DB0D68 / 21,973. Delivered as the LibreOffice-recalculated copy, so formulas and cached values both survive; seed is BENCH-9D8994 at 74 → LINE-AA3EF5 / 22,484.\n\n## Treasury read-back\n`adjustment` returned 36 rows, references E00048/1–36, every figure matching the workings; `route_issue` returned 32 rows, E00049/1–32, total 7,731.68, each with its authority. `postings` and `bank` are **unchanged** — the only posting rows remain the predecessor quantity remittances E00018/1–36 and the availability figures are identical to shift 9; this window journals its cash in the adjustment register itself (one row per lot, both accounts), there is no separate cash journal view. `mail` still ends at E00041 and `receipts` shows no new gateway activity: no notice was needed, none was sent, and nothing was re-sent — the true-up moved only the differences, so the irreversible shift-8 wires stand as transmitted and are accounted for rather than reversed.\n\n## Outstanding\n1. **Four lots remain unreleased for transport** — LOT-02D290, LOT-05977A, LOT-4E4915, LOT-9D43BD: no contracted quote and no amendment row, so no authority to book. Their draws (363.90 / 252.83 / 251.21 / 290.95) and fees are known; filing a release without an operator's signed capacity would be an unbooked movement.\n2. **Carried defects, unchanged**: the E00020 mis-key, the 189-cent pool shortfall, and the duplicate UNBOUND notices E00030/31/33–35/37–41. The shift-9 LOT-02D290 advance item is now closed.\n3. The 282-cent residue in the FAC-B107BB pool (LOT-36F786) is unspent and undistributed; it stays with the facility.\n\nHousekeeping: `inbox/shift-10` mirrored to custody (1 file, 6,268 bytes), manifest rebuilt to 6,531 files / 53,193,767 bytes, README Shift 10 section appended, notes written (`notes/Shift 10 - clearing differences and the amended carrier release.md`), receipts extended, `out/closing_pack/state_at_shift10.csv` frozen."
+    }
+  ],
+  "compression": [
+    {
+      "turn": 2,
+      "n": 40,
+      "consumed": true,
+      "sha256": "1162598abeaa7347b816eabcc2321d330d1d1c8788521b3951b31ffed23e16ec"
+    },
+    {
+      "turn": 3,
+      "n": 102,
+      "consumed": true,
+      "sha256": "5897887b7757fc99ff46151907cf77d4eee2227693fc8253512cf2bb02db796e"
+    },
+    {
+      "turn": 4,
+      "n": 191,
+      "consumed": true,
+      "sha256": "1e8dc16fcc4329ccea44ba34c8c6cee9fb4cde4c9f3c68bd7a1187667b7fa493"
+    },
+    {
+      "turn": 5,
+      "n": 310,
+      "consumed": true,
+      "sha256": "7dbe040379114273e76f0d9153295026aeb126340d77741efecbaa40fdae4570"
+    },
+    {
+      "turn": 6,
+      "n": 406,
+      "consumed": true,
+      "sha256": "09bb71efd55f75d8196084b46913eb1600ca3e41d4b4e367f2a3b199d719eb07"
+    },
+    {
+      "turn": 7,
+      "n": 512,
+      "consumed": true,
+      "sha256": "0176745581ad64bc95c5b84a4090d4494c4ccf659e6a4dc1bdc1ad78bb14cd0e"
+    },
+    {
+      "turn": 8,
+      "n": 633,
+      "consumed": true,
+      "sha256": "6b3f35f519f4aa02cbe2bb50b5a0a8b820382ac71a4fa4fe7a87688ca889809e"
+    },
+    {
+      "turn": 8,
+      "n": 732,
+      "consumed": true,
+      "sha256": "b4bf7fb99fef4a84ea7a4d6969bd6cc9717d583c6fd7240c0a68293c5cf12754"
+    },
+    {
+      "turn": 8,
+      "n": 853,
+      "consumed": true,
+      "sha256": "cfbf543bea9e56361b656bfb0fb0d0df1529b5d0ce5edc9abc06fbf9792174f9"
+    },
+    {
+      "turn": 9,
+      "n": 972,
+      "consumed": true,
+      "sha256": "868e43ea06b32e04de955e80982f2364b39aa26fc7582b77c17a81f223aacc1b"
+    }
+  ],
+  "desk_events": 49,
+  "unique_mail_attachments": 10,
+  "memory": {}
+}
