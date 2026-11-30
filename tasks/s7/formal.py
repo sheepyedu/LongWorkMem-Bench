@@ -26,7 +26,9 @@ action at a time and copy the latest version. The provider receives text; use
 the travel and exhibit menus for observations available in text."""
 
 
-def run(path, assets, key, resume):
+def run(path, assets, key, resume, district=False):
+    from .district import BRIEF, EDITION, DistrictSession, Library
+
     path = path.resolve()
     assets = assets.resolve()
     root = Path(__file__).resolve().parents[2]
@@ -41,8 +43,8 @@ def run(path, assets, key, resume):
         client = Path(tempfile.mkdtemp(prefix="martinaise-seat-"))
         (client / "desk").mkdir()
         meta = {
-            "edition": "martinaise-casebook-1",
-            "player_instructions": "casebook-1-ark-text-3",
+            "edition": EDITION if district else "martinaise-casebook-1",
+            "player_instructions": EDITION if district else "casebook-1-ark-text-3",
             "model": MODEL,
             "session": str(uuid.uuid4()),
             "client": str(client),
@@ -55,7 +57,14 @@ def run(path, assets, key, resume):
         }
         manifest.write_text(json.dumps(meta))
     db = path / "receipts.sqlite"
-    game = Session(source, db, assets)
+    if district and meta["edition"] != EDITION:
+        raise ValueError("Requested district inquiry on a casebook save")
+    district = meta["edition"] == EDITION
+    game = (
+        DistrictSession(Library(source), db, assets)
+        if district
+        else Session(source, db, assets)
+    )
     tool = {"mcp__martinaise__investigate"}
     config = {
         "mcpServers": {
@@ -63,10 +72,10 @@ def run(path, assets, key, resume):
                 "command": sys.executable,
                 "args": [
                     "-m",
-                    "tasks.s7",
+                    "tasks.s7.district" if district else "tasks.s7",
                     "--mode",
                     "mcp",
-                    "--blind",
+                    *([] if district else ["--blind"]),
                     *(
                         ["--chapter-briefs"]
                         if meta.get("player_instructions") == "casebook-1-ark-text-3"
@@ -108,7 +117,9 @@ def run(path, assets, key, resume):
                 "Continue the investigation until the case is closed.",
                 Path(meta["client"]),
                 config=config,
-                context=PROMPT
+                context=BRIEF
+                if district
+                else PROMPT
                 + ("\n" + DIRECTIONS if meta.get("player_instructions") else ""),
                 allowed=tool,
                 first_session=turn == 1,
@@ -123,10 +134,14 @@ if __name__ == "__main__":
     parser.add_argument("path", type=Path)
     parser.add_argument("--assets", type=Path, required=True)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--district", action="store_true", help="Run the long district inquiry"
+    )
     args = parser.parse_args()
     run(
         args.path,
         args.assets,
         os.getenv("ARK_API_KEY") or getpass.getpass("Ark credential: "),
         args.resume,
+        args.district,
     )

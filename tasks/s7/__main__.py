@@ -51,7 +51,7 @@ def rpc(session, msg, *, blind=False, briefs=False):
             "serverInfo": {"name": "martinaise", "version": "1"},
         }
     elif method == "tools/list":
-        result = {"tools": [TOOL]}
+        result = {"tools": [getattr(session, "tool", TOOL)]}
     elif method == "ping":
         result = {}
     elif method == "tools/call" and msg.get("params", {}).get("name") == "investigate":

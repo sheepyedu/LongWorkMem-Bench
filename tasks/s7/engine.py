@@ -392,6 +392,10 @@ class Session:
         self.source = source
         self.log = sqlite3.connect(path, timeout=20)
         with self.log:
+            if self.log.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='district'"
+            ).fetchone():
+                raise ValueError("District save; use the district entry point")
             self.log.execute(
                 "CREATE TABLE IF NOT EXISTS run(id INTEGER PRIMARY KEY, edition TEXT, state TEXT)"
             )

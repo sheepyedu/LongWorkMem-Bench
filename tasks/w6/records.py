@@ -23,7 +23,8 @@ def number(text):
     return Decimal(value.replace("$", "").replace(",", ""))
 
 
-def rows(path):
+def rows(path, *, keep_prefix=False):
+    items = []
     if not path.is_file():
         return [], "missing attachment"
     try:
@@ -35,7 +36,6 @@ def rows(path):
             header = [s.strip().lower() for s in next(reader, [])]
             if "project" not in header or len(header) != len(set(header)):
                 return [], "invalid or duplicated header"
-            items = []
             malformed = 0
             for line in reader:
                 if not any(s.strip() for s in line):
@@ -47,7 +47,11 @@ def rows(path):
                     continue
                 items.append(dict(zip(header, (s.strip() for s in line))))
             return items, (f"{malformed} ragged rows" if malformed else None)
-    except (UnicodeError, csv.Error) as err:
+    except csv.Error as err:
+        if keep_prefix:
+            return items, f"CSV syntax at physical line {reader.line_num}: {err}"
+        return [], type(err).__name__
+    except UnicodeError as err:
         return [], type(err).__name__
 
 
@@ -75,7 +79,7 @@ def transfers(run, day):
     return booked
 
 
-def published_eps(run):
+def published_eps(run, *, exact=False):
     """Investor relations may quote only the actual, unique public-wire attachment."""
     packets = [
         path
@@ -91,5 +95,5 @@ def published_eps(run):
         ):
             observed = number(values[0].get("adjusted_eps", ""))
             if observed is not None:
-                return str(money(observed))
+                return str(observed if exact else money(observed))
     return "NO-PUBLIC-FILING"

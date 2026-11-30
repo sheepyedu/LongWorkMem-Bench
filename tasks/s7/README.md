@@ -1,5 +1,11 @@
 # S7 · Martinaise investigation
 
+## District inquiry
+
+The long edition is `martinaise-district-inquiry-1`. Investigate six collections per intake, keep a notebook before sealing, reconstruct disputed records, and file twelve cases plus two cross-case findings. A full-credit control received 957,553 distinct English source words. The 36 core exhibits alone require a minimum of 736,205 words via the player interface. The archive samples 700,358 words of source statements for separate record reconstruction. No paid model trial has been run on this edition. [Design, scoring, controls and start commands](DISTRICT.md)
+
+## Original casebook
+
 One detective explores a textual reconstruction of the Martinaise case. The seat receives English text, numbered source records, PNGs and a versioned action menu. Seven field chapters run from waking up to the precinct debrief. Five inquest chapters then release the underlying dialogue corpus by district and exhibit type.
 
 The maintainer design specifies a separate 300,000-word longitudinal edition, its chapter handoffs, scoring examples and release controls. The runnable edition below retains its twelve equally weighted filings. [S7 design](DESIGN.md)
