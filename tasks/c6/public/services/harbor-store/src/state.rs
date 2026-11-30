@@ -13,4 +13,3 @@ pub fn apply(state: &mut BTreeMap<String,String>, record: &Value) -> Result<(),S
     }
     Ok(())
 }
-

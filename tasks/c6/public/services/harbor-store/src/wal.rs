@@ -17,4 +17,3 @@ pub fn recover(bytes: &[u8]) -> Result<(u64,BTreeMap<String,String>),String> {
     }
     Ok((lsn,state))
 }
-
