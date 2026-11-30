@@ -46,7 +46,7 @@ def main(run, *, model=MODEL, url=None, key=None):
     key=key or os.environ["ARK_API_KEY"]
     with tempfile.TemporaryDirectory(prefix="rankdesk-client-") as temp:
         client=Path(temp);(client/"desk").mkdir()
-        docker("run","-d","--name",name,"--network","none","--cap-drop=ALL","--security-opt","no-new-privileges",
+        docker("run","-d","--name",name,"--network","none","--cap-drop","ALL","--security-opt","no-new-privileges",
                "--cpus","1","--memory","1250m","--memory-swap","1250m","--pids-limit","128","-e","OPENBLAS_NUM_THREADS=1",
                "-e","OMP_NUM_THREADS=1","--entrypoint","sh",IMAGE,"-c","sleep 172800",stdout=subprocess.DEVNULL)
         try:
