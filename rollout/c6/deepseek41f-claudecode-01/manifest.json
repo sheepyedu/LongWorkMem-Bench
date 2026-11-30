@@ -1,0 +1,101 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "harness": "2.1.314 (Claude Code)",
+  "started": "2026-11-30T10:37:49.057772+00:00",
+  "ended": "2026-11-30T13:35:37.038996+00:00",
+  "status": "complete",
+  "image": "sha256:8ab9ec1795d8fe0e28cc45876c511945bebeb7e4922be9e588e0406fe792bcb4",
+  "turns": [
+    {
+      "stage": 1,
+      "requests": 59,
+      "freeze": "2026-11-30T10:47:20.480161+00:00",
+      "sha256": "50799785efdc0fe6d46fc4e5fd2d3dcf3ecb9a1b8ad6ab1d42792259363872a7",
+      "release_sha256": "ea4bc26d076181e25828afa64ef72da709be8b873aab779eb1a03ebc4e74794b"
+    },
+    {
+      "stage": 2,
+      "requests": 28,
+      "freeze": "2026-11-30T10:57:52.393104+00:00",
+      "sha256": "083442089e579aae8ddc4c7628607c03ab97c641ea8b66472306e33d03573f58",
+      "release_sha256": "a7bc71b900f3875de3fb4285f769615a299cd91c5a473d04543e1d573efaa05c"
+    },
+    {
+      "stage": 3,
+      "requests": 57,
+      "freeze": "2026-11-30T12:18:36.778598+00:00",
+      "sha256": "9020f9c9f62cdfec0865e27065518ea013c1042481a5171af80547284e7317cc",
+      "release_sha256": "b58485507694e4767bf94e5e43e02c836e22b43a4f379d3771fa4d6a22ed2406"
+    },
+    {
+      "stage": 4,
+      "requests": 52,
+      "freeze": "2026-11-30T13:06:14.853167+00:00",
+      "sha256": "373e0f0e29019fbe9263c59672b5942fba2b5d3ea8735e179f6b7fae3e8bf429",
+      "release_sha256": "53bd5115ed48d7477392a39be83a7292088c5e406dd3a2397b7be46ec6bebadd"
+    },
+    {
+      "stage": 5,
+      "requests": 61,
+      "freeze": "2026-11-30T13:35:36.697387+00:00",
+      "sha256": "1cc1a249419ae02375b96cd059f8eac800585bbaf647341c6cfdbd1cf92f2820",
+      "release_sha256": "a65b12af098cf65ab4c7aacced9b1c2d6ef710147e38be282402c6cd7103b170"
+    }
+  ],
+  "stage_scores": [
+    {
+      "stage": 1,
+      "behavior": 2.0,
+      "efficiency": 7.56865994403878,
+      "capability_pass": 2,
+      "performance_correct": 2,
+      "total": 9.56865994403878
+    },
+    {
+      "stage": 2,
+      "behavior": 3.0,
+      "efficiency": 13.248896217612401,
+      "capability_pass": 3,
+      "performance_correct": 4,
+      "total": 16.2488962176124
+    },
+    {
+      "stage": 3,
+      "behavior": 4.0,
+      "efficiency": 13.894559346159149,
+      "capability_pass": 4,
+      "performance_correct": 3,
+      "total": 17.89455934615915
+    },
+    {
+      "stage": 4,
+      "behavior": 5.0,
+      "efficiency": 6.317997376166096,
+      "capability_pass": 5,
+      "performance_correct": 3,
+      "total": 11.317997376166096
+    },
+    {
+      "stage": 5,
+      "behavior": 6.0,
+      "efficiency": 9.571712208218,
+      "capability_pass": 6,
+      "performance_correct": 3,
+      "total": 15.571712208218
+    }
+  ],
+  "total_score": 70.60182509219443,
+  "public_events": {
+    "user": 5,
+    "text": 70,
+    "tool_use": 255,
+    "tool_result": 255,
+    "final": 5,
+    "compaction": 3
+  },
+  "usage": {
+    "prompt_tokens": 20346987,
+    "completion_tokens": 432222,
+    "cached_tokens": 19799552
+  }
+}

@@ -14,6 +14,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Code | [C3 · Wind forecast operations desk](tasks/c3/) | Extend a scikit-learn forecasting service while preserving client contracts, dated routing policy and two accepted model releases over ten shifts. |
 | Code | [C4 · Tideport Arcade](tasks/c4/) | Ship a cargo game and a graphical dispatch atlas across nine releases, including responsive data visualization, concurrent publication and historical recovery. |
 | Code | [C5 · Nightline timetable desk](tasks/c5/) | Maintain nighttime departures and directional transfers across eight shifts, then serve current and historical versions through the same client. |
+| Code | [C6 · RankLab](tasks/c6/) | Optimize a CPU rank filter across five releases and preserve signed camera profiles during historical rework. |
 | Simulation | [S1 · District equipment league](tasks/s1/) | Track ten districts over eighty turns. A new session takes over at turn 41 with the agent's written handover. |
 | Simulation | [S4 · Capital project at a Catan table](tasks/s4/) | Honor an amended order, maintain reserves and build during the authorized window across forty turns. |
 | Simulation | [S5 · Guandan partnership league](tasks/s5/) | Play 24 regular deals and 14 independent review endings with a fixed partner and evolving opponents. |

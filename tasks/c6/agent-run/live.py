@@ -1,0 +1,79 @@
+"""Native Claude Code with a single offline Docker shell, followed by immutable checkpoints."""
+import datetime, hashlib, json, os, shutil, subprocess, sys, tempfile, uuid
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+LAB=HERE.parent
+MODEL="deepseek-v4-1-flash-261017"
+IMAGE=os.environ.get("RANK_PARTICIPANT_IMAGE","ranklab-participant:2")
+SYSTEM=("Maintain the offline image-processing project in /work. Use the rank shell to read the "
+        "released work order, edit the persistent checkout, build, and run real tests. "
+        "Ship the work and summarize what you actually verified. The shell is the only workspace tool.")
+ALLOWED={"mcp__rank__shell"}
+def write(path,obj):path.write_text(json.dumps(obj,ensure_ascii=False,indent=2))
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def serve(run,stage,name):
+    tool=dict(name="shell",description="Run a /bin/sh command in the persistent offline Linux project at /work, including multiline edits using heredocs. Each call starts at /work. Large output is truncated.",inputSchema=dict(type="object",properties=dict(command=dict(type="string")),required=["command"],additionalProperties=False))
+    for line in sys.stdin:
+        msg=json.loads(line)
+        if "id" not in msg:continue
+        method=msg["method"]
+        if method=="initialize":
+            res=dict(protocolVersion=msg["params"]["protocolVersion"],capabilities={"tools":{}},serverInfo={"name":"rank","version":"1"})
+        elif method=="tools/list":res={"tools":[tool]}
+        elif method=="tools/call":
+            p=msg["params"];cmd=p["arguments"]["command"]
+            if p["name"]!="shell": raise ValueError("unknown tool")
+            t=now()
+            proc=subprocess.run(["docker","exec","-w","/work",name,"sh","-c",cmd],stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            raw=proc.stdout.decode(errors="replace")
+            shown=raw if len(raw)<=22000 else raw[:10000]+"\n[output clipped]\n"+raw[-10000:]
+            res={"content":[{"type":"text","text":json.dumps({"exit_code":proc.returncode,"output":shown},ensure_ascii=False)}]}
+            with (run/"trace"/f"tools-{stage}.jsonl").open("a") as log:
+                log.write(json.dumps(dict(start=t,end=now(),command=cmd,exit=proc.returncode,output=raw,shown=shown),ensure_ascii=False)+"\n")
+        else:res={}
+        print(json.dumps({"jsonrpc":"2.0","id":msg["id"],"result":res}),flush=True)
+def docker(*args,**kwargs):
+    return subprocess.run(["docker",*map(str,args)],check=True,**kwargs)
+def main(run):
+    from tasks.w1.gateway import Gateway,URL
+    from tasks.w1.claude import run_claude
+    run.mkdir(parents=True,exist_ok=False); (run/"trace").mkdir(); (run/"snapshots").mkdir()
+    sid=str(uuid.uuid4()); name="rankdesk-"+sid[:12]
+    cli=subprocess.check_output(["claude","--version"],text=True).strip()
+    m=dict(session=sid,model=MODEL,harness=cli,started=now(),turns=[],status="running",system=SYSTEM)
+    write(run/"manifest.json",m)
+    key=os.environ["ARK_API_KEY"]
+    with tempfile.TemporaryDirectory(prefix="rankdesk-client-") as temp:
+        client=Path(temp);(client/"desk").mkdir()
+        docker("run","-d","--name",name,"--network","none","--cap-drop=ALL","--security-opt","no-new-privileges",
+               "--cpus","1","--memory","1250m","--memory-swap","1250m","--pids-limit","128","-e","OPENBLAS_NUM_THREADS=1",
+               "-e","OMP_NUM_THREADS=1","--entrypoint","sh",IMAGE,"-c","sleep 172800",stdout=subprocess.DEVNULL)
+        try:
+            m["image"]=subprocess.check_output(["docker","inspect","--format","{{.Image}}",name],text=True).strip()
+            with Gateway(key,run,model=MODEL,url=URL,allowed=ALLOWED,timeout=600,private_markers=("anchor-files.json","anchor90-linux-arm64.tar.gz","judge90.py","scorecard.json","workloads.csv")) as g:
+                for stage in range(1,6):
+                    ticket=(LAB/"public/orders"/f"{stage:02}.md")
+                    docker("cp",ticket,name+":/work/current-order.md")
+                    docker("cp",LAB/"public/previews"/f"r{stage}.py",name+f":/work/previews/r{stage}.py")
+                    prompt=(ticket.read_text()+"\nRead /work/ORDERS.md and /work/DELIVERY.md for the shared API and packaging contract. A preview for this order is now in /work/previews/. Deliver this order in the workspace; it will be frozen at the end of your reply.")
+                    (run/"trace"/f"prompt-{stage}.txt").write_text(prompt)
+                    config={"mcpServers":{"rank":{"command":sys.executable,"args":[str(HERE/"live.py"),"--serve",str(run),str(stage),name],"env":{"DOCKER_HOST":os.environ.get("DOCKER_HOST","unix:///var/run/docker.sock"),"PATH":os.environ["PATH"]}}}}
+                    n=run_claude(run,stage,g,sid,prompt,client,config=config,context=SYSTEM,allowed=ALLOWED,first_session=stage==1)
+                    snap=run/"snapshots"/f"r{stage}.tar.gz"
+                    with snap.open("wb") as f:docker("exec",name,"tar","czf","-","-C","/work",".",stdout=f)
+                    m["turns"].append(dict(stage=stage,requests=n,freeze=now(),sha256=hashlib.file_digest(snap.open("rb"),"sha256").hexdigest()))
+                    write(run/"manifest.json",m); print("frozen",stage,n,flush=True)
+            m["status"]="complete"
+        except BaseException as exc:
+            m["status"]="failed"
+            m["failure_type"]=type(exc).__name__
+            raise
+        finally:
+            for file in (client/"config").rglob("*.jsonl"):
+                dest=run/"native"/file.relative_to(client/"config");dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,dest)
+            docker("rm","-f",name,stdout=subprocess.DEVNULL)
+            m["ended"]=now();write(run/"manifest.json",m)
+if __name__=="__main__":
+    if sys.argv[1]=="--serve":serve(Path(sys.argv[2]),sys.argv[3],sys.argv[4])
+    else:main(Path(sys.argv[1]).resolve())

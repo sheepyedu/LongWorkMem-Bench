@@ -22,3 +22,5 @@ description: 为长程评测设计与校准多轮代码题，包括遗留系统�
 **应用型机器学习题。** 规定真实可用的输入时间、调用接口与指标，保留参评者选择特征、预处理及估计器的空间。使用小规模 CPU 数据，按时间隔离训练、公开验证与宿主持有的正式评估目标。把模型质量、运行交付和后续回归分开核验。[SWE-Milestone 的 scikit-learn 实例](references/swe-milestone-sklearn.md)
 
 排查 C2 具体扣分时，查阅[实测与发布审计](references/c2-audit.md)。
+
+**算子优化与记忆归因。** 设计以性能计分的多轮代码题时，先验证真实旧客户端、整数组真值、计时噪声与跨版本性能回归，再解释总分差。[RankLab 的计时与轨迹审计](references/operator-performance.md)

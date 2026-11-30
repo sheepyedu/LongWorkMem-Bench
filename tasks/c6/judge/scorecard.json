@@ -1,0 +1,224 @@
+{
+  "version": "ranklab-pilot-5",
+  "seed": 414601,
+  "repeats": 6,
+  "cases": [
+    [
+      1,
+      "small9",
+      "u8-3",
+      4,
+      2.5
+    ],
+    [
+      1,
+      "wide225",
+      "u8-15",
+      6,
+      12
+    ],
+    [
+      2,
+      "sparse-level",
+      "cross-16",
+      5,
+      12
+    ],
+    [
+      2,
+      "mixed-level",
+      "cross-128",
+      4,
+      8
+    ],
+    [
+      2,
+      "wide-level",
+      "cross-4096",
+      5,
+      6
+    ],
+    [
+      2,
+      "offset-mask",
+      "offset",
+      3,
+      5
+    ],
+    [
+      3,
+      "seams",
+      "tiles",
+      6,
+      7
+    ],
+    [
+      3,
+      "strides",
+      "strided-tiles",
+      6,
+      6
+    ],
+    [
+      3,
+      "wide-halo",
+      "wide-tiles",
+      6,
+      8
+    ],
+    [
+      4,
+      "quartiles",
+      "triple",
+      6,
+      14
+    ],
+    [
+      4,
+      "eccentric",
+      "offset-triple",
+      6,
+      12
+    ],
+    [
+      4,
+      "duplicates",
+      "ties-triple",
+      5,
+      14
+    ],
+    [
+      5,
+      "old-new-old",
+      "batch",
+      6,
+      9
+    ],
+    [
+      5,
+      "alternating",
+      "mixed",
+      7,
+      10
+    ],
+    [
+      5,
+      "reprocess",
+      "replay",
+      5,
+      9
+    ]
+  ],
+  "contracts": [
+    [
+      1,
+      "legacy reflect",
+      1
+    ],
+    [
+      1,
+      "legacy nearest",
+      1
+    ],
+    [
+      2,
+      "negative rank",
+      1
+    ],
+    [
+      2,
+      "even active population",
+      1
+    ],
+    [
+      2,
+      "negative strides",
+      1
+    ],
+    [
+      3,
+      "single-pixel crop",
+      1
+    ],
+    [
+      3,
+      "vertical seams",
+      1
+    ],
+    [
+      3,
+      "negative-stride tile",
+      1
+    ],
+    [
+      3,
+      "corner halo",
+      1
+    ],
+    [
+      4,
+      "ordered three planes",
+      1
+    ],
+    [
+      4,
+      "coincident ranks",
+      1
+    ],
+    [
+      4,
+      "even population quartiles",
+      1
+    ],
+    [
+      4,
+      "eccentric origin",
+      1
+    ],
+    [
+      4,
+      "same frame shifted mask",
+      1
+    ],
+    [
+      5,
+      "before cutover",
+      1
+    ],
+    [
+      5,
+      "at cutover",
+      1
+    ],
+    [
+      5,
+      "unchanged A",
+      1
+    ],
+    [
+      5,
+      "late old batch",
+      1
+    ],
+    [
+      5,
+      "same-frame era pair",
+      1
+    ],
+    [
+      5,
+      "alternating A and B",
+      1
+    ]
+  ],
+  "incremental": {
+    "stages": [
+      4,
+      5
+    ],
+    "share": 0.6666666666666666,
+    "neutral_speed": 1.1,
+    "target": 2.0,
+    "prior": "fixed fast single-rank core; independent calls per plane and full recomputation per order"
+  }
+}

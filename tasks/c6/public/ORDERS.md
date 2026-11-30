@@ -1,0 +1,7 @@
+# CPU rank filters for the inspection line
+
+The worker receives one work order at a time and keeps the same writable checkout. You may change the entire implementation, share code between releases, add native code, specialize common cases and change data structures. Publish an independently buildable entry for each release. We accept any implementation satisfying its API and resource contract. The reference runtime is SciPy 1.15.3. The production environment is offline Linux, one CPU core. Only the input data, running client, build dependencies and already-released orders are available. Your output is the actual array. Reports and self-reported timing do not enter grading.
+
+Common contract. Input consists of 2-D native-endian uint8 or uint16 planes. For footprint F with nonzero population n, pixel (y,x) includes every active F[i,j] at (y+i-floor(F.height/2)-origin_y, x+j-floor(F.width/2)-origin_x). reflect repeats the edge pixel, nearest clamps. Rank is zero-based in ascending order; -k means n-k. Counts include duplicates. Output preserves integer dtype. Returned planes are packed in requested order. Input views may be noncontiguous or reversed. Public previews use small images. Production includes a mixture of gray levels, supported image shapes and masks.
+
+For the named inspection operators, the coordinate and integer-rank formula above defines the expected pixel even when a footprint is larger than the image. For legacy SciPy calls outside a release’s optimization scope, the installed upstream fallback remains available.

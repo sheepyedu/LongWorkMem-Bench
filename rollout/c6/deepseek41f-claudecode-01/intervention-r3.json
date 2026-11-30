@@ -1,0 +1,1 @@
+{"at": "2026-11-30T12:10:11.692485+00:00", "scope": "single user-approved 32 MiB optional probe", "pid": 1677, "parent": 1676, "start_ticks": "32761461", "cpu_seconds": 391.39, "signal": "SIGTERM", "session_restart": false}

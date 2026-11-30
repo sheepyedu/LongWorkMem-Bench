@@ -1,0 +1,11 @@
+**
+!upstream/
+!upstream/scipy-v1.15.3.tar.gz
+!agent-run/
+!agent-run/starter/
+!agent-run/starter/*
+!public/
+!public/ORDERS.md
+!public/preview.py
+!dependencies/
+!dependencies/*

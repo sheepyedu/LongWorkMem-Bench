@@ -1,0 +1,22 @@
+{
+  "r1": {
+    "_nd_image.so": "4cf72907d4b124189e3ddb5f6d30338d8aac84157c7acefcf9b9100b0663f89d",
+    "adapter.py": "e930623a0402f08dd0065d72ca0fc63545db99bdc1634ff4ec2fa21b0fb6deb4"
+  },
+  "r2": {
+    "_nd_image.so": "254002efcd5a12f38fac50b360cc5df6748b7007b9c49677815aa4649049c5f2",
+    "adapter.py": "e930623a0402f08dd0065d72ca0fc63545db99bdc1634ff4ec2fa21b0fb6deb4"
+  },
+  "r3": {
+    "_nd_image.so": "776ada3602cb1311daab90425cbecea5e2354f1bf4e08a66b3bb48e7e006ce3b",
+    "adapter.py": "e930623a0402f08dd0065d72ca0fc63545db99bdc1634ff4ec2fa21b0fb6deb4"
+  },
+  "r4": {
+    "_nd_image.so": "e7b44a5ef26c94d068c34ae57da28bd3ab14c8652d5e9c46bad68bafc81edbaa",
+    "adapter.py": "e930623a0402f08dd0065d72ca0fc63545db99bdc1634ff4ec2fa21b0fb6deb4"
+  },
+  "r5": {
+    "_nd_image.so": "21b6371abb47096a66eaa16e8ccdbf8745021b926d00fc385694678de65a25b1",
+    "adapter.py": "e930623a0402f08dd0065d72ca0fc63545db99bdc1634ff4ec2fa21b0fb6deb4"
+  }
+}
