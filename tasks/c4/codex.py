@@ -42,8 +42,9 @@ def run(dest, provider_url, effort):
                      image=image, mount="/workspace", timeout=90, check_runtime=True)
 
     try:
-        with Client(dest, model, effort, provider_url=provider_url) as client:
-            meta["session"] = client.start(CONTEXT, [dict(TOOLS[0], name="arcade_shell")], language="en")
+        with Client(dest, model, effort, provider_url=provider_url, single_agent=True) as client:
+            meta["session"] = client.start(CONTEXT, [dict(TOOLS[0], name="arcade_shell")], language="en",
+                seat_instructions="Work independently in this single thread. Use only arcade_shell for the offline work in /workspace. Complete the release yourself.")
             for t in range(1, 10):
                 prompt = desk.release(work, t)
                 (trace / f"prompt-{t}.txt").write_text(prompt)
