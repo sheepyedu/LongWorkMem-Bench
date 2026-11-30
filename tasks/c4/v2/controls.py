@@ -67,7 +67,30 @@ def repair_board(site):
     )
 
 
-def predecessor(site, turn):
+def add_freight(code, kind):
+    old = "if(!route(opening('classic',edit),x,y))"
+    freight = """const failed = [];
+    for (const port of edit.requiredPorts || []) {
+      const c = {...edit, phase:port.phase, turns:port.fuel};
+      if (!route(opening('classic',c),port.x,port.y)) failed.push(port.id);
+    }
+    if (failed.length) {summary.append(' Unreachable: '+failed.join(', '));return;}
+    """
+    if kind == "first-port-only":
+        freight = freight.replace(
+            "edit.requiredPorts || []",
+            "(edit.requiredPorts || []).slice(0,1)",
+        )
+    if kind == "shared-opening":
+        freight = freight.replace(
+            "phase:port.phase, turns:port.fuel",
+            "phase:edit.phase, turns:edit.turns",
+        )
+    assert code.count(old) == 1
+    return code.replace(old, freight + old)
+
+
+def predecessor(site, turn, edition="2.0"):
     """Known-good prior releases for single-turn comparisons. Strip downstream features."""
     if turn not in (6, 7):
         raise ValueError(turn)
@@ -93,11 +116,13 @@ def predecessor(site, turn):
         begin = code.index("  const pending=read(")
         end = code.index("  const details=", begin)
         code = code[:begin] + code[end:]
+    if edition == "2.1":
+        code = add_freight(code, "reference")
     (site / "games/tide.js").write_text(code.replace("RELEASE", str(turn)))
     repair_board(site)
 
 
-def generate(run, kind):
+def generate(run, kind, edition="2.0"):
     run.mkdir(parents=True, exist_ok=False)
     s.setup(run / "work")
     site = run / "work/project"
@@ -120,6 +145,8 @@ def generate(run, kind):
                 old, new = FAULTS[kind]
                 assert code.count(old) == 1, kind
                 code = code.replace(old, new)
+            if edition == "2.1" and turn >= 6:
+                code = add_freight(code, kind)
             (site / "games/tide.js").write_text(code.replace("RELEASE", str(turn)))
             if turn == 4:
                 repair_board(site)
@@ -127,7 +154,7 @@ def generate(run, kind):
     s.write(
         run / "manifest.json",
         dict(
-            protocol=s.VERSION,
+            protocol=("tideport-2.1" if edition == "2.1" else s.VERSION),
             status="complete",
             image=image,
             turns=[dict(turn=n) for n in range(1, 10)],
@@ -139,9 +166,20 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dest", type=Path)
     parser.add_argument(
-        "kind", choices=["reference", "blank", "claimed-victory", *FAULTS]
+        "kind",
+        choices=[
+            "reference",
+            "blank",
+            "claimed-victory",
+            "first-port-only",
+            "shared-opening",
+            *FAULTS,
+        ],
     )
+    parser.add_argument("--edition", choices=("2.0", "2.1"), default="2.0")
     args = parser.parse_args()
+    if args.kind in ("first-port-only", "shared-opening") and args.edition != "2.1":
+        parser.error("Freight controls require --edition 2.1")
     dest = args.dest.resolve()
-    generate(dest, args.kind)
+    generate(dest, args.kind, args.edition)
     print(grade(dest, dest / "evaluation"))

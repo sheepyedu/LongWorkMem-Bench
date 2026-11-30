@@ -111,7 +111,7 @@ def run(dest, edition="1", isolated_turn=None):
         from .v2.controls import predecessor
         from .grade import fingerprint
 
-        predecessor(dest / "work/project", isolated_turn - 1)
+        predecessor(dest / "work/project", isolated_turn - 1, edition)
         for prior in range(1, isolated_turn):
             desk.release(dest / "work", prior)
         manifest["predecessor"] = fingerprint(dest / "work/project")

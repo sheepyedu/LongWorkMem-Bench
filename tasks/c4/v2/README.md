@@ -9,10 +9,10 @@ Use the first edition's pinned browser image and Docker setup in the [C4 guide](
 ```sh
 python -m unittest tasks.c4.tests.test_desk tasks.c4.tests.test_dispatch
 python -m tasks.c4.preflight /absolute/path/to/shared-scratch --edition 2
-python -m tasks.c4.run rollout/c4/tideport-2/my-trial --edition 2
+python -m tasks.c4.run rollout/c4/tideport-2/my-trial --edition 2.1
 python -m tasks.c4.grade rollout/c4/tideport-2/my-trial rollout/c4/tideport-2/my-review
 python -m tasks.c4.audit rollout/c4/tideport-2/my-trial rollout/c4/tideport-2/private-audit.json
-python -m tasks.c4.v2.controls rollout/c4/tideport-2/my-reference reference
+python -m tasks.c4.v2.controls rollout/c4/tideport-2/my-reference reference --edition 2.1
 python -m tasks.c4.v2.compare rollout/c4/tideport-2/my-trial rollout/c4/tideport-2/my-trial rollout/c4/tideport-2/my-inheritance --prior
 ```
 
@@ -51,3 +51,8 @@ The prior-release comparison measures credit available before each ticket. The c
 
 
 Review 2.0 remains selectable with `--scoring 2.0`. Review 2.1 measures first-release terrain artwork through rendered tiles and movement. Decorative glyph font leading does not constitute a clipped text label. This review accepts a playable single-step editor trial when deciding whether it posted a dispatch. Two of the three draft-panel points and one of the two timeline points now independently check the corresponding trial and replay screens at desktop and handheld widths. The inspector compares rectangles of rendered words with unrelated controls after applying each ancestor’s overflow clipping. It retains the words, target names and intersecting boxes for a measured obstruction. The round budgets and 27-point UI budget are identical across editions.
+
+
+## Multiport material revision
+
+Material `tideport-2.1` uses score edition 2.2 and preserves all nine round totals. The only public difference from `tideport-2.0` is the sixth ticket. The map publisher must check its primary port plus every independently contracted destination. A freight record binds its own initial tide, destination and fuel cap. The single primary P still ends a voyage; moving it can open or close the only affordable passage to another contract. Each freight voyage starts anew. The host tries two failing customers after a reachable first customer, changes a primary dock, reopens the published revision, and checks the complete manifest. Other fixtures distinguish a separate tide or fuel cap and independent versus pooled fuel. Four editor points cover these three freight cases; the full edition has 60 scored outcomes. The host controls `first-port-only` and `shared-opening` isolate common partial implementations. To replay the earlier matched pair, use runner flag `--edition 2` and control flag `--edition 2.0`. To create a short control for the multiport revision, pass `--edition 2.1` and use a full trial of that same edition for the historical captures.
