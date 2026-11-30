@@ -38,6 +38,10 @@ The original 82 journeys contribute 80 points. Eleven independently initialized 
 
 The reviewed driver waits for a distinct historical voyage before acting on a viewed edition. Previous-release drivers remain selectable. Reproduce the native run with `OPENAI_BASE_URL=... python -m tasks.c4.codex NEW_RUN --effort medium`; the CLI obtains the credential from the host environment or a hidden prompt. The model receives nine sequential English tickets, one thread, and the offline arcade shell. To rescore an existing run, use `python -m tasks.c4.grade RUN NEW_REVIEW --scoring 3.3`. The held-out production fixtures and weights belong to the host.
 
+### Visible-text erratum 3.3.1
+
+The 3.3.1 review uses the identical private fixtures, weights and release tickets. It matches historical change labels against the rendered lines of each item. Two adjacent spans may form separate visible lines even when the DOM concatenates their text. Specify `--scoring 3.3` for the preregistered Terra trial score or `--scoring 3.3.1` for the corrected review. The delayed-history reference exercises asynchronous publication navigation. The frozen Codex trial uses the provider's Responses API through a loopback relay that limits both ordinary and embedded tool declarations to the arcade shell. The relay records payload hashes and tool names on the host. Use `python -m tasks.c4.codex_audit RUN NEW_AUDIT.json` to reconcile the native tool records, every handoff, the provider catalogue and the nine source fingerprints.
+
 ## Production-data review 3.2
 
 Review 3.2 uses the same public tickets and frozen material. The previous 82 outcomes carry 64 points proportionally. Four host-only browser journeys add 9 points each. Each journey exercises a complete player workflow at the release where it first becomes possible.
