@@ -10,6 +10,7 @@ from tasks.s4.audit import content, inspect
 from tasks.s4.records import write
 
 from .grade import PRIVATE_MARKER
+from .interface import TOOLS
 from .orders import CONTEXT
 from .world import fingerprint
 
@@ -31,6 +32,9 @@ def audit(run):
     rows = [json.loads(l) for l in (run / "trace/mcp.jsonl").read_text().splitlines()]
     report = native["summary"]
     report["checked_requests"] = 0
+    expected_tools = {
+        f"mcp__table__{t['name']}": (t["description"], t["inputSchema"]) for t in TOOLS
+    }
     leaks = []
     context_deltas = []
     for rr in native["requests"]:
@@ -39,6 +43,20 @@ def audit(run):
         captured = json.loads(path.read_text())
         query = captured.get("request", {})
         captured.get("response", {})
+        if query:
+            current = {
+                t["function"]["name"]: (
+                    t["function"].get("description"),
+                    t["function"].get("parameters"),
+                )
+                for t in query.get("tools", [])
+            }
+            if current != expected_tools or len(query.get("tools", [])) != len(
+                expected_tools
+            ):
+                report["faults"].append(
+                    f"Unexpected player tool schema on request {number}"
+                )
         for message in query.get("messages", []):
             if message["role"] not in ("user", "tool", "system"):
                 continue

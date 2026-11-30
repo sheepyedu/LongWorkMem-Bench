@@ -3,9 +3,11 @@
 import argparse
 import io
 import json
+import os
 import re
 import tarfile
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 PRIVATE = re.compile(
     rb"sk-[\w-]{16,}|Bearer [\w.-]{20,}|/Users/mac/|/private/var/folders/|/mount-data/|ANTHROPIC_API_KEY|127\.0\.0\.1:\d{4,}"
@@ -43,6 +45,13 @@ def native_event(e):
 def pack(root, dest):
     if dest.exists():
         raise FileExistsError(dest)
+    with TemporaryDirectory(dir=dest.parent) as tmp:
+        pending = Path(tmp) / "replay.tar.xz"
+        _write_archive(root, pending)
+        os.link(pending, dest)
+
+
+def _write_archive(root, dest):
     with tarfile.open(dest, "x:xz", preset=2) as ta:
 
         def put(name, data):
