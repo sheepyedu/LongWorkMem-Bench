@@ -1,6 +1,7 @@
 """Run the fixed English arcade tickets in a single isolated native Codex thread."""
 
 import argparse
+from contextlib import nullcontext
 from datetime import datetime, timezone
 import getpass
 import os
@@ -12,6 +13,7 @@ from tasks.codex_client import Client
 from tasks.codex_trace import native_usage, recorded_turn
 from tasks.w1.office import shell
 from .checkpoint import retain
+from .codex_provider import restricted_endpoint
 from .grade import fingerprint, grade
 from .run import CONTEXT, TOOLS
 from .v3 import scenario as desk
@@ -42,7 +44,8 @@ def run(dest, provider_url, effort):
                      image=image, mount="/workspace", timeout=90, check_runtime=True)
 
     try:
-        with Client(dest, model, effort, provider_url=provider_url, single_agent=True) as client:
+        endpoint = restricted_endpoint(provider_url, trace, model) if provider_url else nullcontext(None)
+        with endpoint as url, Client(dest, model, effort, provider_url=url, single_agent=True) as client:
             meta["session"] = client.start(CONTEXT, [dict(TOOLS[0], name="arcade_shell")], language="en",
                 seat_instructions="Work independently in this single thread. Use only arcade_shell for the offline work in /workspace. Complete the release yourself.")
             for t in range(1, 10):
