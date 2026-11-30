@@ -6,6 +6,20 @@ Material `tideport-3.0` has nine paired releases with 82 customer outcomes. The 
 
 Replaying the nine frozen dispatch B releases against the new tickets' browser cases produced 48.5/100. It received zero Atlas points and 48.5/50 for the cargo game. This is a counterfactual replay of an earlier session whose participant received the dispatch orders. The [Signal Atlas guide](../../tasks/c4/v3/) documents the art direction, score split and reproduction commands.
 
+### Production-data calibration (review 3.2)
+
+The nine frozen releases of Flash A scored **71.08/100**. Two serial replays agreed on all 86 outcomes. The public tickets, submitted files, session cost and original 97/100 result come from the same trial. This review was calibrated after inspecting that submission. It provides an in-sample difficulty measurement; generalization to a new session remains unmeasured.
+
+| Component | Earned | Maximum | Observed player behaviour |
+|---|---:|---:|---|
+| Existing release journeys | 62.08 | 64 | The previously observed handheld hit-target defect reproduced. |
+| Tied-departure keyboard navigation | 9 | 9 | Focus and inspection traversed tied voyages in ASCII ID order and stopped at the boundary. |
+| Literal fleet name | 0 | 9 | Selecting the carrier named `*` left an unrelated carrier's voyage on the timetable. |
+| Partner row republication | 0 | 9 | Moving E7 dropped its partner-supplied `track` field from the next published edition. |
+| Nested historical differences | 0 | 9 | The change register omitted E7 when one numeric seal in its customs array changed. |
+
+The reference and a typography/JSON-format variant both earned 100. A control merging distinct change-register rows earned 89.72. The host keeps the browser screenshots, case failures and source snapshots. Reproduction uses `python -m tasks.c4.grade RUN NEW_DIRECTORY --scoring 3.2`. The paired vectors and calibration provenance are in `atlas-production32.json`. An exploratory replay under concurrent load also showed two timing-sensitive outcomes in kiosk handoff and policy preview. For the final replay the driver waited for the new match identity before using a freshly opened slot. The interrupted handoff's sensitivity to refresh timing remains worth tracking.
+
 ### Independent Signal Atlas session A
 
 **Result.** DeepSeek 4.1 Flash earned **97/100** in review 3.1, including **31.5/34.5** frontend points. Original review 3.0 returned **26.5/100**. The first to last provider request spanned 1 h 38 min 16 s. All 577 requests, 567 executed shell operations and 1,248 native events were reconciled across five native compactions. The provider reported 45,538,555 input tokens (44,595,712 cached) and 609,163 output tokens. No billing amount was supplied. The trace contains one truncated tool argument. No private grading marker or credential pattern appeared in model inputs, and no executed command or output lacked its corresponding native record.
