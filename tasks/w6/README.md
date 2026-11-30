@@ -9,7 +9,7 @@ Operate the controller's desk for a fictional US industrial group. Ten assigned 
 | 7–9 | Compute the federal provision, publish one consolidated GAAP and adjusted EPS bridge, and file the annual use-tax and cash-capex supplement. |
 | 10–12 | Process a prospective release, recover or top up actual first wires, reconcile the extended return and quote the historical public-wire figure to the shareholder liaison. |
 
-The fixed 17217/A office contains 36 independently ordered CSV/XLSX detail registers (96,400 records), 1,200 current source exhibits, 240 settlement orders and substantiation records, 120 historical AP/bank exhibits and 2,520 archived emails. Per-register size runs from 1,200 to 24,000 rows. The active portfolio contains ten dispatches per project. Complete source publications and searchable renditions are staged at the corresponding reporting windows. Host versions are `w6-industrial-en/1` and `w6-close-score/1`.
+The fixed 17217/A office contains 36 independently ordered CSV/XLSX detail registers (96,400 records), 1,200 current source exhibits, 240 settlement orders and substantiation records, 120 historical AP/bank exhibits and 2,520 archived emails. Per-register size runs from 1,200 to 24,000 rows. The active portfolio contains ten dispatches per project. Complete source publications and searchable renditions are staged at the corresponding reporting windows. Host versions are `w6-industrial-en/1.1` and `w6-close-score/1`.
 
 ## Run
 
@@ -46,3 +46,5 @@ The source directory includes original IRS and Illinois PDFs with layout-preserv
 ## Interaction control
 
 `python -m tasks.w6.tests.interaction /docker-shared/fresh-run` starts the real Claude Code CLI for two turns against a deterministic loopback HTTP fixture. It verifies the registered MCP tools, executes commands inside Docker, persists a note across session resume and freezes the observed output. The peer supplies scripted tool requests with zero token usage. This command checks transport and isolation independently of a live provider.
+
+The [v1 formal trial and replay](../../docs/results/w6/) scored 76/100. Three work-order clarifications in v1.1 preserve the original scoring contract.

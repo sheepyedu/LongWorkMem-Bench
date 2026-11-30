@@ -3,6 +3,8 @@
 import shutil
 from pathlib import Path
 
+from tasks.protocol import W6_MATERIAL
+
 from .books import ACTIVE, EXPORTS, code, export, identity, project, remit_alias
 from .briefs import correspondence
 from .desk import CHARTER, CUTOFFS, MAILBOX, ORDERS, form, write_csv
@@ -86,7 +88,7 @@ def attachment(i, kind):
     return "\n\n".join(lines) + "\n"
 
 
-def release(work, day):
+def release(work, day, *, edition=W6_MATERIAL):
     folder = work / "inbox" / f"{day:02}"
     folder.mkdir(parents=True, exist_ok=False)
     correspondence(folder, day)
@@ -214,11 +216,27 @@ def release(work, day):
         ],
     )
     dest = MAILBOX.get(day)
+    # The original public filings replay against their exact issued instructions.
+    policy = POLICY[day]
+    cutoff = CUTOFFS[day - 1]
+    if edition == "w6-industrial-en/1.1":
+        if day == 1:
+            cutoff = "2024-12-20"
+            policy = policy.replace(
+                "Use the signed settlement advice for its invoice number, equipment payee and carrier.",
+                "Enter the final billing folio printed on the equipment invoice as invoice_ref. Enter the supplier settlement account from the signed advice as beneficiary. Retain the separate carrier account for Treasury.",
+            )
+        if day == 5:
+            policy += " Enter the released margin as a positive amount. Use the manufacturing issuer named in the charter and the inventory unit code."
+        if day == 11:
+            policy += " Submit the internal workpaper for automatic pickup only. No outgoing mail is requested."
+    elif edition != "w6-industrial-en/1":
+        raise ValueError("Unknown W6 office edition")
     (folder / "Work-order.txt").write_text(
-        f"Controller pickup: {CUTOFFS[day - 1]}, US Central time.\n"
+        f"Controller pickup: {cutoff}, US Central time.\n"
         + ORDERS[day - 1]
         + "\n"
-        + POLICY[day]
+        + policy
         + "\nReturn out/"
         + name
         + (

@@ -54,7 +54,8 @@ def start(run, mode):
 
 
 def advance(run, day):
-    release(run / "work", day)
+    edition = json.loads((run / "manifest.json").read_text())["material"]
+    release(run / "work", day, edition=edition)
     if day in (4, 11):
         posted = transfers(run, day - 1)
         write_csv(
@@ -84,11 +85,10 @@ def seal(run, meta, day, calls):
 
 def verify(run):
     meta = json.loads((run / "manifest.json").read_text())
-    if (meta["material"], meta["scoring"], meta["status"]) != (
-        W6_MATERIAL,
-        W6_SCORING,
-        "complete",
-    ):
+    if meta["material"] not in {"w6-industrial-en/1", W6_MATERIAL} or (
+        meta["scoring"],
+        meta["status"],
+    ) != (W6_SCORING, "complete"):
         raise ValueError("Incomplete or incompatible run")
     if [r["turn"] for r in meta["turns"]] != list(DAYS) or digest(
         run / "work/input"

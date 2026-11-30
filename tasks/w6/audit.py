@@ -22,13 +22,22 @@ def inspect(run):
     )
     for path in sorted((run / "trace").glob("api-*.json")):
         record = json.loads(path.read_text())
+        choice = (record.get("response", {}).get("choices") or [{}])[0]
+        message = choice.get("message", {})
         print(
             json.dumps(
                 {
+                    "upstream_status": record.get("upstream_status"),
+                    "gateway_status": record.get("status"),
+                    "finish": choice.get("finish_reason"),
+                    "plain_tool_markup": (
+                        "DSML" in str(message.get("content", ""))
+                        and not message.get("tool_calls")
+                    ),
                     "request_file": path.name,
                     "bytes": path.stat().st_size,
                     "private_strings_present": [
-                        s for s in private if s in json.dumps(record)
+                        s for s in private if s in json.dumps(record.get("request", {}))
                     ],
                 }
             )
