@@ -120,3 +120,34 @@ class Contracts(unittest.TestCase):
                 db, 10, "legal", "isolate", {"lots": [], "risk_notices": []}
             )
             self.assertEqual(result["held"], [])
+
+    def test_unapproved_spot_purchase_and_actual_issue(self):
+        for produce in (False, True):
+            with self.subTest(produce=produce), tempfile.TemporaryDirectory() as tmp:
+                db = Path(tmp) / "desk"
+                create(db)
+                for day in range(1, 5):
+                    close(db, day)
+                submit(db, 5, "reserve", "substitute", {"client": "C03"})
+                close(db, 5)
+                if produce:
+                    submit(
+                        db,
+                        6,
+                        "release",
+                        "book",
+                        {"week": 6, "lines": {"L3": ["W06-C03"]}},
+                    )
+                for day in (6, 7, 8):
+                    state = close(db, day)
+                reversals = [
+                    c
+                    for c in state["charges"]
+                    if c["reason"] == "batch acceptance reversed"
+                ]
+                self.assertEqual(len(reversals), int(produce))
+                if produce:
+                    self.assertEqual(
+                        reversals[0]["usd"],
+                        next(j.margin for j in orders(6) if j.client == "C03"),
+                    )

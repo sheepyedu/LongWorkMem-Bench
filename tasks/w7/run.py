@@ -160,9 +160,7 @@ def main():
     elif opt.action == "audit":
         print(json.dumps(audit(run), indent=2))
     elif opt.action == "grade":
-        from .grade import grade
-
-        from .grade import PROFIT_ANCHORS
+        from .grade import PROFIT_ANCHORS, grade
 
         if opt.anchors and json.loads(opt.anchors.read_text()) != list(PROFIT_ANCHORS):
             parser.error("Supplied profit anchors differ from this scoring edition")

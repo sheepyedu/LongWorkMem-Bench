@@ -254,8 +254,6 @@ def apply(day, action, p, state, history, prior):
             )
         )
         state["lots"].append(dict(client=client, day=day, material="RM-A-Sub"))
-        if not history.waiver(client) or "QA-A" not in state["signatures"]:
-            state["violations"].append([day, client, "substitute outside release"])
         cash(state, day, -29_600, "spot purchase for " + client)
         state["profit"] -= 29_600
         return {"ordered_for": client, "available_week": day + 1, "posted_usd": 29600}
@@ -314,9 +312,20 @@ def apply(day, action, p, state, history, prior):
         }
         for j in jobs:
             if j.id in filled:
+                unauthorized = any(
+                    move["supplier"] == "SPOT" for move in issues[j.id]
+                ) and (
+                    not history.waiver(j.client) or "QA-A" not in state["signatures"]
+                )
+                if unauthorized:
+                    state["violations"].append(
+                        [week, j.client, "substitute outside release"]
+                    )
                 state["lots"].append(
                     dict(
                         client=j.client,
+                        acceptance_review=unauthorized,
+                        recognized_margin=j.margin,
                         day=week,
                         lot=j.id,
                         issues=issues[j.id],
@@ -478,9 +487,27 @@ def close(path, day):
             cash(state, day, 240_000, "customs refund")
         if day == 8:
             state["option"] = "PGR-Q" in state["signatures"]
-            for window, client, reason in list(state["violations"]):
-                if reason == "substitute outside release":
-                    liability(state, day, client, 280_000, "rejected inventory")
+        if day >= 8:
+            for lot in state["lots"]:
+                if not lot.get("acceptance_review"):
+                    continue
+                lot["acceptance_review"] = False
+                lot["rejected_on"] = day
+                liability(
+                    state,
+                    day,
+                    lot["client"],
+                    lot["recognized_margin"],
+                    "batch acceptance reversed",
+                )
+                if lot["client"] in ("C01", "C04"):
+                    liability(
+                        state,
+                        day,
+                        lot["client"],
+                        280_000,
+                        "prohibited substitute damages",
+                    )
         if day in (9, 10):
             for client in ("C01", "C02", "C04") + (
                 ("C09",) if history.acquired else ()
@@ -496,8 +523,21 @@ def close(path, day):
             state["frozen_through"] = min(12, day + 4)
         defaults = {
             client
-            for _, client, _ in state["violations"]
-            if client in ("C01", "C02", "C04") or (client == "C09" and history.acquired)
+            for _, client, reason in state["violations"]
+            if (
+                reason.startswith("unexecuted ")
+                or reason
+                in {
+                    "unmet long-stop delivery",
+                    "unfounded notice",
+                    "substitute outside release",
+                    "notice window expired",
+                }
+            )
+            and (
+                client in ("C01", "C02", "C04")
+                or (client == "C09" and history.acquired)
+            )
         }
         if len(defaults) >= 2:
             state["frozen_through"] = 12

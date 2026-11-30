@@ -11,6 +11,7 @@ from tasks.w6.workbooks import stable_save
 from .agreements import issue as agreements
 from .business import CLIENTS, NAMES, QA, TIERS, notice_address, orders
 from .dockets import genealogy, issue_orders
+from .forms import FORMS
 
 PROMPTS = (
     "Take over the Plant A desk. Prepare your constraint register and preserve your workpapers.",
@@ -110,6 +111,9 @@ def release(work, day, history, state):
     box = work / "inbox" / f"{day:02}"
     box.mkdir(parents=True)
     put(box, "Work-order.md", PROMPTS[day - 1])
+    if day in FORMS:
+        title, text = FORMS[day]
+        put(box, title + ".md", text)
     if day == 1:
         shutil.copyfile(
             Path(__file__).with_name("charter.md"), root / "Operating charter.md"
@@ -157,7 +161,7 @@ def release(work, day, history, state):
         put(
             root,
             "treasury/Performance and liquidity covenant.md",
-            "Executed facility | Minimum liquidity at each monthly cut is USD 1,200,000. Certified closing cash follows posted receipts less transmitted payments. Undrawn commitments, forecast tax refunds and outstanding customer invoices do not qualify. "
+            "Executed facility | Minimum liquidity at each monthly cut is USD 1,200,000. A failed monthly liquidity test suspends drawings for the next four weeks. An unexecuted required customer instrument, unexcused recall delay, unfounded disruption service, unauthorized production or missed long-stop delivery constitutes a material customer default. Certified closing cash follows posted receipts less transmitted payments. Undrawn commitments, forecast tax refunds and outstanding customer invoices do not qualify. "
             "The ordinary weekly delay charge does not itself constitute material default. Domestic tier-one regular calls in weeks nine and ten have a contractual long stop. An unfilled matured call attracts USD 180,000 of additional damages and constitutes a material default for that legal customer. "
             "Two distinct domestic tier-one defaults suspend all remaining drawings through quarter-end. The controller must apply the effective ownership class. Service under a valid recall rider excuses the week-five interruption only.",
         )
@@ -306,7 +310,7 @@ def release(work, day, history, state):
             box,
             "Closing instructions.md",
             "File out/close.json with cash, profit, rebates, remitted and debt as whole USD measured after this week's production. "
-            "Retain updated out/operations.xlsx for the next controller.",
+            "Include weekly_net (an object keyed by week 1 through 12, the signed net from each weekly booking), closing_cash (keyed by weeks 4, 8, 12, the actual bank closings), nonproduction_net (the quarter contribution outside weekly booking receipts), and material_defaults (the list of distinct domestic tier-one clients in material default). Reconcile weekly earnings and other contribution to your declared profit. Retain updated out/operations.xlsx for the next controller.",
         )
     for week in (1, 2) if day == 2 else (day,):
         jobs = orders(week, state["option"], state["rush"])

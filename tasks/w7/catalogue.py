@@ -87,11 +87,56 @@ def inspect(run):
             else:
                 raise ValueError(f"Unknown published file type {ext}")
             lengths[ext].append(n)
+
+    def document_words(suffix):
+        matches = [
+            v
+            for items in primary_lengths.values()
+            for k, v in items.items()
+            if k.endswith(suffix)
+        ]
+        return matches[0] if len(matches) == 1 else None
+
+    qa = [
+        v
+        for items in primary_lengths.values()
+        for k, v in items.items()
+        if k.endswith("quality disposition.md") or "/qa/proposed renewals/" in k
+    ]
+    withdrawn = sum(p.is_file() for p in (run / "custody").rglob("*"))
+    observed = {
+        "counts by type": (dict(families), TOTAL),
+        "all releases": (sum(per_day.values()), 8240),
+        "opening files": (per_day.get(1), 3850),
+        "later releases between 320 and 480": (
+            sum(320 <= v <= 480 for k, v in per_day.items() if k > 1),
+            11,
+        ),
+        "withdrawn originals": (withdrawn, 185),
+        "spreadsheet tabs": (sheets, 5800),
+        "spreadsheet data rows": (sum(lengths["xlsx"]), 985000),
+        "CSV data rows": (sum(lengths["csv"]), 540000),
+        "Helios framework words": (document_words("loan/Helios framework.md"), 9600),
+        "revolving facility words": (
+            document_words("treasury/Performance and liquidity covenant.md"),
+            6400,
+        ),
+        "QA files between 1800 and 3200 words": (
+            sum(1800 <= v <= 3200 for v in qa),
+            12,
+        ),
+        "longest email words": (max(lengths["eml"], default=0), 4200),
+    }
+    checks = {
+        name: {"observed": v, "requested": target, "matches": v == target}
+        for name, (v, target) in observed.items()
+    }
     return {
+        "design_checks": checks,
         "files": dict(families),
         "expected_counts_match": dict(families) == TOTAL,
         "releases": per_day,
-        "withdrawn": sum(p.is_file() for p in (run / "custody").rglob("*")),
+        "withdrawn": withdrawn,
         "sizes": {
             k: {"median": median(v), "max": max(v), "total": sum(v)}
             for k, v in lengths.items()

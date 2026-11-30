@@ -7,7 +7,7 @@
 | W4 | 17217/A, business contract v4.6, twelve days | Counterparty receipts, customer-day fulfilment, direct and custodial settlement, letters and handover workbook |
 | W5 | 17217/A, eight controller shifts, w5-en/1 | Frozen actual and restated vault filings, cashier returns, private corrections and five Calc scenarios. [Protocol and scoring](../tasks/w5/) |
 | W6 | 17217/A, industrial close v1.3, twelve windows, scoring v3 (v1 and v1.1 replay on scoring v1, v1.2 on scoring v2) | Frozen business schedules, actual cashier postings, corporate earnings wire, annual supplement and return-to-provision reconciliation |
-| W7 | 17217/A, development contract dev5 | Twelve weekly cuts, borrowed originals, three limited query services, posted settlements and a reactive workbook. |
+| W7 | 17217/A, development contract dev6 | Twelve weekly cuts, borrowed originals, three limited query services, posted settlements and a reactive workbook. |
 | C1 | 17217/A, level 3, seven shifts | Submitted code, signed outputs, deterministic new inputs and reruns in Docker |
 | C3 | liander-shear-2024-A, ten shifts | Independently retrained forecasts, dated routing and meter eligibility, accepted receipts and two re-executed releases |
 | C4 | 17217/A, tideport-1.0, nine releases | Frozen browser clients, playable deliveries, touch/keyboard checks and cross-release archives |

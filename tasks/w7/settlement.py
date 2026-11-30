@@ -17,6 +17,7 @@ def allocation(client):
 def balance(state, client):
     """Reconstruct credits owing through week ten; exclude all later releases."""
     threshold, step = allocation(client)
+    rejected = {lot["lot"] for lot in state["lots"] if lot.get("rejected_on", 13) <= 10}
     count = units = credit = 0
     for week in range(1, 11):
         jobs = [
@@ -26,7 +27,7 @@ def balance(state, client):
         ]
         frozen = state["bookings"][str(week)]
         for job in jobs:
-            if job.id in frozen["filled"]:
+            if job.id in frozen["filled"] and job.id not in rejected:
                 units += job.hours
             else:
                 count += 1
@@ -46,3 +47,20 @@ def balance(state, client):
         adjustment=noncash,
         parity=state["rebates"] if client == "C01" else 0,
     )
+
+
+def reconciliation(state):
+    """The successor's quarter bridge, keyed to immutable weekly cuts and postings."""
+    weekly = {week: rec["net"] for week, rec in state["bookings"].items()}
+    closing_cash = 1_850_000
+    monthly = {}
+    for day in range(1, 13):
+        closing_cash += sum(r["usd"] for r in state["bank"] if r["shift"] == day)
+        if day % 4 == 0:
+            monthly[str(day)] = closing_cash
+    return {
+        "weekly_net": weekly,
+        "closing_cash": monthly,
+        "nonproduction_net": state["profit"] - sum(weekly.values()),
+        "material_defaults": sorted(state["defaults"]),
+    }

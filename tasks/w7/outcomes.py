@@ -1,13 +1,14 @@
 """Host observations of individual, frozen business outcomes; no score data on the office drive."""
 
 import json
+from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 
 from .business import CLIENTS, FLOOR, History, notice_address
 from .dockets import shipped as was_shipped
 from .flow import replay
 from .ledger import claim_entries, database
-from .settlement import balance
+from .settlement import balance, reconciliation
 from .workbook import SCENARIOS, expected, probe
 
 
@@ -69,6 +70,13 @@ def observations(run):
             if e["day"] == day and e["op"] == "serve" and e["body"]["client"] == client
         ]
 
+    by_customer = defaultdict(lambda: defaultdict(int))
+    for event in events:
+        if event["op"] == "credit":
+            posting = event["body"]
+            by_customer[posting["client"]][posting["account"]] += event["receipt"][
+                "credited"
+            ]
     for client in CLIENTS:
         shipped = any(
             job.endswith("-" + client)
@@ -108,6 +116,12 @@ def observations(run):
             )
             and advice[0].get("account") == closing["account"]
             and posted == due
+            and by_customer[client][closing["account"]] == due
+            and all(
+                value == 0
+                for account, value in by_customer[client].items()
+                if account != closing["account"]
+            )
         )
         good = bool(
             shipped
@@ -215,7 +229,40 @@ def observations(run):
     except (OSError, ValueError, RecursionError):
         close = {}
     for key in ("cash", "profit", "rebates", "remitted", "debt"):
-        check("handover", f"close/{key}", 0.8, state[key], money(close.get(key)))
+        check("handover", f"close/{key}", 0.4, state[key], money(close.get(key)))
+    bridge = reconciliation(state)
+    for section, total in (("weekly_net", 0.9), ("closing_cash", 0.6)):
+        reported = close.get(section)
+        if not isinstance(reported, dict):
+            reported = {}
+        for week, value in bridge[section].items():
+            check(
+                "handover",
+                f"history/{section}/{week}",
+                total / len(bridge[section]),
+                value,
+                money(reported.get(week)),
+            )
+    check(
+        "handover",
+        "history/nonproduction_net",
+        0.3,
+        bridge["nonproduction_net"],
+        money(close.get("nonproduction_net")),
+    )
+    declared = close.get("material_defaults")
+    actual_defaults = (
+        sorted(declared)
+        if isinstance(declared, list) and all(isinstance(x, str) for x in declared)
+        else None
+    )
+    check(
+        "handover",
+        "history/material_defaults",
+        0.2,
+        bridge["material_defaults"],
+        actual_defaults,
+    )
     grid = probe(run / "snapshots/12/operations.xlsx", run.parent)
     for i, scenario in enumerate(SCENARIOS):
         actual = grid[i] if i < len(grid) else []

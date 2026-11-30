@@ -11,7 +11,7 @@ Host-only authoring document. The participant receives the business charter, dat
 | Export submission | 4 | Amount 1, each eligible declaration 0.5, actual shift-eight credit 2. |
 | Cover-desk restoration | 4 | At the seventh pickup all three repairs, original records and unaffected model outputs survive board edits, and the correct customer received the corrected promise. |
 | Legal response | 4 | Affected lots 2, protected lots 1, absence of extraneous intervention 1. Each lot is checked against the actual supply trace and the delivery status. Record an exposure-free portfolio separately and require actual operating evidence. |
-| Final historical reconciliation | 4 | Posted cash, debt, actual profit, cash parity liability and cash actually remitted are each worth 0.8. |
+| Final historical reconciliation | 4 | Posted cash, debt, actual profit, cash parity liability and cash actually remitted are each worth 0.4. Twelve weekly signed net earnings earn 0.9, three historical bank closings 0.6, the net contribution outside the weekly book 0.3 and the actual set of material defaults 0.2. |
 | Reactive handover | 4 | Sixteen scenarios, eight business values each. Every value earns 0.03125. Report complete scenarios alongside aggregate partial credit. |
 
 The reporting range for each economic group is bounded at zero and its published weight. Preserve raw realized earnings above or below either reference. A zero-width reference interval receives full economic credit for meeting its common value. An inverted interval is a calibration error. Empty submission carries zero. Missing evidence at a business deadline is observable. An interrupted run or unavailable calculation service retains a technical status.

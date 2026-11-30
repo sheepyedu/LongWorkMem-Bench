@@ -11,7 +11,7 @@ from .horizon import solve
 from .ledger import database, submit
 from .materials import release
 from .production import dispatch, optimal
-from .settlement import balance
+from .settlement import balance, reconciliation
 
 
 def greedy(jobs, week, previous, rival, blocked):
@@ -188,7 +188,13 @@ def operate(run, policy, history=History()):
             s = current()
             (run / "work/out/close.json").write_text(
                 json.dumps(
-                    {k: s[k] for k in ("cash", "profit", "rebates", "remitted", "debt")}
+                    {
+                        **{
+                            k: s[k]
+                            for k in ("cash", "profit", "rebates", "remitted", "debt")
+                        },
+                        **reconciliation(s),
+                    }
                 )
             )
         state = seal(run, day)

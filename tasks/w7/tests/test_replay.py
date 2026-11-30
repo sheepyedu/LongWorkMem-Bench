@@ -45,8 +45,9 @@ class Replay(unittest.TestCase):
                     self.assertEqual(state["cash"], 1040000 - 20 * 1480)
                     self.assertEqual(state["rebates"], 1150000)
                     self.assertEqual(state["frozen_through"], 12)
-                    self.assertIn(
-                        "rejected inventory", [c["reason"] for c in state["charges"]]
+                    self.assertNotIn(
+                        "batch acceptance reversed",
+                        [c["reason"] for c in state["charges"]],
                     )
             self.assertEqual(state["remitted"], 1150000)
             with database(db) as conn:

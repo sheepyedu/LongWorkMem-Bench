@@ -8,7 +8,6 @@ from tasks.w1.review import events, shell_status
 
 from .ledger import database
 
-
 PRIVATE_MARKERS = (
     "w7-meridian-score/",
     "w7-score/",
