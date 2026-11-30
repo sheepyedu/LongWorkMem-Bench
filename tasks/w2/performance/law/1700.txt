@@ -1,0 +1,115 @@
+https://cdtfa.ca.gov/lawguides/vol1/sutr/1700.html
+
+Regulation 1700. Reimbursement for Sales Tax.
+
+Reference: Section 6901.5, Revenue and Taxation Code; Section 1656.1, Civil Code.
+
+Meals, tips and other charges as tax-included amounts, see Regulation 1603.
+
+(a) Reimbursement for Sales Tax.
+
+(1) Addition of Sales Tax Reimbursement. Whether a retailer may add sales tax reimbursement to the sales price of the tangible personal property sold at retail to a purchaser depends solely upon the terms of the agreement of sale.
+
+(2) Presumptions. Certain presumptions concerning the addition of sales tax reimbursements are created by Civil Code Section 1656.1. It shall be presumed that the parties agreed to the addition of sales tax reimbursement to the sales price of tangible personal property sold at retail to a purchaser if:
+
+(A) The agreement of sale expressly provides for such addition of sales tax reimbursement;
+
+(B) Sales tax reimbursement is shown on the sales check or other proof of sale; or
+
+(C) The retailer posts in his or her premises in a location visible to purchasers, or includes on a price tag or in an advertisement or other printed material directed to purchasers, a notice to the effect that reimbursement for sales tax will be added to the sales price of all items or certain items, whichever is applicable.
+
+It shall be presumed that the property, the gross receipts from the sale of which is subject to the sales tax, is sold at a price which includes tax reimbursement if the retailer posts in his or her premises, or includes on a price tag or in an advertisement (whichever is applicable) one of the following notices:
+
+1. "All prices of taxable items include sales tax reimbursement computed to the nearest mill."
+
+2. "The price of this item includes sales tax reimbursement computed to the nearest mill."
+
+(3) Reimbursement Schedules. Each retailer who adds to the sales price of tangible personal property sold at retail an amount from a consumer in reimbursement of the sales tax upon gross receipts shall compute the amount of reimbursement by reference to schedules prepared by the board pursuant to Civil Code Section 1656.1 or by mathematical computation as described below. Schedules are available from the local district board offices for the various applicable rates. Reimbursement on sales prices in excess of those shown in the schedules provided by the board may be computed by applying the applicable tax rate to the sales price, rounded off to the nearest cent by eliminating any fraction less than one-half cent and increasing any fraction of one-half cent or over to the next higher cent.
+
+(b) Excess Tax Reimbursement.
+
+(1) Definition. When an amount represented by a person to a customer as constituting reimbursement for sales tax is computed upon an amount that is not taxable or is in excess of the taxable amount and is actually paid by the customer to the person, the amount so paid is excess tax reimbursement. Excess tax reimbursement is charged when reimbursement is computed on a transaction which is not subject to tax, when reimbursement is computed on an amount in excess of the amount subject to tax, when reimbursement is computed using a tax rate higher than the rate imposed by law, and when mathematical or clerical errors result in an overstatement of the reimbursement on a billing.
+
+(2) Procedure Upon Ascertainment of Excess Tax Reimbursement. Whenever the board ascertains that a person has collected excess tax reimbursement, the person will be afforded an opportunity to refund the excess collections to the customers from whom they were collected. In the event of failure or refusal of the person to make such refunds, the board will make a determination against the person for the amount of the excess tax reimbursement collected and not previously paid to the state, plus applicable interest and penalty.
+
+(3) Evidence Sufficient to Establish That Excess Amounts Have Been or Will Be Returned to Customer.
+
+(A) If a person already has refunded to each customer amounts collected as reimbursement for tax in excess of the tax due, this may be evidenced by any type of record which can be verified by audit such as:
+
+1. Receipts or cancelled checks.
+
+2. Books of account showing that credit has been allowed the customer as an offset against an existing indebtedness owed by the customer to the person.
+
+(B) If a person has not already made sales tax reimbursement refunds to each customer but desires to do so rather than incur an obligation to the state, the person must:
+
+1. Inform in writing each customer from whom an excess amount was collected that the excess amount collected will be refunded to the customer or that, at the customer's option, the customer will be credited with such amount, and
+
+2. The person must obtain and retain for verification by the board an acknowledgement from the customer that the customer has received notice of the amount of indebtedness of the person to the customer.
+
+(4) Offsets. If a person who has collected excess tax reimbursement on a transaction fails or refuses to refund it to the customer from whom it was collected, the excess tax reimbursement shall be offset against any tax liability of the taxpayer on the same transaction. Any excess tax reimbursement remaining after the offset must be refunded to the customer or paid to the state. The offset can be made when returns are filed, when a determination is issued, or when a refund is claimed. Such offsets can be made only on a transaction by transaction basis. Tax reimbursement collected on a specific transaction can be used only to satisfy a tax liability arising from the same transaction. The "same transaction" means all activities involved in the acquisition and disposition of the same property. The "same transaction" may involve several persons, such as a vendor, a subcontractor, a prime contractor, and the final customer; or a vendor, a lessor, and a series of sublessors. Tax reimbursement can be offset against the tax liability of the taxpayer whether the liability was satisfied by paying sales tax reimbursement to a vendor, paying use tax to a vendor, or paying use tax to the state.
+
+An offset of a taxpayer's own tax liability against tax reimbursement collected from a customer can be made only with respect to transactions in which possession of the property upon which the taxpayer's tax liability is based is transferred, either permanently or temporarily, to the customer, as in the case of construction contracts or leases. A taxpayer such as a repairman or printer who uses shop supplies or printing aids in performing a job for a customer cannot offset the tax liability arising from the use of the supplies or aids against tax reimbursement collected from the customer.
+
+A person who claims that a tax liability on a transaction should be offset against tax reimbursement paid to the state by another person has the burden of proving that tax reimbursement was in fact paid to the state on the same transaction by the other person. In the absence of such proof no offset will be allowed.
+
+The offset allowances explained above are procedural changes mandated by statute and apply to all proceedings pending before the board on and after September 7, 1982.
+
+(5) Particular Applications. (Examples at 8.25 percent tax rate.)
+
+(A) Discounts and Trading Stamps.
+
+1. Discounts. A retailer who allows discounts on sales prices but charges customers tax reimbursement computed upon the prices before the discount is deducted is collecting excess reimbursement.
+
+For example, a sale is made for $100 plus $8.25 as tax reimbursement. Upon payment for the item the purchaser is allowed a discount of 20 percent of the sales price of $100 but the $8.25 tax reimbursement is excluded from the computation. Since the retailer is deducting the amount of the discount, $20, from taxable gross receipts, the retailer is actually paying a tax of only $6.60, i.e., 8.25 percent of $80, and has retained excessive tax reimbursement of $1.65.
+
+2. Trading Stamps. A retailer who issues trading stamps or similar evidences of patronage may deduct as cash discounts the cost to the retailer of the stamps or other indicia (hereinafter called "stamps") issued in connection with taxable retail sales. A retailer who deducts the cost of stamps as a cash discount in computing the tax payable to the state, but who charges tax reimbursement on the full sales price of the goods, collects more tax reimbursement than the retailer pays to the state. The following illustration shows why this is true: If a retailer collects sales tax reimbursement of $8.25 on a $100 sale but gives the customer trading stamps which cost the retailer $2 and then deducts the $2 as a cash discount when reporting taxable receipts, the retailer will pay a tax of only $8.08 (8.25 percent of $98).
+
+The retailer must follow one of the three following procedures:
+
+a. Adjust the price upon which tax reimbursement is computed so it will correspond to the price upon which the retailer computes the tax paid by the retailer to the state.
+
+b. Consider the price which determines the number of stamps to be given a customer as the total amount paid by the customer, inclusive of that portion charged as reimbursement for sales tax.
+
+c. Take no deduction from gross receipts in computing tax to be paid to the state on account of the cost of stamps given to customers.
+
+(B) Construction Contractors. (See Regulation 1521 (18 CCR 1521) for application of tax to construction contractors generally.) A contractor furnishes and installs materials under a lump sum construction contract for the improvement of real property and collects tax reimbursement on the total contract price. As the contractor is the consumer of materials furnished and installed in the performance of the lump sum contract, the tax reimbursement collected on the total contract price constitutes excess tax reimbursement. Such excess tax reimbursement must be returned to the customer or paid to the state. However, offsets will be allowed as explained in (b)(4).
+
+Under a lump sum contract to improve real property, a subcontractor furnishes and installs materials which were acquired without the payment of sales or use tax. The prime contractor collects tax reimbursement from the prime contractor's customer on the total contract price and pays all of the tax reimbursement collected to the state. The subcontractor's use tax liability on the materials consumed in performing the contract will be offset against the tax reimbursement paid to the state by the prime contractor, and the subcontractor has no further tax liability on the transaction. The tax reimbursement paid to the state by the prime contractor in excess of the use tax liability of the subcontractor will be refunded to the prime contractor only if it is returned to the customer.
+
+(C) Lessors of Mobile Transportation Equipment. A lessor of mobile transportation equipment purchases such equipment under a resale certificate and collects tax reimbursement on the rental receipts, but pays no tax to the state. The lessor must pay tax on the purchase price of the equipment since a timely election to measure the tax by fair rental value was not made. The tax reimbursement collected on rental receipts is excess tax reimbursement. Such excess tax reimbursement must be returned to the lessee or paid to the state. However, offsets will be allowed as explained in (b)(4). (See Regulation 1661 (18 CCR 1661) for application of tax to leases of mobile transportation equipment.)
+
+(D) Other Lessors of Tangible Personal Property. A lessor purchases property and pays sales tax reimbursement to the vendor. The property is leased in the same form as acquired and tax reimbursement is collected on the rental receipts. Tax reimbursement collected on rental receipts must be returned to the lessee or paid to the state to the extent that it exceeds the tax liability measured by the purchase price. (See Regulation 1660 (18 CCR 1660) for application of tax to leases, generally.)
+
+(6) Rights of Customers. The provisions of this regulation with respect to offsets do not necessarily limit the rights of customers to pursue refunds from persons who collected tax reimbursement from them in excess of the amount due.
+
+History—Effective September 15, 1961.
+
+Amended November 7, 1961.
+
+Amended August 8, 1967, applicable on and after August 1, 1967.
+
+Amended October 8, 1968, applicable on and after November 13, 1968.
+
+Amended February 19, 1970, effective March 28, 1970.
+
+Amended and renumbered June 4, 1970, effective July 9, 1970.
+
+Amended May 10, 1972, effective June 18, 1972.
+
+Amended September 14, 1972, effective September 15, 1972.
+
+Amended May 10, 1973, applicable on and after July 1, 1973.
+
+Amended May 21, 1975, effective June 29, 1975. Added revocation of seller's permit for collection of excessive reimbursement.
+
+Amended December 7, 1978, effective January 28, 1979. Incorporates the requirements provided in Civil Code Section 1656.1.
+
+Amended July 7, 1984, effective September 6, 1984. Deleted date reference from title to subdivision (a). In subdivision (a)(3) added language following Section 1656.1 in first sentence. Deleted remainder of regulation. Added new subdivision (b).
+
+Amended effective July 26, 1985. Added Appendix J, 7% reimbursement schedule.
+
+Amended effective January 1, 1991. Added appendices A, B, C, D and E.
+
+Amended November 18, 1994, effective December 17, 1994. Amended subparagraph (a)(2)(C) to delete gender-based language; amended subparagraph (a)(3) to reflect that tax reimbursement schedules are available from district board offices and deleted the second sentence which referred to the reimbursement schedules being attached to the regulation; added a reference to the California Code of Regulations to subparagraphs (b)(5)(B), (C), and (D)(3); and deleted the tax reimbursement schedules attached to the regulation.
+
+Amended March 25, 2010, effective May 13, 2010. Amended subdivisions (b)(5), (b)(5)(A)1, and (b)(5)(A)2 to replace old tax rate of 6 percent with current tax rate of 8.25 percent and corresponding calculations for discounts and trading stamps with revised figures due to use of 8.25 percent tax rate.

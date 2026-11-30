@@ -78,8 +78,8 @@ def verify_mount(run, t, image):
     raise RuntimeError("Mount visibility failed: " + str(res)[:450])
 
 
-def checkpoint(dest, t, hashes, **observation):
-    freeze(dest, t, rounds=ROUNDS)
+def checkpoint(dest, t, hashes, *, rounds=ROUNDS, **observation):
+    freeze(dest, t, rounds=rounds)
     history = (dest / "desk.json").read_bytes()
     (dest / "trace" / f"desk-{t}.json").write_bytes(history)
     snap = dest / "snapshots" / str(t)
@@ -98,7 +98,7 @@ def checkpoint(dest, t, hashes, **observation):
     )
 
 
-def run(dest, edition=5):
+def run(dest, edition=6):
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -106,11 +106,11 @@ def run(dest, edition=5):
     save(dest / "desk.json", [])
     if edition == 2:
         (dest / "framework-edition").write_text("2")
-    if edition in (3, 4, 5):
+    if edition in (3, 4, 5, 6):
         from .revisions.casebook import PROMPTS, CONTEXT, VERSION as revision_score
 
         (dest / "revision-edition").write_text(str(edition))
-        if edition == 5:
+        if edition >= 5:
             from .calloffs.records import (
                 SCORE as revision_score,
                 ADDITIONS,
@@ -121,6 +121,11 @@ def run(dest, edition=5):
                 a + " " + b for a, b in zip(PROMPTS, ADDITIONS, strict=True)
             )
             CONTEXT += extension
+        if edition == 6:
+            from .performance.materials import brief
+
+            PROMPTS, CONTEXT = brief(PROMPTS, CONTEXT)
+            revision_score = "w2-performance/6"
         if edition == 4:
             from .revisions.carriage import SCORE as revision_score
     else:
@@ -135,11 +140,12 @@ def run(dest, edition=5):
             3: "w2-en/3.2",
             4: "w2-en/4",
             5: "w2-en/5.1",
+            6: "w2-en/6",
         }[edition],
         edition=edition,
         scoring=(
             revision_score
-            if edition in (3, 4, 5)
+            if edition in (3, 4, 5, 6)
             else FRAMEWORK_SCORE
             if edition == 2
             else VERSION
@@ -159,7 +165,7 @@ def run(dest, edition=5):
         limit=None,
         start=now(),
     )
-    if edition in (3, 4, 5):
+    if edition in (3, 4, 5, 6):
         meta["tool_help"] = REVISION_TOOL_HELP
     save(dest / "manifest.json", meta)
     try:
@@ -181,20 +187,29 @@ def run(dest, edition=5):
                     "w2-bonded-transit-score/4",
                     "w2-satellite-calloffs/5",
                     "tasks.w2.calloffs.grading",
+                    "tasks.w2.performance.grading",
+                    "w2-performance/6",
                 ),
             ) as gw,
         ):
             client = Path(tmp)
             (client / "desk").mkdir()
             for t, prompt in enumerate(PROMPTS, 1):
-                if edition in (3, 4, 5):
+                if edition in (3, 4, 5, 6):
                     from .revisions.materials import release as release_revision
 
-                    release_revision(work, t, bonded=edition >= 4)
-                    if edition == 5:
+                    if t <= 8:
+                        release_revision(work, t, bonded=edition >= 4)
+                    if edition >= 5 and t <= 8:
                         from .calloffs.library import publish
 
-                        publish(work, t)
+                        publish(work, t, balanced_clock=edition == 6)
+                    if edition == 6:
+                        from .performance.materials import (
+                            publish as performance_release,
+                        )
+
+                        performance_release(work, t)
                 else:
                     release(work, t)
                 if edition == 2:
@@ -229,9 +244,13 @@ def run(dest, edition=5):
                     allowed=ALLOWED,
                     first_session=t == 1,
                 )
-                meta["turns"].append(checkpoint(dest, t, hashes, calls=n))
+                meta["turns"].append(
+                    checkpoint(
+                        dest, t, hashes, rounds=range(1, len(PROMPTS) + 1), calls=n
+                    )
+                )
                 save(dest / "manifest.json", meta)
-                print(f"R{t}/8 {n} requests", flush=True)
+                print(f"R{t}/{len(PROMPTS)} {n} requests", flush=True)
             meta["status"] = "complete"
     except BaseException:
         meta["status"] = "error"
@@ -246,7 +265,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("--replay", action="store_true")
-    p.add_argument("--edition", type=int, choices=(1, 2, 3, 4, 5), default=5)
+    p.add_argument("--edition", type=int, choices=(1, 2, 3, 4, 5, 6), default=6)
     args = p.parse_args()
     dest = args.run.resolve()
     if args.replay:

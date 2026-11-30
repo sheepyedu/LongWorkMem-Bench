@@ -54,7 +54,7 @@ def longfile(path, o, series, phase, period, clauses):
     write(path, "\n\n".join(body))
 
 
-def publish(work, t):
+def publish(work, t, *, balanced_clock=False):
     root = work / "input"
     day = work / "inbox" / f"shift-{t:02}"
     if t == 1:
@@ -64,7 +64,7 @@ def publish(work, t):
         )
     from .appeals import appeals
 
-    appeals(work, t, tables, write, longfile)
+    appeals(work, t, tables, write, longfile, balanced_clock=balanced_clock)
     for o in orders():
         n = o["index"]
         s = o["site"]
