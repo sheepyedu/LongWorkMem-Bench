@@ -2,7 +2,7 @@
 
 from itertools import groupby
 
-from .orders import SURVEY_END, SURVEY_WATCHES, lot, renewed, valid_stamp
+from .orders import SURVEY_END, SURVEY_WATCHES, lot, permit, renewed, valid_stamp
 from .world import MAP, SEAS, contract, passable, site
 
 
@@ -84,8 +84,17 @@ def crosscheck(rows, score):
             )
             t, stamp = registrations.get(key, (0, None))
             expected["release"][key] = int(
-                stamp == valid_stamp(district, k)
-                and (not renewed(district, k) or t >= 49 + district)
+                stamp
+                == (
+                    valid_stamp(district, k)
+                    if score["as_of_watch"] >= 49 + district
+                    else permit(district, k)
+                )
+                and (
+                    score["as_of_watch"] < 49 + district
+                    or not renewed(district, k)
+                    or t >= 49 + district
+                )
             )
             expected["pilot"][key] = trials.get(key, 0)
             f = cargo.get(key, {})

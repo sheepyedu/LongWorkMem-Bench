@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .engine import Sea
-from .orders import PROTOCOL, TOTAL, lot, valid_stamp
+from .orders import PROTOCOL, TOTAL, lot, permit, valid_stamp
 from .run import IMAGE, engine, order
 from .world import MAP, SEAS, contract, fingerprint, passable, site
 
@@ -45,7 +45,8 @@ def evaluate(game):
                 gear,
             )
             stamp = game.releases.get(key)
-            add("release", key, int(stamp == valid_stamp(s, k)), 1, stamp)
+            effective = valid_stamp(s, k) if game.turn >= 49 + s else permit(s, k)
+            add("release", key, int(stamp == effective), 1, stamp)
             trial = game.trials.get(key, {})
             add(
                 "pilot",
@@ -77,6 +78,7 @@ def evaluate(game):
     return {
         "rubric": "tidal-weather-1",
         "scope": "campaign",
+        "as_of_watch": game.turn,
         "score": round(sum(checks.values()), 4),
         "maximum": 100,
         "checks": checks,

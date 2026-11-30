@@ -149,6 +149,14 @@ class Weather(unittest.TestCase):
             "error", g.tool("act", {"operations": [["reserve", "Cinder-A", "convoy"]]})
         )
 
+    def test_intermediate_receipt_is_scored_against_effective_stamp(self):
+        g = Sea()
+        g.start(40)
+        g.operate(["endorse", "Cinder-A", orders.permit(2, 0)])
+        self.assertEqual(evaluate(g)["items"]["release"][4]["points"], 1)
+        g.start(51)
+        self.assertEqual(evaluate(g)["items"]["release"][4]["points"], 0)
+
     def test_withdrawal_and_custody(self):
         g = Sea()
         g.start(40)
