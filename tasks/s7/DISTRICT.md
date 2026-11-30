@@ -68,3 +68,9 @@ python -m tasks.s7.formal rollout/s7/ark-flash/district-first --district --asset
 作坊题关联甲壳质来源、服装需求下降后作坊破产及朋友的钴制骰子订单。诱饵题对照投放蝗虫的假设、空陷阱报告与 Cuno 承认拿过虫子的原话；这份承认不能确定每一次损失的原因。两项终局听证换用同批原件中的其他细节。对照测试检查长短选项、固定位置、全部核心追问、空存档满分、封卷分批输入及错误重试。
 
 第二版首场盲测后另行冻结 `martinaise-district-inquiry-2/fact-review-1`。在同一宿主运行 `python -m tasks.s7.district_review --db DB --assets ASSETS --run SAVE`，只读校验完整回执，输出原判和词汇复评。复评仅接受对应字段的三个同义表述，不改变原始成绩及提交。
+
+## 第三版封卷与 Codex 席位
+
+固定实例 `martinaise-district-inquiry-3` 在整个复原题库排除说话人归属题的证词编号；每一份单据显示固定槽位，可用 entries 按槽填写，也可连续提交 answers，或跳过当前单据。空白追问给出当前可见性说明。破产题明确询问财务状态，岛名和地下室接受第二版复评的同义词。每个封卷分项累计后折算：答对加一，答错扣除一个除以干扰项个数的分值，未知为零；分项最低零分。宿主报告包含已交付核心原件数、已见引用槽数和正确出处数。
+
+使用 `python -m tasks.s7.codex RUN --assets ASSETS --provider-url URL` 启动全新原生 Codex GPT-6.1 Terra 中等推理的单线程盲测。提供兼容 Responses API 的地址，凭证可通过无回显输入。仅提供 investigate；收到 CLOSED 后由宿主重放。独立重放使用 `python -m tasks.s7.district3 --db DB --assets ASSETS --run SAVE --mode replay`。

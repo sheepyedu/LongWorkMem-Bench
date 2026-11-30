@@ -15,6 +15,7 @@
 | S4 | Board seed 17211, forty turns | Engine events, trades, reserves and construction during the authorized window |
 | S5 | 17217, edition 2, eight matches | Accepted South decisions, terminal team order in 24 league deals and 14 review tables, and the checked Claude/upstream tool trail |
 | S6 | 17217, 100 club windows (input 8), public file tools and reflection after every blind | Fourteen station boss receipts and twelve final tables with restored entry equipment and carried rulings, verified against accepted hands and equipment |
+| S7 sealed review | martinaise-district-inquiry-3 | Disjoint voice and matching exhibits, numbered review slots and chance-adjusted review |
 | S7 district review | martinaise-district-inquiry-2 | Linked witness context, grouped review filings, evidence-backed conclusions and revised hearings |
 | S7 district | martinaise-district-inquiry-1 | Six sealed intakes, 36 independently routed exhibits, twelve disputes and two cross-case hearings; private deterministic replay |
 | S7 | martinaise-casebook-1, seven field chapters and five inquest volumes | Host-only dialogue edition and portraits, dated evidence access, twelve frozen filings and deterministic replay |

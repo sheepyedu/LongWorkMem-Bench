@@ -226,7 +226,7 @@ class Inquiry(legacy.Inquiry):
     def mark(self, report):
         result = super().mark(report)
         idx = len(self.s["reports"])
-        q = REPORTS[idx]
+        q = self.lib.reports[idx]
         for j, (item, field, key) in enumerate(
             zip(report["details"], q.details, self.lib.keys[idx])
         ):

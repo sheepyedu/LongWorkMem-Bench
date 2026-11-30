@@ -215,7 +215,7 @@ class Client:
             )
         return self.thread
 
-    def turn(self, idx, prompt, tool=None):
+    def turn(self, idx, prompt, tool=None, *, image_results=False):
         trace = self.run / "trace" / f"turn-{idx}.jsonl"
         params = dict(
             threadId=self.thread,
@@ -257,11 +257,14 @@ class Client:
                         output, success = json.dumps(value, ensure_ascii=False), True
                     except (ValueError, KeyError, TypeError, OSError) as exc:
                         output, success = str(exc), False
+                    content = [{"type": "inputText", "text": output}]
+                    if success and image_results and isinstance(value, dict) and value.get("type") == "image":
+                        content = [{"type": "inputImage", "imageUrl": "data:" + value["mimeType"] + ";base64," + value["data"]}]
                     result = dict(
                         id=msg["id"],
                         result=dict(
                             success=success,
-                            contentItems=[dict(type="inputText", text=output)],
+                            contentItems=content,
                         ),
                     )
                     record("send", result)
