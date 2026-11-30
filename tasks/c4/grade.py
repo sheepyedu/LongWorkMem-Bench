@@ -29,8 +29,8 @@ def fingerprint(root):
     return h.hexdigest()
 
 
-def inspect_release(run, out, t, image, scoring="1.1"):
-    tree = (run / "snapshots" / str(t)).resolve(strict=True)
+def inspect_release(run, out, t, image, scoring="1.1", *, tree=None):
+    tree = (tree or run / "snapshots" / str(t)).resolve(strict=True)
     args = [
         "docker",
         "run",
@@ -66,22 +66,40 @@ def inspect_release(run, out, t, image, scoring="1.1"):
         str(t),
         scoring,
     ]
-    proc = subprocess.run(args, capture_output=True, text=True, timeout=180)
+    if scoring == "2.0":
+        args[args.index(image) : args.index(image)] = [
+            "-v",
+            f"{s.HERE / 'v2'}:/author/v2:ro",
+        ]
+    proc = subprocess.run(args, capture_output=True, text=True, timeout=300)
     (out / f"driver-{t}.stderr").write_text(proc.stderr)
     if proc.returncode:
         raise RuntimeError(f"Browser driver failure, release {t}: {proc.stderr[-600:]}")
     atoms = json.loads((out / f"round-{t}.json").read_text())
-    if len(atoms) != COUNTS[t - 1] or len({a["id"] for a in atoms}) != COUNTS[t - 1]:
+    if scoring == "2.0":
+        rubric = json.loads((s.HERE / "v2/rubric.json").read_text())[t - 1]
+        if len(atoms) != len(rubric) or {a["id"] for a in atoms} != rubric.keys():
+            raise ValueError("Incomplete dispatch case collection")
+        for a in atoms:
+            passed = a["points"] == a["max"]
+            a["group"], a["max"] = rubric[a["id"]]
+            a["points"] = a["max"] if passed else 0
+        s.write(out / f"round-{t}.json", atoms)
+    elif len(atoms) != COUNTS[t - 1] or len({a["id"] for a in atoms}) != COUNTS[t - 1]:
         raise ValueError("Incomplete case collection")
     return tree, atoms
 
 
-def grade(run, out, scoring="1.1"):
-    if scoring not in ("1.0", "1.1"):
-        raise ValueError("Unknown scoring edition")
+def grade(run, out, scoring=None):
     manifest = json.loads((run / "manifest.json").read_text())
+    from .v2 import scenario as dispatch
+
+    is_dispatch = manifest["protocol"] == dispatch.VERSION
+    scoring = scoring or ("2.0" if is_dispatch else "1.1")
+    if scoring not in (("2.0",) if is_dispatch else ("1.0", "1.1")):
+        raise ValueError("Scoring edition incompatible with materials")
     if (
-        manifest["protocol"] != s.VERSION
+        manifest["protocol"] not in (s.VERSION, dispatch.VERSION)
         or manifest["status"] != "complete"
         or [v["turn"] for v in manifest["turns"]] != list(range(1, 10))
     ):
@@ -99,8 +117,25 @@ def grade(run, out, scoring="1.1"):
                 if hashlib.sha256(capture.read_bytes()).hexdigest() != record["save"]:
                     raise ValueError("Frozen player save changed")
                 shutil.copyfile(capture, out / "historical" / capture.name)
-    groups = dict.fromkeys(WEIGHTS, 0)
-    available = dict.fromkeys(WEIGHTS, 0)
+    weights = WEIGHTS
+    if is_dispatch:
+        weights = {}
+        for row in json.loads((dispatch.HERE / "rubric.json").read_text()):
+            for group, points in row.values():
+                weights[group] = weights.get(group, 0) + points
+        if sum(weights.values()) != 100:
+            raise ValueError("Dispatch rubric must total 100")
+        if live.exists():
+            kiosk = live / "captures/kiosk.json"
+            receipt = json.loads((live / "receipt-kiosk.json").read_text())
+            if receipt["tree"] != fingerprint(run / "snapshots/5"):
+                raise ValueError("Kiosk source changed")
+            if receipt["save"] is not None:
+                if hashlib.sha256(kiosk.read_bytes()).hexdigest() != receipt["save"]:
+                    raise ValueError("Kiosk capture changed")
+                shutil.copyfile(kiosk, out / "historical/kiosk.json")
+    groups = dict.fromkeys(weights, 0)
+    available = dict.fromkeys(weights, 0)
     receipts = []
     for t in range(1, len(COUNTS) + 1):
         tree, atoms = inspect_release(run, out, t, manifest["image"], scoring)
@@ -112,10 +147,10 @@ def grade(run, out, scoring="1.1"):
                 turn=t, source=fingerprint(tree), points=sum(a["points"] for a in atoms)
             )
         )
-    if available != WEIGHTS:
+    if available != weights:
         raise ValueError("Score contract mismatch")
     result = dict(
-        version=s.VERSION,
+        version=manifest["protocol"],
         scoring="arcade-browser-" + scoring,
         driver_sha256=hashlib.sha256((s.HERE / "inspect.cjs").read_bytes()).hexdigest(),
         image=manifest["image"],
@@ -124,6 +159,16 @@ def grade(run, out, scoring="1.1"):
         maxima=available,
         receipts=receipts,
     )
+    if is_dispatch:
+        result["dispatch_driver_sha256"] = hashlib.sha256(
+            (dispatch.HERE / "browser.cjs").read_bytes()
+        ).hexdigest()
+        result["rubric_sha256"] = hashlib.sha256(
+            (dispatch.HERE / "rubric.json").read_bytes()
+        ).hexdigest()
+        result["materials_sha256"] = hashlib.sha256(
+            (dispatch.HERE / "materials.json").read_bytes()
+        ).hexdigest()
     s.write(out / "score.json", result)
     return result
 
@@ -132,6 +177,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--scoring", choices=["1.0", "1.1"], default="1.1")
+    p.add_argument("--scoring", choices=["1.0", "1.1", "2.0"])
     a = p.parse_args()
     print(json.dumps(grade(a.run.resolve(), a.out.resolve(), a.scoring), indent=2))

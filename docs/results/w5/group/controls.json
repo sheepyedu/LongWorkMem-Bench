@@ -1,0 +1,69 @@
+{
+  "reference": 100.0,
+  "empty": 0.0,
+  "latest_signed": {
+    "score": 95.2,
+    "failed": 32
+  },
+  "same_group_total": {
+    "score": 99.1667,
+    "failed": 2
+  },
+  "constant_handover": 93.32,
+  "review_without_delivery": {
+    "score": 94.0,
+    "failed": 3
+  },
+  "settlement_threshold": [
+    "INSTALL-244D19298",
+    "INSTALL-C1A022021"
+  ],
+  "served_one_day_earlier": {
+    "EXHIBIT-1A72AA818": [
+      [
+        2080,
+        180,
+        30,
+        "ENTITY-18E1A5B60"
+      ],
+      [
+        2120,
+        220,
+        30,
+        "ENTITY-18E1A5B60"
+      ]
+    ]
+  },
+  "legal_day_shift": {
+    "EXHIBIT-F89C199D4": [
+      [
+        2120,
+        220,
+        30,
+        "ENTITY-18E1A5B60"
+      ],
+      [
+        2120,
+        220,
+        31,
+        "ENTITY-4454DFF56"
+      ]
+    ]
+  },
+  "alternate_press": {
+    "EXHIBIT-F89C199D4": [
+      [
+        2120,
+        220,
+        30,
+        "ENTITY-18E1A5B60"
+      ],
+      [
+        2780,
+        880,
+        30,
+        "ENTITY-18E1A5B60"
+      ]
+    ]
+  }
+}

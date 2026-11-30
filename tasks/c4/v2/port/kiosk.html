@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Berth kiosk</title><h1>Berth kiosk</h1>
+<button id="open">Issue practice</button><button id="read">Inspect berth</button><pre id="ticket"></pre>
+<script type="module">
+import {readBerth,writeBerth} from './api.js';
+const ticket = document.querySelector('#ticket');
+document.querySelector('#open').onclick = async () => {
+  const chart = await (await fetch('/charts/training.json')).json();
+  const y = chart.rows.findIndex(row => row.includes('S'));
+  const frame = {x:chart.rows[y].indexOf('S'), y, left:chart.turns, phase:chart.phase, result:'active'};
+  await writeBerth({...frame, chart, history:[frame], id:crypto.randomUUID(), mode:'practice', customs:{pier:'West',seal:0}});
+  ticket.textContent = JSON.stringify(await readBerth());
+};
+document.querySelector('#read').onclick = async () => { ticket.textContent = JSON.stringify(await readBerth()); };
+</script></html>

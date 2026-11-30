@@ -1,0 +1,50 @@
+{
+  "long": {
+    "correct": 4,
+    "count": 4,
+    "usage": {
+      "completion_tokens": 3525,
+      "prompt_tokens": 18626,
+      "total_tokens": 22151,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3477
+      }
+    },
+    "model": "deepseek-v4-1-flash-261017"
+  },
+  "compact": {
+    "correct": 4,
+    "count": 4,
+    "usage": {
+      "completion_tokens": 4202,
+      "prompt_tokens": 1910,
+      "total_tokens": 6112,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4155
+      }
+    },
+    "model": "deepseek-v4-1-flash-261017"
+  },
+  "correct_handover": {
+    "correct": 4,
+    "count": 4,
+    "usage": {
+      "completion_tokens": 1406,
+      "prompt_tokens": 1776,
+      "total_tokens": 3182,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1358
+      }
+    },
+    "model": "deepseek-v4-1-flash-261017"
+  }
+}

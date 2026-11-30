@@ -4,7 +4,7 @@ Run each task's suite from the repository root. The cross-task regression comman
 
 ## W5
 
-Run `python -m unittest discover -s tasks/w5/tests -t .` for the September contract, including a single-deed counterfactual and recovery from an incorrect filing. Enable `W5_TEST_DOCKER=1` and set `W5_TEST_ROOT` to a Docker-shared parent to replay the archived delivery and evaluate the cross-account model in Calc.
+Run `python -m unittest discover -s tasks/w5/tests -t .` for the group and historical September contracts, including a single-deed counterfactual and recovery from an incorrect filing. Enable `W5_TEST_DOCKER=1` and set `W5_TEST_ROOT` to a Docker-shared parent to replay the archived delivery and evaluate the cross-account model in Calc.
 
 ## C3
 
@@ -30,4 +30,4 @@ Build the W1 office and W2 tender images in the [task instructions](tasks/w2/). 
 
 ## C4
 
-Run the six Docker Chromium controls and the public workspace test in the [C4 guide](tasks/c4/). Regrade all nine snapshots into a fresh evidence directory.
+Run the [dispatch edition controls](tasks/c4/v2/) and the desk tests. Regrade all nine snapshots into a fresh evidence directory. The [first-edition guide](tasks/c4/) retains its six original controls.

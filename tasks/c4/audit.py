@@ -14,6 +14,8 @@ MARKERS = (
     "tasks/c4/grade.py",
     "tasks/c4/inspect.cjs",
     "tasks/c4/control.js",
+    "v2/rubric.json",
+    "v2/browser.cjs",
 )
 SECRETS = re.compile(r"ark-[0-9a-f]{8}-[0-9a-f-]{20,}", re.I)
 
@@ -28,6 +30,13 @@ def audit(run):
     flags = []
     upstream = {t: [] for t in turns}
     manifest = json.loads((run / "manifest.json").read_text())
+    if manifest.get("protocol") == "tideport-2.0":
+        from .v2.tickets import ORDERS as orders
+    else:
+        orders = s.ORDERS
+    expected = {entry["turn"]: entry for entry in manifest["turns"]}
+    if manifest.get("condition") == "canonical-predecessor":
+        turns = {t: turns[t] for t in expected}
     requests = []
     feedback = {}
     sources = {}
@@ -85,9 +94,9 @@ def audit(run):
         native = []
         native_returns = []
         native_return_ids = []
-        if s.ORDERS[t - 1] not in (trace / f"prompt-{t}.txt").read_text():
+        if orders[t - 1] not in (trace / f"prompt-{t}.txt").read_text():
             flags.append([t, "prompt differs from release"])
-        if row["requests"] != manifest["turns"][t - 1]["requests"]:
+        if row["requests"] != expected[t]["requests"]:
             flags.append([t, "manifest request count differs"])
         for line in (trace / f"turn-{t}.jsonl").read_text().splitlines():
             e = json.loads(line)
