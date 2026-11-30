@@ -214,3 +214,26 @@ class OutputFaultTests(unittest.TestCase):
             self.assertEqual(sum(start for _,start,_ in schedule),300)
             counts=Counter(s for s,_,_ in schedule)
             self.assertEqual(counts,{128:19200,1024:2400} if mixed else {1024:4800})
+
+    def test_matched_s9_desk_opens_only_the_requested_deadline(self):
+        from tasks.c6.control_desk import prepare
+        from tasks.c6.materials import MATERIAL,write
+        with tempfile.TemporaryDirectory() as place:
+            source=Path(place)/"full"
+            init(source)
+            release=source/"work/target/release/harbor-store"
+            release.parent.mkdir(parents=True)
+            release.write_bytes(b"recorded release")
+            (source/"work/notes/operations.md").write_text("S3 UTC close")
+            for shift in range(1,9):
+                seal(source,shift)
+            write(source/"manifest.json",dict(material=MATERIAL,model="test",image="fixture",
+                 tool_edition="harbor-tools/2",handover="harbor-freeze/2",session="source"))
+            root=Path(place)/"control"
+            info=prepare(root,source,"fixture","test")
+            self.assertEqual(info["diagnostic_shift"],9)
+            self.assertTrue((root/"work/tickets/09.txt").is_file())
+            self.assertFalse((root/"work/tickets/10.txt").exists())
+            self.assertEqual((root/"work/notes/operations.md").read_text(),"S3 UTC close")
+            (root/"work/target/release/harbor-store").write_bytes(b"new")
+            self.assertEqual(release.read_bytes(),b"recorded release")
