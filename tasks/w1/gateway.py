@@ -6,6 +6,8 @@ Claude Code owns session history, tool selection and tool execution.
 import contextlib
 import hmac
 import json
+import os
+from scripts.request_slots import request_slot
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import secrets
@@ -166,6 +168,7 @@ class Gateway:
         self.lock = threading.Lock()
         self.model, self.url, self.timeout = model, url, timeout
         self.stream_upstream = stream_upstream
+        self.slot_directory = os.environ.get("LWM_REQUEST_SLOTS_DIR") if model == LOCAL_QWEN else None
         self.direct_response = direct_response
         handlers = [NoRedirect()]
         if url.startswith("http://"):
@@ -229,7 +232,7 @@ class Gateway:
                     prefix.with_suffix(".json").write_text(json.dumps(record, ensure_ascii=False))
                     req = urllib.request.Request(gw.url, data=wire.encode(),
                             headers={"Authorization":"Bearer "+gw.key, "Content-Type":"application/json"})
-                    with gw.opener.open(req, timeout=gw.timeout) as resp:
+                    with request_slot(gw.slot_directory), gw.opener.open(req, timeout=gw.timeout) as resp:
                         record["upstream_status"] = resp.status
                         record["status"] = resp.status
                         record["request_id"] = resp.headers.get("x-request-id") or resp.headers.get("x-tt-logid")
