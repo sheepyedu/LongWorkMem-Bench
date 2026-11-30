@@ -151,14 +151,14 @@ def prompt(t):
     item = lot(s, k)
     if t <= 48:
         target = (s + 3) % 8
-        return (
-            f"Recover {item} from its actual installation and land its calibration cartridge at {SEAS[s]} Quay. "
-            + f"Clearing-house message for {lot(target, k)} (not this station): release stamp {permit(target, k)}; registry is now open. "
-            + bulletin(s, False)
-            if k == 0
-            else f"Recover {item} and land its cartridge at {SEAS[s]} Quay. Clearing-house message for {lot(target, k)}: release stamp {permit(target, k)}; registry is now open. "
-            + bulletin(s, True)
-        )
+        if k == 0:
+            work = f"Recover {item} from its actual installation and land its calibration cartridge at {SEAS[s]} Quay. "
+            recipient = f"{lot(target, k)} (not this station)"
+        else:
+            work = f"Recover {item} and land its cartridge at {SEAS[s]} Quay. "
+            recipient = lot(target, k)
+        message = f"Clearing-house message for {recipient}: release stamp {permit(target, k)}; registry is now open. "
+        return work + message + bulletin(s, late=bool(k))
     if t <= 64:
         annex = ""
         if k == 0 and renewed(s, 0):
