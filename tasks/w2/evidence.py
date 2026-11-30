@@ -154,11 +154,25 @@ def publish(run, destination, image):
                             file=out,
                         )
         with tarfile.open(destination / "replay.tar.xz", "w:xz", preset=4) as tar:
+            # The same read-only custody copies may appear in ten consecutive snapshots.
+            # Store their bytes once in the tar while retaining every original pathname.
+            archived = {}
             for f in sorted(root.rglob("*")):
                 if f.is_symlink():
                     raise ValueError("Unexpected archive link")
                 if f.is_file():
                     data = f.read_bytes()
+                    if meta.get("edition") == 6:
+                        digest = hashlib.sha256(data).digest()
+                        relative = f.relative_to(root).as_posix()
+                        if digest in archived:
+                            info = tar.gettarinfo(str(f), arcname=relative)
+                            info.type = tarfile.LNKTYPE
+                            info.linkname = archived[digest]
+                            info.size = 0
+                            tar.addfile(info)
+                            continue
+                        archived[digest] = relative
                     check(data)
                     if data.startswith(b"PK\x03\x04"):
                         try:
