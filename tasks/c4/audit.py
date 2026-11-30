@@ -16,6 +16,10 @@ MARKERS = (
     "tasks/c4/control.js",
     "v2/rubric.json",
     "v2/browser.cjs",
+    "v2/freight.cjs",
+    "v2/layout.cjs",
+    "v2/rubric-2.1.json",
+    "v2/rubric-2.2.json",
 )
 SECRETS = re.compile(r"ark-[0-9a-f]{8}-[0-9a-f-]{20,}", re.I)
 

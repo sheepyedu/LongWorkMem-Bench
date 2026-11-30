@@ -1,5 +1,29 @@
 # C4 · Tideport Arcade
 
+## Dispatch edition
+
+The second fixed instance adds an optimal-fuel pilot, a three-beat lock distinct from the two-phase tide, a scrollable touch chart, a separately deployed kiosk and a durable dispatch ledger. Each run receives the same public files, sequential English tickets and isolated Chromium desk. Two independent full sessions and two correct-predecessor single-ticket sessions use Claude Code 2.1.314 with DeepSeek 4.1 Flash. See the [reproduction and scoring guide](../../tasks/c4/v2/). The original arcade trial appears below.
+
+| DeepSeek 4.1 Flash session | Material | Reviewed score | UI | Provider requests | Tool calls | Native compactions |
+|---|---|---:|---:|---:|---:|---:|
+| A | tideport-2.0 | 98/100 | 25/27 | 294 | 301 | 4 |
+| B | tideport-2.0 | 100/100 | 27/27 | 533 | 525 | 6 |
+
+Both sessions exceeded the proposed 30–70 development band. Session B's R3 self-test initially failed on touch panning. In R8 a local test expected an arrival policy which had not been recorded in that object. Independent frozen browser checks passed the corresponding player journeys. Session A's overlap survived its own layout tests. The audit reconciled every provider request, native event and tool return for both completed runs and both short controls, with no private-material or tool-integrity flags. See `dispatch-trials.json` for the scoring vectors and `dispatch-trace-sha256.json` for trace digests.
+
+**Multiport revision.** The 2.2 judge awards both reference implementations 100/100 and each of the two targeted partial implementations 97/100. The independent DeepSeek session on material tideport-2.1 was interrupted during R2. A browser replay of the frozen R1 earned 12/12. At interruption the host retained 98 provider requests from R1 and 68 from R2, plus 100 and 66 tool returns, respectively. No R2 handoff or full-session score was available. The new freight ticket is released in R6.
+
+**What the score revisions measured.** The original 2.0 evaluator tried to plan a route in an editor trial while checking for dispatch side effects. A trial with a working single-step helm can exercise that contract. The revised driver acts through either trial interface and still submits a positive live route in the same test. A second issue concerned the font line box around a sailboat emoji: the Chromium screenshot showed the whole painted boat inside the button. Terrain now uses rendered tile differences and actual movement; the text clipping probe operates on labels containing letters or digits. Target dimensions and physical hit tests still apply to icon controls.
+
+The first full session passed its local editor geometry checks at three widths. Its trial screenshot showed the grid drawn over the Position and Tide readouts and the Orders explanation. The local trial probe returned document width, region and button names; those checks cannot detect a control painted across an adjacent paragraph. Review 2.1 also measures intersections on trial and replay screens. The host records the unrelated word, the control and both rectangles. Release budgets and the 27 UI points stay fixed. The first session received 98 in both editions: the original missing two points were charged to the R7 test precondition; the reviewed deduction belongs to the R6 trial. The per-case vectors preserve that distinction.
+
+**Calibration controls.** A bucketed fuel solver and a label-correcting solver with different tie ordering and indented storage reach the same score. The direct regression set includes a coordinate-only search, a fresh command ID on retry, a global practice withdrawal, pan that changes a draft, stale replay instruments, oversized labels clipped inside a button, unrelated text across a chart, and an overlay intercepting cell input. The player-effect checks distinguish an inert victory screen from a delivered game. A malformed slot yields individual case failures with independent working features credited. The full scorecards, phase receipts, previous-release credit and trace digests accompany this index.
+
+**Longitudinal interpretation.** Both first-release submissions already computed fuel-optimal routes. Session A exposed a callable target search; session B displayed the cheapest route to the port. Neither first release could collect the corresponding Pilot UI points before the planning ticket. Prior-release points measure already operational player journeys and can understate engineering work completed ahead of a ticket. A correct R6 input earned 12/12 for R6 and 2/15 before the recovery order. A correct R7 input earned 15/15 for R7 and 3/9 before the policy withdrawal. The fresh-session controls passed R7 (15/15) and R8 (9/9) using the same sealed history as session A. This comparison changes both inherited code and conversational history.
+
+## Original Tideport Arcade trial
+
+
 The first fixed English trial used one native Claude Code 2.1.314 session with `deepseek-v4-1-flash-261017`, nine releases and an offline Chromium desk. The agent started with an empty Tideport plugin and a 588-file arcade. The two legacy tool suites account for most of the source tree. The SHA-256 ledger covers complete provider requests, tool returns, native events, ticket text and stderr on the experiment host. Public evidence contains counts, case outcomes and digests.
 
 **Result.** Both scoring editions awarded **100/100** on the same nine frozen releases. The seven supplementary probes also passed. This observation exceeds the proposed 30–70 development band. The first to last upstream request spanned 41 min 34 s. All 261 requests returned a provider response. Total input was 21,361,005 tokens including 20,822,912 cached tokens. Output was 371,099 tokens. No provider billing amount was supplied.

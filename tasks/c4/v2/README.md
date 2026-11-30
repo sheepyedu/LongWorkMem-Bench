@@ -10,7 +10,7 @@ Use the first edition's pinned browser image and Docker setup in the [C4 guide](
 
 ```sh
 python -m unittest tasks.c4.tests.test_desk tasks.c4.tests.test_dispatch
-python -m tasks.c4.preflight /absolute/path/to/shared-scratch --edition 2
+python -m tasks.c4.preflight /absolute/path/to/shared-scratch --edition 2.1
 python -m tasks.c4.run rollout/c4/tideport-2/my-trial --edition 2.1
 python -m tasks.c4.grade rollout/c4/tideport-2/my-trial rollout/c4/tideport-2/my-review
 python -m tasks.c4.audit rollout/c4/tideport-2/my-trial rollout/c4/tideport-2/private-audit.json
