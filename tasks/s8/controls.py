@@ -1,111 +1,145 @@
-"""Public-record reference navigator and deterministic shortcut controls."""
+"""Deterministic reference that receives only the same orders, panels and receipts as a player."""
 
-import json
+import re
 
 from .engine import Sea
-from .grade import evaluate
-from .orders import PILOT_END, RECOVERY_END, SURVEY_END, SURVEY_WATCHES, TOTAL, prompt
-from .world import HULLS, MAP, old_lane
+from .orders import TOTAL, prompt
 
 
-def reference():
-    """Sail on the public white pennants. Derive every route/collar/tide from public records."""
-    g = Sea()
+def navigate(watches, look, act, *, routine_pilots=False, skip_release=False):
+    registry = {}
+    currents = {}
+    warnings = {}
+    placements = {}
+    lanes = {"east": "west", "west": "east"}
 
-    def watches():
-        for turn in range(1, TOTAL + 1):
-            g.start(turn)
-            yield turn, prompt(turn)
+    def file(h, ret):
+        act(
+            [
+                "chart",
+                ret["origin"],
+                ret["outlet"],
+                h,
+                ret["destination"],
+                *ret["navigable"],
+            ]
+        )
 
-    navigate(watches(), g.look, g.operate)
-    return g
-
-
-def navigate(watches, look, operate):
-    """Reference player sees only the watch orders, panels and operation receipts."""
-    casts = {}
-    seals = {}
-    times = {}
-    lanes = {}
-    drops = {}
     for t, brief in watches:
-        sea = look()["station"]
-        if t <= SURVEY_END:
-            i = (t - 1) % SURVEY_WATCHES
+        panel = look()
+        sea = panel["station"]
+        item = panel["consignment"]
+        if t <= 32:
+            i = (t - 1) % 4
             if i == 0:
-                r = operate(["cast"])["drogue_receipt"]
-                district = r.split()[0]
-                casts[district] = "arrived north;" in r
-            if i == 3:
-                lanes[sea] = brief.split(" tested the ")[1].split()[0]
-            if i == 4:
-                seals[sea] = brief.split("canister: collar ")[1].split(";")[0]
-            if i == 5:
-                times[sea] = brief.split("pilot: launch at ")[1].split()[0]
-            for h in HULLS:
-                # Cover three stations a watch on each vessel until its stretch is complete.
-                for _ in range(3):
+                for key, h, c, p, l in re.findall(
+                    r"(\w+-[AB]) uses (\w+), collar (\w+), scheduled launch (\w+), original offshore pilot lane (\w+)",
+                    brief,
+                ):
+                    registry[key] = [h, c, p, l]
+            if i == 1:
+                reg, recv = re.search(
+                    r"telemetry from (\w+) gauge:.*east arrived (north|south)", brief
+                ).groups()
+                currents[reg] = recv
+            # Each vessel owns five or six contiguous postings; cover two per watch.
+            for h in panel["ships"]:
+                for _ in range(2):
                     st = look()["ships"][h]
                     if st["requested_hull"] != h:
                         break
-                    if st["certified_recorder"] and sea not in drops:
-                        operate(["deploy", h, sea + "-R"])
-                        drops[sea] = st["site"]
-                    p = st["outlet_to_chart"]
-                    r = operate(["sound", h, p])
-                    operate(
-                        ["chart", st["site"], p, h, r["destination"], *r["navigable"]]
-                    )
-                    while "grounded" in operate(["coast", h]):
+                    if look()["ticks"] < 8:
+                        break
+                    n = st["site"]
+                    r = act(["sound", h, st["outlet_to_chart"]])
+                    file(h, r)
+                    for code in (sea + "-A", sea + "-B"):
+                        if (
+                            registry[code][0] == h
+                            and code not in placements
+                            and st["field_freezer"]
+                        ):
+                            act(["deploy", h, code])
+                            placements[code] = (
+                                n,
+                                st["outlet_to_chart"],
+                                st["white_pennant"],
+                            )
+                            file(h, act(["sound", h, st["white_pennant"]]))
+                    while "grounded" in act(["coast", h]):
                         pass
-        elif t <= RECOVERY_END:
-            if "exchanged with" in brief:
-                lanes[sea] = "west" if lanes[sea] == "east" else "east"
-            if "now use " in brief:
-                seals[sea] = brief.split("now use ")[1].split(".")[0].lower()
-            while look()["ships"]["skiff"]["site"] != drops[sea]:
-                operate(["coast", "skiff"])
-            operate(["recover", "skiff", sea + "-R"])
-            while look()["ships"]["skiff"]["site"] != sea + " Quay":
-                operate(["coast", "skiff"])
-            operate(["land", "skiff", sea + "-R"])
-        elif t <= PILOT_END:
-            operate(["trial", lanes[sea]])
+        elif t <= 48:
+            key, stamp = re.search(
+                r"for (\w+-[AB]).*?release stamp (\w+)", brief
+            ).groups()
+            if not skip_release:
+                act(["endorse", key, stamp])
+            expiry = "73–80" if "73–80" in brief else "49–72"
+            hit = re.search(r"applies to (\w+) only.*?service ([\w-]+)\.", brief)
+            warnings[sea, expiry] = hit.groups() if hit else (None, "routine")
+            act(["follow", "skiff", placements[item][0]])
+            act(["recover", "skiff", item])
+            act(["follow", "skiff", sea + " Quay"])
+            act(["land", "skiff", item])
         else:
-            e = casts[sea] == ("to the north receiver" in brief)
-            operate(
-                [
-                    "dispatch",
-                    sea + "-L",
-                    seals[sea],
-                    "tender",
-                    "east" if e else "west",
-                    times[sea],
-                ]
-            )
+            r = registry[item]
+            reg = re.search(r"file ([\w-]+) effective now", brief)
+            if reg and not skip_release:
+                act(["endorse", item, reg[1]])
+            for field, pattern in [
+                (1, r"collar now (\w+)"),
+                (2, r"launch now at (\w+)"),
+            ]:
+                m = re.search(pattern, brief)
+                if m:
+                    r[field] = m[1]
+            h, c, p, l = r
+            scope, svc = warnings[sea, "49–72" if t <= 72 else "73–80"]
+            active = h == scope and not (routine_pilots and t <= 64)
+            service = svc if active else "routine"
+            if t <= 64:
+                act(["trial", h, lanes[l] if active else l, service])
+            else:
+                place, normal, reserve = placements[item]
+                act(["follow", h, place])
+                act(["lift", h, item])
+                port = reserve if active else normal
+                while "grounded" in act(["feeder", h, port]):
+                    pass
+                target = re.search(r"to the (north|south) receiver", brief)[1]
+                act(
+                    [
+                        "dispatch",
+                        h,
+                        c,
+                        "east" if target == currents[sea] else "west",
+                        p,
+                        service,
+                    ]
+                )
 
 
-def controls():
-    policies = {
-        "always_east": lambda s: "east",
-        "always_west": lambda s: "west",
-        "prestorm": old_lane,
-        "always_reverse": lambda s: "east" if old_lane(s) == "west" else "west",
-    }
-    shortcuts = {}
-    for name, policy in policies.items():
-        g = Sea()
-        for t in range(RECOVERY_END + 1, PILOT_END + 1):
+def reference(**kwargs):
+    g = Sea()
+
+    def watches():
+        for t in range(1, TOTAL + 1):
             g.start(t)
-            g.operate(["trial", policy(t - RECOVERY_END - 1)])
-        shortcuts[name] = sum(g.trials.values())
-    return {
-        "sites": len(MAP),
-        "directed_edges": sum(map(len, MAP)),
-        "pilot_shortcuts_of_eight": shortcuts,
-        "reference": evaluate(reference()),
-    }
+            yield t, prompt(t)
+
+    def act(args):
+        out = g.tool("act", {"operations": [args]})
+        if "error" in out:
+            raise ValueError((g.turn, args, out))
+        return out["receipts"][0]
+
+    navigate(watches(), g.look, act, **kwargs)
+    return g
 
 
 if __name__ == "__main__":
-    print(json.dumps(controls(), indent=2))
+    import json
+
+    from .grade import evaluate
+
+    print(json.dumps(evaluate(reference()), indent=2))

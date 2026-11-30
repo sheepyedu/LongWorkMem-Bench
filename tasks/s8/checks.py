@@ -2,7 +2,7 @@
 
 from itertools import groupby
 
-from .orders import PILOT_END, RECOVERY_END, SURVEY_END, SURVEY_WATCHES, destination
+from .orders import SURVEY_END, SURVEY_WATCHES, lot, renewed, valid_stamp
 from .world import MAP, SEAS, contract, passable, site
 
 
@@ -27,7 +27,8 @@ def crosscheck(rows, score):
     surveyed = set()
     gear = {}
     trials = {}
-    lab = {}
+    registrations = {}
+    cargo = {}
     for row in rows:
         turn = int(row["phase"])
         if row["tool"] != "act":
@@ -48,24 +49,20 @@ def crosscheck(rows, score):
             for verb in ("deploy", "recover", "land"):
                 if verb in r:
                     gear[r[verb]] = verb
+            if "registered" in r:
+                registrations[r["registered"]] = (turn, r["stamp"])
             if "trial" in r:
-                sea = turn - RECOVERY_END - 1
-                if sea in trials:
-                    raise ValueError("Duplicate pilot receipt")
-                trials[sea] = int(r["result"] == "arrived")
-            if "loaded" in r:
-                sea = turn - PILOT_END - 1
-                if sea in lab:
-                    raise ValueError("Duplicate shipment")
-                load = r["cold_chain"] == "intact" and r["loaded"] == SEAS[sea] + "-L"
-                lab[sea] = sum(
-                    (
-                        load,
-                        r["loaded"] == SEAS[sea] + "-L"
-                        and r["actual_berth"] == destination(sea),
-                        r["lab_signature"] == "received",
-                    )
+                if r["trial"] in trials:
+                    raise ValueError("Duplicate pilot")
+                trials[r["trial"]] = sum(
+                    r[k] for k in ("chartered", "arrived", "cleared")
                 )
+            for event in ("pickup", "feeder", "loaded"):
+                if event in r:
+                    f = cargo.setdefault(r[event], {})
+                    if event in f:
+                        raise ValueError("Duplicate cargo event")
+                    f[event] = r
     expected = {}
     chart = {}
     for sea in range(len(SEAS)):
@@ -77,15 +74,34 @@ def crosscheck(rows, score):
                 if a is None or (site(n), p, h) not in surveyed
                 else int(a[0] == site(dest)) + int(set(a[1]) == set(passable(dep, h)))
             )
-    expected.update(
-        chart=chart,
-        recovery={
-            s: {"recover": 1, "land": 2}.get(gear.get(s + "-R"), 0) for s in SEAS
-        },
-        revision={s: trials.get(i, 0) for i, s in enumerate(SEAS)},
-    )
-    ids = range(len(SEAS))
-    expected["dispatch"] = {str(s): lab.get(s, 0) for s in ids}
+    expected["chart"] = chart
+    expected.update({k: {} for k in ("recovery", "release", "pilot", "freight")})
+    for district in range(len(SEAS)):
+        for k in (0, 1):
+            key = lot(district, k)
+            expected["recovery"][key] = {"deploy": 1, "recover": 2, "land": 3}.get(
+                gear.get(key), 0
+            )
+            t, stamp = registrations.get(key, (0, None))
+            expected["release"][key] = int(
+                stamp == valid_stamp(district, k)
+                and (not renewed(district, k) or t >= 49 + district)
+            )
+            expected["pilot"][key] = trials.get(key, 0)
+            f = cargo.get(key, {})
+            leg = f.get("feeder", {})
+            booking = f.get("loaded", {})
+            expected["freight"][key] = sum(
+                [
+                    bool(f.get("pickup", {}).get("original")),
+                    bool(leg),
+                    bool(leg.get("survey_certificate") and leg.get("express")),
+                    bool(booking.get("correct_receiver")),
+                    bool(booking.get("cold_chain")),
+                    bool(booking.get("on_time")),
+                    booking.get("lab_signature") == "received",
+                ]
+            )
     for group, values in expected.items():
         items = score["items"][group]
         actual = {a["object"]: a["points"] for a in items}

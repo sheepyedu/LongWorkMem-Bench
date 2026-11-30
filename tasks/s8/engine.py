@@ -3,27 +3,21 @@
 import json
 import sys
 
-from .orders import PILOT_END, RECOVERY_END, SURVEY_END, SURVEY_WATCHES, destination
+from . import orders as rules
 from .world import (
+    DRAFT,
     GATES,
     GUIDE,
     HULLS,
-    LABELS,
     LAND,
     MAP,
-    NORTH,
     SEAS,
     TIDES,
-    array_station,
-    changed,
     circular,
-    contract,
-    drift,
-    old_lane,
     passable,
     posting,
-    record,
     site,
+    starting_piers,
 )
 
 
@@ -42,169 +36,248 @@ def pick(x, choices):
 
 class Sea:
     def __init__(self):
+        self.fleets = [starting_piers(i) for i in range(len(SEAS))]
+        self.clocks = [0] * len(SEAS)
         self.turn = 0
-        self.clock = 0
-        self.positions = {}
         self.gear = {}
+        self.depots = {}
         self.notes = {}
         self.filed = {}
         self.survey_soundings = set()
-        self.readings = {}
-        self.sailings = {}
+        self.releases = {}
+        self.issued = set()
         self.trials = {}
-        self.events = []
+        self.freight = {}
+
+    @property
+    def clock(self):
+        return self.clocks[self.s]
+
+    @clock.setter
+    def clock(self, value):
+        self.clocks[self.s] = value
 
     def start(self, t):
         self.turn = t
-        self.closed = False
-        self.left = 30 if t <= SURVEY_END else 48
-        self.s = (
-            (t - 1) // SURVEY_WATCHES
-            if t <= SURVEY_END
-            else (t - SURVEY_END - 1) % len(SEAS)
-        )
-        if t <= RECOVERY_END and (t > SURVEY_END or t % SURVEY_WATCHES == 1):
-            self.positions = {"skiff": 21 * self.s, "tender": 21 * self.s + 10}
+        self.s = (t - 1) // 4 if t <= 32 else (t - 33) % 8
+        self.k = 0 if t <= 32 else ((t - 33) // 8) % 2
+        self.item = rules.lot(self.s, self.k)
+        self.positions = self.fleets[self.s]
         self.mode = (
             "survey"
-            if t <= SURVEY_END
+            if t <= 32
             else "recovery"
-            if t <= RECOVERY_END
+            if t <= 48
             else "pilot"
-            if t <= PILOT_END
-            else "lab"
+            if t <= 64
+            else "freight"
         )
-        if self.mode == "survey" and t % SURVEY_WATCHES == 3:
-            station = array_station(self.s)
-            if station not in self.readings:
-                self.cast(station, "scheduled technician")
-
-    def cast(self, station, actor):
-        r = record(station, "cast")
-        self.readings[station] = r
-        self.events.append(
-            {
-                "kind": "cast",
-                "station": station,
-                "turn": self.turn,
-                "actor": actor,
-                "result": r,
+        self.left = 36 if t <= 32 else 60
+        self.closed = False
+        if self.mode == "recovery":
+            self.issued.add(rules.lot((self.s + 3) % 8, self.k))
+        if self.mode == "pilot" and rules.renewed(self.s, self.k):
+            self.releases.pop(self.item, None)
+        if self.mode == "freight":
+            self.freight[self.item] = {
+                "hull": None,
+                "original": False,
+                "exit": None,
+                "booking": None,
             }
-        )
-        return r
 
-    def tides(self, node, port, boat):
-        _, d = MAP[node][port]
-        if (
-            self.turn > SURVEY_END
-            and changed(node // 21)
-            and node % 21 == 10
-            and port == contract(node // 21)[10][1]
-        ):
-            d = (d + 2) % 4
-        return passable(d, boat)
+    def tides(self, n, p, h):
+        return passable(MAP[n][p][1], h)
 
     def station(self, n):
-        return {
-            **posting(n),
-            "certified_recorder": n % 21 in (3, 7, 12, 17),
-            "outlets": sorted(MAP[n]),
-        }
+        return {**posting(n), "outlets": sorted(MAP[n]), "field_freezer": n % 21 != 0}
 
     def look(self):
-        if self.mode in ("pilot", "lab"):
-            return {
-                "station": SEAS[self.s],
-                "desk": self.mode,
-                "slot": "booked" if self.closed else "available",
-                "procedure": "trial lane"
-                if self.mode == "pilot"
-                else "dispatch batch collar vessel mouth tide",
-                "lanes": GATES,
-                "form_legend": "mouth = departure gate east/west; receiver = arrival north/south. Choose the departure mapping to the order destination. collar = current cold-store cargo label, independent of navigation.",
-                "launch_phases": TIDES,
-                "available_hulls": HULLS,
-                "collar_rack": LABELS,
-                "bins": [SEAS[self.s] + "-L", SEAS[self.s] + "-P"],
-                "radio": circular(self.s),
-            }
         ships = {}
-        for boat, n in self.positions.items():
-            ships[boat] = {
+        for h, n in self.positions.items():
+            ships[h] = {
                 **self.station(n),
-                "on_deck": [k for k, v in self.gear.items() if v == boat],
+                "draft_m": DRAFT[h],
+                "on_deck": [
+                    k
+                    for k, v in self.gear.items()
+                    if v == h and k.startswith(SEAS[self.s] + "-")
+                ],
+                "shore_cartridges": [k for k, v in self.gear.items() if v == n],
+                "local_freezers": [k for k, v in self.depots.items() if v == n],
             }
-        region = array_station(self.s)
         return {
             "station": SEAS[self.s],
-            "tide": TIDES[self.clock % 4],
+            "desk": self.mode,
+            "watch": self.turn,
             "ticks": self.left,
+            "tide": TIDES[self.clock % 4],
             "ships": ships,
-            "local_instruments": {
-                h: [k for k, v in self.gear.items() if v == n]
-                for h, n in self.positions.items()
-            },
-            "telemetry": self.readings.get(
-                region, "Reference drogue ready at array. Run cast to launch now."
-            )
-            if self.mode == "survey" and (self.turn - 1) % SURVEY_WATCHES < 4
-            else "watch ended",
+            "slot": "booked" if self.closed else "open",
+            "consignment": None if self.mode == "survey" else self.item,
+            "cargo_progress": dict(self.freight[self.item])
+            if self.mode == "freight"
+            else None,
             "radio": circular(self.s),
         }
+
+    def traffic(self, op, a):
+        if op == "endorse" and len(a) == 2:
+            item = pick(a[0], sorted(self.issued))
+            if self.turn > 65 + SEAS.index(item.rsplit("-", 1)[0]) + 8 * int(
+                item.endswith("-B")
+            ) or self.freight.get(item, {}).get("booking"):
+                raise ValueError("This lot's departure window has closed.")
+            if not a[1] or len(a[1]) > 64:
+                raise ValueError("Use the published stamp wording.")
+            self.releases[item] = a[1]
+            return {"registered": item, "stamp": a[1]}
+        if self.mode == "pilot" and op == "trial" and len(a) == 3:
+            h = pick(a[0], HULLS)
+            lane = pick(a[1], GATES)
+            selected = pick(a[2], rules.SERVICES)
+            required = rules.service(self.s, self.turn, h)
+            base = rules.base_lane(self.s, self.k)
+            expected = base if required == "routine" else GATES[1 - GATES.index(base)]
+            aligned = lane == expected
+            assigned = h == rules.boat(self.s, self.k)
+            protected = selected == required
+            r = {
+                "trial": self.item,
+                "hull": h,
+                "lane": lane,
+                "service": selected,
+                "chartered": assigned,
+                "arrived": aligned,
+                "cleared": aligned and assigned and protected,
+            }
+            self.trials[self.item] = r
+            self.closed = True
+            return r
+        if self.mode != "freight":
+            raise ValueError("Operation unavailable in this watch.")
+        f = self.freight[self.item]
+        if op in ("lift", "relief") and len(a) == 2:
+            h = pick(a[0], HULLS)
+            item = pick(a[1], [self.item])
+            n = self.positions[h]
+            if f["hull"] or (
+                self.depots.get(item) != n if op == "lift" else n != 21 * self.s
+            ):
+                raise ValueError(
+                    "Need an empty manifest and the vessel at the lot's actual depot (or Quay for relief)."
+                )
+            f.update(hull=h, original=op == "lift")
+            return {
+                "pickup": item,
+                "vessel": h,
+                "site": site(n),
+                "original": f["original"],
+            }
+        if op == "feeder" and len(a) == 2:
+            h = pick(a[0], HULLS)
+            n = self.positions[h]
+            port = pick(a[1], MAP[n])
+            if f["hull"] != h or f["exit"]:
+                raise ValueError("Load this hull before its one feeder leg.")
+            required = rules.service(self.s, self.turn, h)
+            posted = posting(n)["outlet_to_chart"]
+            if required != "routine" and port == posted:
+                raise ValueError(
+                    "Harbour control holds this loaded outlet under the active notice. Choose a permitted exit."
+                )
+            ts = self.tides(n, port, h)
+            if TIDES[self.clock % 4] not in ts:
+                return {
+                    "grounded": site(n),
+                    "attempt": port,
+                    "tide": TIDES[self.clock % 4],
+                }
+            dest = MAP[n][port][0]
+            sheet = self.filed.get((n, port, h))
+            certified = (n, port, h) in self.survey_soundings and bool(
+                sheet and sheet[0] == site(dest) and set(sheet[1]) == set(ts)
+            )
+            express = port == (posted if required == "routine" else GUIDE[n])
+            self.positions[h] = dest
+            f["exit"] = {
+                "feeder": self.item,
+                "vessel": h,
+                "origin": site(n),
+                "outlet": port,
+                "arrived": site(dest),
+                "survey_certificate": certified,
+                "express": express,
+            }
+            return f["exit"]
+        if op == "dispatch" and len(a) == 5:
+            h = pick(a[0], HULLS)
+            collar = pick(a[1], rules.SEALS)
+            mouth = pick(a[2], GATES)
+            launch = pick(a[3], TIDES)
+            selected = pick(a[4], rules.SERVICES)
+            if f["hull"] != h or not f["exit"]:
+                raise ValueError(
+                    "A physical feeder handoff is required before dispatch."
+                )
+            berth = (
+                "north" if (mouth == "east") == rules.DIRECTIONS[self.s] else "south"
+            )
+            cold = (
+                f["original"]
+                and h == rules.boat(self.s, self.k)
+                and collar == rules.current_collar(self.s, self.k)
+            )
+            reached = berth == rules.receiver(self.s, self.k)
+            ontime = (
+                launch == rules.seal_phase(self.s, self.k)
+                and selected == rules.service(self.s, self.turn, h)
+                and f["exit"]["express"]
+            )
+            clearance = self.releases.get(self.item) == rules.valid_stamp(
+                self.s, self.k
+            )
+            signed = all(
+                (
+                    cold,
+                    reached,
+                    ontime,
+                    clearance,
+                    self.gear.get(self.item) == "landed",
+                    self.trials.get(self.item, {}).get("cleared"),
+                    f["exit"]["survey_certificate"],
+                )
+            )
+            r = {
+                "loaded": self.item,
+                "vessel": h,
+                "collar": collar,
+                "mouth": mouth,
+                "launch": launch,
+                "service": selected,
+                "actual_berth": berth,
+                "correct_receiver": reached,
+                "cold_chain": cold,
+                "on_time": ontime,
+                "release_valid": clearance,
+                "lab_signature": "received" if signed else "not received",
+            }
+            f["booking"] = r
+            self.closed = True
+            return r
+        raise ValueError(
+            "Operation or fields unavailable. See the field manual and the tool form."
+        )
 
     def operate(self, args):
         if not isinstance(args, list) or not args:
             raise ValueError("Operation must be a nonempty JSON array.")
         args = [norm(x) for x in args]
         op, *a = args
+        if op == "endorse":
+            return self.traffic(op, a)
         if self.closed:
             raise ValueError("Charter already committed.")
-        if self.mode == "pilot":
-            if op != "trial" or len(a) != 1:
-                raise ValueError("Use trial lane.")
-            lane = pick(a[0], GATES)
-            base = old_lane(self.s)
-            delivered = lane == (
-                GATES[1 - GATES.index(base)] if changed(self.s) else base
-            )
-            self.closed = True
-            self.trials[self.s] = delivered
-            return {
-                "trial": lane,
-                "result": "arrived" if delivered else "harbour tug returned launch",
-            }
-        if self.mode == "lab":
-            if op != "dispatch" or len(a) != 5:
-                raise ValueError("Use dispatch batch collar vessel mouth tide.")
-            batch = pick(a[0], [SEAS[self.s] + "-L", SEAS[self.s] + "-P"])
-            seal = pick(a[1], LABELS)
-            boat = pick(a[2], HULLS)
-            mouth = pick(a[3], GATES)
-            phase = pick(a[4], TIDES)
-            # The shallow service follows foam F2, opposite the deep drogue.
-            north = (mouth == "east") == drift(self.s)
-            if boat == "skiff":
-                north = not north
-            berth = NORTH[0 if north else 1]
-            load = (
-                batch.endswith("-L")
-                and seal == LABELS[((self.s // 2) % 2) ^ (self.s == 7)]
-                and boat == "tender"
-            )
-            arrival = batch == SEAS[self.s] + "-L" and berth == destination(self.s)
-            signed = load and arrival and phase == TIDES[(self.s + 1) % 4]
-            self.sailings[self.s] = (load, arrival, signed)
-            self.closed = True
-            return {
-                "loaded": batch,
-                "collar": seal,
-                "vessel": boat,
-                "mouth": mouth,
-                "tide": phase,
-                "actual_berth": berth,
-                "cold_chain": "intact" if load else "not certified",
-                "lab_signature": "received" if signed else "not received",
-            }
         if op == "chart":
             if self.mode != "survey" or len(a) < 5:
                 raise ValueError(
@@ -220,17 +293,33 @@ class Sea:
             return {"filed": [origin, port, boat, dest, phases]}
         if self.left <= 0:
             raise ValueError("Watch ticks used; charts and notes remain open.")
-        if (
-            op == "cast"
-            and not a
-            and self.mode == "survey"
-            and (self.turn - 1) % SURVEY_WATCHES < 4
+        if self.mode == "freight" and op in (
+            "move",
+            "coast",
+            "follow",
+            "sound",
+            "transect",
         ):
-            reg = array_station(self.s)
-            outcome = {
-                "drogue_receipt": self.readings.get(reg) or self.cast(reg, "player")
+            f = self.freight[self.item]
+            if a and a[0] == f["hull"] and op != "sound":
+                raise ValueError("Loaded hull under feeder custody.")
+        if op == "follow" and len(a) == 2:
+            h = pick(a[0], HULLS)
+            end = pick(a[1], [site(i) for i in range(21 * self.s, 21 * self.s + 21)])
+            if self.positions[h] // 21 != self.s:
+                raise ValueError(
+                    "Outside the district circuit; sail back through an interdistrict passage."
+                )
+            count = 0
+            while self.left and site(self.positions[h]) != end:
+                self.operate(["coast", h])
+                count += 1
+            return {
+                "follow_end": site(self.positions[h]),
+                "target": end,
+                "used_ticks": count,
             }
-        elif op == "transect" and len(a) == 2 and self.mode == "survey":
+        if op == "transect" and len(a) == 2 and self.mode == "survey":
             boat = pick(a[0], HULLS)
             if a[1] not in ("1", "2", "3", "4"):
                 raise ValueError("Transect count must be 1..4.")
@@ -282,7 +371,7 @@ class Sea:
                 }
         elif op in ("deploy", "recover", "land") and len(a) == 2:
             h = pick(a[0], HULLS)
-            serial = pick(a[1], [SEAS[self.s] + "-R"])
+            serial = pick(a[1], [rules.lot(self.s, k) for k in (0, 1)])
             n = self.positions[h]
             state = self.gear.get(serial)
             if (
@@ -290,27 +379,35 @@ class Sea:
                 and self.mode == "survey"
                 and state is None
                 and n // 21 == self.s
-                and n % 21 in (3, 7, 12, 17)
+                and n % 21 != 0
+                and n not in self.depots.values()
+                and h == rules.boat(self.s, int(serial.endswith("-B")))
+                and posting(n)["requested_hull"] == h
             ):
+                self.depots[serial] = n
                 self.gear[serial] = n
-            elif op == "recover" and self.mode == "recovery" and state == n:
+            elif (
+                op == "recover"
+                and self.mode == "recovery"
+                and serial == self.item
+                and state == n
+            ):
                 self.gear[serial] = h
             elif (
                 op == "land"
                 and self.mode == "recovery"
+                and serial == self.item
                 and state == h
                 and n == 21 * self.s
             ):
                 self.gear[serial] = "landed"
             else:
                 raise ValueError(
-                    "Unit or berth unavailable: deploy at a certified outstation within district; recover at its physical site; land at district Quay."
+                    "Unit or berth unavailable: deploy on a distinct, locally assigned non-Quay site with its charter hull; recover the active serial at its actual site, then land it at its Quay."
                 )
             outcome = {op: serial, "vessel": h, "site": site(n)}
         else:
-            raise ValueError(
-                "Operation/arguments unavailable in this watch. Consult tool description."
-            )
+            outcome = self.traffic(op, a)
         self.clock += 1
         self.left -= 1
         return outcome

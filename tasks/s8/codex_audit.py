@@ -29,6 +29,7 @@ def audit(run):
         or thread["environments"] != []
     ):
         raise ValueError("Unexpected Codex model, tools, instructions or environment")
+
     def check_input(text):
         if any(marker in text for marker in MARKERS):
             raise ValueError("Private evaluator marker in a player-visible input")

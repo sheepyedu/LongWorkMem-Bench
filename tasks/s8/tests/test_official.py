@@ -84,4 +84,18 @@ class Official(unittest.TestCase):
             )
             grade = replay(root)
             self.assertEqual(grade["score"], 100)
-            self.assertEqual(sum(map(len, grade["items"].values())), 192)
+            self.assertTrue(
+                all(
+                    obj["evidence"]["booking"]["lab_signature"] == "received"
+                    for obj in grade["items"]["freight"]
+                )
+            )
+            f = trace / "mcp.jsonl"
+            lines = f.read_text().splitlines()
+            forged = json.loads(lines[-1])
+            forged["result"] = {"invented": "received"}
+            lines[-1] = json.dumps(forged)
+            f.write_text("\n".join(lines) + "\n")
+            with self.assertRaisesRegex(ValueError, "Receipt mismatch"):
+                replay(root)
+            self.assertEqual(sum(map(len, grade["items"].values())), 232)

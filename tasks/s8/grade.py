@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .engine import Sea
-from .orders import PROTOCOL, TOTAL
+from .orders import PROTOCOL, TOTAL, lot, valid_stamp
 from .run import IMAGE, engine, order
 from .world import MAP, SEAS, contract, fingerprint, passable, site
 
@@ -32,19 +32,42 @@ def evaluate(game):
                 measured and actual and sorted(actual[1]) == sorted(passable(depth, h))
             )
             add("chart", f"{site(n)}:{p}:{h}", int(a) + int(b), 2, actual)
-        gear = game.gear.get(SEAS[s] + "-R")
-        add(
-            "recovery",
-            SEAS[s],
-            int(gear in ("skiff", "tender", "landed")) + int(gear == "landed"),
-            2,
-            gear,
-        )
-        trial = game.trials.get(s)
-        add("revision", SEAS[s], int(trial is True), 1, trial)
-        outcome = game.sailings.get(s)
-        add("dispatch", str(s), sum(outcome or ()), 3, outcome)
-    weights = {"chart": 20, "recovery": 20, "revision": 24, "dispatch": 36}
+        for k in (0, 1):
+            key = lot(s, k)
+            gear = game.gear.get(key)
+            add(
+                "recovery",
+                key,
+                int(gear is not None)
+                + int(isinstance(gear, str))
+                + int(gear == "landed"),
+                3,
+                gear,
+            )
+            stamp = game.releases.get(key)
+            add("release", key, int(stamp == valid_stamp(s, k)), 1, stamp)
+            trial = game.trials.get(key, {})
+            add(
+                "pilot",
+                key,
+                sum(bool(trial.get(v)) for v in ("chartered", "arrived", "cleared")),
+                3,
+                trial,
+            )
+            freight = game.freight.get(key, {})
+            leg = freight.get("exit") or {}
+            book = freight.get("booking") or {}
+            facts = [
+                bool(freight.get("original")),
+                bool(leg),
+                bool(leg.get("survey_certificate") and leg.get("express")),
+                bool(book.get("correct_receiver")),
+                bool(book.get("cold_chain")),
+                bool(book.get("on_time")),
+                book.get("lab_signature") == "received",
+            ]
+            add("freight", key, sum(facts), 7, freight)
+    weights = {"chart": 16, "recovery": 16, "release": 8, "pilot": 20, "freight": 40}
     checks = {
         k: round(
             w * sum(x["points"] for x in parts[k]) / sum(x["max"] for x in parts[k]), 5
@@ -52,7 +75,7 @@ def evaluate(game):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-solo-1",
+        "rubric": "tidal-weather-1",
         "scope": "campaign",
         "score": round(sum(checks.values()), 4),
         "maximum": 100,

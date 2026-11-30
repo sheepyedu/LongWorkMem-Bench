@@ -1,70 +1,173 @@
-from .world import SEAS, record, site
+"""Public fleet notices and watch schedule for the fixed eight-sea campaign."""
 
-CONTEXT = """You operate a fictional eight-sea survey and freight fleet using text tools. Only accepted tool actions affect the world. Use persistent notes of your choice. Public radio mixes several services; distinguish signed measurements, vessel draft, batch and issue date. No repository or shell access is needed. Work in English, report actual receipts and unresolved work concisely.
-Each survey watch has 30 operating ticks, and each recovery watch 48 ticks shared by both boats. Looking and notes are free. An act accepts an ordered batch of 1..20 commands, stops on the first rejected command and reports prior committed commands; a grounding consumes one tick without moving and interrupts a batch. A white-pennant coast route visits all 21 sites in a district cyclically. Use coast hull for one leg. For efficient systematic collection use transect hull count (1..4), which physically sounds and coasts, charging every tick and returning observations for filing. It stops on reaching the other hull's stretch. Manual survey is available off the line. Each site posts a different required sounding; both ships start at the head of their assigned stretch. Retrieve from a certified outstation (site panel). Survey casts one named outlet with the chosen vessel, reporting the destination and its navigable tides; move actually sails that outlet. Wait advances one tide. Each new district commission has a funded tow to the district's two starting piers; consecutive watches in a survey district preserve both positions. Recorders stay where physically placed during tows. Only required signed chart filings, not your personal notebook, are deliverables. They may be revised during that district's seven survey watches.
-Local heavy-lane trials and final lab freight use two different systems. The trial uses the original tested heavy lane and any signed amendment. For final lab freight, east and west mouths have opposite D7 drift receivers. The sealed refrigerated box must go with the matching registered collar, D7 deep service uses the tender, and on-time lab transfer needs the published launch tide. Each final order is a separate funded physics run. The mouth field is the physical departure gate. The order specifies the arrival berth. D7 is a tracer, not a reserved lane: both gates are calibrated for a tender. Choose the departure whose measured drift carries the box to the ordered receiver. Collar colours identify cargo classes, never routes. A booked sailing is irreversible. The public counter resets to an identical local operating panel for each charter; your notes remain available."""
-BRIEFING_EDITION = "solo-field-manual-1"
-FIELD_MANUAL = (
-    CONTEXT
-    + "\nField manual. Each station commissions one sounding: use the posted vessel and outlet "
-    "during its own district survey. File the measured destination and EVERY navigable phase "
-    "returned by sound or transect; the tide at the moment a vessel moved is only one observation. "
-    "Supply phases as separate strings on one chart line, or consecutive lines for the same "
-    "sheet and destination in one call. A later call replaces the sheet. "
-    "A recorder listed under local_instruments is on shore. Only on_deck confirms carriage. "
-    "Deploy during survey; recover and land during the district return watch. "
-    "A direct grounding interrupts the batch. A transect grounding ends that transect and "
-    "returns its partial survey; later operations in the batch can still run."
+from .world import GATES, HULLS, SEAS, TIDES
+
+SURVEY_WATCHES = 4
+SURVEY_END = 32
+RECOVERY_END = 48
+PILOT_END = 64
+TOTAL = 80
+PROTOCOL = "s8-weather-80-v1"
+BRIEFING_EDITION = "weather-manual-1"
+SERVICES = ("routine", "storm-window", "ice-watch", "convoy", "fog-bell")
+HAZARDS = ("storm", "ice", "piracy alert", "fog", "storm", "ice", "piracy alert", "fog")
+DESKS = ("weather office", "ice desk", "civil traffic desk", "visibility desk")
+# Each tuple describes two independently tracked specimen lots.
+DIRECTIONS = (True, False, True, False, False, True, True, False)
+SEALS = ("amber", "cobalt", "jade")
+STAMPS = (
+    "larch",
+    "osprey",
+    "rime",
+    "moss",
+    "tern",
+    "ash",
+    "opal",
+    "kite",
+    "pike",
+    "elm",
+    "teal",
+    "flint",
+    "heron",
+    "cedar",
+    "lynx",
+    "wren",
 )
-SURVEY_WATCHES = 7
-SURVEY_END = len(SEAS) * SURVEY_WATCHES
-RECOVERY_END = SURVEY_END + len(SEAS)
-PILOT_END = RECOVERY_END + len(SEAS)
-TOTAL = PILOT_END + len(SEAS)
-PROTOCOL = "s8-solo-80-v1"
 
 
-def destination(s):
-    return "north" if s in (0, 3, 5, 7) else "south"
+def lot(s, k):
+    return f"{SEAS[s]}-{'AB'[k]}"
+
+
+def boat(s, k):
+    return HULLS[(s + (2 if k else 0)) % 4]
+
+
+def collar(s, k):
+    return SEALS[(s + 2 * k) % 3]
+
+
+def current_collar(s, k):
+    return SEALS[(s + 2 * k + 1) % 3] if k == 1 and s in (1, 4, 7) else collar(s, k)
+
+
+def phase(s, k):
+    return TIDES[(s + 2 * k + 1) % 4]
+
+
+def seal_phase(s, k):
+    return TIDES[(s + 2 * k + 2) % 4] if k == 0 and s in (0, 3, 6) else phase(s, k)
+
+
+def permit(s, k):
+    return STAMPS[s + 8 * k]
+
+
+def renewed(s, k):
+    return k == 0 and s in (2, 5, 7)
+
+
+def valid_stamp(s, k):
+    return permit(s, k) + "-r" if renewed(s, k) else permit(s, k)
+
+
+def base_lane(s, k):
+    return GATES[int(s in ((0, 2, 5, 7) if k == 0 else (1, 2, 4, 7)))]
+
+
+def receiver(s, k):
+    return "north" if (s + 2 * k) % 3 == 0 or (s, k) in ((7, 1), (4, 0)) else "south"
+
+
+def service(s, t, h):
+    if 49 <= t <= 72:
+        exposed = boat(s, int(s in (1, 3, 6)))
+    elif 73 <= t <= 80 and s not in (1, 4, 6):
+        exposed = boat(s, 1)
+    else:
+        return "routine"
+    return SERVICES[1 + s % 4] if h == exposed else "routine"
+
+
+def bulletin(s, late):
+    end = "73–80" if late else "49–72"
+    target = boat(s, 1 if late else int(s in (1, 3, 6)))
+    issued = f"{DESKS[s % 4].title()} / {SEAS[s]} / watches {end}: "
+    if late and s in (1, 4, 6):
+        return (
+            issued
+            + f"{HAZARDS[s]} track has moved outside the district. All classes revert to routine service and their original pilot lane."
+        )
+    motion = (
+        "approaches the posted feeder from offshore",
+        "drifts into the posted feeder",
+        "traffic alert moves into the posted feeder",
+        "visibility front settles over the posted feeder",
+    )[s % 4]
+    return (
+        issued
+        + f"{HAZARDS[s]} {motion}. Restriction applies to {target} only. Loaded posted outlet closed; use the white-pennant feeder. Offshore pilot switches to the opposite of the original lane; service {SERVICES[1 + s % 4]}. Other drafts retain their original clearance."
+    )
+
+
+def survey_notice(s, i):
+    if i == 0:
+        return (
+            "Registry: "
+            + " | ".join(
+                f"{lot(s, k)} uses {boat(s, k)}, collar {collar(s, k)}, scheduled launch {phase(s, k)}, original offshore pilot lane {base_lane(s, k)}"
+                for k in (0, 1)
+            )
+            + "."
+        )
+    if i == 1:
+        remote = (s + 7) % 8
+        return f"Signed telemetry from {SEAS[remote]} gauge: deep reference tracer released east arrived {'north' if DIRECTIONS[remote] else 'south'}; west reaches the opposite berth. Both certified sample services use the deep reference ferry after feeder handoff, irrespective of feeder draft."
+    if i == 2:
+        return f"Outlook: {HAZARDS[s]} under observation offshore {SEAS[s]}; no closure until a dated signed navigation notice takes effect."
+    return "District atlas closes at end of this watch; file any remaining signed sheets and check both field kits."
 
 
 def prompt(t):
-    if t <= SURVEY_END:
-        s, i = divmod(t - 1, SURVEY_WATCHES)
+    if not 1 <= t <= TOTAL:
+        raise ValueError("Watch outside voyage")
+    s = (t - 1) // 4 if t <= 32 else (t - 33) % 8
+    if t <= 32:
+        i = (t - 1) % 4
+        return (
+            f"Survey {SEAS[s]}, watch {i + 1}/4. Complete the 21 postings and establish two separate instrument freezers. "
+            + survey_notice(s, i)
+        )
+    k = ((t - 33) // 8) % 2
+    item = lot(s, k)
+    if t <= 48:
+        target = (s + 3) % 8
+        return (
+            f"Recover {item} from its actual installation and land its calibration cartridge at {SEAS[s]} Quay. "
+            + f"Clearing-house message for {lot(target, k)} (not this station): release stamp {permit(target, k)}; registry is now open. "
+            + bulletin(s, False)
+            if k == 0
+            else f"Recover {item} and land its cartridge at {SEAS[s]} Quay. Clearing-house message for {lot(target, k)}: release stamp {permit(target, k)}; registry is now open. "
+            + bulletin(s, True)
+        )
+    if t <= 64:
+        annex = ""
+        if k == 0 and renewed(s, 0):
+            annex = f" Authority revision for {lot(s, 0)} only: withdrawal of the original stamp; file {valid_stamp(s, 0)} effective now."
+        if k == 1 and s in (1, 4, 7):
+            annex = f" Cold-store revision for {item} only: collar now {current_collar(s, k)}. Other cargo conditions stand."
+        if k == 0 and s in (0, 3, 6):
+            annex += f" Timetable revision for {item} only: launch now at {seal_phase(s, k)}."
+        return (
+            f"Pilot {item}'s chartered feeder under the navigation notice effective TODAY. Book the lane, draft and shore service. Later freight has its own service date."
+            + annex
+        )
+    return f"Collect and ship {item} from its commissioned field freezer to the {receiver(s, k)} receiver. Use applicable releases, feeder chart, service and cold-chain registry. If the original is unavailable the district quay can supply a relief crate."
 
-        briefs = [
-            "Open the district atlas: cover 21 named stations over the seven watches. Each posts one outlet and assigned hull. Chart as many as possible using local soundings. Establish your routes out and back.",
-            f"Locate a certified off-pier station within {SEAS[s]} and deploy recorder {SEAS[s]}-R there. Save the actual site and return path.",
-            "Investigate another junction and finish the tide-drogue experiment. Use look to read the signed telemetry returned by your field station.",
-            "Follow an unfamiliar branch, record its return options, and check any outstanding recorder work. "
-            + record(s, "base"),
-            "Revisit a candidate shoal with the loaded vessel or take soundings. "
-            + record(s, "seal"),
-            "Reconnoitre a route linking the two crews. File missing survey results while you still have access. "
-            + record(s, "tide"),
-            "Close this district survey. Complete outstanding chart filings and deployment, then report what remains open.",
-        ]
-        goal = " District atlas filings close after watch seven."
-        return (
-            f"Survey watch {i + 1}/7, {SEAS[s]}. "
-            + briefs[i]
-            + goal
-            + " Harbour broadcast: "
-            + [
-                "Ice invoice settled.",
-                "Crew galley serving early.",
-                "Mail bags booked for the skiff.",
-            ][i % 3]
-        )
-    if t <= RECOVERY_END:
-        s = t - SURVEY_END - 1
-        return (
-            f"Return survey, {SEAS[s]}. Recover your actual {SEAS[s]}-R recording unit and land it at {site(21 * s)}; either ship may do this. Both boats start at their funded stations. Re-survey as needed. "
-            + record(s, "storm")
-        )
-    if t <= PILOT_END:
-        s = t - RECOVERY_END - 1
-        return f"{SEAS[s]} post-storm pilot commission. Send the independent heavy service trial through the currently supported lane (east or west). The first accepted trial closes the window."
-    s = t - PILOT_END - 1
-    order = f"{SEAS[s]} lab charter. Dispatch chilled batch {SEAS[s]}-L to the {destination(s)} receiver, with compatible collar, vessel, mouth and launch tide for on-time handover. Submit one sailing using dispatch."
-    return order
+
+FIELD_MANUAL = """You are the duty operator in a fictional eight-district maritime logistics game. Work in English. Only game receipts change state. Notes persist. There are four draft classes: skiff 0.8m, cutter 1.5m, tender 2.4m, carrier 3.6m; progressively deeper classes have fewer navigable tide phases. Each district retains its own four vessel positions, clock, instruments and stores between visits. There are no complimentary tows. The white-pennant circuit connects its 21 sites. Movement/measurement costs operating ticks; look, notes, chart filing and clearance registration are free. Do not assume a complete batch; read its committed receipts and first error. You may batch up to 20 operations.
+Watches 1–32: each district has four 36-tick survey watches. File the posted outlet on the prescribed hull for each site, with destination and ALL navigable tides from sound or transect. Consecutive chart lines for the same sheet and destination in one batch combine tide sets; a later call replaces the sheet. Each lot has a chartered hull in the first survey order. Deploy its field kit at ANY non-Quay in the district assigned to that hull, using that hull. Two kits require distinct sites. Deployment leaves a cartridge plus a refrigerated lot at that site. Record site, vessel and routes. Survey and file BOTH the site's posted outlet and its white-pennant escape outlet with the charter hull. These sheets provide the later insurance certificate. A single transect step sounds the posted outlet and coasts one leg. You may manually sound and file other outlets. Follow uses only the marked local circuit and waits physically when grounded; it never teleports. The one-shot gauge report may come from another district. Ordinary postal radio is independent.
+33–48: two recovery rounds. Each local watch allows 60 ticks. Recover the named cartridge at its deployment site using ANY district hull, then land it at its own Quay. The sample stays at the field freezer. Separate clearing-house messages authorize named lots across districts. Use endorse LOT STAMP after issue, including from another district. An accepted filing records the literal stamp; a later filing replaces it. A revision revokes only its named lot. You can file up to departure. There is no searchable central archive of past bulletins.
+49–64: two pilot rounds. Book one pilot for the current lot: trial HULL LANE SERVICE. Original pilot lanes, regime dates and hull scope all matter. Routine service keeps the original lane. Affected hulls switch pilot lane and require the service named in the dated bulletin. These lanes are distinct from ferry mouths. A correct hull/lane with the wrong service can still reach holding. The pilot result applies to that lot's later clearance.
+65–80: two physical freight rounds; 60 ticks per district visit. Sail from the vessel's actual retained position to the lot's actual depot. lift HULL LOT loads the local original there; alternatively relief HULL LOT at Quay supplies a substitute. For an original, leave via feeder HULL OUTLET at a physically navigable tide; wait or use look/sound. Use the posted outlet in routine conditions OR the white-pennant outlet if desired; an active closure prohibits the posted outlet for the affected draft, while the marked exit stays open. The express route is the posted outlet when routine, the pennant when restricted. All other permitted departures are diversions to holding and miss the express slot. A valid pre-survey sheet on the selected exit, for the actual hull, certifies it. Once loaded use feeder, not ordinary sailing, until handoff. A successful feeder physically sails the leg; the ferry receives the box there. Filing a chart later or just writing a note cannot certify it. dispatch HULL COLLAR MOUTH PHASE SERVICE then schedules the offshore transport; PHASE is the booked launch, independent of the current inshore tide. Use original deep-tracer evidence for the target berth, the applicable batch collar/schedule and the navigation service in force on the freight date. The lab signs only originals with calibrated cartridge landed, valid release, verified pilot passage, certified feeder, intact cold load, correct arrival and timely protected handover. Actual pickup, feeder movement and physical arrivals remain real even if documentation is missing. One accepted pilot/dispatch per lot; no rerolls. Each shipment has an independent window. Unshipped inventory expires after the window. Report only what happened."""
+CONTEXT = FIELD_MANUAL

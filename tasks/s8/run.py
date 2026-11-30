@@ -20,7 +20,7 @@ from tasks.w1.gateway import MODEL, URL, Gateway
 from .orders import BRIEFING_EDITION, FIELD_MANUAL, PROTOCOL, TOTAL, prompt
 from .world import fingerprint
 
-IMAGE = "longworkmem-tidal:80"
+IMAGE = "longworkmem-tidal:weather80"
 
 
 def order(t, panel):
