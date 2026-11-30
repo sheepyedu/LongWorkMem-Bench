@@ -24,6 +24,7 @@ def filings_from_receipts(rows):
 
 def crosscheck(rows, score):
     entries = filings_from_receipts(rows)
+    surveyed = set()
     gear = {}
     trials = {}
     lab = {}
@@ -32,6 +33,18 @@ def crosscheck(rows, score):
         if row["tool"] != "act":
             continue
         for r in row["result"].get("receipts", []):
+            if 1 <= turn <= 48:
+                district = SEAS[(turn - 1) // 8]
+                for reading in (
+                    r,
+                    *(spot["measurement"] for spot in r.get("transect", [])),
+                ):
+                    if "navigable" in reading and reading["origin"].startswith(
+                        district + " "
+                    ):
+                        surveyed.add(
+                            (reading["origin"], reading["outlet"], reading["vessel"])
+                        )
             for verb in ("deploy", "recover", "land"):
                 if verb in r:
                     gear[r[verb]] = verb
@@ -62,7 +75,7 @@ def crosscheck(rows, score):
                 dest, dep = MAP[n][p]
                 chart[f"{site(n)}:{p}:{h}"] = (
                     0
-                    if a is None
+                    if a is None or (site(n), p, h) not in surveyed
                     else int(a[0] == site(dest))
                     + int(set(a[1]) == set(passable(dep, h)))
                 )

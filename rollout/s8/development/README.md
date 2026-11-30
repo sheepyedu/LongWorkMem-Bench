@@ -10,3 +10,5 @@
 The original development manifests keep their collection revisions. The completed prefixes of the six early/failed runs were checked for provider/native actions; incomplete suffixes and missing responses are identified in [the index](index.json). Replay and native audit of both complete unbalanced campaigns were run independently before publishing the paired-v3 condition. The balanced south-drift campaign reuses the same 48-watch recorded prefix, with the unmodified native session ID. Do not count that prefix twice when adding experiment cost across versions.
 
 The `filing-standard` and `filing-explicit` archives are two additional one-watch native format probes. Both contain the same physical sounding. The final host grader accepts both the equivalent split submission and the one-line submission, as documented in [the format check](../../../docs/results/s8-tidal-20261130/filing-format.json).
+
+The [verified-record controls](verified-record-controls/) are historical two-message diagnostics used to calibrate the interface. They are excluded from official runs, task counts and scores.

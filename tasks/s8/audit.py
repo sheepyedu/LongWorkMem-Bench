@@ -11,7 +11,7 @@ from tasks.s4.records import write
 
 from .grade import PRIVATE_MARKER
 from .interface import TOOLS
-from .orders import CONTEXT
+from .orders import BRIEFING_EDITION, CONTEXT, FIELD_MANUAL
 from .world import fingerprint
 
 MARKERS = (
@@ -36,6 +36,8 @@ def audit(run):
         f"mcp__table__{t['name']}": (t["description"], t["inputSchema"]) for t in TOOLS
     }
     leaks = []
+    edition = meta.get("briefing", "original")
+    expected_context = {"original": CONTEXT, BRIEFING_EDITION: FIELD_MANUAL}[edition]
     context_deltas = []
     for rr in native["requests"]:
         number = rr["request"]
@@ -65,7 +67,7 @@ def audit(run):
                 leaks.append(number)
                 break
         if query and not any(
-            m["role"] == "system" and CONTEXT in content(m.get("content"))
+            m["role"] == "system" and expected_context in content(m.get("content"))
             for m in query["messages"]
         ):
             # Native summarization may substitute its own system request.
@@ -155,6 +157,8 @@ def audit(run):
             .read_text()
             .splitlines()
         ]
+        if any(e.get("is_error") for e in native_events if e.get("type") == "result"):
+            report["faults"].append(f"Watch {station}: native client ended in error")
         comp = [
             x.get("compact_metadata", {}).get("trigger", "unspecified")
             for x in native_events

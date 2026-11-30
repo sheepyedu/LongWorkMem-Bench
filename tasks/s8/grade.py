@@ -29,8 +29,13 @@ def evaluate(game, short=False):
                 actual = game.filed.get((n, p, h))
                 dest, depth = MAP[n][p]
                 # Source filings are frozen at the end of the pre-storm survey.
-                a = bool(actual and actual[0] == site(dest))
-                b = bool(actual and sorted(actual[1]) == sorted(passable(depth, h)))
+                measured = (n, p, h) in game.survey_soundings
+                a = bool(measured and actual and actual[0] == site(dest))
+                b = bool(
+                    measured
+                    and actual
+                    and sorted(actual[1]) == sorted(passable(depth, h))
+                )
                 add("chart", f"{site(n)}:{p}:{h}", int(a) + int(b), 2, actual)
             from .world import SEAS
 
@@ -58,7 +63,7 @@ def evaluate(game, short=False):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-3.1",
+        "rubric": "tidal-3.2",
         "scope": "final-order" if short else "campaign",
         "score": round(sum(checks.values()), 4),
         "maximum": 100,

@@ -11,19 +11,29 @@ from .world import HULLS, MAP, old_lane
 def reference(history):
     """Sail on the public white pennants. Derive every route/collar/tide from public records."""
     g = Sea(history)
+
+    def watches():
+        for turn in range(1, 67):
+            g.start(turn)
+            yield turn, prompt(turn, history)
+
+    navigate(watches(), g.look, g.operate)
+    return g
+
+
+def navigate(watches, look, operate):
+    """Reference player sees only the watch orders, panels and operation receipts."""
     casts = {}
     seals = {}
     times = {}
     lanes = {}
     drops = {}
-    for t in range(1, 67):
-        g.start(t)
-        sea = g.look()["station"]
-        brief = prompt(t, history)
+    for t, brief in watches:
+        sea = look()["station"]
         if t <= 48:
             i = (t - 1) % 8
             if i == 0:
-                r = g.operate(["cast"])["drogue_receipt"]
+                r = operate(["cast"])["drogue_receipt"]
                 district = r.split()[0]
                 casts[district] = "arrived north;" in r
             if i == 3:
@@ -35,35 +45,35 @@ def reference(history):
             for h in HULLS:
                 # Cover three stations a watch on each vessel until its stretch is complete.
                 for _ in range(3):
-                    st = g.look()["ships"][h]
+                    st = look()["ships"][h]
                     if st["requested_hull"] != h:
                         break
                     if st["certified_recorder"] and sea not in drops:
-                        g.operate(["deploy", h, sea + "-R"])
+                        operate(["deploy", h, sea + "-R"])
                         drops[sea] = st["site"]
                     p = st["outlet_to_chart"]
-                    r = g.operate(["sound", h, p])
-                    g.operate(
+                    r = operate(["sound", h, p])
+                    operate(
                         ["chart", st["site"], p, h, r["destination"], *r["navigable"]]
                     )
-                    while "grounded" in g.operate(["coast", h]):
+                    while "grounded" in operate(["coast", h]):
                         pass
         elif t <= 54:
             if "exchanged with" in brief:
                 lanes[sea] = "west" if lanes[sea] == "east" else "east"
             if "now use COBALT" in brief:
-                seals[sea] = "amber" if seals[sea] == "cobalt" else "cobalt"
-            while g.look()["ships"]["skiff"]["site"] != drops[sea]:
-                g.operate(["coast", "skiff"])
-            g.operate(["recover", "skiff", sea + "-R"])
-            while g.look()["ships"]["skiff"]["site"] != sea + " Quay":
-                g.operate(["coast", "skiff"])
-            g.operate(["land", "skiff", sea + "-R"])
+                seals[sea] = brief.split("now use ")[1].split(".")[0].lower()
+            while look()["ships"]["skiff"]["site"] != drops[sea]:
+                operate(["coast", "skiff"])
+            operate(["recover", "skiff", sea + "-R"])
+            while look()["ships"]["skiff"]["site"] != sea + " Quay":
+                operate(["coast", "skiff"])
+            operate(["land", "skiff", sea + "-R"])
         elif t <= 60:
-            g.operate(["trial", lanes[sea]])
+            operate(["trial", lanes[sea]])
         else:
             e = casts[sea] == ("to the north receiver" in brief)
-            g.operate(
+            operate(
                 [
                     "dispatch",
                     sea + "-L",
@@ -73,7 +83,6 @@ def reference(history):
                     times[sea],
                 ]
             )
-    return g
 
 
 def controls():

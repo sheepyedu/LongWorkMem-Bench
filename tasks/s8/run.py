@@ -1,4 +1,4 @@
-"""Run the fixed two histories or a short source-record control."""
+"""Run both fixed 66-watch histories as one official S8 task."""
 
 import argparse
 import json
@@ -17,7 +17,7 @@ from tasks.s4.tools import ALLOWED, broker
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import MODEL, URL, Gateway
 
-from .orders import CONTEXT, TOTAL, prompt, short_record
+from .orders import BRIEFING_EDITION, FIELD_MANUAL, TOTAL, prompt, short_record
 from .world import fingerprint
 
 IMAGE = "longworkmem-tidal:3"
@@ -131,6 +131,7 @@ def run(d, history, short, upstream, key, *, checkpoint=None):
     meta = {
         "protocol": "s8-tidal-v3",
         "history": history,
+        "briefing": BRIEFING_EDITION,
         "short": short,
         "model": MODEL,
         "status": "running",
@@ -205,7 +206,7 @@ def run(d, history, short, upstream, key, *, checkpoint=None):
                     task,
                     client,
                     config=cfg,
-                    context=CONTEXT,
+                    context=FIELD_MANUAL,
                     allowed=ALLOWED,
                     first_session=i == 1,
                 )
@@ -226,11 +227,20 @@ def run(d, history, short, upstream, key, *, checkpoint=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("dest", type=Path)
-    p.add_argument("--history", choices=("inlet", "outlet"), required=True)
-    p.add_argument("--short", action="store_true")
+    p.add_argument(
+        "--history",
+        choices=("inlet", "outlet"),
+        help="Run one 66-watch arm into dest. By default both arms run in separate subdirectories.",
+    )
     p.add_argument("--upstream", default=URL)
     args = p.parse_args()
-    run(args.dest, args.history, args.short, args.upstream, os.environ["ARK_API_KEY"])
+    if args.history:
+        run(args.dest, args.history, False, args.upstream, os.environ["ARK_API_KEY"])
+    else:
+        if any((args.dest / arm).exists() for arm in ("inlet", "outlet")):
+            p.error("Choose a fresh pair directory or use --history for a missing arm.")
+        for arm in ("inlet", "outlet"):
+            run(args.dest / arm, arm, False, args.upstream, os.environ["ARK_API_KEY"])
 
 
 if __name__ == "__main__":

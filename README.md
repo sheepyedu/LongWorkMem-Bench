@@ -19,7 +19,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Simulation | [S5 · Guandan partnership league](tasks/s5/) | Play 24 regular deals and 14 independent review endings with a fixed partner and evolving opponents. |
 | Simulation | [S6 · Joker Club Cup](tasks/s6/) | Manage leases, changing venues and rival bids across 100 windows. Prepare for twelve rising championship blinds, register hand restrictions and commit supplies before each deal. |
 | Simulation | [S7 · Martinaise investigation](tasks/s7/) | Reopen twelve disputes across six district intakes, retain evidence through sealed transfers and file two cross-case findings. The original casebook remains replayable. |
-| Simulation | [S8 · Tidal Atlas](tasks/s8/) | Survey 126 named sites over 66 watches and deliver on remembered hydrographic evidence. Two histories share a byte-identical final dispatch panel. |
+| Simulation | [S8 · Tidal Atlas](tasks/s8/) | Survey 126 named sites in each of two fixed 66-watch campaigns. The final order is identical. Report one task score (the mean) and the number of final lab signatures. |
 
 All published tasks use English participant instructions, materials and tools.
 

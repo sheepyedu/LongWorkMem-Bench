@@ -50,6 +50,7 @@ class Sea:
         self.gear = {}
         self.notes = {}
         self.filed = {}
+        self.survey_soundings = set()
         self.readings = {}
         self.sailings = {}
         self.trials = {}
@@ -254,6 +255,8 @@ class Sea:
             dst = MAP[n][p][0]
             ts = self.tides(n, p, h)
             if op == "sound":
+                if self.mode == "survey" and n // 21 == self.s:
+                    self.survey_soundings.add((n, p, h))
                 outcome = {
                     "origin": site(n),
                     "outlet": p,

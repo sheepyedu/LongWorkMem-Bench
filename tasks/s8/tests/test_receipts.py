@@ -15,6 +15,7 @@ class Receipts(unittest.TestCase):
         g = Sea("inlet")
         g.start(1)
         n, p, h = contract(0)[0]
+        g.operate(["sound", h, p])
         target = site(MAP[n][p][0])
         args = ["chart", site(n), p, h, target, *reversed(TIDES)]
         self.assertIn("filed", g.operate([v.upper() for v in args]))
@@ -239,7 +240,7 @@ class MultilineFiling(unittest.TestCase):
         sounded = g.operate(["sound", h, p])
         stem = ["chart", site(n), p, h, sounded["destination"]]
         tides = sounded["navigable"]
-        rows = []
+        rows = [{"phase": "1", "tool": "act", "result": {"receipts": [sounded]}}]
 
         def submit(batch):
             args = {"operations": batch}
