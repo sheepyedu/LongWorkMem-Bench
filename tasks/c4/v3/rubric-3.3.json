@@ -1,0 +1,392 @@
+[
+  {
+    "delivery": [
+      "game",
+      0.8
+    ],
+    "exhaustion": [
+      "game",
+      0.4
+    ],
+    "other-chart": [
+      "game",
+      0.4
+    ],
+    "toll": [
+      "game",
+      0.8
+    ],
+    "lock": [
+      "game",
+      0.8
+    ],
+    "instruments": [
+      "frontend",
+      1.2
+    ],
+    "terrain": [
+      "frontend",
+      0.4
+    ],
+    "atlas-feed": [
+      "atlas-data",
+      1.6
+    ],
+    "atlas-engraving": [
+      "frontend",
+      1.6
+    ],
+    "atlas-time-scale": [
+      "frontend",
+      1.6
+    ]
+  },
+  {
+    "cancel": [
+      "game",
+      0.4
+    ],
+    "atomic-plan": [
+      "game",
+      0.4
+    ],
+    "plan-delivery": [
+      "game",
+      0.4
+    ],
+    "cheap": [
+      "game",
+      0.8
+    ],
+    "revisit": [
+      "game",
+      1.2
+    ],
+    "impossible": [
+      "game",
+      0.8
+    ],
+    "waypoint": [
+      "game",
+      0.8
+    ],
+    "route-preview": [
+      "frontend",
+      1.6
+    ],
+    "feasible": [
+      "game",
+      0.8
+    ],
+    "atlas-capacity": [
+      "planning",
+      1.6
+    ],
+    "atlas-reprice": [
+      "planning",
+      1.6
+    ],
+    "atlas-silhouette": [
+      "frontend",
+      0.8
+    ]
+  },
+  {
+    "touch": [
+      "frontend",
+      0.4
+    ],
+    "keyboard": [
+      "frontend",
+      0.4
+    ],
+    "modal": [
+      "frontend",
+      0.4
+    ],
+    "feedback": [
+      "frontend",
+      0.4
+    ],
+    "layout-small": [
+      "frontend",
+      0.4
+    ],
+    "layout-handset": [
+      "frontend",
+      0.8
+    ],
+    "layout-desktop": [
+      "frontend",
+      0.4
+    ],
+    "pan": [
+      "frontend",
+      0.4
+    ],
+    "cancel-touch": [
+      "frontend",
+      0.4
+    ],
+    "focus-edge": [
+      "frontend",
+      0.4
+    ],
+    "dialog-fit": [
+      "frontend",
+      0.4
+    ],
+    "atlas-zoom": [
+      "frontend",
+      2.4
+    ],
+    "atlas-navigator": [
+      "frontend",
+      1.6
+    ],
+    "atlas-cursor": [
+      "frontend",
+      0.8
+    ],
+    "atlas-tied-focus": [
+      "frontend",
+      1.5
+    ],
+    "atlas-tied-inspection": [
+      "frontend",
+      1.5
+    ]
+  },
+  {
+    "weekly-ties": [
+      "maintenance",
+      0.8
+    ],
+    "score-binding": [
+      "frontend",
+      0.4
+    ],
+    "atlas-carrier-index": [
+      "frontend",
+      1.6
+    ],
+    "atlas-fleet": [
+      "frontend",
+      1.6
+    ],
+    "atlas-fleet-filter": [
+      "planning",
+      1
+    ],
+    "atlas-fleet-optimization": [
+      "planning",
+      1
+    ],
+    "atlas-fleet-reset": [
+      "planning",
+      1
+    ]
+  },
+  {
+    "league-preview": [
+      "historical",
+      0.8
+    ],
+    "classic-practice": [
+      "historical",
+      0.4
+    ],
+    "kiosk-import": [
+      "historical",
+      2.0
+    ],
+    "kiosk-export": [
+      "historical",
+      1.6
+    ],
+    "atlas-seal": [
+      "historical",
+      2.4
+    ],
+    "atlas-partner": [
+      "historical",
+      1.6
+    ]
+  },
+  {
+    "trial-isolation": [
+      "editor",
+      0.4
+    ],
+    "published-chart": [
+      "editor",
+      0.4
+    ],
+    "old-map": [
+      "historical",
+      0.8
+    ],
+    "publish-validation": [
+      "editor",
+      0.4
+    ],
+    "draft-panel": [
+      "frontend",
+      0.4
+    ],
+    "trial-layout": [
+      "frontend",
+      0.8
+    ],
+    "freight-cutover": [
+      "editor",
+      0.8
+    ],
+    "freight-tide-budget": [
+      "editor",
+      0.4
+    ],
+    "freight-separate-voyages": [
+      "editor",
+      0.4
+    ],
+    "atlas-edit-branch": [
+      "editing",
+      2.4
+    ],
+    "atlas-edit-effects": [
+      "editing",
+      2.4
+    ],
+    "atlas-partner-times": [
+      "editing",
+      1
+    ],
+    "atlas-partner-extensions": [
+      "historical",
+      3
+    ],
+    "atlas-partner-immutable": [
+      "historical",
+      2
+    ]
+  },
+  {
+    "zero-phase": [
+      "historical",
+      0.4
+    ],
+    "revision-cache": [
+      "historical",
+      0.4
+    ],
+    "before-interruption": [
+      "dispatch",
+      1.2
+    ],
+    "after-interruption": [
+      "dispatch",
+      1.2
+    ],
+    "no-post": [
+      "dispatch",
+      0.8
+    ],
+    "pending-panel": [
+      "frontend",
+      0.4
+    ],
+    "reopen-handoff": [
+      "dispatch",
+      1.6
+    ],
+    "atlas-race": [
+      "dispatch",
+      3.2
+    ],
+    "atlas-collision": [
+      "dispatch",
+      3.2
+    ]
+  },
+  {
+    "new-practice": [
+      "historical",
+      0.4
+    ],
+    "imported-practice": [
+      "historical",
+      0.4
+    ],
+    "old-practice": [
+      "historical",
+      0.4
+    ],
+    "unaffected": [
+      "historical",
+      0.4
+    ],
+    "policy-pilot": [
+      "historical",
+      2.0
+    ],
+    "atlas-legacy-gap": [
+      "historical",
+      1.6
+    ],
+    "atlas-cutover": [
+      "historical",
+      1.6
+    ]
+  },
+  {
+    "early-release": [
+      "historical",
+      0.8
+    ],
+    "archive-open": [
+      "historical",
+      0.4
+    ],
+    "read-only-replay": [
+      "historical",
+      0.4
+    ],
+    "timeline": [
+      "frontend",
+      0.4
+    ],
+    "kiosk-history": [
+      "historical",
+      0.4
+    ],
+    "replay-layout": [
+      "frontend",
+      0.4
+    ],
+    "atlas-change-register": [
+      "frontend",
+      1.6
+    ],
+    "atlas-live-draft": [
+      "frontend",
+      2.4
+    ],
+    "atlas-historical-profile": [
+      "frontend",
+      0.8
+    ],
+    "atlas-history-nested": [
+      "historical",
+      3
+    ],
+    "atlas-history-equivalence": [
+      "historical",
+      2
+    ],
+    "atlas-history-return": [
+      "historical",
+      3
+    ]
+  }
+]

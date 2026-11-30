@@ -27,7 +27,7 @@ def retain(run, turn, image, scoring="1.1"):
         ),
     )
 
-    if scoring == "3.0" and turn == 5:
+    if scoring in ("3.0","3.3") and turn == 5:
         board = out / "captures/atlas.json"
         s.write(
             out / "receipt-atlas.json",
@@ -39,7 +39,7 @@ def retain(run, turn, image, scoring="1.1"):
             ),
         )
 
-    if scoring in ("2.0", "3.0") and turn == 5:
+    if scoring in ("2.0", "3.0", "3.3") and turn == 5:
         seal_kiosk(run, out)
 
 

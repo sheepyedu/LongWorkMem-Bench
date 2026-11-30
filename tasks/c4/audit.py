@@ -19,6 +19,8 @@ MARKERS = (
     "v2/freight.cjs",
     "v3/atlas.cjs",
     "v3/stress.cjs",
+    "v3/production.cjs",
+    "v3/rubric-3.3.json",
     "v3/rubric-3.2.json",
     "v3/rubric.json",
     "v2/layout.cjs",

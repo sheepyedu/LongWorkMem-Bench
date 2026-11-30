@@ -32,9 +32,15 @@ python -m tasks.c4.v3.controls rollout/c4/signal-atlas/REFERENCE reference
 
 The other direct control choices are `flat-ink`, `global-gap`, `stale-publish` and `game-only`. To explore a completed release, use `python -m tasks.c4.v2.preview --snapshot /absolute/path/to/snapshots/9`. The clean desk is available with `--edition 3` on the preview command. Original, dispatch and multiport runs retain their own material IDs and scoring routes.
 
+## Independent outcomes and native Codex (review 3.3)
+
+The original 82 journeys contribute 80 points. Eleven independently initialized cases contribute 20. Focus and inspection share 3 points; fleet filtering, optimization and reset share 3; changed dates, partner fields and immutable publication share 6; nested differences, equivalent JSON and read-only return share 8. The larger weights cover persisted player data and historical compatibility. No score ceiling applies. The grader reports development, frontend and cross-release compatibility subtotals; compatibility includes dispatch and recovery. These categories describe observable work products. They do not isolate how the participant used its memory.
+
+The reviewed driver waits for a distinct historical voyage before acting on a viewed edition. Previous-release drivers remain selectable. Reproduce the native run with `OPENAI_BASE_URL=... python -m tasks.c4.codex NEW_RUN --effort medium`; the CLI obtains the credential from the host environment or a hidden prompt. The model receives nine sequential English tickets, one thread, and the offline arcade shell. To rescore an existing run, use `python -m tasks.c4.grade RUN NEW_REVIEW --scoring 3.3`. The held-out production fixtures and weights belong to the host.
+
 ## Production-data review 3.2
 
-The default review uses the same public tickets and frozen material. The previous 82 outcomes carry 64 points proportionally. Four host-only browser journeys add 9 points each. Each journey exercises a complete player workflow at the release where it first becomes possible.
+Review 3.2 uses the same public tickets and frozen material. The previous 82 outcomes carry 64 points proportionally. Four host-only browser journeys add 9 points each. Each journey exercises a complete player workflow at the release where it first becomes possible.
 
 | Release | Published contract exercised |
 |---|---|
