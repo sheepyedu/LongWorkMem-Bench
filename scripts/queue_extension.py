@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from scripts import variance_batch as batch
 
 TASK = "w2"
-PREDECESSORS = {"w2": ("extended-status.json", 144), "w5": ("w2-status.json", 160), "w6": ("w5-status.json", 176)}
+PREDECESSORS = {"w2": ("extended-status.json", 144), "w5": ("w2-status.json", 160), "w6": ("w5-status.json", 176), "s7": ("w6-status.json", 192)}
 
 
 def claim(work, owner, task=TASK):
@@ -50,6 +50,8 @@ def execute(work, spec, owner):
             "PYTHONPATH": spec["source"],
             "LWM_REQUEST_SLOTS_DIR": spec["gate"],
         }
+        if task == "s7":
+            env["LWM_S7_ASSETS"] = spec["assets"]
         meta["revision"] = spec["revision"]
         with dest.with_suffix(".log").open("x") as log:
             result = subprocess.run(
@@ -92,12 +94,14 @@ def before_session(task, destination):
     if task in PREDECESSORS:
         # Only a predecessor's independently assigned tail seat can host W6.
         # A borrowed seat must never recursively borrow another task.
-        if task == "w6" or not (work / "extension-w6.json").is_file():
+        eligible = [name for name in ("w6","s7") if name != task
+                    and list(PREDECESSORS).index(name) > list(PREDECESSORS).index(task)
+                    and (work / f"extension-{name}.json").is_file()]
+        if not eligible:
             return
         owner = batch.read(destination.with_suffix(".json"), {}).get("sessionOwner")
         if owner != "tail":
             return
-        eligible = ("w6",)
     choices = []
     for name in eligible:
         spec = batch.read(work / f"extension-{name}.json")
@@ -141,6 +145,11 @@ def supervise(root, gate, task=TASK):
             "gate": str(gate),
             "revision": revision,
         }
+        if task == "s7":
+            assets = Path(os.environ["LWM_S7_ASSETS"]).resolve(strict=True)
+            if not (assets / "game.db").is_file():
+                raise ValueError("Missing S7 host corpus")
+            spec["assets"] = str(assets)
         for repeat in range(1, 17):
             path = folder / f"{repeat:02}.json"
             if not path.exists():

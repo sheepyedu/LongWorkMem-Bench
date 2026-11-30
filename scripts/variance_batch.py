@@ -13,8 +13,8 @@ import subprocess
 import sys
 import time
 
-TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6", "w2", "w5", "w6")
-TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100, 10, 12, 12)))
+TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6", "w2", "w5", "w6", "s7")
+TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100, 10, 12, 12, 7)))
 COMPACT_WINDOW = 200_000
 MODEL = "qwen38-flash-next-fp8"
 
@@ -115,6 +115,14 @@ def run_task(task, dest):
         grade = read(dest / "grade.json")
         if not grade["complete"]:
             raise ValueError("S5 tournament incomplete")
+    elif task == "s7":
+        from tasks.s7.district3 import EDITION
+        from tasks.s7.formal import run
+        assets = Path(os.environ["LWM_S7_ASSETS"])
+        run(dest, assets, key, False, district_v3=True, model=MODEL, url=url)
+        grade = read(dest / "grade.json")
+        if grade.get("edition") != EDITION or grade.get("complete") is not True:
+            raise ValueError("S7 requires a closed, replayed sealed inquiry")
     elif task == "s6":
         from tasks.s6.run import run
         run(dest, model=MODEL, upstream=url, key=key)
@@ -156,6 +164,18 @@ def read_job(root, task, repeat):
         turns = read(dest / "partial.json", {}).get("completed", manifest.get("completed", 0))
     if task == "s6":
         turns = read(dest / "partial.json", {}).get("completedWindows", 0)
+    if task == "s7" and status == "running" and (dest / "receipts.sqlite").is_file():
+        import sqlite3
+        from contextlib import closing
+        try:
+            uri = (dest / "receipts.sqlite").resolve().as_uri() + "?mode=ro"
+            with closing(sqlite3.connect(uri, uri=True, timeout=0.05)) as receipts:
+                row = receipts.execute("SELECT state FROM district WHERE id=1").fetchone()
+            if row:
+                game = json.loads(row[0])
+                turns = {"closed": 7, "verdict": 6}.get(game["stage"], game["wave"])
+        except sqlite3.OperationalError:
+            pass  # The first sample can precede the host's initial transaction.
     if status == "scored":
         turns = TURNS[task]
     return dict(task=task.upper(), repeat=repeat, status=status,
@@ -235,7 +255,7 @@ def supervise(root, retry_setup=False, recover_window=False, handoff=False, appe
             # slots must already be terminal or explicitly deferred by its owner.
             active = []
             for task, repeat in work:
-                if task in ("s5", "c3", "s6", "w2", "w5", "w6"):
+                if task in ("s5", "c3", "s6", "w2", "w5", "w6", "s7"):
                     continue
                 state = read(root / task / f"{repeat:02}.json", {})
                 status = state.get("status")

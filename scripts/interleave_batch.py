@@ -193,7 +193,7 @@ def run(args):
                 b.save(path, {"status": "queued"})
         pending = [j for j in jobs if b.read(statefile(root, j))["status"] == "queued"]
         # Round robin across tasks; break ties with the first unstarted repeat.
-        order = ["w6", "w5", "w2", "s6", "w4", "c1", "w1", "c3", "s4", "c2", "s1", "s5"]
+        order = ["s7", "w6", "w5", "w2", "s6", "w4", "c1", "w1", "c3", "s4", "c2", "s1", "s5"]
         publication = batch / "extended-status.json"
         previous_locks = not pid
         while True:

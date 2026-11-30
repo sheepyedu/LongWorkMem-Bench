@@ -11,7 +11,7 @@ import uuid
 from pathlib import Path
 
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import MODEL, Gateway
+from tasks.w1.gateway import MODEL, URL, Gateway
 
 from .engine import Session, corpus
 from .seat import PROMPT
@@ -27,7 +27,7 @@ the travel and exhibit menus for observations available in text."""
 
 
 def run(
-    path, assets, key, resume, district=False, district_v2=False, district_v3=False
+    path, assets, key, resume, district=False, district_v2=False, district_v3=False, *, model=MODEL, url=URL
 ):
     from . import district as old
     from . import district2 as new
@@ -47,13 +47,15 @@ def run(
     manifest = path / "manifest.json"
     if resume:
         meta = json.loads(manifest.read_text())
+        if meta["model"] != model:
+            raise ValueError("Resume requires the original model")
     else:
         client = Path(tempfile.mkdtemp(prefix="martinaise-seat-"))
         (client / "desk").mkdir()
         meta = {
             "edition": EDITION if district else "martinaise-casebook-1",
             "player_instructions": EDITION if district else "casebook-1-ark-text-3",
-            "model": MODEL,
+            "model": model,
             "session": str(uuid.uuid4()),
             "client": str(client),
             "claude": subprocess.check_output(
@@ -107,6 +109,8 @@ def run(
         key,
         path,
         allowed=tool,
+        model=model,
+        url=url,
         direct_response=True,
         private_markers=(
             "tasks.s7.questions",
