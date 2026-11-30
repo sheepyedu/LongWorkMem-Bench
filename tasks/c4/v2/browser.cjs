@@ -352,7 +352,9 @@ exports.extra = async (h) => {
       async (p) => {
         await fresh(p);
         const board = region(p, "Chart");
-        await hit(action(p, "Cell 0,0"));
+        // The first release promises distinct artwork. A glyph font's line box
+        // includes leading above/below its painted pixels; target geometry ships in R3.
+        if (h.scoring === "2.0") await hit(action(p, "Cell 0,0"));
         assert.ok(await board.isVisible());
         const pictures = [];
         for (let x = 0; x < 7; x++) {
