@@ -16,6 +16,7 @@ from .world import fingerprint
 MARKERS = (
     PRIVATE_MARKER,
     "tidal-2",
+    "tidal-3",
     "tasks/s8/grade.py",
     "tasks.s8.grade",
     "points / max",
@@ -58,6 +59,40 @@ def audit(run):
     report["without_verbatim_game_system"] = context_deltas
     report["visible_tools"] = report["model_visible_tool_records"]
     report["terminal_panel"] = meta["blocks"][-1]["panel_hash"]
+    if meta.get("shared_prefix"):
+        boundary = meta["shared_prefix"]["requests"]
+
+        def packet(n):
+            return json.loads((run / "trace" / f"api-{n:04d}.json").read_text())
+
+        previous = packet(boundary)
+        following = packet(boundary + 1)
+        old = {
+            fingerprint(m)
+            for m in previous["request"]["messages"]
+            if m["role"] == "tool"
+        }
+        new = {
+            fingerprint(m)
+            for m in following["request"]["messages"]
+            if m["role"] == "tool"
+        }
+        common = len(old & new)
+        last_answer = previous["response"]["choices"][0]["message"].get("content", "")
+        in_history = bool(last_answer) and any(
+            m["role"] == "assistant" and content(m.get("content")) == last_answer
+            for m in following["request"]["messages"]
+        )
+        report["continuation_check"] = {
+            "boundary_request": boundary,
+            "next_request": boundary + 1,
+            "shared_tool_messages": common,
+            "prior_answer_adopted": in_history,
+        }
+        if not (common and in_history):
+            report["faults"].append(
+                "Native prefix adoption requires inspection at the branch."
+            )
     watches = []
     for b, seg in zip(meta["blocks"], native["segments"], strict=True):
         station = b["phase"]
