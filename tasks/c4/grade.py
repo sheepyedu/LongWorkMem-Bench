@@ -29,8 +29,8 @@ def fingerprint(root):
     return h.hexdigest()
 
 
-def inspect_release(run, out, t, image, scoring="1.1"):
-    tree = (run / "snapshots" / str(t)).resolve(strict=True)
+def inspect_release(run, out, t, image, scoring="1.1", *, tree=None):
+    tree = (tree or run / "snapshots" / str(t)).resolve(strict=True)
     args = [
         "docker",
         "run",
@@ -67,8 +67,9 @@ def inspect_release(run, out, t, image, scoring="1.1"):
         scoring,
     ]
     if scoring == "2.0":
-        args[args.index(image):args.index(image)] = [
-            "-v", f"{s.HERE / 'v2'}:/author/v2:ro",
+        args[args.index(image) : args.index(image)] = [
+            "-v",
+            f"{s.HERE / 'v2'}:/author/v2:ro",
         ]
     proc = subprocess.run(args, capture_output=True, text=True, timeout=300)
     (out / f"driver-{t}.stderr").write_text(proc.stderr)
@@ -92,6 +93,7 @@ def inspect_release(run, out, t, image, scoring="1.1"):
 def grade(run, out, scoring=None):
     manifest = json.loads((run / "manifest.json").read_text())
     from .v2 import scenario as dispatch
+
     is_dispatch = manifest["protocol"] == dispatch.VERSION
     scoring = scoring or ("2.0" if is_dispatch else "1.1")
     if scoring not in (("2.0",) if is_dispatch else ("1.0", "1.1")):
@@ -157,6 +159,16 @@ def grade(run, out, scoring=None):
         maxima=available,
         receipts=receipts,
     )
+    if is_dispatch:
+        result["dispatch_driver_sha256"] = hashlib.sha256(
+            (dispatch.HERE / "browser.cjs").read_bytes()
+        ).hexdigest()
+        result["rubric_sha256"] = hashlib.sha256(
+            (dispatch.HERE / "rubric.json").read_bytes()
+        ).hexdigest()
+        result["materials_sha256"] = hashlib.sha256(
+            (dispatch.HERE / "materials.json").read_bytes()
+        ).hexdigest()
     s.write(out / "score.json", result)
     return result
 

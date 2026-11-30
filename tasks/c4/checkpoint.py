@@ -30,13 +30,22 @@ def retain(run, turn, image, scoring="1.1"):
     if scoring == "2.0" and turn == 5:
         seal_kiosk(run, out)
 
+
 def seal_kiosk(run, out):
     capture = out / "captures/kiosk.json"
     record = out / "receipt-kiosk.json"
     if record.exists():
         raise FileExistsError(record)
-    s.write(record, dict(tree=fingerprint(run / "snapshots/5"),
-                         save=hashlib.sha256(capture.read_bytes()).hexdigest() if capture.exists() else None))
+    s.write(
+        record,
+        dict(
+            tree=fingerprint(run / "snapshots/5"),
+            save=hashlib.sha256(capture.read_bytes()).hexdigest()
+            if capture.exists()
+            else None,
+        ),
+    )
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -47,5 +56,7 @@ if __name__ == "__main__":
         a.run.resolve(),
         a.turn,
         json.loads((a.run / "manifest.json").read_text())["image"],
-        "1.1" if json.loads((a.run / "manifest.json").read_text())["protocol"] == s.VERSION else "2.0",
+        "1.1"
+        if json.loads((a.run / "manifest.json").read_text())["protocol"] == s.VERSION
+        else "2.0",
     )

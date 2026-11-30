@@ -108,6 +108,7 @@ def run(dest, edition="1", isolated_turn=None):
             raise ValueError("Short controls require dispatch release 7 or 8")
         from .v2.controls import predecessor
         from .grade import fingerprint
+
         predecessor(dest / "work/project", isolated_turn - 1)
         for prior in range(1, isolated_turn):
             desk.release(dest / "work", prior)

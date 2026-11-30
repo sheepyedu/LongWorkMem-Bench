@@ -6,13 +6,20 @@ from .tickets import ORDERS
 
 HERE = Path(__file__).resolve().parent
 VERSION = "tideport-2.0"
-IMAGE, SEED, WRITABLE, write = original.IMAGE, original.SEED, original.WRITABLE, original.write
+IMAGE, SEED, WRITABLE, write = (
+    original.IMAGE,
+    original.SEED,
+    original.WRITABLE,
+    original.write,
+)
+
 
 def setup(work):
     original.setup(work)
     project = work / "project"
     shutil.copytree(HERE / "port", project / "port")
     shutil.copyfile(HERE / "DISPATCH.md", project / "DISPATCH.md")
+
 
 def release(work, turn):
     order = ORDERS[turn - 1]

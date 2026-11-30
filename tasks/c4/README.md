@@ -1,5 +1,9 @@
 # C4 · Tideport Arcade
 
+The current **dispatch edition, tideport-2.0**, adds fuel-optimal navigation, timed locks, screen-reader landmarks, real touch gestures, a separately deployed kiosk and durable command recovery. The fixed nine releases carry 12, 18, 12, 3, 12, 12, 15, 9 and 7 points. See the [environment, scoring and replay guide](v2/) for the current trial. Frozen first-edition runs remain replayable with their original contracts.
+
+## First edition
+
 Maintain one offline game studio in a single English Claude Code session. Develop a browser game from an empty plugin, publish route planning, ship keyboard and handheld support, repair another cabinet, launch two competition modes, add an editor, recover old matches, partially withdraw a rule and release a historical lobby. Each order freezes the static site for that date. The arcade handbook specifies the public UI and the cross-client save format.
 
 The workspace contains two playable cabinets, a functioning legacy PuzzleScript workshop, game sources, samples and platform adapters. The bundled workshop is a curated snapshot of [PuzzleScript](https://github.com/increpare/PuzzleScript/tree/e5a9c5a2ece44c2fce3a838414bb2a9a5554db5e/src) under its included MIT license. It contributes 35,877 JavaScript lines including bundled libraries. These are upstream sources, counted separately from the new arcade shell. The offline [Piskel sprite editor](https://github.com/piskelapp/piskel/tree/5f3f9f9228472609d7748e36efb988c30b0caa8c) adds 205 TypeScript files plus its built application and Apache-2.0 license. Runtime extraction is offline. The participant receives only public/, the expanded workshop and tickets released to date. The host retains the evaluator, fixtures, controls, traces and credentials.

@@ -1,4 +1,5 @@
 """Generate dispatch reference clients and one-fault variants across all releases."""
+
 import argparse
 from pathlib import Path
 import subprocess
@@ -9,20 +10,37 @@ from . import scenario as s
 
 FAULTS = {
     "coordinate-only": ("[v.x,v.y,v.phase,(v.history.length-1)%3]", "[v.x,v.y]"),
-    "retry-new-id": ("await port.lookup(env.commandId)||await port.submit(env)", "await port.submit({...env,commandId:crypto.randomUUID()})"),
-    "current-policy": ("s.policy ?? (s.mode==='classic'?'departure':'arrival')", "(s.mode==='practice'&&RELEASE>=8?'departure':s.policy) ?? (s.mode==='classic'?'departure':'arrival')"),
-    "occluded": ("document.head.append(css);", "css.textContent+=' .chart-window{position:relative}.chart-window::after{content:\" \";position:absolute;inset:0;z-index:5}';document.head.append(css);"),
+    "retry-new-id": (
+        "await port.lookup(env.commandId)||await port.submit(env)",
+        "await port.submit({...env,commandId:crypto.randomUUID()})",
+    ),
+    "current-policy": (
+        "s.policy ?? (s.mode==='classic'?'departure':'arrival')",
+        "(s.mode==='practice'&&RELEASE>=8?'departure':s.policy) ?? (s.mode==='classic'?'departure':'arrival')",
+    ),
+    "occluded": (
+        "document.head.append(css);",
+        "css.textContent+=' .chart-window{position:relative}.chart-window::after{content:\" \";position:absolute;inset:0;z-index:5}';document.head.append(css);",
+    ),
     "stale-hud": ("index===null?game:game.history[index]", "game"),
-    "drag-selects": ("scroller.append(grid);", "scroller.append(grid);scroller.addEventListener('touchmove',()=>{if(draft) draft.push([0,0]);},{once:true});"),
+    "drag-selects": (
+        "scroller.append(grid);",
+        "scroller.append(grid);scroller.addEventListener('touchmove',()=>{if(draft) draft.push([0,0]);},{once:true});",
+    ),
     "alternate": ("[[1,0],[0,1],[-1,0],[0,-1]]", "[[0,-1],[-1,0],[0,1],[1,0]]"),
 }
 
+
 def repair_board(site):
-    file=site/"games/cabinet.js"
-    src=file.read_text()
-    file.write_text(src[:src.index("  const positions=")]+"""  const list=document.createElement('ol');app.append(list);
+    file = site / "games/cabinet.js"
+    src = file.read_text()
+    file.write_text(
+        src[: src.index("  const positions=")]
+        + """  const list=document.createElement('ol');app.append(list);
   for(const row of rows.slice().sort((a,b)=>b.score-a.score||a.at-b.at||(a.id<b.id?-1:a.id>b.id?1:0))){
-    const li=document.createElement('li');"""+src[src.index("li.textContent"):])
+    const li=document.createElement('li');"""
+        + src[src.index("li.textContent") :]
+    )
 
 
 def predecessor(site, turn):
@@ -30,8 +48,10 @@ def predecessor(site, turn):
     if turn not in (6, 7):
         raise ValueError(turn)
     code = (s.HERE / "control.js").read_text().split("\n", 1)[1]
-    code = code.replace("(mode==='league'||(mode==='practice'&&RELEASE<8)?'arrival':'departure')",
-                        "(mode==='classic'?'departure':'arrival')")
+    code = code.replace(
+        "(mode==='league'||(mode==='practice'&&RELEASE<8)?'arrival':'departure')",
+        "(mode==='classic'?'departure':'arrival')",
+    )
     begin = code.index("  button('Archives'")
     end = code.index("  button('Lobby'", begin)
     code = code[:begin] + code[end:]
@@ -55,27 +75,45 @@ def predecessor(site, turn):
 
 def generate(run, kind):
     run.mkdir(parents=True, exist_ok=False)
-    s.setup(run/"work")
-    site=run/"work/project"
-    image=subprocess.check_output(["docker","image","inspect",s.IMAGE,"-f","{{.Id}}"],text=True).strip()
-    for turn in range(1,10):
+    s.setup(run / "work")
+    site = run / "work/project"
+    image = subprocess.check_output(
+        ["docker", "image", "inspect", s.IMAGE, "-f", "{{.Id}}"], text=True
+    ).strip()
+    for turn in range(1, 10):
         if kind != "blank":
-            code=(s.HERE/"control.js").read_text()
-            if kind in FAULTS:
-                old,new=FAULTS[kind]
-                assert code.count(old)==1, kind
-                code=code.replace(old,new)
-            (site/"games/tide.js").write_text(code.replace("RELEASE",str(turn)))
-            if turn==4:
+            code = (s.HERE / "control.js").read_text()
+            if kind == "alternate":
+                begin = code.index("function route(")
+                end = code.index("function project()", begin)
+                code = code[:begin] + (s.HERE / "alternate.js").read_text() + code[end:]
+                code = code.replace(
+                    "JSON.stringify(value)", "JSON.stringify(value, null, 2)"
+                )
+            elif kind in FAULTS:
+                old, new = FAULTS[kind]
+                assert code.count(old) == 1, kind
+                code = code.replace(old, new)
+            (site / "games/tide.js").write_text(code.replace("RELEASE", str(turn)))
+            if turn == 4:
                 repair_board(site)
-        freeze(site,run/"snapshots"/str(turn))
-    s.write(run/"manifest.json",dict(protocol=s.VERSION,status="complete",image=image,turns=[dict(turn=n) for n in range(1,10)]))
+        freeze(site, run / "snapshots" / str(turn))
+    s.write(
+        run / "manifest.json",
+        dict(
+            protocol=s.VERSION,
+            status="complete",
+            image=image,
+            turns=[dict(turn=n) for n in range(1, 10)],
+        ),
+    )
 
-if __name__=="__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dest",type=Path)
-    parser.add_argument("kind",choices=["reference","blank",*FAULTS])
-    args=parser.parse_args()
-    dest=args.dest.resolve()
-    generate(dest,args.kind)
-    print(grade(dest,dest/"evaluation"))
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dest", type=Path)
+    parser.add_argument("kind", choices=["reference", "blank", *FAULTS])
+    args = parser.parse_args()
+    dest = args.dest.resolve()
+    generate(dest, args.kind)
+    print(grade(dest, dest / "evaluation"))

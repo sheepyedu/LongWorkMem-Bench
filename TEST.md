@@ -30,4 +30,4 @@ Build the W1 office and W2 tender images in the [task instructions](tasks/w2/). 
 
 ## C4
 
-Run the six Docker Chromium controls and the public workspace test in the [C4 guide](tasks/c4/). Regrade all nine snapshots into a fresh evidence directory.
+Run the [dispatch edition controls](tasks/c4/v2/) and the desk tests. Regrade all nine snapshots into a fresh evidence directory. The [first-edition guide](tasks/c4/) retains its six original controls.
