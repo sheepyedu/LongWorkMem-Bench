@@ -44,4 +44,6 @@ Run the [Nightline tests and offline Docker controls](tasks/c5/#scoring-and-cont
 
 ## S7
 
+The district controls run with `S7_DB=.claude-manager/resources/s7/game.db python -m unittest tasks.s7.tests.test_district -v`. They verify the distributed evidence lower bound, full, forged and blank submissions, sealed navigation and a fresh-process replay.
+
 Run the [Martinaise controls](tasks/s7/README.md) with the pinned private corpus. The exhaustive control travels the district, tests chapter seals, reads every released transcript page through the player interface and replays the receipts. The stdio control checks a real PNG portrait through MCP.
