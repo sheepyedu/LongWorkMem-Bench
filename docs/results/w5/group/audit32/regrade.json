@@ -30,7 +30,20 @@
       "ENTITY-13AEEB196",
       "ENTITY-48E42307C",
       "ENTITY-9A648F462"
-    ]
+    ],
+    "previously_rewarded_holds": 10,
+    "contradictory_dispositions": {
+      "ENTITY-0BA59210E": "RELEASE",
+      "ENTITY-0CFA3C881": "RELEASE",
+      "ENTITY-18E1A5B60": "RELEASE",
+      "ENTITY-2BA0C52F0": "RELEASE",
+      "ENTITY-704A73E7F": "RELEASE",
+      "ENTITY-74A8CB9F6": "RELEASE",
+      "ENTITY-B95A2253B": "RELEASE",
+      "ENTITY-BD402F0BD": "RELEASE",
+      "ENTITY-DF0B0D911": "RELEASE",
+      "ENTITY-F86E52472": "RELEASE"
+    }
   },
   "exchange-repeat-17217-A": {
     "original": 35.66,
@@ -47,6 +60,8 @@
       "ENTITY-13AEEB196",
       "ENTITY-48E42307C",
       "ENTITY-9A648F462"
-    ]
+    ],
+    "previously_rewarded_holds": 12,
+    "contradictory_dispositions": {}
   }
 }
