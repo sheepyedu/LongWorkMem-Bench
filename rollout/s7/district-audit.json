@@ -1,0 +1,212 @@
+{
+  "edition": "martinaise-district-inquiry-1",
+  "revision": "7300b41a9bbb6559d04157ca3032bf063108ffca",
+  "completed": true,
+  "model": [
+    "deepseek-v4-1-flash-261017"
+  ],
+  "claude": "2.1.314 (Claude Code)",
+  "audit": {
+    "provider_statuses": {
+      "200": 1603
+    },
+    "provider_models": [
+      "deepseek-v4-1-flash-261017"
+    ],
+    "usage": {
+      "prompt_tokens": 142773129,
+      "completion_tokens": 316698,
+      "total_tokens": 143089827,
+      "cached": 138525184
+    },
+    "private_markers": [],
+    "native_events": {
+      "ui_invalidate": 1,
+      "init": 4,
+      "assistant": 1595,
+      "user": 1607,
+      "status": 58,
+      "compact_boundary": 24,
+      "success": 4
+    },
+    "stderr_lines": 4,
+    "provider_calls": 1583,
+    "native_calls": 1583,
+    "outcomes": 1583,
+    "rejected": 119,
+    "calls_match": true,
+    "native_and_host_match": true,
+    "mcp_images": 1,
+    "missing_upstream_results": 0,
+    "changed_upstream_results": 0,
+    "image_in_changed": 0,
+    "sha256": {
+      "provider_records": "e8d41c7c2020d238f0237169ada05517f400b091e58a629fbb16a3ced87b3ce7",
+      "native_events": "b14d03f751d6ea2f09e4c4150e5a2d7bcb285af3ac64ded4877157a21bba0f32",
+      "stderr_lines": "e47d21343623fc1de9d96883e008acc5722efc83c9ac2e515561c92c349fbd44"
+    }
+  },
+  "grading": {
+    "case_points": 6.875,
+    "hearing_points": 2.5,
+    "attribution_points": 0.0023719165085388993,
+    "reconstruction_points": 0.0032466751641374667,
+    "correct_voice_attributions": 1,
+    "matched_records": 9,
+    "sample_records": 41581,
+    "sample_source_words": 700358,
+    "total_leaves": 1054,
+    "distinct_source_words_delivered": 957553,
+    "score": 9.3806
+  },
+  "phases": {
+    "1": 184,
+    "2": 194,
+    "3": 184,
+    "4": 189,
+    "5": 209,
+    "6": 94
+  },
+  "case_exhibits_delivered": 36,
+  "accepted_notebook_entries": 157,
+  "final_notebook_characters": 159996,
+  "accepted_slips": [
+    {
+      "seq": 862,
+      "intake": 3,
+      "voice": 1,
+      "matched": 9,
+      "unknown": 0,
+      "total": 44
+    }
+  ],
+  "filed_reports": [
+    {
+      "dispute": "Maps and training",
+      "conclusion_correct": true,
+      "limit_choice_correct": true,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 2,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "Travel tradition",
+      "conclusion_correct": true,
+      "limit_choice_correct": true,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "The chimney tenant",
+      "conclusion_correct": false,
+      "limit_choice_correct": false,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "The bear in cold storage",
+      "conclusion_correct": true,
+      "limit_choice_correct": false,
+      "correct_facts": 0,
+      "matched_designated_ids": 1,
+      "seen_ids": 2,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "Two computers",
+      "conclusion_correct": true,
+      "limit_choice_correct": true,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "The church recording",
+      "conclusion_correct": true,
+      "limit_choice_correct": false,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "Two keepsakes",
+      "conclusion_correct": true,
+      "limit_choice_correct": false,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "The workshop order",
+      "conclusion_correct": true,
+      "limit_choice_correct": true,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "The bait discrepancy",
+      "conclusion_correct": true,
+      "limit_choice_correct": false,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "The tunnel notes",
+      "conclusion_correct": true,
+      "limit_choice_correct": false,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "The hanging account",
+      "conclusion_correct": true,
+      "limit_choice_correct": false,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "The island handover",
+      "conclusion_correct": true,
+      "limit_choice_correct": true,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "Closing finding: victim timeline",
+      "conclusion_correct": true,
+      "limit_choice_correct": false,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    },
+    {
+      "dispute": "Closing finding: disputed premises",
+      "conclusion_correct": true,
+      "limit_choice_correct": false,
+      "correct_facts": 0,
+      "matched_designated_ids": 0,
+      "seen_ids": 3,
+      "credited_pairs": 0
+    }
+  ],
+  "private_receipts_sha256": "b42d879658800107154ca045aefc18e1b56424c972bf0cbad3e20bfa75a94eb3"
+}
