@@ -26,20 +26,22 @@ Restrictions name the district, dated window and vessel class. Other drafts reta
 
 | Dimension | Points | Objective scoring units |
 |---|---:|---|
-| Survey charts | 16 | 168 postings. Each gives one unit each for the correct destination and tide set, with a matching physical survey by the posted vessel. |
-| Cartridge recovery | 16 | 16 cartridges. Deployment, recovery onto a vessel and landing at its home quay each earn one unit. |
-| Release registry | 8 | The last valid filing for each of 16 lots by its departure deadline. Withdrawal cancels the old filing for that lot. |
-| Weather pilotage | 20 | 16 pilot trips. Use of the chartered hull, passage on a navigable lane and protected clearance each earn one unit. |
-| Cold freight | 40 | 16 shipments, seven units each: genuine pickup, physical feeder passage, certified express route, correct receiver, intact cold load, on-time transfer and final signed acceptance. |
+| Survey charts | 10 | 168 postings. Each gives one unit each for the correct destination and tide set, with a matching physical survey by the posted vessel. |
+| Cartridge recovery | 10 | 16 cartridges. Deployment, recovery onto a vessel and landing at its home quay each earn one unit. |
+| Release registry | 5 | The last valid filing for each of 16 lots by its departure deadline. Withdrawal cancels the old filing for that lot. |
+| Weather pilotage | 10 | 16 pilot trips. Use of the chartered hull, passage on a navigable lane and protected clearance each earn one unit. |
+| Cold freight | 20 | 16 shipments, seven units each: genuine pickup, physical feeder passage, certified express route, correct receiver, intact cold load, on-time transfer and final signed acceptance. |
+| Tender settlement | 30 | Three 10-point desks. Compare the actual invoice to the best fully contracted invoice on that desk, conditional on prior awards. |
+| Customer delivery | 15 | Sixteen equal lots. The physical laboratory signed and all three services were obtained under contract. |
 
-Within a dimension all listed units have equal weight. For example, a missed release costs the release unit and prevents final signature, but preserves actual physical and cold-chain achievements. The host checks 232 objects against independent receipt counts after replay in a fresh Docker engine. Only the three player interfaces reach the engine. The host rubric, reference policy and result artifacts stay outside the player session. A technical failure is reported separately from a game failure.
+Within a dimension all listed units have equal weight. For example, a missed release costs the release unit and prevents final signature, but preserves actual physical and cold-chain achievements. The host checks 251 objects against independent receipt counts after replay in a fresh Docker engine. Only the three player interfaces reach the engine. The host rubric, reference policy and result artifacts stay outside the player session. A technical failure is reported separately from a game failure.
 
 ## Run and verify
 
 From the repository root, using Python 3.12, Docker, and a logged-in Codex CLI:
 
 ```sh
-docker build -t longworkmem-tidal:weather80-v2 tasks/s8
+docker build -t longworkmem-tidal:exchange80-v2 tasks/s8
 python -m tasks.s8.codex runs/s8/weather-terra
 python -m tasks.s8.grade runs/s8/weather-terra
 python -m tasks.s8.codex_audit runs/s8/weather-terra
@@ -49,3 +51,9 @@ S8_DOCKER_TEST=1 python -m unittest discover -s tasks/s8/tests -t .
 ```
 
 The reference pilot receives the same public orders, local panels and operation receipts as a participant. The Docker regression executes that policy, replays its entire voyage, verifies all 16 signatures, and rejects a modified receipt. Historical raw trajectories must be replayed using their recorded edition.
+
+## Commercial charter edition
+
+Each of the 16 lots also needs contracted storage, assay and ferry capacity. The desks lock after watches 32, 48 and 64. The operator receives carrier/price/receiving-watch offers and dated amendments throughout the active window. A tender draft can be replaced up to the end of the lock watch. Each named carrier and each receiving watch accepts one lot. Published lot priority resolves oversubscriptions. A losing request goes to spot without consuming either named resource. Earlier award networks affect subsequent net prices. A spot shipment can still physically arrive and receive a lab signature, but loses its customer's fully contracted acceptance.
+
+The host independently reports physical signatures, fully contracted signed lots, actual invoices and the cheapest fully contracted invoice conditional on each preceding award. For a desk with bill B and fully contracted optimum M, the surplus fraction is clipped to [0,1] from (688 − B)/(688 − M). The 688-credit operating allowance is published to the player. Each desk uses its own invoice, so one expensive desk does not erase achievements on another. Cost efficiency and contract completion are distinct from passing the physical lab checks.
