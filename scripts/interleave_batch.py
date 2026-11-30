@@ -72,6 +72,14 @@ def health():
         return False
 
 
+def legacy_finished_inference(root, job):
+    # C3 can spend minutes replaying all ten frozen shifts after its final model reply.
+    if job[0] != "c3":
+        return False
+    manifest = b.read(statefile(root, job).with_suffix("") / "manifest.json", {})
+    return manifest.get("status") == "complete" and len(manifest.get("turns", [])) == 10
+
+
 def finish(path, rc):
     state = b.read(path, {})
     b.save(
@@ -192,6 +200,12 @@ def run(args):
             for job, (child, birth) in list(old.items()):
                 stat = process_identity(child)
                 done = stat is None or stat[1] != birth or stat[0] == "Z"
+                if (
+                    job in reserved
+                    and not done
+                    and legacy_finished_inference(root, job)
+                ):
+                    (gate / f"migrated-{child}-{birth}").touch()
                 if job in reserved and (
                     done or (gate / f"migrated-{child}-{birth}").exists()
                 ):
