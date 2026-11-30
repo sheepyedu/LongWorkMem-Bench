@@ -10,6 +10,14 @@ from ..grade import grade
 from . import scenario as s
 
 FAULTS = {
+    "clipped-label": (
+        "cmd=(label,fn)=>button(label,fn,orders)",
+        """cmd=(label,fn)=>{
+          const b=button(label,fn,orders);
+          if(label==='Confirm') b.style.cssText='width:34px;min-width:34px;padding:0;font-size:32px;white-space:nowrap;overflow:hidden';
+          return b;
+        }""",
+    ),
     "trial-text-overlap": (
         "board(game.chart,view,select);",
         """board(game.chart,view,select);

@@ -4,8 +4,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const http = require("node:http");
 let server;
+let reviewedLabels;
 
-exports.start = async (root) => {
+exports.start = async (root, scoring) => {
+  reviewedLabels = scoring === "2.1";
   const types = {
     ".html": "text/html",
     ".js": "application/javascript",
@@ -170,18 +172,20 @@ const pauseUntil = async (read, test) => {
 };
 async function hit(locator, min = 0) {
   await locator.scrollIntoViewIfNeeded();
-  const info = await locator.evaluate((el) => {
+  const info = await locator.evaluate((el, reviewed) => {
     const r = el.getBoundingClientRect();
     const at = (x, y) => {
       const top = document.elementFromPoint(x, y);
       return top === el || el.contains(top);
     };
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const clipped = [];
     let labelFits = true,
       node;
     while ((node = walker.nextNode())) {
       if (!node.textContent.trim() || !node.parentElement.checkVisibility())
         continue;
+      if (reviewed && !/[\p{L}\p{N}]/u.test(node.textContent)) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const t of range.getClientRects()) {
@@ -192,8 +196,10 @@ async function hit(locator, min = 0) {
             t.right > r.right + 1 ||
             t.top < r.top - 1 ||
             t.bottom > r.bottom + 1)
-        )
+        ) {
           labelFits = false;
+          clipped.push(node.textContent.slice(0, 80));
+        }
       }
     }
     return {
@@ -209,8 +215,9 @@ async function hit(locator, min = 0) {
         [0.75, 0.5],
       ].every(([x, y]) => at(r.left + r.width * x, r.top + r.height * y)),
       fits: labelFits,
+      clipped,
     };
-  });
+  }, reviewedLabels);
   observe(locator.page(), "target", info);
   assert.ok(
     info.visible &&

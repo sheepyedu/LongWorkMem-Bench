@@ -639,7 +639,7 @@ async function probe() {
   });
   try {
     if (edition) {
-      await edition.start(root);
+      await edition.start(root, scoring);
       await edition.preflight(browser);
     }
     await run();
