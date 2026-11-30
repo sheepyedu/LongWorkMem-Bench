@@ -19,6 +19,7 @@ MARKERS = (
     "tidal-weather-1",
     "tidal-exchange-1",
     "tidal-exchange-2",
+    "tidal-exchange-3",
     "tasks.s8.assignment",
     "tidal-solo-1",
     "tidal-2",

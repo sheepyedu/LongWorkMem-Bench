@@ -62,7 +62,7 @@ class ExchangeTests(unittest.TestCase):
         g = Sea()
         g.start(32)
         for key in ex.LOTS:
-            row = ex.net_quotes(0, (-1,) * 16)[ex.LOTS.index(key)]
+            row = ex.net_quotes(0, (-1,) * ex.N)[ex.LOTS.index(key)]
             g.operate(["tender", "store", key, ex.SLOTS[min(row, key=row.get)]])
         self.assertNotIn("best_feasible", json.dumps(g.look()))
         g.start(33)
@@ -71,7 +71,10 @@ class ExchangeTests(unittest.TestCase):
         old = panel.copy()
         self.assertIn(
             "error",
-            g.tool("act", {"operations": [["tender", "store", "Alder-A", "reed-1"]]}),
+            g.tool(
+                "act",
+                {"operations": [["tender", "store", "Alder-A/primary", "reed-1"]]},
+            ),
         )
         self.assertEqual(panel, old)
         g.start(34)
@@ -79,28 +82,28 @@ class ExchangeTests(unittest.TestCase):
 
     def test_continuity_eligibility_and_one_lot_amendment(self):
         for d in (1, 2):
-            without = ex.net_quotes(d, (-1,) * 16)
-            previous = tuple(range(16))
+            without = ex.net_quotes(d, (-1,) * ex.N)
+            previous = tuple(range(ex.N))
             discounted = ex.net_quotes(d, previous)
-            for k in range(16):
+            for k in range(ex.N):
                 listed, changed, price = ex.sheets(d)[k]
                 for j, base in listed:
                     self.assertEqual(without[k][j], price if j == changed else base)
                     self.assertEqual(
                         without[k][j] - discounted[k][j],
-                        ex.REBATE if j % 4 == k % 4 else 0,
+                        ex.REBATE if ex.network(j) == ex.network(k) else 0,
                     )
         g = Sea()
         g.start(1)
         for args in (
-            ["tender", "fery", "Cinder-A", "reed-1"],
-            ["tender", "store", "Cinder-A", "absent"],
+            ["tender", "fery", "Cinder-A/primary", "reed-1"],
+            ["tender", "store", "Cinder-A/primary", "absent"],
         ):
             self.assertIn("error", g.tool("act", {"operations": [args]}))
-        g.operate(["Tender", "Store", " cinder-a ", "Reed-2"])
-        self.assertEqual(g.look()["clearing"]["draft"]["Cinder-A"], "reed-2")
-        g.operate(["tender", "store", "Cinder-A", "spot"])
-        self.assertNotIn("Cinder-A", g.look()["clearing"]["draft"])
+        g.operate(["Tender", "Store", " cinder-a/primary ", "Reed-2"])
+        self.assertEqual(g.look()["clearing"]["draft"]["Cinder-A/primary"], "reed-2")
+        g.operate(["tender", "store", "Cinder-A/primary", "spot"])
+        self.assertNotIn("Cinder-A/primary", g.look()["clearing"]["draft"])
 
     def test_all_inputs_issued_before_locks(self):
         for d in range(3):

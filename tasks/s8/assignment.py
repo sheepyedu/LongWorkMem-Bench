@@ -8,10 +8,11 @@ from .exchange import SPOT, STANDARD, net_quotes, settle, transfers
 def cheapest(rows):
     """Maximum saving against spot, with each named slot available once."""
     # Residual min-cost flow: rerouting a previous lot makes a scarce slot available.
-    size = 35
-    source = 32
-    spot = 33
-    sink = 34
+    n = len(rows)
+    size = 2 * n + 3
+    source = 2 * n
+    spot = source + 1
+    sink = source + 2
     capacity = [[0] * size for _ in range(size)]
     cost = [[0] * size for _ in range(size)]
 
@@ -24,10 +25,10 @@ def cheapest(rows):
         edge(source, i, 1, 0)
         edge(i, spot, 1, SPOT)
         for slot, price in row.items():
-            edge(i, 16 + slot, 1, price)
-    for slot in range(16):
-        edge(16 + slot, sink, 1, 0)
-    edge(spot, sink, 16, 0)
+            edge(i, n + slot, 1, price)
+    for slot in range(n):
+        edge(n + slot, sink, 1, 0)
+    edge(spot, sink, n, 0)
     for _ in rows:
         dist = [float("inf")] * size
         dist[source] = 0
@@ -51,49 +52,61 @@ def cheapest(rows):
             capacity[v][u] += 1
             v = u
     return tuple(
-        next((j for j in row if capacity[16 + j][i]), -1) for i, row in enumerate(rows)
+        next((j for j in row if capacity[n + j][i]), -1) for i, row in enumerate(rows)
     )
 
 
 def joint_cheapest(rows, bays):
     """Exact branch-and-bound over a lot, carrier and receiving-watch assignment."""
+    # Exact cover: each selected quote covers its case, its carrier and its dock.
     n = len(rows)
-    options = [
-        sorted((price, j, 1 << j, 1 << bays[i][j]) for j, price in row.items())
-        for i, row in enumerate(rows)
-    ]
+    columns = [0] * (3 * n)
+    edges = []
+    for i, row in enumerate(rows):
+        for j, cost in row.items():
+            col = (i, n + j, 2 * n + bays[i][j])
+            bit = 1 << len(edges)
+            for c in col:
+                columns[c] |= bit
+            edges.append((cost, i, j, sum(1 << c for c in col), col))
+    conflict = [columns[c[0]] | columns[c[1]] | columns[c[2]] for *_, c in edges]
+    winner = ()
     best = float("inf")
-    winner = [-1] * n
-    current = [-1] * n
+    plan = [-1] * n
 
-    def visit(left, used, booked, cost):
+    def visit(active, uncovered, total):
         nonlocal best, winner
-        if not left:
-            if cost < best:
-                best = cost
-                winner = current.copy()
+        if not uncovered:
+            if total < best:
+                best = total
+                winner = tuple(plan)
             return
-        floor = cost
-        choices = []
-        for i in left:
-            candidates = [x for x in options[i] if not (used & x[2] or booked & x[3])]
-            if not candidates:
+        if total >= best:
+            return
+        candidates = 0
+        width = n + 1
+        pending = uncovered
+        while pending:
+            col = pending & -pending
+            pending -= col
+            options = active & columns[col.bit_length() - 1]
+            count = options.bit_count()
+            if count == 0:
                 return
-            first = candidates[0][0]
-            floor += first
-            second = candidates[1][0] if len(candidates) > 1 else SPOT
-            choices.append((len(candidates), first - second, i, candidates))
-        if floor >= best:
-            return
-        _, _, i, candidates = min(choices)
-        rest = left - {i}
-        for price, j, carrier, watch in candidates:
-            current[i] = j
-            visit(rest, used | carrier, booked | watch, cost + price)
-        current[i] = -1
+            if count < width:
+                candidates = options
+                width = count
+        while candidates:
+            bit = candidates & -candidates
+            candidates -= bit
+            idx = bit.bit_length() - 1
+            price, i, j, covered, _ = edges[idx]
+            plan[i] = j
+            visit(active & ~conflict[idx], uncovered & ~covered, total + price)
+            plan[i] = -1
 
-    visit(set(range(n)), 0, 0, 0)
-    if best == float("inf"):
+    visit((1 << len(edges)) - 1, (1 << (3 * n)) - 1, 0)
+    if not winner:
         raise ValueError("No fully contracted manifest")
     return tuple(winner)
 
@@ -108,5 +121,7 @@ def optimum(d, previous):
 
 
 def score_cost(total, optimum):
-    ceiling = 16 * STANDARD
+    from .exchange import N
+
+    ceiling = N * STANDARD
     return max(0, min(1, (ceiling - total) / (ceiling - optimum)))

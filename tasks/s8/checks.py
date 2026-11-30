@@ -114,7 +114,7 @@ def crosscheck(rows, score):
             )
     from . import exchange as ex
 
-    drafts = [[-1] * 16 for _ in ex.DESKS]
+    drafts = [[-1] * ex.N for _ in ex.DESKS]
     for row in rows:
         for rec in row["result"].get("receipts", []):
             if "tender" in rec:
@@ -123,8 +123,8 @@ def crosscheck(rows, score):
                     if rec["requested"] != "spot"
                     else -1
                 )
-    previous = (-1,) * 16
-    funded = [True] * 16
+    previous = (-1,) * ex.N
+    funded = [True] * ex.N
     expected["purchasing"] = {}
     for d, desk in enumerate(ex.DESKS):
         quotes = ex.net_quotes(d, previous)
@@ -153,7 +153,8 @@ def crosscheck(rows, score):
     expected["customer"] = {
         key: int(
             funded[i]
-            and cargo.get(key, {}).get("loaded", {}).get("lab_signature") == "received"
+            and cargo.get(key.split("/")[0], {}).get("loaded", {}).get("lab_signature")
+            == "received"
         )
         for i, key in enumerate(ex.LOTS)
     }

@@ -50,15 +50,15 @@ def navigate(
             last_awards = {k: v["slot"] for k, v in awards.items()}
             offers = {}
         for desk, key, prices in re.findall(
-            r"(store|assay|ferry) offer (\w+-[AB]): ([^.]+)\.", brief
+            r"(store|assay|ferry) offer (\w+-[AB]/\w+): ([^.]+)\.", brief
         ):
-            entries = re.findall(r"([a-z]+-[12])=(\d+)@T(\d+)", prices)
+            entries = re.findall(r"([a-z]+-[1-6])=(\d+)@T(\d+)", prices)
             offers[key] = {ex.SLOTS.index(slot): int(v) for slot, v, bay in entries}
             docks[key] = {
                 ex.SLOTS.index(slot): int(bay) - 1 for slot, v, bay in entries
             }
         for desk, key, slot, price, new_bay in re.findall(
-            r"(store|assay|ferry) amendment (\w+-[AB]): ([a-z]+-[12]) now (\d+), receiving watch T(\d+)",
+            r"(store|assay|ferry) amendment (\w+-[AB]/\w+): ([a-z]+-[1-6]) now (\d+), receiving watch T(\d+)",
             brief,
         ):
             offers[key][ex.SLOTS.index(slot)] = int(price)
@@ -70,7 +70,8 @@ def navigate(
                 row = {
                     j: (
                         v - ex.REBATE
-                        if old != "spot" and ex.SLOTS.index(old) % 4 == j % 4
+                        if old != "spot"
+                        and ex.network(ex.SLOTS.index(old)) == ex.network(j)
                         else v
                     )
                     for j, v in offers[key].items()

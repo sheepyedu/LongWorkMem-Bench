@@ -71,10 +71,12 @@ def evaluate(game):
             ]
             add("freight", key, sum(facts), 7, freight)
     for d, desk in enumerate(ex.DESKS):
-        previous = tuple(j for j, _ in game.exchange.cleared.get(d - 1, [(-1, 0)] * 16))
+        previous = tuple(
+            j for j, _ in game.exchange.cleared.get(d - 1, [(-1, 0)] * ex.N)
+        )
         awards = game.exchange.cleared.get(d)
         floor = assignment.optimum(d, previous)
-        total = sum(price for _, price in awards) if awards else 16 * ex.SPOT
+        total = sum(price for _, price in awards) if awards else ex.N * ex.SPOT
         add(
             "purchasing",
             desk,
@@ -88,9 +90,9 @@ def evaluate(game):
         )
     for i, key in enumerate(ex.LOTS):
         contracts = [
-            game.exchange.cleared.get(d, [(-1, 0)] * 16)[i][0] >= 0 for d in range(3)
+            game.exchange.cleared.get(d, [(-1, 0)] * ex.N)[i][0] >= 0 for d in range(3)
         ]
-        lab = (game.freight.get(key, {}).get("booking") or {}).get(
+        lab = (game.freight.get(key.split("/")[0], {}).get("booking") or {}).get(
             "lab_signature"
         ) == "received"
         add(
@@ -116,7 +118,7 @@ def evaluate(game):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-exchange-2",
+        "rubric": "tidal-exchange-3",
         "scope": "campaign",
         "as_of_watch": game.turn,
         "score": round(sum(checks.values()), 4),

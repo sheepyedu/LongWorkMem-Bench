@@ -12,7 +12,7 @@ from .run import IMAGE, engine, order
 from .world import fingerprint
 
 
-def run_codex_game(dest, model="gpt-6.1-terra", effort="medium"):
+def run_codex_game(dest, model="gpt-6.1-terra", effort="medium", *, compact_at=None):
     dest.mkdir(mode=0o700, parents=True)
     trace = dest / "trace"
     trace.mkdir()
@@ -20,6 +20,7 @@ def run_codex_game(dest, model="gpt-6.1-terra", effort="medium"):
     meta = {
         "model": model,
         "effort": effort,
+        "native_compact_at": compact_at,
         "harness": "codex-app-server",
         "protocol": PROTOCOL,
         "briefing": BRIEFING_EDITION,
@@ -38,7 +39,7 @@ def run_codex_game(dest, model="gpt-6.1-terra", effort="medium"):
     try:
         with (
             engine(trace, meta["image"]) as desk,
-            Client(dest, model, effort) as client,
+            Client(dest, model, effort, compact_at=compact_at) as client,
         ):
             session = client.start(FIELD_MANUAL, TOOLS, language="en")
             for idx in range(1, TOTAL + 1):
@@ -75,4 +76,11 @@ if __name__ == "__main__":
 
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("dest", type=Path)
-    run_codex_game(p.parse_args().dest)
+    p.add_argument(
+        "--compact-at",
+        type=int,
+        default=None,
+        help="Optional research condition: native Codex compaction threshold in tokens.",
+    )
+    args = p.parse_args()
+    run_codex_game(args.dest, compact_at=args.compact_at)

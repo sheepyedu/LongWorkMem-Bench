@@ -5,9 +5,21 @@ from random import Random
 
 DESKS = ("store", "assay", "ferry")
 HUBS = ("reed", "coral", "spruce", "basalt", "larch", "flint", "birch", "jasper")
-SLOTS = tuple(f"{hub}-{n}" for hub in HUBS for n in (1, 2))
+SLOTS = tuple(
+    f"{hub}-{n}" for tier in (0, 2, 4) for hub in HUBS for n in (1 + tier, 2 + tier)
+)
+N = len(SLOTS)
 SEAS = ("Alder", "Beryl", "Cinder", "Dahlia", "Ember", "Firth", "Gannet", "Harker")
-LOTS = tuple(f"{sea}-{wave}" for wave in "AB" for sea in SEAS)
+PARENTS = tuple(f"{sea}-{wave}" for wave in "AB" for sea in SEAS)
+KINDS = ("primary", "duplicate", "standard")
+LOTS = tuple(parent + "/" + kind for kind in KINDS for parent in PARENTS)
+
+
+def network(j):
+    hub, serial = SLOTS[j].split("-")
+    return (HUBS.index(hub) % 2, int(serial) % 2)
+
+
 CLOSE = (32, 48, 64)
 OPEN = (1, 33, 49)
 SPOT = 90
@@ -19,14 +31,14 @@ REBATE = 12
 def sheets(d):
     rng = Random(89761 + 1009 * d)
     # Four perfect matchings ensure practical alternatives; amend one quoted unit price per lot.
-    pool = list(range(16))
+    pool = list(range(N))
     rng.shuffle(pool)
-    order = list(range(16))
+    order = list(range(N))
     rng.shuffle(order)
-    offsets = rng.sample(range(16), 4)
+    offsets = rng.sample(range(N), 4)
     rows = []
     for i in order:
-        slots = [pool[(i + shift) % 16] for shift in offsets]
+        slots = [pool[(i + shift) % N] for shift in offsets]
         rates = rng.sample(range(18, 57), 4)
         ix = rng.randrange(4)
         revised = rng.choice((12, 15, 18, 62, 66, 70))
@@ -41,7 +53,7 @@ def transfers(d):
     rng = Random(4801 + d)
     shifts = []
     for _ in range(4):
-        line = list(range(16))
+        line = list(range(N))
         rng.shuffle(line)
         shifts.append(line)
     return tuple(
@@ -53,8 +65,8 @@ def transfers(d):
 @lru_cache(None)
 def circular_order(d):
     rng = Random(235 + d)
-    a = list(range(16))
-    b = list(range(16))
+    a = list(range(N))
+    b = list(range(N))
     rng.shuffle(a)
     rng.shuffle(b)
     return tuple(a), tuple(b)
@@ -66,10 +78,10 @@ def circulars(t):
     d = 0 if t <= 32 else 1 if t <= 48 else 2
     i = t - OPEN[d]
     issued, amended = circular_order(d)
-    count = 1 if d == 0 else 2
+    count = 3 if d == 0 else 6
     start = i * count
-    base = start < 16
-    keys = (issued if base else amended)[start % 16 : start % 16 + count]
+    base = start < N
+    keys = (issued if base else amended)[start % N : start % N + count]
     records = []
     for k in keys:
         listed, slot, price = sheets(d)[k]
@@ -77,7 +89,7 @@ def circulars(t):
             records.append(
                 f"{DESKS[d]} offer {LOTS[k]}: "
                 + ", ".join(
-                    f"{SLOTS[x]}={y}@T{(transfers(d)[k][x] + (1 + k % 5 if x == slot else 0)) % 16 + 1:02d}"
+                    f"{SLOTS[x]}={y}@T{(transfers(d)[k][x] + (1 + k % 5 if x == slot else 0)) % N + 1:02d}"
                     for x, y in sorted(listed)
                 )
                 + "."
@@ -105,7 +117,7 @@ def net_quotes(d, previous):
         row = {}
         for slot, gross in listed:
             price = rate if slot == changed else gross
-            if d and previous[i] >= 0 and previous[i] % 4 == slot % 4:
+            if d and previous[i] >= 0 and network(previous[i]) == network(slot):
                 price -= REBATE
             row[slot] = price
         values.append(row)
@@ -136,7 +148,7 @@ def public_record(records):
 
 class Exchange:
     def __init__(self):
-        self.proposals = [[-1] * 16 for _ in DESKS]
+        self.proposals = [[-1] * N for _ in DESKS]
         self.cleared = {}
 
     def register(self, t, desk, lot, slot):
@@ -151,7 +163,7 @@ class Exchange:
         return {"tender": desk, "lot": LOTS[i], "requested": slot}
 
     def close(self, d):
-        prev = tuple(j for j, _ in self.cleared[d - 1]) if d else (-1,) * 16
+        prev = tuple(j for j, _ in self.cleared[d - 1]) if d else (-1,) * N
         self.cleared[d] = settle(net_quotes(d, prev), self.proposals[d], transfers(d))
 
     def panel(self, t):

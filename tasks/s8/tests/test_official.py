@@ -98,4 +98,4 @@ class Official(unittest.TestCase):
             f.write_text("\n".join(lines) + "\n")
             with self.assertRaisesRegex(ValueError, "Receipt mismatch"):
                 replay(root)
-            self.assertEqual(sum(map(len, grade["items"].values())), 251)
+            self.assertEqual(sum(map(len, grade["items"].values())), 283)
