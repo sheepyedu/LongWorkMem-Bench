@@ -21,8 +21,8 @@ STATIONS = (
 WORDS = re.compile(r"[A-Za-z]+(?:[’'-][A-Za-z]+)*")
 
 
-def code(address):
-    return hashlib.sha256(f"{EDITION}/{address}".encode()).hexdigest()[:12].upper()
+def code(address, edition=EDITION):
+    return hashlib.sha256(f"{edition}/{address}".encode()).hexdigest()[:12].upper()
 
 
 @dataclass(frozen=True)
@@ -91,8 +91,17 @@ def collate(lane, rng):
 
 
 class Library:
+    edition = EDITION
+    cases = CASES
+    reports = REPORTS
+
+    def companions(self, db, addresses):
+        return {}
+
     def __init__(self, db):
-        addresses = {f.address for q in CASES for f in q.details}
+        addresses = {f.address for q in self.cases for f in q.details}
+        companions = self.companions(db, addresses)
+        reserved = {v for values in companions.values() for v in values}
         originals = {}
         volumes = [[] for _ in range(6)]
         sql = """SELECT d.conversationid,d.id,s.title,s.volume,a.name,d.dialoguetext
@@ -109,15 +118,15 @@ class Library:
                 speaker or "Unattributed",
                 text,
                 len(WORDS.findall(text)),
-                code(addr),
+                code(addr, self.edition),
             )
-            if addr in addresses:
+            if addr in addresses or addr in reserved:
                 originals[addr] = row
             elif text and text not in seen:
                 intake = wave - 1 if wave < 3 else (2 + c % 2 if wave == 3 else wave)
                 volumes[intake].append(row)
                 seen.add(text)
-        if originals.keys() != addresses:
+        if originals.keys() != addresses | reserved:
             raise ValueError("Incomplete source edition")
         # Suppress verbatim duplicates of the relocated statements in all general files.
         selected_text = {r.text for r in originals.values()}
@@ -131,16 +140,19 @@ class Library:
         self.positions = {}
         for wave, rows in enumerate(volumes):
             chunks = pages(r for r in rows if r.text not in selected_text)
-            rng = random.Random(f"{EDITION}/{wave}")
+            rng = random.Random(f"{self.edition}/{wave}")
             for station, lane in enumerate(distribute(chunks, rng)):
                 collate(lane, rng)
                 # Case roles rotate across three distinct waves and three stations.
-                case = (2 * wave + station) % len(CASES)
+                case = (2 * wave + station) % len(self.cases)
                 role = station // 2
-                anchor = originals[CASES[case].details[role].address]
+                anchor = originals[self.cases[case].details[role].address]
                 # Interleave the unlabelled source with equally formatted district extracts.
                 index = len(lane) * rng.randint(68, 82) // 100
                 lane[index].insert(rng.randrange(len(lane[index]) + 1), anchor)
+                lane[index].extend(
+                    originals[a] for a in companions.get(anchor.address, ())
+                )
                 self.positions[anchor.receipt] = (len(self.routes), index)
                 prefix = sum(r.words for page in lane[: index + 1] for r in page)
                 self.minimum_source_words += prefix
@@ -154,7 +166,9 @@ class Library:
                     self.sample_words += words
                     self.sample_records += len(key) - 2
                 self.routes.append(lane)
-        self.keys = [[originals[f.address].receipt for f in q.details] for q in REPORTS]
+        self.keys = [
+            [originals[f.address].receipt for f in q.details] for q in self.reports
+        ]
         if min(self.minimum_source_words, self.sample_words) < 600000:
             raise ValueError("Evidence dispersion floor violated")
 

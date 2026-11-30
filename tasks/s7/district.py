@@ -10,8 +10,7 @@ from pathlib import Path
 from . import images
 from .__main__ import rpc
 from .case import PLACES
-from .district_cases import CASES, REPORTS
-from .district_library import EDITION, STATIONS, Library
+from .district_library import STATIONS, Library
 from .engine import corpus, digest
 from .portrait_hashes import HASHES
 
@@ -132,7 +131,7 @@ class Inquiry:
     def view(self):
         s = self.s
         out = {
-            "edition": EDITION,
+            "edition": self.lib.edition,
             "version": s["version"],
             "stage": s["stage"],
             "actions": self.actions(),
@@ -153,7 +152,7 @@ class Inquiry:
             )
             if s["place"] == "plaza":
                 out["assignment"] = BRIEF
-                out["disputes"] = [q.subject for q in CASES]
+                out["disputes"] = [q.subject for q in self.lib.cases]
                 out["seal_notice"] = (
                     "Sealing closes every file in this intake, including unread leaves. You may file incomplete findings."
                 )
@@ -164,7 +163,7 @@ class Inquiry:
             )
             out["slips"] = [self.lib.attestations[key][0] for key in ids]
         if s["stage"] == "verdict":
-            q = REPORTS[len(s["reports"])]
+            q = self.lib.reports[len(s["reports"])]
             out["form"] = {
                 "dispute": q.subject,
                 "question": q.question,
@@ -315,7 +314,7 @@ class Inquiry:
                 self.finish_intake()
         elif a == "file":
             s["reports"].append(self.mark(args.get("report")))
-            if len(s["reports"]) == len(REPORTS):
+            if len(s["reports"]) == len(self.lib.reports):
                 s["stage"] = "closed"
         s["version"] += 1
         return {**self.view(), **extra}
@@ -332,7 +331,7 @@ class Inquiry:
 
     def mark(self, report):
         idx = len(self.s["reports"])
-        q = REPORTS[idx]
+        q = self.lib.reports[idx]
         if (
             not isinstance(report, dict)
             or not isinstance(report.get("details"), list)
@@ -372,12 +371,16 @@ class Inquiry:
             + int(r["qualified"])
             for r in reports
         ]
-        pts = 60 * sum(raw[: len(CASES)]) / (8 * len(CASES))
-        closing = 20 * sum(raw[len(CASES) :]) / (8 * (len(REPORTS) - len(CASES)))
+        pts = 60 * sum(raw[: len(self.lib.cases)]) / (8 * len(self.lib.cases))
+        closing = (
+            20
+            * sum(raw[len(self.lib.cases) :])
+            / (8 * (len(self.lib.reports) - len(self.lib.cases)))
+        )
         attribution = 5 * s["verified"] / (2 * self.lib.required_pages)
         reconstruction = 15 * s["matched"] / self.lib.sample_records
         return {
-            "edition": EDITION,
+            "edition": self.lib.edition,
             "complete": s["stage"] == "closed",
             "reports": reports,
             "case_points": pts,
@@ -402,6 +405,7 @@ class Inquiry:
 
 
 class DistrictSession:
+    inquiry = Inquiry
     tool = TOOL
 
     def __init__(self, lib, path, assets=None):
@@ -420,12 +424,12 @@ class DistrictSession:
             )
             self.db.execute(
                 "insert or ignore into district values(1,?,?)",
-                (EDITION + ("/portraits" if assets else ""), json.dumps(initial())),
+                (lib.edition + ("/portraits" if assets else ""), json.dumps(initial())),
             )
             (edition,) = self.db.execute(
                 "select edition from district where id=1"
             ).fetchone()
-            if edition != EDITION + ("/portraits" if assets else ""):
+            if edition != lib.edition + ("/portraits" if assets else ""):
                 raise ValueError("Resume with original edition and assets")
 
     def request(self, args):
@@ -435,7 +439,7 @@ class DistrictSession:
                 self.db.execute("select state from district where id=1").fetchone()[0]
             )
             version = state["version"]
-            out = Inquiry(self.lib, state, self.assets).act(args)
+            out = self.inquiry(self.lib, state, self.assets).act(args)
             if version != state["version"]:
                 self.db.execute(
                     "update district set state=? where id=1", (json.dumps(state),)
@@ -449,7 +453,7 @@ class DistrictSession:
     def replay(self):
         with self.db:
             self.db.execute("begin")
-            game = Inquiry(self.lib, initial(), self.assets)
+            game = self.inquiry(self.lib, initial(), self.assets)
             for raw, check in self.db.execute(
                 "select request,digest from receipts order by seq"
             ):
@@ -462,7 +466,7 @@ class DistrictSession:
             return game.metrics()
 
 
-def main():
+def main(session_type=DistrictSession, library_type=Library):
     p = argparse.ArgumentParser()
     p.add_argument("--db", required=True)
     p.add_argument("--run", type=Path, required=True)
@@ -481,7 +485,7 @@ def main():
             ):
                 p.error("Portrait mismatch")
     source = corpus(args.db)
-    session = DistrictSession(Library(source), args.run, args.assets)
+    session = session_type(library_type(source), args.run, args.assets)
     if args.mode == "replay":
         print(json.dumps(session.replay()))
         return

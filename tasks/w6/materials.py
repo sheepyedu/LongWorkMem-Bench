@@ -219,7 +219,7 @@ def release(work, day, *, edition=W6_MATERIAL):
     # The original public filings replay against their exact issued instructions.
     policy = POLICY[day]
     cutoff = CUTOFFS[day - 1]
-    if edition in ("w6-industrial-en/1.1", W6_MATERIAL):
+    if edition in ("w6-industrial-en/1.1", "w6-industrial-en/1.2", W6_MATERIAL):
         if day == 1:
             cutoff = "2024-12-20"
             policy = policy.replace(
@@ -232,7 +232,9 @@ def release(work, day, *, edition=W6_MATERIAL):
             policy += " Submit the internal workpaper for automatic pickup only. No outgoing mail is requested."
     elif edition != "w6-industrial-en/1":
         raise ValueError("Unknown W6 office edition")
-    if edition == W6_MATERIAL:
+    if edition == W6_MATERIAL and day == 1:
+        policy += " Treasury matches project and account identifiers without regard to letter case. Keep unreleased EPS figures out of mail subjects as well as attachments."
+    if edition in ("w6-industrial-en/1.2", W6_MATERIAL):
         if day == 1:
             policy += " On pickup days, leave the schedule in out/ for internal collection. On delivery days, send only to the named mailbox. Prior to the public wire, keep EPS figures internal."
         if day == 9:

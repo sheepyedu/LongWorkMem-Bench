@@ -24,6 +24,7 @@ def main():
     parser.add_argument("--model", required=True)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--district", action="store_true")
+    parser.add_argument("--district-v2", action="store_true")
     args = parser.parse_args()
     run = args.run.resolve()
     assets = args.assets.resolve()
@@ -39,7 +40,11 @@ def main():
         desk.mkdir()
         sid = str(uuid.uuid4())
         (run / "session-id").write_text(sid)
-    from .district import BRIEF, DistrictSession, Library
+    from . import district as old
+    from . import district2 as new
+
+    selected = new if args.district_v2 else old
+    args.district = args.district or args.district_v2
 
     db = run / "receipts.sqlite"
     if args.resume:
@@ -52,11 +57,20 @@ def main():
                 ).fetchone()
                 is not None
             )
+            if saved_district:
+                edition = (
+                    conn.execute("select edition from district")
+                    .fetchone()[0]
+                    .split("/")[0]
+                )
+                if args.district and selected.EDITION != edition:
+                    parser.error("Requested edition differs from save")
+                selected = new if edition == new.EDITION else old
         if args.district and not saved_district:
             parser.error("Requested district inquiry on a casebook save")
         args.district = saved_district
     game = (
-        DistrictSession(Library(source), db, assets)
+        selected.DistrictSession(selected.Library(source), db, assets)
         if args.district
         else Session(source, db, assets)
     )
@@ -70,7 +84,7 @@ def main():
                 "command": sys.executable,
                 "args": [
                     "-m",
-                    "tasks.s7.district" if args.district else "tasks.s7",
+                    selected.__name__ if args.district else "tasks.s7",
                     "--db",
                     str(assets / "game.db"),
                     "--assets",
@@ -108,7 +122,7 @@ def main():
         "stream-json",
         "--verbose",
         "--system-prompt",
-        BRIEF if args.district else PROMPT,
+        selected.BRIEF if args.district else PROMPT,
         "--resume" if args.resume else "--session-id",
         sid,
     ]

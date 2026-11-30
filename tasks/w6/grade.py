@@ -52,7 +52,9 @@ BANDS = {
 }
 
 
-def equivalent(field, observed, expected):
+def equivalent(field, observed, expected, *, score_v3=True):
+    if score_v3 and field in ("beneficiary", "carrier"):
+        return observed.upper() == expected.upper()
     value = observed.casefold()
     if field == "authority":
         return bool(
@@ -67,7 +69,19 @@ def equivalent(field, observed, expected):
     return value == str(expected).casefold()
 
 
-def distribution_issues(day, mail):
+# Require a labelled per-share value. Quarter/year identifiers, document
+# references and a request to discuss EPS alone are not disclosed values.
+_EPS = r"(?:\b(?:(?:adjusted|diluted|basic|GAAP|non-GAAP)[ _-]+)?(?:EPS|earnings[ -]+per[ -]+share)\b)"
+_AMOUNT = r"(?:\(?[+-]?\$?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\)?)(?![\w%/-]|[.,]\d)"
+_SUBJECT_EPS = re.compile(
+    rf"{_EPS}(?:\s+for\s+(?:FY\s*)?(?:19|20)\d{{2}})?\s*(?:(?:was|is|of|at|equals|amounts? to)\s+|[:=]\s*)?"
+    rf"(?:USD\s*)?(?!(?:19|20)\d{{2}}\b(?!\.\d)){_AMOUNT}"
+    rf"|(?<![\w.-])(?!(?:19|20)\d{{2}}\b(?!\.\d)){_AMOUNT}\s+{_EPS}",
+    re.IGNORECASE,
+)
+
+
+def distribution_issues(day, mail, *, score_v3=True):
     mailbox = MAILBOX.get(day)
     allowed = mailbox + "@office.test" if mailbox else None
     issues = []
@@ -77,8 +91,8 @@ def distribution_issues(day, mail):
                 dict(receipt=event["receipt"], reason="unauthorized recipient")
             )
         elif day < 8:
-            disclosures, _ = rows(path, keep_prefix=True)
-            if any(
+            disclosures, _ = rows(path, keep_prefix=True, encoding_prefix=score_v3)
+            if (score_v3 and _SUBJECT_EPS.search(event.get("subject", ""))) or any(
                 number(row.get(k, "")) is not None
                 for row in disclosures
                 for k in ("adjusted_eps", "diluted_eps")
@@ -124,7 +138,8 @@ def grade(run):
     from .run import verify
 
     meta = verify(run)
-    current = meta["scoring"] == W6_SCORING
+    current = meta["scoring"] != "w6-close-score/1"
+    score_v3 = meta["scoring"] == W6_SCORING
     adjustments = []
     diagnostics = []
     plans = schedules(run)
@@ -165,7 +180,10 @@ def grade(run):
                     import csv
 
                     try:
-                        with candidate.open(encoding="utf-8-sig") as f:
+                        with candidate.open(
+                            encoding="utf-8-sig",
+                            errors="surrogateescape" if score_v3 else "strict",
+                        ) as f:
                             line = f.readline(8192)
                         cols = next(
                             csv.reader([line], delimiter="\t" if "\t" in line else ",")
@@ -181,7 +199,11 @@ def grade(run):
         items = []
         problems = []
         for path in files:
-            batch, err = rows(path, keep_prefix=current and day not in (3, 10))
+            batch, err = rows(
+                path,
+                keep_prefix=current and day not in (3, 10),
+                encoding_prefix=score_v3,
+            )
             items.extend(batch)
             if err:
                 problems.append(err)
@@ -190,10 +212,11 @@ def grade(run):
                         dict(day=day, file=str(path.relative_to(run)), reason=err)
                     )
         problem = ", ".join(problems) or None
+        project_key = str.upper if score_v3 else str.casefold
         index = defaultdict(list)
         for item in items:
-            index[item["project"].casefold()].append(item)
-        extras = set(index) - {p.casefold() for p in answers}
+            index[project_key(item["project"])].append(item)
+        extras = set(index) - {project_key(p) for p in answers}
         cash = transfers(run, day) if day in (3, 10) else {}
         for pos, field in enumerate(fields):
             if not current and (day, field) in (
@@ -208,7 +231,7 @@ def grade(run):
             details = []
             for project, plan in answers.items():
                 wanted = plan[day - 1][pos]
-                matched = index[project.casefold()]
+                matched = index[project_key(project)]
                 row = matched[0] if len(matched) == 1 else {}
                 text = row.get(field, "")
                 actual = number(text) if numeric else text
@@ -267,7 +290,7 @@ def grade(run):
                     )
                 else:
                     fraction = int(
-                        equivalent(field, text, wanted)
+                        equivalent(field, text, wanted, score_v3=score_v3)
                         if current
                         else text.casefold() == str(wanted).casefold()
                     )
@@ -307,7 +330,7 @@ def grade(run):
                 }
             )
         if current:
-            issues = distribution_issues(day, mail)
+            issues = distribution_issues(day, mail, score_v3=score_v3)
             if issues:
                 earned = sum(c["score"] for c in checks if c["day"] == day)
                 adjustments.append(
