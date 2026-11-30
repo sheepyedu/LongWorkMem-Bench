@@ -303,7 +303,7 @@ class DshIntegrationTest(unittest.TestCase):
                 self.assert_eight_shifts(protocol, route, stream)
 
     def assert_eight_shifts(self, protocol, route, stream):
-        from tasks.c5 import grade
+        from plugins.dsh.compare import summarize
 
         reference = (scenario.PUBLIC.parent / "reference.py").read_text()
         replies = []
@@ -323,9 +323,8 @@ class DshIntegrationTest(unittest.TestCase):
             self.assertEqual(record["status"], "complete")
             self.assertEqual(sorted(path.name for path in (run / "snapshots").iterdir()),
                              [str(i) for i in range(1, 9)])
-            score = grade.grade(run, record["image"])
-            self.assertEqual(score["total"], 100)
-            self.assertEqual(grade.grade(run, record["image"]), score)
+            self.assertEqual(summarize(run, verify=True)[3:9],
+                             ("complete", "8/8", 100, 46, 42, 12))
 
 
 if __name__ == "__main__":

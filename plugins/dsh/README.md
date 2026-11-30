@@ -44,6 +44,12 @@ To add a model on the same route, add an entry under `models`. To add another ta
 
 Token totals are available when all observed requests provide the relevant field. An all-zero usage record is treated as unavailable because the pinned adapters can emit zeros when a provider omits usage. Response model IDs depend on provider metadata, so the recorded route and requested ID identify every run.
 
+Generate a Markdown comparison from two or more local run directories. The command uses each recorded Docker image for scoring. Add `--verify` to replay each complete run twice and require equality across all scored checks. The table shows progress and usage for short or interrupted runs.
+
+```sh
+python -m plugins.dsh.compare runs/c5-a runs/c5-b --verify
+```
+
 The integration suite drives the bundled runtime with loopback Messages and Chat Completions fixtures. Set `DSH_TEST_DOCKER=1` to exercise the real Docker desk and additionally set `DSH_TEST_FULL=1` for the eight-shift regrade.
 
 ```sh
