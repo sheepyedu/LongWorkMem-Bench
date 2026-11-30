@@ -153,3 +153,14 @@ class OutputFaultTests(unittest.TestCase):
                     exchange(proc,{"op":"get"},time.monotonic()+0.2)
             finally:
                 proc.kill()
+
+    def test_every_published_weight_matches_its_executable_leaf(self):
+        from tasks.c6.materials import HERE
+        table=[]
+        for line in (HERE/"SCORING.md").read_text().splitlines():
+            if not line.startswith("| "):
+                continue
+            fields=[v.strip() for v in line.strip("|").split("|")]
+            if fields[0].isdigit():
+                table.append((int(fields[0]),fields[1],float(fields[2])))
+        self.assertEqual(sorted(table),sorted((p.shift,p.key,p.weight) for p in POINTS))
