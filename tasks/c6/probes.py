@@ -1,5 +1,6 @@
 """Host-owned behavioral probes against the public request stream."""
 import csv
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -37,13 +38,18 @@ class Trial:
 
     def check(self,key,ok,detail=None):
         self.items.setdefault(key,[]).append(bool(ok))
+        event=dict(outcome=key,case=len(self.items[key]),passed=bool(ok))
         if detail is not None:
-            self.events.append(dict(key=key,ok=bool(ok),detail=detail))
+            event["detail"]=detail
+        self.events.append(event)
 
     def command(self,argv,data=None,timeout=40):
         r=execute(self.name,argv,data=data,timeout=timeout)
-        if r["status"]:
-            self.events.append(dict(command=argv,status=r["status"],stderr=r["stderr"][-400:]))
+        event=dict(command=argv,status=r["status"])
+        for stream in ("stdout","stderr"):
+            value=r[stream]
+            event[stream]=value if len(value)<=4096 else dict(bytes=len(value.encode()),sha256=hashlib.sha256(value.encode()).hexdigest(),tail=value[-600:])
+        self.events.append(event)
         return r
 
     def stream(self,path,*queries,binary=None):
