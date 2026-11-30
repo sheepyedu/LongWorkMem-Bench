@@ -215,7 +215,7 @@ def live(run, group=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("live", "preview", "replay"))
+    parser.add_argument("mode", choices=("live", "preview", "replay", "review"))
     parser.add_argument("run", type=Path)
     parser.add_argument("--through", type=int, choices=range(1, 13), default=1)
     parser.add_argument("--edition", choices=("group", "legacy"), default="group")
@@ -237,7 +237,12 @@ def main():
 
         if json.loads((run / "manifest.json").read_text())["material"] != "w5-en/1":
             from .group.grade import replay
-        print(json.dumps(replay(run), indent=2))
+        if args.mode == "review":
+            from .group.grade import replay as review_group
+
+            print(json.dumps(review_group(run, reviewed=True), indent=2))
+        else:
+            print(json.dumps(replay(run), indent=2))
 
 
 if __name__ == "__main__":

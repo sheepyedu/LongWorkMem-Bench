@@ -11,9 +11,9 @@ import tarfile
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 from tasks.w1.review import verify_office
-from ..run import verify, save
+from ..run import save
 from . import ledger as L
-from .grade import replay
+from .grade import replay, verified_run
 
 
 def public(data):
@@ -29,7 +29,7 @@ def public(data):
 
 
 def publish(run, dest):
-    meta = verify(run, L.MATERIAL, L.SCORING, L.DAYS)
+    meta = verified_run(run)
     dest.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=run.parent) as tmp:
         p = Path(tmp) / "frozen"

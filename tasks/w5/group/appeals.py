@@ -207,7 +207,13 @@ def observe(run, i):
     return hits[0][0]["receipt"] if len(hits) == 1 else "NONE"
 
 
-def grade(run, check):
+def grade(run, check, *, independent_recovery):
+    # A recognized shift-eight dispatch proves the batch was worked by its deadline.
+    attempted = any(
+        ev["subject"].upper() == "DISPATCH REMEDY"
+        and any(r.get("docket") in {docket(i) for i in CASES} for r in records)
+        for ev, records in mail(run, 8)
+    )
     first, orig = filing(run, 4)
     second, rev = filing(run, 10)
     for i in CASES:
@@ -259,7 +265,9 @@ def grade(run, check):
             ]
             if want != "KEEP"
             else [],
-            observed if want != "KEEP" or k in rev else None,
+            observed
+            if want != "KEEP" or (attempted if independent_recovery else k in rev)
+            else None,
         )
         r = rev.get(k, {})
         check(

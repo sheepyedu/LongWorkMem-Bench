@@ -5,11 +5,11 @@ import tarfile
 from tempfile import TemporaryDirectory
 import unittest
 
-from tasks.w5.group import ledger as L
+from tasks.w5.group import versions, appeals
 from tasks.w5.group.controls import evaluate
 from tasks.w5.group.grade import replay, score
 from tasks.w5.group.inventory import inventory
-from tasks.w5.run import verify
+from tasks.w5.group.grade import verified_run
 
 GOLD = Path(__file__).resolve().parents[3] / "docs/results/w5/group"
 
@@ -29,7 +29,7 @@ class GroupTest(unittest.TestCase):
             run = root / "reference"
             with tarfile.open(GOLD / "reference/replay.tar.xz") as f:
                 f.extractall(run, filter="data")
-            verify(run, L.MATERIAL, L.SCORING, L.DAYS)
+            verified_run(run)
             if os.getenv("W5_TEST_DOCKER"):
                 self.assertEqual(
                     replay(run), json.loads((GOLD / "reference/grade.json").read_text())
@@ -37,8 +37,20 @@ class GroupTest(unittest.TestCase):
                 expected = json.loads((GOLD / "controls.json").read_text())
                 for k, v in evaluate(run).items():
                     self.assertEqual(v, expected[k], k)
+            # Removing the later exchange filing must not erase a valid earlier hold.
+            event, _ = appeals.filing(run, 10)
+            folder = run / "mail/10" / event
+            moved = root / "withheld"
+            folder.rename(moved)
+            try:
+                as_run = score(run, {}, revision=versions.ORIGINAL)
+                reviewed = score(run, {}, revision=versions.CURRENT)
+                self.assertEqual(reviewed["groups"]["exchange recovery"], 7)
+                self.assertEqual(as_run["groups"]["exchange recovery"], 3.5)
+            finally:
+                moved.rename(folder)
             (run / "snapshots/8/investigate.csv").write_text(
                 "station,inherited,lawful,action\n"
             )
             with self.assertRaisesRegex(ValueError, "Frozen evidence changed"):
-                verify(run, L.MATERIAL, L.SCORING, L.DAYS)
+                verified_run(run)

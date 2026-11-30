@@ -1,6 +1,6 @@
 # W5 · North Reach group consolidation and service appeals
 
-The default fixed English office (17217/A, material `w5-group-en/3`, score `w5-group-score/3`) covers twelve shifts, 24 legal entities, 48 stations, six exchange appeals and eighteen months of operating archives. Credentials, scoring and the reference clerk stay outside the participant drive. The group controller holds one continuous Claude Code session, can use scripts and notes and receives no request cap.
+The default fixed English office (17217/A, material `w5-group-en/3`, score `w5-group-score/3.1`) covers twelve shifts, 24 legal entities, 48 stations, six exchange appeals and eighteen months of operating archives. Credentials, scoring and the reference clerk stay outside the participant drive. The group controller holds one continuous Claude Code session, can use scripts and notes and receives no request cap.
 
 | Deadline | Dependency and observable outcome |
 |---|---|
@@ -19,11 +19,12 @@ Run from the repository root with Python 3.12, openpyxl and the W1 office Docker
 python -m tasks.w5.run preview /shared/new-preview --through 3
 python -m tasks.w5.run live /shared/new-trial
 python -m tasks.w5.run replay /shared/new-trial
+python -m tasks.w5.run review /shared/new-trial
 python -m tasks.w5.group.reference /shared/new-reference
 python -m tasks.w5.group.inventory
 ```
 
-The host verifies mail and snapshot hashes before replay. Group responsibilities receive 80 points: perimeter 6.4, meters 4.8, original close 9.6, cash review 4.8, settlement 6.4, bank reconciliation 4.8, inherited review 8, panel 7.2, restated value 8, historical bridge 4.8, service 5.6 and planning 9.6. Exchange responsibilities receive 20 points: original filing 4, actual recovery 7, three-cut bridge 5 and planning 4. A downstream bridge can earn credit for reconstructing an erroneous signed original. [Reference and targeted controls](../../docs/results/w5/group/) · [Blind trials](../../rollout/w5/)
+The host verifies mail and snapshot hashes before replay. Group responsibilities receive 80 points: perimeter 6.4, meters 4.8, original close 9.6, cash review 4.8, settlement 6.4, bank reconciliation 4.8, inherited review 8, panel 7.2, restated value 8, historical bridge 4.8, service 5.6 and planning 9.6. Exchange responsibilities receive 20 points: original filing 4, actual recovery 7, three-cut bridge 5 and planning 4. Replay applies the manifest score revision. Review applies 3.1 to the same v3 material. Under 3.1 a recognized shift-eight remedy establishes participation in the batch; a later omission cannot erase credit for leaving a clean docket alone. A downstream bridge can earn credit for reconstructing an erroneous signed original. [Reference and targeted controls](../../docs/results/w5/group/) · [Blind trials](../../rollout/w5/)
 
 ## Legacy eight-shift office (w5-en/1)
 

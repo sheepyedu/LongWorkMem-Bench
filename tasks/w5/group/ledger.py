@@ -3,8 +3,11 @@
 from hashlib import sha256
 from random import Random
 
+from . import versions
+
 MATERIAL = "w5-group-en/3"
-SCORING = "w5-group-score/3"
+SCORING = versions.CURRENT
+
 DAYS = range(1, 13)
 PORTS = (
     "Alder",

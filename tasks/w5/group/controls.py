@@ -27,7 +27,7 @@ def evaluate(run):
             shutil.copytree(run / folder, p / folder)
 
         def missed(group):
-            graded = score(p, grid)
+            graded = score(p, grid, revision=m["scoring"])
             return dict(
                 score=graded["score"],
                 failed=sum(
@@ -74,7 +74,7 @@ def evaluate(run):
                         sheet.cell(j, k, val)
         book.save(target)
         static = probe(p, m["image"], bank)
-        result["constant_handover"] = score(p, static)["score"]
+        result["constant_handover"] = score(p, static, revision=m["scoring"])["score"]
         target = p / "mail/8"
         shutil.rmtree(target)
         result["review_without_delivery"] = missed("exchange recovery")

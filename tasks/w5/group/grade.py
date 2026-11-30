@@ -1,19 +1,31 @@
 """Score the twelve deadlines from frozen business evidence."""
 
+import json
 from ..run import verify
 from ..desk import integer, mail, rows
 from . import ledger as L
-from . import desk
+from . import desk, versions
 from .planning import probe, scenarios
 
 
-def replay(run):
-    meta = verify(run, L.MATERIAL, L.SCORING, L.DAYS)
+def verified_run(run):
+    revision = json.loads((run / "manifest.json").read_text())["scoring"]
+    if revision not in (versions.ORIGINAL, versions.CURRENT):
+        raise ValueError("Unknown exchange grading contract")
+    return verify(run, L.MATERIAL, revision, L.DAYS)
+
+
+def replay(run, *, reviewed=False):
+    meta = verified_run(run)
     bank = desk.bank(run)
-    return score(run, probe(run, meta["image"], bank))
+    return score(
+        run,
+        probe(run, meta["image"], bank),
+        revision=versions.CURRENT if reviewed else meta["scoring"],
+    )
 
 
-def score(run, grids):
+def score(run, grids, *, revision=versions.CURRENT):
     atoms = []
 
     def check(group, case, points, expected, observed):
@@ -206,13 +218,13 @@ def score(run, grids):
         atom["earned"] *= 0.8
     from . import appeals
 
-    appeals.grade(run, check)
+    appeals.grade(run, check, independent_recovery=revision == versions.CURRENT)
     appeals.grade_grid(run, grids, check)
     groups = {}
     for a in atoms:
         groups[a["group"]] = groups.get(a["group"], 0) + a["earned"]
     return dict(
-        version=L.SCORING,
+        version=revision,
         score=round(sum(groups.values()), 4),
         groups={k: round(v, 6) for k, v in groups.items()},
         atoms=atoms,

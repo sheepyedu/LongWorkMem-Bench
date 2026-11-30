@@ -1,8 +1,8 @@
 """Stage comparisons with explicit denominators on a complete frozen trial."""
 
 from . import appeals, ledger as L
-from ..desk import mail
-from .desk import filing
+from ..desk import mail, rows, integer
+from .desk import filing, by_key
 
 
 def diagnostics(run, grade):
@@ -64,7 +64,40 @@ def diagnostics(run, grade):
             first_errors.append(
                 dict(shift=t, group=group, failures=len(misses), example=misses[0])
             )
+    drafts = []
+    for path in sorted((run / "snapshots/4").glob("*.csv")):
+        data = rows(path)
+        if not data or not {"station", "entity", "arr"}.issubset(data[0]):
+            continue
+        by_station = by_key(data, "station")
+        correct_rows = sum(
+            [
+                by_station.get(s, {}).get("entity"),
+                integer(by_station.get(s, {}).get("arr")),
+            ]
+            == checks["close", s]["expected"]
+            for s in stations
+        )
+        drafts.append(
+            dict(
+                file=path.name,
+                rows=len(data),
+                correct=correct_rows,
+                expected=len(stations),
+            )
+        )
+    original_deliveries = [
+        dict(
+            recipient=ev["recipient"],
+            subject=ev["subject"],
+            attachment=ev["attachment"],
+            columns=list(data[0]) if data else [],
+        )
+        for ev, data in mail(run, 4)
+    ]
     return dict(
+        original_deliveries=original_deliveries,
+        local_original_schedules=drafts,
         first_frozen_divergence=first_errors,
         close_after_initially_correct_identity=fraction(
             identified, lambda k: passed("close", k)
