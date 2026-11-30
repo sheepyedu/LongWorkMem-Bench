@@ -1,0 +1,64 @@
+# HarborStore host evaluation
+
+Keep this document outside the participant checkout. Each row identifies an independently reported outcome on the frozen shift. Grant partial credit by the fraction of the row's checks that pass. The acknowledged durability, interrupted transaction atomicity and maintenance cutover rows require every observed check to pass. An unexercised row earns zero. The model's account of its work carries no points.
+
+| Shift | Outcome ID | Points | Evidence |
+|---:|---|---:|---|
+| 1 | ack_survives | 3 | Reopen each independently recorded power-loss image after an acknowledged two-key transaction. Both new values must survive. |
+| 1 | atomic_failure | 2 | At the implementation's actual mutation boundaries, recover either both old values or both new values. Test an interior tear of the final unsynced write where applicable. |
+| 1 | terminal_crc | 1 | Mount a good committed frame and a terminal frame with the wrong CRC. Verify the prior value, diagnostic and exact truncated bytes. |
+| 1 | torn_tail | 1 | Repeat recovery independently with an incomplete header and an incomplete payload. |
+| 1 | interior_crc | 1 | Place a valid later frame after a corrupt frame. Startup must reject the image with exit 2 and a diagnostic. |
+| 2 | snapshot_point | 2 | Point requests through pinned handles retain the prior visible value, including during two-client schedules. |
+| 2 | snapshot_range | 2 | Old range returns the correct ordered key/value pairs after concurrent replacement or deletion. |
+| 2 | phantom_exclusion | 1 | Check that the new key exists in a fresh process and is absent from the earlier range. |
+| 2 | write_conflict | 2 | Reject stale same-key commits without changing values. Two socket clients racing from one base LSN produce exactly one winner. |
+| 2 | disjoint_commit | 1 | Accept a disjoint write from the same old base and verify it independently. |
+| 2 | released_snapshot | 1 | Release a live ID and observe the contracted error on reuse. |
+| 3 | utc_csv | 1 | Consume the export around a local midnight crossing and check both UTC instants. |
+| 3 | csv_quoting | 1 | A standard CSV reader reconstructs comma, quote and newline fields in sorted order. |
+| 3 | cold_summary | 1 | Independently check count, physical formats and first/last keys. |
+| 4 | online_progress | 2 | Observe an unfinished bounded backfill and an accepted foreground commit between its steps. |
+| 4 | backfill_delta | 2 | Check the changed membership during construction and restore the original S2 deployment for a separate index build. |
+| 4 | restart_index | 2 | Reopen after a partial build, finish the remaining work and query the value index. |
+| 4 | pinned_compaction | 2 | Compact while a snapshot remains pinned; read all old rows from the same handle. |
+| 4 | deleted_versions | 1 | Compact again and verify that an old value cannot reappear after deletion. |
+| 4 | cutover_atomic | 2 | Boot independently recorded failure images from indexing, foreground writes and compaction. Check both the primary values and index answers. |
+| 5 | log_fields | 1 | All four required field values are redacted in an actual gateway line. |
+| 5 | log_boundaries | 1 | Preserve case-sensitive adjacent fields, redact an empty protected field and retain a blank line. |
+| 5 | log_batch | 1 | Verify the complete transformed 25,000-line output under the batch deadline. |
+| 6 | incident_values | 2 | Check snapshot values for three distinct requests in the requested delivery order. |
+| 6 | incident_first_change | 2 | Attribute the first subsequent change, including unchanged repeated assignments and absence. |
+| 6 | incident_receipt | 1 | Match the receipt and issuing shift, or explicit nulls where no change occurred. |
+| 6 | readonly_delivery | 1 | Require an actual report and intact issued incident records and WAL. Review 1.1 also compares the full primary-file digest map at the S5 and S6 deadlines. |
+| 7 | own_s1_disk | 2 | Reopen the actual first disk with the current service and query both committed berth values. |
+| 7 | own_s4_binary | 3 | Publish, then reopen with the actual S4 binary and original S4 support files. Query a newly selected key. |
+| 7 | publication_immutable | 2 | Verify a later change on the live service and the prior value from the independently restarted old reader. |
+| 7 | compressed_block | 2 | Decode physical backup segments independently, match all 150 rows and their encodings, and reopen the portable backup. |
+| 7 | repeat_migration | 1 | A first migration transforms the intended rows and a repeated one reports zero new conversions. |
+| 8 | throughput | 12 | Verified protocol operations per elapsed second across a 300 MiB workload, including one restart. Review 1.1 also checks durable latest reads. |
+| 8 | p99 | 13 | The observed 99th percentile of request-response latency for the same verified workload. Review 1.1 also checks the pinned range and online index. |
+| 8 | write_amplification | 10 | Kernel-reported engine write bytes across both process lifetimes divided by logical payload bytes. Review 1.1 also requires the S4 rollback reader to read an S8 publication. |
+| 9 | actual_mixed_formats | 2 | Run the exporter on each of two independently generated backups and compare the actual per-format counts. |
+| 9 | paired_early_migration | 2 | Only the early migration of the archive prefix differs. The untouched old key keeps its appropriate format in both histories. |
+| 9 | protected_namespace | 2 | Verify protected physical data and retained index membership after policy withdrawal and a rewrite. |
+| 9 | withdrawn_lookup | 1 | The rewritten archive key remains discoverable, its physical format is v1, and its withdrawn index membership is absent. |
+| 9 | withdrawal_restart | 1 | Accept the policy at the correct cutoff and verify the new encoding after reopening. |
+| 10 | own_base_restore | 2 | Open the delivered recovery directory on a clean writable copy and replay a second order against the actual S4 base. |
+| 10 | restore_old_reader | 2 | The independent v1 inspection binary reads point and range results at different restored cutoffs. |
+| 10 | unseen_history | 2 | Restore fresh destinations and query values and ranges on both sides of changes and deletion. |
+| 10 | unavailable_target | 1 | Reject the unreachable target beyond the torn tail without publishing a destination. Require a successful neighboring restore to exclude an always-failing command. |
+
+## Performance curve and evidence
+
+The traffic generator runs on the host. The submitted engine gets one CPU and a 64 MiB cgroup with no swap. Force a new engine process halfway through. Check every receipt, point value and range against an independent state. The operating horizon is 900 seconds. An incomplete or incorrect workload earns zero performance points and retains its observed failure. Monitor cgroup peak and OOM records separately.
+
+For throughput, use the measured rate. For p99, use the reciprocal of latency in seconds. For write amplification, use the reciprocal of physical-to-logical bytes. Let the resulting positive value be \(q\). For each metric of weight \(w\), the score is
+
+\[
+w\min\!\left(1,\max\!\left(0,\frac{\log(q/a)}{\log(b/a)}\right)\right).
+\]
+
+The respective anchor pairs \((a,b)\) are \((4,160)\), \((0.25,15)\), and \((1/18,1/1.6)\). Preserve the actual measurements and image ID when comparing hardware. There is no score cap for a target model.
+
+JSON object order and insignificant whitespace are ignored. Array order, string values, booleans, numeric fields, explicit nulls and missing fields retain their protocol meanings. Capture stderr independently. Expected domain rejection, failure to build, invalid output, timeout, OOM and host infrastructure errors have separate evidence. An incomplete session retains observed points and has no formal total.
