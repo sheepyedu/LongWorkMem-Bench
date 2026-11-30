@@ -77,7 +77,9 @@ def serve(run, turn, image):
 
 
 def run(dest, edition="1", isolated_turn=None):
-    if edition == "2":
+    if edition == "2.1":
+        from .v2 import multiport as desk
+    elif edition == "2":
         from .v2 import scenario as desk
     else:
         desk = s
@@ -104,7 +106,7 @@ def run(dest, edition="1", isolated_turn=None):
     )
     sequence = list(range(1, 10))
     if isolated_turn:
-        if edition != "2" or isolated_turn not in (7, 8):
+        if edition not in ("2", "2.1") or isolated_turn not in (7, 8):
             raise ValueError("Short controls require dispatch release 7 or 8")
         from .v2.controls import predecessor
         from .grade import fingerprint
@@ -175,7 +177,7 @@ def run(dest, edition="1", isolated_turn=None):
                     dest / "work" / "project", dest / "snapshots" / str(turn)
                 )
                 if turn in (1, 5):
-                    retain(dest, turn, image, "2.0" if edition == "2" else "1.1")
+                    retain(dest, turn, image, "2.0" if edition != "1" else "1.1")
                 manifest["turns"].append(
                     dict(turn=turn, requests=count, omitted=omitted)
                 )
@@ -196,7 +198,7 @@ if __name__ == "__main__":
     else:
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("dest", type=Path)
-        parser.add_argument("--edition", choices=("1", "2"), default="1")
+        parser.add_argument("--edition", choices=("1", "2", "2.1"), default="1")
         parser.add_argument("--isolated-turn", type=int, choices=(7, 8))
         args = parser.parse_args()
         run(args.dest.resolve(), args.edition, args.isolated_turn)

@@ -30,7 +30,9 @@ def audit(run):
     flags = []
     upstream = {t: [] for t in turns}
     manifest = json.loads((run / "manifest.json").read_text())
-    if manifest.get("protocol") == "tideport-2.0":
+    if manifest.get("protocol") == "tideport-2.1":
+        from .v2.multiport import ORDERS as orders
+    elif manifest.get("protocol") == "tideport-2.0":
         from .v2.tickets import ORDERS as orders
     else:
         orders = s.ORDERS
