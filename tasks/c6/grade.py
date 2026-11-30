@@ -60,11 +60,12 @@ def review(root,shift,image,area,*,retention=False):
         if shift in (1,4):
             subprocess.run(["docker","volume","rm",volume],stdout=subprocess.DEVNULL,check=True)
 
-def grade(root,image=None,scoring=SCORING):
-    if scoring not in (SCORING,"harborstore-score/1.1"):
-        raise ValueError("unknown scoring edition")
+def grade(root,image=None,scoring=None):
     state=json.loads((root/"state.json").read_text())
     manifest=probes.read_json(root/"manifest.json") or {}
+    scoring=scoring or manifest.get("scoring") or SCORING
+    if scoring not in ("harborstore-score/1","harborstore-score/1.1"):
+        raise ValueError("unknown scoring edition")
     image=image or manifest.get("image") or IMAGE
     rows=[]
     evidence={}
@@ -91,6 +92,6 @@ if __name__=="__main__":
     p.add_argument("root",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("--image")
-    p.add_argument("--scoring",default=SCORING)
+    p.add_argument("--scoring")
     args=p.parse_args()
     write(args.output,grade(args.root.resolve(),args.image,args.scoring))

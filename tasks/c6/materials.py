@@ -9,8 +9,7 @@ import tempfile
 import tarfile
 
 HERE = Path(__file__).resolve().parent
-MATERIAL = "harborstore-en/1.0"
-SCORING = "harborstore-score/1"
+from tasks.protocol import C6_MATERIAL as MATERIAL, C6_SCORING as SCORING
 PORTS = (
     "Aberdeen", "Bergen", "Bremerhaven", "Cork", "Dover", "Esbjerg",
     "Felixstowe", "Gothenburg", "Hamburg", "Immingham", "Kiel", "Leith",
