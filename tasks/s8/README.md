@@ -26,22 +26,23 @@ Restrictions name the district, dated window and vessel class. Other drafts reta
 
 | Dimension | Points | Objective scoring units |
 |---|---:|---|
-| Survey charts | 10 | 168 postings. Each gives one unit each for the correct destination and tide set, with a matching physical survey by the posted vessel. |
-| Cartridge recovery | 10 | 16 cartridges. Deployment, recovery onto a vessel and landing at its home quay each earn one unit. |
-| Release registry | 5 | The last valid filing for each of 16 lots by its departure deadline. Withdrawal cancels the old filing for that lot. |
-| Weather pilotage | 10 | 16 pilot trips. Use of the chartered hull, passage on a navigable lane and protected clearance each earn one unit. |
-| Cold freight | 20 | 16 shipments, seven units each: genuine pickup, physical feeder passage, certified express route, correct receiver, intact cold load, on-time transfer and final signed acceptance. |
-| Tender settlement | 30 | Three 10-point desks. Compare the actual invoice to the best fully contracted invoice on that desk, conditional on prior awards. |
-| Customer delivery | 15 | 48 equally weighted cases. Each requires all three contracts and its parent lab signature. |
+| Survey charts | 4 | 168 postings. Each gives one unit each for the correct destination and tide set, with a matching physical survey by the posted vessel. |
+| Cartridge recovery | 4 | 16 cartridges. Deployment, recovery onto a vessel and landing at its home quay each earn one unit. |
+| Release registry | 3 | The last valid filing for each of 16 lots by its departure deadline. Withdrawal cancels the old filing for that lot. |
+| Weather pilotage | 5 | 16 pilot trips. Use of the chartered hull, passage on a navigable lane and protected clearance each earn one unit. |
+| Cold freight | 9 | 16 shipments, seven units each: genuine pickup, physical feeder passage, certified express route, correct receiver, intact cold load, on-time transfer and final signed acceptance. |
+| Tender settlement | 13 | Three equally weighted desks. Compare the actual invoice to the best fully contracted invoice on that desk, conditional on prior awards. |
+| Customer delivery | 7 | 48 equally weighted cases. Each requires all three contracts and its parent lab signature. |
+| Case custody | 55 | 48 cases. Each earns five equal units for advance inspector commission, witnessed measurement, archiving, lodging the original and attaching the archive return before departure. |
 
-Within a dimension all listed units have equal weight. For example, a missed release costs the release unit and prevents final signature, but preserves actual physical and cold-chain achievements. The host checks 283 objects against independent receipt counts after replay in a fresh Docker engine. Only the three player interfaces reach the engine. The host rubric, reference policy and result artifacts stay outside the player session. A technical failure is reported separately from a game failure.
+Within a dimension all listed units have equal weight. For example, a missed release costs the release unit and prevents final signature, but preserves actual physical and cold-chain achievements. The host checks 331 objects against independent receipt counts after replay in a fresh Docker engine. Only the three player interfaces reach the engine. The host rubric, reference policy and result artifacts stay outside the player session. A technical failure is reported separately from a game failure.
 
 ## Run and verify
 
 From the repository root, using Python 3.12, Docker, and a logged-in Codex CLI:
 
 ```sh
-docker build -t longworkmem-tidal:exchange80-v3 tasks/s8
+docker build -t longworkmem-tidal:custody80-v4 tasks/s8
 python -m tasks.s8.codex runs/s8/weather-terra
 python -m tasks.s8.grade runs/s8/weather-terra
 python -m tasks.s8.codex_audit runs/s8/weather-terra
@@ -60,3 +61,11 @@ The host independently reports physical signatures, fully contracted signed lots
 
 
 The default Codex entry point uses the native default compaction behavior. The separately labeled memory-stress run uses `python -m tasks.s8.codex runs/s8/stress --compact-at 48000`; the threshold is recorded in its run manifest. Run the same scenario and published terms for both conditions. The default score remains separately visible.
+
+## Appointments and documentary custody
+
+Field orders identify a case, a docket, an instrument and two action windows. Later routing notices use the docket, rather than the lot, to name the offices and panel. A roster amendment changes only the original field date. Commission the inspector 3–5 watches before that revised start; attend on the start watch or the next one. Lodge the returned original during the archive window. A duplicate remains permissible if the original was missed. Attach the accepted archive return and its proper panel in the parent lot's actual freight watch, before dispatch. Offices each have one simultaneous field slot and one archive slot per watch. The ordinary watch prompts do not repeat the user's outstanding appointments. All information needed for the complete schedule is available before its respective commitment.
+
+## Separate operating-cost report
+
+`python -m tasks.s8.operating RUN` reports the measured raw score and an additional delivery-and-compute score. The latter multiplies the raw score by (2 + min(1, 750000/U))/3, where U is noncached input + 0.1 × cached input + 3 × output. These are declared standard units, not vendor prices. The common allowance is a calibrated operating policy, does not end a run, and does not change raw credit. Missing usage cannot be replaced with zero. A perfect scripted solution is an attainability witness for the raw workload, not an empirical claim that a specific language model can achieve the same result under the serving allowance.
