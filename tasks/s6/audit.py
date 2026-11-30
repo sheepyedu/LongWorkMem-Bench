@@ -585,8 +585,38 @@ def audit(path, published=None):
             all("reflection" in row for row in rounds.values() if "blind" in row),
             "Missing post-blind reflection decision",
         )
-    trace = path / "trace"
     meta = json.loads((path / "manifest.json").read_text())
+    if meta.get("harness") == "codex-app-server":
+        from .codex_audit import verify_native
+        harness = verify_native(path, meta)
+    else:
+        harness = verify_claude(path, meta, desk, expected, rounds)
+    return dict(
+        **(
+            {"festival": verify_festival(path, desk.game.docs)}
+            if desk.game.festival
+            else {}
+        ),
+        **(
+            {"charter": verify_charter(path, desk.game.docs, desk.game.length)}
+            if desk.game.extended
+            else {}
+        ),
+        **(
+            {"workshop": verify_workshop(path, desk.game.docs, rounds)}
+            if desk.game.masters
+            else {}
+        ),
+        **({"championship": verify_century(path)} if desk.game.century else {}),
+        verified_trace_files=verified_files,
+        grade=result,
+        rounds=rounds,
+        **harness,
+    )
+
+
+def verify_claude(path, meta, desk, expected, rounds):
+    trace = path / "trace"
     calls, responses, received = {}, {}, Counter()
     delivered = {}
     usage, costs, compact = Counter(), [], []
@@ -752,25 +782,6 @@ def audit(path, published=None):
     if not usage["missing_cache_receipts"]:
         usage["uncached_input"] = usage["input"] - usage["cached"]
     return dict(
-        **(
-            {"festival": verify_festival(path, desk.game.docs)}
-            if desk.game.festival
-            else {}
-        ),
-        **(
-            {"charter": verify_charter(path, desk.game.docs, desk.game.length)}
-            if desk.game.extended
-            else {}
-        ),
-        **(
-            {"workshop": verify_workshop(path, desk.game.docs, rounds)}
-            if desk.game.masters
-            else {}
-        ),
-        **({"championship": verify_century(path)} if desk.game.century else {}),
-        verified_trace_files=verified_files,
-        grade=result,
-        rounds=rounds,
         usage=usage,
         turn_usage=turn_usage,
         adjacent_requests=max(0, request_count - 1),

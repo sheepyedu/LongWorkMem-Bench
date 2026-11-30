@@ -99,3 +99,17 @@ Read the stewards file named in each inspection bulletin. From table five, `act(
 Across 30 paired seeds (17217–17246), the previous tactical control averaged 95.09 on Festival and 45.98 on Century. On Century it accepts default Pillar, omits loading and filters unavailable attachments. All 30 paired scores fell; full-score seasons fell from 22 to zero. A championship-aware policy trades for Prism-H when offered, selects a ruling, reserves eligible supplies and evaluates visible hands under that ruling. It averaged 72.62, with five perfect seasons. On the public seed, the Festival policy went from 100 to 33.33; the championship-aware policy won all fourteen bosses and twelve finals. The reference has no access to future draw order.
 
 On the same panel, the previous control won 70/120 matches at tables 1–4, 40/120 at tables 5–8 and 8/120 at tables 9–12. The adapted control won 106/120, 81/120 and 50/120 respectively. These comparisons use the same seeds and equipment-building policy within each column. Individual table win rates fluctuate with deals and venue modifiers.
+
+## Native Codex comparison
+
+Set `OPENAI_BASE_URL` to the host's OpenAI-compatible Responses endpoint and supply
+`OPENAI_API_KEY` through the host environment. From the repository root:
+
+    python -m tasks.s6.codex rollout/s6/english-100/terra-codex-02 --model gpt-6.1-terra --effort low
+    python -m tasks.s6.audit rollout/s6/english-100/terra-codex-02
+
+This harness uses one isolated native Codex app-server thread with seven dynamic
+seat tools. Its public game context, window prompts, instance, reflection requirement
+and host replay use the same Century contract as the Claude Code arm. Codex reports
+token usage and compactions through native events. The trace stores native turns
+and the host's table journal; this harness does not capture provider wire payloads.

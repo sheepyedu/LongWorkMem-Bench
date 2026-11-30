@@ -18,26 +18,47 @@ from .score import CENTURY_VERSION, grade, restore
 from .tools import FESTIVAL_TOOLS
 
 
+SEAT_INSTRUCTIONS = (
+    "Use the seven club tools to interact with the table and your notebook."
+)
+
+
 def run(dest, model, effort):
     url = os.environ["OPENAI_BASE_URL"]
     if not os.environ.get("OPENAI_API_KEY"):
-        raise ValueError("Set the host OPENAI_API_KEY for the chosen Responses endpoint")
+        raise ValueError(
+            "Set the host OPENAI_API_KEY for the chosen Responses endpoint"
+        )
     dest.mkdir(mode=0o700, parents=True, exist_ok=False)
     trace = dest / "trace"
     trace.mkdir()
     (trace / "table.jsonl").touch()
     desk = Desk(PUBLIC_SEED, dest, input_version=CURRENT_INPUT)
-    meta = dict(seed=PUBLIC_SEED, model=model, effort=effort, provider=url,
-                edition=CENTURY_VERSION, input_version=CURRENT_INPUT,
-                harness="codex-app-server", turns=[], status="running",
-                revision=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-                cli=subprocess.check_output(["codex", "--version"], text=True).strip(),
-                started_at=datetime.now(UTC).isoformat())
+    meta = dict(
+        seed=PUBLIC_SEED,
+        model=model,
+        effort=effort,
+        provider=url,
+        edition=CENTURY_VERSION,
+        input_version=CURRENT_INPUT,
+        harness="codex-app-server",
+        turns=[],
+        status="running",
+        revision=subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True
+        ).strip(),
+        cli=subprocess.check_output(["codex", "--version"], text=True).strip(),
+        started_at=datetime.now(UTC).isoformat(),
+    )
     write(dest / "manifest.json", meta)
     try:
         with Client(dest, model, effort, provider_url=url) as client:
-            meta["session"] = client.start(rules(CURRENT_INPUT) + guidance(CURRENT_INPUT),
-                FESTIVAL_TOOLS, language="en", seat_instructions="Use the seven club tools to interact with the table and your notebook.")
+            meta["session"] = client.start(
+                rules(CURRENT_INPUT) + guidance(CURRENT_INPUT),
+                FESTIVAL_TOOLS,
+                language="en",
+                seat_instructions=SEAT_INSTRUCTIONS,
+            )
             idx = 0
             while True:
                 stage = desk.game.round
@@ -50,7 +71,10 @@ def run(dest, model, effort):
                     write(dest / "manifest.json", meta)
                     (trace / f"prompt-{idx}.txt").write_text(prompt)
                     answer, _ = client.turn(idx, prompt, desk.dispatch)
-                    if recorded_turn(dest, idx, client.thread, prompt, client.specs) != answer:
+                    if (
+                        recorded_turn(dest, idx, client.thread, prompt, client.specs)
+                        != answer
+                    ):
                         raise ValueError(f"Native transcript mismatch in turn {idx}")
                 write(dest / "partial.json", grade(desk))
                 print(f"window {stage} closed", flush=True)

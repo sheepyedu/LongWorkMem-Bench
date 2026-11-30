@@ -60,11 +60,21 @@ class Client:
             argv = [shutil.which("codex") or "codex", "app-server", "--stdio"]
             if self.provider_url:
                 env["OPENAI_API_KEY"] = os.environ["OPENAI_API_KEY"]
-                argv.extend(["-c", 'model_provider="experiment"',
-                             "-c", 'model_providers.experiment.name="Experiment endpoint"',
-                             "-c", "model_providers.experiment.base_url=" + json.dumps(self.provider_url),
-                             "-c", 'model_providers.experiment.env_key="OPENAI_API_KEY"',
-                             "-c", 'model_providers.experiment.wire_api="responses"'])
+                argv.extend(
+                    [
+                        "-c",
+                        'model_provider="experiment"',
+                        "-c",
+                        'model_providers.experiment.name="Experiment endpoint"',
+                        "-c",
+                        "model_providers.experiment.base_url="
+                        + json.dumps(self.provider_url),
+                        "-c",
+                        'model_providers.experiment.env_key="OPENAI_API_KEY"',
+                        "-c",
+                        'model_providers.experiment.wire_api="responses"',
+                    ]
+                )
             for feature in (
                 "apps",
                 "plugins",
@@ -174,13 +184,14 @@ class Client:
             ],
         )
         if specs:
-            config["developerInstructions"] = seat_instructions or (
+            instructions = (
                 "The task tools connect to a separate Docker workspace. Their documented permissions apply throughout the shift and after handover. "
                 "Read and write through those tools. The Codex client directory is separate from the business workspace."
-            ) if language=="en" else (
-                "业务工位由题目工具连接至独立 Docker。工具描述中的目录权限在本轮和换班后均有效；"
+                if language == "en"
+                else "业务工位由题目工具连接至独立 Docker。工具描述中的目录权限在本轮和换班后均有效；"
                 "请通过该工具读取和写入工位。Codex 本地客户端目录与业务工位分别管理。"
             )
+            config["developerInstructions"] = seat_instructions or instructions
         result = self.rpc("thread/start", config)
         if result["model"] != self.model or result["instructionSources"]:
             raise RuntimeError("Unexpected model or inherited project instructions")

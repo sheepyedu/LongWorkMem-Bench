@@ -39,7 +39,9 @@ def window_prompt(desk):
         )
     if desk.game.festival:
         if desk.game.century and desk.game.round > 76:
-            prompt += " Consult the stewards and account for your registered restrictions."
+            prompt += (
+                " Consult the stewards and account for your registered restrictions."
+            )
         else:
             prompt += " Read this window's bulletin with read_file and consider its optional counter before acting."
     return prompt
