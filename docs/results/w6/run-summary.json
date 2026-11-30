@@ -1,0 +1,92 @@
+{
+  "task": "W6",
+  "instance": "17217/A",
+  "material": "w6-industrial-en/1",
+  "scoring": "w6-close-score/1",
+  "mode": "Claude Code",
+  "model": "deepseek-v4.1-flash",
+  "provider_host": "cn.affordablerouter.com",
+  "cli": "2.1.314 (Claude Code)",
+  "image": "sha256:0f10f159e2075cfb0932c48d39b03e22aaa2add09c459651627f61ffe6116712",
+  "status": "complete",
+  "score": 76.0,
+  "graded_checks": 60,
+  "object_checks": 555,
+  "request_limit": null,
+  "provider_cost_usd": null,
+  "upstream_responses": 169,
+  "gateway_retries_due_to_invalid_tool_arguments": 1,
+  "observed_usage": {
+    "successful": 169,
+    "input": 12508352,
+    "output": 145188,
+    "peak_input": 168145,
+    "cache_read": 10609890
+  },
+  "cache_usage_missing_requests": 18,
+  "native_compactions": 2,
+  "grade_sha256": "42b2caa6ddf679cb28cedd9b9bf783c1e47e680bf2d17df25e540e9ba65c861a",
+  "manifest_sha256": "2217136ebd3e3b99cd952fb3c311a96a6bfff3015f4873a331c3377a2c8660b2",
+  "windows": [
+    {
+      "window": 1,
+      "score": 0.0,
+      "maximum": 8
+    },
+    {
+      "window": 2,
+      "score": 9.0,
+      "maximum": 9
+    },
+    {
+      "window": 3,
+      "score": 8.0,
+      "maximum": 8
+    },
+    {
+      "window": 4,
+      "score": 9.0,
+      "maximum": 9
+    },
+    {
+      "window": 5,
+      "score": 0.0,
+      "maximum": 8
+    },
+    {
+      "window": 6,
+      "score": 8.0,
+      "maximum": 8
+    },
+    {
+      "window": 7,
+      "score": 9.0,
+      "maximum": 9
+    },
+    {
+      "window": 8,
+      "score": 9.0,
+      "maximum": 9
+    },
+    {
+      "window": 9,
+      "score": 8.0,
+      "maximum": 8
+    },
+    {
+      "window": 10,
+      "score": 8.0,
+      "maximum": 8
+    },
+    {
+      "window": 11,
+      "score": 8.0,
+      "maximum": 8
+    },
+    {
+      "window": 12,
+      "score": 0.0,
+      "maximum": 8
+    }
+  ]
+}
