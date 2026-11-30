@@ -39,11 +39,15 @@ MONEY = {"gross", "credit", "net", "amount"}
 INTEGER = {"units", "balance", "locked", "pack"}
 
 
-def view(events, t, name, case, satellite=False):
+def view(events, t, name, case, satellite=False, performance=False):
     if satellite:
         from ..calloffs.records import REGISTERS
 
-        if name in REGISTERS and REGISTERS[name][0] <= t:
+        extra = {}
+        if performance:
+            from ..performance.settlement import FIELDS as extra
+        regs = {**REGISTERS, **extra}
+        if name in regs and regs[name][0] <= t:
             rows = [
                 dict(**r, reference=f"{e['id']}/{i}")
                 for e in events
@@ -161,7 +165,11 @@ def operate(run, t, name, args):
         fcntl.flock(lock, fcntl.LOCK_EX)
         path = run / "desk.json"
         events = json.loads(path.read_text())
-        satellite = (run / "revision-edition").read_text().strip() == "5"
+        edition = (run / "revision-edition").read_text().strip()
+        satellite = edition in ("5", "6")
+        performance = edition == "6"
+        from ..performance.settlement import FIELDS
+        from ..performance.portal import parse as parse_performance
         from ..calloffs.records import REGISTERS
         from ..calloffs.operations import parse, validate_bank, post_rows
 
@@ -176,6 +184,7 @@ def operate(run, t, name, args):
                     args["view"].lower(),
                     args["case"].upper() or "ALL",
                     satellite,
+                    performance,
                 )
             }
         e = dict(kind=name, turn=t)
@@ -204,7 +213,9 @@ def operate(run, t, name, args):
             reg = args.get("register", "").lower()
             if name == "file":
                 if (
-                    REGISTERS.get(reg, ())
+                    FIELDS[reg]
+                    if performance and reg in FIELDS
+                    else REGISTERS.get(reg, ())
                     if satellite and reg in REGISTERS
                     else SCHEMAS.get(reg, ())
                 )[:1] != (t,):
@@ -239,7 +250,9 @@ def operate(run, t, name, args):
                 bank = {r["bank"]: r for r in lines().values()}
                 for i, rawrow in enumerate(batch, 1):
                     try:
-                        if satellite and reg in REGISTERS:
+                        if performance and reg in FIELDS:
+                            row = parse_performance(reg, rawrow, events)
+                        elif satellite and reg in REGISTERS:
                             row = parse(reg, rawrow, events)
                             if reg == "sat_return":
                                 validate_bank(row)

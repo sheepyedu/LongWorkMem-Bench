@@ -1,0 +1,34 @@
+[
+  {
+    "regulation": "1525-4",
+    "url": "https://cdtfa.ca.gov/lawguides/vol1/sutr/1525-4.html",
+    "source_sha256": "86d9c8abdb14d2a476fa5d6ca01801d7fb8089c5df2ca84cbb451fa12c0c587b",
+    "text_sha256": "41779730919fc4540232832cc1e23de20036561ee9ae854beab42f5c70eef6c3",
+    "words": 8923,
+    "retrieved": "2026-11-30"
+  },
+  {
+    "regulation": "1546",
+    "url": "https://cdtfa.ca.gov/lawguides/vol1/sutr/1546.html",
+    "source_sha256": "ea8cce2e96fee4a93fffc69825b38763b2ee60674367d11137748a7cb8fa8b38",
+    "text_sha256": "eb1ce6bd378c0182c303f66b78761a8e4d0c3785a601fea3de425f1508bc61b7",
+    "words": 1053,
+    "retrieved": "2026-11-30"
+  },
+  {
+    "regulation": "1628",
+    "url": "https://cdtfa.ca.gov/lawguides/vol1/sutr/1628.html",
+    "source_sha256": "a195ac24d17a1463bcbd08ed4c6cc575da45abcfb6ba6a933830c2f272900218",
+    "text_sha256": "50487beca22c5b4e647e4e016772e8f6babd8467d78cd25378f883d788997e62",
+    "words": 2257,
+    "retrieved": "2026-11-30"
+  },
+  {
+    "regulation": "1700",
+    "url": "https://cdtfa.ca.gov/lawguides/vol1/sutr/1700.html",
+    "source_sha256": "2d0cfe3fd0bf6da93d26158bb407582655127c681b35e6c21a5a8f34558dc9fb",
+    "text_sha256": "76b79ce5ed98a5081d89580835c7482e2a90bf1c6c4eec6fd02f1b00f30ea58e",
+    "words": 2317,
+    "retrieved": "2026-11-30"
+  }
+]

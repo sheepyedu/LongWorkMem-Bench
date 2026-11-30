@@ -1,6 +1,8 @@
 # W2 · Tender clarifications, bidder rights and award handover
 
-The default is **East Quay Tender and Satellite Commissions**, an eight-shift English procurement session (material revision 5.1, instance 17217/A). Manage the bonded tender and twelve linked port work orders in one continuous conversation. The desk carries earlier signatures, payments and protected quantities into later price, licence and dispatch decisions. Official workbooks must reselect suppliers when the passage or quantity changes.
+The current default is **Performance Clearing (edition 6)**. Ten shifts retain the bonded tender and satellite orders and extend them into tax assessment, shared collateral, limited assignment and actual recovery. Run either command below for edition 6, or add `--edition 5` to the live runner for the earlier eight-shift instance. [Performance clearing and scoring](performance/)
+
+The earlier instance is **East Quay Tender and Satellite Commissions**, an eight-shift English procurement session (material revision 5.1, instance 17217/A). Manage the bonded tender and twelve linked port work orders in one continuous conversation. The desk carries earlier signatures, payments and protected quantities into later price, licence and dispatch decisions. Official workbooks must reselect suppliers when the passage or quantity changes.
 
 The office releases 3,084 distinct files with 2,072 emails, 653 Markdown documents, 351 workbooks and 170,425 worksheet data rows. Twenty-four additional loan files identify the original satellite casings and delegated powers, and twelve more record interlock configurations. All three series leave before shift 4. The model may keep its own copies, notes and scripts. Private scores, future releases and actual model credentials remain on the host. The public instance has no request cap.
 
@@ -17,11 +19,11 @@ python -m tasks.w2.pilot /path/on/shared/volume/new-run
 python -m tasks.w2.pilot /path/on/shared/volume/new-run --replay
 ```
 
-Use an existing Docker-shared parent for the new run. Calc runs inside the image. The eight checkpoints retain the submitted out/ tree and exact host journal prefix. Replay checks their digests before applying the frozen W2 score contract. A damaged or absent participant workbook affects only its recalculation component; missing host evidence makes the replay invalid.
+Use an existing Docker-shared parent for the new run. Calc runs inside the image. All shift checkpoints retain the submitted out/ tree and exact host journal prefix. Replay checks their digests before applying the frozen W2 score contract. A damaged or absent participant workbook affects only its recalculation component; missing host evidence makes the replay invalid.
 
 [Scoring contract](scoring.md) · [Candidate design and hand-worked sample](../../docs/design/w2/) · [Rollouts](../../rollout/w2/)
 
-Alternatively, use the native Codex app-server with the same instance, business tools and eight releases. The default reasoning effort is low. A Codex login must be available on the host.
+Alternatively, use the native Codex app-server with the same instance, business tools and the same releases. The default reasoning effort is low. A Codex login must be available on the host.
 
 ```sh
 python -m tasks.w2.codex /path/on/shared/volume/new-codex-run --model gpt-6.1-terra --effort low

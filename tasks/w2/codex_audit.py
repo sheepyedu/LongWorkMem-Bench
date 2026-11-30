@@ -7,10 +7,7 @@ from tasks.codex_trace import native_usage, recorded_turn
 
 from . import office
 from .calloffs.audit import inspect as inspect_orders
-from .calloffs.records import ADDITIONS
-from .calloffs.records import CONTEXT as SATELLITE_CONTEXT
 from .revisions.audit import inspect as inspect_tender
-from .revisions.casebook import CONTEXT, PROMPTS
 
 
 def completed_items(run, t):
@@ -36,6 +33,9 @@ def public_transcript(run, t, out):
 
 
 def audit(run, meta):
+    from .codex import script
+
+    prompts, context = script(meta["edition"])
     threads = [
         json.loads(l) for l in (run / "trace/threads.jsonl").read_text().splitlines()
     ]
@@ -48,16 +48,15 @@ def audit(run, meta):
             "effort": meta["effort"],
             "environments": [],
             "tools": allowed,
-            "context": CONTEXT + SATELLITE_CONTEXT,
+            "context": context,
         }.items()
     ):
         raise ValueError("Codex thread differs from the task boundary")
     turns = []
     boundaries = []
     previous = {}
-    for e, core, extra in zip(meta["turns"], PROMPTS, ADDITIONS, strict=True):
+    for e, prompt in zip(meta["turns"], prompts, strict=True):
         t = e["turn"]
-        prompt = core + " " + extra
         if (run / "trace" / f"prompt-{t}.txt").read_text() != prompt:
             raise ValueError(f"Unexpected shift {t} prompt")
         recorded_turn(run, t, meta["session"], prompt, allowed)

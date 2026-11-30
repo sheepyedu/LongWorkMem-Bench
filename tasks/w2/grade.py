@@ -506,12 +506,13 @@ def score(events, probes, issues=(), *, advanced=False, framework_version=None):
 
 def grade(run, image, *, framework_version=None):
     meta = json.loads((run / "manifest.json").read_text())
+    rounds = range(1, 11) if meta.get("edition") == 6 else ROUNDS
     if meta.get("status") != "complete" or [x["turn"] for x in meta["turns"]] != list(
-        ROUNDS
+        rounds
     ):
         raise ValueError("Formal scoring requires eight completed shifts")
     events = json.loads((run / "desk.json").read_text())
-    if any(not (run / "snapshots" / str(t)).is_dir() for t in ROUNDS):
+    if any(not (run / "snapshots" / str(t)).is_dir() for t in rounds):
         raise ValueError("Missing host checkpoint")
     if meta.get("task") == "W2":
         prior = []
@@ -536,7 +537,7 @@ def grade(run, image, *, framework_version=None):
             prior = prefix
     from .credit_grade import PREVIOUS, VERSION as latest, BOUNDARY_QUANTITIES
 
-    if meta.get("edition") in (3, 4, 5):
+    if meta.get("edition") in (3, 4, 5, 6):
         from .revisions.scoring import score as revision_score, QUANTITIES
 
         from .revisions.carriage import BOUNDARY
@@ -557,11 +558,20 @@ def grade(run, image, *, framework_version=None):
                 [*issues, *prior_issues, *plan_issues],
                 bonded=meta["edition"] >= 4,
             )
-            if meta["edition"] == 5:
+            if meta["edition"] >= 5:
                 from .calloffs.grading import calc, extend
 
                 satellite, more_issues = calc(run, image)
-                return extend(result, events, satellite, more_issues)
+                result = extend(result, events, satellite, more_issues)
+                if meta["edition"] == 6:
+                    from .performance.grading import (
+                        extend as performance_grade,
+                        workbook,
+                    )
+
+                    probes, issues = workbook(run, image)
+                    return performance_grade(result, events, probes, issues)
+                return result
             return result
     advanced = meta.get("edition") == 2
     version = framework_version or meta.get("scoring", latest)

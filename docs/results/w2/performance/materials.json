@@ -1,0 +1,42 @@
+{
+  "files": 6531,
+  "extensions": {
+    ".eml": 4376,
+    ".md": 1455,
+    ".xlsx": 687,
+    ".txt": 9,
+    ".json": 1,
+    ".csv": 3
+  },
+  "rows": 620949,
+  "release_counts": [
+    2915,
+    590,
+    741,
+    464,
+    427,
+    443,
+    488,
+    423,
+    39,
+    1
+  ],
+  "source_sha256": "59aafa884d67d7d1c35a78ef37cd5bdbfca899307c42b3661c00063ab572c8a3",
+  "lengths": {
+    ".md": {
+      "median": 1248,
+      "maximum": 8273,
+      "total": 2117012
+    },
+    ".eml": {
+      "median": 312.0,
+      "maximum": 551,
+      "total": 1458248
+    },
+    ".xlsx": {
+      "median": 993,
+      "maximum": 11501,
+      "total": 620949
+    }
+  }
+}
