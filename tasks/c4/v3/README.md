@@ -32,7 +32,20 @@ python -m tasks.c4.v3.controls rollout/c4/signal-atlas/REFERENCE reference
 
 The other direct control choices are `flat-ink`, `global-gap`, `stale-publish` and `game-only`. To explore a completed release, use `python -m tasks.c4.v2.preview --snapshot /absolute/path/to/snapshots/9`. The clean desk is available with `--edition 3` on the preview command. Original, dispatch and multiport runs retain their own material IDs and scoring routes.
 
-## Browser evidence
+## Production-data review 3.2
+
+The default review uses the same public tickets and frozen material. The previous 82 outcomes carry 64 points proportionally. Four host-only browser journeys add 9 points each. Each journey exercises a complete player workflow at the release where it first becomes possible.
+
+| Release | Published contract exercised |
+|---|---|
+| 3 | Keyboard focus and inspection follow ASCII voyage ID order through tied departures and stop at the end. |
+| 4 | Opaque fleet names survive indexing, filtering, optimization and return to the whole board. |
+| 6 | A partner's complete voyage data survives editing and republication. The preceding edition remains immutable. |
+| 9 | The change register detects a nested metadata edit, ignores equivalent object-key order and keeps changes in distinct visible rows. Returning to live preserves the book. |
+
+Use `--scoring 3.2` to pin this review, or `--scoring 3.1` to reproduce the earlier weights. The raw case ledger records the player action or assertion for each failure. The 3.2 scorecard fingerprints its rubric and production check script.
+
+## Browser evidence for reviews 3.0 and 3.1
 
 The previous 60 multiport outcomes retain their relative weights and together earn 50 points. Twenty-two additional Atlas outcomes earn 50. The resulting 100-point budget includes 34.5 frontend points. Every release freezes before the next order. Separate browser contexts and per-case screenshots preserve diagnostic evidence. The host measures time geometry and physical overlap, samples the actual painted signal bars and profile silhouette, zooms on a narrow screen, traverses focus, and reads the live manifest and external publication book. The tests vary revisions and cargo, compare adjacent eligible and ineligible intervals, and let two tabs publish concurrently. The R5 book is captured from the submitted client, fingerprinted alongside the source and replayed at R8. A missing capture affects that historical journey.
 

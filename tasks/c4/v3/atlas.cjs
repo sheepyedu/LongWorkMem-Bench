@@ -258,9 +258,11 @@ async function second(p) {
   await open(q);
   return q;
 }
-module.exports = async ({ turn, check, capture, retained, scoring }) => {
+module.exports = async ({ turn, check, capture, retained, scoring, stress }) => {
   reviewReadouts = scoring === "3.1";
   const test = (id, fn, opts) => check("atlas-" + id, "atlas", 1, fn, opts);
+  if (stress) await require("./stress.cjs")({turn, test, open, feed, rows, bar, btn,
+    region, click, selection, published, book, setMove});
   if (turn === 1) {
     await test("feed", async (p) => {
       await open(p);

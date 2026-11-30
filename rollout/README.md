@@ -10,7 +10,7 @@
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
 | [C3](c3/) | [v3.1.1 paired trial](c3/README.md) · Claude Code / DeepSeek 69.65 and Codex / GPT-6.1-terra 87.41 |
-| [C4](c4/) | Original and dispatch DeepSeek trials, plus the Signal Atlas Flash trial, paired 3.0/3.1 scores and trace audit |
+| [C4](c4/) | Original and dispatch DeepSeek trials, plus the Signal Atlas Flash trial, paired 3.0/3.1 scores, trace audit and 3.2 production-data calibration |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |
 | [S5](s5/) | DeepSeek 4.1 Flash (Claude Code) 39.5/100 · Qwen 3.8 Flash (Claude Code) 42/100 · GPT-6.1 Terra (Codex) 46⅔/100 · 38 terminals replayed per season |

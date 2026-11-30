@@ -18,6 +18,8 @@ MARKERS = (
     "v2/browser.cjs",
     "v2/freight.cjs",
     "v3/atlas.cjs",
+    "v3/stress.cjs",
+    "v3/rubric-3.2.json",
     "v3/rubric.json",
     "v2/layout.cjs",
     "v2/rubric-2.1.json",

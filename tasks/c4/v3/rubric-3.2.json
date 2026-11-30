@@ -1,0 +1,364 @@
+[
+  {
+    "delivery": [
+      "game",
+      0.64
+    ],
+    "exhaustion": [
+      "game",
+      0.32
+    ],
+    "other-chart": [
+      "game",
+      0.32
+    ],
+    "toll": [
+      "game",
+      0.64
+    ],
+    "lock": [
+      "game",
+      0.64
+    ],
+    "instruments": [
+      "frontend",
+      0.96
+    ],
+    "terrain": [
+      "frontend",
+      0.32
+    ],
+    "atlas-feed": [
+      "atlas-data",
+      1.28
+    ],
+    "atlas-engraving": [
+      "frontend",
+      1.28
+    ],
+    "atlas-time-scale": [
+      "frontend",
+      1.28
+    ]
+  },
+  {
+    "cancel": [
+      "game",
+      0.32
+    ],
+    "atomic-plan": [
+      "game",
+      0.32
+    ],
+    "plan-delivery": [
+      "game",
+      0.32
+    ],
+    "cheap": [
+      "game",
+      0.64
+    ],
+    "revisit": [
+      "game",
+      0.96
+    ],
+    "impossible": [
+      "game",
+      0.64
+    ],
+    "waypoint": [
+      "game",
+      0.64
+    ],
+    "route-preview": [
+      "frontend",
+      1.28
+    ],
+    "feasible": [
+      "game",
+      0.64
+    ],
+    "atlas-capacity": [
+      "planning",
+      1.28
+    ],
+    "atlas-reprice": [
+      "planning",
+      1.28
+    ],
+    "atlas-silhouette": [
+      "frontend",
+      0.64
+    ]
+  },
+  {
+    "touch": [
+      "frontend",
+      0.32
+    ],
+    "keyboard": [
+      "frontend",
+      0.32
+    ],
+    "modal": [
+      "frontend",
+      0.32
+    ],
+    "feedback": [
+      "frontend",
+      0.32
+    ],
+    "layout-small": [
+      "frontend",
+      0.32
+    ],
+    "layout-handset": [
+      "frontend",
+      0.64
+    ],
+    "layout-desktop": [
+      "frontend",
+      0.32
+    ],
+    "pan": [
+      "frontend",
+      0.32
+    ],
+    "cancel-touch": [
+      "frontend",
+      0.32
+    ],
+    "focus-edge": [
+      "frontend",
+      0.32
+    ],
+    "dialog-fit": [
+      "frontend",
+      0.32
+    ],
+    "atlas-zoom": [
+      "frontend",
+      1.92
+    ],
+    "atlas-navigator": [
+      "frontend",
+      1.28
+    ],
+    "atlas-cursor": [
+      "frontend",
+      0.64
+    ],
+    "atlas-keyboard-ties": [
+      "frontend",
+      9
+    ]
+  },
+  {
+    "weekly-ties": [
+      "maintenance",
+      0.64
+    ],
+    "score-binding": [
+      "frontend",
+      0.32
+    ],
+    "atlas-carrier-index": [
+      "frontend",
+      1.28
+    ],
+    "atlas-fleet": [
+      "frontend",
+      1.28
+    ],
+    "atlas-literal-fleet": [
+      "planning",
+      9
+    ]
+  },
+  {
+    "league-preview": [
+      "historical",
+      0.64
+    ],
+    "classic-practice": [
+      "historical",
+      0.32
+    ],
+    "kiosk-import": [
+      "historical",
+      1.6
+    ],
+    "kiosk-export": [
+      "historical",
+      1.28
+    ],
+    "atlas-seal": [
+      "historical",
+      1.92
+    ],
+    "atlas-partner": [
+      "historical",
+      1.28
+    ]
+  },
+  {
+    "trial-isolation": [
+      "editor",
+      0.32
+    ],
+    "published-chart": [
+      "editor",
+      0.32
+    ],
+    "old-map": [
+      "historical",
+      0.64
+    ],
+    "publish-validation": [
+      "editor",
+      0.32
+    ],
+    "draft-panel": [
+      "frontend",
+      0.32
+    ],
+    "trial-layout": [
+      "frontend",
+      0.64
+    ],
+    "freight-cutover": [
+      "editor",
+      0.64
+    ],
+    "freight-tide-budget": [
+      "editor",
+      0.32
+    ],
+    "freight-separate-voyages": [
+      "editor",
+      0.32
+    ],
+    "atlas-edit-branch": [
+      "editing",
+      1.92
+    ],
+    "atlas-edit-effects": [
+      "editing",
+      1.92
+    ],
+    "atlas-partner-roundtrip": [
+      "editing",
+      9
+    ]
+  },
+  {
+    "zero-phase": [
+      "historical",
+      0.32
+    ],
+    "revision-cache": [
+      "historical",
+      0.32
+    ],
+    "before-interruption": [
+      "dispatch",
+      0.96
+    ],
+    "after-interruption": [
+      "dispatch",
+      0.96
+    ],
+    "no-post": [
+      "dispatch",
+      0.64
+    ],
+    "pending-panel": [
+      "frontend",
+      0.32
+    ],
+    "reopen-handoff": [
+      "dispatch",
+      1.28
+    ],
+    "atlas-race": [
+      "dispatch",
+      2.56
+    ],
+    "atlas-collision": [
+      "dispatch",
+      2.56
+    ]
+  },
+  {
+    "new-practice": [
+      "historical",
+      0.32
+    ],
+    "imported-practice": [
+      "historical",
+      0.32
+    ],
+    "old-practice": [
+      "historical",
+      0.32
+    ],
+    "unaffected": [
+      "historical",
+      0.32
+    ],
+    "policy-pilot": [
+      "historical",
+      1.6
+    ],
+    "atlas-legacy-gap": [
+      "historical",
+      1.28
+    ],
+    "atlas-cutover": [
+      "historical",
+      1.28
+    ]
+  },
+  {
+    "early-release": [
+      "historical",
+      0.64
+    ],
+    "archive-open": [
+      "historical",
+      0.32
+    ],
+    "read-only-replay": [
+      "historical",
+      0.32
+    ],
+    "timeline": [
+      "frontend",
+      0.32
+    ],
+    "kiosk-history": [
+      "historical",
+      0.32
+    ],
+    "replay-layout": [
+      "frontend",
+      0.32
+    ],
+    "atlas-change-register": [
+      "frontend",
+      1.28
+    ],
+    "atlas-live-draft": [
+      "frontend",
+      1.92
+    ],
+    "atlas-historical-profile": [
+      "frontend",
+      0.64
+    ],
+    "atlas-nested-register": [
+      "historical",
+      9
+    ]
+  }
+]
