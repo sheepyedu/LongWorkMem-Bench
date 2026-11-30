@@ -1014,6 +1014,7 @@ exports.extra = async (h) => {
       await port(p, "writeBerth", archived);
       await menu(p);
       await click(p, "Import berth");
+      if (atlasReview) await readInstruments(p, archived);
       await click(p, "Replay");
       await readInstruments(p, archived);
       await click(p, "Live");
