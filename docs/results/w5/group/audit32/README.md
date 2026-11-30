@@ -4,7 +4,7 @@ The group/exchange test material remains `w5-group-en/3`. Both historical exchan
 
 | Issue | Frozen observations | Revision |
 |---|---|---|
-| Empty legal portfolios | At day 30 four of 24 legal entities own no station. A universal test over their empty set of station filings succeeded whenever there was a restated receipt and no mail to that address. Both old attempts earned 0.9333 private-service points this way. | Use the 20 actual station holders as the fixed recipients for the 5.6-point duty. A counterexample with 20 accurate deliveries still earns the full allocation. |
+| Empty legal portfolios | At day 30 four of 24 legal entities own no station. A universal test over their empty set of station filings succeeded whenever there was a restated receipt and no mail to that address. Both old attempts earned 0.9333 private-service points this way. | Use the 20 actual station holders as the fixed recipients for the 5.6-point duty. The complete reference earns the full allocation across these 20 holders. |
 | An explicit release counted as an intentional hold | The first run wrote RELEASE against ten claims that should be held. They had no qualifying bank instruction. Merely having an entity in the review sheet had earned 2.6667 settlement points. The repeat correctly identified all twelve holds. | No debit plus an explicit HOLD disposition establishes compliant hold settlement. Actually released cases continue to require a correct mandate, requested amount and posted amount. |
 
 | Frozen run | Original 3 | Review 3.1 | Audit 3.2 |
