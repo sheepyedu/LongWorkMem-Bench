@@ -230,6 +230,25 @@ class Campaign(unittest.TestCase):
         )
         self.assertTrue(json.loads(result.stdout)["complete"])
 
+    def test_blind_terminal_and_oversized_archive_id(self):
+        from tasks.s7.__main__ import rpc
+
+        class Closed:
+            def request(self, args):
+                return {"status": "closed", "score": 100}
+
+        msg = {
+            "id": 1,
+            "method": "tools/call",
+            "params": {"name": "investigate", "arguments": {}},
+        }
+        view = rpc(Closed(), msg, blind=True)["result"]["content"][0]["text"]
+        self.assertEqual(json.loads(view), {"status": "closed"})
+        msg["params"]["arguments"] = {"action": "consult", "conversation": 10**90}
+        self.assertTrue(rpc(self.session, msg)["result"]["isError"])
+        self.assertEqual(self.session.replay()["events"], 1)
+        self.assertEqual(self.session.request({})["version"], 0)
+
     def test_rejection_and_mcp(self):
         from tasks.s7.__main__ import rpc
 

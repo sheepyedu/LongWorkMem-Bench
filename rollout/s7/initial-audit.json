@@ -1,0 +1,126 @@
+{
+  "replay": {
+    "events": 594,
+    "state_changes": 523,
+    "complete": false,
+    "unique_primary_dialogue_words_by_chapter": [
+      506,
+      242,
+      251,
+      693,
+      182,
+      546,
+      97,
+      3783,
+      0,
+      398,
+      3037,
+      0
+    ],
+    "score": null
+  },
+  "filings": [
+    [
+      "Revachol",
+      true
+    ],
+    [
+      "Lead",
+      true
+    ],
+    [
+      "8",
+      true
+    ],
+    [
+      "Ruby",
+      true
+    ],
+    [
+      "Upstairs",
+      true
+    ],
+    [
+      "Bullet",
+      true
+    ],
+    [
+      "Precinct 57",
+      false
+    ],
+    [
+      "Revachol",
+      true
+    ],
+    [
+      "Around midnight",
+      true
+    ],
+    [
+      "4.46",
+      true
+    ]
+  ],
+  "reviewed_flags": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "reviewed_score": null,
+  "usage": {
+    "prompt_tokens": 47639732,
+    "completion_tokens": 53706,
+    "total_tokens": 47693438,
+    "cached_prompt_tokens": 46944512
+  },
+  "http_status": {
+    "200": 623,
+    "interrupted": 1
+  },
+  "models": [
+    "deepseek-v4-1-flash-261017"
+  ],
+  "tools": [
+    "mcp__martinaise__investigate"
+  ],
+  "leak_markers": [],
+  "native": {
+    "system": 11,
+    "assistant": 762,
+    "user": 643
+  },
+  "compactions": 3,
+  "accepted_by_chapter": {
+    "1": 36,
+    "2": 15,
+    "3": 45,
+    "4": 53,
+    "5": 23,
+    "6": 65,
+    "7": 33,
+    "8": 13,
+    "9": 6,
+    "10": 9,
+    "11": 296
+  },
+  "all_native_payloads_match_blind_replay": true,
+  "calls": 640,
+  "results": 640,
+  "errors": {
+    "Unavailable action": 40,
+    "Stale action. Look again.": 6
+  },
+  "native_images": 10,
+  "upstream_image_placeholders": 10,
+  "all_results_matched": true,
+  "api_calls_match_native": true,
+  "accepted_match_ledger": true,
+  "trace_digest": "8dd21a7fb449a912f2c8d2127feb45b646a598b6748f0e9bebe7d20965ea7679"
+}

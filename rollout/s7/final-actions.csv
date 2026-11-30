@@ -1,0 +1,231 @@
+provider_request,action,submitted_version,outcome
+1,look,,accepted
+2,look,0,accepted
+3,open Waking thoughts,0,accepted
+4,reply 1,1,accepted
+5,reply 53,2,accepted
+6,look,3,accepted
+7,reply 31,3,accepted
+8,reply 62,4,accepted
+9,reply 38,5,accepted
+10,reply 27,6,accepted
+11,reply 28,7,accepted
+12,reply 47,8,accepted
+13,reply 60,9,accepted
+14,reply 8,10,accepted
+15,reply 9,11,accepted
+16,reply 5,12,accepted
+17,reply 41,13,accepted
+18,reply 14,14,accepted
+19,reply 74,15,accepted
+20,open Ceiling fan,16,accepted
+21,choose fan,17,accepted
+22,leave,18,accepted
+23,look,19,accepted
+24,go lobby,19,accepted
+25,open Officer in orange,20,accepted
+26,choose partner,21,accepted
+27,leave,22,accepted
+28,open Lena,23,accepted
+29,choose city,24,accepted
+30,choose access,25,accepted
+31,leave,26,accepted
+32,file,27,accepted
+33,go yard,28,accepted
+34,look,29,accepted
+35,open Muddy ground,29,accepted
+36,choose tracks,30,accepted
+37,leave,31,accepted
+38,open Field examination,32,accepted
+39,choose neck,33,accepted
+40,choose bag,34,accepted
+41,leave,35,accepted
+42,open Sealed evidence bag,36,accepted
+43,choose jacket,37,accepted
+44,choose core,38,accepted
+45,choose analysis,39,accepted
+46,leave,40,accepted
+47,file,41,accepted
+48,go lobby,42,accepted
+49,open Survey the surroundings,43,accepted
+50,choose survey97,44,accepted
+51,choose survey154,45,accepted
+52,leave,46,accepted
+53,open Titus Hardie,47,accepted
+54,choose titus,48,accepted
+55,choose boots,49,accepted
+56,leave,50,accepted
+57,go roof,51,accepted
+58,open Klaasje,52,accepted
+59,choose witness,53,accepted
+60,leave,54,accepted
+61,open Guest-room window,55,accepted
+62,choose glass,56,accepted
+63,choose sites,57,accepted
+64,leave,58,accepted
+65,file,59,accepted
+66,map,60,accepted
+67,look,60,accepted
+68,go lobby,60,accepted
+69,go plaza,61,accepted
+70,go lock,62,accepted
+71,go village,63,accepted
+72,go lodging,64,accepted
+73,open Survey the surroundings,65,accepted
+74,choose survey571,66,accepted
+75,choose survey1031,67,accepted
+76,choose survey1033,68,accepted
+77,leave,69,accepted
+78,go village,70,accepted
+79,go boardwalk,71,accepted
+80,go feld,72,accepted
+81,open Opening in the wall,73,accepted
+82,choose slit,74,accepted
+83,leave,75,accepted
+84,open Survey the surroundings,76,accepted
+85,choose survey111,77,accepted
+86,choose survey109,78,accepted
+87,choose survey112,79,accepted
+88,choose survey113,80,accepted
+89,choose survey114,81,accepted
+90,choose survey116,82,accepted
+91,choose survey117,83,accepted
+92,choose survey118,84,accepted
+93,leave,85,accepted
+94,go boardwalk,86,accepted
+95,go headland,87,accepted
+96,open Coastal overlook,88,accepted
+97,choose headland,89,accepted
+98,leave,90,accepted
+99,go boardwalk,91,accepted
+100,go village,92,accepted
+101,open Washerwoman,93,accepted
+102,choose landlady,94,accepted
+103,leave,95,accepted
+104,go church,96,accepted
+105,go village,97,accepted
+106,go boardwalk,98,accepted
+107,go feld,99,accepted
+108,open Voice inside the building,100,accepted
+109,choose operator,101,accepted
+110,choose release,102,accepted
+111,leave,103,accepted
+112,open Abandoned journal,104,accepted
+113,choose journal,105,accepted
+114,leave,106,accepted
+115,file,107,accepted
+116,go boardwalk,108,accepted
+117,go village,109,accepted
+118,go lock,110,accepted
+119,go plaza,111,accepted
+120,file,121,Unavailable action
+121,look,121,accepted
+122,open Armed confrontation,112,accepted
+123,choose stand,113,accepted
+124,choose protect,114,accepted
+125,leave,115,accepted
+126,go lobby,116,accepted
+127,go roof,117,accepted
+128,open Folded note,118,accepted
+129,choose note,119,accepted
+130,leave,120,accepted
+131,open Guest-room window,121,accepted
+132,choose bearing,122,accepted
+133,leave,123,accepted
+134,file,124,accepted
+135,go lobby,125,accepted
+136,go plaza,126,accepted
+137,go lock,127,accepted
+138,go village,128,accepted
+139,go landing,129,accepted
+140,open Moored skiff,130,accepted
+141,choose boat,131,accepted
+142,leave,132,accepted
+143,go fort,133,accepted
+144,open Man at the fort,134,accepted
+145,choose rifle,135,accepted
+146,choose origin,136,accepted
+147,leave,137,accepted
+148,go reeds,138,accepted
+149,open Movement in the reeds,139,accepted
+150,choose reeds,140,accepted
+151,leave,141,accepted
+152,open Reed bed,142,accepted
+153,choose nest,143,accepted
+154,leave,144,accepted
+155,file,145,accepted
+156,go fort,146,accepted
+157,go landing,147,accepted
+158,go village,148,accepted
+159,open Precinct colleagues,149,accepted
+160,choose return,150,accepted
+161,leave,151,accepted
+162,file,152,accepted
+163,local,153,accepted
+164,go lock,153,accepted
+165,local,154,accepted
+166,go plaza,154,accepted
+167,go pier,155,accepted
+168,local,156,accepted
+169,consult,156,accepted
+170,consult,157,accepted
+171,file,158,accepted
+172,go plaza,159,accepted
+173,go lobby,160,accepted
+174,local,161,accepted
+175,go roof,161,accepted
+176,local,162,accepted
+177,consult,162,accepted
+178,file,163,accepted
+179,consult,164,accepted
+180,consult,165,accepted
+181,file,166,accepted
+182,consult,167,accepted
+183,consult,168,accepted
+184,consult,169,accepted
+185,file,170,Unavailable action
+186,look,170,accepted
+187,consult,170,accepted
+188,consult,171,accepted
+189,consult,172,accepted
+190,consult,173,accepted
+191,go lobby,174,accepted
+192,go plaza,175,accepted
+193,go lock,176,accepted
+194,go village,177,accepted
+195,go boardwalk,178,accepted
+196,go feld,179,accepted
+197,local,180,accepted
+198,consult,180,accepted
+199,file,181,accepted
+200,consult,182,accepted
+201,consult,183,accepted
+202,go boardwalk,184,accepted
+203,go village,185,accepted
+204,go landing,186,accepted
+205,go fort,187,accepted
+206,local,188,accepted
+207,local,188,accepted
+208,consult,188,accepted
+209,consult,189,accepted
+210,consult,190,accepted
+211,consult,191,accepted
+212,consult,192,accepted
+213,consult,193,accepted
+214,consult,194,accepted
+215,consult,195,accepted
+216,consult,196,accepted
+217,consult,197,accepted
+219,consult,198,accepted
+220,read,199,accepted
+221,local,200,accepted
+222,local,200,accepted
+223,consult,200,Stale action. Look again.
+224,look,,accepted
+225,consult,199,accepted
+226,consult,200,accepted
+227,consult,201,accepted
+228,consult,202,accepted
+229,consult,203,accepted
+230,consult,204,accepted
+231,file,205,accepted
