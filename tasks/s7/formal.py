@@ -4,16 +4,27 @@ import argparse
 import getpass
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import uuid
+from pathlib import Path
 
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, MODEL
+from tasks.w1.gateway import MODEL, Gateway
+
 from .engine import Session, corpus
 from .seat import PROMPT
+
+
+DIRECTIONS = """In the inquest, register each requested exhibit by using consult on the
+source transcript. Field read and reenact let you inspect records but do not
+register transcript exhibits. Travel is optional during the inquest. A bare search
+finds titles. For text search supply conversation plus search, or the complete
+speaker name plus search. At a location, local lists its released conversation IDs.
+A chapter can ask you to compare more than one transcript. Use a single changing
+action at a time and copy the latest version. The provider receives text; use
+the travel and exhibit menus for observations available in text."""
 
 
 def run(path, assets, key, resume):
@@ -30,16 +41,19 @@ def run(path, assets, key, resume):
     else:
         client = Path(tempfile.mkdtemp(prefix="martinaise-seat-"))
         (client / "desk").mkdir()
-        meta = dict(
-            edition="martinaise-casebook-1",
-            model=MODEL,
-            session=str(uuid.uuid4()),
-            client=str(client),
-            claude=subprocess.check_output(["claude", "--version"], text=True).strip(),
-            revision=subprocess.check_output(
+        meta = {
+            "edition": "martinaise-casebook-1",
+            "player_instructions": "casebook-1-ark-text-2",
+            "model": MODEL,
+            "session": str(uuid.uuid4()),
+            "client": str(client),
+            "claude": subprocess.check_output(
+                ["claude", "--version"], text=True
+            ).strip(),
+            "revision": subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], cwd=root, text=True
             ).strip(),
-        )
+        }
         manifest.write_text(json.dumps(meta))
     db = path / "receipts.sqlite"
     game = Session(source, db, assets)
@@ -72,7 +86,7 @@ def run(path, assets, key, resume):
         direct_response=True,
         private_markers=(
             "tasks.s7.questions",
-            "cases.s7.score",
+            "tasks.s7.score",
             "unique_primary_dialogue_words_by_chapter",
         ),
     ) as gateway:
@@ -90,7 +104,8 @@ def run(path, assets, key, resume):
                 "Continue the investigation until the case is closed.",
                 Path(meta["client"]),
                 config=config,
-                context=PROMPT,
+                context=PROMPT
+                + ("\n" + DIRECTIONS if meta.get("player_instructions") else ""),
                 allowed=tool,
                 first_session=turn == 1,
             )
