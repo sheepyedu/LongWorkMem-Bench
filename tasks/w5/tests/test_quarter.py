@@ -149,6 +149,8 @@ class QuarterCloseTest(unittest.TestCase):
                 "tasks.w5.run",
                 "preview",
                 str(path),
+                "--edition",
+                "legacy",
                 "--through",
                 "2",
             ],
