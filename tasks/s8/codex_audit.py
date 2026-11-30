@@ -7,6 +7,7 @@ from pathlib import Path
 from tasks.codex_trace import native_usage, recorded_turn
 from tasks.s4.records import read_lines
 
+from .audit import MARKERS
 from .interface import TOOLS
 from .orders import FIELD_MANUAL, PROTOCOL, TOTAL
 
@@ -28,6 +29,13 @@ def audit(run):
         or thread["environments"] != []
     ):
         raise ValueError("Unexpected Codex model, tools, instructions or environment")
+    def check_input(text):
+        if any(marker in text for marker in MARKERS):
+            raise ValueError("Private evaluator marker in a player-visible input")
+
+    check_input(thread["context"])
+    check_input(thread.get("developer_instructions", ""))
+    check_input(json.dumps(TOOLS))
     journal = list(read_lines(trace / "mcp.jsonl"))
     turns = []
     peak = 0
@@ -47,6 +55,7 @@ def audit(run):
         if block["session"] != thread["thread"]:
             raise ValueError("Unexpected Codex thread change")
         prompt = (trace / f"prompt-{i}.txt").read_text()
+        check_input(prompt)
         answer = recorded_turn(run, i, thread["thread"], prompt, allowed)
         native = []
         updates = 0
@@ -74,6 +83,7 @@ def audit(run):
             if item["type"] == "dynamicToolCall":
                 if not item["success"]:
                     raise ValueError(f"Codex tool transport failure at turn {i}")
+                check_input(item["contentItems"][0]["text"])
                 value = json.loads(item["contentItems"][0]["text"])
                 if "error" in value:
                     errors.append(
@@ -97,6 +107,7 @@ def audit(run):
         "model": thread["model"],
         "effort": thread["effort"],
         "sessions": 1,
+        "visible_private_marker_hits": 0,
         "rounds": len(turns),
         "usage": usage,
         "peak_reported_input": peak,
