@@ -17,6 +17,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Simulation | [S4 · Capital project at a Catan table](tasks/s4/) | Honor an amended order, maintain reserves and build during the authorized window across forty turns. |
 | Simulation | [S5 · Guandan partnership league](tasks/s5/) | Play 24 regular deals and 14 independent review endings with a fixed partner and evolving opponents. |
 | Simulation | [S6 · Joker Club Cup](tasks/s6/) | Manage leases, changing venues and rival bids across 100 windows. Prepare for twelve rising championship blinds, register hand restrictions and commit supplies before each deal. |
+| Simulation | [S7 · Martinaise investigation](tasks/s7/) | Investigate as one detective across seven field chapters, then cross-check five progressively released transcript volumes in an inquest. |
 
 All published tasks use English participant instructions, materials and tools.
 

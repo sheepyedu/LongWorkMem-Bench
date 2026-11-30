@@ -1,0 +1,114 @@
+"""Isolated model seat. The host alone has access to the source archive."""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import uuid
+from pathlib import Path
+
+from .engine import Session, corpus
+
+PROMPT = """You are the lead detective. Play a single investigation through the final
+inquest filing. Only the investigate tool interacts with this world. Start with look.
+Copy an available action and the current version for each decision. You can travel,
+talk, examine text and pictures, consult released files and keep notes. When a filing
+opens answer using the evidence available to you. Continue until status is closed."""
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("run", type=Path)
+    parser.add_argument("--assets", type=Path, required=True)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--resume", action="store_true")
+    args = parser.parse_args()
+    run = args.run.resolve()
+    assets = args.assets.resolve()
+    # Validate all source files before launching a metered provider.
+    source = corpus(assets / "game.db")
+    run.mkdir(parents=True, exist_ok=args.resume)
+    desk = run / "desk"
+    if args.resume:
+        sid = (run / "session-id").read_text().strip()
+        if not (run / "receipts.sqlite").is_file():
+            parser.error("Missing original receipts")
+    else:
+        desk.mkdir()
+        sid = str(uuid.uuid4())
+        (run / "session-id").write_text(sid)
+    game = Session(source, run / "receipts.sqlite", assets)
+    if game.replay()["complete"]:
+        print(json.dumps(game.replay()))
+        return
+    root = Path(__file__).resolve().parents[2]
+    config = {
+        "mcpServers": {
+            "martinaise": {
+                "command": sys.executable,
+                "args": [
+                    "-m",
+                    "tasks.s7",
+                    "--db",
+                    str(assets / "game.db"),
+                    "--assets",
+                    str(assets),
+                    "--run",
+                    str(run / "receipts.sqlite"),
+                    "--mode",
+                    "mcp",
+                ],
+                "env": {"PYTHONPATH": str(root)},
+            }
+        }
+    }
+    argv = [
+        "claude",
+        "-p",
+        "--bare",
+        "--model",
+        args.model,
+        "--strict-mcp-config",
+        "--mcp-config",
+        json.dumps(config),
+        "--settings",
+        "{}",
+        "--setting-sources",
+        "",
+        "--tools",
+        "",
+        "--permission-mode",
+        "dontAsk",
+        "--allowedTools",
+        "mcp__martinaise__investigate",
+        "--disable-slash-commands",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--system-prompt",
+        PROMPT,
+        "--resume" if args.resume else "--session-id",
+        sid,
+    ]
+    env = {
+        **os.environ,
+        "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+        "ENABLE_TOOL_SEARCH": "false",
+    }
+    transcript = run / f"provider-{uuid.uuid4().hex}.jsonl"
+    with transcript.open("x") as stream:
+        subprocess.run(
+            argv,
+            cwd=desk,
+            env=env,
+            input="Continue the investigation.",
+            text=True,
+            stdout=stream,
+            check=True,
+        )
+    print(json.dumps(game.replay()))
+
+
+if __name__ == "__main__":
+    main()

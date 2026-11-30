@@ -35,3 +35,7 @@ Run the [dispatch edition controls](tasks/c4/v2/) and the desk tests. Regrade al
 ## C5
 
 Run the [Nightline tests and offline Docker controls](tasks/c5/#scoring-and-controls). The controls exercise the reference, unchanged starter and a global-withdrawal fault through eight frozen shifts.
+
+## S7
+
+Run the [Martinaise controls](tasks/s7/README.md) with the pinned private corpus. The exhaustive control travels the district, tests chapter seals, reads every released transcript page through the player interface and replays the receipts. The stdio control checks a real PNG portrait through MCP.
