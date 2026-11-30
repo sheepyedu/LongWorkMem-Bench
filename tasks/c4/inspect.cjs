@@ -35,6 +35,10 @@ function action(p, label) {
 }
 async function click(p, label) {
   await action(p, label).click();
+  if (requested === "3.1" && label === "Editor") {
+    await p.getByRole("region", { name: "Chart draft", exact: true }).waitFor();
+    await action(p, "Publish chart").waitFor();
+  }
 }
 async function cell(p, x, y) {
   const b = action(p, "Cell " + x + "," + y);

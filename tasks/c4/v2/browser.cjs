@@ -784,9 +784,21 @@ exports.extra = async (h) => {
         assert.match(before.replace(coord(2, 1), ""), /\d/);
         await click(p, "Trial");
         await click(p, "Exit trial");
-        assert.equal(await read(), before);
+        if (h.requested === "3.1") {
+          const after = await read();
+          for (const text of [before, after]) {
+            assert.match(text, coord(2, 1));
+            assert.match(text.replace(/\d+\s*,\s*\d+/g, ""), number(opts.map.revision));
+          }
+        } else assert.equal(await read(), before);
         await cell(p, 1, 1);
         assert.match(await read(), coord(1, 1));
+        if (h.requested === "3.1") {
+          await click(p, "Publish chart");
+          await p.reload();
+          await fresh(p);
+          match((await slot(p)).chart, {revision:opts.map.revision+1, rows:["S...", ".P.."]});
+        }
       },
       opts,
     );

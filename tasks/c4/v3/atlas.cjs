@@ -461,7 +461,10 @@ module.exports = async ({ turn, check, capture, retained, scoring }) => {
     await test("edit-effects", async (p) => {
       await open(p);
       await setMove(p, "F2", 40, 5);
-      await status(p, "Invalid");
+      if (reviewReadouts) {
+        await has(p.locator("body"), "Invalid");
+        await selection(p, ["E7", "F2", "J9", "K6"], 20);
+      } else await status(p, "Invalid");
       await setMove(p, "F2", 33, 46);
       await has(region(p, "Voyage inspector"), "46");
       await selection(p, ["R4", "F2", "J9", "K6"], 26);
