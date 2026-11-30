@@ -1,0 +1,81 @@
+{
+  "median_markdown_words": 1286,
+  "median_mail_words": 305.0,
+  "median_satellite_archive_words": 1286.0,
+  "longest_satellite_archive_words": 1355,
+  "books_with_live_transit_payments": 52,
+  "edition": 5,
+  "distinct_paths": 3084,
+  "bytes": 18617771,
+  "extensions": {
+    ".md": 653,
+    ".xlsx": 351,
+    ".csv": 3,
+    ".eml": 2072,
+    ".txt": 5
+  },
+  "worksheet_data_rows": 170425,
+  "markdown_over_2500_words": 88,
+  "max_document_words": 3700,
+  "books_with_live_duty": 96,
+  "stages": [
+    {
+      "shift": 1,
+      "new": 2471,
+      "visible": 2471,
+      "new_bytes": 16501999
+    },
+    {
+      "shift": 2,
+      "new": 164,
+      "visible": 2635,
+      "new_bytes": 407683
+    },
+    {
+      "shift": 3,
+      "new": 314,
+      "visible": 2949,
+      "new_bytes": 751153
+    },
+    {
+      "shift": 4,
+      "new": 27,
+      "visible": 2925,
+      "new_bytes": 176154
+    },
+    {
+      "shift": 5,
+      "new": 14,
+      "visible": 2939,
+      "new_bytes": 111932
+    },
+    {
+      "shift": 6,
+      "new": 30,
+      "visible": 2969,
+      "new_bytes": 183550
+    },
+    {
+      "shift": 7,
+      "new": 63,
+      "visible": 3032,
+      "new_bytes": 482490
+    },
+    {
+      "shift": 8,
+      "new": 1,
+      "visible": 3033,
+      "new_bytes": 2810
+    }
+  ],
+  "source_sha256": "abfe399e2574fefb3c95905396946c2dc9d68215fbee9229ed01eb1475e36320",
+  "two_clean_builds_match": true,
+  "blind_revision": "w2-en/5",
+  "published_errata": {
+    "material_revision": "w2-en/5.1",
+    "changes": "Satellite desk guide clarifies the concession basis and award delivery receipt.",
+    "bytes": 18618180,
+    "source_sha256": "8c8460b977de1bbd995d3611c79127763cf32b7c2f5f3a6dc372c012bbfe4869",
+    "two_clean_builds_match": true
+  }
+}

@@ -1,0 +1,68 @@
+"""Contemporaneous notes from the eight terminal account files, April to September."""
+
+HISTORY = {
+    "alder-sound": (
+        "The night pilot lost the shore key during the fog closure. Dispatch lent a training handset against the old profile while stores ordered the replacement.",
+        "The spare went back in its transit cradle. The workshop invoiced a new keeper and left the unspent allowance on account for the autumn change.",
+        "The pilot asked whether his old call log would disappear. Registry agreed to retain read access after the cut; he still has to log in with the new card for a live call.",
+        "The carrier copied a charge from the second Alder business onto the estimate. Accounts returned the copy to the carrier without changing the duty roster.",
+        "Stores received a crossed-out migration label and a correctly signed replacement with the same printed commercial caption. Both were bound in the packet.",
+        "When the September boat sailed the answering service could still find two profiles for the watch. The engineer attached the named-seat movements to the replacement channel.",
+    ),
+    "alder-pilot": (
+        "The tug master purchased independent dispatch cover for agency pilots. He asked that access to the old rescue channel be preserved for the duty officer.",
+        "Two purchase requests arrived under Alder Sound letterhead. One came from the harbour pilots, the other from the agency launch.",
+        "The agent retained the launch key after a trial watch. Stores invoiced the test battery but marked the maintenance call as included.",
+        "Payroll asked to merge the two answering desks because one relief pilot worked at both. Counsel returned the paperwork unsigned.",
+        "A directory export showed the common reception address. It was copied for the switchboard move and was not signed as a notice appointment.",
+        "The September price comparison lists both neighboring companies at the same base package. The old rescue channel remains crewed on a separate watch.",
+    ),
+    "meridian-survey": (
+        "The hydrographer reported a missed night call near the outer marker. The dispatch team agreed to preserve recall support during the receiver change.",
+        "Marine stores sent the recorder ashore. The engineer's attendance and one year's recall cover appear on different slips in the same wallet.",
+        "Fleet administration asked for a credit after invoicing moved from the old profile. The bank sent part of the disputed balance before the trustees met.",
+        "The duty roster temporarily moved to the trust building. Survey continued using its own channel and the help desk kept its own incident register.",
+        "The broker proposed reducing the annual cover charge. Its quotation went into the joint placement file while the fleet awaited a signed exhibit.",
+        "Survey asked Registry who may accept a later correction. The controller noted the existing deed appointment and opened a separate service-of-notice file.",
+    ),
+    "meridian-trust": (
+        "The trust lends monitoring equipment to the survey fleet but keeps its own emergency receiver. A storeroom helper put both receivers on the fleet inventory.",
+        "The night operator produced records from a separate trust watch. Commercial retained the old flat-service account pending legal review of the new grant.",
+        "A quarterly counterfoil went into the carrier book while the terminal press was on loan. Finance asked why the face was smaller than the yearly estimate.",
+        "The hearing secretary pointed the trust to the spring printer inquiry. The trust retained both the deposit slip and the cover instalment.",
+        "The broker priced a concession on common stationery. Trustees requested that the proposed commencement coincide with their next budget quarter.",
+        "The trust signed no authority allowing Survey's prospective notice agent to receive its papers. Its own confidential desk stayed open through close.",
+    ),
+    "bracken-east": (
+        "Both yard and estates crews attended the same standby demonstration. The mutual sold one reserve across the berth, not two independent reserves.",
+        "The yard funded the first duty engineer and received initial priority on excess purchase bundles. Its station fit report went to the subscription clerk.",
+        "The keeper broke on the outer enclosure. The repair estimate included a night call which had already been paid under the support agreement.",
+        "The yard and estate exchanged maintenance diaries to substantiate their competing claims to precedence. The fund kept the original certificate on loan.",
+        "A runner returned the yard decoder to stores. The store supervisor gave a physical receipt but could not alter the annual endorsement.",
+        "The yard filed a surrender request with the support panel. Estates disputed giving up any cover and asked for its own hearing.",
+    ),
+    "bracken-estates": (
+        "The trailer park kept an independent meter while the yard handled the standby roster. The two stations drew against one mutual certificate book.",
+        "Estates repaired its own call gear during a yard closure and asked for recognition of the time spent on the common reserve.",
+        "The old estate billing screen was retained to service warranty claims. No one removed the old registration from the property export.",
+        "The estate sent its engineering diary to the mutual. The two desk rates differed because the estate duty contract included the inland transfer.",
+        "A quotation for returning the yard decoder also named the estate. The trailer park manager declined to return the unit on its own watch.",
+        "The appeal against the initial reserve order remained open at the first filing. The secretary sealed the exhibits separately from the rider dispute.",
+    ),
+    "kestrel-ferry": (
+        "The night ferry took a second call group on trial. Crew retained the original receiver in case the relief boat had to sail early.",
+        "Freight joined the same trial for one return passage. Both pilots signed the loading sheet but kept different grant numbers.",
+        "The purser produced an older clearing confirmation showing most of the migration allowance had already been returned.",
+        "A new quarterly counterfoil arrived in the terminal wallet. Stores nearly filed its amount under the annual column of the estimate.",
+        "The second call quotation was taken to Registry with the activation estimate. Engineering asked that the two charges remain identifiable.",
+        "The cash desk initially withheld release pending confirmation of the older payment. The panel agreed to hear it alongside the separate freight claim.",
+    ),
+    "kestrel-freight": (
+        "The freight office borrowed a ferry handset when the quay radio failed. The temporary permit named a different operating plate.",
+        "The handset was returned with a spare cradle. Freight kept an option on a second call group but its insurer asked for a separate assent.",
+        "The maintenance ledger grouped the invoice with a ferry sailing. The accounting office sent it back for the freight beneficiary stamp.",
+        "The migration deposit had nearly cleared when billing changed profiles. Treasury carried forward the residue instead of reopening the whole claim.",
+        "The placing broker circulated identical sales captions for ferry and freight. The board reserved its position on the freight licence.",
+        "The original trustee advice would allow payment. Counsel asked Treasury to check the next signed sitting before making the transfer.",
+    ),
+}

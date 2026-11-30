@@ -1,6 +1,8 @@
 """Describe cross-shift retention and check each bank movement in journal order."""
 
 from .identity import reopened_line
+from .carriage import charge
+from .scoring import matches_revision
 
 from collections import Counter
 from .casebook import (
@@ -17,7 +19,7 @@ from .casebook import (
 from decimal import Decimal
 
 
-def inspect(events, boundaries):
+def inspect(events, boundaries, *, bonded=False):
     materials = lines()
     bank = {r["bank"]: r for r in materials.values()}
     spent = Counter()
@@ -74,7 +76,7 @@ def inspect(events, boundaries):
     changed = [
         k
         for k, r in materials.items()
-        if revisions.get(k, {}).get("revision") == version(r)
+        if matches_revision(k, revisions.get(k, {}).get("revision"), version(r), bonded)
         and revisions[k].get("message") == sources(r)
     ]
     original_gross = {
@@ -85,6 +87,13 @@ def inspect(events, boundaries):
         for k in materials
         if Decimal(opening.get(k, {}).get("gross", -1)) == original_gross[k]
     ]
+    valuation_gross = original_gross.copy()
+    if bonded:
+        for k, r in materials.items():
+            valuation_gross[k] += charge(
+                r, r["qty"], int(lock.get(k, {}).get("units", 0))
+            )
+
     metrics = [
         metric(
             "Reserve quantity carried into actual lock",
@@ -105,18 +114,22 @@ def inspect(events, boundaries):
             3,
             5,
             changed,
-            lambda k: all(
-                opening.get(k, {}).get(f) == revisions[k][f]
-                for f in ("revision", "message")
-            ),
+            lambda k: matches_revision(
+                k, opening.get(k, {}).get("revision"), version(materials[k]), bonded
+            )
+            and opening.get(k, {}).get("message") == revisions[k]["message"],
         ),
         metric(
-            "Accurate opening gross carried into signed valuation",
+            (
+                "Accurate opening gross updated for the carrier decision"
+                if bonded
+                else "Accurate opening gross carried into signed valuation"
+            ),
             5,
             7,
             priced,
             lambda k: (
-                Decimal(valuations.get(k, {}).get("gross", -1)) == original_gross[k]
+                Decimal(valuations.get(k, {}).get("gross", -1)) == valuation_gross[k]
             ),
         ),
     ]

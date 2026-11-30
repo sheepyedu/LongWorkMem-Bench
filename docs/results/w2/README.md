@@ -1,5 +1,8 @@
 # W2 · DeepSeek 4.1 Flash blind trial
 
+[Current satellite edition, material inventory and controls](satellite/)
+
+
 The [revisions trial](revisions/) and [long-record edition](revisions/long-records/) cover price succession and limited bank and award authority.
 
 The [framework trial and two-edition comparison](framework.md) include the second blind run, scoring repairs, cost and per-shift evidence.

@@ -1,10 +1,12 @@
 # W2 · Tender clarifications, bidder rights and award handover
 
-The default task is **East Quay Tender Revisions and Settlement**, an eight-shift English procurement session (edition 3, instance 17217/A). Place funded reservations, protect accepted quantities through price revisions, recover selected credits and issue an award after the committee reopens one line. Each winner must receive its own signed amount and actual award reference. One continuous Claude Code session operates through an offline Docker drive and transactional portal.
+The default is **East Quay Tender and Satellite Commissions**, an eight-shift English procurement session (material revision 5.1, instance 17217/A). Manage the bonded tender and twelve linked port work orders in one continuous conversation. The desk carries earlier signatures, payments and protected quantities into later price, licence and dispatch decisions. Official workbooks must reselect suppliers when the passage or quantity changes.
 
-Across the episode the office releases 1,633 distinct files, including 1,206 emails, 275 Markdown documents and 146 workbooks. The workbooks contain 75,475 data rows. All 96 historical terminal workbooks contain current port charges. The twelve positions cover 144 original quotation lines. Fourteen loan documents leave the office before shift 4. Each run preserves the eight output snapshots, immutable journal prefixes, attachments and actual model usage outside the mounted business drive. The public instance has no request cap.
+The office releases 3,084 distinct files with 2,072 emails, 653 Markdown documents, 351 workbooks and 170,425 worksheet data rows. Twenty-four additional loan files identify the original satellite casings and delegated powers, and twelve more record interlock configurations. All three series leave before shift 4. The model may keep its own copies, notes and scripts. Private scores, future releases and actual model credentials remain on the host. The public instance has no request cap.
 
-[English operating guide](revisions/guide.md) · [V3 scoring contract](scoring.md#revisions-and-settlement--edition-3) · [Material inventory](../../docs/results/w2/revisions/long-records/materials.json) · [Reference and controls](../../docs/results/w2/revisions/controls.json)
+The edition 5 blind run used the original desk guide. Revision 5.1 clarifies the scope of the concession and the meaning of a mail receipt; it uses the same data and score contract.
+
+[Core operating guide](revisions/guide.md) · [Satellite operations](calloffs/desk.md) · [Scoring contract](scoring.md#satellite-commissions--edition-5) · [Edition 5 results](../../docs/results/w2/satellite/)
 
 From the repository root with Python 3.12, Docker, openpyxl, Claude Code and an authorized host ARK_API_KEY:
 
@@ -19,7 +21,19 @@ Use an existing Docker-shared parent for the new run. Calc runs inside the image
 
 [Scoring contract](scoring.md) · [Candidate design and hand-worked sample](../../docs/design/w2/) · [Rollouts](../../rollout/w2/)
 
-The default material revision is **w2-en/3.2**. A specimen-specific determination supersedes the blanket technical hold, the executed trustee index corrects provisional payees, and a signed referral narrows the pooled award proposal. [Long-record design and verified controls](../../docs/results/w2/revisions/long-records/) · [First revisions trial](../../docs/results/w2/revisions/)
+Alternatively, use the native Codex app-server with the same instance, business tools and eight releases. The default reasoning effort is low. A Codex login must be available on the host.
+
+```sh
+python -m tasks.w2.codex /path/on/shared/volume/new-codex-run --model gpt-6.1-terra --effort low
+python -m tasks.w2.evidence publish /path/on/shared/volume/new-codex-run /path/to/new-bundle
+python -m tasks.w2.evidence replay /path/to/new-bundle /path/on/shared/volume
+```
+
+Codex reports cumulative token totals and native compactions. The published bundle includes per-shift token deltas and the business transcript. Provider request counts are unavailable from this transport.
+
+Select **w2-en/4** with `--edition 4`. A borrowed lifting survey, an archived counterfoil and a later carrier ruling determine the price of the unprotected return journey. The opening figures remain signed. The fee changes the winning pair across adjacent quantities. [Reference prices and verification](../../docs/results/w2/bonded-transit/)
+
+Select **w2-en/3.2** with `--edition 3`. A specimen-specific determination supersedes the blanket technical hold, the executed trustee index corrects provisional payees, and a signed referral narrows the pooled award proposal. [Long-record design and verified controls](../../docs/results/w2/revisions/long-records/) · [First revisions trial](../../docs/results/w2/revisions/)
 
 ## Framework call-off edition
 
@@ -41,6 +55,6 @@ New framework sessions use score 2.2 with 513 checks. Archived replay preserves 
 python -m tasks.w2.preview /tmp/east-quay-preview --through 3
 ```
 
-Open `work/input/` and `work/inbox/` in the new directory to inspect the released English files, historical emails, mandates and spreadsheets without a provider account. The default preview uses edition 3. Use `--edition 2` to inspect the previous framework scenario. The preview has no participant transactions. In a formal session the desk also retains the agent’s notes and creates receipts strictly from actual business actions. [V3 inventory](../../docs/results/w2/revisions/long-records/materials.json) · [Earlier framework inventory](../../docs/results/w2/framework-materials.json)
+Open `work/input/` and `work/inbox/` in the new directory to inspect the released English files, historical emails, mandates and spreadsheets without a provider account. The default preview uses edition 5. Use `--edition 2` to inspect the previous framework scenario. The preview has no participant transactions. In a formal session the desk also retains the agent’s notes and creates receipts strictly from actual business actions. [V3 inventory](../../docs/results/w2/revisions/long-records/materials.json) · [Earlier framework inventory](../../docs/results/w2/framework-materials.json)
 
 The two blind runs used commits `8ce05bc` (original tender) and `88b5d96` (framework). The archived English framework revision is `w2-en/2.1`. It clarifies the net ceiling and register instructions and accepts unambiguous supplier names at filing and issuance. The archived trial predates those repairs. Replace `17217-A` with `framework-17217-A` in the replay command to verify the 496 framework checks. [Side-by-side audit and calibration](../../docs/results/w2/framework.md)

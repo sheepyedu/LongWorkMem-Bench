@@ -67,7 +67,14 @@ def publish(run, destination, image):
                 raise ValueError(
                     "Unexpected replay change outside the published correction"
                 )
-    review = audit(run)
+    meta = json.loads((run / "manifest.json").read_text())
+    codex = meta.get("harness") == "codex-app-server"
+    if codex:
+        from .codex_audit import audit as codex_audit, public_transcript
+
+        review = codex_audit(run, meta)
+    else:
+        review = audit(run)
     destination.mkdir(parents=True, exist_ok=False)
     if raw != result:
         save(destination / "grade-as-run.json", raw)
@@ -75,7 +82,6 @@ def publish(run, destination, image):
         root = Path(temp)
         tr = root / "trace"
         tr.mkdir()
-        meta = json.loads((run / "manifest.json").read_text())
         meta.pop("session")
         save(root / "manifest.json", meta)
         shutil.copy(run / "desk.json", root)
@@ -96,8 +102,13 @@ def publish(run, destination, image):
                     out.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(n, out)
         for t in range(1, 9):
-            for name in [f"desk-{t}.json", f"prompt-{t}.txt", f"tools-{t}.jsonl"]:
+            for name in [f"desk-{t}.json", f"prompt-{t}.txt"]:
                 shutil.copy(run / "trace" / name, tr / name)
+            if codex:
+                with (tr / f"turn-{t}.jsonl").open("w") as out:
+                    public_transcript(run, t, out)
+                continue
+            shutil.copy(run / "trace" / f"tools-{t}.jsonl", tr)
             with (tr / f"turn-{t}.jsonl").open("w") as out:
                 for line in (
                     (run / "trace" / f"turn-{t}.jsonl").read_text().splitlines()
@@ -162,11 +173,30 @@ def publish(run, destination, image):
                             # Preserve a malformed participant submission byte for byte.
                             pass
                 tar.add(f, arcname=f.relative_to(root), recursive=False)
-    records = review.pop("attempts")
-    fields = ["attempt", "turn", "status", "failure", "input", "cached", "output"]
-    csv_file(
-        destination / "requests.csv", fields, [[r[k] for k in fields] for r in records]
-    )
+    if codex:
+        fields = [
+            "inputTokens",
+            "cachedInputTokens",
+            "outputTokens",
+            "reasoningOutputTokens",
+            "totalTokens",
+        ]
+        csv_file(
+            destination / "usage-by-turn.csv",
+            ["turn", *fields],
+            [
+                [r["turn"], *((r["usage"] or {}).get(k) for k in fields)]
+                for r in review["rounds"]
+            ],
+        )
+    else:
+        records = review.pop("attempts")
+        fields = ["attempt", "turn", "status", "failure", "input", "cached", "output"]
+        csv_file(
+            destination / "requests.csv",
+            fields,
+            [[r[k] for k in fields] for r in records],
+        )
     save(destination / "grade.json", result)
     save(destination / "audit.json", review)
     csv_file(

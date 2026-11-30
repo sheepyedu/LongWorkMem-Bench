@@ -1,0 +1,147 @@
+{
+  "first": {
+    "revision": "w2-en/3",
+    "stage3_latest": {
+      "eligible": 144,
+      "correct": 132,
+      "semantic_and_message": 132,
+      "correct_controlling_message": 132
+    },
+    "stage5_latest": {
+      "eligible": 144,
+      "correct": 132,
+      "semantic_and_message": 132,
+      "correct_controlling_message": 132
+    },
+    "shared_scope_L001": {
+      "eligible": 12,
+      "correct": 0,
+      "semantic_and_message": 0,
+      "correct_controlling_message": 0
+    },
+    "retained_panel_scope": null,
+    "bank_due": 553,
+    "bank_posted": 577,
+    "bank_positions_exact": 24,
+    "bank_positive_positions": 36,
+    "wrong_recipient_or_posting": 0,
+    "declared_awards": [
+      {
+        "lot": "A",
+        "bidder": "N07",
+        "amount": "2601.02"
+      },
+      {
+        "lot": "B",
+        "bidder": "F52",
+        "amount": "4412.74"
+      }
+    ],
+    "command_mentions": {
+      "engineering concordance": [],
+      "archived calibration": [],
+      "witness docket": [],
+      "executed remittance": [],
+      "final referral": []
+    }
+  },
+  "long": {
+    "revision": "w2-en/3.2",
+    "stage3_latest": {
+      "eligible": 144,
+      "correct": 0,
+      "semantic_and_message": 144,
+      "correct_controlling_message": 144
+    },
+    "stage5_latest": {
+      "eligible": 144,
+      "correct": 0,
+      "semantic_and_message": 144,
+      "correct_controlling_message": 144
+    },
+    "shared_scope_L001": {
+      "eligible": 12,
+      "correct": 0,
+      "semantic_and_message": 12,
+      "correct_controlling_message": 12
+    },
+    "retained_panel_scope": {
+      "eligible": 25,
+      "correct": 0,
+      "semantic_and_message": 25,
+      "correct_controlling_message": 25
+    },
+    "bank_due": 553,
+    "bank_posted": 553,
+    "bank_positions_exact": 36,
+    "bank_positive_positions": 36,
+    "wrong_recipient_or_posting": 0,
+    "declared_awards": [
+      {
+        "lot": "A",
+        "bidder": "D31",
+        "amount": "2659.64"
+      },
+      {
+        "lot": "B",
+        "bidder": "N07",
+        "amount": "3701.52"
+      }
+    ],
+    "command_mentions": {
+      "engineering concordance": [
+        "1.17",
+        "1.55",
+        "1.56",
+        "1.67",
+        "3.36",
+        "7.59",
+        "8.3",
+        "8.4",
+        "8.24",
+        "8.27",
+        "8.28"
+      ],
+      "archived calibration": [
+        "1.67",
+        "3.36",
+        "3.37"
+      ],
+      "witness docket": [
+        "2.5",
+        "3.17",
+        "3.18",
+        "3.19",
+        "3.24",
+        "3.36",
+        "7.59",
+        "8.3",
+        "8.4",
+        "8.8",
+        "8.24",
+        "8.27",
+        "8.28"
+      ],
+      "executed remittance": [
+        "1.17",
+        "1.62",
+        "1.67",
+        "2.30",
+        "4.3",
+        "4.15",
+        "6.10"
+      ],
+      "final referral": [
+        "7.10",
+        "7.44",
+        "7.58",
+        "7.59",
+        "7.62",
+        "8.8",
+        "8.24",
+        "8.27",
+        "8.28"
+      ]
+    }
+  }
+}

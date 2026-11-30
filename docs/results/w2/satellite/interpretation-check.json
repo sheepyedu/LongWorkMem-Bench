@@ -1,0 +1,25 @@
+{
+  "type": "diagnostic only on the frozen participant workbook and production journal",
+  "denominators": {
+    "probe": 72,
+    "dispatch": 12
+  },
+  "results": {
+    "all_three_segments": {
+      "probe_pairs": 71,
+      "probe_cash_A": 57,
+      "probe_cash_B": 64,
+      "dispatch_pairs": 12,
+      "dispatch_cash_A": 9,
+      "dispatch_cash_B": 10
+    },
+    "rate_segment_only": {
+      "probe_pairs": 72,
+      "probe_cash_A": 72,
+      "probe_cash_B": 72,
+      "dispatch_pairs": 12,
+      "dispatch_cash_A": 12,
+      "dispatch_cash_B": 12
+    }
+  }
+}

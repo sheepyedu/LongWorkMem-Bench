@@ -112,17 +112,22 @@ def export(path, header, rows):
         w.writerows(sorted(rows, key=lambda row: digest(path.name, *row)))
 
 
-def release(work, t):
+def release(work, t, *, bonded=False):
     day = work / "inbox" / f"shift-{t:02}"
     day.mkdir(exist_ok=True, parents=True)
     root = work / "input"
     data = list(lines().values())
+    if bonded:
+        from .carriage import publish
+
+        publish(work, t, data)
     release_sources(root, day, t, data, tables)
     refund_book(root, day, t, data, tables)
     if t == 1:
         write(
             root / "Desk/Operating guide.md",
-            Path(__file__).with_name("guide.md").read_text(),
+            Path(__file__).with_name("guide.md").read_text()
+            + ("\nFor revisions and opening, the revision column accepts either the full operative quotation line or its R02/R03/R04 revision segment when filed against the full original case. This shorthand applies only to that same line.\n" if bonded else ""),
         )
         write(
             root / "Desk/Records catalogue.md",
