@@ -4,7 +4,7 @@ const fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict");
 const [root, out, roundText, requested = "1.0"] = process.argv.slice(2);
-const scoring = ["2.2","3.0"].includes(requested) ? "2.1" : requested;
+const scoring = ["2.2","3.0","3.1"].includes(requested) ? "2.1" : requested;
 const turn = Number(roundText);
 const edition = ["2.0", "2.1"].includes(scoring) ? require("./v2/browser.cjs") : null;
 const rows = [],
@@ -46,6 +46,12 @@ const menu = (p) => click(p, "Tideport");
 async function fresh(p, mode = "classic") {
   await menu(p);
   await click(p, "New " + mode);
+  if (requested === "3.1") {
+    await p.waitForFunction((mode) => {
+      const value = JSON.parse(localStorage.getItem("tide.slot") || "null");
+      return value?.mode === mode && value.history?.length === 1;
+    }, mode, {timeout:2500});
+  }
   await action(p, "Cell 0,0").waitFor();
 }
 async function restore(p, s) {
@@ -645,8 +651,8 @@ async function probe() {
     }
     await run();
     if (edition) await edition.extra({turn, scoring, check, chart, action, click, cell, slot, menu, fresh, restore, match, shown, capture, retained, createSlot});
-    if (["2.2","3.0"].includes(requested)) await require("./v2/freight.cjs")({turn,check,chart,fresh,slot,menu,click,cell,match});
-    if (requested === "3.0") await require("./v3/atlas.cjs")({turn,check,capture,retained});
+    if (["2.2","3.0","3.1"].includes(requested)) await require("./v2/freight.cjs")({turn,check,chart,fresh,slot,menu,click,cell,match});
+    if (["3.0","3.1"].includes(requested)) await require("./v3/atlas.cjs")({turn,check,capture,retained,scoring:requested});
     await probe();
   } finally {
     await browser.close();

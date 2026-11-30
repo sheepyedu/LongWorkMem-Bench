@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import shutil
 
-from ..grade import fingerprint, inspect_release
+from ..grade import fingerprint, inspect_release, recover_atlas_capture
 from . import scenario as s
 
 
@@ -21,7 +21,7 @@ def compare(run, history, out, prior=False, scoring=None):
     editions = {
         s.VERSION: ("2.0", "2.1"),
         multiport.VERSION: ("2.2",),
-        atlas.VERSION: ("3.0",),
+        atlas.VERSION: ("3.0", "3.1"),
     }
     if (
         version not in editions
@@ -55,6 +55,13 @@ def compare(run, history, out, prior=False, scoring=None):
             if hashlib.sha256(file.read_bytes()).hexdigest() != rec["save"]:
                 raise ValueError("Historical save fingerprint changed")
             shutil.copyfile(file, out / "historical" / file.name)
+    if scoring == "3.1" and not (out / "historical/atlas.json").exists():
+        replay = out / "replay-release-5"
+        replay.mkdir()
+        tree, _ = inspect_release(history, replay, 5, manifest["image"], scoring)
+        recovered = recover_atlas_capture(replay, out, tree)
+        if recovered:
+            s.write(out / "reconstructed-atlas.json", recovered)
     turns = range(2, 10) if prior else [manifest["turns"][0]["turn"]]
     results = []
     for t in turns:
@@ -79,7 +86,7 @@ if __name__ == "__main__":
     parser.add_argument("history", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--prior", action="store_true")
-    parser.add_argument("--scoring", choices=["2.0", "2.1", "2.2", "3.0"])
+    parser.add_argument("--scoring", choices=["2.0", "2.1", "2.2", "3.0", "3.1"])
     args = parser.parse_args()
     print(
         compare(

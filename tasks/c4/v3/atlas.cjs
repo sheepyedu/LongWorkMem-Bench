@@ -32,8 +32,32 @@ const region = (p, name) => p.getByRole("region", { name, exact: true });
 const btn = (p, name) => p.getByRole("button", { name, exact: true });
 const bar = (p, id) => btn(region(p, "Timetable"), id);
 const click = (p, name) => btn(p, name).click();
-const has = async (loc, token) =>
-  assert.ok((await loc.innerText()).includes(token), token);
+let reviewReadouts = false;
+
+// Match the complete displayed number. IDs and accessible control names retain
+// their own contracts; the typography allowance applies only to human readouts.
+function checkNumber(text, label, expected) {
+  const pattern = new RegExp(
+    "(?:^|[^\\p{L}\\p{N}_])" +
+      label +
+      "(?:\\s*[:=：]\\s*|\\s+)([+-]?\\d+(?:\\.\\d+)?)(?![\\p{L}\\p{N}_.]|,\\d)",
+    "iu",
+  );
+  const found = text.match(pattern);
+  assert.ok(
+    found && Number(found[1]) === expected,
+    label + " expected " + expected + " in " + text,
+  );
+}
+const has = async (loc, token) => {
+  const text = await loc.innerText();
+  if (reviewReadouts) {
+    const readout =
+      /^(Edition|Turnaround|Minute|Total|Planned|Load) (\d+)$/.exec(token);
+    if (readout) return checkNumber(text, readout[1], Number(readout[2]));
+  }
+  assert.ok(text.includes(token), token);
+};
 const status = (p, text) => has(region(p, "Board status"), text);
 const book = (p) =>
   p.evaluate(
@@ -45,7 +69,12 @@ function edition(n, records, gap) {
   return { edition: n, rows: records, ...(gap === undefined ? {} : { gap }) };
 }
 async function open(p, { data = feed, editions } = {}) {
-  await p.route("**/atlas-feed.json", (route) => route.fulfill({ json: data }));
+  const feedURL = reviewReadouts
+    ? (url) =>
+        url.origin === "http://127.0.0.1:8134" &&
+        url.pathname === "/atlas-feed.json"
+    : "**/atlas-feed.json";
+  await p.route(feedURL, (route) => route.fulfill({ json: data }));
   if (editions)
     await p.evaluate(
       (e) =>
@@ -75,10 +104,12 @@ async function selection(p, ids, total) {
   const manifest = region(p, "Manifest");
   const chosen = await manifest.getByRole("listitem").allTextContents();
   assert.deepEqual(chosen.map((s) => s.trim()).sort(), [...ids].sort());
-  assert.match(
-    await manifest.innerText(),
-    new RegExp("Load\\s+" + total + "\\b", "i"),
-  );
+  if (reviewReadouts) await has(manifest, "Load " + total);
+  else
+    assert.match(
+      await manifest.innerText(),
+      new RegExp("Load\\s+" + total + "\\b", "i"),
+    );
   for (const id of ids)
     assert.equal(await bar(p, id).getAttribute("aria-pressed"), "true");
 }
@@ -189,10 +220,12 @@ async function scrub(p, m, total, planned) {
     ["Total", total],
     ["Planned", planned],
   ])
-    assert.match(
-      await region(p, "Load profile").innerText(),
-      new RegExp(label + "\\s+" + n + "\\b", "i"),
-    );
+    if (reviewReadouts) await has(region(p, "Load profile"), label + " " + n);
+    else
+      assert.match(
+        await region(p, "Load profile").innerText(),
+        new RegExp(label + "\\s+" + n + "\\b", "i"),
+      );
   return plot;
 }
 async function second(p) {
@@ -202,7 +235,8 @@ async function second(p) {
   await open(q);
   return q;
 }
-module.exports = async ({ turn, check, capture, retained }) => {
+module.exports = async ({ turn, check, capture, retained, scoring }) => {
+  reviewReadouts = scoring === "3.1";
   const test = (id, fn, opts) => check("atlas-" + id, "atlas", 1, fn, opts);
   if (turn === 1) {
     await test("feed", async (p) => {
@@ -220,8 +254,14 @@ module.exports = async ({ turn, check, capture, retained }) => {
           r.end,
           r.cargo,
           r.signal,
-        ])
-          await has(panel, String(v));
+        ]) {
+          if (reviewReadouts && v === r.signal) {
+            assert.match(
+              await panel.innerText(),
+              new RegExp("\\b" + r.signal + "\\b", "i"),
+            );
+          } else await has(panel, String(v));
+        }
       }
     });
     await test("time-scale", async (p) => {

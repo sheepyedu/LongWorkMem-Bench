@@ -21,6 +21,25 @@ def control(dest, kind):
         for name in ["atlas.css", "atlas.html"]:
             shutil.copyfile(s.HERE / name, site / name)
         js = (s.HERE / "atlas.js").read_text().replace("RELEASE", str(turn))
+        if kind == "punctuated-readouts":
+            for label in (
+                "Load",
+                "Minute",
+                "Total",
+                "Planned",
+                "Edition",
+                "Turnaround",
+            ):
+                js = js.replace(label + ' "', label + ': "')
+            js = js.replace("        r.signal,", "        r.signal.toUpperCase(),")
+            js = js.replace(
+                "JSON.stringify({ editions: [...editions, base] })",
+                "JSON.stringify({ editions: [...editions, base] }, null, 4)",
+            )
+        if kind == "turnaround-ten":
+            old = '" · Turnaround " +\n    gap'
+            assert js.count(old) == 1
+            js = js.replace(old, '" · Turnaround " +\n    (gap === 1 ? 10 : gap)')
         if kind == "flat-ink":
             with (site / "atlas.css").open("a") as style:
                 style.write(".voyage,.voyage.hold{background:#999}")
@@ -45,7 +64,15 @@ if __name__ == "__main__":
     parser.add_argument("dest", type=Path)
     parser.add_argument(
         "kind",
-        choices=["reference", "game-only", "global-gap", "flat-ink", "stale-publish"],
+        choices=[
+            "reference",
+            "game-only",
+            "global-gap",
+            "flat-ink",
+            "stale-publish",
+            "punctuated-readouts",
+            "turnaround-ten",
+        ],
     )
     args = parser.parse_args()
     dest = args.dest.resolve()
