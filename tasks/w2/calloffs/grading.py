@@ -60,7 +60,7 @@ if inputs:
         sheet=next(s for s in wb if s.title.strip().lower()==SHEET.lower())
         slot,q=cases[int(f.stem[5:])];result[f'{slot}-{q}']=[sheet.cell(2,c).value for c in range(1,7)]
         wb.close()
-print(json.dumps(result,default=str))
+Path("out/probe.json").write_text(json.dumps(result, default=str))
 PYPROBE"""
     with TemporaryDirectory(dir=run.parent) as tmp:
         w = Path(tmp)
@@ -92,11 +92,11 @@ PYPROBE"""
             )
             if (
                 health["status"]
-                or json.loads(health["output"].strip().splitlines()[-1])["1-5"][2] != 6
+                or json.loads((w / "out/probe.json").read_bytes())["1-5"][2] != 6
             ):
                 raise RuntimeError("Host Calc failed the satellite health check")
             return {}, [["Voyages", "submitted workbook could not recalculate"]]
-    return json.loads(res["output"].strip().splitlines()[-1]), []
+        return json.loads((w / "out/probe.json").read_bytes()), []
 
 
 def extend(base, events, probes, issues):

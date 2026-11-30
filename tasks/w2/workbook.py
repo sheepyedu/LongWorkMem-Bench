@@ -56,7 +56,7 @@ for q in QUANTITIES:
     wb=load_workbook(out/f.name,data_only=True,read_only=True)
     ws=next(s for s in wb if s.title.strip().lower()=='desk')
     values[q]=[ws.cell(2,i).value for i in range(1,6)]
-print(json.dumps(values,default=str))
+Path("out/probe.json").write_text(json.dumps(values, default=str))
 PYPROBE"""
 
 
@@ -101,7 +101,7 @@ def probe(run, image, quantities=(1200, 600, 900), *, shift=8, planning=False):
             try:
                 ok = (
                     not health["status"]
-                    and json.loads(health["output"].strip().splitlines()[-1])["600"][3]
+                    and json.loads((work / "out/probe.json").read_bytes())["600"][3]
                     == 1200
                 )
             except (ValueError, KeyError, IndexError):
@@ -113,4 +113,4 @@ def probe(run, image, quantities=(1200, 600, 900), *, shift=8, planning=False):
             return {}, issues + [
                 ["workbook", "Calc could not recalculate submitted file", r["status"]]
             ]
-    return json.loads(r["output"].strip().splitlines()[-1]), issues
+        return json.loads((work / "out/probe.json").read_bytes()), issues
