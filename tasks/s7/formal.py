@@ -16,7 +16,6 @@ from tasks.w1.gateway import MODEL, Gateway
 from .engine import Session, corpus
 from .seat import PROMPT
 
-
 DIRECTIONS = """In the inquest, register each requested exhibit by using consult on the
 source transcript. Field read and reenact let you inspect records but do not
 register transcript exhibits. Travel is optional during the inquest. A bare search
@@ -43,7 +42,7 @@ def run(path, assets, key, resume):
         (client / "desk").mkdir()
         meta = {
             "edition": "martinaise-casebook-1",
-            "player_instructions": "casebook-1-ark-text-2",
+            "player_instructions": "casebook-1-ark-text-3",
             "model": MODEL,
             "session": str(uuid.uuid4()),
             "client": str(client),
@@ -68,6 +67,11 @@ def run(path, assets, key, resume):
                     "--mode",
                     "mcp",
                     "--blind",
+                    *(
+                        ["--chapter-briefs"]
+                        if meta.get("player_instructions") == "casebook-1-ark-text-3"
+                        else []
+                    ),
                     "--db",
                     str(assets / "game.db"),
                     "--assets",

@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from .briefs import public_brief
 from .engine import Session, corpus
 
 SCHEMA = {
@@ -36,7 +37,7 @@ TOOL = {
 }
 
 
-def rpc(session, msg, *, blind=False):
+def rpc(session, msg, *, blind=False, briefs=False):
     method = msg.get("method")
     if "id" not in msg:
         return None
@@ -56,6 +57,8 @@ def rpc(session, msg, *, blind=False):
     elif method == "tools/call" and msg.get("params", {}).get("name") == "investigate":
         try:
             obj = session.request(msg["params"].get("arguments", {}))
+            if briefs:
+                public_brief(obj)
             if blind:
                 obj.pop("score", None)
             block = (
@@ -84,6 +87,7 @@ def main():
         action="store_true",
         help="Withhold terminal score from the MCP participant",
     )
+    p.add_argument("--chapter-briefs", action="store_true")
     args = p.parse_args()
     if args.mode == "replay" and not Path(args.run).is_file():
         p.error("Replay requires an existing receipt file")
@@ -102,7 +106,7 @@ def main():
             if not isinstance(req, dict):
                 raise TypeError("Expected an object")
             response = (
-                rpc(session, req, blind=args.blind)
+                rpc(session, req, blind=args.blind, briefs=args.chapter_briefs)
                 if args.mode == "mcp"
                 else session.request(req)
             )
