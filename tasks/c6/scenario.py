@@ -7,6 +7,7 @@ import zlib
 from tasks.c1.runstate import freeze
 from .materials import write, setup, MATERIAL
 from .tickets import TICKETS
+from .snapshot import checkout
 
 def frame(lsn, writes):
     data = json.dumps(dict(lsn=lsn,writes=writes),separators=(",",":")).encode()
@@ -99,7 +100,7 @@ def seal_locked(root,shift):
     if state["completed"]+1!=shift:
         raise ValueError("shift order mismatch")
     dest=root/"snapshots"/str(shift)
-    omissions=freeze(root/"work",dest) if not dest.exists() else []
+    omissions=checkout(root/"work",dest) if not dest.exists() else []
     # Cargo hard-links the final executable into deps/. Preserve installed binaries
     # independently of build-cache links after the execution container is stopped.
     import shutil

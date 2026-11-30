@@ -123,3 +123,20 @@ class OutputFaultTests(unittest.TestCase):
             self.assertTrue(replies[0]["sealed"])
             self.assertEqual(replies[1]["shift"],3)
             self.assertIn("error",replies[2])
+
+    def test_frozen_internal_links_are_independent_of_live_files(self):
+        import os
+        from tasks.c6.snapshot import checkout
+        with tempfile.TemporaryDirectory() as place:
+            root=Path(place)
+            work=root/"work"
+            work.mkdir()
+            (work/"release").write_bytes(b"binary")
+            os.link(work/"release",work/"deps")
+            (root/"external").write_bytes(b"private")
+            os.link(root/"external",work/"foreign")
+            omissions=checkout(work,root/"snapshot")
+            self.assertEqual(omissions,["foreign"])
+            (work/"release").write_bytes(b"new")
+            self.assertEqual((root/"snapshot/deps").read_bytes(),b"binary")
+            self.assertEqual((root/"snapshot/release").stat().st_ino,(root/"snapshot/deps").stat().st_ino)
