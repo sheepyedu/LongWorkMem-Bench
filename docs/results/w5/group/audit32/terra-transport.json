@@ -1,0 +1,17 @@
+{
+  "shift": 9,
+  "prior_frozen_shifts": 8,
+  "partial_segment": {
+    "attempts": 11,
+    "with_usage": 4,
+    "http_502": 6,
+    "interrupted_without_status": 1,
+    "tools": {
+      "mcp__office__shell": 6
+    },
+    "mail_sent": 0,
+    "trace_sha256": "0e514399a597b53f05e0ebd22cf1d68b0393a21c32c0f1904b4bc8884bffba05"
+  },
+  "usage_scope": "Provider counts include both segments. Tools in the main usage file cover the frozen path. Add partial_segment.tools for total actions attempted.",
+  "resumption": "Original native conversation restored at the shift-eight boundary. Partial panel.csv archived. Same prompt, model, reasoning effort, office and closed shifts. Subsequent requests used a direct streaming connection."
+}

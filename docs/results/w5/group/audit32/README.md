@@ -24,3 +24,7 @@ Shift five's mail journal contains twelve individual CASH ORDER messages to the 
 ### Locating evidence behind the shift-three deduction
 
 All twelve September 2026 workbooks contain a `Meter movements` sheet. DeepSeek opened spreadsheets from September 2025 and submitted 48 incorrect values. Terra searched the correct year but used text search on workbook files, reported that the data were unavailable and submitted no meter register. These yield identical meter points through different actions. The failure already appears in shift three, before the later appeals and before Terra's transport interruption. [Trace counts and workbook inventory](meter-evidence.json)
+
+### New pair on the frozen contract
+
+Terra earned 6.4 points for 48 correct perimeter rows and 3.2 for the twelve cases that genuinely required HOLD. Its all-HOLD disposition failed the twelve release cases. Its signed original had the correct columns but no correct complete financial row among 48. The shift-eight investigation produced a local sheet and no remedy mail. DeepSeek earned all seven exchange recovery points for three correct remedies and protection of three clean neighbours. Its vault attachment at the original filing deadline was the panel schedule. The near-term meter failure and the later action history both matter when interpreting the aggregate. This trial offers no estimate of either model's usual score or the causal effect of context compaction. [Paired results and replay bundles](../../../../../rollout/w5/)

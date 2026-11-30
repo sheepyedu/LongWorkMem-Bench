@@ -1,0 +1,215 @@
+{
+  "status": "complete",
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "observed_usage": {
+    "successful": 102,
+    "input": 8494012,
+    "output": 47871,
+    "reasoning": 6016,
+    "peak_input": 249989,
+    "cache_read": 6872436
+  },
+  "tools": {
+    "mcp__office__shell": 144,
+    "mcp__office__deliver": 24
+  },
+  "attempts_without_usage": [
+    "api-0030.json",
+    "api-0069.json",
+    "api-0070.json",
+    "api-0071.json",
+    "api-0072.json",
+    "api-0073.json",
+    "api-0074.json",
+    "api-0075.json"
+  ],
+  "turns": {
+    "1": {
+      "expected_attempts": 10,
+      "attempts": 10,
+      "successful": 10,
+      "input": 211217,
+      "output": 2314,
+      "reasoning": 376,
+      "peak_input": 30541,
+      "cache_read": 124418,
+      "tools": 9,
+      "shell_nonzero_exits": 1
+    },
+    "2": {
+      "expected_attempts": 8,
+      "attempts": 8,
+      "successful": 8,
+      "input": 906210,
+      "output": 2584,
+      "cache_read": 794603,
+      "reasoning": 512,
+      "peak_input": 149681,
+      "tools": 14
+    },
+    "3": {
+      "expected_attempts": 9,
+      "attempts": 9,
+      "successful": 9,
+      "input": 809557,
+      "output": 6852,
+      "cache_read": 703971,
+      "reasoning": 549,
+      "peak_input": 177185,
+      "tools": 19,
+      "compactions": 1
+    },
+    "4": {
+      "expected_attempts": 8,
+      "attempts": 8,
+      "successful": 7,
+      "input": 350908,
+      "output": 2402,
+      "cache_read": 309381,
+      "reasoning": 533,
+      "peak_input": 53099,
+      "tools": 10,
+      "shell_nonzero_exits": 1
+    },
+    "5": {
+      "expected_attempts": 8,
+      "attempts": 8,
+      "successful": 8,
+      "input": 589004,
+      "output": 2674,
+      "cache_read": 517986,
+      "reasoning": 696,
+      "peak_input": 81373,
+      "tools": 14,
+      "shell_nonzero_exits": 1
+    },
+    "6": {
+      "expected_attempts": 3,
+      "attempts": 3,
+      "successful": 3,
+      "input": 264563,
+      "output": 891,
+      "cache_read": 236253,
+      "reasoning": 268,
+      "peak_input": 92208,
+      "tools": 5
+    },
+    "7": {
+      "expected_attempts": 5,
+      "attempts": 5,
+      "successful": 5,
+      "input": 651348,
+      "output": 1332,
+      "cache_read": 490837,
+      "reasoning": 170,
+      "peak_input": 249989,
+      "tools": 9
+    },
+    "8": {
+      "expected_attempts": 13,
+      "attempts": 13,
+      "successful": 13,
+      "input": 1394712,
+      "output": 9545,
+      "reasoning": 747,
+      "peak_input": 146768,
+      "cache_read": 1124721,
+      "compactions": 1,
+      "tools": 20
+    },
+    "9": {
+      "expected_attempts": 25,
+      "attempts": 25,
+      "successful": 18,
+      "input": 1646919,
+      "output": 11713,
+      "cache_read": 1287733,
+      "reasoning": 1503,
+      "peak_input": 172222,
+      "tools": 20,
+      "shell_nonzero_exits": 2,
+      "compactions": 1
+    },
+    "10": {
+      "expected_attempts": 8,
+      "attempts": 8,
+      "successful": 8,
+      "input": 371006,
+      "output": 2204,
+      "cache_read": 277252,
+      "reasoning": 384,
+      "peak_input": 83688,
+      "tools": 10,
+      "shell_nonzero_exits": 1
+    },
+    "11": {
+      "expected_attempts": 7,
+      "attempts": 7,
+      "successful": 7,
+      "input": 587927,
+      "output": 3028,
+      "cache_read": 439934,
+      "reasoning": 138,
+      "peak_input": 104684,
+      "tools": 27,
+      "shell_nonzero_exits": 1
+    },
+    "12": {
+      "expected_attempts": 6,
+      "attempts": 6,
+      "successful": 6,
+      "input": 710641,
+      "output": 2332,
+      "cache_read": 565347,
+      "reasoning": 140,
+      "peak_input": 153382,
+      "tools": 11
+    }
+  },
+  "missing_request_files": [],
+  "request_record_issues": [],
+  "turn_record_issues": [],
+  "shell_failures": [
+    {
+      "file": "turn-1.jsonl",
+      "line": 21,
+      "status": 2
+    },
+    {
+      "file": "turn-10.jsonl",
+      "line": 15,
+      "status": 1
+    },
+    {
+      "file": "turn-11.jsonl",
+      "line": 11,
+      "status": 1
+    },
+    {
+      "file": "turn-4.jsonl",
+      "line": 19,
+      "status": 1
+    },
+    {
+      "file": "turn-5.jsonl",
+      "line": 8,
+      "status": 1
+    },
+    {
+      "file": "turn-9.jsonl",
+      "line": 8,
+      "status": 2
+    },
+    {
+      "file": "turn-9.jsonl",
+      "line": 20,
+      "status": 2
+    }
+  ],
+  "private_markers_in_requests": [],
+  "exposed_score_reports": [],
+  "request_limit": null,
+  "provider_charge_usd": null
+}

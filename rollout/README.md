@@ -5,7 +5,7 @@
 | [W1](w1/) | No completed run for the current project-label and mail-interface revision |
 | [W2](w2/) | DeepSeek 4.1 Flash · revisions 78.2778/100, long records 89/100, satellite commissions 84.0379/100. Codex + GPT-6.1 Terra scored 100/100 on material revision 5.1. Earlier editions and replay bundles are indexed separately.  Latest performance clearing: DeepSeek 77.4489 as run, 79.4489 reviewed. |
 | [W4](w4/) | No completed run for the current mail-interface revision |
-| [W5](w5/) | DeepSeek 4.1 Flash · 40.20 and 39.16/100 reviewed across two twelve-shift exchange trials; previous eight-shift trial 91.875/100. |
+| [W5](w5/) | Grade 3.2, twelve shifts on 17217/A · GPT-6.1 Terra 9.6000/100 and Ark DeepSeek 4.1 Flash 26.4667/100. Both frozen deliveries independently replayed. |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
 | [C3](c3/) | [v3.1.1 paired trial](c3/README.md) · Claude Code / DeepSeek 69.65 and Codex / GPT-6.1-terra 87.41 |
