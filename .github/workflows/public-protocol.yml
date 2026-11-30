@@ -13,6 +13,12 @@ jobs:
       - run: python -m pip install -r tasks/w1/requirements.txt -r tasks/c2/requirements.txt
       - run: |
           python -m unittest tests.test_codex_bench tests.test_public_protocol tests.test_english_contract tasks.w1.tests.test_gateway tasks.c1.tests.test_c1_runner
+      - run: |
+          docker build -t longworkmem-nightline:1 -f tasks/c5/Dockerfile tasks/c5
+          python -m unittest tasks.c5.tests.test_desk
+          python -m tasks.c5.controls "$RUNNER_TEMP/c5-reference" reference
+          python -m tasks.c5.controls "$RUNNER_TEMP/c5-starter" starter
+          python -m tasks.c5.controls "$RUNNER_TEMP/c5-withdrawal" global-withdrawal
       - run: python -m unittest tasks.c4.tests.test_desk tasks.c4.tests.test_dispatch
       - run: |
           docker build -f tasks/s1/Circuit.Dockerfile -t longworkmem-circuit:en-v1 .

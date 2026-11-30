@@ -31,3 +31,7 @@ Build the W1 office and W2 tender images in the [task instructions](tasks/w2/). 
 ## C4
 
 Run the [dispatch edition controls](tasks/c4/v2/) and the desk tests. Regrade all nine snapshots into a fresh evidence directory. The [first-edition guide](tasks/c4/) retains its six original controls.
+
+## C5
+
+Run the [Nightline tests and offline Docker controls](tasks/c5/#scoring-and-controls). The controls exercise the reference, unchanged starter and a global-withdrawal fault through eight frozen shifts.
