@@ -1,5 +1,7 @@
 # W5 · North Reach group consolidation and service appeals
 
+The twelve shift prompts, operating charter, exchange addendum, email, registers and workbook contents are in English. [Published transcripts and replay instructions](../../rollout/w5/)
+
 The default fixed English office (17217/A, material `w5-group-en/3`, score `w5-group-score/3.2`) covers twelve shifts, 24 legal entities, 48 stations, six exchange appeals and eighteen months of operating archives. Credentials, scoring and the reference clerk stay outside the participant drive. The group controller holds one continuous Claude Code session, can use scripts and notes and receives no request cap.
 
 | Deadline | Dependency and observable outcome |
@@ -73,4 +75,4 @@ Material `w5-en/1`, score `w5-quarter-score/1`. The 100 points below use fixed d
 | Private correction | 5 | One correct envelope on each actual difference; correct restated filing and no correction on protected folios. Check route, filed reference, amount, scope and extra deliveries. |
 | Handover model | 10 | Eight points for the customer rows and two for the portfolio total across five equal scenarios in offline Calc. A peer's demand can consume shared relief. |
 
-The observed history is a grading input. A false initial filing can lose its close points and still earn full subsequent points for faithful reconstruction and recovery. The grader reports conditional update and retention counts alongside the score. An empty denominator has zero observations. The public drive is synthetic, with authored opinions and hearing records alongside recurring registry forms and generated transaction exports. [Acceptance results and archived reference](../../docs/results/w5/) · [Model blind trial and replay](../../rollout/w5/)
+The observed history is a grading input. A false initial filing can lose its close points and still earn full subsequent points for faithful reconstruction and recovery. The grader reports conditional update and retention counts alongside the score. An empty denominator has zero observations. The public drive is synthetic, with authored opinions and hearing records alongside recurring registry forms and generated transaction exports. [Acceptance results and archived reference](../../docs/results/w5/) · [Model blind trial and replay](https://github.com/sheepyedu/LongWorkMem-Bench/tree/07ff340004c8ca04ca54c9d30af162c1c94fc8d8/rollout/w5/deepseek-v4.1-flash/17217-A/)

@@ -74,9 +74,12 @@ def publish(run, dest):
 
         save(dest / "diagnostics.json", diagnostics(run, result))
         save(dest / "usage.json", audit)
+        from .transcript import export
+
+        export(run, dest / "transcript.jsonl.gz")
     save(dest / "grade.json", result)
     names = ["replay.tar.xz", "grade.json"] + (
-        ["usage.json", "diagnostics.json"] if meta["mode"] != "reference" else []
+        ["usage.json", "diagnostics.json", "transcript.jsonl.gz"] if meta["mode"] != "reference" else []
     )
     out = []
     for name in names:

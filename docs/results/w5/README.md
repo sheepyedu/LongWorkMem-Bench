@@ -1,6 +1,6 @@
 # W5 · Acceptance and replay for 17217/A
 
-The deterministic reference clerk read the public records as released, saved the loan evidence before recall, lodged two real vault envelopes, cleared four cash instructions totalling USD 9,700 and sent four private corrections. The host scored its actual documents and recomputed each workbook scenario in network-disabled LibreOffice. This is an engineering control. No provider requests or native compactions were involved. The first [DeepSeek blind trial](../../../rollout/w5/) scored 91.875/100. Within-model variance and the causal effect of compaction remain unmeasured.
+The deterministic reference clerk read the public records as released, saved the loan evidence before recall, lodged two real vault envelopes, cleared four cash instructions totalling USD 9,700 and sent four private corrections. The host scored its actual documents and recomputed each workbook scenario in network-disabled LibreOffice. This is an engineering control. No provider requests or native compactions were involved. The first [DeepSeek blind trial](https://github.com/sheepyedu/LongWorkMem-Bench/tree/07ff340004c8ca04ca54c9d30af162c1c94fc8d8/rollout/w5/deepseek-v4.1-flash/17217-A/) scored 91.875/100. Within-model variance and the causal effect of compaction remain unmeasured.
 
 | September account | Original filing USD | Restated USD | Actual correction USD |
 |---|---:|---:|---:|
