@@ -19,11 +19,11 @@ python -m tasks.w2.pilot /path/on/shared/volume/new-run
 python -m tasks.w2.pilot /path/on/shared/volume/new-run --replay
 ```
 
-Use an existing Docker-shared parent for the new run. Calc runs inside the image. The eight checkpoints retain the submitted out/ tree and exact host journal prefix. Replay checks their digests before applying the frozen W2 score contract. A damaged or absent participant workbook affects only its recalculation component; missing host evidence makes the replay invalid.
+Use an existing Docker-shared parent for the new run. Calc runs inside the image. All shift checkpoints retain the submitted out/ tree and exact host journal prefix. Replay checks their digests before applying the frozen W2 score contract. A damaged or absent participant workbook affects only its recalculation component; missing host evidence makes the replay invalid.
 
 [Scoring contract](scoring.md) · [Candidate design and hand-worked sample](../../docs/design/w2/) · [Rollouts](../../rollout/w2/)
 
-Alternatively, use the native Codex app-server with the same instance, business tools and eight releases. The default reasoning effort is low. A Codex login must be available on the host.
+Alternatively, use the native Codex app-server with the same instance, business tools and the same releases. The default reasoning effort is low. A Codex login must be available on the host.
 
 ```sh
 python -m tasks.w2.codex /path/on/shared/volume/new-codex-run --model gpt-6.1-terra --effort low

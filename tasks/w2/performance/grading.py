@@ -62,7 +62,7 @@ def extend(base, events, probes, issues):
     targets = expected(events)
 
     def atom(group, label, case, want, got, maximum, where):
-        ok = str(got).strip().upper() == str(want).strip().upper()
+        ok = got is not None and str(got).strip().upper() == str(want).strip().upper()
         atoms.append(
             dict(
                 group=group,
