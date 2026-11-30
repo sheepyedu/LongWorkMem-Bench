@@ -59,6 +59,8 @@ def main(run, *, model=MODEL, url=None, key=None):
                     prompt=(ticket.read_text()+"\nRead /work/ORDERS.md and /work/DELIVERY.md for the shared API and packaging contract. A preview for this order is now in /work/previews/. Deliver this order in the workspace; it will be frozen at the end of your reply.")
                     (run/"trace"/f"prompt-{stage}.txt").write_text(prompt)
                     config={"mcpServers":{"rank":{"command":sys.executable,"args":[str(HERE/"live.py"),"--serve",str(run),str(stage),name],"env":{"DOCKER_HOST":os.environ.get("DOCKER_HOST","unix:///var/run/docker.sock"),"PATH":os.environ["PATH"]}}}}
+                    if os.environ.get("LWM_DOCKER_CLI"):
+                        config["mcpServers"]["rank"]["env"]["LWM_DOCKER_CLI"] = os.environ["LWM_DOCKER_CLI"]
                     n=run_claude(run,stage,g,sid,prompt,client,config=config,context=SYSTEM,allowed=ALLOWED,first_session=stage==1)
                     snap=run/"snapshots"/f"r{stage}.tar.gz"
                     with snap.open("wb") as f:docker("exec",name,"tar","czf","-","-C","/work",".",stdout=f)

@@ -55,7 +55,7 @@ def prepare(directory):
                        check=True, env={**os.environ, "RANK_BUILDER": images["builder"]})
         hashes[name] = files(target)
     profile = dict(architecture=arch, cpu=cpu, cores=pair, images=images, hashes=hashes,
-                   dockerHost=docker("info", "-f", "{{.Name}}"))
+                   dockerScratch=os.getenv("RANK_DOCKER_SCRATCH"), dockerHost=docker("info", "-f", "{{.Name}}"))
     (directory/"profile.json").write_text(json.dumps(profile, indent=2))
 
 

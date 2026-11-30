@@ -14,6 +14,8 @@ from native_cpu import verified
 def validate(controls):
     profile = json.loads((controls/"profile.json").read_bytes())
     os.environ["RANK_IMAGE"] = profile["images"]["runtime"]
+    if profile.get("dockerScratch"):
+        os.environ["RANK_DOCKER_SCRATCH"]=profile["dockerScratch"]
     verified(controls)
     work = controls/"validation"
     work.mkdir(exist_ok=True)

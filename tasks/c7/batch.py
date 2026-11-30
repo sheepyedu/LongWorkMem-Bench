@@ -28,6 +28,8 @@ def grade(run, controls, entries, *, run_judge=True):
 
 def run(dest, controls, model, url, key):
     profile = json.loads((controls/"profile.json").read_bytes())
+    if profile.get("dockerScratch"):
+        os.environ["RANK_DOCKER_SCRATCH"]=profile["dockerScratch"]
     os.environ.update(RANK_IMAGE=profile["images"]["runtime"],
                       RANK_PARTICIPANT_IMAGE=profile["images"]["participant"])
     spec = importlib.util.spec_from_file_location("ranklab_live", LAB/"agent-run/live.py")

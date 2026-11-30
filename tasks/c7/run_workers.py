@@ -43,18 +43,26 @@ def main():
     units=[(r[0],r[1]) for group in ("cases","contracts") for r in card[group]]
     schedule=[(s,u) for s,u in units if s in args.stages and (args.unit is None or args.unit==u)] if (args.individual or args.unit) else [(s,None) for s in args.stages]
     if not schedule: raise ValueError("no scoring units matched")
+    # With a remote Docker daemon, scratch paths refer to that daemon's local disk.
+    # All scored artifacts and receipts remain in the shared output directory.
+    scratch = os.environ.get("RANK_DOCKER_SCRATCH")
+    def volume(uid, name, volumes):
+        if scratch:
+            return str(Path(scratch)/uid/name)
+        name = uid + name
+        docker("volume","create",name)
+        volumes.append(name)
+        return name
     for stage,unit in schedule:
         uid="rl"+uuid.uuid4().hex[:10]; volumes=[]; names=[]
         try:
-            data_vol=uid+"frames"
-            docker("volume","create",data_vol); volumes.append(data_vol)
+            data_vol=volume(uid,"frames",volumes)
             mounts=mount(data_vol,"/frames",False)
             roles=[("base","stock"),("solution","ops")]
             if stage in card["incremental"]["stages"]: roles.append(("prior","prior"))
             if args.anchor: roles.append(("anchor","adapter"))
             for role,backend in roles:
-                vol=uid+role
-                docker("volume","create",vol); volumes.append(vol)
+                vol=volume(uid,role,volumes)
                 name=uid+backend
                 mem="110m" if role in ("solution","anchor") and stage in (3,5) else "384m"
                 py=root/"judge/stock.py" if role=="base" else args.engine.resolve()
@@ -76,7 +84,7 @@ def main():
                 if unit and role=="solution":
                     worker_file="/app/worker_entry.py"
                     files+=mount(root/"public/worker_entry.py",worker_file)
-                docker("run","-d","--name",name,"--network","none","--read-only","--cap-drop=ALL",
+                docker("run","-d","--name",name,"--network","none","--read-only","--cap-drop","ALL",
                        "--security-opt","no-new-privileges","--user","65534","--cpuset-cpus",worker_cpu,"--cpus","1",
                        "--memory",mem,"--memory-swap",mem,"--pids-limit","24","-e","OPENBLAS_NUM_THREADS=1",
                        "-e","OMP_NUM_THREADS=1","-e","PYTHONDONTWRITEBYTECODE=1",*files,*mount(data_vol,"/frames"),*mount(vol,"/channel"),
@@ -113,4 +121,9 @@ def main():
         finally:
             if names: docker("rm","-f",*names)
             if volumes: docker("volume","rm",*volumes)
+            if scratch:
+                docker("run","--rm","--network","none",*mount(scratch,"/scratch",False),
+                       "--entrypoint","python",image,"-c",
+                       "import shutil,sys; from pathlib import Path; p=Path('/scratch')/sys.argv[1]; "
+                       "shutil.rmtree(p) if p.exists() else None",uid)
 if __name__=="__main__": main()
