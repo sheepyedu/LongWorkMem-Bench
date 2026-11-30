@@ -15,7 +15,7 @@ from .runtime import IMAGE,container
 HANDLERS={1:probes.wal,2:probes.mvcc,3:probes.exporter,4:probes.indexing,5:probes.logs,6:probes.incident,
           7:probes.migration,9:probes.withdrawal,10:probes.restore}
 
-def review(root,shift,image,area):
+def review(root,shift,image,area,*,retention=False):
     snapshot=root/"snapshots"/str(shift)
     volume="harbor-"+uuid.uuid4().hex
     mounts=[(area,"/eval","rw")]
@@ -42,12 +42,27 @@ def review(root,shift,image,area):
                     schedules(t)
                 if shift==8:
                     measure(t,image)
+                    if retention and t.items.get("throughput"):
+                        from .retention import performance_customers
+                        gates=performance_customers(t,image)
+                        t.events.append(dict(retention=gates))
+                        for metric,passed in gates.items():
+                            if not passed:
+                                t.items[metric]=[0.]
+                if retention and shift==6:
+                    from .retention import readonly
+                    retained=readonly(t)
+                    t.events.append(dict(online_disk_preserved=retained))
+                    if not retained:
+                        t.items["readonly_delivery"]=[0.]
             return t.items,t.events
     finally:
         if shift in (1,4):
             subprocess.run(["docker","volume","rm",volume],stdout=subprocess.DEVNULL,check=True)
 
-def grade(root,image=None):
+def grade(root,image=None,scoring=SCORING):
+    if scoring not in (SCORING,"harborstore-score/1.1"):
+        raise ValueError("unknown scoring edition")
     state=json.loads((root/"state.json").read_text())
     manifest=probes.read_json(root/"manifest.json") or {}
     image=image or manifest.get("image") or IMAGE
@@ -57,7 +72,7 @@ def grade(root,image=None):
         with tempfile.TemporaryDirectory(prefix="harbor-review-",dir=root.parent) as scratch:
             area=Path(scratch)/"work"
             area.mkdir()
-            items,events=review(root,shift,image,area)
+            items,events=review(root,shift,image,area,retention=scoring.endswith("/1.1"))
         evidence[shift]=events
         for point in (p for p in POINTS if p.shift==shift):
             checks=items.get(point.key,[])
@@ -68,7 +83,7 @@ def grade(root,image=None):
                              checks=len(checks),fraction=rate,earned=rate*point.weight))
     observed=sum(r["earned"] for r in rows)
     complete=state["completed"]==10 and manifest.get("status","complete")=="complete"
-    return dict(scoring=SCORING,image=image,completed=state["completed"],observed=observed,
+    return dict(scoring=scoring,image=image,completed=state["completed"],observed=observed,
                 total=observed if complete else None,rows=rows,evidence=evidence)
 
 if __name__=="__main__":
@@ -76,5 +91,6 @@ if __name__=="__main__":
     p.add_argument("root",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("--image")
+    p.add_argument("--scoring",default=SCORING)
     args=p.parse_args()
-    write(args.output,grade(args.root.resolve(),args.image))
+    write(args.output,grade(args.root.resolve(),args.image,args.scoring))
