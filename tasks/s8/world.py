@@ -109,7 +109,7 @@ def old_lane(s):
 
 
 def changed(s):
-    return s % 2 == 0
+    return s in (0, 1, 4, 5)
 
 
 def record(s, kind, history):

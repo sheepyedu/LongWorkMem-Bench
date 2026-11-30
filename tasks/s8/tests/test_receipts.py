@@ -50,7 +50,7 @@ class Receipts(unittest.TestCase):
             old = [g.tides(n, out, h) for out in (p, other)]
             g.start(49 + s)
             new = [g.tides(n, out, h) for out in (p, other)]
-            self.assertEqual(old[0] != new[0], s % 2 == 0)
+            self.assertEqual(old[0] != new[0], s in (0, 1, 4, 5))
             self.assertEqual(old[1], new[1])
 
     def test_budget_does_not_make_rounds_for_free(self):
@@ -102,7 +102,7 @@ class Receipts(unittest.TestCase):
                     b["last_tool"] = desk.seq
                     bs.append(b)
             meta = {
-                "protocol": "s8-tidal-v2",
+                "protocol": "s8-tidal-v3",
                 "history": "outlet",
                 "short": True,
                 "status": "complete",

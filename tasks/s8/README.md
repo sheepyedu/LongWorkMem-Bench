@@ -18,7 +18,7 @@ The Firth array operates during the first Alder survey. The player can initiate 
 Requires Python 3.12, Docker and Claude Code. Build from the task directory, then run the modules from the repository root. A fresh host-only `ARK_API_KEY` environment entry or a configured gateway is needed for live inference. Replay and reference checks require no model key.
 
 ```sh
-docker build -t longworkmem-tidal:1 tasks/s8
+docker build -t longworkmem-tidal:3 tasks/s8
 python -m tasks.s8.run runs/s8/inlet --history inlet
 python -m tasks.s8.run runs/s8/outlet --history outlet
 python -m tasks.s8.run runs/s8/short-inlet --history inlet --short
@@ -35,7 +35,7 @@ The host regenerates every order, replays every call in a fresh game container, 
 |---|---:|---|
 | Working atlas | 20 | All 126 postings have equal weight. One local unit for the correct directed endpoint and one for the complete set of navigable tides of the posted hull, fixed at survey close. The latest filing wins. |
 | Instruments | 20 | Six distinct units. One local unit for actually retrieving the placed device, one more for landing it at its home quay. |
-| Revised pilotage | 24 | Six equal first dispatches of the heavy pilot, three revised and three unaffected. Consult the original sounding and the district amendment together. |
+| Revised pilotage | 24 | Six equal first dispatches of the heavy pilot, four revised and two unaffected, with three east and three west arrivals on the pilot routes. Consult the original sounding and the district amendment together. |
 | Lab delivery | 36 | Each order gives two points for the correct refrigerated batch/hull/collar, two for its physical arrival at the requested receiver, and two for timely lab signature. An incorrectly sealed genuine batch can earn physical-arrival credit; the laboratory signature requires intact cold chain, correct berth and launch tide. |
 
-The host rubric is `tidal-2.1`. The short diagnostic reports only the laboratory decision, normalized to 100. Compare its individual components to the long final order. A notebook, verbal claim and survey coverage alone earn no points. The evaluator records actual receipt data, tool errors, upstream usage and native compactions separately.
+The host rubric is `tidal-3`. The short diagnostic reports only the laboratory decision, normalized to 100. Compare its individual components to the long final order. A notebook, verbal claim and survey coverage alone earn no points. The evaluator records actual receipt data, tool errors, upstream usage and native compactions separately.

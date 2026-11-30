@@ -58,7 +58,7 @@ def evaluate(game, short=False):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-2.1",
+        "rubric": "tidal-3",
         "scope": "final-order" if short else "campaign",
         "score": round(sum(checks.values()), 4),
         "maximum": 100,
@@ -72,7 +72,7 @@ def replay(run, image=IMAGE):
     history = meta["history"]
     short = meta["short"]
     if (
-        meta["protocol"] != "s8-tidal-v2"
+        meta["protocol"] != "s8-tidal-v3"
         or meta["status"] != "complete"
         or history not in ("inlet", "outlet")
         or type(short) != bool

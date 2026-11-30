@@ -130,3 +130,17 @@ class TidalTests(unittest.TestCase):
             self.assertEqual(
                 evaluate(g, True)["items"]["dispatch"][0]["points"], points
             )
+
+
+class ShortcutControls(unittest.TestCase):
+    def test_constant_lane_cannot_win_every_pilot(self):
+        from tasks.s8.world import changed, old_lane
+
+        for policy in (lambda s: "east", lambda s: "west", old_lane):
+            g = Sea("inlet")
+            for t in range(55, 61):
+                g.start(t)
+                g.operate(["trial", policy(g.s)])
+            actual = sum(g.trials.values())
+            self.assertLessEqual(actual, 3)
+        self.assertEqual(sum(changed(s) for s in range(6)), 4)

@@ -20,7 +20,7 @@ from tasks.w1.gateway import MODEL, URL, Gateway
 from .orders import CONTEXT, TOTAL, prompt, short_record
 from .world import fingerprint
 
-IMAGE = "longworkmem-tidal:1"
+IMAGE = "longworkmem-tidal:3"
 
 
 def order(t, history, short, panel):
@@ -129,7 +129,7 @@ def run(d, history, short, upstream, key):
         ["docker", "image", "inspect", "--format", "{{.Id}}", IMAGE], text=True
     ).strip()
     meta = {
-        "protocol": "s8-tidal-v2",
+        "protocol": "s8-tidal-v3",
         "history": history,
         "short": short,
         "model": MODEL,
