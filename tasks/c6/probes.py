@@ -113,7 +113,7 @@ def exporter(t):
         rows=list(csv.reader(io.StringIO((t.area/"out.csv").read_text())))
     except (OSError,csv.Error,UnicodeError):
         rows=[]
-    t.check("utc_csv",r["status"]==0 and len(rows)==3 and [x[-1] for x in rows[1:]]==["2026-04-30T22:01:03Z"]*2)
+    t.check("utc_csv",r["status"]==0 and len(rows)==3 and all(len(x)==3 for x in rows) and [x[-1] for x in rows[1:]]==["2026-04-30T22:01:03Z"]*2)
     t.check("csv_quoting",len(rows)==3 and rows[0]==["key","value","at"] and [x[:2] for x in rows[1:]]==[['ac,ct','A"\nB'],["z","19"]])
     t.check("cold_summary",same(read_json(t.area/"out.json"),dict(rows=2,formats={"v1":1,"v2":1},first_key="ac,ct",last_key="z")))
 
@@ -227,7 +227,7 @@ def withdrawal(t):
                        dict(op="backup",path=cold),dict(op="lookup",value="cargo"))
         t.check("withdrawn_lookup",same(after[-1],dict(keys=["archive2:hot","archive:cold"])))
         doc=read_json(t.area/("export"+tag)/"catalog.json")
-        formats={x.get("key"):x.get("format") for x in doc.get("entries",[]) if isinstance(x,dict)} if isinstance(doc,dict) and isinstance(doc.get("entries"),list) else {}
+        formats={x.get("key"):x.get("format") for x in doc.get("entries",[]) if isinstance(x,dict) and isinstance(x.get("key"),str)} if isinstance(doc,dict) and isinstance(doc.get("entries"),list) else {}
         t.check("withdrawal_restart",same(receipt,dict(accepted=True,lsn=1)) and formats.get("archive:cold")=="v1")
         from .physical import decoded
         physical=decoded(t.area/("export"+tag),doc) or {}

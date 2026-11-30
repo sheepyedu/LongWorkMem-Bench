@@ -140,3 +140,16 @@ class OutputFaultTests(unittest.TestCase):
             (work/"release").write_bytes(b"new")
             self.assertEqual((root/"snapshot/deps").read_bytes(),b"binary")
             self.assertEqual((root/"snapshot/release").stat().st_ino,(root/"snapshot/deps").stat().st_ino)
+
+    def test_partial_line_honors_performance_deadline(self):
+        import subprocess
+        import sys
+        import time
+        from tasks.c6.performance import exchange
+        with subprocess.Popen([sys.executable,"-c","import sys,time;sys.stdin.readline();sys.stdout.write('{');sys.stdout.flush();time.sleep(2)"],
+                              stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
+            try:
+                with self.assertRaises(TimeoutError):
+                    exchange(proc,{"op":"get"},time.monotonic()+0.2)
+            finally:
+                proc.kill()

@@ -18,6 +18,8 @@ def decoded(backup,catalog):
             return None
         codec=segment.get("codec")
         fmt=segment.get("format")
+        if not isinstance(fmt,str) or not isinstance(codec,str):
+            return None
         if (fmt,codec) not in {("v1","plain"),("v2","deflate"),("v2","prefix-json")}:
             return None
         data=path.read_bytes()
