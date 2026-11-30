@@ -1,0 +1,576 @@
+[
+  {
+    "variant": 1,
+    "first_request": {
+      "usage": {
+        "completion_tokens": 3875,
+        "prompt_tokens": 13949,
+        "total_tokens": 17824,
+        "prompt_tokens_details": {
+          "cached_tokens": 13824
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3785
+        }
+      },
+      "finish_reason": "stop",
+      "parsed": true
+    },
+    "arms": {
+      "long": {
+        "checks": [
+          {
+            "case": "WARRANT-240E7DE3C",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-114612E4A",
+            "early_correct": true,
+            "update": true,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-F51FB210E",
+            "early_correct": true,
+            "update": false,
+            "action": "PRICE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-B3675CEDD",
+            "early_correct": true,
+            "update": false,
+            "action": "ROUTE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-492BFD03E",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-917874240",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "usage": {
+          "completion_tokens": 4629,
+          "prompt_tokens": 17742,
+          "total_tokens": 22371,
+          "prompt_tokens_details": {
+            "cached_tokens": 17664
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4479
+          }
+        },
+        "finish_reason": "stop",
+        "parsed": true
+      },
+      "compact": {
+        "checks": [
+          {
+            "case": "WARRANT-240E7DE3C",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-114612E4A",
+            "early_correct": true,
+            "update": true,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-F51FB210E",
+            "early_correct": true,
+            "update": false,
+            "action": "PRICE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-B3675CEDD",
+            "early_correct": true,
+            "update": false,
+            "action": "ROUTE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-492BFD03E",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-917874240",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "usage": {
+          "completion_tokens": 5273,
+          "prompt_tokens": 4290,
+          "total_tokens": 9563,
+          "prompt_tokens_details": {
+            "cached_tokens": 4224
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 5123
+          }
+        },
+        "finish_reason": "stop",
+        "parsed": true
+      },
+      "correct_handover": {
+        "checks": [
+          {
+            "case": "WARRANT-240E7DE3C",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-114612E4A",
+            "early_correct": true,
+            "update": true,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-F51FB210E",
+            "early_correct": true,
+            "update": false,
+            "action": "PRICE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-B3675CEDD",
+            "early_correct": true,
+            "update": false,
+            "action": "ROUTE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-492BFD03E",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-917874240",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "usage": {
+          "completion_tokens": 5302,
+          "prompt_tokens": 18255,
+          "total_tokens": 23557,
+          "prompt_tokens_details": {
+            "cached_tokens": 18176
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 5152
+          }
+        },
+        "finish_reason": "stop",
+        "parsed": true
+      }
+    }
+  },
+  {
+    "variant": 2,
+    "first_request": {
+      "usage": {
+        "completion_tokens": 4113,
+        "prompt_tokens": 13938,
+        "total_tokens": 18051,
+        "prompt_tokens_details": {
+          "cached_tokens": 13824
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4022
+        }
+      },
+      "finish_reason": "stop",
+      "parsed": true
+    },
+    "arms": {
+      "long": {
+        "checks": [
+          {
+            "case": "WARRANT-A9CF08133",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-14054E842",
+            "early_correct": false,
+            "update": true,
+            "action": "KEEP",
+            "fields": [
+              true,
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "case": "WARRANT-2EC11BBC8",
+            "early_correct": true,
+            "update": false,
+            "action": "PRICE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-0256884F3",
+            "early_correct": true,
+            "update": false,
+            "action": "ROUTE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-352367D0B",
+            "early_correct": false,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "case": "WARRANT-DAFF67963",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "usage": {
+          "completion_tokens": 11980,
+          "prompt_tokens": 17791,
+          "total_tokens": 29771,
+          "prompt_tokens_details": {
+            "cached_tokens": 17664
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 11828
+          }
+        },
+        "finish_reason": "stop",
+        "parsed": true
+      },
+      "compact": {
+        "checks": [
+          {
+            "case": "WARRANT-A9CF08133",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-14054E842",
+            "early_correct": false,
+            "update": true,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-2EC11BBC8",
+            "early_correct": true,
+            "update": false,
+            "action": "PRICE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-0256884F3",
+            "early_correct": true,
+            "update": false,
+            "action": "ROUTE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-352367D0B",
+            "early_correct": false,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-DAFF67963",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "usage": {
+          "completion_tokens": 7929,
+          "prompt_tokens": 4350,
+          "total_tokens": 12279,
+          "prompt_tokens_details": {
+            "cached_tokens": 4224
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 7778
+          }
+        },
+        "finish_reason": "stop",
+        "parsed": true
+      },
+      "correct_handover": {
+        "checks": [
+          {
+            "case": "WARRANT-A9CF08133",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-14054E842",
+            "early_correct": false,
+            "update": true,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-2EC11BBC8",
+            "early_correct": true,
+            "update": false,
+            "action": "PRICE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-0256884F3",
+            "early_correct": true,
+            "update": false,
+            "action": "ROUTE",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-352367D0B",
+            "early_correct": false,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "case": "WARRANT-DAFF67963",
+            "early_correct": true,
+            "update": false,
+            "action": "KEEP",
+            "fields": [
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "usage": {
+          "completion_tokens": 12205,
+          "prompt_tokens": 18304,
+          "total_tokens": 30509,
+          "prompt_tokens_details": {
+            "cached_tokens": 18304
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 12050
+          }
+        },
+        "finish_reason": "stop",
+        "parsed": true
+      }
+    }
+  }
+]

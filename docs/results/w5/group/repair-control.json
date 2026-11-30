@@ -1,0 +1,21 @@
+{
+  "score": 99.3333,
+  "failed": [
+    {
+      "group": "exchange original",
+      "case": "EXHIBIT-F89C199D4",
+      "maximum": 0.6666666666666666,
+      "earned": 0,
+      "expected": [
+        "ENTITY-18E1A5B60",
+        "ENTITY-2BA0C52F0",
+        2120
+      ],
+      "observed": [
+        "ENTITY-18E1A5B60",
+        "ENTITY-2BA0C52F0",
+        2540
+      ]
+    }
+  ]
+}

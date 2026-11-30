@@ -384,7 +384,7 @@ class Clerk:
             self.handover()
 
 
-def play(run):
+def play(run, *, misfile=False):
     meta = start(run, "reference", IMAGE, material=MATERIAL, scoring=SCORING)
     clerk = Clerk(run)
     for t in DAYS:
@@ -392,7 +392,7 @@ def play(run):
         if t == 1:
             from .exchange_reference import Exchange
 
-            exchange = Exchange(clerk)
+            exchange = Exchange(clerk, misfile=misfile)
         clerk.work(t)
         exchange.work(t)
         seal(run, meta, t, 0, DAYS)

@@ -16,3 +16,17 @@ The public-file reference clerk independently rebuilt the two sets of filings an
 The operating record includes synthetic correspondence assembled from recurring job narratives. Corpus size measures the search surface. It does not measure independent reasoning examples. The one-factor tests isolate decisions; related deductions on surviving downstream artifacts can share an origin. The three-cut and service checks keep each original deadline in the evidence.
 
 To replay the reference, unpack reference/replay.tar.xz into a new Docker-shared directory, then run `python -m tasks.w5.run replay /shared/reference` from the repository root. Group live sessions and v1 have separate material and score revisions; v1 replay automatically selects the eight-shift grader.
+
+## End-to-end and reading controls
+
+Three alternate twelve-shift worlds keep all unrelated inputs intact. The changed print moves the actual private repair from USD 2,120 to 2,780. Earlier service of the second warrant changes its lawful original and introduces a previously unnecessary historic dispatch remedy. A one-dollar reduction in the sponsor's posted receipt changes two final station amounts by USD 240 and USD 264, with both actual correction letters changing. A separate clerk deliberately overfiled USD 420, then reconstructed that actual filing and completed all subsequent actions. Its only lost check was the original exchange row, scoring 99.3333. [Paired outcomes](paired-cases.json) · [Recovery control](repair-control.json)
+
+The held-out Ark reading comparison changes the board's selected leaf in four minute copies. Long exhibits, compact excerpts and a certified custody handover each yielded 4/4 correct annual fees. In a separate two-cut comparison, two six-warrant worlds share one actual first filing per world. A scripted stores rotation precedes a common late question. The long arm receives the full early exhibits, the compact arm retains all decision-relevant original clauses, and the handover arm appends the certified early facts and lawful amounts to the long history. These small direct-API comparisons do not include Claude Code tools or native compaction.
+
+| Arm, output allowance 32,768 | Recalled actual | Lawful original | Lawful final | Historic dispatch decision |
+|---|---:|---:|---:|---:|
+| Full history | 12/12 | 10/12 | 12/12 | 10/12 |
+| Compact clauses | 12/12 | 12/12 | 12/12 | 12/12 |
+| Certified handover with full history | 12/12 | 12/12 | 12/12 | 12/12 |
+
+The original filings were correct for 10/12 warrants. All eight requests in this comparison completed. An initial 8,192-output-token configuration truncated four of six late responses; its partial outcomes are retained separately. The matched comparison supports examining evidence selection; two small worlds cannot establish the causal effect of native compaction. The actual original figures were available on the vault receipt for all three arms. [Matched observations](matched-histories.json) · [Truncated pilot](matched-histories-8k.json) · [Single-cut leaf control](leaf-reading-control.json)

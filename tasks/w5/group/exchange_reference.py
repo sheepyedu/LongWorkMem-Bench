@@ -7,7 +7,8 @@ import re
 
 
 class Exchange:
-    def __init__(self, clerk):
+    def __init__(self, clerk, *, misfile=False):
+        self.misfile = misfile
         self.clerk = clerk
         root = clerk.root
         self.contract = {
@@ -87,11 +88,14 @@ class Exchange:
         if t == 4:
             self.orders = read(day / "Exchange signed joint schedule.csv")
             self.first = self.amounts(30, 30)
+            self.as_filed = {k: v[0] for k, v in self.first.items()}
+            if self.misfile:
+                self.as_filed[self.reg[0]["docket"]] += 420
             table(
                 out / "exchange.csv",
                 "docket,dock_holder,remote_holder,amount",
                 [
-                    (k, v[3], self.contract[k]["remote_holder"], v[0])
+                    (k, v[3], self.contract[k]["remote_holder"], self.as_filed[k])
                     for k, v in self.first.items()
                 ],
             )
@@ -135,9 +139,9 @@ class Exchange:
                         k,
                         v[0],
                         self.receipt,
-                        v[0],
+                        self.as_filed[k],
                         self.final[k][0],
-                        self.final[k][0] - v[0],
+                        self.final[k][0] - self.as_filed[k],
                         self.repairs.get(k, "NONE"),
                     )
                     for k, v in self.first.items()
@@ -172,7 +176,7 @@ class Exchange:
                         f'=IF(E{j}="AUTO",IF(Planning!B$51>={switch},"{c["new_holder"]}","{c["old_holder"]}"),E{j})',
                         c["remote_holder"],
                         f"={base}+4*C{j}*MIN({cap['quarterly_cap']},ROUNDUP(MAX(0,B{j}-D{j}-{sv['borrowed']})/{cap['purchase_unit']},0)*{cap['unit_fee']})",
-                        f"=H{j}-{self.first[k][0]}",
+                        f"=H{j}-{self.as_filed[k]}",
                         f'=IF(I{j}=0,"NONE","{r["invoice_desk"]}")',
                         self.receipt,
                     ]

@@ -17,7 +17,7 @@ def call(folder, label, messages):
         answer = json.loads(dest.read_text())
     else:
         body = json.dumps(
-            dict(model=MODEL, messages=messages, max_tokens=8192, stream=False)
+            dict(model=MODEL, messages=messages, max_tokens=32768, stream=False)
         ).encode()
         req = urllib.request.Request(
             URL,
@@ -35,7 +35,15 @@ def call(folder, label, messages):
         data = json.loads(re.search(r"\{.*\}", txt, re.S)[0])
     except (ValueError, TypeError):
         data = {}
-    return data, txt, answer["usage"]
+    return (
+        data,
+        txt,
+        dict(
+            usage=answer["usage"],
+            finish_reason=answer["choices"][0]["finish_reason"],
+            parsed=bool(data),
+        ),
+    )
 
 
 def trial(folder, variant):
@@ -124,8 +132,8 @@ def trial(folder, variant):
                     ],
                 )
             )
-        groups[label] = dict(checks=checks, usage=usage)
-    return dict(variant=variant, first_usage=u, arms=groups)
+        groups[label] = dict(checks=checks, **usage)
+    return dict(variant=variant, first_request=u, arms=groups)
 
 
 if __name__ == "__main__":
