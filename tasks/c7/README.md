@@ -1,4 +1,4 @@
-# C6 · RankLab
+# C7 · RankLab
 
 An inspection line uses SciPy 1.15.3 rank filters. Across five English work orders, the agent maintains a single checkout and ships five independently buildable releases. The final order supplies only a camera, manufacture lot and corrections. Fulfilling it requires the profile signed in earlier orders and the later partial withdrawal.
 
@@ -29,7 +29,7 @@ Both commands require their respective authenticated CLI. Each starts a separate
 
 ## Grade and replay
 
-Use absolute Docker-shared paths. For a new run, rebuild all five snapshots first. For a published run, extract its five release bundles as described in the [rollout index](../../rollout/c6/README.md).
+Use absolute Docker-shared paths. For a new run, rebuild all five snapshots first. For a published run, extract its five release bundles as described in the [rollout index](../../rollout/c7/README.md).
 
 ```sh
 RUN=/absolute/path/to/completed-run

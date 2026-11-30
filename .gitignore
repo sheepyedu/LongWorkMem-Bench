@@ -5,5 +5,5 @@ __pycache__/
 
 /rollout/*/*/
 
-!/rollout/c6/deepseek41f-claudecode-01/
-!/rollout/c6/gpt61terra-codex-01/
+!/rollout/c7/deepseek41f-claudecode-01/
+!/rollout/c7/gpt61terra-codex-01/

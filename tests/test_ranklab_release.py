@@ -6,7 +6,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TASK = ROOT / "tasks/c6"
+TASK = ROOT / "tasks/c7"
 
 
 class RankLabRelease(unittest.TestCase):
@@ -22,7 +22,7 @@ class RankLabRelease(unittest.TestCase):
         card = json.loads((TASK / "judge/scorecard.json").read_text())
         units = {(row[0], row[1]) for group in ("cases", "contracts") for row in card[group]}
         for run_id in ("deepseek41f-claudecode-01", "gpt61terra-codex-01"):
-            run = ROOT / "rollout/c6" / run_id
+            run = ROOT / "rollout/c7" / run_id
             manifest = json.loads((run / "manifest.json").read_text())
             score = 0
             names = []

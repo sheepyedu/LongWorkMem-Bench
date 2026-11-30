@@ -1,4 +1,4 @@
-# C6 · RankLab paired trial
+# C7 · RankLab paired trial
 
 | Model and harness | R1 /12 | R2 /20 | R3 /22 | R4 /22 | R5 /24 | Total /100 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -9,7 +9,7 @@ Each directory contains five English user-visible transcripts, five independent 
 
 Both agents passed all 20 behavior checks and returned correct outputs in all 15 timed groups. Most of the efficiency gap came from tiled execution and historical replay. DeepSeek underwent three native compactions and one authorized interruption of a self-selected 32 MiB probe. Its session continued. A grader socket startup failure required three outstanding R4 behavior checks to be scored on the original release. Terra recorded zero compactions. A single paired trial cannot estimate repeated-run variance or isolate memory effects from engineering skill.
 
-To replay, build the runtime from the [task instructions](../../tasks/c6/README.md). Set RELEASES to an absolute path to one published run and WORK to an empty Docker-shared directory. From tasks/c6 run:
+To replay, build the runtime from the [task instructions](../../tasks/c7/README.md). Set RELEASES to an absolute path to one published run and WORK to an empty Docker-shared directory. From tasks/c6 run:
 
 ```sh
 mkdir -p "$WORK/calibration"
