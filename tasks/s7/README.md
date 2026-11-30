@@ -82,3 +82,5 @@ Run `python -m tasks.s7.formal rollout/s7/ark-flash/NEW-RUN --assets .claude-man
 Run `python -m tasks.s7.audit RUN --assets .claude-manager/resources/s7` to audit its private provider exchanges and native events, reconcile accepted tool calls, verify the SQLite replay, and compare original v1 grading with the labelled 1.1 offline format review. The review accepts a small set of chapter-specific aliases (including “eight” and “Precinct 57”) and keeps the frozen submission intact. The trial measures the published casebook-1 questions.
 
 District inquiry edition 2 is available with `--district-v2` in both seats. See `DISTRICT.md` for the hearing, editable notebook and sealed review forms.
+
+The third district edition and native Codex Terra seat are documented in `DISTRICT.md`.
