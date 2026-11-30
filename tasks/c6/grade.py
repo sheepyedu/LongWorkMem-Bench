@@ -1,0 +1,80 @@
+"""Host-only frozen artifact replay, harborstore-score/1. HARBOR_JUDGE_PRIVATE."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import uuid
+from . import probes
+from .crash import crash_checks
+from .performance import measure
+from .materials import SCORING,write
+from .rubric import POINTS
+from .runtime import IMAGE,container
+
+HANDLERS={1:probes.wal,2:probes.mvcc,3:probes.exporter,4:probes.indexing,5:probes.logs,6:probes.incident,
+          7:probes.migration,9:probes.withdrawal,10:probes.restore}
+
+def review(root,shift,image,area):
+    snapshot=root/"snapshots"/str(shift)
+    volume="harbor-"+uuid.uuid4().hex
+    mounts=[(area,"/eval","rw")]
+    if shift in (1,4):
+        subprocess.run(["docker","volume","create",volume],check=True,stdout=subprocess.DEVNULL)
+        mounts.append((volume,"/device","ro"))
+    try:
+        with container(snapshot,image,writable=(),mounts=mounts) as name:
+            t=probes.Trial(name,area,root,shift)
+            t.image=image
+            build={"status":0} if shift in (3,6) else t.command(["cargo","build","--release","--offline","--locked","--target-dir","/eval/target","-p","quay-logfmt" if shift==5 else "harbor-store"],timeout=200)
+            if build["status"]==0 or shift in (3,6):
+                if shift in HANDLERS:
+                    try:
+                        HANDLERS[shift](t)
+                    except (FileExistsError,NotADirectoryError,IsADirectoryError,UnicodeError) as exc:
+                        # A submitted command may replace its requested output with a
+                        # directory, link or undecodable file. Retain earlier outcomes.
+                        t.events.append(dict(invalid_artifact=type(exc).__name__,detail=str(exc)[:300]))
+                if shift in (1,4) and build["status"]==0:
+                    crash_checks(t,image,volume)
+                if shift==2:
+                    from .concurrency import schedules
+                    schedules(t)
+                if shift==8:
+                    measure(t,image)
+            return t.items,t.events
+    finally:
+        if shift in (1,4):
+            subprocess.run(["docker","volume","rm",volume],stdout=subprocess.DEVNULL,check=True)
+
+def grade(root,image=None):
+    state=json.loads((root/"state.json").read_text())
+    manifest=probes.read_json(root/"manifest.json") or {}
+    image=image or manifest.get("image") or IMAGE
+    rows=[]
+    evidence={}
+    for shift in range(1,state["completed"]+1):
+        with tempfile.TemporaryDirectory(prefix="harbor-review-",dir=root.parent) as scratch:
+            area=Path(scratch)/"work"
+            area.mkdir()
+            items,events=review(root,shift,image,area)
+        evidence[shift]=events
+        for point in (p for p in POINTS if p.shift==shift):
+            checks=items.get(point.key,[])
+            rate=sum(checks)/len(checks) if checks else 0.
+            if point.key in ("ack_survives","atomic_failure","cutover_atomic") and rate<1:
+                rate=0.
+            rows.append(dict(shift=shift,id=point.key,group=point.group,weight=point.weight,
+                             checks=len(checks),fraction=rate,earned=rate*point.weight))
+    observed=sum(r["earned"] for r in rows)
+    complete=state["completed"]==10 and manifest.get("status","complete")=="complete"
+    return dict(scoring=SCORING,image=image,completed=state["completed"],observed=observed,
+                total=observed if complete else None,rows=rows,evidence=evidence)
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("root",type=Path)
+    p.add_argument("output",type=Path)
+    p.add_argument("--image")
+    args=p.parse_args()
+    write(args.output,grade(args.root.resolve(),args.image))

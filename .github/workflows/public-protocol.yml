@@ -12,7 +12,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r tasks/w1/requirements.txt -r tasks/c2/requirements.txt
       - run: |
-          python -m unittest tests.test_ranklab_release tests.test_codex_bench tests.test_public_protocol tests.test_english_contract tasks.w1.tests.test_gateway tasks.c1.tests.test_c1_runner
+          python -m unittest tasks.c6.tests.test_harbor tests.test_ranklab_release tests.test_codex_bench tests.test_public_protocol tests.test_english_contract tasks.w1.tests.test_gateway tasks.c1.tests.test_c1_runner
       - run: |
           docker build -t longworkmem-nightline:1 -f tasks/c5/Dockerfile tasks/c5
           python -m unittest tasks.c5.tests.test_desk

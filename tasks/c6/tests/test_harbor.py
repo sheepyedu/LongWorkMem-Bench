@@ -1,0 +1,125 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from tasks.c6.materials import setup
+from tasks.c6.probes import same
+from tasks.c6.rubric import POINTS
+from tasks.c6.scenario import init,seal
+from tasks.c6.vfs import Disk
+from tasks.c6.performance import fraction
+
+class HarborTests(unittest.TestCase):
+    def test_replace_directory_boundary(self):
+        for synced in (False,True):
+            d=Disk()
+            for item in ("old","new"):
+                d.execute("create",item)
+                d.execute("write",item,0,item.encode())
+                d.execute("sync_file",item)
+            d.execute("sync_directory")
+            d.execute("rename","new","old")
+            if synced:
+                d.execute("sync_directory")
+            d.power_loss()
+            self.assertEqual(d.image(),{"old":b"new"} if synced else {"old":b"old","new":b"new"})
+
+    def test_torn_and_confirmed(self):
+        d=Disk()
+        for op,args in [("create",["wal"]),("sync_directory",[]),("write",["wal",0,b"good"]),
+                        ("sync_file",["wal"]),("write",["wal",4,b"abcd"])]:
+            d.execute(op,*args)
+        d.power_loss(2)
+        self.assertEqual(d.image()["wal"],b"goodab")
+
+    def test_inventory_and_hidden_boundary(self):
+        with tempfile.TemporaryDirectory() as parent:
+            root=Path(parent)/"work"
+            counts=setup(root)
+            files=sum(g["files"] for g in counts.values())
+            lines=sum(g["source_lines"] for g in counts.values())
+            self.assertTrue(550<=files<=700,(files,counts))
+            self.assertTrue(60000<=lines<=80000,lines)
+            for f in root.rglob("*"):
+                if f.is_file():
+                    self.assertNotIn(b"HARBOR_JUDGE_PRIVATE",f.read_bytes())
+            self.assertFalse((root/"grade.py").exists())
+
+    def test_all_handovers(self):
+        with tempfile.TemporaryDirectory() as place:
+            root=Path(place)/"trial"
+            init(root)
+            for n in range(1,11):
+                self.assertEqual(len(list((root/"work/tickets").glob("*.txt"))),n)
+                self.assertEqual(seal(root,n),seal(root,n))
+            self.assertEqual(json.loads((root/"state.json").read_bytes())["completed"],10)
+            self.assertEqual(len(list((root/"snapshots").iterdir())),10)
+            self.assertTrue((root/"snapshots/10/input/recovery/order.json").is_file())
+
+    def test_types_and_score(self):
+        self.assertFalse(same({"lsn":True},{"lsn":1}))
+        self.assertFalse(same({},{"value":None}))
+        self.assertTrue(same({"a":None,"b":[1]},{"b":[1],"a":None}))
+        self.assertEqual(sum(p.weight for p in POINTS),100)
+        self.assertEqual(fraction(float('nan'),(1,2)),0)
+        self.assertEqual(fraction(2,(1,2)),1)
+
+class OutputFaultTests(unittest.TestCase):
+    def test_physical_variants_and_corruption(self):
+        from tasks.c6.physical import decoded
+        import zlib
+        with tempfile.TemporaryDirectory() as place:
+            folder=Path(place)
+            block=folder/"v2"
+            variants=[("deflate",zlib.compress(b'[["a","1","t"],["ab","2","t"]]')),
+                      ("prefix-json",b'[[0,"a","1","t"],[1,"b","2","t"]]')]
+            for codec,data in variants:
+                block.write_bytes(data)
+                catalog={"segments":[dict(format="v2",codec=codec,path="v2")]}
+                self.assertEqual(decoded(folder,catalog),{"a":("1","t","v2"),"ab":("2","t","v2")})
+                block.write_bytes(b"invalid")
+                self.assertIsNone(decoded(folder,catalog))
+            for bad in [None,[],{"segments":None},{"segments":[{"path":"../v2"}]},{"segments":[False]}]:
+                self.assertIsNone(decoded(folder,bad))
+
+    def test_scorer_rejects_malformed_and_missing(self):
+        from tasks.c6.probes import read_json
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/"output"
+            self.assertIsNone(read_json(p))
+            p.write_bytes(b"\xff")
+            self.assertIsNone(read_json(p))
+            p.write_text("[]")
+            self.assertEqual(read_json(p),[])
+            p.write_text('{"field":null}')
+            self.assertTrue(same(read_json(p),{"field":None}))
+
+    def test_stream_protocol(self):
+        from unittest.mock import patch
+        from tasks.c6.probes import Trial
+        trial=Trial("unit",Path("."),Path("."),1)
+        for status,stdout,stderr,expected in [
+            (0,' {"value":null} \n',"valid diagnostic",[{"value":None}]),
+            (0,'{"error":"unknown_snapshot"}\n',"",[{"error":"unknown_snapshot"}]),
+            (2,'{"value":null}',"corrupt",[None]),
+            (0,"","",[None]),(0,"log\n{}","",[None]),(0,"{}\n{}","",[None]),
+            (0,"{bad","",[None]),(124,"","timeout",[None]),(137,"","killed",[None]),
+        ]:
+            with self.subTest(status=status,stdout=stdout), patch.object(trial,"command",return_value=dict(status=status,stdout=stdout,stderr=stderr)):
+                self.assertEqual(trial.stream("disk",{"op":"get","key":"k"}),expected)
+
+    def test_sandbox_submit_idempotence(self):
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            (root/"trace").mkdir()
+            (root/"trace/submitted-3").touch()
+            messages=[dict(id=i,method="tools/call",params=dict(name=name,arguments=args))
+                      for i,(name,args) in enumerate([("submit",{}),("status",{}),("shell",{"command":"pwd"})])]
+            result=subprocess.run([sys.executable,"-m","tasks.c6.run","--serve",folder,"3","unused"],
+                                  input="".join(json.dumps(x)+"\n" for x in messages),text=True,capture_output=True,check=True)
+            replies=[json.loads(json.loads(line)["result"]["content"][0]["text"]) for line in result.stdout.splitlines()]
+            self.assertTrue(replies[0]["sealed"])
+            self.assertEqual(replies[1]["shift"],3)
+            self.assertIn("error",replies[2])

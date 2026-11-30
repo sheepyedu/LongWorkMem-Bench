@@ -1,0 +1,121 @@
+"""Run one persistent, offline Claude Code HarborStore league."""
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import uuid
+from tasks.w1.claude import run_claude
+from tasks.w1.gateway import Gateway,MODEL
+from tasks.w1.office import tool
+from .materials import HERE,MATERIAL,SCORING,write,inventory
+from .runtime import IMAGE,container,execute
+from .scenario import init,seal
+from .tickets import TICKETS
+
+TOOLS=[tool("shell","Run a shell command in the offline Harbor platform checkout.",{"command":"Shell command"}),
+       tool("status","Read current shift and handover status.",{}),
+       tool("submit","Irrevocably seal this shift when ready.",{})]
+ALLOWED={"mcp__harbor__"+t["name"] for t in TOOLS}
+CONTEXT=("You operate the Harbor platform in a persistent offline desk. Use only the supplied Harbor tools. "
+         "Read HANDBOOK.md, the current ticket and deployed sources. Implement and test the work. "
+         "Use submit when ready to hand over. Later tickets arrive in subsequent user turns.")
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+def serve(root,shift,name):
+    state=root/"trace"/f"submitted-{shift}"
+    for line in sys.stdin:
+        msg=json.loads(line)
+        if "id" not in msg:
+            continue
+        method=msg["method"]
+        if method=="initialize":
+            result=dict(protocolVersion=msg["params"]["protocolVersion"],capabilities=dict(tools={}),
+                        serverInfo=dict(name="harbor",version=MATERIAL))
+        elif method=="tools/list":
+            result={"tools":TOOLS}
+        elif method=="tools/call":
+            call=msg["params"]["name"]
+            args=msg["params"].get("arguments",{})
+            if call=="status" and not args:
+                value=dict(shift=shift,sealed=state.exists(),ticket=f"tickets/{shift:02}.txt")
+            elif call=="submit" and not args:
+                if not state.exists():
+                    subprocess.run(["docker","pause",name],check=True,stdout=subprocess.DEVNULL)
+                    state.touch()
+                value=dict(shift=shift,sealed=True)
+            elif call=="shell" and not state.exists() and set(args)=={"command"} and isinstance(args["command"],str):
+                value=execute(name,["sh","-c",args["command"]],timeout=240)
+            else:
+                value=dict(error="unavailable operation")
+            with (root/"trace"/f"tools-{shift}.jsonl").open("a") as stream:
+                stream.write(json.dumps(dict(at=now(),call=call,args=args,result=value))+"\n")
+            result=dict(content=[dict(type="text",text=json.dumps(value))])
+        else:
+            result={}
+        print(json.dumps(dict(jsonrpc="2.0",id=msg["id"],result=result)),flush=True)
+
+def run(root):
+    init(root)
+    image=subprocess.check_output(["docker","image","inspect",IMAGE,"-f","{{.Id}}"],text=True).strip()
+    from .legacy import build
+    build(root/"work",image)
+    import hashlib
+    listing={}
+    for file in sorted((root/"work").rglob("*")):
+        if file.is_file():
+            with file.open("rb") as stream:
+                listing[str(file.relative_to(root/"work"))]=hashlib.file_digest(stream,"sha256").hexdigest()
+    write(root/"public-files.json",listing)
+    write(root/"inventory.json",inventory(root/"work"))
+    sid=str(uuid.uuid4())
+    manifest=dict(material=MATERIAL,scoring=SCORING,image=image,model=MODEL,harness="Claude Code",
+                  checkout_sha256=hashlib.sha256((root/"public-files.json").read_bytes()).hexdigest(),
+                  cli=subprocess.check_output(["claude","--version"],text=True).strip(),session=sid,
+                  revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip(),
+                  started_at=now(),status="running",turns=[])
+    write(root/"manifest.json",manifest)
+    (root/"work/target").mkdir(exist_ok=True)
+    try:
+        with tempfile.TemporaryDirectory(prefix="harbor-client-") as place, Gateway(
+            os.environ["ARK_API_KEY"],root,model=MODEL,allowed=ALLOWED,timeout=600,
+            private_markers=("HARBOR_JUDGE_PRIVATE","tasks/c6/grade.py","tasks/c6/reference")) as gateway:
+            client=Path(place)
+            (client/"desk").mkdir()
+            with container(root/"work",image) as name:
+                for shift in range(1,len(TICKETS)+1):
+                    config={"mcpServers":{"harbor":dict(command=sys.executable,
+                       args=["-m","tasks.c6.run","--serve",str(root),str(shift),name],
+                       env=dict(PYTHONPATH=str(HERE.parents[1]),DOCKER_HOST=os.environ.get("DOCKER_HOST","unix:///var/run/docker.sock")))}}
+                    prompt=f"Shift {shift}. Open tickets/{shift:02}.txt. Complete the requested handover."
+                    (root/"trace"/f"prompt-{shift}.txt").write_text(prompt)
+                    calls=run_claude(root,shift,gateway,sid,prompt,client,config=config,context=CONTEXT,
+                                     allowed=ALLOWED,first_session=shift==1)
+                    if not (root/"trace"/f"submitted-{shift}").exists():
+                        subprocess.run(["docker","pause",name],check=True,stdout=subprocess.DEVNULL)
+                    receipt=seal(root,shift)
+                    subprocess.run(["docker","unpause",name],check=True,stdout=subprocess.DEVNULL)
+                    manifest["turns"].append(dict(shift=shift,calls=calls,receipt=receipt,at=now(),
+                        explicit_submit=(root/"trace"/f"submitted-{shift}").exists()))
+                    write(root/"manifest.json",manifest)
+                    print(shift,calls,flush=True)
+        manifest["status"]="complete"
+    except BaseException:
+        manifest["status"]="error"
+        raise
+    finally:
+        manifest["ended_at"]=now()
+        write(root/"manifest.json",manifest)
+
+if __name__=="__main__":
+    if sys.argv[1:2]==["--serve"]:
+        serve(Path(sys.argv[2]),int(sys.argv[3]),sys.argv[4])
+    else:
+        parser=argparse.ArgumentParser(description=__doc__)
+        parser.add_argument("root",type=Path)
+        run(parser.parse_args().root.resolve())

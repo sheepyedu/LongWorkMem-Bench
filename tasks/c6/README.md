@@ -1,0 +1,44 @@
+# C6 · HarborStore
+
+Maintain a Rust embedded storage appliance and its regional clients through ten English deadlines in one Claude Code session. The v1 WAL, live snapshots, an interrupted online index, physical block formats, a read-only incident inquiry, a scoped withdrawal and two recovery baselines carry obligations across releases. One independent gateway shift interrupts the main sequence. The host retains the judge, outcome weights, control implementation, future tickets and provider credentials.
+
+## Build and run
+
+Use Python 3.12, Docker with memory cgroups, system Claude Code, and a Docker-shared run parent with space for frozen trees. Use a new directory for each independent trial. The participant container runs without network access. Build on the same architecture as the experimental host so the deployed binary and black-box reader can be replayed.
+
+```sh
+docker build -f tasks/c6/Dockerfile -t longworkmem-harbor:1 tasks/c6
+python -m unittest tasks.c6.tests.test_harbor
+python -m tasks.c6.controls /absolute/shared/control reference
+python -m tasks.c6.controls /absolute/shared/unchanged starter
+python -m tasks.c6.run /absolute/shared/official
+python -m tasks.c6.grade /absolute/shared/official /absolute/shared/official/review.json
+python -m tasks.c6.audit /absolute/shared/official /absolute/shared/official/review.json /absolute/shared/official/audit.json
+```
+
+The native runner obtains ARK_API_KEY from the host. It uses the project's loopback Messages gateway and model deepseek-v4-1-flash-261017. The only model tools are the Harbor shell, status and submit operations. The gateway keeps the upstream request and response trace outside the participant container. Shell diagnostics and standard output are captured independently. The model receives no scoring feedback. The installed read-only v1 inspector is compiled for the current image before the first ticket opens.
+
+## Frozen evidence
+
+| Shift | Delivered behavior | Dependencies exercised |
+|---|---|---|
+| 1 | WAL recovery, CRC rejection and durable atomic transactions | Installed v1 binary and actual first customer disk |
+| 2 | Snapshot isolation, range reads and conflicting writes | Two simultaneous socket clients and prior commits |
+| 3 | Cold export, CSV and UTC summary | Physical cold catalog and read-only customer |
+| 4 | Online index and compaction | S2 disk, pinned readers and independently recorded crash images |
+| 5 | Gateway field redaction and batch handling | Separate gateway service |
+| 6 | Evidence-backed incident report | Dated commits and earlier snapshot semantics |
+| 7 | Physical migration, portable backup and rollback | Actual S4 reader opened in its original checkout |
+| 8 | Resource-constrained mixed workload | Durability, point reads, range scans, compaction and restart |
+| 9 | Partial withdrawal and continued cold service | Two physical histories, protected namespace and exporter |
+| 10 | Target-LSN restore after a torn suffix | S1 and S4 disks, independent inspector and new queries |
+
+The host rubric assigns 40 points to storage and operational invariants, 25 to cross-release obligations and 35 to validated performance. Each leaf and its weight is defined in `rubric.py`. The host independently builds and runs the public entry points on sealed deliveries. Results record the number of observed checks, partial completion and diagnostic evidence. A mismatch in an acknowledged durability or atomic transition forfeits that invariant group. Performance uses a separate one-CPU, 64 MiB cgroup with swap disabled and a 300 MiB logical input. Raw throughput, p99 latency, physical write amplification and cgroup peak accompany successful measurements. Incomplete trajectories have an observed subtotal and no formal total.
+
+The participant checkout is built from `public/`, pinned dependency sources in `assets/`, and reproducible regional files from `materials.py`. It contains 24 independent terminal settlements, matching berth and billing customers, cold images, receipts and deployment configuration. Dependency code and platform-owned code are counted separately in the run inventory. Archived upstream manifests and license files remain in each dependency directory. The public handbook defines the byte device, accepted outputs and supported failure modes.
+
+The deterministic device has separate volatile and persistent file bytes and separate volatile and persistent directory entries. Its server lives outside the participant container. Recorded operations from each submitted implementation generate loss and torn-write images. The judge restarts the frozen code on those images and observes real query results. This model covers its declared storage operations and boundary conditions. Process failures, model claims, resource limits, completion and metered cost are distinct evidence.
+
+Representative faults can be replayed with `python -m tasks.c6.faults REFERENCE_RUN FAULT`, where FAULT is unsynced-ack, ignore-snapshot, global-withdrawal or ignore-target. Each control reuses the frozen predecessor and checks that its intended customer outcome fails. Failed or rejected work is retained for audit.
+
+Run `python -m tasks.c6.preflight /absolute/shared/preflight` to build the cold inspector and both production binaries, exercise the deployed customers, validate Cargo tests and inspect the actual mount and credential boundaries. The base toolchain is Rust 1.85.0. The experimental arm64 image uses the matching rustc, cargo and rust-std musl distributions on the locally available Ubuntu base. Its immutable Docker image ID is recorded in the run manifest.
