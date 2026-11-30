@@ -73,7 +73,11 @@ def main():
     with ThreadingHTTPServer(("127.0.0.1", 0), Forward) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         # run_claude starts turns sequentially. The preceding direct turn has exited.
-        (root / f"migrated-{parent}-{identity[1]}").touch()
+        marker = root / f"migrated-{parent}-{identity[1]}"
+        try:
+            marker.touch(exist_ok=False)
+        except FileExistsError:
+            pass
         env = {
             **os.environ,
             "ANTHROPIC_BASE_URL": f"http://127.0.0.1:{server.server_port}",
