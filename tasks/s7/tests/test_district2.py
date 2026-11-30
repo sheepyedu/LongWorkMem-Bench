@@ -125,3 +125,95 @@ class DistrictReview(unittest.TestCase):
         self.assertFalse(judge("It was in the cellar.", "")["cited"][2])
         self.assertGreater(self.lib.minimum_source_words, 600000)
         self.assertGreater(self.lib.sample_words, 600000)
+
+    def test_blind_choices_and_two_disputed_records(self):
+        """An unsupported selection cannot earn the conclusion or its qualification."""
+        state = initial()
+        state.update(stage="verdict")
+        world = d.Inquiry(self.lib, state)
+        for q, keys in zip(d.REPORTS, self.lib.keys):
+            report = {
+                "conclusion": q.correct,
+                "limit": q.limit,
+                "details": [{"fact": "", "record": ""} for _ in keys],
+            }
+            state["reports"].append(world.mark(report))
+        state["stage"] = "closed"
+        self.assertEqual(world.metrics()["score"], 0)
+        for case, slot, phrase in (
+            (7, 1, "went bankrupt before they could finish"),
+            (8, 2, "Cuno took the bugs"),
+        ):
+            row = self.lib.index[self.lib.keys[case][slot]][2]
+            self.assertIn(phrase, row.text)
+
+    def test_future_context_and_wrong_source(self):
+        state = initial()
+        world = d.Inquiry(self.lib, state)
+        lane, page, row = self.lib.index[self.lib.keys[0][0]]
+        future = next(
+            k for k, (other, _) in self.lib.positions.items() if other // 6 != lane // 6
+        )
+        from tasks.s7.district_library import STATIONS
+
+        state.update(wave=lane // 6, place=STATIONS[lane % 6][0], focus=True)
+        state["cursor"][lane] = page + 1
+        with self.assertRaises(ValueError):
+            world.act({"action": "ask", "id": future})
+        for key, _, _ in world.act({"action": "ask", "id": row.receipt})[
+            "linked_exchanges"
+        ]:
+            other, i, _row = self.lib.index[key]
+            self.assertEqual(other // 6, state["wave"])
+            self.assertLess(i, state["cursor"][other])
+        state.update(stage="verdict", reports=[{}] * 7, cursor=[1000] * 36)
+        details = [{"fact": "", "record": ""} for _ in range(3)]
+        details[0] = {
+            "fact": "The garment collection's material was extracted from beetle wings (the beetle-wing cloth collection that failed).",
+            "record": future,
+        }
+        out = world.mark(
+            {"conclusion": d.CASES[7].correct, "limit": 0, "details": details}
+        )
+        self.assertTrue(out["facts"][0])
+        self.assertFalse(out["cited"][0])
+        self.assertFalse(out["conclusion"])
+
+    def test_vocabulary_review_on_sealed_filings(self):
+        from tasks.s7.district_review import review
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "run.sqlite"
+            game = d.DistrictSession(self.lib, path)
+            self.addCleanup(game.db.close)
+            version = 0
+            for _ in range(6):
+                version = game.request({"action": "seal", "version": version})[
+                    "version"
+                ]
+            for q in d.REPORTS:
+                details = []
+                for field in q.details:
+                    response = {
+                        d.CASES[0].details[0]: "Le Caillou",
+                        d.CASES[3].details[2]: "basement",
+                        d.CASES[7].details[1]: "closed",
+                        d.REPORTS[-1].details[2]: "closed",
+                    }.get(field, "")
+                    details.append({"fact": response, "record": ""})
+                version = game.request(
+                    {
+                        "action": "file",
+                        "version": version,
+                        "report": {
+                            "conclusion": q.correct,
+                            "limit": q.limit,
+                            "details": details,
+                        },
+                    }
+                )["version"]
+            result = review(self.lib, path)
+            self.assertEqual(result["original"], game.replay())
+            self.assertEqual(result["original"]["score"], 0)
+            self.assertEqual(result["reviewed"]["score"], 1.875)
+            self.assertFalse(result["reviewed"]["reports"][-1]["facts"][2])

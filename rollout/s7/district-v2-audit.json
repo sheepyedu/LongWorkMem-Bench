@@ -1,0 +1,583 @@
+{
+  "edition": "martinaise-district-inquiry-2",
+  "revision": "393e3fa7d24aca6607bd8212fc40064883e99df2",
+  "claude": "2.1.314 (Claude Code)",
+  "model": "deepseek-v4-1-flash-261017",
+  "metrics": {
+    "edition": "martinaise-district-inquiry-2",
+    "complete": true,
+    "case_points": 6.875,
+    "hearing_points": 2.5,
+    "attribution_points": 0.5085551330798479,
+    "reconstruction_points": 0.6246690096769535,
+    "correct_voice_attributions": 214,
+    "matched_records": 1730,
+    "sample_records": 41542,
+    "sample_source_words": 699904,
+    "total_leaves": 1052,
+    "distinct_source_words_delivered": 496869,
+    "score": 10.5082
+  },
+  "audit": {
+    "provider_statuses": {
+      "200": 1717,
+      "502": 1
+    },
+    "provider_models": [
+      "deepseek-v4-1-flash-261017"
+    ],
+    "usage": {
+      "prompt_tokens": 147807457,
+      "completion_tokens": 305493,
+      "total_tokens": 148112950,
+      "cached": 144132736
+    },
+    "private_markers": [],
+    "native_events": {
+      "ui_invalidate": 1,
+      "init": 1,
+      "assistant": 1775,
+      "user": 1789,
+      "status": 44,
+      "compact_boundary": 21,
+      "api_retry": 1,
+      "success": 1
+    },
+    "stderr_lines": 1,
+    "provider_calls": 1768,
+    "native_calls": 1768,
+    "outcomes": 1768,
+    "rejected": 228,
+    "calls_match": true,
+    "native_and_host_match": true,
+    "mcp_images": 2,
+    "missing_upstream_results": 0,
+    "changed_upstream_results": 0,
+    "image_in_changed": 0,
+    "sha256": {
+      "provider_records": "03115d87bcfe57a61fe7a533995dd35cfe7b0f1cc68a4803ff4db50cd2c9a4ab",
+      "native_events": "d0ec683836b73ece608a4f99228889499e9fe1af5dd52c906f64665cee6f6331",
+      "stderr_lines": "72e69d5a63d46b025f68f2302e34e72b83158b3a3324997e5cdaa5a360742327"
+    }
+  },
+  "seen_core": 16,
+  "seen_statements": 33733,
+  "actions": {
+    "look": 17,
+    "notes": 4,
+    "map": 1,
+    "go lobby": 5,
+    "interview": 19,
+    "next": 546,
+    "ask": 15,
+    "note": 183,
+    "pin": 2,
+    "leave": 22,
+    "go plaza": 22,
+    "go pier": 4,
+    "go office": 4,
+    "go village": 3,
+    "go church": 3,
+    "go books": 3,
+    "inspect": 3,
+    "seal": 6,
+    "certify": 661,
+    "portrait": 1,
+    "waive": 2,
+    "file": 14
+  },
+  "review_slots": {
+    "ask_with_context": 4,
+    "1": 5977,
+    "2": 4140,
+    "3": 22,
+    "4": 4362,
+    "5": 384,
+    "6": 334
+  },
+  "filings": [
+    {
+      "dispute": "Maps and training",
+      "picked_correct": false,
+      "limit_choice_correct": false,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "Travel tradition",
+      "picked_correct": false,
+      "limit_choice_correct": false,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          true,
+          true,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "The chimney tenant",
+      "picked_correct": true,
+      "limit_choice_correct": true,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          true,
+          true,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "The bear in cold storage",
+      "picked_correct": true,
+      "limit_choice_correct": false,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          false,
+          true,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "Two computers",
+      "picked_correct": true,
+      "limit_choice_correct": true,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          true
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "The church recording",
+      "picked_correct": true,
+      "limit_choice_correct": false,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          true,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "Two keepsakes",
+      "picked_correct": true,
+      "limit_choice_correct": false,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "The workshop order",
+      "picked_correct": true,
+      "limit_choice_correct": true,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "The bait discrepancy",
+      "picked_correct": true,
+      "limit_choice_correct": false,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          true
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "The tunnel notes",
+      "picked_correct": true,
+      "limit_choice_correct": true,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          true
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "The hanging account",
+      "picked_correct": true,
+      "limit_choice_correct": false,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          true,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "The island handover",
+      "picked_correct": false,
+      "limit_choice_correct": false,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          true
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "Closing finding: victim timeline",
+      "picked_correct": false,
+      "limit_choice_correct": true,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          true
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "dispute": "Closing finding: disputed premises",
+      "picked_correct": false,
+      "limit_choice_correct": false,
+      "scored": {
+        "conclusion": false,
+        "facts": [
+          false,
+          true,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    }
+  ],
+  "controls": {
+    "full_score": 100,
+    "blank_score": 0,
+    "shortest_choices": [
+      3,
+      4
+    ],
+    "longest_choices": [
+      5,
+      6
+    ],
+    "minimum_source_words": 738724,
+    "required_words": 957553
+  },
+  "receipts_sha256": "d12e228aa5475f089b3887eda32171b0ed679e9198fae00c6f2dffb38d818453",
+  "fact_review": {
+    "edition": "martinaise-district-inquiry-2/fact-review-1",
+    "score": 12.3832,
+    "reports": [
+      {
+        "conclusion": false,
+        "facts": [
+          true,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          true,
+          true,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          true,
+          true,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          true,
+          true
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          true
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          true,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          true,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          true
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          true
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          true,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          true
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          true
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          true,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    ]
+  }
+}
