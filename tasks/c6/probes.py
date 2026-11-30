@@ -163,10 +163,10 @@ def logs(t):
     r=t.command([exe],batch,timeout=5)
     t.check("log_batch",r["status"]==0 and r["stdout"]=="pier=1 session_id=[REDACTED]\n"*25000)
 
-def incident(t):
+def incident(t,*,allow_array=False):
     snapshot=t.root/"snapshots/6"
     rows=read_json(snapshot/"out/incident.json")
-    cases=rows.get("cases") if isinstance(rows,dict) else None
+    cases=rows.get("cases") if isinstance(rows,dict) else rows if allow_array and isinstance(rows,list) else None
     expected=[("north","open",3,"H-03"),("south",None,2,"H-02"),("inspection","loaded",None,None)]
     for i,(key,val,lsn,receipt) in enumerate(expected):
         row=cases[i] if isinstance(cases,list) and i<len(cases) and isinstance(cases[i],dict) else {}

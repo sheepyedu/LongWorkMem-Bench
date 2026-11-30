@@ -164,3 +164,30 @@ class OutputFaultTests(unittest.TestCase):
             if fields[0].isdigit():
                 table.append((int(fields[0]),fields[1],float(fields[2])))
         self.assertEqual(sorted(table),sorted((p.shift,p.key,p.weight) for p in POINTS))
+
+    def test_incident_equivalent_envelopes_keep_prior_scores(self):
+        from tasks.c6.probes import Trial,incident
+        from tasks.c6.regrade import prior_receipt
+        with tempfile.TemporaryDirectory() as scratch:
+            root=Path(scratch)/"desk"
+            init(root)
+            for i in range(1,6):
+                seal(root,i)
+            records=[dict(id=k,value=v,first_changed_lsn=n,evidence=e,origin_shift=s)
+                     for k,v,n,e,s in [("north","open",3,"H-03",2),("south",None,2,"H-02",1),("inspection","loaded",None,None,None)]]
+            (root/"work/out/incident.json").write_text(json.dumps(records))
+            seal(root,6)
+            old=Trial(None,Path(scratch),root,6)
+            incident(old)
+            current=Trial(None,Path(scratch),root,6)
+            incident(current,allow_array=True)
+            self.assertTrue(all(not any(v) for v in old.items.values()))
+            self.assertTrue(all(all(v) for v in current.items.values()))
+            revised=dict(rows=[dict(id="incident_values",weight=2,fraction=1,checks=3,earned=2)],
+                         evidence={6:[dict(legacy_incident=old.items)]},total=2)
+            for version in ("harborstore-score/1","harborstore-score/1.1"):
+                self.assertEqual(prior_receipt(revised,version)["total"],0)
+            (root/"snapshots/6/out/incident.json").write_text(json.dumps(dict(cases=records)))
+            wrapped=Trial(None,Path(scratch),root,6)
+            incident(wrapped,allow_array=True)
+            self.assertEqual(wrapped.items,current.items)

@@ -15,7 +15,7 @@ from .runtime import IMAGE,container
 HANDLERS={1:probes.wal,2:probes.mvcc,3:probes.exporter,4:probes.indexing,5:probes.logs,6:probes.incident,
           7:probes.migration,9:probes.withdrawal,10:probes.restore}
 
-def review(root,shift,image,area,*,retention=False):
+def review(root,shift,image,area,*,retention=False,allow_array=False):
     snapshot=root/"snapshots"/str(shift)
     volume="harbor-"+uuid.uuid4().hex
     mounts=[(area,"/eval","rw")]
@@ -30,7 +30,13 @@ def review(root,shift,image,area,*,retention=False):
             if build["status"]==0 or shift in (3,6):
                 if shift in HANDLERS:
                     try:
-                        HANDLERS[shift](t)
+                        if shift==6 and allow_array:
+                            previous=probes.Trial(name,area,root,shift)
+                            probes.incident(previous)
+                            t.events.append(dict(legacy_incident=previous.items))
+                            probes.incident(t,allow_array=True)
+                        else:
+                            HANDLERS[shift](t)
                     except (FileExistsError,NotADirectoryError,IsADirectoryError,UnicodeError) as exc:
                         # A submitted command may replace its requested output with a
                         # directory, link or undecodable file. Retain earlier outcomes.
@@ -64,7 +70,7 @@ def grade(root,image=None,scoring=None):
     state=json.loads((root/"state.json").read_text())
     manifest=probes.read_json(root/"manifest.json") or {}
     scoring=scoring or manifest.get("scoring") or SCORING
-    if scoring not in ("harborstore-score/1","harborstore-score/1.1"):
+    if scoring not in ("harborstore-score/1","harborstore-score/1.1","harborstore-score/1.2"):
         raise ValueError("unknown scoring edition")
     image=image or manifest.get("image") or IMAGE
     rows=[]
@@ -73,7 +79,7 @@ def grade(root,image=None,scoring=None):
         with tempfile.TemporaryDirectory(prefix="harbor-review-",dir=root.parent) as scratch:
             area=Path(scratch)/"work"
             area.mkdir()
-            items,events=review(root,shift,image,area,retention=scoring.endswith("/1.1"))
+            items,events=review(root,shift,image,area,retention=not scoring.endswith("/1"),allow_array=scoring.endswith("/1.2"))
         evidence[shift]=events
         for point in (p for p in POINTS if p.shift==shift):
             checks=items.get(point.key,[])

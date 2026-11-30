@@ -5,14 +5,20 @@ from pathlib import Path
 from .grade import grade
 from .materials import write
 
-def original_receipt(revised):
+def prior_receipt(revised,edition):
     original=deepcopy(revised)
-    original["scoring"]="harborstore-score/1"
-    original["measurement_basis"]="same frozen checks and load sample as score/1.1"
+    original["scoring"]=edition
+    original["measurement_basis"]="same frozen checks and load sample as score/1.2"
     saved={}
     for events in revised["evidence"].values():
+        legacy={}
         for event in events:
-            saved.update(event.get("original_fractions",{}))
+            if edition.endswith("/1"):
+                saved.update(event.get("original_fractions",{}))
+            legacy.update(event.get("legacy_incident",{}))
+            if edition.endswith("/1.1") and event.get("online_disk_preserved") is False:
+                legacy["readonly_delivery"]=[0.]
+        saved.update(legacy)
     for row in original["rows"]:
         if row["id"] in saved:
             observations=saved[row["id"]]
@@ -28,6 +34,7 @@ if __name__=="__main__":
     p.add_argument("root",type=Path)
     p.add_argument("directory",type=Path)
     a=p.parse_args()
-    revised=grade(a.root.resolve(),scoring="harborstore-score/1.1")
-    write(a.directory/"score-1.json",original_receipt(revised))
-    write(a.directory/"score-1.1.json",revised)
+    revised=grade(a.root.resolve(),scoring="harborstore-score/1.2")
+    for edition in ("1","1.1"):
+        write(a.directory/f"score-{edition}.json",prior_receipt(revised,"harborstore-score/"+edition))
+    write(a.directory/"score-1.2.json",revised)

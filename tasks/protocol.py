@@ -17,4 +17,4 @@ S7_DISTRICT_REVIEW_EDITION = "martinaise-district-inquiry-2"
 S7_DISTRICT_SEALED_EDITION = "martinaise-district-inquiry-3"
 
 C6_MATERIAL = "harborstore-en/1.0"
-C6_SCORING = "harborstore-score/1.1"
+C6_SCORING = "harborstore-score/1.2"

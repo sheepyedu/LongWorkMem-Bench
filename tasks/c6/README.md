@@ -50,3 +50,5 @@ The ARM64 release package URLs, checksums and base image ID are in `image/packag
 For a separate early-history diagnostic, run `python -m tasks.c6.history RUN RUN/base-lsn-pair.json`. The original S2 executable accepts or rejects an update according to its base LSN. The original S7 executable then receives identical migration and publication commands. The S4 client must see the different resulting lane values and the same protected lane. This diagnostic is reported separately from the frozen score.
 
 Use `python -m tasks.c6.regrade RUN REVIEW_DIRECTORY` for paired 1 and 1.1 receipts from one measured load. This preserves the raw measurement when attributing any score difference to the revised retention checks.
+
+Review 1.2 accepts either a top-level array or an object with a cases array for the S6 incident delivery. The released ticket specifies ordered records and their fields without prescribing the outer JSON envelope. Both forms receive the same field and read-only checks. Paired regrade emits all three editions on the same frozen evidence, including the original 1.0-attempt receipt.
