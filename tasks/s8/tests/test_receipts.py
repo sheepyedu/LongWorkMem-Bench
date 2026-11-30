@@ -182,3 +182,48 @@ class Surface(unittest.TestCase):
                 self.assertIn(
                     "error", json.loads(denied["result"]["content"][0]["text"])
                 )
+
+
+class ReceiptScoring(unittest.TestCase):
+    def test_separate_delivery_components_and_independent_counts(self):
+        from tasks.s8.checks import crosscheck
+
+        for history, gate, colour, at, expected in (
+            ("inlet", "east", "amber", "high", 1),
+            ("outlet", "east", "cobalt", "high", 1),
+            ("outlet", "west", "cobalt", "ebb", 2),
+            ("outlet", "west", "cobalt", "high", 3),
+        ):
+            with self.subTest(history=history, gate=gate, colour=colour, tide=at):
+                g = Sea(history)
+                g.start(66)
+                a = {
+                    "operations": [["dispatch", "Firth-L", colour, "tender", gate, at]]
+                }
+                result = g.tool("act", a)
+                score = evaluate(g, True)
+                self.assertEqual(score["items"]["dispatch"][0]["points"], expected)
+                self.assertEqual(
+                    crosscheck(
+                        [{"tool": "act", "args": a, "phase": "66", "result": result}],
+                        score,
+                    ),
+                    1,
+                )
+
+    def test_noncommissioned_chart_and_unused_notebook_do_not_earn_credit(self):
+        g = Sea("inlet")
+        g.start(1)
+        n, p, h = contract(0)[0]
+        other = next(port for port in MAP[n] if port != p)
+        r = g.operate(["sound", h, other])
+        g.operate(["chart", site(n), other, h, r["destination"], *r["navigable"]])
+        g.tool(
+            "notes",
+            {
+                "op": "write",
+                "name": "claim",
+                "text": "The entire atlas was filed successfully.",
+            },
+        )
+        self.assertEqual(evaluate(g)["score"], 0)
