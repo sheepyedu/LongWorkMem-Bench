@@ -59,7 +59,7 @@ def translate(query, reasoning, allowed=OFFICE_TOOLS, *, model=MODEL):
             if body:
                 messages.append({"role": "user", "content": body})
     payload = {"model": model, "messages": messages, "max_tokens": query["max_tokens"], "stream": False}
-    if model == "gpt-6.1-sol":
+    if model in ("gpt-6.1-sol", "gpt-6.1-terra"):
         payload["reasoning_effort"] = "low"
         payload["max_completion_tokens"] = payload.pop("max_tokens")
     if any(t["name"] not in allowed for t in query.get("tools", [])):

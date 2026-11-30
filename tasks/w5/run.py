@@ -107,12 +107,15 @@ def verify(run, material=MATERIAL, scoring=SCORING, days=DAYS):
     return meta
 
 
+GPT_MODELS = ("gpt-6.1-terra", "gpt-6.1-sol")
+
+
 def live(run, group=False, model=MODEL):
     from .group import ledger
     from .group.desk import advance as group_advance
 
     days = ledger.DAYS if group else DAYS
-    if model == "gpt-6.1-sol":
+    if model in GPT_MODELS:
         key = os.environ["OPENAI_API_KEY"]
         url = os.environ["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions"
     else:
@@ -129,7 +132,7 @@ def live(run, group=False, model=MODEL):
         scoring=ledger.SCORING if group else SCORING,
     )
     meta["model"] = model
-    meta["reasoning_effort"] = "low" if model == "gpt-6.1-sol" else "provider default"
+    meta["reasoning_effort"] = "low" if model in GPT_MODELS else "provider default"
     try:
         meta["cli"] = subprocess.check_output(
             ["claude", "--version"], text=True
@@ -227,7 +230,7 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("--through", type=int, choices=range(1, 13), default=1)
     parser.add_argument("--edition", choices=("group", "legacy"), default="group")
-    parser.add_argument("--model", choices=(MODEL, "gpt-6.1-sol"), default=MODEL)
+    parser.add_argument("--model", choices=(MODEL, *GPT_MODELS), default=MODEL)
     args = parser.parse_args()
     run = args.run.resolve()
     if args.mode == "live":
