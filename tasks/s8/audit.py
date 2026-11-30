@@ -18,6 +18,7 @@ MARKERS = (
     PRIVATE_MARKER,
     "tidal-weather-1",
     "tidal-exchange-1",
+    "tidal-exchange-2",
     "tasks.s8.assignment",
     "tidal-solo-1",
     "tidal-2",

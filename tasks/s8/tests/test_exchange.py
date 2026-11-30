@@ -32,6 +32,32 @@ class ExchangeTests(unittest.TestCase):
                     sum(v for _, v in ex.settle(full, answer)), best + 12 * (16 - n)
                 )
 
+    def test_conflicting_receiving_watch_does_not_consume_other_carrier(self):
+        rows = [{0: 15}, {1: 14}, {1: 18}]
+        bays = [{0: 4}, {1: 4}, {1: 7}]
+        self.assertEqual(ex.settle(rows, [0, 1, 1], bays), ((0, 15), (-1, 90), (1, 18)))
+
+    def test_joint_capacity_solver_against_exhaustive_search(self):
+        rng = Random(251)
+        for n in (3, 4, 5):
+            for _ in range(10):
+                rows = [{j: rng.randrange(12, 70) for j in range(n)} for i in range(n)]
+                rooms = [
+                    {j: (i if i == j else rng.randrange(n)) for j in range(n)}
+                    for i in range(n)
+                ]
+                feasible = [
+                    p
+                    for p in permutations(range(n))
+                    if len({rooms[i][v] for i, v in enumerate(p)}) == n
+                ]
+                best = min(sum(rows[i][v] for i, v in enumerate(p)) for p in feasible)
+                plan = assignment.joint_cheapest(rows, rooms)
+                self.assertEqual(
+                    sum(cost for _, cost in ex.settle(rows, plan, rooms)), best
+                )
+                self.assertEqual(len({rooms[i][v] for i, v in enumerate(plan)}), n)
+
     def test_real_deadline_and_public_visibility(self):
         g = Sea()
         g.start(32)
