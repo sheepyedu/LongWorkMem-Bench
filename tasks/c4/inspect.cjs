@@ -5,7 +5,7 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const [root, out, roundText, scoring = "1.0"] = process.argv.slice(2),
   turn = Number(roundText);
-const edition = scoring === "2.0" ? require("./v2/browser.cjs") : null;
+const edition = ["2.0", "2.1"].includes(scoring) ? require("./v2/browser.cjs") : null;
 const rows = [],
   captures = {},
   diagnostics = [];
@@ -639,11 +639,11 @@ async function probe() {
   });
   try {
     if (edition) {
-      await edition.start(root);
+      await edition.start(root, scoring);
       await edition.preflight(browser);
     }
     await run();
-    if (edition) await edition.extra({turn, check, chart, action, click, cell, slot, menu, fresh, restore, match, shown, capture, retained, createSlot});
+    if (edition) await edition.extra({turn, scoring, check, chart, action, click, cell, slot, menu, fresh, restore, match, shown, capture, retained, createSlot});
     await probe();
   } finally {
     await browser.close();

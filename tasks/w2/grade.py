@@ -504,7 +504,7 @@ def score(events, probes, issues=(), *, advanced=False, framework_version=None):
     return result
 
 
-def grade(run, image, *, framework_version=None):
+def grade(run, image, *, framework_version=None, review_ranks=False):
     meta = json.loads((run / "manifest.json").read_text())
     rounds = range(1, 11) if meta.get("edition") == 6 else ROUNDS
     if meta.get("status") != "complete" or [x["turn"] for x in meta["turns"]] != list(
@@ -570,7 +570,14 @@ def grade(run, image, *, framework_version=None):
                     )
 
                     probes, issues = workbook(run, image)
-                    return performance_grade(result, events, probes, issues)
+                    return performance_grade(
+                        result,
+                        events,
+                        probes,
+                        issues,
+                        review_ranks=review_ranks
+                        or meta.get("scoring") == "w2-performance/6.1",
+                    )
                 return result
             return result
     advanced = meta.get("edition") == 2

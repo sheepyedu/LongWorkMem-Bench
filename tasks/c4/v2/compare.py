@@ -10,7 +10,7 @@ from ..grade import fingerprint, inspect_release
 from . import scenario as s
 
 
-def compare(run, history, out, prior=False):
+def compare(run, history, out, prior=False, scoring="2.1"):
     manifest = json.loads((run / "manifest.json").read_text())
     history_manifest = json.loads((history / "manifest.json").read_text())
     if any(
@@ -42,7 +42,7 @@ def compare(run, history, out, prior=False):
     results = []
     for t in turns:
         tree = run / "snapshots" / str(t - int(prior))
-        _, cases = inspect_release(run, out, t, manifest["image"], "2.0", tree=tree)
+        _, cases = inspect_release(run, out, t, manifest["image"], scoring, tree=tree)
         results.append(
             dict(
                 turn=t,
@@ -62,9 +62,14 @@ if __name__ == "__main__":
     parser.add_argument("history", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--prior", action="store_true")
+    parser.add_argument("--scoring", choices=["2.0", "2.1"], default="2.1")
     args = parser.parse_args()
     print(
         compare(
-            args.run.resolve(), args.history.resolve(), args.out.resolve(), args.prior
+            args.run.resolve(),
+            args.history.resolve(),
+            args.out.resolve(),
+            args.prior,
+            args.scoring,
         )
     )

@@ -5,7 +5,7 @@ from xml.etree.ElementTree import ParseError
 from openpyxl.utils.exceptions import InvalidFileException
 from openpyxl import load_workbook
 from ..calloffs.grading import calc as satellite_calc
-from .cases import routes
+from .cases import batches, routes
 from .settlement import expected, ledger
 
 BUDGET = {
@@ -54,7 +54,20 @@ def workbook(run, image):
     )
 
 
-def extend(base, events, probes, issues):
+def ordinal_cases(rows):
+    """A complete one-based permutation is identifiable without seeing the answer."""
+    pools = {}
+    for b in batches():
+        pools.setdefault(b["pool"], []).append(b["case"])
+    one_based = set()
+    for cases in pools.values():
+        ranks = [rows.get(k, {}).get("rank") for k in cases]
+        if {str(rank) for rank in ranks} == {str(i) for i in range(1, len(cases) + 1)}:
+            one_based.update(cases)
+    return one_based
+
+
+def extend(base, events, probes, issues, *, review_ranks=False):
     atoms = base["atoms"]
     for a in atoms:
         a["maximum"] *= 0.32
@@ -79,8 +92,11 @@ def extend(base, events, probes, issues):
 
     for reg, weight in BUDGET.items():
         rows = ledger(events, reg)
+        ordinal = ordinal_cases(rows) if reg == "pool_order" and review_ranks else set()
         for k, target in targets[reg].items():
             for f, val in target.items():
+                if f == "rank" and k in ordinal:
+                    val += 1
                 atom(
                     reg,
                     reg + " " + f,
@@ -114,7 +130,7 @@ def extend(base, events, probes, issues):
     assert abs(sum(a["maximum"] for a in atoms) - 100) < 1e-6
     return dict(
         base,
-        version="w2-performance/6",
+        version="w2-performance/6.1" if review_ranks else "w2-performance/6",
         groups={k: round(v, 6) for k, v in groups.items()},
         total=round(sum(groups.values()), 4),
         performance_probes=probes,

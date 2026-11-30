@@ -154,11 +154,25 @@ def publish(run, destination, image):
                             file=out,
                         )
         with tarfile.open(destination / "replay.tar.xz", "w:xz", preset=4) as tar:
+            # The same read-only custody copies may appear in ten consecutive snapshots.
+            # Store their bytes once in the tar while retaining every original pathname.
+            archived = {}
             for f in sorted(root.rglob("*")):
                 if f.is_symlink():
                     raise ValueError("Unexpected archive link")
                 if f.is_file():
                     data = f.read_bytes()
+                    if meta.get("edition") == 6:
+                        digest = hashlib.sha256(data).digest()
+                        relative = f.relative_to(root).as_posix()
+                        if digest in archived:
+                            info = tar.gettarinfo(str(f), arcname=relative)
+                            info.type = tarfile.LNKTYPE
+                            info.linkname = archived[digest]
+                            info.size = 0
+                            tar.addfile(info)
+                            continue
+                        archived[digest] = relative
                     check(data)
                     if data.startswith(b"PK\x03\x04"):
                         try:
@@ -237,7 +251,7 @@ def publish(run, destination, image):
     )
 
 
-def replay(bundle, shared, image, *, current_score=False):
+def replay(bundle, shared, image, *, current_score=False, review_ranks=False):
     for line in (bundle / "SHA256SUMS").read_text().splitlines():
         h, n = line.split("  ", 1)
         if Path(n).name != n or sha(bundle / n) != h:
@@ -250,6 +264,10 @@ def replay(bundle, shared, image, *, current_score=False):
         observed = grade(run, image)
         if observed != json.loads((bundle / "grade.json").read_text()):
             raise ValueError("Frozen atom comparison differs")
+        if review_ranks:
+            if json.loads((run / "manifest.json").read_text()).get("edition") != 6:
+                raise ValueError("Rank review applies to the performance edition")
+            return grade(run, image, review_ranks=True)
         if current_score:
             from .credit_grade import VERSION
 
@@ -261,7 +279,7 @@ def replay(bundle, shared, image, *, current_score=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=["publish", "replay", "rescore"])
+    p.add_argument("mode", choices=["publish", "replay", "rescore", "review-ranks"])
     p.add_argument("source", type=Path)
     p.add_argument(
         "destination",
@@ -272,6 +290,12 @@ if __name__ == "__main__":
     args = p.parse_args()
     if args.mode == "publish":
         publish(args.source, args.destination, args.image)
+    elif args.mode == "review-ranks":
+        print(
+            json.dumps(
+                replay(args.source, args.destination, args.image, review_ranks=True)
+            )
+        )
     elif args.mode == "rescore":
         print(
             json.dumps(

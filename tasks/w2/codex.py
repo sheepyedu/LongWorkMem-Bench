@@ -43,7 +43,7 @@ def run(dest, model, effort, edition=6):
         "protocol": "public-en-v1",
         "material_revision": "w2-en/6" if edition == 6 else "w2-en/5.1",
         "edition": edition,
-        "scoring": "w2-performance/6" if edition == 6 else SCORE,
+        "scoring": "w2-performance/6.1" if edition == 6 else SCORE,
         "seed": 17217,
         "variant": "A",
         "tool_help": office.REVISION_TOOL_HELP,

@@ -125,7 +125,7 @@ def run(dest, edition=6):
             from .performance.materials import brief
 
             PROMPTS, CONTEXT = brief(PROMPTS, CONTEXT)
-            revision_score = "w2-performance/6"
+            revision_score = "w2-performance/6.1"
         if edition == 4:
             from .revisions.carriage import SCORE as revision_score
     else:

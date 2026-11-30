@@ -58,6 +58,20 @@ class DispatchDesk(unittest.TestCase):
             sum(p for r in rows for g, p in r.values() if g == "frontend"), 27
         )
 
+    def test_reviewed_rubric_preserves_weights(self):
+        initial = json.loads((desk.HERE / "rubric.json").read_bytes())
+        reviewed = json.loads((desk.HERE / "rubric-2.1.json").read_bytes())
+
+        def totals(row):
+            groups = {}
+            for group, points in row.values():
+                groups[group] = groups.get(group, 0) + points
+            return groups
+
+        self.assertEqual(list(map(totals, initial)), list(map(totals, reviewed)))
+        self.assertEqual(set(reviewed[5]) - set(initial[5]), {"trial-layout"})
+        self.assertEqual(set(reviewed[8]) - set(initial[8]), {"replay-layout"})
+
     def test_canonical_predecessors_observe_release_cutoff(self):
         for turn in (6, 7):
             with self.subTest(turn=turn), tempfile.TemporaryDirectory() as tmp:
