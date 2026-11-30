@@ -1,0 +1,137 @@
+{
+  "replay": {
+    "events": 227,
+    "state_changes": 206,
+    "complete": true,
+    "unique_primary_dialogue_words_by_chapter": [
+      575,
+      242,
+      177,
+      337,
+      111,
+      151,
+      29,
+      336,
+      0,
+      135,
+      190,
+      1030
+    ],
+    "score": 83.33
+  },
+  "filings": [
+    [
+      "Revachol",
+      true
+    ],
+    [
+      "Lead",
+      true
+    ],
+    [
+      "Eight",
+      false
+    ],
+    [
+      "Ruby",
+      true
+    ],
+    [
+      "Upstairs",
+      true
+    ],
+    [
+      "Bullet",
+      true
+    ],
+    [
+      "Precinct 57",
+      false
+    ],
+    [
+      "Revachol",
+      true
+    ],
+    [
+      "Around midnight",
+      true
+    ],
+    [
+      "4.46",
+      true
+    ],
+    [
+      "compressor",
+      true
+    ],
+    [
+      "Triangong 4.46",
+      true
+    ]
+  ],
+  "reviewed_flags": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "reviewed_score": 100.0,
+  "usage": {
+    "prompt_tokens": 14335413,
+    "completion_tokens": 22660,
+    "total_tokens": 14358073,
+    "cached_prompt_tokens": 14137088
+  },
+  "http_status": {
+    "200": 232
+  },
+  "models": [
+    "deepseek-v4-1-flash-261017"
+  ],
+  "tools": [
+    "mcp__martinaise__investigate"
+  ],
+  "leak_markers": [],
+  "native": {
+    "system": 5,
+    "assistant": 358,
+    "user": 231,
+    "result": 1
+  },
+  "compactions": 1,
+  "accepted_by_chapter": {
+    "1": 32,
+    "2": 15,
+    "3": 18,
+    "4": 50,
+    "5": 18,
+    "6": 21,
+    "7": 7,
+    "8": 9,
+    "9": 7,
+    "10": 3,
+    "11": 17,
+    "12": 30
+  },
+  "all_native_payloads_match_blind_replay": true,
+  "calls": 230,
+  "results": 230,
+  "errors": {
+    "Unavailable action": 2,
+    "Stale action. Look again.": 1
+  },
+  "native_images": 1,
+  "upstream_image_placeholders": 1,
+  "all_results_matched": true,
+  "api_calls_match_native": true,
+  "accepted_match_ledger": true,
+  "trace_digest": "df5d0485e00292c4d9fb40507967869f4c8dba0e83e84cc5235796aedf090303"
+}

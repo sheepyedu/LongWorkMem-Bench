@@ -270,6 +270,10 @@ class Casebook:
 
     def act(self, args):
         s = self.s
+        for field in ("conversation", "entry"):
+            number = args.get(field)
+            if type(number) is int and not -(2**63) <= number < 2**63:
+                raise ValueError(f"Invalid {field} number")
         command = args.get("action", "look")
         if command == "read":
             if args.get("id") not in s["found"]:
