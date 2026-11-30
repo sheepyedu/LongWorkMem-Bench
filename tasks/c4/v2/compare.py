@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import shutil
 
-from ..grade import fingerprint, inspect_release, recover_atlas_capture
+from ..grade import fingerprint, inspect_release, recover_capture
 from . import scenario as s
 
 
@@ -55,13 +55,25 @@ def compare(run, history, out, prior=False, scoring=None):
             if hashlib.sha256(file.read_bytes()).hexdigest() != rec["save"]:
                 raise ValueError("Historical save fingerprint changed")
             shutil.copyfile(file, out / "historical" / file.name)
-    if scoring == "3.1" and not (out / "historical/atlas.json").exists():
-        replay = out / "replay-release-5"
-        replay.mkdir()
-        tree, _ = inspect_release(history, replay, 5, manifest["image"], scoring)
-        recovered = recover_atlas_capture(replay, out, tree)
+    if scoring == "3.1":
+        recovered = {}
+        for t in (1, 5):
+            missing = [
+                name
+                for name, turn, _ in records
+                if turn == t and not (out / "historical" / (name + ".json")).exists()
+            ]
+            if not missing:
+                continue
+            replay = out / f"replay-release-{t}"
+            replay.mkdir()
+            tree, _ = inspect_release(history, replay, t, manifest["image"], scoring)
+            for name in missing:
+                record = recover_capture(replay, out, tree, name, t)
+                if record:
+                    recovered[name] = record
         if recovered:
-            s.write(out / "reconstructed-atlas.json", recovered)
+            s.write(out / "reconstructed-history.json", recovered)
     turns = range(2, 10) if prior else [manifest["turns"][0]["turn"]]
     results = []
     for t in turns:

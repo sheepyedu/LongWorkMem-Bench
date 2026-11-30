@@ -102,17 +102,17 @@ def inspect_release(run, out, t, image, scoring="1.1", *, tree=None):
     return tree, atoms
 
 
-def recover_atlas_capture(review, target, tree):
-    """Use the same frozen R5 client if the original UI probe missed its receipt."""
-    destination = target / "historical/atlas.json"
-    capture = review / "captures/atlas.json"
+def recover_capture(review, target, tree, name, turn):
+    """Recover a missed player journey only from its original frozen client."""
+    destination = target / "historical" / (name + ".json")
+    capture = review / "captures" / (name + ".json")
     if destination.exists() or not capture.is_file():
         return None
     shutil.copyfile(capture, destination)
     return {
         "source": fingerprint(tree),
         "sha256": hashlib.sha256(capture.read_bytes()).hexdigest(),
-        "origin": "replayed frozen release 5 with reviewed feed and readout checks",
+        "origin": f"replayed frozen release {turn} with reviewed browser checks",
     }
 
 
@@ -179,11 +179,14 @@ def grade(run, out, scoring=None):
     groups = dict.fromkeys(weights, 0)
     available = dict.fromkeys(weights, 0)
     receipts = []
-    reconstructed = None
+    reconstructed = {}
     for t in range(1, len(COUNTS) + 1):
         tree, atoms = inspect_release(run, out, t, manifest["image"], scoring)
-        if scoring == "3.1" and t == 5 and live.exists():
-            reconstructed = recover_atlas_capture(out, out, tree)
+        if scoring == "3.1" and live.exists():
+            for name in {1: ("first",), 5: ("practice", "atlas", "kiosk")}.get(t, ()):
+                record = recover_capture(out, out, tree, name, t)
+                if record:
+                    reconstructed[name] = record
         for a in atoms:
             groups[a["group"]] += a["points"]
             available[a["group"]] += a["max"]
@@ -205,7 +208,7 @@ def grade(run, out, scoring=None):
         receipts=receipts,
     )
     if reconstructed:
-        result["reconstructed_atlas"] = reconstructed
+        result["reconstructed_history"] = reconstructed
     if is_dispatch:
         result["dispatch_driver_sha256"] = hashlib.sha256(
             (dispatch.HERE / "browser.cjs").read_bytes()

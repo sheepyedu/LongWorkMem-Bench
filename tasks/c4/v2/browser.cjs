@@ -5,8 +5,10 @@ const path = require("node:path");
 const http = require("node:http");
 let server;
 let reviewedLabels;
+let measureGlyphInk;
 
-exports.start = async (root, scoring) => {
+exports.start = async (root, scoring, requested) => {
+  measureGlyphInk = requested === "3.1";
   reviewedLabels = scoring === "2.1";
   const types = {
     ".html": "text/html",
@@ -172,7 +174,7 @@ const pauseUntil = async (read, test) => {
 };
 async function hit(locator, min = 0) {
   await locator.scrollIntoViewIfNeeded();
-  const info = await locator.evaluate((el, reviewed) => {
+  const info = await locator.evaluate((el, {reviewed, measureInk}) => {
     const r = el.getBoundingClientRect();
     const at = (x, y) => {
       const top = document.elementFromPoint(x, y);
@@ -188,14 +190,31 @@ async function hit(locator, min = 0) {
       if (reviewed && !/[\p{L}\p{N}]/u.test(node.textContent)) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
-      for (const t of range.getClientRects()) {
+      const rects = range.getClientRects();
+      for (const t of rects) {
+        let top = t.top, bottom = t.bottom;
+        const style = getComputedStyle(node.parentElement);
+        // A single untransformed line includes ascent/descent space with no
+        // painted content. Keep the horizontal and multiline checks intact.
+        if (measureInk && rects.length === 1 && style.writingMode === "horizontal-tb" &&
+            style.transform === "none" && style.textTransform === "none" &&
+            (top < r.top - 1 || bottom > r.bottom + 1)) {
+          const ctx = document.createElement("canvas").getContext("2d");
+          ctx.font = style.font;
+          const metrics = ctx.measureText(node.textContent);
+          if (Math.abs(metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent - t.height) <= 1) {
+            const baseline = t.top + metrics.fontBoundingBoxAscent;
+            top = baseline - metrics.actualBoundingBoxAscent;
+            bottom = baseline + metrics.actualBoundingBoxDescent;
+          }
+        }
         if (
           t.width > 2 &&
           t.height > 2 &&
           (t.left < r.left - 1 ||
             t.right > r.right + 1 ||
-            t.top < r.top - 1 ||
-            t.bottom > r.bottom + 1)
+            top < r.top - 1 ||
+            bottom > r.bottom + 1)
         ) {
           labelFits = false;
           clipped.push(node.textContent.slice(0, 80));
@@ -217,7 +236,7 @@ async function hit(locator, min = 0) {
       fits: labelFits,
       clipped,
     };
-  }, reviewedLabels);
+  }, {reviewed:reviewedLabels, measureInk:measureGlyphInk});
   observe(locator.page(), "target", info);
   assert.ok(
     info.visible &&

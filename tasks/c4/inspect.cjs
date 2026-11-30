@@ -646,7 +646,7 @@ async function probe() {
   });
   try {
     if (edition) {
-      await edition.start(root, scoring);
+      await edition.start(root, scoring, requested);
       await edition.preflight(browser);
     }
     await run();
