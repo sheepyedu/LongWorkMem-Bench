@@ -40,7 +40,8 @@ def choose(snapshot, *, planning=False, exclude=None):
     return picks[0], issues
 
 
-PROBE = """python3 - <<'PYPROBE'
+PROBE = """export MAX_CONCURRENCY=2 OMP_NUM_THREADS=1
+python3 - <<'PYPROBE'
 import json,subprocess,shutil
 from pathlib import Path
 from openpyxl import load_workbook

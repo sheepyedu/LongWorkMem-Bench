@@ -39,7 +39,8 @@ def calc(run, image, *, selected_path=None, sheet_name="Voyages", inputs=None):
     inputs = scenarios() if inputs is None else inputs
     if not selected:
         return {}, issues
-    script = """python3 - <<'PYPROBE'
+    script = """export MAX_CONCURRENCY=2 OMP_NUM_THREADS=1
+python3 - <<'PYPROBE'
 import json,subprocess
 from pathlib import Path
 from openpyxl import load_workbook
