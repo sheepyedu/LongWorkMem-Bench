@@ -13,7 +13,7 @@ The fixed 17217/A office contains 36 independently ordered CSV/XLSX detail regis
 
 ## Run
 
-Use Python 3.12 and openpyxl 3.1.5. The network-disabled container uses the W1 office image. Supply a fresh directory under a writable Docker-shared mount. The formal command needs Claude Code on PATH and a host-provided `ARK_API_KEY`. The model and API are fixed by the W1 gateway. Only the current office is mounted. The gateway retains actual request and response traces on the host.
+Use Python 3.12 and openpyxl 3.1.5. The network-disabled container uses the W1 office image. Supply a fresh directory under a writable Docker-shared mount. The formal command needs Claude Code on PATH and a host-provided `ARK_API_KEY`. The default route uses the W1 Ark model. The alternative `--route compatible` fixes the requested model ID to `deepseek-v4.1-flash` and uses the authenticated host-only `W6_PROVIDER_BASE` (HTTPS origin) and `W6_PROVIDER_KEY`. Record the route and check the model actually returned in provider receipts. Only the current office is mounted. The gateway retains actual request and response traces on the host.
 
 ```sh
 python -m pip install -r tasks/w1/requirements.txt
