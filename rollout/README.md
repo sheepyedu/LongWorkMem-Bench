@@ -6,7 +6,7 @@
 | [W2](w2/) | English performance clearing. Reviewed scores on 17217/A were 79.4489 for DeepSeek with Claude Code and 41.6800 for Terra with Codex. |
 | [W4](w4/) | No completed run for the current mail-interface revision |
 | [W5](w5/) | Grade 3.2, twelve shifts on 17217/A · GPT-6.1 Terra 9.6000/100 and Ark DeepSeek 4.1 Flash 26.4667/100. English prompts, redacted business transcripts and independently replayed deliveries. |
-| [W6](w6/) | Claude Code with DeepSeek 4.1 Flash · 76/100 on v1. Twelve windows, replayed and audited. |
+| [W6](w6/) | English industrial close. DeepSeek and Terra frozen trajectories, original grades and v1.3 / score/3 replay. |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
 | [C3](c3/) | [v3.1.1 paired trial](c3/README.md) · Claude Code / DeepSeek 69.65 and Codex / GPT-6.1-terra 87.41 |
@@ -16,6 +16,6 @@
 | [S5](s5/) | DeepSeek 4.1 Flash (Claude Code) 39.5/100 · Qwen 3.8 Flash (Claude Code) 42/100 · GPT-6.1 Terra (Codex) 46⅔/100 · 38 terminals replayed per season |
 | [S6](s6/) | DeepSeek 4.1 Flash · 66.67/100 over 100 windows · earlier 80-window 98.57, 60-window 32, 48-window 77.50 and 36-window 76.67 |
 | [S7](s7/) | Claude Code / Ark DeepSeek 4.1 Flash. Chapter-brief condition 83.33/100 original, 100/100 on format review. Two earlier incomplete conditions. The separate district inquiry completed at 9.3806/100 after 957,553 unique English words. District edition 2 completed at 10.5082/100 (12.3832 on vocabulary review). All five action ledgers and audits are indexed. |
-| [S8](s8/) | DeepSeek 4.1 Flash / Claude Code · two 66-watch tidal campaigns, 57.51 and 55.06; paired score 56.2857/100, final lab signatures 0/2 |
+| [S8](s8/) | Single 80-watch voyage · GPT-6.1 Terra / Codex 100.00, DeepSeek 4.1 Flash / Claude Code 51.42; final lab order signed in both |
 
 See each task directory for the evidence bundle and replay instructions.

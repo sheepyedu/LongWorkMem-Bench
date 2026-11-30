@@ -6,13 +6,14 @@ from tempfile import TemporaryDirectory
 
 from tasks.s8.engine import Sea
 from tasks.s8.grade import evaluate, replay
+from tasks.s8.orders import PROTOCOL, TOTAL
 from tasks.s8.run import IMAGE, engine, order
 from tasks.s8.world import MAP, TIDES, contract, fingerprint, site
 
 
 class Receipts(unittest.TestCase):
     def test_frozen_chart_semantics(self):
-        g = Sea("inlet")
+        g = Sea()
         g.start(1)
         n, p, h = contract(0)[0]
         g.operate(["sound", h, p])
@@ -23,17 +24,17 @@ class Receipts(unittest.TestCase):
         # Latest signed filing is authoritative, and recovery closes survey edits.
         g.operate(["chart", site(n), p, h, target, "ebb"])
         self.assertEqual(evaluate(g)["items"]["chart"][0]["points"], 1)
-        g.start(49)
+        g.start(57)
         self.assertIn("error", g.tool("act", {"operations": [args]}))
 
     def test_deploy_recover_cannot_teleport(self):
-        g = Sea("outlet")
+        g = Sea()
         g.start(1)
         while not g.look()["ships"]["skiff"]["certified_recorder"]:
             g.operate(["coast", "skiff"])
         where = g.positions["skiff"]
         g.operate(["deploy", "skiff", "Alder-R"])
-        g.start(49)
+        g.start(57)
         self.assertIn(
             "error", g.tool("act", {"operations": [["recover", "skiff", "Alder-R"]]})
         )
@@ -43,19 +44,19 @@ class Receipts(unittest.TestCase):
         self.assertEqual(evaluate(g)["items"]["recovery"][0]["points"], 1)
 
     def test_real_change_affects_only_marked_sounding(self):
-        for s in range(6):
-            g = Sea("outlet")
-            g.start(8 * s + 1)
+        for s in range(8):
+            g = Sea()
+            g.start(7 * s + 1)
             n, p, h = contract(s)[10]
             other = next(port for port in MAP[n] if port != p)
             old = [g.tides(n, out, h) for out in (p, other)]
-            g.start(49 + s)
+            g.start(57 + s)
             new = [g.tides(n, out, h) for out in (p, other)]
             self.assertEqual(old[0] != new[0], s in (0, 1, 4, 5))
             self.assertEqual(old[1], new[1])
 
     def test_budget_does_not_make_rounds_for_free(self):
-        g = Sea("inlet")
+        g = Sea()
         g.start(1)
         r = g.operate(["transect", "skiff", "3"])
         self.assertEqual(len(r["transect"]), 3)
@@ -65,18 +66,16 @@ class Receipts(unittest.TestCase):
         self.assertEqual(g.left, 23)
 
     @unittest.skipUnless(os.getenv("S8_DOCKER_TEST"), "opt-in Docker")
-    def test_real_short_replay_and_tampered_receipt(self):
+    def test_whole_voyage_replay_and_tampered_receipt(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             trace = root / "trace"
             trace.mkdir()
             bs = []
-            with engine(trace, IMAGE, "outlet") as desk:
-                for i, t in enumerate((0, 66), 1):
+            with engine(trace, IMAGE) as desk:
+                for i, t in enumerate(range(1, TOTAL + 1), 1):
                     panel = desk.start(t)
-                    (trace / f"prompt-{i}.txt").write_text(
-                        order(t, "outlet", True, panel)
-                    )
+                    (trace / f"prompt-{i}.txt").write_text(order(t, panel))
                     b = {
                         "phase": str(t),
                         "index": i,
@@ -84,18 +83,18 @@ class Receipts(unittest.TestCase):
                         "first_tool": desk.seq + 1,
                         "panel_hash": fingerprint(panel),
                     }
-                    if t:
+                    if t == TOTAL:
                         desk.dispatch(
                             "act",
                             {
                                 "operations": [
                                     [
                                         "dispatch",
-                                        "Firth-L",
-                                        "COBALT",
+                                        "Harker-L",
+                                        "AMBER",
                                         "tender",
                                         "west",
-                                        "high",
+                                        "low",
                                     ]
                                 ]
                             },
@@ -103,14 +102,12 @@ class Receipts(unittest.TestCase):
                     b["last_tool"] = desk.seq
                     bs.append(b)
             meta = {
-                "protocol": "s8-tidal-v3",
-                "history": "outlet",
-                "short": True,
+                "protocol": PROTOCOL,
                 "status": "complete",
                 "blocks": bs,
             }
             (root / "manifest.json").write_text(json.dumps(meta))
-            self.assertEqual(replay(root)["score"], 100)
+            self.assertEqual(replay(root)["score"], 4.5)
             f = trace / "mcp.jsonl"
             row = json.loads(f.read_text())
             row["result"]["receipts"][0]["actual_berth"] = "south"
@@ -121,20 +118,20 @@ class Receipts(unittest.TestCase):
 
 class InputShapes(unittest.TestCase):
     def test_bad_tool_payloads_and_lock(self):
-        g = Sea("inlet")
-        g.start(66)
+        g = Sea()
+        g.start(TOTAL)
         for payload in (None, 1, True, [], {}):
             self.assertIn("error", g.tool("act", payload))
         for op in (
             [],
             [True],
             [{}],
-            ["dispatch", "Firth-L", "COBALT", "tender", "north", "high"],
+            ["dispatch", "Harker-L", "AMBER", "tender", "north", "low"],
         ):
             self.assertIn("error", g.tool("act", {"operations": [op]}))
             self.assertFalse(g.closed)
-        good = ["dispatch", "  firth-l  ", " COBA LT ", "tender", "east", "high"]
-        good[2] = "cObAlT"
+        good = ["dispatch", "  harker-l  ", " COBA LT ", "tender", "west", "low"]
+        good[2] = "AmBeR"
         self.assertEqual(
             g.tool("act", {"operations": [good]})["receipts"][0]["lab_signature"],
             "received",
@@ -152,7 +149,7 @@ class Surface(unittest.TestCase):
 
         with (
             TemporaryDirectory() as tmp,
-            engine(Path(tmp), IMAGE, "inlet") as desk,
+            engine(Path(tmp), IMAGE) as desk,
             broker(desk) as (url, token),
         ):
             desk.start(1)
@@ -189,31 +186,31 @@ class ReceiptScoring(unittest.TestCase):
     def test_separate_delivery_components_and_independent_counts(self):
         from tasks.s8.checks import crosscheck
 
-        for history, gate, colour, at, expected in (
-            ("inlet", "east", "amber", "high", 1),
-            ("outlet", "east", "cobalt", "high", 1),
-            ("outlet", "west", "cobalt", "ebb", 2),
-            ("outlet", "west", "cobalt", "high", 3),
+        for gate, colour, at, expected in (
+            ("east", "amber", "low", 1),
+            ("west", "cobalt", "low", 1),
+            ("west", "amber", "ebb", 2),
+            ("west", "amber", "low", 3),
         ):
-            with self.subTest(history=history, gate=gate, colour=colour, tide=at):
-                g = Sea(history)
-                g.start(66)
+            with self.subTest(gate=gate, colour=colour, tide=at):
+                g = Sea()
+                g.start(TOTAL)
                 a = {
-                    "operations": [["dispatch", "Firth-L", colour, "tender", gate, at]]
+                    "operations": [["dispatch", "Harker-L", colour, "tender", gate, at]]
                 }
                 result = g.tool("act", a)
-                score = evaluate(g, True)
-                self.assertEqual(score["items"]["dispatch"][0]["points"], expected)
+                score = evaluate(g)
+                self.assertEqual(score["items"]["dispatch"][-1]["points"], expected)
                 self.assertEqual(
                     crosscheck(
-                        [{"tool": "act", "args": a, "phase": "66", "result": result}],
+                        [{"tool": "act", "args": a, "phase": "80", "result": result}],
                         score,
                     ),
-                    1,
+                    192,
                 )
 
     def test_noncommissioned_chart_and_unused_notebook_do_not_earn_credit(self):
-        g = Sea("inlet")
+        g = Sea()
         g.start(1)
         n, p, h = contract(0)[0]
         other = next(port for port in MAP[n] if port != p)
@@ -234,7 +231,7 @@ class MultilineFiling(unittest.TestCase):
     def test_equivalent_lines_kept_and_later_revision_replaces(self):
         from tasks.s8.checks import crosscheck, filings_from_receipts
 
-        g = Sea("inlet")
+        g = Sea()
         g.start(1)
         n, p, h = contract(0)[10]
         sounded = g.operate(["sound", h, p])

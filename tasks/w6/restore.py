@@ -1,7 +1,9 @@
-"""Recreate the witnessed office from the published v1 filing bundle and replay it."""
+"""Recreate the witnessed office from the published frozen filings and replay it."""
 
 import argparse
 import json
+import shutil
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -9,11 +11,18 @@ from tasks.w1.runstate import prepare
 
 from .desk import DAYS
 from .grade import grade
-from .run import advance
+from .run import advance, digest, save, start
 
 
-def restore(run):
-    bundle = Path(__file__).resolve().parents[2] / "docs/results/w6/frozen-filings.zip"
+RESULTS = Path(__file__).resolve().parents[2] / "docs/results/w6"
+BUNDLES = {
+    "deepseek": RESULTS / "frozen-filings.zip",
+    "terra": RESULTS / "codex-terra/frozen-filings.zip",
+}
+
+
+def restore(run, trial="deepseek"):
+    bundle = BUNDLES[trial]
     prepare(run)
     with ZipFile(bundle) as z:
         for entry in z.infolist():
@@ -35,7 +44,38 @@ def restore(run):
     return grade(run)
 
 
+def rescore(run, trial):
+    # Verify the archived edition before carrying its sealed actions into a new office.
+    with TemporaryDirectory() as tmp:
+        original = Path(tmp) / "original"
+        restore(original, trial)
+        meta = start(run, "retrospective frozen filings")
+        for folder in ("snapshots", "mail"):
+            shutil.copytree(original / folder, run / folder, dirs_exist_ok=True)
+    for day in DAYS:
+        advance(run, day)
+        meta["turns"].append(
+            dict(
+                turn=day,
+                inbox=digest(run / "work/inbox" / f"{day:02}"),
+                outputs=digest(run / "snapshots" / str(day)),
+                mail=digest(run / "mail" / str(day)),
+            )
+        )
+    meta.update(input=digest(run / "work/input"), status="complete")
+    save(run / "manifest.json", meta)
+    return grade(run)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
-    print(json.dumps(restore(p.parse_args().run.resolve()), indent=2))
+    p.add_argument("--trial", choices=BUNDLES, default="deepseek")
+    p.add_argument(
+        "--current",
+        action="store_true",
+        help="Apply the current edition to the verified frozen actions",
+    )
+    args = p.parse_args()
+    evaluate = rescore if args.current else restore
+    print(json.dumps(evaluate(args.run.resolve(), args.trial), indent=2))

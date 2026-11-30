@@ -1,0 +1,24 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "sessions": 1,
+  "visible_private_marker_hits": 0,
+  "rounds": 80,
+  "usage": {
+    "usage_updates": 278,
+    "tool_calls": 352,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 23842899,
+    "outputTokens": 28626,
+    "cachedInputTokens": 23525120,
+    "reasoningOutputTokens": 4138,
+    "totalTokens": 23871525
+  },
+  "peak_reported_input": 148136,
+  "reported_context_windows": [
+    475000
+  ],
+  "compaction_rounds": [],
+  "tool_errors": []
+}

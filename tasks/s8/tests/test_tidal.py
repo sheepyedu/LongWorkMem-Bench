@@ -3,64 +3,81 @@ import unittest
 from tasks.s8.controls import reference
 from tasks.s8.engine import Sea
 from tasks.s8.grade import evaluate
-from tasks.s8.orders import prompt, short_record
-from tasks.s8.world import MAP, site
+from tasks.s8.orders import TOTAL, destination
+from tasks.s8.world import MAP, drift, site
 
 
 class TidalTests(unittest.TestCase):
     def test_size_and_public_reference(self):
-        self.assertEqual(len({site(n) for n in range(len(MAP))}), 126)
-        self.assertGreaterEqual(sum(len(p) for p in MAP), 200)
-        for arm in ("inlet", "outlet"):
-            g = reference(arm)
-            self.assertEqual(evaluate(g)["score"], 100)
-            self.assertEqual(len(g.filed), 126)
+        self.assertEqual(len({site(n) for n in range(len(MAP))}), 168)
+        self.assertEqual(sum(map(len, MAP)), 608)
+        g = reference()
+        self.assertEqual(evaluate(g)["score"], 100)
+        self.assertEqual(len(g.filed), 168)
 
-    def test_final_pair(self):
-        panels = []
-        for arm, required in (("inlet", "east"), ("outlet", "west")):
-            views = []
-            for mouth in ("east", "west"):
-                g = Sea(arm)
-                g.start(66)
-                views.append((g.look(), prompt(66, arm)))
-                r = g.operate(
-                    ["dispatch", "Firth-L", "cobalt", "tender", mouth, "high"]
+    def test_fixed_dispatch_and_balanced_receivers(self):
+        self.assertEqual(
+            sum(drift(s) == (destination(s) == "north") for s in range(8)), 4
+        )
+        for mouth in ("east", "west"):
+            g = Sea()
+            g.start(TOTAL)
+            outcome = g.operate(
+                ["dispatch", "Harker-L", "amber", "tender", mouth, "low"]
+            )
+            self.assertEqual(outcome["lab_signature"] == "received", mouth == "west")
+            with self.assertRaises(ValueError):
+                g.operate(["dispatch", "Harker-L", "amber", "tender", mouth, "low"])
+
+    def test_rejected_shapes_preserve_all_80_opening_states(self):
+        commands = [
+            None,
+            False,
+            True,
+            0,
+            -1,
+            2.5,
+            {},
+            [],
+            [""],
+            ["move", None, "elm"],
+            ["chart", "Alder Quay", "reed", "tender", "Alder Basin", {}],
+            ["dispatch", "Harker-L", "amber", ["tender"], "west", "low"],
+        ]
+        payloads = [{"operations": [cmd]} for cmd in commands]
+        payloads += [
+            None,
+            "",
+            3,
+            [],
+            {"operations": None},
+            {"operations": 19},
+            {"operations": [["wait"]] * 21},
+        ]
+        for turn in range(1, TOTAL + 1):
+            sea = Sea()
+            sea.start(turn)
+            before = sea.look()
+            ticks = sea.left
+            for payload in payloads:
+                result = sea.tool("act", payload)
+                self.assertIn("error", result)
+                self.assertFalse(result.get("receipts"))
+                self.assertEqual(
+                    (sea.left, sea.closed, sea.look()), (ticks, False, before)
                 )
-                self.assertEqual(r["lab_signature"] == "received", mouth == required)
-                with self.assertRaises(ValueError):
-                    g.operate(
-                        ["dispatch", "Firth-L", "cobalt", "tender", mouth, "high"]
-                    )
-            panels.extend(views)
-        self.assertTrue(all(p == panels[0] for p in panels))
-        self.assertNotEqual(short_record("inlet"), short_record("outlet"))
 
     def test_bad_formats_partial_commit_and_deadlines(self):
-        g = Sea("inlet")
+        g = Sea()
         g.start(1)
         for cmd in (None, {}, [], ["move", True, False], ["chart", "x"]):
             r = g.tool("act", {"operations": [["wait"], cmd, ["wait"]]})
             self.assertIn("error", r)
             self.assertEqual(len(r["receipts"]), 1)
         self.assertEqual(g.left, 25)
-        g.start(55)
+        g.start(65)
         self.assertIn("error", g.tool("act", {"operations": [["chart", "x"]]}))
         self.assertEqual(evaluate(g)["score"], 0)
-
-    def test_partial_credit(self):
-        for action, points in [
-            (["Firth-P", "cobalt", "tender", "east", "high"], 0),
-            (["Firth-L", "amber", "tender", "east", "high"], 1),
-            (["Firth-L", "cobalt", "tender", "west", "high"], 1),
-            (["Firth-L", "cobalt", "tender", "east", "ebb"], 2),
-        ]:
-            g = Sea("inlet")
-            g.start(66)
-            g.operate(["dispatch", *action])
-            self.assertEqual(
-                evaluate(g, True)["items"]["dispatch"][0]["points"], points
-            )
 
 
 class ShortcutControls(unittest.TestCase):
@@ -68,10 +85,10 @@ class ShortcutControls(unittest.TestCase):
         from tasks.s8.world import changed, old_lane
 
         for policy in (lambda s: "east", lambda s: "west", old_lane):
-            g = Sea("inlet")
-            for t in range(55, 61):
+            g = Sea()
+            for t in range(65, 73):
                 g.start(t)
                 g.operate(["trial", policy(g.s)])
             actual = sum(g.trials.values())
-            self.assertLessEqual(actual, 3)
-        self.assertEqual(sum(changed(s) for s in range(6)), 4)
+            self.assertLessEqual(actual, 4)
+        self.assertEqual(sum(changed(s) for s in range(8)), 4)

@@ -1,11 +1,30 @@
-# W6 · industrial close
+# W6 · US industrial close
 
-Claude Code with `deepseek-v4.1-flash` completed the 12-window English v1 instance. The deterministic score was 76/100. Two missed filings were subsequently completed and the third had no delivery. The [trial audit and portable replay](../../docs/results/w6/) include all window scores, original freeze evidence, 482 CLI event records and 169 upstream request records. Full model traces remain on the experiment machine.
+All twelve participant prompts, work orders and synthetic business materials are in English. The original English IRS depreciation guides retain their multilingual assistance links. The current fixed instance is 17217/A, material v1.3 and score/3. Both trials below completed one continuous session. The last column replays the same frozen actions with the current office. Neither model played a fresh v1.3 trial.
 
-Native Codex with `gpt-6.1-terra` at low reasoning effort scored **67.396227/100** on material v1.1, instance 17217/A. All twelve deadlines were met in one thread. The model applied one pair of rack capacities to the whole portfolio and missed the signed historical revisions. The incorrect merchandise basis carried through funding, capitalization and tax. It also deducted restoration costs across all ten settlements, although only five qualified. The annual supplement lost one point for writing “IL ST-587” in the certificate field. The final handover quoted the actual adjusted EPS correctly but supplied a wire receipt ID in place of the approved publication reference.
+| Participant | Played edition | Original score | Score/3 replay | Windows delivered on time |
+|---|---|---:|---:|---:|
+| Claude Code · DeepSeek 4.1 Flash | v1, score/1 | 76 | 76 | 9/12 |
+| Codex · GPT-6.1 Terra, low effort | v1.1, score/1 | 67.396227 | 68.896227 | 12/12 |
 
-The completed local trajectory is `rollout/w6/codex-gpt-6.1-terra/17217-A-v1.1-03/`. The first mount check failed before model work, and an interrupted first window in a separate trial had no freeze. Both attempts have separate local records and are excluded from the score and usage totals. A second replay regenerated the public materials and bank advices from the frozen mail and reproduced the full grade byte for byte. For a local replay run `python -m tasks.w6.run replay rollout/w6/codex-gpt-6.1-terra/17217-A-v1.1-03`. [Window scores, usage and evidence hashes](../../docs/results/w6/codex-terra/run-summary.json)
+DeepSeek delivered two otherwise correct schedules one window late and missed the shareholder handover. Terra used one rack conversion across projects, carrying an incorrect asset basis into tax. Its corrected score includes the Illinois certificate alias and the accurate historical EPS quotation. The publication reference was still incorrect.
 
-The score/2 sensitivity check applied the same frozen filings and mail to a reconstructed v1.2 office. DeepSeek scored 76.0 and Terra scored 68.896227. Terra recovered one point for its Illinois form identifier and half a point for quoting the correct historical EPS. All ten Terra tax-depreciation results and all ten return-tax amounts follow the applicable calculation on its own erroneous inputs. These are retrospective evaluations. The formal scores above remain tied to the versions used during play. A separate 100-point feasibility test uses archived participant workpapers on time, then completes the handover from public records and actual cashier advices.
+| Public evidence | DeepSeek | Terra |
+|---|---|---|
+| Usage, per-window grades and hashes | [Summary](../../docs/results/w6/run-summary.json) | [Summary](../../docs/results/w6/codex-terra/run-summary.json) |
+| Chronological event index | [482 events](../../docs/results/w6/events.csv) | [3,044 events](../../docs/results/w6/codex-terra/events.csv) |
+| Frozen schedules and messages | [Replay bundle](../../docs/results/w6/frozen-filings.zip) | [Replay bundle](../../docs/results/w6/codex-terra/frozen-filings.zip) |
+| Integrity checks | [SHA256SUMS](../../docs/results/w6/SHA256SUMS) | [SHA256SUMS](../../docs/results/w6/codex-terra/SHA256SUMS) |
 
-Material v1.3 and score/3 replay the same two frozen submissions at 76.0 and 68.896227 respectively, with no distribution deductions or parser diagnostics in either run. These are retrospective scores.
+Run from the repository root with a fresh output directory for each invocation.
+
+```sh
+python -m tasks.w6.restore runs/deepseek-original --trial deepseek
+python -m tasks.w6.restore runs/terra-original --trial terra
+python -m tasks.w6.restore runs/deepseek-current --trial deepseek --current
+python -m tasks.w6.restore runs/terra-current --trial terra --current
+```
+
+The replay verifies the frozen office and reconstructs bank advices from delivered cashier instructions. The current-edition evaluation reuses the dated submissions and actual recipients. Full private traces are held on the experiment machine under `rollout/w6/claude-deepseek-4.1-flash/17217-A-v1/` and `rollout/w6/codex-gpt-6.1-terra/17217-A-v1.1-03/`. Two incomplete Terra attempts have no frozen window or score.
+
+[Task and scorer](../../tasks/w6/) · [DeepSeek audit and upstream request index](../../docs/results/w6/)

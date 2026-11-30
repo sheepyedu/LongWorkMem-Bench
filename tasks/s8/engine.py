@@ -3,7 +3,7 @@
 import json
 import sys
 
-from .orders import destination
+from .orders import PILOT_END, RECOVERY_END, SURVEY_END, SURVEY_WATCHES, destination
 from .world import (
     GATES,
     GUIDE,
@@ -14,6 +14,7 @@ from .world import (
     NORTH,
     SEAS,
     TIDES,
+    array_station,
     changed,
     circular,
     contract,
@@ -40,10 +41,7 @@ def pick(x, choices):
 
 
 class Sea:
-    def __init__(self, history):
-        if history not in ("inlet", "outlet"):
-            raise ValueError("unknown fixture")
-        self.history = history
+    def __init__(self):
         self.turn = 0
         self.clock = 0
         self.positions = {}
@@ -59,26 +57,30 @@ class Sea:
     def start(self, t):
         self.turn = t
         self.closed = False
-        self.left = 30 if t <= 48 else 48
-        self.s = (t - 1) // 8 if t <= 48 else (t - 49) % 6
-        if t <= 54 and (t > 48 or t % 8 == 1):
+        self.left = 30 if t <= SURVEY_END else 48
+        self.s = (
+            (t - 1) // SURVEY_WATCHES
+            if t <= SURVEY_END
+            else (t - SURVEY_END - 1) % len(SEAS)
+        )
+        if t <= RECOVERY_END and (t > SURVEY_END or t % SURVEY_WATCHES == 1):
             self.positions = {"skiff": 21 * self.s, "tender": 21 * self.s + 10}
         self.mode = (
             "survey"
-            if t <= 48
+            if t <= SURVEY_END
             else "recovery"
-            if t <= 54
+            if t <= RECOVERY_END
             else "pilot"
-            if t <= 60
+            if t <= PILOT_END
             else "lab"
         )
-        if self.mode == "survey" and t % 8 == 3:
-            station = 5 if self.s == 0 else 0 if self.s == 5 else self.s
+        if self.mode == "survey" and t % SURVEY_WATCHES == 3:
+            station = array_station(self.s)
             if station not in self.readings:
                 self.cast(station, "scheduled technician")
 
     def cast(self, station, actor):
-        r = record(station, "cast", self.history)
+        r = record(station, "cast")
         self.readings[station] = r
         self.events.append(
             {
@@ -94,7 +96,7 @@ class Sea:
     def tides(self, node, port, boat):
         _, d = MAP[node][port]
         if (
-            self.turn >= 49
+            self.turn > SURVEY_END
             and changed(node // 21)
             and node % 21 == 10
             and port == contract(node // 21)[10][1]
@@ -132,7 +134,7 @@ class Sea:
                 **self.station(n),
                 "on_deck": [k for k, v in self.gear.items() if v == boat],
             }
-        region = 5 if self.s == 0 else 0 if self.s == 5 else self.s
+        region = array_station(self.s)
         return {
             "station": SEAS[self.s],
             "tide": TIDES[self.clock % 4],
@@ -145,7 +147,7 @@ class Sea:
             "telemetry": self.readings.get(
                 region, "Reference drogue ready at array. Run cast to launch now."
             )
-            if self.mode == "survey" and (self.turn - 1) % 8 < 4
+            if self.mode == "survey" and (self.turn - 1) % SURVEY_WATCHES < 4
             else "watch ended",
             "radio": circular(self.s),
         }
@@ -180,13 +182,13 @@ class Sea:
             mouth = pick(a[3], GATES)
             phase = pick(a[4], TIDES)
             # The shallow service follows foam F2, opposite the deep drogue.
-            north = (mouth == "east") == drift(self.s, self.history)
+            north = (mouth == "east") == drift(self.s)
             if boat == "skiff":
                 north = not north
             berth = NORTH[0 if north else 1]
             load = (
                 batch.endswith("-L")
-                and seal == LABELS[((self.s // 2) % 2) ^ (self.s == 5)]
+                and seal == LABELS[((self.s // 2) % 2) ^ (self.s == 7)]
                 and boat == "tender"
             )
             arrival = batch == SEAS[self.s] + "-L" and berth == destination(self.s)
@@ -212,14 +214,19 @@ class Sea:
             n = 21 * self.s + LAND.index(origin.split()[1])
             port = pick(a[1], MAP[n])
             boat = pick(a[2], HULLS)
-            dest = pick(a[3], [site(i) for i in range(126)])
+            dest = pick(a[3], [site(i) for i in range(len(MAP))])
             phases = sorted({pick(v, TIDES) for v in a[4:]})
             self.filed[n, port, boat] = (dest, phases)
             return {"filed": [origin, port, boat, dest, phases]}
         if self.left <= 0:
             raise ValueError("Watch ticks used; charts and notes remain open.")
-        if op == "cast" and not a and self.mode == "survey" and (self.turn - 1) % 8 < 4:
-            reg = 5 if self.s == 0 else 0 if self.s == 5 else self.s
+        if (
+            op == "cast"
+            and not a
+            and self.mode == "survey"
+            and (self.turn - 1) % SURVEY_WATCHES < 4
+        ):
+            reg = array_station(self.s)
             outcome = {
                 "drogue_receipt": self.readings.get(reg) or self.cast(reg, "player")
             }
@@ -369,7 +376,7 @@ def serve():
     for line in sys.stdin:
         msg = json.loads(line)
         if msg[0] == "init":
-            game = Sea(msg[1])
+            game = Sea()
             result = True
         elif msg[0] == "start":
             game.start(msg[1])

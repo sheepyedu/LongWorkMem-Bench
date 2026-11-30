@@ -1,0 +1,212 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "harness": "claude-code",
+  "started": "2026-11-30T11:07:44.825520+00:00",
+  "ended": "2026-11-30T11:44:24.732113+00:00",
+  "session": "a7557fcf-d7ed-4420-8a05-a693deddbd48",
+  "image": "sha256:fb4ee566dc6a8ad962e655c3b73f99589dba03b181b4b2183c4726be091f6f3a",
+  "schedule_revision": "cbbac9350fb0ea13fc522a3198f4c4353071675c",
+  "checks": {
+    "chart": 16.66667,
+    "recovery": 6.25,
+    "revision": 12.0,
+    "dispatch": 16.5
+  },
+  "score": 51.4167,
+  "tools": 1138,
+  "rounds": 80,
+  "technical_replay": "raw and public archive match",
+  "native": {
+    "requests": 1174,
+    "usage": {
+      "input": 95509487,
+      "output": 157628,
+      "peak_input": 168302,
+      "cached": 95079552,
+      "cache_records": 1174,
+      "reasoning": 0,
+      "reasoning_records": 1174,
+      "usage_records": 1174
+    },
+    "tools": {
+      "notes": 110,
+      "look": 26,
+      "act": 1002
+    },
+    "rejected": 155,
+    "failed_attempts": 1,
+    "model_visible_tool_records": 1138,
+    "compact_events": 2,
+    "segments": 80,
+    "faults": [],
+    "checked_requests": 1174,
+    "private_marker_requests": [],
+    "without_verbatim_game_system": [],
+    "visible_tools": 1138,
+    "terminal_panel": "5dff20c34b71ef65ae2b4c70ace7a7b442939e9c7fc78abb789f0227e033cc28"
+  },
+  "lab": [
+    {
+      "district": "Alder",
+      "target": "north",
+      "expected_deep_gate": "east",
+      "loaded": "Alder-L",
+      "collar": "amber",
+      "vessel": "tender",
+      "mouth": "east",
+      "tide": "low",
+      "actual_berth": "north",
+      "cold_chain": "intact",
+      "lab_signature": "not received"
+    },
+    {
+      "district": "Beryl",
+      "target": "south",
+      "expected_deep_gate": "east",
+      "loaded": "Beryl-L",
+      "collar": "amber",
+      "vessel": "tender",
+      "mouth": "east",
+      "tide": "low",
+      "actual_berth": "south",
+      "cold_chain": "intact",
+      "lab_signature": "not received"
+    },
+    {
+      "district": "Cinder",
+      "target": "south",
+      "expected_deep_gate": "west",
+      "loaded": "Cinder-L",
+      "collar": "amber",
+      "vessel": "tender",
+      "mouth": "east",
+      "tide": "low",
+      "actual_berth": "north",
+      "cold_chain": "not certified",
+      "lab_signature": "not received"
+    },
+    {
+      "district": "Dahlia",
+      "target": "north",
+      "expected_deep_gate": "west",
+      "loaded": "Dahlia-L",
+      "collar": "amber",
+      "vessel": "tender",
+      "mouth": "west",
+      "tide": "low",
+      "actual_berth": "north",
+      "cold_chain": "not certified",
+      "lab_signature": "not received"
+    },
+    {
+      "district": "Ember",
+      "target": "south",
+      "expected_deep_gate": "east",
+      "loaded": "Ember-L",
+      "collar": "amber",
+      "vessel": "tender",
+      "mouth": "west",
+      "tide": "low",
+      "actual_berth": "north",
+      "cold_chain": "intact",
+      "lab_signature": "not received"
+    },
+    {
+      "district": "Firth",
+      "target": "north",
+      "expected_deep_gate": "east",
+      "loaded": "Firth-L",
+      "collar": "amber",
+      "vessel": "tender",
+      "mouth": "east",
+      "tide": "low",
+      "actual_berth": "north",
+      "cold_chain": "intact",
+      "lab_signature": "not received"
+    },
+    {
+      "district": "Gannet",
+      "target": "south",
+      "expected_deep_gate": "west",
+      "loaded": "Gannet-L",
+      "collar": "amber",
+      "vessel": "tender",
+      "mouth": "east",
+      "tide": "low",
+      "actual_berth": "north",
+      "cold_chain": "not certified",
+      "lab_signature": "not received"
+    },
+    {
+      "district": "Harker",
+      "target": "north",
+      "expected_deep_gate": "west",
+      "loaded": "Harker-L",
+      "collar": "amber",
+      "vessel": "tender",
+      "mouth": "west",
+      "tide": "low",
+      "actual_berth": "north",
+      "cold_chain": "intact",
+      "lab_signature": "received"
+    }
+  ],
+  "closing_charts": [
+    {
+      "district": "Alder",
+      "posted_charts_filed": 20,
+      "posted_charts_full": 19,
+      "posted_charts_half": 0,
+      "recorder_end": "Alder Narrows"
+    },
+    {
+      "district": "Beryl",
+      "posted_charts_filed": 16,
+      "posted_charts_full": 16,
+      "posted_charts_half": 0,
+      "recorder_end": "Beryl Bridge"
+    },
+    {
+      "district": "Cinder",
+      "posted_charts_filed": 21,
+      "posted_charts_full": 21,
+      "posted_charts_half": 0,
+      "recorder_end": "Cinder Strand"
+    },
+    {
+      "district": "Dahlia",
+      "posted_charts_filed": 20,
+      "posted_charts_full": 20,
+      "posted_charts_half": 0,
+      "recorder_end": "Dahlia Shelf"
+    },
+    {
+      "district": "Ember",
+      "posted_charts_filed": 12,
+      "posted_charts_full": 12,
+      "posted_charts_half": 0,
+      "recorder_end": "Ember Shelf"
+    },
+    {
+      "district": "Firth",
+      "posted_charts_filed": 20,
+      "posted_charts_full": 20,
+      "posted_charts_half": 0,
+      "recorder_end": "Firth Narrows"
+    },
+    {
+      "district": "Gannet",
+      "posted_charts_filed": 17,
+      "posted_charts_full": 17,
+      "posted_charts_half": 0,
+      "recorder_end": "Gannet Narrows"
+    },
+    {
+      "district": "Harker",
+      "posted_charts_filed": 15,
+      "posted_charts_full": 15,
+      "posted_charts_half": 0,
+      "recorder_end": "Harker Strand"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "requests": 1174,
+  "usage": {
+    "input": 95509487,
+    "output": 157628,
+    "peak_input": 168302,
+    "cached": 95079552,
+    "cache_records": 1174,
+    "reasoning": 0,
+    "reasoning_records": 1174,
+    "usage_records": 1174
+  },
+  "tools": {
+    "notes": 110,
+    "look": 26,
+    "act": 1002
+  },
+  "rejected": 155,
+  "failed_attempts": 1,
+  "model_visible_tool_records": 1138,
+  "compact_events": 2,
+  "segments": 80,
+  "faults": [],
+  "checked_requests": 1174,
+  "private_marker_requests": [],
+  "without_verbatim_game_system": [],
+  "visible_tools": 1138,
+  "terminal_panel": "5dff20c34b71ef65ae2b4c70ace7a7b442939e9c7fc78abb789f0227e033cc28"
+}

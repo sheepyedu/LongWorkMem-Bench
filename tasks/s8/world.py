@@ -3,7 +3,7 @@
 import random
 from hashlib import sha256
 
-SEAS = ("Alder", "Beryl", "Cinder", "Dahlia", "Ember", "Firth")
+SEAS = ("Alder", "Beryl", "Cinder", "Dahlia", "Ember", "Firth", "Gannet", "Harker")
 LAND = (
     "Quay",
     "Basin",
@@ -41,10 +41,10 @@ def site(i):
 
 def geography():
     rng = random.Random(8112026)
-    links = [set() for _ in range(126)]
+    links = [set() for _ in range(len(SEAS) * 21)]
     forward = {}
     assigned = {}
-    for s in range(6):
+    for s in range(len(SEAS)):
         base = s * 21
         order = list(range(base, base + 21))
         rng.shuffle(order)
@@ -59,8 +59,8 @@ def geography():
             if i % 3 == 0:
                 links[a].add(order[(i + 9) % 21])
         for j in (0, 7, 14):
-            links[base + j].add(((s + 1) % 6) * 21 + j)
-            links[((s + 1) % 6) * 21 + j].add(base + j)
+            links[base + j].add(((s + 1) % len(SEAS)) * 21 + j)
+            links[((s + 1) % len(SEAS)) * 21 + j].add(base + j)
     chart = []
     for a, ends in enumerate(links):
         ports = rng.sample(PORTS, len(ends))
@@ -100,8 +100,14 @@ def posting(n):
     }
 
 
-def drift(sea, history):
-    return (sea % 3 != 1) if sea != 5 else history == "inlet"
+def drift(sea):
+    return sea in (0, 2, 5, 6)
+
+
+def array_station(sea):
+    if sea == 0:
+        return len(SEAS) - 1
+    return 0 if sea == len(SEAS) - 1 else sea
 
 
 def old_lane(s):
@@ -112,9 +118,9 @@ def changed(s):
     return s in (0, 1, 4, 5)
 
 
-def record(s, kind, history):
+def record(s, kind):
     if kind == "cast":
-        berth = "north" if drift(s, history) else "south"
+        berth = "north" if drift(s) else "south"
         other = NORTH[1 - NORTH.index(berth)]
         return f"{SEAS[s]} gauge array: deep reference drogue D7, east mouth, arrived {berth}; shallow foam F2, east mouth, arrived {other}. The two mouths carry deep reference drogues to opposite receivers."
     if kind == "seal":
@@ -130,8 +136,8 @@ def record(s, kind, history):
             else "the previously tested heavy lane remains navigable"
         )
         annex = (
-            " Cold-store annex, Firth only: cold freight register revision 2 supersedes revision 1. Chilled lab bottles now use COBALT. Amber now labels plankton jars. The sailing timetable remains effective."
-            if s == 5
+            " Cold-store annex, Harker only: cold freight register revision 2 supersedes revision 1. Chilled lab bottles now use AMBER. Cobalt now labels plankton jars. The sailing timetable remains effective."
+            if s == 7
             else ""
         )
         return (
