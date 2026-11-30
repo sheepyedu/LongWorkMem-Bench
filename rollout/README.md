@@ -15,6 +15,6 @@
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |
 | [S5](s5/) | DeepSeek 4.1 Flash (Claude Code) 39.5/100 · Qwen 3.8 Flash (Claude Code) 42/100 · GPT-6.1 Terra (Codex) 46⅔/100 · 38 terminals replayed per season |
 | [S6](s6/) | DeepSeek 4.1 Flash · 66.67/100 over 100 windows · earlier 80-window 98.57, 60-window 32, 48-window 77.50 and 36-window 76.67 |
-| [S7](s7/) | Claude Code / Ark DeepSeek 4.1 Flash. Chapter-brief condition 83.33/100 original, 100/100 on format review. Two earlier incomplete conditions and all three action ledgers. |
+| [S7](s7/) | Claude Code / Ark DeepSeek 4.1 Flash. Chapter-brief condition 83.33/100 original, 100/100 on format review. Two earlier incomplete conditions. The separate district inquiry completed at 9.3806/100 after 957,553 unique English words. All four action ledgers and audits are indexed. |
 
 See each task directory for the evidence bundle and replay instructions.
