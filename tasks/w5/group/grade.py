@@ -122,7 +122,7 @@ def score(run, grids, *, revision=versions.CURRENT):
         )
         if delta:
             due[L.owner(i, 30)].append([st, second, delta, arr])
-    owners = {L.owner(i,30) for i in L.STATIONS}
+    owners = {L.owner(i, 30) for i in L.STATIONS}
     audited = revision == versions.CURRENT
     sent = mail(run, 11)
     orders = desk.payments(run)
@@ -139,7 +139,10 @@ def score(run, grids, *, revision=versions.CURRENT):
         )
         expect = [[mandate, bal, L.posted(n, bal)]] if L.action(n) == "RELEASE" else []
         observed = [[m, q, p] for e, m, q, p, _ in orders if e == who]
-        if not expect and (who not in cash or (audited and cash[who].get("action","").upper()!="HOLD")):
+        if not expect and (
+            who not in cash
+            or (audited and cash[who].get("action", "").upper() != "HOLD")
+        ):
             observed = None
         check("settlement", who, 8 / 24, expect, observed)
         check(

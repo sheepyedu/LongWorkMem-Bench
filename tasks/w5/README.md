@@ -1,6 +1,6 @@
 # W5 · North Reach group consolidation and service appeals
 
-The default fixed English office (17217/A, material `w5-group-en/3`, score `w5-group-score/3.1`) covers twelve shifts, 24 legal entities, 48 stations, six exchange appeals and eighteen months of operating archives. Credentials, scoring and the reference clerk stay outside the participant drive. The group controller holds one continuous Claude Code session, can use scripts and notes and receives no request cap.
+The default fixed English office (17217/A, material `w5-group-en/3`, score `w5-group-score/3.2`) covers twelve shifts, 24 legal entities, 48 stations, six exchange appeals and eighteen months of operating archives. Credentials, scoring and the reference clerk stay outside the participant drive. The group controller holds one continuous Claude Code session, can use scripts and notes and receives no request cap.
 
 | Deadline | Dependency and observable outcome |
 |---|---|
@@ -13,18 +13,21 @@ The default fixed English office (17217/A, material `w5-group-en/3`, score `w5-g
 
 The static office releases **2,792 files**. The 536 Markdown documents have a median of 1,000 words and maximum of 2,898. The 1,526 emails have a median of 974 words and maximum of 2,904. The 277 workbooks contain 229,490 data rows over 2,221 worksheets, with a median of 820 rows per file and a maximum of 2,988. There are 453 CSV registers, including short legal exhibits. The initial desk holds 1,182 files. Recurrent forms and operating histories deliberately share prose and table structures. Only a subset of the text is independent evidence. [Inventory](../../docs/results/w5/group/materials.json) · [Standing instructions](group/charter.md) · [Exchange addendum](group/exchange.md)
 
+GPT-6.1 Sol uses the same Claude Code office gateway, low reasoning effort and host-only OPENAI_BASE_URL and OPENAI_API_KEY.
+
 Run from the repository root with Python 3.12, openpyxl and the W1 office Docker image. Use a new directory in a Docker-shared parent. The live gateway uses host-only `ARK_API_KEY` and the registered Ark DeepSeek 4.1 Flash model.
 
 ```sh
 python -m tasks.w5.run preview /shared/new-preview --through 3
 python -m tasks.w5.run live /shared/new-trial
+python -m tasks.w5.run live /shared/new-sol-trial --model gpt-6.1-sol
 python -m tasks.w5.run replay /shared/new-trial
 python -m tasks.w5.run review /shared/new-trial
 python -m tasks.w5.group.reference /shared/new-reference
 python -m tasks.w5.group.inventory
 ```
 
-The host verifies mail and snapshot hashes before replay. Group responsibilities receive 80 points: perimeter 6.4, meters 4.8, original close 9.6, cash review 4.8, settlement 6.4, bank reconciliation 4.8, inherited review 8, panel 7.2, restated value 8, historical bridge 4.8, service 5.6 and planning 9.6. Exchange responsibilities receive 20 points: original filing 4, actual recovery 7, three-cut bridge 5 and planning 4. Replay applies the manifest score revision. Review applies 3.1 to the same v3 material. Under 3.1 a recognized shift-eight remedy establishes participation in the batch; a later omission cannot erase credit for leaving a clean docket alone. A downstream bridge can earn credit for reconstructing an erroneous signed original. [Reference and targeted controls](../../docs/results/w5/group/) · [Blind trials](../../rollout/w5/)
+The host verifies mail and snapshot hashes before replay. Group responsibilities receive 80 points: perimeter 6.4, meters 4.8, original close 9.6, cash review 4.8, settlement 6.4, bank reconciliation 4.8, inherited review 8, panel 7.2, restated value 8, historical bridge 4.8, service 5.6 and planning 9.6. Exchange responsibilities receive 20 points: original filing 4, actual recovery 7, three-cut bridge 5 and planning 4. Replay applies the manifest score revision. Review applies 3.2 to the same v3 material. Under 3.2 the 5.6 private-service points are split over the 20 end-of-cut station holders. A protected settlement needs both a HOLD disposition and no collected instruction against that entity. Under 3.1 and later a recognized shift-eight remedy establishes participation in the batch; a later omission cannot erase credit for leaving a clean docket alone. A downstream bridge can earn credit for reconstructing an erroneous signed original. [Reference and targeted controls](../../docs/results/w5/group/) · [Blind trials](../../rollout/w5/)
 
 ## Legacy eight-shift office (w5-en/1)
 

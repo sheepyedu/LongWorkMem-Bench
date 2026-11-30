@@ -1,0 +1,52 @@
+{
+  "reference": {
+    "original": 100.0,
+    "prior": 100.0,
+    "current": 100.0,
+    "groups": {},
+    "vacant": [
+      "ENTITY-52BCEB994",
+      "ENTITY-13AEEB196",
+      "ENTITY-48E42307C",
+      "ENTITY-9A648F462"
+    ]
+  },
+  "exchange-17217-A": {
+    "original": 40.2,
+    "prior": 40.2,
+    "current": 36.6,
+    "groups": {
+      "settlement": [
+        2.666667,
+        0.0
+      ],
+      "private service": [
+        0.933333,
+        0.0
+      ]
+    },
+    "vacant": [
+      "ENTITY-52BCEB994",
+      "ENTITY-13AEEB196",
+      "ENTITY-48E42307C",
+      "ENTITY-9A648F462"
+    ]
+  },
+  "exchange-repeat-17217-A": {
+    "original": 35.66,
+    "prior": 39.16,
+    "current": 38.2267,
+    "groups": {
+      "private service": [
+        0.933333,
+        0.0
+      ]
+    },
+    "vacant": [
+      "ENTITY-52BCEB994",
+      "ENTITY-13AEEB196",
+      "ENTITY-48E42307C",
+      "ENTITY-9A648F462"
+    ]
+  }
+}
