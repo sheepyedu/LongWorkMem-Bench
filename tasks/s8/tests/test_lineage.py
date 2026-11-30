@@ -38,6 +38,7 @@ ADVICE | a1 | dock | all | 1 | 20 | release"""
             got,
             {
                 "routed_box": box,
+                "service": "ordinary",
                 "desk": "review",
                 "field_tag": "unknown",
                 "bulletin": "unknown",

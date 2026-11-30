@@ -46,12 +46,27 @@ def navigate(
     docks = {}
     last_awards = {}
     from .lineage_reference import WarehouseClerk
+    from .slot_reference import BookingClerk
 
+    bookings = BookingClerk()
     warehouse = WarehouseClerk()
     diary = {}
     for t, brief in watches:
+        bookings.ingest(brief)
+        bookings.receipts.update(look()["ticket_clearance"])
+        for draft in bookings.reserve(brief):
+            act(draft)
         warehouse.ingest(brief)
         for cmd in warehouse.instructions(brief):
+            box = cmd[1]
+            act(
+                [
+                    "redeem",
+                    box,
+                    bookings.receipts[bookings.links[box, "k"]],
+                    bookings.receipts[bookings.links[box, "r"]],
+                ]
+            )
             act(cmd)
         for ticket, key, instrument, start, archive in re.findall(
             r"Field order (QC-\d+) for ([\w/-]+): book (\w+), field window starts (\d+); archive window starts (\d+)",
