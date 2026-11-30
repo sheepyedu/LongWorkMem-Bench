@@ -87,11 +87,19 @@ def execute(work, spec, owner):
 
 
 def before_session(task, destination):
-    if task in PREDECESSORS:
-        return
     work = destination.parent.parent
+    eligible = PREDECESSORS
+    if task in PREDECESSORS:
+        # Only a predecessor's independently assigned tail seat can host W6.
+        # A borrowed seat must never recursively borrow another task.
+        if task == "w6" or not (work / "extension-w6.json").is_file():
+            return
+        owner = batch.read(destination.with_suffix(".json"), {}).get("sessionOwner")
+        if owner != "tail":
+            return
+        eligible = ("w6",)
     choices = []
-    for name in PREDECESSORS:
+    for name in eligible:
         spec = batch.read(work / f"extension-{name}.json")
         if spec:
             queued = sum(
