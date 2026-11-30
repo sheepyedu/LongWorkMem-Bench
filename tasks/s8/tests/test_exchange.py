@@ -58,6 +58,20 @@ class ExchangeTests(unittest.TestCase):
                 )
                 self.assertEqual(len({rooms[i][v] for i, v in enumerate(plan)}), n)
 
+    def test_three_cases_share_parent_but_never_commercial_capacity(self):
+        self.assertEqual(len(ex.LOTS), 48)
+        self.assertEqual(len(set(ex.SLOTS)), 48)
+        self.assertEqual(len({key.split("/")[0] for key in ex.LOTS}), 16)
+        g = Sea()
+        g.start(1)
+        for suffix in ex.KINDS:
+            g.operate(["tender", "store", f"Alder-A/{suffix}", "reed-3"])
+        self.assertEqual(len(g.look()["clearing"]["draft"]), 3)
+        self.assertIn(
+            "error",
+            g.tool("act", {"operations": [["tender", "store", "Alder-A", "reed-3"]]}),
+        )
+
     def test_real_deadline_and_public_visibility(self):
         g = Sea()
         g.start(32)
