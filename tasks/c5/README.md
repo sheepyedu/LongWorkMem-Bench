@@ -25,6 +25,8 @@ python -m tasks.c5.grade /absolute/path/to/run
 
 For a manual trial, use `python -m tasks.c5.desk init RUN`. Develop within the offline desk rooted at `RUN/work`. Each `python -m tasks.c5.desk seal RUN` freezes the active shift and opens the next. The eighth seal completes the run.
 
+To run C5 with DeepSeek Harness and compare API models, see [the optional DSH runner](../../plugins/dsh/README.md).
+
 ## Scoring and controls
 
 The host runs the public stdin/stdout entry point against each frozen project in a fresh environment and compares response values. The 100 points comprise 46 for new behavior, 42 for applying earlier decisions or releases and 12 for regression checks. The archive checks use receipts from earlier sealed submissions. One paired input changes the early approved transfer duration while leaving the later request intact. Scoped tests cover reverse travel, unaffected dates and ordinary passenger journeys.

@@ -35,10 +35,21 @@ def verify_input(work, command, inputs, *, image=s.IMAGE):
     raise RuntimeError("Docker did not receive the current Nightline inputs")
 
 
-def handover(work, shift):
+def handover(work, shift, *, image=s.IMAGE):
     inputs = ("input/ticket.txt","input/publish.json","input/releases.json",
               f"input/bulletins/{shift:02d}.json")
-    verify_input(work, "sha256sum "+" ".join(inputs), inputs)
+    verify_input(work, "sha256sum "+" ".join(inputs), inputs, image=image)
+
+
+def play_shifts(root, run_turn, *, stop_after=len(s.TICKETS), image=s.IMAGE):
+    if not 1 <= stop_after <= len(s.TICKETS):
+        raise ValueError("Nightline shift limit is out of range")
+    work = root / "work"
+    for shift in range(1, stop_after + 1):
+        prompt = (work / "input/ticket.txt").read_text()
+        handover(work, shift, image=image)
+        run_turn(shift, prompt)
+        desk.seal(root)
 
 
 def run(root, model, effort):
@@ -49,9 +60,8 @@ def run(root, model, effort):
     turns = []
     with Client(root,model,effort) as client:
         session = client.start(CONTEXT,SPECS,language="en")
-        for shift in range(1,9):
-            prompt = (work/"input/ticket.txt").read_text()
-            handover(work,shift)
+
+        def run_turn(shift, prompt):
             (trace/f"prompt-{shift}.txt").write_text(prompt)
 
             def call(name, args):
@@ -60,8 +70,9 @@ def run(root, model, effort):
             reply, usage = client.turn(shift,prompt,call)
             if recorded_turn(root,shift,session,prompt,client.specs)!=reply:
                 raise ValueError(f"Nightline transcript differs for shift {shift}")
-            desk.seal(root)
             turns.append(dict(turn=shift,attempts=[shift],session_usage_total=usage))
+
+        play_shifts(root, run_turn)
     s.write(root/"usage.json",native_usage(root,{"turns":turns}))
     s.write(root/"session.json",dict(session=session,model=model,effort=effort,turns=turns))
 
