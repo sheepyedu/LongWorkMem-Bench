@@ -13,8 +13,8 @@ import subprocess
 import sys
 import time
 
-TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6")
-TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100)))
+TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6", "w2")
+TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100, 10)))
 COMPACT_WINDOW = 200_000
 MODEL = "qwen38-flash-next-fp8"
 
@@ -49,6 +49,14 @@ def run_task(task, dest):
         from tasks.w1 import pilot, advanced
         pilot.play(dest, "A", "docker", key, model=MODEL, url=url)
         grade = advanced.grade(dest, details=True)
+    elif task == "w2":
+        from tasks.w2.pilot import run
+        run(dest, edition=6, model=MODEL, url=url, key=key)
+        manifest = read(dest / "manifest.json")
+        if (manifest.get("status"), manifest.get("material_revision"), manifest.get("scoring"),
+            len(manifest.get("turns", []))) != ("complete", "w2-en/6", "w2-performance/6.1", 10):
+            raise ValueError("Incomplete W2 edition 6 session or unexpected scoring contract")
+        grade = read(dest / "grade.json")
     elif task == "w4":
         from tasks.w4.pilot import run
         run(dest, model=MODEL)
@@ -205,7 +213,7 @@ def supervise(root, retry_setup=False, recover_window=False, handoff=False, appe
             # slots must already be terminal or explicitly deferred by its owner.
             active = []
             for task, repeat in work:
-                if task in ("s5", "c3", "s6"):
+                if task in ("s5", "c3", "s6", "w2"):
                     continue
                 state = read(root / task / f"{repeat:02}.json", {})
                 status = state.get("status")
@@ -287,6 +295,8 @@ if __name__ == "__main__":
     if args.command == "run":
         supervise(args.path.resolve(), args.retry_setup_failures, args.recover_window, args.handoff, args.append_c3)
     elif args.command == "one":
+        from scripts.queue_extension import before_session
+        before_session(args.task, args.path.resolve())
         run_task(args.task, args.path.resolve())
     else:
         print(json.dumps(report(args.path.resolve()), ensure_ascii=False))

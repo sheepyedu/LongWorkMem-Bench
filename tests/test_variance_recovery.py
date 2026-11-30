@@ -23,8 +23,8 @@ class VarianceRecovery(unittest.TestCase):
 
     def test_schedule_and_unscored_partial(self):
         jobs = list(batch.jobs())
-        self.assertEqual(len(set(jobs)), 144)
-        self.assertEqual(len(jobs), 144)
+        self.assertEqual(len(set(jobs)), 160)
+        self.assertEqual(len(jobs), 160)
         self.assertEqual([r for task,r in jobs if task == "c3"], list(range(1,17)))
         self.assertEqual(batch.TURNS["c3"], 10)
         self.assertEqual(batch.TURNS["s5"], len(schedule()))
