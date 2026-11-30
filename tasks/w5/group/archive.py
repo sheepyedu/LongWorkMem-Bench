@@ -56,7 +56,7 @@ def record(d,m,series,words,insert=''):
 
 def packet(root,d,m):
     folder=root/PORTS[d]/MONTHS[m]
-    rows=range(228 if m in (5,11,17) else 58)
+    rows=range(370 if m in (11,17) else 99)
     sheets={}
     for tab,(item,part,test,measure) in enumerate(ITEMS[:8]):
         cells=[]
@@ -77,7 +77,7 @@ def packet(root,d,m):
     table(folder/'Service filing index.csv','installation,insurance_month,cover_ticket',
           [(station(i),MONTHS[(i*7+3)%18],key('TICKET',i)) for i in range(d*4,d*4+4)])
     for s in range(9):
-        target=2930 if s==8 and m%4==0 else 850+(m*9+d*17+s*13)%180
+        target=2930 if (s in (6,8) and m%3==0) else 850+(m*9+d*17+s*13)%180
         i=4*d+(m+s)%4
         scope=station(i)
         if s==2:

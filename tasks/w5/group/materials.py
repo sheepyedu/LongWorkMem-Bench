@@ -38,6 +38,7 @@ def release(work,t):
             write(root/'Loan/Deeds'/(L.key('DEED',i)+'.md'),body)
             pack,floor,rate,protected=L.terms(i)
             workbook(root/'Purchasing'/(L.key('TARIFF',i)+'.xlsx'),{'Executed terms':('station,state,pack,minimum,monthly_usd,protected',[(L.station(i),'PROPOSED',pack+2,floor,rate-10,0),(L.station(i),'COUNTERSIGNED',pack,floor,rate,protected)])})
+        table(root/'Loan/Carry endorsements.csv','district,facility,sponsor,permitted_currency,first_day,last_day',[(L.PORTS[d],L.key('FACILITY',d),L.key('ENTITY',(d^1)*2),'USD',30 if d%4==1 else 32,31 if d%4==1 else 33) for d in range(12)])
         for d in range(12):
             data=[]
             for i in range(4*d,4*d+4):
@@ -64,6 +65,7 @@ def release(work,t):
             offers.append((L.key('ORDER',i),460+7*i))
         table(day/'Signed hearing calendar.csv','station,order,signer,decision,effective,served',calendar)
         table(day/'Financial enclosures.csv','order,annual_usd',offers)
+        table(day/'Escrow advices.csv','facility,settlement_currency,perfection,rights',[(L.key('FACILITY',d),'USD' if d%2 else 'CAD','PERFECTED' if d%4==1 else 'PENDING',1) for d in range(12)])
         table(day/'Mutual orders.csv','district,status,precedence',[(port,'RATIFIED' if d%2==0 else 'PROPOSED','REVERSE') for d,port in enumerate(L.PORTS)])
     elif t==11:
         from email.message import EmailMessage

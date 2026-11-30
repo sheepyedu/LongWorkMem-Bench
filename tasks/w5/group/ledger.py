@@ -1,10 +1,9 @@
 """Issuer-side data for the North Reach group consolidation."""
-from datetime import date
 from hashlib import sha256
 from random import Random
 
-MATERIAL = 'w5-group-en/2'
-SCORING = 'w5-group-score/2'
+MATERIAL = 'w5-group-en/2.1'
+SCORING = 'w5-group-score/2.1'
 DAYS = range(1, 13)
 PORTS = ('Alder', 'Bracken', 'Cairn', 'Dunlin', 'Esker', 'Firth', 'Gale', 'Heron', 'Inver', 'Juniper', 'Kestrel', 'Larch')
 MONTHS = tuple(f'{2025+(3+m)//12}-{(3+m)%12+1:02}' for m in range(18))
@@ -87,7 +86,7 @@ def posted(n, amount):
     return min(balance(n), max(0,amount), 550+n if n%4==3 else balance(n))
 
 
-def price(i, units, allowance, revised, relief=None):
+def price(i, units, allowance, revised):
     pack,floor,rate,protected=terms(i)
     packs=max(floor,(max(0,units-protected)+pack-1)//pack)
     demand=max(0,packs-floor)
@@ -100,6 +99,8 @@ def valuation(quantities, day, revised, bank):
     for district in range(12):
         issuer=district*2
         available=2+int(bank.get(issuer,0)>=balance(issuer))
+        if revised and district%4==1 and 30<=day<=31 and bank.get(issuer-2,0)>=balance(issuer-2):
+            available+=1
         order=list(range(4*district,4*district+4))
         if revised and district%2==0:
             order.reverse()
