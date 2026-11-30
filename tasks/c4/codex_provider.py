@@ -11,16 +11,18 @@ from threading import Thread
 from urllib.parse import urlsplit
 
 
-def arcade_catalogue(tools):
-    keep = []
-    for tool in tools:
-        if tool["type"] == "function" and tool.get("name") == "arcade_shell":
-            keep.append(tool)
-        elif tool["type"] == "namespace":
-            functions = [f for f in tool.get("tools", []) if f.get("type") == "function" and f.get("name") == "arcade_shell"]
-            if functions:
-                keep.append(dict(tool,tools=functions))
-    return keep
+def restrict_request(request, spec):
+    # Native Codex also embeds its tool catalogue in developer additional_tools
+    # input items. Expose the registered dynamic tool directly on the wire.
+    tool = dict(type="function", name="arcade_shell", description=spec["description"],
+                parameters=spec["inputSchema"])
+    catalogues = [item for item in request.get("input", []) if isinstance(item, dict)
+                  and item.get("type") == "additional_tools"]
+    for item in catalogues:
+        item["tools"] = [tool]
+    if "tools" in request or not catalogues:
+        request["tools"] = [tool]
+    return [tool]
 
 
 @contextmanager
@@ -48,15 +50,12 @@ def restricted_endpoint(url, trace, model):
                 if request.get("model") != model:
                     self.send_error(400,"Unexpected model")
                     return
-                if "tools" in request:
-                    request["tools"] = arcade_catalogue(request["tools"])
-                    if not request["tools"] and path.path.endswith("/responses"):
-                        self.send_error(400,"Arcade tool missing from native catalogue")
-                        return
+                from .run import TOOLS
+                catalogue = restrict_request(request, TOOLS[0])
                 body = json.dumps(request,ensure_ascii=False).encode()
                 with (trace / "provider-requests.jsonl").open("a") as log:
                     print(json.dumps(dict(model=model, path=path.path, bytes=len(body),
-                                          tools=request.get("tools",[]), sha256=hashlib.sha256(body).hexdigest())),file=log)
+                                          tools=[t["name"] for t in catalogue], sha256=hashlib.sha256(body).hexdigest())),file=log)
             remote_path = upstream.path.rstrip("/") + self.path.removeprefix("/v1")
             conn = http.client.HTTPSConnection(upstream.hostname,upstream.port,timeout=600)
             try:
