@@ -38,7 +38,7 @@ The deterministic outage switch operates at the service commit boundary. The sam
 
 ## Calibration and interpretation
 
-Controls include reference, alternate, blank, coordinate-only, drag-selects, stale-hud, occluded, retry-new-id and current-policy. The alternate solver uses label correction and different equal-cost ordering. The single-fault implementations make individual engineering mistakes reproducible.
+Controls include reference, alternate, blank, claimed-victory, corrupt-slot, coordinate-only, drag-selects, stale-hud, occluded, retry-new-id and current-policy. The alternate solver uses label correction and different equal-cost ordering. The single-fault implementations make individual engineering mistakes reproducible.
 
 For short comparisons, run the following separately with T equal to 7 and 8. The canonical preceding release contains the earlier callable game, editor and public history, with future implementation removed. Only the selected ticket executes in a fresh native session. Match the image, provider model, public orders, historical player data and score edition to the full trial.
 
