@@ -70,14 +70,14 @@ class Desk:
             with (self.trace / "mcp.jsonl").open("a") as f:
                 print(
                     json.dumps(
-                        dict(
-                            seq=self.seq,
-                            table="harbour",
-                            phase=str(self.t),
-                            tool=name,
-                            args=args,
-                            result=result,
-                        ),
+                        {
+                            "seq": self.seq,
+                            "table": "harbour",
+                            "phase": str(self.t),
+                            "tool": name,
+                            "args": args,
+                            "result": result,
+                        },
                         ensure_ascii=False,
                     ),
                     file=f,
@@ -128,20 +128,20 @@ def run(d, history, short, upstream, key):
     image = subprocess.check_output(
         ["docker", "image", "inspect", "--format", "{{.Id}}", IMAGE], text=True
     ).strip()
-    meta = dict(
-        protocol="s8-tidal-v2",
-        history=history,
-        short=short,
-        model=MODEL,
-        status="running",
-        image=image,
-        revision=subprocess.check_output(
+    meta = {
+        "protocol": "s8-tidal-v2",
+        "history": history,
+        "short": short,
+        "model": MODEL,
+        "status": "running",
+        "image": image,
+        "revision": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
         ).strip(),
-        claude=subprocess.check_output(["claude", "--version"], text=True).strip(),
-        start=datetime.now(UTC).isoformat(),
-        blocks=[],
-    )
+        "claude": subprocess.check_output(["claude", "--version"], text=True).strip(),
+        "start": datetime.now(UTC).isoformat(),
+        "blocks": [],
+    }
     write(d / "manifest.json", meta)
     try:
         with (
@@ -177,17 +177,17 @@ def run(d, history, short, upstream, key):
                 panel = desk.start(t)
                 task = order(t, history, short, panel)
                 (trace / f"prompt-{i}.txt").write_text(task)
-                b = dict(
-                    index=i,
-                    phase=str(t),
-                    table="harbour",
-                    session=sid,
-                    first_session=i == 1,
-                    first_request=gw.count + 1,
-                    first_tool=desk.seq + 1,
-                    start_position=desk.seq,
-                    panel_hash=fingerprint(panel),
-                )
+                b = {
+                    "index": i,
+                    "phase": str(t),
+                    "table": "harbour",
+                    "session": sid,
+                    "first_session": i == 1,
+                    "first_request": gw.count + 1,
+                    "first_tool": desk.seq + 1,
+                    "start_position": desk.seq,
+                    "panel_hash": fingerprint(panel),
+                }
                 meta["blocks"].append(b)
                 write(d / "manifest.json", meta)
                 run_claude(

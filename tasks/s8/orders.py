@@ -20,7 +20,7 @@ def short_record(history):
 
 
 def destination(s):
-    return "north" if s in (0,2,5) else "south"
+    return "north" if s in (0, 2, 5) else "south"
 
 
 def prompt(t, history, short=False):

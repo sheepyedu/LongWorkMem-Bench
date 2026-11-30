@@ -28,7 +28,7 @@ from .world import (
 
 def norm(x):
     if not isinstance(x, str):
-        raise ValueError("Expected text.")
+        raise TypeError("Expected text.")
     return " ".join(x.casefold().split())
 
 
@@ -212,7 +212,7 @@ class Sea:
             port = pick(a[1], MAP[n])
             boat = pick(a[2], HULLS)
             dest = pick(a[3], [site(i) for i in range(126)])
-            phases = sorted(set(pick(v, TIDES) for v in a[4:]))
+            phases = sorted({pick(v, TIDES) for v in a[4:]})
             self.filed[n, port, boat] = (dest, phases)
             return {"filed": [origin, port, boat, dest, phases]}
         if self.left <= 0:
@@ -306,6 +306,8 @@ class Sea:
         return outcome
 
     def tool(self, name, args):
+        if not isinstance(args, dict):
+            return {"error": "Expected a JSON argument object."}
         try:
             if name == "look" and not args:
                 return self.look()

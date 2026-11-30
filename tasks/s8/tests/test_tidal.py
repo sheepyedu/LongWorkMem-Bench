@@ -18,7 +18,7 @@ def reference(history):
         g.start(t)
         s = g.s
         sea = SEAS[s]
-        panel = g.look()
+        g.look()
         brief = prompt(t, history)
         if t <= 48:
             i = (t - 1) % 8

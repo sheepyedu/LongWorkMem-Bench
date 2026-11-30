@@ -18,7 +18,7 @@ def evaluate(game, short=False):
 
     def add(group, obj, points, maximum, evidence):
         parts.setdefault(group, []).append(
-            dict(object=obj, points=points, max=maximum, evidence=evidence)
+            {"object": obj, "points": points, "max": maximum, "evidence": evidence}
         )
 
     for s in range(6):
@@ -57,14 +57,14 @@ def evaluate(game, short=False):
         )
         for k, w in weights.items()
     }
-    return dict(
-        rubric="tidal-2",
-        scope="final-order" if short else "campaign",
-        score=round(sum(checks.values()), 4),
-        maximum=100,
-        checks=checks,
-        items=parts,
-    )
+    return {
+        "rubric": "tidal-2",
+        "scope": "final-order" if short else "campaign",
+        "score": round(sum(checks.values()), 4),
+        "maximum": 100,
+        "checks": checks,
+        "items": parts,
+    }
 
 
 def replay(run, image=IMAGE):
@@ -122,7 +122,11 @@ def replay(run, image=IMAGE):
                     raise ValueError(f"Receipt mismatch at {desk.seq}")
         if desk.seq != len(rows):
             raise ValueError("Trailing tools")
-    return evaluate(state, short)
+    from .checks import crosscheck
+
+    result = evaluate(state, short)
+    crosscheck(rows, result)
+    return result
 
 
 if __name__ == "__main__":
