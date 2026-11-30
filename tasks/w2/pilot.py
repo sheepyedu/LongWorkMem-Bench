@@ -1,4 +1,4 @@
-"""Run a continuous eight-turn blind W2 session, or replay frozen evidence."""
+"""Run a continuous blind W2 session, or replay frozen evidence."""
 
 import argparse
 import hashlib

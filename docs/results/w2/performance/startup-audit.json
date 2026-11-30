@@ -1,9 +1,0 @@
-{
-  "status": "aborted during authentication; excluded from scored trials",
-  "request_records": 6,
-  "observed_http_statuses": {
-    "401": 6
-  },
-  "completed_shifts": 0,
-  "reason": "The startup shell passed the credential variable name to the gateway. No successful model response was observed. The native session and run directory were replaced before the formal trial."
-}

@@ -24,9 +24,9 @@ S6 Festival controls: `python -m tasks.s6.controls --festival80 --seed 17217` an
 
 S6 tour controls: `python -m tasks.s6.controls --tour48 --seed 17219 --charter correct` and the matched `--charter wrong-suit` route. The fixed 48-window instance also has a full legal 100-point control.
 
-## W2 revisions and settlement
+## W2 performance clearing
 
-Build the W1 office and W2 tender images in the [task instructions](tasks/w2/). Run `W2_TEST_DOCKER=1 W2_TEST_ROOT=/path/on/shared/volume python -m unittest discover -s tasks/w2/tests -t .`. To drive all eight shifts from the public files and run the isolated scoring controls, use `python -m tasks.w2.tests.revision_controls /path/on/shared/volume/fresh-directory`. The full reference includes the 899/900/901-unit change in the winning pair, both legal ties and a separately recalculated planning copy.
+Build the [W2 office images](tasks/w2/). Run `W2_TEST_DOCKER=1 W2_TEST_ROOT=/path/on/shared/volume python -m unittest discover -s tasks/w2/tests -t .`. Use the [rollout replay commands](rollout/w2/) to reproduce the ten-shift DeepSeek and Terra results under scoring contract 6.1.
 
 ## C4
 

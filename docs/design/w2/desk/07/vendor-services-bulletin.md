@@ -1,1 +1,0 @@
-../../../../../tasks/w2/exhibits/07/vendor-services-bulletin.md
