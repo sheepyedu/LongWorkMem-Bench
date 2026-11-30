@@ -1,0 +1,51 @@
+{
+  "material": "w5-group-en/2.1",
+  "files": 2774,
+  "released": [
+    1170,
+    432,
+    144,
+    288,
+    290,
+    0,
+    144,
+    157,
+    148,
+    0,
+    1,
+    0
+  ],
+  "formats": {
+    ".xlsx": {
+      "count": 277,
+      "total": 229490,
+      "median": 820,
+      "maximum": 2988,
+      "minimum": 2
+    },
+    ".md": {
+      "count": 529,
+      "total": 649821,
+      "median": 1000,
+      "maximum": 2898,
+      "minimum": 851
+    },
+    ".csv": {
+      "count": 443,
+      "total": 3807,
+      "median": 12,
+      "maximum": 72,
+      "minimum": 3
+    },
+    ".eml": {
+      "count": 1525,
+      "total": 1622423,
+      "median": 974,
+      "maximum": 2904,
+      "minimum": 69
+    }
+  },
+  "sheets": 2221,
+  "largest_sheet": 370,
+  "sha256": "1c81d2953476729a84b075b80627393534d9aee114cbdc5842ac06c933034101"
+}
