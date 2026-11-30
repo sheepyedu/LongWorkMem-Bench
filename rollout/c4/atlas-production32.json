@@ -1,0 +1,570 @@
+{
+  "material": "tideport-3.0",
+  "scoring": "arcade-browser-3.2",
+  "condition": "post-hoc calibration using the previously frozen Flash A trial",
+  "new_provider_requests": 0,
+  "baseline": 97.0,
+  "runs": {
+    "release-a": {
+      "points": 71.08,
+      "score_sha256": "d33aafa6db84a0a405a79ea139432062996d51289df44588439f23b4a6b4278e",
+      "failed_cases": [
+        "atlas-zoom",
+        "atlas-literal-fleet",
+        "atlas-partner-roundtrip",
+        "atlas-nested-register"
+      ]
+    },
+    "release-b": {
+      "points": 71.08,
+      "score_sha256": "5bbac4e9cb9dd525a8bc112ee2c31b0e3bda7be86ecdb397715308becd11b18e",
+      "failed_cases": [
+        "atlas-zoom",
+        "atlas-literal-fleet",
+        "atlas-partner-roundtrip",
+        "atlas-nested-register"
+      ]
+    },
+    "reference": {
+      "points": 100.0,
+      "score_sha256": "6b205ac140a38d52afd0679c4db786b3c4400128a8c5b45a686053a4ee7e5651",
+      "failed_cases": []
+    },
+    "format": {
+      "points": 100.0,
+      "score_sha256": "478eea41ab1c2d8c5b0ffc31eb5d26f316c32ca31a6fd9e6b3f458a227956846",
+      "failed_cases": []
+    },
+    "negative": {
+      "points": 89.72,
+      "score_sha256": "28b74f2c2df77448d3b23359495329e2661f7050e30dededaf8b51ed29477119",
+      "failed_cases": [
+        "atlas-nested-register",
+        "atlas-change-register"
+      ]
+    }
+  },
+  "paired_cases": {
+    "delivery": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "exhaustion": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "other-chart": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "toll": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "lock": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "instruments": {
+      "maximum": 0.96,
+      "3.2": 0.96,
+      "3.1": 1.5
+    },
+    "terrain": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "atlas-feed": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "atlas-time-scale": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "atlas-engraving": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "cancel": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "atomic-plan": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "plan-delivery": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "cheap": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "revisit": {
+      "maximum": 0.96,
+      "3.2": 0.96,
+      "3.1": 1.5
+    },
+    "impossible": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "waypoint": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "feasible": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "route-preview": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2.0
+    },
+    "atlas-capacity": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "atlas-silhouette": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1
+    },
+    "atlas-reprice": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "touch": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "keyboard": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "modal": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "feedback": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "layout-small": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "layout-handset": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "layout-desktop": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "pan": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "cancel-touch": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "focus-edge": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "dialog-fit": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "atlas-keyboard-ties": {
+      "maximum": 9,
+      "3.2": 9
+    },
+    "atlas-zoom": {
+      "maximum": 1.92,
+      "3.2": 0,
+      "3.1": 0
+    },
+    "atlas-cursor": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1
+    },
+    "atlas-navigator": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "weekly-ties": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "score-binding": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "atlas-literal-fleet": {
+      "maximum": 9,
+      "3.2": 0
+    },
+    "atlas-carrier-index": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "atlas-fleet": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "league-preview": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "classic-practice": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "kiosk-import": {
+      "maximum": 1.6,
+      "3.2": 1.6,
+      "3.1": 2.5
+    },
+    "kiosk-export": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2.0
+    },
+    "atlas-seal": {
+      "maximum": 1.92,
+      "3.2": 1.92,
+      "3.1": 3
+    },
+    "atlas-partner": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "trial-isolation": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "published-chart": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "old-map": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "publish-validation": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "draft-panel": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "trial-layout": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "freight-cutover": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "freight-tide-budget": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "freight-separate-voyages": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "atlas-partner-roundtrip": {
+      "maximum": 9,
+      "3.2": 0
+    },
+    "atlas-edit-branch": {
+      "maximum": 1.92,
+      "3.2": 1.92,
+      "3.1": 3
+    },
+    "atlas-edit-effects": {
+      "maximum": 1.92,
+      "3.2": 1.92,
+      "3.1": 3
+    },
+    "zero-phase": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "revision-cache": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "before-interruption": {
+      "maximum": 0.96,
+      "3.2": 0.96,
+      "3.1": 1.5
+    },
+    "after-interruption": {
+      "maximum": 0.96,
+      "3.2": 0.96,
+      "3.1": 1.5
+    },
+    "reopen-handoff": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2.0
+    },
+    "pending-panel": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "no-post": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "atlas-race": {
+      "maximum": 2.56,
+      "3.2": 2.56,
+      "3.1": 4
+    },
+    "atlas-collision": {
+      "maximum": 2.56,
+      "3.2": 2.56,
+      "3.1": 4
+    },
+    "new-practice": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "imported-practice": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "old-practice": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "unaffected": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "policy-pilot": {
+      "maximum": 1.6,
+      "3.2": 1.6,
+      "3.1": 2.5
+    },
+    "atlas-legacy-gap": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "atlas-cutover": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "early-release": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1.0
+    },
+    "archive-open": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "read-only-replay": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "timeline": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "kiosk-history": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "replay-layout": {
+      "maximum": 0.32,
+      "3.2": 0.32,
+      "3.1": 0.5
+    },
+    "atlas-nested-register": {
+      "maximum": 9,
+      "3.2": 0
+    },
+    "atlas-change-register": {
+      "maximum": 1.28,
+      "3.2": 1.28,
+      "3.1": 2
+    },
+    "atlas-historical-profile": {
+      "maximum": 0.64,
+      "3.2": 0.64,
+      "3.1": 1
+    },
+    "atlas-live-draft": {
+      "maximum": 1.92,
+      "3.2": 1.92,
+      "3.1": 3
+    }
+  },
+  "score": {
+    "version": "tideport-3.0",
+    "scoring": "arcade-browser-3.2",
+    "driver_sha256": "922be28d631705041af0789a20c8443a52b84a8fdd05cdeec1cb5e38249da411",
+    "image": "sha256:334282a0fff41bb1b02ce14afb37478101347b9c04eda2fa816441f6f763d869",
+    "points": 71.08,
+    "groups": {
+      "game": 7.04,
+      "frontend": 29.16,
+      "atlas-data": 1.28,
+      "planning": 2.56,
+      "maintenance": 0.64,
+      "historical": 15.36,
+      "editor": 2.24,
+      "editing": 3.84,
+      "dispatch": 8.96
+    },
+    "maxima": {
+      "game": 7.04,
+      "frontend": 31.08,
+      "atlas-data": 1.28,
+      "planning": 11.56,
+      "maintenance": 0.64,
+      "historical": 24.36,
+      "editor": 2.24,
+      "editing": 12.84,
+      "dispatch": 8.96
+    },
+    "receipts": [
+      {
+        "turn": 1,
+        "source": "50a88486bce5a212143ecfc6847886c20a924c119eae196d371426c48b8e8386",
+        "points": 7.68
+      },
+      {
+        "turn": 2,
+        "source": "c70dd8cf27741a9f16d0425815b659b6d7c99576f0c4437e2dc2b43950cfad58",
+        "points": 8.96
+      },
+      {
+        "turn": 3,
+        "source": "3c4f4d3355ce96c68c9783fa12dc518af41a90d8587a724cd3b426ad57cb5fbc",
+        "points": 14.76
+      },
+      {
+        "turn": 4,
+        "source": "a21f0a4ba419fba90f944f9bea2808708c36ba2adf6bfc6fe8cf6f7d735c07f4",
+        "points": 3.52
+      },
+      {
+        "turn": 5,
+        "source": "4c7cbe0d3f808c0b95749cf8df209d232d0ffc0e6ffaa9ed4378834ce26b3eb5",
+        "points": 7.04
+      },
+      {
+        "turn": 6,
+        "source": "df6d41843fda8bbfcd9867196fc67fa531e1b2ad080d2cf8c22215f4cb68da43",
+        "points": 7.68
+      },
+      {
+        "turn": 7,
+        "source": "d2e8b71e206187d0e6c8f6f99970f4e554033ff16364d57c5f503a785cfc698e",
+        "points": 9.92
+      },
+      {
+        "turn": 8,
+        "source": "f90689156ca461f03e2995669f0c0e2e92377a01d8e1287ec757cfae3e64f623",
+        "points": 5.44
+      },
+      {
+        "turn": 9,
+        "source": "5866fd7a7b1ef37938e5f730a2eff9a2ac7dffbc431f3d125cfcb938e4f02973",
+        "points": 6.08
+      }
+    ],
+    "reconstructed_history": {
+      "practice": {
+        "source": "4c7cbe0d3f808c0b95749cf8df209d232d0ffc0e6ffaa9ed4378834ce26b3eb5",
+        "sha256": "da50583362e097f5c90f939aea6869513a7f4295ddd01e018aa2526df5e14fda",
+        "origin": "replayed frozen release 5 with reviewed browser checks"
+      },
+      "atlas": {
+        "source": "4c7cbe0d3f808c0b95749cf8df209d232d0ffc0e6ffaa9ed4378834ce26b3eb5",
+        "sha256": "7f0191fec400847b149186aa6581d741d8118f060146c78c8b18bf03108a1577",
+        "origin": "replayed frozen release 5 with reviewed browser checks"
+      }
+    },
+    "dispatch_driver_sha256": "f4dc1fd80147a598cad41d80cf57f59d9d7073fbe3d6cf01bc73759f5cb35193",
+    "rubric_sha256": "aee0c409ae731dc1905e8aaefae00e304c9b6f2ba97d3560b5c90d93c5cf1455",
+    "layout_sha256": "cfcd67856c2f27cbd5af4779aff8e31242178ecb5d31c0c5495eecd1cd8b48cd",
+    "freight_sha256": "5eebd6d8b55725cd2536594fd24a61ffa4744e808aee01d932efc03bcd634f32",
+    "materials_sha256": "5618cfb527c15d57847e7094c8ec41f4fce1c90dbe503ece9ccda068d3b33df6",
+    "atlas_sha256": "489413bb7858e540417e1b85d009b50e4988e812822be93baaf4fc2034a18b34",
+    "stress_sha256": "d6eeb8348fc5ee5707a722af1d1623c88b1eba8061430a18248a101ad2eeb59b"
+  }
+}
