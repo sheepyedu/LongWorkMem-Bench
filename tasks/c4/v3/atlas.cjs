@@ -566,9 +566,26 @@ module.exports = async ({ turn, check, capture, retained, scoring }) => {
       await click(p, "Previous edition");
       await status(p, "Edition 2");
       const list = region(p, "Change register");
-      for (const word of ["Changed E7", "Removed F2", "Added Relief"])
-        await has(list, word);
-      assert.equal(await list.getByRole("listitem").count(), 3);
+      const labels = ["Changed E7", "Removed F2", "Added Relief"];
+      const items = list.getByRole("listitem");
+      assert.equal(await items.count(), labels.length);
+      if (reviewReadouts) {
+        // Each change must be readable in its own visible row.
+        const lines = [];
+        for (const item of await items.all()) {
+          assert.ok(await item.isVisible());
+          lines.push(await item.innerText());
+        }
+        const matched = labels.map(label => {
+          const [kind, id] = label.split(" ");
+          const pattern = new RegExp("\\b" + kind + "(?:\\s*[:：]\\s*|\\s+)" + id + "\\b", "i");
+          return lines.findIndex(line => pattern.test(line) && line.includes(id));
+        });
+        assert.ok(!matched.includes(-1) && new Set(matched).size === labels.length,
+          "Expected one change per row: " + JSON.stringify(lines));
+      } else {
+        for (const label of labels) await has(list, label);
+      }
       await click(p, "Previous edition");
       await selection(p, ["E7", "F2", "J9", "K6"], 20);
       await click(p, "Next edition");

@@ -40,6 +40,15 @@ def control(dest, kind):
             old = '" · Turnaround " +\n    gap'
             assert js.count(old) == 1
             js = js.replace(old, '" · Turnaround " +\n    (gap === 1 ? 10 : gap)')
+        if kind == "merged-register":
+            target = 'item(changes, "Removed " + old.id);'
+            assert js.count(target) == 1
+            js = js.replace(target, target + """
+    if (changes.children.length > 1) {
+      const entries = [...changes.children];
+      entries[0].textContent = entries.map(entry => entry.textContent).join(" / ");
+      entries.slice(1).forEach(entry => { entry.textContent = "See above"; });
+    }""")
         if kind == "flat-ink":
             with (site / "atlas.css").open("a") as style:
                 style.write(".voyage,.voyage.hold{background:#999}")
@@ -72,6 +81,7 @@ if __name__ == "__main__":
             "stale-publish",
             "punctuated-readouts",
             "turnaround-ten",
+            "merged-register",
         ],
     )
     args = parser.parse_args()

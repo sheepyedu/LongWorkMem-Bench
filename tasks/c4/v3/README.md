@@ -14,6 +14,8 @@ The fixed English instance `tideport-3.0` runs nine consecutive releases in one 
 | 8 | Bind old and new practice to their opening rules | Adopt turnaround time for new boards and preserve the historical rule in published editions |
 | 9 | Archived game replay | Step through earlier boards, draw historical load, classify changes and restore an unpublished live draft and undo stack |
 
+The starting project has 595 regular files. Its 366 TypeScript, JavaScript, CSS and HTML files contain 88,719 physical lines, including the two bundled legacy tools and their dependencies. The count excludes the separate host grading environment.
+
 ## Run
 
 Use the existing C4 Docker image and an experiment directory shared with Docker. Raw runs belong under the ignored experiment tree. The grade input must be a complete nine-release manifest. The process reads the provider credential only on the host.
@@ -47,3 +49,5 @@ An empty manifest may display an explanatory list item. Review 3.1 checks zero l
 Entering the editor waits for the named draft and publication control before selecting a cell. On leaving trial, the inspector checks the restored destination and revision, then moves and publishes again and reads the new map from a fresh game. A changed explanatory status sentence is allowed. The scheduling bench's Invalid message can appear beside its controls; its rejection must also preserve the same feasible optimization result.
 
 The two-tab collision check waits for the visible Rebase result before reading the affected ID. Publication remains blocked until resolution, and the next committed edition must contain both the remote winner and the other local move.
+
+Import and New board can load asynchronously. Review 3.1 waits for the issued instruments and the complete rule readout before measuring preview side effects or optimizing. The light table inspector matches each reported change to a distinct visible row. The `merged-register` control places all differences in the first row and fills the rest with placeholders.
