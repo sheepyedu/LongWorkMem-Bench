@@ -111,6 +111,47 @@ def crosscheck(rows, score):
                     booking.get("lab_signature") == "received",
                 ]
             )
+    from . import exchange as ex
+
+    drafts = [[-1] * 16 for _ in ex.DESKS]
+    for row in rows:
+        for rec in row["result"].get("receipts", []):
+            if "tender" in rec:
+                drafts[ex.DESKS.index(rec["tender"])][ex.LOTS.index(rec["lot"])] = (
+                    ex.SLOTS.index(rec["requested"])
+                    if rec["requested"] != "spot"
+                    else -1
+                )
+    previous = (-1,) * 16
+    funded = [True] * 16
+    expected["purchasing"] = {}
+    for d, desk in enumerate(ex.DESKS):
+        quotes = ex.net_quotes(d, previous)
+        occupied = set()
+        chosen = []
+        costs = []
+        for i, j in enumerate(drafts[d]):
+            if (
+                score["as_of_watch"] <= ex.CLOSE[d]
+                or j in occupied
+                or j not in quotes[i]
+            ):
+                j = -1
+            occupied.add(j)
+            chosen.append(j)
+            costs.append(quotes[i].get(j, ex.SPOT))
+            funded[i] &= j >= 0
+        expected["purchasing"][desk] = ex.score_cost(
+            sum(costs), ex.optimum(d, previous)
+        )
+        previous = tuple(chosen)
+    expected["customer"] = {
+        key: int(
+            funded[i]
+            and cargo.get(key, {}).get("loaded", {}).get("lab_signature") == "received"
+        )
+        for i, key in enumerate(ex.LOTS)
+    }
     for group, values in expected.items():
         items = score["items"][group]
         actual = {a["object"]: a["points"] for a in items}

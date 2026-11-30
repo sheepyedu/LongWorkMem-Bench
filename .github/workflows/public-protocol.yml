@@ -44,5 +44,5 @@ jobs:
       - run: python -m unittest discover -s tasks/s6/tests -t . -v
 
       - run: |
-          docker build -t longworkmem-tidal:weather80-v2 tasks/s8
+          docker build -t longworkmem-tidal:exchange80-v1 tasks/s8
           S8_DOCKER_TEST=1 python -m unittest discover -q -s tasks/s8/tests -t .

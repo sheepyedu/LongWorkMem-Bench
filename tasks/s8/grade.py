@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from . import exchange as ex
 from .engine import Sea
 from .orders import PROTOCOL, TOTAL, lot, permit, valid_stamp
 from .run import IMAGE, engine, order
@@ -68,7 +69,45 @@ def evaluate(game):
                 book.get("lab_signature") == "received",
             ]
             add("freight", key, sum(facts), 7, freight)
-    weights = {"chart": 16, "recovery": 16, "release": 8, "pilot": 20, "freight": 40}
+    for d, desk in enumerate(ex.DESKS):
+        previous = tuple(j for j, _ in game.exchange.cleared.get(d - 1, [(-1, 0)] * 16))
+        awards = game.exchange.cleared.get(d)
+        floor = ex.optimum(d, previous)
+        total = sum(price for _, price in awards) if awards else 16 * ex.SPOT
+        add(
+            "purchasing",
+            desk,
+            ex.score_cost(total, floor),
+            1,
+            {
+                "invoice": total,
+                "best_feasible": floor,
+                "awards": ex.public_record(awards) if awards else {},
+            },
+        )
+    for i, key in enumerate(ex.LOTS):
+        contracts = [
+            game.exchange.cleared.get(d, [(-1, 0)] * 16)[i][0] >= 0 for d in range(3)
+        ]
+        lab = (game.freight.get(key, {}).get("booking") or {}).get(
+            "lab_signature"
+        ) == "received"
+        add(
+            "customer",
+            key,
+            int(all(contracts) and lab),
+            1,
+            {"contracted": contracts, "signed": lab},
+        )
+    weights = {
+        "chart": 6,
+        "recovery": 6,
+        "release": 4,
+        "pilot": 6,
+        "freight": 14,
+        "purchasing": 48,
+        "customer": 16,
+    }
     checks = {
         k: round(
             w * sum(x["points"] for x in parts[k]) / sum(x["max"] for x in parts[k]), 5
@@ -76,7 +115,7 @@ def evaluate(game):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-weather-1",
+        "rubric": "tidal-exchange-1",
         "scope": "campaign",
         "as_of_watch": game.turn,
         "score": round(sum(checks.values()), 4),

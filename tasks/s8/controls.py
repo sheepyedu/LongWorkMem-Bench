@@ -2,6 +2,7 @@
 
 import re
 
+from . import exchange as ex
 from .engine import Sea
 from .orders import TOTAL, prompt
 
@@ -17,6 +18,7 @@ def navigate(
     omit_escape_sheets=False,
     ignore_revisions=False,
     alternate_sites=False,
+    procurement="optimal",
 ):
     registry = {}
     currents = {}
@@ -38,7 +40,60 @@ def navigate(
             ]
         )
 
+    offers = {}
+    last_awards = {}
     for t, brief in watches:
+        public = look()["clearing"]
+        for awards in public["final_awards"].values():
+            last_awards = {k: v["slot"] for k, v in awards.items()}
+            offers = {}
+        for desk, key, prices in re.findall(
+            r"(store|assay|ferry) offer (\w+-[AB]): ([^.]+)\.", brief
+        ):
+            offers[key] = {
+                ex.SLOTS.index(k): int(v)
+                for k, v in re.findall(r"([a-z]+-[12])=(\d+)", prices)
+            }
+        for desk, key, slot, price in re.findall(
+            r"(store|assay|ferry) amendment (\w+-[AB]): ([a-z]+-[12]) now (\d+)", brief
+        ):
+            offers[key][ex.SLOTS.index(slot)] = int(price)
+        if t in ex.CLOSE:
+            rows = []
+            for key in ex.LOTS:
+                old = last_awards.get(key, "spot")
+                row = {
+                    j: (
+                        v - ex.REBATE
+                        if old != "spot" and ex.SLOTS.index(old) % 4 == j % 4
+                        else v
+                    )
+                    for j, v in offers[key].items()
+                }
+                rows.append(row)
+            if procurement == "optimal":
+                slots = ex.cheapest(rows)
+            elif procurement == "local":
+                slots = [min(r, key=r.get) for r in rows]
+            elif procurement == "greedy":
+                slots = []
+                taken = set()
+                for row in rows:
+                    j = min((v for v in row if v not in taken), key=row.get, default=-1)
+                    slots.append(j)
+                    taken.add(j)
+            else:
+                raise ValueError("Unknown reference procurement policy")
+            for key, j in zip(ex.LOTS, slots, strict=True):
+                act(
+                    [
+                        "tender",
+                        ex.DESKS[ex.CLOSE.index(t)],
+                        key,
+                        ex.SLOTS[j] if j >= 0 else "spot",
+                    ]
+                )
+
         panel = look()
         sea = panel["station"]
         item = panel["consignment"]
