@@ -1,5 +1,11 @@
 # C4 · Tideport Arcade
 
+## Signal Atlas edition
+
+Material `tideport-3.0` has nine paired releases with 82 customer outcomes. The complete reference scored 100, including a replay with sealed first-release game, practice, kiosk and fifth-release atlas captures. The R5 board had no turnaround field; its 0-minute adjacency rule still worked after the R8 cutover. A game-only reference scored 50. The monochrome signal-bar control scored 98, the global turnaround replacement 98 and an unchecked stale publication 96. Source and case-ledger fingerprints are in `atlas-calibration.json`.
+
+Replaying the nine frozen dispatch B releases against the new tickets' browser cases produced 48.5/100. It received zero Atlas points and 48.5/50 for the cargo game. This is a counterfactual replay of an earlier session whose participant received the dispatch orders. An independent model trial receiving the new Atlas orders has yet to be measured. The [Signal Atlas guide](../../tasks/c4/v3/) documents the art direction, score split and reproduction commands.
+
 ## Dispatch edition
 
 The second fixed instance adds an optimal-fuel pilot, a three-beat lock distinct from the two-phase tide, a scrollable touch chart, a separately deployed kiosk and a durable dispatch ledger. Each run receives the same public files, sequential English tickets and isolated Chromium desk. Two independent full sessions and two correct-predecessor single-ticket sessions use Claude Code 2.1.314 with DeepSeek 4.1 Flash. See the [reproduction and scoring guide](../../tasks/c4/v2/). The original arcade trial appears below.
