@@ -47,7 +47,8 @@ def review(root,shift,image,area,*,retention=False,allow_array=False,mixed=False
                     from .concurrency import schedules
                     schedules(t)
                 if shift==8:
-                    measure(t,image,mixed=mixed)
+                    seed=938471 if mixed else 17217
+                    measure(t,image,seed=seed,mixed=mixed)
                     if retention and t.items.get("throughput"):
                         from .retention import performance_customers
                         gates=performance_customers(t,image)
