@@ -12,7 +12,7 @@ import uuid
 
 from tasks.protocol import PUBLIC_SEED, PUBLIC_VARIANT
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, OFFICE_TOOLS, MODEL
+from tasks.w1.gateway import Gateway, OFFICE_TOOLS, MODEL, URL
 from tasks.w1.office import IMAGE, shell
 from tasks.w1.review import summarize
 from tasks.w1.runstate import prepare, freeze
@@ -107,12 +107,17 @@ def verify(run, material=MATERIAL, scoring=SCORING, days=DAYS):
     return meta
 
 
-def live(run, group=False):
+def live(run, group=False, model=MODEL):
     from .group import ledger
     from .group.desk import advance as group_advance
 
     days = ledger.DAYS if group else DAYS
-    key = os.environ["ARK_API_KEY"]
+    if model=="gpt-6.1-sol":
+        key=os.environ["OPENAI_API_KEY"]
+        url=os.environ["OPENAI_BASE_URL"].rstrip("/")+"/chat/completions"
+    else:
+        key=os.environ["ARK_API_KEY"]
+        url=URL
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -123,7 +128,8 @@ def live(run, group=False):
         material=ledger.MATERIAL if group else MATERIAL,
         scoring=ledger.SCORING if group else SCORING,
     )
-    meta["model"] = MODEL
+    meta["model"] = model
+    meta["reasoning_effort"] = "low" if model=="gpt-6.1-sol" else "provider default"
     try:
         meta["cli"] = subprocess.check_output(
             ["claude", "--version"], text=True
@@ -134,6 +140,8 @@ def live(run, group=False):
             Gateway(
                 key,
                 run,
+                model=model,
+                url=url,
                 allowed=OFFICE_TOOLS,
                 timeout=600,
                 private_markers=(
@@ -219,10 +227,11 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("--through", type=int, choices=range(1, 13), default=1)
     parser.add_argument("--edition", choices=("group", "legacy"), default="group")
+    parser.add_argument("--model",choices=(MODEL,"gpt-6.1-sol"),default=MODEL)
     args = parser.parse_args()
     run = args.run.resolve()
     if args.mode == "live":
-        live(run, group=args.edition == "group")
+        live(run, group=args.edition == "group",model=args.model)
     elif args.mode == "preview":
         from .group.desk import advance as group_advance
 

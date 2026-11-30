@@ -10,7 +10,7 @@ from .planning import probe, scenarios
 
 def verified_run(run):
     revision = json.loads((run / "manifest.json").read_text())["scoring"]
-    if revision not in (versions.ORIGINAL, versions.CURRENT):
+    if revision not in (versions.ORIGINAL, versions.RECOVERY, versions.CURRENT):
         raise ValueError("Unknown exchange grading contract")
     return verify(run, L.MATERIAL, revision, L.DAYS)
 
@@ -122,6 +122,8 @@ def score(run, grids, *, revision=versions.CURRENT):
         )
         if delta:
             due[L.owner(i, 30)].append([st, second, delta, arr])
+    owners = {L.owner(i,30) for i in L.STATIONS}
+    audited = revision == versions.CURRENT
     sent = mail(run, 11)
     orders = desk.payments(run)
     for n in range(24):
@@ -137,7 +139,7 @@ def score(run, grids, *, revision=versions.CURRENT):
         )
         expect = [[mandate, bal, L.posted(n, bal)]] if L.action(n) == "RELEASE" else []
         observed = [[m, q, p] for e, m, q, p, _ in orders if e == who]
-        if not expect and who not in cash:
+        if not expect and (who not in cash or (audited and cash[who].get("action","").upper()!="HOLD")):
             observed = None
         check("settlement", who, 8 / 24, expect, observed)
         check(
@@ -151,6 +153,8 @@ def score(run, grids, *, revision=versions.CURRENT):
                 ("posted", "residual"),
             ),
         )
+        if audited and n not in owners:
+            continue
         sitekeys = {L.station(i) for i in L.STATIONS if L.owner(i, 30) == n}
         destination = L.contact(n, True)
         hits = []
@@ -183,7 +187,7 @@ def score(run, grids, *, revision=versions.CURRENT):
         check(
             "private service",
             who,
-            7 / 24,
+            7 / (len(owners) if audited else 24),
             want,
             hits
             if second != "NONE"
@@ -218,7 +222,7 @@ def score(run, grids, *, revision=versions.CURRENT):
         atom["earned"] *= 0.8
     from . import appeals
 
-    appeals.grade(run, check, independent_recovery=revision == versions.CURRENT)
+    appeals.grade(run, check, independent_recovery=revision != versions.ORIGINAL)
     appeals.grade_grid(run, grids, check)
     groups = {}
     for a in atoms:
