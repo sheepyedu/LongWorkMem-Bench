@@ -76,17 +76,21 @@ def serve(run, turn, image):
         print(json.dumps(dict(jsonrpc="2.0", id=msg["id"], result=result)), flush=True)
 
 
-def run(dest):
+def run(dest, edition="1"):
+    if edition == "2":
+        from .v2 import scenario as desk
+    else:
+        desk = s
     image = subprocess.check_output(
         ["docker", "image", "inspect", s.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
     url, key = provider(MODEL)
     dest.mkdir(mode=0o700, parents=True, exist_ok=False)
     (dest / "trace").mkdir()
-    s.setup(dest / "work")
+    desk.setup(dest / "work")
     sid = str(uuid.uuid4())
     manifest = dict(
-        protocol=s.VERSION,
+        protocol=desk.VERSION,
         seed=s.SEED,
         session=sid,
         status="running",
@@ -119,7 +123,7 @@ def run(dest):
             client = Path(temp)
             (client / "desk").mkdir()
             for turn in range(1, 10):
-                prompt = s.release(dest / "work", turn)
+                prompt = desk.release(dest / "work", turn)
                 (dest / "trace" / f"prompt-{turn}.txt").write_text(prompt)
                 config = {
                     "mcpServers": {
@@ -179,4 +183,6 @@ if __name__ == "__main__":
     else:
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("dest", type=Path)
-        run(parser.parse_args().dest.resolve())
+        parser.add_argument("--edition", choices=("1", "2"), default="1")
+        args = parser.parse_args()
+        run(args.dest.resolve(), args.edition)
