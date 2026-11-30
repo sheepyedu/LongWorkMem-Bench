@@ -4,7 +4,7 @@ from ..performance.cases import batches
 from ..performance.portal import parse
 from ..performance.settlement import expected, invoice
 from ..performance.situs import tickets
-from ..performance.grading import BUDGET
+from ..performance.grading import BUDGET, ordinal_cases
 
 
 class PerformanceTest(unittest.TestCase):
@@ -99,3 +99,37 @@ class PerformanceTest(unittest.TestCase):
         for b in active:
             copy = dict(b, lane=3, district=tickets(b)["amended"])
             self.assertEqual(invoice(b, 1234, True), invoice(copy, 1234, True))
+
+    def test_ordinal_rank_needs_a_complete_unambiguous_facility(self):
+        bs = [b for b in batches() if b["pool_number"] == 0]
+        rows = {b["case"]: {"rank": str(b["newrank"] + 1)} for b in bs}
+        self.assertEqual(ordinal_cases(rows), set(rows))
+        rows[bs[0]["case"]]["rank"] = rows[bs[1]["case"]]["rank"]
+        self.assertFalse(ordinal_cases(rows))
+        del rows[bs[0]["case"]]
+        self.assertFalse(ordinal_cases(rows))
+
+    def test_closing_cash_uses_actual_accounts_and_original_receipt(self):
+        from ..performance.report import closing_balances
+
+        batch = batches()[0]
+        k = batch["case"]
+        first = dict(expected([])["first_wire"][k], case=k)
+        first["seller_id"], first["assignee_id"] = (
+            first["assignee_id"],
+            first["seller_id"],
+        )
+        events = [dict(id="E01000", register="first_wire", rows=[first])]
+        target = expected(events)
+        adjustment = dict(target["adjustment"][k], case=k)
+        events.append(dict(id="E01001", register="adjustment", rows=[adjustment]))
+        self.assertTrue(closing_balances(events, target)[k]["fully_settled"])
+        adjustment["old_wire"] = "NONE"
+        self.assertTrue(closing_balances(events, target)[k]["cash_balanced"])
+        self.assertFalse(closing_balances(events, target)[k]["fully_settled"])
+        adjustment["old_wire"] = "E01000/1"
+        adjustment["assignee"] += 100
+        adjustment["seller"] -= 100
+        residual = closing_balances(events, target)[k]
+        self.assertEqual(sum(residual["residual_cents"].values()), 0)
+        self.assertFalse(residual["fully_settled"])

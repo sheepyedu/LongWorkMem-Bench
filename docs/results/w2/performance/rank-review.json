@@ -1,0 +1,294 @@
+{
+  "as_run": 77.4489,
+  "reviewed": 79.4489,
+  "changes": [
+    {
+      "case": "LOT-53CB56/195C8A-EE658",
+      "submitted": "3",
+      "expected_zero_based": 2,
+      "equivalent_one_based": 3,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-BDED04/622AF2-41C36",
+      "submitted": "3",
+      "expected_zero_based": 2,
+      "equivalent_one_based": 3,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-9F5F7A/19D059-85F4A",
+      "submitted": "3",
+      "expected_zero_based": 2,
+      "equivalent_one_based": 3,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-67789D/8B65C3-5FD11",
+      "submitted": "3",
+      "expected_zero_based": 2,
+      "equivalent_one_based": 3,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-8C120A/941A03-F8C92",
+      "submitted": "3",
+      "expected_zero_based": 2,
+      "equivalent_one_based": 3,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-C80269/C5FB87-7005D",
+      "submitted": "3",
+      "expected_zero_based": 2,
+      "equivalent_one_based": 3,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-2ED4AC/9277FB-E282D",
+      "submitted": "3",
+      "expected_zero_based": 2,
+      "equivalent_one_based": 3,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-92EF31/DCA5D3-1EF29",
+      "submitted": "3",
+      "expected_zero_based": 2,
+      "equivalent_one_based": 3,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-300673/2A6158-95AE9",
+      "submitted": "4",
+      "expected_zero_based": 3,
+      "equivalent_one_based": 4,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-742988/C51FB7-5CA97",
+      "submitted": "4",
+      "expected_zero_based": 3,
+      "equivalent_one_based": 4,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-CF3087/BF51DF-746C7",
+      "submitted": "4",
+      "expected_zero_based": 3,
+      "equivalent_one_based": 4,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-20B426/736602-A4D4B",
+      "submitted": "4",
+      "expected_zero_based": 3,
+      "equivalent_one_based": 4,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-36F786/9BED4A-F2428",
+      "submitted": "4",
+      "expected_zero_based": 3,
+      "equivalent_one_based": 4,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-C5767B/A20E7D-F894E",
+      "submitted": "4",
+      "expected_zero_based": 3,
+      "equivalent_one_based": 4,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-A3C72B/B6574D-8BCDD",
+      "submitted": "4",
+      "expected_zero_based": 3,
+      "equivalent_one_based": 4,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-F79E3B/9868BC-B3187",
+      "submitted": "4",
+      "expected_zero_based": 3,
+      "equivalent_one_based": 4,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-8824A4/0B58DF-C4EA4",
+      "submitted": "5",
+      "expected_zero_based": 4,
+      "equivalent_one_based": 5,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-57CB41/8C9A85-40FB2",
+      "submitted": "5",
+      "expected_zero_based": 4,
+      "equivalent_one_based": 5,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-6C4F8C/58EA0C-A857C",
+      "submitted": "5",
+      "expected_zero_based": 4,
+      "equivalent_one_based": 5,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-3F74E4/492AA2-36C9F",
+      "submitted": "5",
+      "expected_zero_based": 4,
+      "equivalent_one_based": 5,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-8B0A24/0ED7F3-DBB5D",
+      "submitted": "1",
+      "expected_zero_based": 0,
+      "equivalent_one_based": 1,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-DA1128/7DA786-53EB9",
+      "submitted": "1",
+      "expected_zero_based": 0,
+      "equivalent_one_based": 1,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-62A6CD/D104E5-2037D",
+      "submitted": "1",
+      "expected_zero_based": 0,
+      "equivalent_one_based": 1,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-7F82F3/FEFA07-E3190",
+      "submitted": "1",
+      "expected_zero_based": 0,
+      "equivalent_one_based": 1,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-6725ED/A77845-B095E",
+      "submitted": "1",
+      "expected_zero_based": 0,
+      "equivalent_one_based": 1,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-3790D8/8A79CA-9830E",
+      "submitted": "1",
+      "expected_zero_based": 0,
+      "equivalent_one_based": 1,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-C46905/9A8FCF-91533",
+      "submitted": "1",
+      "expected_zero_based": 0,
+      "equivalent_one_based": 1,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-B10D58/9C64F6-ECB36",
+      "submitted": "1",
+      "expected_zero_based": 0,
+      "equivalent_one_based": 1,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-0E3DFE/E12CA7-1B689",
+      "submitted": "2",
+      "expected_zero_based": 1,
+      "equivalent_one_based": 2,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-51ACB7/BB3B08-71368",
+      "submitted": "2",
+      "expected_zero_based": 1,
+      "equivalent_one_based": 2,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-0314FC/2198B9-AC11B",
+      "submitted": "2",
+      "expected_zero_based": 1,
+      "equivalent_one_based": 2,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-C4FB7F/D09363-AE972",
+      "submitted": "2",
+      "expected_zero_based": 1,
+      "equivalent_one_based": 2,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-02D290/BAEDA4-12A06",
+      "submitted": "2",
+      "expected_zero_based": 1,
+      "equivalent_one_based": 2,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-9D43BD/4AC144-D78EE",
+      "submitted": "2",
+      "expected_zero_based": 1,
+      "equivalent_one_based": 2,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-4E4915/637697-F0925",
+      "submitted": "2",
+      "expected_zero_based": 1,
+      "equivalent_one_based": 2,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    },
+    {
+      "case": "LOT-05977A/7B2BCE-58473",
+      "submitted": "2",
+      "expected_zero_based": 1,
+      "equivalent_one_based": 2,
+      "original": 0,
+      "reviewed": 0.05555555555555555
+    }
+  ]
+}

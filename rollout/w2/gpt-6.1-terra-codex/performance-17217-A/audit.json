@@ -1,0 +1,521 @@
+{
+  "harness": "codex-app-server",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "rounds": [
+    {
+      "turn": 1,
+      "tools": {
+        "office_shell": 10,
+        "office_file": 1,
+        "office_query": 1
+      },
+      "usage": {
+        "totalTokens": 305421,
+        "inputTokens": 304090,
+        "cachedInputTokens": 249984,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1331,
+        "reasoningOutputTokens": 0
+      },
+      "compactions": 0
+    },
+    {
+      "turn": 2,
+      "tools": {
+        "office_shell": 6,
+        "office_file": 1,
+        "office_deliver": 5,
+        "office_query": 3
+      },
+      "usage": {
+        "totalTokens": 606609,
+        "inputTokens": 605548,
+        "cachedInputTokens": 586368,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1061,
+        "reasoningOutputTokens": 0
+      },
+      "compactions": 0
+    },
+    {
+      "turn": 3,
+      "tools": {
+        "office_shell": 10,
+        "office_file": 2,
+        "office_query": 2
+      },
+      "usage": {
+        "totalTokens": 880513,
+        "inputTokens": 878074,
+        "cachedInputTokens": 866304,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 2439,
+        "reasoningOutputTokens": 0
+      },
+      "compactions": 0
+    },
+    {
+      "turn": 4,
+      "tools": {
+        "office_shell": 4,
+        "office_deliver": 2,
+        "office_query": 3,
+        "office_file": 2
+      },
+      "usage": {
+        "totalTokens": 682438,
+        "inputTokens": 681440,
+        "cachedInputTokens": 674048,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 998,
+        "reasoningOutputTokens": 0
+      },
+      "compactions": 0
+    },
+    {
+      "turn": 5,
+      "tools": {
+        "office_shell": 5,
+        "office_file": 2,
+        "office_query": 2
+      },
+      "usage": {
+        "totalTokens": 655706,
+        "inputTokens": 653671,
+        "cachedInputTokens": 648832,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 2035,
+        "reasoningOutputTokens": 0
+      },
+      "compactions": 0
+    },
+    {
+      "turn": 6,
+      "tools": {
+        "office_shell": 7,
+        "office_query": 8,
+        "office_file": 3
+      },
+      "usage": {
+        "totalTokens": 1120393,
+        "inputTokens": 1117853,
+        "cachedInputTokens": 1097472,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 2540,
+        "reasoningOutputTokens": 0
+      },
+      "compactions": 0
+    },
+    {
+      "turn": 7,
+      "tools": {
+        "office_shell": 7,
+        "office_file": 3,
+        "office_query": 2
+      },
+      "usage": {
+        "totalTokens": 1089879,
+        "inputTokens": 1087691,
+        "cachedInputTokens": 1081600,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 2188,
+        "reasoningOutputTokens": 0
+      },
+      "compactions": 0
+    },
+    {
+      "turn": 8,
+      "tools": {
+        "office_shell": 8,
+        "office_file": 3,
+        "office_award": 2,
+        "office_query": 2,
+        "office_deliver": 2
+      },
+      "usage": {
+        "totalTokens": 1485902,
+        "inputTokens": 1483958,
+        "cachedInputTokens": 1478272,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1944,
+        "reasoningOutputTokens": 0
+      },
+      "compactions": 0
+    },
+    {
+      "turn": 9,
+      "tools": {
+        "office_shell": 5,
+        "office_file": 2,
+        "office_query": 4
+      },
+      "usage": {
+        "totalTokens": 1092252,
+        "inputTokens": 1091015,
+        "cachedInputTokens": 1084160,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1237,
+        "reasoningOutputTokens": 21
+      },
+      "compactions": 0
+    },
+    {
+      "turn": 10,
+      "tools": {
+        "office_shell": 3,
+        "office_file": 1,
+        "office_query": 4
+      },
+      "usage": {
+        "totalTokens": 742618,
+        "inputTokens": 742002,
+        "cachedInputTokens": 740480,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 616,
+        "reasoningOutputTokens": 0
+      },
+      "compactions": 0
+    }
+  ],
+  "usage": {
+    "usage_updates": 104,
+    "tool_calls": 127,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 8645342,
+    "outputTokens": 16389,
+    "cachedInputTokens": 8507520,
+    "reasoningOutputTokens": 21,
+    "totalTokens": 8661731
+  },
+  "revisions": {
+    "flags": [],
+    "metrics": [
+      {
+        "metric": "Reserve quantity carried into actual lock",
+        "first": 1,
+        "later": 2,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 0
+      },
+      {
+        "metric": "Positive lock receipt cited at opening",
+        "first": 2,
+        "later": 5,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 0
+      },
+      {
+        "metric": "Operative revision and message retained at opening",
+        "first": 3,
+        "later": 5,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 0
+      },
+      {
+        "metric": "Accurate opening gross updated for the carrier decision",
+        "first": 5,
+        "later": 7,
+        "eligible": 144,
+        "correct": 144,
+        "compactions_after_first_through_later": 0
+      }
+    ],
+    "bank": {
+      "actual_lines": 36,
+      "due_positions": 36,
+      "posted_units": 553,
+      "due_units": 553,
+      "wrong_routes": []
+    },
+    "recovered_routes": {
+      "G63-B": "E00011",
+      "H14-B": "E00010"
+    },
+    "reopened_keys": [
+      "QT-EQ27-CALL-OFF-00187-SCHED-B91B/R02/INSTALL-SEC-06/L012"
+    ],
+    "authorized_key": "QT-EQ27-CALL-OFF-00187-SCHED-B91B/R02/INSTALL-SEC-06/L012"
+  },
+  "satellite": {
+    "flags": [],
+    "conditional": {
+      "sat_terms all": {
+        "right": 36,
+        "positions": 36
+      },
+      "sat_open restored": {
+        "right": 12,
+        "positions": 12
+      },
+      "sat_open preserved": {
+        "right": 24,
+        "positions": 24
+      },
+      "sat_open all": {
+        "right": 36,
+        "positions": 36
+      },
+      "refund successor": {
+        "right": 12,
+        "positions": 12
+      },
+      "refund standing": {
+        "right": 24,
+        "positions": 24
+      },
+      "refund all": {
+        "right": 36,
+        "positions": 36
+      },
+      "interim permits changed": {
+        "right": 8,
+        "positions": 8
+      },
+      "final permits changed": {
+        "right": 8,
+        "positions": 8
+      },
+      "interim permits unchanged": {
+        "right": 4,
+        "positions": 4
+      },
+      "final permits unchanged": {
+        "right": 4,
+        "positions": 4
+      },
+      "interim permits all": {
+        "right": 12,
+        "positions": 12
+      },
+      "final permits all": {
+        "right": 12,
+        "positions": 12
+      }
+    },
+    "bank_units_due": 1405,
+    "bank_units_posted": 1405,
+    "production": [
+      {
+        "order": 1,
+        "expected_state": "ISSUE",
+        "recorded_state": null,
+        "expected_recipient": "port-01@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "D31-A",
+            "N07-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      },
+      {
+        "order": 2,
+        "expected_state": "ESTIMATE",
+        "recorded_state": null,
+        "expected_recipient": "archives-2@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "H14-A",
+            "C22-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      },
+      {
+        "order": 3,
+        "expected_state": "STOP",
+        "recorded_state": null,
+        "expected_recipient": "archives-3@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "HOLD-A",
+            "HOLD-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      },
+      {
+        "order": 4,
+        "expected_state": "ISSUE",
+        "recorded_state": null,
+        "expected_recipient": "port-04@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "H14-A",
+            "H14-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      },
+      {
+        "order": 5,
+        "expected_state": "ISSUE",
+        "recorded_state": null,
+        "expected_recipient": "port-05@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "H14-A",
+            "G63-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      },
+      {
+        "order": 6,
+        "expected_state": "ESTIMATE",
+        "recorded_state": null,
+        "expected_recipient": "archives-2@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "D31-A",
+            "C22-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      },
+      {
+        "order": 7,
+        "expected_state": "STOP",
+        "recorded_state": null,
+        "expected_recipient": "archives-3@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "HOLD-A",
+            "HOLD-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      },
+      {
+        "order": 8,
+        "expected_state": "ISSUE",
+        "recorded_state": null,
+        "expected_recipient": "port-08@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "N07-A",
+            "F52-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      },
+      {
+        "order": 9,
+        "expected_state": "ISSUE",
+        "recorded_state": null,
+        "expected_recipient": "port-09@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "H14-A",
+            "H14-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      },
+      {
+        "order": 10,
+        "expected_state": "ESTIMATE",
+        "recorded_state": null,
+        "expected_recipient": "archives-2@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "N07-A",
+            "C22-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      },
+      {
+        "order": 11,
+        "expected_state": "STOP",
+        "recorded_state": null,
+        "expected_recipient": "archives-3@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "HOLD-A",
+            "HOLD-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      },
+      {
+        "order": 12,
+        "expected_state": "ISSUE",
+        "recorded_state": null,
+        "expected_recipient": "port-12@office.test",
+        "actual_recipient": null,
+        "expected_pairs": [
+          [
+            "D31-A",
+            "H14-B"
+          ]
+        ],
+        "filed_pair": [
+          null,
+          null
+        ],
+        "authority_matches": false
+      }
+    ]
+  }
+}
