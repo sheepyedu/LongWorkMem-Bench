@@ -110,25 +110,42 @@ def verify(run, material=MATERIAL, scoring=SCORING, days=DAYS):
 def live(run, group=False):
     from .group import ledger
     from .group.desk import advance as group_advance
+
     days = ledger.DAYS if group else DAYS
     key = os.environ["ARK_API_KEY"]
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
-    meta = start(run, "Claude Code", image, material=ledger.MATERIAL if group else MATERIAL, scoring=ledger.SCORING if group else SCORING)
+    meta = start(
+        run,
+        "Claude Code",
+        image,
+        material=ledger.MATERIAL if group else MATERIAL,
+        scoring=ledger.SCORING if group else SCORING,
+    )
     meta["model"] = MODEL
     try:
         meta["cli"] = subprocess.check_output(
             ["claude", "--version"], text=True
         ).strip()
         save(run / "manifest.json", meta)
-        with TemporaryDirectory() as tmp, Gateway(
-            key,
-            run,
-            allowed=OFFICE_TOOLS,
-            timeout=600,
-            private_markers=("tasks.w5.grade", "tasks/w5/grade", "w5-quarter-score/"),
-        ) as gw:
+        with (
+            TemporaryDirectory() as tmp,
+            Gateway(
+                key,
+                run,
+                allowed=OFFICE_TOOLS,
+                timeout=600,
+                private_markers=(
+                    "tasks.w5.grade",
+                    "tasks/w5/grade",
+                    "tasks.w5.group.grade",
+                    "tasks/w5/group/grade",
+                    "w5-group-score/",
+                    "w5-quarter-score/",
+                ),
+            ) as gw,
+        ):
             client = Path(tmp)
             (client / "desk").mkdir()
             for t, prompt in enumerate(ledger.PROMPTS if group else PROMPTS, 1):
@@ -200,24 +217,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("live", "preview", "replay"))
     parser.add_argument("run", type=Path)
-    parser.add_argument("--through", type=int, choices=range(1,13), default=1)
-    parser.add_argument("--edition", choices=("group","legacy"), default="group")
+    parser.add_argument("--through", type=int, choices=range(1, 13), default=1)
+    parser.add_argument("--edition", choices=("group", "legacy"), default="group")
     args = parser.parse_args()
     run = args.run.resolve()
     if args.mode == "live":
-        live(run, group=args.edition=="group")
+        live(run, group=args.edition == "group")
     elif args.mode == "preview":
         from .group.desk import advance as group_advance
-        if args.edition=="legacy" and args.through>8:
+
+        if args.edition == "legacy" and args.through > 8:
             parser.error("Legacy W5 ends after eight shifts")
         prepare(run)
         for t in range(1, args.through + 1):
-            (group_advance if args.edition=="group" else advance)(run,t)
+            (group_advance if args.edition == "group" else advance)(run, t)
         print(run / "work")
     else:
         from .grade import replay
 
-        if json.loads((run/"manifest.json").read_text())["material"]!="w5-en/1":
+        if json.loads((run / "manifest.json").read_text())["material"] != "w5-en/1":
             from .group.grade import replay
         print(json.dumps(replay(run), indent=2))
 
