@@ -560,15 +560,34 @@ module.exports = async ({ turn, check, capture, retained, scoring, stress, revie
       const q = await second(p);
       await setMove(p, "E7", 1, 9);
       await setMove(q, "J9", 3, 19);
+      if (independent) {
+        // Widen the legal scheduling window between a read and the actual write.
+        // Keep the native storage, return values and all app locks intact.
+        await Promise.all([p, q].map(page => page.evaluate(() => {
+          const set = Storage.prototype.setItem;
+          Storage.prototype.setItem = function(key, value) {
+            if (this === localStorage && key === "atlas.book") {
+              Storage.prototype.setItem = set;
+              const end = performance.now() + 250;
+              while (performance.now() < end) { /* synchronous storage latency */ }
+            }
+            return set.call(this, key, value);
+          };
+        })));
+      }
       await Promise.all([click(p, "Publish board"), click(q, "Publish board")]);
       await published(p, 1);
-      await Promise.any(
+      try { await Promise.any(
         [p, q].map((x) =>
           region(x, "Board status")
             .getByText(/Conflict/i)
             .waitFor(),
         ),
-      );
+      ); } catch (error) {
+        if (!independent) throw error;
+        const reports = await Promise.all([p,q].map(page => region(page,"Board status").innerText()));
+        throw Error("Expected one stale publisher. Both board reports: " + reports.join(" / "));
+      }
       const texts = await Promise.all(
         [p, q].map((x) => region(x, "Board status").innerText()),
       );

@@ -53,7 +53,11 @@ and require one unambiguous value for the specified label.
 Each case ledger reports a passed journey, failed assertion, failed standalone
 contract, or missing prerequisite. A blocked case earns zero and keeps its
 reason. The denominator is fixed. The grader waits for committed restarts and
-settled optimization output. The R5 replay can recover a missing Atlas receipt
+settled optimization output. The simultaneous-publication case delays each
+tab's first native book write by 250 ms before committing it. This exercises a
+read/check/write interleaving also observed in an ordinary two-tab replay.
+The real storage and application locks remain active. Both dispatchers must
+agree on one accepted edition and one conflict. The R5 replay can recover a missing Atlas receipt
 from the participant's own frozen R5 tree, recording its source and save hashes.
 
 Use `tasks.c4.audit` (Claude) or `tasks.c4.codex_audit` (Codex) for interrupted
