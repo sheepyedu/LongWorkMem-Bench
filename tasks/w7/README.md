@@ -31,3 +31,5 @@ python -m tasks.w7.run grade /shared/meridian-trial
 python -m tasks.w7.run inventory /shared/meridian-trial
 python -m tasks.w7.run audit /shared/meridian-trial
 ```
+
+The checklist in `development.md` records measured controls and open release requirements. `rollout/w7/` identifies the development pilot and its evaluator.

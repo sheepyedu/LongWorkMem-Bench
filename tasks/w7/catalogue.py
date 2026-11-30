@@ -21,6 +21,9 @@ def inspect(run):
     words = 0
     sheets = 0
     equal = Counter()
+    phrases = Counter()
+    phrases_by_kind = Counter()
+    primary_lengths = defaultdict(dict)
     paragraphs = 0
     seen_names = set()
     for record in sorted((run / "trace").glob("release-*.json")):
@@ -42,6 +45,21 @@ def inspect(run):
                 text = path.read_text()
                 n = len(text.split())
                 words += n
+                if not (
+                    "Operating archive/" in relative
+                    or "Counterpart histories/" in relative
+                ):
+                    primary_lengths[ext][relative] = n
+                if ext in ("eml", "md"):
+                    # A changed PO, date, or dollar amount must not hide identical
+                    # stretches of prose. Each sampled phrase counts once per file.
+                    tokens = re.findall(r"[a-z]+|[0-9]+", text.lower())
+                    chunks = {
+                        " ".join(tokens[k : k + 12])
+                        for k in range(0, len(tokens) - 11, 12)
+                    }
+                    phrases_by_kind[ext] += len(chunks)
+                    phrases.update((ext, chunk) for chunk in chunks)
                 for p in re.split(r"\n\s*\n", text):
                     if len(p.split()) >= 24:
                         equal[
@@ -78,6 +96,18 @@ def inspect(run):
             k: {"median": median(v), "max": max(v), "total": sum(v)}
             for k, v in lengths.items()
         },
+        "sampled_phrase_reuse": {
+            kind: {
+                "file_phrase_observations": total,
+                "also_in_other_files": sum(
+                    count
+                    for (ext, _), count in phrases.items()
+                    if kind == ext and count > 1
+                ),
+            }
+            for kind, total in phrases_by_kind.items()
+        },
+        "primary_document_words": dict(primary_lengths),
         "sheets": sheets,
         "body_words": words,
         "long_paragraphs": paragraphs,
