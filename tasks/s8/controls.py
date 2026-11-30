@@ -78,6 +78,8 @@ def navigate(
                 rows.append(row)
             if procurement == "optimal":
                 slots = assignment.joint_cheapest(rows, [docks[key] for key in ex.LOTS])
+            elif procurement == "carrier_only":
+                slots = assignment.cheapest(rows)
             elif procurement == "local":
                 slots = [min(r, key=r.get) for r in rows]
             elif procurement == "greedy":
