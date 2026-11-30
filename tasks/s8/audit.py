@@ -16,6 +16,7 @@ from .world import fingerprint
 
 MARKERS = (
     PRIVATE_MARKER,
+    "tidal-weather-1",
     "tidal-solo-1",
     "tidal-2",
     "tidal-3",

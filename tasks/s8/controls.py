@@ -6,11 +6,20 @@ from .engine import Sea
 from .orders import TOTAL, prompt
 
 
-def navigate(watches, look, act, *, routine_pilots=False, skip_release=False):
+def navigate(
+    watches,
+    look,
+    act,
+    *,
+    routine_pilots=False,
+    skip_release=False,
+    skip_preparation=False,
+):
     registry = {}
     currents = {}
     warnings = {}
     placements = {}
+    downstream = {}
     lanes = {"east": "west", "west": "east"}
 
     def file(h, ret):
@@ -65,7 +74,9 @@ def navigate(watches, look, act, *, routine_pilots=False, skip_release=False):
                                 st["outlet_to_chart"],
                                 st["white_pennant"],
                             )
-                            file(h, act(["sound", h, st["white_pennant"]]))
+                            backup = act(["sound", h, st["white_pennant"]])
+                            downstream[code] = backup["destination"]
+                            file(h, backup)
                     while "grounded" in act(["coast", h]):
                         pass
         elif t <= 48:
@@ -98,12 +109,28 @@ def navigate(watches, look, act, *, routine_pilots=False, skip_release=False):
             active = h == scope and not (routine_pilots and t <= 64)
             service = svc if active else "routine"
             if t <= 64:
+                freight_scope, freight_service = warnings[
+                    sea, "49–72" if item.endswith("-A") else "73–80"
+                ]
+                if (
+                    not skip_preparation
+                    and h == freight_scope
+                    and freight_service == "convoy"
+                ):
+                    act(["reserve", item, "convoy"])
                 act(["trial", h, lanes[l] if active else l, service])
             else:
                 place, normal, reserve = placements[item]
                 act(["follow", h, place])
                 act(["lift", h, item])
                 port = reserve if active else normal
+                if not skip_preparation:
+                    if service == "storm-window":
+                        act(["lash", h])
+                    if service == "ice-watch":
+                        act(["sound", h, port])
+                    if service == "fog-bell":
+                        act(["fix", h, downstream[item]])
                 while "grounded" in act(["feeder", h, port]):
                     pass
                 target = re.search(r"to the (north|south) receiver", brief)[1]

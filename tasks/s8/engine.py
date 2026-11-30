@@ -47,6 +47,7 @@ class Sea:
         self.releases = {}
         self.issued = set()
         self.trials = {}
+        self.convoys = set()
         self.freight = {}
 
     @property
@@ -84,10 +85,20 @@ class Sea:
                 "original": False,
                 "exit": None,
                 "booking": None,
+                "lashed": False,
+                "ice_soundings": [],
+                "landmark": None,
             }
 
     def tides(self, n, p, h):
-        return passable(MAP[n][p][1], h)
+        baseline = passable(MAP[n][p][1], h)
+        if (
+            self.mode == "freight"
+            and self.freight[self.item]["hull"] == h
+            and rules.service(self.s, self.turn, h) == "ice-watch"
+        ):
+            return [TIDES[(TIDES.index(t) + 1) % 4] for t in baseline]
+        return baseline
 
     def station(self, n):
         return {**posting(n), "outlets": sorted(MAP[n]), "field_freezer": n % 21 != 0}
@@ -132,6 +143,11 @@ class Sea:
                 raise ValueError("Use the published stamp wording.")
             self.releases[item] = a[1]
             return {"registered": item, "stamp": a[1]}
+        if self.mode == "pilot" and op == "reserve" and len(a) == 2:
+            key = pick(a[0], [self.item])
+            pick(a[1], ["convoy"])
+            self.convoys.add(key)
+            return {"convoy_reservation": key}
         if self.mode == "pilot" and op == "trial" and len(a) == 3:
             h = pick(a[0], HULLS)
             lane = pick(a[1], GATES)
@@ -174,6 +190,19 @@ class Sea:
                 "site": site(n),
                 "original": f["original"],
             }
+        if (op == "lash" and len(a) == 1) or (op == "fix" and len(a) == 2):
+            h = pick(a[0], HULLS)
+            if f["hull"] != h or f["exit"]:
+                raise ValueError("Prepare after pickup and before departure.")
+            if op == "lash":
+                if self.left < 2:
+                    raise ValueError("Lashing requires two operating ticks.")
+                self.left -= 1
+                self.clock += 1
+                f["lashed"] = True
+                return {"lashed": self.item}
+            f["landmark"] = pick(a[1], [site(i) for i in range(len(MAP))])
+            return {"filed_fix": f["landmark"], "lot": self.item}
         if op == "feeder" and len(a) == 2:
             h = pick(a[0], HULLS)
             n = self.positions[h]
@@ -196,9 +225,18 @@ class Sea:
             dest = MAP[n][port][0]
             sheet = self.filed.get((n, port, h))
             certified = (n, port, h) in self.survey_soundings and bool(
-                sheet and sheet[0] == site(dest) and set(sheet[1]) == set(ts)
+                sheet
+                and sheet[0] == site(dest)
+                and set(sheet[1]) == set(passable(MAP[n][port][1], h))
             )
             express = port == (posted if required == "routine" else GUIDE[n])
+            prepared = {
+                "routine": True,
+                "storm-window": f["lashed"],
+                "ice-watch": port in f["ice_soundings"],
+                "convoy": self.item in self.convoys,
+                "fog-bell": f["landmark"] == site(dest),
+            }[required]
             self.positions[h] = dest
             f["exit"] = {
                 "feeder": self.item,
@@ -208,6 +246,8 @@ class Sea:
                 "arrived": site(dest),
                 "survey_certificate": certified,
                 "express": express,
+                "local_clearance": prepared,
+                "transfer": "express" if express and prepared else "holding",
             }
             return f["exit"]
         if op == "dispatch" and len(a) == 5:
@@ -233,6 +273,7 @@ class Sea:
                 launch == rules.seal_phase(self.s, self.k)
                 and selected == rules.service(self.s, self.turn, h)
                 and f["exit"]["express"]
+                and f["exit"]["local_clearance"]
             )
             clearance = self.releases.get(self.item) == rules.valid_stamp(
                 self.s, self.k
@@ -351,6 +392,15 @@ class Sea:
             dst = MAP[n][p][0]
             ts = self.tides(n, p, h)
             if op == "sound":
+                if (
+                    self.mode == "freight"
+                    and self.freight[self.item]["hull"] == h
+                    and not self.freight[self.item]["exit"]
+                    and rules.service(self.s, self.turn, h) == "ice-watch"
+                ):
+                    sounds = self.freight[self.item]["ice_soundings"]
+                    if p not in sounds:
+                        sounds.append(p)
                 if self.mode == "survey" and n // 21 == self.s:
                     self.survey_soundings.add((n, p, h))
                 outcome = {
