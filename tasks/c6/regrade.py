@@ -1,5 +1,6 @@
 """Produce both evaluator receipts using exactly the same measurements and frozen states."""
 import argparse
+import json
 from copy import deepcopy
 from pathlib import Path
 from .grade import grade
@@ -34,6 +35,10 @@ if __name__=="__main__":
     p.add_argument("root",type=Path)
     p.add_argument("directory",type=Path)
     a=p.parse_args()
+    manifest=json.loads((a.root/"manifest.json").read_bytes())
+    if manifest["material"]=="harborstore-en/2.0":
+        write(a.directory/"score-2.json",grade(a.root.resolve(),scoring="harborstore-score/2"))
+        raise SystemExit(0)
     revised=grade(a.root.resolve(),scoring="harborstore-score/1.2")
     for edition in ("1","1.1"):
         write(a.directory/f"score-{edition}.json",prior_receipt(revised,"harborstore-score/"+edition))

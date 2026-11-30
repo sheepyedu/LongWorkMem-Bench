@@ -204,3 +204,13 @@ class OutputFaultTests(unittest.TestCase):
             link.symlink_to(path)
             self.assertFalse(matches_file(link,b"sealed"))
             self.assertFalse(matches_file(path.parent,b"sealed"))
+
+    def test_regional_load_uses_both_value_sizes_and_absolute_limits(self):
+        from tasks.c6.public.workloads import batches
+        from collections import Counter
+        for mixed in (True,False):
+            schedule=list(batches(300,mixed))
+            self.assertEqual(sum(64*size for size,_,_ in schedule),300<<20)
+            self.assertEqual(sum(start for _,start,_ in schedule),300)
+            counts=Counter(s for s,_,_ in schedule)
+            self.assertEqual(counts,{128:19200,1024:2400} if mixed else {1024:4800})

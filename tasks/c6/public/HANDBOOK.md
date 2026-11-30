@@ -22,18 +22,6 @@ The shell starts at /workspace. Modify services/, platform/, data/, target/, scr
 
 The installed legacy/v0-inspector DIRECTORY accepts the get and scan protocol on stdin. Use python3 services/harbor-store/customers/inspection.py ./legacy/v0-inspector DIRECTORY KEY... to verify a movable cold copy. The rollback reader runs in its original S4 checkout.
 
-## Portable physical backup contract (when block migration is opened)
-
-Keep the historical v1 WAL. The backup catalog additionally lists the current live segment files in segments, each an object with path (one filename), format (v1 or v2), and codec. Segments contain the current rows as UTF-8 JSON arrays of [key,value,at] triples. The v1 plain codec stores those JSON bytes. A v2 block uses either deflate (zlib wrapper over the UTF-8 bytes) or prefix-json. Prefix-json is a JSON array of [prefix_length,suffix,value,at] rows ordered by key, where prefix_length counts Unicode scalar values shared with the preceding decoded key in that block. The first key has prefix length zero. Use any internal page layout and segment count. A cold copy includes the live block bytes and logical catalog; each live key appears exactly once across the listed segments. The format in each catalog entry must match its physical segment.
-
-The cold catalog's index_entries is the list of [value,key] memberships of the published value index, in arbitrary order. A ready index includes active keys. A rewritten archive: key after the policy withdrawal has no stored index entry and is still discoverable by lookup. Untouched historical memberships may remain until rewritten. The S9 operational path starts with a ready value index. These facts let a customer inspect a mixed estate after migration.
-
-The incident team can supply the independently frozen S4 disk and a WAL suffix produced from its own LSN as an alternate recovery order. Restore each suffix only on the specified base. SOURCE, WAL, TARGET and a previously absent destination are the four arguments after the recover subcommand.
-
-The S8 customer distribution uses a Zipf exponent of 1.15 over up to 4096 observed hot keys. Each commit carries 64 values of 1024 bytes, about one fifth rewriting older keys. The client mixes point reads, narrow ranges, periodic compaction and one restart. Target memory includes the engine, its children and cgroup page cache. The traffic generator runs outside the limit.
-
 After the initial Cargo build, run python3 -m unittest discover -s tests for the deployed clients. These regressions exercise the v1 reader, gateway, real regional billing and berth records, and a process restart.
-
-A successful migration registers the selected prefix for v2 encoding of subsequent writes until policy withdrawal. Baseline terminal receipts are released under input/terminal-receipts at their original shift. For incident attribution a repeated assignment of the same visible value is not a change. Use the first difference within the requested interval, and cite the issuing shift of that change.
 
 The gateway formatter inherits a legacy suffix lookup for vendor-qualified fields. The deployed schema checker is a separate executable. Check which entry path the installed quay-logfmt uses when investigating throughput or incorrect field scope.

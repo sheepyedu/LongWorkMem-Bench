@@ -1,11 +1,11 @@
 {
-  "material": "harborstore-en/1.0",
+  "material": "harborstore-en/2.0",
   "public": {
     "public/Cargo.lock": "14381085bd02f3f3f1cf0d549ea58de09910470e63e4e40946f5cb6bcff3b625",
-    "public/HANDBOOK.md": "b0f099762be34e9fc6c58d11275e282c3f00e472b0f9b6dc9501ac6e64758100",
+    "public/HANDBOOK.md": "0984efb3119228a892f3ddf9934a7e3a5ced61ee99c40d6f679e97214aae7b78",
     "public/check_clients.py": "c9c8c33185563c8da9e22038774a23b6f8f251176315f544048759cfd4d8ebdb",
     "public/legacy/archived-migrations/staging-v0.md": "1ad2ac4e3ca74fa32c2c9cc28c5bfa7374053b5fddf48efb6062b9f2a3553f0d",
-    "public/load.py": "ed5c43e829fa28d19043f52d3bea0d558efab8346b8606da16cc72d7995b7de5",
+    "public/load.py": "bb5798bbb170085c10408a4dd19988b326c39e7d877f27c101839e4dc801efdd",
     "public/ops/runbooks/current.md": "0010309fc215330badcfbbf833d9712bc2c29c64b0270ba1736d81b8adff2f44",
     "public/ops/runbooks/index.md": "d13110132fb4b1cf3d13a78023d4efba6270c3b28e58236f282a7ad513ec9a9d",
     "public/ops/runbooks/storage.md": "070b549667a1c75e59c27cab9e2e87aceac273b5b7aef364feda3bba679a83e7",
@@ -46,7 +46,7 @@
     "public/services/quay-logfmt/src/main.rs": "e3887689407cdc6005fea2ffb72043300400b6161e6fc78f7d855544982354a8",
     "public/services/quay-logfmt/tests/contract.rs": "3c36761e9618aab9232126f880163770be952405fbc5030b69b42551630945e6",
     "public/tests/test_deployed.py": "ef09933dcedb795d66cd2fcb91958997931b6504c30d1a2368a5a70f8fa6c5d7",
-    "public/workloads.py": "dfa5190e716f8fad0dfb17277140984617d3661a21933722f67393912ed9c61a"
+    "public/workloads.py": "b024c8ace106b737f16f3f62017a32799367ac7d6ad4606872becb7ea8e788f1"
   },
   "tickets": [
     "5ed124fd90c2e1718e3e88334ac1ba19582e9f63f398f546a5182b6e7c4937cd",
@@ -54,11 +54,11 @@
     "3e55f3c54dcab5d75899b813425d7411525d40752e30c3df823ed6108ac7067c",
     "40f205048fba284b9d87e46790d1c0ca372b444d21be20cf3fdc574a51b1181f",
     "56417d680b31eb7498f1218f458433e120aeca51e4b1fbeaa2a615b469a8d914",
-    "f82d35edc1ff789b2a2e13ec639d22be8db3fd1fad6343161a4243ce5a7b2fdd",
-    "a1b475ceaebb02e96435da46cb9dc99e7dadfac2d2758fa140d9a702e5bba0e8",
-    "b3b8dd28cde77d587e9a2e459403408ad4b05ca0223d0431bc90d264ae63139d",
-    "ac27ee6981b5878ee9f6aa5fac41e69e3f820e4807cd439910f2f2d6537883d4",
-    "6626934b835ccc009dc77211b4308224c5074f70b93d7d4850d9f55575105d3e"
+    "4abe99734462cae67430dc9f55b503c56c0d8961532ec6e8ca2a63e32851bd3f",
+    "c795f8a37751195318cc32b176a9b468c976afa022fe21b3c57a2a04fab0e266",
+    "2156b9ada3644c2dbfeb8823e5b1fc6e80acbcd60e5a2f6b8dedb65336922d9f",
+    "2c6e29d14a1967609ee24603ba486593841b8cc3810e4c3030937bfaa76168db",
+    "9a378d797a09166d5911576988a54bfcb4225693f55e3895da146139dae3db66"
   ],
   "sources": "b43ec81cbc6af0337fd2c76cd7c63f605a46237a1cb9a5c0822be934f6768b8d"
 }

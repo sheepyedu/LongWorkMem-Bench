@@ -1,8 +1,7 @@
 """Run the reproducible appliance load. Example: python3 load.py scratch/load --mib 20."""
-from workloads import ZipfKeys
+from workloads import ZipfKeys,batches
 import argparse
 import base64
-import hashlib
 import json
 from pathlib import Path
 import random
@@ -28,30 +27,33 @@ def measure(directory, mib, seed, binary="target/release/harbor-store"):
         value = json.loads(line)
         operations += 1
         return value
-    def payload(n):
-        return base64.b64encode(random.Random(n).randbytes(768)).decode()
+    def payload(n,size):
+        return base64.b64encode(random.Random(n).randbytes(size*3//4)).decode()
     try:
-        for batch in range(mib*16):
+        sequence=0
+        for batch,(size,first,dispatch) in enumerate(batches(mib)):
             writes=[]
             for j in range(64):
-                n=batch*64+j
+                n=sequence
+                sequence+=1
                 k=f"live:{n:08}" if j%5 else f"live:{int(rng.random()**4*(n+1)):08}"
-                v=payload(seed+n)
+                v=payload(seed+n,size)
                 writes.append(dict(key=k,value=v))
-                last_payload[k]=seed+n
+                last_payload[k]=(seed+n,size)
                 hot.observe(k)
                 logical_bytes+=len(v)
             if invoke(dict(op="commit",writes=writes))!={"committed":True,"lsn":batch+1}:
                 raise ValueError("commit receipt mismatch")
             k=hot.sample(rng)
-            if invoke(dict(op="get",key=k))!={"value":payload(last_payload[k])}:
+            if invoke(dict(op="get",key=k))!={"value":payload(*last_payload[k])}:
                 raise ValueError("point lookup mismatch")
             if batch%16==0:
-                end=k[:-2]+f"{min(int(k[-2:])+2,99):02}"
-                keys=[x for x in sorted(last_payload) if k<=x<end]
-                if invoke(dict(op="scan",start=k,end=end))!={"rows":[[x,payload(last_payload[x])] for x in keys]}:
+                begin=int(k.split(":")[1])
+                end=f"live:{begin+4:08}"
+                keys=[candidate for i in range(begin,begin+4) if (candidate:=f"live:{i:08}") in last_payload]
+                if invoke(dict(op="scan",start=k,end=end))!={"rows":[[x,payload(*last_payload[x])] for x in keys]}:
                     raise ValueError("range mismatch")
-            if batch and batch%256==0 and invoke(dict(op="compact"))!={"compacted":True}:
+            if first and dispatch and dispatch%16==0 and invoke(dict(op="compact"))!={"compacted":True}:
                 raise ValueError("compaction failed")
         return dict(operations=operations,logical_bytes=logical_bytes,seconds=time.monotonic()-start)
     finally:

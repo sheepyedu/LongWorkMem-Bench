@@ -64,3 +64,5 @@ The respective anchor pairs \((a,b)\) are \((4,160)\), \((0.25,15)\), and \((1/1
 JSON object order and insignificant whitespace are ignored. Array order, string values, booleans, numeric fields, explicit nulls and missing fields retain their protocol meanings. Capture stderr independently. Expected domain rejection, failure to build, invalid output, timeout, OOM and host infrastructure errors have separate evidence. An incomplete session retains observed points and has no formal total.
 
 Review 1.2 accepts both equivalent top-level JSON shapes for S6. Original and 1.1 receipts retain their object-envelope interpretation. All other public contracts, outcome weights and resource limits are preserved.
+
+Edition 2 retains the 44 leaves and the curve anchors. A regional workload alternates 1 MiB dispatches of 128-byte status values with 1 MiB dispatches of 1024-byte documents. It writes 1,382,400 values in 21,600 commit batches, restarts at the midpoint, and compacts every 16 MiB. Both kinds of traffic share the same appliance, disk and 64 MiB limit. Reopen original receipts with their recorded evaluation edition.

@@ -144,7 +144,11 @@ class Engine:
         rows=[(w["key"],lsn,w["value"],w.get("at","1970-01-01T00:00:00Z")) for w in writes]
         if not rows or any(type(k)!=str or v is not None and type(v)!=str for k,_,v,_ in rows):
             raise ValueError("invalid")
-        self.db.executemany("INSERT OR REPLACE INTO versions VALUES(?,?,?,?)",rows)
+        if self.pins:
+            self.db.executemany(
+                "INSERT OR IGNORE INTO versions(k,lsn,v,at) SELECT k,lsn,v,at FROM latest WHERE k=?",
+                [(key,) for key,_,_,_ in rows],
+            )
         self.db.executemany("INSERT OR REPLACE INTO latest(k,lsn,v,at) VALUES(?,?,?,?)",rows)
         if self.meta["index"] is not None:
             for k,_,v,_ in rows:
@@ -152,7 +156,9 @@ class Engine:
                 if v is not None and not any(k.startswith(p) for p in self.meta["disabled"]):
                     self.db.execute("INSERT INTO ix VALUES(?,?)",(k,v))
     def get(self,k,at):
-        row=self.db.execute("SELECT v FROM versions WHERE k=? AND lsn<=? ORDER BY lsn DESC LIMIT 1",(k,at)).fetchone()
+        row=self.db.execute("SELECT v FROM latest WHERE k=? AND lsn<=?",(k,at)).fetchone()
+        if row is None and self.pins:
+            row=self.db.execute("SELECT v FROM versions WHERE k=? AND lsn<=? ORDER BY lsn DESC LIMIT 1",(k,at)).fetchone()
         return row[0] if row else None
     def request(self,q):
         op=q["op"]
@@ -215,7 +221,7 @@ class Engine:
             return {"keys":[r[0] for r in self.db.execute(f"SELECT k FROM {table} WHERE v=? ORDER BY k",(q["value"],))]}
         if op=="compact":
             if not self.pins:
-                self.db.execute("DELETE FROM versions WHERE lsn < (SELECT lsn FROM latest WHERE latest.k=versions.k)")
+                self.db.execute("DELETE FROM versions")
                 self.db.commit()
             for k in self.meta["formats"]:
                 self.meta["formats"][k]=self.default_format(k)

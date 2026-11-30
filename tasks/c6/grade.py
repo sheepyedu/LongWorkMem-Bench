@@ -15,7 +15,7 @@ from .runtime import IMAGE,container
 HANDLERS={1:probes.wal,2:probes.mvcc,3:probes.exporter,4:probes.indexing,5:probes.logs,6:probes.incident,
           7:probes.migration,9:probes.withdrawal,10:probes.restore}
 
-def review(root,shift,image,area,*,retention=False,allow_array=False):
+def review(root,shift,image,area,*,retention=False,allow_array=False,mixed=False):
     snapshot=root/"snapshots"/str(shift)
     volume="harbor-"+uuid.uuid4().hex
     mounts=[(area,"/eval","rw")]
@@ -47,7 +47,7 @@ def review(root,shift,image,area,*,retention=False,allow_array=False):
                     from .concurrency import schedules
                     schedules(t)
                 if shift==8:
-                    measure(t,image)
+                    measure(t,image,mixed=mixed)
                     if retention and t.items.get("throughput"):
                         from .retention import performance_customers
                         gates=performance_customers(t,image)
@@ -70,7 +70,7 @@ def grade(root,image=None,scoring=None):
     state=json.loads((root/"state.json").read_text())
     manifest=probes.read_json(root/"manifest.json") or {}
     scoring=scoring or manifest.get("scoring") or SCORING
-    if scoring not in ("harborstore-score/1","harborstore-score/1.1","harborstore-score/1.2"):
+    if scoring not in ("harborstore-score/1","harborstore-score/1.1","harborstore-score/1.2","harborstore-score/2"):
         raise ValueError("unknown scoring edition")
     image=image or manifest.get("image") or IMAGE
     rows=[]
@@ -79,7 +79,7 @@ def grade(root,image=None,scoring=None):
         with tempfile.TemporaryDirectory(prefix="harbor-review-",dir=root.parent) as scratch:
             area=Path(scratch)/"work"
             area.mkdir()
-            items,events=review(root,shift,image,area,retention=not scoring.endswith("/1"),allow_array=scoring.endswith("/1.2"))
+            items,events=review(root,shift,image,area,retention=not scoring.endswith("/1"),allow_array=scoring.endswith(("/1.2","/2")),mixed=scoring.endswith("/2"))
         evidence[shift]=events
         for point in (p for p in POINTS if p.shift==shift):
             checks=items.get(point.key,[])

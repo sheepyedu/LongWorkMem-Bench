@@ -12,7 +12,7 @@ import time
 import uuid
 from contextlib import contextmanager
 from .probes import same
-from .public.workloads import ZipfKeys
+from .public.workloads import ZipfKeys,batches
 from .runtime import container,execute
 
 # Public workload contract points to 300 MiB of uncompressed user values.
@@ -65,7 +65,7 @@ def exchange(process,request,deadline):
                             raise ValueError("out-of-order response")
                         return json.loads(line)
 
-def measure(t,image,mib=300,seed=17217):
+def measure(t,image,mib=300,seed=17217,*,mixed=False):
     rng=random.Random(seed)
     start=time.monotonic()
     deadline=start+900
@@ -73,8 +73,8 @@ def measure(t,image,mib=300,seed=17217):
     state={}
     hot=ZipfKeys()
     physical=0
-    def val(n):
-        return base64.b64encode(random.Random(n).randbytes(768)).decode()
+    def val(n,size):
+        return base64.b64encode(random.Random(n).randbytes(size*3//4)).decode()
     with load_volume(image) as volume, container(t.root/"snapshots/8",image,memory="64m",writable=(),mounts=[(t.area,"/eval","ro"),(volume,"/perf","rw")]) as name:
         def begin():
             return subprocess.Popen(["docker","exec","-i",name,"sh","-c",'echo $$ > /tmp/engine.pid; exec /eval/target/release/harbor-store /perf/load'],
@@ -96,28 +96,30 @@ def measure(t,image,mib=300,seed=17217):
         with tempfile.TemporaryFile() as err:
             proc=begin()
             try:
-                for batch in range(mib*16):
+                sequence=0
+                for batch,(size,first,dispatch) in enumerate(batches(mib,mixed)):
                     writes=[]
                     for j in range(64):
-                        n=batch*64+j
+                        n=sequence
+                        sequence+=1
                         k=f"channel:{n if j%5 else int(rng.random()**4*(n+1)):08}"
-                        writes.append(dict(key=k,value=val(seed+n)))
-                        state[k]=seed+n
+                        writes.append(dict(key=k,value=val(seed+n,size)))
+                        state[k]=(seed+n,size)
                         hot.observe(k)
                     send(dict(op="commit",writes=writes),dict(committed=True,lsn=batch+1))
                     k=hot.sample(rng)
-                    send(dict(op="get",key=k),dict(value=val(state[k])))
+                    send(dict(op="get",key=k),dict(value=val(*state[k])))
                     if batch%16==0:
                         n=int(k.split(":")[1])
                         keys=[f"channel:{v:08}" for v in range(n,n+4)]
                         end=f"channel:{n+4:08}"
-                        send(dict(op="scan",start=k,end=end),dict(rows=[[x,val(state[x])] for x in keys if x in state]))
-                    if batch and batch%256==0:
+                        send(dict(op="scan",start=k,end=end),dict(rows=[[x,val(*state[x])] for x in keys if x in state]))
+                    if first and dispatch and dispatch%16==0:
                         send(dict(op="compact"),dict(compacted=True))
-                    if batch==mib*8:
+                    if first and dispatch==mib//2:
                         physical+=stop()
                         proc=begin()
-                        send(dict(op="get",key=k),dict(value=val(state[k])))
+                        send(dict(op="get",key=k),dict(value=val(*state[k])))
                 physical+=stop()
             except (OSError,ValueError,RecursionError,TimeoutError,subprocess.TimeoutExpired) as error:
                 memory=execute(name,["cat","/sys/fs/cgroup/memory.events"])
@@ -133,7 +135,7 @@ def measure(t,image,mib=300,seed=17217):
         peaks=execute(name,["cat","/sys/fs/cgroup/memory.peak"])
     metrics=dict(throughput=len(times)/elapsed,p99=sorted(times)[math.ceil(.99*len(times))-1],
                  write_amplification=physical/(mib*1048576))
-    t.events.append(dict(workload="complete",mib=mib,seed=seed,seconds=elapsed,raw=metrics,peak=peaks["stdout"]))
+    t.events.append(dict(workload="complete",shape="regional-mixed" if mixed else "uniform",unique_keys=len(state),values=sequence,mib=mib,seed=seed,seconds=elapsed,raw=metrics,peak=peaks["stdout"]))
     for key,value in metrics.items():
         rate=value if key=="throughput" else 1/value if value else 0
         t.items[key]=[fraction(rate,ANCHORS[key])]
