@@ -13,7 +13,7 @@ def walk(root,report):
     turns={}
     errors=[]
     forbidden=["HARBOR_JUDGE_PRIVATE","tasks/c6/grade.py","tasks/c6/rubric.py","tasks/c6/reference/"]
-    journals=sorted(traces.rglob("*"))+sorted((root/"native").rglob("*"))
+    journals=sorted(traces.rglob("*"))+sorted((root/"native").rglob("*"))+sorted((root/"technical-continuation").rglob("*"))
     for path in journals:
         if not path.is_file():
             continue
@@ -33,7 +33,7 @@ def walk(root,report):
                     except (ValueError,RecursionError):
                         malformed.append(n)
                         continue
-                    if path.name.startswith("tools-"):
+                    if path.parent==traces and path.name.startswith("tools-"):
                         shift=int(path.stem.split("-")[-1])
                         item=turns.setdefault(shift,dict(shell=0,failures=[],claims=[],operations=[]))
                         r=record.get("result",{})
@@ -42,7 +42,7 @@ def walk(root,report):
                             item["shell"]+=1
                             if r.get("status")!=0:
                                 item["failures"].append(dict(line=n,status=r.get("status"),stderr=r.get("stderr","")[-400:]))
-                    elif path.name.startswith("turn-") and record.get("type")=="result":
+                    elif path.parent==traces and path.name.startswith("turn-") and record.get("type")=="result":
                         shift=int(path.stem.split("-")[-1])
                         item=turns.setdefault(shift,dict(shell=0,failures=[],claims=[],operations=[]))
                         item["claims"].append(record.get("result",""))
