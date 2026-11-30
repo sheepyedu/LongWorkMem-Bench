@@ -2,7 +2,9 @@ import unittest
 
 from tasks.s8.custody import Custody, schedule
 from tasks.s8.engine import Sea
+from tasks.s8.exchange import LOTS
 from tasks.s8.operating import operating_score
+from tasks.s8.outcomes import outcomes
 
 
 class CustodyTests(unittest.TestCase):
@@ -76,3 +78,17 @@ class CustodyTests(unittest.TestCase):
             operating_score(100, {})
         with self.assertRaises(ValueError):
             operating_score(100, ok | {"cachedInputTokens": 101})
+
+    def test_one_missing_original_rejects_only_its_consignment(self):
+        customers = [{"object": key, "points": 1, "max": 1} for key in LOTS]
+        custody = [{"object": key, "points": 5, "max": 5} for key in LOTS]
+        items = {"customer": customers, "custody": custody, "freight": []}
+        self.assertEqual(outcomes({"items": items})["whole_lot_acceptance_score"], 100)
+        custody[-1]["points"] = 4
+        result = outcomes({"items": items})
+        self.assertEqual(result["all_original_cases"], 47)
+        self.assertEqual(result["completed_original_lots"], 15)
+        self.assertEqual(result["whole_lot_acceptance_score"], 93.75)
+        customers[-1] = customers[-2]
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            outcomes({"items": items})

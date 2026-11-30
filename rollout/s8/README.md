@@ -10,6 +10,7 @@ The current custody and charter edition has one 80-watch voyage, 16 marine consi
 | `terra-split-48k` | Same 48-case material with a 48,000-token native compaction trigger. Stopped during watch 64, no grade. |
 | `terra-diary` | Timed original and duplicate custody workflow, default single Codex thread. |
 | `terra-relief` | Same custody workload, same genuine first 32 watches, relief crews subsequently operating through new native threads. |
+| `terra-relief-confirm` | Fresh relief suffix on the same verified 32-watch prefix, with the whole-consignment criterion fixed before collection. |
 
 To replay a completed archive, check out its edition, build the Docker image specified by that task README, extract the archive to an empty directory, and run `python -m tasks.s8.grade`, `python -m tasks.s8.codex_audit` and `python -m tasks.s8.review` with that directory. On the custody edition `python -m tasks.s8.outcomes` reports the fully accepted fraction, and `python -m tasks.s8.operating` reports the separately labeled quality–cost metric. The later relief audit is in the current release. Use `SHA256SUMS` to verify the public files.
 
