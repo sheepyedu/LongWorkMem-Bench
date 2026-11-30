@@ -96,6 +96,10 @@ def native_client(root,sid):
         finally:
             archive=root/"native"
             archive.mkdir(exist_ok=True)
+            for file in client.glob("config/projects/*/"+sid+"/tool-results/mcp-harbor-shell-*.txt"):
+                if file.is_file() and not file.is_symlink():
+                    (archive/"tool-results").mkdir(exist_ok=True)
+                    shutil.copy2(file,archive/"tool-results"/file.name)
             for file in client.rglob("*.jsonl"):
                 if file.is_symlink() or not file.is_file():
                     continue
