@@ -18,6 +18,11 @@ exports.start = async (root) => {
       const url = decodeURIComponent(
         new URL(req.url, "http://localhost").pathname,
       );
+      if (url === "/partners/relief.html") {
+        res.setHeader("Content-Type", "text/html");
+        fs.createReadStream(path.join(__dirname, "peer/helm.html")).pipe(res);
+        return;
+      }
       const deployed = url.startsWith("/port/");
       const base = fs.realpathSync(
         deployed ? path.join(__dirname, "port") : root,
@@ -651,6 +656,48 @@ exports.extra = async (h) => {
         left: 4,
       });
       assert.deepEqual(await slot(p), saved);
+    });
+    await check("played-peer-handoff", "diagnostic", 1, async (p) => {
+      await fresh(p, "league");
+      await cell(p, 0, 1);
+      const sent = await slot(p);
+      await click(p, "Send to berth");
+      await pauseUntil(
+        () => port(p, "readBerth"),
+        (s) => s?.id === sent.id,
+      );
+      const peer = await p.context().newPage();
+      try {
+        await peer.goto("http://127.0.0.1:8134/partners/relief.html");
+        await peer.getByRole("button", { name: "Take east leg" }).click();
+        await peer.getByText("Handed back").waitFor();
+      } finally {
+        await peer.close();
+      }
+      await click(p, "Lobby");
+      await menu(p);
+      await click(p, "Import berth");
+      await action(p, "Cell 0,0").waitFor();
+      await cell(p, 2, 1);
+      const returned = await pauseUntil(
+        () => port(p, "readBerth"),
+        (s) => s?.x === 2,
+      );
+      match(returned, {
+        id: sent.id,
+        mode: "league",
+        left: 2,
+        chart: sent.chart,
+      });
+      assert.deepEqual(
+        returned.history.map((f) => [f.x, f.y]),
+        [
+          [0, 0],
+          [0, 1],
+          [1, 1],
+          [2, 1],
+        ],
+      );
     });
   }
   if (turn === 6) {

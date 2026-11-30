@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Harbour relief helm</title>
+<h1>Relief helm</h1><button>Take east leg</button><output>Docked</output>
+<script type="module">
+import {readBerth, writeBerth} from '/port/api.js';
+// The relief crew accepts an ordinary-water leg and hands the match back.
+document.querySelector('button').onclick = async () => {
+  const slot = await readBerth();
+  const x = slot.x + 1;
+  if (slot.result !== 'active' || slot.chart.rows[slot.y][x] !== '.' || slot.left < 1) {
+    document.querySelector('output').value = 'Leg unavailable';
+    return;
+  }
+  const left = slot.left - 1;
+  const frame = {x, y:slot.y, left, phase:1-slot.phase, result:left?'active':'lost'};
+  await writeBerth({...slot, ...frame, history:[...slot.history,frame]});
+  document.querySelector('output').value = 'Handed back';
+};
+</script></html>
