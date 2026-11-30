@@ -1,6 +1,6 @@
 """Public fleet notices and watch schedule for the fixed eight-sea campaign."""
 
-from . import custody, exchange
+from . import custody, exchange, lineage
 from .world import GATES, HULLS, SEAS, TIDES
 
 SURVEY_WATCHES = 4
@@ -8,8 +8,8 @@ SURVEY_END = 32
 RECOVERY_END = 48
 PILOT_END = 64
 TOTAL = 80
-PROTOCOL = "s8-custody-80-v4"
-BRIEFING_EDITION = "custody-manual-4"
+PROTOCOL = "s8-recall-80-v5"
+BRIEFING_EDITION = "recall-manual-5"
 SERVICES = ("routine", "storm-window", "ice-watch", "convoy", "fog-bell")
 HAZARDS = (
     "storm",
@@ -184,7 +184,12 @@ CONTEXT = FIELD_MANUAL
 
 
 def prompt(t):
-    return operations_order(t) + exchange.notice(t) + custody.notices(t)
+    return (
+        operations_order(t)
+        + exchange.notice(t)
+        + custody.notices(t)
+        + lineage.notice(t)
+    )
 
 
 FIELD_MANUAL += """
@@ -205,6 +210,5 @@ You also operate the port's independent case-custody diary. Handle these outstan
 To arrange the inspector, use [commission,CASE,INSPECTOR,DOCKET] from five through three watches BEFORE the amended field start (inclusive). An archive duplicate is still available if an inspector was never booked. In the field window use [attend,CASE,INSPECTOR,INSTRUMENT]. Keep the field return in its accepted receipt. In the archive window use [lodge,CASE,REGISTRAR,FIELD_RETURN], and retain the archive return. If the original was missed, [lodge,CASE,REGISTRAR,duplicate] can still establish an alternate custody record. In the parent lot's freight watch, before irreversible dispatch, use [attach,CASE,ARCHIVE_RETURN,RESULT_PANEL] for each case. Attending and lodging can happen remotely from any sea or after the local pilot is booked; they do not use physical vessel ticks. Only actual time-stamped custody acts establish records. Do not invent a retrospectively attended appointment. A physical landing or an exchange tender cannot substitute for custody evidence."""
 CONTEXT = FIELD_MANUAL
 
-FIELD_MANUAL += """
-In addition to the operational results, the customer records a separate compute-efficiency profile with a 750,000 standard-unit serving allowance per voyage. One uncached input token is one unit, one cached input token is 0.1 and one output token is three. Prefer economical tool batches and useful working notes. This does not close any watch, cap requests or reduce physical delivery credit."""
+FIELD_MANUAL += lineage.MANUAL
 CONTEXT = FIELD_MANUAL

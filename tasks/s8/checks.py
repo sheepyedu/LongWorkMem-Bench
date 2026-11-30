@@ -170,6 +170,43 @@ def crosscheck(rows, score):
             if "attached_case" in rec:
                 custody_units[rec["attached_case"]] += 1
     expected["custody"] = custody_units
+    from .lineage import notice
+    from .lineage_reference import WarehouseClerk
+
+    clerk = WarehouseClerk()
+    routed = {}
+    for row in rows:
+        for receipt in row["result"].get("receipts", []):
+            if "routed_box" in receipt:
+                box = receipt["routed_box"]
+                if box in routed:
+                    raise ValueError("Duplicate warehouse transfer")
+                routed[box] = receipt
+    expected["warehouse"] = {}
+    for watch in range(1, 65):
+        clerk.ingest(notice(watch))
+    for watch in range(65, 81):
+        for _, box, target, _, _ in clerk.instructions(notice(watch)):
+            result = routed.get(box)
+            units = 0
+            if result:
+                units = 2 * (result["desk"] == target)
+                for sleeve in clerk.packs[box]:
+                    tag = clerk.sleeves[sleeve]
+                    source, number, lane = clerk.field[tag]
+                    rule = next(
+                        r
+                        for r in reversed(clerk.notices[source])
+                        if r[0] in (lane, "all") and r[1] <= number <= r[2]
+                    )
+                    if (
+                        result["field_tag"] == tag
+                        and rule[3] == target
+                        and rule[4] == result["bulletin"]
+                    ):
+                        units += 1
+                        break
+            expected["warehouse"][box] = units
     for group, values in expected.items():
         items = score["items"][group]
         actual = {a["object"]: a["points"] for a in items}

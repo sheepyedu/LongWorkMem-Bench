@@ -45,8 +45,14 @@ def navigate(
     offers = {}
     docks = {}
     last_awards = {}
+    from .lineage_reference import WarehouseClerk
+
+    warehouse = WarehouseClerk()
     diary = {}
     for t, brief in watches:
+        warehouse.ingest(brief)
+        for cmd in warehouse.instructions(brief):
+            act(cmd)
         for ticket, key, instrument, start, archive in re.findall(
             r"Field order (QC-\d+) for ([\w/-]+): book (\w+), field window starts (\d+); archive window starts (\d+)",
             brief,

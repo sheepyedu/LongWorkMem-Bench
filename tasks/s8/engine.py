@@ -36,6 +36,7 @@ def pick(x, choices):
 
 from .custody import Custody
 from .exchange import Exchange
+from .lineage import transfer
 
 
 class Sea:
@@ -53,6 +54,7 @@ class Sea:
         self.trials = {}
         self.exchange = Exchange()
         self.custody = Custody()
+        self.transfers = {}
         self.convoys = set()
         self.freight = {}
 
@@ -327,6 +329,8 @@ class Sea:
             raise ValueError("Operation must be a nonempty JSON array.")
         args = [norm(x) for x in args]
         op, *a = args
+        if op == "route":
+            return transfer(self.turn, self.transfers, a)
         if op in ("commission", "attend", "lodge", "attach"):
             return self.custody.operate(self.turn, op, a, self.item, self.closed)
         if op == "tender" and len(a) == 3:
