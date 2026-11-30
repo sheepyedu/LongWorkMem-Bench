@@ -28,3 +28,5 @@ All twelve September 2026 workbooks contain a `Meter movements` sheet. DeepSeek 
 ### New pair on the frozen contract
 
 Terra earned 6.4 points for 48 correct perimeter rows and 3.2 for the twelve cases that genuinely required HOLD. Its all-HOLD disposition failed the twelve release cases. Its signed original had the correct columns but no correct complete financial row among 48. The shift-eight investigation produced a local sheet and no remedy mail. DeepSeek earned all seven exchange recovery points for three correct remedies and protection of three clean neighbours. Its vault attachment at the original filing deadline was the panel schedule. The near-term meter failure and the later action history both matter when interpreting the aggregate. This trial offers no estimate of either model's usual score or the causal effect of context compaction. [Paired results and replay bundles](../../../../../rollout/w5/)
+
+A follow-up review matches the participant instructions to the latest two actual journals, tests alternate submissions and recalculates the planning stress case with executable cash. [Contract and field-level findings](contract-review.md)
