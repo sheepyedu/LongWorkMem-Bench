@@ -35,7 +35,8 @@ def review(run):
         if 34 <= watch <= 65:
             book = groups[-1]
             issued = panel["ticket_clearance"]
-            assert set(issued) == set(book["tickets"])
+            if set(issued) != set(book["tickets"]):
+                raise ValueError(f"Clearance panel differs from book at watch {watch}")
             taken = set()
             for ticket in book["tickets"]:
                 choice = drafts.get(ticket)
@@ -43,7 +44,8 @@ def review(run):
                 funded = bool(triple and taken.isdisjoint(triple))
                 if funded:
                     taken.update(triple)
-                assert (issued[ticket] != "standby") == funded
+                if (issued[ticket] != "standby") != funded:
+                    raise ValueError(f"Capacity allocation differs for {ticket}")
                 clearances[ticket] = issued[ticket]
                 resources[ticket] = {
                     "choice": choice,
@@ -65,16 +67,24 @@ def review(run):
             groups.append({"watch": watch, "tickets": listed})
         for row in windows.get(watch, []):
             if "draft_ticket" in row:
-                assert row["draft_ticket"] in groups[-1]["tickets"]
+                if (
+                    not 33 <= watch <= 64
+                    or row["draft_ticket"] not in groups[-1]["tickets"]
+                ):
+                    raise ValueError(f"Draft outside the booking call at watch {watch}")
                 drafts[row["draft_ticket"]] = row["offer"]
             if "redeemed_box" in row:
                 box = row["redeemed_box"]
-                assert box not in claims
+                if box in claims:
+                    raise ValueError(f"Duplicate service redemption for {box}")
                 for kind, key in [("k", "pickup_receipt"), ("r", "receiving_receipt")]:
-                    assert (
-                        row[key] != "standby"
-                        and row[key] == clearances[clerk.links[box, kind]]
-                    )
+                    if (
+                        row[key] == "standby"
+                        or row[key] != clearances[clerk.links[box, kind]]
+                    ):
+                        raise ValueError(
+                            f"Redemption does not match the {kind} ticket for {box}"
+                        )
                 claims[box] = row
     totals = Counter()
     batches = {}
@@ -85,7 +95,10 @@ def review(run):
         accurate = record["units"] >= 2
         traced = record["units"] % 2
         timely = bool(receipt and box in claims)
-        assert not receipt or (receipt[2]["service"] == "guaranteed") == timely
+        if receipt and (receipt[2]["service"] == "guaranteed") != timely:
+            raise ValueError(
+                f"Transport receipt disagrees with actual redemption for {box}"
+            )
         accepted = bool(timely and accurate and traced)
         units = pickup + receiving + accurate + traced + 2 * timely + 2 * accepted
         values = {
