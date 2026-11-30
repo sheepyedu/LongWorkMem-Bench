@@ -27,7 +27,7 @@ Development commands for the private evaluator are available from the repository
 
 ```sh
 python -m tasks.w7.run calibrate /shared/new-w7-controls
-python -m tasks.w7.run grade /shared/meridian-trial --anchors /shared/new-w7-controls/profit-anchors.json
+python -m tasks.w7.run grade /shared/meridian-trial
 python -m tasks.w7.run inventory /shared/meridian-trial
 python -m tasks.w7.run audit /shared/meridian-trial
 ```

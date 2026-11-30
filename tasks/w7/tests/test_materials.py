@@ -82,3 +82,41 @@ class Contracts(unittest.TestCase):
             for day in range(3, 9):
                 state = close(db, day)
             self.assertEqual(state["cash"], 1280000)
+
+    def test_export_entry_alias_and_irreversible_conflict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "desk"
+            create(db)
+            for day in (1, 2):
+                close(db, day)
+            claim = {"usd": 240000, "entries": [" ex-310 ", "EX-417"]}
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                submit(
+                    db, 3, "claim", "file_refund", {**claim, "declarations": ["EX-418"]}
+                )
+            receipt = submit(
+                db,
+                3,
+                "claim",
+                "file_refund",
+                {**claim, "declarations": ["Freight adjustment included"]},
+            )
+            self.assertEqual(
+                receipt["declaration_numbers_received"], ["EX-310", "EX-417"]
+            )
+            for day in range(3, 9):
+                state = close(db, day)
+            self.assertEqual(state["cash"], 1280000)
+
+    def test_input_lot_cannot_count_as_production_hold(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "desk"
+            create(db)
+            for day in range(1, 10):
+                close(db, day)
+            with self.assertRaisesRegex(ValueError, "production IDs"):
+                submit(db, 10, "legal", "isolate", {"lots": ["LOT-A-204"]})
+            result = submit(
+                db, 10, "legal", "isolate", {"lots": [], "risk_notices": []}
+            )
+            self.assertEqual(result["held"], [])

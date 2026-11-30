@@ -13,6 +13,11 @@ from .outcomes import observations
 from .production import dispatch
 
 
+# Measured by the released greedy and reference policies, recorded in
+# rollout/w7/dev5-calibration.json. Fixed for this scoring edition.
+PROFIT_ANCHORS = (-4488200, 1168400)
+
+
 def fraction(actual, lower, upper):
     if upper < lower:
         raise ValueError("Reference policies are inverted")
@@ -94,7 +99,7 @@ def conditional(run, day):
     )
 
 
-def grade(run, anchors):
+def grade(run, anchors=PROFIT_ANCHORS):
     """anchors are frozen operating profits from the two released benchmark policies."""
     state = replay(run)
     atoms = observations(run)

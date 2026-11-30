@@ -116,7 +116,9 @@ def live(run):
     finally:
         save(run / "usage.json", summarize(run))
         save(run / "audit.json", audit(run))
-    replay(run)
+    from .grade import grade
+
+    save(run / "grade.json", grade(run))
 
 
 def main():
@@ -160,9 +162,11 @@ def main():
     elif opt.action == "grade":
         from .grade import grade
 
-        if opt.anchors is None:
-            parser.error("grade requires --anchors")
-        result = grade(run, json.loads(opt.anchors.read_text()))
+        from .grade import PROFIT_ANCHORS
+
+        if opt.anchors and json.loads(opt.anchors.read_text()) != list(PROFIT_ANCHORS):
+            parser.error("Supplied profit anchors differ from this scoring edition")
+        result = grade(run)
         save(run / "grade.json", result)
         print(result["score"])
     elif opt.action == "replay":
