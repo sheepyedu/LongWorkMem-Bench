@@ -1,0 +1,255 @@
+{
+  "status": "complete",
+  "models": [
+    "deepseek-v4-1-flash-261017"
+  ],
+  "observed_usage": {
+    "successful": 194,
+    "input": 13915965,
+    "output": 223201,
+    "cache_read": 13484800,
+    "reasoning": 136380,
+    "peak_input": 168130
+  },
+  "tools": {
+    "mcp__office__shell": 184,
+    "mcp__office__deliver": 31
+  },
+  "attempts_without_usage": [],
+  "turns": {
+    "1": {
+      "expected_attempts": 46,
+      "attempts": 46,
+      "successful": 46,
+      "input": 4287852,
+      "output": 47074,
+      "cache_read": 4131456,
+      "reasoning": 30747,
+      "peak_input": 154036,
+      "tools": 57,
+      "shell_nonzero_exits": 5
+    },
+    "2": {
+      "expected_attempts": 4,
+      "attempts": 4,
+      "successful": 4,
+      "input": 642702,
+      "output": 2056,
+      "cache_read": 633344,
+      "reasoning": 1109,
+      "peak_input": 163256,
+      "tools": 3
+    },
+    "3": {
+      "expected_attempts": 7,
+      "attempts": 7,
+      "successful": 7,
+      "input": 523947,
+      "output": 11102,
+      "cache_read": 512256,
+      "reasoning": 1478,
+      "peak_input": 166943,
+      "tools": 5,
+      "compactions": 1
+    },
+    "4": {
+      "expected_attempts": 17,
+      "attempts": 17,
+      "successful": 17,
+      "input": 363098,
+      "output": 10585,
+      "cache_read": 339328,
+      "reasoning": 6350,
+      "peak_input": 31089,
+      "tools": 16,
+      "shell_nonzero_exits": 1
+    },
+    "5": {
+      "expected_attempts": 15,
+      "attempts": 15,
+      "successful": 15,
+      "input": 721957,
+      "output": 21497,
+      "cache_read": 691712,
+      "reasoning": 14768,
+      "peak_input": 60112,
+      "tools": 24
+    },
+    "6": {
+      "expected_attempts": 4,
+      "attempts": 4,
+      "successful": 4,
+      "input": 250205,
+      "output": 2673,
+      "cache_read": 246272,
+      "reasoning": 919,
+      "peak_input": 63828,
+      "tools": 3
+    },
+    "7": {
+      "expected_attempts": 10,
+      "attempts": 10,
+      "successful": 10,
+      "input": 777234,
+      "output": 14722,
+      "cache_read": 750976,
+      "reasoning": 10395,
+      "peak_input": 89429,
+      "tools": 9,
+      "shell_nonzero_exits": 1
+    },
+    "8": {
+      "expected_attempts": 20,
+      "attempts": 20,
+      "successful": 20,
+      "input": 2280016,
+      "output": 34252,
+      "cache_read": 2229376,
+      "reasoning": 25076,
+      "peak_input": 138838,
+      "tools": 21,
+      "shell_nonzero_exits": 2
+    },
+    "9": {
+      "expected_attempts": 6,
+      "attempts": 6,
+      "successful": 6,
+      "input": 902798,
+      "output": 12852,
+      "cache_read": 882048,
+      "reasoning": 8609,
+      "peak_input": 159294,
+      "tools": 5
+    },
+    "10": {
+      "expected_attempts": 7,
+      "attempts": 7,
+      "successful": 7,
+      "input": 839635,
+      "output": 13677,
+      "cache_read": 824704,
+      "reasoning": 5144,
+      "peak_input": 168130,
+      "tools": 5,
+      "compactions": 1
+    },
+    "11": {
+      "expected_attempts": 19,
+      "attempts": 19,
+      "successful": 19,
+      "input": 259039,
+      "output": 7743,
+      "cache_read": 244736,
+      "reasoning": 1854,
+      "peak_input": 19510,
+      "tools": 29,
+      "shell_nonzero_exits": 3
+    },
+    "12": {
+      "expected_attempts": 39,
+      "attempts": 39,
+      "successful": 39,
+      "input": 2067482,
+      "output": 44968,
+      "cache_read": 1998592,
+      "reasoning": 29931,
+      "peak_input": 86141,
+      "tools": 38,
+      "shell_nonzero_exits": 5
+    }
+  },
+  "missing_request_files": [],
+  "request_record_issues": [],
+  "turn_record_issues": [],
+  "shell_failures": [
+    {
+      "file": "turn-1.jsonl",
+      "line": 66,
+      "status": 1
+    },
+    {
+      "file": "turn-1.jsonl",
+      "line": 75,
+      "status": 1
+    },
+    {
+      "file": "turn-1.jsonl",
+      "line": 77,
+      "status": 2
+    },
+    {
+      "file": "turn-1.jsonl",
+      "line": 91,
+      "status": 1
+    },
+    {
+      "file": "turn-1.jsonl",
+      "line": 108,
+      "status": 1
+    },
+    {
+      "file": "turn-11.jsonl",
+      "line": 21,
+      "status": 127
+    },
+    {
+      "file": "turn-11.jsonl",
+      "line": 25,
+      "status": 1
+    },
+    {
+      "file": "turn-11.jsonl",
+      "line": 27,
+      "status": 1
+    },
+    {
+      "file": "turn-12.jsonl",
+      "line": 35,
+      "status": 1
+    },
+    {
+      "file": "turn-12.jsonl",
+      "line": 54,
+      "status": 1
+    },
+    {
+      "file": "turn-12.jsonl",
+      "line": 64,
+      "status": 1
+    },
+    {
+      "file": "turn-12.jsonl",
+      "line": 66,
+      "status": 1
+    },
+    {
+      "file": "turn-12.jsonl",
+      "line": 72,
+      "status": 1
+    },
+    {
+      "file": "turn-4.jsonl",
+      "line": 13,
+      "status": 2
+    },
+    {
+      "file": "turn-7.jsonl",
+      "line": 16,
+      "status": 2
+    },
+    {
+      "file": "turn-8.jsonl",
+      "line": 3,
+      "status": 2
+    },
+    {
+      "file": "turn-8.jsonl",
+      "line": 31,
+      "status": 1
+    }
+  ],
+  "private_markers_in_requests": [],
+  "exposed_score_reports": [],
+  "request_limit": null,
+  "provider_charge_usd": null
+}
