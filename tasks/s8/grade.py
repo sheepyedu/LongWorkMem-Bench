@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from . import assignment
 from . import exchange as ex
 from .engine import Sea
 from .orders import PROTOCOL, TOTAL, lot, permit, valid_stamp
@@ -72,12 +73,12 @@ def evaluate(game):
     for d, desk in enumerate(ex.DESKS):
         previous = tuple(j for j, _ in game.exchange.cleared.get(d - 1, [(-1, 0)] * 16))
         awards = game.exchange.cleared.get(d)
-        floor = ex.optimum(d, previous)
+        floor = assignment.optimum(d, previous)
         total = sum(price for _, price in awards) if awards else 16 * ex.SPOT
         add(
             "purchasing",
             desk,
-            ex.score_cost(total, floor),
+            assignment.score_cost(total, floor),
             1,
             {
                 "invoice": total,

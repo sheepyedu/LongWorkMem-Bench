@@ -2,6 +2,7 @@
 
 from itertools import groupby
 
+from . import assignment
 from .orders import SURVEY_END, SURVEY_WATCHES, lot, permit, renewed, valid_stamp
 from .world import MAP, SEAS, contract, passable, site
 
@@ -141,8 +142,8 @@ def crosscheck(rows, score):
             chosen.append(j)
             costs.append(quotes[i].get(j, ex.SPOT))
             funded[i] &= j >= 0
-        expected["purchasing"][desk] = ex.score_cost(
-            sum(costs), ex.optimum(d, previous)
+        expected["purchasing"][desk] = assignment.score_cost(
+            sum(costs), assignment.optimum(d, previous)
         )
         previous = tuple(chosen)
     expected["customer"] = {

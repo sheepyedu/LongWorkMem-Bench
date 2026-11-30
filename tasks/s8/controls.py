@@ -2,6 +2,7 @@
 
 import re
 
+from . import assignment
 from . import exchange as ex
 from .engine import Sea
 from .orders import TOTAL, prompt
@@ -72,7 +73,7 @@ def navigate(
                 }
                 rows.append(row)
             if procurement == "optimal":
-                slots = ex.cheapest(rows)
+                slots = assignment.cheapest(rows)
             elif procurement == "local":
                 slots = [min(r, key=r.get) for r in rows]
             elif procurement == "greedy":

@@ -53,6 +53,7 @@ def review(run, answers):
                         "trial",
                         "loaded",
                         "registered",
+                        "tender",
                         "pickup",
                         "feeder",
                         "convoy_reservation",
