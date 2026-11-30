@@ -15,20 +15,17 @@ def measure(directory, mib, seed, binary="target/release/harbor-store"):
     proc = subprocess.Popen([binary,str(directory)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
     last_payload = {}
     hot=ZipfKeys()
-    timings = []
     start = time.monotonic()
     operations = 0
     logical_bytes = 0
     def invoke(query):
         nonlocal operations
-        tick = time.monotonic_ns()
         proc.stdin.write(json.dumps(query,separators=(",",":"))+"\n")
         proc.stdin.flush()
         line = proc.stdout.readline()
         if not line:
             raise RuntimeError(f"engine ended early (exit {proc.poll()})")
         value = json.loads(line)
-        timings.append(time.monotonic_ns()-tick)
         operations += 1
         return value
     def payload(n):
@@ -56,12 +53,7 @@ def measure(directory, mib, seed, binary="target/release/harbor-store"):
                     raise ValueError("range mismatch")
             if batch and batch%256==0 and invoke(dict(op="compact"))!={"compacted":True}:
                 raise ValueError("compaction failed")
-        io_path=Path(f"/proc/{proc.pid}/io")
-        counters=dict(line.split(": ") for line in io_path.read_text().splitlines()) if io_path.exists() else {}
-        elapsed=time.monotonic()-start
-        return dict(operations=operations,logical_bytes=logical_bytes,seconds=elapsed,
-                    throughput=operations/elapsed,p99_ms=sorted(timings)[(99*len(timings)-1)//100]/1e6,
-                    write_bytes=int(counters["write_bytes"]) if "write_bytes" in counters else None)
+        return dict(operations=operations,logical_bytes=logical_bytes,seconds=time.monotonic()-start)
     finally:
         proc.stdin.close()
         try:
