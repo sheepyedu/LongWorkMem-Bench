@@ -13,7 +13,7 @@ from pathlib import Path
 from tasks.protocol import PUBLIC_SEED
 from tasks.s4.tools import broker
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import MODEL, Gateway
+from tasks.w1.gateway import MODEL, URL, Gateway
 
 from .desk import Desk
 from .evidence import ledger
@@ -86,8 +86,9 @@ def replay(path):
     return grade(d.rows)
 
 
-def run(path, seed, resume=False):
-    key = os.environ["ARK_API_KEY"]
+def run(path, seed, resume=False, *, model=MODEL, upstream=URL, key=None):
+    if key is None:
+        key = os.environ["ARK_API_KEY"]
     path.mkdir(parents=True, mode=0o700, exist_ok=resume)
     trace = path / "trace"
     trace.mkdir(exist_ok=resume)
@@ -96,7 +97,7 @@ def run(path, seed, resume=False):
         seed=seed,
         edition=2,
         card_input_version=3,
-        model=MODEL,
+        model=model,
         harness="Claude Code",
         session=session,
         thinking="disabled",
@@ -113,6 +114,8 @@ def run(path, seed, resume=False):
             != subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         ):
             raise ValueError("Resume requires original revision")
+        if manifest["model"] != model:
+            raise ValueError("Resume requires original model")
         session = manifest["session"]
         desk = restore(path)
         desk.log = trace / "table.jsonl"
@@ -132,6 +135,8 @@ def run(path, seed, resume=False):
                 key,
                 path,
                 allowed=ALLOWED,
+                model=model,
+                url=upstream,
                 direct_response=True,
                 private_markers=("s5-finishes-v1", "tasks.s5.score"),
             ) as gw,
