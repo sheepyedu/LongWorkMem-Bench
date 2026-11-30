@@ -1,6 +1,6 @@
 # S8 · Tidal Atlas
 
-Edition 5 adds 512 independently routed warehouse boxes to the same voyage. [Evaluation](../../docs/results/s8-recall/) · [current environment](../../tasks/s8/)
+Edition 5 adds 512 independently routed warehouse boxes to the same voyage. [Full native voyage and first-load control](recall-80/) [Evaluation](../../docs/results/s8-recall/) · [current environment](../../tasks/s8/)
 
 ## Historical custody and charter editions
 
