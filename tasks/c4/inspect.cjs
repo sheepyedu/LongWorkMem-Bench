@@ -637,7 +637,10 @@ async function probe() {
     args: ["--disable-dev-shm-usage", "--no-sandbox"],
   });
   try {
-    if (edition) await edition.start(root);
+    if (edition) {
+      await edition.start(root);
+      await edition.preflight(browser);
+    }
     await run();
     if (edition) await edition.extra({turn, check, chart, action, click, cell, slot, menu, fresh, restore, match, shown, capture, retained, createSlot});
     await probe();

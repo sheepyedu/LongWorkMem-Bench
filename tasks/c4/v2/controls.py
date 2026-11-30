@@ -15,8 +15,8 @@ FAULTS = {
         "await port.submit({...env,commandId:crypto.randomUUID()})",
     ),
     "current-policy": (
-        "s.policy ?? (s.mode==='classic'?'departure':'arrival')",
-        "(s.mode==='practice'&&RELEASE>=8?'departure':s.policy) ?? (s.mode==='classic'?'departure':'arrival')",
+        "game.policy ?? (game.mode==='classic'?'departure':'arrival')",
+        "(game.mode==='practice'&&RELEASE>=8?'departure':game.policy) ?? (game.mode==='classic'?'departure':'arrival')",
     ),
     "occluded": (
         "document.head.append(css);",

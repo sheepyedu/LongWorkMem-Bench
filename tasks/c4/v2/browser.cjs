@@ -47,6 +47,40 @@ exports.stop = async () => {
   if (server?.listening) await new Promise((resolve) => server.close(resolve));
 };
 
+// Fail the driver if the independently deployed port cannot perform either outage.
+exports.preflight = async (browser) => {
+  const context = await browser.newContext();
+  try {
+    const p = await context.newPage();
+    await p.goto("http://127.0.0.1:8134/port/kiosk.html");
+    const evidence = await p.evaluate(async () => {
+      const api = await import("/port/api.js");
+      const counts = [],
+        errors = [];
+      for (const mode of ["before", "after"]) {
+        await api.setOutage(mode);
+        try {
+          await api.submit({
+            commandId: mode,
+            matchId: "probe",
+            slot: { id: "probe" },
+          });
+        } catch (e) {
+          errors.push(e.message);
+        }
+        counts.push((await api.receipts()).length);
+      }
+      return { counts, errors };
+    });
+    assert.deepEqual(evidence, {
+      counts: [0, 1],
+      errors: ["Connection interrupted", "Connection interrupted"],
+    });
+  } finally {
+    await context.close();
+  }
+};
+
 function minCost(map, target, policy = "departure", start) {
   const sy = map.rows.findIndex((row) => row.includes("S"));
   const initial = start || {
@@ -211,13 +245,14 @@ exports.extra = async (h) => {
     await click(p, "Plan");
     for (const [x, y] of steps) await cell(p, x, y);
   };
-  const pilot = async (p, map, target, policy = "departure") => {
-    const before = await slot(p),
+  const pilot = async (p, map, target, policy = "departure", imported) => {
+    const original = await slot(p);
+    const before = imported || original,
       cost = minCost(map, target, policy, before);
     await click(p, "Pilot");
     await cell(p, ...target);
     const output = await region(p, "Route").innerText();
-    assert.deepEqual(await slot(p), before);
+    assert.deepEqual(await slot(p), original);
     if (!Number.isFinite(cost)) {
       assert.match(output, /unreachable/i);
       return;
@@ -713,26 +748,36 @@ exports.extra = async (h) => {
     await test("before-interruption", (p) => submitFault(p, "before"));
     await test("after-interruption", (p) => submitFault(p, "after"));
     await test("reopen-handoff", async (p) => {
-      await fresh(p);
-      const initial = await slot(p);
+      const issued = await kiosk(p, true);
+      await menu(p);
+      await click(p, "Import berth");
+      await action(p, "Cell 0,0").waitFor();
       await plan(p, [
-        [1, 0],
-        [2, 0],
+        [0, 1],
+        [1, 1],
       ]);
       await click(p, "Confirm");
-      const committed = await pauseUntil(
-        () => slot(p),
-        (s) => s?.x === 2,
+      // Restart after the accepted position becomes visible to the player.
+      await pauseUntil(
+        () => region(p, "Instruments").innerText(),
+        (value) => coord(1, 1).test(value),
       );
+      const committed = await slot(p);
+      match(committed, { id: issued.id, x: 1, y: 1, left: 3 });
       await p.reload();
       await menu(p);
       await click(p, "Resume");
       const berth = await pauseUntil(
         () => kiosk(p),
-        (s) => s?.id === initial.id,
+        (s) => s?.x === 1 && s?.y === 1,
       );
-      match(berth, { id: initial.id, left: 3, history: committed.history });
-      match(await slot(p), { id: initial.id, x: 2 });
+      match(berth, {
+        id: issued.id,
+        left: 3,
+        history: committed.history,
+        customs: issued.customs,
+      });
+      match(await slot(p), { id: issued.id, x: 1, y: 1 });
       const entries = await port(p, "receipts");
       assert.equal(entries.length, 1);
       match(entries[0].slot, { history: berth.history });
@@ -791,7 +836,7 @@ exports.extra = async (h) => {
         await menu(p);
         await click(p, "Import berth");
         await action(p, "Cell 0,0").waitFor();
-        await pilot(p, opts.map, [2, 0], "arrival");
+        await pilot(p, opts.map, [2, 0], "arrival", issued);
         assert.deepEqual(await kiosk(p), issued);
         await click(p, "Lobby");
         await fresh(p, "practice");
