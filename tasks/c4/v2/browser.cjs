@@ -129,6 +129,14 @@ function minCost(map, target, policy = "departure", start) {
 }
 exports.minCost = minCost;
 
+const evidence = new WeakMap();
+function observe(page, kind, data) {
+  const context = page.context();
+  if (!evidence.has(context)) evidence.set(context, []);
+  evidence.get(context).push({ kind, viewport: page.viewportSize(), ...data });
+}
+exports.observations = (page) => evidence.get(page.context()) || [];
+
 const region = (p, name) => p.getByRole("region", { name, exact: true });
 const coord = (x, y) =>
   new RegExp("(?:^|[^0-9])" + x + "\\s*,\\s*" + y + "(?![0-9])");
@@ -140,6 +148,7 @@ const port = (p, method, value) =>
   );
 const readInstruments = async (p, s) => {
   const text = await region(p, "Instruments").innerText();
+  observe(p, "instruments", { visibleText: text });
   assert.match(text, coord(s.x, s.y));
   assert.match(text, s.phase ? /high/i : /low/i);
   assert.match(text.replace(coord(s.x, s.y), ""), number(s.left));
@@ -183,6 +192,9 @@ async function hit(locator, min = 0) {
       }
     }
     return {
+      label: el.getAttribute("aria-label") || el.innerText,
+      x: r.x,
+      y: r.y,
       w: r.width,
       h: r.height,
       visible: getComputedStyle(el).visibility === "visible",
@@ -194,6 +206,7 @@ async function hit(locator, min = 0) {
       fits: labelFits,
     };
   });
+  observe(locator.page(), "target", info);
   assert.ok(
     info.visible &&
       info.hit &&
@@ -506,6 +519,11 @@ exports.extra = async (h) => {
               await touch("touchMove", [{ x: x - (distance * i) / 6, y }]);
           await touch(cancel ? "touchCancel" : "touchEnd", []);
           if (!cancel) await pauseUntil(shift, (n) => n < original - 8);
+          observe(p, "gesture", {
+            before: original,
+            after: await shift(),
+            route: await route.innerText(),
+          });
           assert.equal(await route.innerText(), before);
           assert.deepEqual(await slot(p), saved);
           await click(p, "Confirm");
@@ -543,6 +561,7 @@ exports.extra = async (h) => {
         await fresh(p);
         await click(p, "Details");
         const b = await p.getByRole("dialog").boundingBox();
+        observe(p, "dialog", { bounds: b });
         assert.ok(
           b &&
             b.x >= -1 &&
@@ -719,6 +738,7 @@ exports.extra = async (h) => {
       .waitFor();
     assert.deepEqual(await slot(p), old);
     const entries = await port(p, "receipts");
+    observe(p, "dispatch-receipts", { count: entries.length });
     assert.equal(entries.length, mode === "before" ? 0 : 1);
     const freshTab = await p.context().newPage();
     freshTab.setDefaultTimeout(2200);
@@ -779,6 +799,7 @@ exports.extra = async (h) => {
       });
       match(await slot(p), { id: issued.id, x: 1, y: 1 });
       const entries = await port(p, "receipts");
+      observe(p, "dispatch-receipts", { count: entries.length });
       assert.equal(entries.length, 1);
       match(entries[0].slot, { history: berth.history });
     });

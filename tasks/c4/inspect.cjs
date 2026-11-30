@@ -133,6 +133,7 @@ async function check(
     r.slotError = String(e.message).slice(0, 160);
   }
   r.errors = errors;
+  if (edition) r.observations = edition.observations(page);
   const proof = path.join(out, "proof", roundText);
   fs.mkdirSync(proof, { recursive: true });
   await page.screenshot({ path: path.join(proof, id + ".png"), timeout: 8000 });

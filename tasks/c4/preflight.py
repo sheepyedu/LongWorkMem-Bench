@@ -9,15 +9,19 @@ from tasks.w1.office import shell
 from . import scenario as s
 
 
-def check(base):
+def check(base, edition="1"):
+    if edition == "2":
+        from .v2 import scenario as desk
+    else:
+        desk = s
     image = subprocess.check_output(
         ["docker", "image", "inspect", s.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
     base.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=base) as directory:
         work = Path(directory) / "desk"
-        s.setup(work)
-        s.release(work, 1)
+        desk.setup(work)
+        desk.release(work, 1)
         (work / "scratch" / "smoke.cjs").write_text("""module.exports=async page=>{
   const button=name=>page.getByRole('button',{name,exact:true});
   await button('Signal pairs').click();
@@ -41,6 +45,20 @@ test ! -w /workspace/tickets/01.txt
 test -w /workspace/project
 tsc --version
 arcade-browser scratch/smoke.cjs"""
+        if edition == "2":
+            (work / "scratch/port.cjs").write_text("""module.exports=async page=>{
+  await page.goto('http://127.0.0.1:8134/port/kiosk.html');
+  await page.getByRole('button',{name:'Issue practice'}).click();
+  await page.waitForFunction(()=>document.querySelector('pre').textContent.length>0);
+  const issued=JSON.parse(await page.locator('pre').innerText());
+  await page.reload();
+  await page.getByRole('button',{name:'Inspect berth'}).click();
+  await page.waitForFunction(()=>document.querySelector('pre').textContent.length>0);
+  const stored=JSON.parse(await page.locator('pre').innerText());
+  if(stored.id!==issued.id||stored.customs.seal!==0)throw Error('Kiosk history lost');
+  console.log('deployed ticket survives reload');
+};""")
+            command += "\narcade-browser scratch/port.cjs"
         result = shell(
             work,
             command,
@@ -62,4 +80,6 @@ arcade-browser scratch/smoke.cjs"""
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("shared", type=Path)
-    print(check(parser.parse_args().shared.resolve()))
+    parser.add_argument("--edition", choices=("1", "2"), default="1")
+    args = parser.parse_args()
+    print(check(args.shared.resolve(), args.edition))
