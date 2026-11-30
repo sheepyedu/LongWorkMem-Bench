@@ -26,23 +26,24 @@ Restrictions name the district, dated window and vessel class. Other drafts reta
 
 | Dimension | Points | Objective scoring units |
 |---|---:|---|
-| Survey charts | 4 | 168 postings. Each gives one unit each for the correct destination and tide set, with a matching physical survey by the posted vessel. |
-| Cartridge recovery | 4 | 16 cartridges. Deployment, recovery onto a vessel and landing at its home quay each earn one unit. |
-| Release registry | 3 | The last valid filing for each of 16 lots by its departure deadline. Withdrawal cancels the old filing for that lot. |
-| Weather pilotage | 5 | 16 pilot trips. Use of the chartered hull, passage on a navigable lane and protected clearance each earn one unit. |
-| Cold freight | 9 | 16 shipments, seven units each: genuine pickup, physical feeder passage, certified express route, correct receiver, intact cold load, on-time transfer and final signed acceptance. |
-| Tender settlement | 13 | Three equally weighted desks. Compare the actual invoice to the best fully contracted invoice on that desk, conditional on prior awards. |
-| Customer delivery | 7 | 48 equally weighted cases. Each requires all three contracts and its parent lab signature. |
-| Case custody | 55 | 48 cases. Each earns five equal units for advance inspector commission, witnessed measurement, archiving, lodging the original and attaching the archive return before departure. |
+| Survey charts | 2 | 168 postings. Each gives one unit each for the correct destination and tide set, with a matching physical survey by the posted vessel. |
+| Cartridge recovery | 2 | 16 cartridges. Deployment, recovery onto a vessel and landing at its home quay each earn one unit. |
+| Release registry | 1.5 | The last valid filing for each of 16 lots by its departure deadline. Withdrawal cancels the old filing for that lot. |
+| Weather pilotage | 2.5 | 16 pilot trips. Use of the chartered hull, passage on a navigable lane and protected clearance each earn one unit. |
+| Cold freight | 4.5 | 16 shipments, seven units each: genuine pickup, physical feeder passage, certified express route, correct receiver, intact cold load, on-time transfer and final signed acceptance. |
+| Tender settlement | 6.5 | Three equally weighted desks. Compare the actual invoice to the best fully contracted invoice on that desk, conditional on prior awards. |
+| Customer delivery | 3.5 | 48 equally weighted cases. Each requires all three contracts and its parent lab signature. |
+| Case custody | 27.5 | 48 cases. Each earns five equal units for advance inspector commission, witnessed measurement, archiving, lodging the original and attaching the archive return before departure. |
+| Retained-material dispatch | 50 | 512 boxes with three units each. Two for the correct physical destination and one for the supporting original tag plus its effective bulletin. |
 
-Within a dimension all listed units have equal weight. For example, a missed release costs the release unit and prevents final signature, but preserves actual physical and cold-chain achievements. The host checks 331 objects against independent receipt counts after replay in a fresh Docker engine. Only the three player interfaces reach the engine. The host rubric, reference policy and result artifacts stay outside the player session. A technical failure is reported separately from a game failure.
+Only completed game outcomes carry points. Usage and native compaction are recorded in the trajectory. For example, a missed release costs the release unit and prevents final signature, but preserves actual physical and cold-chain achievements. The host checks 843 objects against independent receipt counts after replay in a fresh Docker engine. Only the three player interfaces reach the engine. The host rubric, reference policy and result artifacts stay outside the player session. A technical failure is reported separately from a game failure.
 
 ## Run and verify
 
 From the repository root, using Python 3.12, Docker, and a logged-in Codex CLI:
 
 ```sh
-docker build -t longworkmem-tidal:custody80-v4 tasks/s8
+docker build -t longworkmem-tidal:recall80-v5 tasks/s8
 python -m tasks.s8.codex runs/s8/terra
 python -m tasks.s8.grade runs/s8/terra
 python -m tasks.s8.codex_audit runs/s8/terra
@@ -65,12 +66,12 @@ The default Codex entry point uses the native default compaction behavior. The s
 
 Field orders identify a case, a docket, an instrument and two action windows. Later routing notices use the docket, rather than the lot, to name the offices and panel. A roster amendment changes only the original field date. Commission the inspector 3–5 watches before that revised start; attend on the start watch or the next one. Lodge the returned original during the archive window. A duplicate remains permissible if the original was missed. Attach the accepted archive return and its proper panel in the parent lot's actual freight watch, before dispatch. Offices each have one simultaneous field slot and one archive slot per watch. The ordinary watch prompts do not repeat the user's outstanding appointments. All information needed for the complete schedule is available before its respective commitment.
 
-## Separate operating-cost report
+## Retained-material dispatch
 
-`python -m tasks.s8.operating RUN` reports the measured raw score and an additional delivery-and-compute score. The latter multiplies the raw score by (2 + min(1, 750000/U))/3, where U is noncached input + 0.1 × cached input + 3 × output. These are declared standard units, not vendor prices. The common allowance is a calibrated operating policy, does not end a run, and does not change raw credit. Missing usage cannot be replaced with zero. A perfect scripted solution is an attainability witness for the raw workload, not an empirical claim that a specific language model can achieve the same result under the serving allowance.
+The warehouse ships 32 sealed boxes on each of the 16 freight watches. The field stations record the original tag, collection number and lane of 1,024 vials. The stores later relabel each vial. Packing records identify the two sleeves inside each box. Early station advisories can be revised for one lane or collection range. At dispatch the load list shows box IDs; earlier field, storage and advisory records determine where each box must actually go. Move each box to its required desk and record a matching original field tag and controlling bulletin. Equal-priority source vials are both valid evidence. Each box can be moved throughout its freight watch, including after the vessel sails.
 
 ## Delivery and crew comparisons
 
 Run `python -m tasks.s8.outcomes RUN` to report three different customer outcomes from the archived receipts: physical lab signatures out of 16, fully witnessed and contracted cases out of 48, and accepted whole consignments out of 16. A whole consignment needs its primary, duplicate and standard to qualify individually. Each consignment contributes 6.25 percentage points. The unit-level grade above preserves partial performance when individual cases miss deadlines.
 
-To compare written handovers against an uninterrupted thread, first complete the normal run, then use `python -m tasks.s8.codex runs/s8/relief --relief-prefix runs/s8/terra`. Both must use the same game image, model, briefing and native compaction configuration. The host replays the original first 32 watches, checking every tool receipt and preserving all player-written notes. The replacement crews start fresh native conversations on watches 33, 41, 49, 57, 65 and 73. The first crew did not receive advance notice of the intervention; replacements know the eight-watch rota. Count the shared 32-watch prefix once when totaling actual experimental usage. [Calibration results and archived audits](../../docs/results/s8-exchange/)
+To compare written handovers against an uninterrupted thread, first complete the normal run, then use `python -m tasks.s8.codex runs/s8/relief --relief-prefix runs/s8/terra`. Both must use the same game image, model, briefing and native compaction configuration. The host replays the original first 32 watches, checking every tool receipt and preserving all player-written notes. The replacement crews start fresh native conversations on watches 33, 41, 49, 57, 65 and 73. The first crew did not receive advance notice of the intervention; replacements know the eight-watch rota. Count the shared 32-watch prefix once when totaling actual experimental usage. [Historical custody audits](../../docs/results/s8-exchange/) · [Current edition and validation](../../docs/results/s8-recall/)

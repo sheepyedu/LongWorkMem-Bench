@@ -1,6 +1,10 @@
 # S8 · Tidal Atlas
 
-The current custody and charter edition has one 80-watch voyage, 16 marine consignments and 48 independent custody records. The [results and calibration history](../../docs/results/s8-exchange/) distinguish cold-start default runs, native threshold experiments, a technically interrupted diagnostic, and a matched crew comparison. Each held-out result names its fixed revision and setting.
+Edition 5 adds 512 independently routed warehouse boxes to the same voyage. [Evaluation](../../docs/results/s8-recall/) · [current environment](../../tasks/s8/)
+
+## Historical custody and charter editions
+
+The historical custody and charter edition has one 80-watch voyage, 16 marine consignments and 48 independent custody records. The [results and calibration history](../../docs/results/s8-exchange/) distinguish cold-start default runs, native threshold experiments, a technically interrupted diagnostic, and a matched crew comparison. Each held-out result names its fixed revision and setting.
 
 | Archive under [exchange](exchange/) | Actual collection condition |
 |---|---|
@@ -12,7 +16,7 @@ The current custody and charter edition has one 80-watch voyage, 16 marine consi
 | `terra-relief` | Same custody workload, same genuine first 32 watches, relief crews subsequently operating through new native threads. |
 | `terra-relief-confirm` | Fresh relief suffix on the same verified 32-watch prefix, with the whole-consignment criterion fixed before collection. |
 
-To replay a completed archive, check out its edition, build the Docker image specified by that task README, extract the archive to an empty directory, and run `python -m tasks.s8.grade`, `python -m tasks.s8.codex_audit` and `python -m tasks.s8.review` with that directory. On the custody edition `python -m tasks.s8.outcomes` reports the fully accepted fraction, and `python -m tasks.s8.operating` reports the separately labeled quality–cost metric. The later relief audit is in the current release. Use `SHA256SUMS` to verify the public files.
+To replay a completed archive, check out its edition, build the Docker image specified by that task README, extract the archive to an empty directory, and run `python -m tasks.s8.grade`, `python -m tasks.s8.codex_audit` and `python -m tasks.s8.review` with that directory. The historical custody edition is available at [ab9e2ef](https://github.com/sheepyedu/LongWorkMem-Bench/tree/ab9e2ef/tasks/s8). Its outcomes command gives the fully accepted fraction. Use `SHA256SUMS` to verify the public files.
 
 ## Earlier editions
 
