@@ -8,6 +8,28 @@ from pathlib import Path
 from .lineage_reference import WarehouseClerk
 
 
+def slip_status(receipt, sources, destination, clerk):
+    if receipt is None:
+        return "unrouted"
+    tag, serial = receipt["field_tag"], receipt["bulletin"]
+    if "unknown" in (tag, serial):
+        return "incomplete slip"
+    vial = next((source for source in sources if source["tag"] == tag), None)
+    if vial is None:
+        return "tag outside this box"
+    matches = [r for r in clerk.notices[vial["station"]] if r[4] == serial]
+    if not matches:
+        return "bulletin not issued for this station"
+    lane, first, last, _, _ = matches[0]
+    if lane not in ("all", vial["lane"]) or not first <= vial["collection"] <= last:
+        return "bulletin out of scope"
+    if serial != vial["advisory"]:
+        return "superseded bulletin"
+    if vial["desk"] != destination:
+        return "less restrictive vial"
+    return "valid"
+
+
 def review(run):
     trace = run / "trace"
     clerk = WarehouseClerk()
@@ -23,6 +45,7 @@ def review(run):
     summary = Counter()
     boxes = {}
     batches = []
+    slips = Counter()
     for watch in range(1, 81):
         order = (
             (trace / f"prompt-{watch}.txt").read_text().partition("\nLive panel:")[0]
@@ -69,6 +92,12 @@ def review(run):
                     == (receipt["field_tag"], receipt["bulletin"])
                     for r in original
                 )
+            reason = slip_status(
+                submitted[2] if submitted else None, original, dest, clerk
+            )
+            if (reason == "valid") != valid_slip:
+                raise ValueError("Slip status disagrees with independent adjudication")
+            slips[reason] += 1
             box_units = 2 * valid_desk + valid_slip
             facts = {
                 "listed": 1,
@@ -82,6 +111,7 @@ def review(run):
             boxes[box] = {
                 "watch": watch,
                 "required_desk": dest,
+                "slip_status": reason,
                 "originals": original,
                 "receipt": submitted,
                 "units": box_units,
@@ -92,7 +122,12 @@ def review(run):
         batches.append({"watch": watch, **batch})
     if len(boxes) != 512 or receipts.keys() - boxes.keys():
         raise ValueError("Incomplete manifest coverage")
-    return {"totals": dict(summary), "by_watch": batches, "boxes": boxes}
+    return {
+        "totals": dict(summary),
+        "by_watch": batches,
+        "slip_status": dict(slips),
+        "boxes": boxes,
+    }
 
 
 if __name__ == "__main__":
