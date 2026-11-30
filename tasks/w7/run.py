@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import MODEL, URL, Gateway
 from tasks.w1.office import IMAGE, shell
-from tasks.w1.review import summarize
+from tasks.w1.review import events, summarize
 
 from .flow import DAYS, advance, replay, save, seal, start
 from .materials import PROMPTS
@@ -90,7 +90,29 @@ def live(run):
                     context="Operate Meridian Plant A. Read input/Operating charter.md. Use the office tools and carry actual receipts forward.",
                     first_session=day == 1,
                 )
+                init = [
+                    event
+                    for _, event in events(run / "trace" / f"turn-{day}.jsonl")
+                    if event and event.get("subtype") == "init"
+                ]
+                if (
+                    len(init) != 1
+                    or set(init[0].get("tools", [])) != allowed
+                    or [
+                        (srv["name"], srv["status"])
+                        for srv in init[0].get("mcp_servers", [])
+                    ]
+                    != [("office", "connected")]
+                ):
+                    raise RuntimeError(
+                        f"Unexpected participant tool surface in shift {day}"
+                    )
                 seal(run, day, calls)
+    except BaseException:
+        meta = json.loads((run / "manifest.json").read_text())
+        meta["status"] = "interrupted"
+        save(run / "manifest.json", meta)
+        raise
     finally:
         save(run / "usage.json", summarize(run))
         save(run / "audit.json", audit(run))
@@ -99,13 +121,50 @@ def live(run):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("preview", "live", "replay"))
+    parser.add_argument(
+        "action",
+        choices=(
+            "preview",
+            "live",
+            "replay",
+            "calibrate",
+            "grade",
+            "audit",
+            "inventory",
+        ),
+    )
     parser.add_argument("directory", type=Path)
     parser.add_argument("--through", type=int, choices=DAYS, default=1)
+    parser.add_argument(
+        "--anchors",
+        type=Path,
+        help="Frozen development profit-anchors.json for this edition",
+    )
     opt = parser.parse_args()
     run = opt.directory.resolve()
     if opt.action == "live":
         live(run)
+    elif opt.action == "inventory":
+        from .catalogue import inspect
+
+        print(json.dumps(inspect(run), indent=2))
+    elif opt.action == "calibrate":
+        from .calibration import calibrate
+
+        result = calibrate(run)
+        print(json.dumps(result, indent=2))
+        if not result["within_contract"]:
+            raise SystemExit(1)
+    elif opt.action == "audit":
+        print(json.dumps(audit(run), indent=2))
+    elif opt.action == "grade":
+        from .grade import grade
+
+        if opt.anchors is None:
+            parser.error("grade requires --anchors")
+        result = grade(run, json.loads(opt.anchors.read_text()))
+        save(run / "grade.json", result)
+        print(result["score"])
     elif opt.action == "replay":
         print(json.dumps(replay(run), indent=2))
     else:

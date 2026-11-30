@@ -35,7 +35,33 @@ SCRIPT = """
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from openpyxl import load_workbook
-import json,subprocess
+import json,subprocess,sys
+def rejected():
+    print("[]")
+    sys.exit(0)
+try:
+    model=load_workbook("input/model.xlsx",read_only=True,keep_links=False)
+    source=load_workbook("input/source.xlsx",read_only=True,keep_links=False)
+    for sheet in source:
+        if sheet.title not in model.sheetnames:
+            rejected()
+        actual=model[sheet.title]
+        # Protect the original business register. Financial formulas in the
+        # Planning row are assessed by results after input changes.
+        for coord,(gold,observed) in enumerate(zip(sheet.iter_rows(values_only=True),
+                                                   actual.iter_rows(max_row=600,max_col=9,values_only=True))):
+            gold=list(gold)+[None]*(9-len(gold))
+            observed=list(observed)
+            if sheet.title=="Planning" and coord==1:
+                continue
+            if sheet.title=="Receivables" and coord==1:
+                gold[1]=30
+            if gold!=observed:
+                rejected()
+    source.close()
+    model.close()
+except (ValueError,KeyError,TypeError,IndexError,OSError) as exc:
+    rejected()
 with TemporaryDirectory() as folder:
     root=Path(folder)
     files=[]
@@ -59,7 +85,7 @@ with TemporaryDirectory() as folder:
 """
 
 
-def probe(path, shared_parent):
+def probe(path, shared_parent, *, image=IMAGE):
     if not path.is_file():
         return []
     try:
@@ -73,13 +99,16 @@ def probe(path, shared_parent):
         for name in ("input", "out", "scratch", "notes"):
             (folder / name).mkdir()
         shutil.copyfile(path, folder / "input/model.xlsx")
+        from .materials import book
+
+        book(folder / "input/source.xlsx")
         cmd = (
             "python3 - <<'PYPLAN'\n"
             + SCRIPT.replace("CASES", repr(SCENARIOS))
             + "\nPYPLAN"
         )
         result = shell(
-            folder, cmd, "docker", timeout=180, image=IMAGE, check_runtime=True
+            folder, cmd, "docker", timeout=180, image=image, check_runtime=True
         )
         if (
             result["status"] == 124

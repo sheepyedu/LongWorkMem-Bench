@@ -15,3 +15,6 @@ C4_ATLAS_CLARIFIED = "tideport-3.1"
 S7_DISTRICT_REVIEW_EDITION = "martinaise-district-inquiry-2"
 
 S7_DISTRICT_SEALED_EDITION = "martinaise-district-inquiry-3"
+
+W7_MATERIAL = "w7-meridian-en/dev5"
+W7_SCORING = "w7-meridian-score/dev5"

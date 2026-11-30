@@ -8,11 +8,12 @@ from datetime import date, timedelta
 from pathlib import Path
 from random import Random
 
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 
 from tasks.w6.workbooks import stable_save
 
-from .business import CLIENTS, NAMES
+from .business import CLIENTS
+from .correspondence import narrative
 
 TOTAL = {"md": 1680, "eml": 4920, "xlsx": 820, "csv": 780, "txt": 40}
 OPENING = {"md": 770, "eml": 2330, "xlsx": 360, "csv": 350, "txt": 40}
@@ -146,61 +147,20 @@ def packet(path, idx, kind, n):
     stable_save(wb, path)
 
 
-def entry(dept, rng, index):
-    erp, po, dt, c, article, qty, gross, held, carrier = row(index)
-    reason = rng.choice(REASONS)
-    owner = rng.choice(PEOPLE)
-    if dept == "Treasury":
-        return (
-            f"{dt} | {po}. {owner} reviewed the bank presentation for {gross:,} dollars "
-            f"on the {article} account. The underlying dispatch was {erp}. The bank asked for "
-            f"the collection reference {carrier} following {reason}. Of {qty} units invoiced, "
-            f"{held} remained reserved when cash was applied to the buyer's statement."
-        )
-    if dept == "Quality":
-        return (
-            f"Disposition {erp} on {dt}. The custody card for {qty} units of {article} names "
-            f"{carrier} as carrier and {po} as purchase authority. {owner} retained {held} "
-            f"units pending {reason}. The document applies only to shipment {erp}; the disposition "
-            f"was served on {NAMES[CLIENTS.index(c)]} under the historical operating agreement."
-        )
-    if dept == "Contracts":
-        return (
-            f"File {po}, reviewed {dt} by {owner}. The buyer, {NAMES[CLIENTS.index(c)]}, "
-            f"requested {reason} for the {qty} units of {article} carried under {carrier}. "
-            f"The signed schedule recorded {gross:,} dollars and a hold on {held} units. "
-            f"The parties directed Accounts to attribute the variation to work order {erp}."
-        )
-    if dept == "Buying":
-        return (
-            f"Order {po} authorized {qty} units of {article} for {gross:,} dollars. "
-            f"At the {dt} close, {owner} reconciled the carrier voucher {carrier} with the "
-            f"plant ledger at {erp}. The receiving party retained {held} units following {reason}. "
-            f"The next supplier statement must carry the same original buyer reference."
-        )
-    if dept == "Logistics":
-        return (
-            f"Dispatch {carrier} | The manifest dated {dt} carried {qty} units of {article} "
-            f"against {erp}. The buyer's booking {po} covered a separate hold of {held} units. "
-            f"{owner} endorsed the carrier copy following {reason}. Accounts recorded the complete "
-            f"invoice at {gross:,} dollars in the ledger for {NAMES[CLIENTS.index(c)]}."
-        )
-    if dept == "Planning":
-        return (
-            f"At the {dt} planning meeting, {owner} released the booking for {qty} units "
-            f"of {article}. The dispatch clerk identified {carrier} as the original carrier advice. "
-            f"Under {po}, {held} units stayed on hold following {reason}. The booked sales value "
-            f"of {gross:,} dollars follows the customer order, recorded locally as {erp}."
-        )
-    return (
-        f"Customer statement {erp}, {dt}. {NAMES[CLIENTS.index(c)]} bought {qty} units "
-        f"of {article} at an extended value of {gross:,} dollars. Matching the signed {po} "
-        f"against dispatch {carrier}, {owner} found {held} units reserved following {reason}. "
-        f"The receivable records the original invoice and the subsequent reservation separately."
-    )
+def primary_rows(paths):
+    counts = {"csv": 0, "xlsx": 0}
+    for path in paths:
+        if path.suffix == ".csv":
+            with path.open(newline="") as f:
+                counts["csv"] += max(0, sum(1 for _ in csv.reader(f)) - 1)
+        elif path.suffix == ".xlsx":
+            wb = load_workbook(path, read_only=True)
+            counts["xlsx"] += sum(max(0, ws.max_row - 1) for ws in wb)
+            wb.close()
+    return counts
 
 
-def publish(work, day, existing):
+def publish(work, day, existing, measured):
     """existing counts are the primary desk releases for this window."""
     if day == 1:
         docs = json.loads(
@@ -230,6 +190,10 @@ def publish(work, day, existing):
         if count < 0:
             raise ValueError(f"Primary releases exceed {kind} inventory at {day}")
         first = sum(quota(kind, d) for d in range(1, day)) + existing.get(kind, 0)
+        if kind in ROWS:
+            # Reassign primary document rows to the month's register allowance.
+            original_start = first - existing.get(kind, 0)
+            carry = sum(ROWS[kind][original_start:first]) - measured[kind]
         for offset in range(count):
             i = first + offset
             dept = DOMAINS[i % 7]
@@ -241,7 +205,14 @@ def publish(work, day, existing):
             folder.mkdir(exist_ok=True, parents=True)
             path = folder / f"{identifier(dept + '-' + kind, i)}.{kind}"
             if kind in ROWS:
-                packet(path, i, kind, ROWS[kind][i])
+                extra = carry // (count - offset) if offset < count - 1 else carry
+                if ROWS[kind][i] == max(ROWS[kind]):
+                    extra = 0
+                # Keep the largest official register at the declared cap.
+                if i + 1 < len(ROWS[kind]) and ROWS[kind][i + 1] == max(ROWS[kind]):
+                    extra = carry
+                carry -= extra
+                packet(path, i, kind, ROWS[kind][i] + extra)
                 continue
             if kind == "txt":
                 raise RuntimeError("Missing regulatory source")
@@ -251,10 +222,9 @@ def publish(work, day, existing):
                 if kind == "md"
                 else f"From: {dept.lower()}@meridian.example\nSubject: {title}\n"
             ]
-            # Each enclosure describes a distinct transaction in the monthly voucher book.
-            count_entries = 29 if kind == "md" else 14
-            for k in range(count_entries):
-                body.append(
-                    entry(dept, rng, (i * 257 + k * 53 + day * 919) % 1_000_000)
-                )
+            # The cited transaction is in the opening register, irrespective
+            # of which later desk owns the history packet.
+            register = rng.randrange(1, 355)
+            record = row(2_000_000 + register * 30_000 + rng.randrange(300))
+            body.extend(narrative(record, dept, branch, rng, kind == "eml"))
             path.write_text("\n\n".join(body) + "\n")

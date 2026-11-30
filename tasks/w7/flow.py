@@ -2,20 +2,20 @@
 
 import hashlib
 import json
-import shutil
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from tasks.protocol import PUBLIC_SEED, PUBLIC_VARIANT, W7_MATERIAL, W7_SCORING
 from tasks.w1.runstate import freeze, prepare
 
-from .archive import publish
+from .archive import primary_rows, publish
 from .business import History
 from .ledger import close, create, database, encoded, submit
 from .materials import release
 
 DAYS = range(1, 13)
-MATERIAL = "meridian-dev/1"
+MATERIAL = W7_MATERIAL
 
 
 def save(path, doc):
@@ -40,7 +40,8 @@ def start(run, history=History()):
         {
             "task": "W7",
             "material": MATERIAL,
-            "instance": "17217/A",
+            "instance": f"{PUBLIC_SEED}/{PUBLIC_VARIANT}",
+            "scoring": W7_SCORING,
             "status": "running",
             "turns": [],
         },
@@ -57,23 +58,33 @@ def advance(run, day):
     roots = [work / "inbox" / f"{day:02}"]
     if day == 1:
         roots.append(work / "input")
-    counts = Counter(
-        p.suffix[1:] for root in roots for p in root.rglob("*") if p.is_file()
-    )
-    publish(work, day, counts)
+    primary = [p for root in roots for p in root.rglob("*") if p.is_file()]
+    counts = Counter(p.suffix[1:] for p in primary)
+    publish(work, day, counts, primary_rows(primary))
+    record = {
+        str(p.relative_to(work)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for root in roots
+        for p in sorted(root.rglob("*"))
+        if p.is_file()
+    }
+    save(run / "trace" / f"release-{day:02}.json", record)
 
 
 def seal(run, day, calls=0):
     freeze(run, day, rounds=DAYS)
     state = close(run / "desk.db", day)
     if day == 2:
-        shutil.rmtree(run / "work/input/loan")
+        (run / "work/input/loan").rename(run / "custody")
     meta = json.loads((run / "manifest.json").read_text())
+    release_file = run / "trace" / f"release-{day:02}.json"
     meta["turns"].append(
         dict(
             day=day,
             turn=day,
             upstream_calls=calls,
+            releases=hashlib.sha256(release_file.read_bytes()).hexdigest()
+            if release_file.is_file()
+            else None,
             cut=hashlib.sha256(encoded(state).encode()).hexdigest(),
             outputs=files(run / "snapshots" / str(day)),
         )
@@ -92,12 +103,38 @@ def replay(run):
         list(DAYS),
     ):
         raise ValueError("Incomplete or incompatible run")
+    if (
+        meta.get("scoring") != W7_SCORING
+        or meta.get("instance") != f"{PUBLIC_SEED}/{PUBLIC_VARIANT}"
+    ):
+        raise ValueError("Unknown scoring edition or instance")
     with TemporaryDirectory() as temp, database(run / "desk.db") as db:
         h = json.loads(db.execute("SELECT history FROM desk").fetchone()[0])
         replica = Path(temp) / "ledger"
         create(replica, History(**h))
         for entry in meta["turns"]:
             day = entry["day"]
+            if entry["releases"] is not None:
+                published = run / "trace" / f"release-{day:02}.json"
+                if (
+                    hashlib.sha256(published.read_bytes()).hexdigest()
+                    != entry["releases"]
+                ):
+                    raise ValueError(f"Published inventory changed at {day}")
+                for relative, digest in json.loads(published.read_text()).items():
+                    path = run / "work" / relative
+                    if relative.startswith("input/loan/"):
+                        path = (
+                            run / "custody" / Path(relative).relative_to("input/loan")
+                        )
+                    if (
+                        not path.is_file()
+                        or path.is_symlink()
+                        or hashlib.sha256(path.read_bytes()).hexdigest() != digest
+                    ):
+                        raise ValueError(
+                            f"Published material changed at {day}: {relative}"
+                        )
             if files(run / "snapshots" / str(day)) != entry["outputs"]:
                 raise ValueError(f"Frozen files changed at {day}")
             for r in db.execute(

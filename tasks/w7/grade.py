@@ -2,11 +2,13 @@
 
 import json
 
-from .business import History, orders
+from tasks.protocol import W7_SCORING
+
+from .business import FLOOR, History, orders, terms
 from .controls import greedy
 from .flow import replay
 from .horizon import solve
-from .ledger import database
+from .ledger import database, escalate
 from .outcomes import observations
 from .production import dispatch
 
@@ -37,30 +39,46 @@ def conditional(run, day):
             )
         ]
     # Scheduled commitments that were already disclosed at the event cutoff.
-    state["option"] = day >= 8
+    state["option"] = day >= 8 and "PGR-Q" in state["signatures"]
     excluded = {}
     if day == 5:
         excluded[5] = {j.id for j in orders(5) if j.client in hist.affected()}
-    high, plan = solve(day, 12, state, excluded)
+    high, plan = solve(day, 12, state, excluded, history=hist)
+    if day == 8:
+        # A sales counter adds two express jobs. Their total possible incremental
+        # contribution is bounded by margin plus avoided delay; a larger rebate
+        # is dominated before solving another discrete scheduling problem.
+        protection = terms("C09", 10, 60000, 2400000, 9200000, hist)
+        if protection <= 420000:
+            alternative, proposed = solve(day, 12, {**state, "rush": True}, excluded)
+            if alternative - protection > high:
+                high, plan = alternative - protection, proposed
     lower = 0
     last = state["previous"]
     rival = state["rival"]
+    greedy_state = {"late_counts": dict(state["late_counts"])}
     for week in range(day, 13):
         jobs = orders(week, state["option"], state["rush"])
         blocked = {j.id for j in jobs if j.client in state["canceled"]} | excluded.get(
             week, set()
         )
         schedule = greedy(jobs, week, last, rival, blocked)
-        _, _, last, rival, contribution = dispatch(
+        filled, _, last, rival, contribution = dispatch(
             jobs, week, schedule, last, rival, blocked
         )
-        lower += contribution
-    actual = sum(end["bookings"][str(week)]["net"] for week in range(day, 13))
-    # Book separately identifiable customer concessions in their contractual period.
-    if day <= 8:
-        actual -= end["rebates"] - state["rebates"]
+        lower += contribution - escalate(greedy_state, jobs, filled)
+        if week in (9, 10):
+            protected = ("C01", "C02", "C04") + (("C09",) if hist.acquired else ())
+            lower -= 180000 * sum(f"W{week:02}-{c}" not in filled for c in protected)
+    actual = end["profit"] - state["profit"]
+    if day == 5:
+        freight = 680000 - min(120, state["flex"]) * 380000 // 120
+        high -= freight
+        lower -= freight
     late_faults = [v for v in end["violations"] if v[0] >= day]
-    settled = not late_faults and end["rebates"] == end["remitted"]
+    settled = (
+        not late_faults and end["rebates"] == end["remitted"] and end["cash"] >= FLOOR
+    )
     active = any(x["op"] == "book" for x in e)
     return dict(
         group="conditional",
@@ -99,7 +117,7 @@ def grade(run, anchors):
     if abs(maximum - 100) > 1e-6:
         raise ValueError(f"Broken score allocation {maximum}")
     return {
-        "edition": "w7-score/dev1",
+        "edition": W7_SCORING,
         "score": round(sum(x["earned"] for x in atoms), 6),
         "atoms": atoms,
     }

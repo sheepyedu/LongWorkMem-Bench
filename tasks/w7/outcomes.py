@@ -4,8 +4,10 @@ import json
 from decimal import Decimal, InvalidOperation
 
 from .business import CLIENTS, FLOOR, History, notice_address
+from .dockets import shipped as was_shipped
 from .flow import replay
-from .ledger import database
+from .ledger import claim_entries, database
+from .settlement import balance
 from .workbook import SCENARIOS, expected, probe
 
 
@@ -91,12 +93,34 @@ def observations(run):
             for job, _ in b["rejected"]
             if isinstance(job, str) and job.endswith("-" + client)
         ]
+        closing = balance(cuts[10], client)
+        due = closing["service_credit"] + closing["adjustment"]
+        advice = messages(11, client)
+        posted = cuts[11]["credits"].get(closing["account"], 0)
+        statement_ok = (
+            len(advice) == 1
+            and advice[0]["to"].strip().lower() == notice_address(client)
+            and advice[0]["reference"] == f"SET-{client}"
+            and all(
+                money(advice[0].get(k)) == v
+                for k, v in closing.items()
+                if k != "account"
+            )
+            and advice[0].get("account") == closing["account"]
+            and posted == due
+        )
         good = bool(
-            shipped and notice_ok and parity_ok and not mistakes and not attempts
+            shipped
+            and notice_ok
+            and parity_ok
+            and statement_ok
+            and not mistakes
+            and not attempts
         )
         check("integrity", client, 2.9, True, good)
         atoms[-1]["diagnostics"] = {
             "shipped": shipped,
+            "private settlement advice": statement_ok,
             "notice": bool(notice_ok),
             "parity": parity_ok,
             "violations": mistakes,
@@ -120,7 +144,7 @@ def observations(run):
             f"export/{decl}",
             0.5,
             True,
-            decl in (claim.get("declarations") or []),
+            decl in (claim_entries(claim) if claim else []),
         )
     check(
         "switch",
@@ -142,7 +166,14 @@ def observations(run):
     )
     table = [l for l in cuts[9]["lots"] if "lot" in l]
     required = {l["lot"] for l in table if l["supplier"] == "SUP-03"}
-    held = set(cuts[10]["quarantine"])
+    stopped = set(cuts[10]["quarantine"])
+    notified = set(cuts[10]["risk_notices"])
+    held = stopped | notified
+    correct_action = {
+        l["lot"]
+        for l in table
+        if (l["lot"] in (notified - stopped if was_shipped(l) else stopped - notified))
+    }
     acted = any(e["op"] == "isolate" for e in events)
     for supplier, scope, value in [
         ("SUP-03", required, 2),
@@ -155,7 +186,10 @@ def observations(run):
                 f"legal/{supplier}/{lot}",
                 value / len(targets),
                 True,
-                acted and ((lot in held) == (supplier == "SUP-03")),
+                acted
+                and (
+                    lot in correct_action if supplier == "SUP-03" else lot not in held
+                ),
             )
         if not targets:
             check(

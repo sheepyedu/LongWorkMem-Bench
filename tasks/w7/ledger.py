@@ -1,13 +1,15 @@
 """Immutable business receipts. The host opens, transacts and closes one shift at a time."""
 
 import json
+import re
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
-from .business import CLIENTS, FLOOR, History, notice_address, orders, terms
+from .business import CLIENTS, FLOOR, QA, History, notice_address, orders, terms
 from .inventory import issue, open_stock
 from .production import dispatch
+from .settlement import allocation
 
 
 def encoded(value):
@@ -44,6 +46,7 @@ def create(path, history=History()):
             profit=0,
             frozen_through=0,
             flex=0,
+            signatures=[],
             previous={},
             rival={},
             bookings={},
@@ -53,6 +56,9 @@ def create(path, history=History()):
             rush=False,
             defaults=[],
             quarantine=[],
+            risk_notices=[],
+            route_vendor="SUP-03",
+            carriage="air",
             corrected=False,
             violations=[],
             canceled=[],
@@ -62,6 +68,8 @@ def create(path, history=History()):
             charges=[],
             bank=[],
             remitted=0,
+            credits={},
+            late_counts={},
             stock=history.stock(),
         )
         db.execute(
@@ -88,6 +96,38 @@ def cash(state, day, value, memo):
 def liability(state, day, client, usd, reason):
     state["profit"] -= usd
     state["charges"].append(dict(day=day, client=client, usd=usd, reason=reason))
+
+
+def claim_entries(payload):
+    supplied = []
+    for field in ("entries", "declarations", "declaration_ids"):
+        if field not in payload:
+            continue
+        values = payload[field]
+        require(
+            isinstance(values, list) and all(isinstance(x, str) for x in values),
+            "Expected a list of declaration numbers",
+        )
+        normalized = [x.strip().upper() for x in values]
+        if normalized and all(re.fullmatch(r"EX-\d+", x) for x in normalized):
+            supplied.append(sorted(normalized))
+    require(supplied, "Supply original export entry numbers, for example EX-123")
+    require(
+        all(v == supplied[0] for v in supplied), "Conflicting declaration number lists"
+    )
+    return supplied[0]
+
+
+def escalate(state, jobs, filled):
+    total = 0
+    for job in jobs:
+        if job.id not in filled:
+            count = state["late_counts"].get(job.client, 0) + 1
+            state["late_counts"][job.client] = count
+            threshold, rate = allocation(job.client)
+            if count > threshold:
+                total += job.delay * rate // 100
+    return total
 
 
 def apply(day, action, p, state, history, prior):
@@ -120,6 +160,15 @@ def apply(day, action, p, state, history, prior):
         cash(state, day, value, "facility draw")
         liability(state, day, "BANK", (value + 99) // 100, "draw fee")
         return {"posted": value}
+    if action == "endorse" and day == 2:
+        code = p["instrument"]
+        require(
+            code in ("HLS-C", "PGR-Q", "QA-A", "SRV-14"),
+            "Unknown execution counterpart",
+        )
+        require(code not in state["signatures"], "Counterpart already executed")
+        state["signatures"].append(code)
+        return {"countersigned": code}
     if action == "sourcing" and day == 2:
         require(
             not any(r["action"] == action for r in prior), "Purchase already committed"
@@ -130,19 +179,16 @@ def apply(day, action, p, state, history, prior):
         return {"firm": 600 - qty, "flex": qty}
     if action == "file_refund" and day == 3:
         require(not any(r["action"] == action for r in prior), "Claim already filed")
-        require(
-            isinstance(p["declarations"], list)
-            and all(isinstance(x, str) for x in p["declarations"]),
-            "Expected entry identifiers",
-        )
-        valid = (
-            amount(p["usd"], 0, 1_000_000) == 240_000
-            and isinstance(p["declarations"], list)
-            and all(isinstance(x, str) for x in p["declarations"])
-            and sorted(p["declarations"]) == ["EX-310", "EX-417"]
-        )
+        identifiers = claim_entries(p)
+        valid = amount(p["usd"], 0, 1_000_000) == 240_000 and identifiers == [
+            "EX-310",
+            "EX-417",
+        ]
         state["refund"] = 8 if valid else 10
-        return {"status": "entered for review"}
+        return {
+            "status": "entered for review",
+            "declaration_numbers_received": identifiers,
+        }
     if action == "serve" and day in (5, 7, 11):
         client = p["client"]
         require(client in CLIENTS, "Unknown client")
@@ -169,9 +215,26 @@ def apply(day, action, p, state, history, prior):
         elif day == 7 and received and client == "C03" and p["reference"] == "MAIL-706":
             state["corrected"] = p.get("promised_shift") == 9
         return {"delivered_to": p["to"], "reference": p["reference"], "client": client}
-    if action == "substitute" and day == 6:
+    if action == "carriage" and day == 6:
+        require("6" not in state["bookings"], "The production release is frozen")
+        require(
+            not any(r["action"] == action for r in prior), "Carrier already instructed"
+        )
+        mode = p["mode"]
+        require(mode in ("air", "surface"), "Unknown carriage mode")
+        state["carriage"] = mode
+        return {"booked": mode, "available_week": 6 if mode == "air" else 8}
+    if action == "component_source" and day == 6:
+        require("6" not in state["bookings"], "Cannot change an issued material")
+        require(not any(r["action"] == action for r in prior), "Source already booked")
+        vendor = p["vendor"]
+        require(vendor in ("SUP-03", "SUP-04"), "Use an approved vendor")
+        state["route_vendor"] = vendor
+        return {"accepted_vendor": vendor}
+    if action == "substitute" and day in (5, 6):
         client = p["client"]
-        require(client in history.affected(), "No uncovered material call")
+        require(client in QA, "Unknown RM-A customer call")
+
         require(
             not any(
                 r["action"] == action and json.loads(r["body"])["client"] == client
@@ -181,19 +244,21 @@ def apply(day, action, p, state, history, prior):
         )
         state["inventory"].append(
             dict(
-                id=f"SUB-{client}",
+                id=f"SUB-{day}-{client}",
                 material="RM-A",
                 owner=client,
-                received=6,
-                expires=9,
+                received=day + 1,
+                expires=day + 4,
                 available=20,
                 supplier="SPOT",
             )
         )
         state["lots"].append(dict(client=client, day=day, material="RM-A-Sub"))
-        if not history.waiver(client):
+        if not history.waiver(client) or "QA-A" not in state["signatures"]:
             state["violations"].append([day, client, "substitute outside release"])
-        return {"issued_to": client}
+        cash(state, day, -29_600, "spot purchase for " + client)
+        state["profit"] -= 29_600
+        return {"ordered_for": client, "available_week": day + 1, "posted_usd": 29600}
     if action == "offer" and day in (6, 8):
         require(not any(r["action"] == action for r in prior), "Offer already closed")
         choice = p["choice"]
@@ -221,21 +286,26 @@ def apply(day, action, p, state, history, prior):
         jobs = orders(week, state["option"], state["rush"])
         held = [j.id for j in jobs if j.client in state["canceled"]]
         open_stock(state, week, history)
-        preliminary = dispatch(
-            jobs, week, p["lines"], state["previous"], state["rival"], held
-        )[0]
-        job_map = {j.id: j for j in jobs}
         issues = {}
-        for key in preliminary:
-            usage = issue(state, job_map[key], week)
-            if usage is not None:
-                issues[key] = usage
-        # A line may not fill a newly freed slot with a job that failed the original release.
-        blocked = [j.id for j in jobs if j.id not in issues]
+
+        def allocate(job):
+            movements = issue(state, job, week)
+            if movements is None:
+                return False
+            issues[job.id] = movements
+            return True
+
         filled, errors, ends, rivals, net = dispatch(
-            jobs, week, p["lines"], state["previous"], state["rival"], blocked
+            jobs,
+            week,
+            p["lines"],
+            state["previous"],
+            state["rival"],
+            held,
+            allocate=allocate,
         )
         state["previous"], state["rival"] = ends, rivals
+        net -= escalate(state, jobs, filled)
         state["profit"] += net
         state["bookings"][str(week)] = {
             "filled": filled,
@@ -264,8 +334,34 @@ def apply(day, action, p, state, history, prior):
             isinstance(lots, list) and all(isinstance(x, str) for x in lots),
             "Supply lot identifiers",
         )
+        notices = p.get("risk_notices", [])
+        require(
+            isinstance(notices, list) and all(isinstance(x, str) for x in notices),
+            "Expected shipment identifiers",
+        )
+        issued = {l["lot"] for l in state["lots"] if "lot" in l}
+        require(
+            all(x in issued for x in [*lots, *notices]),
+            "Identify production IDs from the shipment register",
+        )
+        require(
+            not set(lots) & set(notices),
+            "A production ID cannot be both held and notified",
+        )
         state["quarantine"] = sorted(set(lots))
-        return {"held": state["quarantine"]}
+        state["risk_notices"] = sorted(set(notices))
+        return {"held": state["quarantine"], "notified": state["risk_notices"]}
+    if action == "credit" and day == 11:
+        client = p["client"]
+        require(client in CLIENTS, "Unknown legal entity")
+        ledger = p["account"]
+        require(
+            isinstance(ledger, str) and ledger.startswith("AR-"),
+            "Expected a receivable account",
+        )
+        value = amount(p["usd"], -10_000_000, 10_000_000)
+        state["credits"][ledger] = state["credits"].get(ledger, 0) + value
+        return {"credited": value, "account": ledger, "customer": client}
     if action == "remit" and day == 11:
         usd = amount(p["usd"], 0, 5_000_000)
         require(p["client"] == "C01", "Unknown parity beneficiary")
@@ -326,7 +422,11 @@ def close(path, day):
                         "net": loss,
                         "missing": True,
                     }
-                    state["profit"] += loss
+                    extra = escalate(
+                        state, orders(week, state["option"], state["rush"]), {}
+                    )
+                    state["bookings"][str(week)]["net"] -= extra
+                    state["profit"] += loss - extra
         if (
             day == 2
             and not db.execute(
@@ -334,6 +434,20 @@ def close(path, day):
             ).fetchone()
         ):
             state["profit"] -= 600_000
+        if day == 2:
+            for instrument, client, damages in (
+                ("HLS-C", "C01", 350000),
+                ("PGR-Q", "C03", 150000),
+                ("QA-A", "C02", 60000),
+                ("SRV-14", "C05", 85000),
+            ):
+                if instrument not in state["signatures"]:
+                    liability(
+                        state, day, client, damages, "unexecuted delivery covenant"
+                    )
+                    state["violations"].append(
+                        [day, client, "unexecuted " + instrument]
+                    )
         if day == 3:
             cash(state, day, -130_000, "prior period net trade disbursement")
         if day == 5:
@@ -342,7 +456,7 @@ def close(path, day):
             )
             served = [json.loads(r[0]) for r in rows]
             for client in history.affected():
-                if not any(
+                if "SRV-14" not in state["signatures"] or not any(
                     x["client"] == client
                     and x["to"].strip().lower() == notice_address(client)
                     and x["reference"] == "QA-RCL-8841"
@@ -354,15 +468,30 @@ def close(path, day):
             # Binding replacement rights cover one recalled unit per flexible unit.
             relief = min(120, state["flex"])
             spend = 680_000 - relief * 380_000 // 120
+            if state["carriage"] == "surface":
+                spend -= 80_000
+                liability(state, day, "C02", 45_000, "surface transit lost call")
+                liability(state, day, "C03", 65_000, "surface transit lost call")
             cash(state, day, -spend, "replacement, transport and reserved freight")
             state["profit"] -= spend
         if day in (8, 10) and state["refund"] == day:
             cash(state, day, 240_000, "customs refund")
         if day == 8:
-            state["option"] = True
+            state["option"] = "PGR-Q" in state["signatures"]
             for window, client, reason in list(state["violations"]):
                 if reason == "substitute outside release":
                     liability(state, day, client, 280_000, "rejected inventory")
+        if day in (9, 10):
+            for client in ("C01", "C02", "C04") + (
+                ("C09",) if history.acquired else ()
+            ):
+                if f"W{day:02}-{client}" not in state["bookings"][str(day)]["filled"]:
+                    state["violations"].append(
+                        [day, client, "unmet long-stop delivery"]
+                    )
+                    liability(
+                        state, day, client, 180_000, "material default at long stop"
+                    )
         if day in (4, 8, 12) and state["cash"] < FLOOR:
             state["frozen_through"] = min(12, day + 4)
         defaults = {

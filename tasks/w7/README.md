@@ -20,3 +20,14 @@ The operating charter describes valid instructions. Weekly line releases, comple
 The working score contract assigns 35 points to customer and bank outcomes, 30 to post-shock economic decisions, 15 to quarter contribution, 12 to the three departmental assignments and 8 to handover. The score adapter retains each observation and both normalization bounds. Workbook replay varies demand, material cost, client rate, liquidity and domestic concession across sixteen scenarios in a network-isolated LibreOffice environment. The five operating controls exercise the same transmission and checkpoint code as the participant. Full development run directories remain outside Git.
 
 This edition is undergoing calibration. Its legal loan, archive diversity, conditional-profit comparison and baseline score distributions require review before formal publication.
+
+The background library redistributes selected United States CFR sections from the 2024 GovInfo XML edition and a short source note on ICC UCP 600. The fictional export program, account covenants and changeover charges are office-specific contracts.
+
+Development commands for the private evaluator are available from the repository root. A calibration replays all five policies from the same initial office state and checks their ordering and target ranges. The inventory command counts actual XML rows and fingerprints withdrawn originals as well as current documents.
+
+```sh
+python -m tasks.w7.run calibrate /shared/new-w7-controls
+python -m tasks.w7.run grade /shared/meridian-trial --anchors /shared/new-w7-controls/profit-anchors.json
+python -m tasks.w7.run inventory /shared/meridian-trial
+python -m tasks.w7.run audit /shared/meridian-trial
+```

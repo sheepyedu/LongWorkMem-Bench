@@ -42,7 +42,7 @@ class Replay(unittest.TestCase):
                         submit(db, day, "wire", "remit", {"client": "C01", "usd": 100})
                 state = close(db, day)
                 if day == 8:
-                    self.assertEqual(state["cash"], 1040000)
+                    self.assertEqual(state["cash"], 1040000 - 20 * 1480)
                     self.assertEqual(state["rebates"], 1150000)
                     self.assertEqual(state["frozen_through"], 12)
                     self.assertIn(

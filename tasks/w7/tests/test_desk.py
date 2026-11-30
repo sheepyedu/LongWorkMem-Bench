@@ -15,8 +15,14 @@ class Desk(unittest.TestCase):
         self.db = Path(self.temp.name) / "host.sqlite"
         create(self.db)
 
+    def endorse(self, day):
+        if day == 2:
+            for code in ("HLS-C", "PGR-Q", "QA-A", "SRV-14"):
+                submit(self.db, day, code, "endorse", {"instrument": code})
+
     def test_cash_bridge(self):
         for day in range(1, 9):
+            self.endorse(day)
             if day == 3:
                 submit(
                     self.db,
@@ -56,6 +62,7 @@ class Desk(unittest.TestCase):
         self.assertFalse(History().waiver("C03"))
         self.assertTrue(History(plant_a_c03=True).waiver("C03"))
         for d in range(1, 5):
+            self.endorse(d)
             close(self.db, d)
         submit(
             self.db,

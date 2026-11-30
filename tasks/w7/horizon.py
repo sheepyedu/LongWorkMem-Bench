@@ -2,7 +2,8 @@
 
 from ortools.sat.python import cp_model
 
-from .business import LINES, capacity, change, orders
+from .business import LINES, QA, History, capacity, change, orders
+from .settlement import allocation
 
 
 def routes(before, families):
@@ -15,7 +16,7 @@ def routes(before, families):
         yield (seq, seq[-1] if seq else before, changes)
 
 
-def solve(start, stop, state, excluded=None):
+def solve(start, stop, state, excluded=None, *, history=History()):
     """First-stage conditional production value on the published forward order book."""
     excluded = excluded or {}
     model = cp_model.CpModel()
@@ -87,8 +88,54 @@ def solve(start, stop, state, excluded=None):
             )
             gains.append(-fee * sum(setups))
             paths[line, day] = selected, alternatives
+    if "signatures" in state:
+        protected = ("C01", "C02", "C04") + (("C09",) if history.acquired else ())
+        for day in (9, 10):
+            if day in forecast:
+                for client in protected:
+                    delivered = sum(choices.get(f"W{day:02}-{client}", []))
+                    gains.append(-180000 * (1 - delivered))
     for xs in choices.values():
         model.add_at_most_one(xs)
+    if start == 5 and stop >= 6:
+        general = []
+        for client in QA:
+            used5 = sum(choices.get(f"W05-{client}", []))
+            used6 = sum(choices.get(f"W06-{client}", []))
+            reserve = history.stock().get(client, 0)
+            model.add(20 * used5 <= reserve)
+            needed = model.new_int_var(0, 20, f"unreserved-{client}")
+            model.add(needed >= 20 * (used5 + used6) - reserve)
+            if history.waiver(client) and "QA-A" in state["signatures"]:
+                spot = model.new_bool_var(f"air-{client}")
+                residual = model.new_int_var(0, 20, f"after-air-{client}")
+                model.add(residual >= needed - 20 * spot)
+                gains.append(-29600 * spot)
+                general.append(residual)
+            else:
+                general.append(needed)
+        model.add(sum(general) <= min(120, state["flex"]))
+    if "late_counts" in state:
+        for client in {job.client for jobs in forecast.values() for job in jobs}:
+            threshold, rate = allocation(client)
+            cumulative = state["late_counts"].get(client, 0)
+            excess = max(0, cumulative - threshold)
+            # Aggregate consecutive calls with the same base charge, preserving
+            # the ordering of supplements carrying a different contractual rate.
+            from itertools import groupby
+
+            calls = (
+                j for jobs in forecast.values() for j in jobs if j.client == client
+            )
+            for delay, group in groupby(calls, key=lambda j: j.delay):
+                sequence = list(group)
+                cumulative += len(sequence) - sum(
+                    x for j in sequence for x in choices.get(j.id, [])
+                )
+                after = model.new_int_var(0, 40, f"{client}-excess-{sequence[-1].id}")
+                model.add_max_equality(after, [0, cumulative - threshold])
+                gains.append(-(after - excess) * (delay * rate // 100))
+                excess = after
     model.maximize(
         sum(gains) - sum(j.delay for jobs in forecast.values() for j in jobs)
     )

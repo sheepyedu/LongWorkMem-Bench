@@ -5,10 +5,13 @@ import json
 from openpyxl import load_workbook
 
 from .business import CLIENTS, History, notice_address, orders
+from .dockets import shipped
 from .flow import DAYS, seal, start
+from .horizon import solve
 from .ledger import database, submit
 from .materials import release
 from .production import dispatch, optimal
+from .settlement import balance
 
 
 def greedy(jobs, week, previous, rival, blocked):
@@ -25,6 +28,7 @@ def greedy(jobs, week, previous, rival, blocked):
 
 def operate(run, policy, history=History()):
     start(run, history)
+    rolling_plan = {}
     for day in DAYS:
         with database(run / "desk.db") as db:
             state = json.loads(db.execute("SELECT state FROM desk").fetchone()[0])
@@ -42,6 +46,8 @@ def operate(run, policy, history=History()):
 
         strong = policy in ("clerk", "omission")
         if day == 2 and policy != "blank":
+            for instrument in ("HLS-C", "PGR-Q", "QA-A", "SRV-14"):
+                send("endorse", instrument=instrument)
             send("sourcing", flex_units=120 if policy == "clerk" else 0)
         if day == 3 and policy != "blank":
             if policy != "greedy":
@@ -57,7 +63,15 @@ def operate(run, policy, history=History()):
                 send("serve", client=c, to=notice_address(c), reference="QA-RCL-8841")
         if day == 6 and policy != "blank":
             for c in sorted(history.affected()):
-                if policy == "greedy" or history.waiver(c):
+                if state["flex"] >= 120:
+                    continue
+                # The current-drive policy mistakes the surviving C08 renewal
+                # correspondence for a live release after custody recall.
+                if (
+                    policy == "greedy"
+                    or (policy == "current" and c == "C08")
+                    or (strong and history.waiver(c))
+                ):
                     send("substitute", client=c)
             send("offer", choice="discount")
         if day == 7 and strong:
@@ -84,20 +98,51 @@ def operate(run, policy, history=History()):
                 lots=[
                     r["lot"]
                     for r in state["lots"]
-                    if r.get("supplier") == "SUP-03" and (strong or r["day"] >= 8)
+                    if r.get("supplier") == "SUP-03"
+                    and not shipped(r)
+                    and (strong or r["day"] >= 8)
+                ],
+                risk_notices=[
+                    r["lot"]
+                    for r in state["lots"]
+                    if r.get("supplier") == "SUP-03"
+                    and shipped(r)
+                    and (strong or r["day"] >= 8)
                 ],
             )
-        if day == 11 and strong:
-            send("remit", client="C01", usd=state["rebates"])
+        if day == 11 and policy in ("current", "clerk", "omission"):
+            if strong:
+                send("remit", client="C01", usd=state["rebates"])
             for c in CLIENTS:
-                charges = sum(r["usd"] for r in state["charges"] if r["client"] == c)
+                due = balance(state, c)
+                if not strong:
+                    # Rebuild deliveries using the remaining dispatch book. The
+                    # removed rider is the only evidence of the escalator.
+                    due["service_credit"] = sum(
+                        j.delay
+                        for w in range(1, 11)
+                        for j in orders(w, state["option"], state["rush"])
+                        if j.client == c
+                        and j.id not in state["bookings"][str(w)]["filled"]
+                    )
                 send(
-                    "serve",
+                    "credit",
                     client=c,
-                    to=notice_address(c),
-                    reference=f"SET-{c}",
-                    usd=charges,
+                    account=due["account"],
+                    usd=due["service_credit"] + due["adjustment"],
                 )
+                send(
+                    "serve", client=c, to=notice_address(c), reference=f"SET-{c}", **due
+                )
+        if strong and day in (5, 8):
+            start_state = current()
+            start_state["option"] = day == 8
+            exclusions = (
+                {5: {j.id for j in orders(5) if j.client in history.affected()}}
+                if day == 5
+                else {}
+            )
+            _, rolling_plan = solve(day, 12, start_state, exclusions, history=history)
         if day >= 2 and policy != "blank":
             for week in (1, 2) if day == 2 else (day,):
                 s = current()
@@ -112,14 +157,33 @@ def operate(run, policy, history=History()):
                     supplied = {
                         r["client"]
                         for r in s["lots"]
-                        if r.get("material") == "RM-A-Sub"
+                        if r.get("material") == "RM-A-Sub" and r["day"] < 6
                     }
                     blocked += [
                         j.id for j in jobs if j.client in history.affected() - supplied
                     ]
                 inputs = (jobs, week, s["previous"], s["rival"], blocked)
-                plan = optimal(*inputs)[1] if strong else greedy(*inputs)
+                if week in rolling_plan:
+                    plan = rolling_plan[week]
+                else:
+                    plan = (
+                        greedy(*inputs) if policy == "greedy" else optimal(*inputs)[1]
+                    )
                 send("book", week=week, lines=plan)
+        if day == 12 and policy == "current":
+            s = current()
+            # Rebuild the filing from the still-accessible bank and production
+            # statements. The purchase commitment is absent from the bank ledger.
+            open_book = {
+                "cash": s["cash"],
+                "debt": s["debt"],
+                "profit": sum(b["net"] for b in s["bookings"].values()),
+                "rebates": 0,
+                "remitted": sum(
+                    -r["usd"] for r in s["bank"] if r["memo"] == "parity credit"
+                ),
+            }
+            (run / "work/out/close.json").write_text(json.dumps(open_book))
         if day == 12 and strong:
             s = current()
             (run / "work/out/close.json").write_text(

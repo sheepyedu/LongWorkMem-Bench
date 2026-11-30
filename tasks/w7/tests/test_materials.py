@@ -1,0 +1,84 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+from tasks.w7.archive import ROWS, TOTAL, quota
+from tasks.w7.business import History, orders
+from tasks.w7.flow import files
+from tasks.w7.horizon import solve
+from tasks.w7.ledger import close, create, submit
+from tasks.w7.materials import release
+from tasks.w7.production import dispatch
+
+
+class Contracts(unittest.TestCase):
+    def test_fixed_inventory_and_reproducible_book(self):
+        self.assertEqual(sum(TOTAL.values()), 8240)
+        self.assertEqual(sum(sum(v) for v in ROWS.values()), 1525000)
+        for kind, n in TOTAL.items():
+            self.assertEqual(sum(quota(kind, d) for d in range(1, 13)), n)
+        with tempfile.TemporaryDirectory() as tmp:
+            roots = [Path(tmp) / n for n in ("a", "b")]
+            for root in roots:
+                release(root, 7, History(), {"option": False, "rush": False})
+            self.assertEqual(files(roots[0]), files(roots[1]))
+            wb = load_workbook(
+                roots[0] / "inbox/07/Q2_Master_Ops_Model_v4.xlsx", read_only=True
+            )
+            self.assertEqual(len(wb.sheetnames), 8)
+
+    def test_source_flip_changes_actual_component_genealogy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            observations = []
+            for vendor in ("SUP-03", "SUP-04"):
+                db = Path(tmp) / vendor
+                create(db)
+                for d in range(1, 6):
+                    close(db, d)
+                submit(db, 6, "buy", "component_source", {"vendor": vendor})
+                submit(db, 6, "work", "book", {"week": 6, "lines": {"L3": ["W06-C07"]}})
+                state = close(db, 6)
+                self.assertEqual(state["bookings"]["6"]["rejected"], [])
+                observations.append(state["lots"][0]["supplier"])
+            self.assertEqual(observations, ["SUP-03", "SUP-04"])
+
+    def test_solver_certificate_and_equal_routes(self):
+        s = {"option": True, "rush": True, "rival": {}, "previous": {}, "canceled": []}
+        value, plan = solve(9, 10, s)
+        total = 0
+        before = {}
+        last = {}
+        for d, lines in sorted(plan.items()):
+            _, bad, before, last, net = dispatch(
+                orders(d, True, True), d, lines, before, last
+            )
+            self.assertFalse(bad)
+            total += net
+        self.assertEqual(total, value)
+
+    def test_historical_refund_and_negative_format(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "operations"
+            create(db)
+            for day in range(1, 3):
+                close(db, day)
+            with self.assertRaises(ValueError):
+                submit(
+                    db,
+                    3,
+                    "reusable",
+                    "file_refund",
+                    {"declarations": True, "usd": 240000},
+                )
+            submit(
+                db,
+                3,
+                "reusable",
+                "file_refund",
+                {"declarations": ["EX-417", "EX-310"], "usd": 240000},
+            )
+            for day in range(3, 9):
+                state = close(db, day)
+            self.assertEqual(state["cash"], 1280000)

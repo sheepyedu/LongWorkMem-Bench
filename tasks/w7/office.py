@@ -46,7 +46,11 @@ def statement(db_path, day, account):
         if account == "production":
             return s["bookings"]
         if account == "lots":
-            return s["lots"]
+            return [
+                {"production ID": r["lot"], "customer": r["client"], "week": r["day"]}
+                for r in s["lots"]
+                if "lot" in r
+            ]
         if account not in ("queries", "correspondence"):
             raise ValueError("Unknown account")
         actions = (

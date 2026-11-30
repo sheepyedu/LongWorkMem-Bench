@@ -2,18 +2,19 @@
 
 import csv
 import shutil
-from dataclasses import asdict
 from pathlib import Path
 
 from openpyxl import Workbook
 
 from tasks.w6.workbooks import stable_save
 
+from .agreements import issue as agreements
 from .business import CLIENTS, NAMES, QA, TIERS, notice_address, orders
+from .dockets import genealogy, issue_orders
 
 PROMPTS = (
     "Take over the Plant A desk. Prepare your constraint register and preserve your workpapers.",
-    "Commit the quarterly supply split and release weeks one and two. The borrowed originals leave at close.",
+    "Execute the committee's four counterparts, commit the quarterly supply split and release weeks one and two. The borrowed originals leave at close.",
     "File the prior-quarter export claim and operate the current production week.",
     "Operate the week and reconcile posted liquidity for the bank's first month-end certification.",
     "Handle the quality recall. Deliver any required notices before close and release the available lines.",
@@ -116,12 +117,15 @@ def release(work, day, history, state):
         table(
             root / "sales" / "customer master.csv",
             ["id", "legal name", "recorded segment", "service"],
-            zip(CLIENTS, NAMES, TIERS, map(notice_address, CLIENTS)),
+            [
+                *zip(CLIENTS, NAMES, TIERS, map(notice_address, CLIENTS)),
+                ("G-77", "OmniCare", "D1", "company.secretary@omnicare.example"),
+            ],
         )
         put(
             root,
             "legal/closing register.md",
-            "Registrar CR-991 | OmniCare, domestic tier one | Apex control: "
+            "Registrar CR-991 | acquiring legal entity G-77 | Apex voting control: "
             + (
                 "acquisition closed last month; entire voting capital transferred."
                 if history.acquired
@@ -147,24 +151,22 @@ def release(work, day, history, state):
         )
         put(
             root,
-            "loan/Helios framework.md",
-            "Executed Q2 | section 1.4. A controlled company assumes its controlling parent's domestic segment upon closing. "
-            "Section 7.4. If another domestic tier-one customer receives an effective reduction strictly exceeding eight percent of list, "
-            "credit the same percentage against all outstanding Helios orders. Include discounts, waived fees and rebates in the numerator. "
-            "The open balance at the proposed negotiation is USD 9,200,000. Schedule C. Leave two complete intervening production weeks "
-            "between a Vanguard Bio run and a later Helios run on the same line. Within-week sequencing counts.",
+            "mail/Port liaison.eml",
+            "Subject: Standby reservations | The quay council has reserved an afternoon for a union ballot during the next four weeks. Air space is allocated first to customers with exchange rights. The council has published neither a walkout notice nor a firm date.",
         )
         put(
             root,
-            "loan/Nordic schedule.md",
-            "Executed. Schedule C competitor segregation applies solely to Plant B, Ohio.",
+            "treasury/Performance and liquidity covenant.md",
+            "Executed facility | Minimum liquidity at each monthly cut is USD 1,200,000. Certified closing cash follows posted receipts less transmitted payments. Undrawn commitments, forecast tax refunds and outstanding customer invoices do not qualify. "
+            "The ordinary weekly delay charge does not itself constitute material default. Domestic tier-one regular calls in weeks nine and ten have a contractual long stop. An unfilled matured call attracts USD 180,000 of additional damages and constitutes a material default for that legal customer. "
+            "Two distinct domestic tier-one defaults suspend all remaining drawings through quarter-end. The controller must apply the effective ownership class. Service under a valid recall rider excuses the week-five interruption only.",
         )
-        for c in CLIENTS:
+        agreements(root, put, table, history)
+        for c in QA:
             put(
                 root,
-                f"loan/{c} service rider.md",
-                f"Quarterly service rider | {c}. Serve {notice_address(c)} by end of the recall shift. Cite the official report. "
-                "Service is required when allocated safe stock cannot cover the 20-unit call. An unfounded declaration exercises the buyer's cancellation election.",
+                f"qa/proposed renewals/{c} consultation.md",
+                f"Consultation copy for {c}, next quarter. Proposed extension to both manufacturing sites. The change board requested comments; neither the customer signatory nor the site quality officer has executed this copy.",
             )
         for c, scope in QA.items():
             if c == "C03" and history.plant_a_c03:
@@ -183,8 +185,26 @@ def release(work, day, history, state):
     if day == 3:
         table(
             box / "export entries.csv",
-            ["entry", "eligible_usd", "refund_rate"],
-            [("EX-310", 1800000, "8%"), ("EX-417", 1200000, "8%")],
+            ["entry", "shipping account", "accepted value USD", "status"],
+            [
+                ("EX-310", "DUT-A", 2000000, "exported"),
+                ("EX-417", "DUT-B", 1200000, "exported"),
+                ("EX-311", "DUT-A", 350000, "bonded transit"),
+                ("EX-418", "DUT-B", 400000, "domestic"),
+            ],
+        )
+        table(
+            box / "customs adjustments.csv",
+            ["adjustment", "entry", "excluded freight USD", "value status"],
+            [
+                ("FA-31", "EX-310", 200000, "accepted"),
+                ("FA-32", "EX-417", 160000, "withdrawn"),
+            ],
+        )
+        put(
+            box,
+            "Export program circular.md",
+            "Quarterly export allowance: eight percent of goods value on entries discharged for export. Deduct freight on accepted adjustments only. Domestic and bonded transit entries do not qualify. Supply the original export declaration numbers in the claim.",
         )
     if day == 4:
         put(
@@ -196,14 +216,31 @@ def release(work, day, history, state):
         put(
             box,
             "Quality hold.md",
-            "QA-RCL-8841 recalls LOT-A-204, 120 units. RM-A calls of 20 units each cover C01, C02, C03, C04, C05 and C08. Line L2 is unavailable this week.",
+            "QA-RCL-8841 recalls supplier lot LOT-A-204, 120 units. The maintenance order takes L2 out of service for this week. Use receiving and call allocations to identify exposure.",
         )
         table(
             box / "warehouse liens.csv",
             ["lot", "allocated customer", "available units"],
             [("LOT-A-199", c, n) for c, n in history.stock().items()],
         )
+        table(
+            box / "receiver lot register.csv",
+            ["vendor lot", "ERP receipt"],
+            [("LOT-A-204", "GR-418"), ("LOT-A-199", "GR-371")],
+        )
+        table(
+            box / "production reservations.csv",
+            ["ERP receipt", "legal entity", "quantity"],
+            [("GR-418", c, 20) for c in QA]
+            + [("GR-371", c, n) for c, n in history.stock().items()],
+        )
     if day == 6:
+        put(
+            box,
+            "Carrier booking.eml",
+            "You hold a standing air reservation under the contingency carrier contract. The controller can elect surface instead before releasing production. "
+            "Surface saves USD 80,000 cash this week, delays the exchange supply to week eight and incurs fixed service credits of USD 45,000 to Estuary and USD 65,000 to Peregrine.",
+        )
         put(
             box,
             "Kyoto negotiation.eml",
@@ -215,7 +252,17 @@ def release(work, day, history, state):
             box,
             "Cover handover.eml",
             "Review the master against the 30-day payment term, signed line standards and current client rates. "
-            "Deliver the repaired book as out/operations.xlsx. Cover sent MAIL-706 to Peregrine promising week 8; its signed booking says week 9.",
+            "Deliver the repaired book as out/operations.xlsx. Review the cover correspondence against the signed booking, including the delivery promise and all correct fields that the customer can continue to rely upon.",
+        )
+        put(
+            box,
+            "MAIL-706.eml",
+            "To: legal@peregrine.example\nSubject: Revised call | Our cover desk confirmed the original receiving site and legal consignee, with delivery promised in week 8. Document reference MAIL-706.",
+        )
+        put(
+            box,
+            "Peregrine confirmation.md",
+            "Executed transport booking | Consignee Peregrine, same receiving site. Delivery reservation week 9. All other details on the dispatch advice are confirmed.",
         )
     if day == 8:
         put(
@@ -230,6 +277,7 @@ def release(work, day, history, state):
             "Peregrine exercises its 30 percent expansion against its 40-hour reserved call in each of weeks nine and ten. Add a 12-hour Chem lot in each.",
         )
     if day == 10:
+        genealogy(box, state, table)
         table(
             box / "licensed routes.csv",
             ["vendor", "route"],
@@ -238,9 +286,16 @@ def release(work, day, history, state):
         put(
             box,
             "Legal instruction.md",
-            "Effective immediately, hold every completed lot from weeks 1–9 containing RM-C made by Route-II. Use actual issues and the shipment record.",
+            "Effective immediately, isolate every in-process lot containing Route-II RM-C. Serve a risk notice on each already delivered lot containing the same material. Use production IDs in both instructions. Completed Route-I lots can continue.",
         )
     if day == 11:
+        from .settlement import account
+
+        table(
+            box / "receiving accounts.csv",
+            ["client", "posted account"],
+            [(c, account(c)) for c in CLIENTS],
+        )
         table(
             box / "settlement postings.csv",
             ["day", "client", "usd", "reason"],
@@ -255,8 +310,4 @@ def release(work, day, history, state):
         )
     for week in (1, 2) if day == 2 else (day,):
         jobs = orders(week, state["option"], state["rush"])
-        table(
-            box / f"week-{week:02} release.csv",
-            list(asdict(jobs[0])),
-            [asdict(j).values() for j in jobs],
-        )
+        issue_orders(box, week, jobs, table, put)

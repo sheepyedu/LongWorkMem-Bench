@@ -5,14 +5,14 @@ from ortools.sat.python import cp_model
 from .business import LINES, capacity, change
 
 
-def dispatch(jobs, day, schedule, previous, last_rival, excluded=()):
+def dispatch(jobs, day, schedule, previous, last_rival, excluded=(), *, allocate=None):
     """Replay an ordered sequence, leaving an auditable reason on rejected requests."""
     lookup = {job.id: job for job in jobs}
     accepted, rejected = {}, []
     cost = 0
     ends = dict(previous)
     rivals = dict(last_rival)
-    for line, sequence in schedule.items():
+    for line, sequence in sorted(schedule.items()):
         if line not in LINES or not isinstance(sequence, list):
             rejected.append((str(line), "unknown line or non-list sequence"))
             continue
@@ -30,6 +30,9 @@ def dispatch(jobs, day, schedule, previous, last_rival, excluded=()):
                 continue
             if job.client == "C01" and day - rivals.get(line, -10) <= 2:
                 rejected.append((item, "signed Schedule C"))
+                continue
+            if allocate is not None and not allocate(job):
+                rejected.append((item, "insufficient eligible material"))
                 continue
             accepted[item] = line
             ends[line] = job.family
