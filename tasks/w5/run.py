@@ -206,7 +206,6 @@ def live(run, group=False, model=MODEL):
                     config=config,
                     context="Operate the North Reach subscription office. Read input/Controller/Operating-charter.md. Use the office tools. Preserve your working notes across shifts.",
                     allowed=OFFICE_TOOLS,
-                direct_response=model == LOCAL_QWEN,
                     first_session=t == 1,
                 )
                 seal(run, meta, t, calls, days)
