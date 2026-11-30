@@ -27,7 +27,7 @@ def retain(run, turn, image, scoring="1.1"):
         ),
     )
 
-    if scoring in ("3.0","3.3", "3.3.1") and turn == 5:
+    if scoring in ("3.0","3.3", "3.3.1", "3.4") and turn == 5:
         board = out / "captures/atlas.json"
         s.write(
             out / "receipt-atlas.json",
@@ -39,7 +39,7 @@ def retain(run, turn, image, scoring="1.1"):
             ),
         )
 
-    if scoring in ("2.0", "3.0", "3.3", "3.3.1") and turn == 5:
+    if scoring in ("2.0", "3.0", "3.3", "3.3.1", "3.4") and turn == 5:
         seal_kiosk(run, out)
 
 
@@ -66,5 +66,5 @@ if __name__ == "__main__":
     a = parser.parse_args()
     run = a.run.resolve()
     manifest = json.loads((run / "manifest.json").read_text())
-    scoring = {s.VERSION: "1.1", "tideport-3.0": "3.0"}.get(manifest["protocol"], "2.0")
+    scoring = {s.VERSION: "1.1", "tideport-3.0": "3.0", "tideport-3.1": "3.4"}.get(manifest["protocol"], "2.0")
     retain(run, a.turn, manifest["image"], scoring)

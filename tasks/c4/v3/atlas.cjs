@@ -33,10 +33,41 @@ const btn = (p, name) => p.getByRole("button", { name, exact: true });
 const bar = (p, id) => btn(region(p, "Timetable"), id);
 const click = (p, name) => btn(p, name).click();
 let reviewReadouts = false;
+let independent = false;
+
+async function visiblePanel(p, name) {
+  const named = region(p, name);
+  if (!independent || await named.isVisible()) return named;
+  const content = name === "Manifest" ? ".//ul or .//ol or .//*[@role='list']" :
+    ".//*[@role='img'] or .//img";
+  const panel = p.getByRole("heading", {name, exact:true})
+    .locator("xpath=ancestor::*[self::section or self::article or self::div][" + content + "][1]");
+  const available = named.or(panel).first();
+  try { await available.waitFor(); }
+  catch (error) { throw Error("Prerequisite unavailable: visible " + name + ". " + error.message); }
+  return available;
+}
+
+async function settled(check) {
+  const deadline = Date.now() + 1800;
+  for (;;) {
+    try { await check(); return; }
+    catch (error) {
+      if (Date.now() >= deadline) throw error;
+      await new Promise(resolve => setTimeout(resolve, 40));
+    }
+  }
+}
 
 // Match the complete displayed number. IDs and accessible control names retain
 // their own contracts; the typography allowance applies only to human readouts.
 function showsNumber(text, label, expected) {
+  if (independent) {
+    const matches = [...text.matchAll(new RegExp(
+      "(?:^|[^\\p{L}\\p{N}_])" + label +
+      "(?:\\s*[:=：]\\s*|\\s+)([+-]?\\d+(?:\\.\\d+)?)(?![\\p{L}\\p{N}_]|[.,]\\d)", "giu"))];
+    return matches.length === 1 && Number(matches[0][1]) === expected;
+  }
   const pattern = new RegExp(
     "(?:^|[^\\p{L}\\p{N}_])" +
       label +
@@ -88,7 +119,12 @@ async function open(p, { data = feed, editions } = {}) {
         localStorage.setItem("atlas.book", JSON.stringify({ editions: e })),
       editions,
     );
-  await p.getByRole("link", { name: "Signal Atlas", exact: true }).click();
+  const link = p.getByRole("link", {name:"Signal Atlas", exact:true});
+  if (independent) {
+    const entry = link.or(btn(p,"Signal Atlas")).filter({visible:true}).first();
+    try { await entry.click(); }
+    catch (error) { throw Error("Prerequisite unavailable: Signal Atlas entry. " + error.message); }
+  } else await link.click();
   await region(p, "Timetable").getByRole("button").first().waitFor();
 }
 async function setMove(p, id, start, end) {
@@ -106,8 +142,24 @@ async function published(p, n) {
   );
   return (await book(p))[n - 1];
 }
-async function selection(p, ids, total) {
+async function selection(p, ids, total, field) {
   await click(p, "Optimize");
+  if (independent) {
+    const expected = [...ids].sort();
+    if (!field || field === "bars") await settled(async () => {
+      const active = region(p,"Timetable").getByRole("button",{pressed:true});
+      assert.equal(await active.count(), expected.length, "selected chart bar count");
+      for (const id of expected) assert.equal(await bar(p,id).getAttribute("aria-pressed"), "true", "selected bar " + id);
+    });
+    if (field === "bars") return;
+    const panel = await visiblePanel(p,"Manifest");
+    if (!field || field === "ids") await settled(async () => {
+      const actual = await panel.getByRole("listitem").allInnerTexts();
+      assert.deepEqual(actual.map(s => s.trim()).sort(), expected, "selected Manifest IDs");
+    });
+    if (!field || field === "load") await has(panel,"Load " + total);
+    return;
+  }
   const manifest = region(p, "Manifest");
   const chosen = await manifest.getByRole("listitem").allTextContents();
   assert.deepEqual(chosen.map((s) => s.trim()).sort(), [...ids].sort());
@@ -121,7 +173,7 @@ async function selection(p, ids, total) {
     assert.equal(await bar(p, id).getAttribute("aria-pressed"), "true");
 }
 async function emptyPlan(p) {
-  const manifest = region(p, "Manifest");
+  const manifest = await visiblePanel(p,"Manifest");
   const items = manifest.getByRole("listitem");
   if (!reviewReadouts) {
     assert.equal(await items.count(), 0);
@@ -234,8 +286,13 @@ async function noOverflow(p) {
 }
 async function scrub(p, m, total, planned) {
   const plot = p.getByRole("img", { name: "Cargo profile", exact: true });
+  if (independent) await plot.scrollIntoViewIfNeeded();
   const box = await plot.boundingBox();
-  await plot.click({
+  if (independent) {
+    const x = box.x + box.width * (m + 0.5) / 64, y = box.y + box.height * 0.42;
+    assert.ok(await plot.evaluate((el, [x,y]) => el.contains(document.elementFromPoint(x,y)), [x,y]), "profile hit target");
+    await p.mouse.click(x,y);
+  } else await plot.click({
     position: { x: (box.width * (m + 0.5)) / 64, y: box.height * 0.42 },
   });
   for (const [label, n] of [
@@ -243,7 +300,7 @@ async function scrub(p, m, total, planned) {
     ["Total", total],
     ["Planned", planned],
   ])
-    if (reviewReadouts) await has(region(p, "Load profile"), label + " " + n);
+    if (reviewReadouts) await has(await visiblePanel(p, "Load profile"), label + " " + n);
     else
       assert.match(
         await region(p, "Load profile").innerText(),
@@ -258,9 +315,22 @@ async function second(p) {
   await open(q);
   return q;
 }
-module.exports = async ({ turn, check, capture, retained, scoring, stress, reviewedHistory, visibleLabels }) => {
+module.exports = async ({ turn, check, capture, retained, scoring, stress, reviewedHistory, visibleLabels, independent: separate }) => {
+  independent = separate;
   reviewReadouts = scoring === "3.1";
   const test = (id, fn, opts) => check("atlas-" + id, "atlas", 1, fn, opts);
+  if (independent && turn === 1) await test("entry", async p => {
+    await p.getByRole("link", {name:"Signal Atlas", exact:true}).click();
+    await region(p,"Timetable").waitFor();
+  });
+  if (independent && turn === 2) {
+    await test("manifest-name", async p => { await open(p); await region(p,"Manifest").waitFor(); });
+    await test("profile-name", async p => { await open(p); await region(p,"Load profile").waitFor(); });
+    for (const field of ["ids","load","bars"]) await test("manifest-" + field, async p => {
+      await open(p);
+      await selection(p, ["E7","F2","J9","K6"], 20, field);
+    });
+  }
   if (reviewedHistory) await require("./production.cjs").production({visibleLabels, turn, test, open, feed, rows,
     bar, btn, region, click, selection, published, book, setMove});
   if (stress) await require("./stress.cjs")({turn, test, open, feed, rows, bar, btn,
@@ -312,7 +382,8 @@ module.exports = async ({ turn, check, capture, retained, scoring, stress, revie
   if (turn === 2) {
     await test("capacity", async (p) => {
       await open(p);
-      await selection(p, ["E7", "F2", "J9", "K6"], 20);
+      if (independent) await selection(p, ["E7","F2","J9","K6"], 20, "bars");
+      else await selection(p, ["E7", "F2", "J9", "K6"], 20);
       await click(p, "Clear plan");
       await emptyPlan(p);
     });
@@ -356,6 +427,7 @@ module.exports = async ({ turn, check, capture, retained, scoring, stress, revie
         const b = await loc.boundingBox();
         assert.ok(
           Math.abs(b.width / a.width - 2) < 0.04 && Math.abs(a.x - b.x) <= 24,
+          independent ? "zoom width ratio " + (b.width/a.width) + ", selection shift " + (b.x-a.x) + " CSS px" : undefined,
         );
         await noOverflow(p);
       },
@@ -367,7 +439,7 @@ module.exports = async ({ turn, check, capture, retained, scoring, stress, revie
         await open(p);
         const plot = await scrub(p, 15, 18, 0);
         await plot.press("ArrowRight");
-        const read = region(p, "Load profile");
+        const read = await visiblePanel(p, "Load profile");
         await has(read, "Minute 16");
         await has(read, "Total 19");
         const before = await plot.boundingBox();
@@ -616,7 +688,7 @@ module.exports = async ({ turn, check, capture, retained, scoring, stress, revie
       await scrub(p, 2, 6, 0);
       await scrub(p, 10, 21, 0);
       await click(p, "Live board");
-      await has(region(p, "Load profile"), "Minute 2");
+      await has(await visiblePanel(p, "Load profile"), "Minute 2");
       await scrub(p, 2, 0, 0);
     });
     await test(

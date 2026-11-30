@@ -11,12 +11,42 @@ from tasks.codex_trace import native_usage, recorded_turn
 from .audit import MARKERS
 from .grade import fingerprint
 from .run import CONTEXT
-from .v3 import scenario as desk
+from .v3 import scenario, clarified
+
+
+def check_visible_record(raw, turn):
+    if any(marker.encode() in raw for marker in MARKERS) or re.search(
+        rb"sk-[A-Za-z0-9_-]{24,}|ark-[a-f\d-]{25,}", raw
+    ):
+        raise ValueError(f"Private marker in release {turn}")
 
 
 def audit(run):
     meta = json.loads((run / "manifest.json").read_bytes())
+    desk = clarified if meta["protocol"] == clarified.VERSION else scenario
     trace = run / "trace"
+    if meta["status"] != "complete":
+        frozen = {row["turn"]: row for row in meta["turns"]}
+        rounds = []
+        for path in sorted(trace.glob("turn-*.jsonl")):
+            t = int(path.stem.split("-")[-1])
+            raw = path.read_bytes()
+            check_visible_record(raw, t)
+            if t in frozen and fingerprint(run / "snapshots" / str(t)) != frozen[t]["source"]:
+                raise ValueError(f"Source mismatch at release {t}")
+            last_success = None
+            lines = raw.splitlines()
+            for n, line in enumerate(lines, 1):
+                message = json.loads(line)["message"]
+                if message.get("method") == "item/completed":
+                    item = message["params"]["item"]
+                    if item["type"] == "dynamicToolCall" and item.get("success"):
+                        if json.loads(item["contentItems"][0]["text"]).get("status") == 0:
+                            last_success = n
+            rounds.append(dict(turn=t, events=len(lines), last_successful_tool_event=last_success))
+        return dict(status=meta["status"], frozen_turns=sorted(frozen),
+                    trace_only_turns=[r["turn"] for r in rounds if r["turn"] not in frozen],
+                    rounds=rounds)
     (thread,) = [
         json.loads(s) for s in (trace / "threads.jsonl").read_text().splitlines()
     ]
@@ -69,10 +99,7 @@ def audit(run):
             recorded_turn(run, t, thread["thread"], prompt, thread["tools"])
             path = trace / f"turn-{t}.jsonl"
             raw = path.read_bytes()
-            if any(marker.encode() in raw for marker in MARKERS) or re.search(
-                rb"sk-[A-Za-z0-9_-]{24,}|ark-[a-f\d-]{25,}", raw
-            ):
-                raise ValueError(f"Private marker in release {t}")
+            check_visible_record(raw, t)
             tools = nonzero = events = 0
             for line in raw.splitlines():
                 msg = json.loads(line)["message"]
