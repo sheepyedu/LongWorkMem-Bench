@@ -59,6 +59,8 @@ def review(run, answers):
                         "lodged_case",
                         "attached_case",
                         "routed_box",
+                        "draft_ticket",
+                        "redeemed_box",
                         "pickup",
                         "feeder",
                         "convoy_reservation",

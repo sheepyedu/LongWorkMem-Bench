@@ -22,6 +22,8 @@ MARKERS = (
     "tidal-exchange-3",
     "tidal-custody-4",
     "tidal-recall-5",
+    "tidal-service-6",
+    "tasks.s8.slot_reference",
     "tasks.s8.lineage_audit",
     "tasks.s8.lineage_reference",
     "tasks.s8.assignment",
