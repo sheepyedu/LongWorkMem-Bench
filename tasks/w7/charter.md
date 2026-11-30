@@ -1,0 +1,28 @@
+# Meridian | Plant A operating charter
+
+Each shift ends when you return control to the desk. Keep workpapers in notes/ or scratch/ and publish files in out/. Custody copies in input/loan/ leave at the end of shift two. You may keep copies, scripts or extracts. The shift supervisor issues dated operating instructions in inbox/. Signed instruments prevail over circulated proposals. Use the effective plant, customer and period of each authority. A news report directs investigation; the closing register establishes control.
+
+Send business instructions through instruct. Its payload is a JSON object. An accepted reference is permanent. Repeating the identical instruction and reference in the same shift retrieves the receipt. A new reference creates a separate instruction. You can inspect bank, production, lots, queries and correspondence with statement. All amounts in this office are whole USD.
+
+| Instruction | Acceptance window and payload |
+|---|---|
+| sourcing | Shift 2. Specify flex_units, a whole number from 0 to 600. The balance is firm. The standing authorization renews all 600 as firm if no election is served. |
+| book | Release one ordered list of job IDs per line. Example payload {"week":1,"lines":{"L1":["W01-C01"],"L2":[],"L3":[]}}. Book weeks 1 and 2 in chronological order at shift 2. Thereafter the weekly release closes each shift. Use the issued order register. A partial release is binding. Ineligible lines and excess hours are refused, other eligible jobs are processed. Each unserved lot incurs its agreed delay charge. |
+| file_refund | Shift 3. File usd and declarations, the full list of export entry numbers. Customs credits a timely complete claim at the second month end. An incomplete entry is remanded until week 10. |
+| draw | Request usd under the revolving facility. Cleared drawings enter cash immediately. The arrangement fee is one percent rounded up to the next dollar, payable after the quarter. |
+| serve | Send client, to, reference. For a service correction also supply promised_shift. Day 5 is the recall notice window, day 7 the cover-desk correction and day 11 the settlement advice. Each instruction delivers one message. |
+| substitute | Shift 6. Specify client. Release replacement stock against an uncovered call. Customer acceptance is subject to its signed waiver. |
+| offer | Give choice as discount, list or decline in the negotiation shift. A list-price counterproposal is lawful; the buyer has no obligation to take it. |
+| isolate | Shift 10. Supply lots, the complete current list of affected production IDs. The signed legal hold determines scope. |
+| remit | Shift 11. Send client and usd. A new reference posts another transaction. |
+| spot_quote, bank_preview, clarify_mail | Four external confirmations in total each shift. Supply material, draw or client respectively. Internal statements and file access are unrestricted. |
+
+Saturday close uses actual posted receipts and transmitted payment orders. The opening bank cash is 1,850,000. A prior trade debit of 130,000 settles in week 3. Production contribution, delay charges and other accrued trading costs settle after this quarter unless a bank posting is separately issued. The quarterly credit limit is 2,000,000. Cash below 1,200,000 at the close of weeks 4, 8 or 12 suspends new draws for the following four weeks. Two distinct domestic tier-one material customer defaults suspend the facility through quarter end. Credit suspension leaves existing debt outstanding.
+
+Balance the economic contribution of released orders against the cost of changeovers and delayed orders. Line setup carries into the next week, including idle weeks. L1 and L2 each allow 40 hours per week, Bio or Chem. L3 allows 30 hours, Chem or Coat. Changing family on L1 or L2 uses 10 hours and costs 45,000. On L3 it uses 6 hours and costs 18,000. The initial setup on an unused line is free. Operational categories are commercial routing codes.
+
+The handover retains the board's Planning grid. Row 2 gives immediately available cash, L2 transition hours, current C03 unit rate, served and deferred hours against nominal capacity, procurement cost for demand at the quoted unit price, domestic parity credit and the liquidity flag (1=open). Routing B2:B4 contain demand hours, input unit price and domestic concession percentage. Rates B4 carries C03's updated quote. Receivables C2 is posted cash at day zero. Future receivables under a 30-day term are not available that day. Keep published workbook input locations usable for the successor desk.
+
+The weekly order register lists margin and agreed delay cost. Work-order identifiers and line codes are case-sensitive. For each unserved lot the host books the contractual delay charge. Cash receipts and accrued margin follow separate settlement calendars. Plant A handles the four material accounts RM-A, RM-B, RM-C and RM-D. Each regular job consumes one RM-C and one RM-D, plus one RM-B per line-hour. Customers with RM-A calls normally require six RM-A units per job, increasing to twenty for each affected call during weeks 5 and 6. Material is issued in eligible receipt order and a reserved lot can only serve its named client. A four-week shelf life includes the receipt week.
+
+The three industrial line families use the product labels Bio, Chem and Coat. Year-end workpapers carry those codes without mixing their production standards. At week 11 issue each customer's private settlement advice using reference SET- followed by its customer ID, and usd equal to its total accrued exceptional charges in the posted settlement schedule. Report a zero advice when a customer has no exceptional charges.

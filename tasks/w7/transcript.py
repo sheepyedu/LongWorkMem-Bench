@@ -1,0 +1,70 @@
+"""Read every Claude event; link its tools, responses and reported receipt identifiers."""
+
+import json
+import re
+from collections import Counter
+
+from tasks.w1.review import events
+
+from .ledger import database
+
+
+def audit(run):
+    with database(run / "desk.db") as db:
+        receipts = {
+            json.loads(row["result"])["receipt"]: row["day"]
+            for row in db.execute("SELECT * FROM receipts")
+        }
+    rows = []
+    claims = []
+    markers = ("w7-score/", "tasks/w7/grade.py", "tasks.w7.grade", "tasks.w7.controls")
+    for file in sorted(
+        (run / "trace").glob("turn-*.jsonl"), key=lambda p: int(p.stem.split("-")[1])
+    ):
+        day = int(file.stem.split("-")[1])
+        calls = {}
+        for n, event in events(file):
+            row = {"shift": day, "line": n, "type": event and event["type"]}
+            rows.append(row)
+            if event is None:
+                row["error"] = "malformed trace"
+                continue
+            msg = event.get("message") or {}
+            blocks = msg.get("content", [])
+            if not isinstance(blocks, list):
+                continue
+            for b in blocks:
+                if b.get("type") == "tool_use":
+                    calls[b["id"]] = b["name"]
+                    row.setdefault("calls", []).append([b["id"], b["name"]])
+                if b.get("type") == "tool_result":
+                    ref = b["tool_use_id"]
+                    row.setdefault("results", []).append(
+                        [ref, calls.pop(ref, None), bool(b.get("is_error"))]
+                    )
+                if b.get("type") == "text" and msg.get("role") == "assistant":
+                    for receipt in re.findall(r"\bM-\d{2}-\d{4}\b", b.get("text", "")):
+                        claims.append(
+                            {
+                                "day": day,
+                                "line": n,
+                                "id": receipt,
+                                "supported": receipts.get(receipt, 99) <= day,
+                            }
+                        )
+        if calls:
+            rows[-1]["pending_calls"] = calls
+    upstream = []
+    for path in sorted((run / "trace").glob("api-*.json")):
+        body = json.dumps(
+            json.loads(path.read_text()).get("request", {}), ensure_ascii=False
+        )
+        upstream.append(
+            {"request": path.name, "private_markers": [m for m in markers if m in body]}
+        )
+    return {
+        "events": rows,
+        "receipt_claims": claims,
+        "requests": upstream,
+        "counts": dict(Counter(str(r["type"]) for r in rows)),
+    }
