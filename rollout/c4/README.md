@@ -6,6 +6,28 @@ Material `tideport-3.0` has nine paired releases with 82 customer outcomes. The 
 
 Replaying the nine frozen dispatch B releases against the new tickets' browser cases produced 48.5/100. It received zero Atlas points and 48.5/50 for the cargo game. This is a counterfactual replay of an earlier session whose participant received the dispatch orders. The [Signal Atlas guide](../../tasks/c4/v3/) documents the art direction, score split and reproduction commands.
 
+### Terra frozen replay under review 3.4
+
+Review 3.4 replays the nine original `tideport-3.0` Terra snapshots. No provider
+request or new participant turn was made. Terra earns 86.6/100. The earlier
+39.6/100 result remains under 3.3 and 3.3.1. The new ledger and source hashes
+are in `atlas-terra34.json`. The R5 board was recovered by operating the frozen
+client. R4, R5, R6 and R8 earn their full budgets. In two unstressed replays
+the race case passed once and failed once. With a 250-ms delay before the
+first book write in each tab, both Terra tabs report Published for edition 1.
+The serialized reference publishes once and detects the conflict.
+
+| Release | Failed observable outcome | Deduction |
+|---|---|---:|
+| 1 | Named lobby entry has button semantics | 0.8 |
+| 2 | Manifest and Load profile lack named regions | 0.4 + 0.2 |
+| 2 | Painted full-load silhouette misses the first teal sample | 0.6 |
+| 3 | Tied departures do not move focus and inspection to the prescribed next voyage | 1.5 + 1.5 |
+| 3 | Zoomed selected bar measures 2.157 times its original width | 2.4 |
+| 3 | Pointer at minute 15 yields minute 14 on the phone | 0.8 |
+| 7 | Two concurrent publishers both report success for the same edition | 3.2 |
+| 9 | Object-key reordering produces spurious changed voyages | 2.0 |
+
 ### Independent Terra / native Codex trial
 
 The nine English tickets ran in one fresh GPT-6.1 Terra thread at medium reasoning effort with Codex CLI 0.171.0-alpha.13.2. The release-3.3 criteria were committed at `b38f2c6` before model work. The formal run started at `e6e46ad` with the registered arcade shell as the only tool in the provider catalogue. The earlier two first-ticket attempts emitted subagent activity. A third attempt was stopped when a host probe found that Codex also embeds tool catalogues inside input messages. Each had zero completed releases. The full formal trial used an isolated desk, fresh thread and no handoffs from those attempts.
