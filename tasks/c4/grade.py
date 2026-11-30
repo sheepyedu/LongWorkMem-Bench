@@ -15,7 +15,8 @@ COUNTS = (3, 3, 4, 1, 2, 3, 2, 4, 3)
 
 
 def rubric_path(scoring):
-    return s.HERE / "v2" / ("rubric-2.1.json" if scoring == "2.1" else "rubric.json")
+    filename = "rubric.json" if scoring == "2.0" else f"rubric-{scoring}.json"
+    return s.HERE / "v2" / filename
 
 
 def fingerprint(root):
@@ -70,7 +71,7 @@ def inspect_release(run, out, t, image, scoring="1.1", *, tree=None):
         str(t),
         scoring,
     ]
-    if scoring in ("2.0", "2.1"):
+    if scoring in ("2.0", "2.1", "2.2"):
         args[args.index(image) : args.index(image)] = [
             "-v",
             f"{s.HERE / 'v2'}:/author/v2:ro",
@@ -80,7 +81,7 @@ def inspect_release(run, out, t, image, scoring="1.1", *, tree=None):
     if proc.returncode:
         raise RuntimeError(f"Browser driver failure, release {t}: {proc.stderr[-600:]}")
     atoms = json.loads((out / f"round-{t}.json").read_text())
-    if scoring in ("2.0", "2.1"):
+    if scoring in ("2.0", "2.1", "2.2"):
         rubric = json.loads(rubric_path(scoring).read_text())[t - 1]
         if len(atoms) != len(rubric) or {a["id"] for a in atoms} != rubric.keys():
             raise ValueError("Incomplete dispatch case collection")
@@ -98,12 +99,22 @@ def grade(run, out, scoring=None):
     manifest = json.loads((run / "manifest.json").read_text())
     from .v2 import scenario as dispatch
 
-    is_dispatch = manifest["protocol"] == dispatch.VERSION
-    scoring = scoring or ("2.1" if is_dispatch else "1.1")
-    if scoring not in (("2.0", "2.1") if is_dispatch else ("1.0", "1.1")):
+    from .v2 import multiport
+
+    versions = {
+        s.VERSION: ("1.0", "1.1"),
+        dispatch.VERSION: ("2.0", "2.1"),
+        multiport.VERSION: ("2.2",),
+    }
+    allowed = versions.get(manifest["protocol"])
+    if not allowed:
+        raise ValueError("Unknown arcade protocol")
+    is_dispatch = manifest["protocol"] != s.VERSION
+    scoring = scoring or allowed[-1]
+    if scoring not in allowed:
         raise ValueError("Scoring edition incompatible with materials")
     if (
-        manifest["protocol"] not in (s.VERSION, dispatch.VERSION)
+        manifest["protocol"] not in versions
         or manifest["status"] != "complete"
         or [v["turn"] for v in manifest["turns"]] != list(range(1, 10))
     ):
@@ -170,12 +181,17 @@ def grade(run, out, scoring=None):
         result["rubric_sha256"] = hashlib.sha256(
             rubric_path(scoring).read_bytes()
         ).hexdigest()
-        if scoring == "2.1":
+        if scoring in ("2.1", "2.2"):
             result["layout_sha256"] = hashlib.sha256(
                 (dispatch.HERE / "layout.cjs").read_bytes()
             ).hexdigest()
+        if scoring == "2.2":
+            result["freight_sha256"] = hashlib.sha256(
+                (dispatch.HERE / "freight.cjs").read_bytes()
+            ).hexdigest()
+        materials = "multiport-materials.json" if scoring == "2.2" else "materials.json"
         result["materials_sha256"] = hashlib.sha256(
-            (dispatch.HERE / "materials.json").read_bytes()
+            (dispatch.HERE / materials).read_bytes()
         ).hexdigest()
     s.write(out / "score.json", result)
     return result
@@ -185,6 +201,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--scoring", choices=["1.0", "1.1", "2.0", "2.1"])
+    p.add_argument("--scoring", choices=["1.0", "1.1", "2.0", "2.1", "2.2"])
     a = p.parse_args()
     print(json.dumps(grade(a.run.resolve(), a.out.resolve(), a.scoring), indent=2))

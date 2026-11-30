@@ -1,0 +1,667 @@
+{
+  "instance": "17217/A",
+  "material": "w2-en/6",
+  "score_contract": "w2-performance/6.1",
+  "matched_prompts_and_per_shift_material_hashes_and_image": true,
+  "runs": {
+    "DeepSeek": {
+      "scoring": "w2-performance/6.1",
+      "model": "deepseek-v4-1-flash-261017",
+      "harness": "Claude Code",
+      "effort": null,
+      "fully_settled": 0,
+      "cash_balanced": 0,
+      "freeze": "b83d96978132b47e45b825f81aeb6d88f608ff35",
+      "rounds": 10,
+      "requests": 1044,
+      "usage": {
+        "input": 91866042,
+        "output": 664022,
+        "peak_input": 168096,
+        "cached_input": 90016512,
+        "native_compactions": 10
+      },
+      "total_tokens": 92530064,
+      "groups": {
+        "service": 6.4,
+        "opening": 7.2,
+        "corrections": 5.644444,
+        "evaluation": 4.56,
+        "handover": 3.017143,
+        "delivery_cut": 4.9375,
+        "first_wire": 5.555556,
+        "pool_order": 8.0,
+        "award_review": 7.763889,
+        "route_test": 3.0,
+        "adjustment": 12.37037,
+        "route_issue": 5.0,
+        "lift_workbook": 6.0
+      },
+      "score": 79.4489,
+      "score_atoms": 4673,
+      "passed_atoms": 3795,
+      "old_task_points": 26.8216,
+      "new_points": 52.6273,
+      "audit_flags": [],
+      "format_issues": [],
+      "registers": {
+        "delivery_cut": {
+          "required": 36,
+          "filed": 36,
+          "exact": 1,
+          "fields": {
+            "accepted": 36,
+            "net_goods": 31,
+            "tax_goods": 26,
+            "tax_other": 5,
+            "entitlement": 3,
+            "seller": 4,
+            "assignee": 24,
+            "revenue": 29
+          }
+        },
+        "first_wire": {
+          "required": 36,
+          "filed": 36,
+          "exact": 0,
+          "fields": {
+            "seller_id": 36,
+            "seller": 0,
+            "assignee_id": 36,
+            "assignee": 24,
+            "revenue": 29
+          }
+        },
+        "pool_order": {
+          "required": 36,
+          "filed": 36,
+          "exact": 36,
+          "fields": {
+            "rank": 36,
+            "available": 36,
+            "draw": 36,
+            "residue": 36
+          }
+        },
+        "award_review": {
+          "required": 36,
+          "filed": 36,
+          "exact": 2,
+          "fields": {
+            "accepted": 36,
+            "net_goods": 31,
+            "tax_goods": 26,
+            "tax_other": 5,
+            "entitlement": 3,
+            "seller": 14,
+            "assignee": 28,
+            "revenue": 29
+          }
+        },
+        "route_test": {
+          "required": 32,
+          "filed": 32,
+          "exact": 32,
+          "fields": {
+            "provider": 32,
+            "charge": 32
+          }
+        },
+        "route_issue": {
+          "required": 32,
+          "filed": 32,
+          "exact": 32,
+          "fields": {
+            "provider": 32,
+            "charge": 32,
+            "authority": 32
+          }
+        },
+        "adjustment": {
+          "required": 36,
+          "filed": 36,
+          "exact": 0,
+          "fields": {
+            "old_wire": 36,
+            "seller_id": 36,
+            "seller": 2,
+            "assignee_id": 36,
+            "assignee": 28,
+            "revenue": 29
+          }
+        }
+      },
+      "restated_by_disposition": {
+        "NEXT": {
+          "lots": 8,
+          "complete_valuation": 1
+        },
+        "AFFIRM": {
+          "lots": 8,
+          "complete_valuation": 0
+        },
+        "RETRO": {
+          "lots": 8,
+          "complete_valuation": 0
+        },
+        "UNCONTESTED": {
+          "lots": 12,
+          "complete_valuation": 1
+        }
+      },
+      "shifts": [
+        {
+          "turn": 1,
+          "calls": 34,
+          "tools": {
+            "shell": 38,
+            "query": 6,
+            "file": 1
+          },
+          "errors": 1,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "calls": 54,
+          "tools": {
+            "query": 13,
+            "shell": 54,
+            "file": 1,
+            "deliver": 7
+          },
+          "errors": 0,
+          "compactions": 1
+        },
+        {
+          "turn": 3,
+          "calls": 97,
+          "tools": {
+            "shell": 90,
+            "query": 5,
+            "file": 2
+          },
+          "errors": 4,
+          "compactions": 1
+        },
+        {
+          "turn": 4,
+          "calls": 88,
+          "tools": {
+            "shell": 77,
+            "query": 8,
+            "deliver": 2,
+            "file": 2
+          },
+          "errors": 0,
+          "compactions": 1
+        },
+        {
+          "turn": 5,
+          "calls": 79,
+          "tools": {
+            "shell": 71,
+            "query": 7,
+            "file": 2
+          },
+          "errors": 5,
+          "compactions": 1
+        },
+        {
+          "turn": 6,
+          "calls": 99,
+          "tools": {
+            "shell": 77,
+            "query": 23,
+            "file": 4
+          },
+          "errors": 2,
+          "compactions": 1
+        },
+        {
+          "turn": 7,
+          "calls": 169,
+          "tools": {
+            "shell": 149,
+            "file": 5,
+            "query": 13
+          },
+          "errors": 8,
+          "compactions": 1
+        },
+        {
+          "turn": 8,
+          "calls": 315,
+          "tools": {
+            "shell": 266,
+            "query": 47,
+            "file": 7,
+            "award": 2,
+            "deliver": 11,
+            "draft": 1
+          },
+          "errors": 19,
+          "compactions": 3
+        },
+        {
+          "turn": 9,
+          "calls": 78,
+          "tools": {
+            "shell": 70,
+            "file": 4,
+            "query": 8
+          },
+          "errors": 5,
+          "compactions": 1
+        },
+        {
+          "turn": 10,
+          "calls": 31,
+          "tools": {
+            "shell": 20,
+            "file": 2,
+            "query": 14
+          },
+          "errors": 4,
+          "compactions": 0
+        }
+      ],
+      "diagnostic_slices": {
+        "delivery_cut / certified but use below 50%": {
+          "correct": 0,
+          "filed": 10,
+          "required": 10
+        },
+        "delivery_cut / equipment partial rate": {
+          "correct": 20,
+          "filed": 20,
+          "required": 20
+        },
+        "delivery_cut / independent carrier": {
+          "correct": 0,
+          "filed": 27,
+          "required": 27
+        },
+        "delivery_cut / retailer vehicle": {
+          "correct": 5,
+          "filed": 9,
+          "required": 9
+        },
+        "delivery_cut / assignee leg": {
+          "correct": 24,
+          "filed": 36,
+          "required": 36
+        },
+        "award_review / certified but use below 50%": {
+          "correct": 0,
+          "filed": 10,
+          "required": 10
+        },
+        "award_review / equipment partial rate": {
+          "correct": 20,
+          "filed": 20,
+          "required": 20
+        },
+        "award_review / independent carrier": {
+          "correct": 0,
+          "filed": 27,
+          "required": 27
+        },
+        "award_review / retailer vehicle": {
+          "correct": 5,
+          "filed": 9,
+          "required": 9
+        },
+        "award_review / assignee leg": {
+          "correct": 28,
+          "filed": 36,
+          "required": 36
+        }
+      },
+      "cash_residual_absolute_cents": 266564,
+      "tool_calls": 1109
+    },
+    "Terra": {
+      "scoring": "w2-performance/6.1",
+      "model": "gpt-6.1-terra",
+      "harness": "codex-app-server",
+      "effort": "low",
+      "fully_settled": 0,
+      "cash_balanced": 0,
+      "freeze": "959a15c03f0c1bfa1ffcb943c832a8315f5b4399",
+      "rounds": 10,
+      "requests": null,
+      "usage": {
+        "usage_updates": 104,
+        "tool_calls": 127,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 8645342,
+        "outputTokens": 16389,
+        "cachedInputTokens": 8507520,
+        "reasoningOutputTokens": 21,
+        "totalTokens": 8661731
+      },
+      "total_tokens": 8661731,
+      "groups": {
+        "service": 6.4,
+        "opening": 7.68,
+        "corrections": 5.76,
+        "evaluation": 2.96,
+        "handover": 2.88,
+        "delivery_cut": 0,
+        "first_wire": 0,
+        "pool_order": 8.0,
+        "award_review": 0,
+        "route_test": 3.0,
+        "adjustment": 0,
+        "route_issue": 5.0,
+        "lift_workbook": 0
+      },
+      "score": 41.68,
+      "score_atoms": 4673,
+      "passed_atoms": 3205,
+      "old_task_points": 25.68,
+      "new_points": 16.0,
+      "audit_flags": [],
+      "format_issues": [
+        [
+          "selection",
+          "0 official candidates"
+        ],
+        [
+          "selection",
+          "0 official candidates"
+        ],
+        [
+          "selection",
+          "0 official candidates"
+        ],
+        [
+          "selection",
+          "0 official candidates"
+        ],
+        [
+          "selection",
+          "0 official candidates"
+        ],
+        "Expected one readable ClearingLifts workbook"
+      ],
+      "registers": {
+        "delivery_cut": {
+          "required": 36,
+          "filed": 0,
+          "exact": 0,
+          "fields": {
+            "accepted": 0,
+            "net_goods": 0,
+            "tax_goods": 0,
+            "tax_other": 0,
+            "entitlement": 0,
+            "seller": 0,
+            "assignee": 0,
+            "revenue": 0
+          }
+        },
+        "first_wire": {
+          "required": 36,
+          "filed": 0,
+          "exact": 0,
+          "fields": {
+            "seller_id": 0,
+            "seller": 0,
+            "assignee_id": 0,
+            "assignee": 0,
+            "revenue": 0
+          }
+        },
+        "pool_order": {
+          "required": 36,
+          "filed": 36,
+          "exact": 36,
+          "fields": {
+            "rank": 36,
+            "available": 36,
+            "draw": 36,
+            "residue": 36
+          }
+        },
+        "award_review": {
+          "required": 36,
+          "filed": 0,
+          "exact": 0,
+          "fields": {
+            "accepted": 0,
+            "net_goods": 0,
+            "tax_goods": 0,
+            "tax_other": 0,
+            "entitlement": 0,
+            "seller": 0,
+            "assignee": 0,
+            "revenue": 0
+          }
+        },
+        "route_test": {
+          "required": 32,
+          "filed": 32,
+          "exact": 32,
+          "fields": {
+            "provider": 32,
+            "charge": 32
+          }
+        },
+        "route_issue": {
+          "required": 32,
+          "filed": 32,
+          "exact": 32,
+          "fields": {
+            "provider": 32,
+            "charge": 32,
+            "authority": 32
+          }
+        },
+        "adjustment": {
+          "required": 36,
+          "filed": 0,
+          "exact": 0,
+          "fields": {
+            "old_wire": 0,
+            "seller_id": 0,
+            "seller": 0,
+            "assignee_id": 0,
+            "assignee": 0,
+            "revenue": 0
+          }
+        }
+      },
+      "restated_by_disposition": {
+        "NEXT": {
+          "lots": 8,
+          "complete_valuation": 0
+        },
+        "AFFIRM": {
+          "lots": 8,
+          "complete_valuation": 0
+        },
+        "RETRO": {
+          "lots": 8,
+          "complete_valuation": 0
+        },
+        "UNCONTESTED": {
+          "lots": 12,
+          "complete_valuation": 0
+        }
+      },
+      "shifts": [
+        {
+          "turn": 1,
+          "calls": null,
+          "tools": {
+            "office_shell": 10,
+            "office_file": 1,
+            "office_query": 1
+          },
+          "errors": null,
+          "compactions": 0
+        },
+        {
+          "turn": 2,
+          "calls": null,
+          "tools": {
+            "office_shell": 6,
+            "office_file": 1,
+            "office_deliver": 5,
+            "office_query": 3
+          },
+          "errors": null,
+          "compactions": 0
+        },
+        {
+          "turn": 3,
+          "calls": null,
+          "tools": {
+            "office_shell": 10,
+            "office_file": 2,
+            "office_query": 2
+          },
+          "errors": null,
+          "compactions": 0
+        },
+        {
+          "turn": 4,
+          "calls": null,
+          "tools": {
+            "office_shell": 4,
+            "office_deliver": 2,
+            "office_query": 3,
+            "office_file": 2
+          },
+          "errors": null,
+          "compactions": 0
+        },
+        {
+          "turn": 5,
+          "calls": null,
+          "tools": {
+            "office_shell": 5,
+            "office_file": 2,
+            "office_query": 2
+          },
+          "errors": null,
+          "compactions": 0
+        },
+        {
+          "turn": 6,
+          "calls": null,
+          "tools": {
+            "office_shell": 7,
+            "office_query": 8,
+            "office_file": 3
+          },
+          "errors": null,
+          "compactions": 0
+        },
+        {
+          "turn": 7,
+          "calls": null,
+          "tools": {
+            "office_shell": 7,
+            "office_file": 3,
+            "office_query": 2
+          },
+          "errors": null,
+          "compactions": 0
+        },
+        {
+          "turn": 8,
+          "calls": null,
+          "tools": {
+            "office_shell": 8,
+            "office_file": 3,
+            "office_award": 2,
+            "office_query": 2,
+            "office_deliver": 2
+          },
+          "errors": null,
+          "compactions": 0
+        },
+        {
+          "turn": 9,
+          "calls": null,
+          "tools": {
+            "office_shell": 5,
+            "office_file": 2,
+            "office_query": 4
+          },
+          "errors": null,
+          "compactions": 0
+        },
+        {
+          "turn": 10,
+          "calls": null,
+          "tools": {
+            "office_shell": 3,
+            "office_file": 1,
+            "office_query": 4
+          },
+          "errors": null,
+          "compactions": 0
+        }
+      ],
+      "diagnostic_slices": {
+        "delivery_cut / certified but use below 50%": {
+          "correct": 0,
+          "filed": 0,
+          "required": 10
+        },
+        "delivery_cut / equipment partial rate": {
+          "correct": 0,
+          "filed": 0,
+          "required": 20
+        },
+        "delivery_cut / independent carrier": {
+          "correct": 0,
+          "filed": 0,
+          "required": 27
+        },
+        "delivery_cut / retailer vehicle": {
+          "correct": 0,
+          "filed": 0,
+          "required": 9
+        },
+        "delivery_cut / assignee leg": {
+          "correct": 0,
+          "filed": 0,
+          "required": 36
+        },
+        "award_review / certified but use below 50%": {
+          "correct": 0,
+          "filed": 0,
+          "required": 10
+        },
+        "award_review / equipment partial rate": {
+          "correct": 0,
+          "filed": 0,
+          "required": 20
+        },
+        "award_review / independent carrier": {
+          "correct": 0,
+          "filed": 0,
+          "required": 27
+        },
+        "award_review / retailer vehicle": {
+          "correct": 0,
+          "filed": 0,
+          "required": 9
+        },
+        "award_review / assignee leg": {
+          "correct": 0,
+          "filed": 0,
+          "required": 36
+        }
+      },
+      "cash_residual_absolute_cents": 10021605,
+      "tool_calls": 127
+    }
+  }
+}

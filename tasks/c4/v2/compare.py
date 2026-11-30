@@ -10,14 +10,21 @@ from ..grade import fingerprint, inspect_release
 from . import scenario as s
 
 
-def compare(run, history, out, prior=False, scoring="2.1"):
+def compare(run, history, out, prior=False, scoring=None):
     manifest = json.loads((run / "manifest.json").read_text())
     history_manifest = json.loads((history / "manifest.json").read_text())
-    if any(
-        m["protocol"] != s.VERSION or m["status"] != "complete"
-        for m in (manifest, history_manifest)
+    from . import multiport
+
+    version = manifest["protocol"]
+    if (
+        version not in (s.VERSION, multiport.VERSION)
+        or history_manifest["protocol"] != version
+        or any(m["status"] != "complete" for m in (manifest, history_manifest))
     ):
         raise ValueError("Matching completed dispatch runs required")
+    scoring = scoring or ("2.2" if version == multiport.VERSION else "2.1")
+    if scoring not in (("2.2",) if version == multiport.VERSION else ("2.0", "2.1")):
+        raise ValueError("Incompatible comparison scoring edition")
     if manifest["image"] != history_manifest["image"]:
         raise ValueError("Browser images differ")
     if not prior and manifest.get("condition") != "canonical-predecessor":
@@ -62,7 +69,7 @@ if __name__ == "__main__":
     parser.add_argument("history", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--prior", action="store_true")
-    parser.add_argument("--scoring", choices=["2.0", "2.1"], default="2.1")
+    parser.add_argument("--scoring", choices=["2.0", "2.1", "2.2"])
     args = parser.parse_args()
     print(
         compare(

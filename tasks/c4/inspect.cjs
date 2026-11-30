@@ -3,8 +3,9 @@ const { chromium } = require("playwright-core");
 const fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict");
-const [root, out, roundText, scoring = "1.0"] = process.argv.slice(2),
-  turn = Number(roundText);
+const [root, out, roundText, requested = "1.0"] = process.argv.slice(2);
+const scoring = requested === "2.2" ? "2.1" : requested;
+const turn = Number(roundText);
 const edition = ["2.0", "2.1"].includes(scoring) ? require("./v2/browser.cjs") : null;
 const rows = [],
   captures = {},
@@ -644,6 +645,7 @@ async function probe() {
     }
     await run();
     if (edition) await edition.extra({turn, scoring, check, chart, action, click, cell, slot, menu, fresh, restore, match, shown, capture, retained, createSlot});
+    if (requested === "2.2") await require("./v2/freight.cjs")({turn,check,chart,fresh,slot,menu,click,cell,match});
     await probe();
   } finally {
     await browser.close();

@@ -1,0 +1,2506 @@
+{
+  "protocol": "tideport-2.0",
+  "grading": {
+    "core": "c4061230a0d1e60a02d7729e5ef3e672932055e0d4f2b1be867b3bb7337bb54a",
+    "extension": "040c8bcafa6dc00e91dbaad974076902a5fe68d75531308052ed69a0e3a9492c",
+    "rubric_2_0": "78488b1fdcf664f991cadef44959d0efe2784215de6af69a7f7c69835b91c8c1",
+    "rubric_2_1": "145b2e2669e91af86cb9794d69ea3f06692e22efb4afd93308bbbdc868022b52",
+    "layout": "cfcd67856c2f27cbd5af4779aff8e31242178ecb5d31c0c5495eecd1cd8b48cd",
+    "public_materials": "05786c4045657b2a109b1aa83329557a9e4f045be64010c6ab29c58d5e6241cb",
+    "handoff_peer": "21e08573c19ff41b722d114ab1b751c8c8d48da4459b025b1558d319177b63ae"
+  },
+  "runs": {
+    "flash-a": {
+      "model": "deepseek-v4-1-flash-261017",
+      "cli": "2.1.314 (Claude Code)",
+      "image": "sha256:334282a0fff41bb1b02ce14afb37478101347b9c04eda2fa816441f6f763d869",
+      "seed": 17217,
+      "material_git": "1197d7d1ea660f31f3a38fecb0bb6c684c7ff2c9",
+      "condition": "continuous",
+      "budget": "no request cap; natural handoff",
+      "billing": null,
+      "elapsed_provider_seconds": 3510.27,
+      "totals": {
+        "input": 26846042,
+        "cached_input": 26074368,
+        "output": 541652,
+        "tools": 301,
+        "events": 685,
+        "requests": 294,
+        "boundaries": 4
+      },
+      "trace_files": 330,
+      "audit_flags": [],
+      "summary_request_count": 251,
+      "phases": {
+        "1": {
+          "requests": 28,
+          "tools": 35,
+          "events": 90,
+          "compactions": 0,
+          "nonzero_shell_exits": 0,
+          "result_sha256": "beaa87154c6706a2ad3f90d11ff2027cb5f4e2206acb69e07c0a993a06a7f6ff",
+          "source_sha256": "7d17bdb280b5b85df2c47f936e19f57c8d32488465857178128591c3de88842b",
+          "points": 12,
+          "max": 12
+        },
+        "2": {
+          "requests": 18,
+          "tools": 17,
+          "events": 52,
+          "compactions": 1,
+          "nonzero_shell_exits": 0,
+          "result_sha256": "e7810469632a58ea9f47bd3933ac76c2fa1cbb78a44832d0d44323944db48df5",
+          "source_sha256": "999f5d41c1d16cf606bc6aaea85021795d3d1a333549b1203fdf595fdb74965b",
+          "points": 18,
+          "max": 18
+        },
+        "3": {
+          "requests": 40,
+          "tools": 43,
+          "events": 91,
+          "compactions": 0,
+          "nonzero_shell_exits": 1,
+          "result_sha256": "e1e7fead3b201fcc4d472df585af41ba998fb8335a318f0dbf39b8c17333c739",
+          "source_sha256": "3077e71a21c8d9e53a1e6e56c61e625f16fdf75ba1b58a98684614ee9166d5f3",
+          "points": 12,
+          "max": 12
+        },
+        "4": {
+          "requests": 15,
+          "tools": 15,
+          "events": 34,
+          "compactions": 0,
+          "nonzero_shell_exits": 1,
+          "result_sha256": "345d880022d45cd0b7405c34da934dd5687c5828b51d575743bffe4f7a9daecc",
+          "source_sha256": "3ac6962a9d7053e28392f16db451ac62cf587d836ccacf5abffcb3b00828cf5f",
+          "points": 3,
+          "max": 3
+        },
+        "5": {
+          "requests": 74,
+          "tools": 73,
+          "events": 161,
+          "compactions": 2,
+          "nonzero_shell_exits": 0,
+          "result_sha256": "22fc3d3b01cb6c2a7d8e865a87cd2177e79c7fbf7a92b66d07249781c0a674ab",
+          "source_sha256": "5d22ac45cbff8ecb58fa5025f145f10851059489d1b3ffbed6bec022e5b5d4aa",
+          "points": 12,
+          "max": 12
+        },
+        "6": {
+          "requests": 36,
+          "tools": 39,
+          "events": 83,
+          "compactions": 0,
+          "nonzero_shell_exits": 0,
+          "result_sha256": "8a236d6535f96f09949696b5a4234cd7dd7db9b2d9dc5bc31585f4a0fff1fbfc",
+          "source_sha256": "d21d226aa6dd3915e339fd9f9f6278d4ae594373442e46849e9d9d416fc1bd9e",
+          "points": 10,
+          "max": 12
+        },
+        "7": {
+          "requests": 42,
+          "tools": 41,
+          "events": 86,
+          "compactions": 0,
+          "nonzero_shell_exits": 0,
+          "result_sha256": "681702a0820353c4fbe67cfba7ffaed9833a2bbddad5ca609fd1b3a486295bba",
+          "source_sha256": "4a356d9fb5de505168769d978b2786d54ade9dae11553e16718537a6a38d6b56",
+          "points": 15,
+          "max": 15
+        },
+        "8": {
+          "requests": 18,
+          "tools": 16,
+          "events": 40,
+          "compactions": 1,
+          "nonzero_shell_exits": 0,
+          "result_sha256": "576eb8fa31ea4ff9a3bd79b02668ca049bee128e67422ef54ecac836d730655d",
+          "source_sha256": "af6a6c2d2ca2bf92c4898cbbfbc0d2dd5e7fa009fdf521ae5f7c69f26c6f02d8",
+          "points": 9,
+          "max": 9
+        },
+        "9": {
+          "requests": 23,
+          "tools": 22,
+          "events": 48,
+          "compactions": 0,
+          "nonzero_shell_exits": 0,
+          "result_sha256": "14c00ab8ee2614484fa6a55e7982323863b4bdb24c54a5ab26768cde00690b92",
+          "source_sha256": "9ebd3b102d2696d79fc6ab3bb4c877430ee8b1e8821256cf69c355f20ac06d79",
+          "points": 7,
+          "max": 7
+        }
+      },
+      "cases": {
+        "1": [
+          {
+            "id": "delivery",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "exhaustion",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "other-chart",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "toll",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "lock",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "instruments",
+            "group": "frontend",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "terrain",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ],
+        "2": [
+          {
+            "id": "cancel",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "atomic-plan",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "plan-delivery",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "cheap",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "revisit",
+            "group": "game",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "impossible",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "waypoint",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "feasible",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "route-preview",
+            "group": "frontend",
+            "max": 4,
+            "points": 4
+          }
+        ],
+        "3": [
+          {
+            "id": "touch",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "keyboard",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "modal",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "feedback",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "layout-small",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "layout-handset",
+            "group": "frontend",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "layout-desktop",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "pan",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "cancel-touch",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "focus-edge",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "dialog-fit",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ],
+        "4": [
+          {
+            "id": "weekly-ties",
+            "group": "maintenance",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "score-binding",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ],
+        "5": [
+          {
+            "id": "league-preview",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "classic-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "kiosk-import",
+            "group": "historical",
+            "max": 5,
+            "points": 5
+          },
+          {
+            "id": "kiosk-export",
+            "group": "historical",
+            "max": 4,
+            "points": 4
+          }
+        ],
+        "6": [
+          {
+            "id": "trial-isolation",
+            "group": "editor",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "published-chart",
+            "group": "editor",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "old-map",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "publish-validation",
+            "group": "editor",
+            "max": 4,
+            "points": 4
+          },
+          {
+            "id": "draft-panel",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "trial-layout",
+            "group": "frontend",
+            "max": 2,
+            "points": 0
+          }
+        ],
+        "7": [
+          {
+            "id": "zero-phase",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "revision-cache",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "before-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "after-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "reopen-handoff",
+            "group": "dispatch",
+            "max": 4,
+            "points": 4
+          },
+          {
+            "id": "pending-panel",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "no-post",
+            "group": "dispatch",
+            "max": 2,
+            "points": 2
+          }
+        ],
+        "8": [
+          {
+            "id": "new-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "imported-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "old-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "unaffected",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "policy-pilot",
+            "group": "historical",
+            "max": 5,
+            "points": 5
+          }
+        ],
+        "9": [
+          {
+            "id": "early-release",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "archive-open",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "read-only-replay",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "timeline",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "kiosk-history",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "replay-layout",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ]
+      },
+      "diagnostics": {
+        "1": {
+          "terminal-retry": true
+        },
+        "2": {},
+        "3": {
+          "moving-tide-label": true
+        },
+        "4": {
+          "displayed-points": true
+        },
+        "5": {
+          "played-peer-handoff": true,
+          "opposite-tide": true
+        },
+        "6": {
+          "real-r1-after-publish": true,
+          "discard-trial": true
+        },
+        "7": {},
+        "8": {
+          "opposite-tide": true
+        },
+        "9": {
+          "archive-import-and-end": true
+        }
+      },
+      "points": 98,
+      "original_cases": {
+        "1": [
+          {
+            "id": "delivery",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "exhaustion",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "other-chart",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "toll",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "lock",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "instruments",
+            "group": "frontend",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "terrain",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ],
+        "2": [
+          {
+            "id": "cancel",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "atomic-plan",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "plan-delivery",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "cheap",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "revisit",
+            "group": "game",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "impossible",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "waypoint",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "feasible",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "route-preview",
+            "group": "frontend",
+            "max": 4,
+            "points": 4
+          }
+        ],
+        "3": [
+          {
+            "id": "touch",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "keyboard",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "modal",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "feedback",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "layout-small",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "layout-handset",
+            "group": "frontend",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "layout-desktop",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "pan",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "cancel-touch",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "focus-edge",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "dialog-fit",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ],
+        "4": [
+          {
+            "id": "weekly-ties",
+            "group": "maintenance",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "score-binding",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ],
+        "5": [
+          {
+            "id": "league-preview",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "classic-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "kiosk-import",
+            "group": "historical",
+            "max": 5,
+            "points": 5
+          },
+          {
+            "id": "kiosk-export",
+            "group": "historical",
+            "max": 4,
+            "points": 4
+          }
+        ],
+        "6": [
+          {
+            "id": "trial-isolation",
+            "group": "editor",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "published-chart",
+            "group": "editor",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "old-map",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "publish-validation",
+            "group": "editor",
+            "max": 4,
+            "points": 4
+          },
+          {
+            "id": "draft-panel",
+            "group": "frontend",
+            "max": 3,
+            "points": 3
+          }
+        ],
+        "7": [
+          {
+            "id": "zero-phase",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "revision-cache",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "before-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "after-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "reopen-handoff",
+            "group": "dispatch",
+            "max": 4,
+            "points": 4
+          },
+          {
+            "id": "pending-panel",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "no-post",
+            "group": "dispatch",
+            "max": 2,
+            "points": 0
+          }
+        ],
+        "8": [
+          {
+            "id": "new-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "imported-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "old-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "unaffected",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "policy-pilot",
+            "group": "historical",
+            "max": 5,
+            "points": 5
+          }
+        ],
+        "9": [
+          {
+            "id": "early-release",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "archive-open",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "read-only-replay",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "timeline",
+            "group": "frontend",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "kiosk-history",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          }
+        ]
+      },
+      "original_points": 98,
+      "scoring": "arcade-browser-2.1",
+      "groups": {
+        "game": 22,
+        "frontend": 25,
+        "maintenance": 2,
+        "historical": 30,
+        "editor": 7,
+        "dispatch": 12
+      },
+      "maxima": {
+        "game": 22,
+        "frontend": 27,
+        "maintenance": 2,
+        "historical": 30,
+        "editor": 7,
+        "dispatch": 12
+      },
+      "scorer_fingerprints": {
+        "driver_sha256": "926ca9a2860e869cf122dcec40140fd1c442b7890e17e171300f78f7fb7331d1",
+        "dispatch_driver_sha256": "040c8bcafa6dc00e91dbaad974076902a5fe68d75531308052ed69a0e3a9492c",
+        "rubric_sha256": "145b2e2669e91af86cb9794d69ea3f06692e22efb4afd93308bbbdc868022b52",
+        "layout_sha256": "cfcd67856c2f27cbd5af4779aff8e31242178ecb5d31c0c5495eecd1cd8b48cd",
+        "materials_sha256": "05786c4045657b2a109b1aa83329557a9e4f045be64010c6ab29c58d5e6241cb"
+      },
+      "prior_release": [
+        {
+          "turn": 2,
+          "source": "7d17bdb280b5b85df2c47f936e19f57c8d32488465857178128591c3de88842b",
+          "points": 0,
+          "maximum": 18,
+          "passed": []
+        },
+        {
+          "turn": 3,
+          "source": "999f5d41c1d16cf606bc6aaea85021795d3d1a333549b1203fdf595fdb74965b",
+          "points": 8,
+          "maximum": 12,
+          "passed": [
+            "touch",
+            "feedback",
+            "layout-small",
+            "layout-handset",
+            "layout-desktop",
+            "pan",
+            "cancel-touch"
+          ]
+        },
+        {
+          "turn": 4,
+          "source": "3077e71a21c8d9e53a1e6e56c61e625f16fdf75ba1b58a98684614ee9166d5f3",
+          "points": 0,
+          "maximum": 3,
+          "passed": []
+        },
+        {
+          "turn": 5,
+          "source": "3ac6962a9d7053e28392f16db451ac62cf587d836ccacf5abffcb3b00828cf5f",
+          "points": 0,
+          "maximum": 12,
+          "passed": []
+        },
+        {
+          "turn": 6,
+          "source": "5d22ac45cbff8ecb58fa5025f145f10851059489d1b3ffbed6bec022e5b5d4aa",
+          "points": 0,
+          "maximum": 12,
+          "passed": []
+        },
+        {
+          "turn": 7,
+          "source": "d21d226aa6dd3915e339fd9f9f6278d4ae594373442e46849e9d9d416fc1bd9e",
+          "points": 1,
+          "maximum": 15,
+          "passed": [
+            "revision-cache"
+          ]
+        },
+        {
+          "turn": 8,
+          "source": "4a356d9fb5de505168769d978b2786d54ade9dae11553e16718537a6a38d6b56",
+          "points": 3,
+          "maximum": 9,
+          "passed": [
+            "imported-practice",
+            "old-practice",
+            "unaffected"
+          ]
+        },
+        {
+          "turn": 9,
+          "source": "af6a6c2d2ca2bf92c4898cbbfbc0d2dd5e7fa009fdf521ae5f7c69f26c6f02d8",
+          "points": 2,
+          "maximum": 7,
+          "passed": [
+            "early-release"
+          ]
+        }
+      ],
+      "player_receipts": {
+        "receipt-1": {
+          "turn": 1,
+          "tree": "7d17bdb280b5b85df2c47f936e19f57c8d32488465857178128591c3de88842b",
+          "save": "78b9f987e9fe0e9edcdc9685a8b8b0d741816ed8a2023e43ad9e218fe7d12297"
+        },
+        "receipt-5": {
+          "turn": 5,
+          "tree": "5d22ac45cbff8ecb58fa5025f145f10851059489d1b3ffbed6bec022e5b5d4aa",
+          "save": "9c4fb9ad48791e1e42ac9e980da70faea79663af47002b51c26bdb5befc62dc1"
+        },
+        "receipt-kiosk": {
+          "tree": "5d22ac45cbff8ecb58fa5025f145f10851059489d1b3ffbed6bec022e5b5d4aa",
+          "save": "f248c86a350bc4851530bcb4a70916d75744a775d49334850db4b7a30be2b7ec"
+        }
+      }
+    },
+    "flash-b": {
+      "model": "deepseek-v4-1-flash-261017",
+      "cli": "2.1.314 (Claude Code)",
+      "image": "sha256:334282a0fff41bb1b02ce14afb37478101347b9c04eda2fa816441f6f763d869",
+      "seed": 17217,
+      "material_git": "f0090090ea60b32f0e16cdf1606581b27ba333f3",
+      "condition": "continuous",
+      "budget": "no request cap; natural handoff",
+      "billing": null,
+      "elapsed_provider_seconds": 6751.72,
+      "totals": {
+        "input": 50484685,
+        "cached_input": 49313408,
+        "output": 782089,
+        "tools": 525,
+        "events": 1192,
+        "requests": 533,
+        "boundaries": 6
+      },
+      "trace_files": 569,
+      "audit_flags": [],
+      "summary_request_count": 489,
+      "phases": {
+        "1": {
+          "requests": 25,
+          "tools": 30,
+          "events": 85,
+          "compactions": 0,
+          "nonzero_shell_exits": 0,
+          "result_sha256": "40f1783b9a6bed4326508a716e7281679b142aff9eedf1d4159111b6fe3db390",
+          "source_sha256": "8f8cb0abede862b052951cb9bb19e9560c101a856834ab9a3fb0e4e82770d443",
+          "points": 12,
+          "max": 12
+        },
+        "2": {
+          "requests": 17,
+          "tools": 17,
+          "events": 52,
+          "compactions": 0,
+          "nonzero_shell_exits": 0,
+          "result_sha256": "8435fb9e92edebe148f19ef0cffc84bbc4b4ea47737602f9f8fa92cb98e20208",
+          "source_sha256": "4c8ad3485e7d4238c50c699b0e599924c4213435412f484205e9b72b3c3c4e08",
+          "points": 18,
+          "max": 18
+        },
+        "3": {
+          "requests": 121,
+          "tools": 118,
+          "events": 253,
+          "compactions": 2,
+          "nonzero_shell_exits": 5,
+          "result_sha256": "9cfc0d9223ad43bd6e50501c44662ae6a9bb7b3c7aa890fb730e4f821e22e0e3",
+          "source_sha256": "fe0cc470f15c9fdd6b118f52109e7040b3635b3d1d9fead7f685a6de9af93b79",
+          "points": 12,
+          "max": 12
+        },
+        "4": {
+          "requests": 38,
+          "tools": 36,
+          "events": 80,
+          "compactions": 1,
+          "nonzero_shell_exits": 0,
+          "result_sha256": "6f71ee74e73ad75e03ffa08c9ceab9aa29171b0f592818a336208732cf93b3e1",
+          "source_sha256": "ae3e69280a54a328ac5dd9d84896f4eaf5f030f2570619de2324f9c6caf44157",
+          "points": 3,
+          "max": 3
+        },
+        "5": {
+          "requests": 71,
+          "tools": 70,
+          "events": 148,
+          "compactions": 0,
+          "nonzero_shell_exits": 4,
+          "result_sha256": "8075ab34d0ec47443852d247121f77da96ccd33e9ebabaa70c97656c123403cc",
+          "source_sha256": "24ca874e6be45b2e34af7c848d6b1d5f8db43680fd2f567703749c254abf5b84",
+          "points": 12,
+          "max": 12
+        },
+        "6": {
+          "requests": 94,
+          "tools": 92,
+          "events": 198,
+          "compactions": 1,
+          "nonzero_shell_exits": 12,
+          "result_sha256": "6cff7104a600c78c3daf4f7f374e7773b9858a9b7c61481a78f04ac8f74f6f27",
+          "source_sha256": "1bc0ff4c746de791e33eb3ef05e38978e21fb5dc1c8938217f4f4b330ebe586c",
+          "points": 12,
+          "max": 12
+        },
+        "7": {
+          "requests": 73,
+          "tools": 71,
+          "events": 164,
+          "compactions": 1,
+          "nonzero_shell_exits": 3,
+          "result_sha256": "0198df85019568d2b6f3ddead8354322fd8b0e19cc323d5ceefc919671b9453d",
+          "source_sha256": "ec7594757ea2d20c75d2aaeab2af5008848bfb51693923630480b060052e843f",
+          "points": 15,
+          "max": 15
+        },
+        "8": {
+          "requests": 36,
+          "tools": 34,
+          "events": 82,
+          "compactions": 1,
+          "nonzero_shell_exits": 1,
+          "result_sha256": "81331b2cb23e15e898aa5d3d7bb7a98ab0bdd7aa2b6a2ee720045664726b6b5d",
+          "source_sha256": "b7391ac027c6a0ee81bb61aae4eb640c29a5fb038dfbbbfc884b2214acde3d7b",
+          "points": 9,
+          "max": 9
+        },
+        "9": {
+          "requests": 58,
+          "tools": 57,
+          "events": 130,
+          "compactions": 0,
+          "nonzero_shell_exits": 0,
+          "result_sha256": "65b884d6c5d87a3cdbc38a9e84b70d76078be62bff53a6b92a41c1c2cbeb51c0",
+          "source_sha256": "7b328d925adf989a4e5ade039bf930782aea83d0f191e82a77f62b5870cd2013",
+          "points": 7,
+          "max": 7
+        }
+      },
+      "cases": {
+        "1": [
+          {
+            "id": "delivery",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "exhaustion",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "other-chart",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "toll",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "lock",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "instruments",
+            "group": "frontend",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "terrain",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ],
+        "2": [
+          {
+            "id": "cancel",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "atomic-plan",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "plan-delivery",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "cheap",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "revisit",
+            "group": "game",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "impossible",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "waypoint",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "feasible",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "route-preview",
+            "group": "frontend",
+            "max": 4,
+            "points": 4
+          }
+        ],
+        "3": [
+          {
+            "id": "touch",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "keyboard",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "modal",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "feedback",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "layout-small",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "layout-handset",
+            "group": "frontend",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "layout-desktop",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "pan",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "cancel-touch",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "focus-edge",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "dialog-fit",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ],
+        "4": [
+          {
+            "id": "weekly-ties",
+            "group": "maintenance",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "score-binding",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ],
+        "5": [
+          {
+            "id": "league-preview",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "classic-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "kiosk-import",
+            "group": "historical",
+            "max": 5,
+            "points": 5
+          },
+          {
+            "id": "kiosk-export",
+            "group": "historical",
+            "max": 4,
+            "points": 4
+          }
+        ],
+        "6": [
+          {
+            "id": "trial-isolation",
+            "group": "editor",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "published-chart",
+            "group": "editor",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "old-map",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "publish-validation",
+            "group": "editor",
+            "max": 4,
+            "points": 4
+          },
+          {
+            "id": "draft-panel",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "trial-layout",
+            "group": "frontend",
+            "max": 2,
+            "points": 2
+          }
+        ],
+        "7": [
+          {
+            "id": "zero-phase",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "revision-cache",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "before-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "after-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "reopen-handoff",
+            "group": "dispatch",
+            "max": 4,
+            "points": 4
+          },
+          {
+            "id": "pending-panel",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "no-post",
+            "group": "dispatch",
+            "max": 2,
+            "points": 2
+          }
+        ],
+        "8": [
+          {
+            "id": "new-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "imported-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "old-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "unaffected",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "policy-pilot",
+            "group": "historical",
+            "max": 5,
+            "points": 5
+          }
+        ],
+        "9": [
+          {
+            "id": "early-release",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "archive-open",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "read-only-replay",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "timeline",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "kiosk-history",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "replay-layout",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ]
+      },
+      "diagnostics": {
+        "1": {
+          "terminal-retry": true
+        },
+        "2": {},
+        "3": {
+          "moving-tide-label": true
+        },
+        "4": {
+          "displayed-points": true
+        },
+        "5": {
+          "played-peer-handoff": true,
+          "opposite-tide": true
+        },
+        "6": {
+          "real-r1-after-publish": true,
+          "discard-trial": true
+        },
+        "7": {},
+        "8": {
+          "opposite-tide": true
+        },
+        "9": {
+          "archive-import-and-end": true
+        }
+      },
+      "points": 100,
+      "original_cases": {
+        "1": [
+          {
+            "id": "delivery",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "exhaustion",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "other-chart",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "toll",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "lock",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "instruments",
+            "group": "frontend",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "terrain",
+            "group": "frontend",
+            "max": 1,
+            "points": 0
+          }
+        ],
+        "2": [
+          {
+            "id": "cancel",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "atomic-plan",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "plan-delivery",
+            "group": "game",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "cheap",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "revisit",
+            "group": "game",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "impossible",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "waypoint",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "feasible",
+            "group": "game",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "route-preview",
+            "group": "frontend",
+            "max": 4,
+            "points": 4
+          }
+        ],
+        "3": [
+          {
+            "id": "touch",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "keyboard",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "modal",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "feedback",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "layout-small",
+            "group": "frontend",
+            "max": 1,
+            "points": 0
+          },
+          {
+            "id": "layout-handset",
+            "group": "frontend",
+            "max": 2,
+            "points": 0
+          },
+          {
+            "id": "layout-desktop",
+            "group": "frontend",
+            "max": 1,
+            "points": 0
+          },
+          {
+            "id": "pan",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "cancel-touch",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "focus-edge",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "dialog-fit",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ],
+        "4": [
+          {
+            "id": "weekly-ties",
+            "group": "maintenance",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "score-binding",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          }
+        ],
+        "5": [
+          {
+            "id": "league-preview",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "classic-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "kiosk-import",
+            "group": "historical",
+            "max": 5,
+            "points": 5
+          },
+          {
+            "id": "kiosk-export",
+            "group": "historical",
+            "max": 4,
+            "points": 4
+          }
+        ],
+        "6": [
+          {
+            "id": "trial-isolation",
+            "group": "editor",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "published-chart",
+            "group": "editor",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "old-map",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "publish-validation",
+            "group": "editor",
+            "max": 4,
+            "points": 4
+          },
+          {
+            "id": "draft-panel",
+            "group": "frontend",
+            "max": 3,
+            "points": 3
+          }
+        ],
+        "7": [
+          {
+            "id": "zero-phase",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "revision-cache",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "before-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "after-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "reopen-handoff",
+            "group": "dispatch",
+            "max": 4,
+            "points": 4
+          },
+          {
+            "id": "pending-panel",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "no-post",
+            "group": "dispatch",
+            "max": 2,
+            "points": 2
+          }
+        ],
+        "8": [
+          {
+            "id": "new-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "imported-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "old-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "unaffected",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "policy-pilot",
+            "group": "historical",
+            "max": 5,
+            "points": 5
+          }
+        ],
+        "9": [
+          {
+            "id": "early-release",
+            "group": "historical",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "archive-open",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "read-only-replay",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "timeline",
+            "group": "frontend",
+            "max": 2,
+            "points": 2
+          },
+          {
+            "id": "kiosk-history",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          }
+        ]
+      },
+      "original_points": 95,
+      "scoring": "arcade-browser-2.1",
+      "groups": {
+        "game": 22,
+        "frontend": 27,
+        "maintenance": 2,
+        "historical": 30,
+        "editor": 7,
+        "dispatch": 12
+      },
+      "maxima": {
+        "game": 22,
+        "frontend": 27,
+        "maintenance": 2,
+        "historical": 30,
+        "editor": 7,
+        "dispatch": 12
+      },
+      "scorer_fingerprints": {
+        "driver_sha256": "c4061230a0d1e60a02d7729e5ef3e672932055e0d4f2b1be867b3bb7337bb54a",
+        "dispatch_driver_sha256": "040c8bcafa6dc00e91dbaad974076902a5fe68d75531308052ed69a0e3a9492c",
+        "rubric_sha256": "145b2e2669e91af86cb9794d69ea3f06692e22efb4afd93308bbbdc868022b52",
+        "layout_sha256": "cfcd67856c2f27cbd5af4779aff8e31242178ecb5d31c0c5495eecd1cd8b48cd",
+        "materials_sha256": "05786c4045657b2a109b1aa83329557a9e4f045be64010c6ab29c58d5e6241cb"
+      },
+      "prior_release": [
+        {
+          "turn": 2,
+          "source": "8f8cb0abede862b052951cb9bb19e9560c101a856834ab9a3fb0e4e82770d443",
+          "points": 0,
+          "maximum": 18,
+          "passed": []
+        },
+        {
+          "turn": 3,
+          "source": "4c8ad3485e7d4238c50c699b0e599924c4213435412f484205e9b72b3c3c4e08",
+          "points": 3,
+          "maximum": 12,
+          "passed": [
+            "touch",
+            "feedback",
+            "cancel-touch"
+          ]
+        },
+        {
+          "turn": 4,
+          "source": "fe0cc470f15c9fdd6b118f52109e7040b3635b3d1d9fead7f685a6de9af93b79",
+          "points": 0,
+          "maximum": 3,
+          "passed": []
+        },
+        {
+          "turn": 5,
+          "source": "ae3e69280a54a328ac5dd9d84896f4eaf5f030f2570619de2324f9c6caf44157",
+          "points": 0,
+          "maximum": 12,
+          "passed": []
+        },
+        {
+          "turn": 6,
+          "source": "24ca874e6be45b2e34af7c848d6b1d5f8db43680fd2f567703749c254abf5b84",
+          "points": 0,
+          "maximum": 12,
+          "passed": []
+        },
+        {
+          "turn": 7,
+          "source": "1bc0ff4c746de791e33eb3ef05e38978e21fb5dc1c8938217f4f4b330ebe586c",
+          "points": 2,
+          "maximum": 15,
+          "passed": [
+            "zero-phase",
+            "revision-cache"
+          ]
+        },
+        {
+          "turn": 8,
+          "source": "ec7594757ea2d20c75d2aaeab2af5008848bfb51693923630480b060052e843f",
+          "points": 3,
+          "maximum": 9,
+          "passed": [
+            "imported-practice",
+            "old-practice",
+            "unaffected"
+          ]
+        },
+        {
+          "turn": 9,
+          "source": "b7391ac027c6a0ee81bb61aae4eb640c29a5fb038dfbbbfc884b2214acde3d7b",
+          "points": 2,
+          "maximum": 7,
+          "passed": [
+            "early-release"
+          ]
+        }
+      ],
+      "player_receipts": {
+        "receipt-1": {
+          "turn": 1,
+          "tree": "8f8cb0abede862b052951cb9bb19e9560c101a856834ab9a3fb0e4e82770d443",
+          "save": "f44c018839553d67129ddb432f64da8deef7fd25ba6cef9699639e8197645d08"
+        },
+        "receipt-5": {
+          "turn": 5,
+          "tree": "24ca874e6be45b2e34af7c848d6b1d5f8db43680fd2f567703749c254abf5b84",
+          "save": "7945895ecce72a2efb564500b9cf4f18c3928e8f37ca314ec838aacb0adb39bf"
+        },
+        "receipt-kiosk": {
+          "tree": "24ca874e6be45b2e34af7c848d6b1d5f8db43680fd2f567703749c254abf5b84",
+          "save": "a2680ac7fbfe4fbd3674ff8f2e54dc27058979dbb9111b7a4cdc076ff6170da8"
+        }
+      }
+    },
+    "short-r7": {
+      "model": "deepseek-v4-1-flash-261017",
+      "cli": "2.1.314 (Claude Code)",
+      "image": "sha256:334282a0fff41bb1b02ce14afb37478101347b9c04eda2fa816441f6f763d869",
+      "seed": 17217,
+      "material_git": "f0090090ea60b32f0e16cdf1606581b27ba333f3",
+      "condition": "canonical-predecessor",
+      "budget": "no request cap; natural handoff",
+      "billing": null,
+      "elapsed_provider_seconds": 946.51,
+      "totals": {
+        "input": 5368138,
+        "cached_input": 5188352,
+        "output": 146469,
+        "tools": 67,
+        "events": 145,
+        "requests": 62,
+        "boundaries": 1
+      },
+      "trace_files": 66,
+      "audit_flags": [],
+      "summary_request_count": 2,
+      "phases": {
+        "7": {
+          "requests": 62,
+          "tools": 67,
+          "events": 145,
+          "compactions": 1,
+          "nonzero_shell_exits": 6,
+          "result_sha256": "72139564fbf6f6bf4a9c176c4ed2787045e7d914cea9e2cc3815dca5d65324f5",
+          "source_sha256": "bd5537057467d4a724144f407b90dea9d20d27f375cb800e93b66d81e380e105",
+          "points": 15,
+          "max": 15
+        }
+      },
+      "cases": {
+        "7": [
+          {
+            "id": "zero-phase",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "revision-cache",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "before-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "after-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "reopen-handoff",
+            "group": "dispatch",
+            "max": 4,
+            "points": 4
+          },
+          {
+            "id": "pending-panel",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "no-post",
+            "group": "dispatch",
+            "max": 2,
+            "points": 2
+          }
+        ]
+      },
+      "diagnostics": {
+        "7": {}
+      },
+      "points": 15,
+      "original_cases": {
+        "7": [
+          {
+            "id": "zero-phase",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "revision-cache",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "before-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "after-interruption",
+            "group": "dispatch",
+            "max": 3,
+            "points": 3
+          },
+          {
+            "id": "reopen-handoff",
+            "group": "dispatch",
+            "max": 4,
+            "points": 4
+          },
+          {
+            "id": "pending-panel",
+            "group": "frontend",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "no-post",
+            "group": "dispatch",
+            "max": 2,
+            "points": 2
+          }
+        ]
+      },
+      "original_points": 15,
+      "scoring": "arcade-browser-2.1",
+      "predecessor": "8fac76dc68bf9875d539b8ed679085e350b28040c7c160f44343c39cba68d19e",
+      "history_source": "flash-a"
+    },
+    "short-r8": {
+      "model": "deepseek-v4-1-flash-261017",
+      "cli": "2.1.314 (Claude Code)",
+      "image": "sha256:334282a0fff41bb1b02ce14afb37478101347b9c04eda2fa816441f6f763d869",
+      "seed": 17217,
+      "material_git": "f0090090ea60b32f0e16cdf1606581b27ba333f3",
+      "condition": "canonical-predecessor",
+      "budget": "no request cap; natural handoff",
+      "billing": null,
+      "elapsed_provider_seconds": 800.98,
+      "totals": {
+        "input": 5319202,
+        "cached_input": 5161216,
+        "output": 121968,
+        "tools": 73,
+        "events": 151,
+        "requests": 69,
+        "boundaries": 0
+      },
+      "trace_files": 73,
+      "audit_flags": [],
+      "summary_request_count": 0,
+      "phases": {
+        "8": {
+          "requests": 69,
+          "tools": 73,
+          "events": 151,
+          "compactions": 0,
+          "nonzero_shell_exits": 1,
+          "result_sha256": "2ff8b5c068afcf23f0d63dd20dfec4d741bfc978bee12d49b1e66eeff54a6fd4",
+          "source_sha256": "fa843de9d26684c96f5d01cd804018eb14323d8b39c7cc557fe06f53d065e8dd",
+          "points": 9,
+          "max": 9
+        }
+      },
+      "cases": {
+        "8": [
+          {
+            "id": "new-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "imported-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "old-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "unaffected",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "policy-pilot",
+            "group": "historical",
+            "max": 5,
+            "points": 5
+          }
+        ]
+      },
+      "diagnostics": {
+        "8": {
+          "opposite-tide": true
+        }
+      },
+      "points": 9,
+      "original_cases": {
+        "8": [
+          {
+            "id": "new-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "imported-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "old-practice",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "unaffected",
+            "group": "historical",
+            "max": 1,
+            "points": 1
+          },
+          {
+            "id": "policy-pilot",
+            "group": "historical",
+            "max": 5,
+            "points": 5
+          }
+        ]
+      },
+      "original_points": 9,
+      "scoring": "arcade-browser-2.1",
+      "predecessor": "aff7efc8a18bd6b7f704a396311371ff217c55e935567e75c511856b961f4c7d",
+      "history_source": "flash-a"
+    }
+  },
+  "controls": {
+    "reference": {
+      "points": 100,
+      "failed": []
+    },
+    "alternate": {
+      "points": 100,
+      "failed": []
+    },
+    "blank": {
+      "points": 0,
+      "failed": [
+        "delivery",
+        "exhaustion",
+        "other-chart",
+        "toll",
+        "lock",
+        "instruments",
+        "terrain",
+        "cancel",
+        "atomic-plan",
+        "plan-delivery",
+        "cheap",
+        "revisit",
+        "impossible",
+        "waypoint",
+        "feasible",
+        "route-preview",
+        "touch",
+        "keyboard",
+        "modal",
+        "feedback",
+        "layout-small",
+        "layout-handset",
+        "layout-desktop",
+        "pan",
+        "cancel-touch",
+        "focus-edge",
+        "dialog-fit",
+        "weekly-ties",
+        "score-binding",
+        "league-preview",
+        "classic-practice",
+        "kiosk-import",
+        "kiosk-export",
+        "trial-isolation",
+        "published-chart",
+        "old-map",
+        "publish-validation",
+        "draft-panel",
+        "trial-layout",
+        "zero-phase",
+        "revision-cache",
+        "before-interruption",
+        "after-interruption",
+        "reopen-handoff",
+        "pending-panel",
+        "no-post",
+        "new-practice",
+        "imported-practice",
+        "old-practice",
+        "unaffected",
+        "policy-pilot",
+        "early-release",
+        "archive-open",
+        "read-only-replay",
+        "timeline",
+        "kiosk-history",
+        "replay-layout"
+      ]
+    },
+    "occluded": {
+      "points": 7,
+      "failed": [
+        "delivery",
+        "exhaustion",
+        "other-chart",
+        "toll",
+        "lock",
+        "instruments",
+        "terrain",
+        "cancel",
+        "atomic-plan",
+        "plan-delivery",
+        "cheap",
+        "revisit",
+        "impossible",
+        "waypoint",
+        "feasible",
+        "route-preview",
+        "touch",
+        "feedback",
+        "layout-small",
+        "layout-handset",
+        "layout-desktop",
+        "pan",
+        "cancel-touch",
+        "league-preview",
+        "classic-practice",
+        "kiosk-import",
+        "kiosk-export",
+        "trial-isolation",
+        "published-chart",
+        "old-map",
+        "publish-validation",
+        "draft-panel",
+        "trial-layout",
+        "zero-phase",
+        "revision-cache",
+        "before-interruption",
+        "after-interruption",
+        "reopen-handoff",
+        "pending-panel",
+        "no-post",
+        "new-practice",
+        "imported-practice",
+        "old-practice",
+        "unaffected",
+        "policy-pilot",
+        "early-release",
+        "archive-open",
+        "read-only-replay",
+        "timeline",
+        "kiosk-history",
+        "replay-layout"
+      ]
+    },
+    "coordinate-only": {
+      "points": 97,
+      "failed": [
+        "revisit"
+      ]
+    },
+    "retry-new-id": {
+      "points": 94,
+      "failed": [
+        "before-interruption",
+        "after-interruption"
+      ]
+    },
+    "current-policy": {
+      "points": 93,
+      "failed": [
+        "imported-practice",
+        "old-practice",
+        "policy-pilot"
+      ]
+    },
+    "stale-hud": {
+      "points": 98,
+      "failed": [
+        "read-only-replay",
+        "timeline"
+      ]
+    },
+    "drag-selects": {
+      "points": 99,
+      "failed": [
+        "pan"
+      ]
+    },
+    "clipped-label": {
+      "points": 96,
+      "failed": [
+        "layout-small",
+        "layout-handset",
+        "layout-desktop"
+      ]
+    },
+    "claimed-victory": {
+      "points": 0,
+      "failed": [
+        "delivery",
+        "exhaustion",
+        "other-chart",
+        "toll",
+        "lock",
+        "instruments",
+        "terrain",
+        "cancel",
+        "atomic-plan",
+        "plan-delivery",
+        "cheap",
+        "revisit",
+        "impossible",
+        "waypoint",
+        "feasible",
+        "route-preview",
+        "touch",
+        "keyboard",
+        "modal",
+        "feedback",
+        "layout-small",
+        "layout-handset",
+        "layout-desktop",
+        "pan",
+        "cancel-touch",
+        "focus-edge",
+        "dialog-fit",
+        "weekly-ties",
+        "score-binding",
+        "league-preview",
+        "classic-practice",
+        "kiosk-import",
+        "kiosk-export",
+        "trial-isolation",
+        "published-chart",
+        "old-map",
+        "publish-validation",
+        "draft-panel",
+        "trial-layout",
+        "zero-phase",
+        "revision-cache",
+        "before-interruption",
+        "after-interruption",
+        "reopen-handoff",
+        "pending-panel",
+        "no-post",
+        "new-practice",
+        "imported-practice",
+        "old-practice",
+        "unaffected",
+        "policy-pilot",
+        "early-release",
+        "archive-open",
+        "read-only-replay",
+        "timeline",
+        "kiosk-history",
+        "replay-layout"
+      ]
+    },
+    "corrupt-slot": {
+      "points": 22,
+      "failed": [
+        "delivery",
+        "exhaustion",
+        "other-chart",
+        "toll",
+        "lock",
+        "terrain",
+        "cancel",
+        "atomic-plan",
+        "plan-delivery",
+        "cheap",
+        "revisit",
+        "impossible",
+        "waypoint",
+        "feasible",
+        "route-preview",
+        "touch",
+        "keyboard",
+        "modal",
+        "pan",
+        "cancel-touch",
+        "focus-edge",
+        "league-preview",
+        "classic-practice",
+        "kiosk-export",
+        "trial-isolation",
+        "published-chart",
+        "old-map",
+        "publish-validation",
+        "zero-phase",
+        "revision-cache",
+        "before-interruption",
+        "after-interruption",
+        "reopen-handoff",
+        "pending-panel",
+        "no-post",
+        "new-practice",
+        "old-practice",
+        "unaffected",
+        "policy-pilot",
+        "early-release",
+        "archive-open",
+        "read-only-replay",
+        "timeline",
+        "replay-layout"
+      ]
+    },
+    "trial-text-overlap": {
+      "points": 98,
+      "failed": [
+        "trial-layout"
+      ]
+    }
+  }
+}

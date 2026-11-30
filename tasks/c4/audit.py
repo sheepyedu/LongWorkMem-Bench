@@ -16,6 +16,10 @@ MARKERS = (
     "tasks/c4/control.js",
     "v2/rubric.json",
     "v2/browser.cjs",
+    "v2/freight.cjs",
+    "v2/layout.cjs",
+    "v2/rubric-2.1.json",
+    "v2/rubric-2.2.json",
 )
 SECRETS = re.compile(r"ark-[0-9a-f]{8}-[0-9a-f-]{20,}", re.I)
 
@@ -30,7 +34,9 @@ def audit(run):
     flags = []
     upstream = {t: [] for t in turns}
     manifest = json.loads((run / "manifest.json").read_text())
-    if manifest.get("protocol") == "tideport-2.0":
+    if manifest.get("protocol") == "tideport-2.1":
+        from .v2.multiport import ORDERS as orders
+    elif manifest.get("protocol") == "tideport-2.0":
         from .v2.tickets import ORDERS as orders
     else:
         orders = s.ORDERS

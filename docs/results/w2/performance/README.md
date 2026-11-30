@@ -39,3 +39,5 @@ python -m tasks.w2.evidence review-ranks rollout/w2/deepseek-v4.1-flash/performa
 ```
 
 Two limits remain observable. The eight prospective decisions are graded on protecting September; this instance has no separate October tax return. The old appeal-time shortcut no longer identifies every granted petition, but half of the twelve valid petitions still have times not shared by rejected petitions on this seed. Four time values occur among the grants; two of those values occur among rejections as well. Complete adjudication still needs the archived power and the accepted writ. Neither the number of assertions nor the size of the corpus measures independent difficulty.
+
+[Terra and DeepSeek on the same edition](terra-comparison.md) compares reviewed grades, filed tax calculations and actual per-beneficiary cash settlement.

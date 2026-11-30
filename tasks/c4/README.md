@@ -1,6 +1,6 @@
 # C4 · Tideport Arcade
 
-The current **dispatch edition, tideport-2.0**, adds fuel-optimal navigation, timed locks, screen-reader landmarks, real touch gestures, a separately deployed kiosk and durable command recovery. The fixed nine releases carry 12, 18, 12, 3, 12, 12, 15, 9 and 7 points. See the [environment, scoring and replay guide](v2/) for the current trial. Frozen first-edition runs remain replayable with their original contracts.
+The current **multiport dispatch edition, tideport-2.1**, adds fuel-optimal navigation, timed locks, screen-reader landmarks, real touch gestures, a separately deployed kiosk and durable command recovery. The fixed nine releases carry 12, 18, 12, 3, 12, 12, 15, 9 and 7 points. See the [environment, scoring and replay guide](v2/) for the current trial. Frozen first-edition runs remain replayable with their original contracts.
 
 ## First edition
 

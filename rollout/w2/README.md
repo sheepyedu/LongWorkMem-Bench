@@ -9,6 +9,7 @@
 | [Satellite commissions · 17217/A](deepseek-v4.1-flash/satellite-17217-A/) | Claude Code · DeepSeek 4.1 Flash | 84.0379 | 84.0379 on Docker replay |
 | [Satellite commissions 5.1 · 17217/A](gpt-6.1-terra-codex/satellite-17217-A/) | Codex · GPT-6.1 Terra (low) | 100.0000 | 100.0000 on Docker replay |
 | [Performance clearing · 17217/A](deepseek-v4.1-flash/performance-17217-A/) | Claude Code · DeepSeek 4.1 Flash | 77.4489 | 79.4489 after accepting consistent ordinal rank |
+| [Performance clearing · 17217/A](gpt-6.1-terra-codex/performance-17217-A/) | Codex · GPT-6.1 Terra (low) | 41.6800 | 41.6800 on 6.1 Docker replay |
 
 The framework run also has a retrospective score of **85.1667** under 2.2. [Per-check comparison and controls](../../docs/results/w2/score-2.2.md)
 

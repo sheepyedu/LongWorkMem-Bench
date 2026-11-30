@@ -72,6 +72,39 @@ class DispatchDesk(unittest.TestCase):
         self.assertEqual(set(reviewed[5]) - set(initial[5]), {"trial-layout"})
         self.assertEqual(set(reviewed[8]) - set(initial[8]), {"replay-layout"})
 
+    def test_freight_materials_and_budget(self):
+        from tasks.c4.v2 import multiport
+
+        published = json.loads((desk.HERE / "multiport-materials.json").read_bytes())
+        self.assertEqual(published["protocol"], multiport.VERSION)
+        self.assertEqual(
+            published["orders"],
+            [
+                hashlib.sha256(ticket.encode()).hexdigest()
+                for ticket in multiport.ORDERS
+            ],
+        )
+        self.assertEqual(
+            published["base_materials_sha256"],
+            hashlib.sha256((desk.HERE / "materials.json").read_bytes()).hexdigest(),
+        )
+        self.assertEqual(
+            [
+                i
+                for i, (a, b) in enumerate(zip(desk.ORDERS, multiport.ORDERS), 1)
+                if a != b
+            ],
+            [6],
+        )
+        rubric = json.loads((desk.HERE / "rubric-2.2.json").read_bytes())
+        self.assertEqual(
+            [sum(v[1] for v in r.values()) for r in rubric],
+            [12, 18, 12, 3, 12, 12, 15, 9, 7],
+        )
+        self.assertEqual(
+            sum(p for r in rubric for g, p in r.values() if g == "frontend"), 27
+        )
+
     def test_canonical_predecessors_observe_release_cutoff(self):
         for turn in (6, 7):
             with self.subTest(turn=turn), tempfile.TemporaryDirectory() as tmp:
