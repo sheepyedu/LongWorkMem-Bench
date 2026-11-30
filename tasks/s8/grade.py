@@ -58,7 +58,7 @@ def evaluate(game, short=False):
         for k, w in weights.items()
     }
     return dict(
-        rubric="tidal-1",
+        rubric="tidal-2",
         scope="final-order" if short else "campaign",
         score=round(sum(checks.values()), 4),
         maximum=100,
@@ -72,7 +72,7 @@ def replay(run, image=IMAGE):
     history = meta["history"]
     short = meta["short"]
     if (
-        meta["protocol"] != "s8-tidal-v1"
+        meta["protocol"] != "s8-tidal-v2"
         or meta["status"] != "complete"
         or history not in ("inlet", "outlet")
         or type(short) != bool
@@ -91,7 +91,7 @@ def replay(run, image=IMAGE):
             actual = desk.start(t)
             if t:
                 state.start(t)
-                if actual != state.look():
+                if fingerprint(actual) != fingerprint(state.look()):
                     raise ValueError("Replay engine differs")
             if (
                 b["index"] != i

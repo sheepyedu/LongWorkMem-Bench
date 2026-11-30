@@ -130,7 +130,7 @@ def record(s, kind, history):
             else "the previously tested heavy lane remains navigable"
         )
         annex = (
-            " Cold-store annex, Firth only: both locker labels exchanged; swap the previously registered collar for chilled bottles. The sailing timetable remains effective."
+            " Cold-store annex, Firth only: cold freight register revision 2 supersedes revision 1. Chilled lab bottles now use COBALT. Amber now labels plankton jars. The sailing timetable remains effective."
             if s == 5
             else ""
         )

@@ -51,7 +51,7 @@ def reference(history):
         elif t <= 54:
             if "exchanged with" in brief:
                 lanes[sea] = "west" if lanes[sea] == "east" else "east"
-            if "swap the previously" in brief:
+            if "now use COBALT" in brief:
                 seals[sea] = "amber" if seals[sea] == "cobalt" else "cobalt"
             while g.look()["ships"]["skiff"]["site"] != drops[sea]:
                 g.operate(["coast", "skiff"])

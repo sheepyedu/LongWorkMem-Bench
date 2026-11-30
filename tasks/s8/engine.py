@@ -118,6 +118,7 @@ class Sea:
                 if self.mode == "pilot"
                 else "dispatch batch collar vessel mouth tide",
                 "lanes": GATES,
+                "form_legend": "mouth = departure gate east/west; receiver = arrival north/south. Choose the departure mapping to the order destination. collar = current cold-store cargo label, independent of navigation.",
                 "launch_phases": TIDES,
                 "available_hulls": HULLS,
                 "collar_rack": LABELS,
@@ -220,6 +221,27 @@ class Sea:
             reg = 5 if self.s == 0 else 0 if self.s == 5 else self.s
             outcome = {
                 "drogue_receipt": self.readings.get(reg) or self.cast(reg, "player")
+            }
+        elif op == "transect" and len(a) == 2 and self.mode == "survey":
+            boat = pick(a[0], HULLS)
+            if a[1] not in ("1", "2", "3", "4"):
+                raise ValueError("Transect count must be 1..4.")
+            survey = []
+            for _ in range(int(a[1])):
+                st = self.station(self.positions[boat])
+                if self.left < 2 or st["requested_hull"] != boat:
+                    break
+                sounding = self.operate(["sound", boat, st["outlet_to_chart"]])
+                progress = self.operate(["coast", boat])
+                survey.append(
+                    {"station": st, "measurement": sounding, "movement": progress}
+                )
+                if "grounded" in progress:
+                    break
+            return {
+                "transect": survey,
+                "ticks_remaining": self.left,
+                "current": self.station(self.positions[boat]),
             }
         elif op == "wait" and not a:
             outcome = {"wait": "one tide"}

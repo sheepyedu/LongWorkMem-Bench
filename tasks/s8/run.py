@@ -129,7 +129,7 @@ def run(d, history, short, upstream, key):
         ["docker", "image", "inspect", "--format", "{{.Id}}", IMAGE], text=True
     ).strip()
     meta = dict(
-        protocol="s8-tidal-v1",
+        protocol="s8-tidal-v2",
         history=history,
         short=short,
         model=MODEL,
