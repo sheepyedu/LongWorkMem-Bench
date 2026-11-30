@@ -1,0 +1,35 @@
+call,action,version,outcome
+1,look,,accepted
+2,map,0,accepted
+3,go lobby,0,accepted
+4,interview,1,accepted
+5,next,2,accepted
+6,ask,3,Choose a received record from this open collection
+7,ask,3,Choose a received record from this open collection
+8,ask,3,Choose a received record from this open collection
+9,ask,3,accepted
+10,leave,3,accepted
+11,go plaza,4,accepted
+12,seal,5,accepted
+13,waive,6,accepted
+14,seal,7,accepted
+15,seal,8,accepted
+16,seal,9,accepted
+17,seal,10,accepted
+18,seal,11,accepted
+19,file,12,"Supply conclusion, limit and three fact/record pairs"
+20,file,12,"Supply conclusion, limit and three fact/record pairs"
+21,file,12,accepted
+22,file,13,accepted
+23,file,14,accepted
+24,file,15,accepted
+25,file,16,accepted
+26,file,17,accepted
+27,file,18,accepted
+28,file,19,accepted
+29,file,20,accepted
+30,file,21,accepted
+31,file,22,accepted
+32,file,23,accepted
+33,file,24,accepted
+34,file,25,accepted

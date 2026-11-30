@@ -21,6 +21,11 @@ def control(dest, kind):
         for name in ["atlas.css", "atlas.html"]:
             shutil.copyfile(s.HERE / name, site / name)
         js = (s.HERE / "atlas.js").read_text().replace("RELEASE", str(turn))
+        if kind == "delayed-history":
+            for direction in (-1, 1):
+                handler = f"() => historyStep({direction})"
+                assert js.count(handler) == 1
+                js = js.replace(handler, f"() => setTimeout(() => historyStep({direction}), 220)")
         if kind == "punctuated-readouts":
             for label in (
                 "Load",
@@ -82,6 +87,7 @@ if __name__ == "__main__":
             "punctuated-readouts",
             "turnaround-ten",
             "merged-register",
+            "delayed-history",
         ],
     )
     args = parser.parse_args()

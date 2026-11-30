@@ -6,6 +6,34 @@ Material `tideport-3.0` has nine paired releases with 82 customer outcomes. The 
 
 Replaying the nine frozen dispatch B releases against the new tickets' browser cases produced 48.5/100. It received zero Atlas points and 48.5/50 for the cargo game. This is a counterfactual replay of an earlier session whose participant received the dispatch orders. The [Signal Atlas guide](../../tasks/c4/v3/) documents the art direction, score split and reproduction commands.
 
+### Independent Terra / native Codex trial
+
+The nine English tickets ran in one fresh GPT-6.1 Terra thread at medium reasoning effort with Codex CLI 0.171.0-alpha.13.2. The release-3.3 criteria were committed at `b38f2c6` before model work. The formal run started at `e6e46ad` with the registered arcade shell as the only tool in the provider catalogue. The earlier two first-ticket attempts emitted subagent activity. A third attempt was stopped when a host probe found that Codex also embeds tool catalogues inside input messages. Each had zero completed releases. The full formal trial used an isolated desk, fresh thread and no handoffs from those attempts.
+
+The formal session spanned 27 min 45 s through the final handoff. The host reconciled 85 outbound provider requests, 74 shell calls, all nine frozen source fingerprints and all native turn handoffs. Eleven shell calls returned failure statuses. The trace recorded no native context compaction. Usage was 5,503,097 input tokens (4,978,171 cached) and 42,197 output tokens; the provider supplied no billing amount. No private judge marker or credential pattern was found in the native turn records.
+
+The preregistered 3.3 replay awarded **39.6/100**. The 3.3.1 visible-text correction originated from an audit of the earlier Flash submission during Terra R1, before Terra's first handoff. The corrected driver uses the same fixture data and weights. The frozen Flash entry scores 87.6 in 3.3 and 89.6 in 3.3.1. The delayed reference scores 100 in both; separate navigation checks at 0 and 750 ms also passed. The merged-register negative control scores 98.4 in both.
+
+Terra implemented Signal Atlas behind a button with the prescribed name throughout the nine releases. The public contract specifically requires an accessible **link**. Thirty-two scenarios worth 58.4 points stopped at that entry in the formal replay. The R5 client could not seal the Atlas book through the prescribed entry, affecting the 1.6-point R8 historical journey. The game lost 0.4 in the exhaustion case because the judge read the previous lost slot immediately after Restart. A separate R1 replay waited for the active slot and passed the same fuel and position assertions, confirming another timing false negative. The grouped score therefore includes a common entry dependency across all three categories. One run per model cannot establish within-model variance or attribute a score gap to model identity independently of the harness.
+
+Both corrected replays agreed on all 93 outcomes and also scored 39.6: development 12/26, frontend 10.8/30.6 and compatibility 16.8/43.4. A separate unscored diagnostic took the visible Signal Atlas button when a link was missing, using the same frozen code and 3.3.1 fixtures. It obtained 76.8 (19/26, 19.6/30.6 and 38.2/43.4 respectively). That replay successfully exercised publication, partner-field preservation and concurrent editing. It still found failures in manifest selection, keyboard navigation and historical optimization. This diagnostic changes the entry contract and does not replace the preregistered trial. The restart diagnostic is a separate single-case experiment.
+
+The per-case results, trace digests, incomplete attempt counts, usage, calibration controls and unscored comparisons are in `atlas-terra33.json`. The complete experiment records remain on the host under `rollout/c4/signal-atlas/terra33-final/`.
+
+### Production-data calibration (review 3.2)
+
+The nine frozen releases of Flash A scored **71.08/100**. Two serial replays agreed on all 86 outcomes. The public tickets, submitted files, session cost and original 97/100 result come from the same trial. This review was calibrated after inspecting that submission. It provides an in-sample difficulty measurement; generalization to a new session remains unmeasured.
+
+| Component | Earned | Maximum | Observed player behaviour |
+|---|---:|---:|---|
+| Existing release journeys | 62.08 | 64 | The previously observed handheld hit-target defect reproduced. |
+| Tied-departure keyboard navigation | 9 | 9 | Focus and inspection traversed tied voyages in ASCII ID order and stopped at the boundary. |
+| Literal fleet name | 0 | 9 | Selecting the carrier named `*` left an unrelated carrier's voyage on the timetable. |
+| Partner row republication | 0 | 9 | Moving E7 dropped its partner-supplied `track` field from the next published edition. |
+| Nested historical differences | 0 | 9 | The change register omitted E7 when one numeric seal in its customs array changed. |
+
+The reference and a typography/JSON-format variant both earned 100. A control merging distinct change-register rows earned 89.72. The host keeps the browser screenshots, case failures and source snapshots. Reproduction uses `python -m tasks.c4.grade RUN NEW_DIRECTORY --scoring 3.2`. The paired vectors and calibration provenance are in `atlas-production32.json`. An exploratory replay under concurrent load also showed two timing-sensitive outcomes in kiosk handoff and policy preview. For the final replay the driver waited for the new match identity before using a freshly opened slot. The interrupted handoff's sensitivity to refresh timing remains worth tracking.
+
 ### Independent Signal Atlas session A
 
 **Result.** DeepSeek 4.1 Flash earned **97/100** in review 3.1, including **31.5/34.5** frontend points. Original review 3.0 returned **26.5/100**. The first to last provider request spanned 1 h 38 min 16 s. All 577 requests, 567 executed shell operations and 1,248 native events were reconciled across five native compactions. The provider reported 45,538,555 input tokens (44,595,712 cached) and 609,163 output tokens. No billing amount was supplied. The trace contains one truncated tool argument. No private grading marker or credential pattern appeared in model inputs, and no executed command or output lacked its corresponding native record.

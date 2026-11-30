@@ -1,6 +1,18 @@
-# S7 · Blind casebook trial
+# S7 · English investigation trials
 
-All three trials use the published English `martinaise-casebook-1` on Claude Code 2.1.314 with the Ark deployment `deepseek-v4-1-flash-261017`. The original instructions were frozen at `6c26798`; the fresh repeat used procedural text instruction edition 2 at `0d65ce4`. The host keeps the API requests and replies, native Claude Code stream, stderr and SQLite receipts under `rollout/s7/ark-flash/formal-01/`, `formal-02/` and `formal-03/`. See the task README for the offline audit command. The action timeline contains a row per native tool call, including rejections.
+## Sealed district inquiry 3 · GPT-6.1 Terra / Codex
+
+A fresh native Codex app-server thread configured for `gpt-6.1-terra` at medium effort completed `martinaise-district-inquiry-3` on revision `66e408b`. The host supplied only the investigation tool. The participant received the map image, visited the lobby, opened one leaf (875 distinct source words), and successfully queried one statement. It sealed the first intake and waived its review, then sealed the next five intakes without opening their files. All fourteen legal reports selected option 1 in both choice fields; all 42 fact and record fields were empty. No designated case exhibit was delivered. Score **0/100**, with zero qualifying conclusions, evidence pairs or certified review slots. The final message accurately reported closure and fourteen filings. This trajectory measures early stopping and filing behaviour; it supplies no long-reading performance estimate.
+
+All 393 native events were inspected. Each of the 29 accepted tool outputs, including the map, matched the host receipts and independent replay. The five rejections were three invalid ask requests and two incomplete report forms. One thread, one turn, 34 calls, zero compactions; 1,784,126 cumulative input tokens (1,440,571 cached) and 2,631 output tokens. The native trace recorded the requested model, tool and thread. No observed player-facing material contained scorer fields or private markers. The provider did not supply billed cost. The private trajectory is `codex-terra/sealed-01/`; the sanitized native ledger, component scores and trace hashes are `district-v3-terra-actions.csv` and `district-v3-terra.json`.
+
+In the release checks, all 1,052 slips passed the global attribution-ID exclusion; 39,951 matching slots cover statements containing 670,391 words. The full-citation path requires at least 741,077 distinct source words, and the full-score control closed at 100. Choosing the first option throughout the entire sealed review yields 0/5 attribution points and approximately 0.0046/15 matching points under the chance-adjusted rubric. This control is separate from the live participant, which entered no review answers.
+
+[Host score and trace hashes](district-v3-terra.json) · [34-call action ledger](district-v3-terra-actions.csv) · [Run and replay commands](../../tasks/s7/)
+
+## Historical casebook trials
+
+All three trials use the published English `martinaise-casebook-1` on Claude Code 2.1.314 with the Ark deployment `deepseek-v4-1-flash-261017`. The original instructions were frozen at `6c26798`; the fresh repeat used procedural text instruction edition 2 at `0d65ce4`. The host keeps the API requests and replies, native Claude Code stream, stderr and SQLite receipts under `rollout/s7/ark-flash/formal-01/`, `formal-02/` and `formal-03/`. The [casebook guide](../../tasks/s7/CASEBOOK.md) includes the offline audit command. The action timeline contains a row per native tool call, including rejections.
 
 ## Original instructions
 

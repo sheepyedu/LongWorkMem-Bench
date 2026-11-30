@@ -49,3 +49,5 @@ The district controls run with `S7_DB=.claude-manager/resources/s7/game.db pytho
 Run the [Martinaise controls](tasks/s7/README.md) with the pinned private corpus. The exhaustive control travels the district, tests chapter seals, reads every released transcript page through the player interface and replays the receipts. The stdio control checks a real PNG portrait through MCP.
 
 With the pinned private database in S7_DB, run `python -m unittest tasks.s7.tests.test_district2 -v` for the second district edition.
+
+S7 sealed review controls run with the pinned S7_DB via `python -m unittest tasks.s7.tests.test_district3 -v`. They check every slip for cross-question ID disclosure and exercise the full-score player route, atomic errors and partially completed forms.

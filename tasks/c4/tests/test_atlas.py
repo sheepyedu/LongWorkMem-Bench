@@ -27,7 +27,7 @@ class AtlasContract(unittest.TestCase):
                 self.assertEqual(
                     digest((desk / "project" / name).read_bytes()), expected
                 )
-            for name in ["atlas.cjs", "atlas.js", "rubric.json", "controls.py"]:
+            for name in ["atlas.cjs", "atlas.js", "rubric.json", "rubric-3.2.json", "stress.cjs", "production.cjs", "rubric-3.3.json", "controls.py"]:
                 self.assertFalse(list(desk.rglob(name)), name)
             self.assertEqual(len(frozen["orders"]), 9)
             for turn, expected in enumerate(frozen["orders"], 1):
@@ -51,3 +51,30 @@ class AtlasContract(unittest.TestCase):
             new_budget += sum(after[case][1] for case in new_cases)
         self.assertEqual(new_budget, 50)
         self.assertEqual(sum(map(len, current)), 82)
+
+    def test_production_journey_budget(self):
+        from tasks.c4.grade import rubric_path
+
+        old = json.loads(rubric_path("3.1").read_bytes())
+        new = json.loads(rubric_path("3.2").read_bytes())
+        self.assertEqual(sum(map(len, new)), 86)
+        addons = []
+        for previous, reviewed in zip(old, new, strict=True):
+            for case, (group, points) in previous.items():
+                self.assertEqual(reviewed[case], [group, round(points * 0.64, 2)])
+            addons.extend(reviewed[case][1] for case in reviewed.keys() - previous.keys())
+        self.assertEqual(addons, [9, 9, 9, 9])
+
+    def test_independent_outcomes(self):
+        from tasks.c4.grade import rubric_path
+
+        old = json.loads(rubric_path("3.1").read_bytes())
+        new = json.loads(rubric_path("3.3").read_bytes())
+        additions = []
+        for baseline, reviewed in zip(old, new, strict=True):
+            for key, (group, maximum) in baseline.items():
+                self.assertEqual(reviewed[key], [group, round(maximum * .8, 2)])
+            additions.extend(reviewed[k][1] for k in reviewed.keys() - baseline.keys())
+        self.assertEqual(len(additions), 11)
+        self.assertEqual(sum(additions), 20)
+        self.assertLessEqual(max(additions), 3)

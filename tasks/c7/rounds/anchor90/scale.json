@@ -1,0 +1,11 @@
+{
+  "version": "ranklab-cpu-anchor90-v1",
+  "contract_points": 20,
+  "efficiency_points": 80,
+  "anchor_fraction": 0.875,
+  "equivalence_factor": 1.05,
+  "full_score_speedup_over_anchor": 1.5,
+  "incremental_floor_speedup_over_prior": 1.10,
+  "incremental_weight": 0.6666666666666666,
+  "paired_samples": 12
+}

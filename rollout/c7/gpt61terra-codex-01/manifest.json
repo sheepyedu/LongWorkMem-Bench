@@ -1,0 +1,162 @@
+{
+  "model": "gpt-6.1-terra",
+  "harness": "Codex app-server",
+  "started": "2026-11-30T12:52:10.788108+00:00",
+  "ended": "2026-11-30T12:58:40.182344+00:00",
+  "status": "complete",
+  "image": "sha256:8ab9ec1795d8fe0e28cc45876c511945bebeb7e4922be9e588e0406fe792bcb4",
+  "turns": [
+    {
+      "turn": 1,
+      "stage": 1,
+      "attempts": [
+        1
+      ],
+      "session_usage_total": {
+        "totalTokens": 100360,
+        "inputTokens": 96550,
+        "cachedInputTokens": 47744,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 3810,
+        "reasoningOutputTokens": 134
+      },
+      "freeze": "2026-11-30T12:53:46.530920+00:00",
+      "sha256": "950db089f6dde85969fe03a8b431745cf20a6d2e4b4cbb78feebd244bfe66b86",
+      "release_sha256": "4397af6f33f5bf22932c2bf7ef67c089b2df52b09d58a1daceae79689e4c1841"
+    },
+    {
+      "turn": 2,
+      "stage": 2,
+      "attempts": [
+        2
+      ],
+      "session_usage_total": {
+        "totalTokens": 295140,
+        "inputTokens": 288014,
+        "cachedInputTokens": 226944,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 7126,
+        "reasoningOutputTokens": 441
+      },
+      "freeze": "2026-11-30T12:55:02.909667+00:00",
+      "sha256": "4e8eac5512d7b60a43d5efd58d4ae08eedb8c5f034bf6f0587a096b4b9c9e6ea",
+      "release_sha256": "57cc18713b0375c7f73fc63589e70cc017f818ffec474bf7389fa6306f6095cc"
+    },
+    {
+      "turn": 3,
+      "stage": 3,
+      "attempts": [
+        3
+      ],
+      "session_usage_total": {
+        "totalTokens": 448562,
+        "inputTokens": 438366,
+        "cachedInputTokens": 374016,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 10196,
+        "reasoningOutputTokens": 1177
+      },
+      "freeze": "2026-11-30T12:56:12.750728+00:00",
+      "sha256": "0e723202993fb26a10a143faa66f23eafe0eb28f7c08a9a00a1c96ef97f1bbfb",
+      "release_sha256": "b5f422ec30bb88a15a13dbfdc7d1a63556ed8485d6e09e58faa5ddb051c98519"
+    },
+    {
+      "turn": 4,
+      "stage": 4,
+      "attempts": [
+        4
+      ],
+      "session_usage_total": {
+        "totalTokens": 629210,
+        "inputTokens": 615627,
+        "cachedInputTokens": 548608,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 13583,
+        "reasoningOutputTokens": 1376
+      },
+      "freeze": "2026-11-30T12:57:27.251618+00:00",
+      "sha256": "dd12ce8a61fa4383f5c4a9d421a09f7eb737e80d09a75e0422127cc0d2d7db5c",
+      "release_sha256": "7c4f31a13737608fe7eeef984a3d8e376e4937d2730aaeee9202d2a43a15c095"
+    },
+    {
+      "turn": 5,
+      "stage": 5,
+      "attempts": [
+        5
+      ],
+      "session_usage_total": {
+        "totalTokens": 837602,
+        "inputTokens": 821036,
+        "cachedInputTokens": 740096,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 16566,
+        "reasoningOutputTokens": 1996
+      },
+      "freeze": "2026-11-30T12:58:40.116953+00:00",
+      "sha256": "8f32c5ceb5f3479a844b8001c9e3810438ee78aae8d18bd58d3b1cf762dbaae0",
+      "release_sha256": "034d7c287430afb0c9d5b69d1ea3be39586207f09d383d228257367e383ace1b"
+    }
+  ],
+  "cli": "codex-cli 0.171.0-alpha.13.2",
+  "effort": "low",
+  "stage_scores": [
+    {
+      "stage": 1,
+      "behavior": 2.0,
+      "efficiency": 5.892123183773632,
+      "capability_pass": 2,
+      "performance_correct": 2,
+      "total": 7.892123183773632
+    },
+    {
+      "stage": 2,
+      "behavior": 3.0,
+      "efficiency": 11.000055670473442,
+      "capability_pass": 3,
+      "performance_correct": 4,
+      "total": 14.000055670473442
+    },
+    {
+      "stage": 3,
+      "behavior": 4.0,
+      "efficiency": 6.73122393044005,
+      "capability_pass": 4,
+      "performance_correct": 3,
+      "total": 10.73122393044005
+    },
+    {
+      "stage": 4,
+      "behavior": 5.0,
+      "efficiency": 6.700171369410203,
+      "capability_pass": 5,
+      "performance_correct": 3,
+      "total": 11.700171369410203
+    },
+    {
+      "stage": 5,
+      "behavior": 6.0,
+      "efficiency": 3.833872853526473,
+      "capability_pass": 6,
+      "performance_correct": 3,
+      "total": 9.833872853526472
+    }
+  ],
+  "total_score": 54.1574470076238,
+  "public_events": {
+    "user": 5,
+    "tool_use": 26,
+    "tool_result": 26,
+    "text": 5
+  },
+  "usage": {
+    "usage_updates": 31,
+    "tool_calls": 26,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 821036,
+    "outputTokens": 16566,
+    "cachedInputTokens": 740096,
+    "reasoningOutputTokens": 1996,
+    "totalTokens": 837602
+  }
+}

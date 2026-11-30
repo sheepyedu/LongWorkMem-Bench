@@ -258,9 +258,13 @@ async function second(p) {
   await open(q);
   return q;
 }
-module.exports = async ({ turn, check, capture, retained, scoring }) => {
+module.exports = async ({ turn, check, capture, retained, scoring, stress, reviewedHistory, visibleLabels }) => {
   reviewReadouts = scoring === "3.1";
   const test = (id, fn, opts) => check("atlas-" + id, "atlas", 1, fn, opts);
+  if (reviewedHistory) await require("./production.cjs").production({visibleLabels, turn, test, open, feed, rows,
+    bar, btn, region, click, selection, published, book, setMove});
+  if (stress) await require("./stress.cjs")({turn, test, open, feed, rows, bar, btn,
+    region, click, selection, published, book, setMove});
   if (turn === 1) {
     await test("feed", async (p) => {
       await open(p);
@@ -562,6 +566,7 @@ module.exports = async ({ turn, check, capture, retained, scoring }) => {
       edition(3, rows, 1),
     ];
     async function visitSecondEdition(p) {
+      if (reviewedHistory) return require("./production.cjs").preceding(p, "Relief", {bar, click});
       await click(p, "Previous edition");
       if (reviewReadouts && !await bar(p, "Relief").isVisible() &&
           showsNumber(await region(p, "Board status").innerText(), "Edition", 3)) {
@@ -596,6 +601,7 @@ module.exports = async ({ turn, check, capture, retained, scoring }) => {
         for (const label of labels) await has(list, label);
       }
       await click(p, "Previous edition");
+      if (reviewedHistory) await bar(p,"Relief").waitFor({state:"hidden"});
       await selection(p, ["E7", "F2", "J9", "K6"], 20);
       await click(p, "Next edition");
       if (reviewReadouts) await bar(p, "Relief").waitFor();
@@ -618,10 +624,12 @@ module.exports = async ({ turn, check, capture, retained, scoring }) => {
       async (p) => {
         await open(p, { editions: history });
         await setMove(p, "J9", 9, 18);
-        await click(p, "Previous edition");
+        if (reviewedHistory) await visitSecondEdition(p);
+        else await click(p, "Previous edition");
         const pub = btn(p, "Publish board");
         if ((await pub.count()) && (await pub.isEnabled())) await pub.click();
         await click(p, "Live board");
+        if (reviewedHistory) await bar(p,"Relief").waitFor({state:"hidden"});
         await has(region(p, "Voyage inspector"), "J9");
         await has(region(p, "Voyage inspector"), "18");
         assert.deepEqual(await book(p), history);

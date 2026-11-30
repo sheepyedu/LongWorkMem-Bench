@@ -12,3 +12,5 @@ W6_SCORING = "w6-close-score/3"
 C4_ATLAS_MATERIAL = "tideport-3.0"
 
 S7_DISTRICT_REVIEW_EDITION = "martinaise-district-inquiry-2"
+
+S7_DISTRICT_SEALED_EDITION = "martinaise-district-inquiry-3"

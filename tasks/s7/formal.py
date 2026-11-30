@@ -26,12 +26,15 @@ action at a time and copy the latest version. The provider receives text; use
 the travel and exhibit menus for observations available in text."""
 
 
-def run(path, assets, key, resume, district=False, district_v2=False):
+def run(
+    path, assets, key, resume, district=False, district_v2=False, district_v3=False
+):
     from . import district as old
     from . import district2 as new
+    from . import district3 as sealed
 
-    selected = new if district_v2 else old
-    district = district or district_v2
+    selected = sealed if district_v3 else new if district_v2 else old
+    district = district or district_v2 or district_v3
     EDITION = selected.EDITION
 
     path = path.resolve()
@@ -62,8 +65,9 @@ def run(path, assets, key, resume, district=False, district_v2=False):
         }
         manifest.write_text(json.dumps(meta))
     db = path / "receipts.sqlite"
-    if resume and not district and meta["edition"] == new.EDITION:
-        selected, EDITION = new, new.EDITION
+    if resume and not district and meta["edition"] in (new.EDITION, sealed.EDITION):
+        selected = new if meta["edition"] == new.EDITION else sealed
+        EDITION = selected.EDITION
     if district and meta["edition"] != EDITION:
         raise ValueError("Requested district inquiry on a casebook save")
     district = meta["edition"] == EDITION
@@ -145,6 +149,7 @@ if __name__ == "__main__":
         "--district", action="store_true", help="Run the long district inquiry"
     )
     parser.add_argument("--district-v2", action="store_true")
+    parser.add_argument("--district-v3", action="store_true")
     args = parser.parse_args()
     run(
         args.path,
@@ -153,4 +158,5 @@ if __name__ == "__main__":
         args.resume,
         args.district,
         args.district_v2,
+        args.district_v3,
     )

@@ -1,0 +1,123 @@
+"""Run the fixed English arcade tickets in a single isolated native Codex thread."""
+
+import argparse
+from datetime import datetime, timezone
+import getpass
+import os
+from pathlib import Path
+import subprocess
+
+from tasks.c1.runstate import freeze
+from tasks.codex_client import Client
+from tasks.codex_trace import native_usage, recorded_turn
+from tasks.w1.office import shell
+from .checkpoint import retain
+from .codex_provider import restricted_endpoint
+from .grade import fingerprint, grade
+from .run import CONTEXT, TOOLS
+from .v3 import scenario as desk
+
+
+def run(dest, provider_url, effort):
+    if not provider_url:
+        raise ValueError(
+            "Set OPENAI_BASE_URL for the tool-restricted native arcade run"
+        )
+    model = "gpt-6.1-terra"
+    scoring = "3.3"
+    image = subprocess.check_output(
+        ["docker", "image", "inspect", desk.IMAGE, "-f", "{{.Id}}"], text=True
+    ).strip()
+    dest.mkdir(mode=0o700, parents=True, exist_ok=False)
+    trace = dest / "trace"
+    trace.mkdir()
+    work = dest / "work"
+    desk.setup(work)
+    meta = dict(
+        protocol=desk.VERSION,
+        scoring=scoring,
+        status="running",
+        image=image,
+        seed=desk.SEED,
+        model=model,
+        effort=effort,
+        harness="codex-app-server",
+        cli=subprocess.check_output(["codex", "--version"], text=True).strip(),
+        git=subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=desk.HERE, text=True
+        ).strip(),
+        start=datetime.now(timezone.utc).isoformat(),
+        limit=None,
+        turns=[],
+    )
+    desk.write(dest / "manifest.json", meta)
+
+    def dispatch(name, args):
+        if name != "arcade_shell" or set(args) != {"command"}:
+            raise ValueError("Unexpected arcade call")
+        return shell(
+            work,
+            args["command"],
+            "docker",
+            writable=desk.WRITABLE,
+            image=image,
+            mount="/workspace",
+            timeout=90,
+            check_runtime=True,
+        )
+
+    try:
+        endpoint = restricted_endpoint(provider_url, trace, model)
+        with endpoint as url, Client(
+            dest, model, effort, provider_url=url, single_agent=True
+        ) as client:
+            meta["session"] = client.start(
+                CONTEXT,
+                [dict(TOOLS[0], name="arcade_shell")],
+                language="en",
+                seat_instructions="Work independently in this single thread. Use only arcade_shell for the offline work in /workspace. Complete the release yourself.",
+            )
+            for t in range(1, 10):
+                prompt = desk.release(work, t)
+                (trace / f"prompt-{t}.txt").write_text(prompt)
+                answer, usage = client.turn(t, prompt, dispatch)
+                if (
+                    recorded_turn(dest, t, client.thread, prompt, client.specs)
+                    != answer
+                ):
+                    raise ValueError("Native handoff mismatch")
+                tree = dest / "snapshots" / str(t)
+                omitted = freeze(work / "project", tree)
+                if t in (1, 5):
+                    retain(dest, t, image, scoring)
+                meta["turns"].append(
+                    dict(
+                        turn=t,
+                        attempts=[t],
+                        source=fingerprint(tree),
+                        omitted=omitted,
+                        session_usage_total=usage,
+                    )
+                )
+                desk.write(dest / "manifest.json", meta)
+                print(f"Frozen release {t}/9", flush=True)
+        meta["status"] = "complete"
+    except BaseException:
+        meta["status"] = "error"
+        raise
+    finally:
+        meta["end"] = datetime.now(timezone.utc).isoformat()
+        desk.write(dest / "manifest.json", meta)
+    desk.write(dest / "usage.json", native_usage(dest, meta))
+    return grade(dest, dest / "evaluation", scoring)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dest", type=Path)
+    parser.add_argument("--effort", choices=["low", "medium", "high"], default="medium")
+    args = parser.parse_args()
+    url = os.getenv("OPENAI_BASE_URL")
+    if url and not os.getenv("OPENAI_API_KEY"):
+        os.environ["OPENAI_API_KEY"] = getpass.getpass("Provider key: ")
+    print(run(args.dest.resolve(), url, args.effort)["points"])
