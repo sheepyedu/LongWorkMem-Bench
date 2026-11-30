@@ -583,7 +583,27 @@ exports.extra = async (h) => {
             b.x + b.width <= 361 &&
             b.y + b.height <= 741,
         );
-        await hit(action(p, "Close"));
+        if (h.requested === "3.1") {
+          const dialog = p.getByRole("dialog");
+          const closeButtons = dialog.getByRole("button", {name:"Close", exact:true});
+          const failures = [];
+          let closed = false;
+          for (const candidate of await closeButtons.all()) {
+            try {
+              await hit(candidate);
+              await candidate.click();
+              await dialog.waitFor({state:"hidden"});
+              closed = true;
+              break;
+            } catch (error) {
+              failures.push(String(error.message));
+            }
+          }
+          assert.ok(closed, "No reachable Close dismissed the dialog: " + failures.join(" / "));
+          await click(p,"Details");
+        } else {
+          await hit(action(p, "Close"));
+        }
         await p.keyboard.press("Escape");
         assert.ok(
           await action(p, "Details").evaluate(

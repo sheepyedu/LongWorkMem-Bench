@@ -113,6 +113,22 @@ async function selection(p, ids, total) {
   for (const id of ids)
     assert.equal(await bar(p, id).getAttribute("aria-pressed"), "true");
 }
+async function emptyPlan(p) {
+  const manifest = region(p, "Manifest");
+  const items = manifest.getByRole("listitem");
+  if (!reviewReadouts) {
+    assert.equal(await items.count(), 0);
+    return;
+  }
+  await has(manifest, "Load 0");
+  const text = (await items.allInnerTexts()).join(" ");
+  for (const row of rows)
+    assert.ok(!text.includes(row.id), "still listed: " + row.id);
+  assert.equal(
+    await region(p, "Timetable").getByRole("button", { pressed: true }).count(),
+    0,
+  );
+}
 async function aligned(p) {
   const table = region(p, "Timetable");
   const boxes = await Promise.all(rows.map((r) => bar(p, r.id).boundingBox()));
@@ -287,10 +303,7 @@ module.exports = async ({ turn, check, capture, retained, scoring }) => {
       await open(p);
       await selection(p, ["E7", "F2", "J9", "K6"], 20);
       await click(p, "Clear plan");
-      assert.equal(
-        await region(p, "Manifest").getByRole("listitem").count(),
-        0,
-      );
+      await emptyPlan(p);
     });
     await test("silhouette", async (p) => {
       await open(p);
@@ -388,10 +401,7 @@ module.exports = async ({ turn, check, capture, retained, scoring }) => {
         await click(p, "Optimize");
         await click(p, "Delta");
         assert.equal(await bar(p, "E7").count(), 0);
-        assert.equal(
-          await region(p, "Manifest").getByRole("listitem").count(),
-          0,
-        );
+        await emptyPlan(p);
         await selection(p, ["F2", "J9", "K6"], 14);
         await click(p, "All carriers");
         await aligned(p);

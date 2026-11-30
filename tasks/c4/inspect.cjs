@@ -650,7 +650,7 @@ async function probe() {
       await edition.preflight(browser);
     }
     await run();
-    if (edition) await edition.extra({turn, scoring, check, chart, action, click, cell, slot, menu, fresh, restore, match, shown, capture, retained, createSlot});
+    if (edition) await edition.extra({turn, scoring, requested, check, chart, action, click, cell, slot, menu, fresh, restore, match, shown, capture, retained, createSlot});
     if (["2.2","3.0","3.1"].includes(requested)) await require("./v2/freight.cjs")({turn,check,chart,fresh,slot,menu,click,cell,match});
     if (["3.0","3.1"].includes(requested)) await require("./v3/atlas.cjs")({turn,check,capture,retained,scoring:requested});
     await probe();
