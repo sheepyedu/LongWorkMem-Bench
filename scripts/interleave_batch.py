@@ -52,39 +52,47 @@ def finish(path,rc):
     b.save(path,{**state,"status":"scored" if rc==0 and valid(path.with_suffix("")) else "failed","end":b.stamp(),"exit":rc})
 
 def run(args):
-    batch=args.batch.resolve(); root=batch/"rerun-1130"; gate=args.gate.resolve(); bindir=args.bindir.resolve()
+    batch=args.batch.resolve(); batch.mkdir(parents=True,exist_ok=True)
+    root=batch/"rerun-1130" if args.predecessor else batch
+    gate=args.gate.resolve(); bindir=args.bindir.resolve()
     src=Path(__file__).resolve().parents[1]; native=shutil.which("claude")
     pid=args.predecessor
     if not health() or not native:raise RuntimeError("Missing model, Docker or Claude Code")
-    if b"scripts.retry_failed_batch" not in Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0"):
+    if pid and b"scripts.retry_failed_batch" not in Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0"):
         raise RuntimeError("Predecessor identity mismatch")
     revision=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
     with ExitStack() as stack:
         owner=stack.enter_context((batch/"request-pool.lock").open("a"));fcntl.flock(owner,fcntl.LOCK_EX|fcntl.LOCK_NB)
         gate.mkdir(mode=0o700,exist_ok=False);wrapper=bindir/"claude"
-        if wrapper.exists():raise RuntimeError("Unexpected existing batch CLI wrapper")
-        os.kill(pid,signal.SIGSTOP)
+        if pid and wrapper.exists():raise RuntimeError("Unexpected existing batch CLI wrapper")
+        old={}; reserved={}
+        if pid:
+            os.kill(pid,signal.SIGSTOP)
         try:
-            for _ in range(100):
-                if process_identity(pid)[0]=="T":break
-                time.sleep(.03)
-            else:raise RuntimeError("Could not park predecessor")
-            old=children(pid)
-            current={j for j in b.jobs() if b.read(statefile(root,j),{}).get("status")=="running"}
-            if set(old)!=current or len(old)>LIMIT:raise RuntimeError("Handoff not at a consistent snapshot")
-            reserved={}
-            for i,(job,(child,birth)) in enumerate(old.items()):
-                lock=stack.enter_context((gate/f"slot-{i}").open("a"))
-                fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);reserved[job]=lock
-            b.save(gate/"legacy.json",{str(child):birth for child,birth in old.values()})
-            temp=gate/"launcher"
-            cmd=[sys.executable,"-m","scripts.legacy_claude_handoff",native,str(gate)]
-            temp.write_text("#!/bin/sh\nexport PYTHONPATH="+shlex.quote(str(src))+"\nexec "+shlex.join(cmd)+' "$@"\n')
-            staged=wrapper.with_suffix(".pool-new")
-            shutil.copyfile(temp,staged);staged.chmod(0o700);os.link(staged,wrapper);staged.unlink()
+            if pid:
+                for _ in range(100):
+                    if process_identity(pid)[0]=="T":break
+                    time.sleep(.03)
+                else:raise RuntimeError("Could not park predecessor")
+                old=children(pid)
+                current={j for j in b.jobs() if b.read(statefile(root,j),{}).get("status")=="running"}
+                if set(old)!=current or len(old)>LIMIT:raise RuntimeError("Handoff not at a consistent snapshot")
+                reserved={}
+                for i,(job,(child,birth)) in enumerate(old.items()):
+                    lock=stack.enter_context((gate/f"slot-{i}").open("a"))
+                    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);reserved[job]=lock
+                b.save(gate/"reserved.json",[[child,birth] for child,birth in old.values()])
+                b.save(gate/"legacy.json",{str(child):birth for child,birth in old.values()})
+                temp=gate/"launcher"
+                cmd=[sys.executable,"-m","scripts.legacy_claude_handoff",native,str(gate)]
+                temp.write_text("#!/bin/sh\nexport PYTHONPATH="+shlex.quote(str(src))+"\nexec "+shlex.join(cmd)+' "$@"\n')
+                staged=wrapper.with_suffix(".pool-new")
+                shutil.copyfile(temp,staged);staged.chmod(0o700);os.link(staged,wrapper);staged.unlink()
         except BaseException:
-            os.kill(pid,signal.SIGCONT)
+            if pid: os.kill(pid,signal.SIGCONT)
             raise
+        if not (batch/"batch.json").exists():
+            b.save(batch/"batch.json",{"revision":revision,"start":b.stamp()})
         os.environ["LWM_REQUEST_SLOTS_DIR"]=str(gate)
         active={}; jobs=list(b.jobs())
         for j in jobs:
@@ -106,7 +114,10 @@ def run(args):
                     finish(statefile(root,job),rc);del old[job]
             if not old and not previous_locks:
                 # All eight original child processes have exited. Retire just the parked dispatcher.
-                os.kill(pid,signal.SIGKILL)
+                if pid:
+                    os.kill(pid,signal.SIGKILL)
+                    if wrapper.exists() and wrapper.read_bytes()==(gate/"launcher").read_bytes():
+                        wrapper.unlink()
                 for name in ("c3-extension.lock","recovery.lock","batch.lock"):
                     file=stack.enter_context((batch/name).open("a"));fcntl.flock(file,fcntl.LOCK_EX)
                 previous_locks=True
@@ -132,5 +143,5 @@ def run(args):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("batch",type=Path);parser.add_argument("--gate",required=True,type=Path)
-    parser.add_argument("--bindir",required=True,type=Path);parser.add_argument("--predecessor",required=True,type=int)
+    parser.add_argument("--bindir",required=True,type=Path);parser.add_argument("--predecessor",type=int,help="PID of the active retry dispatcher, only for live handoff")
     run(parser.parse_args())

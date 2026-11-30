@@ -26,6 +26,9 @@ def request_slot(directory):
         yield
         return
     directory=Path(directory)
+    # Keep legacy capacity protected even if the scheduling process exits.
+    reservation_file=directory/"reserved.json"
+    legacy=json.loads(reservation_file.read_bytes()) if reservation_file.exists() else []
     start=time.monotonic()
     with ExitStack() as opened:
         # Only one waiter searches the eight locks. Other clients block in the kernel.
@@ -35,6 +38,12 @@ def request_slot(directory):
             granted=None
             while granted is None:
                 for i,slot in enumerate(slots):
+                    if i<len(legacy) and legacy[i]:
+                        pid,birth=legacy[i]
+                        identity=process_identity(pid)
+                        if identity and identity[1]==birth and identity[0]!="Z" and not (directory/f"migrated-{pid}-{birth}").exists():
+                            continue
+                        legacy[i]=None
                     try:
                         fcntl.flock(slot,fcntl.LOCK_EX | fcntl.LOCK_NB)
                     except BlockingIOError:
