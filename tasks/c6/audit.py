@@ -13,7 +13,8 @@ def walk(root,report):
     turns={}
     errors=[]
     forbidden=["HARBOR_JUDGE_PRIVATE","tasks/c6/grade.py","tasks/c6/rubric.py","tasks/c6/reference/"]
-    for path in sorted(traces.rglob("*")):
+    journals=sorted(traces.rglob("*"))+sorted((root/"native").rglob("*"))
+    for path in journals:
         if not path.is_file():
             continue
         digest=hashlib.sha256()
@@ -50,7 +51,7 @@ def walk(root,report):
                 json.loads(path.read_bytes())
             except (ValueError,RecursionError):
                 malformed.append(1)
-        files.append(dict(path=str(path.relative_to(traces)),lines=records,sha256=digest.hexdigest(),
+        files.append(dict(path=str(path.relative_to(root)),lines=records,sha256=digest.hexdigest(),
                           malformed=malformed,private_markers=leaks))
         if malformed or leaks:
             errors.append(files[-1])
