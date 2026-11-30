@@ -34,6 +34,7 @@ def execute(name, argv, *, data=None, timeout=120):
     with tempfile.TemporaryFile() as out,tempfile.TemporaryFile() as err:
         try:
             proc=subprocess.run(["docker","exec","-i",name,"timeout","--kill-after=2",str(timeout),*argv],input=data,
+                                stdin=subprocess.DEVNULL if data is None else None,
                                 stdout=out,stderr=err,timeout=timeout+5)
             status=proc.returncode
         except subprocess.TimeoutExpired:
