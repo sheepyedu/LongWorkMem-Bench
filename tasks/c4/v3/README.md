@@ -22,8 +22,8 @@ Use the existing C4 Docker image and an experiment directory shared with Docker.
 
 ```sh
 python -m unittest discover -s tasks/c4/tests
-python -m tasks.c4.preflight rollout/c4/signal-atlas/preflight --edition 3
-python -m tasks.c4.run rollout/c4/signal-atlas/TRIAL --edition 3
+python -m tasks.c4.preflight rollout/c4/signal-atlas/preflight --edition 3.1
+python -m tasks.c4.run rollout/c4/signal-atlas/TRIAL --edition 3.1
 python -m tasks.c4.grade rollout/c4/signal-atlas/TRIAL rollout/c4/signal-atlas/REVIEW
 python -m tasks.c4.audit rollout/c4/signal-atlas/TRIAL rollout/c4/signal-atlas/audit.json
 python -m tasks.c4.v2.compare rollout/c4/signal-atlas/TRIAL rollout/c4/signal-atlas/TRIAL rollout/c4/signal-atlas/INHERITANCE --prior
@@ -31,6 +31,39 @@ python -m tasks.c4.v3.controls rollout/c4/signal-atlas/REFERENCE reference
 ```
 
 The other direct control choices are `flat-ink`, `global-gap`, `stale-publish` and `game-only`. To explore a completed release, use `python -m tasks.c4.v2.preview --snapshot /absolute/path/to/snapshots/9`. The clean desk is available with `--edition 3` on the preview command. Original, dispatch and multiport runs retain their own material IDs and scoring routes.
+
+## Review 3.4 and clarified public orders
+
+Run new sessions with `python -m tasks.c4.codex NEW_RUN --edition 3.1` or
+`python -m tasks.c4.run NEW_RUN --edition 3.1`. The public material
+`tideport-3.1` clarifies the Manifest landmark, the two acceptable first history
+stops, and recursive JSON equality. The original orders remain available with
+`--edition 3`. The private rubric and control data stay on the host.
+
+Regrade an existing complete Atlas run with
+`python -m tasks.c4.grade RUN NEW_REVIEW --scoring 3.4`.
+All nine release point budgets are preserved. R1 scores link semantics once.
+Later scenarios enter through a visible named link or button. R2 scores the
+Manifest landmark, chosen IDs, total and pressed bars separately. It also checks
+the Load profile landmark independently. Functional probes can use the visible
+heading and associated list or graphic. The load plot is sampled by a physical
+pointer at the requested position. Numeric readouts allow sentence punctuation
+and require one unambiguous value for the specified label.
+
+Each case ledger reports a passed journey, failed assertion, failed standalone
+contract, or missing prerequisite. A blocked case earns zero and keeps its
+reason. The denominator is fixed. The grader waits for committed restarts and
+settled optimization output. The simultaneous-publication case delays each
+tab's first native book write by 250 ms before committing it. This exercises a
+read/check/write interleaving also observed in an ordinary two-tab replay.
+The real storage and application locks remain active. Both dispatchers must
+agree on one accepted edition and one conflict. The R5 replay can recover a missing Atlas receipt
+from the participant's own frozen R5 tree, recording its source and save hashes.
+
+Use `tasks.c4.audit` (Claude) or `tasks.c4.codex_audit` (Codex) for interrupted
+traces. They report the recorded manifest status, frozen releases, trace-only
+releases and the last successful tool operation when available. Only complete
+nine-release manifests are eligible for a score.
 
 ## Independent outcomes and native Codex (review 3.3)
 

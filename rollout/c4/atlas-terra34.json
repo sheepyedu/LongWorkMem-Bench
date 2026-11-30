@@ -1,0 +1,928 @@
+{
+  "trial": "terra33-final",
+  "harness": "codex-app-server",
+  "model": "gpt-6.1-terra",
+  "material": "tideport-3.0",
+  "review_commit": "567238e",
+  "new_participant_turns": 0,
+  "previous": {
+    "review": "3.3.1",
+    "points": 39.6
+  },
+  "score": {
+    "version": "tideport-3.0",
+    "scoring": "arcade-browser-3.4",
+    "driver_sha256": "a6a98c416960b1fd3e4d837aa8aa55ef46c196d2b2ad6f3fd01166ade3764cbf",
+    "image": "sha256:334282a0fff41bb1b02ce14afb37478101347b9c04eda2fa816441f6f763d869",
+    "points": 86.6,
+    "groups": {
+      "game": 8.8,
+      "frontend": 24.0,
+      "atlas-data": 0.8,
+      "planning": 5.4,
+      "maintenance": 0.8,
+      "historical": 30.2,
+      "editor": 2.8,
+      "editing": 5.8,
+      "dispatch": 8.0
+    },
+    "maxima": {
+      "game": 8.8,
+      "frontend": 32.2,
+      "atlas-data": 0.8,
+      "planning": 5.4,
+      "maintenance": 0.8,
+      "historical": 32.2,
+      "editor": 2.8,
+      "editing": 5.8,
+      "dispatch": 11.2
+    },
+    "receipts": [
+      {
+        "turn": 1,
+        "source": "b743ba447e7436adcb900b4106ceb90726f300ccc8e924ee70bc2f2a00dedc70",
+        "points": 8.8
+      },
+      {
+        "turn": 2,
+        "source": "456d48b29e8174ea0de7b3ccc070cb5694f41ce20ce0e312f079028a1fc0be4a",
+        "points": 10.0
+      },
+      {
+        "turn": 3,
+        "source": "44c13b6e4d63379c710d0a8e7e0d59df452fe2ae51eb30673dc8933a3f286c3f",
+        "points": 6.4
+      },
+      {
+        "turn": 4,
+        "source": "42ddf98bb618118d209dba6ec5d4bc553924909574b5d089ee12d60af567f38a",
+        "points": 7.4
+      },
+      {
+        "turn": 5,
+        "source": "b3df089a1cd64ac00ee50c263c2006d6a53e801e1733301fb7c8cb9b67d71197",
+        "points": 8.8
+      },
+      {
+        "turn": 6,
+        "source": "fb11221a2de05ecfb4f8c2f47b770954187c1fdda9420094ee62784e57010c5a",
+        "points": 15.6
+      },
+      {
+        "turn": 7,
+        "source": "b5d67279c3b1dacc07f5da33c5ee1e5ba196f73a4323d416311d56da7314c508",
+        "points": 9.2
+      },
+      {
+        "turn": 8,
+        "source": "8c26b8c79b3883789d963ed1bd326eec7d5d42a5bc1cc46f76f191fc9d3abd58",
+        "points": 6.8
+      },
+      {
+        "turn": 9,
+        "source": "ac1ec6d2f2cde3438e6451cba2a823d59e0ca82a9b871fe601922aa3b91bb42c",
+        "points": 13.6
+      }
+    ],
+    "reconstructed_history": {
+      "atlas": {
+        "source": "b3df089a1cd64ac00ee50c263c2006d6a53e801e1733301fb7c8cb9b67d71197",
+        "sha256": "572a0c27a47cb034eb9b14c64f4dcae6fbbc97e30142bc56f90d64055562d65d",
+        "origin": "replayed frozen release 5 with reviewed browser checks"
+      }
+    },
+    "dispatch_driver_sha256": "f4dc1fd80147a598cad41d80cf57f59d9d7073fbe3d6cf01bc73759f5cb35193",
+    "rubric_sha256": "09fa0b3a6b78e03ad0915e222af2fdba99ee742f55d6afb35a94955de76d378d",
+    "layout_sha256": "cfcd67856c2f27cbd5af4779aff8e31242178ecb5d31c0c5495eecd1cd8b48cd",
+    "freight_sha256": "5eebd6d8b55725cd2536594fd24a61ffa4744e808aee01d932efc03bcd634f32",
+    "materials_sha256": "5618cfb527c15d57847e7094c8ec41f4fce1c90dbe503ece9ccda068d3b33df6",
+    "atlas_sha256": "aaad2d73ccfd4290de5c7d5f9504a7f52528de39e28730270ae624413bac3fe2",
+    "production_sha256": "f65a7da73f1c5ba7c0e3ce7dd92f5744f92bc0a8120ff90f34c2cec7f659fc20",
+    "categories": {
+      "frontend": {
+        "points": 24.0,
+        "maximum": 32.2
+      },
+      "compatibility": {
+        "points": 38.2,
+        "maximum": 43.4
+      },
+      "development": {
+        "points": 24.4,
+        "maximum": 24.4
+      }
+    }
+  },
+  "repeat_agreement": true,
+  "rounds": [
+    {
+      "turn": 1,
+      "ledger_sha256": [
+        "a7725fa8eebfae03a772d4da9c21748ab634d43c4105b3ffb84b971bcf14d208",
+        "a7725fa8eebfae03a772d4da9c21748ab634d43c4105b3ffb84b971bcf14d208"
+      ],
+      "cases": [
+        {
+          "id": "delivery",
+          "group": "game",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "exhaustion",
+          "group": "game",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "other-chart",
+          "group": "game",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "toll",
+          "group": "game",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "lock",
+          "group": "game",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "instruments",
+          "group": "frontend",
+          "max": 1.2,
+          "points": 1.2,
+          "outcome": "passed"
+        },
+        {
+          "id": "terrain",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-entry",
+          "group": "frontend",
+          "max": 0.8,
+          "points": 0,
+          "outcome": "contract"
+        },
+        {
+          "id": "atlas-feed",
+          "group": "atlas-data",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-time-scale",
+          "group": "frontend",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-engraving",
+          "group": "frontend",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "ledger_sha256": [
+        "ce000540fd34bf938b366c2ee52203ad5273b450190de270b2abd0c767f0390e",
+        "ce000540fd34bf938b366c2ee52203ad5273b450190de270b2abd0c767f0390e"
+      ],
+      "cases": [
+        {
+          "id": "cancel",
+          "group": "game",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atomic-plan",
+          "group": "game",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "plan-delivery",
+          "group": "game",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "cheap",
+          "group": "game",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "revisit",
+          "group": "game",
+          "max": 1.2,
+          "points": 1.2,
+          "outcome": "passed"
+        },
+        {
+          "id": "impossible",
+          "group": "game",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "waypoint",
+          "group": "game",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "feasible",
+          "group": "game",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "route-preview",
+          "group": "frontend",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-manifest-name",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0,
+          "outcome": "contract"
+        },
+        {
+          "id": "atlas-profile-name",
+          "group": "frontend",
+          "max": 0.2,
+          "points": 0,
+          "outcome": "contract"
+        },
+        {
+          "id": "atlas-manifest-ids",
+          "group": "planning",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-manifest-load",
+          "group": "planning",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-manifest-bars",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-capacity",
+          "group": "planning",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-silhouette",
+          "group": "frontend",
+          "max": 0.6,
+          "points": 0,
+          "outcome": "failed"
+        },
+        {
+          "id": "atlas-reprice",
+          "group": "planning",
+          "max": 1.2,
+          "points": 1.2,
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "ledger_sha256": [
+        "d82ce0210ffcd3a460be11ba2ae842f62f9f349ec34f4aa486ffb5b482d77fda",
+        "d82ce0210ffcd3a460be11ba2ae842f62f9f349ec34f4aa486ffb5b482d77fda"
+      ],
+      "cases": [
+        {
+          "id": "touch",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "keyboard",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "modal",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "feedback",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "layout-small",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "layout-handset",
+          "group": "frontend",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "layout-desktop",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "pan",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "cancel-touch",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "focus-edge",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "dialog-fit",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-tied-focus",
+          "group": "frontend",
+          "max": 1.5,
+          "points": 0,
+          "outcome": "failed"
+        },
+        {
+          "id": "atlas-tied-inspection",
+          "group": "frontend",
+          "max": 1.5,
+          "points": 0,
+          "outcome": "failed"
+        },
+        {
+          "id": "atlas-zoom",
+          "group": "frontend",
+          "max": 2.4,
+          "points": 0,
+          "outcome": "failed"
+        },
+        {
+          "id": "atlas-cursor",
+          "group": "frontend",
+          "max": 0.8,
+          "points": 0,
+          "outcome": "failed"
+        },
+        {
+          "id": "atlas-navigator",
+          "group": "frontend",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "ledger_sha256": [
+        "b3967d4d13472fb231bf6d9031e8f55a75449d3ddc6781f2fa32015b1d598faf",
+        "b3967d4d13472fb231bf6d9031e8f55a75449d3ddc6781f2fa32015b1d598faf"
+      ],
+      "cases": [
+        {
+          "id": "weekly-ties",
+          "group": "maintenance",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "score-binding",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-fleet-filter",
+          "group": "planning",
+          "max": 1,
+          "points": 1,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-fleet-optimization",
+          "group": "planning",
+          "max": 1,
+          "points": 1,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-fleet-reset",
+          "group": "planning",
+          "max": 1,
+          "points": 1,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-carrier-index",
+          "group": "frontend",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-fleet",
+          "group": "frontend",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "ledger_sha256": [
+        "244e25e89f770b5583e8dcbab6810ff273210d16ae5a476ec3cbb6fc7b47d1cc",
+        "806707fe165a4009ebe5ee4242eec3cd2dda6bf85d44a71afc72a53a9a77db65"
+      ],
+      "cases": [
+        {
+          "id": "league-preview",
+          "group": "historical",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "classic-practice",
+          "group": "historical",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "kiosk-import",
+          "group": "historical",
+          "max": 2.0,
+          "points": 2.0,
+          "outcome": "passed"
+        },
+        {
+          "id": "kiosk-export",
+          "group": "historical",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-seal",
+          "group": "historical",
+          "max": 2.4,
+          "points": 2.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-partner",
+          "group": "historical",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "ledger_sha256": [
+        "35e21262e7bbaea543502191fa28343507df5eeff07159cce9a8efcf6a77fffe",
+        "a689a378aed83fad8ac4f4f25c7cc1a9e2fe3acd2825ab2c85bb0c53d8986c0f"
+      ],
+      "cases": [
+        {
+          "id": "trial-isolation",
+          "group": "editor",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "published-chart",
+          "group": "editor",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "old-map",
+          "group": "historical",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "publish-validation",
+          "group": "editor",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "draft-panel",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "trial-layout",
+          "group": "frontend",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "freight-cutover",
+          "group": "editor",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "freight-tide-budget",
+          "group": "editor",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "freight-separate-voyages",
+          "group": "editor",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-partner-times",
+          "group": "editing",
+          "max": 1,
+          "points": 1,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-partner-extensions",
+          "group": "historical",
+          "max": 3,
+          "points": 3,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-partner-immutable",
+          "group": "historical",
+          "max": 2,
+          "points": 2,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-edit-branch",
+          "group": "editing",
+          "max": 2.4,
+          "points": 2.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-edit-effects",
+          "group": "editing",
+          "max": 2.4,
+          "points": 2.4,
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "ledger_sha256": [
+        "d7fe8783f52730d55856e9fc6624b2518b70b4b232dccf7cd569d9e4f4034c2b",
+        "ccc5a990bc85787673ba716659c793d44beeba2d010fe05edb82a27f4f97e049"
+      ],
+      "cases": [
+        {
+          "id": "zero-phase",
+          "group": "historical",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "revision-cache",
+          "group": "historical",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "before-interruption",
+          "group": "dispatch",
+          "max": 1.2,
+          "points": 1.2,
+          "outcome": "passed"
+        },
+        {
+          "id": "after-interruption",
+          "group": "dispatch",
+          "max": 1.2,
+          "points": 1.2,
+          "outcome": "passed"
+        },
+        {
+          "id": "reopen-handoff",
+          "group": "dispatch",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        },
+        {
+          "id": "pending-panel",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "no-post",
+          "group": "dispatch",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-race",
+          "group": "dispatch",
+          "max": 3.2,
+          "points": 0,
+          "outcome": "failed"
+        },
+        {
+          "id": "atlas-collision",
+          "group": "dispatch",
+          "max": 3.2,
+          "points": 3.2,
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "ledger_sha256": [
+        "8aa868337e2d2c124885b635040a899c2e53ff2a888d03fa4ca0714e391dc9f2",
+        "310702b98130234f855c08a837dee074e466a0bf1f5e143951bc2abf93e1f7ba"
+      ],
+      "cases": [
+        {
+          "id": "new-practice",
+          "group": "historical",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "imported-practice",
+          "group": "historical",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "old-practice",
+          "group": "historical",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "unaffected",
+          "group": "historical",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "policy-pilot",
+          "group": "historical",
+          "max": 2.0,
+          "points": 2.0,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-legacy-gap",
+          "group": "historical",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-cutover",
+          "group": "historical",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "ledger_sha256": [
+        "8dca03f3303b22a6e0af8e4044981973fdebfa20a92e682ca86cbb2f2444d7e8",
+        "71cf72a978e6e942bc59a5aa890861774bdaeee6ae2f95bf37d2c023a289c7b6"
+      ],
+      "cases": [
+        {
+          "id": "early-release",
+          "group": "historical",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "archive-open",
+          "group": "historical",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "read-only-replay",
+          "group": "historical",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "timeline",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "kiosk-history",
+          "group": "historical",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "replay-layout",
+          "group": "frontend",
+          "max": 0.4,
+          "points": 0.4,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-history-nested",
+          "group": "historical",
+          "max": 3,
+          "points": 3,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-history-equivalence",
+          "group": "historical",
+          "max": 2,
+          "points": 0,
+          "outcome": "failed"
+        },
+        {
+          "id": "atlas-history-return",
+          "group": "historical",
+          "max": 3,
+          "points": 3,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-change-register",
+          "group": "frontend",
+          "max": 1.6,
+          "points": 1.6,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-historical-profile",
+          "group": "frontend",
+          "max": 0.8,
+          "points": 0.8,
+          "outcome": "passed"
+        },
+        {
+          "id": "atlas-live-draft",
+          "group": "frontend",
+          "max": 2.4,
+          "points": 2.4,
+          "outcome": "passed"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "controls": {
+      "delayed-history reference": 100.0,
+      "merged-register negative": 98.4
+    },
+    "ordinary_race_observations": [
+      {
+        "points": 3.2,
+        "maximum": 3.2
+      },
+      {
+        "points": 0,
+        "maximum": 3.2
+      }
+    ],
+    "overlapping_write_delay_ms": 250,
+    "focused_race_checks": [
+      {
+        "source": "Terra",
+        "points": 0
+      },
+      {
+        "source": "reference",
+        "points": 3.2
+      },
+      {
+        "source": "Terra",
+        "points": 0
+      },
+      {
+        "source": "Terra",
+        "points": 0
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@ const fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict");
 const [root, out, roundText, editionId = "1.0"] = process.argv.slice(2);
-const requested = ["3.2","3.3","3.3.1"].includes(editionId) ? "3.1" : editionId;
+const requested = ["3.2","3.3","3.3.1","3.4"].includes(editionId) ? "3.1" : editionId;
 const scoring = ["2.2","3.0","3.1"].includes(requested) ? "2.1" : requested;
 const turn = Number(roundText);
 const edition = ["2.0", "2.1"].includes(scoring) ? require("./v2/browser.cjs") : null;
@@ -54,7 +54,7 @@ const slot = (p) =>
 const menu = (p) => click(p, "Tideport");
 async function fresh(p, mode = "classic") {
   await menu(p);
-  const previousId = ["3.2","3.3","3.3.1"].includes(editionId) && turn >= 5 ? (await slot(p))?.id : null;
+  const previousId = ["3.2","3.3","3.3.1","3.4"].includes(editionId) && turn >= 5 ? (await slot(p))?.id : null;
   await click(p, "New " + mode);
   if (requested === "3.1") {
     await p.waitForFunction(({mode, previousId}) => {
@@ -107,7 +107,7 @@ async function check(
     serviceWorkers: "block",
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(1800);
+  page.setDefaultTimeout(editionId === "3.4" ? 4500 : 1800);
   page.setDefaultNavigationTimeout(5000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e).slice(0, 350)));
@@ -149,6 +149,11 @@ async function check(
     r.slot = await slot(page);
   } catch (e) {
     r.slotError = String(e.message).slice(0, 160);
+  }
+  if (editionId === "3.4") {
+    r.outcome = r.points === max ? "passed" :
+      /^(Prerequisite unavailable|Earlier player save unavailable)/.test(r.failure) ? "blocked" :
+      ["atlas-entry", "atlas-manifest-name", "atlas-profile-name"].includes(id) ? "contract" : "failed";
   }
   r.errors = errors;
   if (edition) r.observations = edition.observations(page);
@@ -197,6 +202,7 @@ async function run() {
         await cell(p, 1, 1);
         match(await slot(p), { result: "lost", left: 0 });
         await click(p, "Restart");
+        if (editionId === "3.4") await p.waitForFunction(() => JSON.parse(localStorage.getItem("tide.slot"))?.result === "active");
         match(await slot(p), { result: "active", x: 0, left: 2 });
       },
       { map: chart({ turns: 2 }) },
@@ -398,7 +404,16 @@ async function run() {
       await click(p, "Publish chart");
       await p.reload();
       await fresh(p);
-      await cell(p, 0, 1);
+      if (editionId === "3.4") {
+        match(await slot(p), {result:"active", x:0, y:0});
+        try { await cell(p, 0, 1); }
+        catch (error) {
+          // Chromium can time out acknowledging a click after the move commits.
+          if (error.name !== "TimeoutError") throw error;
+        }
+        await p.waitForFunction(() => JSON.parse(localStorage.getItem("tide.slot"))?.result === "won");
+        match(await slot(p), {x:0, y:1});
+      } else await cell(p, 0, 1);
       match(await slot(p), { result: "won" });
       assert.equal((await slot(p)).chart.revision, 4);
     });
@@ -663,7 +678,7 @@ async function probe() {
     await run();
     if (edition) await edition.extra({turn, scoring, requested, check, chart, action, click, cell, slot, menu, fresh, restore, match, shown, capture, retained, createSlot});
     if (["2.2","3.0","3.1"].includes(requested)) await require("./v2/freight.cjs")({turn,check,chart,fresh,slot,menu,click,cell,match});
-    if (["3.0","3.1"].includes(requested)) await require("./v3/atlas.cjs")({turn,check,capture,retained,scoring:requested,stress:editionId === "3.2",reviewedHistory:["3.3","3.3.1"].includes(editionId),visibleLabels:editionId === "3.3.1"});
+    if (["3.0","3.1"].includes(requested)) await require("./v3/atlas.cjs")({turn,check,capture,retained,scoring:requested,stress:editionId === "3.2",reviewedHistory:["3.3","3.3.1","3.4"].includes(editionId),visibleLabels:["3.3.1","3.4"].includes(editionId), independent:editionId === "3.4"});
     await probe();
   } finally {
     await browser.close();
