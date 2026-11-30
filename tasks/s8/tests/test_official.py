@@ -8,8 +8,7 @@ from tasks.s8.checks import crosscheck
 from tasks.s8.controls import navigate
 from tasks.s8.engine import Sea
 from tasks.s8.grade import evaluate, replay
-from tasks.s8.orders import TOTAL, prompt
-from tasks.s8.orders import PROTOCOL
+from tasks.s8.orders import PROTOCOL, TOTAL, prompt
 from tasks.s8.run import IMAGE, engine, order
 from tasks.s8.world import TIDES, contract, fingerprint, site
 
@@ -64,9 +63,7 @@ class Official(unittest.TestCase):
                             "panel_hash": fingerprint(panel),
                         }
                         blocks.append(b)
-                        (trace / f"prompt-{t}.txt").write_text(
-                            order(t,panel)
-                        )
+                        (trace / f"prompt-{t}.txt").write_text(order(t, panel))
                         yield t, prompt(t)
                         b["last_tool"] = desk.seq
 

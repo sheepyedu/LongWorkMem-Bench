@@ -4,11 +4,11 @@ import subprocess
 from datetime import UTC, datetime
 
 from tasks.codex_client import Client
-
 from tasks.s4.records import write
-from .run import IMAGE, engine, order
-from .orders import BRIEFING_EDITION, FIELD_MANUAL, TOTAL, PROTOCOL
+
 from .interface import TOOLS
+from .orders import BRIEFING_EDITION, FIELD_MANUAL, PROTOCOL, TOTAL
+from .run import IMAGE, engine, order
 from .world import fingerprint
 
 
@@ -41,14 +41,18 @@ def run_codex_game(dest, model="gpt-6.1-terra", effort="medium"):
             Client(dest, model, effort) as client,
         ):
             session = client.start(FIELD_MANUAL, TOOLS, language="en")
-            for idx in range(1, TOTAL+1):
+            for idx in range(1, TOTAL + 1):
                 panel = desk.start(idx)
                 task = order(idx, panel)
                 (trace / f"prompt-{idx}.txt").write_text(task)
                 block = {
-                    "index": idx, "phase": str(idx), "table": "harbour",
-                    "session": session, "first_session": idx == 1,
-                    "panel_hash": fingerprint(panel), "first_tool": desk.seq+1,
+                    "index": idx,
+                    "phase": str(idx),
+                    "table": "harbour",
+                    "session": session,
+                    "first_session": idx == 1,
+                    "panel_hash": fingerprint(panel),
+                    "first_tool": desk.seq + 1,
                 }
                 meta["blocks"].append(block)
                 write(dest / "manifest.json", meta)

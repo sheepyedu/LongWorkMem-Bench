@@ -4,7 +4,7 @@ import json
 
 from .engine import Sea
 from .grade import evaluate
-from .orders import TOTAL, SURVEY_WATCHES, SURVEY_END, RECOVERY_END, PILOT_END, prompt
+from .orders import PILOT_END, RECOVERY_END, SURVEY_END, SURVEY_WATCHES, TOTAL, prompt
 from .world import HULLS, MAP, old_lane
 
 
@@ -13,7 +13,7 @@ def reference():
     g = Sea()
 
     def watches():
-        for turn in range(1, TOTAL+1):
+        for turn in range(1, TOTAL + 1):
             g.start(turn)
             yield turn, prompt(turn)
 
@@ -95,7 +95,7 @@ def controls():
     shortcuts = {}
     for name, policy in policies.items():
         g = Sea()
-        for t in range(RECOVERY_END+1, PILOT_END+1):
+        for t in range(RECOVERY_END + 1, PILOT_END + 1):
             g.start(t)
             g.operate(["trial", policy(t - RECOVERY_END - 1)])
         shortcuts[name] = sum(g.trials.values())

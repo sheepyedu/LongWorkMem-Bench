@@ -49,18 +49,11 @@ class Desk:
 
     def start(self, t):
         self.t = t
-        return (
-            self.rpc("start", t)
-            if t
-            else {"station": "pilot briefing", "sailings": "closed"}
-        )
+        return self.rpc("start", t)
 
     def dispatch(self, name, args):
         with self.lock:
-            if self.t == 0 and name != "notes":
-                result = {"status": "briefing only; dispatch opens next watch"}
-            else:
-                result = self.rpc("tool", name, args)
+            result = self.rpc("tool", name, args)
             self.seq += 1
             with (self.trace / "mcp.jsonl").open("a") as f:
                 print(
@@ -168,8 +161,8 @@ def run(d, upstream, key):
                     }
                 }
             }
-            for i in range(1,TOTAL+1):
-                t=i
+            for i in range(1, TOTAL + 1):
+                t = i
                 panel = desk.start(t)
                 task = order(t, panel)
                 (trace / f"prompt-{i}.txt").write_text(task)

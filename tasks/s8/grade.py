@@ -29,9 +29,7 @@ def evaluate(game):
             measured = (n, p, h) in game.survey_soundings
             a = bool(measured and actual and actual[0] == site(dest))
             b = bool(
-                measured
-                and actual
-                and sorted(actual[1]) == sorted(passable(depth, h))
+                measured and actual and sorted(actual[1]) == sorted(passable(depth, h))
             )
             add("chart", f"{site(n)}:{p}:{h}", int(a) + int(b), 2, actual)
         gear = game.gear.get(SEAS[s] + "-R")
@@ -78,15 +76,13 @@ def replay(run, image=IMAGE):
     with TemporaryDirectory() as tmp, engine(Path(tmp), image) as desk:
         for i, (t, b) in enumerate(zip(phases, blocks), 1):
             actual = desk.start(t)
-            if t:
-                state.start(t)
-                if fingerprint(actual) != fingerprint(state.look()):
-                    raise ValueError("Replay engine differs")
+            state.start(t)
+            if fingerprint(actual) != fingerprint(state.look()):
+                raise ValueError("Replay engine differs")
             if (
                 b["index"] != i
                 or b["panel_hash"] != fingerprint(actual)
-                or (run / "trace" / f"prompt-{i}.txt").read_text()
-                != order(t, actual)
+                or (run / "trace" / f"prompt-{i}.txt").read_text() != order(t, actual)
             ):
                 raise ValueError("Prompt/panel mismatch")
             if b["first_tool"] != desk.seq + 1 or not desk.seq <= b["last_tool"] <= len(
@@ -96,11 +92,7 @@ def replay(run, image=IMAGE):
             for row in rows[desk.seq : b["last_tool"]]:
                 tool, args = row["tool"], row["args"]
                 value = desk.dispatch(tool, args)
-                mirror = (
-                    state.tool(tool, args)
-                    if t or tool == "notes"
-                    else {"status": "briefing only; dispatch opens next watch"}
-                )
+                mirror = state.tool(tool, args)
                 if (
                     row["seq"] != desk.seq
                     or row["phase"] != str(t)

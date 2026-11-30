@@ -58,7 +58,11 @@ class Sea:
         self.turn = t
         self.closed = False
         self.left = 30 if t <= SURVEY_END else 48
-        self.s = (t - 1) // SURVEY_WATCHES if t <= SURVEY_END else (t - SURVEY_END - 1) % len(SEAS)
+        self.s = (
+            (t - 1) // SURVEY_WATCHES
+            if t <= SURVEY_END
+            else (t - SURVEY_END - 1) % len(SEAS)
+        )
         if t <= RECOVERY_END and (t > SURVEY_END or t % SURVEY_WATCHES == 1):
             self.positions = {"skiff": 21 * self.s, "tender": 21 * self.s + 10}
         self.mode = (
@@ -216,7 +220,12 @@ class Sea:
             return {"filed": [origin, port, boat, dest, phases]}
         if self.left <= 0:
             raise ValueError("Watch ticks used; charts and notes remain open.")
-        if op == "cast" and not a and self.mode == "survey" and (self.turn - 1) % SURVEY_WATCHES < 4:
+        if (
+            op == "cast"
+            and not a
+            and self.mode == "survey"
+            and (self.turn - 1) % SURVEY_WATCHES < 4
+        ):
             reg = array_station(self.s)
             outcome = {
                 "drogue_receipt": self.readings.get(reg) or self.cast(reg, "player")

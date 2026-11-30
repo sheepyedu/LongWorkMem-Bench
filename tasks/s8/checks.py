@@ -75,8 +75,7 @@ def crosscheck(rows, score):
             chart[f"{site(n)}:{p}:{h}"] = (
                 0
                 if a is None or (site(n), p, h) not in surveyed
-                else int(a[0] == site(dest))
-                + int(set(a[1]) == set(passable(dep, h)))
+                else int(a[0] == site(dest)) + int(set(a[1]) == set(passable(dep, h)))
             )
     expected.update(
         chart=chart,

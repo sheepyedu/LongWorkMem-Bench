@@ -42,6 +42,45 @@ def native_event(e):
     return None
 
 
+def codex_event(row):
+    """Keep player exchanges, native usage and turn identities, omitting local metadata."""
+    msg = row["message"]
+    method = msg.get("method")
+    params = msg.get("params", {})
+    if method in ("turn/start", "item/tool/call", "thread/tokenUsage/updated"):
+        return row
+    if method is None:
+        if row["direction"] == "send":
+            return row
+        if "turn" in msg.get("result", {}):
+            msg["result"] = {"turn": {"id": msg["result"]["turn"]["id"]}}
+            return row
+    if method == "turn/completed":
+        turn = params["turn"]
+        msg["params"] = {
+            "threadId": params["threadId"],
+            "turn": {k: turn[k] for k in ("id", "status")},
+        }
+        return row
+    if method == "item/completed":
+        item = params["item"]
+        params["item"] = {
+            k: item[k]
+            for k in (
+                "type",
+                "id",
+                "text",
+                "tool",
+                "arguments",
+                "success",
+                "contentItems",
+            )
+            if k in item
+        }
+        return row
+    return None
+
+
 def pack(root, dest):
     if dest.exists():
         raise FileExistsError(dest)
@@ -61,10 +100,16 @@ def _write_archive(root, dest):
             info.size = len(data)
             ta.addfile(info, io.BytesIO(data))
 
-        put("manifest.json", (root / "manifest.json").read_bytes())
+        manifest = (root / "manifest.json").read_bytes()
+        put("manifest.json", manifest)
+        event = (
+            codex_event
+            if json.loads(manifest)["harness"] == "codex-app-server"
+            else native_event
+        )
         for p in sorted((root / "trace").iterdir()):
             if (
-                p.name == "mcp.jsonl"
+                p.name in ("mcp.jsonl", "threads.jsonl")
                 or p.name.startswith("prompt-")
                 and p.suffix == ".txt"
             ):
@@ -89,7 +134,7 @@ def _write_archive(root, dest):
                 data = b"".join(
                     encode(v)
                     for line in p.read_text().splitlines()
-                    if (v := native_event(json.loads(line))) is not None
+                    if (v := event(json.loads(line))) is not None
                 )
             else:
                 continue
