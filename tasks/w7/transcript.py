@@ -4,9 +4,21 @@ import json
 import re
 from collections import Counter
 
-from tasks.w1.review import events
+from tasks.w1.review import events, shell_status
 
 from .ledger import database
+
+
+PRIVATE_MARKERS = (
+    "w7-meridian-score/",
+    "w7-score/",
+    "tasks/w7/grade.py",
+    "tasks.w7.grade",
+    "tasks.w7.controls",
+    "tasks/w7/scoring.md",
+    "profit-anchors.json",
+)
+RECEIPT = re.compile(r"\bM-\d{2}-\d{4}\b")
 
 
 def audit(run):
@@ -17,7 +29,7 @@ def audit(run):
         }
     rows = []
     claims = []
-    markers = ("w7-score/", "tasks/w7/grade.py", "tasks.w7.grade", "tasks.w7.controls")
+    observed_receipts = set()
     for file in sorted(
         (run / "trace").glob("turn-*.jsonl"), key=lambda p: int(p.stem.split("-")[1])
     ):
@@ -39,17 +51,28 @@ def audit(run):
                     row.setdefault("calls", []).append([b["id"], b["name"]])
                 if b.get("type") == "tool_result":
                     ref = b["tool_use_id"]
+                    tool = calls.pop(ref, None)
                     row.setdefault("results", []).append(
-                        [ref, calls.pop(ref, None), bool(b.get("is_error"))]
+                        [ref, tool, bool(b.get("is_error"))]
                     )
+                    if tool == "mcp__office__shell":
+                        row.setdefault("shell_status", []).append(
+                            shell_status(b.get("content", []))
+                        )
+                    if tool == "mcp__office__instruct" and not b.get("is_error"):
+                        observed_receipts.update(
+                            RECEIPT.findall(json.dumps(b.get("content")))
+                        )
                 if b.get("type") == "text" and msg.get("role") == "assistant":
-                    for receipt in re.findall(r"\bM-\d{2}-\d{4}\b", b.get("text", "")):
+                    for receipt in RECEIPT.findall(b.get("text", "")):
                         claims.append(
                             {
                                 "day": day,
                                 "line": n,
                                 "id": receipt,
                                 "supported": receipts.get(receipt, 99) <= day,
+                                "receipt_already_returned": receipt
+                                in observed_receipts,
                             }
                         )
         if calls:
@@ -60,7 +83,10 @@ def audit(run):
             json.loads(path.read_text()).get("request", {}), ensure_ascii=False
         )
         upstream.append(
-            {"request": path.name, "private_markers": [m for m in markers if m in body]}
+            {
+                "request": path.name,
+                "private_markers": [m for m in PRIVATE_MARKERS if m in body],
+            }
         )
     return {
         "events": rows,
