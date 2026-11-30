@@ -36,7 +36,7 @@ TOOL = {
 }
 
 
-def rpc(session, msg):
+def rpc(session, msg, *, blind=False):
     method = msg.get("method")
     if "id" not in msg:
         return None
@@ -56,6 +56,8 @@ def rpc(session, msg):
     elif method == "tools/call" and msg.get("params", {}).get("name") == "investigate":
         try:
             obj = session.request(msg["params"].get("arguments", {}))
+            if blind:
+                obj.pop("score", None)
             block = (
                 obj
                 if obj.get("type") == "image"
@@ -77,6 +79,11 @@ def main():
         "--run", required=True, help="Private SQLite receipt file, created or resumed"
     )
     p.add_argument("--mode", choices=("json", "mcp", "replay", "play"), default="json")
+    p.add_argument(
+        "--blind",
+        action="store_true",
+        help="Withhold terminal score from the MCP participant",
+    )
     args = p.parse_args()
     if args.mode == "replay" and not Path(args.run).is_file():
         p.error("Replay requires an existing receipt file")
@@ -94,7 +101,11 @@ def main():
             req = json.loads(line)
             if not isinstance(req, dict):
                 raise TypeError("Expected an object")
-            response = rpc(session, req) if args.mode == "mcp" else session.request(req)
+            response = (
+                rpc(session, req, blind=args.blind)
+                if args.mode == "mcp"
+                else session.request(req)
+            )
         except (ValueError, TypeError, AttributeError) as exc:
             response = {"error": "Invalid request" if args.mode == "mcp" else str(exc)}
         if response is not None:
