@@ -258,10 +258,10 @@ async function second(p) {
   await open(q);
   return q;
 }
-module.exports = async ({ turn, check, capture, retained, scoring, stress, reviewedHistory }) => {
+module.exports = async ({ turn, check, capture, retained, scoring, stress, reviewedHistory, visibleLabels }) => {
   reviewReadouts = scoring === "3.1";
   const test = (id, fn, opts) => check("atlas-" + id, "atlas", 1, fn, opts);
-  if (reviewedHistory) await require("./production.cjs").production({turn, test, open, feed, rows,
+  if (reviewedHistory) await require("./production.cjs").production({visibleLabels, turn, test, open, feed, rows,
     bar, btn, region, click, selection, published, book, setMove});
   if (stress) await require("./stress.cjs")({turn, test, open, feed, rows, bar, btn,
     region, click, selection, published, book, setMove});

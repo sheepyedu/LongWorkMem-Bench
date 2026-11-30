@@ -4,7 +4,7 @@ const fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict");
 const [root, out, roundText, editionId = "1.0"] = process.argv.slice(2);
-const requested = ["3.2","3.3"].includes(editionId) ? "3.1" : editionId;
+const requested = ["3.2","3.3","3.3.1"].includes(editionId) ? "3.1" : editionId;
 const scoring = ["2.2","3.0","3.1"].includes(requested) ? "2.1" : requested;
 const turn = Number(roundText);
 const edition = ["2.0", "2.1"].includes(scoring) ? require("./v2/browser.cjs") : null;
@@ -54,7 +54,7 @@ const slot = (p) =>
 const menu = (p) => click(p, "Tideport");
 async function fresh(p, mode = "classic") {
   await menu(p);
-  const previousId = ["3.2","3.3"].includes(editionId) && turn >= 5 ? (await slot(p))?.id : null;
+  const previousId = ["3.2","3.3","3.3.1"].includes(editionId) && turn >= 5 ? (await slot(p))?.id : null;
   await click(p, "New " + mode);
   if (requested === "3.1") {
     await p.waitForFunction(({mode, previousId}) => {
@@ -663,7 +663,7 @@ async function probe() {
     await run();
     if (edition) await edition.extra({turn, scoring, requested, check, chart, action, click, cell, slot, menu, fresh, restore, match, shown, capture, retained, createSlot});
     if (["2.2","3.0","3.1"].includes(requested)) await require("./v2/freight.cjs")({turn,check,chart,fresh,slot,menu,click,cell,match});
-    if (["3.0","3.1"].includes(requested)) await require("./v3/atlas.cjs")({turn,check,capture,retained,scoring:requested,stress:editionId === "3.2",reviewedHistory:editionId === "3.3"});
+    if (["3.0","3.1"].includes(requested)) await require("./v3/atlas.cjs")({turn,check,capture,retained,scoring:requested,stress:editionId === "3.2",reviewedHistory:["3.3","3.3.1"].includes(editionId),visibleLabels:editionId === "3.3.1"});
     await probe();
   } finally {
     await browser.close();

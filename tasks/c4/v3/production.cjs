@@ -14,6 +14,13 @@ async function preceding(p, marker, {bar, click}) {
   }
 }
 
+async function visibleChange(p, list, pattern) {
+  await p.waitForFunction(({region, label}) => {
+    const items = [...region.querySelectorAll('li,[role="listitem"]')];
+    return items.some(el => el.getClientRects().length && new RegExp(label,"i").test(el.innerText));
+  }, {region: await list.elementHandle(), label: pattern.source});
+}
+
 async function production(h) {
   const {turn, test, open, rows, feed, bar, btn, region, click, selection, setMove, published, book} = h;
   if (turn === 3) {
@@ -80,11 +87,18 @@ async function production(h) {
         const editions = [before,after,before].map((data,i)=>({edition:i+1,rows:data}));
         await open(p,{editions});
         await preceding(p,"Reserve",h);
-        const list = region(p,"Change register").getByRole("listitem");
-        if (feature === "nested") await list.filter({hasText:/\bChanged[\s:：]+J9\b/i}).waitFor();
+        const panel = region(p,"Change register");
+        const list = panel.getByRole("listitem");
+        const waitLabel = pattern => h.visibleLabels ? visibleChange(p,panel,pattern) :
+          list.filter({hasText:pattern}).waitFor();
+        if (feature === "nested") await waitLabel(/\bChanged[\s:：]+J9\b/i);
         if (feature === "equivalence") {
-          await list.filter({hasText:/\bAdded[\s:：]+Reserve\b/i}).waitFor();
-          for (const id of ["E7","F2","R4","K6"]) assert.equal(await list.filter({hasText:new RegExp("\\b"+id+"\\b")}).count(),0);
+          await waitLabel(/\bAdded[\s:：]+Reserve\b/i);
+          for (const id of ["E7","F2","R4","K6"]) {
+            const pattern = new RegExp("\\b" + id + "\\b");
+            if (h.visibleLabels) assert.ok(!(await list.allInnerTexts()).some(line => pattern.test(line)));
+            else assert.equal(await list.filter({hasText:pattern}).count(),0);
+          }
         }
         if (feature === "return") {
           await click(p,"Live board");
