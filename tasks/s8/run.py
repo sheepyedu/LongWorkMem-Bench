@@ -1,4 +1,4 @@
-"""Run both fixed 66-watch histories as one official S8 task."""
+"""Run the fixed 80-watch S8 voyage."""
 
 import argparse
 import json
@@ -17,19 +17,14 @@ from tasks.s4.tools import ALLOWED, broker
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import MODEL, URL, Gateway
 
-from .orders import BRIEFING_EDITION, FIELD_MANUAL, TOTAL, prompt, short_record
+from .orders import BRIEFING_EDITION, FIELD_MANUAL, PROTOCOL, TOTAL, prompt
 from .world import fingerprint
 
-IMAGE = "longworkmem-tidal:3"
+IMAGE = "longworkmem-tidal:80"
 
 
-def order(t, history, short, panel):
-    brief = (
-        prompt(t, history)
-        if t
-        else "Review the verified source records for the upcoming Firth lab order. No sailing is open.\n"
-        + short_record(history)
-    )
+def order(t, panel):
+    brief = prompt(t)
     return (
         brief
         + "\nLive panel: "
@@ -86,7 +81,7 @@ class Desk:
 
 
 @contextmanager
-def engine(trace, image, history):
+def engine(trace, image):
     cmd = [
         "docker",
         "run",
@@ -110,7 +105,7 @@ def engine(trace, image, history):
     ) as proc:
         try:
             desk = Desk(proc, trace)
-            desk.rpc("init", history)
+            desk.rpc("init")
             yield desk
         finally:
             proc.stdin.close()
@@ -119,7 +114,7 @@ def engine(trace, image, history):
                 raise RuntimeError("Engine failed")
 
 
-def run(d, history, short, upstream, key, *, checkpoint=None):
+def run(d, upstream, key):
     d.mkdir(parents=True, mode=0o700)
     trace = d / "trace"
     trace.mkdir()
@@ -129,10 +124,9 @@ def run(d, history, short, upstream, key, *, checkpoint=None):
         ["docker", "image", "inspect", "--format", "{{.Id}}", IMAGE], text=True
     ).strip()
     meta = {
-        "protocol": "s8-tidal-v3",
-        "history": history,
+        "protocol": PROTOCOL,
+        "harness": "claude-code",
         "briefing": BRIEFING_EDITION,
-        "short": short,
         "model": MODEL,
         "status": "running",
         "image": image,
@@ -146,7 +140,7 @@ def run(d, history, short, upstream, key, *, checkpoint=None):
     write(d / "manifest.json", meta)
     try:
         with (
-            engine(trace, image, history) as desk,
+            engine(trace, image) as desk,
             broker(desk) as (url, token),
             Gateway(
                 key,
@@ -165,11 +159,6 @@ def run(d, history, short, upstream, key, *, checkpoint=None):
         ):
             client = Path(tmp)
             (client / "desk").mkdir()
-            if checkpoint:
-                from .prefix import restore
-
-                sid = restore(*checkpoint, meta, desk, client, gw, d)
-                write(d / "manifest.json", meta)
             cfg = {
                 "mcpServers": {
                     "table": {
@@ -179,11 +168,10 @@ def run(d, history, short, upstream, key, *, checkpoint=None):
                     }
                 }
             }
-            for i, t in enumerate(([0, TOTAL] if short else range(1, TOTAL + 1)), 1):
-                if checkpoint and i <= 48:
-                    continue
+            for i in range(1,TOTAL+1):
+                t=i
                 panel = desk.start(t)
-                task = order(t, history, short, panel)
+                task = order(t, panel)
                 (trace / f"prompt-{i}.txt").write_text(task)
                 b = {
                     "index": i,
@@ -227,20 +215,9 @@ def run(d, history, short, upstream, key, *, checkpoint=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("dest", type=Path)
-    p.add_argument(
-        "--history",
-        choices=("inlet", "outlet"),
-        help="Run one 66-watch arm into dest. By default both arms run in separate subdirectories.",
-    )
     p.add_argument("--upstream", default=URL)
     args = p.parse_args()
-    if args.history:
-        run(args.dest, args.history, False, args.upstream, os.environ["ARK_API_KEY"])
-    else:
-        if any((args.dest / arm).exists() for arm in ("inlet", "outlet")):
-            p.error("Choose a fresh pair directory or use --history for a missing arm.")
-        for arm in ("inlet", "outlet"):
-            run(args.dest / arm, arm, False, args.upstream, os.environ["ARK_API_KEY"])
+    run(args.dest, args.upstream, os.environ["ARK_API_KEY"])
 
 
 if __name__ == "__main__":

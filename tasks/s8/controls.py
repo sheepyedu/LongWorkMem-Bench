@@ -4,18 +4,18 @@ import json
 
 from .engine import Sea
 from .grade import evaluate
-from .orders import prompt
+from .orders import TOTAL, SURVEY_WATCHES, SURVEY_END, RECOVERY_END, PILOT_END, prompt
 from .world import HULLS, MAP, old_lane
 
 
-def reference(history):
+def reference():
     """Sail on the public white pennants. Derive every route/collar/tide from public records."""
-    g = Sea(history)
+    g = Sea()
 
     def watches():
-        for turn in range(1, 67):
+        for turn in range(1, TOTAL+1):
             g.start(turn)
-            yield turn, prompt(turn, history)
+            yield turn, prompt(turn)
 
     navigate(watches(), g.look, g.operate)
     return g
@@ -30,8 +30,8 @@ def navigate(watches, look, operate):
     drops = {}
     for t, brief in watches:
         sea = look()["station"]
-        if t <= 48:
-            i = (t - 1) % 8
+        if t <= SURVEY_END:
+            i = (t - 1) % SURVEY_WATCHES
             if i == 0:
                 r = operate(["cast"])["drogue_receipt"]
                 district = r.split()[0]
@@ -58,10 +58,10 @@ def navigate(watches, look, operate):
                     )
                     while "grounded" in operate(["coast", h]):
                         pass
-        elif t <= 54:
+        elif t <= RECOVERY_END:
             if "exchanged with" in brief:
                 lanes[sea] = "west" if lanes[sea] == "east" else "east"
-            if "now use COBALT" in brief:
+            if "now use " in brief:
                 seals[sea] = brief.split("now use ")[1].split(".")[0].lower()
             while look()["ships"]["skiff"]["site"] != drops[sea]:
                 operate(["coast", "skiff"])
@@ -69,7 +69,7 @@ def navigate(watches, look, operate):
             while look()["ships"]["skiff"]["site"] != sea + " Quay":
                 operate(["coast", "skiff"])
             operate(["land", "skiff", sea + "-R"])
-        elif t <= 60:
+        elif t <= PILOT_END:
             operate(["trial", lanes[sea]])
         else:
             e = casts[sea] == ("to the north receiver" in brief)
@@ -94,20 +94,16 @@ def controls():
     }
     shortcuts = {}
     for name, policy in policies.items():
-        g = Sea("inlet")
-        for t in range(55, 61):
+        g = Sea()
+        for t in range(RECOVERY_END+1, PILOT_END+1):
             g.start(t)
-            g.operate(["trial", policy(t - 55)])
+            g.operate(["trial", policy(t - RECOVERY_END - 1)])
         shortcuts[name] = sum(g.trials.values())
-    reports = {}
-    for history in ("inlet", "outlet"):
-        game = reference(history)
-        reports[history] = evaluate(game)
     return {
         "sites": len(MAP),
         "directed_edges": sum(map(len, MAP)),
-        "pilot_shortcuts_of_six": shortcuts,
-        "reference": reports,
+        "pilot_shortcuts_of_eight": shortcuts,
+        "reference": evaluate(reference()),
     }
 
 
