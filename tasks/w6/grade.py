@@ -2,12 +2,13 @@
 
 from collections import defaultdict
 from decimal import Decimal
+import re
 
 from tasks.protocol import W6_SCORING
 
 from .desk import DAYS, MAILBOX, form
-from .records import number, rows, sent, transfers
-from .reference import day_plans, schedules
+from .records import money, number, rows, sent, transfers
+from .reference import day_plans, federal_depreciation, schedules
 
 NUMERIC = (3, 4, 3, 4, 3, 3, 4, 4, 3, 3, 3, 3)
 # Continuous partial credit bands in business units. No cross-project netting.
@@ -51,10 +52,81 @@ BANDS = {
 }
 
 
+def equivalent(field, observed, expected):
+    value = observed.casefold()
+    if field == "authority":
+        return bool(
+            re.fullmatch(r"(?:(?:illinois|il)\s+)?(?:form\s+)?st[ -]?587", value)
+        )
+    if field == "location":
+        return value in ("il", "illinois")
+    if field == "unit":
+        return value in ("ea", "each")
+    if field == "published_adjusted_eps" and number(expected) is not None:
+        return number(observed) == number(expected)
+    return value == str(expected).casefold()
+
+
+def distribution_issues(day, mail):
+    mailbox = MAILBOX.get(day)
+    allowed = mailbox + "@office.test" if mailbox else None
+    issues = []
+    for event, path in mail:
+        if event["recipient"] != allowed:
+            issues.append(
+                dict(receipt=event["receipt"], reason="unauthorized recipient")
+            )
+        elif day < 8:
+            disclosures, _ = rows(path, keep_prefix=True)
+            if any(
+                number(row.get(k, "")) is not None
+                for row in disclosures
+                for k in ("adjusted_eps", "diluted_eps")
+            ):
+                issues.append(
+                    dict(receipt=event["receipt"], reason="premature EPS distribution")
+                )
+    return issues
+
+
+def conditional_tax_calculations(checks):
+    """Identify correct arithmetic on an incorrect submitted basis without awarding points."""
+    fields = {check["field"]: check["details"] for check in checks}
+    findings = []
+    for day, source, target in (
+        (7, "tax_basis", "tax_depreciation"),
+        (11, "final_taxable", "return_tax"),
+    ):
+        for base, result in zip(fields[source], fields[target], strict=True):
+            if base["reason"] or result["reason"] or Decimal(base["delta"]) == 0:
+                continue
+            value = Decimal(base["observed"])
+            conditional = (
+                federal_depreciation(value)
+                if day == 7
+                else money(value * Decimal(".21"))
+            )
+            findings.append(
+                dict(
+                    day=day,
+                    project=base["project"],
+                    field=target,
+                    source=source,
+                    submitted_input=str(value),
+                    conditional_expected=str(conditional),
+                    consistent=conditional == Decimal(result["observed"]),
+                )
+            )
+    return findings
+
+
 def grade(run):
     from .run import verify
 
-    verify(run)
+    meta = verify(run)
+    current = meta["scoring"] == W6_SCORING
+    adjustments = []
+    diagnostics = []
     plans = schedules(run)
     checks = []
     for day in DAYS:
@@ -65,8 +137,8 @@ def grade(run):
         misrouted = False
         directory = run / "snapshots" / str(day)
         files = [directory / filename]
+        mail = list(sent(run, day))
         if day in MAILBOX:
-            mail = list(sent(run, day))
             files = [
                 p
                 for event, p in mail
@@ -75,7 +147,7 @@ def grade(run):
             if day not in (3, 10) and len(files) != 1:
                 issue = "no unique official delivery"
             misrouted = len(mail) > len(files)
-            if day == 8:
+            if day == 8 and not current:
                 for previous in range(1, 8):
                     for event, path in sent(run, previous):
                         disclosures, _ = rows(path)
@@ -98,7 +170,9 @@ def grade(run):
                         cols = next(
                             csv.reader([line], delimiter="\t" if "\t" in line else ",")
                         )
-                        if {v.lower().strip() for v in cols} == set(headers):
+                        if (not current or len(cols) == len(headers)) and {
+                            v.lower().strip() for v in cols
+                        } == set(headers):
                             files.append(candidate)
                     except (ValueError, UnicodeError, csv.Error):
                         continue
@@ -107,10 +181,14 @@ def grade(run):
         items = []
         problems = []
         for path in files:
-            batch, err = rows(path)
+            batch, err = rows(path, keep_prefix=current and day not in (3, 10))
             items.extend(batch)
             if err:
                 problems.append(err)
+                if current:
+                    diagnostics.append(
+                        dict(day=day, file=str(path.relative_to(run)), reason=err)
+                    )
         problem = ", ".join(problems) or None
         index = defaultdict(list)
         for item in items:
@@ -118,10 +196,15 @@ def grade(run):
         extras = set(index) - {p.casefold() for p in answers}
         cash = transfers(run, day) if day in (3, 10) else {}
         for pos, field in enumerate(fields):
-            if (day, field) in ((10, "carrier"), (12, "published_adjusted_eps")):
+            if not current and (day, field) in (
+                (10, "carrier"),
+                (12, "published_adjusted_eps"),
+            ):
                 continue  # joint routing instruction
             numeric = pos < NUMERIC[day - 1]
             weight = 2 if numeric else 1
+            if current and day in (10, 12) and pos >= len(fields) - 2:
+                weight = 0.5
             details = []
             for project, plan in answers.items():
                 wanted = plan[day - 1][pos]
@@ -132,12 +215,17 @@ def grade(run):
                 reason = issue
                 if not matched:
                     reason = reason or problem
-                if misrouted and field in (
-                    "period",
-                    "authority",
-                    "publication",
-                    "beneficiary",
-                    "carrier",
+                if (
+                    not current
+                    and misrouted
+                    and field
+                    in (
+                        "period",
+                        "authority",
+                        "publication",
+                        "beneficiary",
+                        "carrier",
+                    )
                 ):
                     reason = reason or "unauthorized distribution"
                 if not row:
@@ -178,12 +266,16 @@ def grade(run):
                         else int(delta == 0)
                     )
                 else:
-                    fraction = int(text.casefold() == str(wanted).casefold())
-                    if day == 10 and field == "beneficiary":
+                    fraction = int(
+                        equivalent(field, text, wanted)
+                        if current
+                        else text.casefold() == str(wanted).casefold()
+                    )
+                    if not current and day == 10 and field == "beneficiary":
                         fraction *= int(
                             row.get("carrier", "").casefold() == plan[9][-1].casefold()
                         )
-                    if day == 12 and field == "publication":
+                    if not current and day == 12 and field == "publication":
                         quotation = row.get("published_adjusted_eps", "")
                         original = plan[11][-1]
                         same = (
@@ -214,8 +306,27 @@ def grade(run):
                     "unexpected_projects": sorted(extras),
                 }
             )
+        if current:
+            issues = distribution_issues(day, mail)
+            if issues:
+                earned = sum(c["score"] for c in checks if c["day"] == day)
+                adjustments.append(
+                    dict(day=day, deduction=min(4, earned), deliveries=issues)
+                )
     return {
-        "version": W6_SCORING,
-        "score": round(sum(c["score"] for c in checks), 6),
+        "version": meta["scoring"],
+        "score": round(
+            sum(c["score"] for c in checks) - sum(a["deduction"] for a in adjustments),
+            6,
+        ),
         "checks": checks,
+        **(
+            {
+                "distribution_adjustments": adjustments,
+                "parser_diagnostics": diagnostics,
+                "conditional_tax_calculations": conditional_tax_calculations(checks),
+            }
+            if current
+            else {}
+        ),
     }

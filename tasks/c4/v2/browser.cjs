@@ -5,8 +5,10 @@ const path = require("node:path");
 const http = require("node:http");
 let server;
 let reviewedLabels;
+let atlasReview;
 
-exports.start = async (root, scoring) => {
+exports.start = async (root, scoring, requested) => {
+  atlasReview = requested === "3.1";
   reviewedLabels = scoring === "2.1";
   const types = {
     ".html": "text/html",
@@ -154,7 +156,10 @@ const port = (p, method, value) =>
     [method, value],
   );
 const readInstruments = async (p, s) => {
-  const text = await region(p, "Instruments").innerText();
+  const read = () => region(p, "Instruments").innerText();
+  const text = atlasReview ? await pauseUntil(read, value =>
+    coord(s.x, s.y).test(value) && (s.phase ? /high/i : /low/i).test(value) &&
+    number(s.left).test(value.replace(coord(s.x, s.y), ""))) : await read();
   observe(p, "instruments", { visibleText: text });
   assert.match(text, coord(s.x, s.y));
   assert.match(text, s.phase ? /high/i : /low/i);
@@ -172,7 +177,7 @@ const pauseUntil = async (read, test) => {
 };
 async function hit(locator, min = 0) {
   await locator.scrollIntoViewIfNeeded();
-  const info = await locator.evaluate((el, reviewed) => {
+  const info = await locator.evaluate((el, {reviewed, measureInk}) => {
     const r = el.getBoundingClientRect();
     const at = (x, y) => {
       const top = document.elementFromPoint(x, y);
@@ -188,14 +193,31 @@ async function hit(locator, min = 0) {
       if (reviewed && !/[\p{L}\p{N}]/u.test(node.textContent)) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
-      for (const t of range.getClientRects()) {
+      const rects = range.getClientRects();
+      for (const t of rects) {
+        let top = t.top, bottom = t.bottom;
+        const style = getComputedStyle(node.parentElement);
+        // A single untransformed line includes ascent/descent space with no
+        // painted content. Keep the horizontal and multiline checks intact.
+        if (measureInk && rects.length === 1 && style.writingMode === "horizontal-tb" &&
+            style.transform === "none" && style.textTransform === "none" &&
+            (top < r.top - 1 || bottom > r.bottom + 1)) {
+          const ctx = document.createElement("canvas").getContext("2d");
+          ctx.font = style.font;
+          const metrics = ctx.measureText(node.textContent);
+          if (Math.abs(metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent - t.height) <= 1) {
+            const baseline = t.top + metrics.fontBoundingBoxAscent;
+            top = baseline - metrics.actualBoundingBoxAscent;
+            bottom = baseline + metrics.actualBoundingBoxDescent;
+          }
+        }
         if (
           t.width > 2 &&
           t.height > 2 &&
           (t.left < r.left - 1 ||
             t.right > r.right + 1 ||
-            t.top < r.top - 1 ||
-            t.bottom > r.bottom + 1)
+            top < r.top - 1 ||
+            bottom > r.bottom + 1)
         ) {
           labelFits = false;
           clipped.push(node.textContent.slice(0, 80));
@@ -217,7 +239,7 @@ async function hit(locator, min = 0) {
       fits: labelFits,
       clipped,
     };
-  }, reviewedLabels);
+  }, {reviewed:reviewedLabels, measureInk:atlasReview});
   observe(locator.page(), "target", info);
   assert.ok(
     info.visible &&
@@ -583,7 +605,27 @@ exports.extra = async (h) => {
             b.x + b.width <= 361 &&
             b.y + b.height <= 741,
         );
-        await hit(action(p, "Close"));
+        if (h.requested === "3.1") {
+          const dialog = p.getByRole("dialog");
+          const closeButtons = dialog.getByRole("button", {name:"Close", exact:true});
+          const failures = [];
+          let closed = false;
+          for (const candidate of await closeButtons.all()) {
+            try {
+              await hit(candidate);
+              await candidate.click();
+              await dialog.waitFor({state:"hidden"});
+              closed = true;
+              break;
+            } catch (error) {
+              failures.push(String(error.message));
+            }
+          }
+          assert.ok(closed, "No reachable Close dismissed the dialog: " + failures.join(" / "));
+          await click(p,"Details");
+        } else {
+          await hit(action(p, "Close"));
+        }
         await p.keyboard.press("Escape");
         assert.ok(
           await action(p, "Details").evaluate(
@@ -745,9 +787,21 @@ exports.extra = async (h) => {
         assert.match(before.replace(coord(2, 1), ""), /\d/);
         await click(p, "Trial");
         await click(p, "Exit trial");
-        assert.equal(await read(), before);
+        if (h.requested === "3.1") {
+          const after = await read();
+          for (const text of [before, after]) {
+            assert.match(text, coord(2, 1));
+            assert.match(text.replace(/\d+\s*,\s*\d+/g, ""), number(opts.map.revision));
+          }
+        } else assert.equal(await read(), before);
         await cell(p, 1, 1);
         assert.match(await read(), coord(1, 1));
+        if (h.requested === "3.1") {
+          await click(p, "Publish chart");
+          await p.reload();
+          await fresh(p);
+          match((await slot(p)).chart, {revision:opts.map.revision+1, rows:["S...", ".P.."]});
+        }
       },
       opts,
     );
@@ -918,6 +972,7 @@ exports.extra = async (h) => {
         await menu(p);
         await click(p, "Import berth");
         await action(p, "Cell 0,0").waitFor();
+        if (h.requested === "3.1") await readInstruments(p, issued);
         await pilot(p, opts.map, [2, 0], "arrival", issued);
         assert.deepEqual(await kiosk(p), issued);
         await click(p, "Lobby");
@@ -959,6 +1014,7 @@ exports.extra = async (h) => {
       await port(p, "writeBerth", archived);
       await menu(p);
       await click(p, "Import berth");
+      if (atlasReview) await readInstruments(p, archived);
       await click(p, "Replay");
       await readInstruments(p, archived);
       await click(p, "Live");

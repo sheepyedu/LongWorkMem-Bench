@@ -37,6 +37,10 @@ def execute(run, command, image):
 
 
 def edition_for(edition):
+    if edition == "3":
+        from .v3 import scenario
+
+        return scenario
     if edition == "2.1":
         from .v2 import multiport
 
@@ -53,7 +57,7 @@ def edition_for(edition):
 def take_snapshot(run, turn, image, edition):
     omissions = freeze(run / "work/project", run / "snapshots" / str(turn))
     if turn in (1, 5):
-        retain(run, turn, image, "2.0" if edition != "1" else "1.1")
+        retain(run, turn, image, {"1": "1.1", "3": "3.0"}.get(edition, "2.0"))
     return omissions
 
 
@@ -208,7 +212,7 @@ if __name__ == "__main__":
     else:
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("dest", type=Path)
-        parser.add_argument("--edition", choices=("1", "2", "2.1"), default="1")
+        parser.add_argument("--edition", choices=("1", "2", "2.1", "3"), default="1")
         parser.add_argument("--isolated-turn", type=int, choices=(7, 8))
         args = parser.parse_args()
         run(args.dest.resolve(), args.edition, args.isolated_turn)

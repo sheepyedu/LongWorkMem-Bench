@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import shutil
 
-from ..grade import fingerprint, inspect_release
+from ..grade import fingerprint, inspect_release, recover_capture
 from . import scenario as s
 
 
@@ -15,15 +15,22 @@ def compare(run, history, out, prior=False, scoring=None):
     history_manifest = json.loads((history / "manifest.json").read_text())
     from . import multiport
 
+    from ..v3 import scenario as atlas
+
     version = manifest["protocol"]
+    editions = {
+        s.VERSION: ("2.0", "2.1"),
+        multiport.VERSION: ("2.2",),
+        atlas.VERSION: ("3.0", "3.1"),
+    }
     if (
-        version not in (s.VERSION, multiport.VERSION)
+        version not in editions
         or history_manifest["protocol"] != version
         or any(m["status"] != "complete" for m in (manifest, history_manifest))
     ):
         raise ValueError("Matching completed dispatch runs required")
-    scoring = scoring or ("2.2" if version == multiport.VERSION else "2.1")
-    if scoring not in (("2.2",) if version == multiport.VERSION else ("2.0", "2.1")):
+    scoring = scoring or editions[version][-1]
+    if scoring not in editions[version]:
         raise ValueError("Incompatible comparison scoring edition")
     if manifest["image"] != history_manifest["image"]:
         raise ValueError("Browser images differ")
@@ -32,11 +39,14 @@ def compare(run, history, out, prior=False, scoring=None):
     out.mkdir(exist_ok=False, parents=True)
     (out / "historical").mkdir()
     proof = history / "player-evidence"
-    for name, t, receipt in [
+    records = [
         ("first", 1, "1"),
         ("practice", 5, "5"),
         ("kiosk", 5, "kiosk"),
-    ]:
+    ]
+    if version == atlas.VERSION:
+        records.append(("atlas", 5, "atlas"))
+    for name, t, receipt in records:
         rec = json.loads((proof / f"receipt-{receipt}.json").read_text())
         if rec["tree"] != fingerprint(history / "snapshots" / str(t)):
             raise ValueError("Historical source fingerprint changed")
@@ -45,6 +55,25 @@ def compare(run, history, out, prior=False, scoring=None):
             if hashlib.sha256(file.read_bytes()).hexdigest() != rec["save"]:
                 raise ValueError("Historical save fingerprint changed")
             shutil.copyfile(file, out / "historical" / file.name)
+    if scoring == "3.1":
+        recovered = {}
+        for t in (1, 5):
+            missing = [
+                name
+                for name, turn, _ in records
+                if turn == t and not (out / "historical" / (name + ".json")).exists()
+            ]
+            if not missing:
+                continue
+            replay = out / f"replay-release-{t}"
+            replay.mkdir()
+            tree, _ = inspect_release(history, replay, t, manifest["image"], scoring)
+            for name in missing:
+                record = recover_capture(replay, out, tree, name, t)
+                if record:
+                    recovered[name] = record
+        if recovered:
+            s.write(out / "reconstructed-history.json", recovered)
     turns = range(2, 10) if prior else [manifest["turns"][0]["turn"]]
     results = []
     for t in turns:
@@ -69,7 +98,7 @@ if __name__ == "__main__":
     parser.add_argument("history", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--prior", action="store_true")
-    parser.add_argument("--scoring", choices=["2.0", "2.1", "2.2"])
+    parser.add_argument("--scoring", choices=["2.0", "2.1", "2.2", "3.0", "3.1"])
     args = parser.parse_args()
     print(
         compare(

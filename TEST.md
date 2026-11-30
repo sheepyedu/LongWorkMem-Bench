@@ -34,6 +34,8 @@ Build the [W2 office images](tasks/w2/). Run `W2_TEST_DOCKER=1 W2_TEST_ROOT=/pat
 
 ## C4
 
+Signal Atlas materials and scoring budgets are covered by `python -m unittest tasks.c4.tests.test_atlas`. See `tasks/c4/v3/README.md` for the full Chromium controls.
+
 Run the [dispatch edition controls](tasks/c4/v2/) and the desk tests. Regrade all nine snapshots into a fresh evidence directory. The [first-edition guide](tasks/c4/) retains its six original controls.
 
 ## C5
@@ -41,5 +43,7 @@ Run the [dispatch edition controls](tasks/c4/v2/) and the desk tests. Regrade al
 Run the [Nightline tests and offline Docker controls](tasks/c5/#scoring-and-controls). The controls exercise the reference, unchanged starter and a global-withdrawal fault through eight frozen shifts.
 
 ## S7
+
+The district controls run with `S7_DB=.claude-manager/resources/s7/game.db python -m unittest tasks.s7.tests.test_district -v`. They verify the distributed evidence lower bound, full, forged and blank submissions, sealed navigation and a fresh-process replay.
 
 Run the [Martinaise controls](tasks/s7/README.md) with the pinned private corpus. The exhaustive control travels the district, tests chapter seals, reads every released transcript page through the player interface and replays the receipts. The stdio control checks a real PNG portrait through MCP.

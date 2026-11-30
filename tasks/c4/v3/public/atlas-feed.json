@@ -1,0 +1,7 @@
+{"horizon":60,"berths":["Outer roads","East pier","West quay"],"events":[
+{"id":"Tern","rev":2,"berth":"Outer roads","carrier":"Canal Co","start":4,"end":21,"cargo":8,"signal":"clear"},
+{"id":"Tern","rev":1,"berth":"Outer roads","carrier":"Canal Co","start":6,"end":27,"cargo":9,"signal":"hold"},
+{"id":"Heron","rev":1,"berth":"Outer roads","carrier":"Sound Line","start":11,"end":30,"cargo":11,"signal":"hold"},
+{"id":"Finch","rev":1,"berth":"Outer roads","carrier":"Canal Co","start":21,"end":34,"cargo":7,"signal":"clear"},
+{"id":"Lark","rev":1,"berth":"East pier","carrier":"Sound Line","start":4,"end":16,"cargo":8,"signal":"hold"},
+{"id":"Swift","rev":1,"berth":"West quay","carrier":"Canal Co","start":32,"end":59,"cargo":15,"signal":"clear"}]}

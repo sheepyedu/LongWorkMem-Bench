@@ -15,13 +15,19 @@ def main():
     parser.add_argument("--port", type=int, default=int(os.getenv("PORT", "8134")))
     parser.add_argument("--bind", default="127.0.0.1")
     parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--edition", choices=["2", "3"], default="2")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         if args.snapshot:
             site = args.snapshot.resolve(strict=True)
         else:
             work = Path(tmp) / "work"
-            desk.setup(work)
+            if args.edition == "3":
+                from ..v3 import scenario as atlas
+
+                atlas.setup(work)
+            else:
+                desk.setup(work)
             site = work / "project"
         if (
             not (site / "index.html").is_file()

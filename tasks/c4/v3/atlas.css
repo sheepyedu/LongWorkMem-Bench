@@ -1,0 +1,139 @@
+:root {
+  color-scheme: dark;
+  --water: #102535;
+  --ink: #f3e8cf;
+  --rule: #76928f;
+  --clear: #39bca8;
+  --hold: #f4b45e;
+  font: 16px system-ui;
+  background: var(--water);
+  color: var(--ink);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  max-width: 100rem;
+}
+header,
+main {
+  padding: clamp(12px, 3vw, 42px);
+}
+header {
+  border-block: 6px double var(--rule);
+  background: repeating-linear-gradient(
+    120deg,
+    transparent 0 14px,
+    #173140 15px 16px
+  );
+}
+a {
+  color: var(--ink);
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+}
+h1 {
+  font-size: clamp(40px, 7vw, 84px);
+  margin: 0.1em 0;
+}
+h2 {
+  font-size: 22px;
+}
+section {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--rule);
+  margin: 0.65rem 0;
+  background: #142c3c;
+}
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.7rem;
+}
+button,
+input {
+  font: inherit;
+  padding: 0.4rem;
+  margin: 2px;
+  border: 1px solid var(--rule);
+  background: #19394c;
+  color: var(--ink);
+}
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -3px;
+}
+output,
+#status,
+#drawing {
+  font-variant-numeric: tabular-nums;
+}
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+input {
+  width: 5rem;
+}
+#viewport {
+  overflow: auto;
+}
+#drawing {
+  position: relative;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(var(--tick) - 1px),
+    #4a6470 calc(var(--tick) - 1px) var(--tick)
+  );
+}
+.ruler,
+.lane {
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+}
+.ruler {
+  height: 26px;
+}
+.ruler span {
+  position: absolute;
+}
+.lane strong {
+  display: block;
+  padding: 2px;
+}
+.voyage {
+  position: absolute;
+  height: 34px;
+  margin: 0;
+  color: #102535;
+  background: var(--clear);
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.voyage.hold {
+  background: var(--hold);
+}
+.voyage[aria-pressed="true"] {
+  box-shadow: inset 0 -5px #102535;
+}
+.voyage[data-inspected="true"] {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+
+#plot {
+  width: 100%;
+  height: 96px;
+  display: block;
+  background: #102535;
+}
+#reading {
+  display: block;
+  margin-top: 0.5rem;
+}

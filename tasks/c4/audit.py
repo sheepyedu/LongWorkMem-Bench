@@ -17,6 +17,8 @@ MARKERS = (
     "v2/rubric.json",
     "v2/browser.cjs",
     "v2/freight.cjs",
+    "v3/atlas.cjs",
+    "v3/rubric.json",
     "v2/layout.cjs",
     "v2/rubric-2.1.json",
     "v2/rubric-2.2.json",
@@ -34,7 +36,9 @@ def audit(run):
     flags = []
     upstream = {t: [] for t in turns}
     manifest = json.loads((run / "manifest.json").read_text())
-    if manifest.get("protocol") == "tideport-2.1":
+    if manifest.get("protocol") == "tideport-3.0":
+        from .v3.scenario import ORDERS as orders
+    elif manifest.get("protocol") == "tideport-2.1":
         from .v2.multiport import ORDERS as orders
     elif manifest.get("protocol") == "tideport-2.0":
         from .v2.tickets import ORDERS as orders

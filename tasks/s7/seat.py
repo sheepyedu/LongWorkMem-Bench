@@ -23,6 +23,7 @@ def main():
     parser.add_argument("--assets", type=Path, required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--district", action="store_true")
     args = parser.parse_args()
     run = args.run.resolve()
     assets = args.assets.resolve()
@@ -38,7 +39,27 @@ def main():
         desk.mkdir()
         sid = str(uuid.uuid4())
         (run / "session-id").write_text(sid)
-    game = Session(source, run / "receipts.sqlite", assets)
+    from .district import BRIEF, DistrictSession, Library
+
+    db = run / "receipts.sqlite"
+    if args.resume:
+        import sqlite3
+
+        with sqlite3.connect(db) as conn:
+            saved_district = (
+                conn.execute(
+                    "select 1 from sqlite_master where name='district'"
+                ).fetchone()
+                is not None
+            )
+        if args.district and not saved_district:
+            parser.error("Requested district inquiry on a casebook save")
+        args.district = saved_district
+    game = (
+        DistrictSession(Library(source), db, assets)
+        if args.district
+        else Session(source, db, assets)
+    )
     if game.replay()["complete"]:
         print(json.dumps(game.replay()))
         return
@@ -49,7 +70,7 @@ def main():
                 "command": sys.executable,
                 "args": [
                     "-m",
-                    "tasks.s7",
+                    "tasks.s7.district" if args.district else "tasks.s7",
                     "--db",
                     str(assets / "game.db"),
                     "--assets",
@@ -87,7 +108,7 @@ def main():
         "stream-json",
         "--verbose",
         "--system-prompt",
-        PROMPT,
+        BRIEF if args.district else PROMPT,
         "--resume" if args.resume else "--session-id",
         sid,
     ]

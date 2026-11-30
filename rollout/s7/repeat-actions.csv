@@ -1,0 +1,667 @@
+provider_request,action,submitted_version,outcome
+1,look,,accepted
+2,map,,accepted
+3,look,0,accepted
+4,look,0,accepted
+5,open Waking thoughts,0,accepted
+6,reply 1,1,accepted
+7,reply 53,2,accepted
+8,reply 31,3,accepted
+9,reply 62,4,accepted
+10,reply 49,5,accepted
+11,reply 4,6,accepted
+12,reply 23,7,accepted
+13,reply 7,8,accepted
+14,reply 16,9,accepted
+15,reply 50,10,accepted
+16,reply 68,11,accepted
+17,reply 28,12,accepted
+18,reply 63,13,accepted
+19,reply 47,14,accepted
+20,reply 8,15,accepted
+21,reply 60,16,accepted
+22,reply 9,17,accepted
+23,reply 5,18,accepted
+24,reply 41,19,accepted
+25,reply 14,20,accepted
+26,reply 74,21,accepted
+27,go lobby,22,accepted
+28,look,23,accepted
+29,open Survey the surroundings,23,accepted
+30,choose survey97,24,accepted
+31,choose survey154,25,accepted
+32,open Lena,26,Unavailable action
+33,leave,26,accepted
+34,open Lena,27,accepted
+35,choose city,28,accepted
+36,choose access,29,accepted
+37,leave,30,accepted
+38,open Officer in orange,31,accepted
+39,choose partner,32,accepted
+40,look,33,accepted
+41,leave,33,accepted
+42,explore 12,34,accepted
+43,follow 12.214,35,accepted
+44,follow 12.216,36,accepted
+45,follow 12.57,37,accepted
+46,follow 12.59,38,accepted
+47,follow 12.154,39,accepted
+48,follow 12.45,40,accepted
+49,follow 12.141,41,accepted
+50,follow 12.188,42,accepted
+51,follow 12.179,43,accepted
+52,follow 12.155,44,accepted
+53,follow 12.109,45,accepted
+54,follow 12.189,46,accepted
+55,follow 12.121,47,accepted
+56,follow 12.51,48,accepted
+57,follow 12.53,49,accepted
+58,follow 12.60,50,accepted
+59,follow 12.62,51,accepted
+60,follow 12.132,52,accepted
+61,follow 12.2,53,accepted
+62,follow 12.100,54,accepted
+63,leave,55,accepted
+64,look,56,accepted
+65,go plaza,56,accepted
+66,go traffic,57,accepted
+67,open Survey the surroundings,58,accepted
+68,choose survey1289,59,accepted
+69,choose survey453,60,accepted
+70,leave,61,accepted
+71,map,,accepted
+72,go plaza,62,accepted
+73,go lobby,63,accepted
+74,open Officer in orange,64,accepted
+75,leave,65,accepted
+76,go room,66,accepted
+77,open Ceiling fan,67,accepted
+78,choose fan,68,accepted
+79,leave,69,accepted
+80,file,70,Enter an answer
+81,file,70,accepted
+82,go lobby,71,accepted
+83,go yard,72,accepted
+84,open Field examination,73,accepted
+85,choose neck,74,accepted
+86,choose bag,75,accepted
+87,open Muddy ground,76,Unavailable action
+88,leave,76,accepted
+89,open Muddy ground,77,accepted
+90,choose tracks,78,accepted
+91,leave,79,accepted
+92,open Sealed evidence bag,80,accepted
+93,choose jacket,81,accepted
+94,choose core,82,accepted
+95,choose analysis,83,accepted
+96,image,84,accepted
+97,leave,84,accepted
+98,file,85,accepted
+99,look,86,accepted
+100,go gates,86,accepted
+101,go cargo,87,accepted
+102,look,88,accepted
+103,go office,88,accepted
+104,open Union chairman,89,accepted
+105,choose boss,90,accepted
+106,leave,91,accepted
+107,go cargo,92,accepted
+108,open Survey the surroundings,93,accepted
+109,leave,94,accepted
+110,search,,Unavailable action
+111,search,95,Unavailable action
+112,go gates,95,accepted
+113,search,96,Unavailable action
+114,go yard,96,accepted
+115,go shack,97,accepted
+116,open Survey the surroundings,98,accepted
+117,leave,99,accepted
+118,map,,accepted
+119,go yard,100,accepted
+120,go lobby,101,accepted
+121,open Titus Hardie,102,accepted
+122,choose titus,103,accepted
+123,choose boots,104,accepted
+124,leave,105,accepted
+125,go roof,106,accepted
+126,open Klaasje,107,accepted
+127,choose witness,108,accepted
+128,leave,109,accepted
+129,open Guest-room window,110,accepted
+130,choose glass,111,accepted
+131,choose sites,112,accepted
+132,leave,113,accepted
+133,file,114,accepted
+134,map,,accepted
+135,look,115,accepted
+136,go lobby,115,accepted
+137,go plaza,116,accepted
+138,go lock,117,accepted
+139,open Lock attendant,118,accepted
+140,choose crossing,119,accepted
+141,leave,120,accepted
+142,go village,121,accepted
+143,go lodging,122,accepted
+144,open Survey the surroundings,123,accepted
+145,choose survey571,124,accepted
+146,choose survey1033,125,accepted
+147,leave,126,accepted
+148,go village,127,accepted
+149,open Washerwoman,128,accepted
+150,choose landlady,129,accepted
+151,leave,130,accepted
+152,go boardwalk,131,accepted
+153,go feld,132,accepted
+154,open Survey the surroundings,133,accepted
+155,choose survey111,134,accepted
+156,choose survey114,135,accepted
+157,choose survey116,136,accepted
+158,choose survey117,137,accepted
+159,leave,138,accepted
+160,open Opening in the wall,139,accepted
+161,choose slit,140,accepted
+162,leave,141,accepted
+163,open Voice inside the building,142,accepted
+164,choose operator,143,accepted
+165,choose release,144,accepted
+166,leave,145,accepted
+167,open Abandoned journal,146,accepted
+168,choose journal,147,accepted
+169,leave,148,accepted
+170,look,149,accepted
+171,explore 984,149,accepted
+172,follow 984.132,150,accepted
+173,follow 984.95,151,accepted
+174,follow 984.7,152,accepted
+175,follow 984.97,153,accepted
+176,follow 984.98,154,accepted
+177,follow 984.63,155,accepted
+178,follow 984.179,156,accepted
+179,leave,157,accepted
+180,explore 984,158,accepted
+181,follow 984.134,159,accepted
+182,leave,160,accepted
+183,notes,161,accepted
+184,go boardwalk,161,accepted
+185,go feld,162,accepted
+186,open Survey the surroundings,163,accepted
+187,choose survey113,164,accepted
+188,choose survey118,165,accepted
+189,leave,166,accepted
+190,open Survey the surroundings,167,accepted
+191,choose survey112,168,accepted
+192,choose survey109,169,accepted
+193,leave,170,accepted
+194,follow 984.4,171,Unavailable action
+195,explore 984,171,accepted
+196,follow 984.4,172,accepted
+197,leave,173,accepted
+198,go boardwalk,174,accepted
+199,go village,175,accepted
+200,go lodging,176,accepted
+201,open Survey the surroundings,177,accepted
+202,choose survey1031,178,accepted
+203,leave,179,accepted
+204,go village,180,accepted
+205,go lock,181,accepted
+206,go plaza,182,accepted
+207,go lobby,183,accepted
+208,open Titus Hardie,184,accepted
+209,leave,185,accepted
+210,open Klaasje,186,Unavailable action
+211,go roof,186,accepted
+212,open Klaasje,187,accepted
+213,leave,188,accepted
+214,go lobby,189,accepted
+215,explore 12,190,accepted
+216,leave,191,accepted
+217,go plaza,192,accepted
+218,explore 984,193,accepted
+219,follow 984.132,194,accepted
+220,follow 984.95,195,accepted
+221,follow 984.160,196,accepted
+222,follow 984.85,197,accepted
+223,follow 984.133,198,Unavailable action
+224,leave,198,accepted
+225,go pier,199,accepted
+226,go flats,200,accepted
+227,open Survey the surroundings,201,accepted
+228,leave,202,accepted
+229,go pier,203,accepted
+230,go plaza,204,accepted
+231,go lock,205,accepted
+232,go village,206,accepted
+233,open Washerwoman,207,accepted
+234,leave,208,accepted
+235,go church,209,accepted
+236,go ice,210,accepted
+237,go church,211,accepted
+238,go village,212,accepted
+239,go boardwalk,213,accepted
+240,go feld,214,accepted
+241,open Opening in the wall,215,accepted
+242,leave,216,accepted
+243,open Survey the surroundings,217,accepted
+244,choose survey114,218,accepted
+245,choose survey116,219,accepted
+246,leave,220,accepted
+247,explore 984,221,accepted
+248,follow 984.132,222,accepted
+249,follow 984.95,223,accepted
+250,follow 984.86,224,accepted
+251,leave,225,accepted
+252,explore 984,226,accepted
+253,follow 984.132,227,accepted
+254,follow 984.133,228,accepted
+255,follow 984.4,229,accepted
+256,leave,230,accepted
+257,go boardwalk,231,accepted
+258,go village,232,accepted
+259,open Washerwoman,233,accepted
+260,look,234,accepted
+261,choose landlady,234,accepted
+262,leave,235,accepted
+263,open Sealed evidence bag,236,accepted
+264,leave,237,accepted
+265,go lodging,238,accepted
+266,go village,239,accepted
+267,go boardwalk,240,accepted
+268,go headland,241,accepted
+269,open Coastal overlook,242,accepted
+270,choose headland,243,accepted
+271,leave,244,accepted
+272,file,245,accepted
+273,go boardwalk,246,accepted
+274,go village,247,accepted
+275,go lock,248,accepted
+277,go plaza,249,accepted
+278,open Armed confrontation,250,accepted
+279,choose stand,251,accepted
+280,choose protect,252,accepted
+281,leave,253,accepted
+282,go lobby,254,accepted
+283,go roof,255,accepted
+284,open Folded note,256,accepted
+285,choose note,257,accepted
+286,leave,258,accepted
+287,open Guest-room window,259,accepted
+288,choose bearing,260,accepted
+289,leave,261,accepted
+290,file,262,accepted
+291,go lobby,263,accepted
+292,map,264,accepted
+293,look,264,accepted
+294,go plaza,264,accepted
+295,go pier,265,accepted
+296,look,266,accepted
+297,go plaza,266,accepted
+298,go lock,267,accepted
+299,go village,268,accepted
+300,go landing,269,accepted
+301,open Moored skiff,270,accepted
+302,choose boat,271,accepted
+303,leave,272,accepted
+304,go fort,273,accepted
+305,open Man at the fort,274,accepted
+306,choose rifle,275,accepted
+307,choose origin,276,accepted
+308,leave,277,accepted
+309,explore 945,278,accepted
+310,follow 945.42,279,accepted
+311,leave,280,accepted
+312,open Sealed evidence bag,281,accepted
+313,choose analysis,282,accepted
+314,leave,283,accepted
+315,go interior,284,accepted
+316,open Survey the surroundings,285,accepted
+317,choose survey211,286,accepted
+318,choose survey749,287,accepted
+319,leave,288,accepted
+320,go fort,289,accepted
+321,go reeds,290,accepted
+322,open Movement in the reeds,291,accepted
+323,choose reeds,292,accepted
+324,leave,293,accepted
+325,explore 762,294,accepted
+326,follow 762.743,295,accepted
+327,follow 762.744,296,accepted
+328,leave,297,accepted
+329,go fort,298,accepted
+330,open Man at the fort,299,accepted
+331,choose origin,300,accepted
+332,leave,301,accepted
+333,open Survey the surroundings,302,accepted
+334,choose survey169,303,accepted
+335,choose survey168,304,accepted
+336,leave,305,accepted
+337,go interior,306,accepted
+338,notes,307,accepted
+339,read,307,accepted
+340,go fort,307,accepted
+341,go landing,308,accepted
+342,read,309,accepted
+343,go village,309,accepted
+344,look,310,accepted
+345,open Washerwoman,310,accepted
+346,choose landlady,311,accepted
+347,read,312,accepted
+348,notes,312,accepted
+349,leave,313,accepted
+350,go boarding,314,Unavailable action
+351,go boardwalk,314,accepted
+352,read,315,accepted
+353,read,315,accepted
+354,read,315,accepted
+355,go headland,315,accepted
+356,open Coastal overlook,316,accepted
+357,choose headland,317,accepted
+358,leave,318,accepted
+359,look,319,accepted
+360,go boardwalk,319,accepted
+361,go church,320,Unavailable action
+362,go village,320,accepted
+363,go lock,321,accepted
+364,go plaza,322,accepted
+365,go lobby,323,accepted
+366,open Lena,324,accepted
+367,choose city,325,accepted
+368,leave,326,accepted
+369,read,327,accepted
+370,notes,327,accepted
+371,read,328,accepted
+372,read,328,accepted
+373,go landing,328,Unavailable action
+374,go plaza,328,accepted
+375,go books,329,accepted
+376,go cellar,330,accepted
+377,open Survey the surroundings,331,accepted
+378,choose survey104,332,accepted
+379,leave,333,accepted
+380,go books,334,accepted
+381,open Map wall,335,accepted
+382,choose maps,336,accepted
+383,leave,337,accepted
+384,go plaza,338,accepted
+385,open Survey the surroundings,339,accepted
+386,choose survey123,340,accepted
+387,leave,341,accepted
+388,go lock,342,accepted
+389,open Lock attendant,343,accepted
+390,choose crossing,344,accepted
+391,leave,345,accepted
+392,explore 984,346,accepted
+393,follow 984.4,347,accepted
+394,leave,348,accepted
+395,go village,349,accepted
+396,go landing,350,accepted
+397,go fort,351,accepted
+398,go landing,352,accepted
+399,open Moored skiff,353,accepted
+400,choose boat,354,accepted
+401,leave,355,accepted
+402,notes,356,accepted
+403,go fort,357,accepted
+404,read,358,accepted
+405,look,358,accepted
+406,go interior,358,accepted
+407,open Survey the surroundings,359,accepted
+408,choose survey309,360,accepted
+409,leave,361,accepted
+410,go fort,362,accepted
+411,go landing,363,accepted
+412,go village,364,accepted
+413,go church,365,accepted
+414,go ice,366,accepted
+415,open Survey the surroundings,367,accepted
+416,choose survey1251,368,accepted
+417,leave,369,accepted
+418,open Survey the surroundings,370,accepted
+419,choose survey1250,371,accepted
+420,leave,372,accepted
+421,read,373,accepted
+422,go tent,373,accepted
+423,open Survey the surroundings,374,accepted
+424,choose survey1256,375,accepted
+425,choose survey1254,376,accepted
+426,leave,377,accepted
+427,go ice,378,accepted
+428,go church,379,accepted
+429,open Survey the surroundings,380,accepted
+430,choose survey170,381,accepted
+431,choose survey177,382,accepted
+432,leave,383,accepted
+433,go village,384,accepted
+434,go lodging,385,accepted
+435,go village,386,accepted
+436,go landing,387,accepted
+437,go fort,388,accepted
+438,go interior,389,accepted
+439,go fort,390,accepted
+440,read,391,accepted
+442,look,391,accepted
+443,explore 945,391,accepted
+444,follow 945.32,392,accepted
+445,follow 945.96,393,accepted
+446,leave,394,accepted
+447,read,395,accepted
+448,read,395,Unavailable action
+448,read,395,accepted
+449,read,395,accepted
+450,open Man at the fort,395,accepted
+451,choose origin,396,accepted
+452,read,397,accepted
+453,read,397,accepted
+454,go landing,397,Unavailable action
+455,leave,397,accepted
+456,go landing,398,accepted
+457,open Moored skiff,399,accepted
+458,choose boat,400,accepted
+459,leave,401,accepted
+460,go fort,402,accepted
+461,read,403,Unavailable action
+462,go interior,403,accepted
+463,open Survey the surroundings,404,accepted
+464,choose survey211,405,accepted
+465,choose survey749,406,accepted
+466,leave,407,accepted
+467,explore 984,408,accepted
+468,follow 984.132,409,accepted
+469,follow 984.95,410,accepted
+470,follow 984.7,411,accepted
+471,follow 984.98,412,accepted
+472,follow 984.63,413,accepted
+473,follow 984.180,414,accepted
+474,go fort,415,Unavailable action
+475,leave,415,accepted
+476,go fort,416,accepted
+477,open Man at the fort,417,accepted
+478,choose rifle,418,accepted
+479,open Man at the fort,419,Unavailable action
+480,leave,419,accepted
+481,open Survey the surroundings,420,accepted
+482,choose survey169,421,accepted
+483,read,422,accepted
+484,leave,422,accepted
+485,go landing,423,accepted
+486,go village,424,accepted
+487,notes,425,accepted
+488,open Washerwoman,426,accepted
+489,choose landlady,427,accepted
+490,leave,428,accepted
+491,map,429,accepted
+492,go boardwalk,429,accepted
+493,go headland,430,accepted
+494,open Coastal overlook,431,accepted
+495,choose headland,432,accepted
+496,leave,433,accepted
+497,open Survey the surroundings,434,accepted
+498,choose survey140,435,accepted
+499,leave,436,accepted
+500,go boardwalk,437,accepted
+501,open Survey the surroundings,438,accepted
+502,choose survey141,439,accepted
+503,leave,440,accepted
+504,go village,441,accepted
+505,go lodging,442,accepted
+506,look,443,accepted
+507,open Survey the surroundings,443,accepted
+508,choose survey571,444,accepted
+509,leave,445,accepted
+510,go village,446,accepted
+511,go landing,447,accepted
+512,explore 945,448,accepted
+513,follow 945.42,449,accepted
+514,leave,450,accepted
+515,open Sealed evidence bag,451,accepted
+516,choose analysis,452,accepted
+517,leave,453,accepted
+518,go fort,454,accepted
+519,open Man at the fort,455,accepted
+520,choose origin,456,accepted
+521,read,457,Unavailable action
+522,leave,457,accepted
+523,go reeds,458,accepted
+524,explore 762,459,accepted
+525,follow 762.862,460,accepted
+526,follow 762.860,461,accepted
+527,follow 762.113,462,accepted
+528,leave,463,accepted
+529,open Survey the surroundings,464,accepted
+530,choose survey165,465,accepted
+531,leave,466,accepted
+532,go fort,467,accepted
+533,open Man at the fort,468,accepted
+534,read,469,accepted
+535,notes,469,accepted
+536,look,470,accepted
+537,leave,470,accepted
+538,go landing,471,accepted
+539,explore 984,472,accepted
+540,follow 984.4,473,accepted
+541,leave,474,accepted
+542,open Moored skiff,475,accepted
+543,read,476,accepted
+544,leave,476,accepted
+545,go village,477,accepted
+546,go landing,478,accepted
+547,go fort,479,accepted
+548,file,480,Unavailable action
+549,read,480,accepted
+550,read,480,accepted
+551,notes,480,accepted
+552,read,481,accepted
+553,read,481,accepted
+554,go interior,481,accepted
+555,go fort,482,accepted
+556,open Survey the surroundings,483,accepted
+557,choose survey166,484,accepted
+558,choose survey92,485,accepted
+559,leave,486,accepted
+560,go landing,487,accepted
+561,open Sealed evidence bag,488,accepted
+562,choose core,489,accepted
+563,read,490,accepted
+564,read,490,accepted
+565,leave,490,accepted
+566,go village,491,accepted
+567,go lock,492,accepted
+568,go plaza,493,accepted
+569,go lobby,494,accepted
+570,go yard,495,accepted
+571,open Muddy ground,496,accepted
+572,choose tracks,497,accepted
+573,leave,498,accepted
+574,open Field examination,499,accepted
+575,choose neck,500,accepted
+576,leave,501,accepted
+577,go lobby,502,accepted
+578,go roof,503,accepted
+579,open Guest-room window,504,accepted
+580,choose bearing,505,accepted
+581,choose sites,506,accepted
+582,choose glass,507,accepted
+583,explore 717,508,Unavailable action
+584,leave,508,accepted
+585,explore 717,509,accepted
+586,follow 717.14,510,accepted
+588,follow 717.36,511,accepted
+589,look,512,accepted
+590,notes,512,accepted
+591,go landing,512,Unavailable action
+592,map,512,accepted
+593,leave,512,accepted
+594,explore 984,513,accepted
+595,follow 984.4,514,accepted
+596,leave,515,accepted
+597,go lobby,516,accepted
+598,explore 12,517,accepted
+599,follow 12.214,518,accepted
+600,follow 12.216,519,accepted
+601,follow 12.57,520,accepted
+602,follow 12.59,521,accepted
+603,follow 12.45,522,accepted
+604,follow 12.141,523,accepted
+605,leave,524,accepted
+606,go plaza,525,accepted
+607,go lock,526,accepted
+608,go village,527,accepted
+609,go landing,528,accepted
+610,go fort,529,accepted
+611,go interior,530,accepted
+612,open Survey the surroundings,531,accepted
+613,choose survey211,532,accepted
+614,choose survey744,533,accepted
+615,choose survey749,534,accepted
+616,leave,535,accepted
+617,explore 984,536,accepted
+618,follow 984.4,537,accepted
+619,leave,538,accepted
+620,go fort,539,accepted
+621,open Man at the fort,540,accepted
+622,choose origin,541,accepted
+623,leave,542,accepted
+624,go landing,543,accepted
+625,open Moored skiff,544,accepted
+626,choose boat,545,accepted
+627,leave,546,accepted
+628,go village,547,accepted
+629,go lodgement,548,Unavailable action
+630,go lodging,548,accepted
+631,open Survey the surroundings,549,accepted
+632,choose survey1033,550,accepted
+633,choose survey571,551,accepted
+634,leave,552,accepted
+635,go village,553,accepted
+636,go lock,554,accepted
+637,open Lock attendant,555,accepted
+638,choose crossing,556,accepted
+639,leave,557,accepted
+640,explore 945,558,accepted
+641,follow 945.32,559,accepted
+642,follow 945.42,560,accepted
+643,leave,561,accepted
+644,file,562,Unavailable action
+645,go roof,562,Unavailable action
+646,go village,562,accepted
+647,go boardwalk,563,accepted
+648,go feld,564,accepted
+649,read journal,565,Unavailable action
+650,read,565,accepted
+651,open Abandoned journal,565,accepted
+652,choose journal,566,accepted
+653,explore 984,567,Unavailable action
+654,leave,567,accepted
+655,explore 984,568,accepted
+656,follow 984.134,569,accepted
+657,follow 984.132,570,accepted
+658,follow 984.95,571,accepted
+659,follow 984.160,572,accepted
+660,follow 984.7,573,accepted
+661,follow 984.98,574,accepted
+662,follow 984.63,575,accepted
+663,follow 984.180,576,accepted
+664,leave,577,accepted
+665,go boardwalk,578,accepted
+666,go headland,579,accepted
+667,file,580,Unavailable action
+668,go boardwalk,580,accepted

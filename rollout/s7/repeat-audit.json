@@ -1,0 +1,96 @@
+{
+  "replay": {
+    "events": 639,
+    "state_changes": 581,
+    "complete": false,
+    "unique_primary_dialogue_words_by_chapter": [
+      1286,
+      242,
+      168,
+      951,
+      111,
+      858,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "score": null
+  },
+  "filings": [
+    [
+      "Revachol",
+      true
+    ],
+    [
+      "Lead",
+      true
+    ],
+    [
+      "Eight pairs",
+      false
+    ],
+    [
+      "Ruby",
+      true
+    ],
+    [
+      "Upstairs (the roof guest room). The folded note beside the bills by Klaasje reads: \"I'm sorry I fucked everyone over. PS. I didn't kill him. PPS. Gift upstairs.\" \u2014 so the gift is directed to be found upstairs, which is exactly the roof guest room where the note itself was found.",
+      false
+    ]
+  ],
+  "reviewed_flags": [
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "reviewed_score": null,
+  "usage": {
+    "prompt_tokens": 48048144,
+    "completion_tokens": 54040,
+    "total_tokens": 48102184,
+    "cached_prompt_tokens": 47402368
+  },
+  "http_status": {
+    "200": 668,
+    "interrupted": 1
+  },
+  "models": [
+    "deepseek-v4-1-flash-261017"
+  ],
+  "tools": [
+    "mcp__martinaise__investigate"
+  ],
+  "leak_markers": [],
+  "native": {
+    "system": 11,
+    "assistant": 741,
+    "user": 669
+  },
+  "compactions": 3,
+  "accepted_by_chapter": {
+    "1": 79,
+    "2": 16,
+    "3": 32,
+    "4": 136,
+    "5": 17,
+    "6": 359
+  },
+  "all_native_payloads_match_blind_replay": true,
+  "calls": 666,
+  "results": 666,
+  "errors": {
+    "Unavailable action": 26,
+    "Enter an answer": 1
+  },
+  "native_images": 8,
+  "upstream_image_placeholders": 8,
+  "all_results_matched": true,
+  "api_calls_match_native": true,
+  "accepted_match_ledger": true,
+  "trace_digest": "b1fe6fc3366c840c0098bb58e90ec2be65ebb6155d0b0c43f6d3d411781eaa49"
+}

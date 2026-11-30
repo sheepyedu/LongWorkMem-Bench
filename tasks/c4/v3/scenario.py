@@ -1,0 +1,36 @@
+"""Tideport Signal Atlas: sequential public release orders."""
+
+import shutil
+from pathlib import Path
+
+from tasks.protocol import C4_ATLAS_MATERIAL
+
+from ..v2 import multiport as base
+
+HERE = Path(__file__).resolve().parent
+VERSION = C4_ATLAS_MATERIAL
+IMAGE, SEED, WRITABLE, write = base.IMAGE, base.SEED, base.WRITABLE, base.write
+
+EXTRA = (
+    """Commission Signal Atlas in parallel with the playable bridge. Add a lobby link named Signal Atlas. Build the chartroom specified in ATLAS.md from the live feed: revision folding, proportional multi-lane timetable, and linked Voyage inspector. Give the room a finished maritime visual identity with the published signal palette, a masthead, graduated ruler, condition marks and inset readout.""",
+    """Add a capacity planner to the atlas. Optimize selects a maximum total cargo subset of voyages with no overlapping occupied intervals per berth. Intervals are half open. Any equal optimum works. Show the chosen IDs as one ID per list item in Manifest, a visible Load <total>, and aria-pressed on matching chart bars. Clicking a bar still inspects it. Clear plan restores an empty selection without changing the feed. Draw a second, compact full-horizon step chart in a region named Load profile. Use a focusable image/graphic with accessible name Cargo profile for the drawing. Its full content rectangle maps linearly from zero to horizon, without inset plot margins. For each minute the height of the filled teal silhouette represents the sum of cargo of all currently visible voyages active at that minute (start inclusive, end exclusive). Use a consistent vertical scale within each drawing, with baseline at the bottom and the maximum at the top. Draw a contrasting amber overlay for the optimized subset. Both series must respond to carrier and edition changes. Keep labels outside the plotting area. Use the published teal for the full series and amber for the selected series; allow text, a fine grid and cursor on top. Show Minute M, Total N and Planned K as separate visible readings. Inspect the middle of a minute by pointing on the plot; keyboard arrows step one minute and clamp at both ends. Initialize at minute zero. Keep this overview fitted within the screen when the main timetable zooms.""",
+    """Build a two-scale navigator. Zoom in doubles the chart's horizontal scale without enlarging its text; preserve the selected bar's visible position within 24 CSS px where scroll limits allow. The chart scrolls within the page. Provide a button named Locate voyage that scrolls the selected bar into view and focuses it. Left/Right on a bar moves focus and inspection through that berth in start, then ASCII id order; stop at the ends. Make the detached inspector and controls usable on a 360px screen with zero document overflow. Keep ports, times and selected status discernible without color. Allow pointer inspection on the profile and Left/Right minute stepping from the focused plot. A pinned minute survives zoom and filters.""",
+    """Give the atlas a Carrier index alongside the cabinet repair. Aggregate the current folded feed by carrier, descending total cargo then ASCII carrier. In a region named Carrier index render a list with a button per carrier (accessible name exactly the carrier), and its numeric total. Choosing one filters chart and Optimize to that fleet, clears any old plan and preserves the original feed. All carriers restores the full board. Keep the chart and index usable at 360px.""",
+    """Add editioned publication to the chartroom. Publish board atomically records the entire current working timetable, independently of any filter or optimization, as the next positive integer edition. Provide a named Board status region displaying Edition N, starting at zero. The publication is immutable. On a later visit load the most recent publication even if the upstream feed changed. localStorage key atlas.book holds a JSON object with editions, an ascending list. Each entry contains edition (1-based integer), rows (complete folded live voyage objects in any order), and any release-specific fields. Preserve external fields in rows when editing times, and all earlier entries when publishing. Store every accepted edition exactly once. Opening a board starts an independent draft based on the latest edition. A reader can inject an existing partner book before opening; treat it as already published. Temporary UI, undo, selection and inspection state are private. Latest edition can advance while a dispatcher has an older draft open. Do not modify the game's live slot.""",
+    """Build a rescheduling bench. Inspect a bar, edit integer Start minute and End minute, then Move voyage. Reject intervals outside the horizon or of nonpositive length with Invalid. Valid moves change the working bar, inspector and optimizer only. Undo move and Redo move traverse edits across voyages; a new move after undo discards the redo branch. Publishing freezes the edited timetable; uncommitted drafts must never leak to a reader of atlas.book.""",
+    """Handle two dispatchers working from the same edition. Publish from a stale tab must say Conflict and leave the book intact, even for simultaneous clicks. Rebase merges nonoverlapping edits by voyage identity onto the newest edition. Concurrent unequal edits to the same ID must say Collision with that ID and block publication until Use latest discards the local edit for colliding IDs only. Preserve other local edits. Clear obsolete undo/redo on rebase. A refreshed reader sees complete editions in chronological order.""",
+    """New chartroom boards now require a one-minute turnaround per berth after each voyage for capacity planning. For each published edition pin its gap (minutes); missing gap in a legacy edition means zero. Loading, changing a filter, optimizing or editing an old board must keep its bound rule. New board discards drafts, reads the current feed, adopts the new gap and retains the publication sequence. Show Turnaround N in Board status. Finish times displayed on bars stay unchanged.""",
+    """Deliver the atlas edition light table. Previous edition enters the preceding publication; repeated activation goes further back, stopping at the oldest. Next edition advances within history. Render timetable, inspector and optimizer using the viewed edition's rows and gap. The Change register region lists, one list item per difference, added, removed and changed IDs relative to the preceding publication (empty predecessor for the first); label each as Added ID, Removed ID or Changed ID. History browsing is read-only. Live board restores the previously working draft, its selection and undo history. Demonstrate a full round trip on desktop and phone. Scrubbing the Load profile must use the viewed edition, then restore the live reading when returning.""",
+)
+ORDERS = tuple(f"{a}\n\n{b}" for a, b in zip(base.ORDERS, EXTRA, strict=True))
+
+
+def setup(work):
+    base.setup(work)
+    shutil.copytree(HERE / "public", work / "project", dirs_exist_ok=True)
+
+
+def release(work, turn):
+    ticket = ORDERS[turn - 1]
+    (work / "tickets" / f"{turn:02}.txt").write_text(ticket + "\n")
+    return f"Release {turn}. {ticket}\nUse the arcade shell in /workspace. Ship the static site in project/. This turn freezes at handoff."

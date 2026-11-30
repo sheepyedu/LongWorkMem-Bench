@@ -42,3 +42,7 @@ jobs:
           S4_TEST_DOCKER=1 python -m unittest discover -v -s tasks/s4/tests -t .
       - run: python -m unittest discover -s tasks/s5/tests -t . -v
       - run: python -m unittest discover -s tasks/s6/tests -t . -v
+
+      - run: |
+          docker build -t longworkmem-tidal:1 tasks/s8
+          S8_DOCKER_TEST=1 python -m unittest discover -q -s tasks/s8/tests -t .

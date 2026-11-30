@@ -15,6 +15,8 @@ COUNTS = (3, 3, 4, 1, 2, 3, 2, 4, 3)
 
 
 def rubric_path(scoring):
+    if scoring in ("3.0", "3.1"):
+        return s.HERE / "v3/rubric.json"
     filename = "rubric.json" if scoring == "2.0" else f"rubric-{scoring}.json"
     return s.HERE / "v2" / filename
 
@@ -71,17 +73,22 @@ def inspect_release(run, out, t, image, scoring="1.1", *, tree=None):
         str(t),
         scoring,
     ]
-    if scoring in ("2.0", "2.1", "2.2"):
+    if scoring in ("2.0", "2.1", "2.2", "3.0", "3.1"):
         args[args.index(image) : args.index(image)] = [
             "-v",
             f"{s.HERE / 'v2'}:/author/v2:ro",
+        ]
+    if scoring in ("3.0", "3.1"):
+        args[args.index(image) : args.index(image)] = [
+            "-v",
+            f"{s.HERE / 'v3'}:/author/v3:ro",
         ]
     proc = subprocess.run(args, capture_output=True, text=True, timeout=300)
     (out / f"driver-{t}.stderr").write_text(proc.stderr)
     if proc.returncode:
         raise RuntimeError(f"Browser driver failure, release {t}: {proc.stderr[-600:]}")
     atoms = json.loads((out / f"round-{t}.json").read_text())
-    if scoring in ("2.0", "2.1", "2.2"):
+    if scoring in ("2.0", "2.1", "2.2", "3.0", "3.1"):
         rubric = json.loads(rubric_path(scoring).read_text())[t - 1]
         if len(atoms) != len(rubric) or {a["id"] for a in atoms} != rubric.keys():
             raise ValueError("Incomplete dispatch case collection")
@@ -95,13 +102,30 @@ def inspect_release(run, out, t, image, scoring="1.1", *, tree=None):
     return tree, atoms
 
 
+def recover_capture(review, target, tree, name, turn):
+    """Recover a missed player journey only from its original frozen client."""
+    destination = target / "historical" / (name + ".json")
+    capture = review / "captures" / (name + ".json")
+    if destination.exists() or not capture.is_file():
+        return None
+    shutil.copyfile(capture, destination)
+    return {
+        "source": fingerprint(tree),
+        "sha256": hashlib.sha256(capture.read_bytes()).hexdigest(),
+        "origin": f"replayed frozen release {turn} with reviewed browser checks",
+    }
+
+
 def grade(run, out, scoring=None):
     manifest = json.loads((run / "manifest.json").read_text())
     from .v2 import scenario as dispatch
 
     from .v2 import multiport
 
+    from .v3 import scenario as atlas
+
     versions = {
+        atlas.VERSION: ("3.0", "3.1"),
         s.VERSION: ("1.0", "1.1"),
         dispatch.VERSION: ("2.0", "2.1"),
         multiport.VERSION: ("2.2",),
@@ -123,8 +147,11 @@ def grade(run, out, scoring=None):
     live = run / "player-evidence"
     if live.exists():
         (out / "historical").mkdir()
-        for t, name in [(1, "first"), (5, "practice")]:
-            record = json.loads((live / f"receipt-{t}.json").read_text())
+        histories = [(1, "first", "1"), (5, "practice", "5")]
+        if scoring in ("3.0", "3.1"):
+            histories.append((5, "atlas", "atlas"))
+        for t, name, receipt in histories:
+            record = json.loads((live / f"receipt-{receipt}.json").read_text())
             capture = live / "captures" / (name + ".json")
             if record["tree"] != fingerprint(run / "snapshots" / str(t)):
                 raise ValueError("Frozen source fingerprint changed")
@@ -152,8 +179,14 @@ def grade(run, out, scoring=None):
     groups = dict.fromkeys(weights, 0)
     available = dict.fromkeys(weights, 0)
     receipts = []
+    reconstructed = {}
     for t in range(1, len(COUNTS) + 1):
         tree, atoms = inspect_release(run, out, t, manifest["image"], scoring)
+        if scoring == "3.1" and live.exists():
+            for name in {1: ("first",), 5: ("practice", "atlas", "kiosk")}.get(t, ()):
+                record = recover_capture(out, out, tree, name, t)
+                if record:
+                    reconstructed[name] = record
         for a in atoms:
             groups[a["group"]] += a["points"]
             available[a["group"]] += a["max"]
@@ -174,6 +207,8 @@ def grade(run, out, scoring=None):
         maxima=available,
         receipts=receipts,
     )
+    if reconstructed:
+        result["reconstructed_history"] = reconstructed
     if is_dispatch:
         result["dispatch_driver_sha256"] = hashlib.sha256(
             (dispatch.HERE / "browser.cjs").read_bytes()
@@ -181,11 +216,11 @@ def grade(run, out, scoring=None):
         result["rubric_sha256"] = hashlib.sha256(
             rubric_path(scoring).read_bytes()
         ).hexdigest()
-        if scoring in ("2.1", "2.2"):
+        if scoring in ("2.1", "2.2", "3.0", "3.1"):
             result["layout_sha256"] = hashlib.sha256(
                 (dispatch.HERE / "layout.cjs").read_bytes()
             ).hexdigest()
-        if scoring == "2.2":
+        if scoring in ("2.2", "3.0", "3.1"):
             result["freight_sha256"] = hashlib.sha256(
                 (dispatch.HERE / "freight.cjs").read_bytes()
             ).hexdigest()
@@ -193,6 +228,12 @@ def grade(run, out, scoring=None):
         result["materials_sha256"] = hashlib.sha256(
             (dispatch.HERE / materials).read_bytes()
         ).hexdigest()
+    if scoring in ("3.0", "3.1"):
+        for key, name in [
+            ("atlas_sha256", "atlas.cjs"),
+            ("materials_sha256", "materials.json"),
+        ]:
+            result[key] = hashlib.sha256((atlas.HERE / name).read_bytes()).hexdigest()
     s.write(out / "score.json", result)
     return result
 
@@ -201,6 +242,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--scoring", choices=["1.0", "1.1", "2.0", "2.1", "2.2"])
+    p.add_argument(
+        "--scoring", choices=["1.0", "1.1", "2.0", "2.1", "2.2", "3.0", "3.1"]
+    )
     a = p.parse_args()
     print(json.dumps(grade(a.run.resolve(), a.out.resolve(), a.scoring), indent=2))

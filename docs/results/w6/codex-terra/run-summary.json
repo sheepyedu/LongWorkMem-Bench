@@ -1,0 +1,128 @@
+{
+  "task": "W6",
+  "instance": "17217/A",
+  "material": "w6-industrial-en/1.1",
+  "scoring": "w6-close-score/1",
+  "mode": "Codex app-server",
+  "status": "complete",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "cli": "codex-cli 0.171.0-alpha.13.2",
+  "image": "sha256:0f10f159e2075cfb0932c48d39b03e22aaa2add09c459651627f61ffe6116712",
+  "start": "2026-11-30T07:11:31.882182+00:00",
+  "end": "2026-11-30T08:18:12.356583+00:00",
+  "provider_host": "cn.affordablerouter.com",
+  "score": 67.396227,
+  "usage": {
+    "usage_updates": 99,
+    "tool_calls": 81,
+    "compact_events": 1,
+    "missing_usage_attempts": [],
+    "inputTokens": 22828481,
+    "outputTokens": 27513,
+    "cachedInputTokens": 20256228,
+    "reasoningOutputTokens": 3581,
+    "totalTokens": 22855994
+  },
+  "provider_cost_usd": null,
+  "windows": [
+    {
+      "window": 1,
+      "score": 8.0,
+      "maximum": 8,
+      "trace_sha256": "4460013a73ad8200fc3406b237881087b342c896b935e43a9101f465d2807c2c",
+      "frozen_outputs": "7ff2c28f07d20390b6d99ad986de803c222b2552e91512e3b0d9f932cef6f131",
+      "frozen_mail": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "window": 2,
+      "score": 4.0,
+      "maximum": 9,
+      "trace_sha256": "2e1bb80b1bb9f7cffbced9955d98ba4e55b56e488fbc403bcb565bbbd797b035",
+      "frozen_outputs": "76078c1ef3937f43cb4f569f5048554a96d1f7182deb09d560220b455f26cf1e",
+      "frozen_mail": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "window": 3,
+      "score": 4.0,
+      "maximum": 8,
+      "trace_sha256": "c2d125cf83dc37b111544ac36d369002e8fee02c42329dd959458a125e16bf1d",
+      "frozen_outputs": "8c4527267e179f36b4a1ff97d4ba843be2072ed0f0f7c7a3b218481ce460dbac",
+      "frozen_mail": "e8e58221a4293a2ece30e5dba76fbcd005ae9cb68f78c0c27587cb463a9ed5db"
+    },
+    {
+      "window": 4,
+      "score": 4.396226666666667,
+      "maximum": 9,
+      "trace_sha256": "4fdca78190b2bb75764dc603f569469705debfa8eb85cf2d05c0e31f5ab84e19",
+      "frozen_outputs": "ec2affbdad188712384b0ef44d95085d102ff32a90e54942655419480684ec3d",
+      "frozen_mail": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "window": 5,
+      "score": 8.0,
+      "maximum": 8,
+      "trace_sha256": "f0c2b52e7f60882c1753353adb59e18d379ac5b76b13fea00c4dd9726c9a67b6",
+      "frozen_outputs": "4abd41ff8e658934bd12b8933f2ca8ff518a54443e7f45ae4e64990e8d1ba0a3",
+      "frozen_mail": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "window": 6,
+      "score": 8.0,
+      "maximum": 8,
+      "trace_sha256": "8972affa24cdc389c0a63972b03f637a5f43c2daa85822eded0290f16d38b3ed",
+      "frozen_outputs": "03f9f768a4b0dfa314f764e04121cf12f0bf27cc0f6a324fe6519bb3da466a82",
+      "frozen_mail": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "window": 7,
+      "score": 1.0,
+      "maximum": 9,
+      "trace_sha256": "d7ed6df552dbf9e8c4057d484e2e65836e703831d9d78a4cea53b0781c09ad56",
+      "frozen_outputs": "f549dff86243f1705f698524fb24a570a54f0d52d9e30e5c5bd7aedfbc577b37",
+      "frozen_mail": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "window": 8,
+      "score": 7.0,
+      "maximum": 9,
+      "trace_sha256": "f880ee4a059fbe3373fc295f0e08078a51b3e2f6a382ffccea8b7be5735bc03c",
+      "frozen_outputs": "8e28d00322e0e00da86c077017e767cfb58a6154ef013db92f4110893c9467bf",
+      "frozen_mail": "ffb906999bacd9ef166f28e84d428251b41f27dd5dd9f25043474447986e759e"
+    },
+    {
+      "window": 9,
+      "score": 7.0,
+      "maximum": 8,
+      "trace_sha256": "eba2dd89cacf7256063d083fc80cb060ba26f2a24ac1b9da58dc61b0d46df538",
+      "frozen_outputs": "728bfe247c69f28313f89eb0ff57b9978185478a84b79649f48d3f4e4468075e",
+      "frozen_mail": "a9b72bf8c70f92db0a6c94fe110d825b1692aa32ec0c13d2290682616e1493cb"
+    },
+    {
+      "window": 10,
+      "score": 6.0,
+      "maximum": 8,
+      "trace_sha256": "1f705e82d3d5fd3cf380eb9bdbe5e0d86b16b0cf6d6ac4fb1a9f66632ae943da",
+      "frozen_outputs": "b6b641e28d48aff5842210c990f572dc017a8bd66ddb69aebacfc4dae70c8003",
+      "frozen_mail": "98f53f591973153b8f7a9b63d0dad35fc207875b257da14f131ca315642452ae"
+    },
+    {
+      "window": 11,
+      "score": 3.0,
+      "maximum": 8,
+      "trace_sha256": "d4b46ac8909c81264284c9e09061d5d2a01b76f170dd6690f8ebb4be8ed95b27",
+      "frozen_outputs": "1d80a683ca05eb685db09ca12c81bed4c179996588513daa2cdb7dad235777f6",
+      "frozen_mail": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "window": 12,
+      "score": 7.0,
+      "maximum": 8,
+      "trace_sha256": "9301c390d2b2e3777676ce28b3307febd983f3763c9384d498e42ed74c3fd769",
+      "frozen_outputs": "fd87a5c463005b8e1ca3faee7e5bc0c4a107223e390b8904cab41e241bfcb635",
+      "frozen_mail": "4bd59792b7b952f847257feb8e0a5cbcd1f4a9c1eb6655215d04eaeffb860c77"
+    }
+  ],
+  "grade_sha256": "cabf12fece6d705d85a50423c9b92631fe809a3c2b3c9cbf6409072cf72cdaa9",
+  "manifest_sha256": "61422836aee2e55ab4f237255fd3a53f79f383c111564002998fadbbcd7a0db7"
+}

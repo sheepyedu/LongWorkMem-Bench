@@ -219,7 +219,7 @@ def release(work, day, *, edition=W6_MATERIAL):
     # The original public filings replay against their exact issued instructions.
     policy = POLICY[day]
     cutoff = CUTOFFS[day - 1]
-    if edition == "w6-industrial-en/1.1":
+    if edition in ("w6-industrial-en/1.1", W6_MATERIAL):
         if day == 1:
             cutoff = "2024-12-20"
             policy = policy.replace(
@@ -232,6 +232,13 @@ def release(work, day, *, edition=W6_MATERIAL):
             policy += " Submit the internal workpaper for automatic pickup only. No outgoing mail is requested."
     elif edition != "w6-industrial-en/1":
         raise ValueError("Unknown W6 office edition")
+    if edition == W6_MATERIAL:
+        if day == 1:
+            policy += " On pickup days, leave the schedule in out/ for internal collection. On delivery days, send only to the named mailbox. Prior to the public wire, keep EPS figures internal."
+        if day == 9:
+            policy += " Enter the state and the exemption certificate form number in their respective columns."
+        if day == 12:
+            policy += " In publication enter the document reference in the annual publication clearance. The wire delivery receipt is a separate record."
     (folder / "Work-order.txt").write_text(
         f"Controller pickup: {cutoff}, US Central time.\n"
         + ORDERS[day - 1]

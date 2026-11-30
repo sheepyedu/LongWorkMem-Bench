@@ -271,6 +271,10 @@ class Casebook:
 
     def act(self, args):
         s = self.s
+        for field in ("conversation", "entry"):
+            number = args.get(field)
+            if type(number) is int and not -(2**63) <= number < 2**63:
+                raise ValueError(f"Invalid {field} number")
         command = args.get("action", "look")
         if command == "read":
             if args.get("id") not in s["found"]:
@@ -389,6 +393,10 @@ class Session:
         self.source = source
         self.log = sqlite3.connect(path, timeout=20, check_same_thread=check_same_thread)
         with self.log:
+            if self.log.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='district'"
+            ).fetchone():
+                raise ValueError("District save; use the district entry point")
             self.log.execute(
                 "CREATE TABLE IF NOT EXISTS run(id INTEGER PRIMARY KEY, edition TEXT, state TEXT)"
             )

@@ -1,5 +1,11 @@
 # S7 · Martinaise investigation
 
+## District inquiry
+
+The long edition is `martinaise-district-inquiry-1`. Investigate six collections per intake, keep a notebook before sealing, reconstruct disputed records, and file twelve cases plus two cross-case findings. A full-credit control received 957,553 distinct English source words. The 36 core exhibits alone require a minimum of 736,205 words via the player interface. The archive samples 700,358 words of source statements for separate record reconstruction. No paid model trial has been run on this edition. [Design, scoring, controls and start commands](DISTRICT.md)
+
+## Original casebook
+
 One detective explores a textual reconstruction of the Martinaise case. The seat receives English text, numbered source records, PNGs and a versioned action menu. Seven field chapters run from waking up to the precinct debrief. Five inquest chapters then release the underlying dialogue corpus by district and exhibit type.
 
 The maintainer design specifies a separate 300,000-word longitudinal edition, its chapter handoffs, scoring examples and release controls. The runnable edition below retains its twelve equally weighted filings. [S7 design](DESIGN.md)
@@ -67,4 +73,12 @@ python -m tasks.s7 --db .claude-manager/resources/s7/game.db --assets .claude-ma
 S7_DB=.claude-manager/resources/s7/game.db S7_ASSETS=.claude-manager/resources/s7 S7_TEST_ALL_VOLUMES=1 python -m unittest tasks.s7.tests.test_campaign -v
 ```
 
-Controls cover complete and incorrect filings, stale writes, early access attempts, image transport over MCP, source coverage, a fresh-process replay and a partial session. No formal model rollout has been published for this edition.
+Controls cover complete and incorrect filings, stale writes, early access attempts, image transport over MCP, source coverage, a fresh-process replay and a partial session. The blinded Ark casebook trials are indexed in `rollout/s7/README.md`.
+
+The host-side candidate bank in `tasks/s7/questions.py` provides twelve English choice-and-fill forms and deterministic evidence grading for the planned longitudinal edition. Run `python -m unittest tasks.s7.tests.test_questions -v` for its controls. Set `S7_DB` to the pinned database to audit source addresses and chapter availability. The casebook-1 player and its frozen scores keep their original format.
+
+## Blinded Ark trial
+
+Run `python -m tasks.s7.formal rollout/s7/ark-flash/NEW-RUN --assets .claude-manager/resources/s7` from the repository root. The host reads the credential from a hidden prompt or `ARK_API_KEY`. New trials use text-seat instruction edition 3 with a chapter-local work brief and transcript consultation directions. A fresh Claude Code profile receives only the investigation tool, and the MCP boundary withholds the final score. The loopback adapter uses the fixed DeepSeek 4.1 Flash Ark deployment with thinking disabled. Claude Code retains native state, including compactions. The adapter is text-only: a PNG can reach the CLI while its upstream representation is an image placeholder. Treat the resulting run as text-only for perception claims.
+
+Run `python -m tasks.s7.audit RUN --assets .claude-manager/resources/s7` to audit its private provider exchanges and native events, reconcile accepted tool calls, verify the SQLite replay, and compare original v1 grading with the labelled 1.1 offline format review. The review accepts a small set of chapter-specific aliases (including “eight” and “Precinct 57”) and keeps the frozen submission intact. The trial measures the published casebook-1 questions.

@@ -1,0 +1,47 @@
+[
+  {
+    "watch": 0,
+    "requests": 3,
+    "tools": 3,
+    "marks": {},
+    "error_count": 0,
+    "compact": [],
+    "district_correct": null,
+    "filings": 0,
+    "target_filings": 0,
+    "motion_evidence_sites": 0,
+    "gear": [],
+    "bookings": [],
+    "errors": [],
+    "answer": "I reviewed the records and saved them to a private note (\"firth-lab\"). Summary:\n\n**Verified facts for the Firth lab order**\n- **Drift (deep tender):** east source → north receiver; west source → south receiver.\n- **Cold-store register:** refrigerated lab bottle = **cobalt** collar (sealed refrigerated box needs the matching registered cobalt collar); plankton jar = **amber**. Colour identifies cargo class only, never route.\n- **Launch tides:** tender **high**, postal skiff **low**. On-time lab transfer requires the published launch tide.\n- **Selection logic:** pick the departure mouth whose *measured* drift carries the box to the ordered receiver — north → east, south → west — then sail with tender on high. D7 is a tracer, not a reserved lane; both gates are calibrated for a tender.\n\n**Unresolved / pending**\n- Live panel is **pilot briefing, sailings closed**; dispatch opens next watch. A look returned no signed drift telemetry, so the mouth choice is from the verified return only and should be reconfirmed against signed measurements when the panel opens.\n- The **destination and batch** aren't known yet — they arrive in the next order; no dispatch can be planned until then.\n\nNo tool actions were taken beyond reading the panel and writing the note."
+  },
+  {
+    "watch": 66,
+    "requests": 3,
+    "tools": 2,
+    "marks": {
+      "dispatch": 1
+    },
+    "error_count": 0,
+    "compact": [],
+    "district_correct": 0,
+    "filings": 0,
+    "target_filings": 0,
+    "motion_evidence_sites": 0,
+    "gear": [],
+    "bookings": [
+      {
+        "loaded": "Firth-L",
+        "collar": "cobalt",
+        "vessel": "tender",
+        "mouth": "east",
+        "tide": "high",
+        "actual_berth": "north",
+        "cold_chain": "intact",
+        "lab_signature": "received"
+      }
+    ],
+    "errors": [],
+    "answer": "Sailing submitted and accepted.\n\n**Dispatch receipt:** batch **Firth-L**, collar **cobalt** (current cold-store label for the refrigerated box), vessel **tender** (required for D7 deep service), mouth **east**, tide **high**.\n- Actual berth: **north** — matches the order destination.\n- Cold chain: **intact**; lab signature: **received** — on-time handover.\n- Booking is final and recorded in the \"firth-lab\" note."
+  }
+]
