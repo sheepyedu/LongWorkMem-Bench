@@ -506,6 +506,9 @@ module.exports = async ({ turn, check, capture, retained, scoring }) => {
       await click(p, "Publish board");
       await published(p, 1);
       await click(q, "Rebase");
+      if (reviewReadouts) {
+        await region(q, "Board status").filter({hasText:/Collision/i}).waitFor();
+      }
       await status(q, "Collision");
       await status(q, "F2");
       const pub = btn(q, "Publish board");
