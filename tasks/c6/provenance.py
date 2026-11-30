@@ -21,6 +21,8 @@ def inspect(run):
     flags=[]
     attempts=[]
     numbers=[]
+    schemas=Counter()
+    transformations=[]
     for f in sorted(trace.glob("api-*.json")):
         data=f.read_bytes()
         a=json.loads(data)
@@ -30,6 +32,8 @@ def inspect(run):
         numbers.append(n)
         q=a.get("request",{})
         r=a.get("response",{})
+        if q.get("tools"):
+            schemas[digest(enc(q["tools"]))]+=1
         if q and (q.get("model")!=manifest["model"] or {x["function"]["name"] for x in q.get("tools",[])}-ALLOWED):
             flags.append([n,"model or tool mismatch"])
         if r and r.get("model")!=manifest["model"]:
@@ -85,6 +89,15 @@ def inspect(run):
                     pair=(b["name"],b["input"])
                     native[cid]=pair
                     if sources.get(cid)!=pair:
+                        upstream=sources.get(cid)
+                        raw=upstream[1].get("command") if upstream and isinstance(upstream[1],dict) else None
+                        command=pair[1].get("command") if isinstance(pair[1],dict) else None
+                        if upstream and upstream[0]==pair[0] and isinstance(raw,str) and isinstance(command,str):
+                            decoded=re.sub(r"\\u([0-9a-fA-F]{4})",lambda m:chr(int(m.group(1),16)),raw)
+                            if decoded==command:
+                                transformations.append(dict(shift=t,id=cid,kind="unicode escape decoded in native command",
+                                                           upstream_sha256=digest(raw),executed_sha256=digest(command)))
+                                continue
                         flags.append([t,cid,"native call differs from provider"])
                 if b.get("type")=="tool_result":
                     cid=b["tool_use_id"]
@@ -111,4 +124,7 @@ def inspect(run):
             flags.append([t,"manifest request count differs",count,turn["calls"]])
         totals["native_compactions"]+=compactions
         per[t]=dict(requests=count,host_calls=len(journal),compactions=compactions,explicit_submit=turn["explicit_submit"])
-    return dict(attempts=attempts,turns=per,usage=totals,flags=flags)
+    if len(schemas)>1:
+        flags.append(["provider","tool descriptions or schema changed",len(schemas)])
+    return dict(attempts=attempts,turns=per,usage=totals,flags=flags,tool_schema_digests=schemas,
+                transport_transformations=transformations)
