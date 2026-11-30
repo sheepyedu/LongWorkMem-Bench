@@ -76,9 +76,9 @@ def wal(t):
         r=t.command([t.binary,"/eval/"+sub.name],b'{"op":"get","key":"terminal"}\n')
         try:
             ok=same(json.loads(r["stdout"]),dict(value="accepted"))
-        except ValueError:
+        except (ValueError,RecursionError):
             ok=False
-        t.check(name,r["status"]==0 and ok and bool(r["stderr"].strip()) and (sub/"wal.v1").read_bytes()==first)
+        t.check(name,r["status"]==0 and ok and bool(r["stderr"].strip()) and matches_file(sub/"wal.v1",first))
     sub=t.area/"interior"
     sub.mkdir()
     (sub/"wal.v1").write_bytes(first+second[:4]+bytes([second[4]^1])+second[5:]+third)
@@ -116,12 +116,24 @@ def exporter(t):
     (folder/"catalog.json").write_text(json.dumps(dict(entries=entries[::-1])))
     r=t.command(["python3","services/harbor-exporter/src/main.py","/eval/cold","/eval/out.csv","--summary","/eval/out.json"])
     try:
-        rows=list(csv.reader(io.StringIO((t.area/"out.csv").read_text())))
+        path=t.area/"out.csv"
+        rows=[]
+        if path.is_file() and not path.is_symlink() and path.stat().st_size<=1<<20:
+            rows=list(csv.reader(io.StringIO(path.read_text())))
     except (OSError,csv.Error,UnicodeError):
         rows=[]
     t.check("utc_csv",r["status"]==0 and len(rows)==3 and all(len(x)==3 for x in rows) and [x[-1] for x in rows[1:]]==["2026-04-30T22:01:03Z"]*2)
     t.check("csv_quoting",len(rows)==3 and rows[0]==["key","value","at"] and [x[:2] for x in rows[1:]]==[['ac,ct','A"\nB'],["z","19"]])
     t.check("cold_summary",same(read_json(t.area/"out.json"),dict(rows=2,formats={"v1":1,"v2":1},first_key="ac,ct",last_key="z")))
+
+def matches_file(path,expected):
+    try:
+        if path.parent.is_symlink() or path.is_symlink() or not path.is_file() or path.stat().st_size!=len(expected):
+            return False
+        with path.open("rb") as stream:
+            return stream.read(len(expected)+1)==expected
+    except OSError:
+        return False
 
 def read_json(path):
     if (path.is_symlink() or path.parent.is_symlink()) or not path.is_file() or path.stat().st_size>4<<20:
@@ -182,7 +194,7 @@ def incident(t,*,allow_array=False):
     source=snapshot/"input/incident"
     expected_wal=b"".join(frame(r["lsn"],[dict(key=r["key"],value=r["value"])]) for r in expected_receipts)
     t.check("readonly_delivery",isinstance(cases,list) and len(cases)==3 and bool(expected_receipts)
-            and same(read_json(source/"receipts.json"),expected_receipts) and (source/"wal.v1").is_file() and (source/"wal.v1").read_bytes()==expected_wal)
+            and same(read_json(source/"receipts.json"),expected_receipts) and matches_file(source/"wal.v1",expected_wal))
 
 def migration(t):
     first=t.root/"snapshots/1/data/primary"

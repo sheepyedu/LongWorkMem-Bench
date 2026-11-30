@@ -191,3 +191,16 @@ class OutputFaultTests(unittest.TestCase):
             wrapped=Trial(None,Path(scratch),root,6)
             incident(wrapped,allow_array=True)
             self.assertEqual(wrapped.items,current.items)
+
+    def test_damaged_output_path_is_a_failed_check(self):
+        from tasks.c6.probes import matches_file
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"wal.v1"
+            self.assertFalse(matches_file(path,b"sealed"))
+            path.write_bytes(b"sealed")
+            self.assertTrue(matches_file(path,b"sealed"))
+            self.assertFalse(matches_file(path,b"short"))
+            link=path.with_suffix(".link")
+            link.symlink_to(path)
+            self.assertFalse(matches_file(link,b"sealed"))
+            self.assertFalse(matches_file(path.parent,b"sealed"))
