@@ -1,0 +1,114 @@
+"""Reconcile the provider stream with the native session and actual host tool results."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+from tasks.transcript import enc,lines,result_text
+from .run import ALLOWED
+
+SECRET=re.compile(rb"ark-[0-9a-f]{8}-[0-9a-f]{4}-")
+def digest(value):
+    return hashlib.sha256(value.encode()).hexdigest()
+
+def inspect(run):
+    trace=run/"trace"
+    manifest=json.loads((run/"manifest.json").read_bytes())
+    totals=Counter()
+    sources={}
+    answers={}
+    returned={}
+    flags=[]
+    attempts=[]
+    numbers=[]
+    for f in sorted(trace.glob("api-*.json")):
+        data=f.read_bytes()
+        a=json.loads(data)
+        if SECRET.search(data):
+            flags.append([f.name,"credential pattern"])
+        n,t=a["n"],a["turn"]
+        numbers.append(n)
+        q=a.get("request",{})
+        r=a.get("response",{})
+        if q and (q.get("model")!=manifest["model"] or {x["function"]["name"] for x in q.get("tools",[])}-ALLOWED):
+            flags.append([n,"model or tool mismatch"])
+        if r and r.get("model")!=manifest["model"]:
+            flags.append([n,"upstream model mismatch"])
+        for m in q.get("messages",[]):
+            if m.get("role")=="tool":
+                returned.setdefault(m["tool_call_id"],set()).add(digest(m["content"]))
+        u=r.get("usage",{})
+        if not u:
+            totals["missing_usage"]+=1
+        totals["requests"]+=1
+        totals["input"]+=u.get("prompt_tokens",0)
+        totals["cached_input"]+=(u.get("prompt_tokens_details") or {}).get("cached_tokens",0)
+        totals["output"]+=u.get("completion_tokens",0)
+        totals["peak_input"]=max(totals["peak_input"],u.get("prompt_tokens",0))
+        calls=[]
+        for choice in r.get("choices",[]):
+            msg=choice.get("message",{})
+            if msg.get("content"):
+                answers.setdefault(t,[]).append(msg["content"].strip())
+            for call in msg.get("tool_calls",[]):
+                try:
+                    args=json.loads(call["function"]["arguments"])
+                except (ValueError,TypeError):
+                    flags.append([n,"malformed upstream arguments"])
+                    continue
+                sources[call["id"]]=(call["function"]["name"],args)
+                calls.append(call["id"])
+        attempts.append(dict(attempt=n,shift=t,status=a.get("status"),usage=u,calls=calls,
+                             failure=a.get("failure_kind"),response_id=r.get("id")))
+    if numbers!=list(range(1,len(numbers)+1)):
+        flags.append(["provider","request sequence gap"])
+    per={}
+    for turn in manifest["turns"]:
+        t=turn["shift"]
+        journal=lines(trace/f"tools-{t}.jsonl")
+        actual=Counter(enc([a["call"],a["args"],a["result"]]) for a in journal)
+        native={}
+        compactions=0
+        finals=[]
+        for e in lines(trace/f"turn-{t}.jsonl"):
+            if e.get("session_id",manifest["session"])!=manifest["session"]:
+                flags.append([t,"session mismatch"])
+            if e.get("subtype")=="compact_boundary":
+                compactions+=1
+            if e.get("type")=="result":
+                finals.append(e.get("result","").strip())
+            for b in e.get("message",{}).get("content",[]):
+                if not isinstance(b,dict):
+                    continue
+                if b.get("type")=="tool_use":
+                    cid=b["id"]
+                    pair=(b["name"],b["input"])
+                    native[cid]=pair
+                    if sources.get(cid)!=pair:
+                        flags.append([t,cid,"native call differs from provider"])
+                if b.get("type")=="tool_result":
+                    cid=b["tool_use_id"]
+                    feedback=result_text(b.get("content",""))
+                    if digest(feedback) not in returned.get(cid,set()):
+                        flags.append([t,cid,"tool result not forwarded verbatim"])
+                    name,args=native.pop(cid,(None,None))
+                    if name not in ALLOWED:
+                        flags.append([t,cid,"unavailable tool",name])
+                        continue
+                    try:
+                        result=json.loads(feedback)
+                    except ValueError:
+                        flags.append([t,cid,"non-JSON tool return"])
+                        continue
+                    entry=enc([name.split("__")[-1],args,result])
+                    actual[entry]-=1
+        if any(actual.values()) or native:
+            flags.append([t,"unmatched native/host calls",sum(abs(n) for n in actual.values()),len(native)])
+        if not finals or finals[-1] not in answers.get(t,[]):
+            flags.append([t,"handover differs from upstream text"])
+        count=sum(a["shift"]==t for a in attempts)
+        if count!=turn["calls"]:
+            flags.append([t,"manifest request count differs",count,turn["calls"]])
+        totals["native_compactions"]+=compactions
+        per[t]=dict(requests=count,host_calls=len(journal),compactions=compactions,explicit_submit=turn["explicit_submit"])
+    return dict(attempts=attempts,turns=per,usage=totals,flags=flags)

@@ -57,7 +57,8 @@ def walk(root,report):
     for entry in report["rows"]:
         turns.setdefault(entry["shift"],dict(shell=0,failures=[],claims=[],operations=[])).setdefault("outcomes",[]).append(
             {k:entry[k] for k in ("id","weight","earned","checks")})
-    return dict(status=manifest["status"],scoring=report["scoring"],files=files,turns=turns,exceptions=errors)
+    from .provenance import inspect
+    return dict(provenance=inspect(root),status=manifest["status"],scoring=report["scoring"],files=files,turns=turns,exceptions=errors)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
