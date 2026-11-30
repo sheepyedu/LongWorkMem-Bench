@@ -76,7 +76,8 @@ def grade(root,image=None,scoring=None):
     image=image or manifest.get("image") or IMAGE
     rows=[]
     evidence={}
-    for shift in range(1,state["completed"]+1):
+    start=manifest.get("diagnostic_shift",1)
+    for shift in range(start,state["completed"]+1):
         with tempfile.TemporaryDirectory(prefix="harbor-review-",dir=root.parent) as scratch:
             area=Path(scratch)/"work"
             area.mkdir()
@@ -90,7 +91,7 @@ def grade(root,image=None,scoring=None):
             rows.append(dict(shift=shift,id=point.key,group=point.group,weight=point.weight,
                              checks=len(checks),fraction=rate,earned=rate*point.weight))
     observed=sum(r["earned"] for r in rows)
-    complete=state["completed"]==10 and manifest.get("status","complete")=="complete"
+    complete="diagnostic_shift" not in manifest and state["completed"]==10 and manifest.get("status","complete")=="complete"
     return dict(scoring=scoring,image=image,completed=state["completed"],observed=observed,
                 total=observed if complete else None,rows=rows,evidence=evidence)
 

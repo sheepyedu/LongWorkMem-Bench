@@ -104,11 +104,18 @@ def native_client(root,sid):
                 elif file.parent.name=="mcp-logs-harbor":
                     shutil.copy2(file,archive/("mcp-"+file.name))
 
-def run(root):
-    init(root)
+def run(root,s9_source=None):
     image=subprocess.check_output(["docker","image","inspect",IMAGE,"-f","{{.Id}}"],text=True).strip()
-    from .legacy import build
-    build(root/"work",image)
+    condition={}
+    shifts=range(1,len(TICKETS)+1)
+    if s9_source is None:
+        from .legacy import build
+        init(root)
+        build(root/"work",image)
+    else:
+        from .control_desk import prepare
+        condition=prepare(root,s9_source,image,MODEL)
+        shifts=range(9,10)
     import hashlib
     listing={}
     for file in sorted((root/"work").rglob("*")):
@@ -122,7 +129,7 @@ def run(root):
                   checkout_sha256=hashlib.sha256((root/"public-files.json").read_bytes()).hexdigest(),
                   cli=subprocess.check_output(["claude","--version"],text=True).strip(),session=sid,
                   revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip(),
-                  started_at=now(),status="running",turns=[])
+                  started_at=now(),status="running",turns=[],**condition)
     write(root/"manifest.json",manifest)
     (root/"work/target").mkdir(exist_ok=True)
     try:
@@ -131,7 +138,7 @@ def run(root):
             private_markers=("HARBOR_JUDGE_PRIVATE","tasks/c6/grade.py","tasks/c6/reference")) as gateway:
             (client/"desk").mkdir()
             with container(root/"work",image) as primary:
-                for shift in range(1,len(TICKETS)+1):
+                for shift in shifts:
                     with active_desk(root/"work",image,primary,shift) as name:
                         config={"mcpServers":{"harbor":dict(command=sys.executable,
                            args=["-m","tasks.c6.run","--serve",str(root),str(shift),name],
@@ -139,7 +146,7 @@ def run(root):
                         prompt=f"Shift {shift}. Open tickets/{shift:02}.txt. Complete the requested handover."
                         (root/"trace"/f"prompt-{shift}.txt").write_text(prompt)
                         calls=run_claude(root,shift,gateway,sid,prompt,client,config=config,context=CONTEXT,
-                                         allowed=ALLOWED,first_session=shift==1)
+                                         allowed=ALLOWED,first_session=shift==shifts.start)
                         if not (root/"trace"/f"submitted-{shift}").exists():
                             subprocess.run(["docker","pause",name],check=True,stdout=subprocess.DEVNULL)
                         receipt=seal(root,shift)
@@ -162,4 +169,6 @@ if __name__=="__main__":
     else:
         parser=argparse.ArgumentParser(description=__doc__)
         parser.add_argument("root",type=Path)
-        run(parser.parse_args().root.resolve())
+        parser.add_argument("--s9-from",type=Path,help="Independent diagnostic on a matched sealed participant S8 predecessor")
+        args=parser.parse_args()
+        run(args.root.resolve(),args.s9_from.resolve() if args.s9_from else None)
