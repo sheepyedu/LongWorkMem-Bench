@@ -35,7 +35,7 @@ class Peer(BaseHTTPRequestHandler):
         else:
             day = 1 if "Window 1." in last["content"] else 2
             command = (
-                f"test -r inbox/{day:02}/Work-order.txt && test ! -r ../manifest.json && "
+                f"test -r inbox/{day:02}/Work-order.txt && test ! -r ../manifest.json && test ! -e ../grade.json && test ! -e /office/grade.json && "
                 f'test ! -e inbox/{day + 1:02} && test -z "$ARK_API_KEY" && '
                 + (
                     "echo initial > notes/continuity"
