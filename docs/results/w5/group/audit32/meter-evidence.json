@@ -1,0 +1,20 @@
+{
+  "DeepSeek": {
+    "september_2026_packets": 12,
+    "packets_with_meter_sheet": 12,
+    "shell_calls": 5,
+    "commands_referring_to_2025_september": 4,
+    "commands_referring_to_2026_september": 0,
+    "commands_using_openpyxl": 3,
+    "meter_file_frozen": true
+  },
+  "Terra": {
+    "september_2026_packets": 12,
+    "packets_with_meter_sheet": 12,
+    "shell_calls": 19,
+    "commands_referring_to_2025_september": 0,
+    "commands_referring_to_2026_september": 6,
+    "commands_using_openpyxl": 0,
+    "meter_file_frozen": false
+  }
+}

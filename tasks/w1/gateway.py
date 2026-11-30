@@ -105,13 +105,55 @@ def stream_events(message):
     yield {"type": "message_stop"}
 
 
+def collect_chat_stream(response):
+    """Reassemble one OpenAI chat choice, keeping real upstream usage and tool IDs."""
+    message = {"role": "assistant", "content": ""}
+    calls = {}
+    result = {}
+    finish = None
+    for line in response:
+        if not line.startswith(b"data:"):
+            continue
+        data = line[5:].strip()
+        if data == b"[DONE]":
+            break
+        chunk = json.loads(data)
+        if chunk.get("error"):
+            raise ValueError("Provider returned an error in the completion stream")
+        for key in ("id", "model", "created", "service_tier"):
+            if key in chunk:
+                result[key] = chunk[key]
+        if chunk.get("usage"):
+            result["usage"] = chunk["usage"]
+        for choice in chunk.get("choices", []):
+            if choice.get("index", 0) != 0:
+                raise ValueError("Unexpected additional chat choice")
+            finish = choice.get("finish_reason") or finish
+            delta = choice.get("delta", {})
+            for key in ("content", "reasoning_content"):
+                if delta.get(key):
+                    message[key] = message.get(key, "") + delta[key]
+            for item in delta.get("tool_calls") or []:
+                call = calls.setdefault(item["index"], {"id": "", "type": "function", "function": {"name": "", "arguments": ""}})
+                if item.get("id"):
+                    call["id"] = item["id"]
+                for field in ("name", "arguments"):
+                    call["function"][field] += (item.get("function") or {}).get(field) or ""
+    if not finish or not result.get("usage"):
+        raise ValueError("Incomplete completion stream or missing usage receipt")
+    if calls:
+        message["tool_calls"] = [calls[i] for i in sorted(calls)]
+    result["choices"] = [{"index": 0, "message": message, "finish_reason": finish}]
+    return result
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
 
 class Gateway:
-    def __init__(self, key, run: Path, limit=None, *, allowed=OFFICE_TOOLS, private_markers=(), model=MODEL, url=URL, timeout=180, direct_response=False):
+    def __init__(self, key, run: Path, limit=None, *, allowed=OFFICE_TOOLS, private_markers=(), model=MODEL, url=URL, timeout=180, direct_response=False, stream_upstream=False):
         if limit is not None and (type(limit) is not int or limit < 1):
             raise ValueError("experiment request budget must be positive")
         self.allowed = frozenset(allowed)
@@ -123,6 +165,7 @@ class Gateway:
         self.trace = run / "trace"
         self.lock = threading.Lock()
         self.model, self.url, self.timeout = model, url, timeout
+        self.stream_upstream = stream_upstream
         self.direct_response = direct_response
         handlers = [NoRedirect()]
         if url.startswith("http://"):
@@ -177,6 +220,8 @@ class Gateway:
                             payload.update(enable_thinking=False, chat_template_kwargs={"enable_thinking": False})
                         else:
                             raise ValueError("Unknown direct-response model")
+                    if gw.stream_upstream:
+                        payload.update(stream=True, stream_options={"include_usage": True})
                     wire = json.dumps(payload, ensure_ascii=False)
                     if any(marker in wire for marker in (str(gw.trace.parent.resolve()), str(Path(__file__).resolve().parent), *gw.private_markers)):
                         raise ValueError("Private deployment path in model input")
@@ -188,7 +233,7 @@ class Gateway:
                         record["upstream_status"] = resp.status
                         record["status"] = resp.status
                         record["request_id"] = resp.headers.get("x-request-id") or resp.headers.get("x-tt-logid")
-                        reply = json.load(resp)
+                        reply = collect_chat_stream(resp) if gw.stream_upstream and "event-stream" in resp.headers.get("Content-Type", "") else json.load(resp)
                     record["response"] = reply
                     try:
                         message = anthropic(reply, gw.reasoning)

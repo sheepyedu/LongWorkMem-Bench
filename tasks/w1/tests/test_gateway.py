@@ -1,6 +1,8 @@
+import json
 import unittest
+from io import BytesIO
 
-from tasks.w1.gateway import MODEL, anthropic, stream_events, translate
+from tasks.w1.gateway import MODEL, anthropic, collect_chat_stream, stream_events, translate
 
 
 class GatewayTest(unittest.TestCase):
@@ -16,6 +18,26 @@ class GatewayTest(unittest.TestCase):
             self.assertEqual(payload["reasoning_effort"], "low")
             self.assertEqual(payload["max_completion_tokens"], 32000)
             self.assertNotIn("max_tokens", payload)
+
+    def test_upstream_stream_preserves_fragmented_call_and_usage(self):
+        usage = {"prompt_tokens": 14, "completion_tokens": 6}
+        first = {"index": 0, "id": "call_A", "function": {"name": "shell", "arguments": '{"com'}}
+        last = {"index": 0, "function": {"arguments": 'mand":"pwd"}'}}
+        chunks = [
+            {"model": MODEL, "choices": [{"delta": {"tool_calls": [first]}}]},
+            {"choices": [{"delta": {"tool_calls": [last]}, "finish_reason": "tool_calls"}]},
+            {"choices": [], "usage": usage},
+        ]
+        def stream(items):
+            return BytesIO(b"".join(b"data: " + json.dumps(x).encode() + b"\n\n" for x in items))
+        reply = collect_chat_stream(stream(chunks))
+        self.assertEqual(reply["model"], MODEL)
+        self.assertEqual(reply["usage"], usage)
+        call, = reply["choices"][0]["message"]["tool_calls"]
+        self.assertEqual((call["id"], call["function"]["name"]), ("call_A", "shell"))
+        self.assertEqual(json.loads(call["function"]["arguments"]), {"command": "pwd"})
+        with self.assertRaises(ValueError):
+            collect_chat_stream(stream(chunks[:-1]))
 
     def test_tool_history_and_exact_usage(self):
         memory = {}
