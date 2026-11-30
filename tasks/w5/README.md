@@ -13,14 +13,14 @@ The default fixed English office (17217/A, material `w5-group-en/3`, score `w5-g
 
 The static office releases **2,792 files**. The 536 Markdown documents have a median of 1,000 words and maximum of 2,898. The 1,526 emails have a median of 974 words and maximum of 2,904. The 277 workbooks contain 229,490 data rows over 2,221 worksheets, with a median of 820 rows per file and a maximum of 2,988. There are 453 CSV registers, including short legal exhibits. The initial desk holds 1,182 files. Recurrent forms and operating histories deliberately share prose and table structures. Only a subset of the text is independent evidence. [Inventory](../../docs/results/w5/group/materials.json) · [Standing instructions](group/charter.md) · [Exchange addendum](group/exchange.md)
 
-GPT-6.1 Sol uses the same Claude Code office gateway, low reasoning effort and host-only OPENAI_BASE_URL and OPENAI_API_KEY.
+GPT-6.1 Terra and Sol use the same Claude Code office gateway, low reasoning effort and host-only OPENAI_BASE_URL and OPENAI_API_KEY.
 
 Run from the repository root with Python 3.12, openpyxl and the W1 office Docker image. Use a new directory in a Docker-shared parent. The live gateway uses host-only `ARK_API_KEY` and the registered Ark DeepSeek 4.1 Flash model.
 
 ```sh
 python -m tasks.w5.run preview /shared/new-preview --through 3
 python -m tasks.w5.run live /shared/new-trial
-python -m tasks.w5.run live /shared/new-sol-trial --model gpt-6.1-sol
+python -m tasks.w5.run live /shared/new-terra-trial --model gpt-6.1-terra
 python -m tasks.w5.run replay /shared/new-trial
 python -m tasks.w5.run review /shared/new-trial
 python -m tasks.w5.group.reference /shared/new-reference
