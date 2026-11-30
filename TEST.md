@@ -2,6 +2,10 @@
 
 Run each task's suite from the repository root. The cross-task regression command is `python -m unittest discover`. Install the W1 and C2 dependencies before running the full suite.
 
+## W6
+
+Run `python -m unittest discover -s tasks/w6/tests -t .` for frozen replay, cash receipts, format handling and the signed packing-history counterfactual. The [W6 instructions](tasks/w6/) cover the full office and Claude Code run.
+
 ## W5
 
 Run `python -m unittest discover -s tasks/w5/tests -t .` for the group and historical September contracts, including a single-deed counterfactual and recovery from an incorrect filing. Enable `W5_TEST_DOCKER=1` and set `W5_TEST_ROOT` to a Docker-shared parent to replay the archived delivery and evaluate the cross-account model in Calc.
