@@ -25,7 +25,7 @@ def serve(run,stage,name):
             p=msg["params"];cmd=p["arguments"]["command"]
             if p["name"]!="shell": raise ValueError("unknown tool")
             t=now()
-            proc=subprocess.run(["docker","exec","-w","/work",name,"sh","-c",cmd],stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            proc=subprocess.run(["docker","exec","--user","65534:65534","-w","/work",name,"setpriv","--no-new-privs","sh","-c",cmd],stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
             raw=proc.stdout.decode(errors="replace")
             shown=raw if len(raw)<=22000 else raw[:10000]+"\n[output clipped]\n"+raw[-10000:]
             res={"content":[{"type":"text","text":json.dumps({"exit_code":proc.returncode,"output":shown},ensure_ascii=False)}]}
@@ -35,15 +35,15 @@ def serve(run,stage,name):
         print(json.dumps({"jsonrpc":"2.0","id":msg["id"],"result":res}),flush=True)
 def docker(*args,**kwargs):
     return subprocess.run(["docker",*map(str,args)],check=True,**kwargs)
-def main(run):
+def main(run, *, model=MODEL, url=None, key=None):
     from tasks.w1.gateway import Gateway,URL
     from tasks.w1.claude import run_claude
     run.mkdir(parents=True,exist_ok=False); (run/"trace").mkdir(); (run/"snapshots").mkdir()
     sid=str(uuid.uuid4()); name="rankdesk-"+sid[:12]
     cli=subprocess.check_output(["claude","--version"],text=True).strip()
-    m=dict(session=sid,model=MODEL,harness=cli,started=now(),turns=[],status="running",system=SYSTEM)
+    m=dict(session=sid,model=model,harness=cli,started=now(),turns=[],status="running",system=SYSTEM)
     write(run/"manifest.json",m)
-    key=os.environ["ARK_API_KEY"]
+    key=key or os.environ["ARK_API_KEY"]
     with tempfile.TemporaryDirectory(prefix="rankdesk-client-") as temp:
         client=Path(temp);(client/"desk").mkdir()
         docker("run","-d","--name",name,"--network","none","--cap-drop=ALL","--security-opt","no-new-privileges",
@@ -51,7 +51,7 @@ def main(run):
                "-e","OMP_NUM_THREADS=1","--entrypoint","sh",IMAGE,"-c","sleep 172800",stdout=subprocess.DEVNULL)
         try:
             m["image"]=subprocess.check_output(["docker","inspect","--format","{{.Image}}",name],text=True).strip()
-            with Gateway(key,run,model=MODEL,url=URL,allowed=ALLOWED,timeout=600,private_markers=("anchor-files.json","anchor90-linux-arm64.tar.gz","judge90.py","scorecard.json","workloads.csv")) as g:
+            with Gateway(key,run,model=model,url=url or URL,allowed=ALLOWED,timeout=600,private_markers=("anchor-files.json","anchor90-linux-arm64.tar.gz","judge90.py","scorecard.json","workloads.csv")) as g:
                 for stage in range(1,6):
                     ticket=(LAB/"public/orders"/f"{stage:02}.md")
                     docker("cp",ticket,name+":/work/current-order.md")

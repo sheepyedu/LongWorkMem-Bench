@@ -10,7 +10,7 @@ from scripts import variance_batch as batch
 class W5Queue(unittest.TestCase):
     def test_w5_uses_distinct_slots_and_never_borrows_its_own_slot(self):
         jobs = list(batch.jobs())
-        self.assertEqual(len(set(jobs)), 208)
+        self.assertEqual(len(set(jobs)), 224)
         self.assertEqual([r for task, r in jobs if task == "w5"], list(range(1, 17)))
         self.assertEqual(batch.TURNS["w5"], 12)
         with patch.object(

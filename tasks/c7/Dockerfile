@@ -15,8 +15,8 @@ USER root
 RUN if ls /packages/*.deb >/dev/null 2>&1; then dpkg -i /packages/*.deb; else apt-get update && apt-get install -y --no-install-recommends procps binutils; fi && rm -rf /var/lib/apt/lists/* \
  && mkdir -p /work/include /work/previews /home/worker && mv /src/scipy /work/scipy-src \
  && cp /build/includes/scipy_config.h /work/include/ \
- && printf '#!/bin/sh\nexec python -m ziglang cc -target aarch64-linux-gnu.2.36 "$@"\n' >/usr/local/bin/cc \
- && printf '#!/bin/sh\nexec python -m ziglang c++ -target aarch64-linux-gnu.2.36 "$@"\n' >/usr/local/bin/c++ \
+ && printf '#!/bin/sh\nexec python -m ziglang cc -target "$(uname -m)-linux-gnu.2.36" "$@"\n' >/usr/local/bin/cc \
+ && printf '#!/bin/sh\nexec python -m ziglang c++ -target "$(uname -m)-linux-gnu.2.36" "$@"\n' >/usr/local/bin/c++ \
  && chmod +x /usr/local/bin/cc /usr/local/bin/c++
 COPY agent-run/starter/ /work/
 COPY public/ORDERS.md public/preview.py /work/

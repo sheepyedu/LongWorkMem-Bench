@@ -10,7 +10,7 @@ from scripts import variance_batch as batch
 class W6Queue(unittest.TestCase):
     def test_twelve_windows_and_fixed_instance(self):
         jobs = list(batch.jobs())
-        self.assertEqual(len(set(jobs)), 208)
+        self.assertEqual(len(set(jobs)), 224)
         self.assertEqual([r for t, r in jobs if t == "w6"], list(range(1, 17)))
         self.assertEqual(batch.TURNS["w6"], 12)
         with tempfile.TemporaryDirectory() as tmp:

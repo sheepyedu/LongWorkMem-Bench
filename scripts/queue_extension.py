@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from scripts import variance_batch as batch
 
 TASK = "w2"
-PREDECESSORS = {"w2": ("extended-status.json", 144), "w5": ("w2-status.json", 160), "w6": ("w5-status.json", 176), "s7": ("w6-status.json", 192)}
+PREDECESSORS = {"w2": ("extended-status.json", 144), "w5": ("w2-status.json", 160), "w6": ("w5-status.json", 176), "s7": ("w6-status.json", 192), "c7": ("s7-status.json", 208)}
 
 
 def claim(work, owner, task=TASK):
@@ -39,6 +39,8 @@ def claim(work, owner, task=TASK):
 
 def execute(work, spec, owner):
     task = spec.get("task", TASK)
+    if task == "c7" and not (Path(spec["controls"])/"validated.json").is_file():
+        return False
     dest = claim(work, owner, task)
     if dest is None:
         return False
@@ -50,6 +52,9 @@ def execute(work, spec, owner):
             "PYTHONPATH": spec["source"],
             "LWM_REQUEST_SLOTS_DIR": spec["gate"],
         }
+        if task == "c7":
+            env["LWM_C7_CONTROLS"] = spec["controls"]
+            env["PATH"] = str(Path(spec["source"])/"scripts"/"pai-bin") + os.pathsep + env["PATH"]
         if task == "s7":
             env["LWM_S7_ASSETS"] = spec["assets"]
         meta["revision"] = spec["revision"]
@@ -94,7 +99,7 @@ def before_session(task, destination):
     if task in PREDECESSORS:
         # Only a predecessor's independently assigned tail seat can host W6.
         # A borrowed seat must never recursively borrow another task.
-        eligible = [name for name in ("w6","s7") if name != task
+        eligible = [name for name in ("w6","s7","c7") if name != task
                     and list(PREDECESSORS).index(name) > list(PREDECESSORS).index(task)
                     and (work / f"extension-{name}.json").is_file()]
         if not eligible:
@@ -145,6 +150,8 @@ def supervise(root, gate, task=TASK):
             "gate": str(gate),
             "revision": revision,
         }
+        if task == "c7":
+            spec["controls"] = str(Path(os.environ["LWM_C7_CONTROLS"]).resolve())
         if task == "s7":
             assets = Path(os.environ["LWM_S7_ASSETS"]).resolve(strict=True)
             if not (assets / "game.db").is_file():
@@ -197,7 +204,8 @@ def supervise(root, gate, task=TASK):
             )
             # Once the predecessor has dispatched its last pending slot, its
             # active count can only fall. Fill the spare seats through the same gate.
-            if not any(r["status"] == "queued" for r in prior["runs"]):
+            enabled = task != "c7" or (Path(spec["controls"])/"validated.json").is_file()
+            if enabled and not any(r["status"] == "queued" for r in prior["runs"]):
                 for f in tail:
                     if f.done():
                         f.result()

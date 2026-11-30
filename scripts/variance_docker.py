@@ -11,7 +11,7 @@ import tempfile
 import time
 
 # Every handled flag is an option already used by one of the six task runners.
-VALUES = {"--user", "--tmpfs", "-e", "-v", "-w", "--network", "--memory",
+VALUES = {"--name", "--cpus", "--cpuset-cpus", "--memory-swap", "--user", "--tmpfs", "-e", "-v", "-w", "--network", "--memory",
           "--pids-limit", "--cidfile", "--entrypoint", "--cap-drop", "--security-opt"}
 
 
