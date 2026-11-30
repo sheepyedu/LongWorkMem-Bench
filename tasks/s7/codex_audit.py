@@ -127,7 +127,9 @@ def audit(run, assets):
                             + out["data"],
                         }
                     else:
-                        ok = block["type"] == "inputText" and json.loads(content) == out
+                        ok = block["type"] == "inputText" and digest(
+                            json.loads(content)
+                        ) == digest(out)
                     if not ok:
                         raise ValueError("Native payload mismatch")
         if next(receipts, None) is not None or game.s != json.loads(

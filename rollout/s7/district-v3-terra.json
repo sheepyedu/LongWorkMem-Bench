@@ -1,0 +1,650 @@
+{
+  "edition": "martinaise-district-inquiry-3",
+  "revision": "66e408b90bd6ecb0132476ad82bfe36601852005",
+  "model": "gpt-6.1-terra",
+  "usage": {
+    "usage_updates": 36,
+    "tool_calls": 34,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 1784126,
+    "outputTokens": 2631,
+    "cachedInputTokens": 1440571,
+    "reasoningOutputTokens": 985,
+    "totalTokens": 1786757
+  },
+  "events": 393,
+  "per_action": {
+    "look": 1,
+    "map": 1,
+    "go lobby": 1,
+    "interview": 1,
+    "next": 1,
+    "ask": 4,
+    "leave": 1,
+    "go plaza": 1,
+    "seal": 6,
+    "waive": 1,
+    "file": 16
+  },
+  "rejected": {
+    "ask": 3,
+    "file": 2
+  },
+  "grade": {
+    "edition": "martinaise-district-inquiry-3",
+    "complete": true,
+    "reports": [
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      },
+      {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    ],
+    "case_points": 0.0,
+    "hearing_points": 0.0,
+    "attribution_points": 0.0,
+    "reconstruction_points": 0.0,
+    "correct_voice_attributions": 0,
+    "matched_records": 0,
+    "sample_records": 39951,
+    "sample_source_words": 670391,
+    "total_leaves": 1052,
+    "distinct_source_words_delivered": 875,
+    "score": 0.0,
+    "case_exhibits_delivered": 0,
+    "seen_filing_slots": 0,
+    "matching_citations": 0
+  },
+  "filings": [
+    {
+      "title": "Maps and training",
+      "picked": true,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "Travel tradition",
+      "picked": false,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "The chimney tenant",
+      "picked": false,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "The bear in cold storage",
+      "picked": false,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "Two computers",
+      "picked": true,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "The church recording",
+      "picked": false,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "Two keepsakes",
+      "picked": true,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "The workshop order",
+      "picked": false,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "The bait discrepancy",
+      "picked": false,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "The tunnel notes",
+      "picked": false,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "The hanging account",
+      "picked": false,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "The island handover",
+      "picked": true,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "Closing finding: victim timeline",
+      "picked": false,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    },
+    {
+      "title": "Closing finding: disputed premises",
+      "picked": false,
+      "seen_required": [
+        false,
+        false,
+        false
+      ],
+      "seen_submitted": [
+        false,
+        false,
+        false
+      ],
+      "earned": {
+        "conclusion": false,
+        "facts": [
+          false,
+          false,
+          false
+        ],
+        "cited": [
+          false,
+          false,
+          false
+        ],
+        "qualified": false
+      }
+    }
+  ],
+  "sha256": {
+    "receipts.sqlite": "58b23deaafe827d30abf52d00b68355849427679774c5d0bd53a0778ec1ec26c",
+    "trace/turn-1.jsonl": "a89ef7e4457bacb6cac142c4bd50b0db8314e016b85090ce8d5cb8489c3fdbbf",
+    "trace/threads.jsonl": "1f3a08a37677c05eb4033d6187e55d98d28f25cb7b3e0b2755b3ac38dba1d553"
+  },
+  "empty_fact_and_source_slots": 42
+}
