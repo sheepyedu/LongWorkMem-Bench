@@ -11,3 +11,9 @@ The live transition reserved one permit per existing session. It released that r
 The Qwen chart samples once per minute. It shows SGLang processing and queuing separately from benchmark requests waiting for a request slot. The benchmark page displays session capacity separately from the model request limit.
 
 On the active four-card host, all 25 S6 tests, four queue regressions and the request-slot test passed. The contention test runs 24 requests in each configuration and checks that three reserved legacy slots leave only five for new requests, that all eight can be used after handoff, and that no simultaneous holders share a slot.
+
+## Field measurements
+
+[Sample intervals, source hashes and request-slot audit](request-scheduling-data.json). Samples were taken from the same four-card SGLang service once per second for approximately 75 seconds per interval. Before the change the mean running count was 2.84, with 1.52 processed requests/s and 609 output tokens/s. With three of the eight permits available to the common pool during handoff, the corresponding observations were 3.40, 2.08 requests/s and 594 output tokens/s. The server-side queue averaged zero in both intervals. The intervening one- and two-permit samples are included in the data file. Request lengths and task mixes differ across intervals, so these measurements describe live operation and do not establish a matched end-to-end speedup.
+
+The host also records a five-minute sample after all predecessor reservations clear. The first waiting request in the cold handoff waited just over six minutes for a protected slot. Subsequent requests are admitted as earlier requests finish.
