@@ -2,6 +2,8 @@
 
 An English developer receives nine orders in one native Claude Code session. Their writable offline game studio starts with the existing arcade, editing tools, original art and an empty Tideport plugin. The player-facing sequence starts with shipping a game. Subsequent releases expose route planning, touch editing, an interruption in another cabinet, kiosk handoff, map publication, dispatch recovery, rule withdrawal and archived replay.
 
+The clean desk contains 593 files. The sprite studio accounts for 394 and the legacy puzzle workshop for 183. The other 16 include the arcade cabinets, chart, art, platform adapters, handbook, dispatch supplement and four port client/service files. Submitted Tideport code and player history accumulate across releases.
+
 ## Run the fixed instance
 
 Use the first edition's pinned browser image and Docker setup in the [C4 guide](../). Run from the repository root. Pass a new directory to each experiment. Raw runs belong in the experiment host's ignored rollout directory. The provider key is entered at the hidden host prompt or supplied through ARK_API_KEY.
