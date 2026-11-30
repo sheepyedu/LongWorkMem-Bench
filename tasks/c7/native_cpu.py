@@ -34,7 +34,7 @@ def prepare(directory):
     arch = TARGETS.get(arch, arch)
     for image in images.values():
         platform = docker("image", "inspect", "-f", "{{.Architecture}}", image)
-        if TARGETS.get(platform) != arch:
+        if TARGETS.get(platform, platform) != arch:
             raise ValueError(f"Native Docker CPU {arch} differs from image {platform}")
     cpu_probe = ("import os, platform, json; from pathlib import Path; "
                  "print(json.dumps([platform.machine(),sorted(os.sched_getaffinity(0)),"
