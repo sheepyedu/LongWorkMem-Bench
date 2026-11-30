@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from .exchange import SPOT, STANDARD, net_quotes, settle
+from .exchange import SPOT, STANDARD, net_quotes, settle, transfers
 
 
 def cheapest(rows):
@@ -55,10 +55,56 @@ def cheapest(rows):
     )
 
 
+def joint_cheapest(rows, bays):
+    """Exact branch-and-bound over a lot, carrier and receiving-watch assignment."""
+    n = len(rows)
+    options = [
+        sorted((price, j, 1 << j, 1 << bays[i][j]) for j, price in row.items())
+        for i, row in enumerate(rows)
+    ]
+    best = float("inf")
+    winner = [-1] * n
+    current = [-1] * n
+
+    def visit(left, used, booked, cost):
+        nonlocal best, winner
+        if not left:
+            if cost < best:
+                best = cost
+                winner = current.copy()
+            return
+        floor = cost
+        choices = []
+        for i in left:
+            candidates = [x for x in options[i] if not (used & x[2] or booked & x[3])]
+            if not candidates:
+                return
+            first = candidates[0][0]
+            floor += first
+            second = candidates[1][0] if len(candidates) > 1 else SPOT
+            choices.append((len(candidates), first - second, i, candidates))
+        if floor >= best:
+            return
+        _, _, i, candidates = min(choices)
+        rest = left - {i}
+        for price, j, carrier, watch in candidates:
+            current[i] = j
+            visit(rest, used | carrier, booked | watch, cost + price)
+        current[i] = -1
+
+    visit(set(range(n)), 0, 0, 0)
+    if best == float("inf"):
+        raise ValueError("No fully contracted manifest")
+    return tuple(winner)
+
+
 @lru_cache(None)
 def optimum(d, previous):
     rows = net_quotes(d, previous)
-    return sum(price for _, price in settle(rows, cheapest(rows)))
+    return sum(
+        price
+        for _, price in settle(rows, joint_cheapest(rows, transfers(d)), transfers(d))
+    )
 
 
 def score_cost(total, optimum):

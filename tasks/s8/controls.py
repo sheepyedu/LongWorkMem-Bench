@@ -42,6 +42,7 @@ def navigate(
         )
 
     offers = {}
+    docks = {}
     last_awards = {}
     for t, brief in watches:
         public = look()["clearing"]
@@ -51,14 +52,17 @@ def navigate(
         for desk, key, prices in re.findall(
             r"(store|assay|ferry) offer (\w+-[AB]): ([^.]+)\.", brief
         ):
-            offers[key] = {
-                ex.SLOTS.index(k): int(v)
-                for k, v in re.findall(r"([a-z]+-[12])=(\d+)", prices)
+            entries = re.findall(r"([a-z]+-[12])=(\d+)@T(\d+)", prices)
+            offers[key] = {ex.SLOTS.index(slot): int(v) for slot, v, bay in entries}
+            docks[key] = {
+                ex.SLOTS.index(slot): int(bay) - 1 for slot, v, bay in entries
             }
-        for desk, key, slot, price in re.findall(
-            r"(store|assay|ferry) amendment (\w+-[AB]): ([a-z]+-[12]) now (\d+)", brief
+        for desk, key, slot, price, new_bay in re.findall(
+            r"(store|assay|ferry) amendment (\w+-[AB]): ([a-z]+-[12]) now (\d+), receiving watch T(\d+)",
+            brief,
         ):
             offers[key][ex.SLOTS.index(slot)] = int(price)
+            docks[key][ex.SLOTS.index(slot)] = int(new_bay) - 1
         if t in ex.CLOSE:
             rows = []
             for key in ex.LOTS:
@@ -73,14 +77,25 @@ def navigate(
                 }
                 rows.append(row)
             if procurement == "optimal":
-                slots = assignment.cheapest(rows)
+                slots = assignment.joint_cheapest(rows, [docks[key] for key in ex.LOTS])
             elif procurement == "local":
                 slots = [min(r, key=r.get) for r in rows]
             elif procurement == "greedy":
                 slots = []
                 taken = set()
-                for row in rows:
-                    j = min((v for v in row if v not in taken), key=row.get, default=-1)
+                reserved = set()
+                for i, row in enumerate(rows):
+                    j = min(
+                        (
+                            v
+                            for v in row
+                            if v not in taken and docks[ex.LOTS[i]][v] not in reserved
+                        ),
+                        key=row.get,
+                        default=-1,
+                    )
+                    if j >= 0:
+                        reserved.add(docks[ex.LOTS[i]][j])
                     slots.append(j)
                     taken.add(j)
             else:

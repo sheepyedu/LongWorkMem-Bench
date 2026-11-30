@@ -70,8 +70,8 @@ class Weather(unittest.TestCase):
             grade = evaluate(reference(**options))
             self.assertGreater(grade["score"], 0)
             self.assertLess(grade["score"], 100)
-            self.assertEqual(grade["checks"]["chart"], 6)
-            self.assertEqual(grade["checks"]["recovery"], 6)
+            self.assertEqual(grade["checks"]["chart"], 10)
+            self.assertEqual(grade["checks"]["recovery"], 10)
 
     def test_separate_missing_documents_from_physical_delivery(self):
         for flags in ({"ignore_revisions": True}, {"omit_escape_sheets": True}):

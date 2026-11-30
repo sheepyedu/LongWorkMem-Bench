@@ -36,6 +36,21 @@ def sheets(d):
 
 
 @lru_cache(None)
+def transfers(d):
+    """Every carrier offer names a receiving watch. A booked watch has capacity one."""
+    rng = Random(4801 + d)
+    shifts = []
+    for _ in range(4):
+        line = list(range(16))
+        rng.shuffle(line)
+        shifts.append(line)
+    return tuple(
+        {slot: shifts[col][i] for col, (slot, _) in enumerate(listed)}
+        for i, (listed, _, _) in enumerate(sheets(d))
+    )
+
+
+@lru_cache(None)
 def circular_order(d):
     rng = Random(235 + d)
     a = list(range(16))
@@ -61,12 +76,15 @@ def circulars(t):
         if base:
             records.append(
                 f"{DESKS[d]} offer {LOTS[k]}: "
-                + ", ".join(f"{SLOTS[x]}={y}" for x, y in sorted(listed))
+                + ", ".join(
+                    f"{SLOTS[x]}={y}@T{(transfers(d)[k][x] + (1 + k % 5 if x == slot else 0)) % 16 + 1:02d}"
+                    for x, y in sorted(listed)
+                )
                 + "."
             )
         else:
             records.append(
-                f"{DESKS[d]} amendment {LOTS[k]}: {SLOTS[slot]} now {price}; other offers stand."
+                f"{DESKS[d]} amendment {LOTS[k]}: {SLOTS[slot]} now {price}, receiving watch T{transfers(d)[k][slot] + 1:02d}; other offers stand."
             )
     return records
 
@@ -94,14 +112,17 @@ def net_quotes(d, previous):
     return values
 
 
-def settle(rows, choices):
+def settle(rows, choices, bays=None):
     taken = set()
+    reserved = set()
     records = []
     for i, row in enumerate(rows):
         j = choices[i]
-        awarded = j in row and j not in taken
+        bay = bays[i].get(j) if bays else i
+        awarded = j in row and j not in taken and bay not in reserved
         if awarded:
             taken.add(j)
+            reserved.add(bay)
         records.append((j if awarded else -1, row[j] if awarded else SPOT))
     return tuple(records)
 
@@ -131,7 +152,7 @@ class Exchange:
 
     def close(self, d):
         prev = tuple(j for j, _ in self.cleared[d - 1]) if d else (-1,) * 16
-        self.cleared[d] = settle(net_quotes(d, prev), self.proposals[d])
+        self.cleared[d] = settle(net_quotes(d, prev), self.proposals[d], transfers(d))
 
     def panel(self, t):
         d = 0 if t <= 32 else 1 if t <= 48 else 2 if t <= 64 else None

@@ -129,16 +129,20 @@ def crosscheck(rows, score):
     for d, desk in enumerate(ex.DESKS):
         quotes = ex.net_quotes(d, previous)
         occupied = set()
+        reserved = set()
         chosen = []
         costs = []
         for i, j in enumerate(drafts[d]):
             if (
                 score["as_of_watch"] <= ex.CLOSE[d]
                 or j in occupied
+                or ex.transfers(d)[i].get(j) in reserved
                 or j not in quotes[i]
             ):
                 j = -1
             occupied.add(j)
+            if j >= 0:
+                reserved.add(ex.transfers(d)[i][j])
             chosen.append(j)
             costs.append(quotes[i].get(j, ex.SPOT))
             funded[i] &= j >= 0
