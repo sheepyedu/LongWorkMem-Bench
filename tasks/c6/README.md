@@ -48,3 +48,5 @@ Scoring 1.1 adds two retention checks for public obligations. The S6 read-only d
 The ARM64 release package URLs, checksums and base image ID are in `image/packages.json`. On a host with the recorded base image, stage those five archives and use `python -m tasks.c6.image.build ARCHIVE_DIRECTORY` for an offline image build. Reuse the recorded image ID when replaying a published run.
 
 For a separate early-history diagnostic, run `python -m tasks.c6.history RUN RUN/base-lsn-pair.json`. The original S2 executable accepts or rejects an update according to its base LSN. The original S7 executable then receives identical migration and publication commands. The S4 client must see the different resulting lane values and the same protected lane. This diagnostic is reported separately from the frozen score.
+
+Use `python -m tasks.c6.regrade RUN REVIEW_DIRECTORY` for paired 1 and 1.1 receipts from one measured load. This preserves the raw measurement when attributing any score difference to the revised retention checks.

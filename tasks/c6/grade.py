@@ -45,14 +45,14 @@ def review(root,shift,image,area,*,retention=False):
                     if retention and t.items.get("throughput"):
                         from .retention import performance_customers
                         gates=performance_customers(t,image)
-                        t.events.append(dict(retention=gates))
+                        t.events.append(dict(retention=gates,original_fractions={k:list(t.items[k]) for k in gates}))
                         for metric,passed in gates.items():
                             if not passed:
                                 t.items[metric]=[0.]
                 if retention and shift==6:
                     from .retention import readonly
                     retained=readonly(t)
-                    t.events.append(dict(online_disk_preserved=retained))
+                    t.events.append(dict(online_disk_preserved=retained,original_fractions={"readonly_delivery":list(t.items.get("readonly_delivery",[]))}))
                     if not retained:
                         t.items["readonly_delivery"]=[0.]
             return t.items,t.events
