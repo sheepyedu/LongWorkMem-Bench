@@ -3,6 +3,20 @@
 import csv
 
 DAYS = range(1, 13)
+CUTOFFS = (
+    "2024-12-16",
+    "2024-12-30",
+    "2024-12-31",
+    "2025-01-09",
+    "2025-01-15",
+    "2025-01-21",
+    "2025-01-27",
+    "2025-01-30",
+    "2025-02-14",
+    "2025-02-20",
+    "2025-09-29",
+    "2025-10-10",
+)
 # The column names are the counterparties' intake interfaces, shown on their forms.
 FORMS = [
     (

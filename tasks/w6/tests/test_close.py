@@ -63,6 +63,23 @@ class FinancialClose(unittest.TestCase):
             for day in DAYS:
                 advance(run, day)
                 seal(run, meta, day, 0)
+            import json
+
+            from tasks.w6.run import digest
+
+            known = json.loads(
+                (
+                    Path(__file__).resolve().parents[3] / "tests/w6-materials.json"
+                ).read_text()
+            )
+            self.assertEqual(digest(run / "work/input"), known["input"])
+            for d in DAYS:
+                public = digest(
+                    run / "work/inbox" / f"{d:02}", omit=("Cashier posting advice.csv",)
+                )
+                self.assertEqual(
+                    public, known["inbox"][str(d)], f"published window {d}"
+                )
             self.assertEqual(grade(run)["score"], 0)
             original = schedules(run)
             project = next(iter(original))

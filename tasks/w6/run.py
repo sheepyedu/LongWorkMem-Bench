@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 from tasks.protocol import PUBLIC_SEED, PUBLIC_VARIANT, W6_MATERIAL, W6_SCORING
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import MODEL, OFFICE_TOOLS, Gateway
+from tasks.w1.gateway import MODEL, OFFICE_TOOLS, URL, Gateway
 from tasks.w1.office import IMAGE, shell
 from tasks.w1.review import summarize, verify_office
 from tasks.w1.runstate import freeze, prepare
@@ -28,10 +28,10 @@ def save(path, obj):
     temp.replace(path)
 
 
-def digest(folder):
+def digest(folder, *, omit=()):
     h = hashlib.sha256()
     for path in sorted(folder.rglob("*")):
-        if path.is_file():
+        if path.is_file() and path.relative_to(folder).as_posix() not in omit:
             h.update(path.relative_to(folder).as_posix().encode() + b"\0")
             h.update(hashlib.sha256(path.read_bytes()).digest())
     return h.hexdigest()
@@ -126,20 +126,44 @@ def config(run, day, image):
     }
 
 
-def live(run):
+def live(run, route="ark"):
+    from urllib.parse import urlsplit
+
     from .grade import grade
 
-    key = os.getenv("ARK_API_KEY")
+    if route == "ark":
+        model = MODEL
+        url = URL
+        key = os.getenv("ARK_API_KEY")
+    else:
+        model = "deepseek-v4.1-flash"
+        key = os.getenv("W6_PROVIDER_KEY")
+        base = os.environ.get("W6_PROVIDER_BASE", "").rstrip("/")
+        parsed = urlsplit(base)
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.username
+            or parsed.password
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise SystemExit(
+                "Supply the configured HTTPS provider base in W6_PROVIDER_BASE"
+            )
+        url = base + "/v1/chat/completions"
     if not key:
         raise SystemExit(
-            "Claude Code / DeepSeek preflight: ARK_API_KEY is not loaded on the host; no provider request sent."
+            f"Claude Code / {model}: {route} credential missing; no provider request sent."
         )
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
     meta = start(run, "Claude Code")
     meta.update(
-        model=MODEL,
+        model=model,
+        provider_host=urlsplit(url).hostname,
+        route=route,
         image=image,
         cli=subprocess.check_output(["claude", "--version"], text=True).strip(),
     )
@@ -150,7 +174,8 @@ def live(run):
             Gateway(
                 key,
                 run,
-                model=MODEL,
+                model=model,
+                url=url,
                 timeout=600,
                 private_markers=(
                     "tasks.w6.grade",
@@ -203,10 +228,11 @@ def main():
     p.add_argument("mode", choices=("preview", "live", "replay", "control"))
     p.add_argument("run", type=Path)
     p.add_argument("--through", type=int, choices=DAYS, default=1)
+    p.add_argument("--route", choices=("ark", "compatible"), default="ark")
     a = p.parse_args()
     run = a.run.resolve()
     if a.mode == "live":
-        live(run)
+        live(run, a.route)
     elif a.mode == "preview":
         start(run, "preview")
         for day in range(1, a.through + 1):

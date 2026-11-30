@@ -113,6 +113,15 @@ def export(work, day, name, spec):
         "posting_batch",
         "source_reference",
     ]
+    from .layouts import COLUMNS, attributes, view
+
+    domain = view(name, day)
+    keep = [
+        k
+        for k, col in enumerate(columns)
+        if domain not in ("cash", "tax", "report")
+        or col not in ("ship_to", "ship_from", "buyer", "side", "packaging", "drawing")
+    ]
     rows = []
     blocks = {
         "External sales": 2400,
@@ -153,12 +162,19 @@ def export(work, day, name, spec):
                     "Capital sourcing",
                     f"VND-CAPITAL-EQUIPMENT-{code('vendor', i)}",
                     "Net 45",
-                    "FY24 / project ledger",
+                    "FY25 / January actuals"
+                    if name in ("Quarter releases", "Released quarantine")
+                    else "FY24 / project ledger",
                     code(name, j),
                     code(name, 10 * i + j),
                     *[rng.randint(int(lo), int(hi)) for _, lo, hi in fields],
                 ]
             )
+    width = len(columns)
+    for idx, row in enumerate(rows):
+        i, j = divmod(idx, 10)
+        rows[idx] = [row[k] for k in keep] + attributes(domain, i, j) + row[width:]
+    columns = [columns[k] for k in keep] + COLUMNS[domain]
     rng.shuffle(rows)
     if name in ("Progress clearing", "Credit allocations", "Supplier tax ledger"):
         # These subledgers use the vendor's settlement scope instead of a plant project code.

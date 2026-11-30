@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .books import ACTIVE, EXPORTS, code, export, identity, project, remit_alias
 from .briefs import correspondence
-from .desk import CHARTER, MAILBOX, ORDERS, form, write_csv
+from .desk import CHARTER, CUTOFFS, MAILBOX, ORDERS, form, write_csv
 from .invoices import historical_documents, invoice, purchase_prices
 
 SOURCES = Path(__file__).with_name("sources")
@@ -14,7 +14,7 @@ POLICY = {
     2: "For each dispatch convert both types of racks using the applicable packing amendment and any executed field rider in historical correspondence, subtract held units, then apply its unit price. Charge the signed finish premium only on the inspected coated units; that register excludes quarantined serials. Sum independent haul separately.",
     3: "Hold back merchandise at the basis-point rate for that dispatch. Sum before rounding. Pay merchandise less retention, cleared progress and allocated credits; pay full freight to the named carrier. Submit the two payment instructions on the cashier form.",
     4: "Each dispatch's capital pool is merchandise plus haul plus installation; the training invoice is expensed. Split the pool between lines using a_percent by dispatch. A was ready December 1. Use signed certificate B for B. Report only uncommissioned B in CIP. Straight-line monthly book depreciation over 120 months with zero salvage and one month for December-ready assets. Round only final project fields.",
-    5: "Stores measure in each. Units transferred less outside sellthrough are on hand. Unrealized profit equals residual units times transfer price less cost per unit. Next quarter's realized reversal uses resold units at the original dispatch margin.",
+    5: "Stores measure in each. Units transferred less outside sellthrough are on hand. Unrealized profit equals residual units times transfer price less cost per unit. January sales recorded through this desk cutoff are in Quarter releases. The first-quarter realized reversal to date uses resold units at the original dispatch margin.",
     6: "Deduct the contract rebate (sales times rebate_bp / 10000) from external sales. Carry opening warranty plus accrual less claims. Identify dealer and credit on the signed statement.",
     7: "All book income before federal tax is in Tax provision ledger (including book depreciation). The allocated eligible project asset pool in service equals total capital pool less B CIP. US member has no election out; equipment is new, qualified 7-year GDS, acquired and first used by the group. Group passes the half-year convention test, no section 179. Use 2024 special allowance plus the first-year MACRS table rate on remaining basis. Apply federal 21%. Permanent addbacks and other_timing are positive taxable addbacks. Federal taxable income = pretax + permanent + book depreciation - tax depreciation + other_timing. Deferred expense is 21% times tax depreciation less book depreciation less other_timing. Other taxes and credits already settled. Use the rounded schedule values. Provision is federal only.",
     8: "Operating income equals allocated operating_base plus net channel revenue less training, book depreciation, warranty accrual and unrealized profit. GAAP net income = provision ledger pretax less current and deferred federal expense. EPS uses total allocated shares; adjusted EPS adds the approved adjustment after a 21% tax effect to net income. Period label FY2024. The Corporate opening bridge contains the rest of the group, already closed. Add the ten assigned portfolios to each relevant base. Share allocation contains incremental weighted shares attributable to the portfolio. Apply the 21% effect to all approved pretax adjustments including the bridge balance. Divide the consolidated amounts only after aggregating. Publish one consolidated row, NORTH-FORK-CONSOLIDATED.",
@@ -215,7 +215,8 @@ def release(work, day):
     )
     dest = MAILBOX.get(day)
     (folder / "Work-order.txt").write_text(
-        ORDERS[day - 1]
+        f"Controller pickup: {CUTOFFS[day - 1]}, US Central time.\n"
+        + ORDERS[day - 1]
         + "\n"
         + POLICY[day]
         + "\nReturn out/"
