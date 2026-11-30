@@ -251,7 +251,7 @@ def publish(run, destination, image):
     )
 
 
-def replay(bundle, shared, image, *, current_score=False):
+def replay(bundle, shared, image, *, current_score=False, review_ranks=False):
     for line in (bundle / "SHA256SUMS").read_text().splitlines():
         h, n = line.split("  ", 1)
         if Path(n).name != n or sha(bundle / n) != h:
@@ -264,6 +264,10 @@ def replay(bundle, shared, image, *, current_score=False):
         observed = grade(run, image)
         if observed != json.loads((bundle / "grade.json").read_text()):
             raise ValueError("Frozen atom comparison differs")
+        if review_ranks:
+            if json.loads((run / "manifest.json").read_text()).get("edition") != 6:
+                raise ValueError("Rank review applies to the performance edition")
+            return grade(run, image, review_ranks=True)
         if current_score:
             from .credit_grade import VERSION
 
@@ -275,7 +279,7 @@ def replay(bundle, shared, image, *, current_score=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=["publish", "replay", "rescore"])
+    p.add_argument("mode", choices=["publish", "replay", "rescore", "review-ranks"])
     p.add_argument("source", type=Path)
     p.add_argument(
         "destination",
@@ -286,6 +290,12 @@ if __name__ == "__main__":
     args = p.parse_args()
     if args.mode == "publish":
         publish(args.source, args.destination, args.image)
+    elif args.mode == "review-ranks":
+        print(
+            json.dumps(
+                replay(args.source, args.destination, args.image, review_ranks=True)
+            )
+        )
     elif args.mode == "rescore":
         print(
             json.dumps(

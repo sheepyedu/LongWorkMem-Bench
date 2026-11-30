@@ -4,7 +4,7 @@ from ..performance.cases import batches
 from ..performance.portal import parse
 from ..performance.settlement import expected, invoice
 from ..performance.situs import tickets
-from ..performance.grading import BUDGET
+from ..performance.grading import BUDGET, ordinal_cases
 
 
 class PerformanceTest(unittest.TestCase):
@@ -99,3 +99,12 @@ class PerformanceTest(unittest.TestCase):
         for b in active:
             copy = dict(b, lane=3, district=tickets(b)["amended"])
             self.assertEqual(invoice(b, 1234, True), invoice(copy, 1234, True))
+
+    def test_ordinal_rank_needs_a_complete_unambiguous_facility(self):
+        bs = [b for b in batches() if b["pool_number"] == 0]
+        rows = {b["case"]: {"rank": str(b["newrank"] + 1)} for b in bs}
+        self.assertEqual(ordinal_cases(rows), set(rows))
+        rows[bs[0]["case"]]["rank"] = rows[bs[1]["case"]]["rank"]
+        self.assertFalse(ordinal_cases(rows))
+        del rows[bs[0]["case"]]
+        self.assertFalse(ordinal_cases(rows))
