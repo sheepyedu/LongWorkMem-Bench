@@ -13,8 +13,8 @@ import subprocess
 import sys
 import time
 
-TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3")
-TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10)))
+TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6")
+TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100)))
 COMPACT_WINDOW = 200_000
 MODEL = "qwen38-flash-next-fp8"
 
@@ -85,6 +85,12 @@ def run_task(task, dest):
         grade = read(dest / "grade.json")
         if not grade["complete"]:
             raise ValueError("S5 tournament incomplete")
+    elif task == "s6":
+        from tasks.s6.run import run
+        run(dest, model=MODEL, upstream=url, key=key)
+        grade = read(dest / "grade.json")
+        if not grade["complete"]:
+            raise ValueError("S6 season incomplete")
     save(dest / "grade.json", grade)
     points = grade.get("total", grade.get("score"))
     if grade.get("valid", True) is False or not isinstance(points, (int, float)) or not math.isfinite(points):
@@ -118,6 +124,8 @@ def read_job(root, task, repeat):
         turns = sum("last_request" in row for row in manifest.get("blocks", []))
     if task == "s5":
         turns = read(dest / "partial.json", {}).get("completed", manifest.get("completed", 0))
+    if task == "s6":
+        turns = read(dest / "partial.json", {}).get("completedWindows", 0)
     if status == "scored":
         turns = TURNS[task]
     return dict(task=task.upper(), repeat=repeat, status=status,
@@ -197,7 +205,7 @@ def supervise(root, retry_setup=False, recover_window=False, handoff=False, appe
             # slots must already be terminal or explicitly deferred by its owner.
             active = []
             for task, repeat in work:
-                if task in ("s5", "c3"):
+                if task in ("s5", "c3", "s6"):
                     continue
                 state = read(root / task / f"{repeat:02}.json", {})
                 status = state.get("status")
