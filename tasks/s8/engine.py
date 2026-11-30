@@ -188,8 +188,8 @@ class Sea:
                 and seal == LABELS[((self.s // 2) % 2) ^ (self.s == 5)]
                 and boat == "tender"
             )
-            arrival = load and berth == destination(self.s)
-            signed = arrival and phase == TIDES[(self.s + 1) % 4]
+            arrival = batch == SEAS[self.s] + "-L" and berth == destination(self.s)
+            signed = load and arrival and phase == TIDES[(self.s + 1) % 4]
             self.sailings[self.s] = (load, arrival, signed)
             self.closed = True
             return {

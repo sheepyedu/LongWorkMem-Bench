@@ -33,7 +33,8 @@ def crosscheck(rows, score):
                 lab[sea] = sum(
                     (
                         load,
-                        load and r["actual_berth"] == destination(sea),
+                        r["loaded"] == SEAS[sea] + "-L"
+                        and r["actual_berth"] == destination(sea),
                         r["lab_signature"] == "received",
                     )
                 )

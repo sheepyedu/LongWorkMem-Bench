@@ -120,6 +120,7 @@ class TidalTests(unittest.TestCase):
     def test_partial_credit(self):
         for action, points in [
             (["Firth-P", "cobalt", "tender", "east", "high"], 0),
+            (["Firth-L", "amber", "tender", "east", "high"], 1),
             (["Firth-L", "cobalt", "tender", "west", "high"], 1),
             (["Firth-L", "cobalt", "tender", "east", "ebb"], 2),
         ]:
