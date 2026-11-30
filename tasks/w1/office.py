@@ -98,7 +98,7 @@ TOOLS = [tool("shell", "Run a shell command at the department drive root. Python
                               ("deliver", "Deliver an internal email with its attachment and return the receipt. Each call sends one email.")]]]
 
 
-def serve(run: Path, turn: int, backend: str) -> None:
+def serve(run: Path, turn: int, backend: str, *, rounds=None) -> None:
     for line in sys.stdin:
         request = json.loads(line)
         if "id" not in request:
@@ -117,7 +117,7 @@ def serve(run: Path, turn: int, backend: str) -> None:
                 if name == "shell":
                     value = shell(run / "work", args["command"], backend)
                 elif name in ("draft", "deliver"):
-                    value = {"receipt": act(run, turn, name, **args)}
+                    value = {"receipt": act(run, turn, name, **args, **({"rounds": rounds} if rounds is not None else {}))}
                 else:
                     raise ValueError("Unknown business tool")
                 result = {"content": [{"type": "text", "text": json.dumps(value, ensure_ascii=False)}]}

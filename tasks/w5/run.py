@@ -35,13 +35,13 @@ def inventory(root):
     }
 
 
-def start(run, mode, image):
+def start(run, mode, image, *, material=MATERIAL, scoring=SCORING):
     prepare(run)
     meta = dict(
         task="W5",
         instance=f"{PUBLIC_SEED}/{PUBLIC_VARIANT}",
-        material=MATERIAL,
-        scoring=SCORING,
+        material=material,
+        scoring=scoring,
         mode=mode,
         image=image,
         session=str(uuid.uuid4()),
@@ -74,8 +74,8 @@ def advance(run, t):
         )
 
 
-def seal(run, meta, t, calls):
-    freeze(run, t, rounds=DAYS)
+def seal(run, meta, t, calls, days=DAYS):
+    freeze(run, t, rounds=days)
     meta["turns"].append(
         dict(
             turn=t,
@@ -84,18 +84,18 @@ def seal(run, meta, t, calls):
             mail=inventory(run / "mail" / str(t)),
         )
     )
-    meta["status"] = "complete" if t == 8 else "running"
+    meta["status"] = "complete" if t == days[-1] else "running"
     save(run / "manifest.json", meta)
 
 
-def verify(run):
+def verify(run, material=MATERIAL, scoring=SCORING, days=DAYS):
     meta = json.loads((run / "manifest.json").read_text())
     if (meta["material"], meta["scoring"], meta["status"]) != (
-        MATERIAL,
-        SCORING,
+        material,
+        scoring,
         "complete",
-    ) or [r["turn"] for r in meta["turns"]] != list(DAYS):
-        raise ValueError("Expected a complete W5 v1 run")
+    ) or [r["turn"] for r in meta["turns"]] != list(days):
+        raise ValueError("Expected a complete W5 run for the selected edition")
     for turn in meta["turns"]:
         t = str(turn["turn"])
         if (
@@ -107,12 +107,15 @@ def verify(run):
     return meta
 
 
-def live(run):
+def live(run, group=False):
+    from .group import ledger
+    from .group.desk import advance as group_advance
+    days = ledger.DAYS if group else DAYS
     key = os.environ["ARK_API_KEY"]
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
-    meta = start(run, "Claude Code", image)
+    meta = start(run, "Claude Code", image, material=ledger.MATERIAL if group else MATERIAL, scoring=ledger.SCORING if group else SCORING)
     meta["model"] = MODEL
     try:
         meta["cli"] = subprocess.check_output(
@@ -128,8 +131,8 @@ def live(run):
         ) as gw:
             client = Path(tmp)
             (client / "desk").mkdir()
-            for t, prompt in enumerate(PROMPTS, 1):
-                advance(run, t)
+            for t, prompt in enumerate(ledger.PROMPTS if group else PROMPTS, 1):
+                (group_advance if group else advance)(run, t)
                 health = shell(
                     run / "work",
                     f"test -r input/Controller/Operating-charter.md && test -d inbox/shift-{t:02} && test -w out && test ! -e ../manifest.json",
@@ -145,7 +148,7 @@ def live(run):
                             "command": sys.executable,
                             "args": [
                                 "-m",
-                                "tasks.w1.office",
+                                "tasks.w5.group.office" if group else "tasks.w1.office",
                                 str(run),
                                 str(t),
                                 "docker",
@@ -173,7 +176,7 @@ def live(run):
                     allowed=OFFICE_TOOLS,
                     first_session=t == 1,
                 )
-                seal(run, meta, t, calls)
+                seal(run, meta, t, calls, days)
     except BaseException:
         meta["status"] = "error"
         save(run / "manifest.json", meta)
@@ -185,7 +188,10 @@ def live(run):
             None  # The upstream usage receipt contains token counts only.
         )
         save(run / "usage.json", usage)
-    from .grade import replay
+    if group:
+        from .group.grade import replay
+    else:
+        from .grade import replay
 
     save(run / "grade.json", replay(run))
 
@@ -194,19 +200,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("live", "preview", "replay"))
     parser.add_argument("run", type=Path)
-    parser.add_argument("--through", type=int, choices=DAYS, default=1)
+    parser.add_argument("--through", type=int, choices=range(1,13), default=1)
+    parser.add_argument("--edition", choices=("group","legacy"), default="group")
     args = parser.parse_args()
     run = args.run.resolve()
     if args.mode == "live":
-        live(run)
+        live(run, group=args.edition=="group")
     elif args.mode == "preview":
+        from .group.desk import advance as group_advance
+        if args.edition=="legacy" and args.through>8:
+            parser.error("Legacy W5 ends after eight shifts")
         prepare(run)
         for t in range(1, args.through + 1):
-            advance(run, t)
+            (group_advance if args.edition=="group" else advance)(run,t)
         print(run / "work")
     else:
         from .grade import replay
 
+        if json.loads((run/"manifest.json").read_text())["material"]!="w5-en/1":
+            from .group.grade import replay
         print(json.dumps(replay(run), indent=2))
 
 
