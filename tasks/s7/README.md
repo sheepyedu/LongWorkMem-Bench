@@ -2,6 +2,8 @@
 
 One detective explores a textual reconstruction of the Martinaise case. The seat receives English text, numbered source records, PNGs and a versioned action menu. Seven field chapters run from waking up to the precinct debrief. Five inquest chapters then release the underlying dialogue corpus by district and exhibit type.
 
+The maintainer design specifies a separate 300,000-word longitudinal edition, its chapter handoffs, scoring examples and release controls. The runnable edition below retains its twelve equally weighted filings. [S7 design](DESIGN.md)
+
 ## Start the host
 
 Use Python 3.12. The source database and optional character portraits live outside the participant workspace. The preparation command verifies SHA-256 for the source database and all ten portraits. Subsequent play works offline.
