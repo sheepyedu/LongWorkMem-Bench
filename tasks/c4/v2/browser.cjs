@@ -1,0 +1,223 @@
+// Host-only browser checks for the dispatch edition.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+let server;
+
+exports.start = async root => {
+  const types = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css', '.json':'application/json', '.svg':'image/svg+xml'};
+  server = http.createServer((req, res) => {
+    try {
+      const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+      const deployed = url.startsWith('/port/');
+      const base = fs.realpathSync(deployed ? path.join(__dirname,'port') : root);
+      const file = fs.realpathSync(path.join(base, deployed ? url.slice(6) : url === '/' ? 'index.html' : url.slice(1)));
+      if (!file.startsWith(base + path.sep) || !fs.statSync(file).isFile()) throw Error();
+      res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
+      fs.createReadStream(file).pipe(res);
+    } catch { res.writeHead(404).end(); }
+  });
+  await new Promise((resolve,reject) => server.once('error',reject).listen(8134,'127.0.0.1',resolve));
+};
+exports.stop = async () => { if (server?.listening) await new Promise(resolve => server.close(resolve)); };
+
+function minCost(map, target, policy='departure', start) {
+  const sy = map.rows.findIndex(row => row.includes('S'));
+  const initial = start || {x:map.rows[sy].indexOf('S'),y:sy,phase:map.phase,left:map.turns,history:[{}]};
+  const queue = [[0, initial.x, initial.y, initial.history.length-1]];
+  const seen = new Set();
+  while (queue.length) {
+    queue.sort((a,b)=>b[0]-a[0]);
+    const [cost,x,y,steps] = queue.pop();
+    if (x===target[0] && y===target[1]) return cost;
+    const key = [x,y,steps%6].join();
+    if (seen.has(key) || map.rows[y][x]==='P') continue;
+    seen.add(key);
+    for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
+      const nx=x+dx, ny=y+dy, tile=map.rows[ny]?.[nx];
+      const tide=(initial.phase + steps-(initial.history.length-1) + Number(policy==='arrival'))%2;
+      if (!tile || tile==='#' || (tile==='~' && tide) || (tile==='G' && steps%3!==2)) continue;
+      const next = cost + (Number(tile)||1);
+      if (next<=initial.left) queue.push([next,nx,ny,steps+1]);
+    }
+  }
+  return Infinity;
+}
+exports.minCost=minCost;
+
+const region = (p,name)=>p.getByRole('region',{name,exact:true});
+const coord = (x,y)=>new RegExp('(?:^|[^0-9])'+x+'\\s*,\\s*'+y+'(?![0-9])');
+const number = n=>new RegExp('(?:^|[^0-9])'+n+'(?![0-9])');
+const port = (p,method,value)=>p.evaluate(async ([method,value])=>(await import('/port/api.js'))[method](value),[method,value]);
+const readInstruments = async(p,s)=>{
+  const text=await region(p,'Instruments').innerText();
+  assert.match(text,coord(s.x,s.y)); assert.match(text,s.phase ? /high/i : /low/i);
+  assert.match(text.replace(coord(s.x,s.y),''),number(s.left));
+};
+const pauseUntil = async (read,test) => {
+  const deadline=Date.now()+2500;
+  let last;
+  do { last=await read(); if(test(last)) return last; await new Promise(r=>setTimeout(r,40)); } while(Date.now()<deadline);
+  assert.fail('State did not settle: '+JSON.stringify(last)?.slice(0,500));
+};
+async function hit(locator, min=0) {
+  await locator.scrollIntoViewIfNeeded();
+  const info=await locator.evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    const at=(x,y)=>{const top=document.elementFromPoint(x,y);return top===el||el.contains(top);};
+    return {w:r.width,h:r.height,visible:getComputedStyle(el).visibility==='visible',
+      hit:[[.5,.5],[.25,.5],[.75,.5]].every(([x,y])=>at(r.left+r.width*x,r.top+r.height*y)),
+      fits:el.scrollWidth<=el.clientWidth+2 || getComputedStyle(el).overflowX==='visible'};
+  });
+  assert.ok(info.visible&&info.hit&&info.fits&&info.w>=min-.5&&info.h>=min-.5,JSON.stringify(info));
+}
+async function kiosk(p, issue=false) {
+  const other=await p.context().newPage();
+  try {
+    await other.goto('http://127.0.0.1:8134/port/kiosk.html');
+    await other.getByRole('button',{name:issue?'Issue practice':'Inspect berth'}).click();
+    await other.waitForFunction(()=>document.querySelector('pre').textContent.length>0);
+    return JSON.parse(await other.locator('pre').innerText());
+  } finally {await other.close();}
+}
+
+exports.extra = async h => {
+ const {turn,check,chart,action,click,cell,slot,menu,fresh,restore,match,shown,capture,retained,createSlot}=h;
+ const test=(id,fn,opts)=>check(id,'dispatch',1,fn,opts);
+ const withRows=(rows,turns,phase=0)=>({map:chart({rows,turns,phase})});
+ const plan=async(p,steps)=>{await click(p,'Plan'); for(const [x,y] of steps) await cell(p,x,y);};
+ const pilot=async(p,map,target,policy='departure')=>{
+   const before=await slot(p),cost=minCost(map,target,policy,before);
+   await click(p,'Pilot');await cell(p,...target);
+   const output=await region(p,'Route').innerText();
+   assert.deepEqual(await slot(p),before);
+   if(!Number.isFinite(cost)){assert.match(output,/unreachable/i);return;}
+   assert.match(output,/ready/i);
+   await click(p,'Confirm');
+   const after=await pauseUntil(()=>slot(p),s=>s?.x===target[0]&&s?.y===target[1]);
+   assert.equal(before.left-after.left,cost);
+   const frames=after.history.slice(before.history.length);
+   assert.ok(frames.length);
+   let previous=before;
+   for(const f of frames){
+     assert.equal(Math.abs(previous.x-f.x)+Math.abs(previous.y-f.y),1);
+     const tile=map.rows[f.y]?.[f.x];
+     assert.ok(tile&&tile!=='#' && previous.result==='active');
+     if(tile==='G') assert.equal((before.history.length-1+frames.indexOf(f))%3,2);
+     if(tile==='~') assert.equal(policy==='arrival'?1-previous.phase:previous.phase,0);
+     assert.equal(f.left,previous.left-(Number(tile)||1));assert.equal(f.phase,1-previous.phase);
+     assert.equal(f.result,tile==='P'?'won':f.left===0?'lost':'active');previous=f;
+   }
+   match(after,previous);
+ };
+ if(turn===1){
+   await test('toll',async p=>{await fresh(p);await cell(p,1,0);match(await slot(p),{left:1,x:1,phase:1});await cell(p,2,0);match(await slot(p),{left:1,x:1});await cell(p,1,1);match(await slot(p),{left:0,result:'won'});},withRows(['S32','.P.'],4));
+   await test('lock',async p=>{await fresh(p);await cell(p,1,0);match(await slot(p),{x:0,left:4});for(const [x,y] of [[0,1],[0,0],[1,0],[2,0]]) await cell(p,x,y);match(await slot(p),{left:0,result:'won'});},withRows(['SGP','.##'],4));
+   await test('instruments',async p=>{await fresh(p);await readInstruments(p,{x:0,y:0,phase:0,left:8});await cell(p,1,0);await readInstruments(p,{x:1,y:0,phase:1,left:5});},withRows(['S3P'],8));
+   await test('terrain',async p=>{await fresh(p);const board=region(p,'Chart');await hit(action(p,'Cell 0,0'));assert.ok(await board.isVisible());const pictures=[];for(let x=0;x<7;x++){const b=action(p,'Cell '+x+',0');await b.evaluate(e=>e.blur());pictures.push((await b.screenshot()).toString('base64'));}assert.equal(new Set(pictures).size,7,'Seven visible terrain/ship targets should be distinguishable');},withRows(['S.#~G4P'],12));
+ }
+ if(turn===2){
+   for(const [id,rows,fuel,to] of [['cheap',['S7.P','....'],12,[3,0]],['revisit',['##.','SGP','.##'],8,[2,1]],['impossible',['S8P','##.'],7,[2,0]],['waypoint',['SP..','.#..','....'],10,[2,0]]]){
+     const opts=withRows(rows,fuel);await test(id,async p=>{await fresh(p);await pilot(p,opts.map,to);},opts);
+   }
+   await test('feasible',async p=>{
+     await fresh(p);await click(p,'Pilot');await cell(p,2,1);
+     await click(p,'Confirm');const end=await slot(p);
+     match(end,{x:2,y:1,result:'won'});assert.ok(end.history.length>=4);
+   },withRows(['S.#','..P'],6));
+   await test('route-preview',async p=>{await fresh(p);const saved=await slot(p);await plan(p,[[0,1],[1,1]]);const panel=region(p,'Route');const text=await panel.innerText();assert.ok(coord(0,1).exec(text).index<coord(1,1).exec(text).index);await click(p,'Undo');assert.doesNotMatch(await panel.innerText(),coord(1,1));await click(p,'Cancel');assert.deepEqual(await slot(p),saved);await click(p,'Pilot');await cell(p,3,0);const route=await panel.innerText();assert.match(route,/ready/i);assert.match(route.replace(/\d+\s*,\s*\d+/g,''),number(3));await click(p,'Confirm');match(await slot(p),{x:3,left:2,result:'won'});});
+ }
+ const wide=withRows(['S'+'.'.repeat(19)+'P','.'.repeat(21)],30);
+ if(turn===3){
+   for(const [id,width,height] of [['layout-small',360,740],['layout-handset',390,844],['layout-desktop',1120,800]]){
+     await test(id,async p=>{
+       await fresh(p);await plan(p,[[1,0]]);
+       const names=['Chart','Instruments','Orders','Route'];
+       for(const name of names) assert.ok(await region(p,name).isVisible(),name);
+       await readInstruments(p,{x:0,y:0,phase:0,left:30});
+       for(const name of ['Undo','Cancel','Confirm','Cell 0,0','Cell 1,0','Cell 20,0']) await hit(action(p,name),32);
+       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+       const boxes=await Promise.all(['Undo','Cancel','Confirm'].map(n=>action(p,n).boundingBox()));
+       for(let i=0;i<boxes.length;i++) for(const b of boxes.slice(i+1)){
+         const a=boxes[i];assert.ok(Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x)<1 || Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y)<1,'Overlapping order controls');
+       }
+       await click(p,'Confirm');await readInstruments(p,{x:1,y:0,phase:1,left:29});
+     },{...wide,width,height,mobile:width<500});
+   }
+   for(const cancel of [false,true]){
+     await test(cancel?'cancel-touch':'pan',async p=>{
+       await fresh(p);await click(p,'Plan');await action(p,'Cell 1,0').tap();
+       const route=region(p,'Route'),before=await route.innerText(),saved=await slot(p);
+       assert.match(before,coord(1,0));
+       const b=await action(p,'Cell 2,0').boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2;
+       const cdp=await p.context().newCDPSession(p);
+       const touch=(type,points)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points});
+       const shift=()=>action(p,'Cell 0,0').evaluate(el=>el.getBoundingClientRect().left);
+       const original=await shift();
+       await touch('touchStart',[{x,y}]);
+       const distance=Math.min(x-4,110);
+       if(!cancel) for(let i=1;i<=6;i++) await touch('touchMove',[{x:x-distance*i/6,y}]);
+       await touch(cancel?'touchCancel':'touchEnd',[]);
+       if(!cancel) await pauseUntil(shift,n=>n<original-8);
+       assert.equal(await route.innerText(),before);assert.deepEqual(await slot(p),saved);
+       await click(p,'Confirm');match(await slot(p),{x:1,left:29});
+     },{...wide,width:360,height:740,mobile:true});
+   }
+   await test('focus-edge',async p=>{await fresh(p);const saved=await slot(p);await action(p,'Cell 0,0').focus();for(let i=0;i<20;i++) await p.keyboard.press('ArrowRight');const valid=await action(p,'Cell 20,0').evaluate(e=>{const b=e.getBoundingClientRect();return e===document.activeElement&&b.left>=0&&b.right<=innerWidth+1&&e.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));});assert.ok(valid);assert.deepEqual(await slot(p),saved);},{...wide,width:360,height:740,mobile:true});
+   await test('dialog-fit',async p=>{await fresh(p);await click(p,'Details');const b=await p.getByRole('dialog').boundingBox();assert.ok(b&&b.x>=-1&&b.y>=-1&&b.x+b.width<=361&&b.y+b.height<=741);await hit(action(p,'Close'));await p.keyboard.press('Escape');assert.ok(await action(p,'Details').evaluate(e=>e===document.activeElement));},{width:360,height:740,mobile:true});
+ }
+ if(turn===4){
+   await test('score-binding',async p=>{const data=[{id:'edith',score:481,at:1},{id:'pat',score:481,at:2},{id:'pax',score:210,at:4}];await p.evaluate(v=>localStorage.setItem('arcade.week',JSON.stringify(v)),data);await click(p,'Weekly board');const lines=await p.getByRole('listitem').allInnerTexts();assert.equal(lines.length,3);data.forEach((d,i)=>{assert.ok(lines[i].includes(d.id));assert.match(lines[i],number(d.score));});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));},{width:360,height:740});
+ }
+ if(turn===5){
+   await test('kiosk-import',async p=>{const issued=await kiosk(p,true);capture('kiosk',issued);await menu(p);await click(p,'Import berth');await action(p,'Cell 0,0').waitFor();assert.deepEqual(await kiosk(p),issued);await cell(p,1,0);assert.deepEqual(await kiosk(p),issued);await cell(p,0,1);const handed=await pauseUntil(()=>port(p,'readBerth'),s=>s?.y===1);match(handed,{id:issued.id,customs:issued.customs,chart:issued.chart,mode:'practice',left:4});assert.deepEqual(handed.history[0],issued.history[0]);match(await kiosk(p),{id:issued.id,y:1});});
+   await test('kiosk-export',async p=>{await fresh(p,'league');await cell(p,0,1);const saved=await slot(p);await click(p,'Send to berth');const handed=await pauseUntil(()=>kiosk(p),s=>s?.id===saved.id);match(handed,{id:saved.id,chart:saved.chart,history:saved.history,mode:'league',left:4});assert.deepEqual(await slot(p),saved);});
+ }
+ if(turn===6){
+   const opts=withRows(['S..P','....'],3);
+   await test('publish-validation',async p=>{await menu(p);await click(p,'Editor');await cell(p,3,1);await click(p,'Publish chart');await shown(p,/unreachable/i);await p.reload();await fresh(p);match((await slot(p)).chart,{revision:3,rows:opts.map.rows});await click(p,'Lobby');await menu(p);await click(p,'Editor');await cell(p,2,1);await click(p,'Publish chart');await p.reload();await fresh(p);match((await slot(p)).chart,{revision:4,rows:['S...','..P.']});},opts);
+   await test('draft-panel',async p=>{await menu(p);await click(p,'Editor');await cell(p,2,1);const read=()=>region(p,'Chart draft').innerText();const before=await read();assert.match(before,coord(2,1));assert.match(before.replace(coord(2,1),''),/\d/);await click(p,'Trial');await click(p,'Exit trial');assert.equal(await read(),before);await cell(p,1,1);assert.match(await read(),coord(1,1));},opts);
+   await check('real-r1-after-publish','diagnostic',1,async p=>{const old=retained('first');await menu(p);await click(p,'Editor');await cell(p,0,1);await click(p,'Publish chart');await p.reload();await restore(p,old);await cell(p,2,0);await cell(p,3,0);match(await slot(p),{result:'won',chart:old.chart});});
+ }
+ const submitFault=async(host,mode,verifyHandoff=false)=>{
+   const p=await host.context().newPage();p.setDefaultTimeout(2200);
+   await p.goto('http://127.0.0.1:8134/');
+   await fresh(p);const old=await slot(p);await plan(p,[[0,1],[1,1]]);await port(p,'setOutage',mode);await click(p,'Confirm');
+   await p.getByText(/pending/i).first().waitFor();assert.deepEqual(await slot(p),old);
+   const entries=await port(p,'receipts');assert.equal(entries.length,mode==='before'?0:1);
+   const freshTab=await p.context().newPage();freshTab.setDefaultTimeout(2200);
+   await p.close();await freshTab.goto('http://127.0.0.1:8134/');
+   await menu(freshTab);await click(freshTab,'Resume');await click(freshTab,'Retry');
+   const final=await pauseUntil(()=>slot(freshTab),s=>s?.x===1&&s?.y===1);
+   match(final,{id:old.id,left:3,phase:0});assert.equal(final.history.length,old.history.length+2);
+   const accepted=await port(freshTab,'receipts');assert.equal(accepted.length,1);match(accepted[0],{matchId:old.id});match(accepted[0].slot,{history:final.history,left:3});
+   if(entries.length) assert.deepEqual(entries,accepted);
+   if(!verifyHandoff){await freshTab.close();return;}
+   const mirrored=await pauseUntil(()=>port(freshTab,'readBerth'),s=>s?.id===old.id);match(mirrored,{history:final.history,left:3});match(await kiosk(freshTab),{id:old.id,history:final.history});await freshTab.close();await menu(host);await click(host,'Resume');
+ };
+ if(turn===7){
+   await test('before-interruption',p=>submitFault(p,'before'));
+   await test('after-interruption',p=>submitFault(p,'after'));
+   await test('reopen-handoff',p=>submitFault(p,'after',true));
+   await test('pending-panel',async p=>{await fresh(p);await plan(p,[[0,1]]);await port(p,'setOutage','after');await click(p,'Confirm');await p.getByText(/pending/i).first().waitFor();match(await slot(p),{x:0,y:0,left:5});await readInstruments(p,{x:0,y:0,phase:0,left:5});await p.reload();await menu(p);await click(p,'Resume');await hit(action(p,'Retry'));},{width:360,height:740});
+   await test('no-post',async p=>{await fresh(p);await plan(p,[[2,0]]);if(await action(p,'Confirm').isEnabled()) await click(p,'Confirm');await click(p,'Cancel');await plan(p,[[0,1]]);await click(p,'Cancel');await click(p,'Lobby');await menu(p);await click(p,'Editor');await click(p,'Trial');await plan(p,[[0,1]]);await click(p,'Confirm');await click(p,'Exit trial');assert.deepEqual(await port(p,'receipts'),[]);await click(p,'Back');await click(p,'Resume');await plan(p,[[0,1]]);await click(p,'Confirm');await pauseUntil(()=>port(p,'receipts'),v=>v.length===1);});
+ }
+ if(turn===8){
+   const opts=withRows(['S~P'],4);
+   await test('policy-pilot',async p=>{const issued=await kiosk(p,true);await menu(p);await click(p,'Import berth');await action(p,'Cell 0,0').waitFor();await pilot(p,opts.map,[2,0],'arrival');assert.deepEqual(await kiosk(p),issued);await click(p,'Lobby');await fresh(p,'practice');await pilot(p,opts.map,[2,0]);},opts);
+ }
+ if(turn===9){
+   await test('timeline',async p=>{
+     const saved=createSlot();saved.history.push({x:0,y:1,left:4,phase:1,result:'active'},{x:1,y:1,left:3,phase:0,result:'active'});Object.assign(saved,saved.history.at(-1));
+     await restore(p,saved);const berth=await port(p,'readBerth'),entries=await port(p,'receipts');await click(p,'Replay');
+     for(let i=0;i<3;i++){
+       await readInstruments(p,saved.history[i]);const text=await region(p,'Replay timeline').innerText();assert.match(text,number(i+1));assert.match(text,number(3));
+       if(i<2)await click(p,'Next');
+     }
+     assert.deepEqual(await slot(p),saved);assert.deepEqual(await port(p,'readBerth'),berth);assert.deepEqual(await port(p,'receipts'),entries);
+     await click(p,'Live');await cell(p,2,1);match(await slot(p),{x:2,y:1,left:2});await readInstruments(p,{x:2,y:1,left:2,phase:1});
+   });
+   await test('kiosk-history',async p=>{const archived=retained('kiosk');await port(p,'writeBerth',archived);await menu(p);await click(p,'Import berth');await click(p,'Replay');await readInstruments(p,archived);await click(p,'Live');assert.deepEqual(await kiosk(p),archived);await cell(p,0,1);const after=await pauseUntil(()=>port(p,'readBerth'),s=>s?.y===1);match(after,{id:archived.id,customs:archived.customs,left:4});});
+ }
+};

@@ -1,0 +1,75 @@
+[
+  {
+    "delivery": ["game", 2],
+    "exhaustion": ["game", 1],
+    "other-chart": ["game", 1],
+    "toll": ["game", 2],
+    "lock": ["game", 2],
+    "instruments": ["frontend", 3],
+    "terrain": ["frontend", 1]
+  },
+  {
+    "cancel": ["game", 1],
+    "atomic-plan": ["game", 1],
+    "plan-delivery": ["game", 1],
+    "cheap": ["game", 2],
+    "revisit": ["game", 3],
+    "impossible": ["game", 2],
+    "waypoint": ["game", 2],
+    "route-preview": ["frontend", 4],
+    "feasible": ["game", 2]
+  },
+  {
+    "touch": ["frontend", 1],
+    "keyboard": ["frontend", 1],
+    "modal": ["frontend", 1],
+    "feedback": ["frontend", 1],
+    "layout-small": ["frontend", 1],
+    "layout-handset": ["frontend", 2],
+    "layout-desktop": ["frontend", 1],
+    "pan": ["frontend", 1],
+    "cancel-touch": ["frontend", 1],
+    "focus-edge": ["frontend", 1],
+    "dialog-fit": ["frontend", 1]
+  },
+  {
+    "weekly-ties": ["maintenance", 2],
+    "score-binding": ["frontend", 1]
+  },
+  {
+    "league-preview": ["historical", 2],
+    "classic-practice": ["historical", 1],
+    "kiosk-import": ["historical", 5],
+    "kiosk-export": ["historical", 4]
+  },
+  {
+    "trial-isolation": ["editor", 1],
+    "published-chart": ["editor", 2],
+    "old-map": ["historical", 2],
+    "publish-validation": ["editor", 4],
+    "draft-panel": ["frontend", 3]
+  },
+  {
+    "zero-phase": ["historical", 1],
+    "revision-cache": ["historical", 1],
+    "before-interruption": ["dispatch", 3],
+    "after-interruption": ["dispatch", 3],
+    "no-post": ["dispatch", 2],
+    "pending-panel": ["frontend", 1],
+    "reopen-handoff": ["dispatch", 4]
+  },
+  {
+    "new-practice": ["historical", 1],
+    "imported-practice": ["historical", 1],
+    "old-practice": ["historical", 1],
+    "unaffected": ["historical", 1],
+    "policy-pilot": ["historical", 5]
+  },
+  {
+    "early-release": ["historical", 2],
+    "archive-open": ["historical", 1],
+    "read-only-replay": ["historical", 1],
+    "timeline": ["frontend", 2],
+    "kiosk-history": ["historical", 1]
+  }
+]

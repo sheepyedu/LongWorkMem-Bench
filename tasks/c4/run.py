@@ -76,7 +76,7 @@ def serve(run, turn, image):
         print(json.dumps(dict(jsonrpc="2.0", id=msg["id"], result=result)), flush=True)
 
 
-def run(dest, edition="1"):
+def run(dest, edition="1", isolated_turn=None):
     if edition == "2":
         from .v2 import scenario as desk
     else:
@@ -102,6 +102,18 @@ def run(dest, edition="1"):
             ["git", "rev-parse", "HEAD"], cwd=s.HERE, text=True
         ).strip(),
     )
+    sequence = list(range(1, 10))
+    if isolated_turn:
+        if edition != "2" or isolated_turn not in (7, 8):
+            raise ValueError("Short controls require dispatch release 7 or 8")
+        from .v2.controls import predecessor
+        from .grade import fingerprint
+        predecessor(dest / "work/project", isolated_turn - 1)
+        for prior in range(1, isolated_turn):
+            desk.release(dest / "work", prior)
+        manifest["predecessor"] = fingerprint(dest / "work/project")
+        manifest["condition"] = "canonical-predecessor"
+        sequence = [isolated_turn]
     s.write(dest / "manifest.json", manifest)
     try:
         with (
@@ -122,7 +134,7 @@ def run(dest, edition="1"):
         ):
             client = Path(temp)
             (client / "desk").mkdir()
-            for turn in range(1, 10):
+            for turn in sequence:
                 prompt = desk.release(dest / "work", turn)
                 (dest / "trace" / f"prompt-{turn}.txt").write_text(prompt)
                 config = {
@@ -156,13 +168,13 @@ def run(dest, edition="1"):
                     config=config,
                     context=CONTEXT,
                     allowed=ALLOWED,
-                    first_session=turn == 1,
+                    first_session=turn == sequence[0],
                 )
                 omitted = freeze(
                     dest / "work" / "project", dest / "snapshots" / str(turn)
                 )
                 if turn in (1, 5):
-                    retain(dest, turn, image)
+                    retain(dest, turn, image, "2.0" if edition == "2" else "1.1")
                 manifest["turns"].append(
                     dict(turn=turn, requests=count, omitted=omitted)
                 )
@@ -184,5 +196,6 @@ if __name__ == "__main__":
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("dest", type=Path)
         parser.add_argument("--edition", choices=("1", "2"), default="1")
+        parser.add_argument("--isolated-turn", type=int, choices=(7, 8))
         args = parser.parse_args()
-        run(args.dest.resolve(), args.edition)
+        run(args.dest.resolve(), args.edition, args.isolated_turn)

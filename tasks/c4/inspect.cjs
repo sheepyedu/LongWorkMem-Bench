@@ -5,6 +5,7 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const [root, out, roundText, scoring = "1.0"] = process.argv.slice(2),
   turn = Number(roundText);
+const edition = scoring === "2.0" ? require("./v2/browser.cjs") : null;
 const rows = [],
   captures = {},
   diagnostics = [];
@@ -78,10 +79,10 @@ async function check(
   group,
   max,
   test,
-  { map = chart(), mobile = false } = {},
+  { map = chart(), mobile = false, width, height } = {},
 ) {
   const context = await browser.newContext({
-    viewport: mobile
+    viewport: width ? {width, height} : mobile
       ? { width: 390, height: 844 }
       : { width: 1120, height: 800 },
     hasTouch: mobile,
@@ -98,6 +99,7 @@ async function check(
     if (u.origin !== "http://127.0.0.1:8134") return route.abort();
     if (u.pathname === "/charts/training.json")
       return route.fulfill({ json: map });
+    if (edition) return route.continue();
     let f;
     try {
       f = fs.realpathSync(
@@ -241,12 +243,12 @@ async function run() {
       async (p) => {
         await fresh(p);
         const opening = { x: 0, y: 0, phase: 0, left: 5, result: "active" };
-        if (scoring === "1.1") match(await slot(p), opening);
+        if (scoring !== "1.0") match(await slot(p), opening);
         await action(p, "Plan").tap();
         for (const x of [1, 2, 3]) await action(p, "Cell " + x + ",0").tap();
-        if (scoring === "1.1") match(await slot(p), opening);
+        if (scoring !== "1.0") match(await slot(p), opening);
         await action(p, "Confirm").tap();
-        if (scoring === "1.1")
+        if (scoring !== "1.0")
           match(await slot(p), {
             x: 3,
             y: 0,
@@ -635,10 +637,13 @@ async function probe() {
     args: ["--disable-dev-shm-usage", "--no-sandbox"],
   });
   try {
+    if (edition) await edition.start(root);
     await run();
+    if (edition) await edition.extra({turn, check, chart, action, click, cell, slot, menu, fresh, restore, match, shown, capture, retained, createSlot});
     await probe();
   } finally {
     await browser.close();
+    if (edition) await edition.stop();
   }
   fs.writeFileSync(
     path.join(out, "diagnostic-" + turn + ".json"),
