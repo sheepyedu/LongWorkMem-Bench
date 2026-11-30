@@ -44,13 +44,17 @@ def prepare(directory):
         "--entrypoint", "python", images["runtime"], "-c", cpu_probe))
     if machine != arch or len(cores) < 2:
         raise ValueError("Native paired timing requires two available logical CPUs")
+    chosen = os.getenv("RANK_TIMING_CORES")
+    pair = [int(value) for value in chosen.split(",")] if chosen else cores[:2]
+    if len(pair)!=2 or len(set(pair))!=2 or not set(pair).issubset(cores):
+        raise ValueError("RANK_TIMING_CORES must select two distinct allowed CPUs")
     hashes = {}
     for name, extra in (("calibration", []), ("anchor", ["--optimized90"])):
         target = directory / name
         subprocess.run([sys.executable, str(LAB/"build_references.py"), str(target), *extra],
                        check=True, env={**os.environ, "RANK_BUILDER": images["builder"]})
         hashes[name] = files(target)
-    profile = dict(architecture=arch, cpu=cpu, cores=cores, images=images, hashes=hashes,
+    profile = dict(architecture=arch, cpu=cpu, cores=pair, images=images, hashes=hashes,
                    dockerHost=docker("info", "-f", "{{.Name}}"))
     (directory/"profile.json").write_text(json.dumps(profile, indent=2))
 

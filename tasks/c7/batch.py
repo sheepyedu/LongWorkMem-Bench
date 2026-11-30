@@ -14,8 +14,9 @@ def operator_script(name, *args):
     subprocess.run([sys.executable, str(LAB / name), *map(str,args)],check=True)
 
 
-def grade(run, controls, entries):
-    operator_script("grade.py", entries, run/"grades", "--calibration",controls/"calibration",
+def grade(run, controls, entries, *, run_judge=True):
+    if run_judge:
+        operator_script("grade.py", entries, run/"grades", "--calibration",controls/"calibration",
                     "--anchor",controls/"anchor","--native-profile",controls,"--replay",31)
     operator_script("agent-run/scores.py",run)
     operator_script("agent-run/recompute.py",run)
