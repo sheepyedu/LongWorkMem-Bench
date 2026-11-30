@@ -10,3 +10,5 @@ The English public instance 17217/A releases 6,531 files in ten shifts. It conta
 | Dispatch and recovery | Thirty-two baseline and amended transport cases, with 16 flips and 16 protections. The host changes the workbook inputs in 64 combinations. Bank recovery references the actual original booking and the two named accounts. |
 
 The independent reference read public instruments, filed real treasury actions and produced an editable workbook. Its total was 100. A complete older tender with no performance filings scores 32. Changing a first wire to the wrong appointed account and repairing it at close improves the score over repeating the original recovery. Each prior loss remains at its original cutoff. The empty-recovery control exposed a missing observation being compared as the text NONE; the host now requires an actual filed string. Inputs and weights stayed frozen. [Control scores](controls.json)
+
+Participant inputs and weights were frozen at `b83d969`. Use the host checker at `f1e82b1` or a compatible later commit for replay. A separate authentication startup made six HTTP 401 attempts and completed no shifts. [Startup record](startup-audit.json)
