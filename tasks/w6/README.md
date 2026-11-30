@@ -1,5 +1,7 @@
 # W6 · North Fork Industrial close
 
+Work orders, forms, source correspondence and tool descriptions are in English across all twelve windows. The original IRS publications retain their multilingual assistance links.
+
 Operate the controller's desk for a fictional US industrial group. Ten assigned projects draw on the records of manufacturing, distribution and finance operations. Carry signed packing amendments, actual payments, commissioning certificates and the published earnings release across twelve deadlines. The Caterpillar publications are industry comparables. All underlying transactions and companies in the trial balance are synthetic.
 
 | Windows | Work due |
@@ -51,4 +53,4 @@ The source directory includes original IRS and Illinois PDFs with layout-preserv
 
 `python -m tasks.w6.tests.interaction /docker-shared/fresh-run` starts the real Claude Code CLI for two turns against a deterministic loopback HTTP fixture. It verifies the registered MCP tools, executes commands inside Docker, persists a note across session resume and freezes the observed output. The peer supplies scripted tool requests with zero token usage. This command checks transport and isolation independently of a live provider.
 
-The [v1 formal trial and replay](../../docs/results/w6/) scored 76/100. Three work-order clarifications in v1.1 preserve the original scoring contract.
+Both English trials have public event indexes, frozen filings and reproducible original and current-edition scores. [W6 rollout index](../../rollout/w6/)
