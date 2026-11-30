@@ -34,6 +34,10 @@ def pick(x, choices):
     return matches[norm(x)]
 
 
+from .custody import Custody
+from .exchange import Exchange
+
+
 class Sea:
     def __init__(self):
         self.fleets = [starting_piers(i) for i in range(len(SEAS))]
@@ -47,6 +51,8 @@ class Sea:
         self.releases = {}
         self.issued = set()
         self.trials = {}
+        self.exchange = Exchange()
+        self.custody = Custody()
         self.convoys = set()
         self.freight = {}
 
@@ -59,6 +65,11 @@ class Sea:
         self.clocks[self.s] = value
 
     def start(self, t):
+        if t in (33, 49, 65):
+            # Direct fixtures can jump to a watch; unresolved books settle at spot.
+            for d, close in enumerate((32, 48, 64)):
+                if close < t and d not in self.exchange.cleared:
+                    self.exchange.close(d)
         self.turn = t
         self.s = (t - 1) // 4 if t <= 32 else (t - 33) % 8
         self.k = 0 if t <= 32 else ((t - 33) // 8) % 2
@@ -119,6 +130,7 @@ class Sea:
             }
         return {
             "station": SEAS[self.s],
+            "clearing": self.exchange.panel(self.turn),
             "desk": self.mode,
             "watch": self.turn,
             "ticks": self.left,
@@ -315,6 +327,10 @@ class Sea:
             raise ValueError("Operation must be a nonempty JSON array.")
         args = [norm(x) for x in args]
         op, *a = args
+        if op in ("commission", "attend", "lodge", "attach"):
+            return self.custody.operate(self.turn, op, a, self.item, self.closed)
+        if op == "tender" and len(a) == 3:
+            return self.exchange.register(self.turn, *a)
         if op == "endorse":
             return self.traffic(op, a)
         if self.closed:

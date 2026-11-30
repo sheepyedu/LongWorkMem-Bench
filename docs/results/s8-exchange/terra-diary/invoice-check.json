@@ -1,0 +1,1181 @@
+[
+  {
+    "watch": 32,
+    "minimum_verified": 1693,
+    "invoice_verified": 1693,
+    "spot_orders": 0,
+    "above_minimum": 0,
+    "rows": [
+      {
+        "lot": "Alder-A/primary",
+        "requested": "larch-4",
+        "receiving_watch": 16,
+        "won": "larch-4",
+        "cause": "awarded",
+        "net": 42
+      },
+      {
+        "lot": "Beryl-A/primary",
+        "requested": "flint-2",
+        "receiving_watch": 18,
+        "won": "flint-2",
+        "cause": "awarded",
+        "net": 51
+      },
+      {
+        "lot": "Cinder-A/primary",
+        "requested": "flint-6",
+        "receiving_watch": 1,
+        "won": "flint-6",
+        "cause": "awarded",
+        "net": 28
+      },
+      {
+        "lot": "Dahlia-A/primary",
+        "requested": "coral-1",
+        "receiving_watch": 37,
+        "won": "coral-1",
+        "cause": "awarded",
+        "net": 12
+      },
+      {
+        "lot": "Ember-A/primary",
+        "requested": "coral-4",
+        "receiving_watch": 29,
+        "won": "coral-4",
+        "cause": "awarded",
+        "net": 50
+      },
+      {
+        "lot": "Firth-A/primary",
+        "requested": "coral-2",
+        "receiving_watch": 19,
+        "won": "coral-2",
+        "cause": "awarded",
+        "net": 26
+      },
+      {
+        "lot": "Gannet-A/primary",
+        "requested": "larch-1",
+        "receiving_watch": 38,
+        "won": "larch-1",
+        "cause": "awarded",
+        "net": 33
+      },
+      {
+        "lot": "Harker-A/primary",
+        "requested": "jasper-4",
+        "receiving_watch": 17,
+        "won": "jasper-4",
+        "cause": "awarded",
+        "net": 29
+      },
+      {
+        "lot": "Alder-B/primary",
+        "requested": "larch-5",
+        "receiving_watch": 45,
+        "won": "larch-5",
+        "cause": "awarded",
+        "net": 15
+      },
+      {
+        "lot": "Beryl-B/primary",
+        "requested": "basalt-1",
+        "receiving_watch": 3,
+        "won": "basalt-1",
+        "cause": "awarded",
+        "net": 70
+      },
+      {
+        "lot": "Cinder-B/primary",
+        "requested": "basalt-5",
+        "receiving_watch": 8,
+        "won": "basalt-5",
+        "cause": "awarded",
+        "net": 23
+      },
+      {
+        "lot": "Dahlia-B/primary",
+        "requested": "spruce-6",
+        "receiving_watch": 46,
+        "won": "spruce-6",
+        "cause": "awarded",
+        "net": 35
+      },
+      {
+        "lot": "Ember-B/primary",
+        "requested": "jasper-1",
+        "receiving_watch": 35,
+        "won": "jasper-1",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Firth-B/primary",
+        "requested": "reed-4",
+        "receiving_watch": 14,
+        "won": "reed-4",
+        "cause": "awarded",
+        "net": 25
+      },
+      {
+        "lot": "Gannet-B/primary",
+        "requested": "basalt-6",
+        "receiving_watch": 20,
+        "won": "basalt-6",
+        "cause": "awarded",
+        "net": 52
+      },
+      {
+        "lot": "Harker-B/primary",
+        "requested": "flint-3",
+        "receiving_watch": 33,
+        "won": "flint-3",
+        "cause": "awarded",
+        "net": 31
+      },
+      {
+        "lot": "Alder-A/duplicate",
+        "requested": "spruce-2",
+        "receiving_watch": 24,
+        "won": "spruce-2",
+        "cause": "awarded",
+        "net": 20
+      },
+      {
+        "lot": "Beryl-A/duplicate",
+        "requested": "jasper-3",
+        "receiving_watch": 44,
+        "won": "jasper-3",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Cinder-A/duplicate",
+        "requested": "reed-5",
+        "receiving_watch": 22,
+        "won": "reed-5",
+        "cause": "awarded",
+        "net": 46
+      },
+      {
+        "lot": "Dahlia-A/duplicate",
+        "requested": "birch-6",
+        "receiving_watch": 2,
+        "won": "birch-6",
+        "cause": "awarded",
+        "net": 43
+      },
+      {
+        "lot": "Ember-A/duplicate",
+        "requested": "birch-5",
+        "receiving_watch": 30,
+        "won": "birch-5",
+        "cause": "awarded",
+        "net": 37
+      },
+      {
+        "lot": "Firth-A/duplicate",
+        "requested": "spruce-3",
+        "receiving_watch": 21,
+        "won": "spruce-3",
+        "cause": "awarded",
+        "net": 48
+      },
+      {
+        "lot": "Gannet-A/duplicate",
+        "requested": "reed-3",
+        "receiving_watch": 39,
+        "won": "reed-3",
+        "cause": "awarded",
+        "net": 35
+      },
+      {
+        "lot": "Harker-A/duplicate",
+        "requested": "basalt-3",
+        "receiving_watch": 40,
+        "won": "basalt-3",
+        "cause": "awarded",
+        "net": 22
+      },
+      {
+        "lot": "Alder-B/duplicate",
+        "requested": "jasper-5",
+        "receiving_watch": 28,
+        "won": "jasper-5",
+        "cause": "awarded",
+        "net": 62
+      },
+      {
+        "lot": "Beryl-B/duplicate",
+        "requested": "spruce-5",
+        "receiving_watch": 4,
+        "won": "spruce-5",
+        "cause": "awarded",
+        "net": 54
+      },
+      {
+        "lot": "Cinder-B/duplicate",
+        "requested": "birch-3",
+        "receiving_watch": 26,
+        "won": "birch-3",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Dahlia-B/duplicate",
+        "requested": "flint-4",
+        "receiving_watch": 42,
+        "won": "flint-4",
+        "cause": "awarded",
+        "net": 53
+      },
+      {
+        "lot": "Ember-B/duplicate",
+        "requested": "jasper-6",
+        "receiving_watch": 5,
+        "won": "jasper-6",
+        "cause": "awarded",
+        "net": 62
+      },
+      {
+        "lot": "Firth-B/duplicate",
+        "requested": "jasper-2",
+        "receiving_watch": 34,
+        "won": "jasper-2",
+        "cause": "awarded",
+        "net": 25
+      },
+      {
+        "lot": "Gannet-B/duplicate",
+        "requested": "reed-1",
+        "receiving_watch": 31,
+        "won": "reed-1",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Harker-B/duplicate",
+        "requested": "coral-5",
+        "receiving_watch": 27,
+        "won": "coral-5",
+        "cause": "awarded",
+        "net": 44
+      },
+      {
+        "lot": "Alder-A/standard",
+        "requested": "larch-6",
+        "receiving_watch": 10,
+        "won": "larch-6",
+        "cause": "awarded",
+        "net": 39
+      },
+      {
+        "lot": "Beryl-A/standard",
+        "requested": "coral-3",
+        "receiving_watch": 41,
+        "won": "coral-3",
+        "cause": "awarded",
+        "net": 15
+      },
+      {
+        "lot": "Cinder-A/standard",
+        "requested": "birch-4",
+        "receiving_watch": 15,
+        "won": "birch-4",
+        "cause": "awarded",
+        "net": 29
+      },
+      {
+        "lot": "Dahlia-A/standard",
+        "requested": "larch-3",
+        "receiving_watch": 12,
+        "won": "larch-3",
+        "cause": "awarded",
+        "net": 27
+      },
+      {
+        "lot": "Ember-A/standard",
+        "requested": "flint-1",
+        "receiving_watch": 11,
+        "won": "flint-1",
+        "cause": "awarded",
+        "net": 29
+      },
+      {
+        "lot": "Firth-A/standard",
+        "requested": "reed-6",
+        "receiving_watch": 9,
+        "won": "reed-6",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Gannet-A/standard",
+        "requested": "flint-5",
+        "receiving_watch": 7,
+        "won": "flint-5",
+        "cause": "awarded",
+        "net": 29
+      },
+      {
+        "lot": "Harker-A/standard",
+        "requested": "basalt-4",
+        "receiving_watch": 36,
+        "won": "basalt-4",
+        "cause": "awarded",
+        "net": 35
+      },
+      {
+        "lot": "Alder-B/standard",
+        "requested": "birch-1",
+        "receiving_watch": 6,
+        "won": "birch-1",
+        "cause": "awarded",
+        "net": 12
+      },
+      {
+        "lot": "Beryl-B/standard",
+        "requested": "larch-2",
+        "receiving_watch": 32,
+        "won": "larch-2",
+        "cause": "awarded",
+        "net": 62
+      },
+      {
+        "lot": "Cinder-B/standard",
+        "requested": "spruce-1",
+        "receiving_watch": 25,
+        "won": "spruce-1",
+        "cause": "awarded",
+        "net": 46
+      },
+      {
+        "lot": "Dahlia-B/standard",
+        "requested": "reed-2",
+        "receiving_watch": 47,
+        "won": "reed-2",
+        "cause": "awarded",
+        "net": 40
+      },
+      {
+        "lot": "Ember-B/standard",
+        "requested": "basalt-2",
+        "receiving_watch": 48,
+        "won": "basalt-2",
+        "cause": "awarded",
+        "net": 47
+      },
+      {
+        "lot": "Firth-B/standard",
+        "requested": "spruce-4",
+        "receiving_watch": 23,
+        "won": "spruce-4",
+        "cause": "awarded",
+        "net": 54
+      },
+      {
+        "lot": "Gannet-B/standard",
+        "requested": "birch-2",
+        "receiving_watch": 13,
+        "won": "birch-2",
+        "cause": "awarded",
+        "net": 32
+      },
+      {
+        "lot": "Harker-B/standard",
+        "requested": "coral-6",
+        "receiving_watch": 43,
+        "won": "coral-6",
+        "cause": "awarded",
+        "net": 34
+      }
+    ]
+  },
+  {
+    "watch": 48,
+    "minimum_verified": 1625,
+    "invoice_verified": 1625,
+    "spot_orders": 0,
+    "above_minimum": 0,
+    "rows": [
+      {
+        "lot": "Alder-A/primary",
+        "requested": "spruce-5",
+        "receiving_watch": 44,
+        "won": "spruce-5",
+        "cause": "awarded",
+        "net": 54
+      },
+      {
+        "lot": "Beryl-A/primary",
+        "requested": "birch-5",
+        "receiving_watch": 14,
+        "won": "birch-5",
+        "cause": "awarded",
+        "net": 27
+      },
+      {
+        "lot": "Cinder-A/primary",
+        "requested": "basalt-1",
+        "receiving_watch": 29,
+        "won": "basalt-1",
+        "cause": "awarded",
+        "net": 70
+      },
+      {
+        "lot": "Dahlia-A/primary",
+        "requested": "reed-5",
+        "receiving_watch": 26,
+        "won": "reed-5",
+        "cause": "awarded",
+        "net": 23
+      },
+      {
+        "lot": "Ember-A/primary",
+        "requested": "jasper-5",
+        "receiving_watch": 13,
+        "won": "jasper-5",
+        "cause": "awarded",
+        "net": 26
+      },
+      {
+        "lot": "Firth-A/primary",
+        "requested": "flint-2",
+        "receiving_watch": 4,
+        "won": "flint-2",
+        "cause": "awarded",
+        "net": 22
+      },
+      {
+        "lot": "Gannet-A/primary",
+        "requested": "jasper-4",
+        "receiving_watch": 32,
+        "won": "jasper-4",
+        "cause": "awarded",
+        "net": 53
+      },
+      {
+        "lot": "Harker-A/primary",
+        "requested": "basalt-4",
+        "receiving_watch": 3,
+        "won": "basalt-4",
+        "cause": "awarded",
+        "net": 38
+      },
+      {
+        "lot": "Alder-B/primary",
+        "requested": "larch-5",
+        "receiving_watch": 28,
+        "won": "larch-5",
+        "cause": "awarded",
+        "net": 13
+      },
+      {
+        "lot": "Beryl-B/primary",
+        "requested": "jasper-1",
+        "receiving_watch": 38,
+        "won": "jasper-1",
+        "cause": "awarded",
+        "net": 38
+      },
+      {
+        "lot": "Cinder-B/primary",
+        "requested": "flint-5",
+        "receiving_watch": 22,
+        "won": "flint-5",
+        "cause": "awarded",
+        "net": 58
+      },
+      {
+        "lot": "Dahlia-B/primary",
+        "requested": "larch-3",
+        "receiving_watch": 8,
+        "won": "larch-3",
+        "cause": "awarded",
+        "net": 34
+      },
+      {
+        "lot": "Ember-B/primary",
+        "requested": "spruce-2",
+        "receiving_watch": 18,
+        "won": "spruce-2",
+        "cause": "awarded",
+        "net": 15
+      },
+      {
+        "lot": "Firth-B/primary",
+        "requested": "jasper-2",
+        "receiving_watch": 48,
+        "won": "jasper-2",
+        "cause": "awarded",
+        "net": 46
+      },
+      {
+        "lot": "Gannet-B/primary",
+        "requested": "coral-6",
+        "receiving_watch": 19,
+        "won": "coral-6",
+        "cause": "awarded",
+        "net": 39
+      },
+      {
+        "lot": "Harker-B/primary",
+        "requested": "flint-1",
+        "receiving_watch": 39,
+        "won": "flint-1",
+        "cause": "awarded",
+        "net": 25
+      },
+      {
+        "lot": "Alder-A/duplicate",
+        "requested": "reed-3",
+        "receiving_watch": 37,
+        "won": "reed-3",
+        "cause": "awarded",
+        "net": 42
+      },
+      {
+        "lot": "Beryl-A/duplicate",
+        "requested": "reed-2",
+        "receiving_watch": 10,
+        "won": "reed-2",
+        "cause": "awarded",
+        "net": 29
+      },
+      {
+        "lot": "Cinder-A/duplicate",
+        "requested": "reed-4",
+        "receiving_watch": 30,
+        "won": "reed-4",
+        "cause": "awarded",
+        "net": 25
+      },
+      {
+        "lot": "Dahlia-A/duplicate",
+        "requested": "coral-3",
+        "receiving_watch": 24,
+        "won": "coral-3",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Ember-A/duplicate",
+        "requested": "flint-4",
+        "receiving_watch": 1,
+        "won": "flint-4",
+        "cause": "awarded",
+        "net": 40
+      },
+      {
+        "lot": "Firth-A/duplicate",
+        "requested": "jasper-3",
+        "receiving_watch": 31,
+        "won": "jasper-3",
+        "cause": "awarded",
+        "net": 70
+      },
+      {
+        "lot": "Gannet-A/duplicate",
+        "requested": "spruce-3",
+        "receiving_watch": 34,
+        "won": "spruce-3",
+        "cause": "awarded",
+        "net": 6
+      },
+      {
+        "lot": "Harker-A/duplicate",
+        "requested": "reed-6",
+        "receiving_watch": 41,
+        "won": "reed-6",
+        "cause": "awarded",
+        "net": 28
+      },
+      {
+        "lot": "Alder-B/duplicate",
+        "requested": "coral-1",
+        "receiving_watch": 42,
+        "won": "coral-1",
+        "cause": "awarded",
+        "net": 6
+      },
+      {
+        "lot": "Beryl-B/duplicate",
+        "requested": "birch-2",
+        "receiving_watch": 2,
+        "won": "birch-2",
+        "cause": "awarded",
+        "net": 39
+      },
+      {
+        "lot": "Cinder-B/duplicate",
+        "requested": "coral-5",
+        "receiving_watch": 11,
+        "won": "coral-5",
+        "cause": "awarded",
+        "net": 30
+      },
+      {
+        "lot": "Dahlia-B/duplicate",
+        "requested": "birch-1",
+        "receiving_watch": 40,
+        "won": "birch-1",
+        "cause": "awarded",
+        "net": 36
+      },
+      {
+        "lot": "Ember-B/duplicate",
+        "requested": "birch-3",
+        "receiving_watch": 21,
+        "won": "birch-3",
+        "cause": "awarded",
+        "net": 36
+      },
+      {
+        "lot": "Firth-B/duplicate",
+        "requested": "larch-2",
+        "receiving_watch": 47,
+        "won": "larch-2",
+        "cause": "awarded",
+        "net": 54
+      },
+      {
+        "lot": "Gannet-B/duplicate",
+        "requested": "larch-1",
+        "receiving_watch": 6,
+        "won": "larch-1",
+        "cause": "awarded",
+        "net": 9
+      },
+      {
+        "lot": "Harker-B/duplicate",
+        "requested": "basalt-3",
+        "receiving_watch": 35,
+        "won": "basalt-3",
+        "cause": "awarded",
+        "net": 19
+      },
+      {
+        "lot": "Alder-A/standard",
+        "requested": "larch-4",
+        "receiving_watch": 36,
+        "won": "larch-4",
+        "cause": "awarded",
+        "net": 50
+      },
+      {
+        "lot": "Beryl-A/standard",
+        "requested": "reed-1",
+        "receiving_watch": 16,
+        "won": "reed-1",
+        "cause": "awarded",
+        "net": 45
+      },
+      {
+        "lot": "Cinder-A/standard",
+        "requested": "coral-4",
+        "receiving_watch": 17,
+        "won": "coral-4",
+        "cause": "awarded",
+        "net": 23
+      },
+      {
+        "lot": "Dahlia-A/standard",
+        "requested": "spruce-1",
+        "receiving_watch": 33,
+        "won": "spruce-1",
+        "cause": "awarded",
+        "net": 25
+      },
+      {
+        "lot": "Ember-A/standard",
+        "requested": "birch-4",
+        "receiving_watch": 15,
+        "won": "birch-4",
+        "cause": "awarded",
+        "net": 55
+      },
+      {
+        "lot": "Firth-A/standard",
+        "requested": "flint-3",
+        "receiving_watch": 23,
+        "won": "flint-3",
+        "cause": "awarded",
+        "net": 31
+      },
+      {
+        "lot": "Gannet-A/standard",
+        "requested": "basalt-6",
+        "receiving_watch": 46,
+        "won": "basalt-6",
+        "cause": "awarded",
+        "net": 52
+      },
+      {
+        "lot": "Harker-A/standard",
+        "requested": "basalt-2",
+        "receiving_watch": 20,
+        "won": "basalt-2",
+        "cause": "awarded",
+        "net": 58
+      },
+      {
+        "lot": "Alder-B/standard",
+        "requested": "birch-6",
+        "receiving_watch": 12,
+        "won": "birch-6",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Beryl-B/standard",
+        "requested": "jasper-6",
+        "receiving_watch": 27,
+        "won": "jasper-6",
+        "cause": "awarded",
+        "net": 41
+      },
+      {
+        "lot": "Cinder-B/standard",
+        "requested": "flint-6",
+        "receiving_watch": 7,
+        "won": "flint-6",
+        "cause": "awarded",
+        "net": 12
+      },
+      {
+        "lot": "Dahlia-B/standard",
+        "requested": "spruce-4",
+        "receiving_watch": 45,
+        "won": "spruce-4",
+        "cause": "awarded",
+        "net": 25
+      },
+      {
+        "lot": "Ember-B/standard",
+        "requested": "basalt-5",
+        "receiving_watch": 25,
+        "won": "basalt-5",
+        "cause": "awarded",
+        "net": 35
+      },
+      {
+        "lot": "Firth-B/standard",
+        "requested": "coral-2",
+        "receiving_watch": 9,
+        "won": "coral-2",
+        "cause": "awarded",
+        "net": 51
+      },
+      {
+        "lot": "Gannet-B/standard",
+        "requested": "spruce-6",
+        "receiving_watch": 43,
+        "won": "spruce-6",
+        "cause": "awarded",
+        "net": 21
+      },
+      {
+        "lot": "Harker-B/standard",
+        "requested": "larch-6",
+        "receiving_watch": 5,
+        "won": "larch-6",
+        "cause": "awarded",
+        "net": 15
+      }
+    ]
+  },
+  {
+    "watch": 64,
+    "minimum_verified": 1604,
+    "invoice_verified": 1604,
+    "spot_orders": 0,
+    "above_minimum": 0,
+    "rows": [
+      {
+        "lot": "Alder-A/primary",
+        "requested": "birch-2",
+        "receiving_watch": 44,
+        "won": "birch-2",
+        "cause": "awarded",
+        "net": 24
+      },
+      {
+        "lot": "Beryl-A/primary",
+        "requested": "larch-3",
+        "receiving_watch": 13,
+        "won": "larch-3",
+        "cause": "awarded",
+        "net": 28
+      },
+      {
+        "lot": "Cinder-A/primary",
+        "requested": "jasper-4",
+        "receiving_watch": 48,
+        "won": "jasper-4",
+        "cause": "awarded",
+        "net": 66
+      },
+      {
+        "lot": "Dahlia-A/primary",
+        "requested": "flint-6",
+        "receiving_watch": 25,
+        "won": "flint-6",
+        "cause": "awarded",
+        "net": 70
+      },
+      {
+        "lot": "Ember-A/primary",
+        "requested": "coral-4",
+        "receiving_watch": 20,
+        "won": "coral-4",
+        "cause": "awarded",
+        "net": 26
+      },
+      {
+        "lot": "Firth-A/primary",
+        "requested": "basalt-2",
+        "receiving_watch": 11,
+        "won": "basalt-2",
+        "cause": "awarded",
+        "net": 37
+      },
+      {
+        "lot": "Gannet-A/primary",
+        "requested": "flint-3",
+        "receiving_watch": 4,
+        "won": "flint-3",
+        "cause": "awarded",
+        "net": 39
+      },
+      {
+        "lot": "Harker-A/primary",
+        "requested": "flint-4",
+        "receiving_watch": 35,
+        "won": "flint-4",
+        "cause": "awarded",
+        "net": 9
+      },
+      {
+        "lot": "Alder-B/primary",
+        "requested": "reed-4",
+        "receiving_watch": 9,
+        "won": "reed-4",
+        "cause": "awarded",
+        "net": 41
+      },
+      {
+        "lot": "Beryl-B/primary",
+        "requested": "spruce-6",
+        "receiving_watch": 29,
+        "won": "spruce-6",
+        "cause": "awarded",
+        "net": 49
+      },
+      {
+        "lot": "Cinder-B/primary",
+        "requested": "larch-1",
+        "receiving_watch": 28,
+        "won": "larch-1",
+        "cause": "awarded",
+        "net": 40
+      },
+      {
+        "lot": "Dahlia-B/primary",
+        "requested": "larch-2",
+        "receiving_watch": 14,
+        "won": "larch-2",
+        "cause": "awarded",
+        "net": 39
+      },
+      {
+        "lot": "Ember-B/primary",
+        "requested": "coral-1",
+        "receiving_watch": 31,
+        "won": "coral-1",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Firth-B/primary",
+        "requested": "larch-4",
+        "receiving_watch": 3,
+        "won": "larch-4",
+        "cause": "awarded",
+        "net": 26
+      },
+      {
+        "lot": "Gannet-B/primary",
+        "requested": "reed-1",
+        "receiving_watch": 34,
+        "won": "reed-1",
+        "cause": "awarded",
+        "net": 30
+      },
+      {
+        "lot": "Harker-B/primary",
+        "requested": "reed-2",
+        "receiving_watch": 10,
+        "won": "reed-2",
+        "cause": "awarded",
+        "net": 34
+      },
+      {
+        "lot": "Alder-A/duplicate",
+        "requested": "flint-1",
+        "receiving_watch": 24,
+        "won": "flint-1",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Beryl-A/duplicate",
+        "requested": "basalt-3",
+        "receiving_watch": 15,
+        "won": "basalt-3",
+        "cause": "awarded",
+        "net": 37
+      },
+      {
+        "lot": "Cinder-A/duplicate",
+        "requested": "basalt-1",
+        "receiving_watch": 39,
+        "won": "basalt-1",
+        "cause": "awarded",
+        "net": 56
+      },
+      {
+        "lot": "Dahlia-A/duplicate",
+        "requested": "basalt-5",
+        "receiving_watch": 16,
+        "won": "basalt-5",
+        "cause": "awarded",
+        "net": 38
+      },
+      {
+        "lot": "Ember-A/duplicate",
+        "requested": "flint-5",
+        "receiving_watch": 45,
+        "won": "flint-5",
+        "cause": "awarded",
+        "net": 34
+      },
+      {
+        "lot": "Firth-A/duplicate",
+        "requested": "spruce-2",
+        "receiving_watch": 36,
+        "won": "spruce-2",
+        "cause": "awarded",
+        "net": 21
+      },
+      {
+        "lot": "Gannet-A/duplicate",
+        "requested": "coral-5",
+        "receiving_watch": 23,
+        "won": "coral-5",
+        "cause": "awarded",
+        "net": 47
+      },
+      {
+        "lot": "Harker-A/duplicate",
+        "requested": "coral-2",
+        "receiving_watch": 27,
+        "won": "coral-2",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Alder-B/duplicate",
+        "requested": "coral-3",
+        "receiving_watch": 2,
+        "won": "coral-3",
+        "cause": "awarded",
+        "net": 36
+      },
+      {
+        "lot": "Beryl-B/duplicate",
+        "requested": "basalt-4",
+        "receiving_watch": 5,
+        "won": "basalt-4",
+        "cause": "awarded",
+        "net": 38
+      },
+      {
+        "lot": "Cinder-B/duplicate",
+        "requested": "basalt-6",
+        "receiving_watch": 17,
+        "won": "basalt-6",
+        "cause": "awarded",
+        "net": 27
+      },
+      {
+        "lot": "Dahlia-B/duplicate",
+        "requested": "spruce-5",
+        "receiving_watch": 37,
+        "won": "spruce-5",
+        "cause": "awarded",
+        "net": 23
+      },
+      {
+        "lot": "Ember-B/duplicate",
+        "requested": "jasper-1",
+        "receiving_watch": 21,
+        "won": "jasper-1",
+        "cause": "awarded",
+        "net": 36
+      },
+      {
+        "lot": "Firth-B/duplicate",
+        "requested": "spruce-3",
+        "receiving_watch": 38,
+        "won": "spruce-3",
+        "cause": "awarded",
+        "net": 34
+      },
+      {
+        "lot": "Gannet-B/duplicate",
+        "requested": "spruce-4",
+        "receiving_watch": 33,
+        "won": "spruce-4",
+        "cause": "awarded",
+        "net": 29
+      },
+      {
+        "lot": "Harker-B/duplicate",
+        "requested": "jasper-3",
+        "receiving_watch": 46,
+        "won": "jasper-3",
+        "cause": "awarded",
+        "net": 11
+      },
+      {
+        "lot": "Alder-A/standard",
+        "requested": "birch-1",
+        "receiving_watch": 8,
+        "won": "birch-1",
+        "cause": "awarded",
+        "net": 40
+      },
+      {
+        "lot": "Beryl-A/standard",
+        "requested": "flint-2",
+        "receiving_watch": 43,
+        "won": "flint-2",
+        "cause": "awarded",
+        "net": 70
+      },
+      {
+        "lot": "Cinder-A/standard",
+        "requested": "larch-6",
+        "receiving_watch": 12,
+        "won": "larch-6",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Dahlia-A/standard",
+        "requested": "jasper-6",
+        "receiving_watch": 18,
+        "won": "jasper-6",
+        "cause": "awarded",
+        "net": 38
+      },
+      {
+        "lot": "Ember-A/standard",
+        "requested": "reed-3",
+        "receiving_watch": 26,
+        "won": "reed-3",
+        "cause": "awarded",
+        "net": 27
+      },
+      {
+        "lot": "Firth-A/standard",
+        "requested": "reed-6",
+        "receiving_watch": 30,
+        "won": "reed-6",
+        "cause": "awarded",
+        "net": 45
+      },
+      {
+        "lot": "Gannet-A/standard",
+        "requested": "larch-5",
+        "receiving_watch": 40,
+        "won": "larch-5",
+        "cause": "awarded",
+        "net": 12
+      },
+      {
+        "lot": "Harker-A/standard",
+        "requested": "spruce-1",
+        "receiving_watch": 1,
+        "won": "spruce-1",
+        "cause": "awarded",
+        "net": 15
+      },
+      {
+        "lot": "Alder-B/standard",
+        "requested": "coral-6",
+        "receiving_watch": 47,
+        "won": "coral-6",
+        "cause": "awarded",
+        "net": 31
+      },
+      {
+        "lot": "Beryl-B/standard",
+        "requested": "birch-3",
+        "receiving_watch": 7,
+        "won": "birch-3",
+        "cause": "awarded",
+        "net": 43
+      },
+      {
+        "lot": "Cinder-B/standard",
+        "requested": "birch-6",
+        "receiving_watch": 32,
+        "won": "birch-6",
+        "cause": "awarded",
+        "net": 56
+      },
+      {
+        "lot": "Dahlia-B/standard",
+        "requested": "birch-4",
+        "receiving_watch": 19,
+        "won": "birch-4",
+        "cause": "awarded",
+        "net": 12
+      },
+      {
+        "lot": "Ember-B/standard",
+        "requested": "birch-5",
+        "receiving_watch": 6,
+        "won": "birch-5",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Firth-B/standard",
+        "requested": "reed-5",
+        "receiving_watch": 41,
+        "won": "reed-5",
+        "cause": "awarded",
+        "net": 41
+      },
+      {
+        "lot": "Gannet-B/standard",
+        "requested": "jasper-5",
+        "receiving_watch": 22,
+        "won": "jasper-5",
+        "cause": "awarded",
+        "net": 18
+      },
+      {
+        "lot": "Harker-B/standard",
+        "requested": "jasper-2",
+        "receiving_watch": 42,
+        "won": "jasper-2",
+        "cause": "awarded",
+        "net": 41
+      }
+    ]
+  }
+]

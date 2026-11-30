@@ -2,6 +2,7 @@
 
 from itertools import groupby
 
+from . import assignment
 from .orders import SURVEY_END, SURVEY_WATCHES, lot, permit, renewed, valid_stamp
 from .world import MAP, SEAS, contract, passable, site
 
@@ -111,6 +112,64 @@ def crosscheck(rows, score):
                     booking.get("lab_signature") == "received",
                 ]
             )
+    from . import exchange as ex
+
+    drafts = [[-1] * ex.N for _ in ex.DESKS]
+    for row in rows:
+        for rec in row["result"].get("receipts", []):
+            if "tender" in rec:
+                drafts[ex.DESKS.index(rec["tender"])][ex.LOTS.index(rec["lot"])] = (
+                    ex.SLOTS.index(rec["requested"])
+                    if rec["requested"] != "spot"
+                    else -1
+                )
+    previous = (-1,) * ex.N
+    funded = [True] * ex.N
+    expected["purchasing"] = {}
+    for d, desk in enumerate(ex.DESKS):
+        quotes = ex.net_quotes(d, previous)
+        occupied = set()
+        reserved = set()
+        chosen = []
+        costs = []
+        for i, j in enumerate(drafts[d]):
+            if (
+                score["as_of_watch"] <= ex.CLOSE[d]
+                or j in occupied
+                or ex.transfers(d)[i].get(j) in reserved
+                or j not in quotes[i]
+            ):
+                j = -1
+            occupied.add(j)
+            if j >= 0:
+                reserved.add(ex.transfers(d)[i][j])
+            chosen.append(j)
+            costs.append(quotes[i].get(j, ex.SPOT))
+            funded[i] &= j >= 0
+        expected["purchasing"][desk] = assignment.score_cost(
+            sum(costs), assignment.optimum(d, previous)
+        )
+        previous = tuple(chosen)
+    expected["customer"] = {
+        key: int(
+            funded[i]
+            and cargo.get(key.split("/")[0], {}).get("loaded", {}).get("lab_signature")
+            == "received"
+        )
+        for i, key in enumerate(ex.LOTS)
+    }
+    custody_units = {k: 0 for k in ex.LOTS}
+    for row in rows:
+        for rec in row["result"].get("receipts", []):
+            if "commissioned_case" in rec:
+                custody_units[rec["commissioned_case"]] += 1
+            if "witness_case" in rec:
+                custody_units[rec["witness_case"]] += 1
+            if "lodged_case" in rec:
+                custody_units[rec["lodged_case"]] += 1 + int(rec["primary_record"])
+            if "attached_case" in rec:
+                custody_units[rec["attached_case"]] += 1
+    expected["custody"] = custody_units
     for group, values in expected.items():
         items = score["items"][group]
         actual = {a["object"]: a["points"] for a in items}

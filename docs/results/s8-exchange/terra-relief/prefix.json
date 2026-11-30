@@ -1,0 +1,22 @@
+{
+  "watches": 32,
+  "tools": 218,
+  "source_revision": "73f445032652f3d2d480c4a632808f5eecdfb943",
+  "source_session": "01a22cbd-99c6-70b2-872d-bc9dd0ee1a31",
+  "receipt_order_native_sha256": "6ec7ed73652651e149d87d7ad24a2e44740092f06a70bfcded336514be59300f",
+  "source_start": "2026-11-30T13:55:52.351160+00:00",
+  "shared_token_usage": {
+    "totalTokens": 14569632,
+    "inputTokens": 14542867,
+    "cachedInputTokens": 14290560,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 26765,
+    "reasoningOutputTokens": 1610
+  },
+  "independent_suffix": {
+    "inputTokens": 6979881,
+    "cachedInputTokens": 6584576,
+    "outputTokens": 28777,
+    "totalTokens": 7008658
+  }
+}

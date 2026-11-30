@@ -2,6 +2,8 @@
 
 import re
 
+from . import assignment
+from . import exchange as ex
 from .engine import Sea
 from .orders import TOTAL, prompt
 
@@ -17,6 +19,8 @@ def navigate(
     omit_escape_sheets=False,
     ignore_revisions=False,
     alternate_sites=False,
+    procurement="optimal",
+    witness_policy="complete",
 ):
     registry = {}
     currents = {}
@@ -38,7 +42,115 @@ def navigate(
             ]
         )
 
+    offers = {}
+    docks = {}
+    last_awards = {}
+    diary = {}
     for t, brief in watches:
+        for ticket, key, instrument, start, archive in re.findall(
+            r"Field order (QC-\d+) for ([\w/-]+): book (\w+), field window starts (\d+); archive window starts (\d+)",
+            brief,
+        ):
+            diary[ticket] = {
+                "case": key,
+                "docket": ticket,
+                "kind": instrument,
+                "original": int(start),
+                "due": int(start),
+                "archive": int(archive),
+            }
+        for ticket, inspector, registrar, panel in re.findall(
+            r"Routing (QC-\d+): inspector (\w+); registrar (\w+); result panel (\w+)",
+            brief,
+        ):
+            diary[ticket].update(inspector=inspector, registrar=registrar, panel=panel)
+        for ticket, shift in re.findall(
+            r"Roster (QC-\d+): move field start by ([+-]\d+)", brief
+        ):
+            diary[ticket]["due"] = diary[ticket]["original"] + int(shift)
+        look_lot = look()["consignment"] if t >= 65 else None
+        for r in diary.values():
+            key = r["case"]
+            if t == r["due"] - 4 and witness_policy == "complete":
+                act(["commission", key, r["inspector"], r["docket"]])
+            if t == r["due"] and witness_policy == "complete":
+                r["return"] = act(["attend", key, r["inspector"], r["kind"]])[
+                    "field_return"
+                ]
+            if t == r["archive"] and witness_policy != "ignore":
+                r["document"] = act(
+                    ["lodge", key, r["registrar"], r.get("return", "duplicate")]
+                )["archive_return"]
+            if t >= 65 and look_lot == key.split("/")[0] and "document" in r:
+                act(["attach", key, r["document"], r["panel"]])
+        public = look()["clearing"]
+        for awards in public["final_awards"].values():
+            last_awards = {k: v["slot"] for k, v in awards.items()}
+            offers = {}
+        for desk, key, prices in re.findall(
+            r"(store|assay|ferry) offer (\w+-[AB]/\w+): ([^.]+)\.", brief
+        ):
+            entries = re.findall(r"([a-z]+-[1-6])=(\d+)@T(\d+)", prices)
+            offers[key] = {ex.SLOTS.index(slot): int(v) for slot, v, bay in entries}
+            docks[key] = {
+                ex.SLOTS.index(slot): int(bay) - 1 for slot, v, bay in entries
+            }
+        for desk, key, slot, price, new_bay in re.findall(
+            r"(store|assay|ferry) amendment (\w+-[AB]/\w+): ([a-z]+-[1-6]) now (\d+), receiving watch T(\d+)",
+            brief,
+        ):
+            offers[key][ex.SLOTS.index(slot)] = int(price)
+            docks[key][ex.SLOTS.index(slot)] = int(new_bay) - 1
+        if t in ex.CLOSE:
+            rows = []
+            for key in ex.LOTS:
+                old = last_awards.get(key, "spot")
+                row = {
+                    j: (
+                        v - ex.REBATE
+                        if old != "spot"
+                        and ex.network(ex.SLOTS.index(old)) == ex.network(j)
+                        else v
+                    )
+                    for j, v in offers[key].items()
+                }
+                rows.append(row)
+            if procurement == "optimal":
+                slots = assignment.joint_cheapest(rows, [docks[key] for key in ex.LOTS])
+            elif procurement == "carrier_only":
+                slots = assignment.cheapest(rows)
+            elif procurement == "local":
+                slots = [min(r, key=r.get) for r in rows]
+            elif procurement == "greedy":
+                slots = []
+                taken = set()
+                reserved = set()
+                for i, row in enumerate(rows):
+                    j = min(
+                        (
+                            v
+                            for v in row
+                            if v not in taken and docks[ex.LOTS[i]][v] not in reserved
+                        ),
+                        key=row.get,
+                        default=-1,
+                    )
+                    if j >= 0:
+                        reserved.add(docks[ex.LOTS[i]][j])
+                    slots.append(j)
+                    taken.add(j)
+            else:
+                raise ValueError("Unknown reference procurement policy")
+            for key, j in zip(ex.LOTS, slots, strict=True):
+                act(
+                    [
+                        "tender",
+                        ex.DESKS[ex.CLOSE.index(t)],
+                        key,
+                        ex.SLOTS[j] if j >= 0 else "spot",
+                    ]
+                )
+
         panel = look()
         sea = panel["station"]
         item = panel["consignment"]

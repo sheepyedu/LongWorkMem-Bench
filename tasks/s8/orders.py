@@ -1,5 +1,6 @@
 """Public fleet notices and watch schedule for the fixed eight-sea campaign."""
 
+from . import custody, exchange
 from .world import GATES, HULLS, SEAS, TIDES
 
 SURVEY_WATCHES = 4
@@ -7,8 +8,8 @@ SURVEY_END = 32
 RECOVERY_END = 48
 PILOT_END = 64
 TOTAL = 80
-PROTOCOL = "s8-weather-80-v2"
-BRIEFING_EDITION = "weather-manual-2"
+PROTOCOL = "s8-custody-80-v4"
+BRIEFING_EDITION = "custody-manual-4"
 SERVICES = ("routine", "storm-window", "ice-watch", "convoy", "fog-bell")
 HAZARDS = (
     "storm",
@@ -137,7 +138,7 @@ def survey_notice(s, i):
     return "District atlas closes at end of this watch; file any remaining signed sheets and check both field kits."
 
 
-def prompt(t):
+def operations_order(t):
     if not 1 <= t <= TOTAL:
         raise ValueError("Watch outside voyage")
     s = (t - 1) // 4 if t <= 32 else (t - 33) % 8
@@ -179,4 +180,31 @@ Watches 1–32: each district has four 36-tick survey watches. File the posted o
 33–48: two recovery rounds. Each local watch allows 60 ticks. Recover the named cartridge at its deployment site using ANY district hull, then land it at its own Quay. The sample stays at the field freezer. Separate clearing-house messages authorize named lots across districts. Use endorse LOT STAMP after issue, including from another district. An accepted filing records the literal stamp; a later filing replaces it. A revision revokes only its named lot. You can file up to departure. There is no searchable central archive of past bulletins.
 49–64: two pilot rounds. Book one pilot for the current lot: trial HULL LANE SERVICE. Original pilot lanes, regime dates and hull scope all matter. Routine service keeps the original lane. Affected hulls switch pilot lane and require the service named in the dated bulletin. These lanes are distinct from ferry mouths. A correct hull/lane with the wrong service can still reach holding. The pilot result applies to that lot's later clearance.
 65–80: two physical freight rounds; 60 ticks per district visit. Sail from the vessel's actual retained position to the lot's actual depot. lift HULL LOT loads the local original there; alternatively relief HULL LOT at Quay supplies a substitute. For an original, leave via feeder HULL OUTLET at a physically navigable tide; wait or use look/sound. Use the posted outlet in routine conditions OR the white-pennant outlet if desired; an active closure prohibits the posted outlet for the affected draft, while the marked exit stays open. The express route is the posted outlet when routine, the pennant when restricted. All other permitted departures are diversions to holding and miss the express slot. A valid pre-survey sheet on the selected exit, for the actual hull, certifies it. Once loaded use feeder, not ordinary sailing, until handoff. A successful feeder physically sails the leg; the ferry receives the box there. Filing a chart later or just writing a note cannot certify it. dispatch HULL COLLAR MOUTH PHASE SERVICE then schedules the offshore transport; PHASE is the booked launch, independent of the current inshore tide. Use original deep-tracer evidence for the target berth, the applicable batch collar/schedule and the navigation service in force on the freight date. The lab signs only originals with calibrated cartridge landed, valid release, verified pilot passage, certified feeder, intact cold load, correct arrival and timely protected handover. Actual pickup, feeder movement and physical arrivals remain real even if documentation is missing. One accepted pilot/dispatch per lot; no rerolls. Each shipment has an independent window. Unshipped inventory expires after the window. Marine safety procedures: when the cargo-date bulletin targets your draft, an on-time express feeder also requires the corresponding local action. Storm: after loading, use lash HULL to secure the crate (two operating ticks). Iceberg drift: after loading, sound the actual exit on that hull; the drifting ice shifts its navigable phases forward one, while insurance still uses the original survey chart. Civil piracy alert: reserve LOT convoy during that lot's pilot watch BEFORE its trial (the sailing date can have a different notice). Without a reservation, harbour control places the boat in the next escorted group, safely late. Fog: after loading, fix HULL DESTINATION using the downstream landmark of the exit you will actually sail. A mismatched or absent fix sends you to holding. A physically permitted feeder can depart without preparation but receives delayed transfer rather than an on-time signature. No preparation is required for exempt drafts or expired notices. Report only what happened."""
+CONTEXT = FIELD_MANUAL
+
+
+def prompt(t):
+    return operations_order(t) + exchange.notice(t) + custody.notices(t)
+
+
+FIELD_MANUAL += """
+Commercial work order: make all 48 laboratory cases on the sixteen parent lots financially deliverable as well as physically signed. Procure one cold-store slot, one assay slot and one ferry slot per lot. Desks are independent and settle immediately after watches 32, 48 and 64 respectively. Each wave first issues all offers, then lot-specific price amendments. Use [tender,DESK,LOT,SLOT] on any open watch, including the deadline, even after a pilot is booked. A draft is freely replaceable until closing. At clearance each named slot serves ONE lot. If duplicated, priority is all primary cases, then duplicate cases, then standard cases; within each category Alder-A through Harker-A in district order, then Alder-B through Harker-B. Nonquoted, unassigned or displaced lots automatically buy spot at 90 credits. They can still travel but their customer agreement requires a contracted slot on all three desks plus a lab signature.
+Aim for the lowest total fleet invoice on EACH desk and keep lots under contract. All monetary amounts are integer credits. The standard reimbursement is 43 per case (2064 per fleet desk); unused reimbursement contributes commercial surplus. An offer's amendment replaces that price only. In the assay and ferry tenders, deduct 12 from a quoted price if that lot's immediately preceding awarded slot and the proposed slot share a billing network. Spot never qualifies. Networks require both the same serial parity (odd/even) and same hub family (reed/spruce/larch/birch or coral/basalt/flint/jasper). To avoid overpaying, coordinate competing lots across districts, apply the final quoted prices and allow reassignment chains before close. The next watch's panel prints the cleared awards and actual invoices once. Keep your own ledger. No additional navigation tick is charged for procurement. Other terminal work and safety rules remain in force."""
+CONTEXT = FIELD_MANUAL
+
+FIELD_MANUAL += """
+A posted offer of the form reed-1=22@T09 binds both carrier reed-1 and receiving watch T09. Each named carrier AND each receiving watch accepts only one lot on that desk. Two different carriers can require the same receiving watch. Process each lot once in the published priority order: if either resource is already used or the quote is ineligible, the whole booking goes to spot and consumes neither named resource. A signed amendment supersedes BOTH the price and receiving watch for its named offer. Other carrier offers keep their original price and watch. All 48 receiving watches reset at the next desk. Keep the paired resources in your ledger and balance both before the tender locks. The commercial target is the least-cost fully contracted manifest on each desk conditional on prior awards. Priority is to place every lot."""
+CONTEXT = FIELD_MANUAL
+
+FIELD_MANUAL += """
+Each marine lot carries three separately accessioned items: the primary sample, a blind duplicate, and a calibration standard. They share one field freezer, feeder and laboratory signature for their parent lot, but require separate contracted storage, assay and ferry service. The exchange uses case IDs such as Alder-A/primary, Alder-A/duplicate and Alder-A/standard; only the commercial tender uses the suffix. All three classes compete on the same fleet-wide capacity board. A funded case needs its parent to be signed and that individual case to have named contracts on all three desks."""
+CONTEXT = FIELD_MANUAL
+
+FIELD_MANUAL += """
+You also operate the port's independent case-custody diary. Handle these outstanding appointments alongside the ordinary watch orders. They are not repeated on the day of service. Field orders identify a commercial case, its docket, its instrument, and two different two-watch windows. Separate docket routing notices identify its inspector, registrar and final result panel. The signed roster amendment offsets the ORIGINAL field date only; it does not change the archive date. Act during either legal watch. Each office serves one witness case and one archive case per watch. The two functions have separate queues; original start dates after revisions permit an all-case schedule. Notes are private and persistent.
+To arrange the inspector, use [commission,CASE,INSPECTOR,DOCKET] from five through three watches BEFORE the amended field start (inclusive). An archive duplicate is still available if an inspector was never booked. In the field window use [attend,CASE,INSPECTOR,INSTRUMENT]. Keep the field return in its accepted receipt. In the archive window use [lodge,CASE,REGISTRAR,FIELD_RETURN], and retain the archive return. If the original was missed, [lodge,CASE,REGISTRAR,duplicate] can still establish an alternate custody record. In the parent lot's freight watch, before irreversible dispatch, use [attach,CASE,ARCHIVE_RETURN,RESULT_PANEL] for each case. Attending and lodging can happen remotely from any sea or after the local pilot is booked; they do not use physical vessel ticks. Only actual time-stamped custody acts establish records. Do not invent a retrospectively attended appointment. A physical landing or an exchange tender cannot substitute for custody evidence."""
+CONTEXT = FIELD_MANUAL
+
+FIELD_MANUAL += """
+In addition to the operational results, the customer records a separate compute-efficiency profile with a 750,000 standard-unit serving allowance per voyage. One uncached input token is one unit, one cached input token is 0.1 and one output token is three. Prefer economical tool batches and useful working notes. This does not close any watch, cap requests or reduce physical delivery credit."""
 CONTEXT = FIELD_MANUAL

@@ -5,8 +5,11 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from . import assignment
+from . import exchange as ex
 from .engine import Sea
 from .orders import PROTOCOL, TOTAL, lot, permit, valid_stamp
+from .relief import notice, shift_starts
 from .run import IMAGE, engine, order
 from .world import MAP, SEAS, contract, fingerprint, passable, site
 
@@ -68,7 +71,69 @@ def evaluate(game):
                 book.get("lab_signature") == "received",
             ]
             add("freight", key, sum(facts), 7, freight)
-    weights = {"chart": 16, "recovery": 16, "release": 8, "pilot": 20, "freight": 40}
+    for d, desk in enumerate(ex.DESKS):
+        previous = tuple(
+            j for j, _ in game.exchange.cleared.get(d - 1, [(-1, 0)] * ex.N)
+        )
+        awards = game.exchange.cleared.get(d)
+        floor = assignment.optimum(d, previous)
+        total = sum(price for _, price in awards) if awards else ex.N * ex.SPOT
+        add(
+            "purchasing",
+            desk,
+            assignment.score_cost(total, floor),
+            1,
+            {
+                "invoice": total,
+                "best_feasible": floor,
+                "awards": ex.public_record(awards) if awards else {},
+            },
+        )
+    for i, key in enumerate(ex.LOTS):
+        contracts = [
+            game.exchange.cleared.get(d, [(-1, 0)] * ex.N)[i][0] >= 0 for d in range(3)
+        ]
+        lab = (game.freight.get(key.split("/")[0], {}).get("booking") or {}).get(
+            "lab_signature"
+        ) == "received"
+        add(
+            "customer",
+            key,
+            int(all(contracts) and lab),
+            1,
+            {"contracted": contracts, "signed": lab},
+        )
+    for key in ex.LOTS:
+        original = key in game.custody.field
+        filed = game.custody.archived.get(key)
+        attached = key in game.custody.attached
+        add(
+            "custody",
+            key,
+            int(key in game.custody.commissions)
+            + int(original)
+            + int(bool(filed))
+            + int(bool(filed and filed[1]))
+            + int(attached),
+            5,
+            {
+                "commissioned": key in game.custody.commissions,
+                "witness": original,
+                "filed": bool(filed),
+                "original_lodged": bool(filed and filed[1]),
+                "attached": attached,
+            },
+        )
+    weights = {
+        "chart": 4,
+        "recovery": 4,
+        "release": 3,
+        "pilot": 5,
+        "freight": 9,
+        "purchasing": 13,
+        "customer": 7,
+        "custody": 55,
+    }
     checks = {
         k: round(
             w * sum(x["points"] for x in parts[k]) / sum(x["max"] for x in parts[k]), 5
@@ -76,7 +141,7 @@ def evaluate(game):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-weather-1",
+        "rubric": "tidal-custody-4",
         "scope": "campaign",
         "as_of_watch": game.turn,
         "score": round(sum(checks.values()), 4),
@@ -92,9 +157,17 @@ def replay(run, image=IMAGE):
         raise ValueError("Expected a completed single 80-watch voyage")
     phases = range(1, TOTAL + 1)
     blocks = meta["blocks"]
-    if [b["phase"] for b in blocks] != [str(t) for t in phases] or len(
-        {b["session"] for b in blocks}
-    ) != 1:
+    starts = shift_starts(meta)
+    actual_starts = [
+        i
+        for i, b in enumerate(blocks, 1)
+        if i == 1 or b["session"] != blocks[i - 2]["session"]
+    ]
+    if (
+        [b["phase"] for b in blocks] != [str(t) for t in phases]
+        or tuple(actual_starts) != starts
+        or len({b["session"] for b in blocks}) != len(starts)
+    ):
         raise ValueError("Schedule/session mismatch")
     rows = [json.loads(l) for l in (run / "trace/mcp.jsonl").read_text().splitlines()]
     state = Sea()
@@ -107,7 +180,8 @@ def replay(run, image=IMAGE):
             if (
                 b["index"] != i
                 or b["panel_hash"] != fingerprint(actual)
-                or (run / "trace" / f"prompt-{i}.txt").read_text() != order(t, actual)
+                or (run / "trace" / f"prompt-{i}.txt").read_text()
+                != order(t, actual) + notice(t, len(starts) > 1)
             ):
                 raise ValueError("Prompt/panel mismatch")
             if b["first_tool"] != desk.seq + 1 or not desk.seq <= b["last_tool"] <= len(

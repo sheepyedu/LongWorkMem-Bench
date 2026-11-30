@@ -8,11 +8,14 @@ from tasks.s4.records import write
 
 from .interface import TOOLS
 from .orders import BRIEFING_EDITION, FIELD_MANUAL, PROTOCOL, TOTAL
+from .relief import BOUNDARIES, notice, restore_prefix
 from .run import IMAGE, engine, order
 from .world import fingerprint
 
 
-def run_codex_game(dest, model="gpt-6.1-terra", effort="medium"):
+def run_codex_game(
+    dest, model="gpt-6.1-terra", effort="medium", *, compact_at=None, relief_prefix=None
+):
     dest.mkdir(mode=0o700, parents=True)
     trace = dest / "trace"
     trace.mkdir()
@@ -20,6 +23,8 @@ def run_codex_game(dest, model="gpt-6.1-terra", effort="medium"):
     meta = {
         "model": model,
         "effort": effort,
+        "crew_condition": "relief-after-32" if relief_prefix else "continuous",
+        "native_compact_at": compact_at,
         "harness": "codex-app-server",
         "protocol": PROTOCOL,
         "briefing": BRIEFING_EDITION,
@@ -38,19 +43,24 @@ def run_codex_game(dest, model="gpt-6.1-terra", effort="medium"):
     try:
         with (
             engine(trace, meta["image"]) as desk,
-            Client(dest, model, effort) as client,
+            Client(dest, model, effort, compact_at=compact_at) as client,
         ):
-            session = client.start(FIELD_MANUAL, TOOLS, language="en")
-            for idx in range(1, TOTAL + 1):
+            if relief_prefix:
+                restore_prefix(relief_prefix, dest, meta, desk, order)
+                write(dest / "manifest.json", meta)
+            for idx in range(33 if relief_prefix else 1, TOTAL + 1):
+                fresh = idx in (BOUNDARIES if relief_prefix else (1,))
+                if fresh:
+                    session = client.start(FIELD_MANUAL, TOOLS, language="en")
                 panel = desk.start(idx)
-                task = order(idx, panel)
+                task = order(idx, panel) + notice(idx, bool(relief_prefix))
                 (trace / f"prompt-{idx}.txt").write_text(task)
                 block = {
                     "index": idx,
                     "phase": str(idx),
                     "table": "harbour",
                     "session": session,
-                    "first_session": idx == 1,
+                    "first_session": fresh,
                     "panel_hash": fingerprint(panel),
                     "first_tool": desk.seq + 1,
                 }
@@ -75,4 +85,18 @@ if __name__ == "__main__":
 
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("dest", type=Path)
-    run_codex_game(p.parse_args().dest)
+    p.add_argument(
+        "--compact-at",
+        type=int,
+        default=None,
+        help="Optional research condition: native Codex compaction threshold in tokens.",
+    )
+    p.add_argument(
+        "--relief-prefix",
+        type=Path,
+        help="Replay a matched 32-watch prefix, then start a new crew every eight watches. All player notes persist.",
+    )
+    args = p.parse_args()
+    run_codex_game(
+        args.dest, compact_at=args.compact_at, relief_prefix=args.relief_prefix
+    )

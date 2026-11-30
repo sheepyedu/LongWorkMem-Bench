@@ -13,12 +13,15 @@ MODEL = "gpt-6.1-sol"
 
 
 class Client:
-    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False):
+    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False, compact_at=None):
         self.run = run
         self.model = model
         self.effort = effort
         self.single_agent = single_agent
         self.provider_url = provider_url
+        if compact_at is not None and (type(compact_at) is not int or compact_at <= 0):
+            raise ValueError("Expected a positive native compaction threshold")
+        self.compact_at = compact_at
         self.sequence = 0
         self.thread = None
 
@@ -59,6 +62,8 @@ class Client:
             }
             env.update(CODEX_HOME=str(home), HOME=str(root))
             argv = [shutil.which("codex") or "codex", "app-server", "--stdio"]
+            if self.compact_at is not None:
+                argv.extend(["-c", f"model_auto_compact_token_limit={self.compact_at}"])
             if self.single_agent:
                 argv.extend(["--disable", "multi_agent_v2", "-c", "agents.max_threads=1",
                              "-c", "agents.max_depth=0"])
