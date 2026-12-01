@@ -3,16 +3,24 @@
 import gzip
 import hashlib
 import json
-from collections import Counter
+from collections import Counter, defaultdict
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from tasks.codex_trace import recorded_turn
 
-from .ledger import database
-from .office import TOOLS
+from .business import History
+from .ledger import close, create, database, encoded
+from .office import TOOLS, dispatch
 from .transcript import PRIVATE_MARKERS, RECEIPT
 
 
 def audit(run):
+    with TemporaryDirectory() as tmp:
+        return _audit(run, Path(tmp))
+
+
+def _audit(run, replica):
     trace = run / "trace"
     env = json.loads((run / "environment.json").read_text())
     tools = ["meridian_" + spec["name"] for spec in TOOLS]
@@ -26,6 +34,8 @@ def audit(run):
         for name, spec in zip(tools, TOOLS)
     ]
     with database(run / "desk.db") as db:
+        history = json.loads(db.execute("SELECT history FROM desk").fetchone()[0])
+        create(replica / "desk.db", History(**history))
         records = {
             record["receipt"]: (
                 row["day"],
@@ -37,6 +47,10 @@ def audit(run):
             for row in db.execute("SELECT * FROM receipts")
             for record in [json.loads(row["result"])]
         }
+    cuts = {
+        x["day"]: x["cut"]
+        for x in json.loads((run / "manifest.json").read_text())["turns"]
+    }
     events, shifts, seen = [], [], set()
     for path in sorted(
         trace.glob("turn-*.jsonl"), key=lambda p: int(p.stem.split("-")[1])
@@ -44,7 +58,9 @@ def audit(run):
         day = int(path.stem.split("-")[1])
         prompt = (trace / f"prompt-{day}.txt").read_text()
         final = recorded_turn(run, day, env["session"], prompt, tools)
-        calls, claims = [], []
+        calls, claims, messages = [], [], []
+        expected_results = {}
+        text_deltas = defaultdict(list)
         for line, raw in enumerate(path.read_bytes().splitlines(), 1):
             event = json.loads(raw)
             msg = event["message"]
@@ -60,9 +76,32 @@ def audit(run):
                     hashlib.sha256(raw).hexdigest(),
                 ]
             )
+            params = msg.get("params", {})
+            if kind == "item/agentMessage/delta":
+                text_deltas[params["itemId"]].append(params["delta"])
+            if kind == "item/tool/call" and params["tool"] != "meridian_shell":
+                try:
+                    value = dispatch(
+                        replica,
+                        day,
+                        params["tool"].removeprefix("meridian_"),
+                        params["arguments"],
+                    )
+                    expected_results[params["callId"]] = (
+                        True,
+                        json.dumps(value, ensure_ascii=False),
+                    )
+                except (ValueError, KeyError, TypeError, OSError) as exc:
+                    expected_results[params["callId"]] = (False, str(exc))
             if kind != "item/completed":
                 continue
             if item["type"] == "agentMessage":
+                deltas = text_deltas.pop(item["id"], [])
+                if deltas and "".join(deltas) != item["text"]:
+                    raise ValueError(
+                        f"Streamed assistant message differs at shift {day} line {line}"
+                    )
+                messages.append(dict(line=line, text=item["text"]))
                 for receipt in RECEIPT.findall(item["text"]):
                     claims.append(
                         dict(line=line, receipt=receipt, already_seen=receipt in seen)
@@ -71,6 +110,13 @@ def audit(run):
                 continue
             name, args = item["tool"], item["arguments"]
             content = item["contentItems"][0]["text"]
+            if name != "meridian_shell" and expected_results.pop(item["id"]) != (
+                item["success"],
+                content,
+            ):
+                raise ValueError(
+                    f"Business tool outcome differs at shift {day} line {line}"
+                )
             row = dict(line=line, tool=name, success=item["success"])
             if not item["success"]:
                 row["error"] = content
@@ -92,7 +138,28 @@ def audit(run):
             else:
                 row["account"] = args["account"]
             calls.append(row)
-        shifts.append(dict(shift=day, calls=calls, claims=claims, final=final))
+        if expected_results or any(
+            "".join(parts).strip() for parts in text_deltas.values()
+        ):
+            raise ValueError(
+                f"Unmatched business call or assistant text at shift {day}"
+            )
+        if hashlib.sha256(
+            encoded(close(replica / "desk.db", day)).encode()
+        ).hexdigest() != cuts.get(day):
+            raise ValueError(
+                f"Native transactions differ from the frozen ledger at shift {day}"
+            )
+        shifts.append(
+            dict(
+                shift=day,
+                calls=calls,
+                claims=claims,
+                messages=messages,
+                whitespace_only_stream_items=len(text_deltas),
+                final=final,
+            )
+        )
     requests = []
     for raw in (trace / "provider-requests.jsonl").read_text().splitlines():
         row = json.loads(raw)
