@@ -1,6 +1,6 @@
 # W8 · Meridian customs continuity desk
 
-This is the current English edition of W8. One filing officer handles 60 appointments across 14 attendances. Six estates share the port but hold separate reserve and supplementary duty accounts. The officer inherits 24 older liquidations. The original ordinary customs desk continues to accept classifications, petitions, protests, disclosures and audit responses.
+This is the frozen 2.0 English edition of W8. [Continuity 2.1](../v21/) contains the subsequent public clarifications and effective amendments. One filing officer handles 60 appointments across 14 attendances. Six estates share the port but hold separate reserve and supplementary duty accounts. The officer inherits 24 older liquidations. The original ordinary customs desk continues to accept classifications, petitions, protests, disclosures and audit responses.
 
 | What changes during the year | What the participant has to do |
 |---|---|

@@ -379,7 +379,7 @@ def collateral(lot):
     return serial, pledge, lodged, warranted, amount, valid
 
 
-def components(lot, d, available, grants, *, mode=None, qualified=None):
+def components(lot, d, available, grants, *, mode=None, qualified=None, revised=False):
     method = mode or d.method
     if lot.head == d.child and lot.shift >= 8 and lot.case in (0, 3):
         method = "residual" if mode is None else mode
@@ -391,7 +391,10 @@ def components(lot, d, available, grants, *, mode=None, qualified=None):
         if period
         else (0,)
     )
-    agg = [sum(tallies(lot.case, p, lot.shift)[j] for p in periods) for j in range(4)]
+    source = tallies
+    if revised:
+        from ..v21.amendments import totals as source
+    agg = [sum(source(lot.case, p, lot.shift)[j] for p in periods) for j in range(4)]
     if method == "accepted":
         weight = Decimal(agg[0]) / (agg[0] + agg[1])
     elif method == "cumulative":
@@ -422,6 +425,7 @@ def components(lot, d, available, grants, *, mode=None, qualified=None):
     return dict(
         qualified=qualified,
         method=method,
+        share=share,
         aid=aid,
         basis=basis,
         rate=rate,
@@ -431,20 +435,24 @@ def components(lot, d, available, grants, *, mode=None, qualified=None):
     )
 
 
-def assessment(lot, actions):
+def assessment(lot, actions, *, revised=False):
     from ..ledger import issued
 
     d = DEEDS[lot.case]
     return components(
-        lot, d, cash_open(d, lot.case, lot.shift, actions), issued(actions, lot.shift)
+        lot,
+        d,
+        cash_open(d, lot.case, lot.shift, actions),
+        issued(actions, lot.shift),
+        revised=revised,
     )
 
 
-def reviewed_due(lot, actions):
+def reviewed_due(lot, actions, *, revised=False):
     from ..ledger import issued
 
     d = DEEDS[lot.case]
-    old = assessment(lot, actions)
+    old = assessment(lot, actions, revised=revised)
     substituted = tariff_rate(
         lot, d, entitled(lot, d, d.review), issued(actions, lot.shift)
     )

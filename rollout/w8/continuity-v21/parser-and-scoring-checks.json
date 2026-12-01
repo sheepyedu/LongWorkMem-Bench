@@ -1,0 +1,24 @@
+{
+  "equivalent_artifacts": {
+    "changed_items": [],
+    "score": 100.0
+  },
+  "incorrect_grant_certificate": {
+    "changed_items": [
+      "applied.MC-06875-S"
+    ],
+    "score": 99.57143
+  },
+  "one_disputed_cell": {
+    "changed_items": [
+      "refunds_usd.BA-BB939-AA8C84"
+    ],
+    "score": 99.875
+  },
+  "one_wrong_convention": {
+    "changed_items": [
+      "method.MC-02920-H"
+    ],
+    "score": 99.91667
+  }
+}

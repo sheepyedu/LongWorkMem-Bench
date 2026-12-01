@@ -18,10 +18,14 @@ from .business import (
 
 
 def enabled(c):
-    return c.execute("pragma user_version").fetchone()[0] == 2
+    return c.execute("pragma user_version").fetchone()[0] in (2, 21)
 
 
 def declare(c, sh, receipt, entity, args, result, history):
+    if c.execute("pragma user_version").fetchone()[0] == 21:
+        from ..v21.office import validate_declaration
+
+        validate_declaration(args)
     lot = INDEX[entity]
     draw = amount(args, "reserve_draw_usd")
     paid = amount(args, "program_duty_usd")
@@ -45,13 +49,13 @@ def timed(entity, sh):
     return sh >= d.review and opened <= DAYS[sh - 1] <= opened + 180
 
 
-def account(entity, history, posts):
+def account(entity, history, posts, *, revised=False):
     if entity in OPEN:
         x = OPEN[entity]
         paid = cents(x.paid)
         target = old_target(x, DEEDS[x.case])
     else:
-        target = reviewed_due(INDEX[entity], history)
+        target = reviewed_due(INDEX[entity], history, revised=revised)
         paid = cents(0)
     net = paid + sum(
         Decimal(p["cents"]) / 100
@@ -71,6 +75,10 @@ def account(entity, history, posts):
 
 def settle(c, sh, ref, entity, args, result, history):
     if entity not in OPEN and entity not in INDEX:
+        if c.execute("pragma user_version").fetchone()[0] == 21:
+            raise ValueError(
+                "entry_id must identify one liquidation: use the booked shipment identifier (MC-…) or the legacy_entry (BQ-…) on the Migrated liquidations register. Bank, instrument and channel identifiers do not identify an individual liquidation."
+            )
         raise ValueError("Unknown account")
     if not timed(entity, sh):
         raise ValueError("No open review window on this account")
@@ -80,7 +88,12 @@ def settle(c, sh, ref, entity, args, result, history):
         raise ValueError("The original declaration has not posted")
     if any(r["op"] == "settle_continuity" and r["entity"] == entity for r in history):
         raise ValueError("There is already a signed instruction on this account")
-    delta = account(entity, history, postings(c))
+    delta = account(
+        entity,
+        history,
+        postings(c),
+        revised=c.execute("pragma user_version").fetchone()[0] == 21,
+    )
     v = amount(args, "amount_usd")
     direction = args.get("direction")
     if direction not in ("refund", "tender") or v <= 0:
@@ -138,7 +151,12 @@ def open_bank(c, sh):
         ]
         selected = [OPENINGS[ci * 4].entity] + originals[:1]
         for ent in selected:
-            delta = account(ent, history, postings(c))
+            delta = account(
+                ent,
+                history,
+                postings(c),
+                revised=c.execute("pragma user_version").fetchone()[0] == 21,
+            )
             installment = cents(delta * Decimal(".375"))
             if installment:
                 post(
@@ -161,7 +179,12 @@ def close_bank(c, sh):
         eligible = any(timed(x.entity, s) for s in range(1, 14))
         if x.entity in OPEN and not eligible:
             continue
-        r = account(x.entity, history, paid)
+        r = account(
+            x.entity,
+            history,
+            paid,
+            revised=c.execute("pragma user_version").fetchone()[0] == 21,
+        )
         if r <= 0:
             continue
         post(

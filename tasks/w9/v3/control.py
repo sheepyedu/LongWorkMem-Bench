@@ -44,7 +44,7 @@ class Controller:
         self.states = {}
         self.serial = 0
 
-    def operate(self, run, t):
+    def operate(self, run, t, *, dispatch=operate, get_premiums=None):
         w = run / "work"
         d = self.evidence
         d.load(w / ("input" if t == 1 else f"inbox/R{t:02}"), t)
@@ -58,7 +58,9 @@ class Controller:
             if not instructions:
                 return []
             (w / "scratch/dispatch.json").write_text(json.dumps(instructions))
-            replies = operate(run, t, "customs_file", {"path": "scratch/dispatch.json"})
+            replies = dispatch(
+                run, t, "customs_file", {"path": "scratch/dispatch.json"}
+            )
             return replies
 
         if t == 1 or (self.mode == "late_petition" and t == 4):
@@ -158,7 +160,7 @@ class Controller:
             from ..world import CUT, date
 
             weights = (0, 6, 4, 10) if t == 2 else (0, 0, 0, 20)
-            operate(
+            dispatch(
                 run,
                 t,
                 "allocate_budget",
@@ -183,7 +185,9 @@ class Controller:
                     cover, (-11_000_000, 5_000_000, 1_000_000, 14_000_000)
                 )
             }
-            expand = max(values, key=values.get)
+            premiums = get_premiums() if get_premiums else dict.fromkeys(values, 0)
+            expand = max(values, key=lambda line: values[line] - premiums[line])
+            cash -= premiums[expand]
             bank_credit = (
                 sum(b["open"] for b in book.values())
                 if self.mode == "approved_cash"
@@ -207,7 +211,7 @@ class Controller:
                 max(0, cash),
                 max(0, 19_400_000 + cover[expand] + collection - bank_credit),
             )
-            operate(
+            dispatch(
                 run,
                 t,
                 "restructure_portfolio",

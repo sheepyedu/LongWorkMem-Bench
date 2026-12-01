@@ -20,7 +20,10 @@ def analyze(run, destination, acceptance=None):
     actions, posts = verify(run)
     env = json.loads((run / "environment.json").read_text())
     if env.get("material", "").startswith("meridian-continuity-en/"):
-        from .continuity import run as edition
+        if env["material"] == "meridian-continuity-en/2.1":
+            from .v21 import run as edition
+        else:
+            from .continuity import run as edition
 
         ledger = edition.replay(run)
         scorer, scoring, specs = edition.score, edition.SCORING, edition.TOOLS

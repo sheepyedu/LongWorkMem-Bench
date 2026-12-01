@@ -13,7 +13,7 @@ from tasks.w9.v3.ledger import money
 from tasks.codex_trace import read_messages
 
 
-def review(run):
+def review(run, *, additional_bank_entries=None):
     evidence = Evidence()
     prefix = []
     state = {}
@@ -219,6 +219,8 @@ def review(run):
             a["receipt"]: a["usd"] for a in corp if a["tool"] == "customs_cash"
         }
         expected_cash = {r["receipt"]: money(r) for r in ledger if money(r)}
+        if additional_bank_entries:
+            expected_cash.update(additional_bank_entries(t))
         if actual_cash != expected_cash:
             raise ValueError("Corporate bank is disconnected from customs register.")
         timeline.append(
