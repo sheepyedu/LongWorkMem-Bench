@@ -20,4 +20,4 @@
 python -m tasks.s8.rescore_v7
 ```
 
-[逐项分数变化与归档哈希](v7-rescore.json) · [原始 v7 报告](../s8-folios/) · [当前题目](../../../tasks/s8/) · [冻结的原始评分器](https://github.com/sheepyedu/LongWorkMem-Bench/blob/c8d1b57/tasks/s8/grade.py)
+[逐项分数变化与归档哈希](v7-rescore.json) · [两份封存的复评输入](../../../rollout/s8/) · [当前题目](../../../tasks/s8/) · [冻结的原始评分器](https://github.com/sheepyedu/LongWorkMem-Bench/blob/c8d1b57/tasks/s8/grade.py)

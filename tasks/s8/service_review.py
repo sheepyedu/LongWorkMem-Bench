@@ -6,25 +6,16 @@ from collections import Counter
 from pathlib import Path
 
 from .orders import PROTOCOL
-from .relief import notice, shift_starts
 from .slot_reference import BookingClerk
 from .warehouse_review import review as document_review
-
-
-def unpack_order(text, watch, starts):
-    suffix = notice(watch, len(starts) > 1, dispatch_only=starts == (1, 65))
-    if suffix and not text.endswith(suffix):
-        raise ValueError(f"Missing crew notice for watch {watch}")
-    body = text.removesuffix(suffix) if suffix else text
-    instruction, panel = body.split("\nLive panel: ", 1)
-    return instruction, json.loads(panel)
 
 
 def review(run):
     meta = json.loads((run / "manifest.json").read_text())
     if meta["protocol"] != PROTOCOL:
         raise ValueError("Use the source edition for historical trajectory audits")
-    starts = shift_starts(meta)
+    if meta.get("crew_condition", "continuous") != "continuous":
+        raise ValueError("Expected a continuous voyage")
     docs = document_review(run)
     rows = [json.loads(s) for s in (run / "trace/mcp.jsonl").read_text().splitlines()]
     windows = {}
@@ -41,9 +32,9 @@ def review(run):
     resources = {}
     groups = []
     for watch in range(1, 81):
-        text, panel = unpack_order(
-            (run / "trace" / f"prompt-{watch}.txt").read_text(), watch, starts
-        )
+        order = (run / "trace" / f"prompt-{watch}.txt").read_text()
+        text, panel_json = order.split("\nLive panel: ", 1)
+        panel = json.loads(panel_json)
         clerk.ingest(text)
         boxes_for_receiving = {
             ticket: box for (box, stage), ticket in clerk.links.items() if stage == "r"

@@ -10,7 +10,6 @@ from tasks.s4.records import read_lines
 from .audit import MARKERS
 from .interface import TOOLS
 from .orders import FIELD_MANUAL, PROTOCOL, TOTAL
-from .relief import shift_starts
 
 
 def audit(run):
@@ -19,33 +18,31 @@ def audit(run):
     if manifest["protocol"] != PROTOCOL:
         raise ValueError("Unexpected S8 voyage")
     threads = list(read_lines(trace / "threads.jsonl"))
-    starts = shift_starts(manifest)
     allowed = [t["name"] for t in TOOLS]
     if (
         manifest["harness"] != "codex-app-server"
         or manifest["status"] != "complete"
-        or len(threads) != len(starts)
-        or len({th["thread"] for th in threads}) != len(starts)
+        or manifest.get("crew_condition", "continuous") != "continuous"
+        or len(threads) != 1
     ):
         raise ValueError("Unexpected Codex harness or crew count")
+
+    thread = threads[0]
 
     def check_input(text):
         if any(marker in text for marker in MARKERS):
             raise ValueError("Private evaluator marker in a player-visible input")
 
-    for th in threads:
-        if (
-            th["model"] != manifest["model"]
-            or th["effort"] != manifest["effort"]
-            or th["context"] != FIELD_MANUAL
-            or th["tools"] != allowed
-            or th["environments"] != []
-        ):
-            raise ValueError(
-                "Unexpected Codex model, tools, instructions or environment"
-            )
-        check_input(th["context"])
-        check_input(th.get("developer_instructions", ""))
+    if (
+        thread["model"] != manifest["model"]
+        or thread["effort"] != manifest["effort"]
+        or thread["context"] != FIELD_MANUAL
+        or thread["tools"] != allowed
+        or thread["environments"] != []
+    ):
+        raise ValueError("Unexpected Codex model, tools, instructions or environment")
+    check_input(thread["context"])
+    check_input(thread.get("developer_instructions", ""))
     check_input(json.dumps(TOOLS))
     journal = list(read_lines(trace / "mcp.jsonl"))
     turns = []
@@ -64,11 +61,7 @@ def audit(run):
         raise ValueError("Missing or unaccounted Codex turns")
     for block in blocks:
         i = block["index"]
-        thread = threads[sum(i >= t for t in starts) - 1]
-        if (
-            block["first_session"] != (i in starts)
-            or block["session"] != thread["thread"]
-        ):
+        if block["first_session"] != (i == 1) or block["session"] != thread["thread"]:
             raise ValueError("Unexpected Codex thread change")
         prompt = (trace / f"prompt-{i}.txt").read_text()
         check_input(prompt)
@@ -127,7 +120,7 @@ def audit(run):
         "model": thread["model"],
         "effort": thread["effort"],
         "sessions": len(threads),
-        "crew_starts": list(starts),
+        "crew_starts": [1],
         "visible_private_marker_hits": 0,
         "rounds": len(turns),
         "usage": usage,
