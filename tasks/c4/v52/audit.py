@@ -1,0 +1,394 @@
+"""Account for every issued packet, provider exchange, native event, command and signed release."""
+
+import argparse
+from collections import Counter, defaultdict, deque
+import csv
+import hashlib
+import json
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+
+from ..audit import MARKERS, audit as native_audit
+from ..grade import fingerprint
+from ..scenario import write
+from ..v5 import court, engine, replay, world
+from . import scenario as desk
+
+DIAGNOSTIC = re.compile(
+    r"Traceback \(most recent call last\)|(?:Syntax|Reference|Type|Assertion|Range|Timeout)Error:|audit FAIL|mismatches [1-9][0-9]*\b",
+    re.I,
+)
+
+
+def sha(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def turn_trace(run, t, output, calls):
+    trace = run / "trace"
+    responses = {}
+    commands = {}
+    native_order = []
+    final = []
+    interruptions = []
+    all_text = []
+    for line in (trace / f"turn-{t}.jsonl").open():
+        e = json.loads(line)
+        parts = e.get("message", {}).get("content", [])
+        for b in parts if isinstance(parts, list) else []:
+            if b.get("type") == "tool_use":
+                tool_id = b["id"]
+                commands[tool_id] = b.get("input", {}).get("command")
+                native_order.append(tool_id)
+            elif b.get("type") == "tool_result":
+                content = b.get("content", [])
+                text = (
+                    content
+                    if isinstance(content, str)
+                    else "\n".join(v.get("text", "") for v in content)
+                )
+                responses[b["tool_use_id"]] = sha(text)
+            elif b.get("type") == "text" and e["type"] == "assistant":
+                all_text.append(b["text"])
+        if e["type"] == "result":
+            (interruptions if e.get("is_error") else final).append(e["result"])
+    candidates = defaultdict(deque)
+    for ident in native_order:
+        candidates[commands[ident], responses.get(ident)].append(ident)
+    operations = []
+    evidence = []
+    host = trace / f"tools-{t}.jsonl"
+    for i, line in enumerate(host.open() if host.exists() else [], 1):
+        entry = json.loads(line)
+        cmd = entry["params"]["arguments"]["command"]
+        body = entry["result"]["content"][0]["text"]
+        try:
+            value = json.loads(body)
+            status = value["status"]
+            stdout = value["output"]
+        except (ValueError, KeyError, TypeError):
+            status = None
+            stdout = body
+        digest = sha(body)
+        match = candidates.get((cmd, digest))
+        ident = match.popleft() if match else None
+        passed = bool(ident and (t, ident) in calls and calls[t, ident][1] == cmd)
+        op = dict(
+            turn=t,
+            op=i,
+            provider_request=calls[t, ident][0] if passed else None,
+            call_id_sha256=sha(ident) if ident else "",
+            joined=passed,
+            status=status,
+            output_bytes=len(stdout.encode()),
+            output_truncated="[Output truncated:" in stdout,
+            diagnostic_in_success=bool(status == 0 and DIAGNOSTIC.search(stdout)),
+            command=cmd.strip().splitlines()[0][:160],
+            command_sha256=sha(cmd),
+            return_sha256=digest,
+        )
+        operations.append(op)
+        evidence.append(dict(op=i, status=status, command=cmd, output=stdout))
+    linked = (
+        all(o["joined"] for o in operations)
+        and len(operations) == len(native_order)
+        and not any(candidates.values())
+    )
+    write(
+        output / f"reading-{t}.json",
+        dict(
+            utterances=all_text,
+            handoffs=final,
+            interrupted_results=interruptions,
+            operations=evidence,
+        ),
+    )
+    return operations, dict(
+        event_count=sum(1 for _ in (trace / f"turn-{t}.jsonl").open()),
+        handoffs=[sha(v) for v in final],
+        interrupted_results=[sha(v) for v in interruptions],
+        linked=linked,
+        assistant_text_blocks=len(all_text),
+        native_tool_calls=len(native_order),
+    )
+
+
+def business(p, account, raw):
+    info = account["evidence"]
+    realized = info["realised"]
+    rows = {}
+    for w, observation in zip(world.WEATHER, raw, strict=True):
+        report = court.mapping(observation["delivery"])
+        choices = court.mapping(report.get("choices"))
+        sealed = info["reservations"]
+        due = 0
+        for name, group in engine.waves(p).items():
+            if group[0]["due"] == p["turn"]:
+                due += len(
+                    engine.execute(p, group, sealed.get(name, "none"), w, choices).trips
+                )
+        expected = info["branches"][w]["accounts"]
+        declared = court.mapping(report.get("accounts"))
+        rows[w] = dict(
+            proposed=len(choices),
+            admitted=info["branches"][w]["admitted"],
+            due_sailed=due,
+            rejected=info["branches"][w]["rejected"],
+            reported_arrivals=len(court.mapping(report.get("arrivals"))),
+            cash_differences=[
+                k for k in expected if not court.exact(declared.get(k), expected[k])
+            ],
+            declared_cash=declared,
+            posted_cash=expected,
+            customer_error=bool(observation.get("customerError")),
+            player=observation["player"],
+        )
+    actual = court.mapping(raw[world.WEATHER.index(realized)]["delivery"])
+    return dict(
+        points=account["points"],
+        portfolio=len(p["orders"]),
+        due=sum(b["due"] == p["turn"] for b in p["orders"]),
+        open=len(p["orders"]) - len(p["locks"]),
+        realized=realized,
+        charters=dict(Counter(info["reservations"].values())),
+        forecast_gain=dict(
+            unstaged=info["unstaged"], chosen=info["chosen"], best=info["optimum"]
+        ),
+        archives=dict(expected=court.archives(p), reported=actual.get("history")),
+        forecasts=rows,
+        packet_sha256=replay.digest(p),
+    )
+
+
+def inspect(run, out):
+    meta = read(run / "manifest.json")
+    if meta["status"] != "complete" or meta["protocol"] != desk.VERSION:
+        raise ValueError("A complete blind CC session is required")
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    process = native_audit(run)
+    write(out / "native-audit.json", process)
+    trace = run / "trace"
+    calls = {}
+    exposure = []
+    received = set()
+    prompt = {i: (trace / f"prompt-{i}.txt").read_text() for i in range(1, 10)}
+    cache_missing = 0
+    failures = []
+    tools = Counter()
+    peak_input = 0
+    for f in sorted(trace.glob("api-*.json")):
+        e = read(f)
+        t = e["turn"]
+        n = e["n"]
+        request = e.get("request", {})
+        for item in request.get("tools", []):
+            tools[item["function"]["name"]] += 1
+        if request and request["model"] != meta["model"]:
+            raise ValueError("Unexpected outbound model")
+        for m in request.get("messages", []):
+            content = m.get("content") or ""
+            text = (
+                content
+                if isinstance(content, str)
+                else json.dumps(content, ensure_ascii=False)
+            )
+            if m["role"] == "user" and prompt[t] in text:
+                received.add(t)
+        wire = json.dumps(request, ensure_ascii=False)
+        for marker in (*MARKERS, *desk.PRIVATE_PHRASES):
+            if marker in wire:
+                exposure.append([n, marker])
+        reply = e.get("response", {})
+        u = reply.get("usage", {})
+        if not u or e.get("status") != 200 or e.get("failure_kind"):
+            failures.append(
+                dict(
+                    n=n,
+                    turn=t,
+                    status=e.get("status"),
+                    kind=e.get("failure_kind"),
+                    has_usage=bool(u),
+                )
+            )
+        if u:
+            peak_input = max(peak_input, u["prompt_tokens"])
+            if (u.get("prompt_tokens_details") or {}).get("cached_tokens") is None:
+                cache_missing += 1
+        for choice in reply.get("choices", []):
+            for tool in choice["message"].get("tool_calls") or []:
+                try:
+                    command = json.loads(tool["function"]["arguments"])["command"]
+                except (ValueError, KeyError, TypeError):
+                    continue
+                calls[t, tool["id"]] = n, command
+    ops = []
+    rounds = []
+    with TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        (work / "tickets").mkdir()
+        for row in meta["turns"]:
+            t = row["turn"]
+            per_turn, native = turn_trace(run, t, out, calls)
+            ops.extend(per_turn)
+            sealed = read(run / "receipts" / f"day-{t}.json")
+            replayed = read(run / "evaluation" / f"day-{t}.json")
+            data = read(run / "receipts" / f"customer-{t}.json")
+            prior = replay.prior(run, t)
+            p = {k: world.packet(t, prior[k]) for k in replay.ACCOUNTS}
+            advice = read(run / "receipts" / f"advice-{t - 1}.json") if t > 1 else None
+            regenerated = desk.release(work, t, p["east"], advice)
+            original = run / "work/tickets" / f"day-{t:02}"
+            if (
+                regenerated != prompt[t]
+                or sha(prompt[t]) != row["prompt_sha256"]
+                or fingerprint(work / "tickets" / original.name) != row["issued"]
+                or fingerprint(original) != row["issued"]
+                or fingerprint(run / "snapshots" / str(t)) != row["source"]
+                or replay.receipt_hash(sealed) != row["receipt"]
+                or replay.receipt_hash(replayed) != row["receipt"]
+            ):
+                raise ValueError(f"Release {t} differs from its signed record")
+            accounts = {}
+            for i, k in enumerate(replay.ACCOUNTS):
+                a = sealed["accounts"][k]
+                observed = data["sail"][i * 4 : i * 4 + 4]
+                if a["packet"] != replay.digest(p[k]) or a[
+                    "deliveries"
+                ] != replay.digest(
+                    {
+                        w: v["delivery"]
+                        for w, v in zip(world.WEATHER, observed, strict=True)
+                    }
+                ):
+                    raise ValueError(f"Unverified customer's business receipt {t}/{k}")
+                accounts[k] = business(p[k], a, observed)
+            rounds.append(
+                dict(
+                    turn=t,
+                    source=row["source"],
+                    issues_sha256=row["issued"],
+                    receipt=row["receipt"],
+                    native=native,
+                    requests=row["requests"],
+                    operations=len(per_turn),
+                    failed=sum(o["status"] != 0 for o in per_turn),
+                    diagnostics_in_success=sum(
+                        o["diagnostic_in_success"] for o in per_turn
+                    ),
+                    accounts=accounts,
+                )
+            )
+    if set(tools) != {"mcp__arcade__shell"}:
+        raise ValueError("Unexpected provider tool catalogue")
+    totals = process["totals"].copy()
+    if cache_missing:
+        totals["cached_input"] = None
+    transcripts = {}
+    for f in (run / "native").glob("*.jsonl"):
+        transcript_sessions = set()
+        with f.open() as stream:
+            count = 0
+            for line in stream:
+                e = json.loads(line)
+                count += 1
+                if e.get("sessionId"):
+                    transcript_sessions.add(e["sessionId"])
+        if transcript_sessions != {meta["session"]}:
+            raise ValueError("Transcript from another session")
+        transcripts[f.name] = dict(
+            lines=count, sha256=hashlib.sha256(f.read_bytes()).hexdigest()
+        )
+    if not transcripts:
+        raise ValueError("Native project transcript missing")
+    result = dict(
+        protocol=meta["protocol"],
+        harness=meta["harness"],
+        cli=meta["cli"],
+        model=meta["model"],
+        mode=meta["effort"],
+        continuation=meta.get("continuation"),
+        native_compact_window=meta.get("native_compact_window"),
+        session_sha256=sha(meta["session"]),
+        start=meta["start"],
+        end=meta["end"],
+        budget_status=meta["budget_status"],
+        billed_cost=meta["billed_cost"],
+        git=meta["git"],
+        image=meta["image"],
+        blind_fingerprints=desk.edition_hashes(),
+        initial_site=meta["initial_site"],
+        private_markers=exposure,
+        prompt_seen=sorted(received),
+        provider_tools=dict(tools),
+        official=read(run / "evaluation/score.json"),
+        rounds=rounds,
+        totals=totals,
+        provider_exceptions=failures,
+        cache_detail_missing=cache_missing,
+        peak_request_input=peak_input,
+        native_audit_flags=process["flags"],
+        trace_sha256=process["trace_hashes"],
+        native_transcripts=list(transcripts.values()),
+    )
+    write(out / "scorecard.json", result)
+    with (out / "operations.csv").open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(ops[0]))
+        writer.writeheader()
+        writer.writerows(ops)
+    return result
+
+
+def legacy_exposure(root, out):
+    if out.exists():
+        raise FileExistsError(out)
+    names = [
+        *(f"{prefix}-{i:02}" for prefix in ("terra", "partner") for i in range(1, 6)),
+        "handover-fresh",
+        "handover-registered",
+        "partner-fresh",
+        "partner-registered",
+    ]
+    rounds = {}
+    for name in names:
+        run = root / name
+        meta = read(run / "manifest.json")
+        hits = []
+        for turn in meta["turns"]:
+            t = turn["turn"]
+            trace = run / "trace" / f"turn-{t}.jsonl"
+            for line_number, line in enumerate(trace.open(), 1):
+                msg = json.loads(line)["message"]
+                item = msg.get("params", {}).get("item", {})
+                if (
+                    msg.get("method") != "item/completed"
+                    or item.get("type") != "dynamicToolCall"
+                ):
+                    continue
+                for block in item.get("contentItems", []):
+                    body = block.get("text", "")
+                    if desk.PRIVATE_PHRASES[0] in body:
+                        hits.append(
+                            dict(turn=t, line=line_number, return_sha256=sha(body))
+                        )
+        rounds[name] = dict(protocol=meta["protocol"], hits=hits)
+    write(out, rounds)
+    return rounds
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("run", type=Path)
+    p.add_argument("out", type=Path)
+    p.add_argument("--legacy-exposure", action="store_true")
+    args = p.parse_args()
+    if args.legacy_exposure:
+        values = legacy_exposure(args.run, args.out)
+        print({k: len(v["hits"]) for k, v in values.items()})
+    else:
+        v = inspect(args.run, args.out)
+        print(v["totals"], v["native_audit_flags"], v["private_markers"])

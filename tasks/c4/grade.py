@@ -135,11 +135,17 @@ def grade(run, out, scoring=None):
     from .v52 import scenario as blind
     editions = {d.VERSION: d for d in (blind, partner, crossport)}
     if manifest["protocol"] in editions:
-        if scoring not in (None, "5.0"):
-            raise ValueError("Crossport requires score edition 5.0")
+        if scoring not in (None, "5.0", "5.1"):
+            raise ValueError("Unsupported Crossport scoring edition")
         desk = editions[manifest["protocol"]]
         if any(manifest.get(key) != value for key, value in desk.edition_hashes().items()):
             raise ValueError("Crossport material or evaluator fingerprint differs from the frozen edition")
+        if scoring == "5.1":
+            if desk is crossport:
+                raise ValueError("Player review requires original customer returns from material 5.1 or 5.2")
+            from .v52 import review as players
+
+            return players.grade(run, out, manifest)
         if manifest.get("condition") in ("fresh-handover", "verified-register"):
             from .v5.handover import review
 
@@ -297,7 +303,7 @@ if __name__ == "__main__":
     p.add_argument("run", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument(
-        "--scoring", choices=["1.0", "1.1", *DISPATCH_REVIEWS, "5.0"]
+        "--scoring", choices=["1.0", "1.1", *DISPATCH_REVIEWS, "5.0", "5.1"]
     )
     a = p.parse_args()
     print(json.dumps(grade(a.run.resolve(), a.out.resolve(), a.scoring), indent=2))
