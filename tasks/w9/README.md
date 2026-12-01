@@ -1,6 +1,6 @@
 # W9 · Northstar Holdings
 
-**Current edition.** [W9 v3 · Duty settlement and portfolio restructuring](v3/) extends the nine-desk office to 72 entries across six product families and 1,066 staged documents. Use the v3 entry point for new runs.
+**Current edition.** [W9 v4 · Clearing and restructuring](v4/) adds three binding clearing cuts, creditor succession, shared guarantees and path-dependent restructuring to the 72-entry fiscal office. [W9 v3](v3/) retains the previous business and scoring contract.
 
 ## Prior edition v2.2
 
