@@ -206,11 +206,25 @@ def run(dest, provider, prior=None, compact_window=None):
                     if turn > 1
                     else None
                 )
-                prompt = desk.release(
-                    work, turn, desk.packet(turn, states["east"]), advice
-                )
-                (trace / f"prompt-{turn}.txt").write_text(prompt)
+                recovering = bool(prior and turn == 1)
                 day = work / "tickets" / f"day-{turn:02}"
+                packet = desk.packet(turn, states["east"])
+                if recovering:
+                    with TemporaryDirectory() as temp:
+                        fresh = Path(temp)
+                        (fresh / "tickets").mkdir()
+                        prompt = desk.release(fresh, turn, packet, advice)
+                        if (
+                            fingerprint(fresh / "tickets" / day.name)
+                            != fingerprint(day)
+                            or prompt != (trace / f"prompt-{turn}.txt").read_text()
+                        ):
+                            raise ValueError(
+                                "Original opening ticket changed before continuation"
+                            )
+                else:
+                    prompt = desk.release(work, turn, packet, advice)
+                    (trace / f"prompt-{turn}.txt").write_text(prompt)
                 issued = fingerprint(day)
                 env = {
                     "PYTHONPATH": str(desk.HERE.parents[2]),
@@ -236,7 +250,6 @@ def run(dest, provider, prior=None, compact_window=None):
                         }
                     }
                 }
-                recovering = bool(prior and turn == 1)
                 with resumed_trace(trace, turn) if recovering else nullcontext():
                     calls = run_claude(
                         dest,
