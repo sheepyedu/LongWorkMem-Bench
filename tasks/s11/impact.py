@@ -156,6 +156,7 @@ def measure(seed=SEED, root=None):
             gaps = []
             diff = []
             fail = []
+            loses_credit = gains_credit = False
             for n, item in enumerate(items):
                 j, d, tray, reservation, filing = item
                 if "ticket" in row and t.by_name[row["ticket"]]["block"] != j["block"]:
@@ -178,8 +179,12 @@ def measure(seed=SEED, root=None):
                     dimensions.add("main remedy or station")
                 if prior[4:] != sig[4:]:
                     dimensions.add("protective officer or station")
-                if substantive_outcomes(sig, item, base) != original_outcomes[n]:
+                alternative = substantive_outcomes(sig, item, base)
+                baseline = original_outcomes[n]
+                if alternative != baseline:
                     fail.append(j["ticket"])
+                    loses_credit |= any(a and not b for a, b in zip(baseline, alternative))
+                    gains_credit |= any(b and not a for a, b in zip(baseline, alternative))
             nt = len(enc.encode_ordinary(packed(row)))
             s = stats[kind]
             s["rows"] += 1
@@ -194,10 +199,13 @@ def measure(seed=SEED, root=None):
                 dict(
                     path=p,
                     row=idx,
+                    row_tokens=nt,
                     changed_hearings=diff,
                     dimensions=sorted(dimensions),
                     longest_issue_to_hearing_gap=max(gaps, default=0),
                     changed_physical_outcomes=fail,
+                    withdrawal_removes_earned_credit=loses_credit,
+                    withdrawal_makes_a_failed_component_valid=gains_credit,
                 )
             )
     return dict(
@@ -212,6 +220,21 @@ def measure(seed=SEED, root=None):
         ),
         rows_with_issue_to_affected_hearing_gap_at_least_28=sum(
             e["longest_issue_to_hearing_gap"] >= 28 for e in details
+        ),
+        issue_to_hearing_by_minimum_gap={
+            str(gap): {
+                "rows": sum(r["longest_issue_to_hearing_gap"] >= gap for r in details),
+                "whole_row_tokens": sum(
+                    r["row_tokens"] for r in details if r["longest_issue_to_hearing_gap"] >= gap
+                ),
+            }
+            for gap in (14, 28, 42, 56, 70)
+        },
+        rows_removing_earned_credit=sum(
+            r["withdrawal_removes_earned_credit"] for r in details
+        ),
+        rows_making_a_failed_component_valid=sum(
+            r["withdrawal_makes_a_failed_component_valid"] for r in details
         ),
         rows=details,
     )
