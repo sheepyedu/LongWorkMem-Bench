@@ -9,7 +9,7 @@ from tasks.w1.office import shell
 from . import scenario as s
 
 
-def check(base, edition="1"):
+def check(base, edition="5.4"):
     if edition == "5.4":
         from .v54 import scenario as desk
     elif edition == "5.3":
@@ -111,6 +111,6 @@ arcade-browser scratch/smoke.cjs"""
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("shared", type=Path)
-    parser.add_argument("--edition", choices=("1", "2", "2.1", "3", "3.1", "4", "5", "5.1", "5.2", "5.3", "5.4"), default="1")
+    parser.add_argument("--edition", choices=("1", "2", "2.1", "3", "3.1", "4", "5", "5.1", "5.2", "5.3", "5.4"), default="5.4")
     args = parser.parse_args()
     print(check(args.shared.resolve(), args.edition))

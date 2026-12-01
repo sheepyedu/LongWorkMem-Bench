@@ -30,14 +30,14 @@ npm pack --pack-destination "$build" playwright-core@1.58.2 typescript@5.9.3
 cp tasks/c4/Dockerfile tasks/c4/browser.cjs "$build/"
 docker build -t longworkmem-c4:tide-1 "$build"
 python -m unittest tasks.c4.tests.test_desk
-python -m tasks.c4.preflight /absolute/path/shared-scratch
+python -m tasks.c4.preflight /absolute/path/shared-scratch --edition 1
 python -m tasks.c4.controls /absolute/path/control-gold reference
 python -m tasks.c4.controls /absolute/path/control-blank blank
 python -m tasks.c4.controls /absolute/path/control-policy global-rollback
 python -m tasks.c4.controls /absolute/path/control-pretty pretty-json
 python -m tasks.c4.controls /absolute/path/control-claim claimed-victory
 python -m tasks.c4.controls /absolute/path/control-malformed corrupt-slot
-python -m tasks.c4.run /absolute/path/fresh-run
+python -m tasks.c4.run /absolute/path/fresh-run --edition 1
 python -m tasks.c4.grade /absolute/path/fresh-run /absolute/path/fresh-review
 python -m tasks.c4.audit /absolute/path/fresh-run /absolute/path/private-operation-review.json
 ```
