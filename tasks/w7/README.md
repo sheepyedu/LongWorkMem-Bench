@@ -4,7 +4,7 @@ Development instance 17217/A. A controller works twelve weekly windows at Plant 
 
 ## Run from the repository root
 
-Install Python 3.12 and the packages in tasks/w7/requirements.txt. Build the W1 office image and select its Docker socket via DOCKER_HOST. Use a new directory on a volume writable by the container. ARK_API_KEY is read only on the host. The live runner uses the W1 gateway for deepseek-v4-1-flash-261017. No model request budget is imposed.
+Install Python 3.12 and the packages in tasks/w7/requirements.txt. Build the W1 office image and select its Docker socket via DOCKER_HOST. Use a new directory on a volume shared with the Docker VM and writable by the container. For calibration and grading, the parent of each run must also be visible inside the VM because workbook replay stages its inputs there. ARK_API_KEY is read only on the host. The live runner uses the W1 gateway for deepseek-v4-1-flash-261017. No model request budget is imposed.
 
 ```sh
 python -m tasks.w7.run preview /shared/meridian-preview --through 5
