@@ -7,3 +7,5 @@ The model correctly served the three exposed accounts in shift five and recogniz
 All 587 Claude events and 216 upstream request records were reviewed. All 267 tool calls had paired results. Each of 32 receipt references in assistant text had an issued receipt by that shift. The host recorded native context compaction in shifts three, seven and eleven. The audit found no grader markers in the requests. The participant mount contained only the office drive. Raw messages, outputs and gateway records remain on the experiment host.
 
 See the [construction TODO](../../tasks/w7/TODO.md) for the dev5 continuation, final corpus checks and frozen-edition blind evaluation.
+
+The [dev8 five-policy calibration](dev8-calibration.json) records the scores, group breakdowns and profit anchors from a complete control run with Docker workbook replay. The reference clerk scored 100. The second blind run uses dev5 and has no published final score.
