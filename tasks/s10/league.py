@@ -32,7 +32,10 @@ def matchings(names):
 
 
 class League:
-    def __init__(self, seed=SEED, notes=True):
+    def __init__(self, seed=SEED, notes=True, edition=EDITION):
+        if edition not in (EDITION, PREVIOUS_EDITION):
+            raise ValueError("Unknown tournament edition")
+        self.edition = edition
         self.seed = seed
         self.reserves = ReserveLeague(seed)
         self.notes_enabled = notes
@@ -215,6 +218,9 @@ class League:
 
     def packet(self):
         p = self.seats["You"]
+        relay = self.reserves.panel()
+        if self.edition == EDITION and self.game == 3:
+            relay["order_status"] = self.reserve_status()
         return dict(
             game=self.game,
             round=self.round,
@@ -235,7 +241,7 @@ class League:
             new_archives=self.new_paths[:],
             notebook_available=self.notes_enabled,
             captain_hp_cap=65,
-            reserve_relay=self.reserves.panel(),
+            reserve_relay=relay,
             notices={
                 k: self.files[k]
                 for k in self.new_paths
@@ -247,6 +253,9 @@ class League:
             archive_reads_remaining=4 - self.reads,
             locked=self.locked,
         )
+
+    def reserve_status(self):
+        return "registered" if self.reserves.pending is not None else "unsubmitted"
 
     def tool(self, name, args):
         try:
@@ -302,9 +311,21 @@ class League:
                 if op == "read":
                     require(key in self.book, "Unknown note.")
                     return dict(text=self.book[key])
-                require(
-                    op == "write" and 0 < len(key) <= 100, "Use write with a note name."
-                )
+                if self.edition == EDITION:
+                    require(
+                        op in ("write", "append") and 0 < len(key) <= 100,
+                        "Use write or append with a note name.",
+                    )
+                    require("text" in args, "Supply text; use read to retrieve a note.")
+                    if op == "append":
+                        require(bool(value), "Supply nonempty text to append.")
+                        prior = self.book.get(key, "")
+                        value = prior + "\n" + value if prior else value
+                else:
+                    require(
+                        op == "write" and 0 < len(key) <= 100,
+                        "Use write with a note name.",
+                    )
                 self.book[key] = value
                 return dict(saved=key)
             if name == "reserve":
@@ -378,7 +399,10 @@ class League:
                 except OrderError as exc:
                     receipts.append(dict(index=i, error=str(exc)))
                     break
-            return dict(receipts=receipts, self=self.roster(p))
+            result = dict(receipts=receipts, self=self.roster(p))
+            if self.game == 3 and self.edition == EDITION:
+                result["reserve_order_status"] = self.reserve_status()
+            return result
         except OrderError as exc:
             return dict(error=str(exc))
 
@@ -530,8 +554,8 @@ class League:
             )
         ]
         reserve = self.reserves.settle()
-        if reserve and not player["out"]:
-            player["gold"] += reserve["earned_gold"]
+        credited = reserve["earned_gold"] if reserve and not player["out"] else 0
+        player["gold"] += credited
         self.last = dict(
             fixture=actual["seats"] if actual else [],
             winner=actual["fight"]["winner"] if actual else None,
@@ -551,7 +575,11 @@ class League:
             eliminated=eliminated,
         )
         if reserve:
-            self.last["reserve_result"] = reserve
+            self.last["reserve_result"] = (
+                self.reserves.receipt(reserve, credited)
+                if self.edition == EDITION
+                else reserve
+            )
         if actual:
             detail = next(
                 (

@@ -12,7 +12,7 @@ Each window opens at the preparation desk. Newly released paths are listed once.
 | `scout` | Two live rival snapshots per preparation window |
 | `archive` | List released paths or read four files per window; opening manuals are free |
 | `prep` | Buy, sell, refresh, buy XP, deploy, bench, swap, forge/equip or choose an offer. Read the receipt and continue trading. A rejected order stops its batch after the last successful order. |
-| `notes` | Private named notebook, continuously available in the official run |
+| `notes` | Read, append or replace a named entry. Supply text for edits. The notebook persists in the continuous seat |
 | `reserve` | Deploy the travelling squad in G3. Use the G1 qualifying track, its scoped G2 refit, the G3 arena orientation, and raw equipment telemetry. Orders stay revisable until the board locks. |
 | `ready` | Lock the board, resolve the eight seats, return eliminated inventory and archive the fights. Ending a user turn also locks outstanding orders. |
 
@@ -23,10 +23,10 @@ The shared draft has 42 champions, 12 traits and 28 recipes. Showcased cards res
 From the repository root with Python 3.12+, Docker and a logged-in native Codex CLI:
 
 ```sh
-docker build -t longworkmem-apex:3.1 tasks/s10
+docker build -t longworkmem-apex:3.2 tasks/s10
 S10_DOCKER_TEST=1 python3 -m unittest discover -v -s tasks/s10/tests -t .
 python3 -m tasks.s10.controls /tmp/apex-calibration.json --seeds 30
-batch=rollout/s10/invitational-v2
+batch=rollout/s10/edition3.2
 python3 -m tasks.s10.run "$batch/continuous"
 python3 -m tasks.s10.run "$batch/no-notes" --condition no-notes
 python3 -m tasks.s10.run "$batch/summary" --condition summary --source "$batch/continuous"
@@ -59,15 +59,17 @@ Edition 3 preserves the three regular games and adds eight finals reserve fixtur
 With Claude Code on PATH, a Docker image built above, and the Ark credential available to the host:
 
 ```sh
-python3 -m tasks.s10.claude rollout/s10/edition3.1/deepseek-cc
-python3 -m tasks.s10.replay rollout/s10/edition3.1/deepseek-cc
-python3 -m tasks.s10.claude_audit rollout/s10/edition3.1/deepseek-cc
+python3 -m tasks.s10.claude rollout/s10/edition3.2/deepseek-cc
+python3 -m tasks.s10.replay rollout/s10/edition3.2/deepseek-cc
+python3 -m tasks.s10.claude_audit rollout/s10/edition3.2/deepseek-cc
 ```
 
 The CC configuration requests a 100,000-token native compaction window at 65% for this diagnostic run. Compaction is recorded from actual native boundaries and checked against subsequent provider inputs. The CLI owns the session. The upstream receives seven seat tools through the existing Ark Chat Completions adapter in direct-response mode. A host credential command is supported via `--provider-command` followed by argv; it reads one provider JSON request on stdin and writes the unmodified response on stdout. The released edition-2 Terra bundles reproduce at commit `77c333a`. Cross-edition grades measure different workloads.
 
 
-The full model validation and its cold finals ran with the edition-3.1 opening briefing. The current `receipt-key-1` briefing adds the exact order of the contact and stopped vectors and an explicit qualifying/finals tick distinction. The game, score and replay packets are identical. There is an independent, unscored native readback for that wording. [Full results and validation boundaries](../../rollout/s10/edition3-results.md)
+Edition 3.2 names the two contact lanes in the settlement. Each lane exposes the submitted file, actual contact file and stopped waves. The receipt reports the total, gross award and gold actually credited. The final preparation packet and successful prep calls show whether there is a registered reserve order. Closing without one still yields zero reserve waves. The notebook supports appending an observation to a named note; omitting text from an edit returns an error. The host audit reports orders submitted, waves stopped across all venues and the stop rate on submitted orders. A seat submitting nothing has no conditional rate.
+
+The full DeepSeek and cold runs used edition 3.1. Both original bundles replay under their recorded edition. Applying their actions to 3.2 reproduces all 14 scores and all eight venue outcomes for each seat. The continuous seat stopped 26/80 available waves (26/50 on its five submitted orders); cold stopped 31/80 and submitted all eight orders. These are frozen-action comparisons. New model behavior with the revised interface has not been measured. [Original runs and audit](../../rollout/s10/edition3-results.md)
 
 Use `--takeover-from SOURCE` on the Claude launcher to replay the matching continuous run through G2.R8, clear the notebook and start a fresh Claude session. The public opening packet must match at G3.R1. The native smoke test requires a local Claude CLI and uses an offline synthetic provider:
 

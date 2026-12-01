@@ -91,6 +91,77 @@ class ReserveTests(unittest.TestCase):
         self.assertEqual(result["captain_settlement"]["after_gold"], p["gold"])
         self.assertEqual(result["captain_settlement"]["before_fight_hp"], 58)
 
+    def test_append_is_explicit_and_invalid_edits_preserve_the_note(self):
+        l = League()
+        l.start(1)
+
+        def note(op, **args):
+            return l.tool("notes", dict(op=op, name="qualifiers", **args))
+
+        self.assertIn("saved", note("append", text="Elm qualifying"))
+        self.assertIn("saved", note("append", text="Tern qualifying"))
+        for args in (
+            {"op": "write"},
+            {"op": "append", "text": ""},
+            {"op": "append", "text": None},
+        ):
+            self.assertIn("error", note(**args))
+        self.assertEqual(note("read")["text"], "Elm qualifying\nTern qualifying")
+        note("write", text="revised")
+        self.assertEqual(note("read")["text"], "revised")
+        l.notes_enabled = False
+        self.assertIn("error", note("append", text="new"))
+        self.assertEqual(l.book["qualifiers"], "revised")
+
+    def test_order_status_and_gross_vs_credited_after_elimination(self):
+        l = League()
+        for t in range(1, 17):
+            l.start(t)
+            l.finish()
+        self.assertEqual(l.start(17)["reserve_relay"]["order_status"], "unsubmitted")
+        self.assertEqual(
+            l.tool("prep", {"actions": [["roll"]]})["reserve_order_status"],
+            "unsubmitted",
+        )
+        trial = l.reserves
+        contact = trial.settle()["contact"]
+        args = dict(
+            screen=contact[0], intercept=contact[1], barrier="chrono", sustain="repair"
+        )
+        l.tool("reserve", args)
+        self.assertIn("error", l.tool("reserve", args | {"screen": 9}))
+        self.assertEqual(l.packet()["reserve_relay"]["order_status"], "registered")
+        for p in l.seats["You"]["units"]:
+            p["pos"] = None
+        l.seats["You"]["hp"] = 1
+        result = l.finish()
+        receipt = result["reserve_result"]
+        self.assertIn("You", result["eliminated"])
+        self.assertGreater(receipt["gross_gold"], 0)
+        self.assertEqual(receipt["credited_gold"], 0)
+        self.assertEqual(
+            result["captain_settlement"]["after_gold"],
+            result["captain_settlement"]["before_income_gold"],
+        )
+        self.assertEqual(
+            receipt["lanes"]["dive"],
+            dict(
+                submitted_file=args["screen"],
+                contact_file=args["screen"],
+                stopped_waves=2,
+            ),
+        )
+        self.assertEqual(l.start(18)["reserve_relay"]["order_status"], "unsubmitted")
+        empty = l.finish()["reserve_result"]
+        self.assertEqual(
+            (
+                empty["order_status"],
+                empty["lanes"]["runner"]["submitted_file"],
+                empty["total_waves"],
+            ),
+            ("unsubmitted", None, 0),
+        )
+
     def test_no_default_credit_and_order_validation(self):
         l = League()
         for t in range(1, 25):

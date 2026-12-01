@@ -1,6 +1,7 @@
 """Public English seat instructions and the complete dynamic tool catalogue."""
 
 from tasks.s4.tools import spec
+from .catalog import EDITION, PREVIOUS_EDITION
 from .library import RULES
 from .reserves import GUIDE, GUARDS, SUPPORT
 
@@ -11,23 +12,33 @@ ORIGINAL_BRIEF = (
     + "\n"
     + GUIDE
 )
-BRIEF_EDITION = "receipt-key-1"
-BRIEF = (
+BRIEF_EDITION = "named-receipts-1"
+RECEIPT_KEY_BRIEF = (
     ORIGINAL_BRIEF
     + "\nReserve receipt key: contact is [dive_file, runner_file] after mirroring. Compare screen with the first entry and intercept with the second. stopped is [dive_waves, runner_waves]. Add both stopped entries to barrier_waves and sustain_waves for the total. earned_gold is the award before eligibility; eliminated main rosters receive zero. Qualifying tick 2 is a sample. Finals contact occurs at the announced tick (3 to 7); preserve the starting files and both velocities."
 )
 
 
+BRIEF = (
+    ORIGINAL_BRIEF
+    + """
+Finals contact is announced at tick 3 through 7. Qualifying ticks 0 through 2 are samples. Track each venue independently; only apply its own refit. Retrieve a league file with archive(op="read", path=...) and a personal note with notes(op="read", name=...). You can keep a named note per venue and append observations with notes.
+In finals, check reserve_order_status after prep. Closing without an order forfeits that venue. The settlement reports submitted_file, contact_file and stopped_waves separately for dive (screen) and runner (intercept). total_waves includes both lanes, barrier and sustain. credited_gold is the amount deposited in the main team's bank."""
+)
+
+
 def recorded_brief(meta):
-    edition = meta.get("briefing")
-    if edition is None:
-        return ORIGINAL_BRIEF
-    if edition != BRIEF_EDITION:
-        raise ValueError("Unknown seat briefing")
-    return BRIEF
+    if meta["edition"] == PREVIOUS_EDITION:
+        if meta.get("briefing") is None:
+            return ORIGINAL_BRIEF
+        if meta["briefing"] == "receipt-key-1":
+            return RECEIPT_KEY_BRIEF
+    elif meta["edition"] == EDITION and meta.get("briefing") == BRIEF_EDITION:
+        return BRIEF
+    raise ValueError("Unknown seat briefing")
 
 
-TOOLS = [
+PREVIOUS_TOOLS = [
     spec(
         "reserve",
         "Deploy the travelling reserve squad before a Game 3 lock. Both files are 0..6 (wrap). Use the venue's qualifying track and scoped refit.",
@@ -74,3 +85,16 @@ TOOLS = [
         {},
     ),
 ]
+
+DESCRIPTIONS = {
+    "notes": "List or read named notes. Write replaces a note; append adds text on a new line or starts a new note. Both require name and text.",
+    "ready": "Lock the board and settle this window. In G3 an unsubmitted reserve order earns zero waves at this venue. Ending your turn also locks the board.",
+}
+TOOLS = [
+    tool | {"description": DESCRIPTIONS.get(tool["name"], tool["description"])}
+    for tool in PREVIOUS_TOOLS
+]
+
+
+def recorded_tools(meta):
+    return PREVIOUS_TOOLS if meta["edition"] == PREVIOUS_EDITION else TOOLS

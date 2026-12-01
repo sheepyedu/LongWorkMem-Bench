@@ -136,6 +136,35 @@ class ReserveLeague:
         )
         return {"registered": deepcopy(self.pending), "venue": self.venue}
 
+    @staticmethod
+    def receipt(result, credited):
+        order = result["order"]
+        lanes = {
+            threat: dict(
+                submitted_file=order[action] if order else None,
+                contact_file=result["contact"][i],
+                stopped_waves=result["stopped"][i],
+            )
+            for i, (threat, action) in enumerate(
+                (("dive", "screen"), ("runner", "intercept"))
+            )
+        }
+        return dict(
+            venue=result["venue"],
+            order=deepcopy(order),
+            order_status="registered" if order else "unsubmitted",
+            lanes=lanes,
+            barrier_output=result["barrier_output"],
+            sustain_output=result["sustain_output"],
+            barrier_waves=result["barrier_waves"],
+            sustain_waves=result["sustain_waves"],
+            total_waves=sum(result["stopped"])
+            + result["barrier_waves"]
+            + result["sustain_waves"],
+            gross_gold=result["earned_gold"],
+            credited_gold=credited,
+        )
+
     def settle(self):
         if self.feed["phase"] != "final":
             return None
