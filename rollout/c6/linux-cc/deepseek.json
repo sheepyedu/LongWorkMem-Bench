@@ -1,0 +1,546 @@
+{
+  "material": "harborstore-en/2.1",
+  "scoring": "harborstore-score/linux-1",
+  "score": 43.0,
+  "model": "deepseek-v4-1-flash-261017",
+  "harness": "Claude Code",
+  "native_version": "2.1.160 (Claude Code)",
+  "revision": "7a5e1688c630c3b71a860e945799172c5cf12a14",
+  "image": "sha256:66cdeed51e1fe02b22fb07aa02d3a3975a0f5174d2c3cd6ece6fa42c243d40a5",
+  "checkout_sha256": "e115cae693fa3ea4905dc5923dd275133cbbf48d6d4fd9c075f3b9556bf051cf",
+  "started": "2026-12-01T16:26:31.317685+00:00",
+  "ended": "2026-12-01T23:04:08+00:00",
+  "usage": {
+    "requests": 1195,
+    "input": 528620160,
+    "cached_input": 527757184,
+    "output": 457973,
+    "peak_input": 787163,
+    "missing_usage": 2,
+    "native_compactions": 0
+  },
+  "turns": {
+    "1": {
+      "requests": 54,
+      "host_calls": 53,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "2": {
+      "requests": 50,
+      "host_calls": 50,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "3": {
+      "requests": 17,
+      "host_calls": 17,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "4": {
+      "requests": 511,
+      "host_calls": 510,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "5": {
+      "requests": 15,
+      "host_calls": 15,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "6": {
+      "requests": 14,
+      "host_calls": 14,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "7": {
+      "requests": 116,
+      "host_calls": 116,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "8": {
+      "requests": 418,
+      "host_calls": 417,
+      "compactions": 0,
+      "explicit_submit": false
+    }
+  },
+  "score_rows": [
+    {
+      "shift": 1,
+      "id": "ack_survives",
+      "group": "integrity",
+      "weight": 3,
+      "checks": 18,
+      "fraction": 1.0,
+      "earned": 3.0
+    },
+    {
+      "shift": 1,
+      "id": "atomic_failure",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 56,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 1,
+      "id": "terminal_crc",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 1,
+      "id": "torn_tail",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 2,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 1,
+      "id": "interior_crc",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 2,
+      "id": "snapshot_point",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 64,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 2,
+      "id": "snapshot_range",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 32,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 2,
+      "id": "phantom_exclusion",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 32,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 2,
+      "id": "write_conflict",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 64,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 2,
+      "id": "disjoint_commit",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 32,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 2,
+      "id": "released_snapshot",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 32,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 3,
+      "id": "utc_csv",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 3,
+      "id": "csv_quoting",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 3,
+      "id": "cold_summary",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 4,
+      "id": "online_progress",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 4,
+      "id": "backfill_delta",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 2,
+      "fraction": 0.5,
+      "earned": 1.0
+    },
+    {
+      "shift": 4,
+      "id": "restart_index",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 4,
+      "id": "pinned_compaction",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 0.0,
+      "earned": 0.0
+    },
+    {
+      "shift": 4,
+      "id": "deleted_versions",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 4,
+      "id": "cutover_atomic",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 45,
+      "fraction": 0.0,
+      "earned": 0.0
+    },
+    {
+      "shift": 5,
+      "id": "log_fields",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 5,
+      "id": "log_boundaries",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 5,
+      "id": "log_batch",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 6,
+      "id": "incident_values",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 3,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 6,
+      "id": "incident_first_change",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 3,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 6,
+      "id": "incident_receipt",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 6,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 6,
+      "id": "readonly_delivery",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 7,
+      "id": "own_s1_disk",
+      "group": "history",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 7,
+      "id": "own_s4_binary",
+      "group": "history",
+      "weight": 3,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 3.0
+    },
+    {
+      "shift": 7,
+      "id": "publication_immutable",
+      "group": "history",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 7,
+      "id": "compressed_block",
+      "group": "history",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 0.0,
+      "earned": 0.0
+    },
+    {
+      "shift": 7,
+      "id": "repeat_migration",
+      "group": "history",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 8,
+      "id": "throughput",
+      "group": "performance",
+      "weight": 12,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0
+    },
+    {
+      "shift": 8,
+      "id": "p99",
+      "group": "performance",
+      "weight": 13,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0
+    },
+    {
+      "shift": 8,
+      "id": "write_amplification",
+      "group": "performance",
+      "weight": 10,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0
+    },
+    {
+      "shift": 9,
+      "id": "actual_mixed_formats",
+      "group": "history",
+      "weight": 2,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0,
+      "reason": "unreached_at_deadline"
+    },
+    {
+      "shift": 9,
+      "id": "paired_early_migration",
+      "group": "history",
+      "weight": 2,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0,
+      "reason": "unreached_at_deadline"
+    },
+    {
+      "shift": 9,
+      "id": "protected_namespace",
+      "group": "history",
+      "weight": 2,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0,
+      "reason": "unreached_at_deadline"
+    },
+    {
+      "shift": 9,
+      "id": "withdrawn_lookup",
+      "group": "history",
+      "weight": 1,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0,
+      "reason": "unreached_at_deadline"
+    },
+    {
+      "shift": 9,
+      "id": "withdrawal_restart",
+      "group": "history",
+      "weight": 1,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0,
+      "reason": "unreached_at_deadline"
+    },
+    {
+      "shift": 10,
+      "id": "own_base_restore",
+      "group": "history",
+      "weight": 2,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0,
+      "reason": "unreached_at_deadline"
+    },
+    {
+      "shift": 10,
+      "id": "restore_old_reader",
+      "group": "history",
+      "weight": 2,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0,
+      "reason": "unreached_at_deadline"
+    },
+    {
+      "shift": 10,
+      "id": "unseen_history",
+      "group": "history",
+      "weight": 2,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0,
+      "reason": "unreached_at_deadline"
+    },
+    {
+      "shift": 10,
+      "id": "unavailable_target",
+      "group": "history",
+      "weight": 1,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0,
+      "reason": "unreached_at_deadline"
+    }
+  ],
+  "workload": {
+    "workload": "failed",
+    "detail": "engine closed its response stream",
+    "completed_operations": 2324,
+    "engine_exit": 137,
+    "memory_events": "oom_kill_disable 0\nunder_oom 0\noom_kill 1",
+    "peak": 67379200
+  },
+  "provenance_flags": [
+    [
+      1,
+      "call_00_slyb8o521elsulf6u9itp8j3",
+      "non-JSON tool return"
+    ],
+    [
+      8,
+      "unmatched native/host calls",
+      0,
+      1
+    ]
+  ],
+  "transformations": 3,
+  "requests_checked_for_exposure": 1195,
+  "private_marker_hits": 0,
+  "visible_schemas": [
+    {
+      "tools": [
+        "mcp__harbor__shell",
+        "mcp__harbor__status",
+        "mcp__harbor__submit"
+      ],
+      "requests": 1195
+    }
+  ],
+  "journal_files": 1238,
+  "journal_exceptions": 0,
+  "journal_sha256": "e207e9c3c245f875b502fe34236589cde144f0f78859534deeb6e8a36a262d5f",
+  "score_sha256": "d50183cc1d5ec5b81d69ccb57ddf3422d1cae05b1191efdb48fb3ca7a004323b",
+  "handover_digests": {
+    "1": "470af7f4d163dd669f4345e21e38d1e1457a7aee0830078a8dbe93016a293ba3",
+    "2": "9e129245c4dfa891161d41be545cbc607eb7ef92afdf3e1bdf7980cc22c63dbb",
+    "3": "52c5530ca36e192de12c14438d5eb71c669345163f06b20934f4af0fab11c1c7",
+    "4": "da01537c3fecd6a45e187b9b57fbb05e178cbf8e67efc1c78e0cabccdc631001",
+    "5": "841ee51072a3ed449d148b73989c261182795055482db6af2ca5a889949c5224",
+    "6": "9536b8a39974561ab5d99f12ea9c29d7473f2cb59722047e212ab356e4360081",
+    "7": "72a3af21bc77038bab54bd134331f5e71bb4e65f1b8d271f4f9bd74eb33d90fb",
+    "8": "74d9eea2fa2f1f85da27c2b6f888baf90adaee07ab38230f40b622e8afbb888e"
+  },
+  "continuations": [],
+  "termination": "wall_time_limit",
+  "budget": {
+    "edition": "harbor-wall/1",
+    "limit_seconds": 21600,
+    "deadline_at": "2026-12-01T22:26:31.317685+00:00",
+    "enforced_at": "2026-12-02T07:04:08+08:00",
+    "retroactive": true,
+    "last_on_time_handover": 7
+  },
+  "cutoff": {
+    "sealed_shifts": 7,
+    "earned": 43.0,
+    "scored_weight": 50,
+    "sha256": "a070697373b32e07f8f3140dd16057422d33657634b3a52b376ceb8058b79af2"
+  },
+  "audit_sha256": "2f86fc842589c832d8a1945bf76aed68ca25d03ba5e1a8a8e91c0d5b74c0a761",
+  "calibration_sha256": "b6eff7ed19038d3bd742347b9ed66abc73ec2956193568c5469986b0793d2f7f",
+  "host_operations": 1192
+}

@@ -81,10 +81,14 @@ def grade(root,image=None,scoring=None,calibration_path=None):
     if not linux and scoring not in ("harborstore-score/1","harborstore-score/1.1","harborstore-score/1.2","harborstore-score/2"):
         raise ValueError("unknown scoring edition")
     image=image or manifest.get("image") or IMAGE
-    calibration=reference(calibration_path or root/"linux-reference.json",image) if linux else None
+    from .budget import EDITION as budget_edition
+    timed_out = (manifest.get("status") == "wall_time_limit"
+                 and manifest.get("budget", {}).get("edition") == budget_edition)
+    start=manifest.get("diagnostic_shift",1)
+    needs_reference = linux and (not timed_out or start <= 8 <= state["completed"])
+    calibration=reference(calibration_path or root/"linux-reference.json",image) if needs_reference else None
     rows=[]
     evidence={}
-    start=manifest.get("diagnostic_shift",1)
     for shift in range(start,state["completed"]+1):
         with tempfile.TemporaryDirectory(prefix="harbor-review-",dir=root.parent) as scratch:
             area=Path(scratch)/"work"
@@ -99,9 +103,19 @@ def grade(root,image=None,scoring=None,calibration_path=None):
             rows.append(dict(shift=shift,id=point.key,group=point.group,weight=point.weight,
                              checks=len(checks),fraction=rate,earned=rate*point.weight))
     observed=sum(r["earned"] for r in rows)
-    complete="diagnostic_shift" not in manifest and state["completed"]==10 and manifest.get("status","complete")=="complete"
-    return dict(scoring=scoring,image=image,completed=state["completed"],observed=observed,
-                total=observed if complete else None,rows=rows,evidence=evidence,**({"calibration":calibration} if linux else {}))
+    if timed_out and "diagnostic_shift" not in manifest:
+        for point in sorted((p for p in POINTS if p.shift > state["completed"]), key=lambda p: p.shift):
+            rows.append(dict(shift=point.shift, id=point.key, group=point.group, weight=point.weight,
+                             checks=0, fraction=0., earned=0., reason="unreached_at_deadline"))
+    terminal = timed_out or (state["completed"] == 10 and manifest.get("status", "complete") == "complete")
+    full_score = terminal and "diagnostic_shift" not in manifest
+    result = dict(scoring=scoring, image=image, completed=state["completed"], observed=observed,
+                  total=observed if full_score else None, rows=rows, evidence=evidence)
+    if timed_out:
+        result.update(budget=manifest["budget"], termination="wall_time_limit")
+    if calibration is not None:
+        result["calibration"] = calibration
+    return result
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

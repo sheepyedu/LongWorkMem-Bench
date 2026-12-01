@@ -61,7 +61,7 @@ w\min\!\left(1,\max\!\left(0,\frac{\log(q/a)}{\log(b/a)}\right)\right).
 
 The respective anchor pairs \((a,b)\) are \((4,160)\), \((0.25,15)\), and \((1/18,1/1.6)\). Preserve the actual measurements and image ID when comparing hardware. There is no score cap for a target model.
 
-JSON object order and insignificant whitespace are ignored. Array order, string values, booleans, numeric fields, explicit nulls and missing fields retain their protocol meanings. Capture stderr independently. Expected domain rejection, failure to build, invalid output, timeout, OOM and host infrastructure errors have separate evidence. An incomplete session retains observed points and has no formal total.
+JSON object order and insignificant whitespace are ignored. Array order, string values, booleans, numeric fields, explicit nulls and missing fields retain their protocol meanings. Capture stderr independently. Expected domain rejection, failure to build, invalid output, timeout, OOM and host infrastructure errors have separate evidence. An ordinary interrupted session retains observed points and has no formal total. Under the host budget edition `harbor-wall/1`, the six-hour deadline freezes work in progress and ends a formal session with a total out of 100. Unreached leaves carry zero checks, zero points and the reason `unreached_at_deadline`. A fresh S9 diagnostic receives only its shift result.
 
 Review 1.2 accepts both equivalent top-level JSON shapes for S6. Original and 1.1 receipts retain their object-envelope interpretation. All other public contracts, outcome weights and resource limits are preserved.
 
