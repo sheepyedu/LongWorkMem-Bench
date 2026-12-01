@@ -29,7 +29,7 @@ def audit(path):
     windows = []
     chars = 0
     markers = [
-        "grayhaven-registry-score",
+        "grayhaven-contested-score",
         "accepted_bookings",
         "best_follow_rates",
         "controlled_pairs",

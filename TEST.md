@@ -8,7 +8,7 @@ Run each task's suite from the repository root. The cross-task regression comman
 
 ## S11
 
-Build the player image with `docker build -t longworkmem-grayhaven:3 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` to check all 42 individual score losses, 30 legal full-score campaigns, 12 history-dependent reversals, late recovery, malformed submissions and the full Docker witness.
+Build the player image with `docker build -t longworkmem-grayhaven:4 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` to check all 42 individual score losses, 30 legal full-score campaigns, 12 history-dependent reversals, late recovery, malformed submissions and the full Docker witness.
 
 ## S10
 

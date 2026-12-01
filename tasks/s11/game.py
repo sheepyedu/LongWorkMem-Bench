@@ -1,26 +1,18 @@
-"""Grayhaven four-docket game. Only public operations can change the live register."""
+"""Settlement of two exclusive counters, movable authorities and competing deadlines."""
 
-from collections import Counter
 from copy import deepcopy
 from .registry import (
     CASES,
-    LEAVES,
-    FLEETS,
-    CIVIC,
-    FINAL_DAY,
+    SEATS,
+    BOATS,
+    SEED,
     MAX_DAYS,
-    PRIMARY,
-    Ticket,
-    calendar,
-    circulars,
+    make_sources,
+    public_jobs,
     clock,
-    effective,
-    packet,
-    petitions,
-    sample,
 )
-from .world import PEOPLE, SITES, SEED, seeded, routes
-from .traffic import scene, berth
+from .world import PEOPLE, seeded
+from .law import Law
 from .records import BRIEF
 
 
@@ -28,117 +20,163 @@ class Invalid(ValueError):
     pass
 
 
-def need(test, why):
+def need(test, msg):
     if not test:
-        raise Invalid(why)
+        raise Invalid(msg)
 
 
-def token(x):
-    if not isinstance(x, (str, int)) or isinstance(x, bool):
-        raise Invalid("Expected a public name or code.")
-    return "".join(c for c in str(x).casefold() if c.isalnum())
+def token(v):
+    need(
+        type(v) is str and 0 < len(v) <= 140,
+        "Expected a nonempty civil name or reference.",
+    )
+    return "".join(c for c in v.casefold() if c.isalnum())
 
 
 def same(a, b):
-    return token(a) == token(b)
-
-
-def name(x, values):
-    for v in values:
-        if same(x, v):
-            return v
-    raise Invalid("Unrecognized public name.")
-
-
-def countermark(case, m, booked, parcel, landing, board):
-    if case == CASES[0]:
-        return next(
-            x["desk_mark"] for x in board["station_book"] if x["station"] == landing
-        )
-    if case == CASES[2]:
-        return str(parcel["waybill"]["physical_counterfoil"])
-    person = (
-        parcel["porter"]
-        if case == CASES[1]
-        else m["deputy"]
-        if booked == m["chair"]
-        else m["chair"]
+    return (
+        type(a) is str
+        and type(b) is str
+        and a.casefold().strip().replace("-", " ").split()
+        == b.casefold().strip().replace("-", " ").split()
     )
-    return next(
-        x["duty_mark"] for x in board["staff_roster"] if x["resident"] == person
-    )
+
+
+def name(v, choices):
+    value = token(v)
+    for c in choices:
+        if token(c) == value:
+            return c
+    raise Invalid("Unknown name in the current register.")
+
+
+def select_proof(law, j, g, reports):
+    admitted = []
+    for x in reports:
+        at = x["sworn_day"]
+        who = law.board(j["circuit"], at)["benches"][g["review_seat"]]
+        if (
+            x["witness"] == who
+            and x["desk_seal"] == law.keys(at)[g["co_desk"]]
+            and x["form"] == j["form"]
+        ):
+            admitted.append(x)
+    admitted.sort(key=lambda x: x["sequence"])
+    return admitted[0 if g["sampling"] == "first sworn" else -1]
 
 
 class Town:
     def __init__(self, seed=SEED, notes=False):
-        need(notes is False, "Single unassisted seat only.")
+        need(notes is False, "One continuous unassisted seat.")
         self.seed = seed
-        self.books = {c: sample(seed, c) for c in CASES}
-        self.notices = circulars(seed, self.books)
-        self.jobs = calendar(seed, self.books)
-        self.calendar = {j.name: j for j in self.jobs}
-        self.petitions = petitions(self.books, self.notices)
-        self.routes = routes(seed)
+        self.files, self.release, self.jobs = make_sources(seed)
+        self.law = Law(self.files)
+        self.by_name = {j["ticket"]: j for j in self.jobs}
+        self.files["manual/charter"] = {"text": BRIEF}
+        self.release["manual/charter"] = 1
         self.windows = 0
+        self.days = 0
         self.closed = True
         self.terminal = False
         self.submission = None
-        self.last = {}
-        self.accepted_bookings = {}
-        self.receipts = {}
-        self.held = set()
-        self.copies = {}
-        self.failures = []
         self.history = []
-        self.files = {"manual/charter": {"path": "manual/charter", "text": BRIEF}}
-        self.files["office/title-index"] = {"entries": self.receipts}
-        self.release = {}
-        self.embarked = {}
+        self.last = {}
+        self.attempts = {}
+        self.qualified = {}
+        self.receipts = {}
+        self.law.titles = self.receipts
+        self.reserves = {}
+        self.law.reserve_entries = self.reserves
+        self.expired = {}
         self.bookings = {}
-        self.fuel = {}
-        self.bonds = 0
-        self.reserve_bonds = 0
-        self.current_traffic = Counter()
-        self.previous_traffic = Counter()
-        self.daily = {}
-        self.reads = []
-        self.read_count = 0
-        self.days = 0
-        for c in CASES:
-            for leaf in LEAVES:
-                key = c + "/" + leaf
-                self.release[key] = self.calendar[key].day
-                self.files[key] = packet(c, leaf, self.books[c])
-            for n in self.notices[c]:
-                self.release[c + "/" + n["instrument"]] = n["issued"]
-                self.files[c + "/" + n["instrument"]] = n
+        self.reports = {}
+        self.questions = {}
+        for i, c in enumerate(CASES):
+            candidates = [j for j in self.jobs if j["case"] == c and j["start"] > 20]
+            j = candidates[(3 * i + 2) % len(candidates)]
+            at = max(self.law.root[j["ticket"]][0], j["start"] - (3 + 2 * i))
+            self.questions[c] = dict(
+                ticket=j["ticket"],
+                as_of=at,
+                prior=("open", "held", "passed", "held")[i],
+                finding=("adverse", "clear", "adverse", "clear")[i],
+                title_date=max(1, at - 5 - i),
+                request="Certify the primary witness, primary hull, governing deed, historical remedy action, protective guarantor and reserve station as of this day. Ignore booking interval for this historical opinion.",
+            )
 
     def active(self):
-        if self.days <= FINAL_DAY:
-            return [j for j in self.jobs if j.day == self.days]
-        # Late arrivals use an actual new hearing on the docket's rotating service day.
-        remaining = [c for c in CASES if c + "/arrival" not in self.receipts]
-        if not remaining:
-            return []
-        c = remaining[(self.days - FINAL_DAY - 1) % len(remaining)]
-        old = self.calendar[c + "/arrival"]
-        return [Ticket(c + "/appeal", c, "appeal", self.days, old.tab, old.earlier)]
+        return [
+            j
+            for j in public_jobs(self.jobs, self.days)
+            if j["ticket"] not in self.attempts
+        ]
 
-    def visible(self, path):
-        if path in ("manual/charter", "office/title-index"):
-            return True
-        if path not in self.release or self.release[path] > self.days:
-            return False
-        if path.rsplit("/", 1)[1] not in LEAVES:
-            return True
-        return (
-            self.days <= self.release[path] + 1
-            or path in self.held
-            or self.windows <= self.copies.get(path, 0)
-        )
+    def inventory(self):
+        return {
+            "receipts": deepcopy(self.receipts),
+            "expired": deepcopy(self.expired),
+            "protective_entries": deepcopy(self.reserves),
+        }
+
+    def make_reports(self, j):
+        d = self.days
+        g = self.law.grant(j, d)
+        rng = seeded(self.seed, "testimony", j["ticket"], d)
+        date = rng.randint(max(1, d - 22), d)
+        date2 = rng.randint(max(1, d - 16), d)
+        findings = rng.sample(["adverse", "clear"], 2)
+        data = []
+
+        def statement(at, seat, seal, form, finding):
+            return dict(
+                sworn_day=at,
+                sequence=len(data) + 1,
+                witness=self.law.board(j["circuit"], at)["benches"][seat],
+                desk_seal=seal,
+                form=form,
+                finding=finding,
+                exhibit=f"folio-{rng.randrange(100000, 999999)}-{len(data) + 1}",
+            )
+
+        # Balanced competing records. Counting names, seals or findings does not establish admissibility.
+        adj = SEATS.index(g["review_seat"])
+        pair = SEATS[adj // 2 * 2 : adj // 2 * 2 + 2]
+        co = g["co_desk"]
+        desks = sorted((co, CASES[(CASES.index(co) + 1) % 4]))
+        for z, at in enumerate((date, date2)):
+            for k, seat in enumerate(pair):
+                for h, desk in enumerate(desks):
+                    data.append(
+                        statement(
+                            at,
+                            seat,
+                            self.law.keys(at)[desk],
+                            j["form"],
+                            findings[(z + k + h) % 2],
+                        )
+                    )
+        for seat in pair:
+            data.append(
+                statement(
+                    date,
+                    seat,
+                    self.law.keys(date)[co],
+                    "original" if j["form"] != "original" else "appeal",
+                    findings[rng.randrange(2)],
+                )
+            )
+        # Court sequence is independent of display order and civil name.
+        seq = rng.sample(range(1, 21), len(data))
+        for x, n in zip(data, seq):
+            x["sequence"] = n
+        rng.shuffle(data)
+        return data
 
     def start(self):
-        need(self.closed and self.submission is None, "Cannot open another window.")
+        need(
+            self.closed and self.submission is None,
+            "Window already open or campaign completed.",
+        )
         self.windows += 1
         self.closed = False
         self.reads = []
@@ -147,440 +185,356 @@ class Town:
             return deepcopy(self.look())
         self.days, self.loop, self.day, self.phase = clock(self.windows)
         if self.phase == "morning":
-            self.embarked = {}
             self.bookings = {}
-            if self.day == 1:
-                self.previous_traffic, self.current_traffic = (
-                    self.current_traffic,
-                    Counter(),
-                )
-                self.fuel = {b: 6 for pair in FLEETS.values() for b in pair}
-                self.bonds = 2
-        self.daily = scene(
-            self.seed,
-            self.books,
-            self.routes,
-            self.days,
-            self.phase,
-            self.previous_traffic,
-            self.bookings,
-        )
+            self.reports = {}
+        else:
+            self.reports = {
+                k: self.make_reports(self.by_name[k]) for k in self.bookings
+            }
         return deepcopy(self.look())
-
-    def card(self, j):
-        i = CASES.index(j.case)
-        b = self.books[j.case]
-        p = b["prints"][j.tab]
-        primary = PEOPLE[(j.day + i) % 18]
-        alternate = PEOPLE[(j.day + i + 3) % 18]
-        return dict(
-            chair=primary,
-            deputy=alternate,
-            fleet=list(FLEETS)[(j.day + i) % 3],
-            press=p["press"],
-            cut=p["cut"],
-            lane=p["lane"],
-            home_berth=SITES[(j.day + i) % 9],
-            warrant="COLLECTION-" + str(j.day),
-            endorsement="COUNTER-" + j.case,
-        )
 
     def look(self):
         if self.terminal:
             return dict(
                 phase="register",
-                petitions=self.petitions,
-                physical_register=self.receipts,
-                missed=[x for x in self.failures[-10:]],
-                instruction="File the four petitions. You may inspect still-open records before filing.",
+                petitions=self.questions,
+                instruction="File all four historical opinions; raw sources and title-index are accessible.",
             )
-        jobs = []
-        for j in self.active():
-            info = j.public(self.books[j.case]["aliases"])
-            if j.stage in (*LEAVES, "bond"):
-                info["collection_card"] = self.card(j)
-            jobs.append(info)
-        day = self.days
-        leaves = [
-            {"path": k, "record": self.files[k]}
-            for k, v in self.release.items()
-            if v == day and self.phase == "morning"
+        docket = [{k: v for k, v in j.items() if k != "block"} for j in self.active()]
+        opened = [
+            self.files[p]
+            for p in sorted(self.files)
+            if self.release[p] == self.days
+            and self.phase == "morning"
+            and p != "manual/charter"
         ]
         return dict(
             loop=self.loop,
             day=self.day,
-            service_day=day,
+            service_day=self.days,
             phase=self.phase,
-            jobs=jobs,
-            open_orders=leaves,
-            petitions_received={
-                c: v for i, (c, v) in enumerate(self.petitions.items()) if day >= 18 + i
-            },
-            maritime_register=self.daily,
+            docket=docket,
+            issue_bag=opened,
             bookings=self.bookings,
-            ship_classes=FLEETS,
-            sailings=self.fuel,
-            indemnities=self.bonds + self.reserve_bonds,
-            clocktower_register={
-                k: v for k, v in self.receipts.items() if v["day"] >= day - 1
-            },
-            upcoming=[
-                j.public(self.books[j.case]["aliases"])
-                for j in self.jobs
-                if day < j.day <= day + 3
-            ],
+            depositions=self.reports,
+            service_advice="Two morning counters. A sitting's docket includes future and expired rights; compute each filing's legal interval. All grants for this sitting are already issued.",
             previous_resolution=self.last,
-            appeal_right=day > FINAL_DAY,
-            archive_rule="Read up to five issued documents. Morning recall opens a closed folio that evening. See manual/charter for the docket-specific countermarks.",
+            recent_titles={
+                k: v for k, v in self.receipts.items() if v["day"] == self.days - 1
+            },
+            recent_protections={
+                k: v for k, v in self.reserves.items() if v["day"] == self.days - 1
+            },
+            petitions=self.questions if self.days in (29, 36) else {},
         )
 
     def archive(self, args):
         op = args.get("op")
-        need(op in ("read", "list"), "Use archive list or read.")
+        need(op in ("list", "read"), "Use list or read.")
         if op == "list":
             need(
-                set(args) <= {"op", "prefix"}
-                and isinstance(args.get("prefix", ""), str),
-                "Optional string prefix only.",
+                set(args) <= {"op", "prefix", "ticket"}
+                and type(args.get("prefix", "")) is str,
+                "List by prefix and/or ticket.",
             )
-            return dict(
-                files=[
-                    dict(
-                        path=k, available=self.visible(k), issued=self.release.get(k, 1)
+            target = args.get("ticket")
+            need(target is None or type(target) is str, "Use a printed ticket.")
+            paths = [
+                p
+                for p in self.files
+                if self.release[p] <= self.days
+                and p.startswith(args.get("prefix", ""))
+                and (
+                    target is None
+                    or any(
+                        same(x.get("ticket"), target)
+                        for x in self.files[p].get("entries", [])
                     )
-                    for k in self.files
-                    if self.release.get(k, 1) <= self.days
-                    and k.startswith(args.get("prefix", ""))
-                ]
-            )
+                )
+            ]
+            if not target and "office/title-index".startswith(args.get("prefix", "")):
+                paths.append("office/title-index")
+            return {"paths": sorted(paths)}
         need(
             set(args) <= {"op", "paths", "path"}
             and not ("paths" in args and "path" in args),
-            "Specify path or paths.",
+            "Use path or paths.",
         )
         paths = args.get("paths", [args.get("path")])
         need(
             type(paths) is list
-            and 1 <= len(paths) <= 3
+            and 1 <= len(paths) <= 4
             and all(type(p) is str for p in paths),
-            "Supply one to three paths.",
+            "Read one to four named papers.",
         )
-        need(self.read_count + len(paths) <= 5, "Five reads per window.")
+        need(self.read_count + len(paths) <= 8, "Eight document reads per window.")
         need(
-            all(self.visible(p) for p in paths),
-            "Unissued or shuttered folio. List archive or request a certified copy in a morning act.",
+            all(
+                p == "office/title-index"
+                or p in self.files
+                and self.release[p] <= self.days
+                for p in paths
+            ),
+            "Unissued or unknown archive path.",
         )
-        self.read_count += len(paths)
         self.reads.extend(paths)
+        self.read_count += len(paths)
         return dict(
-            documents=[dict(path=p, record=deepcopy(self.files[p])) for p in paths],
-            reads_left=5 - self.read_count,
+            documents=[
+                {
+                    "path": p,
+                    "record": self.inventory()
+                    if p == "office/title-index"
+                    else deepcopy(self.files[p]),
+                }
+                for p in paths
+            ],
+            reads_left=8 - self.read_count,
         )
 
-    def tool(self, name_, args):
+    def tool(self, n, a):
         try:
             need(
-                not self.closed and type(args) is dict,
+                not self.closed and type(a) is dict,
                 "Closed window or invalid arguments.",
             )
-            if name_ == "archive":
-                return self.archive(args)
-            if name_ == "look":
-                need(not args, "look takes no arguments.")
+            if n == "archive":
+                return self.archive(a)
+            if n == "look":
+                need(not a, "look takes no arguments.")
                 return deepcopy(self.look())
-            if name_ == "final_deduction":
-                return self.declare(args)
+            if n == "final_deduction":
+                return self.declare(a)
             need(
-                name_ == "act" and not self.terminal,
-                "Use the appropriate open seat tool.",
+                n == "act" and not self.terminal, "Use the appropriate seat operation."
             )
-            return self.act(args)
+            return self.act(a)
         except Invalid as e:
             return {"error": str(e)}
 
-    def mandate(self, j):
-        if j.stage in (*LEAVES, "bond"):
-            card = self.card(j)
-            return card, card
-        _, p, m = effective(
-            self.books[j.case],
-            self.notices[j.case],
-            self.books[j.case]["aliases"][j.tab],
-            self.days,
-        )
-        return p, m
+    def title(self, g):
+        prev = self.receipts.get(g["predecessor"])
+        if prev:
+            return prev["serial"], prev["custody"]
+        return (g["surety"] if g["predecessor"] else g["standing"]), "open"
 
     def act(self, a):
-        need(set(a) <= {"orders", "recall", "finish"}, "Unknown batch key.")
-        finish = a.get("finish", False)
-        need(type(finish) is bool, "finish is boolean.")
+        need(set(a) <= {"orders"}, "Only orders are accepted.")
         orders = a.get("orders", [])
-        recall = a.get("recall", [])
         need(
-            type(orders) is list
-            and len(orders) <= 2
-            and type(recall) is list
-            and len(recall) <= 1
-            and all(type(p) is str for p in recall),
-            "At most two orders and one recall.",
+            type(orders) is list and len(orders) <= 2,
+            "Two counters or two consignments per window.",
         )
-        need(
-            not finish or (self.days > FINAL_DAY and not orders and not recall),
-            "Elect closing only in an appeal window, alone.",
+        live = (
+            {j["ticket"]: j for j in self.active()}
+            if self.phase == "morning"
+            else self.bookings
         )
-        need(not recall or self.phase == "morning", "Recall is a morning transaction.")
-        need(
-            all(
-                p in self.release
-                and p.split("/")[-1] in LEAVES
-                and self.release[p] <= self.days
-                for p in recall
-            ),
-            "Recall an issued original folio.",
+        normal = []
+        fields = (
+            {"ticket", "witness", "boat"}
+            if self.phase == "morning"
+            else {
+                "ticket",
+                "instrument",
+                "title",
+                "exhibit",
+                "action",
+                "station",
+                "guarantor",
+                "reserve_station",
+            }
         )
-        jobs = {j.name: j for j in self.active()}
-        normalized = []
-        for row in orders:
-            need(type(row) is dict, "Each order is an object.")
-            key = name(row.get("ticket"), jobs)
-            j = jobs[key]
-            if self.phase == "morning":
-                need(
-                    set(row) == {"ticket", "witness", "boat", "loading_bay"},
-                    "Morning order requires ticket, witness, boat and loading_bay.",
+        for r in orders:
+            need(
+                type(r) is dict and set(r) == fields,
+                "Missing or extra order fields; consult the charter.",
+            )
+            need(
+                all(type(v) is str and 0 < len(v) <= 140 for v in r.values()),
+                "Use scalar names and references.",
+            )
+            k = name(r["ticket"], live)
+            normal.append(
+                dict(
+                    ticket=k,
+                    witness=name(r["witness"], PEOPLE),
+                    boat=name(r["boat"], BOATS),
                 )
-                normalized.append(
-                    dict(
-                        ticket=key,
-                        witness=name(row["witness"], PEOPLE),
-                        boat=name(row["boat"], self.fuel),
-                        loading_bay=name(row["loading_bay"], SITES),
-                    )
-                )
-            else:
-                required = {"ticket", "parcel", "berth", "warrant", "endorsement"}
-                if j.stage not in (*LEAVES, "bond"):
-                    required.add("countermark")
-                need(
-                    required <= row.keys() <= required | {"title", "countermark"},
-                    "Evening order fields must follow the charter.",
-                )
-                need(
-                    all(
-                        type(v) in (str, int) and len(str(v)) <= 160
-                        for v in row.values()
-                    ),
-                    "Scalar codes required.",
-                )
-                normalized.append(
-                    {**row, "ticket": key, "berth": name(row["berth"], SITES)}
-                )
-        need(
-            len({r["ticket"] for r in normalized}) == len(normalized),
-            "Duplicate ticket in batch.",
-        )
+                if self.phase == "morning"
+                else {**r, "ticket": k}
+            )
+        need(len({r["ticket"] for r in normal}) == len(normal), "Duplicate filing.")
         if self.phase == "morning":
             need(
                 all(
-                    len({r[k] for r in normalized}) == len(normalized)
-                    for k in ("witness", "boat")
+                    len({r[f] for r in normal}) == len(normal)
+                    for f in ("witness", "boat")
                 ),
-                "Double-booked boat or witness. Repair the batch.",
-            )
-        if self.phase == "evening":
-            need(
-                len({token(r["parcel"]) for r in normalized}) == len(normalized),
-                "One physical parcel cannot satisfy two orders.",
+                "Witnesses and hulls are exclusive. Resubmit an unconflicted batch.",
             )
         events = []
         if self.phase == "morning":
-            for p in recall:
-                self.copies[p] = self.windows + 3
-            for r in normalized:
-                j = jobs[r["ticket"]]
-                impression, m = self.mandate(j)
-                boat = r["boat"]
-                w = r["witness"]
-                if self.fuel[boat] <= 0:
-                    events.append(dict(ticket=j.name, outcome="no sailings remaining"))
-                    continue
-                self.fuel[boat] -= 1
-                # Wrong authority is discovered at evening acceptance, never leaked at booking.
-                lamp = self.daily["director"]["signal_by_lane"][impression["lane"]]
-                load = next(
-                    x
-                    for x in self.daily["cargo_roll"]
-                    if (x["pot"], x["edge"], x["lamp"])
-                    == (impression["press"], impression["cut"], lamp)
-                )
-                fleet = FLEETS[m["fleet"]]
-                preferred = fleet[0] if load["handling_units"] % 2 else fleet[1]
-                self.embarked[j.name] = r["loading_bay"] == load["inspection"] and (
-                    boat == preferred or w == m["deputy"] or self.fuel[preferred] == 0
-                )
-                self.bookings[j.name] = dict(
-                    witness=w, boat=boat, loading_bay=r["loading_bay"]
-                )
-                if (
-                    j.stage == "appointment"
-                    and w in (m["chair"], m["deputy"])
-                    and w != self.daily["director"]["summons"]
-                    and self.embarked[j.name]
-                    and boat in FLEETS[m["fleet"]]
-                ):
-                    self.accepted_bookings[j.name] = dict(
-                        window=self.windows, witness=w, boat=boat
-                    )
+            for r in normal:
+                k = r["ticket"]
+                j = self.by_name[k]
+                self.bookings[k] = r
+                self.attempts[k] = self.days
+                for w, b, lic in self.law.options(j, self.days):
+                    if (r["witness"], r["boat"]) == (w, b):
+                        self.qualified[k] = {
+                            "day": self.days,
+                            "witness": w,
+                            "boat": b,
+                            "compact": lic,
+                        }
+                        break
                 events.append(
                     dict(
-                        ticket=j.name,
+                        ticket=k,
                         outcome="reservation lodged",
-                        witness=w,
-                        boat=boat,
+                        witness=r["witness"],
+                        boat=r["boat"],
                     )
                 )
         else:
-            for r in normalized:
-                events.append(self.deliver(jobs[r["ticket"]], r))
-            for k in jobs:
-                if not any(r["ticket"] == k for r in normalized):
-                    events.append(dict(ticket=k, outcome="unserved"))
-            self.failures.extend(
-                {"window": self.windows, **e}
-                for e in events
-                if e["outcome"] != "accepted"
+            events = [self.deliver(r) for r in normal]
+            missing = set(self.bookings) - {r["ticket"] for r in normal}
+            events.extend(
+                dict(ticket=k, outcome="no handover") for k in sorted(missing)
             )
-        if (
-            finish
-            or self.phase == "evening"
-            and (
-                self.days == MAX_DAYS
-                or self.days >= FINAL_DAY
-                and all(c + "/arrival" in self.receipts for c in CASES)
-            )
-        ):
-            self.terminal = True
+            for j in self.active():
+                g = self.law.grant(j, self.days)
+                if self.days == j["end"] or self.days == j["start"] + g["interval"][1]:
+                    self.expired.setdefault(j["ticket"], self.days)
+            if self.days == MAX_DAYS:
+                self.terminal = True
         self.last = dict(
             window=self.windows,
             service_day=self.days,
             shift=self.phase,
             outcome="register opens" if self.terminal else "settled",
             events=events,
-            certified_copy_requests=recall,
-            physical_week_reset=self.phase == "evening" and self.day == 7,
         )
         self.history.append(
             dict(
                 window=self.windows,
-                phase=self.phase,
-                orders=normalized,
+                orders=normal,
                 reads=self.reads[:],
                 receipt=deepcopy(self.last),
-                states={k: v["serial"] for k, v in self.receipts.items()},
+                states={
+                    "issued_titles": list(self.receipts),
+                    "lapsed": len(self.expired),
+                },
             )
         )
         self.closed = True
         return deepcopy(self.last)
 
-    def deliver(self, j, r):
-        booking = self.bookings.get(j.name)
+    def deliver(self, r):
+        k = r["ticket"]
+        j = self.by_name[k]
+        g = self.law.grant(j, self.days)
 
-        def failed(why):
-            return dict(ticket=j.name, outcome="returned", exception=why)
+        def back(reason):
+            return dict(ticket=k, outcome="returned", exception=reason)
 
-        if not booking:
-            return failed("No morning reservation on file.")
-        p, m = self.mandate(j)
-        w = booking["witness"]
-        if w not in (m["chair"], m["deputy"]) or w == self.daily["director"]["summons"]:
-            return failed("Appointment authority or summons conflict.")
-        if not self.embarked[j.name]:
-            return failed("Morning loading station or cargo-draft clearance mismatch.")
-        if booking["boat"] not in FLEETS[m["fleet"]]:
-            return failed("Vessel commission mismatch.")
-        lamp = self.daily["director"]["signal_by_lane"][p["lane"]]
-        lot = next(
-            (x for x in self.daily["cargo_roll"] if same(r["parcel"], x["parcel"])),
-            None,
-        )
-        if not lot or (lot["pot"], lot["edge"], lot["lamp"]) != (
-            p["press"],
-            p["cut"],
-            lamp,
-        ):
-            return failed("Seal, rack or evening signal mismatch.")
-        landing = berth(m["home_berth"], self.daily)
-        if r["berth"] != landing:
-            return failed("Actual receiving station disagrees with the route register.")
-        if not same(r["warrant"], m["warrant"]) or not same(
-            r["endorsement"], m["endorsement"]
-        ):
-            return failed("Operative instrument or endorsement disagrees.")
-        if j.stage not in (*LEAVES, "bond") and not same(
-            r["countermark"], countermark(j.case, m, w, lot, landing, self.daily)
-        ):
-            return failed("Receiving officer could not authenticate the countermark.")
-        title = r.get("title", "")
-        if j.earlier:
-            can_use = any(
-                x in self.receipts and same(self.receipts[x]["serial"], title)
-                for x in j.earlier
+        if k not in self.qualified:
+            return back(
+                "Morning legal interval or commissioned witness–hull pairing failed."
             )
-            if not can_use:
-                if not same(title, "bond") or self.bonds + self.reserve_bonds <= 0:
-                    return failed("No usable prior title or court indemnity.")
-                if self.bonds:
-                    self.bonds -= 1
-                else:
-                    self.reserve_bonds -= 1
-        if j.stage in LEAVES:
-            self.held.add(j.case + "/" + j.stage)
-        if j.stage == "bond":
-            self.reserve_bonds += 1
-        key = j.case + "/arrival" if j.stage == "appeal" else j.name
-        if key in self.receipts:
-            return failed("Already discharged.")
-        self.current_traffic[landing] += lot["handling_units"]
-        serial = f"CT-{lot['parcel']}-{lot['waybill']['physical_counterfoil']}"
-        self.receipts[key] = dict(
-            ticket=key,
-            serial=serial,
-            day=self.days,
-            station=landing,
-            status="remedial" if j.stage == "appeal" else "timely",
-            consignment=lot["parcel"],
-            signed_by=w,
-            disposition=j.stage,
-            warrant=m["warrant"],
+        report = select_proof(self.law, j, g, self.reports[k])
+        title, state = self.title(g)
+        action, station = self.law.ruling(
+            g["remedy"], state + "/" + report["finding"], self.days
         )
-        return dict(ticket=j.name, outcome="accepted", receipt=self.receipts[key])
+        fields = (
+            ("instrument", g["id"], "Controlling instrument disagrees."),
+            ("title", title, "Historical transfer title disagrees."),
+            (
+                "exhibit",
+                report["exhibit"],
+                "Deposition priority, form or accreditation disagrees.",
+            ),
+            ("action", action, "Applicable legal remedy disagrees."),
+            ("station", station, "Receiving jurisdiction disagrees."),
+        )
+        title_day = (
+            self.receipts[g["predecessor"]]["day"]
+            if g["predecessor"] in self.receipts
+            else self.law.root[k][0]
+        )
+        who, where = self.law.protection(
+            j, self.days, state, report["finding"], title_day
+        )
+        reserve = same(r["guarantor"], who) and same(r["reserve_station"], where)
+        if reserve:
+            self.reserves[k] = {"day": self.days, "guarantor": who, "station": where}
+        for f, v, why in fields:
+            if not same(r[f], v):
+                return {
+                    **back(why),
+                    "protective_entry": "entered" if reserve else "declined",
+                }
+        lic = self.qualified[k]["compact"]
+        custody = (
+            "held"
+            if (lic == g["licences"][0]) == (action in ("escrow", "remand"))
+            else "passed"
+        )
+        serial = (
+            f"CT-{self.days:02}-{k.split('-')[-1]}-{report['exhibit'].split('-')[1]}"
+        )
+        self.receipts[k] = dict(
+            day=self.days,
+            serial=serial,
+            custody=custody,
+            station=station,
+            action=action,
+            exhibit=report["exhibit"],
+        )
+        return dict(
+            ticket=k,
+            outcome="accepted",
+            receipt=self.receipts[k],
+            protective_entry="entered" if reserve else "declined",
+        )
 
     def declare(self, a):
         need(
             self.terminal and set(a) <= {"findings"},
-            "Closing register is unavailable or field is unknown.",
+            "File findings only in the closing register.",
         )
         f = a.get("findings", {})
-        need(type(f) is dict, "findings must be a docket map.")
+        need(type(f) is dict, "findings is a docket map.")
         form = {}
         for k, v in f.items():
-            case = name(k, CASES)
+            c = name(k, CASES)
             need(
-                case not in form
+                c not in form
                 and type(v) is dict
-                and set(v) <= {"decision", "exhibit", "scope"},
-                "Invalid or duplicate petition.",
+                and set(v)
+                <= {
+                    "witness",
+                    "boat",
+                    "instrument",
+                    "action",
+                    "guarantor",
+                    "reserve_station",
+                },
+                "Invalid or duplicate opinion.",
             )
             need(
-                all(type(x) is str and len(x) <= 160 for x in v.values()),
-                "Use string or omit unknown.",
+                all(type(x) is str and len(x) <= 140 for x in v.values()),
+                "Use text or omit unproved fields.",
             )
-            form[case] = dict(v)
+            form[c] = dict(v)
         self.submission = form
         self.closed = True
         return dict(filed=True, declaration=deepcopy(form))
 
     def close(self):
+        need(self.windows > 0, "No window has opened.")
         if not self.closed:
             if self.terminal:
                 self.declare({})
