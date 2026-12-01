@@ -102,20 +102,23 @@ def access_matrix(seat, result):
     return matrix
 
 
-def interval(seat, result, lo, hi):
+def interval(seat, result, lo, hi, wealth):
     ev = [e for e in seat.board.events if lo <= e["window"] <= hi]
     lost = Counter()
     for e in ev:
         if e["event"] == "release" and (e["side"] == "blue" or e["active"]):
             lost[e["side"]] += e["value"]
     traps = [x for x in result.get("measurements", {}).get("traps", []) if lo <= x["window"] <= hi]
+    floating = wealth.get(hi, 0)
     return {
         "windows": [lo, hi],
         "released": dict(lost),
         "value_ratio": lost["red"] / lost["blue"] if lost["blue"] else None,
+        "effective_exchange": lost["red"] / max(1, lost["blue"] + 0.15 * max(0, floating - 500)),
         "lures_encountered": len(traps),
         "lures_failed": sum(not x["success"] for x in traps),
         "valid_transfers": sum(e["event"] == "ribbon" for e in ev),
+        "transfer_windows": sum(lo <= w <= hi for w in (16, 17)),
     }
 
 
@@ -139,18 +142,23 @@ def inspect(run):
     peak = 0
     native_requests = 0
     map_rows = []
+    wealth = {}
     for row in read_lines(trace / "dispatch.jsonl"):
         map_rows.append(row)
     for i, row in enumerate(journal):
         seat.call(row["tool"], row["args"])
+        if row["tool"] == "commit_orders" and seat.board.tick == 4 * row["window"]:
+            wealth[row["window"]] = sum(seat.board.balances["blue"])
         if row != seat.log[-1]:
             raise ValueError(f"independent replay divergence at seat call {i + 1}")
     assert len(seat.log) == len(journal)
     model_rows = [r for r in map_rows if r["origin"] == "model"]
     native_rows = []
+    prompt_bytes = tool_bytes = 0
     for block in manifest["turns"]:
         i, w = block["index"], block["window"]
         prompt = (trace / f"prompt-{i}.txt").read_text()
+        prompt_bytes += len(prompt.encode())
         public_check(prompt)
         answer = recorded_turn(run, i, block["thread"], prompt, allowed, allow_empty_resource_listing=True)
         inspected = 0
@@ -171,6 +179,7 @@ def inspect(run):
             if not item["success"]:
                 raise ValueError("native transport error")
             text = item["contentItems"][0]["text"]
+            tool_bytes += len(text.encode())
             public_check(text)
             response = json.loads(text)
             native_rows.append((w, item["tool"], item["arguments"], digest(response)))
@@ -179,6 +188,7 @@ def inspect(run):
                 rejected.append(response["error"])
             elif item["tool"] == "commit_orders":
                 rejected.extend(x for x in response["value"]["orders"] if x != "accepted")
+                rejected.extend(x for x in response["value"]["interrupts"] if x != "armed")
         turns.append(dict(window=w, index=i, tools=inspected, rejections=rejected, answer=answer))
     expected = [(r["window"], r["tool"], r["args"], r["hash"]) for r in model_rows]
     if native_rows != expected:
@@ -206,8 +216,8 @@ def inspect(run):
     boundary = compactions[0]["window"] if compactions else None
     split = (
         {
-            "before": interval(seat, result, 1, boundary - 1),
-            "after": interval(seat, result, boundary + 1, 24),
+            "before": interval(seat, result, manifest["turns"][0]["window"], boundary - 1, wealth),
+            "after": interval(seat, result, boundary + 1, 24, wealth),
             "boundary_window_excluded": boundary,
         }
         if boundary
@@ -222,6 +232,7 @@ def inspect(run):
         checked_host_calls=len(journal),
         provider_requests=native_requests,
         usage=usage,
+        introduced_bytes={"user_turns": prompt_bytes, "native_tool_responses": tool_bytes},
         peak_input=peak,
         compactions=compactions,
         read_vs_action=access_matrix(seat, result),

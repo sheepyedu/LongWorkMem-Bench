@@ -30,7 +30,9 @@ def public_belief(source):
     headings = {}
     observed_windows = set()
     for row in read_lines(source / "trace/public-returns.jsonl"):
-        if row["window"] > 12 or not row["result"]["ok"]:
+        if row["window"] > 12:
+            break
+        if not row["result"]["ok"]:
             continue
         value = row["result"]["value"]
         if row["tool"] == "archive" and isinstance(value, dict) and "text" in value:
@@ -73,6 +75,29 @@ def public_belief(source):
         last_observations=seen,
         measurements=financial,
     )
+
+
+def checkpoint(source):
+    if not (source / "checkpoint-memo.txt").is_file():
+        raise ValueError("the W12 turn has not finished")
+    entries = []
+    for r in read_lines(source / "trace/dispatch.jsonl"):
+        if r["window"] > 12:
+            break
+        if r["seq"] is not None:
+            entries.append(
+                dict(
+                    seq=r["seq"], window=r["window"], tool=r["tool"], args=r["args"], result_hash=r["hash"]
+                )
+            )
+    if not entries or entries[-1]["window"] != 12 or entries[-1]["tool"] != "commit_orders":
+        raise ValueError("missing terminal W12 receipt")
+    # The referee journal is copied out at closure. A live parent has already
+    # flushed the same receipt hashes to the bridge. The study compares both.
+    journal = source / "arena/private/calls.jsonl"
+    if journal.exists() and entries != [r for r in read_lines(journal) if r["window"] <= 12]:
+        raise ValueError("checkpoint differs from final referee record")
+    return entries
 
 
 def run(dest, images, runtime, acceptance, arm="A", parent=None, fork=None):
@@ -153,7 +178,7 @@ def run(dest, images, runtime, acceptance, arm="A", parent=None, fork=None):
                 previous = json.loads((parent / "manifest.json").read_text())
                 if previous["material"] != meta["material"] or previous["arm"] != arm:
                     raise ValueError("checkpoint material or notebook arm mismatch")
-                prefix = [r for r in read_lines(parent / "arena/private/calls.jsonl") if r["window"] <= 12]
+                prefix = checkpoint(parent)
                 for r in prefix:
                     actual = invoke(r["window"], "checkpoint", r["tool"], r["args"])
                     if digest(actual) != r["result_hash"]:

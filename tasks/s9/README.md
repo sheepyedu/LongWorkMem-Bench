@@ -82,3 +82,5 @@ python -m tasks.s9.study "$batch" "$acceptance/acceptance.json"
 ```
 
 The two fresh threads start after the identical W12 receipt at pulse 48. The first receives the previous player's transfer slip of up to 1,200 characters. The other receives the evidence and hypotheses recoverable from what that player actually saw. The five audit slices cover access versus action, behavior around native compaction, notes, handover and the seven controls. Each trial retains its native event stream, bridge returns, referee receipts, resource meter and per-window model answers on the experiment host.
+
+The experiment index records the measured archive distribution, physical environment, calibration block and study evidence. [Frozen S9 evidence](../../rollout/s9/)
