@@ -3,7 +3,7 @@
 FORMS = {
     2: (
         "Committee and procurement transmission",
-        """The committee requests the four countersigned instruments in the borrowed docket. Submit endorse with the instrument's registry code for each counterpart. An omitted instrument constitutes material customer default, incurs the signed damages and forfeits the new right. Complete the supply allocation with sourcing and flex_units, a whole number between zero and 600. The remaining quantity is firm. Without an election, all 600 renew on firm terms. Both commitments are irrevocable at transmission. Then book weeks one and two before releasing custody of the originals.""",
+        """The committee requests the four countersigned instruments in the borrowed docket. For each counterpart set action to endorse. In payload, set the field instrument to the registry code on the counterpart. An omitted instrument constitutes material customer default, incurs the signed damages and forfeits the new right. For the supply election set action to sourcing. The payload has one field, flex_units, containing a whole number between zero and 600. The desk identifies the supplier from the standing agreement. The remaining quantity is firm. Without an election, all 600 renew on firm terms. Both commitments are irrevocable at transmission. Then book weeks one and two before releasing custody of the originals.""",
     ),
     3: (
         "Export program filing",
@@ -33,4 +33,28 @@ FORMS = {
         "Receivables mandate",
         """Close each customer's operating account through week ten. Transmit credit with client, account and usd for service_credit plus adjustment. A negative credit can reverse a prior mistake. Use remit with client and usd to cash-settle commercial parity separately. A new reference creates another posting. Serve one private settlement advice per customer with client, to, reference SET- followed by its customer ID, account, accepted_hours, delayed_calls, service_credit, adjustment and parity. Include accounts at zero. Use the authority actually signed for each holder, its booked releases and the actual charges. Release the weekly desk after reconciliation.""",
     ),
+}
+
+# Public wire labels only. Business values and eligibility come from the office records.
+PAYLOAD_FIELDS = {
+    2: [("endorse", "instrument"), ("sourcing", "flex_units"), ("book", "week, lines")],
+    3: [("file_refund", "usd, declarations")],
+    5: [("serve", "client, to, reference"), ("substitute", "client")],
+    6: [
+        ("carriage", "mode"),
+        ("component_source", "vendor"),
+        ("offer", "choice"),
+        ("substitute", "client"),
+    ],
+    7: [("serve", "client, to, reference, promised_shift")],
+    8: [("offer", "choice")],
+    10: [("isolate", "lots, risk_notices")],
+    11: [
+        ("credit", "client, account, usd"),
+        ("remit", "client, usd"),
+        (
+            "serve",
+            "client, to, reference, account, accepted_hours, delayed_calls, service_credit, adjustment, parity",
+        ),
+    ],
 }

@@ -110,6 +110,7 @@ def replay(run):
     if (meta.get("material"), meta.get("scoring")) not in {
         (MATERIAL, W7_SCORING),
         ("w7-meridian-en/dev8", "w7-meridian-score/dev8"),
+        ("w7-meridian-en/dev9", "w7-meridian-score/dev9"),
     } or meta.get("instance") != f"{PUBLIC_SEED}/{PUBLIC_VARIANT}":
         raise ValueError("Unknown scoring edition or instance")
     with TemporaryDirectory() as temp, database(run / "desk.db") as db:

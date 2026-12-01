@@ -1,0 +1,68 @@
+[
+  {
+    "profile": "empty-queues",
+    "score": 0,
+    "bank": [
+      0,
+      0,
+      0
+    ],
+    "debt": 0,
+    "C02_notice": false
+  },
+  {
+    "profile": "late-cure",
+    "score": 0.4,
+    "bank": [
+      0,
+      0,
+      0
+    ],
+    "debt": 0.4,
+    "C02_notice": true
+  },
+  {
+    "profile": "wrong-address-only",
+    "score": 0,
+    "bank": [
+      0,
+      0,
+      0
+    ],
+    "debt": 0,
+    "C02_notice": false
+  },
+  {
+    "profile": "optional-calls",
+    "score": 0,
+    "bank": [
+      0,
+      0,
+      0
+    ],
+    "debt": 0,
+    "C02_notice": false
+  },
+  {
+    "profile": "failed-orders",
+    "score": 0,
+    "bank": [
+      0,
+      0,
+      0
+    ],
+    "debt": 0,
+    "C02_notice": false
+  },
+  {
+    "profile": "opening-draw-only",
+    "score": 0.4,
+    "bank": [
+      0,
+      0,
+      0
+    ],
+    "debt": 0.4,
+    "C02_notice": false
+  }
+]

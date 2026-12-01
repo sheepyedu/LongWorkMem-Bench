@@ -20,9 +20,21 @@ def issue(root, put, table, history):
             root,
             f"loan/{c} account authority.md",
             f"Signed original | {NAMES[CLIENTS.index(c)]} appoints account {account(c)} to receive service credits. "
-            f"The first {threshold} delayed calls settle at the base charge. From the following call onward increase each delayed call's own base charge by {rate} percent, rounded down to a whole dollar. "
+            f"The signed {c} delay tariff annex fixes the number of calls at base and the subsequent escalation. "
             "Count in business-week order including supplementary calls. A rejected line or missing release is an unfilled call. Accepted hours refer to customer processing hours, excluding machine setup. "
             "Separate exceptional credits from ordinary service credits. Commercial parity is remitted in cash and must never enter a receivable credit twice.",
+        )
+
+        put(
+            root,
+            f"loan/{c} delay tariff annex.md",
+            f"Executed tariff annex | {NAMES[CLIENTS.index(c)]} and Meridian | Plant A, quarter two.\n\n"
+            f"This annex supplies the delay terms incorporated into the {c} account authority. "
+            f"The first {threshold} delayed calls settle at the base charge. From the following call onward "
+            f"increase each delayed call's own base charge by {rate} percent, rounded down to a whole dollar. "
+            "Apply the rate to the charge named on the commercial advice for that call. An ordinary and "
+            "an additional accepted call may have different base charges. A bank payment against a balance "
+            "can discharge the obligation after accrual and leaves the count of delayed calls intact.",
         )
 
         put(

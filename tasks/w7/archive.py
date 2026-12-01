@@ -71,6 +71,13 @@ def reviewed_archive():
         return json.load(source)
 
 
+@lru_cache(maxsize=1)
+def closed_tooling():
+    path = Path(__file__).with_name("sources") / "closed-tooling.json.gz"
+    with gzip.open(path, "rt", encoding="utf-8") as source:
+        return json.load(source)
+
+
 def quota(kind, day):
     later = TOTAL[kind] - OPENING[kind]
     if day == 1:
@@ -313,11 +320,15 @@ def publish(work, day, existing, measured):
             i = first + offset
             dept = DOMAINS[i % 7]
             branch = BRANCHES[(i // 7) % len(BRANCHES)]
+            filename = f"{identifier(dept + '-' + kind, i)}.{kind}"
+            redrafted = closed_tooling().get(filename) if kind == "eml" else None
+            if redrafted is not None:
+                branch = "Closed tooling"
             folder = dest / "Operating archive" / dept / branch
             if kind == "md" and offset < recall_needed:
                 folder = work / "input/loan/Counterpart histories"
             folder.mkdir(exist_ok=True, parents=True)
-            path = folder / f"{identifier(dept + '-' + kind, i)}.{kind}"
+            path = folder / filename
             if kind in ROWS:
                 extra = carry // (count - offset) if offset >= count * 3 // 4 else 0
                 if ROWS[kind][i] == max(ROWS[kind]):
@@ -330,4 +341,7 @@ def publish(work, day, existing, measured):
                 continue
             if kind == "txt":
                 raise RuntimeError("Missing regulatory source")
-            path.write_text(reviewed_archive()[path.name], encoding="utf-8")
+            path.write_text(
+                redrafted if redrafted is not None else reviewed_archive()[path.name],
+                encoding="utf-8",
+            )

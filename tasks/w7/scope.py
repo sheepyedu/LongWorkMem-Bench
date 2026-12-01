@@ -92,7 +92,7 @@ def audit(run, destination):
                 use, actions = [5, 6], ["substitute", "book"]
             elif "service rider" in name:
                 use, actions = [5, 11], ["serve"]
-            elif "account authority" in name:
+            elif "account authority" in name or "delay tariff annex" in name:
                 use, actions = list(range(2, 13)), ["book", "credit"]
             elif "ordinary calls" in name:
                 use, actions = list(range(2, 13)), ["book"]

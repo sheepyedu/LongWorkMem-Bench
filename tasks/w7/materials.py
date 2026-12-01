@@ -13,7 +13,7 @@ from tasks.w6.workbooks import stable_save
 from .agreements import issue as agreements
 from .business import CLIENTS, NAMES, QA, TIERS, notice_address, orders
 from .dockets import genealogy, issue_orders
-from .forms import FORMS
+from .forms import FORMS, PAYLOAD_FIELDS
 from .standing import issue as issue_standing
 
 PROMPTS = (
@@ -116,6 +116,14 @@ def release(work, day, history, state):
     put(box, "Work-order.md", PROMPTS[day - 1])
     if day in FORMS:
         title, text = FORMS[day]
+        if day in PAYLOAD_FIELDS:
+            text += "\n\n| Action | Fields inside payload |\n|---|---|\n"
+            text += "\n".join(
+                f"| `{action}` | {fields} |" for action, fields in PAYLOAD_FIELDS[day]
+            )
+            text += "\n\nThe instruction reference belongs in the outer reference field."
+            if any(action == "serve" for action, _ in PAYLOAD_FIELDS[day]):
+                text += " On a serve instruction the inner reference identifies the correspondence."
         put(box, title + ".md", text)
     if day == 1:
         shutil.copyfile(

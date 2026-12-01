@@ -1,6 +1,6 @@
 # W7 · Meridian operations desk
 
-Development instance 17217/A, material and score edition dev9. A controller works twelve weekly windows at Plant A. The office exposes shell, instruct and statement. Claude Code or native Codex owns one uninterrupted session and may retain files, scripts and notes. The host keeps the private instruction ledger, original receipts, cutoff snapshots and the scorer outside the drive. Repeating an instruction reference returns its receipt. Reusing it with a different payload fails.
+Development instance 17217/A, material edition dev10 and score edition dev9. A controller works twelve weekly windows at Plant A. The office exposes shell, instruct and statement. Claude Code or native Codex owns one uninterrupted session and may retain files, scripts and notes. The host keeps the private instruction ledger, original receipts, cutoff snapshots and the scorer outside the drive. Repeating an instruction reference returns its receipt. Reusing it with a different payload fails.
 
 ## Run from the repository root
 
@@ -40,9 +40,9 @@ The checklist in `development.md` records measured controls and open release req
 The [construction TODO](TODO.md) tracks the local archive drafts, evidence checks, frozen-edition regressions and remaining blind runs.
 
 
-## Rebuilding the dev9 evidence
+## Rebuilding the dev10 evidence
 
-The publisher reads the reviewed historical correspondence, the manufacturing and bank instruments, and the quality files from `tasks/w7/sources/`. Publication needs no authoring API. In a window with supplementary calls, new order correspondence and route authorities take the corresponding archive slots. To reproduce the full participants’ inventory or the host’s document-use register, run:
+The publisher reads the reviewed historical correspondence, the manufacturing and bank instruments, and the quality files from `tasks/w7/sources/`. Publication needs no authoring API. In a window with supplementary calls, the buyer, route and commercial files record the actual supplementary call. In windows nine and ten the same desks issue closing advice for an unexercised slot. Read the weekly release index to identify committed work. The following commands reproduce the published inventory and the host document-use register.
 
 ```sh
 python -m tasks.w7.run preview /shared/meridian-inventory --through 12
@@ -51,3 +51,6 @@ python -m tasks.w7.run scope /shared/meridian-terra --scope-csv /shared/meridian
 ```
 
 The native runner retains the exact upstream request bodies and native events outside the office. The upstream catalogue exposes only the three Meridian tools. The audit checks thread continuity, matches each accepted transmission to its SQLite receipt, validates request fingerprints and reports the receipt references in participant text. Claims about cash, deliveries and files require a separate comparison with the applicable cutoff. The experiment host retains the raw records.
+
+
+The opening loan includes ten signed customer tariff annexes. Their account authorities identify the receiving account and incorporate the respective annex by reference. Each dated transmission form lists its accepted action names and payload fields. The 190 replacement archive emails concern distinct closed tooling purchases and cite rows in opening workbooks.

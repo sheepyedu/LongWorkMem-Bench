@@ -30,3 +30,6 @@ The reporting range for each economic group is bounded at zero and its published
 ## Interpretation of conditional earnings
 
 Week five precedes the actual week-eight exercise and quotation. Realized remaining earnings can contain news outside the earlier information set. The raw comparison is recorded so reviewers can detect this effect. The quarter contribution is measured independently. Release reports must identify the information set, the stage cut, the remaining objective, the occurrence of any later surprises and any actual model compaction.
+
+
+The dev9 scoring edition accepts an affected customer's valid recall service at any point before that shift closes. A timely correction can cure an earlier addressing mistake. The expiry and financial consequences still follow the actual desk ledger. Bank activity and the two conditional production checks require actual filled work in their applicable period. The replay rejects edits or omissions in the workbook's protected register and distinguishes unavailable conversion infrastructure from an unreadable or incorrect submission. Historical dev8 results retain their recorded edition.

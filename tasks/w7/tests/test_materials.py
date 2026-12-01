@@ -169,3 +169,31 @@ class Contracts(unittest.TestCase):
                 plants[0].replace("status: Plant-B.", "status: Plant-A."), plants[1]
             )
             self.assertNotEqual(*plants)
+
+    def test_closure_advice_and_release_index_follow_actual_option_and_rush(self):
+        import csv
+        from tasks.w7.dockets import issue_orders, key
+        from tasks.w7.materials import put, table
+
+        for option in (False, True):
+            for rush in (False, True):
+                with (
+                    self.subTest(option=option, rush=rush),
+                    tempfile.TemporaryDirectory() as tmp,
+                ):
+                    box = Path(tmp)
+                    issue_orders(box, 9, orders(9, option, rush), table, put)
+                    with (box / "week-09 release.csv").open() as src:
+                        released = {r["work order"] for r in csv.DictReader(src)}
+                    for suffix, confirmed in (("OPT", option), ("EXP", rush)):
+                        ref = "W09-" + suffix
+                        purchase = key("PO", ref)
+                        message = (
+                            box / "Order correspondence" / (purchase + ".eml")
+                        ).read_text()
+                        self.assertEqual(ref in released, confirmed)
+                        self.assertEqual(
+                            "supplementary slot closed" in message, not confirmed
+                        )
+                    self.assertEqual(len(list(box.rglob("*.eml"))), 12)
+                    self.assertEqual(len(list(box.rglob("*.md"))), 24)

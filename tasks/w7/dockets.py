@@ -44,6 +44,34 @@ def issue_orders(box, week, jobs, table, put):
             f"USD {job.delay:,} of delay charges. These amounts enter earnings at the release cut. "
             "They carry no same-day bank value.",
         )
+    if week in (9, 10):
+        active = {job.id for job in jobs}
+        for kind, client in (("OPT", "Peregrine"), ("EXP", "Apex")):
+            ref = f"W{week:02}-{kind}"
+            if ref in active:
+                continue
+            po, route = key("PO", ref), key("RT", ref)
+            advice = key("REV", po)
+            put(
+                box / "Order correspondence",
+                po + ".eml",
+                f"From: orders@{client.lower()}.example\nSubject: {po} | supplementary slot closed\n\n"
+                f"{client} has no supplementary call against {ref} for week {week}. "
+                "The standing ordinary purchase remains on its own advice. Close this enquiry without placing an order.",
+            )
+            put(
+                box / "Control schedules",
+                route + ".md",
+                f"Planning close | {route} | Week {week}\n\nThe conditional slot for {po} was released back to the planner. "
+                f"Reserve zero machine hours against {ref}. The weekly release index identifies the work orders that actually carry authority.",
+            )
+            put(
+                box / "Sales schedules",
+                advice + ".md",
+                f"Commercial closing advice {advice} | {client}\n\nThe unexercised slot under {po} has no selling "
+                "commitment or reserved-call delay charge for this week. Keep it outside the accepted or delayed call count "
+                "when preparing the customer statement. The ordinary purchase retains its own rates and due week.",
+            )
     table(
         box / f"week-{week:02} release.csv",
         ["work order", "customer PO", "routing authority"],
