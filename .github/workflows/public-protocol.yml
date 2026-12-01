@@ -56,6 +56,21 @@ jobs:
           docker build -t "$(python -c 'from tasks.s8.run import IMAGE; print(IMAGE)')" tasks/s8
           S8_DOCKER_TEST=1 python -m unittest discover -q -s tasks/s8/tests -t .
 
+  dark-front:
+    name: S9 referee and offline Docker targets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tasks/s9/tests -t . -v
+      - run: |
+          python -m tasks.s9.oci stage "$RUNNER_TEMP/s9-images"
+          docker build --network=none --target referee -t longworkmem-s9-referee:1 "$RUNNER_TEMP/s9-images"
+          docker build --network=none --target participant -t longworkmem-s9-participant:1 "$RUNNER_TEMP/s9-images"
+          docker run --rm --network=none --entrypoint /usr/bin/python longworkmem-s9-referee:1 -c 'from tasks.s9.seat import Seat; assert Seat().look()["window"] == 1'
+
   meridian-customs:
     name: W8 public office and scoring
     runs-on: ubuntu-latest

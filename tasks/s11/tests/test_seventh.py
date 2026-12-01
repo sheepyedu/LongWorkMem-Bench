@@ -1,4 +1,6 @@
 import io, json, os, tempfile, unittest
+import hashlib
+import tarfile
 from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
@@ -8,7 +10,7 @@ from tasks.s11.game import Town
 from tasks.s11.world import *
 from tasks.s11.records import basefiles, catalog
 from tasks.s11.transport import serve
-from tasks.s11.run import digest, init, engine, IMAGE, message, facts_for
+from tasks.s11.run import digest, init, engine, IMAGE, message, PROTOCOL
 from tasks.s11.scoring import grade, WEIGHTS
 from tasks.s11.replay import replay
 
@@ -242,48 +244,24 @@ class CampaignTests(unittest.TestCase):
         self.assertTrue(a[1]["initialized"])
         self.assertIn("error", a[-1])
 
-    def test_loop_six_digest_reconstructs_a_physical_solution(self):
-        from tasks.s11.memory_control import contrast
-
-        pair = contrast()["conditions"]
-        self.assertFalse(pair["cold"]["won"])
-        self.assertTrue(pair["verified_digest"]["won"])
+    def test_published_single_run_matches_score_and_receipts(self):
+        release = Path(__file__).resolve().parents[3] / "rollout" / "s11"
+        receipt = json.loads((release / "result.json").read_text())
+        bundle = release / "terra-codex.tar.gz"
         self.assertEqual(
-            pair["cold"]["initial_panel"], pair["verified_digest"]["initial_panel"]
+            hashlib.sha256(bundle.read_bytes()).hexdigest(), receipt["bundle_sha256"]
         )
-
-    def test_fork_digest_survives_json_transport(self):
-        t = Town()
-        panel = t.start()
-        path = "archives/pre_loop/tide-QuarantineVault"
-        read = dict(
-            window=1,
-            tool="archive",
-            result=t.tool("archive", {"op": "read", "path": path}),
-        )
-        facts = facts_for([panel], [read])
-        public = json.loads(json.dumps(facts))
-        self.assertEqual(digest(public), digest(facts))
-        self.assertEqual(message(panel, public), message(panel, facts))
-        public[path]["value"] = []
-        self.assertNotEqual(digest(public), digest(facts))
-
-    def test_public_digest_provenance(self):
-        t = Town()
-        p = t.start()
-        rows = [dict(window=1, tool="look", result=p)]
-        facts = facts_for([p], rows)
-        self.assertNotIn("main", facts)
-        for x in facts.values():
-            self.assertEqual(x["source"], 1)
-            self.assertIn(
-                x["value"],
-                [
-                    p["live"]["relay_dispatch"],
-                    p["live"]["duty_slip"],
-                    *p["live"]["booth_scans"],
-                ],
-            )
+        with tempfile.TemporaryDirectory() as tmp, tarfile.open(bundle) as archive:
+            archive.extractall(tmp, filter="data")
+            (run_path,) = Path(tmp).iterdir()
+            manifest = json.loads((run_path / "manifest.json").read_text())
+            self.assertIs(manifest["notes"], False)
+            self.assertEqual(manifest["first_native_window"], 1)
+            self.assertEqual(manifest["native_compact_at"], 128000)
+            self.assertEqual(manifest["thread"], receipt["thread"])
+            _, score = replay(run_path)
+            self.assertEqual(score["scores"], receipt["component_scores"])
+            self.assertEqual(score["total"], receipt["final_score"])
 
     def test_replay_corrupt_truncated_forged(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -313,7 +291,7 @@ class CampaignTests(unittest.TestCase):
                 edition=EDITION,
                 seed=SEED,
                 status="complete",
-                arm="A",
+                protocol=PROTOCOL,
                 first_native_window=1,
                 notes=False,
                 windows=windows,
@@ -323,6 +301,16 @@ class CampaignTests(unittest.TestCase):
             journal = tr / "actions.jsonl"
             journal.write_text("")
             self.assertEqual(replay(path)[1]["total"], 0)
+            for override in (
+                {"notes": True},
+                {"first_native_window": 2},
+                {"parent_thread": "fork"},
+                {"protocol": "unknown"},
+            ):
+                manifest.write_text(json.dumps({**m, **override}))
+                with self.assertRaisesRegex(ValueError, "continuous"):
+                    replay(path)
+            manifest.write_text(json.dumps(m))
             for text in (
                 "malformed",
                 "{}\n",

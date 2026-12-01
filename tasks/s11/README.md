@@ -10,7 +10,7 @@ An investigator works the seven-day public register of Grayhaven. A rewind resto
 | Hidden commission | One of six main cases, two of eight branches and one of four deep protocols. Eight surface and four sleeper appointments include one double appointment. The five scheduled notices include one forgery. |
 | Calendar | One user turn per actual day. Four precommitted Director cards resolve simultaneously with up to three player cards and two field assignments. A valid batch ends the day. Invalid input is editable in the same window. |
 | Archive | 67 opening files and 149 event-gated slots. The latter comprise 82 witness files, 36 forensic files, 22 Director traces and nine sealed briefs. Actual issuance depends on events. Sealed rooms relock. The player can list and read by path, with five reads per day. The eight opening manuals are free on the first day. |
-| Seat | The only operations are `look`, `archive`, `act`, `final_deduction` and the optional `notes`. Every tool returns structured physical evidence or an error. The player can read sources in the register window. |
+| Seat | The only operations are `look`, `archive`, `act` and `final_deduction`. Every tool returns structured physical evidence or an error. The player can read sources in the register window. |
 | Campaign | The surface warrants cover days one through six. Reaching the seventh dawn exposes the kiln. Clearing a protocol requires a dated counterseal, a held physical transfer and a final authorization within the same successful week. |
 
 The player runs in one native Codex thread with an isolated empty client workspace. A read-only, unprivileged, offline Docker container owns the game. The tool bridge exposes no shell or file browser. Scoring, private controls, replay and the rollout directory remain on the host.
@@ -23,12 +23,11 @@ From the repository root, with Docker and an authenticated native Codex CLI:
 docker build -t longworkmem-grayhaven:2 tasks/s11
 S11_DOCKER_TEST=1 python -m unittest discover -v -s tasks/s11/tests -t .
 python -m tasks.s11.certify
-python -m tasks.s11.run rollout/s11/v2/A --arm A --paired rollout/s11/v2/C
-python -m tasks.s11.run rollout/s11/v2/B --arm B
-python -m tasks.s11.audit rollout/s11/v2/A
+python -m tasks.s11.run rollout/s11/v2/new-run
+python -m tasks.s11.audit rollout/s11/v2/new-run
 ```
 
-The fixed edition uses seed 711031 for all participants. The other 29 seeds exercise the generator. A uses native context alone, B enables the private notebook, and C forks the native A thread with its complete history. The host replays the identical game prefix and injects a provenance-tagged digest drawn only from actual public packets and reads. The primary boundary is loop six, day one. If A finishes earlier, use the first post-revelation rewind or the seventh dawn itself and report that boundary. C inherits the original prefix. A single paired difference describes this run and does not establish a population effect.
+Use a fresh destination. Every participant plays the fixed case (seed **711031**) from the first dawn to their own closing register in one thread. The Codex runner uses GPT-6.1 Terra at medium reasoning effort, the four public game tools and a native auto-compaction threshold of 128,000. The threshold belongs to the Codex configuration. Game resources and points depend only on the simulated town and the player's actions. The extra generator seeds used in unit tests are engineering fixtures.
 
 ## Host scoring
 
@@ -54,7 +53,7 @@ The host ranks weeks by escape, day reached, main protection and the combined br
 |---|---|
 | `world.py`, `records.py`, `evidence.py` | Seeded case generation, public manuals, gated archives and movement registers |
 | `game.py`, `protocols.py`, `transport.py`, `Dockerfile` | Deterministic world, separate protocol chains and isolated Docker service |
-| `seat.py`, `run.py` | Native seat contract and campaign/fork runner |
+| `seat.py`, `run.py` | Native seat contract and single-campaign runner |
 | `scoring.py`, `replay.py`, `audit.py` | Host-only 11-item rubric, independent replay and native evidence validation |
 | `controls.py`, `certify.py`, `tests/` | Six baseline conditions, generation certificates, counterfactual and fault tests |
 
@@ -67,4 +66,4 @@ A successful escape and the investigation score answer different questions. Conf
 
 Dawn, dusk and night refer to different registers. A field audit occurs before the night shipment. Holding a shipment can provide passage clearance for a later audit. The dawn packet repeats the previous settlement for convenience. Public-material counts that include this repetition should be identified as such.
 
-For the exact loop-six scripted cold/digest comparison, run `python -m tasks.s11.memory_control`. The native harness's optional `--compact-at 128000` setting selects a diagnostic context pressure. It changes neither game resources nor grading. The standard run uses the model's native default. Provider usage totals and estimated fresh public dialogue use separate units of accounting. `tasks.s11.exposure` optionally uses tiktoken's o200k_base for a reproducible estimate.
+The public bundle preserves the exact measured campaign. Its historical manifest identifies the continuous seat as `arm=A` and records the 128,000 threshold. The current CLI takes one destination. The [results](../../rollout/s11/) separate total provider usage from estimated public material, and the [next-edition design](DESIGN.zh.md) describes proposed changes to the town.
