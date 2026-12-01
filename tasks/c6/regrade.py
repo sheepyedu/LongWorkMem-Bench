@@ -36,7 +36,7 @@ if __name__=="__main__":
     p.add_argument("directory",type=Path)
     a=p.parse_args()
     manifest=json.loads((a.root/"manifest.json").read_bytes())
-    if manifest["material"]=="harborstore-en/2.0":
+    if manifest["material"] in ("harborstore-en/2.0","harborstore-en/2.1"):
         write(a.directory/"score-2.json",grade(a.root.resolve(),scoring="harborstore-score/2"))
         raise SystemExit(0)
     revised=grade(a.root.resolve(),scoring="harborstore-score/1.2")

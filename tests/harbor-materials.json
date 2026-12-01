@@ -1,5 +1,5 @@
 {
-  "material": "harborstore-en/2.0",
+  "material": "harborstore-en/2.1",
   "public": {
     "public/Cargo.lock": "14381085bd02f3f3f1cf0d549ea58de09910470e63e4e40946f5cb6bcff3b625",
     "public/HANDBOOK.md": "0984efb3119228a892f3ddf9934a7e3a5ced61ee99c40d6f679e97214aae7b78",
@@ -78,7 +78,7 @@
     "4abe99734462cae67430dc9f55b503c56c0d8961532ec6e8ca2a63e32851bd3f",
     "c795f8a37751195318cc32b176a9b468c976afa022fe21b3c57a2a04fab0e266",
     "2156b9ada3644c2dbfeb8823e5b1fc6e80acbcd60e5a2f6b8dedb65336922d9f",
-    "2c6e29d14a1967609ee24603ba486593841b8cc3810e4c3030937bfaa76168db",
+    "c09c4c56b48dc73b46d58ffa937c929bd1b3d5f3c67482b9c854bc34e19e429a",
     "5f2ead192cce91348f730b8daeadca41c30bad85b1971c7dd5cfbb57eb0359e1"
   ],
   "sources": "b43ec81cbc6af0337fd2c76cd7c63f605a46237a1cb9a5c0822be934f6768b8d"
