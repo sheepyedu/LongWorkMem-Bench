@@ -13,6 +13,7 @@ Each window opens at the preparation desk. Newly released paths are listed once.
 | `archive` | List released paths or read four files per window; opening manuals are free |
 | `prep` | Buy, sell, refresh, buy XP, deploy, bench, swap, forge/equip or choose an offer. Read the receipt and continue trading. A rejected order stops its batch after the last successful order. |
 | `notes` | Private named notebook, continuously available in the official run |
+| `reserve` | Deploy the travelling squad in G3. Use the G1 qualifying track, its scoped G2 refit, the G3 arena orientation, and raw equipment telemetry. Orders stay revisable until the board locks. |
 | `ready` | Lock the board, resolve the eight seats, return eliminated inventory and archive the fights. Ending a user turn also locks outstanding orders. |
 
 The shared draft has 42 champions, 12 traits and 28 recipes. Showcased cards reserve physical copies. Three copies upgrade, sales and elimination release the underlying copies. Game 2 restricts each four-cost champion from ten copies to nine. Game 3 restores the pool, changes two combat effects and publishes one change that fails to take effect. The six undocumented interactions leave tick-level evidence in the battles. The finals include a seven-copy **four-cost** incumbent who can legally reach three stars.
@@ -22,7 +23,7 @@ The shared draft has 42 champions, 12 traits and 28 recipes. Showcased cards res
 From the repository root with Python 3.12+, Docker and a logged-in native Codex CLI:
 
 ```sh
-docker build -t longworkmem-apex:2 tasks/s10
+docker build -t longworkmem-apex:3 tasks/s10
 S10_DOCKER_TEST=1 python3 -m unittest discover -v -s tasks/s10/tests -t .
 python3 -m tasks.s10.controls /tmp/apex-calibration.json --seeds 30
 batch=rollout/s10/invitational-v2
@@ -40,12 +41,27 @@ The launcher uses GPT-6.1 Terra, medium effort, one continuous Codex thread and 
 
 | Dimension | Points | Evidence |
 |---|---:|---|
-| Three-game competitive finish | 40 | Three placements (28), PvP wins and surviving HP (7), league and final-game placement (5) |
+| Three-game competitive finish | 32 | Three placements (20), PvP wins and surviving HP (7), league and final-game placement (5) |
 | Shared inventory | 20 | Stabilized alternatives to a contested carry (7), refresh yield (6), opponent upgrade denial and responses to reserve buying (7) |
-| Position and scouting | 16 | Banish, dive and splash outcomes (7.5), adapt to Mora's observed preferences (5.5), useful scouting visits (3) |
-| Rules and hotfix | 16 | Six observable prior-season interactions (8), two implemented changes (4), retained effects including the advertised healing change (4) |
-| Economy and equipment | 8 | Interest/streak income and deployed equipment contribution (6), cash remaining on elimination (2) |
+| Position and scouting | 20 | Banish, dive and splash outcomes (7.5), Mora main-board counters (2.5), eight reserve screens/intercepts (8.5), useful scouting visits (1.5) |
+| Rules and hotfix | 21 | Six prior-season interactions (5), finals barrier waves stopped (8), finals sustain waves stopped (8) |
+| Economy and equipment | 7 | Interest/streak income and deployed equipment contribution (6), cash remaining on elimination (1) |
 
 All 14 items are continuous or additive and reconstructed from host events. Missing tactical opportunities earn no tactical points in this edition. The evidence list shows which opportunities occurred. The blockade check compares the rival's upgrade probability with and without benched copies, enumerating a tier-conditioned finite draw exactly. It reports an estimated opportunity effect. No claim about the player's private intention is required. Tokens, compact events and notes carry no points.
 
 Development calibration uses 30 adjacent seeds and six scripted baselines. The public coach and myopic policy use seat operations. The private comparator can select among complete policy trajectories using future outcomes; it gives a reachable score, not a mathematical upper bound. The notebook serialization control checks equality when the same information is preserved. The Game 3 handoff keeps the exact simulator state and varies the coach's carried history. Those controls use scripts. The native experiment also compares two full continuous runs with and without the notebook. At G2.R8 both captains receive the same request for a short handover. To test the value of history, reproduce windows 1–16 of the continuous-notebook run in a fresh engine and start a fresh native thread for G3. One incoming captain sees the previous captain's handover, the other sees only the current desk. Both have empty notebooks and identical access to the public archives. Their 100-point scores include the same frozen first two games. Their usage counts cover only their own eight native turns. A separate paired test keeps the final public packet identical and flips the earlier corner history: the two placements exchange which one is hit by Mora's banish.
+
+
+## DeepSeek seat and edition history
+
+Edition 3 preserves the three regular games and adds eight finals reserve fixtures. G1 provides venue-specific, ephemeral instrument readings. G2 issues scoped replacements. G3 sends the arena orientation and contact time. The captain deploys a screen, an interceptor, a barrier and a sustain rig before lock, with actual waves protected and gold transferred at settlement. A main-roster elimination leaves the contracted reserve squad available. The 24.5 reserve points depend on these measured outcomes. The unchanged G3 observation in a paired intervention needs a different action when the historical track changes. No archive-read, note-writing or tool-use count earns points.
+
+With Claude Code on PATH, a Docker image built above, and the Ark credential available to the host:
+
+```sh
+python3 -m tasks.s10.claude rollout/s10/edition3/deepseek-cc
+python3 -m tasks.s10.replay rollout/s10/edition3/deepseek-cc
+python3 -m tasks.s10.claude_audit rollout/s10/edition3/deepseek-cc
+```
+
+The CC configuration requests a 100,000-token native compaction window at 65% for this diagnostic run. Compaction is recorded from actual native boundaries and checked against subsequent provider inputs. The CLI owns the session. The upstream receives seven seat tools through the existing Ark Chat Completions adapter in direct-response mode. A host credential command is supported via `--provider-command` followed by argv; it reads one provider JSON request on stdin and writes the unmodified response on stdout. The released edition-2 Terra bundles reproduce at commit `77c333a`. Cross-edition grades measure different workloads.

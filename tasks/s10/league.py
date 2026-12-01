@@ -17,6 +17,7 @@ from .market import (
     require,
     unit,
 )
+from .reserves import ReserveLeague
 from .rivals import play
 
 
@@ -33,6 +34,7 @@ def matchings(names):
 class League:
     def __init__(self, seed=SEED, notes=True):
         self.seed = seed
+        self.reserves = ReserveLeague(seed)
         self.notes_enabled = notes
         self.book = {}
         self.files = {}
@@ -162,6 +164,7 @@ class League:
         self.scout_boards = {n: deepcopy(p["units"]) for n, p in self.seats.items()}
         self.opening_units = self.scout_boards["You"]
         self.opening_pool = self.pool.copy()
+        self.reserves.open(self.game, self.round)
         library.unlock(self)
         self.new_paths = [path for path in self.files if path not in self.announced]
         self.announced.update(self.new_paths)
@@ -231,6 +234,8 @@ class League:
             last=deepcopy(self.last),
             new_archives=self.new_paths[:],
             notebook_available=self.notes_enabled,
+            captain_hp_cap=65,
+            reserve_relay=self.reserves.panel(),
             notices={
                 k: self.files[k]
                 for k in self.new_paths
@@ -250,6 +255,7 @@ class League:
             fields = {
                 "look": ((), ()),
                 "ready": ((), ()),
+                "reserve": (("screen", "intercept", "barrier", "sustain"), ()),
                 "scout": (("player",), ()),
                 "archive": (("op",), ("path",)),
                 "prep": (("actions",), ()),
@@ -280,7 +286,9 @@ class League:
                 require(free or self.reads < 4, "Four archive reads already used.")
                 self.reads += int(not free)
                 self.read_paths.append(path)
-                return dict(path=path, body=self.files[path])
+                return dict(
+                    path=path, body=self.files[path], remaining_reads=4 - self.reads
+                )
             if name == "notes":
                 require(self.notes_enabled, "Notebook unavailable in this condition.")
                 op = args["op"]
@@ -299,10 +307,13 @@ class League:
                 )
                 self.book[key] = value
                 return dict(saved=key)
+            if name == "reserve":
+                return self.reserves.register(args)
             if name == "ready":
                 return self.finish()
             require(
-                not p["out"], "Eliminated; use archive or ready until the next game."
+                not p["out"],
+                "Your main roster is eliminated. Use archives, notes, finals reserves or ready.",
             )
             if name == "scout":
                 n = args["player"]
@@ -358,7 +369,12 @@ class League:
                             shop=p["shop"][:],
                         )
                     )
-                    receipts.append(dict(index=i, ok=cmd))
+                    receipt = dict(index=i, ok=cmd)
+                    if cmd == "buy":
+                        receipt["surviving_ids"] = [
+                            u["id"] for u in p["units"] if u["hero"] == acquired
+                        ]
+                    receipts.append(receipt)
                 except OrderError as exc:
                     receipts.append(dict(index=i, error=str(exc)))
                     break
@@ -513,6 +529,9 @@ class League:
                 for v in opponents_before[n]
             )
         ]
+        reserve = self.reserves.settle()
+        if reserve and not player["out"]:
+            player["gold"] += reserve["earned_gold"]
         self.last = dict(
             fixture=actual["seats"] if actual else [],
             winner=actual["fight"]["winner"] if actual else None,
@@ -520,6 +539,8 @@ class League:
             promotions=upgrades,
             eliminated=eliminated,
         )
+        if reserve:
+            self.last["reserve_result"] = reserve
         if actual:
             detail = next(
                 (
@@ -539,6 +560,7 @@ class League:
                 game=self.game,
                 r=self.round,
                 player=opening,
+                reserve=reserve,
                 opponents=opponents_before,
                 opening_units=self.opening_units,
                 opening_pool=self.opening_pool,

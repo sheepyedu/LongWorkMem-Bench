@@ -7,7 +7,7 @@ Run each task's suite from the repository root. The cross-task regression comman
 Build the seat engine and run the interaction, public-information, scoring, corruption and handoff tests. The Docker test replays three complete games against the host implementation. The paired-corner test changes only historical observations and checks both final placements against actual combat.
 
 ```sh
-docker build -t longworkmem-apex:2 tasks/s10
+docker build -t longworkmem-apex:3 tasks/s10
 S10_DOCKER_TEST=1 python3 -m unittest discover -v -s tasks/s10/tests -t .
 ```
 

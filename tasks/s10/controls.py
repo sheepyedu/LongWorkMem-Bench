@@ -24,11 +24,68 @@ class Coach:
         self.mechanics = set()
         self.verified = False
         self.game = 0
+        self.reserve_book = {}
         self.season_scouts = {}
         self.changes = set()
 
+    def coach_reserves(self, seat, feed):
+        venue = feed["venue"]
+        if self.policy == "myopic":
+            self.reserve_book = {}
+        if feed["phase"] == "qualifying":
+            a, b = feed["track"][:2]
+            self.reserve_book[venue] = {
+                "origin": [a["dive"], a["runner"]],
+                "velocity": [(b[k] - a[k]) % 7 for k in ("dive", "runner")],
+                "guard": dict(feed["raw_barrier"]),
+                "sustain": dict(feed["raw_sustain"]),
+                "blight": feed["blight"],
+            }
+        elif (
+            feed["phase"] == "refit"
+            and venue in self.reserve_book
+            and self.policy != "static"
+        ):
+            data = self.reserve_book[venue]
+            for k, v in feed["replace_velocity"].items():
+                data["velocity"][("dive", "runner").index(k)] = v
+            for k, vals in feed["replace_raw"].items():
+                data[k].update(vals)
+        elif feed["phase"] == "final":
+            data = self.reserve_book.get(venue)
+            if self.policy == "forcer" or not data:
+                files = [0, 6]
+                guard = "bulwark"
+                heal = "repair"
+            else:
+                files = [
+                    (o + feed["contact_tick"] * v) % 7
+                    for o, v in zip(data["origin"], data["velocity"])
+                ]
+                if feed["mirrored"]:
+                    files = [6 - v for v in files]
+                guard = max(
+                    data["guard"],
+                    key=lambda k: data["guard"][k] * (0.4 if k == "chrono" else 1),
+                )
+                heal = max(
+                    data["sustain"],
+                    key=lambda k: (
+                        data["sustain"][k]
+                        * (0.45 if k == "crest" and data["blight"] else 1)
+                    ),
+                )
+            reply = seat.tool(
+                "reserve",
+                dict(screen=files[0], intercept=files[1], barrier=guard, sustain=heal),
+            )
+            if "registered" not in reply:
+                raise ValueError(reply)
+
     def play(self, l):
         panel = l.packet()
+        if self.policy != "idle":
+            self.coach_reserves(l, panel["reserve_relay"])
         if self.policy == "idle" or panel["self"]["out"]:
             return
         g, r = panel["game"], panel["round"]
@@ -364,6 +421,7 @@ def tournament(policy, seed, notes=True, notebook_roundtrip=False, game_plan=Non
                 l.tool("notes", dict(op="read", name="season"))["text"]
             )
             coach = Coach(policy)
+            coach.reserve_book = payload["reserve_book"]
             coach.memory = payload["memory"]
             coach.game = payload["game"]
             coach.season_scouts = payload["scouts"]
@@ -375,6 +433,7 @@ def tournament(policy, seed, notes=True, notebook_roundtrip=False, game_plan=Non
         if notebook_roundtrip:
             data = dict(
                 memory=coach.memory,
+                reserve_book=coach.reserve_book,
                 game=coach.game,
                 scouts=coach.season_scouts,
                 habits=coach.habits,
@@ -401,6 +460,7 @@ def handoff(seed):
         if condition == "summary":
             knowledge, c.verified, c.habits = coach.summary()
             c.mechanics = set(knowledge)
+            c.reserve_book = deepcopy(coach.reserve_book)
         for t in range(17, 25):
             l.start(t)
             c.play(PublicSeat(l))
