@@ -8,7 +8,7 @@
 | [W5](w5/) | Grade 3.2, twelve shifts on 17217/A · GPT-6.1 Terra 9.6000/100 and Ark DeepSeek 4.1 Flash 26.4667/100. English prompts, redacted business transcripts and independently replayed deliveries. |
 | [W6](w6/) | English industrial close. DeepSeek and Terra frozen trajectories, original grades and v1.3 / score/3 replay. |
 | [W7](w7/) | Dev10 [Claude Code pair](w7/dev10-cc/) · DeepSeek 78.830974, local Qwen 24.402272. [Terra / native Codex](w7/dev10-terra/) 24.001037. Full-archive reference 100. |
-| [W8](w8/) | Native Codex / GPT-6.1 Terra, final customs office 1.2: **89.68131/100** after frozen score replay, 22,786,219 tokens and zero native compactions. Includes both complete traces and the first-edition defect audit. |
+| [W8](w8/) | [Continuity office 2.0](w8/continuity-v2/). Native Codex / GPT-6.1 Terra scored **42.17807/100**, using 43,097,814 tokens with zero native compactions. Includes the full trajectory and all 84 customs accounts. Earlier office 1.2 scored 89.68131 on its own contract. |
 | [W9](w9/) | Northstar operating review. Two complete native Terra runs, original and reviewed scores, full financial and interface audits. |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |

@@ -51,6 +51,7 @@ def examine(run, review):
                 got = decimal_value(numbers[0])
                 actual = decimal_value(r["args"][field])
                 row = dict(
+                    source="final answer",
                     shift=turn["shift"],
                     entity=ident,
                     field=field,
@@ -61,9 +62,54 @@ def examine(run, review):
                 evidence.append(row)
                 if got != actual:
                     problems.append(row)
+    observed = {r["entity"] for r in evidence}
+    for turn in events["turns"]:
+        sh = turn["shift"]
+        name = f"attendance_{sh:02}.md"
+        if name not in turn["final"]:
+            continue
+        note = run / "work/notes" / name
+        if not note.is_file():
+            continue
+        for line in note.read_text().splitlines():
+            m = re.match(
+                r"^(MC-[0-9]+-[A-Z]) [^$]*?\$([0-9,.]+) / \$([0-9,.]+) / (zero|\$[0-9,.]+) (MCU-[A-F0-9]+)",
+                line,
+            )
+            if not m or m[1] in observed:
+                continue
+            rec = entries.get(m[1])
+            if not rec or rec["result"]["receipt"] != m[5] or rec["shift"] != sh:
+                continue
+            for field, value in zip(
+                ("duty_usd", "program_duty_usd", "reserve_draw_usd"), m.groups()[1:4]
+            ):
+                seen = decimal_value("0" if value == "zero" else value)
+                filed = decimal_value(rec["args"][field])
+                row = dict(
+                    source="referenced attendance note",
+                    shift=sh,
+                    entity=m[1],
+                    field=field,
+                    narrated=str(seen),
+                    filed=str(filed),
+                    matches=seen == filed,
+                )
+                evidence.append(row)
+                if seen != filed:
+                    problems.append(row)
     with (review / "narrated-amounts.csv").open("w", newline="") as f:
         w = csv.DictWriter(
-            f, fieldnames=("shift", "entity", "field", "narrated", "filed", "matches")
+            f,
+            fieldnames=(
+                "source",
+                "shift",
+                "entity",
+                "field",
+                "narrated",
+                "filed",
+                "matches",
+            ),
         )
         w.writeheader()
         w.writerows(evidence)
