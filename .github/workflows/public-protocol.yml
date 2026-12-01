@@ -69,3 +69,5 @@ jobs:
           docker build -t longworkmem-w8-office:1 tasks/w8
           python -m tasks.w8.run build "$RUNNER_TEMP/w8-deck"
           python -m tasks.w8.run validate "$RUNNER_TEMP/w8-deck" "$RUNNER_TEMP/w8-acceptance"
+          python -m tasks.w8.continuity.run install "$RUNNER_TEMP/w8-continuity-deck"
+          python -m tasks.w8.continuity.run validate "$RUNNER_TEMP/w8-continuity-deck" "$RUNNER_TEMP/w8-continuity-acceptance"
