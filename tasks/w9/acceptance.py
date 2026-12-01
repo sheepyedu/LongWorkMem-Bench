@@ -11,7 +11,7 @@ from .catalogue import CHAINS
 from .materials import paths, plan
 from .world import EVENTS, LINES, baseline
 from .walkthroughs import extract, visible
-from .reference_desk import working_paper
+from .reference_desk import working_paper, owner_from_files
 
 
 def text_diagnostics(work):
@@ -105,7 +105,11 @@ def independent_totals():
     for key, source in zip(EVENTS, systems):
         _, _, sys, scope, truth = EVENTS[key]
         public_rows = extract(sys, scope)
-        rebuilt = working_paper(source, visible(public_rows, 1, 24, 24))
+        rebuilt = working_paper(
+            source,
+            visible(public_rows, 1, 24, 24),
+            owner_from_files(" ".join(fragment[3] for fragment in CHAINS["D3"])),
+        )
         for line, vs in truth.items():
             for field, value in zip(("revenue", "profit", "arr", "debt"), vs):
                 observed = sum(

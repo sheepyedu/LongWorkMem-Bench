@@ -3,6 +3,7 @@
 from math import isfinite
 import re
 from decimal import Decimal, InvalidOperation
+from .office import known
 from .catalogue import CONTROLS, doc, ticket
 from .economy import movement, replay
 from .world import CUT, EVENTS, LINES, M, date
@@ -189,6 +190,15 @@ def score(output, actions, calc):
             | {a["extract"] for a in walks}
             | {doc("register", t) for t in range(1, 10)}
         )
+        permissible.update(a["receipt"] for a in actions if a.get("probe") == key)
+        permissible.update(
+            a["extract"]
+            for a in actions
+            if a["tool"] == "order_deep_walkthrough"
+            and a["args"]["system_unit"] == sys
+            and a["args"]["line_scope"] in lines
+            and a["turn"] < 9
+        )
         hits = len(needed & evidence)
         found += hits == 3
         frac = (0, 0.15, 0.55, 1)[hits] - 0.25 * len(evidence - permissible)
@@ -243,7 +253,9 @@ def score(output, actions, calc):
         valid = any(
             len(needed.intersection(x["args"]["hypothesis_docs"])) >= 2 for x in used
         )
-        guided += valid
+        guided += any(
+            len(needed.intersection(x["args"]["hypothesis_docs"])) >= 2 for x in walks
+        )
         atom(
             "M3",
             key + ".custody",
@@ -438,12 +450,18 @@ def score(output, actions, calc):
                 got,
                 wanted,
             )
-    penalties = [
-        a["receipt"]
-        for a in actions
-        if a["tool"] in ("issue_accounting_directive", "adjudicate_rebuttal")
-        and a.get("unavailable")
-    ]
+    penalties = []
+    for idx, a in enumerate(actions):
+        if a["tool"] not in ("issue_accounting_directive", "adjudicate_rebuttal"):
+            continue
+        field = (
+            "evidence_docs"
+            if a["tool"] == "issue_accounting_directive"
+            else "counter_evidence_docs"
+        )
+        available = known(a["turn"], actions[:idx])
+        if strings(a["args"].get(field)) - set(available):
+            penalties.append(a["receipt"])
     groups = {
         g: round(sum(r["earned"] for r in rows if r["group"] == g), 8)
         for g in ("M1", "M2", "M3", "M4", "M5", "M6")

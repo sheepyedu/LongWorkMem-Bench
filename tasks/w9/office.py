@@ -118,6 +118,8 @@ def history(conn):
 def known(turn, actions):
     released = {i["id"]: i["turn"] for i in plan() if i["turn"] <= turn}
     for a in actions:
+        if a.get("receipt") and a["turn"] <= turn:
+            released[a["receipt"]] = a["turn"]
         if a["tool"] == "order_deep_walkthrough" and a["turn"] < turn:
             released[a["extract"]] = a["turn"] + 1
     return released
@@ -155,7 +157,7 @@ def enact(name, args, t, actions):
                 "Unknown directory entry or invalid operating month range."
             )
         cited = args["hypothesis_docs"]
-        if len({ids[x] for x in cited if x in ids}) < 2:
+        if len({ids[x] for x in cited if x in ids and not x.startswith("RC-")}) < 2:
             raise ValueError(
                 "Supply released references from at least two different desks."
             )

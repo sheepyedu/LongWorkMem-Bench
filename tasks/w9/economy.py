@@ -38,7 +38,7 @@ def confirmed(actions):
     }
 
 
-def replay(actions, through=24):
+def replay(actions, through=24, *, pre_mandate=False):
     applied = confirmed(actions)
     allocations = [a for a in actions if a["tool"] == "allocate_budget"]
     last = next(
@@ -134,7 +134,7 @@ def replay(actions, through=24):
         close_cash += flow
         fcf += flow
         reserve = 0
-        if m == 23:
+        if m == 23 and not (pre_mandate and last is None):
             # Amount not retained funds an illiquid two-year growth deposit at par.
             keep = last["covenant_reserve_usd"] if last else 13 * M
             reserve = max(0, close_cash - keep)

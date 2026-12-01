@@ -83,7 +83,8 @@ def primary(event):
                 recoverable_cost=3 * unit,
             )
         elif event == "D2":
-            renewal = 2700 + 97 * j
+            discount_bp = 3500 + (37 * i) % 501
+            renewal = round(unit * 10_000 / discount_bp) - unit
             yield dict(
                 common,
                 line="Line_A",

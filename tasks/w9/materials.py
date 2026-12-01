@@ -267,7 +267,7 @@ def narrative(i, actions):
     rng = random.Random(i["id"])
     body = i["body"]
     if key == "register":
-        actual, balances = replay(actions, CUT[t])
+        actual, balances = replay(actions, CUT[t], pre_mandate=t == 8)
         b = balances[CUT[t]]
         body = (
             "Registry number | matter title | population label\n"
@@ -287,7 +287,7 @@ def narrative(i, actions):
     if key == "register" and t >= 2:
         body += "\nPurchasing records a USD 168,000 chip premium per affected month beginning May 2025."
     if key == "cash_advice":
-        actual, balances = replay(actions, idx)
+        actual, balances = replay(actions, idx, pre_mandate=t == 8)
         settled = [
             a
             for a in actions
@@ -350,7 +350,7 @@ def narrative(i, actions):
     if key == "manual" and idx == 7:
         body = "Product recovery programmes take effect prospectively. Capacity signed against unresolved agency returns consumes eleven cents of cash per dollar. Verified correction limits the loss to six cents; a release after signature cannot change a signed project. Treasury distributes each vintage's incremental yield in arrears over six months. Show any investigation fees separately from operating income."
     if key == "manual" and idx == 11:
-        body = "In the management bridge the originating division is the seller of the service or acquired guest order. Positive debt restores nominal recourse principal. In a transfer, present both legs; in a bundle show the change to service ARR as well as operating income. Compare opening invoice service value with bare renewal and excess allocated hardware cost with stand-alone service cost. For unmatched returned goods the reversals are sales net of the recoverable inventory value."
+        body = "In the management bridge the originating division is the seller of the service or acquired guest order. Positive debt restores nominal recourse principal. In a transfer, present both legs; in a bundle show the change to service ARR as well as operating income. Recurring value is an annualised service disclosure. A change in comparable ARR does not change the consideration booked on a delivered hardware contract. For comparable operating income replace the service_cost already expensed by the serial-specific allocated_cost supported by the delivery bill of materials. For example, replacing a USD 40 expense with USD 55 reduces period income by USD 15, irrespective of the change to annualised service value. For unmatched returned goods the reversals are sales net of the recoverable inventory value."
     if key == "manual" and idx == 8:
         body = "For comparable delivery the business uses signed intake, preserves both customer milestones, and reverses catch-up on commissioning. Gross booked and comparable columns travel together."
     if key == "manual" and idx == 9:
@@ -412,7 +412,7 @@ def fixed_xlsx(wb, path):
 
 def release(work, t, actions):
     items = [i for i in plan() if i["turn"] == t]
-    ledger, _ = replay(actions, CUT[t])
+    ledger, _ = replay(actions, CUT[t], pre_mandate=t == 8)
     rows = registers(t)
     offset = 0
     for i in items:

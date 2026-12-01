@@ -56,13 +56,13 @@ CHAINS = {
             1,
             "Industrial planning",
             "Pooled service roster",
-            "Jobs posted to CORP-SHARED follow recorded blue-collar hours. The locked roster uses Apex eight percent, Boreal twenty-two, Crest fifteen and Delta fifty-five. The allocation does not follow the address where a part was delivered.",
+            "Jobs posted to CORP-SHARED follow recorded blue-collar hours. The locked roster uses Apex eight percent, Boreal twenty-two, Crest fifteen and Delta fifty-five. The allocation does not follow the address where a part was delivered. The signing entities on the product register are CX-17 = Line_A, CX-71 = Line_D, BR-08 = Line_B and CT-25 = Line_C. These are commercial ownership codes; a service depot can repair any entity’s device.",
         ),
         (
             3,
             "Product systems",
             "Sable field service import",
-            "New Sable sensor serials start SBX-. The service import leaves the subline blank for this firmware generation and an empty route lands in CORP-SHARED. Devices with an older controller retain their assigned line through repair.",
+            "New Sable sensor serials start SBX-. The service import leaves the subline blank for this firmware generation and an empty route lands in CORP-SHARED. Devices with an older controller retain their assigned line through repair. Series custodian card SBX = CX-17; the visually similar SBY = CX-71. Preserve that card when sending units to a different plant.",
         ),
         (
             5,

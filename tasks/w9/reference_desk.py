@@ -110,7 +110,15 @@ def iso(m):
     return f"{2025 + (m - 1) // 12}-{(m - 1) % 12 + 1:02d}"
 
 
-def working_paper(source, rows):
+def owner_from_files(text):
+    series = re.search(r"series custodian card sbx = ([a-z]{2}-[0-9]{2})", text, re.I)
+    if not series:
+        return None
+    line = re.search(r"\b" + re.escape(series[1]) + r" = (Line_[A-D])\b", text, re.I)
+    return "Line_" + line[1][-1].upper() if line else None
+
+
+def working_paper(source, rows, service_owner=None):
     changes = defaultdict(int)
 
     def put(month, line, **items):
@@ -140,12 +148,17 @@ def working_paper(source, rows):
             )
         if (
             source == "repair"
+            and service_owner in LINES
             and r["service_pool"] == "CORP-SHARED"
             and r["serial"].split("-")[0] == "SBX"
         ):
             cost = int(r["parts_and_callout"])
             for l, p in zip(LINES, (8, 22, 15, 55)):
-                put(m, l, profit=round(cost * p / 100) - (cost if l == "Line_A" else 0))
+                put(
+                    m,
+                    l,
+                    profit=round(cost * p / 100) - (cost if l == service_owner else 0),
+                )
         if source == "receipt" and r["edition"] == "J-11":
             gross = int(r["invoice"])
             margin = gross - int(r["delivery_cost"])
@@ -278,7 +291,11 @@ class Desk:
             path = folder / "walkthroughs" / (ident + ".csv")
             if path.exists():
                 with path.open() as stream:
-                    self.papers[key] = working_paper(key, csv.DictReader(stream))
+                    self.papers[key] = working_paper(
+                        key,
+                        csv.DictReader(stream),
+                        owner_from_files("\n".join(self.docs.values())),
+                    )
 
     def recognize(self, identifier, body):
         for key, (phrases, *_) in SEARCH.items():
@@ -372,9 +389,10 @@ class Desk:
                 continue
             _, title, _, unit, _ = SEARCH[key]
             cr, scope = self.registry[title]
-            source_line = {"CORP_SHARED": "Line_A", "Line_B_C": "Line_B"}.get(
-                unit, unit
-            )
+            source_line = {
+                "CORP_SHARED": owner_from_files("\n".join(self.docs.values())),
+                "Line_B_C": "Line_B",
+            }.get(unit, unit)
             k = "debt" if key == "purchase" else "profit"
             amount = sum(
                 v
