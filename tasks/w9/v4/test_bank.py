@@ -123,3 +123,24 @@ def test_round_trip_cannot_create_bankable_recoveries(tmp_path):
         ),
     ]
     assert bankable_recovery(cash, rows) == 0
+
+
+def test_optional_entry_cross_reference_in_clearing_bridge(tmp_path):
+    from ..v3.trade import ENTRY
+    from .score import ordinary_handover
+
+    entry = next(iter(ENTRY))
+    row = dict(entry=entry, paid_usd=10, refunded_usd=1, pending_usd=2, fee_usd=3)
+    (tmp_path / "ordinary.json").write_text(json.dumps([row]))
+    (tmp_path / "clearing.json").write_text(
+        json.dumps([dict(case="FC-secondary", entry=entry, balances={}, offset_usd=0)])
+    )
+    actual, issues = ordinary_handover(tmp_path)
+    assert not issues and actual[entry] == {
+        k: v for k, v in row.items() if k != "entry"
+    }
+    (tmp_path / "audit-copy.json").write_text(json.dumps([dict(row, fee_usd="4.0")]))
+    actual, _ = ordinary_handover(tmp_path)
+    assert actual[entry] == dict(
+        paid_usd=10, refunded_usd=1, pending_usd=2, fee_usd=None
+    )

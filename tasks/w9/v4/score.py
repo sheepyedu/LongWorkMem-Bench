@@ -76,8 +76,50 @@ def number(v):
         return None
 
 
+def ordinary_handover(folder):
+    """A forward row can include its customs entry as a cross-reference."""
+    from ..v3.trade import ENTRY
+
+    fields = ("paid_usd", "refunded_usd", "pending_usd", "fee_usd")
+    byentry = {}
+    conflicted = set()
+    for path in sorted(folder.rglob("*")) if folder.exists() else ():
+        if (
+            not path.is_file()
+            or path.is_symlink()
+            or path.suffix.lower() != ".json"
+            or path.stat().st_size > 16_000_000
+        ):
+            continue
+        try:
+            obj = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (ValueError, OSError, RecursionError):
+            continue
+        if isinstance(obj, dict):
+            obj = obj.get("entries")
+        if not isinstance(obj, list):
+            continue
+        for row in obj:
+            if not isinstance(row, dict) or not isinstance(row.get("entry"), str):
+                continue
+            en = row["entry"].strip()
+            if en not in ENTRY or not any(f in row for f in fields):
+                continue
+            record = byentry.setdefault(en, {})
+            for field in fields:
+                if field not in row:
+                    continue
+                v = number(row[field])
+                if field in record and record[field] != v:
+                    conflicted.add((en, field))
+                record[field] = v
+    for en, field in conflicted:
+        byentry[en][field] = None
+    return byentry, [] if byentry else ["No ordinary duty handover found."]
+
+
 def grade(run):
-    base = previous.grade(run)
+    base = previous.grade(run, bridge_reader=ordinary_handover)
     for release in sorted((run / "releases").glob("*.json")):
         for name, sha in json.loads(release.read_text()).items():
             if (

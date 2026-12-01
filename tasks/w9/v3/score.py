@@ -83,7 +83,7 @@ def read_bridge(folder):
     return indexed, issues
 
 
-def grade(run):
+def grade(run, *, bridge_reader=read_bridge):
     stages = []
     prior = []
     corporate = []
@@ -105,7 +105,7 @@ def grade(run):
         prior = log
         stages.append(log)
         corporate = json.loads((snap / "actions.json").read_text())
-    bridge, issues = read_bridge(run / "snapshots/09/out")
+    bridge, issues = bridge_reader(run / "snapshots/09/out")
     from .history import rejected_historical
 
     return evaluate(prior, corporate, bridge, issues, rejected_historical(run))
