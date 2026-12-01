@@ -12,9 +12,9 @@ import uuid
 from tasks.s4.tools import broker
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL
-from tasks.s10.claude import ALLOWED, Desk, PRIVATE, frozen_mcp
+from tasks.s10.claude import ALLOWED, Desk, PRIVATE, frozen_mcp, check_wire_catalogue
 from tasks.s10.run import IMAGE, engine
-from tasks.s10.seat import BRIEF
+from tasks.s10.seat import BRIEF, TOOLS
 
 
 class FakeChat:
@@ -52,6 +52,24 @@ class FakeChat:
 
 
 class ClaudeBridgeTests(unittest.TestCase):
+    def test_changed_description_rejected_before_forwarding(self):
+        payload = {
+            "tools": [
+                {
+                    "function": {
+                        "name": "mcp__table__" + t["name"],
+                        "description": t["description"],
+                        "parameters": t["inputSchema"],
+                    }
+                }
+                for t in TOOLS
+            ]
+        }
+        check_wire_catalogue(json.dumps(payload).encode())
+        payload["tools"][0]["function"]["description"] += "changed"
+        with self.assertRaisesRegex(ValueError, "catalogue changed"):
+            check_wire_catalogue(json.dumps(payload).encode())
+
     @unittest.skipUnless(
         os.getenv("S10_CLAUDE_TEST") and shutil.which("claude"),
         "requires native Claude Code and Docker",

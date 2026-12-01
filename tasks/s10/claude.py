@@ -39,6 +39,24 @@ PRIVATE = (
 )
 
 
+def check_wire_catalogue(body):
+    tools = json.loads(body).get("tools", [])
+    if not tools:
+        return
+    actual = {
+        t["function"]["name"]: (
+            t["function"]["description"],
+            t["function"]["parameters"],
+        )
+        for t in tools
+    }
+    expected = {
+        "mcp__table__" + t["name"]: (t["description"], t["inputSchema"]) for t in TOOLS
+    }
+    if len(tools) != len(expected) or actual != expected:
+        raise ValueError("Seat catalogue changed before provider dispatch")
+
+
 def frozen_mcp(client, url, token, specs=TOOLS):
     """Pin the participant protocol and schema once across all native CLI restarts."""
     runtime = client / "mcp-runtime"
@@ -177,6 +195,7 @@ def run(
                     direct_response=True,
                     timeout=240,
                     private_markers=PRIVATE,
+                    inspect_body=check_wire_catalogue,
                 ) as gw,
             ):
                 if provider_cmd:
