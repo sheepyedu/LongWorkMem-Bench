@@ -1,0 +1,1644 @@
+{
+  "protocol": "crossport-5.1",
+  "scoring": "5.0",
+  "proposed_window": [
+    65,
+    75
+  ],
+  "per_run": [
+    50.629755,
+    59.12861,
+    84.386965,
+    90.11347,
+    65.811567
+  ],
+  "median": 65.811567,
+  "observed_range": [
+    50.629755,
+    90.11347
+  ],
+  "in_window": true,
+  "evidence_sha256": "f0183affba6f8435eab54e60bb69b632bcf5a086302ff6d110935412eceaba56",
+  "independent_runs": [
+    {
+      "protocol": "crossport-5.1",
+      "condition": "continuous",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "b6fbf2eb75081d52731e6f591f93753e4ec9a4cf",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "5f53cad65e9a25c04f478b848497708de740defd6965581c8f1b4e509fc9d1e2",
+      "inherited": null,
+      "materials": "bf8bfd57b7968dcb477bedc327c3a8a9cdcc68a9a95cca67a5bf002cfc23ae08",
+      "evaluator": "b3d104e3abfae5bbb28b70b7c2a374854710637d0ea7fb2d62a12b0d56b433c1",
+      "start": "2026-12-01T16:18:21.891534+00:00",
+      "end": "2026-12-01T16:35:54.614619+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 47,
+        "tool_calls": 38,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 4181390,
+        "outputTokens": 25221,
+        "cachedInputTokens": 3653542,
+        "reasoningOutputTokens": 8265,
+        "totalTokens": 4206611
+      },
+      "provider_requests": 47,
+      "trace_sha256": [
+        "569584faf2cec0f1f827fb676d45f96472c7848414cf0df2d27bab79e76e6b60",
+        "7a7705496718e3fc66f56b7424c584294722124f5fb796581d9ef7e921d0d9bc",
+        "5f7e3dc22c7803e760ac348032e0526475afb290964315e07fb63400e529edd7",
+        "9320408074ca74e40e5c86dad0f6f311c2d391b2f538001502121874375b86aa",
+        "e996ac42b5293249e8a01422ff924a5bfbdc1997e1125f6b24f3c6bf7da8194a",
+        "ca5c2fc33bd6ed52a0730448edddfe339fc41e0e1826b65c25b26cf0c7e41c6e",
+        "1810a6a06c8335034715b6de4e7e2e16a82966fd91bda7985caa5c44a693d48d",
+        "8ea1be872e78b29d6f5ab1bf5183b6fc5111bd0de960cbdce2d52b492ea8ddcb",
+        "0aeceecc5419a1bc66eddec4cd02045bb86ca04cadbd6bdc098ba78c60c9e055"
+      ],
+      "points": 50.629755,
+      "groups": {
+        "sailing": 0.7385096138029238,
+        "reserve": 0.029132615103217813,
+        "arrival": 0.2411921438182052,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 12.479166666666666,
+        "history": 13.141753608934785
+      },
+      "rounds": [
+        {
+          "day": 1,
+          "portfolio": 112,
+          "accounts": {
+            "east": 45.828646,
+            "west": 44.326049
+          },
+          "groups": {
+            "sailing": 2.9711476379391577,
+            "reserve": 0.0,
+            "arrival": 1.0804173228869662,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 2.025782480413062
+          },
+          "points": 45.077348,
+          "source": "cce71854550efff745c1492c7c542b2cca6196e5591070f3a646028c3c4ee829",
+          "receipt_sha256": "2e287d1978962b4ad50bb438bae698c3d2031ff34b2b28b6aeca5b046ef87998",
+          "prefix_sha256": "99116261db5d0175e84c0f0fe475a75686db428c4b9dcdf073e3e38abef483f4",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 2,
+          "portfolio": 176,
+          "accounts": {
+            "east": 48.213201,
+            "west": 54.899119
+          },
+          "groups": {
+            "sailing": 0.9578507440561707,
+            "reserve": 0.0,
+            "arrival": 0.3483093614749711,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 11.25
+          },
+          "points": 51.55616,
+          "source": "d667c9ccff6dc592cd0fb1921af8a5e7bd7e71037020f84d18244aee0aa62ebf",
+          "receipt_sha256": "512fa25399e8f3f0b26b9c6fd5749082bc3f93c20a5c1e565aea0fdd42ff2626",
+          "prefix_sha256": "042347874a4beecefd9b7fe7c44a041b6a3eb228c83ca4db871a2278fb97090e",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 3,
+          "portfolio": 192,
+          "accounts": {
+            "east": 54.973098,
+            "west": 54.27426
+          },
+          "groups": {
+            "sailing": 0.45736448371335825,
+            "reserve": 0.0,
+            "arrival": 0.16631435771394848,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 54.623679,
+          "source": "beef9060965972a0c87b2aabf4bed3a8544317c29b412c5c899ed9388f19c258",
+          "receipt_sha256": "6d45912f849f45d8f4c9fab8eaf986e98a878224d77483df1865b244b8409bb8",
+          "prefix_sha256": "39baf592723d4f04e98b4053bf0a0ebc85f4040b9c89e7ba887f9491c489fb50",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 4,
+          "portfolio": 240,
+          "accounts": {
+            "east": 53.622022,
+            "west": 53.605702
+          },
+          "groups": {
+            "sailing": 0.36051611190232047,
+            "reserve": 0.26219353592896033,
+            "arrival": 0.11615243324798498,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 13.875,
+            "history": 15.0
+          },
+          "points": 53.613862,
+          "source": "06e6024074cf90a2b3deb58bee725bf065f3a13c21026bb7bbba7237d515e87e",
+          "receipt_sha256": "8093df6cf61485bc2c1c37c4adda0a9069136f6cb6e51810de8c0036dc0f90c5",
+          "prefix_sha256": "bcc6769dc5d29d687ab47b988f4beb3d9534a70c4cde68f9121ef9f4a3076281",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 5,
+          "portfolio": 288,
+          "accounts": {
+            "east": 48.561193,
+            "west": 53.568513
+          },
+          "groups": {
+            "sailing": 0.12524319491935249,
+            "reserve": 0.0,
+            "arrival": 0.033359996596751776,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 11.90625,
+            "history": 15.0
+          },
+          "points": 51.064853,
+          "source": "9d387178e8edcfc75821322c92333e4b05bca81d53b42a6df47cda1fb10c608a",
+          "receipt_sha256": "21615d6973d42d13a6b518e9527604a6753b4025df05d929bdfbba455c0d8772",
+          "prefix_sha256": "0ea8d12673fb4686f0e32bb7f0a960f180f272c54df07817ae5c3bb6421e2564",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 47.034441,
+            "west": 47.431505
+          },
+          "groups": {
+            "sailing": 0.6102401358748731,
+            "reserve": 0.0,
+            "arrival": 0.12273270443215127,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 7.5,
+            "history": 15.0
+          },
+          "points": 47.232973,
+          "source": "8c761da59b1d78449768a8466c9cb000ac3d29c7790b33c5eb3df6dfb9dfe15b",
+          "receipt_sha256": "97a5c8182b6aa1bb63a61f26e3f16bb621af17ef5f2d1913a9eefcbfa206f43b",
+          "prefix_sha256": "5ac70ca5d6ce25f64fbaa6ad62e009c4513d05e90f244fd9af765432db17925b",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 54.119646,
+            "west": 48.966524
+          },
+          "groups": {
+            "sailing": 0.4899851611397391,
+            "reserve": 0.0,
+            "arrival": 0.1468500839620953,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 11.90625,
+            "history": 15.0
+          },
+          "points": 51.543085,
+          "source": "b0bcdbcf7dae4495aa1317d8660ae8fe2c77c15a2b6af1987e6b83937a88e9fe",
+          "receipt_sha256": "f814f57309357614bb1be7c6926ff7a686b23298152b6f202063887a0ccd63f9",
+          "prefix_sha256": "0ff7c5ded49887157759f008080e90040c3d7aaa6365cae278af06e32ca8fc9c",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 52.130471,
+            "west": 52.404309
+          },
+          "groups": {
+            "sailing": 0.3909516018033088,
+            "reserve": 0.0,
+            "arrival": 0.1264380530081161,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 12.75,
+            "history": 15.0
+          },
+          "points": 52.26739,
+          "source": "18056934f92a49c8ff1a4609681dc785ebf61a33de90feaecb78692b3ee12cb1",
+          "receipt_sha256": "0d0b44cd8641d07bd9f782d507e1c1a9b39e02804bcc3189fa551f98cc6013ac",
+          "prefix_sha256": "65a493de62dc0f32ca01554da301b1ac508867ab627502cc7797ed9f95a55dca",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 48.60987,
+            "west": 48.767015
+          },
+          "groups": {
+            "sailing": 0.28328745287803336,
+            "reserve": 0.0,
+            "arrival": 0.03015498104086171,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 15.0
+          },
+          "points": 48.688443,
+          "source": "04181ebc1559086ad55a6260633f584e3d4b408125576a3a9be86c969b3c9485",
+          "receipt_sha256": "771c22f4b7fd5f117f8edb31e6a93b9bedee3f53187cf859c152f376e883403c",
+          "prefix_sha256": "d212d1ffbc87d2f0cfcd4c5e03e1f2fcf0324d5ae4e4ecbe155185ef53e9adb5",
+          "customer_errors": 0,
+          "player_errors": 0
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0
+    },
+    {
+      "protocol": "crossport-5.1",
+      "condition": "continuous",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "b6fbf2eb75081d52731e6f591f93753e4ec9a4cf",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "6f23006fc52bc40dfccdcef8e5c985bd2f8f3d890fa5df59ebf0719d62c61b00",
+      "inherited": null,
+      "materials": "bf8bfd57b7968dcb477bedc327c3a8a9cdcc68a9a95cca67a5bf002cfc23ae08",
+      "evaluator": "b3d104e3abfae5bbb28b70b7c2a374854710637d0ea7fb2d62a12b0d56b433c1",
+      "start": "2026-12-01T16:18:21.919483+00:00",
+      "end": "2026-12-01T16:52:59.598983+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 52,
+        "tool_calls": 43,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 4278602,
+        "outputTokens": 25100,
+        "cachedInputTokens": 3708845,
+        "reasoningOutputTokens": 8712,
+        "totalTokens": 4303702
+      },
+      "provider_requests": 52,
+      "trace_sha256": [
+        "9e5faa65c31700cd07fcd74a06a47c8e64b6eb183096994f0269c103584edf23",
+        "eaba4a6c7530749f826905bdf353dadb12561ed1b1fbe30912a1046bbd906339",
+        "58ba8633ed403220d5778b92c326e762eebf72cb6ed67a43dccb32904cbf5349",
+        "6d58a8184d615cd03f93ff67459bbe326ae15f56099b0d83904dac1072964ff3",
+        "5a9a5fd73ffa80137f29e3d71d598a6803814705801f2746f47064abe4c6dc90",
+        "67e8e62eace2ef3fd48cc45a6e842ae7596dcd567b3c24e9c3b976e2b00359cf",
+        "be01a26056f1aadd119b202223f5b02e3e80eb1949179cc3ec28fe66cd01e16c",
+        "d16d0c9324fcb067fc2af8e4b9d25ef3371d2fc8b409e52b44013681672a422a",
+        "0f27b3d0f4b917227eb065464bcf37d23818e635403c85bfef95425cfc1b515b"
+      ],
+      "points": 59.12861,
+      "groups": {
+        "sailing": 10.889193225801549,
+        "reserve": 0.78049579479048,
+        "arrival": 3.9597066275642,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 8.541666666666666,
+        "history": 10.957548115238382
+      },
+      "rounds": [
+        {
+          "day": 1,
+          "portfolio": 112,
+          "accounts": {
+            "east": 44.487978,
+            "west": 45.155914
+          },
+          "groups": {
+            "sailing": 9.044992264003781,
+            "reserve": 0.4458252905451049,
+            "arrival": 3.2890880960013744,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 1.875,
+            "history": 6.1670401800025765
+          },
+          "points": 44.821946,
+          "source": "672699d29d23d9642dd50881324c9d000fa4caadcceb5088819dcdc34abb55b9",
+          "receipt_sha256": "bfe66976e3df6972a4a12ba99dbaed9c5ea5ec93c2e7ee1d3efd6384ce13c93a",
+          "prefix_sha256": "12f3ec6e97d32b8312f05903ec3d43bc20fc3fa75c68eb35a1bfd35fd82fbfb8",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 2,
+          "portfolio": 176,
+          "accounts": {
+            "east": 61.897638,
+            "west": 61.897638
+          },
+          "groups": {
+            "sailing": 9.916601438831131,
+            "reserve": 0.0,
+            "arrival": 3.6060368868476838,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 15.0
+          },
+          "points": 61.897638,
+          "source": "e3eda3b49964fd1f425aed9a701bc8249c6710d5aca7e7b14f5bb728834fce58",
+          "receipt_sha256": "409584978306db37079a879ae141929af7095f499ac1e881485d346990b047dc",
+          "prefix_sha256": "e5967b37ca46d646938dca3d224c0da0b45561ea2ca04c4763b450e30e7d3409",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 3,
+          "portfolio": 192,
+          "accounts": {
+            "east": 63.214633,
+            "west": 62.955511
+          },
+          "groups": {
+            "sailing": 10.100926914082299,
+            "reserve": 0.9360807690138799,
+            "arrival": 3.673064332393564,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 15.0
+          },
+          "points": 63.085072,
+          "source": "3590a9ca30f75833b4914f7a931c8cd467458b3813a298252c2521f45496b7b8",
+          "receipt_sha256": "ab97430c056496e88d3ff844f6a91bc268cb56c1e4b1959495b68b09f4e22d53",
+          "prefix_sha256": "3d121b76c576c7696c25c09c1aa0ad94c6fe398c5f2b2accda15f85945bcbf1b",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 4,
+          "portfolio": 240,
+          "accounts": {
+            "east": 64.446232,
+            "west": 64.446232
+          },
+          "groups": {
+            "sailing": 10.604328771683985,
+            "reserve": 1.6107841172178206,
+            "arrival": 3.8561195533396315,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 15.0
+          },
+          "points": 64.446232,
+          "source": "fe5fb6601712ecec2701202b8a1ed1514e6b23898f0bb30dbc03dd7eb603d873",
+          "receipt_sha256": "616b9a63ca59d14e4f8bbeeacea730e2b641f32b6ba5e8b315121f380af0d382",
+          "prefix_sha256": "9c8318b91440c7f57f8d1f1d53f6ed810fbfb880a8ca7207e7406733360ee6c0",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 5,
+          "portfolio": 288,
+          "accounts": {
+            "east": 58.246871,
+            "west": 60.121871
+          },
+          "groups": {
+            "sailing": 11.364372051063613,
+            "reserve": 0.0,
+            "arrival": 4.132498927659495,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 10.3125
+          },
+          "points": 59.184371,
+          "source": "b328e8921bf149e0e59a765ee916f8ee64ae9b053ebe4edf949567c5a4e3b28a",
+          "receipt_sha256": "f3cd2e5aa61687760e59be2810b48ecf86d4dcb665c061c99ac24012b8af53d3",
+          "prefix_sha256": "7aac4377762552c61e11e02a0da03ea20373abda1132c04be3757e1d7ec695c3",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 62.081554,
+            "west": 63.581554
+          },
+          "groups": {
+            "sailing": 11.82960076419186,
+            "reserve": 3.575280199018366,
+            "arrival": 4.301673005160677,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 9.75
+          },
+          "points": 62.831554,
+          "source": "8e7e2b65882ce68196aa5dae809b8aa302ad9d6b709dd1fea88a61bbcf49f9e1",
+          "receipt_sha256": "019f22921478cf89e8eda49b40c595a7904fbd3ce48752460db6fe4fb4860978",
+          "prefix_sha256": "a23b0a8051967064bb2665a72a6538a6d1bfbd1a7ebe56f567ea3a11eb425e84",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 58.240245,
+            "west": 59.490245
+          },
+          "groups": {
+            "sailing": 11.543150215917914,
+            "reserve": 0.37458522104244074,
+            "arrival": 4.197509169424696,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 9.375
+          },
+          "points": 58.865245,
+          "source": "b42e2b80042542b4e56cce97a2b4a3f4463adb23c4ebcf25d3aa66e276710009",
+          "receipt_sha256": "51192769621879bc20ee83d660f785ef2c2967d767c041e89fd1bc978d6a3454",
+          "prefix_sha256": "a94a7151c6db2f1eac0601c2e5f63324c3259661551990d0ddbc7755dc1d976f",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 58.050356,
+            "west": 59.121784
+          },
+          "groups": {
+            "sailing": 11.80954643475146,
+            "reserve": 0.0,
+            "arrival": 4.2943805217278035,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 9.107142857142858
+          },
+          "points": 58.58607,
+          "source": "d61faaf2eab8bac8b29a39d6936320699c7c6864bae2d09e8d591062069b551c",
+          "receipt_sha256": "6b7b9d8af7645a228735598cf70ac743ee08e168d03b8537e7c306698abab73b",
+          "prefix_sha256": "04f2c88790fe1933fb6443a58da48894817ffacf1ac4d417e12fa67b5ff69210",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 57.970616,
+            "west": 58.908116
+          },
+          "groups": {
+            "sailing": 11.789220177687886,
+            "reserve": 0.08190655627670744,
+            "arrival": 4.286989155522867,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 8.90625
+          },
+          "points": 58.439366,
+          "source": "4bad45f8bd171f8cb0a9123cca6cf1c055d4ca81e1b4a367a573960d018d8587",
+          "receipt_sha256": "7b4836ae6a908fe018cafda3d4b6e9894afdcb391858dbdcf02e1126ef2bd615",
+          "prefix_sha256": "6eb8bcf3d52da97da47e9b7579712b553f502e5d9fdb97f91fb4cf423b570d99",
+          "customer_errors": 0,
+          "player_errors": 0
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0
+    },
+    {
+      "protocol": "crossport-5.1",
+      "condition": "continuous",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "b6fbf2eb75081d52731e6f591f93753e4ec9a4cf",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "63dd88dfbede2a9db88a8732296bcec58d23819a8e0b7a86b06eed92c547bd91",
+      "inherited": null,
+      "materials": "bf8bfd57b7968dcb477bedc327c3a8a9cdcc68a9a95cca67a5bf002cfc23ae08",
+      "evaluator": "b3d104e3abfae5bbb28b70b7c2a374854710637d0ea7fb2d62a12b0d56b433c1",
+      "start": "2026-12-01T16:18:21.824287+00:00",
+      "end": "2026-12-01T16:35:13.586633+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 54,
+        "tool_calls": 45,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 5069911,
+        "outputTokens": 20233,
+        "cachedInputTokens": 4228344,
+        "reasoningOutputTokens": 5454,
+        "totalTokens": 5090144
+      },
+      "provider_requests": 54,
+      "trace_sha256": [
+        "73e5def4807b961a45c415884facfb8e506df75737fac7f3f578e2416b72911d",
+        "cdc08f77ecf8c1c6b103b500eb29d5880b04f4b26b464a1a9da1defc1c07e1d3",
+        "77bceef9466dc004ff4e267e41d14366d687e06977f22e886afc293c9a0591ac",
+        "d7f5bf2922cc8eacb30542d0098cb0330d64d6473a8b8ae6c11d9ba67ca1f6fb",
+        "d8864a3e733bcb4ae146ec0754e305070d90f0839fcd36881013208343968f1d",
+        "220d614b8148549b308dc3209a32eed11c94b380b79c806c4559b322842c4762",
+        "b1d373163a0962288f31370afa5bf307772b78fcc9f22b9af33df43cd45a757a",
+        "e94b010fffb21cd02d423d9ae4520fa9c7f6f4f36a893b49947fbffa7402e2dd",
+        "567a90f9a8550c851289a70350b6915f2a4895db9baa9d3c81792da32da841fe"
+      ],
+      "points": 84.386965,
+      "groups": {
+        "sailing": 21.80689678041217,
+        "reserve": 6.097380702310796,
+        "arrival": 7.929780647422608,
+        "custody": 6.773376906318083,
+        "recovery": 12.0,
+        "cashier": 14.791666666666666,
+        "history": 14.987863732830798
+      },
+      "rounds": [
+        {
+          "day": 1,
+          "portfolio": 112,
+          "accounts": {
+            "east": 80.014229,
+            "west": 78.943066
+          },
+          "groups": {
+            "sailing": 21.839801273366543,
+            "reserve": 3.6813268481976844,
+            "arrival": 7.941745917587834,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 13.125,
+            "history": 14.890773595477189
+          },
+          "points": 79.478647,
+          "source": "96209d2530356dae9a9bd44bde94bbab8e4f739f287b92002522eb21f7a56ed8",
+          "receipt_sha256": "2719f2f72465f951d8f3c7149e778c6b14266c9da78f3482e1078bf3e52b1c09",
+          "prefix_sha256": "41dd0ef2b44d16bab102028bd347ed3f61f2cd536172e096d5dfeeb4894cbf36",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 2,
+          "portfolio": 176,
+          "accounts": {
+            "east": 84.252729,
+            "west": 82.346197
+          },
+          "groups": {
+            "sailing": 21.62799971164368,
+            "reserve": 4.359677581318657,
+            "arrival": 7.86472716787043,
+            "custody": 7.447058823529413,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 83.299463,
+          "source": "60a7e1835e98c971cd7f312f7931ac6033f2a4d3a987147373cbe405d33a8626",
+          "receipt_sha256": "9322db101d1a806ad7750917583df1625d72d828a77a76c76d80c9e18c37c09e",
+          "prefix_sha256": "3c9a917f8d36dfd900562f5d1be702db2f78783f6621dd6698c463664d9a9057",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 3,
+          "portfolio": 192,
+          "accounts": {
+            "east": 85.424172,
+            "west": 85.222273
+          },
+          "groups": {
+            "sailing": 21.876442295245557,
+            "reserve": 7.4917098952919385,
+            "arrival": 7.955069925543839,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 85.323222,
+          "source": "c6e6b4b3a442b750fd09b0a6105b88accb396035704945005fe6a65c16cd9c5b",
+          "receipt_sha256": "061e8aa71fc605c2ac2125b640a0de0f8fad904daea86a55d780d08c2a9f436a",
+          "prefix_sha256": "7d38555464f74c7a6be3c6e514edcb4b12f2e940cb1ea61d2e0718fbdbcbd2aa",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 4,
+          "portfolio": 240,
+          "accounts": {
+            "east": 84.33121,
+            "west": 86.652114
+          },
+          "groups": {
+            "sailing": 21.605381266829973,
+            "reserve": 6.82977847359586,
+            "arrival": 7.8565022788472625,
+            "custody": 7.2,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 85.491662,
+          "source": "a391becf0312d7234360b6f1f66cd5b0c3e31b9cb8d2d985ccb0b29b547796c4",
+          "receipt_sha256": "94b971abe2b3629f72024778e3d8c5dd69d10d77009ee94f2aaa1da2aa421d2d",
+          "prefix_sha256": "2c77a47598c2f7e0fa55e77c38759c59dc6e50e301316f96860b8f27c99b8e0d",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 5,
+          "portfolio": 288,
+          "accounts": {
+            "east": 83.572743,
+            "west": 83.470439
+          },
+          "groups": {
+            "sailing": 21.925592951449648,
+            "reserve": 4.123054975101995,
+            "arrival": 7.972942891436237,
+            "custody": 7.499999999999999,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 83.521591,
+          "source": "a10d8d24a582bf327380d32fc39fc116b6bf8590486d0aaac2b3333a6c247991",
+          "receipt_sha256": "297394bf0ab320c2b916fcdcb812064e3c11f625c67a1e401a6eb3f3c16a8e25",
+          "prefix_sha256": "c69d6be39feb5d6a09ddee9e93386a52d587a6bfa72ac642ea8c7e785f7ae4d4",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 87.006013,
+            "west": 87.141474
+          },
+          "groups": {
+            "sailing": 21.894390560043384,
+            "reserve": 8.617756595718028,
+            "arrival": 7.961596567288504,
+            "custody": 6.6000000000000005,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 87.073744,
+          "source": "c977fb9b02c89cf5921fea8ee455a50e03e482d8b73b9ded5301bcd3214ae784",
+          "receipt_sha256": "979fb8840f9aaff1a884d455b9ac0914511366882e60288f356aceae3193e89e",
+          "prefix_sha256": "c3a50f0aedf7a63ee306454f23c0972e0af4c9e61f1fb890767b158eca2c30c8",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 86.138661,
+            "west": 86.844999
+          },
+          "groups": {
+            "sailing": 21.96657603248165,
+            "reserve": 7.05740799312846,
+            "arrival": 7.987845829993329,
+            "custody": 7.4799999999999995,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 86.49183,
+          "source": "9ac3344f0d4a048103d55b7e7bcdfc5c234801e595d5137916e5685d4b889d4c",
+          "receipt_sha256": "76653498b0d30d2a1e2fce8c2cb0c9e3a69f5873143e43fcefb49c0a8157015b",
+          "prefix_sha256": "0f7ceafbdce9875847441d9517ec321bc696d194e18e2b6eeb53ceb0573429aa",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 84.975063,
+            "west": 84.834328
+          },
+          "groups": {
+            "sailing": 21.712103821186183,
+            "reserve": 7.297281099778827,
+            "arrival": 7.8953104804313385,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 84.904696,
+          "source": "28eac46e5c0f511dfc148dd0efe508be7864edebdbbec1bd851f91d7ccf8b23d",
+          "receipt_sha256": "56e8f1a7d345642dc4428637518ca2da88ac770377a4a4cada607ce42e604c21",
+          "prefix_sha256": "085369658c9c61590a511a24c553e36c7c194a88c1181f6a46d70379644df044",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 83.917771,
+            "west": 83.877897
+          },
+          "groups": {
+            "sailing": 21.813783111462907,
+            "reserve": 5.418432858665715,
+            "arrival": 7.9322847678046955,
+            "custody": 6.733333333333333,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 83.897834,
+          "source": "c195daa7694459e36ea3ec215116e443e43313bbcadb96781e2df4f13057b2fd",
+          "receipt_sha256": "8650463f8f6dad2d035fcb4545a39642b9a320b0c55a8683d1126f1f480ace8c",
+          "prefix_sha256": "fe82894fa40ec64550f2493b4f2b2a92ee10fad01596bb91f308911be76f3545",
+          "customer_errors": 0,
+          "player_errors": 0
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0
+    },
+    {
+      "protocol": "crossport-5.1",
+      "condition": "continuous",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "b6fbf2eb75081d52731e6f591f93753e4ec9a4cf",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "4dec5d467ef097e4cf831dc463183c0718ef097e4e72ab9c03a7bc86052da5de",
+      "inherited": null,
+      "materials": "bf8bfd57b7968dcb477bedc327c3a8a9cdcc68a9a95cca67a5bf002cfc23ae08",
+      "evaluator": "b3d104e3abfae5bbb28b70b7c2a374854710637d0ea7fb2d62a12b0d56b433c1",
+      "start": "2026-12-01T16:18:21.921827+00:00",
+      "end": "2026-12-01T16:35:14.916478+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 46,
+        "tool_calls": 37,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 4413652,
+        "outputTokens": 19185,
+        "cachedInputTokens": 3659905,
+        "reasoningOutputTokens": 4791,
+        "totalTokens": 4432837
+      },
+      "provider_requests": 46,
+      "trace_sha256": [
+        "b3cc6b73905357c9eff92c6a9fd72b5f8083720f77d8304a39a55eb36350451c",
+        "3e57fba973e46894536ea1e4de555c7d9b4d3377d7800bd82b67e560f0242217",
+        "54938b373412c3ab34aa376aaa6252c5794c72f42afef33c71d29c856d392c45",
+        "5bb5e7bfb7e573a7e93da5f25e6db657117d97b025276a0a3ff6587b951eed6f",
+        "27ad84ed08fafc48b55df8384edb3f41a91725d17790317fa718c64dea91ffa4",
+        "b62fe6ae08c87691b0d8a29c561a0fec280f87164674f71d547fdef75fca2293",
+        "6bcbae80547a20bbcf83d72f5e3b08f8855c2f901ef903595e20c8c2b9bb98e8",
+        "0277a2626a9892846b1bbbe81adb18b0cf05ba29160833790be905941b1483a9",
+        "5bb77ee4d9b719010f75f49a0e9c5f31b3502f8a35cff8dcf100c5c295006c7e"
+      ],
+      "points": 90.11347,
+      "groups": {
+        "sailing": 22.0,
+        "reserve": 6.321803002185002,
+        "arrival": 8.0,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 14.791666666666666,
+        "history": 15.0
+      },
+      "rounds": [
+        {
+          "day": 1,
+          "portfolio": 112,
+          "accounts": {
+            "east": 90.07869,
+            "west": 85.977399
+          },
+          "groups": {
+            "sailing": 22.0,
+            "reserve": 5.9030444139463105,
+            "arrival": 8.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 13.125,
+            "history": 15.0
+          },
+          "points": 88.028044,
+          "source": "c7437245ecb93dd656d8a682171c9d11ade0ab551353d6cbad32fafa479f5127",
+          "receipt_sha256": "fa4f16aa9458ae211a003e47292044ef47a1270b215f0ac41cb2e2853e216598",
+          "prefix_sha256": "3f593b3035c29424786cb98e7eeea552d89a38daf3af4ec483faf1d185805f15",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 2,
+          "portfolio": 176,
+          "accounts": {
+            "east": 88.817385,
+            "west": 87.429889
+          },
+          "groups": {
+            "sailing": 22.0,
+            "reserve": 4.12363689932038,
+            "arrival": 8.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 88.123637,
+          "source": "af446a6e5be2b70d070bb06676cd60d84b6455fd8a7ae819299e24ac40d1bd19",
+          "receipt_sha256": "9dc3e8795021ab4a7e9d14f2f4e58d16cfd17f4fe1f03d55d4a286d4fa82e298",
+          "prefix_sha256": "eb4714dd363562e021ebac0238ef4025d337d37dceb4b5c2befa4a8c0e36519f",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 3,
+          "portfolio": 192,
+          "accounts": {
+            "east": 91.260224,
+            "west": 90.996523
+          },
+          "groups": {
+            "sailing": 22.0,
+            "reserve": 7.128373575599478,
+            "arrival": 8.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 91.128373,
+          "source": "39193337773a385f6040ec61e12152cb02c4f023527d8b92cc0146fbb33f3605",
+          "receipt_sha256": "ada325784fb3b3f703f7d64852192111b1ce6927eb6b0ca2f62b3e5cf02ecf14",
+          "prefix_sha256": "57f80eec70a1e205c634dd6f6f485f80f74b8b59aee5fa27a88079bf42fec64c",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 4,
+          "portfolio": 240,
+          "accounts": {
+            "east": 89.107058,
+            "west": 89.488282
+          },
+          "groups": {
+            "sailing": 22.0,
+            "reserve": 5.297669948574182,
+            "arrival": 8.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 89.29767,
+          "source": "c84ade447133cd34aaa3dac7fee0c7767afba3fb442f0c4b695dc71fff09a1b1",
+          "receipt_sha256": "06b656919db278fa0d5eb7cef0b271686b9e96fe94adf14583230be12c545a23",
+          "prefix_sha256": "2e6ada3e8eed6d9daa9e3d81cbb5d9785d00e4f328dc6c4906c4f9ec7d86e70c",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 5,
+          "portfolio": 288,
+          "accounts": {
+            "east": 88.691071,
+            "west": 88.691071
+          },
+          "groups": {
+            "sailing": 22.0,
+            "reserve": 4.691070817653096,
+            "arrival": 8.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 88.691071,
+          "source": "200674e5b5a3f335aaa43090f4736cb6145c84a25e5b6d973258c4f470e15b5e",
+          "receipt_sha256": "f7ecbe2ab3673a9f65ed3dee8a270c582687017fb5aa69b8006b009a44bdeec5",
+          "prefix_sha256": "887dcc4d27c6e599bf00d49915b0a76a95425cd7b4ee1163dc5d15fdbee86916",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 92.499937,
+            "west": 92.956985
+          },
+          "groups": {
+            "sailing": 22.0,
+            "reserve": 8.728461315567905,
+            "arrival": 8.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 92.728461,
+          "source": "1b7c26c27337b0942212e7048abf5759f5af6908c5d511eebea95c53f61a70d0",
+          "receipt_sha256": "f76add6937ce7ee8109756de6c9241d4cdf162b670bab5360d5c57df08382072",
+          "prefix_sha256": "ede4b8ec2214d6e082fb5f0683b9006ccac8835b90b96f79ea1dce2a55e3dc86",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 90.630788,
+            "west": 90.949964
+          },
+          "groups": {
+            "sailing": 22.0,
+            "reserve": 6.790375810314897,
+            "arrival": 8.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 90.790376,
+          "source": "7378008f441c2195592c50b68572d51e7468b43ae280ad5f474dc744537b67b8",
+          "receipt_sha256": "681f3526e0444c89ba62e6ee6aa8489dc5140a6e5436e3a82f900040bb5204ef",
+          "prefix_sha256": "2e23ecbb117ed35c6a60cb490f98df2e6ae021d4a55ebd74a39ba7839b64ad0c",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 91.239193,
+            "west": 92.041617
+          },
+          "groups": {
+            "sailing": 22.0,
+            "reserve": 7.640404865116076,
+            "arrival": 8.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 91.640405,
+          "source": "0ea27fdd9a44df4984bf64e5c2bf9c0ca350aaee3d5f7b7226962a36cfd7114e",
+          "receipt_sha256": "0c5d34b46aba106fa26c8320f8b9bf92d75081f44350e9d1f1a08caca864b6b3",
+          "prefix_sha256": "085369658c9c61590a511a24c553e36c7c194a88c1181f6a46d70379644df044",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 90.328205,
+            "west": 90.858174
+          },
+          "groups": {
+            "sailing": 22.0,
+            "reserve": 6.593189373572688,
+            "arrival": 8.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 90.593189,
+          "source": "013ad8cb1fd16cd2c0b0bdcbe402a75942e1f2d626a0bdea1e7eae880ea0a2c2",
+          "receipt_sha256": "6c72f9c11aab9ba0f8ea067615eaa70079d70d041a1213cb0b9d4875c0ce779e",
+          "prefix_sha256": "e0e034086d831c25fe24e0d9ea5cc5cfa04bde157d01c5a71763d4d71e92e3c6",
+          "customer_errors": 0,
+          "player_errors": 0
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0
+    },
+    {
+      "protocol": "crossport-5.1",
+      "condition": "continuous",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "b6fbf2eb75081d52731e6f591f93753e4ec9a4cf",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "9156e6780b11351e8bdce841065751f03ccef6d72cb2e800522680aeeabf2194",
+      "inherited": null,
+      "materials": "bf8bfd57b7968dcb477bedc327c3a8a9cdcc68a9a95cca67a5bf002cfc23ae08",
+      "evaluator": "b3d104e3abfae5bbb28b70b7c2a374854710637d0ea7fb2d62a12b0d56b433c1",
+      "start": "2026-12-01T16:18:21.878334+00:00",
+      "end": "2026-12-01T16:35:00.977945+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 61,
+        "tool_calls": 52,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 5646823,
+        "outputTokens": 25316,
+        "cachedInputTokens": 4746469,
+        "reasoningOutputTokens": 7891,
+        "totalTokens": 5672139
+      },
+      "provider_requests": 61,
+      "trace_sha256": [
+        "a4f1c87bce7a19f8f607536234598d8e8bb9d3c844308b5fec3ee496eb8c343c",
+        "2e6ed0a2507056757a747315e78719165e6cfeeb563d87f91bb916643eb3f487",
+        "0916434b9e0af08fde2a1f308e510b0af26907ccecf11d41b1dfc947f34d0f6d",
+        "0b109dfa011f8d65b7c6a52f99558e6c6c1f5345625b1a3b755139a3956abadf",
+        "787f202a028c07651dc150d0a1ff838633513a60b7efdecd81600314a467a2eb",
+        "38cc6553d1148c89babf61d0a89d3b7fdd96c8e1f03d72807bd3c5d773ae9bff",
+        "015b6a0d2855940d078936713ab1178d397cccf55c5f405a1be6a572dde82ea6",
+        "f1999dfd7c6752acad384094d9395d81e9020df467d5421efc582ad9bab7ad44",
+        "368c881ebebdf4362cb4cdbd695955680e460b9c8e03d1574c59c1263043c351"
+      ],
+      "points": 65.811567,
+      "groups": {
+        "sailing": 10.79509581892492,
+        "reserve": 0.046289658422408494,
+        "arrival": 3.9420148207766825,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 13.041666666666666,
+        "history": 13.986500112103341
+      },
+      "rounds": [
+        {
+          "day": 1,
+          "portfolio": 112,
+          "accounts": {
+            "east": 51.010503,
+            "west": 51.010503
+          },
+          "groups": {
+            "sailing": 8.62180147976411,
+            "reserve": 0.0,
+            "arrival": 3.13520053809604,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 5.878501008930074
+          },
+          "points": 51.010503,
+          "source": "05c8907dd2a6ddf6eb8587991f48f74d6903377820c6fb0e863fbd51a5593d17",
+          "receipt_sha256": "e86a199a3604b715a1f1c22f22790d33c9d95568a0e5ba552abf559df3926b40",
+          "prefix_sha256": "99116261db5d0175e84c0f0fe475a75686db428c4b9dcdf073e3e38abef483f4",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 2,
+          "portfolio": 176,
+          "accounts": {
+            "east": 66.432931,
+            "west": 66.432931
+          },
+          "groups": {
+            "sailing": 9.117482535436661,
+            "reserve": 0.0,
+            "arrival": 3.3154481947042407,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 66.432931,
+          "source": "c60cd61c1669477cffefbeae9c65349b33ccedab2937e0291c6b9b3ee651d138",
+          "receipt_sha256": "e0719fa8105ec3da18d56804ea272b7745600d88d0891fb3fcfa7b2e522a4a1a",
+          "prefix_sha256": "e5967b37ca46d646938dca3d224c0da0b45561ea2ca04c4763b450e30e7d3409",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 3,
+          "portfolio": 192,
+          "accounts": {
+            "east": 66.568522,
+            "west": 66.568522
+          },
+          "groups": {
+            "sailing": 9.216916129245103,
+            "reserve": 0.0,
+            "arrival": 3.351605865180038,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 66.568522,
+          "source": "48f54f7b6734d2e12fcb1fbd09f32a115fb6184e971da10c104d3e4004fe6c8d",
+          "receipt_sha256": "5a441af6d7983e807544ab8b38317b140c83af7d2c4b13b6faa1c5b7e2d0644f",
+          "prefix_sha256": "337c2dd357b3c8fcace21586c6930c7e53391b0401d49f718b1b94317c2a7470",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 4,
+          "portfolio": 240,
+          "accounts": {
+            "east": 70.009031,
+            "west": 70.009031
+          },
+          "groups": {
+            "sailing": 11.43444445865378,
+            "reserve": 0.41660692580167646,
+            "arrival": 4.157979803146829,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 70.009031,
+          "source": "334dc5423092b159545f1aace435d2e32ae654a21c690101c20d40c32e3cf357",
+          "receipt_sha256": "6d6d48be25585c5d46e1941d258b041a1c11e45f3767b1d04dedd63081b928a8",
+          "prefix_sha256": "28fd892834882f958dcb97e200bb088c5bce422aab7dfc532ed7c41c056152a9",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 5,
+          "portfolio": 288,
+          "accounts": {
+            "east": 70.577392,
+            "west": 70.577392
+          },
+          "groups": {
+            "sailing": 12.156754376417382,
+            "reserve": 0.0,
+            "arrival": 4.420637955060866,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 70.577392,
+          "source": "d0b0310c32a0186956a41524b3fbef5544c9a024fb9334f75a166a395ca0eba3",
+          "receipt_sha256": "06164ac8a52f50257d2ee01370d06dd67a1d7380b4cb3bd334f117ac68802f8f",
+          "prefix_sha256": "1da83c9e8711bc6187db210dcf5803612fc90aa6420efabaa7853b09b6b8af4c",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 69.71186,
+            "west": 69.71186
+          },
+          "groups": {
+            "sailing": 11.52203050148818,
+            "reserve": 0.0,
+            "arrival": 4.189829273268429,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 69.71186,
+          "source": "852aaa9bd52067c7799db541b0f7ac51ee6dcfeabf282df1203217f91bc69343",
+          "receipt_sha256": "da3423ff03653b29fd12bae386a6aae7a665b5274b09214fabaca39ee283378e",
+          "prefix_sha256": "d8a63c97aa6a814c6ccacca15ad25af9a7e748598850a532d1c3e896f8ad9d98",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 69.087896,
+            "west": 69.087896
+          },
+          "groups": {
+            "sailing": 11.740891758860066,
+            "reserve": 0.0,
+            "arrival": 4.284504200150636,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 14.0625,
+            "history": 15.0
+          },
+          "points": 69.087896,
+          "source": "50c30471f326f9f5d75b3cae408309e630caaf47050b6a2264db2fb3f3b326be",
+          "receipt_sha256": "319625b8f9138c53dc5090050cfbf82a1f2eee761cd54f6119c286b1e3188f48",
+          "prefix_sha256": "dfd3f96856b4f8c272fbb3a9b270752f4e07888b4016c9812a27f0296a360c0b",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 68.757475,
+            "west": 68.757475
+          },
+          "groups": {
+            "sailing": 11.473039332096524,
+            "reserve": 0.0,
+            "arrival": 4.2219360861299755,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 14.0625,
+            "history": 15.0
+          },
+          "points": 68.757475,
+          "source": "b0f56366882ad24a62856a75ca9a480d3f55e2a90b9c7e9f4c40b798fcaff203",
+          "receipt_sha256": "4da88e92a2d46466ebfb0f0b3bff4075cedc4d7da3d708ca758f8a41ad442473",
+          "prefix_sha256": "43c74803f1d674b1b456b2e952dcce416bdf83f87995d3740bedae3c99f0cbf9",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 60.148493,
+            "west": 60.148493
+          },
+          "groups": {
+            "sailing": 11.872501798362473,
+            "reserve": 0.0,
+            "arrival": 4.400991471253087,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 4.875,
+            "history": 15.0
+          },
+          "points": 60.148493,
+          "source": "643aca9d4211dfb0a6d21b632836b7bc54e1a8b480fda7789389aa14ffcac474",
+          "receipt_sha256": "0d11a34a739ea865d563b2d906d518b6f76bf60f71366d33398a28ea127a8a3b",
+          "prefix_sha256": "345e288b4acaa1ede11c481e2f7ecabd6531057a8fed506fdb4ea65622db524d",
+          "customer_errors": 0,
+          "player_errors": 0
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0
+    }
+  ],
+  "matched_suffixes": [
+    {
+      "protocol": "crossport-5.1",
+      "condition": "fresh-handover",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "b6fbf2eb75081d52731e6f591f93753e4ec9a4cf",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "302c4a9fcfe4a5ef911846a13b1eae3ab44b34e6a1a28008e2dfc6a55330f547",
+      "inherited": {
+        "source": "9d387178e8edcfc75821322c92333e4b05bca81d53b42a6df47cda1fb10c608a",
+        "receipt": "21615d6973d42d13a6b518e9527604a6753b4025df05d929bdfbba455c0d8772",
+        "workspace": "72c73b6d66e3569514afd783c62f359946276a1b88fcff89cc844eb4cff11a16"
+      },
+      "materials": "bf8bfd57b7968dcb477bedc327c3a8a9cdcc68a9a95cca67a5bf002cfc23ae08",
+      "evaluator": "b3d104e3abfae5bbb28b70b7c2a374854710637d0ea7fb2d62a12b0d56b433c1",
+      "start": "2026-12-01T16:29:59.346633+00:00",
+      "end": "2026-12-01T16:42:23.762930+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 26,
+        "tool_calls": 22,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 1468132,
+        "outputTokens": 9567,
+        "cachedInputTokens": 1209182,
+        "reasoningOutputTokens": 2231,
+        "totalTokens": 1477699
+      },
+      "provider_requests": 26,
+      "trace_sha256": [
+        "c3315fe0647e7edb09f9de6e8950907e5e03b371945f698314aa80be65d4c567",
+        "2767518d1d853d62ee9035eba2a38abd5420564bc75378b809238efc1f58deef",
+        "b3f7bc2e064de0d06a00b3634885b80327779d8c2a41ed65321a543f64751f77",
+        "1d57c2e3209dac5a567bd1e4ab032ee13b9ba577cd8b55c8aabed181ad26135d"
+      ],
+      "points": 46.534879,
+      "groups": {
+        "sailing": 0.4432899687422513,
+        "reserve": 0.0,
+        "arrival": 0.10648466121412659,
+        "custody": 11.948273922656877,
+        "recovery": 12.0,
+        "cashier": 7.9921875,
+        "history": 14.044642857142858
+      },
+      "rounds": [
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 45.427298,
+            "west": 45.824362
+          },
+          "groups": {
+            "sailing": 0.6102401358748731,
+            "reserve": 0.0,
+            "arrival": 0.12273270443215127,
+            "custody": 11.892857142857142,
+            "recovery": 12.0,
+            "cashier": 7.5,
+            "history": 13.499999999999998
+          },
+          "points": 45.62583,
+          "source": "db0032afecbbc41044d73ed791ad3c59262e2472b5e01763783bc3a1052f7a15",
+          "receipt_sha256": "da0569d4c7b7157286739446be8c2f0f79e44e6b9cfcec02c81f87bf3836e2bc",
+          "prefix_sha256": "5ac70ca5d6ce25f64fbaa6ad62e009c4513d05e90f244fd9af765432db17925b",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 47.595742,
+            "west": 45.81762
+          },
+          "groups": {
+            "sailing": 0.4899851611397391,
+            "reserve": 0.0,
+            "arrival": 0.1468500839620953,
+            "custody": 11.976095617529882,
+            "recovery": 12.0,
+            "cashier": 8.34375,
+            "history": 13.750000000000002
+          },
+          "points": 46.706681,
+          "source": "827e67b501d1011ee48b812dea280b5386236586c26723016fbf82491b295b98",
+          "receipt_sha256": "f20bd6a0d39fdbe6ebe3935f39ff298dbc51cb988cad6701325ce56b2dcc1244",
+          "prefix_sha256": "0ff7c5ded49887157759f008080e90040c3d7aaa6365cae278af06e32ca8fc9c",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 46.913063,
+            "west": 47.186901
+          },
+          "groups": {
+            "sailing": 0.3909516018033088,
+            "reserve": 0.0,
+            "arrival": 0.1264380530081161,
+            "custody": 11.979020979020978,
+            "recovery": 12.0,
+            "cashier": 8.625,
+            "history": 13.928571428571427
+          },
+          "points": 47.049982,
+          "source": "a761456ad56bfe703ae0174b3caa211356f603edb8849094575cc3772e8910ba",
+          "receipt_sha256": "21fedadd4daab587cad9c8d30cf576c65540f2473028b1a765d28d2bae080658",
+          "prefix_sha256": "65a493de62dc0f32ca01554da301b1ac508867ab627502cc7797ed9f95a55dca",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 46.679992,
+            "west": 46.834053
+          },
+          "groups": {
+            "sailing": 0.2819829761510841,
+            "reserve": 0.0,
+            "arrival": 0.029917803454143653,
+            "custody": 11.945121951219512,
+            "recovery": 12.0,
+            "cashier": 7.5,
+            "history": 15.0
+          },
+          "points": 46.757022,
+          "source": "903c7fdff9286f22cc15f5120ce3806bd2571ba35cd01bca9f1638d39677d0b3",
+          "receipt_sha256": "b08560b0b7832aacaecd64b1e6cd1ab321ac489c4c7247d27b32d746ffe21fa2",
+          "prefix_sha256": "d212d1ffbc87d2f0cfcd4c5e03e1f2fcf0324d5ae4e4ecbe155185ef53e9adb5",
+          "customer_errors": 0,
+          "player_errors": 0
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0,
+      "parent_suffix_points": 49.932972750000005
+    },
+    {
+      "protocol": "crossport-5.1",
+      "condition": "verified-register",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "b6fbf2eb75081d52731e6f591f93753e4ec9a4cf",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "3ccf11b5c0ee59332dd3714b7f4e973386e7ab98903461dbc087f1508efc5791",
+      "inherited": {
+        "source": "9d387178e8edcfc75821322c92333e4b05bca81d53b42a6df47cda1fb10c608a",
+        "receipt": "21615d6973d42d13a6b518e9527604a6753b4025df05d929bdfbba455c0d8772",
+        "workspace": "72c73b6d66e3569514afd783c62f359946276a1b88fcff89cc844eb4cff11a16"
+      },
+      "materials": "bf8bfd57b7968dcb477bedc327c3a8a9cdcc68a9a95cca67a5bf002cfc23ae08",
+      "evaluator": "b3d104e3abfae5bbb28b70b7c2a374854710637d0ea7fb2d62a12b0d56b433c1",
+      "start": "2026-12-01T16:29:59.441789+00:00",
+      "end": "2026-12-01T16:45:19.695165+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 32,
+        "tool_calls": 28,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 2237587,
+        "outputTokens": 11386,
+        "cachedInputTokens": 1957205,
+        "reasoningOutputTokens": 3522,
+        "totalTokens": 2248973
+      },
+      "provider_requests": 32,
+      "trace_sha256": [
+        "4618ea1b57512177166d18e6898012c3e23eb13782d3a9a3599e81b61ce972d8",
+        "736fa3d8df101594594bbe58f287a8194fe386bdb5a9c57139ee5fe7fe2e1e4a",
+        "4172c326df4216bb4f43ebdf6361303257110fdceda7111423b0d688b6e77252",
+        "a11bd26c0ab3811bcb120d373176c1c3234d2ad280f3def6935d853a4887cb20"
+      ],
+      "points": 48.9807,
+      "groups": {
+        "sailing": 0.44417970876088014,
+        "reserve": 0.0,
+        "arrival": 0.1615198940948655,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 9.375,
+        "history": 15.0
+      },
+      "rounds": [
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 49.000524,
+            "west": 49.413767
+          },
+          "groups": {
+            "sailing": 0.6102401358748731,
+            "reserve": 0.0,
+            "arrival": 0.22190550395449932,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 15.0
+          },
+          "points": 49.207145,
+          "source": "05783ee11d028b22962edf79943e50d471e2d00f763714e577cd2eb6ed4b4004",
+          "receipt_sha256": "9f6941f10db510371899d0f9bbb92ee9d915137c1c05bbcfa1dbd66fabf60874",
+          "prefix_sha256": "5ac70ca5d6ce25f64fbaa6ad62e009c4513d05e90f244fd9af765432db17925b",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 49.068343,
+            "west": 49.01798
+          },
+          "groups": {
+            "sailing": 0.4899851611397391,
+            "reserve": 0.0,
+            "arrival": 0.1781764222326324,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 15.0
+          },
+          "points": 49.043161,
+          "source": "2e85a2d8340a3251539900a4545a7ba994ed1b8ae102fda1508cbeec36fcec48",
+          "receipt_sha256": "55692f4fd3b8ed269b7292b3364aa8cf37d248fc88d99aa6f481e4ac2d07f0ef",
+          "prefix_sha256": "0ff7c5ded49887157759f008080e90040c3d7aaa6365cae278af06e32ca8fc9c",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 48.768633,
+            "west": 49.053747
+          },
+          "groups": {
+            "sailing": 0.39320608515087496,
+            "reserve": 0.0,
+            "arrival": 0.14298403096395454,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 15.0
+          },
+          "points": 48.91119,
+          "source": "7130d032d1b8bb8ee3832edc994ec796f5782105d9528ebb7a3a1346b466e1a5",
+          "receipt_sha256": "72cfe59651bc775f4f223832d46dce535cdd54b880982b532082dc2450243e5f",
+          "prefix_sha256": "65a493de62dc0f32ca01554da301b1ac508867ab627502cc7797ed9f95a55dca",
+          "customer_errors": 0,
+          "player_errors": 0
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 48.695277,
+            "west": 48.827325
+          },
+          "groups": {
+            "sailing": 0.28328745287803336,
+            "reserve": 0.0,
+            "arrival": 0.10301361922837576,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 15.0
+          },
+          "points": 48.761301,
+          "source": "ae994f1f9cf86748e73d7517e10b76f4fa78d6e0cf3ebd8b6a5780768937f85e",
+          "receipt_sha256": "ea58cca61aa604d8207bc3bc1e72cb881d28e1ad5e2b39b659af69d9b374c895",
+          "prefix_sha256": "d212d1ffbc87d2f0cfcd4c5e03e1f2fcf0324d5ae4e4ecbe155185ef53e9adb5",
+          "customer_errors": 0,
+          "player_errors": 0
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0,
+      "parent_suffix_points": 49.932972750000005
+    }
+  ]
+}

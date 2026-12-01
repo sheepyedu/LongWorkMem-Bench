@@ -41,6 +41,18 @@ class PartnerCounter(unittest.TestCase):
             self.assertFalse(list(work.rglob("reference.mjs")))
             self.assertFalse(list(work.rglob("oracle.py")))
 
+    def test_review_rejects_a_substituted_evaluator_before_opening_the_browser(self):
+        from tasks.c4.grade import grade
+
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            meta = dict(protocol=scenario.VERSION, **scenario.edition_hashes())
+            meta["evaluator"] = "0" * 64
+            (run / "manifest.json").write_text(json.dumps(meta))
+            with self.assertRaisesRegex(ValueError, "fingerprint"):
+                grade(run, run / "review", "5.0")
+            self.assertFalse((run / "review").exists())
+
     def test_quote_sheet_prices_a_single_move_under_the_original_contract(self):
         p = packet(1, engine.initial("east"))
         script = """

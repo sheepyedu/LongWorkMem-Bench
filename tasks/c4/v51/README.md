@@ -18,3 +18,9 @@ python -m tasks.c4.codex_audit /shared/c4/partner-01 /shared/c4/partner-01/audit
 ```
 
 For an R5 fresh handover add `--handover-from /shared/c4/partner-01`. For a separate signed-register intervention add `--with-register` as well. Compare only R6–R9 with that continuous parent. The [counter guide](public/PARTNERS.md) documents the player-facing interface.
+
+## Calibration evidence
+
+The five independent nine-release scores were 50.63, 59.13, 84.39, 90.11, 65.81, with a median of **65.81**. The browser reference earned 100 and the empty binder earned 0. The 5.0 opening cohort and all four fresh handover diagnostics across the two editions remain archived. [Rollout, cost diagnostics, two one-field port comparisons and frozen browser replay](../../../rollout/c4/)
+
+Count the distinct bookings, rolling bookings and open scheduling actions separately. The nine rolling sheets cover 112, 176, 192, 240, 288, 336, 384, 432 and 496 IDs. Across the campaign these are 1,088 distinct bookings, 2,656 booking-visits, 1,894 open choices and 762 previously closed entries to honour. [Daily arrivals, open business and physical cutoffs](../v5/)

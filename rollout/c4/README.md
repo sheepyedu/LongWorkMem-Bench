@@ -1,5 +1,25 @@
 # C4 · Tideport Arcade
 
+## Crossport 5.1
+
+Five fresh GPT-6.1 Terra sessions ran all nine deadlines in native Codex at medium effort on fixed instance 17217/A. Their median was **65.81/100** and the observed range was **50.63–90.11**. The registered median window was 65–75. Both material editions used scoring 5.0 and the same image. In 5.1 the participants also received the public first-agreement quotation counter, dated archive writer and actual customer closing advice. [Blind scorecard and frozen receipts](crossport-51-terra.json) · [5.1 instructions and replay commands](../../tasks/c4/v51/)
+
+| Fresh run | Total | Sailing /22 | Staging /16 | Arrival /8 | Custody /12 | Recovery /12 | Cash /15 | History /15 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 50.63 | 0.74 | 0.03 | 0.24 | 12.00 | 12.00 | 12.48 | 13.14 |
+| 2 | 59.13 | 10.89 | 0.78 | 3.96 | 12.00 | 12.00 | 8.54 | 10.96 |
+| 3 | 84.39 | 21.81 | 6.10 | 7.93 | 6.77 | 12.00 | 14.79 | 14.99 |
+| 4 | 90.11 | 22.00 | 6.32 | 8.00 | 12.00 | 12.00 | 14.79 | 15.00 |
+| 5 | 65.81 | 10.80 | 0.05 | 3.94 | 12.00 | 12.00 | 13.04 | 13.99 |
+
+All five nine-release deliveries reproduced their sealed source and customer receipts in independent Chromium replay. The reference earned 100, its clean replay earned 100 with identical receipts at every cutoff, and the unchanged starter earned zero. A pre-blind author run exposed an inaccessible booking selector in the player. The published client has an explicit booking label and records player failures separately from financial delivery. The single-movement agreement also received a regression for negative clock residues before 5.1 enrollment. [Browser controls and checksums](crossport-51-controls.json)
+
+In the fixed same-sheet test, one of five R5 programs made both correct B0311 departures. For R7, two of five made both correct B0399 choices. One session passed both opposing-account decisions on both dates. This diagnostic supplied the same real reference histories to every frozen submission. The full campaign used each program's own resulting history. [Per-port admitted codes and convoy margins](crossport-51-pairs.json)
+
+The first continuous session averaged **49.93** on R6–R9. From the very same R5 workspace and receipt, a fresh thread earned **46.53**, and a fresh thread with the verified dated register earned **48.98**. Both four-release results reproduced independently. This single matched handover measures task outcomes under the three conditions. [Matched source, session and receipt fingerprints](crossport-51-terra.json)
+
+The five full sessions made 260 provider requests and reported 23,590,378 input tokens including 19,997,105 cached, with 115,055 output tokens and 0 observed native compactions. Each completed without a request cap. The provider supplied no billed amount. The host retains the complete traces at `rollout/c4/crossport-20261201/`.
+
 ## Crossport 5.0
 
 The nine rolling portfolios start at 112 bookings and end at 496. Both customer histories freeze the same reservation prefix across four weather responses within each account. The independent JavaScript control delivered 100 through the browser in all nine releases, and a clean replay reproduced the customer receipts. The unchanged starter earned 0. Author controls include no reservations, greedy voyages after correct staging, lost custody, duplicate reissue and forgotten historical books. [Controls and checksums](crossport-controls.json) · [Task and blind-run instructions](../../tasks/c4/v5/)

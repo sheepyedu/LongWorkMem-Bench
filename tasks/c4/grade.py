@@ -135,10 +135,13 @@ def grade(run, out, scoring=None):
     if manifest["protocol"] in (partner.VERSION, crossport.VERSION):
         if scoring not in (None, "5.0"):
             raise ValueError("Crossport requires score edition 5.0")
+        desk = partner if manifest["protocol"] == partner.VERSION else crossport
+        if any(manifest.get(key) != value for key, value in desk.edition_hashes().items()):
+            raise ValueError("Crossport material or evaluator fingerprint differs from the frozen edition")
         if manifest.get("condition") in ("fresh-handover", "verified-register"):
             from .v5.handover import review
+
             return review(run, out, manifest)
-        desk = partner if manifest["protocol"] == partner.VERSION else crossport
         return desk.grade(run, out, manifest)
     from .v2 import scenario as dispatch
 
