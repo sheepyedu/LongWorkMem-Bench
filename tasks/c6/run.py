@@ -11,7 +11,7 @@ import sys
 import tempfile
 import uuid
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway,MODEL
+from tasks.w1.gateway import Gateway, LOCAL_QWEN, MODEL, URL
 from tasks.w1.office import tool
 from .materials import HERE,MATERIAL,SCORING,write,inventory
 from .runtime import IMAGE,container,execute
@@ -111,7 +111,13 @@ def native_client(root,sid):
                 elif file.parent.name=="mcp-logs-harbor":
                     shutil.copy2(file,archive/("mcp-"+file.name))
 
-def run(root,s9_source=None):
+def run(root,s9_source=None,linux_cc=None):
+    from .linux_timing import EDITION
+    local=linux_cc=="qwen"
+    native_limits = dict(compact_window=230000, compact_percent=80, max_output_tokens=16000) if local else {}
+    model=LOCAL_QWEN if local else MODEL
+    url="http://127.0.0.1:19148/v1/chat/completions" if local else URL
+    key="local" if local else os.environ["ARK_API_KEY"]
     image=subprocess.check_output(["docker","image","inspect",IMAGE,"-f","{{.Id}}"],text=True).strip()
     condition={}
     shifts=range(1,len(TICKETS)+1)
@@ -121,7 +127,7 @@ def run(root,s9_source=None):
         build(root/"work",image)
     else:
         from .control_desk import prepare
-        condition=prepare(root,s9_source,image,MODEL)
+        condition=prepare(root,s9_source,image,model)
         shifts=range(9,10)
     import hashlib
     listing={}
@@ -132,28 +138,30 @@ def run(root,s9_source=None):
     write(root/"public-files.json",listing)
     write(root/"inventory.json",inventory(root/"work"))
     sid=str(uuid.uuid4())
-    manifest=dict(material=MATERIAL,scoring=SCORING,image=image,model=MODEL,harness="Claude Code",handover="harbor-freeze/2",tool_edition="harbor-tools/2",
+    manifest=dict(material=MATERIAL,scoring=EDITION if linux_cc else SCORING,image=image,model=model,harness="Claude Code",handover="harbor-freeze/2",tool_edition="harbor-tools/2",
                   checkout_sha256=hashlib.sha256((root/"public-files.json").read_bytes()).hexdigest(),
                   cli=subprocess.check_output(["claude","--version"],text=True).strip(),session=sid,
                   revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip(),
                   started_at=now(),status="running",turns=[],**condition)
+    if native_limits:
+        manifest["native_limits"] = native_limits
     write(root/"manifest.json",manifest)
     (root/"work/target").mkdir(exist_ok=True)
     try:
         with native_client(root,sid) as client, Gateway(
-            os.environ["ARK_API_KEY"],root,model=MODEL,allowed=ALLOWED,timeout=600,
-            private_markers=("HARBOR_JUDGE_PRIVATE","tasks/c6/grade.py","tasks/c6/reference")) as gateway:
+            key,root,model=model,url=url,allowed=ALLOWED,timeout=600,direct_response=bool(linux_cc),
+            private_markers=("HARBOR_JUDGE_PRIVATE","tasks/c6/grade.py","tasks/c6/reference","harborstore-score/","linux-reference.json")) as gateway:
             (client/"desk").mkdir()
-            with container(root/"work",image) as primary:
+            with container(root/"work",image,reap_children=bool(linux_cc)) as primary:
                 for shift in shifts:
                     with active_desk(root/"work",image,primary,shift) as name:
                         config={"mcpServers":{"harbor":dict(command=sys.executable,
                            args=["-m","tasks.c6.run","--serve",str(root),str(shift),name],
-                           env=dict(PYTHONPATH=str(HERE.parents[1]),DOCKER_HOST=os.environ.get("DOCKER_HOST","unix:///var/run/docker.sock")))}}
+                           env=dict(C6_MANAGED_DOCKER=os.environ.get("C6_MANAGED_DOCKER","0"),C6_IMAGE=image,PYTHONPATH=str(HERE.parents[1]),DOCKER_HOST=os.environ.get("DOCKER_HOST","unix:///var/run/docker.sock")))}}
                         prompt=f"Shift {shift}. Open tickets/{shift:02}.txt. Complete the requested handover."
                         (root/"trace"/f"prompt-{shift}.txt").write_text(prompt)
                         calls=run_claude(root,shift,gateway,sid,prompt,client,config=config,context=CONTEXT,
-                                         allowed=ALLOWED,first_session=shift==shifts.start)
+                                         allowed=ALLOWED,first_session=shift==shifts.start, **native_limits)
                         if not (root/"trace"/f"submitted-{shift}").exists():
                             subprocess.run(["docker","pause",name],check=True,stdout=subprocess.DEVNULL)
                         receipt=seal(root,shift)
@@ -177,5 +185,6 @@ if __name__=="__main__":
         parser=argparse.ArgumentParser(description=__doc__)
         parser.add_argument("root",type=Path)
         parser.add_argument("--s9-from",type=Path,help="Independent diagnostic on a matched sealed participant S8 predecessor")
+        parser.add_argument("--linux-cc",choices=["deepseek","qwen"],help="Linux-scored direct-response Claude Code trial")
         args=parser.parse_args()
-        run(args.root.resolve(),args.s9_from.resolve() if args.s9_from else None)
+        run(args.root.resolve(),args.s9_from.resolve() if args.s9_from else None,args.linux_cc)
