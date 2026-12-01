@@ -89,10 +89,12 @@ def init(run):
     flow.save(run / "manifest.json", meta)
 
 
-def advance(run, t):
+def advance(run, t, *, supplementary_release=None):
     prompt = prior.advance(run, t)
     work = run / "work"
     paths = publish(work, t)
+    if supplementary_release is not None:
+        paths += supplementary_release(work, t)
     file = run / "releases" / f"{t:02}.json"
     data = json.loads(file.read_text())
     data.update({str(p): flow.digest(work / p) for p in paths})
@@ -102,6 +104,11 @@ def advance(run, t):
             h = bank.history(c)
             records = office_books(work, t)[1]
             (bank.initialise if t == 1 else bank.auto_advances)(c, h, records)
+    if t == 7 and supplementary_release is not None:
+        from ..v41.funding import value_notices
+
+        with sqlite3.connect(run / "desk.sqlite") as c:
+            value_notices(c, bank.history(c))
     return (
         prompt
         + " "

@@ -40,26 +40,29 @@ def submitted(folder, keys):
             k = row["case"].strip()
             if k not in keys:
                 continue
-            normal = {
-                x: row.get(x)
-                for x in (
-                    "offset_usd",
-                    "handling_usd",
-                    "collection_fee_usd",
-                    "balances",
-                )
-            }
-            b = normal["balances"]
-            if isinstance(b, dict) and all(number(v) is not None for v in b.values()):
-                normal["balances"] = {a: number(v) for a, v in b.items() if number(v)}
-            else:
-                normal["balances"] = None
-            for fld in ("offset_usd", "handling_usd", "collection_fee_usd"):
-                normal[fld] = number(normal[fld])
-            if k in rows and normal != rows[k]:
-                conflicts.add(k)
-            rows[k] = normal
-    return {k: v for k, v in rows.items() if k not in conflicts}
+            fields = ("offset_usd", "handling_usd", "collection_fee_usd", "balances")
+            if not any(f in row for f in fields):
+                continue
+            record = rows.setdefault(k, {})
+            for f in fields:
+                if f not in row:
+                    continue
+                if f == "balances":
+                    b = row[f]
+                    value = (
+                        {a: number(v) for a, v in b.items() if number(v)}
+                        if isinstance(b, dict)
+                        and all(number(v) is not None for v in b.values())
+                        else None
+                    )
+                else:
+                    value = number(row[f])
+                if f in record and record[f] != value:
+                    conflicts.add((k, f))
+                record[f] = value
+    for k, f in conflicts:
+        rows[k][f] = None
+    return rows
 
 
 def number(v):
@@ -69,7 +72,7 @@ def number(v):
         return None
     try:
         n = Decimal(str(v).strip())
-        if not n.is_finite() or abs(n) > 10**12 or n != n.to_integral_value():
+        if not n.is_finite() or n.copy_abs() > 10**12 or n != n.to_integral_value():
             return None
         return int(n)
     except InvalidOperation:
