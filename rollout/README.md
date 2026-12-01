@@ -9,7 +9,7 @@
 | [W6](w6/) | English industrial close. DeepSeek and Terra frozen trajectories, original grades and v1.3 / score/3 replay. |
 | [W7](w7/) | Dev10 [Claude Code pair](w7/dev10-cc/) · DeepSeek 78.830974, local Qwen 24.402272. [Terra / native Codex](w7/dev10-terra/) 24.001037. Full-archive reference 100. |
 | [W8](w8/) | [Continuity office 2.1](w8/continuity-v21/). Two 14-attendance native Claude Code / DeepSeek Flash trials scored **11.85729** and **10.02500** on reviewed scoring. Both complete trace archives, the [earlier Terra trial](w8/continuity-v2/) and version-specific controls are available. |
-| [W9](w9/) | Northstar Holdings. [V4 clearing and restructuring](w9/v4-audit.md), [V3 duty continuity](w9/v3-audit.md), and earlier operating reviews with replay bundles. |
+| [W9](w9/) | Northstar Holdings. [DeepSeek Flash on restricted trusts](w9/v41-flash-audit.md), [Terra on v4](w9/v4-audit.md), prior duty and operating reviews, and public replay bundles. |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
 | [C3](c3/) | [v3.1.1 paired trial](c3/README.md) · Claude Code / DeepSeek 69.65 and Codex / GPT-6.1-terra 87.41 |
