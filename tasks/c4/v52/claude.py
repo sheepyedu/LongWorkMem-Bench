@@ -196,6 +196,7 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind):
                 allowed=ALLOWED,
                 timeout=600,
                 direct_response=True,
+                bypass_proxy=True,
                 private_markers=(*MARKERS, *desk.PRIVATE_PHRASES),
                 inspect_body=getattr(desk, "verify_public", None),
             ) as gateway,
