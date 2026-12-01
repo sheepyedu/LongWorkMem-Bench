@@ -25,3 +25,4 @@ W7_SCORING = "w7-meridian-score/dev9"
 # Nine deadline Crossport campaign; traffic seed and scores are part of edition 5.
 C4_CROSSPORT_MATERIAL = "crossport-5.0"
 C4_CROSSPORT_PARTNER = "crossport-5.1"
+C4_CROSSPORT_BLIND = "crossport-5.2"

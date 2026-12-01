@@ -1,0 +1,10 @@
+{
+  "protocol": "crossport-5.2",
+  "parent": "bf8bfd57b7968dcb477bedc327c3a8a9cdcc68a9a95cca67a5bf002cfc23ae08",
+  "score": "5.0",
+  "initial_site": "fbe51cf58d261fd5b140824c58ca58dcec99551895a4d5d8a76010c3dcb0e41e",
+  "overlays": {
+    "CONTRACT.md": "6b5a3775c59c3d27ce14e21f2b410e12278a8030a6ef0e9eca2442edc31fe4c3",
+    "PARTNERS.md": "e7bbd17c1c907096208129e8b325fa962dd4768fa34defc0f812b9a93c5c59ad"
+  }
+}

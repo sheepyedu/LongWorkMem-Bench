@@ -68,15 +68,18 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("dest", type=Path)
     ap.add_argument("kind", choices=["reference", "starter"])
-    ap.add_argument("--edition", choices=["5", "5.1"], default="5")
+    ap.add_argument("--edition", choices=["5", "5.1", "5.2"], default="5")
     a = ap.parse_args()
     image = subprocess.check_output(
         ["docker", "image", "inspect", scenario.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
     from ..v51 import scenario as partner
 
+    from ..v52 import scenario as blind
+    editions = {"5": scenario, "5.1": partner, "5.2": blind}
+
     print(
         build(
-            a.dest.resolve(), image, a.kind, partner if a.edition == "5.1" else scenario
+            a.dest.resolve(), image, a.kind, editions[a.edition]
         )["points"]
     )

@@ -1,8 +1,12 @@
 # C4 · Tideport Arcade
 
+## Crossport 5.2
+
+Two separate native Claude Code sessions used the business-only desk, one on Ark DeepSeek and one on local Qwen. Original scores were 73.58 and 79.39. The per-voyage review returned 78.32 and 79.37. DeepSeek passed both opposed-port decisions. Qwen passed R5 and selected the same R7 route at both ports. The audit compares each handoff with signed receipts, replays the two opposing-port decisions, and exercises order, type and player controls in Chromium. [Trial results, operation indexes and grading findings](crossport-52-cc-audit.md) · [Run and replay](../../tasks/c4/v52/)
+
 ## Crossport 5.1
 
-Five fresh GPT-6.1 Terra sessions ran all nine deadlines in native Codex at medium effort on fixed instance 17217/A. Their median was **65.81/100** and the observed range was **50.63–90.11**. The registered median window was 65–75. Both material editions used scoring 5.0 and the same image. In 5.1 the participants also received the public first-agreement quotation counter, dated archive writer and actual customer closing advice. [Blind scorecard and frozen receipts](crossport-51-terra.json) · [5.1 instructions and replay commands](../../tasks/c4/v51/)
+Five fresh GPT-6.1 Terra sessions ran all nine deadlines in native Codex at medium effort on fixed instance 17217/A. Their median was **65.81/100** and the observed range was **50.63–90.11**. The registered median window was 65–75. The 5.0 and 5.1 contracts listed the score weights and aggregation. All ten full sessions and all four handover sessions received that passage in a completed native tool call. Both material editions used scoring 5.0 and the same image. [Historical tool-return evidence](crossport-legacy-exposure.json) In 5.1 the participants also received the public first-agreement quotation counter, dated archive writer and actual customer closing advice. [Original scorecard and frozen receipts](crossport-51-terra.json) · [5.1 instructions and replay commands](../../tasks/c4/v51/)
 
 | Fresh run | Total | Sailing /22 | Staging /16 | Arrival /8 | Custody /12 | Recovery /12 | Cash /15 | History /15 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -12,7 +16,7 @@ Five fresh GPT-6.1 Terra sessions ran all nine deadlines in native Codex at medi
 | 4 | 90.11 | 22.00 | 6.32 | 8.00 | 12.00 | 12.00 | 14.79 | 15.00 |
 | 5 | 65.81 | 10.80 | 0.05 | 3.94 | 12.00 | 12.00 | 13.04 | 13.99 |
 
-All five nine-release deliveries reproduced their sealed source and customer receipts in independent Chromium replay. The reference earned 100, its clean replay earned 100 with identical receipts at every cutoff, and the unchanged starter earned zero. A pre-blind author run exposed an inaccessible booking selector in the player. The published client has an explicit booking label and records player failures separately from financial delivery. The single-movement agreement also received a regression for negative clock residues before 5.1 enrollment. [Browser controls and checksums](crossport-51-controls.json)
+All five nine-release deliveries reproduced their sealed source and customer receipts in independent Chromium replay. The reference earned 100, its clean replay earned 100 with identical receipts at every cutoff, and the unchanged starter earned zero. A pre-enrollment author run exposed an inaccessible booking selector in the player. The published client has an explicit booking label and records player failures separately from financial delivery. The single-movement agreement also received a regression for negative clock residues before 5.1 enrollment. [Browser controls and checksums](crossport-51-controls.json)
 
 In the fixed same-sheet test, one of five R5 programs made both correct B0311 departures. For R7, two of five made both correct B0399 choices. One session passed both opposing-account decisions on both dates. This diagnostic supplied the same real reference histories to every frozen submission. The full campaign used each program's own resulting history. [Per-port admitted codes and convoy margins](crossport-51-pairs.json)
 
@@ -22,11 +26,11 @@ The five full sessions made 260 provider requests and reported 23,590,378 input 
 
 ## Crossport 5.0
 
-The nine rolling portfolios start at 112 bookings and end at 496. Both customer histories freeze the same reservation prefix across four weather responses within each account. The independent JavaScript control delivered 100 through the browser in all nine releases, and a clean replay reproduced the customer receipts. The unchanged starter earned 0. Author controls include no reservations, greedy voyages after correct staging, lost custody, duplicate reissue and forgotten historical books. [Controls and checksums](crossport-controls.json) · [Task and blind-run instructions](../../tasks/c4/v5/)
+The nine rolling portfolios start at 112 bookings and end at 496. Both customer histories freeze the same reservation prefix across four weather responses within each account. The independent JavaScript control delivered 100 through the browser in all nine releases, and a clean replay reproduced the customer receipts. The unchanged starter earned 0. Author controls include no reservations, greedy voyages after correct staging, lost custody, duplicate reissue and forgotten historical books. [Controls and checksums](crossport-controls.json) · [Task and original running instructions](../../tasks/c4/v5/)
 
-GPT-6.1 Terra with native Codex at medium effort earned **59.73, 41.32, 6.21, 32.59 and 77.82** in five fresh sessions. The median was **41.32**. From the first session's R5 handover, the continuous R6–R9 delivery earned 92.50, a fresh thread earned 87.58 and a fresh thread with the verified register earned 92.50. All five complete sessions ran without an observed native compaction. The provider did not supply a billed amount. Two of the five R5 programs chose both correct B0311 departures on the fixed paired inputs. The same two R7 programs chose both correct B0399 routes. [Full blind scorecard](crossport-50-terra.json) · [Fixed-history decisions](crossport-50-pairs.json)
+GPT-6.1 Terra with native Codex at medium effort earned **59.73, 41.32, 6.21, 32.59 and 77.82** in five fresh sessions. The median was **41.32**. From the first session's R5 handover, the continuous R6–R9 delivery earned 92.50, a fresh thread earned 87.58 and a fresh thread with the verified register earned 92.50. All five complete sessions ran without an observed native compaction. The provider did not supply a billed amount. Two of the five R5 programs chose both correct B0311 departures on the fixed paired inputs. The same two R7 programs chose both correct B0399 routes. [Original scorecard](crossport-50-terra.json) · [Fixed-history decisions](crossport-50-pairs.json)
 
-A ledger-only operator correctly posted every custody, recovery and prior-book answer and submitted no voyages. It earned 37.33. An exact optimiser that applied only the current day’s signed terms to every booking earned 61.81. Both use the same physical evaluator as the blind trials. [Group scores and nine cutoff hashes](crossport-ablations.json)
+A ledger-only operator correctly posted every custody, recovery and prior-book answer and submitted no voyages. It earned 37.33. An exact optimiser that applied only the current day’s signed terms to every booking earned 61.81. Both use the same physical evaluator as the original trials. [Group scores and nine cutoff hashes](crossport-ablations.json)
 
 ## Harbor Watch 4.0
 

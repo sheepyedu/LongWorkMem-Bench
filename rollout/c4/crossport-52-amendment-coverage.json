@@ -1,0 +1,1692 @@
+{
+  "definitions": {
+    "title_cut": "Open second-root quantities changed at the title boundary of vintage 3 or later.",
+    "vintage_five_or_later_with_prior_choice": "Open orders eligible for the tug-only waiver if the tug changes.",
+    "bunker_finishes": "Incidents requiring finish under recovery vintage 6 or later.",
+    "surviving_second_root_on_cold_terms": "Open cold-v7+ orders whose second root survives recall.",
+    "different_cold_codes": "Code/charter/weather combinations whose feasibility changes when the title-adjusted transfer replaces the printed transfer for cold exposure alone.",
+    "opening_permit_unique_clock_codes": "On the R4 commissioning packet, feasible direct pilot surge choices at the restored width edge with one clock fit."
+  },
+  "runs": {
+    "reference": [
+      {
+        "turn": 1,
+        "source_receipt_sha256": "224f80c2fcd3e7979187b623e6c7a5f051d664a3ee0ffe937b6f032335b29e3c",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "source_receipt_sha256": "f0117d1b476d34374c6c5ba0601aaedd5e9d2c9d42fb5a33bbdb1acc1e958892",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "source_receipt_sha256": "4f2209699b8e201d1ce0f461b5208d6cba09ec953af083212a9b367db66f7c29",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "source_receipt_sha256": "4f00b78060d0de68c512019df4fc860c71789955277297422fd54c90e704c3b4",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 2,
+              "sha256": "942188cfd0a3e778fd674d2743991639faccd803d5d8b945834bb5738c033fe3"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 3,
+              "sha256": "f2caa4c0a07979ae8cb83b488a6dc698bde092aa2772394b94064c9c720e76be"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 2,
+              "sha256": "942188cfd0a3e778fd674d2743991639faccd803d5d8b945834bb5738c033fe3"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 3,
+              "sha256": "f2caa4c0a07979ae8cb83b488a6dc698bde092aa2772394b94064c9c720e76be"
+            }
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "source_receipt_sha256": "9f1ec0dcf7a9151abbe6c04de80c5d66d8858f6e46364e5e76482556b4cff2fe",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "source_receipt_sha256": "ca2618c8d2141776609f753e7162f6a731d5edf46eaff373abc15c73970cb144",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 4,
+              "sha256": "f93100e92b8d019bde4e41f54bff0cd567de01b94c5e0e497d0941b5c1d1057a"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 9,
+              "sha256": "48dcf3c1ce0db377940f9cf3a69a159e70ca8aaba92da9a3a7d0b220ec12bddb"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 4,
+              "sha256": "f93100e92b8d019bde4e41f54bff0cd567de01b94c5e0e497d0941b5c1d1057a"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 9,
+              "sha256": "48dcf3c1ce0db377940f9cf3a69a159e70ca8aaba92da9a3a7d0b220ec12bddb"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "source_receipt_sha256": "8dd699df07e0f2f58c8f8e701db88a8caefc14d7acb2bde7fd286e62600f3896",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "f99c46f6e9f5f9e3d4b8f6c7c43204b027d4e998a65f02bfe6398941f7e17972"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 25,
+              "sha256": "5f333457f1d884133d1465af87ed7e7b8aa6e0ad59e3672092b6eb23c7ff385e",
+              "positive_surcharge": 17
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 17,
+              "sha256": "1e8c2acfef77847c3fb2e200d527a0e1d79813e2ed6b4d2a59b70dfebd15e1bc"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 34,
+              "sha256": "259482f13173b0019c78496a566b59f48c49bf5593e975300dab6af7c0b3dd5a",
+              "bookings": 7
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "f99c46f6e9f5f9e3d4b8f6c7c43204b027d4e998a65f02bfe6398941f7e17972"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 25,
+              "sha256": "5f333457f1d884133d1465af87ed7e7b8aa6e0ad59e3672092b6eb23c7ff385e",
+              "positive_surcharge": 17
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 19,
+              "sha256": "ed9d9d09d10d5226933e00b32f03b179996360d1b9151fa6f6403be33bdc8fc0"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 34,
+              "sha256": "259482f13173b0019c78496a566b59f48c49bf5593e975300dab6af7c0b3dd5a",
+              "bookings": 7
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "source_receipt_sha256": "854b0d236a6d715481ef3f92d1c10c5d2c5c46db0a3fed24cf443ede66b95ce8",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "55bafa9456e1b38e5a42e85a10a85df4f77e05e4402e5617cc5cf52cb9359f27"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 49,
+              "sha256": "f045b6f7a55e99f480334bd14f1242c98d0681409bffd784b297028d3cbe5341",
+              "positive_surcharge": 34
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 27,
+              "sha256": "3bccfa2ab36602644cb4543c06cfd6a12d0e3a976533e0424a5edbcf6dbf2e40"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 155,
+              "sha256": "45fc49d514bf6f3a8ba4c1d22c636557d1777773cc6151ee623bd011ef5da8a7",
+              "bookings": 21
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "55bafa9456e1b38e5a42e85a10a85df4f77e05e4402e5617cc5cf52cb9359f27"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 49,
+              "sha256": "f045b6f7a55e99f480334bd14f1242c98d0681409bffd784b297028d3cbe5341",
+              "positive_surcharge": 34
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 26,
+              "sha256": "0abd87982291a315756ae09130e7d403aab77afcc14fdd26765347a93f466774"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 155,
+              "sha256": "45fc49d514bf6f3a8ba4c1d22c636557d1777773cc6151ee623bd011ef5da8a7",
+              "bookings": 21
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "source_receipt_sha256": "8db45eddcc6d8d8a2a1e22f38ee4c30315632b879f1f1443d2a0b1a188216dfc",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 3,
+              "sha256": "1db1655ca999ef8fcfa6cb1f846a14bf5caf3a87571eb1297bde6d518a61b49c"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 96,
+              "sha256": "a885c9e15662ae3775a897102fbbc3725ec6c1ead27eebaf193bb69d5b7466fc",
+              "positive_surcharge": 59
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 28,
+              "sha256": "f31c454eb22f73ef8dc0184cdcacd54c88c4af15fec597843507094fcda62fe1"
+            },
+            "bunker_finishes": {
+              "count": 2,
+              "sha256": "25d69ffffaeafe1b693d4ca085563d973061d30d38f4bfa53e818f862db8a6e0"
+            },
+            "different_cold_codes": {
+              "count": 294,
+              "sha256": "0e8840ec20eb4aacdf57823ce8653c91ef114d895b989a8d69fecfa6f22ad5d2",
+              "bookings": 41
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 3,
+              "sha256": "1db1655ca999ef8fcfa6cb1f846a14bf5caf3a87571eb1297bde6d518a61b49c"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 96,
+              "sha256": "a885c9e15662ae3775a897102fbbc3725ec6c1ead27eebaf193bb69d5b7466fc",
+              "positive_surcharge": 59
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 29,
+              "sha256": "71f3c409ed43ca72fb524f5e92c7ea8b0164533b95227855c42536ce256b61a2"
+            },
+            "bunker_finishes": {
+              "count": 2,
+              "sha256": "86a9c6584c14cdfc57bbcc4cdf82c835af2df096a7f444172aef0b6d5aaad6f0"
+            },
+            "different_cold_codes": {
+              "count": 294,
+              "sha256": "0e8840ec20eb4aacdf57823ce8653c91ef114d895b989a8d69fecfa6f22ad5d2",
+              "bookings": 41
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      }
+    ],
+    "deepseek": [
+      {
+        "turn": 1,
+        "source_receipt_sha256": "1df9dcca41d1b66d1a6055ca6a365c543e43c4a77ed8ecfe5ff100e2ac191a45",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "source_receipt_sha256": "d7d91a3adad7b274ab7aaab6ee59d45676f561f78369a8ee1df80542c6d41130",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "source_receipt_sha256": "504bcf37e1adfad1da1079a60213d9cde525d98774136001bfdf5c861fcfaa19",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "source_receipt_sha256": "f8c354e1d2ebb2054d20bb793ee612ea38d9f1957c4432b7f3c3b9362dbca721",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 2,
+              "sha256": "942188cfd0a3e778fd674d2743991639faccd803d5d8b945834bb5738c033fe3"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 3,
+              "sha256": "f2caa4c0a07979ae8cb83b488a6dc698bde092aa2772394b94064c9c720e76be"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 2,
+              "sha256": "942188cfd0a3e778fd674d2743991639faccd803d5d8b945834bb5738c033fe3"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 3,
+              "sha256": "f2caa4c0a07979ae8cb83b488a6dc698bde092aa2772394b94064c9c720e76be"
+            }
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "source_receipt_sha256": "809d7240abf1ac8ada12a242759b6fa62fa51071a997ef882b18f7d709706e10",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "source_receipt_sha256": "eb8c2763e6c71b9f7869daab2836bc76a9c5ae18961f7036b1e7d657ea665c4f",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 4,
+              "sha256": "f93100e92b8d019bde4e41f54bff0cd567de01b94c5e0e497d0941b5c1d1057a"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 7,
+              "sha256": "bd5b62b3087ba13e00340c52c28d953a476d0e28362b1bf6ad433c4e141db14b"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 4,
+              "sha256": "f93100e92b8d019bde4e41f54bff0cd567de01b94c5e0e497d0941b5c1d1057a"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 7,
+              "sha256": "bd5b62b3087ba13e00340c52c28d953a476d0e28362b1bf6ad433c4e141db14b"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "source_receipt_sha256": "af6a168a54010896a0237c25631b266ced95b3eddbec845bd2e83ffbe20b803b",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "f99c46f6e9f5f9e3d4b8f6c7c43204b027d4e998a65f02bfe6398941f7e17972"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 25,
+              "sha256": "5f333457f1d884133d1465af87ed7e7b8aa6e0ad59e3672092b6eb23c7ff385e",
+              "positive_surcharge": 17
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 13,
+              "sha256": "cd5d57ab6d3c5d9ec106f6b25d149d9ee53be9498433a2ce32848e89eb318bfc"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 34,
+              "sha256": "259482f13173b0019c78496a566b59f48c49bf5593e975300dab6af7c0b3dd5a",
+              "bookings": 7
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "f99c46f6e9f5f9e3d4b8f6c7c43204b027d4e998a65f02bfe6398941f7e17972"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 25,
+              "sha256": "5f333457f1d884133d1465af87ed7e7b8aa6e0ad59e3672092b6eb23c7ff385e",
+              "positive_surcharge": 17
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 14,
+              "sha256": "ec8db152f6c0df49898d63524d493c6d081611ce948c2b386675c5eec2d5f37e"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 34,
+              "sha256": "259482f13173b0019c78496a566b59f48c49bf5593e975300dab6af7c0b3dd5a",
+              "bookings": 7
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "source_receipt_sha256": "566fd429a4893f6d43fc2c67e3d64df983ae8ad31364d5a061f07e4762482852",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "55bafa9456e1b38e5a42e85a10a85df4f77e05e4402e5617cc5cf52cb9359f27"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 49,
+              "sha256": "f045b6f7a55e99f480334bd14f1242c98d0681409bffd784b297028d3cbe5341",
+              "positive_surcharge": 34
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 22,
+              "sha256": "0a57ad87ddcafc5b60e483892d4986574ee068b755d3f475cd1b61e1a4bbea82"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 155,
+              "sha256": "45fc49d514bf6f3a8ba4c1d22c636557d1777773cc6151ee623bd011ef5da8a7",
+              "bookings": 21
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "55bafa9456e1b38e5a42e85a10a85df4f77e05e4402e5617cc5cf52cb9359f27"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 49,
+              "sha256": "f045b6f7a55e99f480334bd14f1242c98d0681409bffd784b297028d3cbe5341",
+              "positive_surcharge": 34
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 22,
+              "sha256": "0a57ad87ddcafc5b60e483892d4986574ee068b755d3f475cd1b61e1a4bbea82"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 155,
+              "sha256": "45fc49d514bf6f3a8ba4c1d22c636557d1777773cc6151ee623bd011ef5da8a7",
+              "bookings": 21
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "source_receipt_sha256": "df6c687b81d7ca23bad91d2b7730a828632e5051f79df7bafb271a65c0c40b79",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 3,
+              "sha256": "1db1655ca999ef8fcfa6cb1f846a14bf5caf3a87571eb1297bde6d518a61b49c"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 96,
+              "sha256": "a885c9e15662ae3775a897102fbbc3725ec6c1ead27eebaf193bb69d5b7466fc",
+              "positive_surcharge": 59
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 25,
+              "sha256": "b597c120ed6398ba1a5561dcd0a5ef75c4f4c8c99d14d8db9046d02b45622f0c"
+            },
+            "bunker_finishes": {
+              "count": 2,
+              "sha256": "25d69ffffaeafe1b693d4ca085563d973061d30d38f4bfa53e818f862db8a6e0"
+            },
+            "different_cold_codes": {
+              "count": 294,
+              "sha256": "0e8840ec20eb4aacdf57823ce8653c91ef114d895b989a8d69fecfa6f22ad5d2",
+              "bookings": 41
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 3,
+              "sha256": "1db1655ca999ef8fcfa6cb1f846a14bf5caf3a87571eb1297bde6d518a61b49c"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 96,
+              "sha256": "a885c9e15662ae3775a897102fbbc3725ec6c1ead27eebaf193bb69d5b7466fc",
+              "positive_surcharge": 59
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 25,
+              "sha256": "b597c120ed6398ba1a5561dcd0a5ef75c4f4c8c99d14d8db9046d02b45622f0c"
+            },
+            "bunker_finishes": {
+              "count": 2,
+              "sha256": "86a9c6584c14cdfc57bbcc4cdf82c835af2df096a7f444172aef0b6d5aaad6f0"
+            },
+            "different_cold_codes": {
+              "count": 294,
+              "sha256": "0e8840ec20eb4aacdf57823ce8653c91ef114d895b989a8d69fecfa6f22ad5d2",
+              "bookings": 41
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      }
+    ],
+    "qwen-continued": [
+      {
+        "turn": 1,
+        "source_receipt_sha256": "230888650e65bec485ec3461e2e7abffdde27c6f3cfa642e70ed1a7fa3382a71",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "source_receipt_sha256": "5b74ab94b08dc93811f3fdb3b319605d4b4fae368f9408a637ed98a0f2b74b1c",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "source_receipt_sha256": "f4cc584621ef4c9ca417acf90d4cc7ff359e83fb8c85368c8e466628dc27bc6f",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "source_receipt_sha256": "3deb7f4f6b658b844d706c63ae612bf346f14b745cc02c9d11856ac0a7544053",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 2,
+              "sha256": "942188cfd0a3e778fd674d2743991639faccd803d5d8b945834bb5738c033fe3"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 3,
+              "sha256": "f2caa4c0a07979ae8cb83b488a6dc698bde092aa2772394b94064c9c720e76be"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 2,
+              "sha256": "942188cfd0a3e778fd674d2743991639faccd803d5d8b945834bb5738c033fe3"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 3,
+              "sha256": "f2caa4c0a07979ae8cb83b488a6dc698bde092aa2772394b94064c9c720e76be"
+            }
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "source_receipt_sha256": "8cd0f8e82d7ed9a534ac74e3986b25586189cdf8f01036af9b3c2581856c93c5",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "source_receipt_sha256": "1f45df485cb74a936f506d08b680ba80cf574ee44d7f3df12af9507f84d0130f",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 4,
+              "sha256": "f93100e92b8d019bde4e41f54bff0cd567de01b94c5e0e497d0941b5c1d1057a"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 7,
+              "sha256": "bd5b62b3087ba13e00340c52c28d953a476d0e28362b1bf6ad433c4e141db14b"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 4,
+              "sha256": "f93100e92b8d019bde4e41f54bff0cd567de01b94c5e0e497d0941b5c1d1057a"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "positive_surcharge": 0
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 7,
+              "sha256": "bd5b62b3087ba13e00340c52c28d953a476d0e28362b1bf6ad433c4e141db14b"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "bookings": 0
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "source_receipt_sha256": "faa97282926eaa8d8f784ce0bd19aa520f5dfbf31d51178cd65107a1695f762e",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "f99c46f6e9f5f9e3d4b8f6c7c43204b027d4e998a65f02bfe6398941f7e17972"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 25,
+              "sha256": "5f333457f1d884133d1465af87ed7e7b8aa6e0ad59e3672092b6eb23c7ff385e",
+              "positive_surcharge": 17
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 15,
+              "sha256": "2f3b0caa544cfccb2cb5715650b28fdeddc0e0b47f095a5d0d57260c99b87bdb"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 34,
+              "sha256": "259482f13173b0019c78496a566b59f48c49bf5593e975300dab6af7c0b3dd5a",
+              "bookings": 7
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "f99c46f6e9f5f9e3d4b8f6c7c43204b027d4e998a65f02bfe6398941f7e17972"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 25,
+              "sha256": "5f333457f1d884133d1465af87ed7e7b8aa6e0ad59e3672092b6eb23c7ff385e",
+              "positive_surcharge": 17
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 15,
+              "sha256": "2f3b0caa544cfccb2cb5715650b28fdeddc0e0b47f095a5d0d57260c99b87bdb"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 34,
+              "sha256": "259482f13173b0019c78496a566b59f48c49bf5593e975300dab6af7c0b3dd5a",
+              "bookings": 7
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "source_receipt_sha256": "3225d38a920b578b1539f8de2fc8371a19def76766ba12819f2a64487430a05b",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "55bafa9456e1b38e5a42e85a10a85df4f77e05e4402e5617cc5cf52cb9359f27"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 49,
+              "sha256": "f045b6f7a55e99f480334bd14f1242c98d0681409bffd784b297028d3cbe5341",
+              "positive_surcharge": 34
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 25,
+              "sha256": "990229a8c151992e9c8e9606bcb110de1ffc4f312067fe5a0fff04545bd578e2"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 155,
+              "sha256": "45fc49d514bf6f3a8ba4c1d22c636557d1777773cc6151ee623bd011ef5da8a7",
+              "bookings": 21
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 1,
+              "sha256": "55bafa9456e1b38e5a42e85a10a85df4f77e05e4402e5617cc5cf52cb9359f27"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 49,
+              "sha256": "f045b6f7a55e99f480334bd14f1242c98d0681409bffd784b297028d3cbe5341",
+              "positive_surcharge": 34
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 25,
+              "sha256": "990229a8c151992e9c8e9606bcb110de1ffc4f312067fe5a0fff04545bd578e2"
+            },
+            "bunker_finishes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "different_cold_codes": {
+              "count": 155,
+              "sha256": "45fc49d514bf6f3a8ba4c1d22c636557d1777773cc6151ee623bd011ef5da8a7",
+              "bookings": 21
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "source_receipt_sha256": "60684ac87d7fb31146a5722bae070a5920905f2eba9da0516448a5320395d7e6",
+        "accounts": {
+          "east": {
+            "title_cut": {
+              "count": 3,
+              "sha256": "1db1655ca999ef8fcfa6cb1f846a14bf5caf3a87571eb1297bde6d518a61b49c"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 96,
+              "sha256": "a885c9e15662ae3775a897102fbbc3725ec6c1ead27eebaf193bb69d5b7466fc",
+              "positive_surcharge": 59
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 26,
+              "sha256": "21922935a4e12af6d66d18ede148c575b375f90bc18239266b9416ee0b9fbef2"
+            },
+            "bunker_finishes": {
+              "count": 2,
+              "sha256": "25d69ffffaeafe1b693d4ca085563d973061d30d38f4bfa53e818f862db8a6e0"
+            },
+            "different_cold_codes": {
+              "count": 294,
+              "sha256": "0e8840ec20eb4aacdf57823ce8653c91ef114d895b989a8d69fecfa6f22ad5d2",
+              "bookings": 41
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "west": {
+            "title_cut": {
+              "count": 3,
+              "sha256": "1db1655ca999ef8fcfa6cb1f846a14bf5caf3a87571eb1297bde6d518a61b49c"
+            },
+            "surviving_second_root_on_cold_terms": {
+              "count": 96,
+              "sha256": "a885c9e15662ae3775a897102fbbc3725ec6c1ead27eebaf193bb69d5b7466fc",
+              "positive_surcharge": 59
+            },
+            "vintage_five_or_later_with_prior_choice": {
+              "count": 26,
+              "sha256": "21922935a4e12af6d66d18ede148c575b375f90bc18239266b9416ee0b9fbef2"
+            },
+            "bunker_finishes": {
+              "count": 2,
+              "sha256": "86a9c6584c14cdfc57bbcc4cdf82c835af2df096a7f444172aef0b6d5aaad6f0"
+            },
+            "different_cold_codes": {
+              "count": 294,
+              "sha256": "0e8840ec20eb4aacdf57823ce8653c91ef114d895b989a8d69fecfa6f22ad5d2",
+              "bookings": 41
+            },
+            "opening_permit_unique_clock_codes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

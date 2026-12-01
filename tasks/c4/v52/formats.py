@@ -1,0 +1,182 @@
+"""Exercise the real deployed browser on equivalent JSON and single-field errors."""
+
+import argparse
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import shutil
+
+from ..scenario import write
+from ..v5 import court, engine, replay, world
+from . import review, scenario as desk
+from ..v5.oracle import certify
+
+CASES = (
+    "reference",
+    "reordered",
+    "pretty-json",
+    "invalid-json",
+    "module-throw",
+    "metadata",
+    "one-cash-string",
+    "missing-cash",
+    "bad-first",
+    "bad-last",
+    "extra-arrival",
+    "booking-label",
+    "always-delivered",
+    "arrival-object",
+    "wrong-map",
+    "empty",
+    "null",
+)
+
+
+def verify(cases):
+    for case in ("reference", "metadata", "reordered", "pretty-json"):
+        if (cases[case]["points"], cases[case]["reviewed_points"]) != (100, 100):
+            raise ValueError(f"Equivalent publication lost credit in {case}")
+    first, last = cases["bad-first"], cases["bad-last"]
+    if (
+        first["delivery_sha256"] != last["delivery_sha256"]
+        or first["points"] >= last["points"]
+        or first["reviewed_points"] != last["reviewed_points"]
+    ):
+        raise ValueError("Single wrong arrival lost its order-independent result")
+    for case, points in {
+        "booking-label": (92, 100),
+        "always-delivered": (100, 92),
+        "one-cash-string": (98.125, 98.125),
+        "missing-cash": (98.125, 98.125),
+        "wrong-map": (85, 85),
+        "empty": (0, 0),
+        "null": (0, 0),
+        "arrival-object": (0, 0),
+        "invalid-json": (0, 0),
+        "module-throw": (0, 0),
+    }.items():
+        if (cases[case]["points"], cases[case]["reviewed_points"]) != points:
+            raise ValueError(f"Unexpected grades in {case}")
+    extra = cases["extra-arrival"]
+    if extra["points"] != 100 or not 92 < extra["reviewed_points"] < 100:
+        raise ValueError("A surplus arrival did not reduce the voyage fraction")
+    for case, v in cases.items():
+        expected = (
+            4
+            if case in ("null", "arrival-object", "invalid-json", "module-throw")
+            else 0
+        )
+        if v["customer_errors"] != expected:
+            raise ValueError(f"Unexpected publication status in {case}")
+
+
+def run(reference, out):
+    manifest = json.loads((reference / "manifest.json").read_bytes())
+    if manifest.get("policy") != "reference" or manifest["status"] != "complete":
+        raise ValueError("A complete browser reference control is required")
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    state = replay.prior(reference, 2)["east"]
+    packet = world.packet(2, state)
+    with TemporaryDirectory(dir=out) as tmp:
+        site = Path(tmp) / "site"
+        shutil.copytree(reference / "snapshots/2", site)
+        (site / "dispatch.mjs").rename(site / "known-dispatch.mjs")
+        shutil.copy2(desk.HERE / "format-controls.mjs", site / "dispatch.mjs")
+        page = site / "crossport.html"
+        html = (
+            page.read_text()
+            .replace(
+                "new Option(row.id)",
+                "new Option(packet.fixture==='booking-label' ? row.id+' · convoy' : row.id)",
+            )
+            .replace(
+                "slot>=row.at?",
+                "(document.body.dataset.fixture==='always-delivered'||slot>=row.at)?",
+            )
+            .replace(
+                "const result=op===",
+                "document.body.dataset.fixture=packet.fixture||'';const result=op===",
+            )
+        )
+        receipt = "get('receipt').textContent=JSON.stringify(result)"
+        if receipt not in html:
+            raise ValueError("Customer receipt fixture could not install")
+        html = html.replace(
+            receipt,
+            "get('receipt').textContent=packet.fixture==='invalid-json' ? '{' : JSON.stringify(result,null,packet.fixture==='pretty-json' ? 4 : 0)",
+        )
+        if "always-delivered" not in html or "booking-label" not in html:
+            raise ValueError("Browser fixture failed to install")
+        page.write_text(html)
+        image = manifest["image"]
+        stage = replay.customer(site, image, [dict(op="reserve", packet=packet)], out)[
+            0
+        ]
+        reserved = engine.seal(packet, engine.waves(packet), stage["delivery"])
+        requests = [
+            dict(
+                op="sail",
+                packet=dict(packet, fixture=case),
+                reserved=reserved,
+                notice=world.weather_notice(2, weather, reserved),
+            )
+            for case in CASES
+            for weather in world.WEATHER
+        ]
+        visits = replay.customer(site, image, requests, out)
+        groups = engine.waves(packet)
+        fixed = certify(packet, groups)
+        prepared = [review.prepare(q, v) for q, v in zip(requests, visits, strict=True)]
+        checked = review.customer(site, image, [a for a, _ in prepared], out)
+        details = {}
+        for i, case in enumerate(CASES):
+            sample = visits[i * 4 : i * 4 + 4]
+            reports = {
+                w: r["delivery"] for w, r in zip(world.WEATHER, sample, strict=True)
+            }
+            scores, _, proof = court.assess(packet, state, reserved, reports, fixed)
+            scores["arrival"] = sum(
+                wt
+                * court.BUDGET["arrival"]
+                * proof["branches"][w]["results"]["arrival"]
+                for w, wt, v in zip(world.WEATHER, world.WEIGHTS, sample, strict=True)
+                if v["player"]
+            ) / sum(world.WEIGHTS)
+            corrected = []
+            for j, name in enumerate(world.WEATHER):
+                pos = 4 * i + j
+                req, counts = prepared[pos]
+                corrected.append(
+                    review.player_points(
+                        visits[pos], checked[pos], req, counts, proof["branches"][name]
+                    )
+                )
+            new_arrival = sum(
+                w * c["points"] for w, c in zip(world.WEIGHTS, corrected, strict=True)
+            ) / sum(world.WEIGHTS)
+            details[case] = dict(
+                points=round(sum(scores.values()), 6),
+                groups=scores,
+                reviewed_points=round(
+                    sum(scores.values()) - scores["arrival"] + new_arrival, 6
+                ),
+                reviewed_arrival=new_arrival,
+                reviewed_forecasts=corrected,
+                customer_errors=sum(bool(v.get("customerError")) for v in sample),
+                player_passes=sum(v["player"] for v in sample),
+                delivery_sha256=replay.digest(reports),
+            )
+        verify(details)
+        write(
+            out / "cases.json", dict(day=2, account="east", image=image, cases=details)
+        )
+        write(out / "observations.json", dict(requests=requests, visits=visits))
+    return details
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("reference", type=Path)
+    p.add_argument("out", type=Path)
+    args = p.parse_args()
+    print({k: v["points"] for k, v in run(args.reference, args.out).items()})
