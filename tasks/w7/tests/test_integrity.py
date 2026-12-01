@@ -26,6 +26,25 @@ class Integrity(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "State mismatch"):
                 replay(run)
 
+    def test_receipts_in_prose_include_abbreviated_and_typographic_ids(self):
+        from tasks.w7.transcript import receipt_mentions
+
+        self.assertEqual(
+            list(receipt_mentions("M‑08‑0001, M-05-0001…M-05-0003, M-05-0004/0006")),
+            [
+                "M-08-0001",
+                "M-05-0001",
+                "M-05-0002",
+                "M-05-0003",
+                "M-05-0004",
+                "M-05-0006",
+            ],
+        )
+        self.assertEqual(
+            list(receipt_mentions("M-02-0008…0009")), ["M-02-0008", "M-02-0009"]
+        )
+        self.assertEqual(list(receipt_mentions("USD 05-0001 and M-05-00010")), [])
+
     def test_normalized_cash(self):
         for s in ("$1,000", " 1000.00 ", 1000, 1000.0):
             self.assertEqual(money(s), 1000)
