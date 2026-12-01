@@ -83,6 +83,7 @@ def observations(seed, epoch):
         "turns": r.turn,
         "end": t.finish,
         "checkpoint": t.checkpoint is not None,
+        "reserve_target": t.reserve_target,
     }
 
 
@@ -92,10 +93,17 @@ def report(seeds):
     rival = defaultdict(Counter)
     contexts = Counter()
     terminal = Counter()
+    issued = Counter()
+    missing = []
     for seed in seeds:
         for e in range(1, 25):
             rows, end = observations(seed, e)
             terminal[end["end"]] += 1
+            if end["reserve_target"] is not None:
+                if end["checkpoint"]:
+                    issued[end["reserve_target"]] += 1
+                else:
+                    missing.append((seed, e, end["turns"]))
             for flags, seat, v in rows:
                 if seat != "South":
                     rival[seat][v] += 1
@@ -124,6 +132,8 @@ def report(seeds):
         "policy": "uniform among publicly admitted cards, none declaration",
         "epochs_completed": sum(terminal.values()),
         "termination": terminal,
+        "reserve_opportunities": dict(issued),
+        "missing_reserves": missing,
         "rival_findings": rival,
         "guard_frequencies": rates,
         "all_within_band": all(x["within_band"] for x in rates),

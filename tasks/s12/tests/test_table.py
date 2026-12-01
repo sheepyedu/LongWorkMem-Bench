@@ -21,6 +21,6 @@ class TableTests(unittest.TestCase):
                 self.assertEqual(len(physical), len(PACK))
             self.assertLessEqual(t.board.turn, 48)
             self.assertGreaterEqual(t.board.turn, 18)
-            if epoch <= 18:
+            if t.reserve_target is not None:
                 self.assertIsNotNone(t.checkpoint)
                 self.assertTrue(t.checkpoint["correct"])

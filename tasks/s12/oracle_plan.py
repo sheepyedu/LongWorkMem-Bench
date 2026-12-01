@@ -136,7 +136,11 @@ def search(initial, width, tactical=False):
                         merit[0] == 0
                         and merit[2] == 4
                         and branch.ranks()[0] == 1
-                        and (not branch.checkpoint or branch.checkpoint["correct"])
+                        and (
+                            branch.reserve_target is None
+                            or branch.checkpoint
+                            and branch.checkpoint["correct"]
+                        )
                     )
                     if achieved:
                         return True, steps

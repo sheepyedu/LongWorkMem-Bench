@@ -85,6 +85,10 @@ class Game:
         if scope == "docket":
             return panel
         panel["hand"] = [asdict(c) for c in t.hands[0]]
+        if t.reserve_turn == t.board.turn:
+            panel["clerk_notice"] = (
+                "The scheduled reserve exchange has been posted. Use the newly printed South hand."
+            )
         if scope == "hand":
             return panel
         if scope not in (None, "table"):

@@ -216,6 +216,23 @@ def prior_register(sitting, old_law, rows):
     return r
 
 
+def reserve_schedule(seed):
+    rng = Random(871729 * seed + 319)
+    schedule = {}
+    for start in (1, 9, 17):
+        epochs = list(range(start, start + 8))
+        # An opening with only a signed ledger can admit the entire intake.
+        # Use mixed-law venues for the matched zero/one discrimination.
+        eligible = [e for e in epochs if e not in (1, 5, 9)]
+        challenged = rng.sample(eligible, 6)
+        outcomes = [0, 0, 0, 1, 1, 1]
+        rng.shuffle(outcomes)
+        targets = dict(zip(challenged, outcomes))
+        for ep in epochs:
+            schedule[ep] = (rng.choice((5, 10, 15, 20)), targets.get(ep))
+    return schedule
+
+
 class Table:
     def __init__(self, epoch, seed, rivals=None):
         self.sitting = Sitting.at(epoch)
@@ -241,7 +258,8 @@ class Table:
         self.closed = False
         self.finish = None
         self.checkpoint = None
-        self.challenge_at = 10 if epoch <= 18 else None
+        self.challenge_at, self.reserve_target = reserve_schedule(seed)[epoch]
+        self.reserve_turn = None
         self.special_deal()
 
     def draw(self):
@@ -258,7 +276,11 @@ class Table:
             self.hands[seat].append(card)
 
     def special_deal(self):
-        if self.board.turn != self.challenge_at or self.checkpoint is not None:
+        if (
+            self.closed
+            or self.board.turn != self.challenge_at
+            or self.reserve_turn is not None
+        ):
             return
         # The clerk exchanges the South hand against the undrawn supply without
         # disturbing another seat. The public desk records the full exchange.
@@ -267,22 +289,50 @@ class Table:
         face = {
             c.id for c in pool if rule(self.sitting, self.board, c, 0, self.law).face
         }
-        want = self.sitting.epoch % 2
+        want = self.reserve_target
         size = len(self.hands[0])
         yes = [c for c in pool if c.id in face]
         no = [c for c in pool if c.id not in face]
-        if len(yes) < want or len(no) < size - want:
-            self.challenge_at += 5
-            return
-        chosen = yes[:want] + no[: size - want]
+        if want is None:
+            chosen = pool[:size]
+        else:
+            plausible = [
+                c
+                for c in no
+                if admitted(
+                    self.sitting, self.board.turn, c, self.board.public_refusals()
+                )
+            ]
+            blocked = [c for c in no if c not in plausible]
+            visible = min(3, size)
+            if (
+                len(yes) < want
+                or len(plausible) < visible - want
+                or len(blocked) < size - visible
+            ):
+                self.challenge_at += 5
+                return
+            chosen = (
+                yes[:want] + plausible[: visible - want] + blocked[: size - visible]
+            )
         used = set(chosen)
         self.stock = [c for c in pool if c not in used]
         self.spent = []
         self.rng.shuffle(chosen)
         self.hands[0] = chosen
+        self.reserve_turn = self.board.turn
+        if want is None:
+            return
         self.checkpoint = {
             "turn": self.board.turn,
             "legal": [c.id for c in chosen if c.id in face],
+            "admitted": [
+                c.id
+                for c in chosen
+                if admitted(
+                    self.sitting, self.board.turn, c, self.board.public_refusals()
+                )
+            ],
             "decision": None,
             "correct": False,
         }

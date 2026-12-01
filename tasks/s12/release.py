@@ -154,6 +154,9 @@ def run(dest, workers, public, native, relay):
         for counts in frequency["rival_findings"].values()
     )
     outcomes["termination"] = frequency["epochs_completed"] == 720
+    outcomes["matched_reserves"] = not frequency["missing_reserves"] and frequency[
+        "reserve_opportunities"
+    ] == {0: 270, 1: 270}
     controls = formal_controls(dest)
     outcomes["controls"] = all(r["pass"] for r in controls.values())
     outcomes["public_disclosure"] = all(
