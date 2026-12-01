@@ -251,8 +251,8 @@ class CommissionedDesk(unittest.TestCase):
                     "7": [20, 21]}
         self.assertEqual(
             history_rows(observed, expected),
-            dict(exact=1, correct_amounts_with_extra_items=1, wrong_amounts=2,
-                 malformed=1, missing=1, surplus=1),
+            dict(exact=1, correct_amounts_with_extra_items=1, wrong_amounts=1,
+                 invalid_amount_type=1, malformed=1, missing=1, surplus=1),
         )
 
     def test_row_errors_leave_other_arrivals_and_cash_intact(self):

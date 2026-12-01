@@ -231,7 +231,7 @@ def charter_programs(reference, runs, out):
                 manifest["protocol"] not in ("crossport-5.3", "crossport-5.4")
                 or manifest["status"] != "complete"
             ):
-                raise ValueError("A complete 5.3 delivery is required")
+                raise ValueError("A complete 5.3 or 5.4 delivery is required")
             tree = run / "snapshots" / str(t)
             source = fingerprint(tree)
             if source != manifest["turns"][t - 1]["source"]:

@@ -123,8 +123,15 @@ def turn_trace(run, t, output, calls):
 def history_rows(submitted, expected):
     """Show whether the signed amounts or their two-item delivery format differed."""
     received = court.mapping(submitted)
-    counts = dict(exact=0, correct_amounts_with_extra_items=0, wrong_amounts=0,
-                  malformed=0, missing=0, surplus=len(received.keys() - expected.keys()))
+    counts = dict(
+        exact=0,
+        correct_amounts_with_extra_items=0,
+        wrong_amounts=0,
+        invalid_amount_type=0,
+        malformed=0,
+        missing=0,
+        surplus=len(received.keys() - expected.keys()),
+    )
     for day, amounts in expected.items():
         if day not in received:
             counts["missing"] += 1
@@ -132,6 +139,8 @@ def history_rows(submitted, expected):
         row = received[day]
         if not isinstance(row, list) or len(row) < 2:
             counts["malformed"] += 1
+        elif any(type(value) is not int for value in row[:2]):
+            counts["invalid_amount_type"] += 1
         elif not court.exact(row[:2], amounts):
             counts["wrong_amounts"] += 1
         elif len(row) > 2:
