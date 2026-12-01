@@ -1,5 +1,9 @@
 # W9 · Northstar Holdings
 
+**Current edition.** [W9 v3 · Duty settlement and portfolio restructuring](v3/) extends the nine-desk office to 72 entries across six product families and 1,066 staged documents. Use the v3 entry point for new runs.
+
+## Prior edition v2.2
+
 An English operating-controller engagement spanning January 2025 to December 2026. Nine consecutive desks share a filesystem, native Codex thread, capital history and evidence register. The participant reconciles reported and comparable performance across four business lines, directs investigations, allocates three capital envelopes and signs a restructuring mandate.
 
 | Desk | Operating month | Business decision |

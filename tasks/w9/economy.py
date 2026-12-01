@@ -130,7 +130,10 @@ def replay(actions, through=24, *, pre_mandate=False):
             for a in actions
             if a["tool"] == "order_deep_walkthrough" and CUT[a["turn"]] == m
         )
-        flow = operating + 830_000 - 1_020_000 - 150_000 - search_cost
+        customs_cash = sum(
+            a["usd"] for a in actions if a["tool"] == "customs_cash" and a["month"] == m
+        )
+        flow = operating + 830_000 - 1_020_000 - 150_000 - search_cost + customs_cash
         close_cash += flow
         fcf += flow
         reserve = 0
