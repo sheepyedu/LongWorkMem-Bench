@@ -26,3 +26,6 @@ W7_SCORING = "w7-meridian-score/dev9"
 C4_CROSSPORT_MATERIAL = "crossport-5.0"
 C4_CROSSPORT_PARTNER = "crossport-5.1"
 C4_CROSSPORT_BLIND = "crossport-5.2"
+
+S9_MATERIAL = "dark-front-board-en/1"
+S9_SCORING = "s9-darkfront-score-v2"
