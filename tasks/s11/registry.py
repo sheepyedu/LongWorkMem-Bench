@@ -4,6 +4,7 @@ from collections import defaultdict
 from .world import PEOPLE, SITES, SEED, seeded
 
 EDITION = "grayhaven-vested-liens-5"
+INTERFACE = 2
 CASES = ("East-17", "West-17", "North-42", "Belfry-42")
 SEATS = ("Quay", "Reed", "Bell", "Lock", "Crown", "Lamp")
 MOORINGS = ("white", "black", "red", "green", "blue", "gold")

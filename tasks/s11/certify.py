@@ -155,7 +155,7 @@ def paired(seed, field):
     )
 
 
-def transfer_witness(seed):
+def transfer_witness(seed, *, cross_case=False, minimum_gap=0):
     """Two lawful deliveries with different custody, then identical inactivity and a later resource reversal."""
     baseline = Town(seed)
     reader = Reader()
@@ -166,10 +166,9 @@ def transfer_witness(seed):
             baseline.tool("act", reader.evening(panel))
             continue
         args = reader.morning(panel)
-        for i, row in enumerate(args["orders"]):
+        for row in args["orders"]:
             k = row["ticket"]
             j = baseline.by_name[k]
-            others = [v for v in args["orders"] if v["ticket"] != k]
             alternatives = [
                 (w, h)
                 for w, h in reader.options(j, baseline.days)
@@ -215,11 +214,19 @@ def transfer_witness(seed):
                         }
                         for t in worlds
                     ]
-                    if opts[0] - opts[1] and opts[1] - opts[0]:
-                        pair = [
-                            sorted(opts[0] - opts[1])[0],
-                            sorted(opts[1] - opts[0])[0],
-                        ]
+                    flips = (
+                        (a, b)
+                        for a in sorted(opts[0] - opts[1])
+                        for b in sorted(opts[1] - opts[0])
+                        if not cross_case
+                        or (
+                            a[1:] == b[1:]
+                            and baseline.by_name[a[0]]["case"]
+                            != baseline.by_name[b[0]]["case"]
+                        )
+                    )
+                    pair = next(flips, None)
+                    if pair and worlds[0].windows - baseline.windows >= minimum_gap:
                         matrix = []
                         for t in worlds:
                             outcomes = []
@@ -310,6 +317,7 @@ def certify():
         contention=boards,
         binding_cross_case_pairs=binding_resources(SEED),
         title_continuity=transfer_witness(SEED),
+        cross_case_continuity=transfer_witness(SEED, cross_case=True, minimum_gap=28),
         physical_pairs=[
             paired(SEED, "evidence selection"),
             paired(SEED, "protective jurisdiction"),

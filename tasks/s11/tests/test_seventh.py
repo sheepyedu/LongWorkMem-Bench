@@ -258,6 +258,7 @@ class ContestedTests(unittest.TestCase):
                 seed=SEED,
                 notes=False,
                 first_native_window=1,
+                interface_revision=t.interface,
                 status="complete",
                 windows=ws,
             )

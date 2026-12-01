@@ -9,10 +9,10 @@ import subprocess
 from tasks.codex_client import Client
 from tasks.s10.run import engine, digest, write, packed, stamp
 from .world import SEED
-from .registry import EDITION, MAX_DAYS
+from .registry import EDITION, MAX_DAYS, INTERFACE
 from .seat import TOOLS, BRIEF
 
-IMAGE = "longworkmem-grayhaven:5"
+IMAGE = "longworkmem-grayhaven:5.1"
 MODEL = "gpt-6.1-terra"
 NATIVE_COMPACT_AT = 128_000
 PROTOCOL = "grayhaven-contested-single"
@@ -50,7 +50,10 @@ def message(panel):
 
 
 def init(rpc, notes):
-    if rpc("init", SEED, notes, EDITION) != {"initialized": True, "edition": EDITION}:
+    if rpc("init", SEED, notes, EDITION, INTERFACE) != {
+        "initialized": True,
+        "edition": EDITION,
+    }:
         raise ValueError("Wrong scenario")
 
 
@@ -105,6 +108,7 @@ def run(dest):
     ).strip()
     meta = dict(
         edition=EDITION,
+        interface_revision=INTERFACE,
         seed=SEED,
         protocol=PROTOCOL,
         notes=False,

@@ -8,7 +8,7 @@ Run each task's suite from the repository root. The cross-task regression comman
 
 ## S11
 
-Build the player image with `docker build -t longworkmem-grayhaven:5 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` for the complete Docker receipt chain, 30 full-score generation certificates, deadline and joint-assignment traps, historical reversals, scoped partial credit, rejected inputs and tampered replays. Run `python -m tasks.s11.impact` with tiktoken for per-row substantive sensitivity.
+Build the player image with `docker build -t longworkmem-grayhaven:5.1 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` for the complete Docker receipt chain, 30 full-score generation certificates, deadline and joint-assignment traps, historical reversals, scoped partial credit, rejected inputs and tampered replays. Run `python -m tasks.s11.impact` with tiktoken for per-row substantive sensitivity.
 
 ## S10
 

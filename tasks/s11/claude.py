@@ -13,7 +13,7 @@ from tasks.s4.tools import broker
 from tasks.s10.claude import CommandTransport, frozen_mcp
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
-from .registry import EDITION, MAX_DAYS
+from .registry import EDITION, MAX_DAYS, INTERFACE
 from .run import (
     IMAGE,
     PROTOCOL,
@@ -97,6 +97,7 @@ def run(dest, provider_cmd=None):
     sid = str(uuid.uuid4())
     meta = dict(
         edition=EDITION,
+        interface_revision=INTERFACE,
         protocol=PROTOCOL,
         seed=SEED,
         model=MODEL,

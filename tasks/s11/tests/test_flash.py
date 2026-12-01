@@ -84,6 +84,37 @@ class FixTests(unittest.TestCase):
         )
         self.assertEqual(t.read_count, 0)
 
+    def test_typed_rejections_calendar_and_frozen_replay(self):
+        old = Town(interface=1)
+        new = Town()
+        for window in range(1, 16):
+            v1 = old.start()
+            v2 = new.start()
+            self.assertNotIn("sitting_offset", v1)
+            self.assertEqual(
+                v2["sitting_offset"], (v2["day"] - 1) % 3 if v2["day"] < 7 else 0
+            )
+            if window == 1:
+                k = v1["docket"][0]["ticket"]
+                for field, args in (
+                    (
+                        "ticket",
+                        {"ticket": "missing", "witness": "Keeper", "boat": "Ash"},
+                    ),
+                    ("witness", {"ticket": k, "witness": "Bell", "boat": "Ash"}),
+                    ("boat", {"ticket": k, "witness": "Keeper", "boat": "green"}),
+                ):
+                    self.assertEqual(
+                        old.tool("act", {"orders": [args]})["error"],
+                        "Unknown name in the current register.",
+                    )
+                    self.assertIn(
+                        "Unknown " + field, new.tool("act", {"orders": [args]})["error"]
+                    )
+                    self.assertFalse(new.closed)
+                    self.assertEqual(new.attempts, {})
+            self.assertEqual(old.close(), new.close())
+
     def test_each_lien_changes_the_reference_calendar(self):
         t, _, _ = play()
         for issued, row in t.law.by_kind["liens"]:

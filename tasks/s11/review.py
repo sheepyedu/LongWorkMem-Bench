@@ -34,7 +34,7 @@ def analyze(root):
     _, grade = replay(root)
     meta = json.loads((root / "manifest.json").read_text())
     journal = list(read_messages(root / "trace/actions.jsonl"))
-    t = Town(SEED)
+    t = Town(SEED, interface=meta.get("interface_revision", 1))
     reader = Reader()
     cursor = 0
     seen = defaultdict(list)

@@ -45,7 +45,7 @@ jobs:
           docker build -t longworkmem-s4:40 tasks/s4
           S4_TEST_DOCKER=1 python -m unittest discover -v -s tasks/s4/tests -t .
       - run: |
-          docker build -t longworkmem-grayhaven:5 tasks/s11
+          docker build -t longworkmem-grayhaven:5.1 tasks/s11
           S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v
           docker build -t longworkmem-apex:3.2 tasks/s10
           S10_DOCKER_TEST=1 python -m unittest discover -s tasks/s10/tests -t . -v

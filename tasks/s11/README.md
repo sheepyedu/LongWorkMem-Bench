@@ -18,7 +18,7 @@ Each week has two three-day sittings and a final two-filing sitting. There are *
 From the repository root, with Docker and an authenticated native Codex CLI:
 
 ```sh
-docker build -t longworkmem-grayhaven:5 tasks/s11
+docker build -t longworkmem-grayhaven:5.1 tasks/s11
 S11_DOCKER_TEST=1 python -m unittest discover -v -s tasks/s11/tests -t .
 python -m tasks.s11.certify
 python -m tasks.s11.run rollout/s11/v5/new-run
@@ -26,7 +26,7 @@ python -m tasks.s11.audit rollout/s11/v5/new-run
 python -m tasks.s11.review rollout/s11/v5/new-run
 ```
 
-To use native Claude Code with Ark DeepSeek 4.1 Flash, put `claude` on PATH. The host supplies `ARK_API_KEY` or passes a credentialed command accepting Chat Completions JSON on stdin after `--provider-command`. Both harnesses use the same four public tools and fixed case. The published Flash session used Claude Code 2.1.333 at its default per-tool display limit. The current launcher declares a 250,000-character display allowance on the two read tools, so the native client can return the full opening board inline. The integration test checks the actual next model request against that board. The provider-visible tool schema and game scoring are identical. [Claude Code MCP tool output limits](https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool)
+To use native Claude Code with Ark DeepSeek 4.1 Flash, put `claude` on PATH. The host supplies `ARK_API_KEY` or passes a credentialed command accepting Chat Completions JSON on stdin after `--provider-command`. Both harnesses use the same four public tools and fixed case. The published Flash session used Claude Code 2.1.333 at its default per-tool display limit. The measured interface was revision 1. Revision 2 displays the zero-based sitting offset, distinguishes an unknown person, hull or filing, and reminds the player how an evening review seat differs from a commissioned bench. The original trace selects revision 1 automatically for exact replay. The current launcher declares a 250,000-character display allowance on the two read tools, so the native client can return the full opening board inline. The integration test checks the actual next model request against that board. The provider-visible tool schema and game scoring are identical. [Claude Code MCP tool output limits](https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool)
 
 ```sh
 python -m tasks.s11.claude rollout/s11/v5/flash-new

@@ -6,6 +6,7 @@ import re
 import unicodedata
 from .registry import (
     CASES,
+    INTERFACE,
     SEATS,
     BOATS,
     SEED,
@@ -51,11 +52,11 @@ def same(a, b):
     )
 
 
-def name(v, choices):
+def name(v, choices, error="Unknown name in the current register."):
     for c in choices:
         if same(v, c):
             return c
-    raise Invalid("Unknown name in the current register.")
+    raise Invalid(error)
 
 
 def select_proof(law, j, g, reports):
@@ -74,7 +75,12 @@ def select_proof(law, j, g, reports):
 
 
 class Town:
-    def __init__(self, seed=SEED, notes=False):
+    def __init__(self, seed=SEED, notes=False, interface=INTERFACE):
+        need(
+            type(interface) is int and interface in (1, INTERFACE),
+            "Unsupported public interface.",
+        )
+        self.interface = interface
         need(notes is False, "One continuous unassisted seat.")
         self.seed = seed
         self.files, self.release, self.jobs = make_sources(seed)
@@ -216,7 +222,7 @@ class Town:
             and self.phase == "morning"
             and p != "manual/charter"
         ]
-        return dict(
+        panel = dict(
             loop=self.loop,
             day=self.day,
             service_day=self.days,
@@ -235,6 +241,26 @@ class Town:
             },
             petitions=self.questions if self.days in (29, 36) else {},
         )
+
+        if self.interface >= 2:
+            panel["sitting_offset"] = 0 if self.day == 7 else (self.day - 1) % 3
+            panel["service_advice"] += (
+                " sitting_offset is today's zero-based service offset. Book the person and hull "
+                "at the SAME compact's bench and mooring. The review_seat is for evening evidence. "
+                "A reservation uses that ticket's only attempt, even if later returned."
+            )
+        return panel
+
+    def registered(self, value, choices, field):
+        if self.interface == 1:
+            return name(value, choices)
+        errors = {
+            "witness": "Unknown witness. Enter a person's name from a bench directory, not the bench label.",
+            "boat": "Unknown boat. Enter a physical hull name from a mooring directory, not its mooring label.",
+            "ticket": "Unknown ticket in this window. Use a filing in the current docket or evening bookings.",
+            "docket": "Unknown docket in the closing register.",
+        }
+        return name(value, choices, errors[field] + " No filing was committed.")
 
     def archive(self, args):
         op = args.get("op")
@@ -381,12 +407,12 @@ class Town:
                 all(type(v) is str and 0 < len(v) <= 140 for v in r.values()),
                 "Use scalar names and references.",
             )
-            k = name(r["ticket"], live)
+            k = self.registered(r["ticket"], live, "ticket")
             normal.append(
                 dict(
                     ticket=k,
-                    witness=name(r["witness"], PEOPLE),
-                    boat=name(r["boat"], BOATS),
+                    witness=self.registered(r["witness"], PEOPLE, "witness"),
+                    boat=self.registered(r["boat"], BOATS, "boat"),
                 )
                 if self.phase == "morning"
                 else {**r, "ticket": k}
@@ -538,7 +564,7 @@ class Town:
         need(type(f) is dict, "findings is a docket map.")
         form = {}
         for k, v in f.items():
-            c = name(k, CASES)
+            c = self.registered(k, CASES, "docket")
             need(
                 c not in form
                 and type(v) is dict

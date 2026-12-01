@@ -51,7 +51,7 @@ def _replay(path):
         ),
         "Expected one continuous unassisted campaign",
     )
-    t = Town(SEED, False)
+    t = Town(SEED, False, interface=m.get("interface_revision", 1))
     actions = list(read_messages(path / "trace/actions.jsonl"))
     j = 0
     ws = m["windows"]
