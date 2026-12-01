@@ -159,6 +159,8 @@
       "source": "crossindex",
       "ticket": "East-17/copper-return",
       "late_panel": "943ef4945dc0552e03516f6e08b35a22a182219eab3c2b44c4b0faf816e0cc1d",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
       "source_window": 1,
       "action_window": 38,
       "matrix": [
@@ -177,6 +179,8 @@
       "source": "impressions",
       "ticket": "East-17/copper-return",
       "late_panel": "943ef4945dc0552e03516f6e08b35a22a182219eab3c2b44c4b0faf816e0cc1d",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
       "source_window": 9,
       "action_window": 38,
       "matrix": [
@@ -195,6 +199,8 @@
       "source": "commissions",
       "ticket": "East-17/silver-return",
       "late_panel": "5734806857f88e700c3554934099391061960096703c18d71130a0e227c1bb4f",
+      "first_different_order": "evening",
+      "common_evening_panel": "a5af0e03cc06e318166de2867923c436b5e076724801d6c75e4289ce2d37f952",
       "source_window": 17,
       "action_window": 56,
       "matrix": [
@@ -213,6 +219,8 @@
       "source": "crossindex",
       "ticket": "West-17/silver-return",
       "late_panel": "c4fb9f5709da62d61eeaa21e727a1e69e2dce3091a3168321464ad7520205d44",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
       "source_window": 3,
       "action_window": 42,
       "matrix": [
@@ -231,6 +239,8 @@
       "source": "impressions",
       "ticket": "West-17/silver-return",
       "late_panel": "c4fb9f5709da62d61eeaa21e727a1e69e2dce3091a3168321464ad7520205d44",
+      "first_different_order": "evening",
+      "common_evening_panel": "96c82cb5b6bb3661a4abae52844e1df1bff4cee1745d066735252efae8e9a5a6",
       "source_window": 11,
       "action_window": 42,
       "matrix": [
@@ -249,6 +259,8 @@
       "source": "commissions",
       "ticket": "West-17/copper-return",
       "late_panel": "a9169a09921c86d083b39b742ed327c9aad1f21e3d067602afc118374aaf0f0e",
+      "first_different_order": "evening",
+      "common_evening_panel": "f129002c3e1227e759976cffbff85c2407b8eb406fa0a7798b0cbdb4bc0dda51",
       "source_window": 19,
       "action_window": 58,
       "matrix": [
@@ -267,6 +279,8 @@
       "source": "crossindex",
       "ticket": "North-42/copper-return",
       "late_panel": "48f0e8ca0745bb036e80b6e411227516c9605f2bee38c76f8da65afe316e9078",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
       "source_window": 5,
       "action_window": 44,
       "matrix": [
@@ -285,6 +299,8 @@
       "source": "impressions",
       "ticket": "North-42/copper-return",
       "late_panel": "48f0e8ca0745bb036e80b6e411227516c9605f2bee38c76f8da65afe316e9078",
+      "first_different_order": "evening",
+      "common_evening_panel": "1a3b3a3f72df576552748bc1701f66db714a58822cf9d28be7b49f18e932985f",
       "source_window": 13,
       "action_window": 44,
       "matrix": [
@@ -303,6 +319,8 @@
       "source": "commissions",
       "ticket": "North-42/silver-return",
       "late_panel": "59f299f620aadf11b56030feb37c9aeea356ecfc5112be10e2548293ce04442a",
+      "first_different_order": "evening",
+      "common_evening_panel": "975f12a17463f288a8d14a3653bfd10c4face5574b544c9ce3243517553b0e8a",
       "source_window": 21,
       "action_window": 68,
       "matrix": [
@@ -321,6 +339,8 @@
       "source": "crossindex",
       "ticket": "Belfry-42/silver-return",
       "late_panel": "dc5c7a5568b2a07030185cf70f4d5295c84d24e4005a2c0d19ad42c78853250d",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
       "source_window": 7,
       "action_window": 50,
       "matrix": [
@@ -339,6 +359,8 @@
       "source": "impressions",
       "ticket": "Belfry-42/silver-return",
       "late_panel": "dc5c7a5568b2a07030185cf70f4d5295c84d24e4005a2c0d19ad42c78853250d",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
       "source_window": 15,
       "action_window": 50,
       "matrix": [
@@ -357,6 +379,8 @@
       "source": "commissions",
       "ticket": "Belfry-42/copper-return",
       "late_panel": "9ad0a548bce2325a3f00b60576dc23cb6181d431f4a6221692e0847c11ba7e26",
+      "first_different_order": "evening",
+      "common_evening_panel": "89fd407b590d7dbe0d0e85df82fb9167c499d41e34d1a62f6a2752229cec03da",
       "source_window": 23,
       "action_window": 70,
       "matrix": [

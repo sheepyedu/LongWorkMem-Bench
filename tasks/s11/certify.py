@@ -32,7 +32,7 @@ def paired(seed, case, leaf):
         )
     plans = []
     screens = []
-    coaches = []
+    evening_screens = []
     for t in towns:
         coach = Reference()
         while True:
@@ -46,10 +46,15 @@ def paired(seed, case, leaf):
         # The same frozen environment can evaluate either observed plan.
         clone = deepcopy(t)
         clone.tool("act", am)
-        pm = coach.orders(clone.start())
+        evening = clone.start()
+        evening_screens.append(digest(evening))
+        pm = coach.orders(evening)
         plans.append((am, pm))
     if screens[0] != screens[1]:
         raise ValueError("Late panel revealed an earlier mutation")
+    identical_booking = plans[0][0] == plans[1][0]
+    if identical_booking and evening_screens[0] != evening_screens[1]:
+        raise ValueError("Evening panel revealed history")
     matrix = []
     for t in towns:
         results = []
@@ -72,6 +77,8 @@ def paired(seed, case, leaf):
         source=leaf,
         ticket=job.name,
         late_panel=screens[0],
+        first_different_order="evening" if identical_booking else "morning",
+        common_evening_panel=evening_screens[0] if identical_booking else None,
         source_window=2 * towns[0].release[case + "/" + leaf] - 1,
         action_window=2 * job.day,
         matrix=matrix,

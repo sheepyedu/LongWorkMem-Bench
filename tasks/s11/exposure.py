@@ -31,7 +31,7 @@ def accounting(root):
                 comp.append(i)
                 calls_at_compaction.append(len(calls))
             if method == "item/tool/call":
-                calls.append(i)
+                calls.append({"window": i, "tool": p.get("tool")})
     if not all_values:
         return {"observed": False, "native_compactions": comp}
     total = all_values[-1][1]["total"]
@@ -43,6 +43,14 @@ def accounting(root):
         last_event=all_values[-1][1],
         reported_window_sizes=sorted(x for x in contexts if x),
         native_compactions=comp,
+        compaction_order=[
+            {
+                "window": w,
+                "previous_tool": calls[n - 1] if n else None,
+                "next_tool": calls[n] if n < len(calls) else None,
+            }
+            for w, n in zip(comp, calls_at_compaction)
+        ],
         post_compaction_tool_calls=[len(calls) - n for n in calls_at_compaction],
         native_tool_calls=len(calls),
         usage_updates_distinct=len(all_values),

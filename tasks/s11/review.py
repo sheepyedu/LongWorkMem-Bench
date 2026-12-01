@@ -57,6 +57,19 @@ def analyze(root):
                         == (p["press"], p["cut"], lamp)
                     )
                     mismatch = []
+                    evidence = dict(
+                        press=p["press"],
+                        cut=p["cut"],
+                        active_lamp=lamp,
+                        parcel=crate["parcel"],
+                        loading_bay=crate["inspection"],
+                        handling_units=crate["handling_units"],
+                        commission=[l["chair"], l["deputy"]],
+                        fleet=l["fleet"],
+                        warrant=l["warrant"],
+                        endorsement=l["endorsement"],
+                    )
+
                     if not chosen:
                         mismatch = ["no order"]
                     elif t.phase == "morning":
@@ -119,8 +132,21 @@ def analyze(root):
                     deps = []
                     if j.stage not in (*LEAVES, "bond"):
                         paths = [j.case + "/" + leaf for leaf in LEAVES]
-                        if j.case + "/" + l["warrant"] in seen:
-                            paths.append(j.case + "/" + l["warrant"])
+                        for notice in t.notices[j.case]:
+                            path = j.case + "/" + notice["instrument"]
+                            if (
+                                path in seen
+                                and notice["authentication"]
+                                == t.books[j.case]["facsimile"]
+                                and notice["issued"] <= t.days
+                                and notice["effective"][0]
+                                <= t.days
+                                <= notice["effective"][1]
+                                and all(
+                                    p[k] == v for k, v in notice["conditions"].items()
+                                )
+                            ):
+                                paths.append(path)
                         for path in paths:
                             if path in seen:
                                 deps.append(
@@ -147,6 +173,7 @@ def analyze(root):
                         None,
                     )
                     detail = dict(
+                        physical_evidence=evidence,
                         predecessor=predecessor,
                         indemnity=same(tendered, "bond"),
                         window=i,

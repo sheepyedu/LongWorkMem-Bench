@@ -3,6 +3,7 @@
 import argparse, gzip, hashlib, io, json, tarfile
 from pathlib import Path
 from .audit import audit
+from .review import analyze
 from .run import packed
 
 
@@ -17,6 +18,7 @@ def archive(root, output):
         if p.name in ("actions.jsonl", "threads.jsonl") or p.name.startswith("prompt-"):
             files["trace/" + p.name] = p.read_bytes()
     files["score.json"] = packed(result["score"]).encode()
+    files["field-review.json"] = packed(analyze(root)).encode()
     files["audited-windows.json"] = packed(result).encode()
     files["native-hashes.json"] = packed(native).encode()
     files["SHA256SUMS"] = "".join(

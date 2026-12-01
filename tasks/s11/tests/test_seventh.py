@@ -7,7 +7,7 @@ import io, json, os, unittest
 from tasks.s11.controls import Reference, play
 from tasks.s11.game import Town
 from tasks.s11.certify import certify
-from tasks.s11.registry import CASES, EDITION
+from tasks.s11.registry import CASES, EDITION, effective
 from tasks.s11.world import SEED
 from tasks.s11.scoring import grade
 from tasks.s11.run import engine, init, IMAGE, digest, PROTOCOL, message
@@ -32,6 +32,32 @@ class RegistryTests(unittest.TestCase):
             self.perfect["scores"], dict(primary=48, revisions=16, city=24, findings=12)
         )
         self.assertEqual(self.t.windows, 85)
+
+    def test_signed_scope_and_expiry_use_original_fields(self):
+        t = Town(SEED)
+        book = t.books["East-17"]
+        notices = t.notices["East-17"]
+        original, duplicate = book["aliases"][:2]
+
+        def duty(alias, day):
+            return effective(book, notices, alias, day)[2]
+
+        self.assertEqual(duty(duplicate, 13)["chair"], "Surveyor")
+        self.assertEqual(duty(duplicate, 14)["chair"], "Porter")
+        self.assertEqual(duty(original, 20)["chair"], "Surveyor")
+        self.assertEqual(duty(duplicate, 20)["warrant"], notices[1]["instrument"])
+        stayed = duty(duplicate, 32)
+        restored = duty(duplicate, 35)
+        self.assertEqual(
+            (stayed["chair"], stayed["fleet"], stayed["warrant"]),
+            ("Porter", "freight", notices[3]["instrument"]),
+        )
+        self.assertEqual(restored["warrant"], notices[1]["instrument"])
+        self.assertEqual(restored["endorsement"], book["legal"][1]["endorsement"])
+        self.assertNotIn(
+            notices[2]["instrument"],
+            [duty(duplicate, d)["warrant"] for d in range(1, 71)],
+        )
 
     def test_all_42_individual_scored_errors(self):
         for key, item in self.perfect["atoms"].items():
