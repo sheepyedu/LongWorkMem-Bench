@@ -6,6 +6,10 @@ Run `python -m unittest discover -s tasks/s9/tests -t .` for board physics, arch
 
 Run each task's suite from the repository root. The cross-task regression command is `python -m unittest discover`. Install the W1 and C2 dependencies before running the full suite.
 
+## S11
+
+Build the player image with `docker build -t longworkmem-grayhaven:2 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` to check all score extrema, 30 campaigns, blind evidence, a history-dependent action reversal, malformed submissions and the complete Docker witness.
+
 ## S10
 
 Build the seat engine and run the interaction, public-information, scoring, corruption and handoff tests. The Docker test replays three complete games against the host implementation. The paired-corner test changes only historical observations and checks both final placements against actual combat.
