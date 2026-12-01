@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from tasks.codex_trace import native_usage, recorded_turn
+from tasks.codex_trace import empty_resource_listing, native_usage, recorded_turn
 from tasks.s4.records import read_lines
 
 from .audit import MARKERS
@@ -53,6 +53,7 @@ def audit(run):
     windows = set()
     errors = []
     compactions = []
+    empty_listings = []
     turn_ids = set()
     blocks = manifest["blocks"]
     if [b["phase"] for b in blocks] != [str(i) for i in range(1, TOTAL + 1)]:
@@ -71,7 +72,9 @@ def audit(run):
             raise ValueError("Unexpected Codex thread change")
         prompt = (trace / f"prompt-{i}.txt").read_text()
         check_input(prompt)
-        answer = recorded_turn(run, i, thread["thread"], prompt, allowed)
+        answer = recorded_turn(
+            run, i, thread["thread"], prompt, allowed, allow_empty_resource_listing=True
+        )
         native = []
         updates = 0
         for row in read_lines(trace / f"turn-{i}.jsonl"):
@@ -93,6 +96,8 @@ def audit(run):
             if method != "item/completed":
                 continue
             item = p["item"]
+            if empty_resource_listing(item):
+                empty_listings.append({"turn": i, "tool": item["tool"]})
             if item["type"] == "contextCompaction":
                 compactions.append(i)
             if item["type"] == "dynamicToolCall":
@@ -129,6 +134,7 @@ def audit(run):
         "peak_reported_input": peak,
         "reported_context_windows": sorted(windows),
         "compaction_rounds": compactions,
+        "empty_resource_listings": empty_listings,
         "tool_errors": errors,
         "turns": turns,
     }

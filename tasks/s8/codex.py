@@ -55,7 +55,13 @@ def run_codex_game(
     try:
         with (
             engine(trace, meta["image"]) as desk,
-            Client(dest, model, effort, compact_at=compact_at) as client,
+            Client(
+                dest,
+                model,
+                effort,
+                compact_at=compact_at,
+                allow_empty_resource_listing=True,
+            ) as client,
         ):
             starts = shift_starts(meta)
             first = starts[1] if source else 1
