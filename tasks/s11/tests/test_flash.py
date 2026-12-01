@@ -13,7 +13,7 @@ from tasks.s4.tools import broker
 from tasks.s10.claude import frozen_mcp
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL
-from tasks.s11.claude import Desk, check_wire, CATALOG
+from tasks.s11.claude import Desk, check_wire, CATALOG, MCP_TOOLS
 from tasks.s11.controls import Reader, play
 from tasks.s11.game import Town, same
 from tasks.s11.law import Law
@@ -106,11 +106,15 @@ class FixTests(unittest.TestCase):
         os.getenv("S11_CLAUDE_TEST"), "requires native Claude Code and Docker"
     )
     def test_native_continuity_and_schema_before_provider(self):
+        large_returns = []
+
         class Offline:
             def open(self, req, timeout):
                 q = json.loads(req.data)
                 check_wire(req.data)
                 end = q["messages"][-1]["role"] == "tool"
+                if end and desk.window == 1:
+                    large_returns.append(q["messages"][-1]["content"])
                 result = {
                     "role": "assistant",
                     "content": "Window settled." if end else None,
@@ -121,7 +125,10 @@ class FixTests(unittest.TestCase):
                             id=f"file-{desk.window}",
                             type="function",
                             function=dict(
-                                name="mcp__table__act", arguments='{"orders":[]}'
+                                name="mcp__table__look"
+                                if desk.window == 1
+                                else "mcp__table__act",
+                                arguments="{}" if desk.window == 1 else '{"orders":[]}',
                             ),
                         )
                     ]
@@ -164,7 +171,7 @@ class FixTests(unittest.TestCase):
                 ) as gw,
             ):
                 gw.opener = Offline()
-                config = frozen_mcp(client, url, token, TOOLS)
+                config = frozen_mcp(client, url, token, MCP_TOOLS)
                 for i in (1, 2):
                     desk.window = i
                     run_claude(
@@ -185,3 +192,8 @@ class FixTests(unittest.TestCase):
                     rpc("close")
                 self.assertEqual(desk.seq, 2)
                 self.assertEqual(gw.count, 4)
+                self.assertEqual(len(large_returns), 1)
+                self.assertTrue(
+                    large_returns[0].lstrip().startswith("{"), large_returns[0][:180]
+                )
+                self.assertEqual(json.loads(large_returns[0]), Town().start())

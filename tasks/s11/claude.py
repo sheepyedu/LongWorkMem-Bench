@@ -31,6 +31,12 @@ from .seat import BRIEF, TOOLS
 CATALOG = {
     "mcp__table__" + t["name"]: (t["description"], t["inputSchema"]) for t in TOOLS
 }
+MCP_TOOLS = [
+    {**t, "_meta": {"anthropic/maxResultSizeChars": 250000}}
+    if t["name"] in ("look", "archive")
+    else t
+    for t in TOOLS
+]
 PRIVATE = (
     "grayhaven-contested-score",
     "tasks.s11.scoring",
@@ -100,6 +106,7 @@ def run(dest, provider_cmd=None):
         compact_window=100000,
         compact_percent=65,
         max_output_tokens=8192,
+        mcp_max_text_chars=250000,
         direct_response=True,
         notes=False,
         first_native_window=1,
@@ -140,7 +147,7 @@ def run(dest, provider_cmd=None):
             ):
                 if provider_cmd:
                     gw.opener = CommandTransport(provider_cmd)
-                config = frozen_mcp(client, url, token, TOOLS, recover_errors=True)
+                config = frozen_mcp(client, url, token, MCP_TOOLS, recover_errors=True)
                 for i in range(1, MAX_DAYS * 2 + 2):
                     desk.window = i
                     panel = rpc("start", i)

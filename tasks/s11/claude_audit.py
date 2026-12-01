@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from tasks.codex_trace import read_messages
@@ -15,6 +16,7 @@ from .claude import CATALOG, check_wire
 from .replay import replay, require
 from .run import digest, packed, write
 from .seat import BRIEF, TOOLS
+from .verify_entries import verify
 
 
 def check_campaign(root):
@@ -181,12 +183,38 @@ def check_campaign(root):
         client_errors = []
         unseen_returns = []
         rendered = []
+        saved_results = []
         for ident, (tool, args) in calls.items():
             val, err = results[ident]
             if err:
                 client_errors.append(dict(tool=tool, args=args, error=val))
                 continue
-            value = json.loads(val)
+            if val.lstrip().startswith(("{", "[")):
+                value = json.loads(val)
+            else:
+                match = re.search(
+                    r"/tool-results/([A-Za-z0-9_.-]+?\.(?:txt|json))\b", val
+                )
+                require(
+                    match and "saved" in val.lower(),
+                    f"Unrecognized native tool rendering {i}",
+                )
+                saved = root / "native/tool-results" / match[1]
+                require(
+                    saved.is_file() and not saved.is_symlink(),
+                    f"Missing native tool body {i}",
+                )
+                value = json.loads(saved.read_text())
+                opening = json.loads(prompt.splitlines()[-1])
+                saved_results.append(
+                    dict(
+                        tool=tool,
+                        call=ident,
+                        sha256=hashlib.sha256(saved.read_bytes()).hexdigest(),
+                        duplicates_current_prompt=value == opening,
+                    )
+                )
+
             key = digest([tool.removeprefix("mcp__table__"), args, value])
             require(host[key] > 0, f"Unbacked native result {i}")
             host[key] -= 1
@@ -212,6 +240,7 @@ def check_campaign(root):
                 client_errors=client_errors,
                 implicit=not settlements,
                 changed_return_renderings=rendered,
+                redirected_to_file=saved_results,
                 unseen_returns_in_same_window=unseen_returns,
                 receipt_sequence=[r["seq"] for r in batch],
                 rejected_actions=[r["seq"] for r in batch if "error" in r["result"]],
@@ -222,13 +251,19 @@ def check_campaign(root):
         "Trailing provider or game evidence",
     )
     native = root / "native" / (m["thread"] + ".jsonl")
-    durable = Counter(player_block_hashes(read_messages(native)))
+    saved_session = list(read_messages(native))
+    require(
+        all(e.get("sessionId") == m["thread"] for e in saved_session),
+        "Mixed native sessions",
+    )
+    durable = Counter(player_block_hashes(saved_session))
     require(
         all(durable[k] >= v for k, v in block_counts.items()),
         "Durable native transcript disagrees",
     )
     return dict(
         score=score,
+        independent=verify(root, m, journal, score),
         references=inspect_references(root, m, town),
         windows=windows,
         usage=dict(usage),
