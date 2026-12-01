@@ -1,4 +1,5 @@
 """Replay operations observed by an independent VFS server and boot the actual failure images."""
+from contextlib import ExitStack
 import copy
 import json
 import os
@@ -14,7 +15,8 @@ def crash_checks(t,image,volume):
     log=t.area.parent/"device-private"
     log.mkdir()
     name="harbor-device-"+uuid.uuid4().hex
-    socket="/device/harbor.sock"
+    managed=os.environ.get("C6_MANAGED_DOCKER")=="1"
+    socket="/tmp/harbor-device.sock" if managed else "/device/harbor.sock"
     import shutil
     code=log/"server"
     code.mkdir()
@@ -23,10 +25,21 @@ def crash_checks(t,image,volume):
     argv=["docker","run","--rm","-d","--name",name,"--network","none","--read-only",
           "--cap-drop","ALL","--security-opt","no-new-privileges","--memory","96m",
           "-e","PYTHONPATH=/private","-e","PYTHONDONTWRITEBYTECODE=1",
-          "-v",f"{code}:/private/tasks/c6:ro","-v",f"{log}:/log:rw",
-          "-v",f"{volume}:/device:rw"]
+          "-v",f"{code}:/private/tasks/c6:ro","-v",f"{log}:/log:rw"]
+    argv.extend(["--tmpfs","/tmp:rw,size=8m"] if managed else ["-v",f"{volume}:/device:rw"])
     subprocess.run(docker_run(argv,image,["python3","-m","tasks.c6.recorder",socket,"/log/io.jsonl"]),check=True,stdout=subprocess.DEVNULL)
-    try:
+    with ExitStack() as resources:
+        resources.callback(subprocess.run,["docker","rm","-f",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        if managed:
+            from .device_bridge import bridge
+            from .runtime import execute
+            for _ in range(100):
+                if execute(name,["test","-S",socket])["status"]==0:
+                    break
+                time.sleep(.02)
+            else:
+                raise RuntimeError("Private VFS listener did not start")
+            resources.enter_context(bridge(name,t.name,socket))
         for _ in range(100):
             if t.command(["test","-S",socket])["status"]==0:
                 break
@@ -75,8 +88,6 @@ def crash_checks(t,image,volume):
                 cut.power_loss()
                 ok=evaluate_cut(t,cut,f"step{i}",{confirmed},record=False)
                 t.check("cutover_atomic",ok and isinstance(response,dict) and "error" not in response)
-    finally:
-        subprocess.run(["docker","rm","-f",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 
 def evaluate_cut(t,disk,name,allowed,record=True):
     folder=t.area/name

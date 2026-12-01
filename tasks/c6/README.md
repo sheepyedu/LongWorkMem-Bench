@@ -73,3 +73,5 @@ python -m tasks.c6.calibrate /shared/c6/reference
 ```
 
 The calibration delivers the reference through shift eight, runs the verified regional workload under one CPU and 64 MiB, and records two kernel timing receipts across the restart. Grade both conditions with the same reference file, for example `python -m tasks.c6.grade FULL_RUN FULL_RUN/review.json --calibration /shared/c6/reference/linux-reference.json`. The grader checks the daemon identity, image and workload. A different host needs a new calibration. Existing Mac scorecards are historical.
+
+On managed DockerBoard the performance volume is a fresh directory on the shared grading filesystem. The reference and participant use that same filesystem. The deterministic fault device runs in its own memory-limited container. A bidirectional stdio relay carries the usual Unix socket packets when the shared filesystem has no Unix sockets. Source, recorded operations, and private crash histories reside outside the participant container.

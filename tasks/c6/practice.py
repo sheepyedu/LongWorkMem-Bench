@@ -11,7 +11,7 @@ from .runtime import container,execute
 
 def practice(root,image):
     work=root/"work"
-    with tempfile.TemporaryDirectory(prefix="harbor-practice-",dir=root.parent) as folder, load_volume(image) as volume:
+    with tempfile.TemporaryDirectory(prefix="harbor-practice-",dir=root.parent) as folder, load_volume(image,root.parent) as volume:
         private=Path(folder)
         with container(work,image,memory="64m",writable=(),mounts=[(volume,"/perf","rw")]) as name:
             wrapper=private/"engine"

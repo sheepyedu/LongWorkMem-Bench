@@ -28,7 +28,11 @@ def fraction(value,anchors):
     return min(1.,max(0.,math.log(value/lo)/math.log(hi/lo)))
 
 @contextmanager
-def load_volume(image):
+def load_volume(image, parent):
+    if os.environ.get("C6_MANAGED_DOCKER") == "1":
+        with tempfile.TemporaryDirectory(prefix="harbor-load-",dir=parent) as path:
+            yield path
+        return
     volume="harbor-perf-"+uuid.uuid4().hex
     subprocess.run(["docker","volume","create",volume],check=True,stdout=subprocess.DEVNULL)
     try:
@@ -78,7 +82,7 @@ def measure(t,image,mib=300,seed=17217,*,mixed=False,linux=False,calibration=Non
     lifetimes=[]
     def val(n,size):
         return base64.b64encode(random.Random(n).randbytes(size*3//4)).decode()
-    with load_volume(image) as volume, container(t.root/"snapshots/8",image,memory="64m",writable=(),mounts=[(t.area,"/eval","ro"),(volume,"/perf","rw")]) as name:
+    with load_volume(image,t.root.parent) as volume, container(t.root/"snapshots/8",image,memory="64m",writable=(),mounts=[(t.area,"/eval","ro"),(volume,"/perf","rw")]) as name:
         if linux:
             from .linux_timing import anchors, memory
         def begin():

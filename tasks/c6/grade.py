@@ -1,6 +1,7 @@
 """Host-only frozen artifact replay, harborstore-score/1. HARBOR_JUDGE_PRIVATE."""
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -19,7 +20,8 @@ def review(root,shift,image,area,*,retention=False,allow_array=False,mixed=False
     snapshot=root/"snapshots"/str(shift)
     volume="harbor-"+uuid.uuid4().hex
     mounts=[(area,"/eval","rw")]
-    if shift in (1,4):
+    named_device=shift in (1,4) and os.environ.get("C6_MANAGED_DOCKER") != "1"
+    if named_device:
         subprocess.run(["docker","volume","create",volume],check=True,stdout=subprocess.DEVNULL)
         mounts.append((volume,"/device","ro"))
     try:
@@ -67,7 +69,7 @@ def review(root,shift,image,area,*,retention=False,allow_array=False,mixed=False
                         t.items["readonly_delivery"]=[0.]
             return t.items,t.events
     finally:
-        if shift in (1,4):
+        if named_device:
             subprocess.run(["docker","volume","rm",volume],stdout=subprocess.DEVNULL,check=True)
 
 def grade(root,image=None,scoring=None,calibration_path=None):

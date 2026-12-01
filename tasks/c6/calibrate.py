@@ -22,6 +22,12 @@ def calibrate(root, image=IMAGE):
     for shift in range(1, 9):
         prepare(work, shift, image)
         seal(root, shift)
+    measure_reference(root, image)
+
+
+def measure_reference(root, image):
+    machine = hardware(image)
+    image = machine["image"]
     with TemporaryDirectory(dir=root.parent) as tmp:
         _, events = review(root, 8, image, Path(tmp), mixed=True, linux=True)
     write(root / "reference-events.json", events)
