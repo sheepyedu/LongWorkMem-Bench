@@ -22,7 +22,7 @@ The operating charter describes valid instructions. Weekly line releases, comple
 
 The working score contract assigns 35 points to customer and bank outcomes, 30 to post-shock economic decisions, 15 to quarter contribution, 12 to the three departmental assignments and 8 to handover. The score adapter retains each observation and both normalization bounds. Workbook replay varies demand, material cost, client rate, liquidity and domestic concession across sixteen scenarios in a network-isolated LibreOffice environment. The five operating controls exercise the same transmission and checkpoint code as the participant. Full development run directories remain outside Git.
 
-This edition is undergoing calibration. Its legal loan, archive diversity, conditional-profit comparison and baseline score distributions require review before formal publication.
+On the frozen dev10 release the complete reference clerk scored 100. GPT-6.1 Terra ran all twelve shifts in one native Codex thread and scored 24.001037, below the 30–70 target. A fresh replay reproduced every scored observation. [Per-shift blind review](../../rollout/w7/dev10-terra/) · [Five-policy calibration](../../rollout/w7/dev10-calibration.json)
 
 The background library redistributes selected United States CFR sections from the 2024 GovInfo XML edition and a short source note on ICC UCP 600. The fictional export program, account covenants and changeover charges are office-specific contracts.
 
@@ -37,7 +37,7 @@ python -m tasks.w7.run audit /shared/meridian-trial
 
 The checklist in `development.md` records measured controls and open release requirements. `rollout/w7/` identifies the development pilot and its evaluator.
 
-The [construction TODO](TODO.md) tracks the local archive drafts, evidence checks, frozen-edition regressions and remaining blind runs.
+The [construction TODO](TODO.md) records the archive construction, evidence checks, frozen-edition regressions and the completed blind run.
 
 
 ## Rebuilding the dev10 evidence

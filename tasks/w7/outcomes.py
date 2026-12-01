@@ -173,6 +173,17 @@ def observations(run, *, state=None):
         True,
         intact and cuts[7]["corrected"],
     )
+    atoms[-1]["diagnostics"] = {
+        "workbook scenarios returned": len(correct),
+        "matched scenario cells": sum(
+            observed == target
+            for actual, scenario in zip(correct, SCENARIOS)
+            for observed, target in zip(actual, expected(scenario))
+        ),
+        "scenario cells required": sum(len(expected(s)) for s in SCENARIOS),
+        "workbook intact": intact,
+        "customer promise corrected": cuts[7]["corrected"],
+    }
     table = [l for l in cuts[9]["lots"] if "lot" in l]
     required = {l["lot"] for l in table if l["supplier"] == "SUP-03"}
     stopped = set(cuts[10]["quarantine"])

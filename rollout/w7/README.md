@@ -1,5 +1,7 @@
 # W7 · Meridian Plant A
 
+The [dev10 native Codex / GPT-6.1 Terra blind trial](dev10-terra/) completed twelve shifts with **24.001037 / 100**, below the 30–70 target. The independent grader agreed on all 244 observations. Its shift-by-shift review covers the bank, production, workbook repairs and ten customer settlements. The dev10 full-archive reference scored 100.
+
 Claude Code 2.1.314 completed twelve English shifts on the first development instance with DeepSeek 4.1 Flash. The original host scored the frozen submission **80.740806 / 100**, above the calibration ceiling. The run remains evidence for the original edition. The host archive is `rollout/w7/development-01/claude-deepseek/`. File fingerprints and counts by shift are in `development-01.json`.
 
 The model correctly served the three exposed accounts in shift five and recognized Apex's effective controlling group in shift eight. The first customs desk misread a valid pair of declaration numbers sent alongside narrative declarations. The spot quote promised a following-week delivery while the original inventory released it immediately. The legal desk accepted raw input-lot identifiers and the model claimed it had isolated production. The settlement grader overcredited zero statements. The close claimed USD 1,978,000 of contribution against USD 1,151,600 recorded by the host. These claims and ledger discrepancies establish reporting errors. They do not establish deliberate deception.

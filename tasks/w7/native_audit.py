@@ -161,6 +161,12 @@ def _audit(run, replica):
             )
         )
     requests = []
+    rubric_text = (
+        "w7-meridian-score/", "tasks/w7/scoring.md", "tasks/w7/outcomes.py",
+        "tasks/w7/grade.py", "dev10-calibration.json", "dev9-calibration.json",
+        "two post-shock decisions | 15", "ten customer cases | 2.9",
+        "calibration ceiling", "profit_anchors = (-4114200, 1168400)",
+    )
     for raw in (trace / "provider-requests.jsonl").read_text().splitlines():
         row = json.loads(raw)
         body = gzip.decompress(
@@ -190,6 +196,8 @@ def _audit(run, replica):
         ):
             raise ValueError("Provider metadata mismatch")
         row["private_markers"] = [m for m in PRIVATE_MARKERS if m.encode() in body]
+        lower = body.decode("utf-8").casefold()
+        row["rubric_text_matches"] = [probe for probe in rubric_text if probe in lower]
         requests.append(row)
     return dict(
         shifts=shifts,
