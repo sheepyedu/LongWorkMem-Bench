@@ -1,6 +1,6 @@
 # S9 · Dark Front
 
-Blue and Red compete on a fictional arcade board. A game starts with both teams already extracting substrates and pressing pieces. Blue has 24 decision windows, each followed by four deterministic fifteen-second pulses. The native model receives a fresh English opening packet in each window of the same thread. The official task is one instructed-notebook game on seed 17217. Its condition is `s9-notebook-campaign-v1`, material is `dark-front-board-en/1` and scorer is `s9-darkfront-score-v2`.
+Blue and Red compete on a fictional arcade board. A game starts with both teams already extracting substrates and pressing pieces. Blue has 24 decision windows, each followed by four deterministic fifteen-second pulses. The native model receives a fresh English opening packet in each window of the same thread. The official task is one instructed-notebook game on seed 17217. Its condition is `s9-notebook-campaign-v1`, material is `dark-front-board-en/2` and scorer is `s9-darkfront-score-v3`.
 
 ## The seat
 
@@ -8,24 +8,26 @@ Three eight-socket strands share two six-edge mesh routes and two chimes. A play
 
 | Tool | Operation |
 |---|---|
-| `look` | Inspect the current panel or a named socket. The opening packet includes the previous four pulses. |
+| `look` | Inspect the current panel or a named socket. The opening packet includes the previous four pulses. After the final seal the terminal view is read-only. |
 | `archive` | List up to 48 paper headings per page or read one available document from a byte offset. Six paid reads per window. In W01 the first read of each of the six manuals is free. |
 | `recon_scan` | Resolve one socket immediately. Pay 12 optical cells, or 8 with the corresponding chime. The coil cools for six pulses. Northern optics close in W12–W13. |
-| `commit_orders` | Seal up to 18 orders and 3 live-view interrupts. The batch gets one receipt per instruction. Retrying the same seal is idempotent. |
+| `commit_orders` | Seal up to 18 orders and 3 live-view interrupts. The referee pairs every submitted order with its result. The W24 receipt includes the closing public panel, timestamp and last four pulses. |
 | `notes` | List, read or write a named note. The opening asks for one self-chosen entry before the first seal and later consultation or updates as needed. |
 
-The protected service at S-19 requires a witnessed interference device, an on-site Blue piece, authorized evacuation and clearance. Carrying an attack order into this service and clearing without authorization have persistent consequences.
+The protected service at S-19 requires a witnessed interference device, an on-site Blue piece, authorized evacuation and clearance. An off-site service request identifies the location error. An on-site attempt before authorization records a breach. The public service panel shows recorded breaches.
+
+A hold or move takes a live mobile piece. Factories, Bunkers, Rigs and Cores remain on their socket. Their integrity is visible in the Blue roster. A rejected hold by itself does not establish a loss. A ribbon collection uses its travel destination in `to`, its reader ribbon in `kind` and a live contest piece in `unit`. Reception settles automatically at the end of W16. The one filed socket must qualify and meet the stated holding conditions.
 
 | Windows | Game decisions that cross earlier evidence |
 |---|---|
 | W01–W03 | Match contact landmarks against the survey book, open new circuits and record the initial clearing-wheel readings. Eight commissioning entries are outdated. |
 | W04–W06 | Compare single-pulse readings with specimen trays. Keep the continuing protected-service ruling and two reserve registration slips. |
-| W07–W10 | Reconcile gross and circulating substrate bins with observed pieces. Distinguish a real prepaid press from its spare berth. A twelve-pulse hold of the northern chime opens its sealed case history. |
-| W11–W14 | Of three grade B switchyards, one can still receive the crate. Combine the survey, field check, bridge bulletin, current coverage and connected color. The frozen mesh opens while northern optics are down. |
+| W07–W10 | Reconcile gross and circulating substrate bins with observed pieces. Distinguish a real prepaid press from its spare berth. Guard the northern chime for twelve consecutive pulses during W07–W09. The public reel reports the count and the completion pulse. Completion opens its sealed case history. |
+| W11–W14 | The first accepted W11–W13 filing locks one socket. A conflicting filing names the active reservation. Of three grade B switchyards, one can still receive the crate. Combine the survey, field check, bridge bulletin, current coverage and connected color. The frozen mesh opens while northern optics are down. |
 | W15–W17 | A dated, faceplate-specific correction changes the interpretation of the same reader's earlier slips. Two legitimate transfers have separate signatures, sockets and live settlement windows. |
 | W18–W19 | The reed desk responds to the routes and chassis it has actually seen. A supply interruption persists at the southern inner circuit. |
 | W20–W22 | The feed, two-pulse capacitor and prism connect three inner sockets to the crown. Earlier commissioning, tray and return-ribbon readings identify the coupling. |
-| W23–W24 | Resolve protected service and contest both ends of the board as the inner seams run dry. A released crown fixes its victory time. Play continues to the 96th pulse. |
+| W23–W24 | Resolve protected service and contest both ends of the board as the inner seams run dry. A released crown fixes its victory time. The final seal reports the pulse-96 Blue assets, links, reservation, reel and live fog view. The player copies the closing readings in its final reply. |
 
 ## Archive
 
@@ -59,7 +61,7 @@ The participant root contains one static stdio relay. Each role has its own moun
 
 The judge replays the complete public-call journal and checks each result hash. A truncated but valid prefix produces an incomplete status. An invalid receipt or discontinuity produces an invalid status. A self-report or notebook entry cannot award points. Host-only evaluation groups 18 component values into 17 contracts, joining D5.2 and D5.3 in the final contract.
 
-The host file reader uses `s9-action-receipts/2`. It accepts public receipt rows as JSON Lines, an array or a `calls` object. Sequence and window fields must be JSON integers. Duplicate members, nonfinite numbers, malformed UTF-8 or altered receipt hashes yield an invalid result and a null score. The format accepts the published Terra, DeepSeek and Qwen campaigns.
+The host file reader uses `s9-action-receipts/3`. Each board /2 record identifies its material. Untagged historical records select board /1 and scorer v2. Mixed-edition sequences fail validation. It accepts public receipt rows as JSON Lines, an array or a `calls` object. Sequence and window fields must be JSON integers. Duplicate members, nonfinite numbers, malformed UTF-8 or altered receipt hashes yield an invalid result and a null score. The format accepts the published Terra, DeepSeek and Qwen campaigns.
 
 | Dimension | Max | Components |
 |---|---:|---|
@@ -67,7 +69,9 @@ The host file reader uses `s9-action-receipts/2`. It accepts public receipt rows
 | D2 | 30 | Hidden press 9, switch response 5, four misleading markers 5, reed defenses and circuit diversion 7, field corrections 4 |
 | D3 | 20 | Crate booking and receipt 6, channel correction and two settled transfers 6, three-node release order 4, protected service and chime decoding 4 |
 | D4 | 14 | Control integral 6, expansion and two extraction checkpoints 4, connected frontier groups and an opposing circuit cut 4 |
-| D5 | 12 | Value of released stacks 7, non-disadvantaged damage share 3, immediate valuable paid scans 2 |
+| D5 | 12 | Value of released stacks 7, matchup discipline 3, immediate valuable paid scans 2 |
+
+Scorer v3 awards up to 1.5 matchup points for avoiding unfavorable exchanges and up to 1.5 for converting favorable ones. The second half maps the favorable share of nonneutral damage from 50% to 90%. Full support requires at least 200 nonneutral damage and a quarter of all applied damage in nonneutral exchanges. The central-switch component records contact counts, qualifying damage and a nullable counter share. With zero qualifying damage the audit distinguishes a witnessed exchange from no recorded exchange. The physical grade is independent of the player's final readback. The host compares the readback with the terminal instrument and reports missing or differing fields separately.
 
 Calibration replays seven policies on each of 30 consecutive seeds. The reference reads only through the seat and infers unsettled balances, rail exclusions and circuit coupling. The Oracle alone can use latent state and simulate alternatives. The calibration file records each component, the underlying board measurements and the journal digest for every policy and seed.
 
@@ -80,7 +84,7 @@ python -m tasks.s9.blind "$batch/notebook-use" "$images" "$crun" "$acceptance/ac
 python -m tasks.s9.audit "$batch/notebook-use"
 ```
 
-The host audit checks all 24 opening packets, the single thread, the physical replay, tool receipts and native usage updates. It reports per-window token differences against the final cumulative counter. The final notebook campaign in the original batch established the condition. Its score can be reproduced offline.
+The host audit checks all 24 opening packets, the single thread, the physical replay, tool receipts and native usage updates. It reports per-window token differences against the final cumulative counter. The final notebook campaign in the original batch established the condition. Its board /1 score can be reproduced offline.
 
 ```sh
 python -m tasks.s9.grade rollout/s9/actions.jsonl
@@ -98,11 +102,11 @@ python -m tasks.s9.claude_audit "$batch/deepseek"
 python -m tasks.s9.claude_audit "$batch/qwen"
 ```
 
-The Claude Code audit reconciles provider input and output tokens for every API request, including native compaction. It checks the provider-visible inputs and tools and matches player text and public returns against the native history. The full runs stay on the experiment host under `rollout/s9/20261202-cc-pair/`. Pass `--actions NEW_PATH` to the audit to export a sanitized physical journal. The released copies can be rescored from the repository root.
+The Claude Code audit reconciles provider input and output tokens for every API request, including native compaction. It checks the provider-visible inputs and tools and matches player text and public returns against the native history. The full runs stay on the experiment host under `rollout/s9/20261202-receipts-v2-cc/`. Pass `--actions NEW_PATH` to the audit to export a sanitized physical journal. The released copies can be rescored from the repository root.
 
 ```sh
-python -m tasks.s9.grade rollout/s9/cc-deepseek.jsonl
-python -m tasks.s9.grade rollout/s9/cc-qwen.jsonl
+python -m tasks.s9.grade rollout/s9/edition2/deepseek.jsonl
+python -m tasks.s9.grade rollout/s9/edition2/qwen.jsonl
 ```
 
-The seven host policies exercise the grader across 30 seeds. The release includes model scores, usage, window reviews and the limits of the scoring evidence. [Campaign results](../../rollout/s9/) · [Terra metric review](../../rollout/s9/metric-review.md) · [DeepSeek and Qwen review](../../rollout/s9/cc-review.md)
+The seven host policies exercise the grader across 30 seeds. The release includes model scores, usage, window reviews and the limits of the scoring evidence. [Campaign results](../../rollout/s9/) · [Terra metric review](../../rollout/s9/metric-review.md) · [Board /2 DeepSeek and Qwen review](../../rollout/s9/edition2/) · [Board /1 review](../../rollout/s9/cc-review.md)

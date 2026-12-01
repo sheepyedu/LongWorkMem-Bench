@@ -1,15 +1,16 @@
 import io
 import json
 from copy import deepcopy
+from hashlib import sha256
 from pathlib import Path
 import unittest
 
 from tasks.s9 import BOARD_V1, BOARD_V2
-from tasks.s9.audit import closing_readback, public_check
+from tasks.s9.audit import closing_readback, public_check, rejected_orders
 from tasks.s9.board import PROTECTED, RAILS
 from tasks.s9.campaign import opening_prompt
 from tasks.s9.controls import NAMES, play
-from tasks.s9.grade import SWITCH_SOCKETS, grade_file, matchup_discipline, score
+from tasks.s9.grade import SWITCH_SOCKETS, WEIGHTS, grade_file, matchup_discipline, score
 from tasks.s9.live import LiveDesk
 from tasks.s9.public import BRIEF, BRIEF_V1
 from tasks.s9.seat import Seat, replay
@@ -206,3 +207,46 @@ class RevisedReceiptTests(unittest.TestCase):
         )
         for body in (exact + exact, '{"closing_readback":null}', "no terminal observation", '{"x":1,"x":2}'):
             self.assertNotEqual(closing_readback(body, expected)["status"], "matched")
+
+    def test_published_campaigns_reproduce_their_grade_receipts_and_public_readback(self):
+        release = RELEASE / "edition2"
+        report = json.loads((release / "results.json").read_text())
+        self.assertEqual(report["material"], BOARD_V2)
+        self.assertEqual(set(report["runs"]), {"deepseek", "qwen"})
+        self.assertEqual(report["games_per_model"], 1)
+        for name, run in report["runs"].items():
+            with self.subTest(model=name):
+                path = release / run["public_replay"]
+                self.assertEqual(sha256(path.read_bytes()).hexdigest(), run["replay_sha256"])
+                self.assertEqual(grade_file(path), run["result"])
+                self.assertEqual(set(run["result"]["parts"]), set(WEIGHTS))
+                self.assertEqual(
+                    sum(w["tokens"]["total_tokens"] for w in run["windows"]), run["usage"]["total_tokens"]
+                )
+                seat = Seat(report["seed"], edition=report["material"])
+                returns = []
+                for line in path.read_text().splitlines():
+                    row = json.loads(line)
+                    if not returns or returns[-1]["window"] != row["window"]:
+                        opening = {"ok": True, "value": seat.look()}
+                        returns.append(dict(window=row["window"], tool="look", result=opening))
+                    reply = seat.call(row["tool"], row["args"])
+                    returns.append(dict(window=row["window"], tool=row["tool"], result=reply))
+                self.assertEqual(rejected_orders(returns), run["rejected_orders"])
+                closing = seat.look()["closing_readings"]
+                self.assertEqual(closing["as_of_pulse"], 96)
+                self.assertEqual(run["closing_readback"]["expected"], closing)
+                self.assertEqual(run["closing_readback"]["reported"], closing)
+
+    def test_rejected_static_hold_is_attributed_to_the_visible_live_building(self):
+        seat = Seat()
+        panel = seat.look()
+        orders = [{"op": "hold", "unit": "b12"}, {"op": "hold", "unit": "unseen"}]
+        rows = [
+            dict(window=1, tool="look", result={"ok": True, "value": panel}),
+            dict(window=1, tool="commit_orders", result=seat.call("commit_orders", dict(window=1, orders=orders))),
+        ]
+        building, missing = rejected_orders(rows)
+        self.assertEqual(building["opening_piece"]["kind"], "Factory")
+        self.assertEqual(building["opening_piece"]["integrity"], 360)
+        self.assertIsNone(missing["opening_piece"])

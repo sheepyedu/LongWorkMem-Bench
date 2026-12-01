@@ -78,6 +78,34 @@ def closing_readback(answer, expected):
                 differing_fields=differences)
 
 
+def rejected_orders(public_returns):
+    """Look up specific rejected piece IDs in the Blue roster the player had at opening."""
+    roster_by_window = {}
+    rejected = []
+    for row in public_returns:
+        if not row["result"]["ok"]:
+            continue
+        w = row["window"]
+        value = row["result"]["value"]
+        if row["tool"] == "look" and "own" in value and not value["finished"]:
+            roster_by_window.setdefault(w, {u["id"]: u for u in value["own"]})
+        if row["tool"] != "commit_orders":
+            continue
+        for receipt in value.get("order_receipts", []):
+            if receipt["result"] == "accepted":
+                continue
+            order = receipt["order"]
+            selector = order.get("unit") if isinstance(order, dict) else None
+            piece = roster_by_window.get(w, {}).get(selector.strip()) if isinstance(selector, str) else None
+            rejected.append(dict(
+                window=w,
+                order=order,
+                reason=receipt["result"],
+                opening_piece={k: piece[k] for k in ("id", "kind", "at", "integrity", "rated")} if piece else None,
+            ))
+    return rejected
+
+
 def access_matrix(seat, result):
     matrix = {}
     for item, (families, end) in PREREQUISITES.items():
@@ -387,6 +415,7 @@ def inspect(run):
     )
     if manifest["edition"] == BOARD_V2:
         report["closing_readback"] = closing_readback(turns[-1]["answer"], seat.look()["closing_readings"])
+        report["rejected_orders"] = rejected_orders(read_lines(trace / "public-returns.jsonl"))
     return report
 
 

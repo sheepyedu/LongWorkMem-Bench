@@ -10,7 +10,7 @@ from pathlib import Path
 from tasks.protocol import S9_CONDITION, S9_SCORERS
 from tasks.s4.audit import content
 from tasks.s4.records import read_lines, write
-from .audit import access_matrix, closing_readback, verified_openings
+from .audit import access_matrix, closing_readback, rejected_orders, verified_openings
 from .campaign import COMPACT_AT, INSTRUCTIONS, retry_prompt
 from .claude import CATALOG, CONTEXT, LOCAL_URL, MODELS, URL, check_wire
 from .grade import score
@@ -406,6 +406,7 @@ def audit(run):
         report["closing_readback"] = closing_readback(
             windows[24]["terminal"][-1], physical.look()["closing_readings"]
         )
+        report["rejected_orders"] = rejected_orders(replies)
     return report
 
 
