@@ -49,6 +49,13 @@ class CampaignTests(unittest.TestCase):
                 all(0 <= v <= WEIGHTS[k] for k, v in score["scores"].items())
             )
 
+    def test_all_216_files_can_be_issued_in_one_campaign(self):
+        from tasks.s11.archive_control import coverage
+
+        result = coverage()
+        self.assertEqual(result["files_issued"], 216)
+        self.assertEqual(result["missing"], [])
+
     def test_shape_counts_and_tide(self):
         t = Town()
         self.assertEqual(len(t.files), 67)

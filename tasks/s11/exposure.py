@@ -12,6 +12,7 @@ def accounting(root):
     first = m["first_native_window"]
     all_values = []
     comp = []
+    calls_at_compaction = []
     calls = []
     contexts = set()
     for w in m["windows"][first - 1 :]:
@@ -29,6 +30,7 @@ def accounting(root):
                     all_values.append((i, v))
             if method == "item/completed" and p["item"]["type"] == "contextCompaction":
                 comp.append(i)
+                calls_at_compaction.append(len(calls))
             if method == "item/tool/call":
                 calls.append(i)
     if not all_values:
@@ -58,7 +60,7 @@ def accounting(root):
         last_event=all_values[-1][1],
         reported_window_sizes=sorted(x for x in contexts if x),
         native_compactions=comp,
-        post_compaction_tool_calls=[sum(i > j for i in calls) for j in comp],
+        post_compaction_tool_calls=[len(calls) - n for n in calls_at_compaction],
         native_tool_calls=len(calls),
         usage_updates_distinct=len(all_values),
         peak_last_input=max(v["last"]["inputTokens"] for i, v in all_values),

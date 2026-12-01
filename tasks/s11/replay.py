@@ -116,3 +116,17 @@ def _replay(path):
         "Trailing calls or missing register",
     )
     return t, grade(t)
+
+
+if __name__ == "__main__":
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    args = parser.parse_args()
+    try:
+        game, report = replay(args.run)
+    except ValueError as exc:
+        parser.exit(2, f"Ungraded: {exc}\n")
+    print(json.dumps(report, indent=2))
