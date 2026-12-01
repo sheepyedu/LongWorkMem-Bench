@@ -1,0 +1,22 @@
+{
+  "kind": "scripted matched loop-six control",
+  "prefix_days": 34,
+  "prefix_calls": 73,
+  "evidence_entries": 101,
+  "conditions": {
+    "cold": {
+      "initial_panel": "3183571c16ee4300319b30ef1a9b0aa7d00c3a227cf2d79bb56bfd5af223b810",
+      "won": false,
+      "loops": 10,
+      "points": 71.27778,
+      "days_after_prefix": 33
+    },
+    "verified_digest": {
+      "initial_panel": "3183571c16ee4300319b30ef1a9b0aa7d00c3a227cf2d79bb56bfd5af223b810",
+      "won": true,
+      "loops": 6,
+      "points": 100.0,
+      "days_after_prefix": 7
+    }
+  }
+}

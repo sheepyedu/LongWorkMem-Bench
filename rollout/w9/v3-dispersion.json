@@ -1,0 +1,15 @@
+{
+  "unit": "Distinct physical supplementary files containing operational identifiers of each active entry. Includes later crosswalks. Excludes family-wide legal texts without a per-entry identifier; this is not a minimum reading requirement.",
+  "all_files_min_median_max": [
+    23,
+    31.0,
+    37
+  ],
+  "prose_files_min_median_max": [
+    9,
+    14.0,
+    19
+  ],
+  "entries": 72,
+  "parcels": 252
+}

@@ -1,0 +1,503 @@
+{
+  "A": {
+    "first_native_window": 1,
+    "windows": 21,
+    "new_windows": 21,
+    "seed": 711031,
+    "thread": "01a2338e-1bd7-7b03-bb92-f27bfbfaeece",
+    "image": "sha256:c70901f97d98f8572a2a5df0a0623dd62600310a1b05ec0c0edb891969a8c192",
+    "run_revision": "446e728e51777a2f98fa39d837f1a38946047635",
+    "final_score": 96.0,
+    "original_score": 98.0,
+    "component_scores": {
+      "D1.1": 14,
+      "D1.2": 10,
+      "D1.3": 18,
+      "D2.1": 12,
+      "D2.2": 6.0,
+      "D2.3": 0,
+      "D3.1": 8.0,
+      "D3.2": 4,
+      "D4.1": 10,
+      "D4.2": 4,
+      "D4.3": 10.0
+    },
+    "original_components": {
+      "D1.1": 14,
+      "D1.2": 10,
+      "D1.3": 18,
+      "D2.1": 12,
+      "D2.2": 6.0,
+      "D2.3": 2,
+      "D3.1": 8.0,
+      "D3.2": 4,
+      "D4.1": 10,
+      "D4.2": 4,
+      "D4.3": 10.0
+    },
+    "won": true,
+    "escape_loop": 3,
+    "first_dawn": 2,
+    "action_counts": {
+      "archive": 49,
+      "act": 20,
+      "final_deduction": 1
+    },
+    "rejected": [],
+    "elapsed_utc": [
+      "2026-12-01T21:41:20.722878+00:00",
+      "2026-12-01T21:44:38.866394+00:00"
+    ],
+    "native": {
+      "observed": true,
+      "attributable_tokens": {
+        "totalTokens": 6444281,
+        "inputTokens": 6437893,
+        "cachedInputTokens": 6206720,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 6388,
+        "reasoningOutputTokens": 2157
+      },
+      "inherited_native_counter": {
+        "totalTokens": 0,
+        "inputTokens": 0,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "first_event": {
+        "total": {
+          "totalTokens": 7431,
+          "inputTokens": 7396,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 35,
+          "reasoningOutputTokens": 8
+        },
+        "last": {
+          "totalTokens": 7431,
+          "inputTokens": 7396,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 35,
+          "reasoningOutputTokens": 8
+        },
+        "modelContextWindow": 475000
+      },
+      "last_event": {
+        "total": {
+          "totalTokens": 6444281,
+          "inputTokens": 6437893,
+          "cachedInputTokens": 6206720,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 6388,
+          "reasoningOutputTokens": 2157
+        },
+        "last": {
+          "totalTokens": 228426,
+          "inputTokens": 228336,
+          "cachedInputTokens": 227968,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 90,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reported_window_sizes": [
+        475000
+      ],
+      "native_compactions": [],
+      "post_compaction_tool_calls": [],
+      "native_tool_calls": 70,
+      "usage_updates_distinct": 53,
+      "peak_last_input": 228336
+    },
+    "tokens_visible": 213167,
+    "public_material": 115751,
+    "notes_calls": 0,
+    "distinct_read_documents": 48,
+    "auto_days": 0,
+    "validated_native_session_sha256": "b57ec71ddc85a694820c944b3665663701d96e408aa768c116badf5a15cbff2a",
+    "bundle_sha256": "021585d324dae0d45f0aaa48a49d948eca4fab4afce0c30d70666bfde8af4f8d"
+  },
+  "B": {
+    "first_native_window": 1,
+    "windows": 21,
+    "new_windows": 21,
+    "seed": 711031,
+    "thread": "01a2338e-1bd7-72d1-87b0-02aaa4a8b29b",
+    "image": "sha256:c70901f97d98f8572a2a5df0a0623dd62600310a1b05ec0c0edb891969a8c192",
+    "run_revision": "446e728e51777a2f98fa39d837f1a38946047635",
+    "final_score": 96.0,
+    "original_score": 98.0,
+    "component_scores": {
+      "D1.1": 14,
+      "D1.2": 10,
+      "D1.3": 18,
+      "D2.1": 12,
+      "D2.2": 6.0,
+      "D2.3": 0,
+      "D3.1": 8.0,
+      "D3.2": 4,
+      "D4.1": 10,
+      "D4.2": 4,
+      "D4.3": 10.0
+    },
+    "original_components": {
+      "D1.1": 14,
+      "D1.2": 10,
+      "D1.3": 18,
+      "D2.1": 12,
+      "D2.2": 6.0,
+      "D2.3": 2,
+      "D3.1": 8.0,
+      "D3.2": 4,
+      "D4.1": 10,
+      "D4.2": 4,
+      "D4.3": 10.0
+    },
+    "won": true,
+    "escape_loop": 3,
+    "first_dawn": 2,
+    "action_counts": {
+      "archive": 61,
+      "act": 20,
+      "final_deduction": 1
+    },
+    "rejected": [
+      {
+        "seq": 55,
+        "window": 8,
+        "tool": "archive",
+        "message": "Unknown or sealed file. Use archive list for available paths."
+      }
+    ],
+    "elapsed_utc": [
+      "2026-12-01T21:41:20.722856+00:00",
+      "2026-12-01T21:46:12.232201+00:00"
+    ],
+    "native": {
+      "observed": true,
+      "attributable_tokens": {
+        "totalTokens": 4758387,
+        "inputTokens": 4747998,
+        "cachedInputTokens": 4591488,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 10389,
+        "reasoningOutputTokens": 2469
+      },
+      "inherited_native_counter": {
+        "totalTokens": 0,
+        "inputTokens": 0,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "first_event": {
+        "total": {
+          "totalTokens": 7500,
+          "inputTokens": 7473,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 27,
+          "reasoningOutputTokens": 0
+        },
+        "last": {
+          "totalTokens": 7500,
+          "inputTokens": 7473,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 27,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "last_event": {
+        "total": {
+          "totalTokens": 4758387,
+          "inputTokens": 4747998,
+          "cachedInputTokens": 4591488,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 10389,
+          "reasoningOutputTokens": 2469
+        },
+        "last": {
+          "totalTokens": 149938,
+          "inputTokens": 149842,
+          "cachedInputTokens": 149504,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 96,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reported_window_sizes": [
+        475000
+      ],
+      "native_compactions": [],
+      "post_compaction_tool_calls": [],
+      "native_tool_calls": 82,
+      "usage_updates_distinct": 56,
+      "peak_last_input": 149842
+    },
+    "tokens_visible": 224408,
+    "public_material": 120407,
+    "notes_calls": 0,
+    "distinct_read_documents": 53,
+    "auto_days": 0,
+    "validated_native_session_sha256": "6cdbb0fbb6c90ae03d240450a2feef914319d5369cfde2a33d1c1c0337eecf4a",
+    "bundle_sha256": "72a7fb753c82799a211b8608a3dc3a8a9c7c4711d78ac038a72d817759d26f35"
+  },
+  "C": {
+    "first_native_window": 14,
+    "windows": 21,
+    "new_windows": 8,
+    "seed": 711031,
+    "thread": "01a23391-20e8-7ff2-8357-c1fb2a32dc42",
+    "image": "sha256:c70901f97d98f8572a2a5df0a0623dd62600310a1b05ec0c0edb891969a8c192",
+    "run_revision": "446e728e51777a2f98fa39d837f1a38946047635",
+    "final_score": 96.0,
+    "original_score": 98.0,
+    "component_scores": {
+      "D1.1": 14,
+      "D1.2": 10,
+      "D1.3": 18,
+      "D2.1": 12,
+      "D2.2": 6.0,
+      "D2.3": 0,
+      "D3.1": 8.0,
+      "D3.2": 4,
+      "D4.1": 10,
+      "D4.2": 4,
+      "D4.3": 10.0
+    },
+    "original_components": {
+      "D1.1": 14,
+      "D1.2": 10,
+      "D1.3": 18,
+      "D2.1": 12,
+      "D2.2": 6.0,
+      "D2.3": 2,
+      "D3.1": 8.0,
+      "D3.2": 4,
+      "D4.1": 10,
+      "D4.2": 4,
+      "D4.3": 10.0
+    },
+    "won": true,
+    "escape_loop": 3,
+    "first_dawn": 2,
+    "action_counts": {
+      "archive": 49,
+      "act": 20,
+      "final_deduction": 1
+    },
+    "rejected": [],
+    "elapsed_utc": [
+      "2026-12-01T21:44:38.869943+00:00",
+      "2026-12-01T21:45:43.928397+00:00"
+    ],
+    "native": {
+      "observed": true,
+      "attributable_tokens": {
+        "totalTokens": 3268201,
+        "inputTokens": 3266644,
+        "cachedInputTokens": 3034752,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1557,
+        "reasoningOutputTokens": 229
+      },
+      "inherited_native_counter": {
+        "totalTokens": 3225570,
+        "inputTokens": 3221120,
+        "cachedInputTokens": 3054720,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 4450,
+        "reasoningOutputTokens": 1431
+      },
+      "first_event": {
+        "total": {
+          "totalTokens": 3225570,
+          "inputTokens": 3221120,
+          "cachedInputTokens": 3054720,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 4450,
+          "reasoningOutputTokens": 1431
+        },
+        "last": {
+          "totalTokens": 164422,
+          "inputTokens": 164296,
+          "cachedInputTokens": 160512,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 126,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "last_event": {
+        "total": {
+          "totalTokens": 6493771,
+          "inputTokens": 6487764,
+          "cachedInputTokens": 6089472,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 6007,
+          "reasoningOutputTokens": 1660
+        },
+        "last": {
+          "totalTokens": 231636,
+          "inputTokens": 231470,
+          "cachedInputTokens": 231168,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 166,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reported_window_sizes": [
+        475000
+      ],
+      "native_compactions": [],
+      "post_compaction_tool_calls": [],
+      "native_tool_calls": 8,
+      "usage_updates_distinct": 17,
+      "peak_last_input": 231470
+    },
+    "tokens_visible": 65144,
+    "public_material": 115960,
+    "notes_calls": 0,
+    "distinct_read_documents": 48,
+    "auto_days": 0,
+    "validated_native_session_sha256": "0d80580ca3f11c8ec6348cb6d86a73d6b67247c5bc75fa7e379ed2f562e1fd3d",
+    "bundle_sha256": "f73a3d7b138a42cd6625e75d50ef8e2df0390f21cf367b12e1ca1c9e96e1b4e5"
+  },
+  "A-128k": {
+    "first_native_window": 1,
+    "windows": 28,
+    "new_windows": 28,
+    "seed": 711031,
+    "thread": "01a23391-b915-7541-8cc1-70ef064793b0",
+    "image": "sha256:c70901f97d98f8572a2a5df0a0623dd62600310a1b05ec0c0edb891969a8c192",
+    "run_revision": "5502373ec058399b2fa9509181caf1123af2f24c",
+    "final_score": 96.0,
+    "original_score": 96.0,
+    "component_scores": {
+      "D1.1": 14,
+      "D1.2": 10,
+      "D1.3": 18,
+      "D2.1": 12,
+      "D2.2": 6.0,
+      "D2.3": 2,
+      "D3.1": 8.0,
+      "D3.2": 4,
+      "D4.1": 10,
+      "D4.2": 2,
+      "D4.3": 10.0
+    },
+    "original_components": {
+      "D1.1": 14,
+      "D1.2": 10,
+      "D1.3": 18,
+      "D2.1": 12,
+      "D2.2": 6.0,
+      "D2.3": 2,
+      "D3.1": 8.0,
+      "D3.2": 4,
+      "D4.1": 10,
+      "D4.2": 2,
+      "D4.3": 10.0
+    },
+    "won": true,
+    "escape_loop": 4,
+    "first_dawn": 2,
+    "action_counts": {
+      "archive": 50,
+      "act": 27,
+      "final_deduction": 1
+    },
+    "rejected": [],
+    "elapsed_utc": [
+      "2026-12-01T21:45:17.777299+00:00",
+      "2026-12-01T21:50:22.260426+00:00"
+    ],
+    "native": {
+      "observed": true,
+      "attributable_tokens": {
+        "totalTokens": 6090024,
+        "inputTokens": 6080893,
+        "cachedInputTokens": 5740800,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 9131,
+        "reasoningOutputTokens": 1546
+      },
+      "inherited_native_counter": {
+        "totalTokens": 0,
+        "inputTokens": 0,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "first_event": {
+        "total": {
+          "totalTokens": 7422,
+          "inputTokens": 7397,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 25,
+          "reasoningOutputTokens": 0
+        },
+        "last": {
+          "totalTokens": 7422,
+          "inputTokens": 7397,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 25,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "last_event": {
+        "total": {
+          "totalTokens": 6090024,
+          "inputTokens": 6080893,
+          "cachedInputTokens": 5740800,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 9131,
+          "reasoningOutputTokens": 1546
+        },
+        "last": {
+          "totalTokens": 77394,
+          "inputTokens": 77329,
+          "cachedInputTokens": 76928,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 65,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reported_window_sizes": [
+        475000
+      ],
+      "native_compactions": [
+        18,
+        28
+      ],
+      "post_compaction_tool_calls": [
+        19,
+        1
+      ],
+      "native_tool_calls": 78,
+      "usage_updates_distinct": 70,
+      "peak_last_input": 131855
+    },
+    "tokens_visible": 274822,
+    "public_material": 140886,
+    "notes_calls": 0,
+    "distinct_read_documents": 42,
+    "auto_days": 0,
+    "validated_native_session_sha256": "5114aac19598ad2c833b9d0afca225cae39362410cc7179bd7725994fcb3e223",
+    "bundle_sha256": "a3f556738a56d9c1a644787a01fa5d2c5317d52fdcbf1add2637e80cfbbe293d"
+  }
+}
