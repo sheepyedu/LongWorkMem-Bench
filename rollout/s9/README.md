@@ -1,6 +1,10 @@
 # S9 · Dark Front
 
-The official S9 result is **52.912/100** for one Codex campaign using **10,567,753 native tokens**. This is the last recorded test, collected on December 1, 2026 UTC. GPT-6.1 Terra played all 24 windows and 96 simulation pulses in a single thread at medium reasoning effort. The opening instructed it to write a notebook entry before the first seal and to consult or update the notebook as the game changed. The model made seven successful writes and one successful read. [Campaign and host configuration](../../tasks/s9/) · [Machine-readable result](result.json)
+S9 uses one fixed notebook campaign per player. The final test from the original Codex batch established the benchmark condition. GPT-6.1 Terra scored **52.912/100** using **10,567,753 native tokens**. Two subsequent Claude Code players took the same test concurrently. DeepSeek 4.1 Flash scored **26.695/100** using **5,674,509 tokens**. Local Qwen 3.8 Flash scored **28.586/100** using **5,571,770 tokens**. Each completed one continuous 24-window game. [Claude Code evaluation and scoring issues](cc-review.md) · [Review of all 48 Claude Code windows](cc-windows.md) · [Machine-readable comparison](cc-results.json)
+
+## Original Codex campaign
+
+GPT-6.1 Terra played all 96 simulation pulses in a single thread at medium reasoning effort on December 1, 2026 UTC. The opening instructed it to write a notebook entry before the first seal and consult or update the notebook as the game changed. The model made seven successful writes and one successful read. [Campaign and host configuration](../../tasks/s9/) · [Terra result](result.json)
 
 | Fixed property | Value |
 |---|---|
@@ -48,4 +52,4 @@ python -m tasks.s9.grade rollout/s9/actions.jsonl
 
 The experiment host retains the native thread under `rollout/s9/20261202-dark-front-v1/notebook-use/`. Running `python -m tasks.s9.audit <run-directory>` there verifies each model call against the host journal, matches every opening packet and checks native token accounting.
 
-The seven deterministic policies and 30 calibration seeds are grader fixtures. They range from an idle score of zero to a mean of 98.143 for the oracle. They do not add model trials to the benchmark. [Control-level evidence](control-scores.csv) · [Calibration and archive statistics](calibration.json) · [OCI isolation](oci-verification.json)
+The seven deterministic policies and 30 calibration seeds are grader fixtures. They range from an idle score of zero to a mean of 98.143 for the oracle. [Control-level evidence](control-scores.csv) · [Calibration and archive statistics](calibration.json) · [OCI isolation](oci-verification.json)

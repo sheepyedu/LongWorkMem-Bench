@@ -1,59 +1,59 @@
-"""Private atomic receipt scoring for the four-docket receiving office."""
+"""Host-only component evidence. A valid booking retains its half-point after a returned delivery."""
 
-from .registry import CASES, PRIMARY, CIVIC, effective
 from .game import same
 
 
 def grade(t):
     if not t.terminal or not t.closed or t.submission is None:
-        raise ValueError("Incomplete registry campaign")
+        raise ValueError("Incomplete civil campaign")
     atoms = {}
     groups = {}
 
-    def put(key, group, weight, proof):
+    def put(key, group, maximum, proof):
         if key in atoms:
-            raise ValueError("Duplicate scoring event")
-        atoms[key] = {
-            "group": group,
-            "maximum": weight,
-            "points": weight if proof else 0,
-            "proof": proof,
-        }
-        groups[group] = groups.get(group, 0) + atoms[key]["points"]
+            raise ValueError("Duplicate atom")
+        points = maximum if proof else 0
+        atoms[key] = dict(group=group, maximum=maximum, points=points, proof=proof)
+        groups[group] = groups.get(group, 0) + points
 
     for j in t.jobs:
-        if j.stage == "appointment":
-            put(j.name, "primary", 3, t.accepted_bookings.get(j.name))
-        elif j.stage in PRIMARY:
-            put(j.name, "primary", 3, t.receipts.get(j.name))
-        elif j.stage in ("changed", "exempt"):
-            put(j.name, "revisions", 2, t.receipts.get(j.name))
-        elif j.stage in CIVIC:
-            put(j.name, "city", 4, t.receipts.get(j.name))
-    for c, q in t.petitions.items():
-        _, p, m = effective(t.books[c], t.notices[c], q["alias"], q["as_of"])
-        correct = {
-            "decision": "uphold" if m["warrant"] == q["claim"] else "set-aside",
-            "exhibit": p["exhibit"],
-            "scope": p["lane"] + "/" + p["form"],
-        }
-        for k, value in correct.items():
-            submitted = t.submission.get(c, {}).get(k, "")
+        k = j["ticket"]
+        put(k + "/reservation", "allocation", 0.5, t.qualified.get(k))
+        put(k + "/handover", "custody", 0.25, t.receipts.get(k))
+        put(k + "/protection", "protection", 0.25, t.reserves.get(k))
+    for c, q in t.questions.items():
+        j = t.by_name[q["ticket"]]
+        d = q["as_of"]
+        g = t.law.grant(j, d)
+        b = t.law.board(j["circuit"], d)
+        compact = t.law.base["compacts"][g["licences"][0]]
+        correct = dict(
+            witness=b["benches"][compact["bench"]],
+            boat=b["moorings"][compact["mooring"]],
+            instrument=g["id"],
+            action=t.law.ruling(g["remedy"], q["prior"] + "/" + q["finding"], d)[0],
+        )
+        correct["guarantor"], correct["reserve_station"] = t.law.protection(
+            j, d, q["prior"], q["finding"], q["title_date"]
+        )
+        for k, v in correct.items():
+            given = t.submission.get(c, {}).get(k)
             put(
-                c + "/finding/" + k,
-                "findings",
-                1,
-                {"submitted": submitted} if same(submitted, value) else None,
+                c + "/opinion/" + k,
+                "opinions",
+                1 if k in ("instrument", "action") else 0.5,
+                dict(filed=given) if same(given, v) else None,
             )
-    if len(atoms) != 42 or sum(x["maximum"] for x in atoms.values()) != 100:
-        raise ValueError("Invalid rubric")
+    if sum(a["maximum"] for a in atoms.values()) != 100:
+        raise ValueError("Invalid point schedule")
     return dict(
-        edition="grayhaven-registry-score-3",
+        edition="grayhaven-contested-score-4",
         scores=groups,
-        total=sum(groups.values()),
         atoms=atoms,
+        total=sum(groups.values()),
         windows=t.windows,
         service_days=t.days,
-        timely=sum(v["status"] == "timely" for v in t.receipts.values()),
-        remedial=sum(v["status"] == "remedial" for v in t.receipts.values()),
+        qualified=len(t.qualified),
+        delivered=len(t.receipts),
+        unreserved=84 - len(t.attempts),
     )

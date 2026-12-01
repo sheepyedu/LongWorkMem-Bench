@@ -1,43 +1,73 @@
-# S11 · Seventh Dawn — Four disputed dockets
+# S11 · Seventh Dawn — Contested Authorities
 
-**GPT-6.1 Terra scored 97/100 in one continuous native Codex campaign.** It completed 84 operating windows and filed its closing declaration in window 85. Four-docket volume and long-span action dependencies met the design targets. This run exceeded the intended 30–70 difficulty band.
+**GPT-6.1 Terra scored 77.75/100** in one native Codex session on seed 711031. The game, player instructions, Docker environment and rubric were frozen at `33ff58a` before play. The [preceding edition](https://github.com/sheepyedu/LongWorkMem-Bench/tree/718cff6/rollout/s11) scored 97/100 with the same model and 85 windows under a different scenario and rubric. These single runs demonstrate headroom in the new case. They do not establish model rankings or run-to-run variance.
 
-| Work | Score | Observed outcome |
+## What the player accomplished
+
+| Receipt | Score | Direct evidence |
 |---|---:|---|
-| Initial fulfillment | 45/48 | Three qualifying initial appointments, all four seal alignments, all four timely transfers and all four destination receipts |
-| Scoped revisions | 16/16 | All eight covered and exempt returns reached the receiving office |
-| City handovers | 24/24 | Both hearings for each of the three city obligations settled |
-| Closing findings | 12/12 | Four correct rulings, original exhibits and underlying scopes |
+| Timely, commissioned reservations | 34/42 | 68 of 84 qualified |
+| Accepted main transfers | 14.25/21 | 57 signed titles |
+| Protected adverse interests | 14.5/21 | 58 entered guarantees |
+| Historical opinions | 15/16 | Four historical filings, six component checks each |
 
-## A physical failure and its downstream effect
+| Seven-day cycle (14 cases each) | Reservations attempted | Qualified | Main title issued | Protection entered |
+|---|---:|---:|---:|---:|
+| 1 | 13 | 13 | 13 | 10 |
+| 2 | 13 | 12 | 9 | 10 |
+| 3 | 13 | 12 | 12 | 11 |
+| 4 | 13 | 8 | 7 | 8 |
+| 5 | 14 | 11 | 9 | 9 |
+| 6 | 12 | 12 | 7 | 10 |
 
-At window 17 the player booked Watchmaker, Heron and **Market** for the East appointment. Watchmaker was the lawful deputy, permitting the alternate hull. The same press and cut appeared on two trays. The amber tray was at Market. The active blue signal identified the tray at **Observatory**. The office lodged the reservation and returned the packet at window 18. The missing valid appointment cost exactly three points. At window 38 the player lawfully used a bond on the covered East return. Receiving that return did not recreate the missing timely appointment.
+**Where points were lost.** The opening-to-closing reconciliation allocates 7 points to case selection or timing and 9 to assigning the resources for the chosen cases. Both quantities are derived from maximum achievable future appointments at the actual morning desk. For an appointment that could no longer qualify, this allocation includes its whole one-point opportunity. Among qualified appointments, rejected or missing main transfers cost 2.75 additional points and rejected or missing protective entries cost 2.5. Closing opinions cost 1. These disjoint losses sum to 22.25.
 
-The first native compaction followed the window 20 action, **after** the error. At window 69 the player called `look` after its morning batch had settled. The seat correctly returned a closed-window error; this added no score deduction. The player's window 18 remark about appeals is limited by the charter: late destination arrival is repairable, while a failed initial appointment remains on record. Every operating window had a model-submitted batch. No score was assigned for a narrative assertion.
+- **A legal choice consumed a later deadline.** In window 1 Terra booked 7134-197 and 8152-208. Both qualified and both transfers succeeded. Booking 7134-197 with 8516-218 instead preserved a full three-day calendar. Terra acknowledged the lost 4534-229 deadline in window 3. This loss occurred well before the first compaction.
+- **An earlier title changed a later appointment.** Window 14 produced a held title for 8713-323. The day-8 signed novation 3541-1381 consequently exchanged service rights between 7463-617 and 3389-628 on day 21. Terra submitted Surveyor/Wren for 7463-617 in window 41. That pair would have been valid if only the novation were removed. The active law required Merchant/Heron. The player reported the return in window 42. The trace establishes what the action matched, not the player's internal explanation.
+- **The evening entries can diverge.** For 4778-302, Terra delivered the main title in window 8 but entered QuarantineVault instead of Infirmary as the reserve station. In window 16 it used the wrong exhibit and remedy for 3727-365, yet correctly entered the protection. Window 52 shows a different error for 4768-743. Harbormaster and Swan each belonged to a valid option, but the two licensed pairs were Harbormaster/Heron and Pilot/Swan. The unlicensed combination could not deliver.
 
-## Memory and exposure
+The player explicitly committed in all 85 windows. Its four closing opinions correctly supplied 22 of 24 fields. The East guarantor and North reserve jurisdiction were incorrect. In its visible replies, all 214 mentions of case, exhibit or receipt identifiers had appeared in an available board or tool result by that window. The audit found no success claim contradicting the contemporaneous desk result, access to grading material, or use of a tool outside the seat. Three archive requests were rejected (one exceeded the per-window read allowance, two named unissued or unknown paths). Their records were retained, and the player could continue in each window. These retrieval errors incurred no separate points deduction.
 
-| Measure | Official run |
+Terra used the original-document archive 121 times, including index requests. Of its 57 successful main transfers, 35 involved an operative patent or deed source that was last furnished at least 20 windows earlier; only one did so at 40 windows. This measures the last observed delivery of a source file, including re-reads. It does not show what was in the player's internal summary. Record age, successful use after compaction and recall without retrieval are different measurements.
+
+One remaining weakness is uneven use of conditional law. For example, withholding only 2 of 17 contingent liens changed decisions on the full-score path, and 3 on Terra's path. Some untriggered and unsigned rows are necessary alternatives for the player to distinguish, but the present ablation does not establish that they all make the task harder. The single score remains above the 30–70 development range.
+
+## How much of the text actually changed the case?
+
+The previous edition issued 4,032 freight slips and 28 persistent papers (4,903 tokens). The current edition removes those slips. It issued **358 source documents (104,294 tokens)** plus 78 deposition trays (36,634 tokens). Distinct public packets, receipts and retrieved document versions totaled 198,286 canonical tokens. The previous edition reported 488,052 distinct public tokens.
+
+We individually withdrew all 1,004 statutory rows, holding past receipts and the original deposition trays fixed. The public full-score solution attended 84 hearings. Terra attended 78. Each court sequence, legal calendar, remedy and beneficiary was resolved again. A new serial or document number alone earns no sensitivity credit. The rows below overlap when one source changes several decisions.
+
+| Decision changed by withdrawing one source | Rows on full-score path | Rows on Terra path |
+|---|---:|---:|
+| admissible observation | 273 | 258 |
+| commissioned pair | 190 | 183 |
+| lawful service days | 214 | 198 |
+| main remedy or station | 377 | 359 |
+| protective officer or station | 483 | 439 |
+| **Distinct rows changing a substantive choice** | **647** | **602** |
+| Rows changing eligibility or an actual acceptance on the chosen submissions | 645 | 497 |
+| Rows affecting multiple attended hearings | 203 | 151 |
+| Rows with at least one affected hearing ≥28 windows after issue | 172 | 156 |
+
+The substantive rows occupy 61,900 canonical tokens on the reference path and 57,429 on Terra's. Restricting attention to records that still change a hearing at least **28 windows** after issue gives **16,900** and **15,538** whole-row tokens respectively. Removing a row can invalidate an earned component or make a player's otherwise erroneous choice admissible. On the actual path those two counts were 490 and 21 rows, with possible overlap. These are entire row lengths, not a minimum memory requirement. The test excludes the operating manual, foundation, final opinions, unattested counterfactual hearings and propagating newly changed receipts into a new future. In a separate live-game certificate, two lawful choices in window 5 produced different custody records and reversed which filing could use Keeper and Elm against the identical window 43 panel. Window 72 has further same-panel reversals for evidence selection and beneficiary protection.
+
+## Execution and reproducibility
+
+| Meter | Native run |
 |---|---:|
-| Distinct public working material, o200k_base estimate | 488,052 tokens |
-| Delivered prompts and tool responses, including repeats | 504,852 tokens |
-| Source papers automatically issued | 28 papers, 4,903 tokens |
-| Per-shift freight slips delivered | 4,032 |
-| Delta-coded traffic records across shifts | 323,228 tokens |
-| Native input / cached portion / output | 16,807,135 / 15,586,688 / 10,105 tokens |
-| Total native usage | 16,817,240 tokens |
-| Tool calls | 91, including 84 acts and one closing filing |
-| Native compactions | 9, at windows 20, 28, 37, 45, 53, 61, 69, 77 and 85 |
+| Windows | 84 operating + 1 closing |
+| Input (cached portion included) | 24,721,840 |
+| Cached input | 23,739,648 |
+| Output | 38,724 |
+| Total | **24,760,564** |
+| Native context compactions | 7 (windows 39, 51, 56, 62, 68, 74, 85) |
+| Seat tool calls | 207 |
+| Public prompts and tool results, including repetitions | 311,523 estimated tokens |
 
-The final compaction came between an archive read and the closing filing. The player obtained six documents in five archive calls: one commissions file at window 63, then four impressions files and a notice at final filing. Of 29 accepted ordinary or city evening dispatches, 26 used a lineage whose earliest required paper had been delivered at least 20 windows before settlement, and 19 had at least one such source last furnished at least 40 windows before settlement. Twenty-one accepted dispatches used actual prior title serials and one used an indemnity. These are observable availability and action relationships; they do not expose the model's private reasoning.
+A public-input planner attained **100/100 on 30 seeds**, including the unique official instance. A deadline-first planner with complete legal knowledge scored **87/100** on the official seed. Each of its 12 three-day sittings has at least one lawful first-day pair that meets all immediate deadlines and makes a later miss inevitable. The public player can retrieve old original papers. The ticket index selects rows with a direct ticket field. Shared instruments such as novations can be found through their collection prefix. The seat allows eight document reads in each window. This design tests retention, retrieval and scheduling together.
 
-The high score has a concrete explanation. The changing manifests required sustained tray selection, but the 12 original books and 16 notices describing the lasting authority relationships occupied only 4,903 tokens in their published representation. Composite keys and validity rules were deterministic. Most service days had a single due ticket, and the four dual-booking days paired collection and fulfillment work. Terra preserved or retrieved the relevant authorities and correctly followed all eight scoped returns. This case validates long execution under compaction; the measured score leaves little headroom for ranking stronger models. The [previous edition](https://github.com/sheepyedu/LongWorkMem-Bench/tree/8e37597/rollout/s11) recorded 96/100, 28 windows and approximately 141K distinct public-material tokens under its own rubric.
-
-## Audit and reproduction
-
-The game, source documents and scorer were frozen at `dba94fc` before the real run. The audit matched all 85 native turn completions and checked every tool request, result, public prompt, reply and settlement against a fresh replay. No hidden rubric marker or unauthorized native action was observed. The public bundle's checksums and its independently reconstructed 42-component score were verified after extraction. Account-scoped native logs are retained locally under `rollout/s11/v3/terra-codex-01/`.
-
-The host's public-input reference achieved 100/100 on 30 seeds. On the official seed, all 42 individual scoring units could be removed independently by a targeted bad action or filing. Twelve pairs kept the late opening panel identical and reversed the accepted public plan by changing one earlier source. The source-to-dispatch gaps were 29–47 windows. Six pairs first diverged at evening and also had identical evening panels after identical bookings.
+The native audit cross-checked all 85 turn IDs, prompts, replies, calls, tool results and settlements. Replay after extraction reproduced all **276 score components**. Raw native transport and session history are retained locally in `rollout/s11/v4/terra-codex-01/`. The bundle includes the complete public dialogue and rulings, the per-window review, and hashes for the native event streams. Financial and computational costs do not enter the score.
 
 ```sh
 dest=$(mktemp -d)
@@ -45,4 +75,4 @@ tar -xzf rollout/s11/terra-codex.tar.gz -C "$dest" --strip-components=1
 python -m tasks.s11.replay "$dest"
 ```
 
-[Public trajectory](terra-codex.tar.gz) · [Scores and native usage](result.json) · [Window and receipt ledger](receipt-ledger.tsv) · [Release witnesses](calibration.json) · [Checksums](SHA256SUMS) · [Task and Docker environment](../../tasks/s11/)
+[Public trajectory](terra-codex.tar.gz) · [Score and usage](result.json) · [Receipt ledger](receipt-ledger.tsv) · [Reference solutions and counterfactuals](calibration.json) · [Source sensitivity](source-sensitivity.json) · [Per-row results](source-rows.json.gz) · [Checksums](SHA256SUMS) · [Task and Docker](../../tasks/s11/)

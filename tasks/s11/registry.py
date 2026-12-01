@@ -1,39 +1,17 @@
-"""Public Grayhaven calendar and source material for the Clocktower registry edition."""
+"""Seeded civil sources. The calendar exports all pending filings before a sitting opens."""
 
-from dataclasses import dataclass
-from .world import PEOPLE, SITES, GRAPH, seeded, routes
+from collections import defaultdict
+from .world import PEOPLE, SITES, SEED, seeded
 
-EDITION = "grayhaven-four-dockets-3"
+EDITION = "grayhaven-contested-authorities-4"
 CASES = ("East-17", "West-17", "North-42", "Belfry-42")
-LANES = ("east", "west", "reef")
-FORMS = ("original", "duplicate")
-FLEETS = {
-    "pilot": ("Wren", "Heron"),
-    "freight": ("Elm", "Ash"),
-    "mail": ("Lark", "Swan"),
-}
-NAMES = ("East release", "West countersignature", "North recovery", "Belfry succession")
-OFFICES = ("Customs", "Drydock", "FerryTerminal", "Clocktower")
-LEAVES = ("crossindex", "impressions", "commissions")
-PRIMARY = ("appointment", "alignment", "transfer", "arrival")
-CIVIC = ("harbor-in", "harbor-out", "clock-in", "clock-out", "annul-in", "annul-out")
-STAGES = {
-    "crossindex": (1, 2, 3, 4),
-    "impressions": (5, 6, 7, 8),
-    "commissions": (9, 10, 11, 12),
-    "appointment": (9, 10, 11, 12),
-    "alignment": (14, 16, 18, 20),
-    "transfer": (23, 24, 26, 27),
-    "arrival": (30, 31, 32, 33),
-    "changed": (19, 21, 22, 25),
-    "exempt": (28, 29, 34, 35),
-    "bond": (13, 15, 17, 41),
-}
-CIVIC_DAYS = (36, 37, 38, 39, 40, 42)
-HANDOFF = ("appointment", "alignment", "transfer", "arrival", "changed", "exempt")
-FINAL_DAY = 42
-MAX_DAYS = 70
-FILING = "Closing register"
+SEATS = ("Quay", "Reed", "Bell", "Lock", "Crown", "Lamp")
+MOORINGS = ("white", "black", "red", "green", "blue", "gold")
+BOATS = ("Wren", "Elm", "Heron", "Swan", "Ash", "Lark")
+CIRCUITS = ("Upper Sound", "Lower Reach")
+MAX_DAYS = 42
+ACTIONS = ("release", "escrow", "remand", "exchange")
+STATES = ("open", "held", "passed")
 
 
 def clock(w):
@@ -41,274 +19,424 @@ def clock(w):
     return d, (d - 1) // 7 + 1, (d - 1) % 7 + 1, "morning" if w % 2 else "evening"
 
 
-@dataclass(frozen=True)
-class Ticket:
-    name: str
-    case: str
-    stage: str
-    day: int
-    tab: int
-    earlier: tuple = ()
-
-    def public(self, names):
-        return dict(
-            ticket=self.name,
-            docket=self.case,
-            service="review" if self.stage in ("changed", "exempt") else self.stage,
-            service_day=self.day,
-            index_alias=names[self.tab],
-            acceptable_titles=list(self.earlier),
-        )
-
-
-def code(rng, prefix):
-    return prefix + "-" + str(rng.randrange(100000, 999999))
-
-
-def sample(seed, case):
-    """Three independent public volumes. Only their composite keys identify a sheet."""
-    i = CASES.index(case)
-    rng = seeded(seed, "instruments-v3", case)
-    aliases = rng.sample(
-        [
-            "Ivory",
-            "Opal",
-            "Juniper",
-            "Cedar",
-            "Silver",
-            "Ochre",
-            "Reed",
-            "Pearl",
-            "Indigo",
-            "Quartz",
-            "Alder",
-            "Rush",
-        ],
-        6,
-    )
-    marks = rng.sample(
-        [
-            "broken arch",
-            "paired oar",
-            "three knots",
-            "crescent",
-            "twin bell",
-            "rail bar",
-            "wheel",
-            "four eyes",
-            "salt line",
-            "split lamp",
-            "crown",
-            "rope",
-        ],
-        6,
-    )
-    chairs = rng.sample(list(PEOPLE), 6)
-    reliefs = rng.sample([x for x in PEOPLE if x not in chairs], 6)
-    roots = []
-    prints = []
-    legal = []
-    authmark = code(rng, "FAC")
-    issue = code(rng, "OR")
-    for n in range(6):
-        lane = LANES[n // 2]
-        form = FORMS[n % 2]
-        leaf = code(rng, "L")
-        chair = chairs[n]
-        if i == 0 and n in (0, 1):
-            chair = "Surveyor"
-        deputy = reliefs[n] if reliefs[n] != chair else "Clerk"
-        press = marks[n]
-        cut = code(rng, "CUT")
-        folio = f"{17 if i < 2 else 42}-{n // 2 + 1}"
-        notch = ("wax", "linen")[n % 2] if i % 2 == 0 else ("linen", "wax")[n % 2]
-        roots.append(
-            dict(
-                alias=aliases[n],
-                folio=folio,
-                notch=notch,
-                copy_of=issue,
-                desk=OFFICES[i],
-                reference=code(rng, "IX"),
-            )
-        )
-        prints.append(
-            dict(
-                folio=folio,
-                notch=notch,
-                lane=lane,
-                form=form,
-                press=press,
-                cut=cut,
-                exhibit=leaf,
-                first_landing=OFFICES[i],
-                binder=case,
-            )
-        )
-        legal.append(
-            dict(
-                press=press,
-                lane=lane,
-                chair=chair,
-                deputy=deputy,
-                fleet=tuple(FLEETS)[(n + i) % 3],
-                home_berth=SITES[(2 * n + i) % 9],
-                endorsement=code(rng, "WAX"),
-                warrant=code(rng, "ORD"),
-            )
-        )
-    return dict(
-        aliases=aliases, roots=roots, prints=prints, legal=legal, facsimile=authmark
-    )
-
-
-def calendar(seed, books):
+def make_sources(seed=SEED):
+    rng = seeded(seed, EDITION)
+    docs = {}
+    release = {}
     jobs = []
+    serial = 0
 
-    def label(i, k):
-        if k in ("changed", "exempt"):
-            return ("copper-return", "silver-return")[(i + int(k == "exempt")) % 2]
-        return k
+    def ident(prefix):
+        nonlocal serial
+        serial += 1
+        return f"{prefix}-{rng.randrange(1000, 9999)}-{serial:03}"
 
-    changed = (1, 2, 5, 0)
-    for i, case in enumerate(CASES):
-        for k, ds in STAGES.items():
-            n = {
-                "changed": changed[i],
-                "exempt": changed[i] ^ 1,
-                "transfer": changed[i],
-                "arrival": changed[i] ^ 1,
-            }.get(k, (list(STAGES).index(k) + i) % 6)
-            prev = {
-                "transfer": ("alignment",),
-                "arrival": ("transfer",),
-                "changed": ("appointment",),
-                "exempt": ("alignment",),
-            }.get(k, ())
-            jobs.append(
-                Ticket(
-                    f"{case}/{label(i, k)}",
-                    case,
-                    k,
-                    ds[i],
-                    n,
-                    tuple(f"{case}/{x}" for x in prev),
+    def issue(day, case, section, row):
+        path = f"{case}/{section}/day-{day:02}"
+        docs.setdefault(path, {"path": path, "issued": day, "entries": []})[
+            "entries"
+        ].append(row)
+        release[path] = day
+        return row
+
+    # A rotation of civil seals is valid only under the previous incumbent and a second desk.
+    base_keys = {c: ident("die") for c in CASES}
+    tables = {}
+    for circuit in CIRCUITS:
+        people = rng.sample(list(PEOPLE), 6)
+        boats = rng.sample(list(BOATS), 6)
+        tables[circuit] = {
+            "benches": dict(zip(SEATS, people)),
+            "moorings": dict(zip(MOORINGS, boats)),
+        }
+    compacts = {f"{s}-{h}": {"bench": s, "mooring": h} for s in SEATS for h in MOORINGS}
+    # Compact labels are transferred legal rights, independent of the current incumbents.
+    names = rng.sample(
+        [
+            f"{a} {b}"
+            for a in (
+                "Ivory",
+                "Tide",
+                "Slate",
+                "Birch",
+                "Iron",
+                "Cedar",
+                "Opal",
+                "Coral",
+                "Amber",
+            )
+            for b in ("Bond", "Pass", "Indent", "Leave")
+        ],
+        36,
+    )
+    lookup = {k: n for k, n in zip(compacts, names)}
+    doctrines = {}
+    for c in CASES:
+        for label in ("common", "special"):
+            doctrines[c + "/" + label] = {
+                p + "/" + f: [rng.choice(ACTIONS), rng.choice(SITES)]
+                for p in STATES
+                for f in ("clear", "adverse")
+            }
+    docs["charter/foundations"] = {
+        "path": "charter/foundations",
+        "issued": 1,
+        "seals": base_keys,
+        "directories": tables,
+        "compacts": {lookup[k]: v for k, v in compacts.items()},
+        "remedies": doctrines,
+    }
+    release["charter/foundations"] = 1
+    key_history = [(0, dict(base_keys))]
+
+    def keys(day):
+        return next(v for d, v in reversed(key_history) if d <= day)
+
+    for w in range(1, 6):
+        d = 7 * w + 1
+        old = keys(d - 1)
+        new = dict(old)
+        for i, c in enumerate(CASES):
+            cos = CASES[(i + w) % 4] if w % 4 else CASES[(i + 1) % 4]
+            new[c] = ident("die")
+            for valid in rng.sample([True, False], 2):
+                issue(
+                    d,
+                    "Clocktower",
+                    "accessions",
+                    dict(
+                        desk=c,
+                        co_desk=cos,
+                        old_seal=old[c],
+                        co_seal=old[cos] if valid else ident("die"),
+                        new_seal=new[c] if valid else ident("die"),
+                    ),
                 )
-            )
-    for j, (name, day) in enumerate(zip(CIVIC, CIVIC_DAYS)):
-        i = (0, 1, 3, 2, 1, 0)[j]
-        prev = (f"{CASES[(i + 1) % 4]}/arrival", f"{CASES[i]}/{label(i, 'exempt')}")
-        if j % 2:
-            prev = ("City/" + CIVIC[j - 1], *prev)
-        jobs.append(Ticket("City/" + name, CASES[i], name, day, (2 * j + 1) % 6, prev))
-    return sorted(jobs, key=lambda x: (x.day, x.name))
+        key_history.append((d, new))
 
+    def signed(day, desk):
+        return {"desk": desk, "seal": keys(day)[desk]}
 
-def circulars(seed, books):
-    out = {}
-    for i, case in enumerate(CASES):
-        b = books[case]
-        rng = seeded(seed, "scope", case)
-        n = (1, 2, 5, 0)[i]
-        target = b["prints"][n]
-        effect = (
-            {"chair": "Porter", "deputy": "Harbormaster"},
-            {"fleet": "pilot", "home_berth": "Lighthouse"},
-            {"home_berth": "Clocktower", "endorsement": code(rng, "NTH")},
-            {
-                "chair": "Watchmaker",
-                "deputy": "Archivist",
-                "endorsement": code(rng, "CLK"),
-            },
-        )[i]
-        day = (13, 14, 15, 16)[i]
+    # Durable exchange ledger: overlapping terms and stays are evaluated at the requested date.
+    for w in range(6):
+        ds = w * 7 + 1
+        for ci, circuit in enumerate(CIRCUITS):
+            for group, labels in (("benches", SEATS), ("moorings", MOORINGS)):
+                pair = rng.sample(list(labels), 3)
+                for j in range(2):
+                    when = max(1, ds - 4 + j)
+                    c = CASES[(ci + w + j) % 4]
+                    rid = ident("exchange")
+                    issue(
+                        when,
+                        "Clocktower",
+                        "exchanges",
+                        dict(
+                            id=rid,
+                            circuit=circuit,
+                            register=group,
+                            exchange=pair[j : j + 2],
+                            term=[ds, 42 if j == 0 else min(ds + 9, 42)],
+                            **signed(when, c),
+                        ),
+                    )
+                    if w in (1, 3, 5) and j == 1:
+                        issue(
+                            ds,
+                            "Clocktower",
+                            "stays",
+                            dict(
+                                id=ident("stay"),
+                                suspend=rid,
+                                term=[ds + 1, ds + 3],
+                                **signed(ds, CASES[(ci + 1) % 4]),
+                            ),
+                        )
+        for i, c in enumerate(CASES):
+            d = max(1, ds - 3 + i % 2)
+            cells = rng.sample(list(doctrines[c + "/common"]), 3)
+            for n, cell in enumerate(cells):
+                issue(
+                    d,
+                    c,
+                    "remedy-riders",
+                    dict(
+                        id=ident("rider"),
+                        table=c + "/" + ("special" if n == 1 else "common"),
+                        cell=cell,
+                        ruling=[rng.choice(ACTIONS), rng.choice(SITES)],
+                        term=[ds, 42 if n < 2 else min(ds + 6, 42)],
+                        **signed(d, CASES[(i + w) % 4]),
+                    ),
+                )
 
-        def item(label, issued, lo, hi, where, effects, signed, priority):
-            return dict(
-                instrument=code(rng, label),
-                issued=issued,
-                effective=[lo, hi],
-                conditions=where,
-                replace=effects,
-                authentication=b["facsimile"] if signed else code(rng, "COPY"),
-                priority=priority,
-            )
-
-        scope = {"lane": target["lane"], "form": target["form"]}
-        out[case] = [
-            item(
-                "TEMP",
-                6 + i,
-                8 + i,
-                17 + i,
-                {"lane": target["lane"]},
-                {"fleet": "mail"},
-                True,
-                1,
-            ),
-            item("ORDER", day, day + 1, 63, scope, effect, True, 2),
-            item(
-                "PROOF",
-                day + 1,
-                day + 1,
-                70,
-                {"lane": target["lane"]},
-                {"chair": "Keeper", "deputy": "Foreman"},
-                False,
-                3,
-            ),
-            item("STAY", 30 + i, 32 + i, 34 + i, scope, {"fleet": "freight"}, True, 4),
+    def make_block(number, start, length, mode):
+        # Three constrained matching problems. Each has a full calendar but local earliest-deadline
+        # tie breaking or greedy resource assignment can eliminate later hearings.
+        layouts = [
+            [
+                (0, 0, [(0, 0), (2, 2)]),
+                (0, 1, [(0, 1)]),
+                (0, 2, [(0, 0)]),
+                (1, 1, [(1, 0)]),
+                (1, 2, [(1, 1), (2, 0)]),
+                (2, 2, [(0, 2)]),
+            ],
+            [
+                (0, 0, [(0, 0), (2, 2)]),
+                (0, 1, [(0, 0)]),
+                (0, 2, [(1, 1)]),
+                (1, 1, [(0, 1)]),
+                (1, 2, [(1, 0), (2, 1)]),
+                (2, 2, [(0, 2)]),
+            ],
+            [
+                (0, 0, [(1, 1)]),
+                (0, 1, [(0, 0)]),
+                (0, 2, [(2, 2)]),
+                (1, 1, [(2, 1)]),
+                (1, 2, [(0, 0), (1, 2)]),
+                (2, 2, [(2, 2)]),
+            ],
         ]
-    return out
-
-
-def effective(book, notices, alias, day):
-    root = next(x for x in book["roots"] if x["alias"] == alias)
-    p = next(
-        x
-        for x in book["prints"]
-        if (x["notch"], x["folio"]) == (root["notch"], root["folio"])
-    )
-    base = next(
-        x for x in book["legal"] if (x["press"], x["lane"]) == (p["press"], p["lane"])
-    )
-    mandate = dict(base)
-    applicable = [
-        x
-        for x in notices
-        if x["authentication"] == book["facsimile"]
-        and x["issued"] <= day
-        and x["effective"][0] <= day <= x["effective"][1]
-        and all(p[k] == v for k, v in x["conditions"].items())
-    ]
-    for x in sorted(applicable, key=lambda x: x["priority"]):
-        mandate.update(x["replace"])
-        mandate["warrant"] = x["instrument"]
-    return root, p, mandate
-
-
-def packet(case, kind, book):
-    rows = book[
-        {"crossindex": "roots", "impressions": "prints", "commissions": "legal"}[kind]
-    ]
-    return dict(
-        path=f"{case}/{kind}",
-        edition="signed-1",
-        desk=OFFICES[CASES.index(case)],
-        authentication_master=book["facsimile"] if kind == "impressions" else None,
-        rows=rows,
-    )
-
-
-def petitions(books, notices):
-    result = {}
-    for i, case in enumerate(CASES):
-        n = (1, 3, 5, 1)[i]
-        alias = books[case]["aliases"][n]
-        result[case] = dict(
-            alias=alias,
-            as_of=29 + i,
-            claim=notices[case][1]["instrument"],
-            question="Was the claimed instrument the governing warrant on the petition date? File uphold or set-aside, the impressions exhibit and lane/form.",
+        specs = (
+            layouts[mode]
+            if length == 3
+            else [(0, 0, [(0, 0), (1, 1)]), (0, 0, [(0, 0)])]
         )
-    return result
+        seats = rng.sample(list(SEATS), 3)
+        hulls = rng.sample(list(MOORINGS), 3)
+        # Dockets stay distinct in every planted pair; re-labeling hides template positions.
+        order = rng.sample(list(CASES), 4)
+        circuit = CIRCUITS[(number // 2 + mode) % 2]
+        for ix, (early, late, pairs) in enumerate(specs):
+            case = order[(0, 1, 2, 3, 0, 1)[ix]]
+            key = ident("memorial")
+            form = rng.choice(("original", "counterpart", "appeal"))
+            ward = rng.choice(("inner", "outer", "exchange"))
+            init = max(1, start - rng.randint(13, 32))
+            d1 = max(init, start - rng.randint(8, 13))
+            d2 = max(d1, start - rng.randint(3, 7))
+            d3 = max(d2, start - 1)
+            ixcase = CASES.index(case)
+            sponsor = CASES[(ixcase + 1) % 4]
+            seq = [lookup[seats[a] + "-" + hulls[b]] for a, b in pairs]
+            earlier = [j for j in jobs if j["block"] < number and j["case"] != case]
+            ancestor = rng.choice(earlier[-24:])["ticket"] if earlier else None
+            alias = ident("counterfoil")
+            root = ident("patent")
+            header = dict(
+                ticket=key,
+                case=case,
+                form=form,
+                ward=ward,
+                circuit=circuit,
+                block=number,
+                start=start,
+                end=start + length - 1,
+            )
+            jobs.append(header)
+            origin = dict(
+                id=root,
+                ticket=key,
+                form=form,
+                ward=ward,
+                circuit=circuit,
+                standing=alias,
+                sampling=rng.choice(("first sworn", "last sworn")),
+                licences=[rng.choice(names)],
+                interval=[0, length - 1],
+                review_seat=rng.choice(SEATS),
+                remedy=case + "/common",
+                predecessor=ancestor,
+                surety=ident("escrow"),
+                issuer=case,
+                co_desk=sponsor,
+            )
+            issue(init, case, "patents", origin)
+            parent = root
+
+            def instrument(
+                when, patch, legit=True, where=None, until=42, parent_override=None
+            ):
+                nonlocal parent
+                rec = dict(
+                    id=ident("deed"),
+                    ticket=key,
+                    parent=parent if parent_override is None else parent_override,
+                    scope=where
+                    if where is not None
+                    else {rng.choice(("form", "ward", "circuit")): None},
+                    term=[when, until],
+                    patch=patch,
+                    co_desk=sponsor,
+                    co_seal=keys(when)[sponsor] if legit else ident("die"),
+                    **signed(when, case),
+                )
+                for k in rec["scope"]:
+                    if rec["scope"][k] is None:
+                        rec["scope"][k] = header[k]
+                issue(when, case, "deeds", rec)
+                return rec["id"]
+
+            # Shadow registrations have the right dates but a wrong co-signature or restricted lineage.
+            first = instrument(
+                d1, {"principal": seq[0], "interval": [early, length - 1]}
+            )
+            parent = first
+            if ix % 2 == 0:
+                instrument(
+                    d2,
+                    {"principal": rng.choice(names), "review_seat": rng.choice(SEATS)},
+                    False,
+                )
+            second = instrument(
+                d2, {"last": late, "relief": seq[1:], "review_seat": rng.choice(SEATS)}
+            )
+            parent = second
+            if ix % 2:
+                instrument(
+                    d3,
+                    {"principal": rng.choice(names)},
+                    where={
+                        "form": next(
+                            f
+                            for f in ("original", "counterpart", "appeal")
+                            if f != form
+                        )
+                    },
+                )
+            third = instrument(
+                d3,
+                {
+                    "remedy": CASES[(ixcase + number) % 4]
+                    + "/"
+                    + ("special" if ix % 2 else "common"),
+                    "predecessor": ancestor,
+                    "surety": ident("escrow"),
+                },
+            )
+            parent = third
+            # An expired stay reverts to its named parent; a filed but unadopted sibling cannot displace it.
+            if start > 8 and ix % 2 == 0:
+                instrument(d3, {"principal": rng.choice(names)}, until=start - 1)
+            else:
+                instrument(d3, {"review_seat": rng.choice(SEATS)}, parent_override=root)
+
+    for w in range(6):
+        for k, (off, length) in enumerate(((0, 3), (3, 3), (6, 1))):
+            make_block(3 * w + k, 1 + w * 7 + off, length, (w + k) % 3)
+    # Adverse interests are independent legal undertakings; vesting of the older title fixes a
+    # separate date for the guarantor and reserve jurisdiction. They do not duplicate dispatch.
+    for j in jobs:
+        case = j["case"]
+        start = j["start"]
+        i = CASES.index(case)
+        origin = max(1, start - rng.randint(10, 34))
+        clauses = {}
+        for state in STATES:
+            clauses[state] = dict(
+                vesting=rng.choice(("hearing", "title date")),
+                bench=rng.choice(SEATS),
+                circuit=rng.choice(CIRCUITS),
+                remedy=CASES[(i + rng.randint(1, 3)) % 4]
+                + "/"
+                + rng.choice(("common", "special")),
+                test=rng.choice(("as sworn", "opposite finding")),
+            )
+        ref = ident("settlement")
+        issue(
+            origin,
+            case,
+            "undertakings",
+            dict(id=ref, ticket=j["ticket"], terms=clauses, trustee=CASES[(i + 1) % 4]),
+        )
+        for version in [0, 1, 2] if (i + j["block"]) % 3 == 0 else [0, 1]:
+            d = max(origin, start - (9, 4, 1)[version])
+            co = CASES[(i + 1) % 4]
+            if version == 0:
+                states = list(STATES) if j["block"] % 3 else ["open", "held"]
+                patch = {"bench": rng.choice(SEATS), "circuit": rng.choice(CIRCUITS)}
+            elif version == 1:
+                states = list(STATES) if j["block"] % 4 == 0 else ["held", "passed"]
+                patch = {
+                    "remedy": CASES[(i + 2) % 4]
+                    + "/"
+                    + rng.choice(("common", "special")),
+                    "test": rng.choice(("as sworn", "opposite finding")),
+                }
+            else:
+                states = [STATES[(i + j["block"]) % 3]]
+                patch = {"vesting": "title date"}
+            issue(
+                d,
+                case,
+                "beneficiary-riders",
+                dict(
+                    id=ident("codicil"),
+                    statute=ref,
+                    ticket=j["ticket"],
+                    states=states,
+                    clock="title date"
+                    if (i + j["block"] + version) % 5 == 0
+                    else "hearing",
+                    term=[max(1, d - rng.randrange(3)), 42],
+                    patch=patch,
+                    **signed(d, case if version == 2 and i % 2 else co),
+                ),
+            )
+    # Cross-case settlement. A past retained or passed title can novate a later service concession.
+    # Swapping the complete service paragraph preserves the feasibility of the entire sitting.
+    for block in range(1, 18):
+        current = [j for j in jobs if j["block"] == block]
+        start = current[0]["start"]
+        end = current[0]["end"]
+        earlier = [j for j in jobs if j["block"] < block and j["end"] <= start - 1]
+        for n in range(2 if len(current) > 2 else 1):
+            left = current[n]
+            right = current[-2 + n] if len(current) > 2 else current[1]
+            if left["case"] == right["case"]:
+                right = next(j for j in reversed(current) if j["case"] != left["case"])
+            origin = rng.choice(earlier[: max(1, len(earlier) // 2)])
+            d = max(1, start - rng.randint(4, 15))
+            issuer = origin["case"]
+            issue(
+                d,
+                "Clocktower",
+                "novations",
+                dict(
+                    id=ident("novation"),
+                    sitting=block,
+                    between=[left["ticket"], right["ticket"]],
+                    predecessor=origin["ticket"],
+                    on_custody=("held", "passed")[(block + n) % 2],
+                    require_reserve=bool(n),
+                    term=[start, end],
+                    **signed(d, issuer),
+                ),
+            )
+        origin = rng.choice(earlier)
+        d = max(1, start - rng.randint(4, 13))
+        labels = SEATS if block % 2 else MOORINGS
+        issue(
+            d,
+            "Clocktower",
+            "liens",
+            dict(
+                id=ident("lien"),
+                circuit=current[0]["circuit"],
+                register="benches" if block % 2 else "moorings",
+                exchange=rng.sample(list(labels), 2),
+                predecessor=origin["ticket"],
+                on_custody=("held", "passed")[block % 2],
+                term=[start, min(42, end + (2 if block % 3 else 7))],
+                **signed(d, origin["case"]),
+            ),
+        )
+    return docs, release, jobs
+
+
+def public_jobs(jobs, day):
+    return sorted(
+        (j for j in jobs if j["start"] <= day <= j["end"]), key=lambda j: j["ticket"]
+    )

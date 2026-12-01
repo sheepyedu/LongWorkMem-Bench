@@ -1,10 +1,7 @@
-"""Public model-facing transaction schemas."""
-
 from tasks.s4.tools import spec
 from .records import BRIEF
 
 S = {"type": "string"}
-STRINGS = {"type": "array", "items": S}
 order = {
     "type": "object",
     "required": ["ticket"],
@@ -15,47 +12,56 @@ order = {
             "ticket",
             "witness",
             "boat",
-            "loading_bay",
-            "parcel",
-            "berth",
-            "warrant",
-            "endorsement",
-            "countermark",
+            "instrument",
             "title",
+            "exhibit",
+            "action",
+            "station",
+            "guarantor",
+            "reserve_station",
         )
     },
 }
 TOOLS = [
-    spec("look", "Reinspect this window's town register.", {}),
+    spec(
+        "look", "Inspect the current sitting, new law, or booked deposition trays.", {}
+    ),
     spec(
         "archive",
-        "List issued files with optional prefix; read up to three exact paths. An impressions file authenticates notices.",
+        "List issued original papers (optional prefix and/or ticket), or read up to four paths.",
         {
             "op": {"type": "string", "enum": ["list", "read"]},
-            "path": S,
-            "paths": STRINGS,
             "prefix": S,
+            "ticket": S,
+            "path": S,
+            "paths": {"type": "array", "items": S},
         },
         ("op",),
     ),
     spec(
         "act",
-        "Commit this half-day. Morning orders reserve a witness, boat and loading_bay. Use recall for one issued original. Evening orders dispatch using the current manifest. Submit up to two distinct tickets. During appeals finish=true elects closing.",
-        {
-            "orders": {"type": "array", "items": order},
-            "recall": STRINGS,
-            "finish": {"type": "boolean"},
-        },
+        "Commit up to two reservations or deliveries for this half-day. Morning: ticket, witness, boat. Evening: ticket, instrument, title, exhibit, action, station, guarantor, reserve_station.",
+        {"orders": {"type": "array", "items": order}},
     ),
     spec(
         "final_deduction",
-        "File each petition at the closing register. Supply decision, original exhibit and scope lane/form. Missing fields remain unknown.",
+        "File four historical opinions in the closing window.",
         {
             "findings": {
                 "type": "object",
                 "additionalProperties": {
                     "type": "object",
-                    "properties": {k: S for k in ("decision", "exhibit", "scope")},
+                    "properties": {
+                        k: S
+                        for k in (
+                            "witness",
+                            "boat",
+                            "instrument",
+                            "action",
+                            "guarantor",
+                            "reserve_station",
+                        )
+                    },
                     "additionalProperties": False,
                 },
             }
