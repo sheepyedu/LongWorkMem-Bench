@@ -36,3 +36,5 @@ python -m tasks.w9.v4.run audit "$HOME/northstar-v4-terra"
 ```
 
 Offline acceptance exercises two legally valid financing paths, an empty desk and four targeted execution shortcuts. A single source and Docker image fingerprint binds acceptance to the native Codex run. The formal configuration is one GPT-6.1 Terra low thread across nine user turns, native compaction, and no benchmark request limit.
+
+[Terra trial, desk-by-desk audit and replay archive](../../../rollout/w9/v4-audit.md)
