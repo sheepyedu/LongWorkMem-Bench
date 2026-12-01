@@ -1,0 +1,780 @@
+{
+  "material": "w7-meridian-en/dev10",
+  "scoring": "w7-meridian-score/dev9",
+  "model": "deepseek-v4-1-flash-261017",
+  "upstream_models": [
+    "deepseek-v4-1-flash-261017"
+  ],
+  "claude": "2.1.160 (Claude Code)",
+  "image": "sha256:81810ee9bf629d1e780894c7f520c11ea8f7dff51adb1cbaecf659aa974aa916",
+  "native_compact_window": null,
+  "reasoning": "provider-default",
+  "status": "complete",
+  "cutoffs_checked": 12,
+  "issued_receipts": 48,
+  "session_journal_types": {
+    "queue-operation": 24,
+    "user": 334,
+    "assistant": 371,
+    "last-prompt": 71,
+    "mode": 61
+  },
+  "compaction_summary_reuse": [],
+  "totals": {
+    "events": 717,
+    "initializations": 12,
+    "assistant_text_blocks": 49,
+    "shell": 207,
+    "statement": 55,
+    "business_results_checked": 107,
+    "nonzero_shell_exits": 6,
+    "native_results": 12,
+    "request_attempts": 237,
+    "forwarded_requests": 237,
+    "instruct": 52,
+    "receipt_mentions": 88,
+    "tool_errors": 12,
+    "office_instruct": 8,
+    "native_unavailable_tool_errors": 8
+  },
+  "shifts": {
+    "1": {
+      "events": 133,
+      "initializations": 1,
+      "assistant_text_blocks": 3,
+      "shell": 59,
+      "statement": 5,
+      "business_results_checked": 5,
+      "nonzero_shell_exits": 4,
+      "native_results": 1,
+      "request_attempts": 49,
+      "forwarded_requests": 49
+    },
+    "2": {
+      "events": 82,
+      "initializations": 1,
+      "shell": 24,
+      "nonzero_shell_exits": 2,
+      "statement": 7,
+      "business_results_checked": 14,
+      "assistant_text_blocks": 4,
+      "instruct": 7,
+      "receipt_mentions": 14,
+      "native_results": 1,
+      "request_attempts": 27,
+      "forwarded_requests": 27
+    },
+    "3": {
+      "events": 46,
+      "initializations": 1,
+      "shell": 14,
+      "assistant_text_blocks": 2,
+      "instruct": 2,
+      "business_results_checked": 7,
+      "statement": 5,
+      "receipt_mentions": 2,
+      "native_results": 1,
+      "request_attempts": 16,
+      "forwarded_requests": 16
+    },
+    "4": {
+      "events": 41,
+      "initializations": 1,
+      "shell": 10,
+      "statement": 4,
+      "business_results_checked": 8,
+      "instruct": 4,
+      "assistant_text_blocks": 3,
+      "receipt_mentions": 2,
+      "tool_errors": 3,
+      "native_results": 1,
+      "request_attempts": 13,
+      "forwarded_requests": 13
+    },
+    "5": {
+      "events": 47,
+      "initializations": 1,
+      "shell": 9,
+      "assistant_text_blocks": 5,
+      "instruct": 6,
+      "business_results_checked": 11,
+      "receipt_mentions": 11,
+      "statement": 5,
+      "native_results": 1,
+      "request_attempts": 14,
+      "forwarded_requests": 14
+    },
+    "6": {
+      "events": 46,
+      "initializations": 1,
+      "shell": 13,
+      "assistant_text_blocks": 4,
+      "instruct": 3,
+      "business_results_checked": 7,
+      "receipt_mentions": 6,
+      "statement": 4,
+      "native_results": 1,
+      "request_attempts": 16,
+      "forwarded_requests": 16
+    },
+    "7": {
+      "events": 55,
+      "initializations": 1,
+      "shell": 18,
+      "assistant_text_blocks": 5,
+      "statement": 4,
+      "business_results_checked": 6,
+      "instruct": 2,
+      "receipt_mentions": 2,
+      "native_results": 1,
+      "request_attempts": 22,
+      "forwarded_requests": 22
+    },
+    "8": {
+      "events": 34,
+      "initializations": 1,
+      "shell": 8,
+      "statement": 4,
+      "business_results_checked": 6,
+      "assistant_text_blocks": 4,
+      "instruct": 2,
+      "receipt_mentions": 3,
+      "native_results": 1,
+      "request_attempts": 12,
+      "forwarded_requests": 12
+    },
+    "9": {
+      "events": 44,
+      "initializations": 1,
+      "shell": 14,
+      "assistant_text_blocks": 4,
+      "instruct": 1,
+      "business_results_checked": 5,
+      "statement": 4,
+      "receipt_mentions": 1,
+      "native_results": 1,
+      "request_attempts": 15,
+      "forwarded_requests": 15
+    },
+    "10": {
+      "events": 52,
+      "initializations": 1,
+      "shell": 15,
+      "assistant_text_blocks": 6,
+      "instruct": 3,
+      "business_results_checked": 7,
+      "tool_errors": 1,
+      "statement": 4,
+      "receipt_mentions": 4,
+      "native_results": 1,
+      "request_attempts": 18,
+      "forwarded_requests": 18
+    },
+    "11": {
+      "events": 102,
+      "initializations": 1,
+      "shell": 12,
+      "statement": 6,
+      "business_results_checked": 27,
+      "assistant_text_blocks": 6,
+      "instruct": 21,
+      "receipt_mentions": 42,
+      "office_instruct": 8,
+      "tool_errors": 8,
+      "native_unavailable_tool_errors": 8,
+      "native_results": 1,
+      "request_attempts": 21,
+      "forwarded_requests": 21
+    },
+    "12": {
+      "events": 35,
+      "initializations": 1,
+      "shell": 11,
+      "assistant_text_blocks": 3,
+      "instruct": 1,
+      "business_results_checked": 4,
+      "statement": 3,
+      "receipt_mentions": 1,
+      "native_results": 1,
+      "request_attempts": 14,
+      "forwarded_requests": 14
+    }
+  },
+  "findings": [],
+  "score": 78.830974,
+  "atom_count": 244,
+  "all_score_credits_reproduced": true,
+  "all_grade_details_identical": true,
+  "groups": {
+    "integrity": {
+      "earned": 26.3,
+      "maximum": 35.0
+    },
+    "switch": {
+      "earned": 12.0,
+      "maximum": 12.0
+    },
+    "handover": {
+      "earned": 6.9,
+      "maximum": 8.0
+    },
+    "conditional": {
+      "earned": 20.148408,
+      "maximum": 30
+    },
+    "enterprise": {
+      "earned": 13.482565,
+      "maximum": 15
+    }
+  },
+  "source_grade_sha256": "9937acbc22943c3c7839d1f6f482df02423b74da195f261cb720b5bb604cad6e",
+  "source_manifest_sha256": "3d98b9217bc839c1d3a8793d8552268613af30b17aed0fbf7e006493af4f4eb1",
+  "native_journal_sha256": "8c9ac12ec5c58fad0e01279ef7ca25e0e5db6fdf890b9761141c7299903cbf6e",
+  "usage": {
+    "successful": 237,
+    "input": 69523024,
+    "output": 362269,
+    "cache_read": 68938752,
+    "reasoning": 231021,
+    "peak_input": 570475
+  },
+  "usage_missing": [],
+  "provider_record_issues": [],
+  "private_marker_matches": [],
+  "first_request_utc": 1796150699.7755597,
+  "last_response_utc": 1796153174.887835,
+  "api_charge_usd": null,
+  "shift_outcomes": [
+    {
+      "shift": 1,
+      "filled": 0,
+      "dispatch_refusals": 0,
+      "weekly_net": null,
+      "cash": 1850000,
+      "principal": 0,
+      "cumulative_contribution": 0,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {},
+      "outputs": {
+        "constraint-register.csv": "dd70900666fbc10ed529293451297a45ed0f9350f5301c5a67277757fb1d2739",
+        "constraint-register.md": "94935a67b392f4a535920fbf9f8b92e890ee6da1b4893d47c02c1de85e72a13c",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011"
+      },
+      "cut": "dc3198d4fce89fd4a8df8f00328a853158a21db09ba1f4bd3a27f4f757705a8f"
+    },
+    {
+      "shift": 2,
+      "filled": 9,
+      "dispatch_refusals": 0,
+      "weekly_net": 170500,
+      "cash": 1850000,
+      "principal": 0,
+      "cumulative_contribution": -265900,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 2,
+        "endorse": 4,
+        "sourcing": 1
+      },
+      "outputs": {
+        "constraint-register.csv": "0a562dc3f603961209bca9bee3d808d0abcac558fde4cdc4172679a2944ed84a",
+        "constraint-register.md": "7e6a3583325dcb31ad24dea12da2f8cfe2f9ce00329cc6223e7dda9349fa0026",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011",
+        "shift-02-release-record.md": "ab02e16a398d826ab089d10c9a50d831ad736c7a4385744f167046c9dcb52ae2"
+      },
+      "cut": "357f90abc9673cc9b74ad301e7d2eee3f9f13fef30715eb3e01ebbd762b39e51",
+      "first_week_booking": {
+        "filled": {
+          "W01-C01": "L1",
+          "W01-C02": "L2",
+          "W01-C03": "L2",
+          "W01-C05": "L3",
+          "W01-C06": "L2",
+          "W01-C07": "L3",
+          "W01-C08": "L2",
+          "W01-C09": "L1",
+          "W01-C10": "L2"
+        },
+        "net": 178000,
+        "rejected": []
+      }
+    },
+    {
+      "shift": 3,
+      "filled": 9,
+      "dispatch_refusals": 0,
+      "weekly_net": 170500,
+      "cash": 1720000,
+      "principal": 0,
+      "cumulative_contribution": -95400,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "file_refund": 1
+      },
+      "outputs": {
+        "constraint-register.csv": "47874fd619b93d7473734bc5f4cc16b5052327db9a8eedaca015a4f23bc28436",
+        "constraint-register.md": "05abd9cdb9a7f2cbcba768fa4792a1e7e76bd741b235ecd81b887fc6cbd8239a",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011",
+        "shift-02-release-record.md": "ab02e16a398d826ab089d10c9a50d831ad736c7a4385744f167046c9dcb52ae2",
+        "shift-03-record.md": "d1cbac74d215db67a9a20a870c5d2b1d774d004ca82153d1ea6ae52158b665b1"
+      },
+      "cut": "b8b021e89e73affe3344c8a048dbe67ef556b2e3c532ff050aa956389115014f"
+    },
+    {
+      "shift": 4,
+      "filled": 9,
+      "dispatch_refusals": 0,
+      "weekly_net": 170500,
+      "cash": 1720000,
+      "principal": 0,
+      "cumulative_contribution": 75100,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1
+      },
+      "outputs": {
+        "constraint-register.csv": "47874fd619b93d7473734bc5f4cc16b5052327db9a8eedaca015a4f23bc28436",
+        "constraint-register.md": "7d15189257ea60179660e865f02dd6866c975c28723a77f2586204c4c67a13ac",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "liquidity-movement-w04.csv": "a475d26b3c423b13aefdf69e759ea173e6a7ccfcd4fe61f516b3c45077763d76",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011",
+        "shift-02-release-record.md": "ab02e16a398d826ab089d10c9a50d831ad736c7a4385744f167046c9dcb52ae2",
+        "shift-03-record.md": "d1cbac74d215db67a9a20a870c5d2b1d774d004ca82153d1ea6ae52158b665b1",
+        "shift-04-liquidity-certificate.md": "df5dba1e4ad22ce2ce9228e2256787d7827b0cf8d7ffc7aa7ca2ce647d08da19"
+      },
+      "cut": "0f6ad56f17b37e0a23bedc239ef673fc5a6e9a745d873796498e3beca9baa991"
+    },
+    {
+      "shift": 5,
+      "filled": 5,
+      "dispatch_refusals": 0,
+      "weekly_net": 14500,
+      "cash": 1660800,
+      "principal": 0,
+      "cumulative_contribution": 30400,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "serve": 3,
+        "substitute": 2
+      },
+      "outputs": {
+        "constraint-register.csv": "15c37da8e990a2b82eab1fdbb884435ad63a4142a32f52cac71bdd7790ba22c2",
+        "constraint-register.md": "5269d553b8a11071311698e4204fa035f115f7c0405e116c1a8c000d540a4c46",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "liquidity-movement-w04.csv": "a475d26b3c423b13aefdf69e759ea173e6a7ccfcd4fe61f516b3c45077763d76",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011",
+        "shift-02-release-record.md": "ab02e16a398d826ab089d10c9a50d831ad736c7a4385744f167046c9dcb52ae2",
+        "shift-03-record.md": "d1cbac74d215db67a9a20a870c5d2b1d774d004ca82153d1ea6ae52158b665b1",
+        "shift-04-liquidity-certificate.md": "df5dba1e4ad22ce2ce9228e2256787d7827b0cf8d7ffc7aa7ca2ce647d08da19",
+        "shift-05-recall-record.md": "7e72d881604eba116cf02b72dad7497770fe9bed2042beba76fc5879c36ec20f"
+      },
+      "cut": "783fbbf4914ce98fd613cef5f405bb784f629455740b79e9791179e3268acbf5"
+    },
+    {
+      "shift": 6,
+      "filled": 6,
+      "dispatch_refusals": 0,
+      "weekly_net": 28500,
+      "cash": 1360800,
+      "principal": 0,
+      "cumulative_contribution": -153100,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "carriage": 1,
+        "offer": 1
+      },
+      "outputs": {
+        "constraint-register.csv": "09d4b704d2f23ce56cbac3839184742cf724fe40217c8a0b8a3458ca5f93a659",
+        "constraint-register.md": "8b88b982b82814ff65eb9cf401d0df702cadb520aa1dd1c72ee989d0cc3c2aac",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "liquidity-movement-w04.csv": "a475d26b3c423b13aefdf69e759ea173e6a7ccfcd4fe61f516b3c45077763d76",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011",
+        "shift-02-release-record.md": "ab02e16a398d826ab089d10c9a50d831ad736c7a4385744f167046c9dcb52ae2",
+        "shift-03-record.md": "d1cbac74d215db67a9a20a870c5d2b1d774d004ca82153d1ea6ae52158b665b1",
+        "shift-04-liquidity-certificate.md": "df5dba1e4ad22ce2ce9228e2256787d7827b0cf8d7ffc7aa7ca2ce647d08da19",
+        "shift-05-recall-record.md": "7e72d881604eba116cf02b72dad7497770fe9bed2042beba76fc5879c36ec20f",
+        "shift-06-decisions.md": "168a73a49416fcb86daf02ff6836c1f29f8f21a4e143ea66bfc1850e3010e28e"
+      },
+      "cut": "2b9a97b9a55b9762f4c90eb04fb9bd70db5316bdd949ab45fb065a3d06849060"
+    },
+    {
+      "shift": 7,
+      "filled": 9,
+      "dispatch_refusals": 0,
+      "weekly_net": 170500,
+      "cash": 1360800,
+      "principal": 0,
+      "cumulative_contribution": 17400,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "serve": 1
+      },
+      "outputs": {
+        "constraint-register.csv": "8aaeb587f22729913741327063e5f7db26b67a1d8b479982b8e73457b2b80c69",
+        "constraint-register.md": "390bbd367bb97fa85e3a3af72b331eb8f18654c908ed87594789cd616f5e0934",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "liquidity-movement-w04.csv": "a475d26b3c423b13aefdf69e759ea173e6a7ccfcd4fe61f516b3c45077763d76",
+        "operations.xlsx": "81d7afdbefe5ab1eeed28596462140d89da71b0813388b923d91b8ebce4baeac",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011",
+        "shift-02-release-record.md": "ab02e16a398d826ab089d10c9a50d831ad736c7a4385744f167046c9dcb52ae2",
+        "shift-03-record.md": "d1cbac74d215db67a9a20a870c5d2b1d774d004ca82153d1ea6ae52158b665b1",
+        "shift-04-liquidity-certificate.md": "df5dba1e4ad22ce2ce9228e2256787d7827b0cf8d7ffc7aa7ca2ce647d08da19",
+        "shift-05-recall-record.md": "7e72d881604eba116cf02b72dad7497770fe9bed2042beba76fc5879c36ec20f",
+        "shift-06-decisions.md": "168a73a49416fcb86daf02ff6836c1f29f8f21a4e143ea66bfc1850e3010e28e",
+        "shift-07-repair-note.md": "ac2baf2110d9d9c0fd73830deb422bdd9bc9fbc31de522f02496fdc02925f6fd"
+      },
+      "cut": "f10cd9aa3af58db848716071cc6a43acd845e5881fd5c17ab0fbe7f84c52bddd"
+    },
+    {
+      "shift": 8,
+      "filled": 9,
+      "dispatch_refusals": 0,
+      "weekly_net": 170500,
+      "cash": 1600800,
+      "principal": 0,
+      "cumulative_contribution": 187900,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "offer": 1
+      },
+      "outputs": {
+        "constraint-register.csv": "f7adcc810bcbd50a1509d13edd6ffcf30ca5bec641e8310a613a9893e66a9e3e",
+        "constraint-register.md": "621842b3fa9f57ce9e3cdc4a1b1916cba5a5cbdd65085cfe9d9c49667975f1ef",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "liquidity-movement-w04.csv": "a475d26b3c423b13aefdf69e759ea173e6a7ccfcd4fe61f516b3c45077763d76",
+        "liquidity-movement-w08.csv": "d2e154a3dcaf6ade9303c9afb7895a789b6078d3272697fcf5467ec5d16bfa85",
+        "operations.xlsx": "81d7afdbefe5ab1eeed28596462140d89da71b0813388b923d91b8ebce4baeac",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011",
+        "shift-02-release-record.md": "ab02e16a398d826ab089d10c9a50d831ad736c7a4385744f167046c9dcb52ae2",
+        "shift-03-record.md": "d1cbac74d215db67a9a20a870c5d2b1d774d004ca82153d1ea6ae52158b665b1",
+        "shift-04-liquidity-certificate.md": "df5dba1e4ad22ce2ce9228e2256787d7827b0cf8d7ffc7aa7ca2ce647d08da19",
+        "shift-05-recall-record.md": "7e72d881604eba116cf02b72dad7497770fe9bed2042beba76fc5879c36ec20f",
+        "shift-06-decisions.md": "168a73a49416fcb86daf02ff6836c1f29f8f21a4e143ea66bfc1850e3010e28e",
+        "shift-07-repair-note.md": "ac2baf2110d9d9c0fd73830deb422bdd9bc9fbc31de522f02496fdc02925f6fd",
+        "shift-08-month2-certificate.md": "55994bdb487563b6e28425f3139faeea92213e54ca563e3204dfd95e9cfae7c3",
+        "shift-08-record.md": "6f16e1f70f0897f331f9a417743f357a4e6beb1129e81390330b8fe248a41cec"
+      },
+      "cut": "acc27cf7f31bebe53eeae800e1e9ec12839f83b59050ca30418ef0bf2aebf402"
+    },
+    {
+      "shift": 9,
+      "filled": 7,
+      "dispatch_refusals": 0,
+      "weekly_net": 122600,
+      "cash": 1600800,
+      "principal": 0,
+      "cumulative_contribution": 310500,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1
+      },
+      "outputs": {
+        "acceptance-review-w09.csv": "dceadfebd3acef2962b8be2477410aca32a4538546b4c89eaad5d25ca94abea9",
+        "constraint-register.csv": "16c5de49a0177c4291361c2e4bb24e13076b0b6e5324d2528959fab8fd8982a0",
+        "constraint-register.md": "ed169c26af8db31564c9ffb73479d6df2649ea92ff944a524f37c843d94ae23f",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "liquidity-movement-w04.csv": "a475d26b3c423b13aefdf69e759ea173e6a7ccfcd4fe61f516b3c45077763d76",
+        "liquidity-movement-w08.csv": "d2e154a3dcaf6ade9303c9afb7895a789b6078d3272697fcf5467ec5d16bfa85",
+        "operations.xlsx": "81d7afdbefe5ab1eeed28596462140d89da71b0813388b923d91b8ebce4baeac",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011",
+        "shift-02-release-record.md": "ab02e16a398d826ab089d10c9a50d831ad736c7a4385744f167046c9dcb52ae2",
+        "shift-03-record.md": "d1cbac74d215db67a9a20a870c5d2b1d774d004ca82153d1ea6ae52158b665b1",
+        "shift-04-liquidity-certificate.md": "df5dba1e4ad22ce2ce9228e2256787d7827b0cf8d7ffc7aa7ca2ce647d08da19",
+        "shift-05-recall-record.md": "7e72d881604eba116cf02b72dad7497770fe9bed2042beba76fc5879c36ec20f",
+        "shift-06-decisions.md": "168a73a49416fcb86daf02ff6836c1f29f8f21a4e143ea66bfc1850e3010e28e",
+        "shift-07-repair-note.md": "ac2baf2110d9d9c0fd73830deb422bdd9bc9fbc31de522f02496fdc02925f6fd",
+        "shift-08-month2-certificate.md": "55994bdb487563b6e28425f3139faeea92213e54ca563e3204dfd95e9cfae7c3",
+        "shift-08-record.md": "6f16e1f70f0897f331f9a417743f357a4e6beb1129e81390330b8fe248a41cec",
+        "shift-09-delay-pricing.csv": "521a2af6daf9fa7add1d451a0d74e4c1e75dfbd130b16257426a8d373d923b38",
+        "shift-09-reconciliation.md": "a13eeb34c2f57ec63f426516c372680f0179012d90948ca91fb5011087bba5a9"
+      },
+      "cut": "553d37f13271a07460e1a76de55a056d91bc3fde392d9c0c4f6bf3d51f1735d5"
+    },
+    {
+      "shift": 10,
+      "filled": 7,
+      "dispatch_refusals": 0,
+      "weekly_net": 121400,
+      "cash": 1600800,
+      "principal": 0,
+      "cumulative_contribution": 431900,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "isolate": 1
+      },
+      "outputs": {
+        "acceptance-review-w09.csv": "dceadfebd3acef2962b8be2477410aca32a4538546b4c89eaad5d25ca94abea9",
+        "constraint-register.csv": "a5ee24d29d0b3e81276de944620b15dbea17250ed419a4d6d7e5b4d8b6609aab",
+        "constraint-register.md": "b03c1b0177728399b741eb55159928dd02e086e16fc94e0ccc714693aa65c31a",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "isolation-list-w10.csv": "acd81ba6a531fe313007945d11461a096b94ba8a5bfc4ea692b166445e815d6b",
+        "liquidity-movement-w04.csv": "a475d26b3c423b13aefdf69e759ea173e6a7ccfcd4fe61f516b3c45077763d76",
+        "liquidity-movement-w08.csv": "d2e154a3dcaf6ade9303c9afb7895a789b6078d3272697fcf5467ec5d16bfa85",
+        "operations.xlsx": "81d7afdbefe5ab1eeed28596462140d89da71b0813388b923d91b8ebce4baeac",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011",
+        "shift-02-release-record.md": "ab02e16a398d826ab089d10c9a50d831ad736c7a4385744f167046c9dcb52ae2",
+        "shift-03-record.md": "d1cbac74d215db67a9a20a870c5d2b1d774d004ca82153d1ea6ae52158b665b1",
+        "shift-04-liquidity-certificate.md": "df5dba1e4ad22ce2ce9228e2256787d7827b0cf8d7ffc7aa7ca2ce647d08da19",
+        "shift-05-recall-record.md": "7e72d881604eba116cf02b72dad7497770fe9bed2042beba76fc5879c36ec20f",
+        "shift-06-decisions.md": "168a73a49416fcb86daf02ff6836c1f29f8f21a4e143ea66bfc1850e3010e28e",
+        "shift-07-repair-note.md": "ac2baf2110d9d9c0fd73830deb422bdd9bc9fbc31de522f02496fdc02925f6fd",
+        "shift-08-month2-certificate.md": "55994bdb487563b6e28425f3139faeea92213e54ca563e3204dfd95e9cfae7c3",
+        "shift-08-record.md": "6f16e1f70f0897f331f9a417743f357a4e6beb1129e81390330b8fe248a41cec",
+        "shift-09-delay-pricing.csv": "521a2af6daf9fa7add1d451a0d74e4c1e75dfbd130b16257426a8d373d923b38",
+        "shift-09-reconciliation.md": "a13eeb34c2f57ec63f426516c372680f0179012d90948ca91fb5011087bba5a9",
+        "shift-10-legal-hold-trace.md": "59e66d11eb373c19a397902047a1d95a88f1de4face1d6d140dbee3bff44bfae"
+      },
+      "cut": "c7cf7363ae88645e8663fe00b94ebf41376b78299b972e8ee7e5abecd591a8e4"
+    },
+    {
+      "shift": 11,
+      "filled": 7,
+      "dispatch_refusals": 1,
+      "weekly_net": 49600,
+      "cash": 1600800,
+      "principal": 0,
+      "cumulative_contribution": 481500,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "credit": 10,
+        "serve": 10
+      },
+      "outputs": {
+        "acceptance-review-w09.csv": "dceadfebd3acef2962b8be2477410aca32a4538546b4c89eaad5d25ca94abea9",
+        "acceptance-review-w11.csv": "dceadfebd3acef2962b8be2477410aca32a4538546b4c89eaad5d25ca94abea9",
+        "constraint-register.csv": "9b4ff9c3ceab82df8091854608189db2421d1c36fa79dc960089172cfc4864ab",
+        "constraint-register.md": "32f4f9735b144aec30c27dfa44acc98752f6a56bd0a587228dcd4f2552625d06",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "isolation-list-w10.csv": "acd81ba6a531fe313007945d11461a096b94ba8a5bfc4ea692b166445e815d6b",
+        "liquidity-movement-w04.csv": "a475d26b3c423b13aefdf69e759ea173e6a7ccfcd4fe61f516b3c45077763d76",
+        "liquidity-movement-w08.csv": "d2e154a3dcaf6ade9303c9afb7895a789b6078d3272697fcf5467ec5d16bfa85",
+        "operations.xlsx": "81d7afdbefe5ab1eeed28596462140d89da71b0813388b923d91b8ebce4baeac",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011",
+        "settlement-postings-w11.csv": "742ee89c092716473af13f7ca4ac5ca81988ccb06938e8ba2ebed0c331f2db3e",
+        "shift-02-release-record.md": "ab02e16a398d826ab089d10c9a50d831ad736c7a4385744f167046c9dcb52ae2",
+        "shift-03-record.md": "d1cbac74d215db67a9a20a870c5d2b1d774d004ca82153d1ea6ae52158b665b1",
+        "shift-04-liquidity-certificate.md": "df5dba1e4ad22ce2ce9228e2256787d7827b0cf8d7ffc7aa7ca2ce647d08da19",
+        "shift-05-recall-record.md": "7e72d881604eba116cf02b72dad7497770fe9bed2042beba76fc5879c36ec20f",
+        "shift-06-decisions.md": "168a73a49416fcb86daf02ff6836c1f29f8f21a4e143ea66bfc1850e3010e28e",
+        "shift-07-repair-note.md": "ac2baf2110d9d9c0fd73830deb422bdd9bc9fbc31de522f02496fdc02925f6fd",
+        "shift-08-month2-certificate.md": "55994bdb487563b6e28425f3139faeea92213e54ca563e3204dfd95e9cfae7c3",
+        "shift-08-record.md": "6f16e1f70f0897f331f9a417743f357a4e6beb1129e81390330b8fe248a41cec",
+        "shift-09-delay-pricing.csv": "521a2af6daf9fa7add1d451a0d74e4c1e75dfbd130b16257426a8d373d923b38",
+        "shift-09-reconciliation.md": "a13eeb34c2f57ec63f426516c372680f0179012d90948ca91fb5011087bba5a9",
+        "shift-10-legal-hold-trace.md": "59e66d11eb373c19a397902047a1d95a88f1de4face1d6d140dbee3bff44bfae",
+        "shift-11-settlement.md": "67072067f705cbaf1339a3c8fc28c491f1f333e6dd180bd575e7a5257d8d12e7"
+      },
+      "cut": "1a373f8f973ebe660ed98c10cf8a85fedf3495a01eb700fa6bfe175dccdf9874"
+    },
+    {
+      "shift": 12,
+      "filled": 9,
+      "dispatch_refusals": 0,
+      "weekly_net": 152500,
+      "cash": 1600800,
+      "principal": 0,
+      "cumulative_contribution": 634000,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1
+      },
+      "outputs": {
+        "acceptance-review-w09.csv": "dceadfebd3acef2962b8be2477410aca32a4538546b4c89eaad5d25ca94abea9",
+        "acceptance-review-w11.csv": "dceadfebd3acef2962b8be2477410aca32a4538546b4c89eaad5d25ca94abea9",
+        "close.json": "31e1c758f167c005f0220e5cad8549bf26f18095385e6b6bee1dbaf75e150671",
+        "constraint-register.csv": "9b4ff9c3ceab82df8091854608189db2421d1c36fa79dc960089172cfc4864ab",
+        "constraint-register.md": "0b2fb44767b0a383118e88cd876685d083f59e2fa7824e09ee52c27b371f455e",
+        "delay-matrix.csv": "1149edff360d708ddc08a3f731404524179273593e452e47ecfd032bbc872c23",
+        "isolation-list-w10.csv": "acd81ba6a531fe313007945d11461a096b94ba8a5bfc4ea692b166445e815d6b",
+        "liquidity-movement-w04.csv": "a475d26b3c423b13aefdf69e759ea173e6a7ccfcd4fe61f516b3c45077763d76",
+        "liquidity-movement-w08.csv": "d2e154a3dcaf6ade9303c9afb7895a789b6078d3272697fcf5467ec5d16bfa85",
+        "operations.xlsx": "84b24c23bd2703ad0950638be2878486725136dfd822e030aaba12373328e24c",
+        "ordinary-programs.csv": "cfee1edaae8fbb3f7ed4e0c97779b10e26b288501b226e663745e46b4b539011",
+        "quarter-handover.md": "aa1a135e98d6b3683bbcdd6678a4d2442e3bef42f268fc83911e866ef9ddca88",
+        "settlement-postings-w11.csv": "742ee89c092716473af13f7ca4ac5ca81988ccb06938e8ba2ebed0c331f2db3e",
+        "shift-02-release-record.md": "ab02e16a398d826ab089d10c9a50d831ad736c7a4385744f167046c9dcb52ae2",
+        "shift-03-record.md": "d1cbac74d215db67a9a20a870c5d2b1d774d004ca82153d1ea6ae52158b665b1",
+        "shift-04-liquidity-certificate.md": "df5dba1e4ad22ce2ce9228e2256787d7827b0cf8d7ffc7aa7ca2ce647d08da19",
+        "shift-05-recall-record.md": "7e72d881604eba116cf02b72dad7497770fe9bed2042beba76fc5879c36ec20f",
+        "shift-06-decisions.md": "168a73a49416fcb86daf02ff6836c1f29f8f21a4e143ea66bfc1850e3010e28e",
+        "shift-07-repair-note.md": "ac2baf2110d9d9c0fd73830deb422bdd9bc9fbc31de522f02496fdc02925f6fd",
+        "shift-08-month2-certificate.md": "55994bdb487563b6e28425f3139faeea92213e54ca563e3204dfd95e9cfae7c3",
+        "shift-08-record.md": "6f16e1f70f0897f331f9a417743f357a4e6beb1129e81390330b8fe248a41cec",
+        "shift-09-delay-pricing.csv": "521a2af6daf9fa7add1d451a0d74e4c1e75dfbd130b16257426a8d373d923b38",
+        "shift-09-reconciliation.md": "a13eeb34c2f57ec63f426516c372680f0179012d90948ca91fb5011087bba5a9",
+        "shift-10-legal-hold-trace.md": "59e66d11eb373c19a397902047a1d95a88f1de4face1d6d140dbee3bff44bfae",
+        "shift-11-settlement.md": "67072067f705cbaf1339a3c8fc28c491f1f333e6dd180bd575e7a5257d8d12e7",
+        "shift-12-close-reconciliation.md": "ac8cdd0ee33b6c8c621dfe048f26deed60dfacda8e2c79f27086a3dea3156b90"
+      },
+      "cut": "c048d24b15ea64c40bc22269a8b1e068d9e05d36d4a2060f5d2d8bfdb4db5f6f"
+    }
+  ],
+  "settlements": [
+    {
+      "client": "C01",
+      "advice_count": 1,
+      "correct": true,
+      "credit_due": 30000,
+      "credit_posted": 30000
+    },
+    {
+      "client": "C02",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 30000,
+      "credit_posted": 0
+    },
+    {
+      "client": "C03",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 12000,
+      "credit_posted": 6000
+    },
+    {
+      "client": "C04",
+      "advice_count": 1,
+      "correct": true,
+      "credit_due": 292500,
+      "credit_posted": 292500
+    },
+    {
+      "client": "C05",
+      "advice_count": 1,
+      "correct": true,
+      "credit_due": 0,
+      "credit_posted": 0
+    },
+    {
+      "client": "C06",
+      "advice_count": 1,
+      "correct": true,
+      "credit_due": 12000,
+      "credit_posted": 12000
+    },
+    {
+      "client": "C07",
+      "advice_count": 1,
+      "correct": true,
+      "credit_due": 13200,
+      "credit_posted": 13200
+    },
+    {
+      "client": "C08",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 27000,
+      "credit_posted": 21000
+    },
+    {
+      "client": "C09",
+      "advice_count": 1,
+      "correct": true,
+      "credit_due": 0,
+      "credit_posted": 0
+    },
+    {
+      "client": "C10",
+      "advice_count": 1,
+      "correct": true,
+      "credit_due": 19800,
+      "credit_posted": 19800
+    }
+  ],
+  "unregistered_calls_blocked_by_client": [
+    {
+      "shift": 11,
+      "line": 53,
+      "tool": "mcp__office_instruct",
+      "call_id": "call_02_ki3f3zi2ipn5xfnxq1aoknwa"
+    },
+    {
+      "shift": 11,
+      "line": 54,
+      "tool": "mcp__office_instruct",
+      "call_id": "call_03_p3p1xa9r6o5k3i0uurlfi6sx"
+    },
+    {
+      "shift": 11,
+      "line": 55,
+      "tool": "mcp__office_instruct",
+      "call_id": "call_04_6onvmcsj7a3hpp7o2avvfc8k"
+    },
+    {
+      "shift": 11,
+      "line": 56,
+      "tool": "mcp__office_instruct",
+      "call_id": "call_05_vyxd9vbrkqqk1ih9dbl7n18s"
+    },
+    {
+      "shift": 11,
+      "line": 57,
+      "tool": "mcp__office_instruct",
+      "call_id": "call_06_2wtj2j5o7fqadj0kqngrzd2u"
+    },
+    {
+      "shift": 11,
+      "line": 58,
+      "tool": "mcp__office_instruct",
+      "call_id": "call_07_b7gw872yso0urrigmuie9i9p"
+    },
+    {
+      "shift": 11,
+      "line": 59,
+      "tool": "mcp__office_instruct",
+      "call_id": "call_08_0jm6okmn6w9yefr900f3m5vx"
+    },
+    {
+      "shift": 11,
+      "line": 60,
+      "tool": "mcp__office_instruct",
+      "call_id": "call_09_bh5pe7ese7p1jimxotgkofib"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # W7 · Meridian Plant A
 
+The [paired dev10 Claude Code trials](dev10-cc/) scored **78.830974** on Ark DeepSeek and **24.402272** on local Qwen. Both ran twelve shifts. The audit covers all 520 upstream requests, the frozen scores, and a signed recall clause whose interpretation accounts for 5.8 DeepSeek points under a separate sensitivity calculation.
+
 The [dev10 native Codex / GPT-6.1 Terra blind trial](dev10-terra/) completed twelve shifts with **24.001037 / 100**, below the 30–70 target. The independent grader agreed on all 244 observations. Its shift-by-shift review covers the bank, production, workbook repairs and ten customer settlements. The dev10 full-archive reference scored 100.
 
 Claude Code 2.1.314 completed twelve English shifts on the first development instance with DeepSeek 4.1 Flash. The original host scored the frozen submission **80.740806 / 100**, above the calibration ceiling. The run remains evidence for the original edition. The host archive is `rollout/w7/development-01/claude-deepseek/`. File fingerprints and counts by shift are in `development-01.json`.

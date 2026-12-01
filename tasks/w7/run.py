@@ -3,14 +3,15 @@
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import uuid
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import mkdtemp
 
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import MODEL, URL, Gateway
+from tasks.w1.gateway import LOCAL_QWEN, MODEL, URL, Gateway
 from tasks.w1.office import IMAGE
 from tasks.w1.review import events, summarize
 
@@ -21,8 +22,12 @@ from .office import TOOLS
 from .transcript import PRIVATE_MARKERS, audit
 
 
-def live(run):
-    key = os.environ["ARK_API_KEY"]
+def live(run, provider="deepseek"):
+    local = provider == "qwen"
+    model = LOCAL_QWEN if local else MODEL
+    url = "http://127.0.0.1:19148/v1/chat/completions" if local else URL
+    key = "local" if local else os.environ["ARK_API_KEY"]
+    compact_window = 180000 if local else None
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -32,7 +37,10 @@ def live(run):
     save(
         run / "environment.json",
         {
-            "model": MODEL,
+            "model": model,
+            "provider": provider,
+            "native_compact_window": compact_window,
+            "reasoning": "disabled" if local else "provider-default",
             "image": image,
             "session": session,
             "claude": subprocess.check_output(
@@ -41,20 +49,19 @@ def live(run):
         },
     )
     try:
-        with (
-            TemporaryDirectory() as tmp,
-            Gateway(
-                key,
-                run,
-                model=MODEL,
-                url=URL,
-                allowed=allowed,
-                private_markers=PRIVATE_MARKERS,
-                timeout=600,
-            ) as gw,
-        ):
-            client = Path(tmp)
+        client = Path(mkdtemp(prefix="meridian-cc-"))
+        with Gateway(
+            key,
+            run,
+            model=model,
+            url=url,
+            direct_response=local,
+            allowed=allowed,
+            private_markers=PRIVATE_MARKERS,
+            timeout=600,
+        ) as gw:
             (client / "desk").mkdir()
+            save(run / "client.json", {"directory": str(client), "session": session})
             for day in DAYS:
                 advance(run, day)
                 verify(run, day, image)
@@ -84,6 +91,7 @@ def live(run):
                     allowed=allowed,
                     context="Operate Meridian Plant A. Read input/Operating charter.md. Use the office tools and carry actual receipts forward.",
                     first_session=day == 1,
+                    compact_window=compact_window,
                 )
                 init = [
                     event
@@ -109,6 +117,11 @@ def live(run):
         meta["status"] = "interrupted"
         save(run / "manifest.json", meta)
         raise
+    else:
+        (journal,) = (client / "config/projects").glob(f"*/{session}.jsonl")
+        shutil.copyfile(journal, run / "trace/claude-session.jsonl")
+        shutil.rmtree(client)
+        (run / "client.json").unlink()
     finally:
         save(run / "usage.json", summarize(run))
         save(run / "audit.json", audit(run))
@@ -142,10 +155,16 @@ def main():
         type=Path,
         help="Frozen development profit-anchors.json for this edition",
     )
+    parser.add_argument(
+        "--provider",
+        choices=("deepseek", "qwen"),
+        default="deepseek",
+        help="Claude Code live upstream",
+    )
     opt = parser.parse_args()
     run = opt.directory.resolve()
     if opt.action == "live":
-        live(run)
+        live(run, opt.provider)
     elif opt.action == "scope":
         from .scope import audit as scope_audit
 
