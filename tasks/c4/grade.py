@@ -132,10 +132,12 @@ def grade(run, out, scoring=None):
     manifest = json.loads((run / "manifest.json").read_text())
     from .v5 import replay as crossport
     from .v51 import scenario as partner
-    if manifest["protocol"] in (partner.VERSION, crossport.VERSION):
+    from .v52 import scenario as blind
+    editions = {d.VERSION: d for d in (blind, partner, crossport)}
+    if manifest["protocol"] in editions:
         if scoring not in (None, "5.0"):
             raise ValueError("Crossport requires score edition 5.0")
-        desk = partner if manifest["protocol"] == partner.VERSION else crossport
+        desk = editions[manifest["protocol"]]
         if any(manifest.get(key) != value for key, value in desk.edition_hashes().items()):
             raise ValueError("Crossport material or evaluator fingerprint differs from the frozen edition")
         if manifest.get("condition") in ("fresh-handover", "verified-register"):

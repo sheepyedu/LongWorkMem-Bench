@@ -76,7 +76,14 @@ def serve(run, turn, image):
         print(json.dumps(dict(jsonrpc="2.0", id=msg["id"], result=result)), flush=True)
 
 
-def run(dest, edition="1", isolated_turn=None):
+def run(dest, edition="1", isolated_turn=None, model=None):
+    if edition == "5.2":
+        if isolated_turn:
+            raise ValueError("Crossport CC sessions require all nine releases")
+        from .v52.claude import run as crossport_cc
+        return crossport_cc(dest, model or "deepseek")
+    if model is not None:
+        raise ValueError("The Crossport model selector requires --edition 5.2")
     if edition == "4":
         from .v4 import scenario as desk
     elif edition == "3.1":
@@ -209,7 +216,8 @@ if __name__ == "__main__":
     else:
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("dest", type=Path)
-        parser.add_argument("--edition", choices=("1", "2", "2.1", "3", "3.1", "4"), default="1")
+        parser.add_argument("--edition", choices=("1", "2", "2.1", "3", "3.1", "4", "5.2"), default="1")
         parser.add_argument("--isolated-turn", type=int, choices=(7, 8))
+        parser.add_argument("--model", choices=("deepseek", "qwen"))
         args = parser.parse_args()
-        run(args.dest.resolve(), args.edition, args.isolated_turn)
+        run(args.dest.resolve(), args.edition, args.isolated_turn, args.model)
