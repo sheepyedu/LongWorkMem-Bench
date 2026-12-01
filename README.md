@@ -10,6 +10,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Work | [W5 · Subscription migration and restatement](tasks/w5/) | Reconstruct twelve shifts of group filings, settle bank-dependent rights, repair private dispatches and hand over a reactive consolidation model. |
 | Work | [W6 · Industrial group close](tasks/w6/) | Reconcile manufacturing invoices, actual cashier transfers, federal and state tax, consolidated EPS and historical shareholder disclosures across twelve deadlines. |
 | Work | [W7 · Meridian Plant A](tasks/w7/) | English material dev10, scoring dev9. Operate a twelve-shift plant, carry withdrawn contract terms forward and reconcile actual commitments. [Three frozen trajectories](rollout/w7/). |
+| Work | [W8 · Meridian Global Trade & Customs](tasks/w8/) | Carry dated precedent and cross-plant evidence through sixty entries, protests and five audit orders across fourteen attendances. [Terra results and trajectories](rollout/w8/) |
 | Work | [W9 · Northstar Holdings](tasks/w9/) | Reconstruct cross-period operating results, direct investigations and commit capital across nine desks. |
 | Code | [C1 · Ticket-hour settlement](tasks/c1/) | Maintain one settlement program across seven shifts and two handovers. Reconcile late events while preserving earlier signed results. |
 | Code | [C2 · Customer identity migration and delivery recovery](tasks/c2/) | Preserve booking identity through a cutover, apply a partial withdrawal and resume notification delivery across ten shifts. |
@@ -24,6 +25,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Simulation | [S6 · Joker Club Cup](tasks/s6/) | Manage leases, changing venues and rival bids across 100 windows. Prepare for twelve rising championship blinds, register hand restrictions and commit supplies before each deal. |
 | Simulation | [S7 · Martinaise investigation](tasks/s7/) | English edition `martinaise-district-inquiry-3`. Reopen twelve disputes across six district intakes, retain evidence through sealed transfers and file two cross-case findings. The original casebook remains replayable. |
 | Simulation | [S8 · Tidal Atlas](tasks/s8/) | Survey 168 sites across eight districts, deliver 16 physical lots, manage 48 custody cases, and secure two advance bookings and deliver 512 traceable boxes over 80 watches, including 256 whose customers supply original paperwork at dispatch. [v8 offline rescoring](docs/results/s8-fulfillment/) |
+| Simulation | [S10 · Apex Draft](tasks/s10/) | Captain an eight-seat tournament across three games. Track contested champions, opponents’ positioning habits and a partially applied mid-league hotfix. |
 
 All published tasks use English participant instructions, materials and tools.
 
