@@ -5,7 +5,7 @@ import shutil
 import subprocess
 
 
-def run_claude(run, turn, gw, session, prompt, client, *, config, context, allowed, first_session, compact_percent=None):
+def run_claude(run, turn, gw, session, prompt, client, *, config, context, allowed, first_session, compact_percent=None, compact_window=None, max_output_tokens=None):
     exe = shutil.which("claude")
     if not exe:
         raise RuntimeError("Claude Code executable missing")
@@ -20,8 +20,17 @@ def run_claude(run, turn, gw, session, prompt, client, *, config, context, allow
         if type(compact_percent) is not int or not 1 <= compact_percent <= 100:
             raise ValueError("Expected a compaction percentage from 1 to 100")
         env["CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"] = str(compact_percent)
+    settings = {}
+    if compact_window is not None:
+        if type(compact_window) is not int or not 100000 <= compact_window <= 1000000:
+            raise ValueError("Invalid native auto-compact window")
+        settings["autoCompactWindow"] = compact_window
+    if max_output_tokens is not None:
+        if type(max_output_tokens) is not int or max_output_tokens < 1:
+            raise ValueError("Invalid native output allowance")
+        env["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = str(max_output_tokens)
     argv = [exe, "-p", "--bare", "--model", gw.model, "--strict-mcp-config", "--mcp-config", json.dumps(config),
-            "--settings", "{}", "--setting-sources", "", "--tools", "", "--permission-mode", "dontAsk",
+            "--settings", json.dumps(settings), "--setting-sources", "", "--tools", "", "--permission-mode", "dontAsk",
             "--allowedTools", ",".join(sorted(allowed)),
             "--disable-slash-commands", "--system-prompt", context, "--output-format", "stream-json", "--verbose",
             "--session-id" if first_session else "--resume", session]
