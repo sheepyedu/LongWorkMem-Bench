@@ -8,7 +8,7 @@
 | [W5](w5/) | Grade 3.2, twelve shifts on 17217/A · GPT-6.1 Terra 9.6000/100 and Ark DeepSeek 4.1 Flash 26.4667/100. English prompts, redacted business transcripts and independently replayed deliveries. |
 | [W6](w6/) | English industrial close. DeepSeek and Terra frozen trajectories, original grades and v1.3 / score/3 replay. |
 | [W7](w7/) | Dev10 [Claude Code pair](w7/dev10-cc/) · DeepSeek 78.830974, local Qwen 24.402272. [Terra / native Codex](w7/dev10-terra/) 24.001037. Full-archive reference 100. |
-| [W8](w8/) | Native Codex / GPT-6.1 Terra, final customs office 1.2: **89.68131/100** after frozen score replay, 22,786,219 tokens and zero native compactions. Includes both complete traces and the first-edition defect audit. |
+| [W8](w8/) | [Continuity office 2.0](w8/continuity-v2/). Native Codex / GPT-6.1 Terra scored **42.17807/100**, using 43,097,814 tokens with zero native compactions. Includes the full trajectory and all 84 customs accounts. Earlier office 1.2 scored 89.68131 on its own contract. |
 | [W9](w9/) | Northstar operating review. Two complete native Terra runs, original and reviewed scores, full financial and interface audits. |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
@@ -22,6 +22,6 @@
 | [S6](s6/) | DeepSeek 4.1 Flash · 66.67/100 over 100 windows · earlier 80-window 98.57, 60-window 32, 48-window 77.50 and 36-window 76.67 |
 | [S7](s7/) | Claude Code / Ark DeepSeek 4.1 Flash. Chapter-brief condition 83.33/100 original, 100/100 on format review. Two earlier incomplete conditions. The separate district inquiry completed at 9.3806/100 after 957,553 unique English words. District edition 2 completed at 10.5082/100 (12.3832 on vocabulary review). Sealed district edition 3: native Codex / GPT-6.1 Terra 0/100; one leaf read and fourteen blank-evidence filings. All six ledgers and audits are indexed. |
 | [S8](s8/) | [v8 offline rescoring](../docs/results/s8-fulfillment/) of two sealed v7 trajectories. |
-| [S10](s10/) | Apex Draft, three games and 24 windows with a persistent eight-player league. |
+| [S10](s10/) | [Apex Draft 3.2 scripted calibration and run instructions](s10/). |
 
 See each task directory for the evidence bundle and replay instructions.

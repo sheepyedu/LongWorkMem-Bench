@@ -32,8 +32,9 @@ def replay(dest):
 def _verified_replay(dest):
     meta = json.loads((dest / "manifest.json").read_text())
     check(
-        (meta.get("edition"), meta.get("seed"), meta.get("status"))
-        == (EDITION, SEED, "complete"),
+        meta.get("edition") == EDITION
+        and meta.get("seed") == SEED
+        and meta.get("status") == "complete",
         "Incomplete or foreign run",
     )
     check(len(meta["windows"]) == 24, "Expected 24 windows")
@@ -49,10 +50,32 @@ def _verified_replay(dest):
             and type(row["window"]) is int,
             f"Invalid journal row {n}",
         )
-    l = League(meta["seed"], meta["notes"])
+    condition = meta.get("condition", "continuous")
+    check(
+        condition in ("continuous", "no-notes", "cold", "summary"),
+        "Unknown session condition",
+    )
+    first = 17 if condition in ("cold", "summary") else 1
+    start = meta.get("first_native_window", 1)
+    check(
+        type(start) is int and start == first,
+        "Native window range differs from session condition",
+    )
+    check(
+        meta["notes"] == (condition != "no-notes"),
+        "Notebook setting differs from session condition",
+    )
+    check(
+        ("prefix_digest" in meta) == (first == 17),
+        "Unexpected or missing takeover prefix",
+    )
+    l = League(meta["seed"], meta["notes"], meta["edition"])
     i = 0
     for idx, w in enumerate(meta["windows"], 1):
-        condition = meta.get("condition", "continuous")
+        check(
+            type(w["index"]) is int and type(w["last_seq"]) is int,
+            f"Invalid window counters at {idx}",
+        )
         if idx == 17 and condition in ("cold", "summary"):
             check(
                 digest(meta["windows"][:16]) == meta.get("prefix_digest"),

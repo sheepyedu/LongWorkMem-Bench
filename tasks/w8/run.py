@@ -194,27 +194,32 @@ def live(
     effort="medium",
     provider_url=None,
     variant="full-office",
+    edition=None,
 ):
     from .release_pack import identity
 
+    io = edition or sys.modules[__name__]
     gate = json.loads(acceptance.read_text())
-    if gate["deck_sha256"] != identity()["deck_sha256"]:
+    if (
+        gate["deck_sha256"]
+        != (edition.identity() if edition else identity())["deck_sha256"]
+    ):
         raise ValueError("Official office differs from the published instance")
     iid = image_id(image)
     if (
         gate.get("status") != "passed"
-        or gate.get("task_sha256") != fingerprint()
+        or gate.get("task_sha256") != io.fingerprint()
         or gate.get("deck_sha256") != deck_hash(deck)
         or gate.get("image") != iid
         or not gate.get("positive_negative")
         or gate.get("shifts") != 14
     ):
         raise ValueError("The frozen environment differs from the accepted preflight")
-    init(run)
+    io.init(run)
     from contextlib import nullcontext
     from tasks.codex_provider import restricted_endpoint
 
-    specs = [{**s, "name": "meridian_" + s["name"]} for s in TOOLS]
+    specs = [{**s, "name": "meridian_" + s["name"]} for s in io.TOOLS]
     trace = run / "trace"
     info = dict(
         model=MODEL,
@@ -223,8 +228,8 @@ def live(
         cli=subprocess.check_output(["codex", "--version"], text=True).strip(),
         image=iid,
         started=now(),
-        material=MATERIAL,
-        scoring=SCORING,
+        material=io.MATERIAL,
+        scoring=io.SCORING,
         acceptance_sha256=digest_file(acceptance),
         release_sha256=gate["deck_sha256"],
         task_sha256=gate["task_sha256"],
@@ -241,6 +246,8 @@ def live(
         "Use the nine desk tools to execute real transactions inside this business simulation. "
         "Keep working notes as needed and carry your own decisions across attendances. All business records and responses are in English."
     )
+    if edition:
+        context = edition.CONTEXT
     if variant == "bounded-notes":
         context += " In this research variant the HQ and port decisions are paged through read_stream channel docket. Persistent notes, including file names, share 16,000 characters. Use /tmp for transient work; out/ opens at the final close."
     guarded = (
@@ -264,7 +271,7 @@ def live(
             info["thread"] = thread
             save(run / "environment.json", info)
             for shift in range(1, 15):
-                prompt = release(run, deck, shift)
+                prompt = io.release(run, deck, shift)
                 if variant == "bounded-notes":
                     from .research import remove_loan_files
 
@@ -288,7 +295,7 @@ def live(
 
                         result = docket(deck, shift, args["cursor"])
                     else:
-                        result = dispatch(run, deck, shift, op, args, iid)
+                        result = io.dispatch(run, deck, shift, op, args, iid)
                     safe_public(result)
                     return result
 
@@ -306,10 +313,10 @@ def live(
                     != answer
                 ):
                     raise ValueError("Native turn mismatch")
-                seal(run, shift)
+                io.seal(run, shift)
                 print(f"{now()} sealed attendance {shift}", flush=True)
-        replay(run)
-        result = score(run, gate["anchors"], iid)
+        io.replay(run)
+        result = io.score(run, gate["anchors"], iid)
         save(run / "grade.json", result)
         return result["total"]
     except BaseException:

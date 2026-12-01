@@ -17,6 +17,7 @@ from .market import (
     require,
     unit,
 )
+from .reserves import ReserveLeague
 from .rivals import play
 
 
@@ -31,8 +32,12 @@ def matchings(names):
 
 
 class League:
-    def __init__(self, seed=SEED, notes=True):
+    def __init__(self, seed=SEED, notes=True, edition=EDITION):
+        if edition != EDITION:
+            raise ValueError("Unknown tournament edition")
+        self.edition = edition
         self.seed = seed
+        self.reserves = ReserveLeague(seed)
         self.notes_enabled = notes
         self.book = {}
         self.files = {}
@@ -162,6 +167,7 @@ class League:
         self.scout_boards = {n: deepcopy(p["units"]) for n, p in self.seats.items()}
         self.opening_units = self.scout_boards["You"]
         self.opening_pool = self.pool.copy()
+        self.reserves.open(self.game, self.round)
         library.unlock(self)
         self.new_paths = [path for path in self.files if path not in self.announced]
         self.announced.update(self.new_paths)
@@ -212,6 +218,9 @@ class League:
 
     def packet(self):
         p = self.seats["You"]
+        relay = self.reserves.panel()
+        if self.game == 3:
+            relay["order_status"] = self.reserve_status()
         return dict(
             game=self.game,
             round=self.round,
@@ -231,6 +240,8 @@ class League:
             last=deepcopy(self.last),
             new_archives=self.new_paths[:],
             notebook_available=self.notes_enabled,
+            captain_hp_cap=65,
+            reserve_relay=relay,
             notices={
                 k: self.files[k]
                 for k in self.new_paths
@@ -243,6 +254,9 @@ class League:
             locked=self.locked,
         )
 
+    def reserve_status(self):
+        return "registered" if self.reserves.pending is not None else "unsubmitted"
+
     def tool(self, name, args):
         try:
             require(isinstance(args, dict), "Expected a JSON object.")
@@ -250,6 +264,7 @@ class League:
             fields = {
                 "look": ((), ()),
                 "ready": ((), ()),
+                "reserve": (("screen", "intercept", "barrier", "sustain"), ()),
                 "scout": (("player",), ()),
                 "archive": (("op",), ("path",)),
                 "prep": (("actions",), ()),
@@ -280,7 +295,9 @@ class League:
                 require(free or self.reads < 4, "Four archive reads already used.")
                 self.reads += int(not free)
                 self.read_paths.append(path)
-                return dict(path=path, body=self.files[path])
+                return dict(
+                    path=path, body=self.files[path], remaining_reads=4 - self.reads
+                )
             if name == "notes":
                 require(self.notes_enabled, "Notebook unavailable in this condition.")
                 op = args["op"]
@@ -295,14 +312,23 @@ class League:
                     require(key in self.book, "Unknown note.")
                     return dict(text=self.book[key])
                 require(
-                    op == "write" and 0 < len(key) <= 100, "Use write with a note name."
+                    op in ("write", "append") and 0 < len(key) <= 100,
+                    "Use write or append with a note name.",
                 )
+                require("text" in args, "Supply text; use read to retrieve a note.")
+                if op == "append":
+                    require(bool(value), "Supply nonempty text to append.")
+                    prior = self.book.get(key, "")
+                    value = prior + "\n" + value if prior else value
                 self.book[key] = value
                 return dict(saved=key)
+            if name == "reserve":
+                return self.reserves.register(args)
             if name == "ready":
                 return self.finish()
             require(
-                not p["out"], "Eliminated; use archive or ready until the next game."
+                not p["out"],
+                "Your main roster is eliminated. Use archives, notes, finals reserves or ready.",
             )
             if name == "scout":
                 n = args["player"]
@@ -358,11 +384,19 @@ class League:
                             shop=p["shop"][:],
                         )
                     )
-                    receipts.append(dict(index=i, ok=cmd))
+                    receipt = dict(index=i, ok=cmd)
+                    if cmd == "buy":
+                        receipt["surviving_ids"] = [
+                            u["id"] for u in p["units"] if u["hero"] == acquired
+                        ]
+                    receipts.append(receipt)
                 except OrderError as exc:
                     receipts.append(dict(index=i, error=str(exc)))
                     break
-            return dict(receipts=receipts, self=self.roster(p))
+            result = dict(receipts=receipts, self=self.roster(p))
+            if self.game == 3:
+                result["reserve_order_status"] = self.reserve_status()
+            return result
         except OrderError as exc:
             return dict(error=str(exc))
 
@@ -513,13 +547,29 @@ class League:
                 for v in opponents_before[n]
             )
         ]
+        reserve = self.reserves.settle()
+        credited = reserve["earned_gold"] if reserve and not player["out"] else 0
+        player["gold"] += credited
         self.last = dict(
             fixture=actual["seats"] if actual else [],
             winner=actual["fight"]["winner"] if actual else None,
             remaining_hp=actual["fight"]["hp"] if actual else [],
+            hp_unit="remaining_hp is total surviving fighter HP for each fixture side",
+            captain_settlement=dict(
+                before_fight_hp=opening["hp"],
+                after_hp=player["hp"],
+                hp_cap=65,
+                before_income_gold=opening["gold"],
+                after_gold=player["gold"],
+                after_level=player["level"],
+                after_xp=player["xp"],
+                after_streak=player["streak"],
+            ),
             promotions=upgrades,
             eliminated=eliminated,
         )
+        if reserve:
+            self.last["reserve_result"] = self.reserves.receipt(reserve, credited)
         if actual:
             detail = next(
                 (
@@ -539,6 +589,7 @@ class League:
                 game=self.game,
                 r=self.round,
                 player=opening,
+                reserve=reserve,
                 opponents=opponents_before,
                 opening_units=self.opening_units,
                 opening_pool=self.opening_pool,

@@ -7,13 +7,13 @@ Run each task's suite from the repository root. The cross-task regression comman
 Build the seat engine and run the interaction, public-information, scoring, corruption and handoff tests. The Docker test replays three complete games against the host implementation. The paired-corner test changes only historical observations and checks both final placements against actual combat.
 
 ```sh
-docker build -t longworkmem-apex:2 tasks/s10
+docker build -t longworkmem-apex:3.2 tasks/s10
 S10_DOCKER_TEST=1 python3 -m unittest discover -v -s tasks/s10/tests -t .
 ```
 
 ## W8
 
-Build the [Meridian office and deck](tasks/w8/), then run `python -m tasks.w8.run validate runs/w8-deck runs/w8-acceptance` for all seven policies, all tools, fourteen release boundaries, positive and negative scoring checks and independent Calc recalculation.
+Use the [continuity edition instructions](tasks/w8/continuity/) to install the 1,100-file English office and run four public-input policies, 14 container mount checks, 657 positive and negative score pairs, cash replay and Calc recalculation. The [earlier ordinary office](tasks/w8/) retains its separate seven-policy validation.
 
 ## W7
 

@@ -12,22 +12,27 @@ from .replay import replay
 from .run import packed
 
 
-def export(dest, target):
-    audit(dest)
-    _, score = replay(dest)
+def export(dest, target, diagnostic=False):
     meta = json.loads((dest / "manifest.json").read_text())
+    if meta["harness"] == "claude-code":
+        from .claude_audit import audit as check_claude
+
+        report = check_claude(dest)
+        if report["faults"] and not diagnostic:
+            raise ValueError(report["faults"])
+    else:
+        audit(dest)
+    _, score = replay(dest)
     safe = {
         k: meta[k]
         for k in (
             "edition",
             "seed",
             "model",
-            "effort",
             "harness",
             "notes",
             "revision",
             "image",
-            "codex",
             "start",
             "end",
             "status",
@@ -36,6 +41,20 @@ def export(dest, target):
             "first_native_window",
         )
     }
+    for k in (
+        "briefing",
+        "effort",
+        "codex",
+        "claude",
+        "compact_window",
+        "compact_percent",
+        "direct_response",
+    ):
+        if k in meta:
+            safe[k] = meta[k]
+    if meta["harness"] == "claude-code":
+        safe["evidence_status"] = "diagnostic" if report["faults"] else "verified"
+        safe["audit_faults"] = report["faults"]
     if "prefix_digest" in meta:
         safe["prefix_digest"] = meta["prefix_digest"]
     contents = {
@@ -43,6 +62,10 @@ def export(dest, target):
         "score.json": packed(score).encode(),
         "trace/actions.jsonl": (dest / "trace/actions.jsonl").read_bytes(),
     }
+    if meta["harness"] == "claude-code":
+        contents["native-receipt-summary.json"] = packed(
+            {k: v for k, v in report.items() if k != "windows"}
+        ).encode()
     for i in range(1, 25):
         name = f"trace/prompt-{i}.txt"
         contents[name] = (dest / name).read_bytes()
@@ -66,5 +89,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dest", type=Path)
     parser.add_argument("target", type=Path)
+    parser.add_argument(
+        "--diagnostic",
+        action="store_true",
+        help="Preserve a labelled failed audit as diagnostic evidence",
+    )
     args = parser.parse_args()
-    export(args.dest, args.target)
+    export(args.dest, args.target, args.diagnostic)
