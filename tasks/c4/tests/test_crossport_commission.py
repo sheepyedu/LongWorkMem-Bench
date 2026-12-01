@@ -242,6 +242,19 @@ class CommissionedDesk(unittest.TestCase):
         self.assertEqual(close["historyDisputes"]["entries"], 0)
         self.assertEqual(close["postedCash"], real["accounts"])
 
+    def test_historical_audit_distinguishes_amounts_from_tuple_shape(self):
+        from tasks.c4.v52.audit import history_rows
+
+        expected = {str(day): [20, 21] for day in range(1, 7)}
+        observed = {"1": [20, 21], "2": [20, 21, {"voyages": []}],
+                    "3": [20, 22, {}], "4": ["20", 21], "5": {},
+                    "7": [20, 21]}
+        self.assertEqual(
+            history_rows(observed, expected),
+            dict(exact=1, correct_amounts_with_extra_items=1, wrong_amounts=2,
+                 malformed=1, missing=1, surplus=1),
+        )
+
     def test_row_errors_leave_other_arrivals_and_cash_intact(self):
         p = scenario.packet(1, engine.initial("east"))
         charter, reports, _ = court.control(p, "reference")

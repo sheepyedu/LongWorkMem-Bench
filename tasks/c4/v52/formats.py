@@ -75,7 +75,7 @@ def verify_commissioned(cases):
     def points(name):
         return cases[name]["reviewed_points"]
 
-    for name in ("reference", "reordered", "metadata", "pretty-json", "booking-label"):
+    for name in ("reference", "reordered", "metadata", "pretty-json", "booking-label", "book-ledger-separate"):
         if points(name) != 100:
             raise ValueError(f"Equivalent publication lost credit in {name}")
     single = points("bad-first")
@@ -87,7 +87,7 @@ def verify_commissioned(cases):
             raise ValueError(f"Wrong partial credit in {name}")
     failures = {"null", "module-throw", "invalid-json"}
     expected = {"always-delivered": 92, "wrong-arrivals-map": 92, "wrong-map": 85,
-                "missing-cash": 98.125, "one-cash-string": 98.125, "empty": 0,
+                "missing-cash": 98.125, "one-cash-string": 98.125, "empty": 0, "book-ledger-inline": 92.5,
                 **dict.fromkeys(failures, 0)}
     for name, score in expected.items():
         if points(name) != score:
@@ -110,7 +110,7 @@ def run(reference, out):
     cases = CASES
     if new:
         cases += ("arrival-null", "arrival-string", "arrival-short", "arrival-string-field",
-                  "two-bad-arrivals", "wrong-arrivals-map")
+                  "two-bad-arrivals", "wrong-arrivals-map", "book-ledger-separate", "book-ledger-inline")
     packet = (commissioned.packet if new else world.packet)(2, state)
     with TemporaryDirectory(dir=out) as tmp:
         site = Path(tmp) / "site"
