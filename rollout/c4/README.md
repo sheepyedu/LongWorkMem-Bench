@@ -1,5 +1,9 @@
 # C4 · Tideport Arcade
 
+## Crossport 5.3 and 5.4
+
+Five rubric-blind Terra/Codex programs on material 5.4 scored **45.90–93.59**, median **65.04**, within the registered 65–75 window. Three solved both fixed port-history decisions. Five programs on 5.3 scored a median of **38.73** and all skipped ordinary waves. The 5.4 agreements and browser check make the standing home tug explicit. [Controls and blind calibration](crossport-53.md) · [Run and reproduce](../../tasks/c4/v54/)
+
 ## Crossport 5.2
 
 Two separate native Claude Code sessions used the business-only desk, one on Ark DeepSeek and one on local Qwen. Original scores were 73.58 and 79.39. The per-voyage review returned 78.32 and 79.37. DeepSeek passed both opposed-port decisions. Qwen passed R5 and selected the same R7 route at both ports. The audit compares each handoff with signed receipts, replays the two opposing-port decisions, and exercises order, type and player controls in Chromium. [Trial results, operation indexes and grading findings](crossport-52-cc-audit.md) · [Run and replay](../../tasks/c4/v52/)

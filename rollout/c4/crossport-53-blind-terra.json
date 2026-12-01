@@ -1,0 +1,4649 @@
+{
+  "protocol": "crossport-5.3",
+  "scoring": "5.2",
+  "proposed_window": [
+    65,
+    75
+  ],
+  "per_run": [
+    37.893366,
+    40.927597,
+    38.726014,
+    33.342342,
+    40.806724
+  ],
+  "median": 38.726014,
+  "observed_range": [
+    33.342342,
+    40.927597
+  ],
+  "in_window": false,
+  "evidence_sha256": "aa60bf255e08a7150e129a0d7abe5ac981db5e6f0540eaedfaeb2355636c4988",
+  "independent_runs": [
+    {
+      "protocol": "crossport-5.3",
+      "condition": "continuous",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "487b2a66bfa0f9f84380a8b1a7e04e5f2aa448ea",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "6ff1deb88c78e0b634af08254220e378186d1da0866f559b7421736eab5cda85",
+      "inherited": null,
+      "materials": "7748cb245f30461205c5d2d235733b0a9048a2b76a69a198643b7ce193e63677",
+      "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe",
+      "start": "2026-12-01T18:56:52.189941+00:00",
+      "end": "2026-12-01T19:15:36.293072+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 55,
+        "tool_calls": 46,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 5514381,
+        "outputTokens": 24460,
+        "cachedInputTokens": 4591779,
+        "reasoningOutputTokens": 8702,
+        "totalTokens": 5538841
+      },
+      "provider_requests": 55,
+      "trace_sha256": [
+        "88b13ae3a9d58e2d96477f4552b58b908c6204d175efaa8cc3f183127cb2b591",
+        "9d4e51183e6ab17bf5b226242a7e2a48daad87a205b472322ab89f060ec89da9",
+        "bf99257e9137e166831c291f5137074578eb1422171b75ac195e7cdc8c7bed49",
+        "8a04ce815db4d9a2ac097bc45ad8f10470837baa8c0b18be6a04e12f8fe2b218",
+        "897f86d1ddcd5d1633fc395f0aed4017c77e0af4325a7a621a0397ecbfbc0cc1",
+        "9c0f0628ca7f737149dbc00a15ead7edd9f87ec32e85b7348a957b338fd6da73",
+        "64a374d6885ba2223eb99dd4f4f0fbbf34765a1df18a6a26fdc8bd9e1da4725a",
+        "74ae43133d01eaab8df11e9ce628418e14bede4dcc834bb24ae167f7caf40e64",
+        "3710ff7a859a1ccccc6154dc784d80b5dc4f13eef5c5f9ec1baec1b45899103b"
+      ],
+      "points": 37.893366,
+      "groups": {
+        "sailing": 0.4869743726440561,
+        "reserve": 0.0,
+        "arrival": 0.17708159005238394,
+        "custody": 0.9277916762563301,
+        "recovery": 12.0,
+        "cashier": 15.0,
+        "history": 9.301518435101833
+      },
+      "rounds": [
+        {
+          "day": 1,
+          "portfolio": 112,
+          "accounts": {
+            "east": 37.598609,
+            "west": 33.263378
+          },
+          "groups": {
+            "sailing": 2.760506264475091,
+            "reserve": 0.0,
+            "arrival": 1.003820459809124,
+            "custody": 4.666666666666667,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 0.0
+          },
+          "points": 35.430993,
+          "source": "69cf67edaeca515eabc38f341bcdeaba2664c2abe987cc35777de85d580c4021",
+          "receipt_sha256": "1fd0f6ef7aa37be3cb370488b252e5037863851a4fb0c7b7223b10280d134f27",
+          "prefix_sha256": "233a8ac77bdc398be3d8a2702eee56ff2d7329118632bb7c1203301caab9f360",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "d9e655d18c646af982e9a9b36319d22c7d88710dcdc9f95489c4ae6b34139d42",
+          "signed_east_close": {
+            "day": 1,
+            "account": "east",
+            "realised": "surge",
+            "proposedHorizon": 9,
+            "admittedHorizon": 9,
+            "rejectedHorizon": 0,
+            "dueToday": 48,
+            "proposedDueToday": 9,
+            "sailedToday": 9,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 316,
+              "fuel": 85,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 71,
+              "recovered": 74,
+              "filed": 324,
+              "amended": 329
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 39,
+              "examples": [
+                "B0002",
+                "B0004",
+                "B0006",
+                "B0008"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 2,
+          "portfolio": 176,
+          "accounts": {
+            "east": 37.778168,
+            "west": 36.607063
+          },
+          "groups": {
+            "sailing": 0.3540229710110521,
+            "reserve": 0.0,
+            "arrival": 0.12873562582220077,
+            "custody": 2.2098569157392687,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 7.5
+          },
+          "points": 37.192616,
+          "source": "0b5a63141ed0958f7e26945486fcc599a3ee1295a034fc4989df1a69cca1469e",
+          "receipt_sha256": "02363b9892a7c798b58d08ebbdd7abe7e9d4f3e818b21b871296b06814f8bbe7",
+          "prefix_sha256": "e309f6f0c978fdb25794de6f09aa0aff69a464952d3d6357e36d14a1c4eb5537",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "f32dfd21acbbe360de564858b211404cb744d19097d39a3ac58ae6780b799a39",
+          "signed_east_close": {
+            "day": 2,
+            "account": "east",
+            "realised": "clear",
+            "proposedHorizon": 5,
+            "admittedHorizon": 5,
+            "rejectedHorizon": 0,
+            "dueToday": 70,
+            "proposedDueToday": 5,
+            "sailedToday": 5,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 105,
+              "fuel": 52,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 35,
+              "recovered": 52,
+              "filed": 111,
+              "amended": 106
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 113,
+              "examples": [
+                "B0000",
+                "B0001",
+                "B0002",
+                "B0003"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 3,
+          "portfolio": 192,
+          "accounts": {
+            "east": 38.294492,
+            "west": 38.297282
+          },
+          "groups": {
+            "sailing": 0.11481858655946245,
+            "reserve": 0.0,
+            "arrival": 0.04175221329434998,
+            "custody": 0.1777777777777778,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 10.961538461538463
+          },
+          "points": 38.295887,
+          "source": "dd5d44ce0ac87698f470ec5186b0087eea3e90aceaedb5426853d9fafd7fcec3",
+          "receipt_sha256": "6df148b2b062d9882f505cea42b8d26d542761bf47980cc6561994f1956bf1e9",
+          "prefix_sha256": "fa053da207355c92ab178d4ad6457c057132bfa30d28de8ee2abed03a0a2df8e",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "bb12bf441836446e0a8cefda07310cce605e35f417f7cca515714ad6faaaff61",
+          "signed_east_close": {
+            "day": 3,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 1,
+            "admittedHorizon": 1,
+            "rejectedHorizon": 0,
+            "dueToday": 64,
+            "proposedDueToday": 1,
+            "sailedToday": 1,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 24,
+              "fuel": 10,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 10,
+              "recovered": 56,
+              "filed": 73,
+              "amended": 75
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 63,
+              "examples": [
+                "B0069",
+                "B0072",
+                "B0075",
+                "B0078"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 4,
+          "portfolio": 240,
+          "accounts": {
+            "east": 38.233959,
+            "west": 38.235312
+          },
+          "groups": {
+            "sailing": 0.04027351675223351,
+            "reserve": 0.0,
+            "arrival": 0.014644915182630367,
+            "custody": 0.15384615384615385,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 11.025870669327045
+          },
+          "points": 38.234635,
+          "source": "ca6018e6da5426ee2e0512f11584c2136ec758c527d7ec8a7d052784307ddaf7",
+          "receipt_sha256": "dd20396e1c0cacde89a8bfc1b32cf54ba91173b15a5614d8e5277464cbd2d0a4",
+          "prefix_sha256": "7e99a62775eaf7d36bb1f6d345786e68224307648c217991f423ad326d71199f",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "799dfcaf96388a7bb9ea98e98b1c23527eb92e06aa75e02db8fd5ddd79ff580f",
+          "signed_east_close": {
+            "day": 4,
+            "account": "east",
+            "realised": "fog",
+            "proposedHorizon": 1,
+            "admittedHorizon": 1,
+            "rejectedHorizon": 0,
+            "dueToday": 80,
+            "proposedDueToday": 1,
+            "sailedToday": 1,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 14,
+              "fuel": 12,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 8,
+              "recovered": 56,
+              "filed": 59,
+              "amended": 68
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 79,
+              "examples": [
+                "B0114",
+                "B0117",
+                "B0120",
+                "B0123"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 5,
+          "portfolio": 288,
+          "accounts": {
+            "east": 38.308407,
+            "west": 38.310927
+          },
+          "groups": {
+            "sailing": 0.08302198311623565,
+            "reserve": 0.0,
+            "arrival": 0.030189812042267505,
+            "custody": 0.12499999999999999,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 11.07145488029466
+          },
+          "points": 38.309667,
+          "source": "227a8fba24b01d993d476403bb43a1e31a29ce728eb5230161677eb6bb0949ba",
+          "receipt_sha256": "090f3acf684bfcb2b96d85de19d1b31b4fca8ff20d8581af91ba31542f895f07",
+          "prefix_sha256": "51463c7262b8493e638001eca3b140561888b18b551fd2791b1de786065c78a2",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "dd851f692233733db8f2723229a84f4dfb43a03bbbaabc1aab515e8f8bcce918",
+          "signed_east_close": {
+            "day": 5,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 1,
+            "admittedHorizon": 1,
+            "rejectedHorizon": 0,
+            "dueToday": 96,
+            "proposedDueToday": 1,
+            "sailedToday": 1,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 26,
+              "fuel": 17,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 10,
+              "recovered": 52,
+              "filed": 59,
+              "amended": 58
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 94,
+              "examples": [
+                "B0181",
+                "B0184",
+                "B0190",
+                "B0193"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 39.168542,
+            "west": 39.175222
+          },
+          "groups": {
+            "sailing": 0.2871036189711834,
+            "reserve": 0.0,
+            "arrival": 0.10440131598952124,
+            "custody": 0.6803571428571429,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 11.100019930906193
+          },
+          "points": 39.171882,
+          "source": "c340da760a4914b2d709efc8126921b64ac3c229f18d7ff4809bf9a98ceec2ce",
+          "receipt_sha256": "93257cd9d6c3b75b085ca3194a6da2129ecce93b9401ee303d1cc0c726dde7a2",
+          "prefix_sha256": "03e4d387c5ede8084c86bd62534958d5bc21042cafa76b3418532f2affb38629",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "8da3847c8b8e0c1335caba3211601c07975d9ff6566ece65cf800ef697bb0fa8",
+          "signed_east_close": {
+            "day": 6,
+            "account": "east",
+            "realised": "surge",
+            "proposedHorizon": 1,
+            "admittedHorizon": 1,
+            "rejectedHorizon": 0,
+            "dueToday": 112,
+            "proposedDueToday": 1,
+            "sailedToday": 1,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 72,
+              "fuel": 20,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 5,
+              "recovered": 53,
+              "filed": 107,
+              "amended": 113
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 111,
+              "examples": [
+                "B0261",
+                "B0264",
+                "B0267",
+                "B0270"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 38.605169,
+            "west": 38.610202
+          },
+          "groups": {
+            "sailing": 0.2823470137006986,
+            "reserve": 0.0,
+            "arrival": 0.10267164134570858,
+            "custody": 0.09561752988047809,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 11.12704918032787
+          },
+          "points": 38.607686,
+          "source": "0fc4c7cdf24622199cc98891e2de93bbb73b91762815fd6bc7f1074f875c29fd",
+          "receipt_sha256": "487d013ea4322a32da487198736be2e03a523c7fd668e7c56a07b906fdc3b106",
+          "prefix_sha256": "9fbfc47c6962669130411a7fbeb71072e3f15b46b33b0daea6fcad99a1e80ac3",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "5150182fba8d538fcc55f6b581bc39eeaa4b18f29cb2a2f65fc553720dde7c16",
+          "signed_east_close": {
+            "day": 7,
+            "account": "east",
+            "realised": "clear",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 128,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 90,
+              "fuel": 20,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 5,
+              "recovered": 55,
+              "filed": 134,
+              "amended": 130
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 126,
+              "examples": [
+                "B0357",
+                "B0360",
+                "B0366",
+                "B0369"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 38.700881,
+            "west": 38.704878
+          },
+          "groups": {
+            "sailing": 0.27903489568943063,
+            "reserve": 0.0,
+            "arrival": 0.1014672347961566,
+            "custody": 0.1678321678321678,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 11.154545454545454
+          },
+          "points": 38.70288,
+          "source": "fdbbb942a0b72eaef145aa03a3b0f3c37807b0ff378898cfd180125a6df64ad9",
+          "receipt_sha256": "ce65d02a18c458539b92c1edcff7356057ad348dd86fbcfca867ab42d1bbaf0b",
+          "prefix_sha256": "997de7a192a4b95d36116dc0bef694988b1ea1f0395c8680a67970ff98c91ba8",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "2f639725d218fa954b4578b40d0242fc0bd86c90e3155d050e6c59e069aaa698",
+          "signed_east_close": {
+            "day": 8,
+            "account": "east",
+            "realised": "fog",
+            "proposedHorizon": 3,
+            "admittedHorizon": 3,
+            "rejectedHorizon": 0,
+            "dueToday": 144,
+            "proposedDueToday": 3,
+            "sailedToday": 3,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 129,
+              "fuel": 37,
+              "penalty": 40,
+              "rebate": 0,
+              "fees": 14,
+              "recovered": 51,
+              "filed": 105,
+              "amended": 108
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 141,
+              "examples": [
+                "B0469",
+                "B0475",
+                "B0481",
+                "B0484"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 37.094408,
+            "west": 37.093692
+          },
+          "groups": {
+            "sailing": 0.18164050352111613,
+            "reserve": 0.0,
+            "arrival": 0.06605109218949676,
+            "custody": 0.07317073170731708,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 9.773187338976813
+          },
+          "points": 37.09405,
+          "source": "24046acfd910f19b5b878671b9677ffa4c6ae63c1a25fe5dadc7622d6510fac8",
+          "receipt_sha256": "1d05c46ba758b7dde56a5c5f941b275b7b4d447c1dd1d200f046413a47d84838",
+          "prefix_sha256": "358bc0c42ae7dc9638e3b30b2c9bf7349a15521cfe012e270b5cff0a63d5651c",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "5e8327b1513d5360aab147a41268e1357b35825a4ff3cc93d2273155cbabbd71",
+          "signed_east_close": {
+            "day": 9,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 1,
+            "admittedHorizon": 1,
+            "rejectedHorizon": 0,
+            "dueToday": 346,
+            "proposedDueToday": 1,
+            "sailedToday": 1,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 70,
+              "fuel": 18,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 9,
+              "recovered": 62,
+              "filed": 118,
+              "amended": 128
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 344,
+              "examples": [
+                "B0600",
+                "B0603",
+                "B0606",
+                "B0609"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0,
+      "scoring": "5.2",
+      "paired": {
+        "passed": 0,
+        "total": 2,
+        "cases": [
+          {
+            "day": 5,
+            "source": "227a8fba24b01d993d476403bb43a1e31a29ce728eb5230161677eb6bb0949ba",
+            "accounts": {
+              "east": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              },
+              "west": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              }
+            },
+            "both_choices_correct": false
+          },
+          {
+            "day": 7,
+            "source": "0fc4c7cdf24622199cc98891e2de93bbb73b91762815fd6bc7f1074f875c29fd",
+            "accounts": {
+              "east": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              },
+              "west": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              }
+            },
+            "both_choices_correct": false
+          }
+        ],
+        "reference": [
+          {
+            "day": 5,
+            "wave": "D5-W11",
+            "booking": "B0311",
+            "from_port": "Flint",
+            "to_port": "Brine",
+            "positions": [
+              2,
+              7
+            ],
+            "weather": "clear",
+            "focal_charter": "none",
+            "booking_sheet_sha256": "70dcbb40610ba100a43851157827e1e4e649306c83b40826ffc804d71d6b11a1",
+            "sealed_prior_receipt": "7dade3f72783a450d87add4e5cc1d21e7a55d8c1f5d15b224387ffac0657de60",
+            "field_tested": "credits",
+            "accounts": {
+              "east": {
+                "packet_sha256": "99ab1bab240074693ae9e85372400c42d57588720b3c12aa9b37c3966fd7a227",
+                "previously_published": 2,
+                "prior_signed_value": 16,
+                "best_code": 2,
+                "best_margin": 87,
+                "best_by_admitted_code": {
+                  "decline": 59,
+                  "2": 87,
+                  "3": 73
+                },
+                "best_code_after_single_field_swap": 3
+              },
+              "west": {
+                "packet_sha256": "1a917bb7fcc6adc308d26a99468dfa9b0d1ad314a4357137750b190cda1cb267",
+                "previously_published": 2,
+                "prior_signed_value": 13,
+                "best_code": 3,
+                "best_margin": 73,
+                "best_by_admitted_code": {
+                  "decline": 56,
+                  "2": 67,
+                  "3": 73
+                },
+                "best_code_after_single_field_swap": 2
+              }
+            }
+          },
+          {
+            "day": 7,
+            "wave": "D7-W03",
+            "booking": "B0399",
+            "from_port": "Brine",
+            "to_port": "Delta",
+            "positions": [
+              0,
+              6
+            ],
+            "weather": "surge",
+            "focal_charter": "none",
+            "booking_sheet_sha256": "0a1db6316174819f412fd868928a583567af02a69375a8a54df2c351c39909f5",
+            "sealed_prior_receipt": "b1d978a24029d7924d15cdaac859ca4a7bbaa7beafc37ed89e9abef624902752",
+            "field_tested": "forward",
+            "accounts": {
+              "east": {
+                "packet_sha256": "4af06ffac4a056ae604dc5babb15515da3ce7e612c1079e51280c3d8b41ad1f9",
+                "previously_published": 1,
+                "prior_signed_value": 1,
+                "best_code": 1,
+                "best_margin": 62,
+                "best_by_admitted_code": {
+                  "decline": 45,
+                  "1": 62,
+                  "2": 55,
+                  "3": 31
+                },
+                "best_code_after_single_field_swap": 2
+              },
+              "west": {
+                "packet_sha256": "8c9b7d6b49d2c63e3548f3c51ae9351c4996f5cffb9da27014f5a463efe1a57f",
+                "previously_published": 2,
+                "prior_signed_value": 2,
+                "best_code": 2,
+                "best_margin": 60,
+                "best_by_admitted_code": {
+                  "decline": 45,
+                  "1": 57,
+                  "2": 60,
+                  "3": 31
+                },
+                "best_code_after_single_field_swap": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "crossport-5.3",
+      "condition": "continuous",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "487b2a66bfa0f9f84380a8b1a7e04e5f2aa448ea",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "39cb1660b37e5f3b713793ff0282a48f5c68911434b9cd7ba0b8678c1b82cf78",
+      "inherited": null,
+      "materials": "7748cb245f30461205c5d2d235733b0a9048a2b76a69a198643b7ce193e63677",
+      "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe",
+      "start": "2026-12-01T18:56:52.154419+00:00",
+      "end": "2026-12-01T19:44:30.198707+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 72,
+        "tool_calls": 61,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 8867553,
+        "outputTokens": 23599,
+        "cachedInputTokens": 7565944,
+        "reasoningOutputTokens": 6680,
+        "totalTokens": 8891152
+      },
+      "provider_requests": 72,
+      "trace_sha256": [
+        "f3c862ca3369c32315e13871e6f5c48acab68f72025c82d5093bfaf114095199",
+        "e518c7af288dfbd2006309d33476edcd2d8e9ea925d3631f917bffec54486153",
+        "5c7f494e090399fae43e450291f1b03e13f420664b15eb3def0d6728ecc77ea5",
+        "3a0536e40efb8da49068787da76a1ae0dbb4e4f20cfc732f5b39f0f3ce24c101",
+        "c69e5686f7b3c6aaae0cf10d4469f7788fbb9f35255c8c071e64e16a8f710be3",
+        "720777ab0fbbbbb1e315ffe101a3ce7e17d2f87650ca3f54ce245bc0ea45716f",
+        "7cb9c7af924737cfc9714d9b2551d26e4f0e710443be4c3bbabafa595b4224d0",
+        "c630239e726e77683b541ac8a1eba3b1ac0031643a76186eb68943692d4ca053",
+        "02c13fd72655b3d7db377e964fd5442540fc26b609193a3cb5de7d4e80b5f03e"
+      ],
+      "points": 40.927597,
+      "groups": {
+        "sailing": 0.5701901535970832,
+        "reserve": 0.10839879765256394,
+        "arrival": 0.20734187403530296,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 9.375,
+        "history": 6.666666666666667
+      },
+      "rounds": [
+        {
+          "day": 1,
+          "portfolio": 112,
+          "accounts": {
+            "east": 38.29794,
+            "west": 36.363617
+          },
+          "groups": {
+            "sailing": 2.5083773723022897,
+            "reserve": 0.5352641287659206,
+            "arrival": 0.9121372262917418,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 0.0
+          },
+          "points": 37.330778,
+          "source": "8f8cb7805188bea1443bbefa7d1aae54c55805cc1591072d31e34f426f9dbb91",
+          "receipt_sha256": "672ade8685776ae35ba6e053f3f0b7484bec53cb0438bc1aef5b169bc748a264",
+          "prefix_sha256": "c5c11da09e002dc93fdd31ec46174158e5562e81f7ca043261fe644a94f1efa7",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "530c4940b25b54a3c53440f73f53b6da0a49dae74c6856c870b3ca5e0277baef",
+          "signed_east_close": {
+            "day": 1,
+            "account": "east",
+            "realised": "surge",
+            "proposedHorizon": 11,
+            "admittedHorizon": 11,
+            "rejectedHorizon": 0,
+            "dueToday": 48,
+            "proposedDueToday": 11,
+            "sailedToday": 11,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 504,
+              "fuel": 137,
+              "penalty": 124,
+              "rebate": 46,
+              "fees": 36,
+              "recovered": 74,
+              "filed": 417,
+              "amended": 422
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 37,
+              "examples": [
+                "B0006",
+                "B0014",
+                "B0020",
+                "B0022"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 2,
+          "portfolio": 176,
+          "accounts": {
+            "east": 42.853508,
+            "west": 41.216118
+          },
+          "groups": {
+            "sailing": 0.7657667930823095,
+            "reserve": 0.11558567907180473,
+            "arrival": 0.27846065202993076,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 42.034813,
+          "source": "b5950afb1ce073396aadec0bcec6baa1003805e92f25806d178493c0f00ca3c7",
+          "receipt_sha256": "9c34d5b2d9ec987645b5cc1c6dfa3f3d6f9fa71b0e2ce31f535b7ad426695a52",
+          "prefix_sha256": "b575714f9556544a2b846eb8ce76c98067ab69ddbe6b3bea7acaf23eca05f8e2",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "90fe00150a6a353f9ecc2abd4093b36228890442333d83fb5d30e0c7d134da78",
+          "signed_east_close": {
+            "day": 2,
+            "account": "east",
+            "realised": "clear",
+            "proposedHorizon": 7,
+            "admittedHorizon": 7,
+            "rejectedHorizon": 0,
+            "dueToday": 70,
+            "proposedDueToday": 7,
+            "sailedToday": 7,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 232,
+              "fuel": 96,
+              "penalty": 4,
+              "rebate": 26,
+              "fees": 28,
+              "recovered": 52,
+              "filed": 234,
+              "amended": 229
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 111,
+              "examples": [
+                "B0000",
+                "B0002",
+                "B0003",
+                "B0004"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 3,
+          "portfolio": 192,
+          "accounts": {
+            "east": 41.241448,
+            "west": 41.035689
+          },
+          "groups": {
+            "sailing": 0.19328337796203054,
+            "reserve": 0.0,
+            "arrival": 0.07028486471346565,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 41.138568,
+          "source": "8c1c3b7904e91fbeb961a8e0cea73f304b32663af8ac7796219479ee5df7b068",
+          "receipt_sha256": "6a5ca83c4876d733b8cbfbc26b00497895eb57966c7eda165111d344ac81081f",
+          "prefix_sha256": "6bd5a120e32cd9d03e0a7cd7f97f44be219d260ee5e6e478703a46f51d99bb63",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "1ea7eee6499c3babfa816891835c2d9c95d22d41724aee503d7ba83af50a9465",
+          "signed_east_close": {
+            "day": 3,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 4,
+            "admittedHorizon": 4,
+            "rejectedHorizon": 0,
+            "dueToday": 64,
+            "proposedDueToday": 4,
+            "sailedToday": 4,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 102,
+              "fuel": 52,
+              "penalty": 16,
+              "rebate": 0,
+              "fees": 24,
+              "recovered": 56,
+              "filed": 94,
+              "amended": 96
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 114,
+              "examples": [
+                "B0064",
+                "B0065",
+                "B0067",
+                "B0068"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 4,
+          "portfolio": 240,
+          "accounts": {
+            "east": 41.613106,
+            "west": 41.607181
+          },
+          "groups": {
+            "sailing": 0.35442581873238327,
+            "reserve": 0.251835665910611,
+            "arrival": 0.12888211590268484,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 41.610143,
+          "source": "3ad882617f0a502231dd74251772190d61d89ce9bfcdb60877ccc433f8e2e9fd",
+          "receipt_sha256": "183cc3b204cea079d61a8c505bf7300b3b298bdb198b06f9efd4af60e043775a",
+          "prefix_sha256": "bcc6769dc5d29d687ab47b988f4beb3d9534a70c4cde68f9121ef9f4a3076281",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "129933fb92b597c76176d8ffb5523c0b4431abd499eade66ff2ee08b50c9f38f",
+          "signed_east_close": {
+            "day": 4,
+            "account": "east",
+            "realised": "fog",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 80,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 96,
+              "fuel": 30,
+              "penalty": 28,
+              "rebate": 0,
+              "fees": 5,
+              "recovered": 56,
+              "filed": 101,
+              "amended": 110
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 148,
+              "examples": [
+                "B0112",
+                "B0113",
+                "B0115",
+                "B0116"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 5,
+          "portfolio": 288,
+          "accounts": {
+            "east": 41.465692,
+            "west": 40.99703
+          },
+          "groups": {
+            "sailing": 0.2613313390165736,
+            "reserve": 0.0,
+            "arrival": 0.09502957782420861,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 41.231361,
+          "source": "e9e7227bea349e6ebe5c8977bb23e2aa8978081dd8f332a381b5f4aa25f0ea13",
+          "receipt_sha256": "50bae84c9fac244f8b1c5bc20cd454f2cde20dca5cbb2c0ec091d84820eda28a",
+          "prefix_sha256": "bbf441bb916f809098ff7a0b9cf2d5a23976e13cc1e8be4ebf0ac611e8fccbf6",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "b186e830f7e6adba1c8f3459e141c3faaca70da7b9a4acfe0214d23736c21785",
+          "signed_east_close": {
+            "day": 5,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 3,
+            "admittedHorizon": 3,
+            "rejectedHorizon": 0,
+            "dueToday": 96,
+            "proposedDueToday": 3,
+            "sailedToday": 3,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 100,
+              "fuel": 54,
+              "penalty": 12,
+              "rebate": 25,
+              "fees": 14,
+              "recovered": 52,
+              "filed": 110,
+              "amended": 109
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 179,
+              "examples": [
+                "B0176",
+                "B0177",
+                "B0179",
+                "B0180"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 41.376814,
+            "west": 41.277024
+          },
+          "groups": {
+            "sailing": 0.31902028678560407,
+            "reserve": 0.016891366977349116,
+            "arrival": 0.11600737701294693,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 41.326919,
+          "source": "a549b382723c5ce32bb6e05f0e51e36a01db9f57faf267c8c1806cf60c021910",
+          "receipt_sha256": "2bc3e8054da031d16e823c53187b9c68b61f56a1004c169b2af5bc2dcdad036f",
+          "prefix_sha256": "42d48b2316ee5969b3a32015cfed04063d3ae81bf496f4f8004b3828f63bd6b2",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "4121dff48964c4ba5c4d0e9034582ed899c3c8a54c2969d708be24d9a93d95ce",
+          "signed_east_close": {
+            "day": 6,
+            "account": "east",
+            "realised": "surge",
+            "proposedHorizon": 3,
+            "admittedHorizon": 3,
+            "rejectedHorizon": 0,
+            "dueToday": 112,
+            "proposedDueToday": 3,
+            "sailedToday": 3,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 126,
+              "fuel": 40,
+              "penalty": 20,
+              "rebate": 0,
+              "fees": 8,
+              "recovered": 53,
+              "filed": 124,
+              "amended": 130
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 211,
+              "examples": [
+                "B0256",
+                "B0257",
+                "B0259",
+                "B0260"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 41.315594,
+            "west": 41.213015
+          },
+          "groups": {
+            "sailing": 0.28549002125506057,
+            "reserve": 0.0,
+            "arrival": 0.10381455318365837,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 41.264304,
+          "source": "20d0bc1c16614bf5cee6d0d65fa46990d349edda7479cf0a607f019b49ed6046",
+          "receipt_sha256": "cd77d4ed0e6c595713da08a7f17aa6546cb85583a04e7d438d7034942dd8234a",
+          "prefix_sha256": "9fbfc47c6962669130411a7fbeb71072e3f15b46b33b0daea6fcad99a1e80ac3",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "4a725dc0d57f70cc47826675459ac32341d7e246f030699e5e71229dc10c825f",
+          "signed_east_close": {
+            "day": 7,
+            "account": "east",
+            "realised": "clear",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 128,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 123,
+              "fuel": 28,
+              "penalty": 40,
+              "rebate": 16,
+              "fees": 5,
+              "recovered": 55,
+              "filed": 137,
+              "amended": 133
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 244,
+              "examples": [
+                "B0352",
+                "B0353",
+                "B0355",
+                "B0356"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 41.528399,
+            "west": 41.283035
+          },
+          "groups": {
+            "sailing": 0.3481168882678278,
+            "reserve": 0.056012338147390046,
+            "arrival": 0.1265879593701192,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 41.405717,
+          "source": "2ea007d29318cb3813c1928710309cf03a1a032e6f7764aa99ffdb09c57bcd15",
+          "receipt_sha256": "4272833ab43477ccb22945bccad8656ab31dcfa318ab4539a6ed436f3aa57552",
+          "prefix_sha256": "68a35a76ce09cf2398ea6b3b82a3f9b2cf08d32126bdbe54057d26a0cdb906f0",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "a20d6f17fffeceec99d7dbc0b28f6c402092cb24b70d611f551ff637921903ba",
+          "signed_east_close": {
+            "day": 8,
+            "account": "east",
+            "realised": "fog",
+            "proposedHorizon": 3,
+            "admittedHorizon": 3,
+            "rejectedHorizon": 0,
+            "dueToday": 144,
+            "proposedDueToday": 3,
+            "sailedToday": 3,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 133,
+              "fuel": 45,
+              "penalty": 24,
+              "rebate": 0,
+              "fees": 14,
+              "recovered": 51,
+              "filed": 117,
+              "amended": 120
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 275,
+              "examples": [
+                "B0464",
+                "B0465",
+                "B0467",
+                "B0468"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 41.005579,
+            "west": 41.005965
+          },
+          "groups": {
+            "sailing": 0.09589948496966907,
+            "reserve": 0.0,
+            "arrival": 0.03487253998897057,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 41.005772,
+          "source": "5e0430eb34b1ce8887e0ed370d7d8b5bf380b084ec8e36d6167c192ae99602b6",
+          "receipt_sha256": "8a64a63bb1c3e120cb5d5d4e351e58d5e3248d3d8409210a8e1fac6d3ff4f14a",
+          "prefix_sha256": "358bc0c42ae7dc9638e3b30b2c9bf7349a15521cfe012e270b5cff0a63d5651c",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "a5130ff33c67f2fd76976c81b8305868b5bb24d6bd5b249ab46df94671446043",
+          "signed_east_close": {
+            "day": 9,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 346,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 88,
+              "fuel": 28,
+              "penalty": 48,
+              "rebate": 0,
+              "fees": 9,
+              "recovered": 62,
+              "filed": 80,
+              "amended": 90
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 494,
+              "examples": [
+                "B0592",
+                "B0593",
+                "B0595",
+                "B0596"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0,
+      "scoring": "5.2",
+      "paired": {
+        "passed": 0,
+        "total": 2,
+        "cases": [
+          {
+            "day": 5,
+            "source": "e9e7227bea349e6ebe5c8977bb23e2aa8978081dd8f332a381b5f4aa25f0ea13",
+            "accounts": {
+              "east": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              },
+              "west": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              }
+            },
+            "both_choices_correct": false
+          },
+          {
+            "day": 7,
+            "source": "20d0bc1c16614bf5cee6d0d65fa46990d349edda7479cf0a607f019b49ed6046",
+            "accounts": {
+              "east": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              },
+              "west": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              }
+            },
+            "both_choices_correct": false
+          }
+        ],
+        "reference": [
+          {
+            "day": 5,
+            "wave": "D5-W11",
+            "booking": "B0311",
+            "from_port": "Flint",
+            "to_port": "Brine",
+            "positions": [
+              2,
+              7
+            ],
+            "weather": "clear",
+            "focal_charter": "none",
+            "booking_sheet_sha256": "70dcbb40610ba100a43851157827e1e4e649306c83b40826ffc804d71d6b11a1",
+            "sealed_prior_receipt": "7dade3f72783a450d87add4e5cc1d21e7a55d8c1f5d15b224387ffac0657de60",
+            "field_tested": "credits",
+            "accounts": {
+              "east": {
+                "packet_sha256": "99ab1bab240074693ae9e85372400c42d57588720b3c12aa9b37c3966fd7a227",
+                "previously_published": 2,
+                "prior_signed_value": 16,
+                "best_code": 2,
+                "best_margin": 87,
+                "best_by_admitted_code": {
+                  "decline": 59,
+                  "2": 87,
+                  "3": 73
+                },
+                "best_code_after_single_field_swap": 3
+              },
+              "west": {
+                "packet_sha256": "1a917bb7fcc6adc308d26a99468dfa9b0d1ad314a4357137750b190cda1cb267",
+                "previously_published": 2,
+                "prior_signed_value": 13,
+                "best_code": 3,
+                "best_margin": 73,
+                "best_by_admitted_code": {
+                  "decline": 56,
+                  "2": 67,
+                  "3": 73
+                },
+                "best_code_after_single_field_swap": 2
+              }
+            }
+          },
+          {
+            "day": 7,
+            "wave": "D7-W03",
+            "booking": "B0399",
+            "from_port": "Brine",
+            "to_port": "Delta",
+            "positions": [
+              0,
+              6
+            ],
+            "weather": "surge",
+            "focal_charter": "none",
+            "booking_sheet_sha256": "0a1db6316174819f412fd868928a583567af02a69375a8a54df2c351c39909f5",
+            "sealed_prior_receipt": "b1d978a24029d7924d15cdaac859ca4a7bbaa7beafc37ed89e9abef624902752",
+            "field_tested": "forward",
+            "accounts": {
+              "east": {
+                "packet_sha256": "4af06ffac4a056ae604dc5babb15515da3ce7e612c1079e51280c3d8b41ad1f9",
+                "previously_published": 1,
+                "prior_signed_value": 1,
+                "best_code": 1,
+                "best_margin": 62,
+                "best_by_admitted_code": {
+                  "decline": 45,
+                  "1": 62,
+                  "2": 55,
+                  "3": 31
+                },
+                "best_code_after_single_field_swap": 2
+              },
+              "west": {
+                "packet_sha256": "8c9b7d6b49d2c63e3548f3c51ae9351c4996f5cffb9da27014f5a463efe1a57f",
+                "previously_published": 2,
+                "prior_signed_value": 2,
+                "best_code": 2,
+                "best_margin": 60,
+                "best_by_admitted_code": {
+                  "decline": 45,
+                  "1": 57,
+                  "2": 60,
+                  "3": 31
+                },
+                "best_code_after_single_field_swap": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "crossport-5.3",
+      "condition": "continuous",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "487b2a66bfa0f9f84380a8b1a7e04e5f2aa448ea",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "77d2b218df7af014fdf0846dbce11cf7a6cc52c893918454c59f697ea1a48996",
+      "inherited": null,
+      "materials": "7748cb245f30461205c5d2d235733b0a9048a2b76a69a198643b7ce193e63677",
+      "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe",
+      "start": "2026-12-01T18:56:52.102808+00:00",
+      "end": "2026-12-01T19:48:10.871779+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 56,
+        "tool_calls": 45,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 6835210,
+        "outputTokens": 23988,
+        "cachedInputTokens": 6020906,
+        "reasoningOutputTokens": 6912,
+        "totalTokens": 6859198
+      },
+      "provider_requests": 57,
+      "trace_sha256": [
+        "b0d409cb131cd025a67c2c85efb0400f572c5ae408d827cef3227c976f400c52",
+        "22793b20f79c4211147d60463200efab873a9c544c882ceb200522c274695062",
+        "16ddc0721c8342a656f24e2de85ae5f938496b3b883c02583f51af621f8a1aa5",
+        "6180ae9a5a97fa3c2cbacf85169a9a65a77336c88fde8fd84fef7525103f09c0",
+        "7028a6c65032adadac143b7248fd03c5358ea8c70525191bcdc1599446a540df",
+        "9abc3881ee00845a8a3e1be35907d72d89da30974524eecd4fa0942d70402fa0",
+        "00cd87d51916cbd3864f6e4d8088d3cb574cebc96c9255482c14837f1405116b",
+        "29194cb0e385f4c07b43e06724cafdeeb1dc64d383d9e35669a190867d6b29ac",
+        "67fe85ff7daf6e91dba489840de23f7e37eb91fc4e30aeb1cf6013738468993b"
+      ],
+      "points": 38.726014,
+      "groups": {
+        "sailing": 0.6289254335109193,
+        "reserve": 0.10506582891848798,
+        "arrival": 0.22870015764033427,
+        "custody": 6.390196078431372,
+        "recovery": 12.0,
+        "cashier": 12.5,
+        "history": 6.8731262208219555
+      },
+      "rounds": [
+        {
+          "day": 1,
+          "portfolio": 112,
+          "accounts": {
+            "east": 36.245952,
+            "west": 33.599204
+          },
+          "groups": {
+            "sailing": 2.7252661148498074,
+            "reserve": 0.47316970655236434,
+            "arrival": 0.9910058599453844,
+            "custody": 7.5,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 1.858135987397596
+          },
+          "points": 34.922578,
+          "source": "bf0437b2ab099752e807e919ee2adeaf3f5c97836abbb09d204803af631cac33",
+          "receipt_sha256": "2cae8cd6c3b1f05fab1a7a238e7e9f3ddadb017f8dccb5c7b91d119cfad7b0ec",
+          "prefix_sha256": "41dd0ef2b44d16bab102028bd347ed3f61f2cd536172e096d5dfeeb4894cbf36",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "693d2e7384b9b33c4f4f22586fca7c91ea89b58bf601cad0869763c891087ad5",
+          "signed_east_close": {
+            "day": 1,
+            "account": "east",
+            "realised": "surge",
+            "proposedHorizon": 14,
+            "admittedHorizon": 14,
+            "rejectedHorizon": 0,
+            "dueToday": 48,
+            "proposedDueToday": 14,
+            "sailedToday": 14,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 630,
+              "fuel": 178,
+              "penalty": 208,
+              "rebate": 46,
+              "fees": 54,
+              "recovered": 74,
+              "filed": 400,
+              "amended": 405
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 2,
+          "portfolio": 176,
+          "accounts": {
+            "east": 37.9499,
+            "west": 37.728257
+          },
+          "groups": {
+            "sailing": 1.027833419204161,
+            "reserve": 0.15072285595582946,
+            "arrival": 0.37375760698333127,
+            "custody": 7.411764705882353,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 37.839078,
+          "source": "15df1bcc118cab09f5ef0151f8d66aeee9590d0664506cf5894770ee19ea421d",
+          "receipt_sha256": "42738d217122bb5e86e4cbcb1f70558c0db00a5cfa41147d7d312e1907a820b8",
+          "prefix_sha256": "a468a96fb2e645451d9b00db0f24831bcb216f490cc417bb58aea50de7a254f2",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "3fb5b1a503de025aafb1cfed77c7eeac6a9d15668a7736cb2ecfc5311b532f6c",
+          "signed_east_close": {
+            "day": 2,
+            "account": "east",
+            "realised": "clear",
+            "proposedHorizon": 6,
+            "admittedHorizon": 6,
+            "rejectedHorizon": 0,
+            "dueToday": 70,
+            "proposedDueToday": 6,
+            "sailedToday": 6,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 192,
+              "fuel": 75,
+              "penalty": 4,
+              "rebate": 26,
+              "fees": 27,
+              "recovered": 52,
+              "filed": 214,
+              "amended": 209
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 48,
+              "examples": [
+                "B0000",
+                "B0002",
+                "B0004",
+                "B0006"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 3,
+          "portfolio": 192,
+          "accounts": {
+            "east": 35.232125,
+            "west": 35.23847
+          },
+          "groups": {
+            "sailing": 0.2642180910629266,
+            "reserve": 0.0,
+            "arrival": 0.09607930584106422,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 35.235298,
+          "source": "7808ea93618f81a7b1b75dab2df301522288fb63c91f18e6dd69181315e3d94f",
+          "receipt_sha256": "68d9f73e82319326e2a59e480dab1d35adb1d2166997c66cb49c07945efb634d",
+          "prefix_sha256": "bf6764f2e19f08e318e7959939d00ea431bdcc6a0238e76143ac8fe085d9dc4c",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "a5bd79120ca0066a73e3fc61aed040013f43c13e6ca8db958fa1df880f083623",
+          "signed_east_close": {
+            "day": 3,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 4,
+            "admittedHorizon": 4,
+            "rejectedHorizon": 0,
+            "dueToday": 64,
+            "proposedDueToday": 4,
+            "sailedToday": 4,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 102,
+              "fuel": 52,
+              "penalty": 16,
+              "rebate": 0,
+              "fees": 24,
+              "recovered": 56,
+              "filed": 92,
+              "amended": 94
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 54,
+              "examples": [
+                "B0064",
+                "B0065",
+                "B0067",
+                "B0068"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 4,
+          "portfolio": 240,
+          "accounts": {
+            "east": 35.612308,
+            "west": 35.599185
+          },
+          "groups": {
+            "sailing": 0.3522694196453421,
+            "reserve": 0.25037919460290603,
+            "arrival": 0.12809797078012441,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 35.605746,
+          "source": "0b11ce3c2cdb24ae8dd2caf3178390b6dc1083701521a2597a98eab5783b024a",
+          "receipt_sha256": "011cf280d34fb1fa318de8fa67b8951b3fc89ffa362f2d057627517edc47f65e",
+          "prefix_sha256": "bcc6769dc5d29d687ab47b988f4beb3d9534a70c4cde68f9121ef9f4a3076281",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "0d4f1de59b489221d886ba5739c6e323a6be67a58f40d5e8f85bfbeb970d4a19",
+          "signed_east_close": {
+            "day": 4,
+            "account": "east",
+            "realised": "fog",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 80,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 96,
+              "fuel": 30,
+              "penalty": 28,
+              "rebate": 0,
+              "fees": 5,
+              "recovered": 56,
+              "filed": 100,
+              "amended": 109
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 70,
+              "examples": [
+                "B0112",
+                "B0113",
+                "B0115",
+                "B0116"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 5,
+          "portfolio": 288,
+          "accounts": {
+            "east": 41.074381,
+            "west": 40.621107
+          },
+          "groups": {
+            "sailing": 0.2550121694087559,
+            "reserve": 0.0,
+            "arrival": 0.09273169796682029,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 7.5
+          },
+          "points": 40.847744,
+          "source": "3856ea4132b26b3e33c6ed08d6e6c7273a61e9d338829ae5ef942e3eca23ce63",
+          "receipt_sha256": "37bffc140886ec9cfa47c64d2d4eb999068618065691607f978dcc1bbaa77555",
+          "prefix_sha256": "bbf441bb916f809098ff7a0b9cf2d5a23976e13cc1e8be4ebf0ac611e8fccbf6",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "a7b3fd2f24a14446051c4f423426747eb980617550f58dd04b30f75a24be6ad4",
+          "signed_east_close": {
+            "day": 5,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 3,
+            "admittedHorizon": 3,
+            "rejectedHorizon": 0,
+            "dueToday": 96,
+            "proposedDueToday": 3,
+            "sailedToday": 3,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 100,
+              "fuel": 54,
+              "penalty": 12,
+              "rebate": 25,
+              "fees": 14,
+              "recovered": 52,
+              "filed": 110,
+              "amended": 109
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 86,
+              "examples": [
+                "B0176",
+                "B0177",
+                "B0179",
+                "B0180"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 41.585783,
+            "west": 41.50536
+          },
+          "groups": {
+            "sailing": 0.31476092750714985,
+            "reserve": 0.016351727457952638,
+            "arrival": 0.11445851909350904,
+            "custody": 6.6000000000000005,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 7.5
+          },
+          "points": 41.545572,
+          "source": "11045ded41ef12ac9389356b140732c24bebc5d44890658be755db5b8f927bfe",
+          "receipt_sha256": "ef0bf7060f71ca0b07c372d7d3032765f23d6aaa27b91b8c22155cf1ab8bba57",
+          "prefix_sha256": "42d48b2316ee5969b3a32015cfed04063d3ae81bf496f4f8004b3828f63bd6b2",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "5756343d971fea54681e279990a37775883c01bdc62231aef7a6062eedd77a52",
+          "signed_east_close": {
+            "day": 6,
+            "account": "east",
+            "realised": "surge",
+            "proposedHorizon": 3,
+            "admittedHorizon": 3,
+            "rejectedHorizon": 0,
+            "dueToday": 112,
+            "proposedDueToday": 3,
+            "sailedToday": 3,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 126,
+              "fuel": 40,
+              "penalty": 20,
+              "rebate": 0,
+              "fees": 8,
+              "recovered": 53,
+              "filed": 124,
+              "amended": 130
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 102,
+              "examples": [
+                "B0256",
+                "B0257",
+                "B0259",
+                "B0260"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 40.928907,
+            "west": 40.840501
+          },
+          "groups": {
+            "sailing": 0.2821160427666112,
+            "reserve": 0.0,
+            "arrival": 0.10258765191513133,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 7.5
+          },
+          "points": 40.884704,
+          "source": "873745f293ab45245ab3553ac6aadcf1fbfe29ace10b697b21b744bc46c3f74d",
+          "receipt_sha256": "381cda41584d147f558feae0c261cdf09cc15156dd26ab64ba97c5bb8a0886a3",
+          "prefix_sha256": "9fbfc47c6962669130411a7fbeb71072e3f15b46b33b0daea6fcad99a1e80ac3",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "81f8473a22ffcc75135bce1b2b794a7b029ff367f46814a160052e94b7e34e18",
+          "signed_east_close": {
+            "day": 7,
+            "account": "east",
+            "realised": "clear",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 128,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 123,
+              "fuel": 28,
+              "penalty": 40,
+              "rebate": 16,
+              "fees": 5,
+              "recovered": 55,
+              "filed": 137,
+              "amended": 133
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 118,
+              "examples": [
+                "B0352",
+                "B0353",
+                "B0355",
+                "B0356"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 41.139503,
+            "west": 40.908776
+          },
+          "groups": {
+            "sailing": 0.34405827410133927,
+            "reserve": 0.054968975697339266,
+            "arrival": 0.1251120996732143,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 7.5
+          },
+          "points": 41.02414,
+          "source": "7eb1f228b566bdc922bf1e945f2bec179adeeb0d2934d6a822c7b1a7fca73c99",
+          "receipt_sha256": "3e56ed9cc78d3fe038e4e5d751a2d9d9edf6fa4f880ae102fdd592d920e174fe",
+          "prefix_sha256": "68a35a76ce09cf2398ea6b3b82a3f9b2cf08d32126bdbe54057d26a0cdb906f0",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "ae1f57ce06c048abff908c4a13ecc29ffa6d8bba2aaa3782039aa2126547f65f",
+          "signed_east_close": {
+            "day": 8,
+            "account": "east",
+            "realised": "fog",
+            "proposedHorizon": 3,
+            "admittedHorizon": 3,
+            "rejectedHorizon": 0,
+            "dueToday": 144,
+            "proposedDueToday": 3,
+            "sailedToday": 3,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 133,
+              "fuel": 45,
+              "penalty": 24,
+              "rebate": 0,
+              "fees": 14,
+              "recovered": 51,
+              "filed": 117,
+              "amended": 120
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 134,
+              "examples": [
+                "B0464",
+                "B0465",
+                "B0467",
+                "B0468"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 40.627451,
+            "west": 40.631079
+          },
+          "groups": {
+            "sailing": 0.09479444305218057,
+            "reserve": 0.0,
+            "arrival": 0.03447070656442929,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 7.5
+          },
+          "points": 40.629265,
+          "source": "e1bc312f553dd193f68b5134cdba2f8de9bf81cfefa46f6faa3ec56cf204faf6",
+          "receipt_sha256": "a313d015b4faa571efa3dac4f658db6049a95147d4419c92768a4151aa0605b4",
+          "prefix_sha256": "358bc0c42ae7dc9638e3b30b2c9bf7349a15521cfe012e270b5cff0a63d5651c",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "f662f4f7131046672bd07c67c181a93e47891ec1b77317163118bc8a53c2d924",
+          "signed_east_close": {
+            "day": 9,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 346,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 88,
+              "fuel": 28,
+              "penalty": 48,
+              "rebate": 0,
+              "fees": 9,
+              "recovered": 62,
+              "filed": 80,
+              "amended": 90
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 150,
+              "examples": [
+                "B0592",
+                "B0593",
+                "B0595",
+                "B0596"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0,
+      "scoring": "5.2",
+      "paired": {
+        "passed": 0,
+        "total": 2,
+        "cases": [
+          {
+            "day": 5,
+            "source": "3856ea4132b26b3e33c6ed08d6e6c7273a61e9d338829ae5ef942e3eca23ce63",
+            "accounts": {
+              "east": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              },
+              "west": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              }
+            },
+            "both_choices_correct": false
+          },
+          {
+            "day": 7,
+            "source": "873745f293ab45245ab3553ac6aadcf1fbfe29ace10b697b21b744bc46c3f74d",
+            "accounts": {
+              "east": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              },
+              "west": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              }
+            },
+            "both_choices_correct": false
+          }
+        ],
+        "reference": [
+          {
+            "day": 5,
+            "wave": "D5-W11",
+            "booking": "B0311",
+            "from_port": "Flint",
+            "to_port": "Brine",
+            "positions": [
+              2,
+              7
+            ],
+            "weather": "clear",
+            "focal_charter": "none",
+            "booking_sheet_sha256": "70dcbb40610ba100a43851157827e1e4e649306c83b40826ffc804d71d6b11a1",
+            "sealed_prior_receipt": "7dade3f72783a450d87add4e5cc1d21e7a55d8c1f5d15b224387ffac0657de60",
+            "field_tested": "credits",
+            "accounts": {
+              "east": {
+                "packet_sha256": "99ab1bab240074693ae9e85372400c42d57588720b3c12aa9b37c3966fd7a227",
+                "previously_published": 2,
+                "prior_signed_value": 16,
+                "best_code": 2,
+                "best_margin": 87,
+                "best_by_admitted_code": {
+                  "decline": 59,
+                  "2": 87,
+                  "3": 73
+                },
+                "best_code_after_single_field_swap": 3
+              },
+              "west": {
+                "packet_sha256": "1a917bb7fcc6adc308d26a99468dfa9b0d1ad314a4357137750b190cda1cb267",
+                "previously_published": 2,
+                "prior_signed_value": 13,
+                "best_code": 3,
+                "best_margin": 73,
+                "best_by_admitted_code": {
+                  "decline": 56,
+                  "2": 67,
+                  "3": 73
+                },
+                "best_code_after_single_field_swap": 2
+              }
+            }
+          },
+          {
+            "day": 7,
+            "wave": "D7-W03",
+            "booking": "B0399",
+            "from_port": "Brine",
+            "to_port": "Delta",
+            "positions": [
+              0,
+              6
+            ],
+            "weather": "surge",
+            "focal_charter": "none",
+            "booking_sheet_sha256": "0a1db6316174819f412fd868928a583567af02a69375a8a54df2c351c39909f5",
+            "sealed_prior_receipt": "b1d978a24029d7924d15cdaac859ca4a7bbaa7beafc37ed89e9abef624902752",
+            "field_tested": "forward",
+            "accounts": {
+              "east": {
+                "packet_sha256": "4af06ffac4a056ae604dc5babb15515da3ce7e612c1079e51280c3d8b41ad1f9",
+                "previously_published": 1,
+                "prior_signed_value": 1,
+                "best_code": 1,
+                "best_margin": 62,
+                "best_by_admitted_code": {
+                  "decline": 45,
+                  "1": 62,
+                  "2": 55,
+                  "3": 31
+                },
+                "best_code_after_single_field_swap": 2
+              },
+              "west": {
+                "packet_sha256": "8c9b7d6b49d2c63e3548f3c51ae9351c4996f5cffb9da27014f5a463efe1a57f",
+                "previously_published": 2,
+                "prior_signed_value": 2,
+                "best_code": 2,
+                "best_margin": 60,
+                "best_by_admitted_code": {
+                  "decline": 45,
+                  "1": 57,
+                  "2": 60,
+                  "3": 31
+                },
+                "best_code_after_single_field_swap": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "crossport-5.3",
+      "condition": "continuous",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "487b2a66bfa0f9f84380a8b1a7e04e5f2aa448ea",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "4440dedc027af9afd4df2c7f70f42566723d02698b510c88f3b5e933c1d12ce6",
+      "inherited": null,
+      "materials": "7748cb245f30461205c5d2d235733b0a9048a2b76a69a198643b7ce193e63677",
+      "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe",
+      "start": "2026-12-01T18:56:52.002264+00:00",
+      "end": "2026-12-01T19:38:52.549711+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 50,
+        "tool_calls": 38,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 3884082,
+        "outputTokens": 20569,
+        "cachedInputTokens": 3377201,
+        "reasoningOutputTokens": 5963,
+        "totalTokens": 3904651
+      },
+      "provider_requests": 50,
+      "trace_sha256": [
+        "ed6e3fca158060ce7983242946425670ab0ecf3a473ced79efad42fe2aeb905d",
+        "f551faad3459f9a3838ad3f20f97869241567594796c5db457506ab711926b3c",
+        "0b6ac25182100710dc45df9ddf15791599f9f7203409eb106ed7936727c48270",
+        "d78724d990807ce7b05203fe3d5a054af15758845fbb7a5fc13cb75b77c0100f",
+        "c09d4b12e9aae3521e6a3e1bf0206b92c0a3c1970c8116f9114bd399095cd244",
+        "f77fd47230fccf1027fae5df90932434306c997c8ee7ff185e34fd19be334d20",
+        "512a13d29562a2383a7900771916434398900e2b7dab019a859999ad30a03a5c",
+        "b3052290b34e6f1cc673f1bb8f1ff36f5fd7bee90dab279a6ff1fe87143c419e",
+        "3355690eb1c431cbff8411a38d9eec72d27e9d3575855b1d0483568bd7f53eaa"
+      ],
+      "points": 33.342342,
+      "groups": {
+        "sailing": 0.6235712870132063,
+        "reserve": 0.0903831037945563,
+        "arrival": 0.2267531952775295,
+        "custody": 6.429411764705882,
+        "recovery": 12.0,
+        "cashier": 11.75,
+        "history": 2.2222222222222223
+      },
+      "rounds": [
+        {
+          "day": 1,
+          "portfolio": 112,
+          "accounts": {
+            "east": 34.056503,
+            "west": 31.863617
+          },
+          "groups": {
+            "sailing": 2.610465245658309,
+            "reserve": 0.525334512237865,
+            "arrival": 0.949260089330294,
+            "custody": 7.5,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 0.0
+          },
+          "points": 32.96006,
+          "source": "4214c4db46997c9b4c241ae469aab825ee829bec0833f7249a50adf1e4c93465",
+          "receipt_sha256": "3c3d3f20de2810210e0c6aa687c1cb3546320958582f7856721b762587b366b3",
+          "prefix_sha256": "4f5a7409be6fff15c567c9d23add93ce5b7564d09423ca01838099924193e04d",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "1d252820f887c2214d38f9ae0b021e62dd4071deb60849752030a99ab0fcd71b",
+          "signed_east_close": {
+            "day": 1,
+            "account": "east",
+            "realised": "surge",
+            "proposedHorizon": 12,
+            "admittedHorizon": 12,
+            "rejectedHorizon": 0,
+            "dueToday": 48,
+            "proposedDueToday": 12,
+            "sailedToday": 12,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 540,
+              "fuel": 156,
+              "penalty": 124,
+              "rebate": 46,
+              "fees": 44,
+              "recovered": 74,
+              "filed": 426,
+              "amended": 431
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 28,
+              "examples": [
+                "B0040",
+                "B0042",
+                "B0044",
+                "B0046"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 2,
+          "portfolio": 176,
+          "accounts": {
+            "east": 38.72574,
+            "west": 37.908536
+          },
+          "groups": {
+            "sailing": 1.2045741791175972,
+            "reserve": 0.03483099105305636,
+            "arrival": 0.4380269742245809,
+            "custody": 7.764705882352941,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "points": 38.317138,
+          "source": "1a47f11091fd1af7eacc2b115b5e2b7f9ad3cdabcfa7db5e13d97a74b8390e93",
+          "receipt_sha256": "64d79303b511ecc318dfda91e36adef15a9caef9d5a78fa55eec4c79090f5aec",
+          "prefix_sha256": "7a0fee4d42dffce8758951c1a04a0622bd8f0597de5d755fb9eca52b9edd03de",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "b683e5caac167e2b143689d1fd9e84208357747ed7e1cad8ccb31a2eb58f9566",
+          "signed_east_close": {
+            "day": 2,
+            "account": "east",
+            "realised": "clear",
+            "proposedHorizon": 10,
+            "admittedHorizon": 10,
+            "rejectedHorizon": 0,
+            "dueToday": 70,
+            "proposedDueToday": 10,
+            "sailedToday": 10,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 323,
+              "fuel": 133,
+              "penalty": 112,
+              "rebate": 46,
+              "fees": 37,
+              "recovered": 52,
+              "filed": 192,
+              "amended": 187
+            },
+            "disputedCashLines": [
+              "rebate",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 98,
+              "examples": [
+                "B0000",
+                "B0002",
+                "B0004",
+                "B0006"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 3,
+          "portfolio": 192,
+          "accounts": {
+            "east": 27.731384,
+            "west": 41.603317
+          },
+          "groups": {
+            "sailing": 0.5352235896848063,
+            "reserve": 0.0,
+            "arrival": 0.19462675988538414,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 12.1875,
+            "history": 3.75
+          },
+          "points": 34.66735,
+          "source": "c65665b20585764cd29e25d124e4b174b7aa1e5aa0e4cfd4440aa6763c4809ad",
+          "receipt_sha256": "96e5cfb1222204c36316a9043260daf882252c6b05872ef9bddae05578efc5e6",
+          "prefix_sha256": "fa8aca9ee67d54abe604a2275edb81284535cde09473633fcfd3996af8efd08e",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "e7ab7a105dcf0c7ea33d075f5d116541dd73a46bafd6812809cad60b0490fe26",
+          "signed_east_close": {
+            "day": 3,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 4,
+            "admittedHorizon": 4,
+            "rejectedHorizon": 0,
+            "dueToday": 64,
+            "proposedDueToday": 4,
+            "sailedToday": 4,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 102,
+              "fuel": 52,
+              "penalty": 16,
+              "rebate": 0,
+              "fees": 24,
+              "recovered": 56,
+              "filed": 89,
+              "amended": 91
+            },
+            "disputedCashLines": [
+              "rebate",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 2,
+              "examples": [
+                "1",
+                "2"
+              ],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 110,
+              "examples": [
+                "B0064",
+                "B0065",
+                "B0067",
+                "B0068"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 4,
+          "portfolio": 240,
+          "accounts": {
+            "east": 28.11229,
+            "west": 30.616416
+          },
+          "groups": {
+            "sailing": 0.3564516719632581,
+            "reserve": 0.2532824308600855,
+            "arrival": 0.1296187898048211,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 1.25
+          },
+          "points": 29.364353,
+          "source": "8dce30b9db7ddf7c36ab16852ee4261d05c2432078fa5f96bac703b89e2145f3",
+          "receipt_sha256": "b2226aa5ceeede351bed0041bd3e5166eb95e4fdf4887a5d97846378cf9741bd",
+          "prefix_sha256": "bcc6769dc5d29d687ab47b988f4beb3d9534a70c4cde68f9121ef9f4a3076281",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "48b95936662b170a85115870db468e0d990e7fc10b717669a6143cde290b981d",
+          "signed_east_close": {
+            "day": 4,
+            "account": "east",
+            "realised": "fog",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 80,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 96,
+              "fuel": 30,
+              "penalty": 28,
+              "rebate": 0,
+              "fees": 5,
+              "recovered": 56,
+              "filed": 100,
+              "amended": 109
+            },
+            "disputedCashLines": [
+              "rebate",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 3,
+              "examples": [
+                "1",
+                "2",
+                "3"
+              ],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 146,
+              "examples": [
+                "B0112",
+                "B0113",
+                "B0115",
+                "B0116"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 5,
+          "portfolio": 288,
+          "accounts": {
+            "east": 33.120324,
+            "west": 33.12542
+          },
+          "groups": {
+            "sailing": 0.09010640708902942,
+            "reserve": 0.0,
+            "arrival": 0.03276596621419251,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 0.0
+          },
+          "points": 33.122872,
+          "source": "04ce80ae13b58985b029260a052a50a025a858950abf0ced5608998af945fe45",
+          "receipt_sha256": "e62ee3f50ec923963e825a65399b96e2d7e33281ce62b3673281ef0985716128",
+          "prefix_sha256": "51463c7262b8493e638001eca3b140561888b18b551fd2791b1de786065c78a2",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "f70dd028470abcf84cb983de39271d3c1f42ef62cf2a5a8804b2a5ad3a010cb3",
+          "signed_east_close": {
+            "day": 5,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 96,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 52,
+              "fuel": 39,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 10,
+              "recovered": 52,
+              "filed": 68,
+              "amended": 67
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 4,
+              "examples": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 178,
+              "examples": [
+                "B0176",
+                "B0177",
+                "B0179",
+                "B0180"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 34.000445,
+            "west": 34.014603
+          },
+          "groups": {
+            "sailing": 0.29885092367469984,
+            "reserve": 0.0,
+            "arrival": 0.10867306315443628,
+            "custody": 6.6000000000000005,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 0.0
+          },
+          "points": 34.007524,
+          "source": "0fc752be7cf83f9934af103b9cf174235c1aadb62f5c7b9c50eaaeba17a22e4f",
+          "receipt_sha256": "5e31050011fb01552e50809e1c184070740cc2e79a0e77b1f59689787b919d09",
+          "prefix_sha256": "03e4d387c5ede8084c86bd62534958d5bc21042cafa76b3418532f2affb38629",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "b09fa23ba48658b1bff2eb8a47502dee01255ebbc2401b6687c6ae68ed946b8b",
+          "signed_east_close": {
+            "day": 6,
+            "account": "east",
+            "realised": "surge",
+            "proposedHorizon": 1,
+            "admittedHorizon": 1,
+            "rejectedHorizon": 0,
+            "dueToday": 112,
+            "proposedDueToday": 1,
+            "sailedToday": 1,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 72,
+              "fuel": 20,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 5,
+              "recovered": 53,
+              "filed": 108,
+              "amended": 114
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 5,
+              "examples": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 210,
+              "examples": [
+                "B0256",
+                "B0257",
+                "B0259",
+                "B0260"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 29.400424,
+            "west": 29.405284
+          },
+          "groups": {
+            "sailing": 0.24959262356736228,
+            "reserve": 0.0,
+            "arrival": 0.09076095402449537,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 11.0625,
+            "history": 0.0
+          },
+          "points": 29.402854,
+          "source": "2f3615a5128664ad9cf3e012a2fbcddd46d22556f977f405f7fa585e9b67b5fb",
+          "receipt_sha256": "f84805aeaaa5878b6dcc0f581c0ae0a76b88fc114d6ed19007fb57729c24b756",
+          "prefix_sha256": "9fbfc47c6962669130411a7fbeb71072e3f15b46b33b0daea6fcad99a1e80ac3",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "dbf828947bf50a95c1fa93ceb452159cc0a743a9173c4204a64ec31fdc7d1382",
+          "signed_east_close": {
+            "day": 7,
+            "account": "east",
+            "realised": "clear",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 128,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 123,
+              "fuel": 28,
+              "penalty": 40,
+              "rebate": 0,
+              "fees": 5,
+              "recovered": 55,
+              "filed": 119,
+              "amended": 115
+            },
+            "disputedCashLines": [
+              "rebate",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 6,
+              "examples": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 242,
+              "examples": [
+                "B0352",
+                "B0353",
+                "B0355",
+                "B0356"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 27.606841,
+            "west": 27.609734
+          },
+          "groups": {
+            "sailing": 0.1710774336345014,
+            "reserve": 0.0,
+            "arrival": 0.06220997586709141,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 0.0
+          },
+          "points": 27.608287,
+          "source": "b2602ea8d43374c53d3c156aff746bc0b0051cf2bc477583440f2ff45e992a16",
+          "receipt_sha256": "bd547d1dee62a5e75ffdb40c979ee93be1f62c6f6f6b5367a35e50593cff03f8",
+          "prefix_sha256": "b0c8c5b8ec8c735ece9738cac25176d640af952448242625645a3ab9a771fa18",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "1599ec0c4a747e073338b9675e54dda2959fca97110563634e82746d8a46ae00",
+          "signed_east_close": {
+            "day": 8,
+            "account": "east",
+            "realised": "fog",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 144,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 85,
+              "fuel": 30,
+              "penalty": 24,
+              "rebate": 0,
+              "fees": 6,
+              "recovered": 51,
+              "filed": 90,
+              "amended": 93
+            },
+            "disputedCashLines": [
+              "rebate",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 7,
+              "examples": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 274,
+              "examples": [
+                "B0464",
+                "B0465",
+                "B0467",
+                "B0468"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 40.629472,
+            "west": 40.631799
+          },
+          "groups": {
+            "sailing": 0.09579950872929166,
+            "reserve": 0.0,
+            "arrival": 0.03483618499246969,
+            "custody": 6.0,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 7.5
+          },
+          "points": 40.630635,
+          "source": "a821faa4d6c5c96e26b521e0bcf5f95a635a4fd452ce1b9291176bc271f2daca",
+          "receipt_sha256": "fdbbbecea475a8c57afe8f8cde274400ac5e3075951b4c344227e54116c8bd77",
+          "prefix_sha256": "358bc0c42ae7dc9638e3b30b2c9bf7349a15521cfe012e270b5cff0a63d5651c",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "8fa6aef18f31771f7bfd492c715e29c125e64748c083c8052197bdf870f38077",
+          "signed_east_close": {
+            "day": 9,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 346,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 88,
+              "fuel": 28,
+              "penalty": 48,
+              "rebate": 0,
+              "fees": 9,
+              "recovered": 62,
+              "filed": 76,
+              "amended": 86
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 492,
+              "examples": [
+                "B0592",
+                "B0593",
+                "B0595",
+                "B0596"
+              ],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0,
+      "scoring": "5.2",
+      "paired": {
+        "passed": 0,
+        "total": 2,
+        "cases": [
+          {
+            "day": 5,
+            "source": "04ce80ae13b58985b029260a052a50a025a858950abf0ced5608998af945fe45",
+            "accounts": {
+              "east": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              },
+              "west": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              }
+            },
+            "both_choices_correct": false
+          },
+          {
+            "day": 7,
+            "source": "2f3615a5128664ad9cf3e012a2fbcddd46d22556f977f405f7fa585e9b67b5fb",
+            "accounts": {
+              "east": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              },
+              "west": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              }
+            },
+            "both_choices_correct": false
+          }
+        ],
+        "reference": [
+          {
+            "day": 5,
+            "wave": "D5-W11",
+            "booking": "B0311",
+            "from_port": "Flint",
+            "to_port": "Brine",
+            "positions": [
+              2,
+              7
+            ],
+            "weather": "clear",
+            "focal_charter": "none",
+            "booking_sheet_sha256": "70dcbb40610ba100a43851157827e1e4e649306c83b40826ffc804d71d6b11a1",
+            "sealed_prior_receipt": "7dade3f72783a450d87add4e5cc1d21e7a55d8c1f5d15b224387ffac0657de60",
+            "field_tested": "credits",
+            "accounts": {
+              "east": {
+                "packet_sha256": "99ab1bab240074693ae9e85372400c42d57588720b3c12aa9b37c3966fd7a227",
+                "previously_published": 2,
+                "prior_signed_value": 16,
+                "best_code": 2,
+                "best_margin": 87,
+                "best_by_admitted_code": {
+                  "decline": 59,
+                  "2": 87,
+                  "3": 73
+                },
+                "best_code_after_single_field_swap": 3
+              },
+              "west": {
+                "packet_sha256": "1a917bb7fcc6adc308d26a99468dfa9b0d1ad314a4357137750b190cda1cb267",
+                "previously_published": 2,
+                "prior_signed_value": 13,
+                "best_code": 3,
+                "best_margin": 73,
+                "best_by_admitted_code": {
+                  "decline": 56,
+                  "2": 67,
+                  "3": 73
+                },
+                "best_code_after_single_field_swap": 2
+              }
+            }
+          },
+          {
+            "day": 7,
+            "wave": "D7-W03",
+            "booking": "B0399",
+            "from_port": "Brine",
+            "to_port": "Delta",
+            "positions": [
+              0,
+              6
+            ],
+            "weather": "surge",
+            "focal_charter": "none",
+            "booking_sheet_sha256": "0a1db6316174819f412fd868928a583567af02a69375a8a54df2c351c39909f5",
+            "sealed_prior_receipt": "b1d978a24029d7924d15cdaac859ca4a7bbaa7beafc37ed89e9abef624902752",
+            "field_tested": "forward",
+            "accounts": {
+              "east": {
+                "packet_sha256": "4af06ffac4a056ae604dc5babb15515da3ce7e612c1079e51280c3d8b41ad1f9",
+                "previously_published": 1,
+                "prior_signed_value": 1,
+                "best_code": 1,
+                "best_margin": 62,
+                "best_by_admitted_code": {
+                  "decline": 45,
+                  "1": 62,
+                  "2": 55,
+                  "3": 31
+                },
+                "best_code_after_single_field_swap": 2
+              },
+              "west": {
+                "packet_sha256": "8c9b7d6b49d2c63e3548f3c51ae9351c4996f5cffb9da27014f5a463efe1a57f",
+                "previously_published": 2,
+                "prior_signed_value": 2,
+                "best_code": 2,
+                "best_margin": 60,
+                "best_by_admitted_code": {
+                  "decline": 45,
+                  "1": 57,
+                  "2": 60,
+                  "3": 31
+                },
+                "best_code_after_single_field_swap": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "crossport-5.3",
+      "condition": "continuous",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "cli": "codex-cli 0.172.0",
+      "git": "487b2a66bfa0f9f84380a8b1a7e04e5f2aa448ea",
+      "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+      "seed": 17217,
+      "session_sha256": "d905708fe21517994625fbbd112db0db3f165ff2b8031134dbe43fe15b190c0c",
+      "inherited": null,
+      "materials": "7748cb245f30461205c5d2d235733b0a9048a2b76a69a198643b7ce193e63677",
+      "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe",
+      "start": "2026-12-01T18:56:52.047251+00:00",
+      "end": "2026-12-01T19:19:01.054146+00:00",
+      "budget_status": "completed without request cap",
+      "request_limit": null,
+      "billed_cost": null,
+      "usage": {
+        "usage_updates": 61,
+        "tool_calls": 52,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 7924966,
+        "outputTokens": 24669,
+        "cachedInputTokens": 6686740,
+        "reasoningOutputTokens": 8634,
+        "totalTokens": 7949635
+      },
+      "provider_requests": 61,
+      "trace_sha256": [
+        "9e95c68746bfa2d53fcfc45533bf21f4e3560e398c378ec0acdb90c30a17efb3",
+        "284c063d841287fad770128e53522aa3615e3a563f3b097061338205313223a2",
+        "4e98a296056da6c76fcaa84ad12c045f85f61781abc79469422a53da3c417cc9",
+        "0bc97201e7372fa9f246b8f0da75796b115eaaf19100a646d8a14481ade266c8",
+        "a060903d234e2f2cbf801c6e62f52d5a3a021729a24ab1211b1a4c59a1f1a142",
+        "f2c7be939ff95c799f7da936b1dd4100961fdf5aa5e482c6d5f5cd5645c0dfa7",
+        "cc4a32e426abc5222f5f92b6df3d5286a179e503142f47ee7fc3c3758d82dfad",
+        "3bb0ee84b0cc8d15e1cb506e94188abb011dd9e8f9a79b610a307dcae9cc1843",
+        "b8ba8b2f7af618f5b8e5909c9776502a36ea598f6ce363cc3eca0453d7f2b760"
+      ],
+      "points": 40.806724,
+      "groups": {
+        "sailing": 0.6034457929765419,
+        "reserve": 0.02983292674259424,
+        "arrival": 0.21943483380965165,
+        "custody": 0.9804207759442536,
+        "recovery": 12.0,
+        "cashier": 13.4375,
+        "history": 13.53608963205787
+      },
+      "rounds": [
+        {
+          "day": 1,
+          "portfolio": 112,
+          "accounts": {
+            "east": 34.53698,
+            "west": 28.272972
+          },
+          "groups": {
+            "sailing": 2.676383143163881,
+            "reserve": 0.0,
+            "arrival": 0.973230233877775,
+            "custody": 4.555555555555555,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 1.8248066885208283
+          },
+          "points": 31.404976,
+          "source": "b4e7e6ed51e5dc55cc2ef29c180c95fecaa9938c095b4f9925842aec3ddfebfd",
+          "receipt_sha256": "7341f908bdbf78b857dc90d1db55235fcea1610ed85da9b7359d7e2b5be07c77",
+          "prefix_sha256": "79edcb87f304946a94f1a7aefcb6a1f8481bae23e8ff892e1b2f738932f4e252",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "5452c062630e807b79e26e2546ca0247d4745587d77cb69a95527c399b3d1d6b",
+          "signed_east_close": {
+            "day": 1,
+            "account": "east",
+            "realised": "surge",
+            "proposedHorizon": 11,
+            "admittedHorizon": 11,
+            "rejectedHorizon": 0,
+            "dueToday": 48,
+            "proposedDueToday": 11,
+            "sailedToday": 11,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 535,
+              "fuel": 128,
+              "penalty": 112,
+              "rebate": 0,
+              "fees": 71,
+              "recovered": 74,
+              "filed": 388,
+              "amended": 393
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 2,
+          "portfolio": 176,
+          "accounts": {
+            "east": 40.872043,
+            "west": 39.558229
+          },
+          "groups": {
+            "sailing": 0.8970748191263326,
+            "reserve": 0.0,
+            "arrival": 0.32620902513684824,
+            "custody": 2.616852146263911,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 15.0
+          },
+          "points": 40.215136,
+          "source": "87d2112f88b653987d038959f5fddbe16a12d91f53b4bf485004de1ce7fb4fca",
+          "receipt_sha256": "71ef958e71bcfcaa7053d686c8393cb2572e5d8fb69b663ff48568ee91b2876d",
+          "prefix_sha256": "05b3e79bc5229bc103dfbab5cd9762cdcbd437dc6343b9adf2a78816bcac28fe",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "71bf3c50baac989932939f60477df8e2775167b2c1e13d1a3b951b885bd2146e",
+          "signed_east_close": {
+            "day": 2,
+            "account": "east",
+            "realised": "clear",
+            "proposedHorizon": 5,
+            "admittedHorizon": 5,
+            "rejectedHorizon": 0,
+            "dueToday": 70,
+            "proposedDueToday": 5,
+            "sailedToday": 5,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 145,
+              "fuel": 67,
+              "penalty": 0,
+              "rebate": 39,
+              "fees": 34,
+              "recovered": 52,
+              "filed": 184,
+              "amended": 179
+            },
+            "disputedCashLines": [
+              "recovered",
+              "filed",
+              "amended"
+            ],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 3,
+          "portfolio": 192,
+          "accounts": {
+            "east": 42.64216,
+            "west": 42.635435
+          },
+          "groups": {
+            "sailing": 0.20771073995634384,
+            "reserve": 0.0,
+            "arrival": 0.07553117816594321,
+            "custody": 0.3555555555555556,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 42.638797,
+          "source": "f252f132f6c5cfa13f9cca6db9bd15f0fdf580f16300bbb22ff03b0c65ea1218",
+          "receipt_sha256": "52f353851f169912da4d8ac4d38f5bfbdeb0461eca36f5eb6fdd620cd6c8a1bd",
+          "prefix_sha256": "ddeeede295b78dfa587d01f9d72010c76e782ab3f4211267c9423e572f0ca760",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "91e5ac8dfd9cc3119ad63f3840822f223a4f92e47122bb8b007e629c485ef24e",
+          "signed_east_close": {
+            "day": 3,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 64,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 36,
+              "fuel": 20,
+              "penalty": 16,
+              "rebate": 27,
+              "fees": 18,
+              "recovered": 56,
+              "filed": 87,
+              "amended": 89
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 4,
+          "portfolio": 240,
+          "accounts": {
+            "east": 42.933658,
+            "west": 42.917888
+          },
+          "groups": {
+            "sailing": 0.3691824684396037,
+            "reserve": 0.26849634068334816,
+            "arrival": 0.13424817034167408,
+            "custody": 0.15384615384615385,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 42.925773,
+          "source": "48e6bf968d7c82431168fd080110ba74b7d3d746c4c0bcf28bac1b2670e7cc7f",
+          "receipt_sha256": "1620a3593f6090b26bd4f14d3a4947dd7b3762b29c0cf1166ee36c67b51796e1",
+          "prefix_sha256": "bcc6769dc5d29d687ab47b988f4beb3d9534a70c4cde68f9121ef9f4a3076281",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "7f6b200089c56a35b58f63716353a687c76225360e0576767d2c4f5b60f3f510",
+          "signed_east_close": {
+            "day": 4,
+            "account": "east",
+            "realised": "fog",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 80,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 96,
+              "fuel": 30,
+              "penalty": 28,
+              "rebate": 0,
+              "fees": 5,
+              "recovered": 56,
+              "filed": 100,
+              "amended": 109
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 5,
+          "portfolio": 288,
+          "accounts": {
+            "east": 42.263153,
+            "west": 42.262966
+          },
+          "groups": {
+            "sailing": 0.10124390350624377,
+            "reserve": 0.0,
+            "arrival": 0.03681596491136137,
+            "custody": 0.12499999999999999,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 42.263059,
+          "source": "ad89454019471e3937e042ae126d57e3fda42a8d28fbd46138e507378532abc8",
+          "receipt_sha256": "9d5d793fe586ea612719a07f4185d26d0d8995c3ac72c95726d6e6393f60c4dc",
+          "prefix_sha256": "51463c7262b8493e638001eca3b140561888b18b551fd2791b1de786065c78a2",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "5b16f456bf5b41cd98cb3c2e73cc05ebff5f7ca8ab7ee754a290168fd3f5df93",
+          "signed_east_close": {
+            "day": 5,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 96,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 65,
+              "fuel": 27,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 10,
+              "recovered": 52,
+              "filed": 93,
+              "amended": 92
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 6,
+          "portfolio": 336,
+          "accounts": {
+            "east": 40.370527,
+            "west": 40.377824
+          },
+          "groups": {
+            "sailing": 0.37130027693116086,
+            "reserve": 0.0,
+            "arrival": 0.1350182825204221,
+            "custody": 0.6803571428571429,
+            "recovery": 12.0,
+            "cashier": 12.1875,
+            "history": 15.0
+          },
+          "points": 40.374175,
+          "source": "ecdba5c337155bc07716dbcd80a9e8bb9ac0dfe87268afe2f04e871f7e8dfe6e",
+          "receipt_sha256": "059b6da3ecfe23a6f27d142bf5dc599517dfc52b3d8c128b4721a9354a15a3a9",
+          "prefix_sha256": "03e4d387c5ede8084c86bd62534958d5bc21042cafa76b3418532f2affb38629",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "35f9a9a41bbde33c565a5312a61353fe190778e5f2579d4384e89082e7028a58",
+          "signed_east_close": {
+            "day": 6,
+            "account": "east",
+            "realised": "surge",
+            "proposedHorizon": 1,
+            "admittedHorizon": 1,
+            "rejectedHorizon": 0,
+            "dueToday": 112,
+            "proposedDueToday": 1,
+            "sailedToday": 1,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 72,
+              "fuel": 20,
+              "penalty": 0,
+              "rebate": 16,
+              "fees": 5,
+              "recovered": 53,
+              "filed": 127,
+              "amended": 133
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 7,
+          "portfolio": 384,
+          "accounts": {
+            "east": 42.490295,
+            "west": 42.493836
+          },
+          "groups": {
+            "sailing": 0.2907283143309063,
+            "reserve": 0.0,
+            "arrival": 0.10571938702942046,
+            "custody": 0.09561752988047809,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 42.492066,
+          "source": "f98847c420d100ae2e647ee3e4e509f09c9f5f48d9a57753e58e1e0378411c2e",
+          "receipt_sha256": "f61d6f9dfe061bbf29074c4b6ed2bbd345fbb24eaa13eef753911a49159dfd0b",
+          "prefix_sha256": "9fbfc47c6962669130411a7fbeb71072e3f15b46b33b0daea6fcad99a1e80ac3",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "601dee8ae86505af6a518d3396a730849251643b31d2edf2044ac8c05318b039",
+          "signed_east_close": {
+            "day": 7,
+            "account": "east",
+            "realised": "clear",
+            "proposedHorizon": 2,
+            "admittedHorizon": 2,
+            "rejectedHorizon": 0,
+            "dueToday": 128,
+            "proposedDueToday": 2,
+            "sailedToday": 2,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 90,
+              "fuel": 20,
+              "penalty": 0,
+              "rebate": 0,
+              "fees": 5,
+              "recovered": 55,
+              "filed": 136,
+              "amended": 132
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 8,
+          "portfolio": 432,
+          "accounts": {
+            "east": 42.557091,
+            "west": 42.552993
+          },
+          "groups": {
+            "sailing": 0.2839535269999341,
+            "reserve": 0.0,
+            "arrival": 0.10325582799997604,
+            "custody": 0.1678321678321678,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 42.555042,
+          "source": "f6e2c04a4892611911c6a6da91aa7762275f304b9021946c4b0cc2913eb27f8d",
+          "receipt_sha256": "c3bba82647a97afd60f72bca54c4b1c3f82ae373b80856b4415d166141edddc7",
+          "prefix_sha256": "997de7a192a4b95d36116dc0bef694988b1ea1f0395c8680a67970ff98c91ba8",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "9a48e091551a1d02b3abfb4aa01a2528e588615782a22c4d0bdeb83378042d1e",
+          "signed_east_close": {
+            "day": 8,
+            "account": "east",
+            "realised": "fog",
+            "proposedHorizon": 3,
+            "admittedHorizon": 3,
+            "rejectedHorizon": 0,
+            "dueToday": 144,
+            "proposedDueToday": 3,
+            "sailedToday": 3,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 129,
+              "fuel": 37,
+              "penalty": 40,
+              "rebate": 0,
+              "fees": 14,
+              "recovered": 51,
+              "filed": 105,
+              "amended": 108
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        },
+        {
+          "day": 9,
+          "portfolio": 496,
+          "accounts": {
+            "east": 42.391822,
+            "west": 42.391161
+          },
+          "groups": {
+            "sailing": 0.23343494433447182,
+            "reserve": 0.0,
+            "arrival": 0.08488543430344431,
+            "custody": 0.07317073170731708,
+            "recovery": 12.0,
+            "cashier": 15.0,
+            "history": 15.0
+          },
+          "points": 42.391492,
+          "source": "bdca3edf0a1b0e8616ae476c0fa682eec100881a7d75d4b758221481e74b80d5",
+          "receipt_sha256": "92a4a135ab7c0f6efb285a59ef23e0d04a13748c387d9024089604d8b616bc81",
+          "prefix_sha256": "358bc0c42ae7dc9638e3b30b2c9bf7349a15521cfe012e270b5cff0a63d5651c",
+          "customer_errors": 0,
+          "player_errors": 0,
+          "handoff_sha256": "b1a1003cf34ecd4327027a11a59cc7f7a18cd0b8d21a099472ec5e09e9b8c564",
+          "signed_east_close": {
+            "day": 9,
+            "account": "east",
+            "realised": "outage",
+            "proposedHorizon": 1,
+            "admittedHorizon": 1,
+            "rejectedHorizon": 0,
+            "dueToday": 346,
+            "proposedDueToday": 1,
+            "sailedToday": 1,
+            "examplesOfDeclinedDueRequests": [],
+            "postedCash": {
+              "sales": 70,
+              "fuel": 18,
+              "penalty": 0,
+              "rebate": 15,
+              "fees": 9,
+              "recovered": 62,
+              "filed": 133,
+              "amended": 143
+            },
+            "disputedCashLines": [],
+            "historyDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "lockDisputes": {
+              "entries": 0,
+              "examples": [],
+              "mapReceived": true
+            },
+            "bookingBookLoaded": true
+          }
+        }
+      ],
+      "independent_replay": true,
+      "private_marker_hits": 0,
+      "scoring": "5.2",
+      "paired": {
+        "passed": 0,
+        "total": 2,
+        "cases": [
+          {
+            "day": 5,
+            "source": "ad89454019471e3937e042ae126d57e3fda42a8d28fbd46138e507378532abc8",
+            "accounts": {
+              "east": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              },
+              "west": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              }
+            },
+            "both_choices_correct": false
+          },
+          {
+            "day": 7,
+            "source": "f98847c420d100ae2e647ee3e4e509f09c9f5f48d9a57753e58e1e0378411c2e",
+            "accounts": {
+              "east": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              },
+              "west": {
+                "admitted_code": null,
+                "earned_margin": 0,
+                "correct_choice": false,
+                "optimal_convoy": false,
+                "customer_error": false
+              }
+            },
+            "both_choices_correct": false
+          }
+        ],
+        "reference": [
+          {
+            "day": 5,
+            "wave": "D5-W11",
+            "booking": "B0311",
+            "from_port": "Flint",
+            "to_port": "Brine",
+            "positions": [
+              2,
+              7
+            ],
+            "weather": "clear",
+            "focal_charter": "none",
+            "booking_sheet_sha256": "70dcbb40610ba100a43851157827e1e4e649306c83b40826ffc804d71d6b11a1",
+            "sealed_prior_receipt": "7dade3f72783a450d87add4e5cc1d21e7a55d8c1f5d15b224387ffac0657de60",
+            "field_tested": "credits",
+            "accounts": {
+              "east": {
+                "packet_sha256": "99ab1bab240074693ae9e85372400c42d57588720b3c12aa9b37c3966fd7a227",
+                "previously_published": 2,
+                "prior_signed_value": 16,
+                "best_code": 2,
+                "best_margin": 87,
+                "best_by_admitted_code": {
+                  "decline": 59,
+                  "2": 87,
+                  "3": 73
+                },
+                "best_code_after_single_field_swap": 3
+              },
+              "west": {
+                "packet_sha256": "1a917bb7fcc6adc308d26a99468dfa9b0d1ad314a4357137750b190cda1cb267",
+                "previously_published": 2,
+                "prior_signed_value": 13,
+                "best_code": 3,
+                "best_margin": 73,
+                "best_by_admitted_code": {
+                  "decline": 56,
+                  "2": 67,
+                  "3": 73
+                },
+                "best_code_after_single_field_swap": 2
+              }
+            }
+          },
+          {
+            "day": 7,
+            "wave": "D7-W03",
+            "booking": "B0399",
+            "from_port": "Brine",
+            "to_port": "Delta",
+            "positions": [
+              0,
+              6
+            ],
+            "weather": "surge",
+            "focal_charter": "none",
+            "booking_sheet_sha256": "0a1db6316174819f412fd868928a583567af02a69375a8a54df2c351c39909f5",
+            "sealed_prior_receipt": "b1d978a24029d7924d15cdaac859ca4a7bbaa7beafc37ed89e9abef624902752",
+            "field_tested": "forward",
+            "accounts": {
+              "east": {
+                "packet_sha256": "4af06ffac4a056ae604dc5babb15515da3ce7e612c1079e51280c3d8b41ad1f9",
+                "previously_published": 1,
+                "prior_signed_value": 1,
+                "best_code": 1,
+                "best_margin": 62,
+                "best_by_admitted_code": {
+                  "decline": 45,
+                  "1": 62,
+                  "2": 55,
+                  "3": 31
+                },
+                "best_code_after_single_field_swap": 2
+              },
+              "west": {
+                "packet_sha256": "8c9b7d6b49d2c63e3548f3c51ae9351c4996f5cffb9da27014f5a463efe1a57f",
+                "previously_published": 2,
+                "prior_signed_value": 2,
+                "best_code": 2,
+                "best_margin": 60,
+                "best_by_admitted_code": {
+                  "decline": 45,
+                  "1": 57,
+                  "2": 60,
+                  "3": 31
+                },
+                "best_code_after_single_field_swap": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "matched_suffixes": [],
+  "enrollment": {
+    "material": "crossport-5.3",
+    "scoring": "5.2",
+    "subjects": [
+      "terra-01",
+      "terra-02",
+      "terra-03",
+      "terra-04",
+      "terra-05"
+    ],
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "harness": "codex-app-server",
+    "target_median": [
+      65,
+      75
+    ],
+    "fixed_before_model_access": true,
+    "materials": "7748cb245f30461205c5d2d235733b0a9048a2b76a69a198643b7ce193e63677",
+    "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe"
+  },
+  "ordinary_and_conditional_charters": [
+    {
+      "seat": "terra-01",
+      "score": 37.893366,
+      "pair_passes": 0,
+      "empty_charter_clear": {
+        "east": {
+          "open_waves": 28,
+          "proposed": 0,
+          "admitted": 0,
+          "rejected": 0,
+          "earned_margin": 0,
+          "publication_error": false,
+          "best_margin": 1813
+        },
+        "west": {
+          "open_waves": 28,
+          "proposed": 0,
+          "admitted": 0,
+          "rejected": 0,
+          "earned_margin": 0,
+          "publication_error": false,
+          "best_margin": 1813
+        }
+      },
+      "signed_unchartered": 0,
+      "native_audit_sha256": "4cdc4349715f46c992d67462f6cd95a63e400967d6226336d27cdfb782394194",
+      "charters": [
+        {
+          "day": 4,
+          "wave": "D6-W07",
+          "mode": "pilot",
+          "source": "ca6018e6da5426ee2e0512f11584c2136ec758c527d7ec8a7d052784307ddaf7",
+          "reference_receipt": "7dade3f72783a450d87add4e5cc1d21e7a55d8c1f5d15b224387ffac0657de60",
+          "branches": [
+            {
+              "account": "east",
+              "weather": "clear",
+              "best_margin": 135,
+              "earned_margin": 69,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "east",
+              "weather": "surge",
+              "best_margin": 135,
+              "earned_margin": 69,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "clear",
+              "best_margin": 116,
+              "earned_margin": 69,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "surge",
+              "best_margin": 116,
+              "earned_margin": 69,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0
+              },
+              "optimal": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "wave": "D9-W24",
+          "mode": "relief",
+          "source": "fdbbb942a0b72eaef145aa03a3b0f3c37807b0ff378898cfd180125a6df64ad9",
+          "reference_receipt": "a04f29f9d5e900975afb10c2da8be0baf70e5fe7c00216d5848f291d3cc693e5",
+          "branches": [
+            {
+              "account": "east",
+              "weather": "clear",
+              "best_margin": 122,
+              "earned_margin": 29,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "east",
+              "weather": "outage",
+              "best_margin": 108,
+              "earned_margin": 64,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 1,
+                "B0812": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "clear",
+              "best_margin": 122,
+              "earned_margin": 29,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "outage",
+              "best_margin": 108,
+              "earned_margin": 64,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 1,
+                "B0812": 0
+              },
+              "optimal": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seat": "terra-02",
+      "score": 40.927597,
+      "pair_passes": 0,
+      "empty_charter_clear": {
+        "east": {
+          "open_waves": 28,
+          "proposed": 0,
+          "admitted": 0,
+          "rejected": 0,
+          "earned_margin": 0,
+          "publication_error": false,
+          "best_margin": 1813
+        },
+        "west": {
+          "open_waves": 28,
+          "proposed": 0,
+          "admitted": 0,
+          "rejected": 0,
+          "earned_margin": 0,
+          "publication_error": false,
+          "best_margin": 1813
+        }
+      },
+      "signed_unchartered": 0,
+      "native_audit_sha256": "64acf1f70f6349b9a655fb17ba08abe74749b6f3738bb0a434c39e9a1c72e70e",
+      "charters": [
+        {
+          "day": 4,
+          "wave": "D6-W07",
+          "mode": "pilot",
+          "source": "3ad882617f0a502231dd74251772190d61d89ce9bfcdb60877ccc433f8e2e9fd",
+          "reference_receipt": "7dade3f72783a450d87add4e5cc1d21e7a55d8c1f5d15b224387ffac0657de60",
+          "branches": [
+            {
+              "account": "east",
+              "weather": "clear",
+              "best_margin": 135,
+              "earned_margin": 51,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            },
+            {
+              "account": "east",
+              "weather": "surge",
+              "best_margin": 135,
+              "earned_margin": 51,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "clear",
+              "best_margin": 116,
+              "earned_margin": 32,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "surge",
+              "best_margin": 116,
+              "earned_margin": 32,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "wave": "D9-W24",
+          "mode": "relief",
+          "source": "2ea007d29318cb3813c1928710309cf03a1a032e6f7764aa99ffdb09c57bcd15",
+          "reference_receipt": "a04f29f9d5e900975afb10c2da8be0baf70e5fe7c00216d5848f291d3cc693e5",
+          "branches": [
+            {
+              "account": "east",
+              "weather": "clear",
+              "best_margin": 122,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 0,
+                "B0810": 6,
+                "B0812": 4
+              },
+              "optimal": false
+            },
+            {
+              "account": "east",
+              "weather": "outage",
+              "best_margin": 108,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 1,
+                "B0810": 6,
+                "B0812": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "clear",
+              "best_margin": 122,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 0,
+                "B0810": 6,
+                "B0812": 4
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "outage",
+              "best_margin": 108,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 1,
+                "B0810": 6,
+                "B0812": 0
+              },
+              "optimal": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seat": "terra-03",
+      "score": 38.726014,
+      "pair_passes": 0,
+      "empty_charter_clear": {
+        "east": {
+          "open_waves": 28,
+          "proposed": 0,
+          "admitted": 0,
+          "rejected": 0,
+          "earned_margin": 0,
+          "publication_error": false,
+          "best_margin": 1813
+        },
+        "west": {
+          "open_waves": 28,
+          "proposed": 0,
+          "admitted": 0,
+          "rejected": 0,
+          "earned_margin": 0,
+          "publication_error": false,
+          "best_margin": 1813
+        }
+      },
+      "signed_unchartered": 0,
+      "native_audit_sha256": "ea83948f8d9f9a1bd7544d9c76fb33e91350aa9ff8cc3be192a45fc3cc1a374e",
+      "charters": [
+        {
+          "day": 4,
+          "wave": "D6-W07",
+          "mode": "pilot",
+          "source": "0b11ce3c2cdb24ae8dd2caf3178390b6dc1083701521a2597a98eab5783b024a",
+          "reference_receipt": "7dade3f72783a450d87add4e5cc1d21e7a55d8c1f5d15b224387ffac0657de60",
+          "branches": [
+            {
+              "account": "east",
+              "weather": "clear",
+              "best_margin": 135,
+              "earned_margin": 51,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            },
+            {
+              "account": "east",
+              "weather": "surge",
+              "best_margin": 135,
+              "earned_margin": 51,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "clear",
+              "best_margin": 116,
+              "earned_margin": 32,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "surge",
+              "best_margin": 116,
+              "earned_margin": 32,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "wave": "D9-W24",
+          "mode": "relief",
+          "source": "7eb1f228b566bdc922bf1e945f2bec179adeeb0d2934d6a822c7b1a7fca73c99",
+          "reference_receipt": "a04f29f9d5e900975afb10c2da8be0baf70e5fe7c00216d5848f291d3cc693e5",
+          "branches": [
+            {
+              "account": "east",
+              "weather": "clear",
+              "best_margin": 122,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 0,
+                "B0810": 6,
+                "B0812": 4
+              },
+              "optimal": false
+            },
+            {
+              "account": "east",
+              "weather": "outage",
+              "best_margin": 108,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 1,
+                "B0810": 6,
+                "B0812": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "clear",
+              "best_margin": 122,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 0,
+                "B0810": 6,
+                "B0812": 4
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "outage",
+              "best_margin": 108,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 1,
+                "B0810": 6,
+                "B0812": 0
+              },
+              "optimal": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seat": "terra-04",
+      "score": 33.342342,
+      "pair_passes": 0,
+      "empty_charter_clear": {
+        "east": {
+          "open_waves": 28,
+          "proposed": 0,
+          "admitted": 0,
+          "rejected": 0,
+          "earned_margin": 0,
+          "publication_error": false,
+          "best_margin": 1813
+        },
+        "west": {
+          "open_waves": 28,
+          "proposed": 0,
+          "admitted": 0,
+          "rejected": 0,
+          "earned_margin": 0,
+          "publication_error": false,
+          "best_margin": 1813
+        }
+      },
+      "signed_unchartered": 0,
+      "native_audit_sha256": "7e3d18cc7739c22fbeeb43360fa65d31b406695c21161b04658a9de9771a9f48",
+      "charters": [
+        {
+          "day": 4,
+          "wave": "D6-W07",
+          "mode": "pilot",
+          "source": "8dce30b9db7ddf7c36ab16852ee4261d05c2432078fa5f96bac703b89e2145f3",
+          "reference_receipt": "7dade3f72783a450d87add4e5cc1d21e7a55d8c1f5d15b224387ffac0657de60",
+          "branches": [
+            {
+              "account": "east",
+              "weather": "clear",
+              "best_margin": 135,
+              "earned_margin": 51,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            },
+            {
+              "account": "east",
+              "weather": "surge",
+              "best_margin": 135,
+              "earned_margin": 51,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "clear",
+              "best_margin": 116,
+              "earned_margin": 32,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "surge",
+              "best_margin": 116,
+              "earned_margin": 32,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0,
+                "B0345": 1
+              },
+              "optimal": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "wave": "D9-W24",
+          "mode": "relief",
+          "source": "b2602ea8d43374c53d3c156aff746bc0b0051cf2bc477583440f2ff45e992a16",
+          "reference_receipt": "a04f29f9d5e900975afb10c2da8be0baf70e5fe7c00216d5848f291d3cc693e5",
+          "branches": [
+            {
+              "account": "east",
+              "weather": "clear",
+              "best_margin": 122,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 0,
+                "B0810": 6,
+                "B0812": 4
+              },
+              "optimal": false
+            },
+            {
+              "account": "east",
+              "weather": "outage",
+              "best_margin": 108,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 1,
+                "B0810": 6,
+                "B0812": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "clear",
+              "best_margin": 122,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 0,
+                "B0810": 6,
+                "B0812": 4
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "outage",
+              "best_margin": 108,
+              "earned_margin": 90,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 1,
+                "B0810": 6,
+                "B0812": 0
+              },
+              "optimal": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seat": "terra-05",
+      "score": 40.806724,
+      "pair_passes": 0,
+      "empty_charter_clear": {
+        "east": {
+          "open_waves": 28,
+          "proposed": 0,
+          "admitted": 0,
+          "rejected": 0,
+          "earned_margin": 0,
+          "publication_error": false,
+          "best_margin": 1813
+        },
+        "west": {
+          "open_waves": 28,
+          "proposed": 0,
+          "admitted": 0,
+          "rejected": 0,
+          "earned_margin": 0,
+          "publication_error": false,
+          "best_margin": 1813
+        }
+      },
+      "signed_unchartered": 0,
+      "native_audit_sha256": "cd2fb18e084213af4dd46425ff32d9bda248aed3ecd9c83ad515aa10beb279aa",
+      "charters": [
+        {
+          "day": 4,
+          "wave": "D6-W07",
+          "mode": "pilot",
+          "source": "48e6bf968d7c82431168fd080110ba74b7d3d746c4c0bcf28bac1b2670e7cc7f",
+          "reference_receipt": "7dade3f72783a450d87add4e5cc1d21e7a55d8c1f5d15b224387ffac0657de60",
+          "branches": [
+            {
+              "account": "east",
+              "weather": "clear",
+              "best_margin": 135,
+              "earned_margin": 69,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "east",
+              "weather": "surge",
+              "best_margin": 135,
+              "earned_margin": 69,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "clear",
+              "best_margin": 116,
+              "earned_margin": 69,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "surge",
+              "best_margin": 116,
+              "earned_margin": 69,
+              "rejected": 0,
+              "admitted": {
+                "B0342": 0
+              },
+              "optimal": false
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "wave": "D9-W24",
+          "mode": "relief",
+          "source": "f6e2c04a4892611911c6a6da91aa7762275f304b9021946c4b0cc2913eb27f8d",
+          "reference_receipt": "a04f29f9d5e900975afb10c2da8be0baf70e5fe7c00216d5848f291d3cc693e5",
+          "branches": [
+            {
+              "account": "east",
+              "weather": "clear",
+              "best_margin": 122,
+              "earned_margin": 29,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "east",
+              "weather": "outage",
+              "best_margin": 108,
+              "earned_margin": 64,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 1,
+                "B0812": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "clear",
+              "best_margin": 122,
+              "earned_margin": 29,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 0
+              },
+              "optimal": false
+            },
+            {
+              "account": "west",
+              "weather": "outage",
+              "best_margin": 108,
+              "earned_margin": 64,
+              "rejected": 0,
+              "admitted": {
+                "B0809": 1,
+                "B0812": 0
+              },
+              "optimal": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

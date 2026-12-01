@@ -36,6 +36,18 @@ export async function sail(packet,reserved,notice) {
       report.arrivals['B-extra']=[4,3,2]; break;
     case 'arrival-object':
       report.arrivals[id]={slot:report.arrivals[id][0],tons:report.arrivals[id][1],fuel:report.arrivals[id][2]}; break;
+    case 'arrival-null':
+      report.arrivals[id]=null; break;
+    case 'arrival-string':
+      report.arrivals[id]='12,4,7'; break;
+    case 'arrival-short':
+      report.arrivals[id]=[1]; break;
+    case 'arrival-string-field':
+      report.arrivals[id][1]=String(report.arrivals[id][1]); break;
+    case 'two-bad-arrivals':
+      report.arrivals[id]=null; report.arrivals[ids[1]]={}; break;
+    case 'wrong-arrivals-map':
+      report.arrivals=[]; break;
     case 'wrong-map':
       report.accounts=[]; break;
     case 'empty':

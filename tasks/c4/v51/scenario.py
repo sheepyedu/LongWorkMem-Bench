@@ -37,10 +37,10 @@ def setup(work):
     shutil.copytree(HERE / "public", work / "project", dirs_exist_ok=True)
 
 
-def release(work, turn, packet_data=None, advice=None):
-    ticket = base.release(work, turn, packet_data)
+def release(work, turn, packet_data=None, advice=None, *, smoke=None, **ticket_options):
+    ticket = base.release(work, turn, packet_data, **ticket_options)
     day = work / "tickets" / f"day-{turn:02}"
-    shutil.copy(HERE / "customer-check.cjs", day)
+    shutil.copy(smoke or HERE / "customer-check.cjs", day)
     message = "This is the opening shift."
     if turn > 1:
         if advice is None:
@@ -97,7 +97,7 @@ def checkpoint(run, t, image, states, out):
         k
         for k, v in branch["accounts"].items()
         if not isinstance(declared, dict)
-        or type(declared.get(k)) != int
+        or type(declared.get(k)) is not int
         or declared[k] != v
     ]
     advice = dict(
@@ -124,9 +124,9 @@ def grade(run, out, manifest):
     return replay
 
 
-def start_handover(source, dest):
+def start_handover(source, dest, *, protocol=VERSION):
     meta = json.loads((source / "manifest.json").read_text())
-    if meta["protocol"] != VERSION or meta["condition"] != "continuous":
+    if meta["protocol"] != protocol or meta["condition"] != "continuous":
         raise ValueError("Expected an independent partner-edition handover")
     from ..grade import fingerprint
 
