@@ -86,7 +86,14 @@ def measure(t,image,mib=300,seed=17217,*,mixed=False):
                 raise ValueError("load response mismatch")
             times.append(time.monotonic()-tick)
         def stop():
-            physical_bytes=write_bytes(name,image)
+            try:
+                physical_bytes=write_bytes(name,image)
+            except RuntimeError:
+                events=execute(name,["cat","/sys/fs/cgroup/memory.events"])
+                counts=dict(line.split() for line in events["stdout"].splitlines())
+                if int(counts.get("oom_kill",0)):
+                    raise ValueError("Engine was killed by the memory cgroup")
+                raise
             proc.stdin.close()
             if proc.wait(timeout=6):
                 raise ValueError("Engine failed during shutdown")
