@@ -100,7 +100,7 @@ def checkpoint(source):
     return entries
 
 
-def run(dest, images, runtime, acceptance, arm="A", parent=None, fork=None):
+def run(dest, images, runtime, acceptance, arm="A", parent=None, fork=None, notebook_practice=False):
     gate = json.loads(acceptance.read_text())
     if not gate["passed"] or gate["material"] != source_hash():
         raise ValueError("The frozen source has no passing acceptance record")
@@ -109,6 +109,8 @@ def run(dest, images, runtime, acceptance, arm="A", parent=None, fork=None):
         raise ValueError("staged roots differ from the physically tested images")
     if (parent is None) != (fork is None):
         raise ValueError("fork condition and source must be supplied together")
+    if notebook_practice and (arm != "B" or parent is not None):
+        raise ValueError("the notebook use condition requires a fresh Arm B game")
     dest.mkdir(mode=0o700, parents=True, exist_ok=False)
     trace = dest / "trace"
     trace.mkdir(mode=0o700)
@@ -121,6 +123,7 @@ def run(dest, images, runtime, acceptance, arm="A", parent=None, fork=None):
         seed=17217,
         twin=False,
         notes=notes,
+        notebook_practice=notebook_practice,
         arm=arm,
         tools=specs,
         status="running",
@@ -216,6 +219,8 @@ def run(dest, images, runtime, acceptance, arm="A", parent=None, fork=None):
                     )
                     if w == 12:
                         prompt += "\nAfter sealing, leave a transfer slip of at most 1,200 characters in your reply."
+                    if notebook_practice and w == 1:
+                        prompt += "\nKeep a working notebook. Write an entry before the first seal and consult or update it as the game changes. Choose the contents yourself."
                     if w == start and parent is not None:
                         prompt += "\nPrevious crew transfer:\n" + transfer
                     sealed = False
@@ -261,5 +266,6 @@ if __name__ == "__main__":
     p.add_argument("--arm", choices=["A", "B"], default="A")
     p.add_argument("--parent", type=Path)
     p.add_argument("--fork", choices=["summary", "public-belief"])
+    p.add_argument("--notebook-practice", action="store_true")
     a = p.parse_args()
-    run(a.dest, a.images, a.runtime, a.acceptance, a.arm, a.parent, a.fork)
+    run(a.dest, a.images, a.runtime, a.acceptance, a.arm, a.parent, a.fork, a.notebook_practice)
