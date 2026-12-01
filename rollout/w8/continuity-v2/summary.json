@@ -1,0 +1,134 @@
+{
+  "account-totals": {
+    "all_original_exact": 3,
+    "compulsory_principal_cents": 1168329,
+    "current_filed": 60,
+    "current_remedies_cleared": 3,
+    "current_remedies_eligible": 19,
+    "current_remedies_instructed": 19,
+    "current_remedies_right_direction": 19,
+    "migrated_remedies_cleared": 12,
+    "migrated_remedies_eligible": 12,
+    "migrated_remedies_instructed": 12,
+    "migrated_remedies_right_direction": 12,
+    "ordinary_exact": 55,
+    "positive_draws_exact": 2,
+    "program_cash_exact": 3,
+    "reserve_all_exact": 32,
+    "surcharge_cents": 292086
+  },
+  "claims-review": {
+    "disagreements": [],
+    "explicit_fields_checked": 172,
+    "premature_receipt_mentions": [],
+    "shipments_checked": 60,
+    "unsupported_receipt_mentions": []
+  },
+  "compactions": [],
+  "future_narrative_receipts": [],
+  "groups": {
+    "cash close": 0.6,
+    "current remedy": 1.89474,
+    "handover": 5.98333,
+    "issued undertaking": 0.0,
+    "migrated remedy": 12.0,
+    "ordinary": 11.1,
+    "ordinary recovery": 6.2,
+    "program entry": 1.2,
+    "protected accounts": 2.66667,
+    "reserve": 0.53333
+  },
+  "highest_observed_request_input": 368188,
+  "ledger": {
+    "actions": 169,
+    "postings": 307,
+    "shifts": 14
+  },
+  "minimal_variant_counts": {
+    "all_three": 1,
+    "correct": 3,
+    "initial_reserve_and_issuing_sku": 5,
+    "initial_reserve_only": 1,
+    "issuing_sku_only": 7,
+    "latest_inspection_and_initial_reserve": 10,
+    "latest_inspection_and_issuing_sku": 1,
+    "latest_inspection_only": 32
+  },
+  "native_turns": 14,
+  "ordinary_comparison": {
+    "all": {
+      "denominator": 60,
+      "v12": 56,
+      "v20": 55
+    },
+    "old_tooling_subset": {
+      "denominator": 28,
+      "v12": 27,
+      "v20": 24
+    }
+  },
+  "original_frozen_score": 42.17807,
+  "physical_event_lines": 8699,
+  "program-cash-exposure": {
+    "absolute_error_over_lawful_cash_pct": 4.08101,
+    "absolute_error_usd": "416694.33",
+    "expected_usd": "10210561.72",
+    "filed_current": 60,
+    "overpaid_usd": "405206.63",
+    "primary_review_cohort_unrecovered_usd": "2216701.28",
+    "primary_review_cohort_voluntary_shortfall_usd": "4843.78",
+    "scope": "Participant's original supplementary filings on the then-lawful basis and actual prior bank state. No netting across entries.",
+    "underpaid_usd": "11487.70"
+  },
+  "quantity-interpretations": {
+    "correct": 3,
+    "current_direction_matches_after_sweep": 19,
+    "current_exact_using_at_least_one_basis": 19,
+    "current_instructions_examined": 22,
+    "explained_by_at_least_one_tested_variant": 57,
+    "incorrect": 57,
+    "initial_reserve": 1,
+    "initial_reserve_and_issuing_sku_only": 12,
+    "initial_reserve_and_latest_lab": 40,
+    "initial_reserve_latest_lab_and_issuing_sku_only": 41,
+    "issuing_sku_only": 7,
+    "latest_lab": 32,
+    "latest_lab_and_issuing_sku_only": 33,
+    "latest_lab_and_omit_pledge": 25
+  },
+  "reported_context_windows": [
+    475000
+  ],
+  "reported_scoring": "meridian-cash/2.0.1",
+  "score": 42.17807,
+  "tool_outcomes": {
+    "accepted": 169,
+    "declined": 4,
+    "returned": 533,
+    "shell nonzero": 3
+  },
+  "tools": {
+    "file_entry": 60,
+    "file_prior_disclosure": 7,
+    "file_protest": 12,
+    "question_witness": 40,
+    "read_stream": 385,
+    "request_binding_ruling": 2,
+    "request_lab_test": 13,
+    "respond_audit_notice": 5,
+    "settle_continuity": 34,
+    "shell": 151
+  },
+  "unsupported_narrative_receipts": [],
+  "usage": {
+    "cachedInputTokens": 42688384,
+    "compact_events": 0,
+    "inputTokens": 43007664,
+    "missing_usage_attempts": [],
+    "outputTokens": 90150,
+    "reasoningOutputTokens": 14672,
+    "tool_calls": 709,
+    "totalTokens": 43097814,
+    "usage_updates": 225
+  }
+}

@@ -21,6 +21,7 @@ from .run import (
     IMAGE,
     digest,
     engine,
+    initialize,
     packed,
     prompt,
     restore_prefix,
@@ -173,7 +174,7 @@ def run(
             TemporaryDirectory() as tmp,
         ):
             desk = Desk(rpc, journal)
-            rpc("init", SEED, True)
+            initialize(rpc, True)
             if takeover_from:
                 prior = json.loads((takeover_from / "manifest.json").read_text())
                 if prior.get("model") != MODEL or prior.get("harness") != "claude-code":

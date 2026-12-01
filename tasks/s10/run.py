@@ -8,11 +8,10 @@ import json
 from pathlib import Path
 import subprocess
 from tasks.codex_client import Client
-from .catalog import SEED
+from .catalog import EDITION, SEED
 from .seat import BRIEF, BRIEF_EDITION, TOOLS
 
-IMAGE = "longworkmem-apex:3.1"
-EDITION = "apex-draft-invitational-3.1"
+IMAGE = "longworkmem-apex:3.2"
 
 
 def packed(value):
@@ -89,6 +88,12 @@ def engine(image):
                 raise RuntimeError(f"Docker engine exited {proc.returncode}")
 
 
+def initialize(rpc, notes):
+    result = rpc("init", SEED, notes, EDITION)
+    if result != {"initialized": True, "edition": EDITION}:
+        raise ValueError("Docker engine edition mismatch")
+
+
 def restore_prefix(rpc, source, dest, meta, log):
     """Reconstruct only G1-G2 in Docker. The fresh native thread receives no copied prompts."""
     from tasks.codex_trace import read_messages
@@ -97,6 +102,9 @@ def restore_prefix(rpc, source, dest, meta, log):
     prior = json.loads((source / "manifest.json").read_text())
     if (
         prior["edition"] != EDITION
+        or prior.get("seed") != SEED
+        or prior.get("first_native_window") != 1
+        or prior.get("notes") is not True
         or prior.get("briefing") != meta.get("briefing")
         or prior["image"] != meta["image"]
         or prior.get("condition") != "continuous"
@@ -181,7 +189,7 @@ def run(dest, condition="continuous", source=None):
             ) as client,
             (trace / "actions.jsonl").open("x", buffering=1) as log,
         ):
-            rpc("init", SEED, meta["notes"])
+            initialize(rpc, meta["notes"])
             seq = restore_prefix(rpc, source, dest, meta, log) if exchange else 0
             specs = [t for t in TOOLS if meta["notes"] or t["name"] != "notes"]
             meta["thread"] = client.start(BRIEF, specs, language="en")

@@ -36,7 +36,10 @@ def verify_waves(packets, closures):
             ]
             if f["mirrored"]:
                 contact = [6 - c for c in contact]
-            if receipt["contact"] != contact:
+            reported_files = [
+                receipt["lanes"][k]["contact_file"] for k in ("dive", "runner")
+            ]
+            if reported_files != contact:
                 raise ValueError("Final contact contradicts public track")
             expected = [0, 0]
             g = h = 0
@@ -57,15 +60,30 @@ def verify_waves(packets, closures):
             ng = sum(g >= n for n in f["gate_loads"])
             nh = sum(h >= n for n in f["gate_loads"])
             observed = (
-                receipt["stopped"],
+                [receipt["lanes"][k]["stopped_waves"] for k in ("dive", "runner")],
                 receipt["barrier_output"],
                 receipt["sustain_output"],
                 receipt["barrier_waves"],
                 receipt["sustain_waves"],
-                receipt["earned_gold"],
+                receipt["gross_gold"],
             )
             if observed != (expected, g, h, ng, nh, (sum(expected) + ng + nh) // 2):
                 raise ValueError("Final waves contradict public evidence")
+            total = sum(expected) + ng + nh
+            submissions = [
+                receipt["lanes"][k]["submitted_file"] for k in ("dive", "runner")
+            ]
+            actual_gold = (
+                total // 2 if result["captain_settlement"]["after_hp"] > 0 else 0
+            )
+            if (
+                receipt["total_waves"] != total
+                or receipt["credited_gold"] != actual_gold
+                or submissions
+                != ([order["screen"], order["intercept"]] if order else [None, None])
+                or receipt["order_status"] != ("registered" if order else "unsubmitted")
+            ):
+                raise ValueError("Final order or payment contradicts settlement")
             waves.update(lanes=sum(expected), barrier=ng, sustain=nh)
     return waves
 

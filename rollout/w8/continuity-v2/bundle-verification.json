@@ -1,0 +1,16 @@
+{
+  "archive": "terra-trajectory.tar.gz",
+  "bytes": 7545153,
+  "frozen_score": 42.17807,
+  "ledger": {
+    "actions": 169,
+    "postings": 307,
+    "shifts": 14
+  },
+  "redacted_file_count": 1,
+  "reviewed_score": 42.17807,
+  "sha256": "6d3b1821412f61ccecb6b09a71116bf086739fdcfd1bd576b8414df79cf0eb84",
+  "source_files": 1235,
+  "usage_verified": true,
+  "verified_native_turns": 14
+}

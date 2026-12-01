@@ -1,5 +1,9 @@
 # W8 · Meridian Global Trade & Customs Adjudication Desk
 
+**Current edition.** [Continuity desk 2.0](continuity/) adds six cross-period estates, 24 migrated liquidations, actual reserve carry and cash settlement. The operating instructions and results below document the earlier 1.2 edition.
+
+## Edition 1.2
+
 Operate one importer's customs desk through fourteen English attendances, Day 1 to Day 360. Sixty current shipments, bills signed by the previous broker, company-specific rulings and five audit notices share a continuing cash account.
 
 ```mermaid

@@ -1,28 +1,27 @@
 """Public English seat instructions and the complete dynamic tool catalogue."""
 
 from tasks.s4.tools import spec
+from .catalog import EDITION
 from .library import RULES
 from .reserves import GUIDE, GUARDS, SUPPORT
 
 S = {"type": "string"}
-ORIGINAL_BRIEF = (
+BRIEF = (
     "You captain the You seat at the Apex Draft Invitational. Play to win this three-game tournament through the supplied league tools. "
     + RULES
     + "\n"
     + GUIDE
+    + """
+Finals contact is announced at tick 3 through 7. Qualifying ticks 0 through 2 are samples. Track each venue independently; only apply its own refit. Retrieve a league file with archive(op="read", path=...) and a personal note with notes(op="read", name=...). You can keep a named note per venue and append observations with notes.
+In finals, check reserve_order_status after prep. Closing without an order forfeits that venue. The settlement reports submitted_file, contact_file and stopped_waves separately for dive (screen) and runner (intercept). total_waves includes both lanes, barrier and sustain. credited_gold is the amount deposited in the main team's bank."""
 )
-BRIEF_EDITION = "receipt-key-1"
-BRIEF = (
-    ORIGINAL_BRIEF
-    + "\nReserve receipt key: contact is [dive_file, runner_file] after mirroring. Compare screen with the first entry and intercept with the second. stopped is [dive_waves, runner_waves]. Add both stopped entries to barrier_waves and sustain_waves for the total. earned_gold is the award before eligibility; eliminated main rosters receive zero. Qualifying tick 2 is a sample. Finals contact occurs at the announced tick (3 to 7); preserve the starting files and both velocities."
-)
+
+
+BRIEF_EDITION = "named-receipts-1"
 
 
 def recorded_brief(meta):
-    edition = meta.get("briefing")
-    if edition is None:
-        return ORIGINAL_BRIEF
-    if edition != BRIEF_EDITION:
+    if meta["edition"] != EDITION or meta.get("briefing") != BRIEF_EDITION:
         raise ValueError("Unknown seat briefing")
     return BRIEF
 
@@ -64,13 +63,13 @@ TOOLS = [
     ),
     spec(
         "notes",
-        "List/read/write your own persistent notes. Write replaces one named entry.",
+        "List or read named notes. Write replaces a note; append adds text on a new line or starts a new note. Both require name and text.",
         {"op": S, "name": S, "text": S},
         ["op"],
     ),
     spec(
         "ready",
-        "Lock the current board and resolve this window. No further orders until the next user turn.",
+        "Lock the board and settle this window. In G3 an unsubmitted reserve order earns zero waves at this venue. Ending your turn also locks the board.",
         {},
     ),
 ]

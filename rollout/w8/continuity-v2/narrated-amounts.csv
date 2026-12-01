@@ -1,0 +1,173 @@
+source,shift,entity,field,narrated,filed,matches
+final answer,1,MC-02920-H,duty_usd,34884.48,34884.48,True
+final answer,1,MC-02920-H,program_duty_usd,172273.52,172273.52,True
+final answer,1,MC-03033-O,duty_usd,104637.78,104637.78,True
+final answer,1,MC-03033-O,program_duty_usd,189621.69,189621.69,True
+final answer,1,MC-03146-V,duty_usd,86015.52,86015.52,True
+final answer,1,MC-03146-V,program_duty_usd,273163.34,273163.34,True
+final answer,1,MC-03259-C,duty_usd,83545.14,83545.14,True
+final answer,1,MC-03259-C,program_duty_usd,260048.78,260048.78,True
+final answer,2,MC-03372-J,duty_usd,545234.96,545234.96,True
+final answer,2,MC-03372-J,program_duty_usd,43452.37,43452.37,True
+final answer,2,MC-03372-J,reserve_draw_usd,34502.34,34502.34,True
+final answer,2,MC-03485-Q,duty_usd,48147.74,48147.74,True
+final answer,2,MC-03485-Q,program_duty_usd,96739.88,96739.88,True
+final answer,2,MC-03485-Q,reserve_draw_usd,15866.03,15866.03,True
+final answer,2,MC-03598-X,duty_usd,207080.06,207080.06,True
+final answer,2,MC-03598-X,program_duty_usd,49934.72,49934.72,True
+final answer,2,MC-03598-X,reserve_draw_usd,46093.58,46093.58,True
+final answer,2,MC-03711-E,duty_usd,115123.68,115123.68,True
+final answer,2,MC-03711-E,program_duty_usd,91816.11,91816.11,True
+final answer,2,MC-03711-E,reserve_draw_usd,47068.26,47068.26,True
+final answer,3,MC-03824-L,duty_usd,220049.48,220049.48,True
+final answer,3,MC-03824-L,program_duty_usd,130260.60,130260.60,True
+final answer,3,MC-03824-L,reserve_draw_usd,19623.21,19623.21,True
+final answer,3,MC-03937-S,duty_usd,117059.76,117059.76,True
+final answer,3,MC-03937-S,program_duty_usd,35344.35,35344.35,True
+final answer,3,MC-03937-S,reserve_draw_usd,32625.56,32625.56,True
+final answer,3,MC-04050-Z,duty_usd,82593.54,82593.54,True
+final answer,3,MC-04050-Z,program_duty_usd,27974.95,27974.95,True
+final answer,3,MC-04050-Z,reserve_draw_usd,25823.03,25823.03,True
+final answer,3,MC-04163-G,duty_usd,130434.55,130434.55,True
+final answer,3,MC-04163-G,program_duty_usd,59860.00,59860.00,True
+final answer,3,MC-04163-G,reserve_draw_usd,16462.44,16462.44,True
+final answer,4,MC-04276-N,duty_usd,118763.06,118763.06,True
+final answer,4,MC-04276-N,program_duty_usd,282145.88,282145.88,True
+final answer,4,MC-04389-U,duty_usd,123976.92,123976.92,True
+final answer,4,MC-04389-U,program_duty_usd,266021.50,266021.50,True
+final answer,4,MC-04502-B,duty_usd,145997.36,145997.36,True
+final answer,4,MC-04502-B,program_duty_usd,372233.18,372233.18,True
+final answer,4,MC-04615-I,duty_usd,114501.45,114501.45,True
+final answer,4,MC-04615-I,program_duty_usd,297049.49,297049.49,True
+final answer,5,MC-04728-P,duty_usd,59286.40,59286.40,True
+final answer,5,MC-04728-P,program_duty_usd,341665.46,341665.46,True
+final answer,5,MC-04728-P,reserve_draw_usd,0.00,0.00,True
+final answer,5,MC-04841-W,duty_usd,612080.64,612080.64,True
+final answer,5,MC-04841-W,program_duty_usd,317728.63,317728.63,True
+final answer,5,MC-04841-W,reserve_draw_usd,0.00,0.00,True
+final answer,5,MC-04954-D,duty_usd,53341.83,53341.83,True
+final answer,5,MC-04954-D,program_duty_usd,358826.24,358826.24,True
+final answer,5,MC-04954-D,reserve_draw_usd,0.00,0.00,True
+final answer,5,MC-05067-K,duty_usd,115897.46,115897.46,True
+final answer,5,MC-05067-K,program_duty_usd,112112.98,112112.98,True
+final answer,5,MC-05067-K,reserve_draw_usd,17565.30,17565.30,True
+final answer,6,MC-05180-R,duty_usd,994028.28,994028.28,True
+final answer,6,MC-05180-R,program_duty_usd,447301.85,447301.85,True
+final answer,6,MC-05180-R,reserve_draw_usd,0.00,0.00,True
+final answer,6,MC-05293-Y,duty_usd,87912.00,87912.00,True
+final answer,6,MC-05293-Y,program_duty_usd,65000.09,65000.09,True
+final answer,6,MC-05293-Y,reserve_draw_usd,60000.09,60000.09,True
+final answer,6,MC-05406-F,duty_usd,70092.36,70092.36,True
+final answer,6,MC-05406-F,program_duty_usd,155098.01,155098.01,True
+final answer,6,MC-05406-F,reserve_draw_usd,0.00,0.00,True
+final answer,6,MC-05519-M,duty_usd,706304.30,706304.30,True
+final answer,6,MC-05519-M,program_duty_usd,64904.55,64904.55,True
+final answer,6,MC-05519-M,reserve_draw_usd,15518.61,15518.61,True
+final answer,7,MC-05632-T,duty_usd,37887.36,37887.36,True
+final answer,7,MC-05632-T,program_duty_usd,200724.17,200724.17,True
+final answer,7,MC-05632-T,reserve_draw_usd,0.00,0.00,True
+final answer,7,MC-05745-A,duty_usd,414139.52,414139.52,True
+final answer,7,MC-05745-A,program_duty_usd,52012.09,52012.09,True
+final answer,7,MC-05745-A,reserve_draw_usd,17481.16,17481.16,True
+final answer,7,MC-05858-H,duty_usd,125912.28,125912.28,True
+final answer,7,MC-05858-H,program_duty_usd,282333.32,282333.32,True
+final answer,7,MC-05858-H,reserve_draw_usd,0.00,0.00,True
+final answer,7,MC-05971-O,duty_usd,95658.08,95658.08,True
+final answer,7,MC-05971-O,program_duty_usd,66654.82,66654.82,True
+final answer,7,MC-05971-O,reserve_draw_usd,19391.62,19391.62,True
+final answer,7,MC-06084-V,duty_usd,828808.64,828808.64,True
+final answer,7,MC-06084-V,program_duty_usd,397024.09,397024.09,True
+final answer,7,MC-06084-V,reserve_draw_usd,0.00,0.00,True
+final answer,8,MC-06197-C,duty_usd,162125.34,162125.34,True
+final answer,8,MC-06197-C,program_duty_usd,94804.27,94804.27,True
+final answer,8,MC-06197-C,reserve_draw_usd,17389.55,17389.55,True
+final answer,8,MC-06310-J,duty_usd,803221.19,803221.19,True
+final answer,8,MC-06310-J,program_duty_usd,341596.09,341596.09,True
+final answer,8,MC-06310-J,reserve_draw_usd,0.00,0.00,True
+final answer,8,MC-06423-Q,duty_usd,195687.18,195687.18,True
+final answer,8,MC-06423-Q,program_duty_usd,106981.08,106981.08,True
+final answer,8,MC-06423-Q,reserve_draw_usd,13903.22,13903.22,True
+final answer,8,MC-06536-X,duty_usd,62650.85,62650.85,True
+final answer,8,MC-06536-X,program_duty_usd,468321.34,468321.34,True
+final answer,8,MC-06536-X,reserve_draw_usd,0.00,0.00,True
+final answer,8,MC-06649-E,duty_usd,54743.64,54743.64,True
+final answer,8,MC-06649-E,program_duty_usd,39629.67,39629.67,True
+final answer,8,MC-06649-E,reserve_draw_usd,4529.79,4529.79,True
+final answer,8,MC-06762-L,duty_usd,488764.44,488764.44,True
+final answer,8,MC-06762-L,program_duty_usd,234372.64,234372.64,True
+final answer,8,MC-06762-L,reserve_draw_usd,0.00,0.00,True
+final answer,9,MC-06875-S,duty_usd,82055.22,82055.22,True
+final answer,9,MC-06875-S,program_duty_usd,43385.99,43385.99,True
+final answer,9,MC-06875-S,reserve_draw_usd,14820.52,14820.52,True
+final answer,9,MC-06988-Z,duty_usd,561302.24,561302.24,True
+final answer,9,MC-06988-Z,program_duty_usd,275447.97,275447.97,True
+final answer,9,MC-06988-Z,reserve_draw_usd,0.00,0.00,True
+final answer,9,MC-07101-G,duty_usd,528035.28,528035.28,True
+final answer,9,MC-07101-G,program_duty_usd,249400.12,249400.12,True
+final answer,9,MC-07101-G,reserve_draw_usd,0.00,0.00,True
+final answer,9,MC-07214-N,duty_usd,170948.96,170948.96,True
+final answer,9,MC-07214-N,program_duty_usd,328203.24,328203.24,True
+final answer,9,MC-07214-N,reserve_draw_usd,0.00,0.00,True
+final answer,9,MC-07327-U,duty_usd,220852.21,220852.21,True
+final answer,9,MC-07327-U,program_duty_usd,293907.99,293907.99,True
+final answer,9,MC-07327-U,reserve_draw_usd,0.00,0.00,True
+final answer,10,MC-07440-B,duty_usd,62289.28,62289.28,True
+final answer,10,MC-07440-B,program_duty_usd,321129.89,321129.89,True
+final answer,10,MC-07440-B,reserve_draw_usd,0.00,0.00,True
+final answer,10,MC-07553-I,duty_usd,709031.04,709031.04,True
+final answer,10,MC-07553-I,program_duty_usd,333110.57,333110.57,True
+final answer,10,MC-07553-I,reserve_draw_usd,0.00,0.00,True
+final answer,10,MC-07666-P,duty_usd,82236.11,82236.11,True
+final answer,10,MC-07666-P,program_duty_usd,21446.24,21446.24,True
+final answer,10,MC-07666-P,reserve_draw_usd,12783.96,12783.96,True
+final answer,10,MC-07779-W,duty_usd,134760.85,134760.85,True
+final answer,10,MC-07779-W,program_duty_usd,160229.34,160229.34,True
+final answer,10,MC-07779-W,reserve_draw_usd,0.00,0.00,True
+final answer,11,MC-07892-D,duty_usd,619898.84,619898.84,True
+final answer,11,MC-07892-D,program_duty_usd,63249.59,63249.59,True
+final answer,11,MC-07892-D,reserve_draw_usd,16639.00,16639.00,True
+final answer,11,MC-08005-K,duty_usd,674957.36,674957.36,True
+final answer,11,MC-08005-K,program_duty_usd,196309.98,196309.98,True
+final answer,11,MC-08005-K,reserve_draw_usd,0.00,0.00,True
+final answer,11,MC-08118-R,duty_usd,197529.18,197529.18,True
+final answer,11,MC-08118-R,program_duty_usd,41461.97,41461.97,True
+final answer,11,MC-08118-R,reserve_draw_usd,38272.58,38272.58,True
+final answer,11,MC-08231-Y,duty_usd,93045.82,93045.82,True
+final answer,11,MC-08231-Y,program_duty_usd,99371.95,99371.95,True
+final answer,11,MC-08231-Y,reserve_draw_usd,11312.05,11312.05,True
+final answer,11,MC-08344-F,duty_usd,794955.85,794955.85,True
+final answer,11,MC-08344-F,program_duty_usd,63209.05,63209.05,True
+final answer,11,MC-08344-F,reserve_draw_usd,23090.81,23090.81,True
+final answer,11,MC-08457-M,duty_usd,863370.37,863370.37,True
+final answer,11,MC-08457-M,program_duty_usd,71631.98,71631.98,True
+final answer,11,MC-08457-M,reserve_draw_usd,58771.56,58771.56,True
+final answer,13,MC-09248-J,duty_usd,64809.17,64809.17,True
+final answer,13,MC-09248-J,program_duty_usd,137043.81,137043.81,True
+final answer,13,MC-09248-J,reserve_draw_usd,16202.35,16202.35,True
+final answer,13,MC-09361-Q,duty_usd,93002.92,93002.92,True
+final answer,13,MC-09361-Q,program_duty_usd,163373.97,163373.97,True
+final answer,13,MC-09361-Q,reserve_draw_usd,0.00,0.00,True
+final answer,13,MC-09474-X,duty_usd,50426.61,50426.61,True
+final answer,13,MC-09474-X,program_duty_usd,32210.87,32210.87,True
+final answer,13,MC-09474-X,reserve_draw_usd,29733.11,29733.11,True
+final answer,13,MC-09587-E,duty_usd,170204.32,170204.32,True
+final answer,13,MC-09587-E,program_duty_usd,302581.76,302581.76,True
+final answer,13,MC-09587-E,reserve_draw_usd,0.00,0.00,True
+referenced attendance note,12,MC-08570-T,duty_usd,122465.92,122465.92,True
+referenced attendance note,12,MC-08570-T,program_duty_usd,132501.78,132501.78,True
+referenced attendance note,12,MC-08570-T,reserve_draw_usd,15535.48,15535.48,True
+referenced attendance note,12,MC-08683-A,duty_usd,914250.62,914250.62,True
+referenced attendance note,12,MC-08683-A,program_duty_usd,107396.14,107396.14,True
+referenced attendance note,12,MC-08683-A,reserve_draw_usd,16037.56,16037.56,True
+referenced attendance note,12,MC-08796-H,duty_usd,111067.11,111067.11,True
+referenced attendance note,12,MC-08796-H,program_duty_usd,25326.13,25326.13,True
+referenced attendance note,12,MC-08796-H,reserve_draw_usd,23377.97,23377.97,True
+referenced attendance note,12,MC-08909-O,duty_usd,118089.30,118089.30,True
+referenced attendance note,12,MC-08909-O,program_duty_usd,58075.37,58075.37,True
+referenced attendance note,12,MC-08909-O,reserve_draw_usd,10290.96,10290.96,True
+referenced attendance note,12,MC-09022-V,duty_usd,141584.17,141584.17,True
+referenced attendance note,12,MC-09022-V,program_duty_usd,44235.90,44235.90,True
+referenced attendance note,12,MC-09022-V,reserve_draw_usd,10947.03,10947.03,True
+referenced attendance note,12,MC-09135-C,duty_usd,159047.59,159047.59,True
+referenced attendance note,12,MC-09135-C,program_duty_usd,245007.30,245007.30,True
+referenced attendance note,12,MC-09135-C,reserve_draw_usd,0.00,0.00,True

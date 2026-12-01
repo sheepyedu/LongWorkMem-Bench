@@ -1,5 +1,9 @@
 # W9 · Northstar Holdings trajectories
 
+**Current v3 duty-settlement run.** Terra scored 83.814582 frozen and 90.647916 reviewed. It cleared 60/60 new entries correctly but missed USD 1,384,858 of timely claims across 24 earlier entries. [V3 audit and calibration](v3-audit.md) · [V3 full replay](terra-v3.tar.xz).
+
+## Prior v2 trajectories
+
 Both complete runs used one native Codex thread for nine desks, GPT-6.1 Terra at low effort, the same Docker image, a fixed instance and unrestricted participant working papers. The second run used a fresh thread after the public evidence and pre-decision cash notice were corrected. The first partial attempt is archived separately.
 
 | Run | Frozen score | Final reviewed score | Input | Cached input | Output | Native compactions |

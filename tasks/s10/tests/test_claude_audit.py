@@ -6,7 +6,7 @@ from tasks.s10.claude import ALLOWED
 from tasks.s10.claude_audit import audit
 from tasks.s10.run import EDITION, digest, prompt, write, packed
 from tasks.s10.catalog import SEED
-from tasks.s10.seat import TOOLS, BRIEF
+from tasks.s10.seat import TOOLS, BRIEF, BRIEF_EDITION
 from tasks.s10.league import League
 from tasks.w1.gateway import MODEL
 
@@ -15,6 +15,7 @@ def fixture(dest):
     t = dest / "trace"
     t.mkdir()
     l = League()
+    write(t / "player-tools.json", TOOLS)
     ws = []
     schemas = [
         dict(
@@ -124,6 +125,8 @@ def fixture(dest):
         dest / "manifest.json",
         dict(
             edition=EDITION,
+            briefing=BRIEF_EDITION,
+            catalog_sha256=digest(TOOLS),
             seed=SEED,
             status="complete",
             notes=True,
@@ -137,6 +140,17 @@ def fixture(dest):
 
 
 class WireAuditTests(unittest.TestCase):
+    def test_new_native_evidence_requires_its_frozen_catalogue(self):
+        with TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            fixture(d)
+            path = d / "manifest.json"
+            m = json.loads(path.read_text())
+            del m["catalog_sha256"]
+            write(path, m)
+            with self.assertRaisesRegex(ValueError, "Missing frozen tool catalogue"):
+                audit(d)
+
     def test_invented_tool_rejected_without_grading_an_execution(self):
         with TemporaryDirectory() as tmp:
             d = Path(tmp)

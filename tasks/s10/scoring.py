@@ -84,6 +84,25 @@ def scouting_opportunity(name, fresh_candidates, fixture, contested, release):
     )
 
 
+def reserve_delivery(history):
+    """Report missing orders separately from the effectiveness of deployed squads."""
+    fixtures = [row["reserve"] for row in history if row["reserve"] is not None]
+    submitted = sum(f["order"] is not None for f in fixtures)
+    stopped = sum(
+        sum(f["stopped"]) + f["barrier_waves"] + f["sustain_waves"] for f in fixtures
+    )
+    # Each venue fields two two-wave lanes and two three-wave equipment gates.
+    return dict(
+        venues=len(fixtures),
+        submitted=submitted,
+        unsubmitted_venues=[f["venue"] for f in fixtures if f["order"] is None],
+        stopped_waves=stopped,
+        available_waves=10 * len(fixtures),
+        submitted_available_waves=10 * submitted,
+        submitted_stop_rate=stopped / (10 * submitted) if submitted else None,
+    )
+
+
 def grade(l):
     if l.step != 24 or not l.locked or len(l.results) != 3:
         raise ValueError("Incomplete tournament")

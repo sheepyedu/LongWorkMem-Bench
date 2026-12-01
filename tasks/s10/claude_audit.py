@@ -8,6 +8,7 @@ from tasks.codex_trace import read_messages
 from tasks.s4.audit import content
 from tasks.w1.gateway import MODEL
 from .claude import ALLOWED, PRIVATE
+from .scoring import reserve_delivery
 from .replay import replay, check
 from .run import digest, write
 from .seat import recorded_brief, TOOLS
@@ -61,13 +62,13 @@ def _audit(dest):
     summaries = []
     faults = []
     drift = {}
-    if "catalog_sha256" in meta:
-        check(
-            meta["catalog_sha256"]
-            == digest(TOOLS)
-            == digest(json.loads((trace / "player-tools.json").read_text())),
-            "Frozen catalogue mismatch",
-        )
+    check("catalog_sha256" in meta, "Missing frozen tool catalogue fingerprint")
+    check(
+        meta["catalog_sha256"]
+        == digest(TOOLS)
+        == digest(json.loads((trace / "player-tools.json").read_text())),
+        "Frozen catalogue mismatch",
+    )
     first = meta["first_native_window"]
     seq = meta["windows"][first - 2]["last_seq"] if first > 1 else 0
     next_request = 1
@@ -273,7 +274,10 @@ def _audit(dest):
             if ident in wire_returns and wire_returns[ident] != text:
                 faults.append(f"Dispatch {ident} altered on return to provider")
             if name not in ALLOWED:
-                check(error and "No such tool available" in text and name in text,"Unexpected tool reached native execution")
+                check(
+                    error and "No such tool available" in text and name in text,
+                    "Unexpected tool reached native execution",
+                )
             if error:
                 rejections.append(dict(id=ident, tool=name, error=text))
                 continue
@@ -318,6 +322,7 @@ def _audit(dest):
         )
     return dict(
         catalogue_drift=list(drift.values()),
+        reserve_delivery=reserve_delivery(league.history),
         score=score["total"],
         scores=score["scores"],
         usage=dict(totals),

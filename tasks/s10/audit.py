@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 from tasks.codex_trace import native_usage, recorded_turn, read_messages
+from .scoring import reserve_delivery
 from .replay import replay, check
 from .run import digest, write
 from .seat import recorded_brief, TOOLS
@@ -110,6 +111,7 @@ def audit(dest):
             "Private grading marker in participant input",
         )
     return dict(
+        reserve_delivery=reserve_delivery(league.history),
         score=score["total"],
         scores=score["scores"],
         usage=native_usage(
