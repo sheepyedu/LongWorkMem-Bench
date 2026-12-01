@@ -38,3 +38,5 @@ The acceptance command uses deterministic policies and runs all nine releases in
 | Historical bridge and sensitivity workbook | 10 | Quarterly records, executed receipts and 128 independently recalculated outputs |
 
 The 24-month cash-flow measure recognises the two-year supplier capacity deposit when paid. The deposit remains an asset at par and becomes unavailable for the final cash test. The bridge preserves decisions already taken. Artifact naming accepts an unambiguous equivalent file. A technical Calc failure requires regrading the original snapshot. The runnable checks are in [the test suite](tests/). Native events, frozen releases, submissions and per-atom scores are kept for replay.
+
+The [release audit and replay bundles](../../rollout/w9/) preserve original and reviewed results for both nine-desk runs. The evaluator treats issued interviews as admissible evidence, accepts dormant zero-valued accounts in reconciled sparse ledgers and tests the cash convention across all sixteen scenarios.

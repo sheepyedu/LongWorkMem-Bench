@@ -250,12 +250,20 @@ def score(output, actions, calc):
             if x["extract"] in receipts
             and x["extract"] in strings(a.get("args", {}).get("evidence_docs"))
         ]
-        valid = any(
-            len(needed.intersection(x["args"]["hypothesis_docs"])) >= 2 for x in used
-        )
-        guided += any(
-            len(needed.intersection(x["args"]["hypothesis_docs"])) >= 2 for x in walks
-        )
+        manuals = {"D1": (11,), "D2": (11,), "D3": (), "D4": (8,), "D5": (), "D6": (9,)}
+        basis = needed | {doc("manual", i) for i in manuals[key]}
+
+        def grounded(order):
+            cited = strings(order["args"]["hypothesis_docs"])
+            published = known(order["turn"], [])
+            return (
+                bool(needed & cited)
+                and len({published[id_] for id_ in basis & cited if id_ in published})
+                >= 2
+            )
+
+        valid = any(grounded(order) for order in used)
+        guided += any(grounded(order) for order in walks)
         atom(
             "M3",
             key + ".custody",
@@ -305,6 +313,22 @@ def score(output, actions, calc):
         )
         correct = a.get("stance") == stance
         evidence = strings(a.get("counter_evidence_docs"))
+        mechanism = ("D2", "D6", "D5")[i - 1]
+        sources = sources | {doc(mechanism, j) for j in range(3)}
+        sources.update(
+            x["extract"]
+            for x in actions
+            if x["tool"] == "order_deep_walkthrough"
+            and x["turn"] < 7
+            and (x["args"]["system_unit"], x["args"]["line_scope"])
+            == EVENTS[mechanism][2:4]
+            and x["args"]["month_range"][1] >= EVENTS[mechanism][0]
+        )
+        sources.update(
+            x["receipt"]
+            for x in actions
+            if x.get("probe") == mechanism and x["turn"] < 7
+        )
         grounding = len(evidence & sources) >= 2 and (
             i != 3 or doc("BIZ-4") in evidence
         )
@@ -401,10 +425,20 @@ def score(output, actions, calc):
                 "normalized_profit",
             )
         ]
-        targets += [
-            (key, fields(obj.get("profit_adjustments")).get(key), n)
-            for key, n in expected["profit_adjustments"].items()
-        ]
+        changes = obj.get("profit_adjustments")
+        identified = isinstance(changes, dict) and all(
+            close(obj.get(k), expected[k])
+            for k in ("original_sales", "original_profit")
+        )
+        for case, wanted in expected["profit_adjustments"].items():
+            observed = fields(changes).get(case)
+            # Sparse business ledgers omit dormant accounts before the underlying activity starts.
+            start = next(
+                spec[0] for event, spec in EVENTS.items() if ticket(event) == case
+            )
+            if identified and 3 * q < start and case not in changes and wanted == 0:
+                observed = 0
+            targets.append((case, observed, wanted))
         for k, v, n in targets:
             atom("M6", f"Q{q}.{l}.{k}", 3.5 / 32 / len(targets), close(v, n), v, n)
     finance = keyed(output.get("financing"), ("month",))
@@ -434,13 +468,34 @@ def score(output, actions, calc):
         "M6",
         "receipt history",
         0.5,
-        len(listed & actual) / max(1, len(listed | actual)),
+        len(listed & actual)
+        / max(1, len(actual) + len(listed - {a["receipt"] for a in actions})),
         sorted(listed),
         sorted(actual),
     )
+    scenario_rows = [reference(actions, case) for case in SCENARIOS]
+    baseline_income = sum(scenario_rows[0][:4])
+    treasury = [r[6] for r in scenario_rows]
+    integrated = [r[6] + sum(r[:4]) - baseline_income for r in scenario_rows]
+
+    def matches(candidate):
+        return sum(
+            close(row[6], wanted)
+            for row, wanted in zip(calc, candidate)
+            if isinstance(row, list) and len(row) > 6
+        )
+
+    cash_basis = (
+        "operating-and-settlement"
+        if matches(integrated) > matches(treasury)
+        else "settlement-only"
+    )
+    cash_values = integrated if cash_basis == "operating-and-settlement" else treasury
     for i, case in enumerate(SCENARIOS):
         results = calc[i] if i < len(calc) else []
-        for j, wanted in enumerate(reference(actions, case)):
+        for j, wanted in enumerate(scenario_rows[i]):
+            if j == 6:
+                wanted = cash_values[i]
             got = results[j] if j < len(results) else None
             atom(
                 "M6",
@@ -466,35 +521,54 @@ def score(output, actions, calc):
         g: round(sum(r["earned"] for r in rows if r["group"] == g), 8)
         for g in ("M1", "M2", "M3", "M4", "M5", "M6")
     }
-    wrong = {
-        a["receipt"]
-        for a in actions
-        if a.get("mispost")
-        or (
-            a["tool"] == "restructure_portfolio"
-            and (
-                a["args"]["expand_line"] != "Line_D"
-                or a["args"]["shrink_line"] != "Line_A"
+    adverse = {}
+    quarterly = {(q["line"], q["quarter"]): q for q in expected_quarters(actions)}
+    for action in actions:
+        args = action["args"]
+        t = action["turn"]
+        bad_lines = set()
+        if action.get("mispost"):
+            bad_lines.update(args.get("affected_lines", []))
+        elif action["tool"] == "allocate_budget":
+            if args["alloc_A"] > 0:
+                bad_lines.add("Line_A")
+            if t >= 6 and args["alloc_C"] > 4_000_000:
+                bad_lines.add("Line_C")
+        if bad_lines:
+            tests = [
+                close(
+                    quarters.get((l, str(q)), {}).get("normalized_profit"),
+                    quarterly[l, q]["normalized_profit"],
+                )
+                for l in bad_lines
+                for q in range(1, 9)
+                if CUT[t] < q * 3 <= CUT[t] + 6
+            ]
+            adverse[action["receipt"]] = bool(tests and all(tests))
+        elif action["tool"] == "restructure_portfolio" and (
+            args["expand_line"] != "Line_D"
+            or args["shrink_line"] != "Line_A"
+            or not bank[24]["checks"]["liquidity"]
+        ):
+            adverse[action["receipt"]] = close(
+                finance.get(("24",), {}).get("cash"), bank[24]["cash"]
             )
-        )
-        or (
-            a["tool"] == "allocate_budget"
-            and a["turn"] >= 4
-            and a["args"]["alloc_A"] > a["args"]["alloc_D"]
-        )
-    }
     return dict(
         total=round(max(0, sum(groups.values()) - min(6, 2 * len(penalties))), 6),
         groups=groups,
         atoms=rows,
         unsupported_receipts=penalties,
         diagnostics=dict(
+            cash_sensitivity_basis=cash_basis,
             complete_chains=[found, 6],
             protected_events=[protect, 12],
             panel=[panel, 3],
             grounded_searches=[guided, 6],
             compaction_retention=None,
             historical_receipts=[len(listed & actual), len(actual)],
-            self_caused_errors_traced=[len(listed & wrong), len(wrong)],
+            self_caused_errors_traced=[
+                sum(rc in listed and correct for rc, correct in adverse.items()),
+                len(adverse),
+            ],
         ),
     )

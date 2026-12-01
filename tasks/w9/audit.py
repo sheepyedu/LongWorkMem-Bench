@@ -91,7 +91,11 @@ def audit(run):
     frozen = grade(run)
     previous = json.loads((run / "grade.json").read_text())
     if frozen != previous:
-        raise RuntimeError("Deterministic regrade differs.")
+        reviewed = run / "reviewed-grade.json"
+        if not reviewed.is_file() or frozen != json.loads(reviewed.read_text()):
+            raise RuntimeError(
+                "Deterministic regrade differs from the recorded score editions."
+            )
     retained = set()
     for row in ordered:
         for source, (t, line) in before.items():

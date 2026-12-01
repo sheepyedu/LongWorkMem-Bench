@@ -11,7 +11,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Work | [W6 · Industrial group close](tasks/w6/) | Reconcile manufacturing invoices, actual cashier transfers, federal and state tax, consolidated EPS and historical shareholder disclosures across twelve deadlines. |
 | Work | [W7 · Meridian Plant A](tasks/w7/) | English material dev10, scoring dev9. Operate a twelve-shift plant, carry withdrawn contract terms forward and reconcile actual commitments. [Three frozen trajectories](rollout/w7/). |
 | Work | [W8 · Meridian Global Trade & Customs](tasks/w8/) | Carry dated precedent and cross-plant evidence through sixty entries, protests and five audit orders across fourteen attendances. [Terra results and trajectories](rollout/w8/) |
-| Work | [W9 · Northstar Holdings](tasks/w9/) | Reconstruct cross-period operating results, direct investigations and commit capital across nine desks. |
+| Work | [W9 · Northstar Holdings](tasks/w9/) | Reconstruct cross-period operating results, direct investigations and commit capital across nine desks. [Terra results and replay bundles](rollout/w9/) |
 | Code | [C1 · Ticket-hour settlement](tasks/c1/) | Maintain one settlement program across seven shifts and two handovers. Reconcile late events while preserving earlier signed results. |
 | Code | [C2 · Customer identity migration and delivery recovery](tasks/c2/) | Preserve booking identity through a cutover, apply a partial withdrawal and resume notification delivery across ten shifts. |
 | Code | [C3 · Wind forecast operations desk](tasks/c3/) | Extend a scikit-learn forecasting service while preserving client contracts, dated routing policy and two accepted model releases over ten shifts. |
