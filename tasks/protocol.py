@@ -29,5 +29,6 @@ C4_CROSSPORT_BLIND = "crossport-5.2"
 C4_CROSSPORT_COMMISSION = "crossport-5.3"
 C4_CROSSPORT_ORDINARY = "crossport-5.4"
 
+S9_CONDITION = "s9-notebook-campaign-v1"
 S9_MATERIAL = "dark-front-board-en/1"
 S9_SCORING = "s9-darkfront-score-v2"

@@ -34,11 +34,11 @@ class IsolationTests(unittest.TestCase):
         images = Path(os.environ["S9_TEST_IMAGES"])
         self.assertEqual(set(staged_files(images / "participant")), {"seat"})
         with TemporaryDirectory() as tmp:
-            with Arena(os.environ["S9_TEST_CRUN"], images, Path(tmp) / "run", notes=False) as a:
-                self.assertEqual(a.catalog, TOOLS[:-1])
+            with Arena(os.environ["S9_TEST_CRUN"], images, Path(tmp) / "run", notes=True) as a:
+                self.assertEqual(a.catalog, TOOLS)
                 self.assertTrue(all(a.inspection.values()))
                 self.assertFalse(a.call("score", {})["ok"])
-                self.assertFalse(a.call("notes", {"op": "list"})["ok"])
+                self.assertTrue(a.call("notes", {"op": "list"})["ok"])
                 self.assertFalse(a.call("archive", {"op": "read", "path": "/private/referee-canary"})["ok"])
                 self.assertEqual(a.call("look", {"sector": "C8"})["value"]["status"], "DARK")
                 self.assertTrue(a.call("commit_orders", {"window": 1, "orders": []})["ok"])
