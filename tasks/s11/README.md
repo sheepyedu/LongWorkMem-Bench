@@ -1,4 +1,6 @@
-# S11 · Seventh Dawn — Contested Authorities
+# S11 · Seventh Dawn — Vested Liens
+
+**Archived.** Edition 5, public interface revision 2, seed `711031`, Docker image `longworkmem-grayhaven:5.1`. [Formal trajectory, score and replay](../../rollout/s11/) · [Design notes in Chinese](DESIGN.zh.md)
 
 One continuous English investigation and dispatch campaign. Four Grayhaven dockets compete for two daily reservations across six seven-day clock cycles. An accepted receipt, a protected beneficiary and a lapsed deadline have different downstream legal effects. The office keeps its register across cycles. No private notebook or injected digest is provided.
 
@@ -11,7 +13,7 @@ One continuous English investigation and dispatch campaign. Four Grayhaven docke
 | Who protects the adverse interest | The undertaking has a separate clause for open, held and passed titles. Codicils use either title-date or hearing-date eligibility; a different vesting date can govern the actual guarantor and reserve jurisdiction. A valid protection can survive a failed main handover. Certain later novations require both. |
 | How to close | Four retrospective opinions specify an as-of date, custody and stipulated finding. Certify the historic principal pair, deed, remedy and beneficiary independently of the latest law. |
 
-Each week has two three-day sittings and a final two-filing sitting. There are **84 filings, 84 operating windows and one closing window**. Every filing has one reservation attempt. Missed cases remain on the record and other eligible cases can continue. Previous editions' cargo-roll pages have been removed. New material consists of dated civil instruments, competing commitments, evidence and actual outcomes.
+Each week has two three-day sittings and a final two-filing sitting. There are **84 filings, 84 operating windows and one closing window**. Every filing has one reservation attempt. Missed cases remain on the record and other eligible cases can continue. The public materials are dated civil instruments, competing claims, depositions and receipts.
 
 ## Reproduce
 
@@ -34,18 +36,6 @@ python -m tasks.s11.claude_audit rollout/s11/v5/flash-new
 python -m tasks.s11.review rollout/s11/v5/flash-new
 ```
 
-If the Ark credential is served by a remote command, establish a dedicated SSH control socket before starting Claude Code and reuse it for the campaign. This removes repeated SSH handshakes between model requests. Five consecutive host checks through one master connection were verified separately from the measured session.
-
-```sh
-muxdir=$(mktemp -d)
-socket="$muxdir/ark.sock"
-ssh -M -N -f -o BatchMode=yes -S "$socket" h20-direct || exit 1
-trap 'ssh -S "$socket" -O exit h20-direct >/dev/null 2>&1; rmdir "$muxdir"' EXIT
-python -m tasks.s11.claude rollout/s11/v5/flash-ssh --provider-command \
-  ssh -S "$socket" -o BatchMode=yes h20-direct \
-  /mount-data/Tools/skill-api request --service deepseek --protocol chat --timeout 210
-```
-
 Use a fresh run directory. The fixed instance uses seed 711031. The native runner selects GPT-6.1 Terra with medium reasoning effort and a 128K native auto-compaction threshold. The seat has `look`, `archive`, `act` and `final_deduction`. The Docker service is offline, read-only and unprivileged. The score, public-input planner, forensic review and counterfactual certificates stay outside the game image. Provider cost and context compression do not affect points.
 
 ## Receipt rubric
@@ -65,4 +55,4 @@ The public-source planner independently reconstructs the legal history and enume
 
 `python -m tasks.s11.impact` (optional `tiktoken`) withdraws each issued legal row independently against the reference history; `--run PATH` applies the same method to an audited native path. It freezes earlier receipts and the original deposition trays. The test distinguishes a changed feasible rule or remedy from a changed outcome on the chosen orders. It excludes document-number-only changes, the foundation, manual and retrospective opinions from the row totals. Tokens in a sensitive row are a content-volume measure, not an estimate of irreducible memory.
 
-[Formal run and downloadable evidence](../../rollout/s11/) · [Previous frozen edition](https://github.com/sheepyedu/LongWorkMem-Bench/tree/5957743/tasks/s11)
+[Formal run and downloadable evidence](../../rollout/s11/)
