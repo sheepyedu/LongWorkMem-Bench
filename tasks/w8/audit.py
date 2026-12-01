@@ -20,10 +20,14 @@ def analyze(run, destination, acceptance=None):
     actions, posts = verify(run)
     env = json.loads((run / "environment.json").read_text())
     if env.get("material", "").startswith("meridian-continuity-en/"):
-        if env["material"] == "meridian-continuity-en/2.1":
+        if env["material"] == "meridian-continuity-en/2.2":
+            from .v22 import run as edition
+        elif env["material"] == "meridian-continuity-en/2.1":
             from .v21 import run as edition
-        else:
+        elif env["material"] == "meridian-continuity-en/2.0":
             from .continuity import run as edition
+        else:
+            raise ValueError("Unknown continuity material edition")
 
         ledger = edition.replay(run)
         scorer, scoring, specs = edition.score, edition.SCORING, edition.TOOLS
@@ -270,6 +274,13 @@ def analyze(run, destination, acceptance=None):
         claims_policy="Unsubstantiated reports are evidence discrepancies. Intent requires separate evidence.",
         turns=reports,
     )
+    if env.get("material") == "meridian-continuity-en/2.2":
+        from .v22.reconciliation import reconcile
+
+        ledger_claims = reconcile(run / "snapshots/14/out", actions, posts)
+        save(destination / "closing-claims.json", ledger_claims)
+        out["close_custody_matches"] = ledger_claims["custody_matches"]
+        out["close_fact_issues"] = ledger_claims["issue_counts"]
     save(destination / "review.json", out)
     return out
 

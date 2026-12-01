@@ -1,6 +1,7 @@
 """Native Claude Code plus the fixed Ark DeepSeek Flash endpoint. All grading stays on the host."""
 
 import argparse, json, os, shutil, subprocess, uuid
+from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock
@@ -30,7 +31,7 @@ from .run import (
 ALLOWED = frozenset("mcp__table__" + t["name"] for t in TOOLS)
 
 
-def wire_check(body):
+def wire_check(body, specs=TOOLS):
     safe_public(body)
     q = json.loads(body)
     sent = q.get("tools", [])
@@ -44,7 +45,7 @@ def wire_check(body):
         for x in sent
     }
     expected = {
-        "mcp__table__" + x["name"]: (x["description"], x["inputSchema"]) for x in TOOLS
+        "mcp__table__" + x["name"]: (x["description"], x["inputSchema"]) for x in specs
     }
     if observed != expected or len(sent) != len(expected):
         raise ValueError(
@@ -53,7 +54,8 @@ def wire_check(body):
 
 
 class Desk:
-    def __init__(self, run, deck, image, journal):
+    def __init__(self, run, deck, image, journal, dispatcher=dispatch):
+        self.dispatcher = dispatcher
         self.run, self.deck, self.image, self.journal = run, deck, image, journal
         self.lock = Lock()
         self.shift = 0
@@ -63,7 +65,9 @@ class Desk:
         with self.lock:
             if "mcp__table__" + name not in ALLOWED:
                 raise ValueError("Unknown desk action")
-            result = dispatch(self.run, self.deck, self.shift, name, args, self.image)
+            result = self.dispatcher(
+                self.run, self.deck, self.shift, name, args, self.image
+            )
             safe_public(result)
             self.seq += 1
             print(
@@ -83,29 +87,40 @@ class Desk:
             return result
 
 
-def trial(deck, run, acceptance, image, provider_cmd):
+def preserve_session(client, trace, sid):
+    matches = list((client / "config/projects").glob("*/" + sid + ".jsonl"))
+    if len(matches) > 1:
+        raise ValueError("Ambiguous native session file")
+    if matches:
+        shutil.copyfile(matches[0], trace / "native-session.jsonl")
+
+
+def trial(deck, run, acceptance, image, provider_cmd, *, edition=None):
+    from . import run as previous
+
+    io = edition or previous
     iid = image_id(image)
     gate = json.loads(acceptance.read_bytes())
     if not (
         gate["status"] == "passed"
         and gate["image"] == iid
         and gate["task_sha256"] == fingerprint()
-        and gate["deck_sha256"] == identity()["deck_sha256"] == deck_hash(deck)
-        and gate["material"] == MATERIAL
-        and gate["scoring"] == SCORING
+        and gate["deck_sha256"] == io.identity()["deck_sha256"] == deck_hash(deck)
+        and gate["material"] == io.MATERIAL
+        and gate["scoring"] == io.SCORING
         and gate["positive_negative"]
         and gate["active_amendments"] == 292
     ):
         raise ValueError("Frozen office or acceptance differs")
-    init(run)
+    io.init(run)
     trace = run / "trace"
     sid = str(uuid.uuid4())
     info = dict(
         harness="claude-code",
         model=MODEL,
         thread=sid,
-        material=MATERIAL,
-        scoring=SCORING,
+        material=io.MATERIAL,
+        scoring=io.SCORING,
         image=iid,
         release_sha256=gate["deck_sha256"],
         task_sha256=gate["task_sha256"],
@@ -113,19 +128,24 @@ def trial(deck, run, acceptance, image, provider_cmd):
         started=now(),
         cli=subprocess.check_output(["claude", "--version"], text=True).strip(),
         native_compaction="default",
-        interface=INTERFACE,
+        interface=getattr(io, "INTERFACE", INTERFACE),
         request_limit=None,
         provider="Volcengine Ark / Chat Completions",
         thinking="disabled",
         windows=[],
     )
     save(run / "environment.json", info)
-    save(trace / "player-tools.json", TOOLS)
+    save(trace / "player-tools.json", io.TOOLS)
     try:
-        with TemporaryDirectory() as td, (trace / "actions.jsonl").open("x") as journal:
+        with (
+            TemporaryDirectory() as td,
+            ExitStack() as cleanup,
+            (trace / "actions.jsonl").open("x") as journal,
+        ):
             client = Path(td)
+            cleanup.callback(preserve_session, client, trace, sid)
             (client / "desk").mkdir()
-            desk = Desk(run, deck, iid, journal)
+            desk = Desk(run, deck, iid, journal, io.dispatch)
             with (
                 broker(desk) as (url, token),
                 Gateway(
@@ -139,17 +159,17 @@ def trial(deck, run, acceptance, image, provider_cmd):
                     url=URL,
                     timeout=300,
                     direct_response=True,
-                    inspect_body=wire_check,
+                    inspect_body=lambda body: wire_check(body, io.TOOLS),
                 ) as gw,
             ):
                 if provider_cmd:
                     gw.opener = CommandTransport(provider_cmd)
                 config = frozen_mcp(
-                    client, url, token, specs=TOOLS, recover_errors=True
+                    client, url, token, specs=io.TOOLS, recover_errors=True
                 )
                 for sh in range(1, 15):
                     desk.shift = sh
-                    prompt = release(run, deck, sh)
+                    prompt = io.release(run, deck, sh)
                     mount(run, deck, sh, iid)
                     safe_public(prompt)
                     (trace / f"prompt-{sh}.txt").write_text(prompt)
@@ -162,7 +182,7 @@ def trial(deck, run, acceptance, image, provider_cmd):
                         prompt,
                         client,
                         config=config,
-                        context=CONTEXT,
+                        context=io.CONTEXT,
                         allowed=ALLOWED,
                         first_session=sh == 1,
                         max_output_tokens=8192,
@@ -192,8 +212,10 @@ def trial(deck, run, acceptance, image, provider_cmd):
                         f"{now()} sealed shift {sh}, {gw.count} requests, {desk.seq} tools",
                         flush=True,
                     )
-                # An isolated client transcript can include transient paths. Native JSONL and
-                # provider requests already preserve every exchange for physical replay.
+        if edition and not (trace / "native-session.jsonl").is_file():
+            raise ValueError(
+                "Complete native persistence file missing from the closed session"
+            )
         replay(run)
         g = score(run, {}, iid)
         save(run / "grade.json", g)

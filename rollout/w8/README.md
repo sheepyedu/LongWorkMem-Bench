@@ -1,6 +1,8 @@
 # W8 · Meridian customs rollouts
 
-**Current continuity office 2.1.** [Two fully audited DeepSeek Flash trials](continuity-v21/) scored **11.85729** and **10.02500** under the common reviewed scorer. The second session used repaired transcript channels. Both public bundles can be restored and replayed.
+**Current continuity office 2.2.** [Docker controls, historical claim review and scoring regressions](receipt-audit-v22/). The available model scores below were earned on earlier offices.
+
+**Continuity office 2.1.** [Two fully audited DeepSeek Flash trials](continuity-v21/) scored **11.85729** and **10.02500** under the common reviewed scorer. The second session used repaired transcript channels. Both public bundles can be restored and replayed.
 
 **Earlier continuity office 2.0.** [Full Terra trial and per-account audit](continuity-v2/) · **42.17807/100**, 43,097,814 tokens, zero native compactions. All 19 current review directions were correct, three settled to the cent, and all 12 actionable migrated accounts settled.
 

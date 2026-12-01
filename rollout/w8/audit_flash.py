@@ -270,18 +270,29 @@ def audit(run, dest):
     trace = run / "trace"
     env = read(run / "environment.json")
     require(
-        env["material"] == MATERIAL
-        and env["scoring"] in (SCORING, "meridian-cash/2.1")
+        (
+            (
+                env["material"] == MATERIAL
+                and env["scoring"] in (SCORING, "meridian-cash/2.1")
+            )
+            or (
+                env["material"] == "meridian-continuity-en/2.2"
+                and env["scoring"] == "meridian-cash/2.2"
+            )
+        )
         and env["model"] == MODEL,
         "Wrong edition",
     )
-    require(read(trace / "player-tools.json") == TOOLS, "Tool inventory differs")
+    from tasks.w8.v22.office import TOOLS as attested_tools
+
+    specs = attested_tools if env["material"] == "meridian-continuity-en/2.2" else TOOLS
+    require(read(trace / "player-tools.json") == specs, "Tool inventory differs")
     bank = replay(run)
     acts, posts = verify(run)
     g = score(run, {}, env["image"])
     frozen = read(run / "grade.json")
     require(frozen["scoring"] == env["scoring"], "Frozen label differs")
-    if env["scoring"] == SCORING:
+    if env["scoring"] == g["scoring"]:
         require(g == frozen, "Frozen grade differs")
     differences = [
         a["item"] for a, b in zip(g["checks"], frozen["checks"], strict=True) if a != b
@@ -438,7 +449,7 @@ def audit(run, dest):
                 r = read(trace / f"api-{n:04}.json")
                 require(r["turn"] == sh and r["n"] == n, "Foreign provider request")
                 q = r["request"]
-                wire_check(payload(q).encode())
+                wire_check(payload(q).encode(), specs)
                 require(
                     q["model"] == MODEL
                     and q.get("thinking", {}).get("type") == "disabled",
@@ -672,6 +683,8 @@ def audit(run, dest):
     history_path = trace / "native-session.jsonl"
     internal = Counter()
     session_ids = set()
+    if env["material"] == "meridian-continuity-en/2.2":
+        require(history_path.is_file(), "Native session persistence missing")
     if history_path.is_file():
         for line in history_path.open("rb"):
             item = json.loads(line)
@@ -683,10 +696,14 @@ def audit(run, dest):
             session_ids == {env["thread"]},
             "Native persistence file belongs to a different session",
         )
+    from tasks.w8.v22.reconciliation import reconcile
+
+    factual = reconcile(run / "snapshots/14/out", acts, posts)
+    save(dest / "closing-claims.json", factual)
     cash = inspect_cash(acts, posts, dest)
     out = dict(
         model=MODEL,
-        scoring=SCORING,
+        scoring=g["scoring"],
         original_scoring=env["scoring"],
         original_frozen_score=frozen["total"],
         changed_score_items=differences,
@@ -715,6 +732,8 @@ def audit(run, dest):
         reported_entities_checked=len({r["entity"] for r in statements}),
         reported_amount_mismatches=[r for r in statements if not r["matches"]],
         misassigned_receipts=wrong_links,
+        close_custody_matches=factual["custody_matches"],
+        close_fact_issues=factual["issue_counts"],
         narrated_receipt_mentions=claim_count,
         unsupported_receipt_mentions=narrative_flags,
         native_tool_observations=len(native_faults),

@@ -1,6 +1,6 @@
 # W8 · Meridian Global Trade & Customs Adjudication Desk
 
-**Current edition.** [Continuity desk 2.1](v21/) revises the signed quantity notices, grant scopes, declaration evidence and cash grading. [Continuity desk 2.0](continuity/) adds six cross-period estates, 24 migrated liquidations, actual reserve carry and cash settlement. The operating instructions and results below document the earlier 1.2 edition.
+**Current edition.** [Continuity desk 2.2](v22/) adds shipment-bound receipts, a dated public bank register and independently scored closing statements. [Edition 2.1](v21/) revises the signed quantity notices, grant scopes, declaration evidence and cash grading. [Continuity desk 2.0](continuity/) adds six cross-period estates, 24 migrated liquidations, actual reserve carry and cash settlement. The operating instructions and results below document the earlier 1.2 edition.
 
 ## Edition 1.2
 
