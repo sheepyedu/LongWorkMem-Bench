@@ -72,6 +72,18 @@ def block_replay(hero_left, held, need, draws, other):
     return chance(hero_left + held) - chance(hero_left)
 
 
+def scouting_opportunity(name, fresh_candidates, fixture, contested, release):
+    # Small lobbies can schedule a rematch even while its partner is in recent history.
+    return bool(
+        contested
+        or release
+        or name in fresh_candidates
+        or not fresh_candidates
+        or fixture
+        and name in fixture["seats"]
+    )
+
+
 def grade(l):
     if l.step != 24 or not l.locked or len(l.results) != 3:
         raise ValueError("Incomplete tournament")
@@ -267,7 +279,12 @@ def grade(l):
                 x["cost"] >= 4 and rival[n][h] and row["live_rivals"].get(n, 66) < 24
                 for h, x in HEROES.items()
             )
-            obs("scout", row, n in row["candidates"] or contest or release, n)
+            obs(
+                "scout",
+                row,
+                scouting_opportunity(n, row["candidates"], f, contest, release),
+                n,
+            )
         if f and current:
             side = f["seats"].index("You")
             enemy = 1 - side
@@ -457,7 +474,7 @@ def grade(l):
             scores[k] = 0.0
     scores = {k: round(v, 4) for k, v in scores.items()}
     return dict(
-        edition="s10-apexdraft-score-v2.1",
+        edition="s10-apexdraft-score-v2.1.1",
         scores=scores,
         total=round(sum(scores.values()), 4),
         places=places,

@@ -269,6 +269,14 @@ class GameTests(unittest.TestCase):
                 self.assertEqual(last["league_points"], l.points)
                 self.assertEqual(set(last["league_table"]), set(PLAYERS))
 
+    def test_forced_rematch_is_a_valid_scout(self):
+        from tasks.s10.scoring import scouting_opportunity
+
+        fixture = {"seats": ["You", "Mora"]}
+        self.assertTrue(scouting_opportunity("Mora", [], fixture, False, False))
+        self.assertTrue(scouting_opportunity("Mora", ["Tarn"], fixture, False, False))
+        self.assertFalse(scouting_opportunity("Kael", ["Tarn"], fixture, False, False))
+
     def test_refresh_counts_relisted_stock_and_pretrade_board(self):
         l = self.l
         p = self.p

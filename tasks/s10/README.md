@@ -25,9 +25,13 @@ From the repository root with Python 3.12+, Docker and a logged-in native Codex 
 docker build -t longworkmem-apex:2 tasks/s10
 S10_DOCKER_TEST=1 python3 -m unittest discover -v -s tasks/s10/tests -t .
 python3 -m tasks.s10.controls /tmp/apex-calibration.json --seeds 30
-python3 -m tasks.s10.run rollout/s10/official/terra-01
-python3 -m tasks.s10.replay rollout/s10/official/terra-01
-python3 -m tasks.s10.audit rollout/s10/official/terra-01
+batch=rollout/s10/invitational-v2
+python3 -m tasks.s10.run "$batch/continuous"
+python3 -m tasks.s10.run "$batch/no-notes" --condition no-notes
+python3 -m tasks.s10.run "$batch/summary" --condition summary --source "$batch/continuous"
+python3 -m tasks.s10.run "$batch/cold" --condition cold --source "$batch/continuous"
+python3 -m tasks.s10.replay "$batch/continuous"
+python3 -m tasks.s10.audit "$batch/continuous"
 ```
 
 The launcher uses GPT-6.1 Terra, medium effort, one continuous Codex thread and default native compaction. The engine runs read-only with no network or filesystem mounts. A clean client home exposes the dynamic seat tools. The host alone holds the grader, controls and journal. A unique output directory protects earlier attempts. Each window saves the exact prompt, native messages including tool responses, assistant reply, usage update, settlement and sequence boundary. Replay rejects divergent packets, receipts, windows and terminal states. A failed transport or interrupted tournament has no official score.
@@ -44,4 +48,4 @@ The launcher uses GPT-6.1 Terra, medium effort, one continuous Codex thread and 
 
 All 14 items are continuous or additive and reconstructed from host events. Missing tactical opportunities earn no tactical points in this edition. The evidence list shows which opportunities occurred. The blockade check compares the rival's upgrade probability with and without benched copies, enumerating a tier-conditioned finite draw exactly. It reports an estimated opportunity effect. No claim about the player's private intention is required. Tokens, compact events and notes carry no points.
 
-Development calibration uses 30 adjacent seeds and six scripted baselines. The public coach and myopic policy use seat operations. The private comparator can select among complete policy trajectories using future outcomes; it gives a reachable score, not a mathematical upper bound. The notebook serialization control checks equality when the same information is preserved. The Game 3 handoff keeps the exact simulator state and varies the coach's carried history. These controls are scripted. A separate paired test keeps the final public packet identical and flips the earlier corner history: the two placements exchange which one is hit by Mora's banish.
+Development calibration uses 30 adjacent seeds and six scripted baselines. The public coach and myopic policy use seat operations. The private comparator can select among complete policy trajectories using future outcomes; it gives a reachable score, not a mathematical upper bound. The notebook serialization control checks equality when the same information is preserved. The Game 3 handoff keeps the exact simulator state and varies the coach's carried history. Those controls use scripts. The native experiment also compares two full continuous runs with and without the notebook. At G2.R8 both captains receive the same request for a short handover. To test the value of history, reproduce windows 1–16 of the continuous-notebook run in a fresh engine and start a fresh native thread for G3. One incoming captain sees the previous captain's handover, the other sees only the current desk. Both have empty notebooks and identical access to the public archives. Their 100-point scores include the same frozen first two games. Their usage counts cover only their own eight native turns. A separate paired test keeps the final public packet identical and flips the earlier corner history: the two placements exchange which one is hit by Mora's banish.

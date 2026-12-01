@@ -56,7 +56,7 @@ def export(dest, target):
         tarfile.open(fileobj=zipped, mode="w") as archive,
     ):
         for name, value in sorted(contents.items()):
-            info = tarfile.TarInfo("terra-01/" + name)
+            info = tarfile.TarInfo(dest.name + "/" + name)
             info.size = len(value)
             info.mode = 0o644
             archive.addfile(info, io.BytesIO(value))
