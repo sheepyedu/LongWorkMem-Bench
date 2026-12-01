@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import shutil
 
+from tasks.protocol import C4_COMMISSIONED_PROTOCOLS
 from ..scenario import write
 from ..v5 import court, engine, replay, world
 from . import review, scenario as desk
@@ -106,7 +107,7 @@ def run(reference, out):
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     from ..v53 import settlement
     state = replay.prior(reference, 2)["east"]
-    new = manifest["protocol"] in (commissioned.VERSION, "crossport-5.4")
+    new = manifest["protocol"] in C4_COMMISSIONED_PROTOCOLS
     cases = CASES
     if new:
         cases += ("arrival-null", "arrival-string", "arrival-short", "arrival-string-field",

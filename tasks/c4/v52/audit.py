@@ -17,6 +17,7 @@ from . import scenario as blind
 from .interruption import json_lines
 from ..v53 import scenario as commissioned
 from ..v54 import scenario as ordinary
+from ..v541 import scenario as handoff_desk
 
 DIAGNOSTIC = re.compile(
     r"Traceback \(most recent call last\)|(?:Syntax|Reference|Type|Assertion|Range|Timeout)Error:|audit FAIL|mismatches [1-9][0-9]*\b",
@@ -256,7 +257,7 @@ def verify_close(run, row, packets, closed, customer, desk=blind):
         bookingBookLoaded=not bool(observation.get("customerError")),
         browserMessage=(observation.get("customerError") or "")[:180],
     )
-    if desk in (commissioned, ordinary):
+    if desk in (commissioned, ordinary, handoff_desk):
         from ..v53.settlement import advice
         expected = advice(packets["east"], east, observation)
     if read(run / "receipts" / f"advice-{t}.json") != expected:
@@ -274,7 +275,7 @@ def verify_close(run, row, packets, closed, customer, desk=blind):
 
 def inspect(run, out):
     meta = read(run / "manifest.json")
-    desk = {d.VERSION: d for d in (blind, commissioned, ordinary)}.get(meta["protocol"])
+    desk = {d.VERSION: d for d in (blind, commissioned, ordinary, handoff_desk)}.get(meta["protocol"])
     if meta["status"] != "complete" or desk is None:
         raise ValueError("A complete blind CC session is required")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -308,7 +309,7 @@ def inspect(run, out):
             if m["role"] == "user" and prompt[t] in text:
                 received.add(t)
         wire = json.dumps(request, ensure_ascii=False)
-        if desk in (commissioned, ordinary):
+        if desk in (commissioned, ordinary, handoff_desk):
             desk.verify_public(wire.encode())
         for marker in (*MARKERS, *desk.PRIVATE_PHRASES):
             if marker in wire:

@@ -133,6 +133,31 @@ class CommissionedDesk(unittest.TestCase):
                     urlopen(request)
                 upstream.assert_not_called()
 
+    def test_handoff_editions_issue_the_same_book_but_different_deadlines(self):
+        from tasks.c4.v541 import scenario as latest
+
+        self.assertEqual(latest.edition_hashes()["evaluator"], ordinary.edition_hashes()["evaluator"])
+        self.assertNotEqual(latest.edition_hashes()["materials"], ordinary.edition_hashes()["materials"])
+        with TemporaryDirectory() as temp:
+            old, new = Path(temp) / "5.4", Path(temp) / "5.4.1"
+            for desk, root in ((ordinary, old), (latest, new)):
+                desk.setup(root)
+            self.assertEqual(fingerprint(old / "project"), fingerprint(new / "project"))
+            for t in range(1, 10):
+                packet = ordinary.packet(t, engine.initial("east"))
+                advice = {"day": t - 1} if t > 1 else None
+                before = ordinary.release(old, t, packet, advice)
+                after = latest.release(new, t, packet, advice)
+                day = Path("tickets") / f"day-{t:02}"
+                self.assertTrue(before.endswith(latest.OLD_END))
+                self.assertNotIn(latest.OLD_END, after)
+                self.assertEqual(after, (new / "tickets" / f"{t:02}.txt").read_text().rstrip("\n"))
+                self.assertEqual((new / day / "handoff.md").read_text().strip(), latest.handoff(t))
+                self.assertIn("no earlier signed close" if t == 1 else f"signed R{t - 1} close", after)
+                self.assertEqual("top-level voyageBooks field" in after, t == 5)
+                for issued in (old / day).iterdir():
+                    self.assertEqual(issued.read_bytes(), (new / day / issued.name).read_bytes())
+
     def test_title_cut_and_adjacent_signed_order(self):
         p = scenario.packet(3, engine.initial("east"))
         group = engine.waves(p)["D3-W09"]

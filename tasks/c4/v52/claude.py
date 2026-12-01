@@ -333,10 +333,11 @@ if __name__ == "__main__":
     parser.add_argument("--compact-window", type=int)
     parser.add_argument("--resume-from", type=Path)
     parser.add_argument("--host-interruption", action="store_true")
-    parser.add_argument("--edition", choices=("5.2", "5.3", "5.4"), default="5.2")
+    parser.add_argument("--edition", choices=("5.2", "5.3", "5.4", "5.4.1"), default="5.2")
     args = parser.parse_args()
     from ..v53 import scenario as commissioning
     from ..v54 import scenario as ordinary
-    edition = {"5.2": blind, "5.3": commissioning, "5.4": ordinary}[args.edition]
+    from ..v541 import scenario as handoff_desk
+    edition = {"5.2": blind, "5.3": commissioning, "5.4": ordinary, "5.4.1": handoff_desk}[args.edition]
     run(args.dest.resolve(), args.model, args.resume_from, args.compact_window,
         desk=edition, host_interruption=args.host_interruption)

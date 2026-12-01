@@ -135,7 +135,8 @@ def grade(run, out, scoring=None):
     from .v52 import scenario as blind
     from .v53 import scenario as commissioned
     from .v54 import scenario as ordinary
-    active = {d.VERSION:d for d in (commissioned,ordinary)}
+    from .v541 import scenario as handoff_desk
+    active = {d.VERSION:d for d in (commissioned,ordinary,handoff_desk)}
     if manifest["protocol"] in active:
         desk = active[manifest["protocol"]]
         if scoring not in (None, desk.SCORING) or any(

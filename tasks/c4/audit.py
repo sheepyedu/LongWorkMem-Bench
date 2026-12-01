@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+from tasks.protocol import C4_COMMISSIONED_PROTOCOLS
 from . import scenario as s
 
 MARKERS = (
@@ -49,7 +50,7 @@ def audit(run):
     upstream = {t: [] for t in turns}
     manifest = json.loads((run / "manifest.json").read_text())
     stopped = unreturned(run, manifest)
-    if manifest.get("protocol") in ("crossport-5.3", "crossport-5.4"):
+    if manifest.get("protocol") in C4_COMMISSIONED_PROTOCOLS:
         from .v53.scenario import ORDERS as orders
     elif manifest.get("protocol") == "crossport-5.2":
         from .v5.scenario import ORDERS as orders
