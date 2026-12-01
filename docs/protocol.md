@@ -11,6 +11,7 @@
 | C3 | liander-shear-2024-A, ten shifts | Independently retrained forecasts, dated routing and meter eligibility, accepted receipts and two re-executed releases |
 | C4 | 17217/A, tideport-1.0, nine releases | Frozen browser clients, playable deliveries, touch/keyboard checks and cross-release archives |
 | C5 | North Quay, nightline-1.0, eight shifts | Frozen query entry point, scoped transfer rules, accepted release receipts and historical kiosk queries |
+| C6 | HarborStore, 17217/A, ten shifts | Frozen Rust appliance and disk, recorded byte-device operations, concurrent clients, constrained load, physical backups and target-LSN recovery |
 | S1 | 17217/A, ten districts, eighty turns | Registration, shipping and a fresh session with the submitted note at turn 41 |
 | S4 | Board seed 17211, forty turns | Engine events, trades, reserves and construction during the authorized window |
 | S5 | 17217, edition 2, eight matches | Accepted South decisions, terminal team order in 24 league deals and 14 review tables, and the checked Claude/upstream tool trail |
