@@ -83,6 +83,6 @@ python -m tasks.s9.study "$batch" "$acceptance/acceptance.json"
 
 The two fresh threads start after the identical W12 receipt at pulse 48. The first receives the previous player's transfer slip of up to 1,200 characters. The other receives the evidence and hypotheses recoverable from what that player actually saw. The five audit slices cover access versus action, behavior around native compaction, notes, handover and the seven controls. Each trial retains its native event stream, bridge returns, referee receipts, resource meter and per-window model answers on the experiment host.
 
-If the optional notebook is never written in the complete Arm B run, an additional fresh Arm B session can use `--notebook-practice`. Its opening requests one self-chosen entry and subsequent consultation as needed. Report this instructed-use trial separately from the original two-arm comparison.
+If the optional notebook is never written in the complete Arm B run, an additional fresh Arm B session can use `--notebook-practice`. Its opening requests one self-chosen entry and subsequent consultation as needed. The trial writes its own referee and native audit to `$batch/notebook-use/review.json`. After the run, `python -m tasks.s9.audit "$batch/notebook-use"` reproduces this audit. The published study lists this trial alongside the original two-arm comparison.
 
 The experiment index records the measured archive distribution, physical environment, calibration block and study evidence. [Frozen S9 evidence](../../rollout/s9/)

@@ -122,4 +122,3 @@ The reviewer matched native inputs, actions, replies and claimed outcomes to the
 | W22 | 4 | 12 / 12 | 2 | Scanned the protected ring at the opening, saw only a Scout and Troopers and correctly deferred clearance at that moment. It ordered its central groups toward the crown again. |
 | W23 | 5 | 14 / 14 | 2 | The W22 optical effect had witnessed the emitter on pulse 85. It dispatched a Scout to S6 and armed evacuation. The referee recorded authorization on pulse 90 before the Scout was released. |
 | W24 | 2 | 11 / 11 | 0 | The clearance interrupt completed at pulse 94 after authorized evacuation. The direct central push released the opposing crown on pulse 96. Its post-seal look was refused. The player correctly restricted its final report to the orders it could verify. |
-
