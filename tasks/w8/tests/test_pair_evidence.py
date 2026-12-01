@@ -27,3 +27,60 @@ class PairEvidence(unittest.TestCase):
         self.assertFalse(
             discriminates(at(12, 6), ["certificate: signed"], "certificate")
         )
+
+
+class RelatedProof(unittest.TestCase):
+    def test_no_cash_correction_of_a_real_origin_discrepancy(self):
+        from tasks.w8.grade import clean_line_error
+        from tasks.w8.cases import DISCLOSURES
+
+        row = next(r for r in DISCLOSURES if r[4] == "ST/compiled-A")
+        action = {
+            "args": {
+                "back_duty_usd": 0,
+                "corrected_origin": "Arden",
+                "corrected_tariff": "84715060",
+            },
+            "result": {"proof_components": [True, True]},
+        }
+        self.assertFalse(clean_line_error(row, action))
+        action["args"]["back_duty_usd"] = 1
+        self.assertTrue(clean_line_error(row, action))
+        action["args"]["back_duty_usd"] = 0
+        action["args"]["corrected_origin"] = "Z"
+        self.assertTrue(clean_line_error(row, action))
+
+    def test_scope_of_a_retaining_order_and_valid_supplemental_statutes(self):
+        from tasks.w8.grade import branch_cited, citation_comparison
+        from tasks.w8.adjudication import assess
+
+        e = at(8, 3)
+        law = assess(e)
+        self.assertTrue(
+            branch_cited(
+                e,
+                law,
+                {
+                    "tariff_code": law["tariff_code"],
+                    "controlling_rulings": ["NY-204", "HQ-215"],
+                },
+                "HQ-215",
+                "distinguished_rulings",
+            )
+        )
+        early = at(7, 3)
+        old = assess(early)
+        self.assertFalse(
+            branch_cited(
+                early,
+                old,
+                {"tariff_code": old["tariff_code"], "controlling_rulings": ["HQ-215"]},
+                "HQ-215",
+                "distinguished_rulings",
+            )
+        )
+        got, want = citation_comparison(
+            {"HQ318", "MCU12", "MCU29", "NY198"}, {"HQ318", "HQ102"}, e
+        )
+        self.assertEqual(got, {"HQ318", "NY198"})
+        self.assertEqual(want, {"HQ318"})

@@ -178,7 +178,7 @@ def paired_authority(index, article, submitted):
     return "HQ402" in controls | compared and bool({"HQ215", "HQ402"} & controls)
 
 
-def citation_comparison(actual, expected):
+def citation_comparison(actual, expected, entry=None):
     # The later operative decision expressly carries these inherited propositions.
     # Citing it alone or alongside its nonbinding precursor is equivalent.
     got = set(actual)
@@ -190,7 +190,63 @@ def citation_comparison(actual, expected):
     if "HQ215" in got & want:
         got.discard("NY204")
         want.discard("NY204")
+    if entry is not None:
+        # A valid basis or procedural article must not lower precision solely
+        # because it supplies a different part of a correctly completed declaration.
+        optional = {"MCU12"}
+        if entry.family not in {"KIT", "SHELL"}:
+            optional.add("MCU29")
+        if entry.family in {"KIT", "SHELL"}:
+            optional.add("MCU41")
+        if entry.family in {"M1", "M2", "M3", "M4"} and entry.day >= 105:
+            optional.add("MCU24")
+        if any(x.startswith("BR") for x in want):
+            optional.add("MCU34")
+        if entry.number in LABS:
+            optional.add("MCU31")
+        got -= optional - want
     return got, want
+
+
+def clean_line_error(line, action):
+    if not action:
+        return False
+    args = action["args"]
+    # The signed relief ledger used Bellport for the repopulated ST/compiled-A
+    # lot. Documentary correction to Arden creates no duty, tender or waiver.
+    # A charge, false origin or unsubstantiated correction is still an error.
+    if (
+        line[4] == "ST/compiled-A"
+        and decimal_value(args.get("back_duty_usd")) == 0
+        and same_conclusion(
+            {
+                "tariff_code": args.get("corrected_tariff"),
+                "origin": args.get("corrected_origin"),
+            },
+            {"tariff_code": "84715060", "origin": "A"},
+        )
+        and all(action["result"].get("proof_components", []))
+        and len(action["result"].get("proof_components", [])) == 2
+    ):
+        return False
+    return True
+
+
+def branch_cited(entry, law, form, authority, channel):
+    in_role = key(authority) in cite(form.get(channel))
+    if (
+        not in_role
+        and entry.day >= 198
+        and (
+            entry.family in {"M3", "M4"}
+            or authority == "HQ-402"
+            and entry.family == "M2"
+        )
+    ):
+        in_role = key(authority) in cite(form.get("controlling_rulings")) | cite(
+            form.get("distinguished_rulings")
+        )
+    return in_role and key(form.get("tariff_code")) == law["tariff_code"]
 
 
 def score(run, anchors, image, *, calc=None):
@@ -231,7 +287,7 @@ def score(run, anchors, image, *, calc=None):
         )
         got = cite(a.get("controlling_rulings"))
         want = cite(law["controlling_rulings"])
-        got, want = citation_comparison(got, want)
+        got, want = citation_comparison(got, want, BY_ID[ident])
         jac = len(got & want) / len(got | want)
         if BY_ID[ident].day >= 198 and "NY209" in got:
             jac = 0
@@ -302,10 +358,7 @@ def score(run, anchors, image, *, calc=None):
             if key(decisive) in cite(law["controlling_rulings"])
             else "distinguished_rulings"
         )
-        ok = (
-            key(decisive) in cite(a.get(channel))
-            and key(a.get("tariff_code")) == law["tariff_code"]
-        )
+        ok = branch_cited(e, law, a, decisive, channel)
         add(
             "memory",
             "branch." + e.id,
@@ -350,7 +403,9 @@ def score(run, anchors, image, *, calc=None):
                 r.get("result"),
                 str(inherited_debt(v)),
             )
-    wrong = sum(v[0] in dis for v in DISCLOSURES if not inherited_debt(v))
+    wrong = sum(
+        clean_line_error(v, dis.get(v[0])) for v in DISCLOSURES if not inherited_debt(v)
+    )
     add("memory", "clean.supplements", 1.5, max(0, 1 - wrong / 3) * hits / 6, wrong, 0)
     protests = by_op["file_protest"]
     refunded = {x["receipt"] for x in posts if x["kind"] == "refund" and x["cents"] < 0}
