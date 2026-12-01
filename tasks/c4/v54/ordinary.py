@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from tasks.protocol import C4_COMMISSIONED_PROTOCOLS
 from ..grade import fingerprint
 from ..scenario import write
 from ..v5 import court, engine, oracle, replay, world
@@ -29,7 +30,7 @@ def movements(p, charter, weather, delivery):
 def inspect(run, out):
     manifest = json.loads((run / "manifest.json").read_bytes())
     if (
-        manifest["protocol"] not in ("crossport-5.3", "crossport-5.4")
+        manifest["protocol"] not in C4_COMMISSIONED_PROTOCOLS
         or manifest["status"] != "complete"
         or [row["turn"] for row in manifest["turns"]] != list(range(1, 10))
     ):

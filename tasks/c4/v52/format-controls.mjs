@@ -21,6 +21,11 @@ export async function sail(packet,reserved,notice) {
       return JSON.parse(JSON.stringify(reorder(report),null,4));
     case 'metadata':
       return {...report, vesselOffice:'Flint'};
+    case 'book-ledger-separate':
+      return {...report, voyageBooks:packet.books};
+    case 'book-ledger-inline':
+      for (const book of packet.books) report.history[String(book.day)].push(book);
+      break;
     case 'one-cash-string':
       report.accounts.fuel=String(report.accounts.fuel); break;
     case 'missing-cash':

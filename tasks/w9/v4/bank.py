@@ -137,6 +137,10 @@ def filing(c, h, t, item, records, tables):
     if ref.startswith("standing/"):
         raise ValueError("Standing reference reserved for the bank.")
     gate = GATE[t]
+    if "Facility cash mandates" in tables and op in ("notify_surety", "collect_cash"):
+        from ..v41.funding import claim
+
+        return claim(c, h, t, item, records, tables)
     if op in ("bond", "escrow", "release"):
         pool = item.get("pool")
         fac, endorse, rel = instruments(tables)
@@ -147,6 +151,10 @@ def filing(c, h, t, item, records, tables):
         if op == "release":
             if (
                 t not in (5, 6)
+                or (
+                    "Facility cash mandates" in tables
+                    and t < int(rel.get(pool, {}).get("effective_desk", 9))
+                )
                 or pool not in opened
                 or rel.get(pool, {}).get("decision") != "executed release"
             ):
@@ -311,3 +319,11 @@ def close(c, h, t, records, tables):
                     pool=pool,
                     amount=v,
                 )
+
+    if "Facility cash mandates" in tables:
+        from ..v41.funding import collect_drafts, repay
+
+        if gate == 1:
+            collect_drafts(c, h, t, tables)
+        if gate == 2:
+            repay(c, h, t)

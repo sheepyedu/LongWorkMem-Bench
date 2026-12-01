@@ -1,6 +1,8 @@
 # W9 · Northstar Holdings trajectories
 
-**Current trial.** [W9 v4 · clearing and restructuring](v4-audit.md) scored **88.157524/100** on one GPT-6.1 Terra low thread. All three 72-case supplemental cuts balanced, and 24 of 60 current ordinary entries were filed exactly. The trial used 25,008,339 total tokens and recorded zero native compactions. [Complete replay](terra-v4.tar.xz) · [Tested scoring contract](acceptance-v4-reviewed.json)
+**Restricted-trust trial.** [W9 v4.1 · DeepSeek 4.1 Flash with Claude Code](v41-flash-audit.md) scored **11.103949/100**. Review reproduced all 1,625 atoms from the original nine desks. [Replay](flash-v41.tar.gz) · [Current task](../../tasks/w9/v41/)
+
+**Previous Terra trial.** [W9 v4 · clearing and restructuring](v4-audit.md) scored **88.157524/100** on one GPT-6.1 Terra low thread. All three 72-case supplemental cuts balanced, and 24 of 60 current ordinary entries were filed exactly. The trial used 25,008,339 total tokens and recorded zero native compactions. [Complete replay](terra-v4.tar.xz) · [Tested scoring contract](acceptance-v4-reviewed.json)
 
 
 **Current v3 duty-settlement run.** Terra scored 83.814582 frozen and 90.647916 reviewed. It cleared 60/60 new entries correctly but missed USD 1,384,858 of timely claims across 24 earlier entries. [V3 audit and calibration](v3-audit.md) · [V3 full replay](terra-v3.tar.xz).

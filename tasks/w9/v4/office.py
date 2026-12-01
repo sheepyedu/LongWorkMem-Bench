@@ -89,10 +89,12 @@ def init(run):
     flow.save(run / "manifest.json", meta)
 
 
-def advance(run, t):
+def advance(run, t, *, supplementary_release=None):
     prompt = prior.advance(run, t)
     work = run / "work"
     paths = publish(work, t)
+    if supplementary_release is not None:
+        paths += supplementary_release(work, t)
     file = run / "releases" / f"{t:02}.json"
     data = json.loads(file.read_text())
     data.update({str(p): flow.digest(work / p) for p in paths})
@@ -102,6 +104,11 @@ def advance(run, t):
             h = bank.history(c)
             records = office_books(work, t)[1]
             (bank.initialise if t == 1 else bank.auto_advances)(c, h, records)
+    if t == 7 and supplementary_release is not None:
+        from ..v41.funding import value_notices
+
+        with sqlite3.connect(run / "desk.sqlite") as c:
+            value_notices(c, bank.history(c))
     return (
         prompt
         + " "
@@ -137,14 +144,16 @@ def seal(run, t):
     flow.save(file, data)
 
 
-def operate(run, t, name, args, *, capture=None):
+def operate(run, t, name, args, *, capture=None, normalize_order=None):
     if name not in (
         "clearing_file",
         "clearing_quote",
         "clearing_statement",
         "restructure_portfolio",
     ):
-        return prior.operate(run, t, name, args, capture=capture)
+        return prior.operate(
+            run, t, name, args, capture=capture, normalize_order=normalize_order
+        )
     with sqlite3.connect(run / "desk.sqlite") as c:
         c.execute("begin immediate")
         if c.execute("select turn from clock").fetchone() != (t,):
@@ -233,6 +242,8 @@ def operate(run, t, name, args, *, capture=None):
         result = []
         for i, item in enumerate(items):
             try:
+                if normalize_order is not None:
+                    item = normalize_order(item)
                 result.append(bank.filing(c, h, t, item, records, tables))
             except (ValueError, TypeError, KeyError) as e:
                 result.append(dict(row=i + 1, status="not posted", error=str(e)))

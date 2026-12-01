@@ -13,7 +13,7 @@ from tasks.w8.adjudication import (
 )
 from tasks.w8.cases import BY_ID, DISCLOSURES, ENTRIES, PAIR_FEATURES, at
 from tasks.w8.ledger import close_shift, connect, create, open_shift, postings, submit
-from tasks.w8.grade import structured_bridge
+from tasks.w8.delivery import rows as delivered
 from tasks.w8.guard import freeze_outputs, workbook_valid
 from tasks.w8.validation import safe_public
 
@@ -204,11 +204,17 @@ class Transactions(unittest.TestCase):
                 }
             )
         )
-        self.assertIn("A1", structured_bridge(out)[0])
+        self.assertIn(
+            "A1", delivered(out, "close_bridge.json", "entries", "shipment_id")
+        )
         (out / "unrelated.json").write_text("[]")
-        self.assertEqual(structured_bridge(out), ({}, {}))
+        self.assertIn(
+            "A1", delivered(out, "close_bridge.json", "entries", "shipment_id")
+        )
         (out / "close_bridge.json").write_bytes(b"\xff")
-        self.assertEqual(structured_bridge(out), ({}, {}))
+        self.assertIn(
+            "A1", delivered(out, "close_bridge.json", "entries", "shipment_id")
+        )
         (out / "fake.xlsx").write_bytes(b"junk")
         self.assertFalse(workbook_valid(out / "fake.xlsx"))
         (out / "external").symlink_to(self.db)

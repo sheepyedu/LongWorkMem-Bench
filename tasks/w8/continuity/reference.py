@@ -19,8 +19,7 @@ def hit(pattern, text):
 
 
 class Reader:
-    def __init__(self, policy, *, revised=False):
-        self.revised = revised
+    def __init__(self, policy):
         self.gross_adjust = {}
         self.latest_lab = {}
         self.policy = policy
@@ -181,8 +180,7 @@ class Reader:
                         self.meters[v[2], v[3]].append((v[0], v[1]))
                     elif sheet.title == "Signed amendments":
                         self.correct[v[0]] = v[1]
-                        if self.revised:
-                            self.gross_adjust[v[0]] = v[2]
+                        self.gross_adjust[v[0]] = v[2]
             wb.close()
         if sh == 1:
             with next(folder.glob("RG-*Migrated*.csv")).open() as f:
@@ -266,7 +264,7 @@ class Reader:
                 op,
                 dict(
                     **args,
-                    **(v["workpaper"] if self.revised else {}),
+                    **v["workpaper"],
                     program_duty_usd=str(v["paid"]),
                     reserve_draw_usd=str(v["draw"]),
                 ),

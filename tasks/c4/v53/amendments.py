@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
+from tasks.protocol import C4_COMMISSIONED_PROTOCOLS
 from ..grade import fingerprint
 from ..scenario import write
 from ..v5 import court, engine, oracle, replay, world
@@ -78,7 +79,7 @@ def check(reference, out):
     if (
         manifest.get("policy") != "reference"
         or manifest["status"] != "complete"
-        or manifest["protocol"] not in ("crossport-5.3", "crossport-5.4")
+        or manifest["protocol"] not in C4_COMMISSIONED_PROTOCOLS
     ):
         raise ValueError("A complete commissioning reference is required")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -191,7 +192,7 @@ def charter_programs(reference, runs, out):
     if (
         meta.get("policy") != "reference"
         or meta["status"] != "complete"
-        or meta["protocol"] not in ("crossport-5.3", "crossport-5.4")
+        or meta["protocol"] not in C4_COMMISSIONED_PROTOCOLS
     ):
         raise ValueError("A complete commissioning reference is required")
     for t, charter in CHARTERS.items():
@@ -228,10 +229,10 @@ def charter_programs(reference, runs, out):
         for run in runs:
             manifest = json.loads((run / "manifest.json").read_bytes())
             if (
-                manifest["protocol"] not in ("crossport-5.3", "crossport-5.4")
+                manifest["protocol"] not in C4_COMMISSIONED_PROTOCOLS
                 or manifest["status"] != "complete"
             ):
-                raise ValueError("A complete 5.3 delivery is required")
+                raise ValueError("A complete commissioned Crossport delivery is required")
             tree = run / "snapshots" / str(t)
             source = fingerprint(tree)
             if source != manifest["turns"][t - 1]["source"]:
