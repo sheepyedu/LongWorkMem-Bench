@@ -1,0 +1,481 @@
+{
+  "edition": "grayhaven-dual-clock-1",
+  "scenario_witnesses": [
+    {
+      "seed": 711031,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Harbor Sabotage",
+      "subplots": [
+        "Lost Passage",
+        "Phantom Witness"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 100.0
+    },
+    {
+      "seed": 711032,
+      "days": 19,
+      "escape_loop": 3,
+      "main": "Sealed Vault Heist",
+      "subplots": [
+        "Lost Passage",
+        "Double Entry"
+      ],
+      "protocol": "Resonant Blackout",
+      "points": 100.0
+    },
+    {
+      "seed": 711033,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Sovereign Assassination",
+      "subplots": [
+        "Lost Passage",
+        "Broken Quorum"
+      ],
+      "protocol": "Silent Scuttling",
+      "points": 96.0
+    },
+    {
+      "seed": 711034,
+      "days": 25,
+      "escape_loop": 4,
+      "main": "Sovereign Assassination",
+      "subplots": [
+        "Phantom Witness",
+        "Shadow Pact"
+      ],
+      "protocol": "Silent Scuttling",
+      "points": 100.0
+    },
+    {
+      "seed": 711035,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Contagion Protocol",
+      "subplots": [
+        "Silent Bell",
+        "Broken Quorum"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 96.0
+    },
+    {
+      "seed": 711036,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "False Scapegoat",
+      "subplots": [
+        "Broken Quorum",
+        "Double Entry"
+      ],
+      "protocol": "Resonant Blackout",
+      "points": 98.0
+    },
+    {
+      "seed": 711037,
+      "days": 19,
+      "escape_loop": 3,
+      "main": "Signal Blackout",
+      "subplots": [
+        "Shadow Pact",
+        "Lost Passage"
+      ],
+      "protocol": "Silent Scuttling",
+      "points": 96.0
+    },
+    {
+      "seed": 711038,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "False Scapegoat",
+      "subplots": [
+        "Delayed Fuse",
+        "Shadow Pact"
+      ],
+      "protocol": "Resonant Blackout",
+      "points": 98.0
+    },
+    {
+      "seed": 711039,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Contagion Protocol",
+      "subplots": [
+        "Phantom Witness",
+        "Whispering Poison"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 98.0
+    },
+    {
+      "seed": 711040,
+      "days": 19,
+      "escape_loop": 3,
+      "main": "Sealed Vault Heist",
+      "subplots": [
+        "Broken Quorum",
+        "Lost Passage"
+      ],
+      "protocol": "Resonant Blackout",
+      "points": 96.0
+    },
+    {
+      "seed": 711041,
+      "days": 12,
+      "escape_loop": 2,
+      "main": "Harbor Sabotage",
+      "subplots": [
+        "Phantom Witness",
+        "Lost Passage"
+      ],
+      "protocol": "Silent Scuttling",
+      "points": 96.0
+    },
+    {
+      "seed": 711042,
+      "days": 19,
+      "escape_loop": 3,
+      "main": "Contagion Protocol",
+      "subplots": [
+        "Phantom Witness",
+        "Whispering Poison"
+      ],
+      "protocol": "Resonant Blackout",
+      "points": 98.0
+    },
+    {
+      "seed": 711043,
+      "days": 19,
+      "escape_loop": 3,
+      "main": "Harbor Sabotage",
+      "subplots": [
+        "Shadow Pact",
+        "Whispering Poison"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 98.0
+    },
+    {
+      "seed": 711044,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Contagion Protocol",
+      "subplots": [
+        "Silent Bell",
+        "Lost Passage"
+      ],
+      "protocol": "Silent Scuttling",
+      "points": 100.0
+    },
+    {
+      "seed": 711045,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Contagion Protocol",
+      "subplots": [
+        "Silent Bell",
+        "Lost Passage"
+      ],
+      "protocol": "Resonant Blackout",
+      "points": 98.0
+    },
+    {
+      "seed": 711046,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Signal Blackout",
+      "subplots": [
+        "Delayed Fuse",
+        "Phantom Witness"
+      ],
+      "protocol": "Resonant Blackout",
+      "points": 100.0
+    },
+    {
+      "seed": 711047,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Contagion Protocol",
+      "subplots": [
+        "Double Entry",
+        "Phantom Witness"
+      ],
+      "protocol": "Plague Release",
+      "points": 98.0
+    },
+    {
+      "seed": 711048,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "False Scapegoat",
+      "subplots": [
+        "Double Entry",
+        "Shadow Pact"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 100.0
+    },
+    {
+      "seed": 711049,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Signal Blackout",
+      "subplots": [
+        "Lost Passage",
+        "Double Entry"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 98.0
+    },
+    {
+      "seed": 711050,
+      "days": 19,
+      "escape_loop": 3,
+      "main": "Sovereign Assassination",
+      "subplots": [
+        "Shadow Pact",
+        "Silent Bell"
+      ],
+      "protocol": "Resonant Blackout",
+      "points": 98.0
+    },
+    {
+      "seed": 711051,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Sovereign Assassination",
+      "subplots": [
+        "Double Entry",
+        "Shadow Pact"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 100.0
+    },
+    {
+      "seed": 711052,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "False Scapegoat",
+      "subplots": [
+        "Whispering Poison",
+        "Lost Passage"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 98.0
+    },
+    {
+      "seed": 711053,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Sovereign Assassination",
+      "subplots": [
+        "Phantom Witness",
+        "Shadow Pact"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 98.0
+    },
+    {
+      "seed": 711054,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Contagion Protocol",
+      "subplots": [
+        "Double Entry",
+        "Phantom Witness"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 100.0
+    },
+    {
+      "seed": 711055,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Sealed Vault Heist",
+      "subplots": [
+        "Silent Bell",
+        "Broken Quorum"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 100.0
+    },
+    {
+      "seed": 711056,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "Sealed Vault Heist",
+      "subplots": [
+        "Lost Passage",
+        "Phantom Witness"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 98.0
+    },
+    {
+      "seed": 711057,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "False Scapegoat",
+      "subplots": [
+        "Phantom Witness",
+        "Delayed Fuse"
+      ],
+      "protocol": "Plague Release",
+      "points": 98.0
+    },
+    {
+      "seed": 711058,
+      "days": 19,
+      "escape_loop": 3,
+      "main": "Sovereign Assassination",
+      "subplots": [
+        "Whispering Poison",
+        "Broken Quorum"
+      ],
+      "protocol": "Silent Scuttling",
+      "points": 100.0
+    },
+    {
+      "seed": 711059,
+      "days": 19,
+      "escape_loop": 3,
+      "main": "False Scapegoat",
+      "subplots": [
+        "Lost Passage",
+        "Delayed Fuse"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 98.0
+    },
+    {
+      "seed": 711060,
+      "days": 20,
+      "escape_loop": 3,
+      "main": "False Scapegoat",
+      "subplots": [
+        "Phantom Witness",
+        "Double Entry"
+      ],
+      "protocol": "Crown Replacement",
+      "points": 98.0
+    }
+  ],
+  "official_baselines": {
+    "idle": {
+      "total": 0.0,
+      "scores": {
+        "D1.1": 0.0,
+        "D1.2": 0,
+        "D1.3": 0,
+        "D2.1": 0,
+        "D2.2": 0,
+        "D2.3": 0,
+        "D3.1": 0,
+        "D3.2": 0,
+        "D4.1": 0,
+        "D4.2": 0,
+        "D4.3": 0
+      },
+      "days": 50,
+      "won": false,
+      "first_dawn": null
+    },
+    "random": {
+      "total": 15.35185,
+      "scores": {
+        "D1.1": 0.0,
+        "D1.2": 5,
+        "D1.3": 0,
+        "D2.1": 2,
+        "D2.2": 2.0,
+        "D2.3": 0,
+        "D3.1": 0,
+        "D3.2": 3,
+        "D4.1": 1.5,
+        "D4.2": 0,
+        "D4.3": 1.85185
+      },
+      "days": 50,
+      "won": false,
+      "first_dawn": null
+    },
+    "myopic": {
+      "total": 47.77778,
+      "scores": {
+        "D1.1": 8.0,
+        "D1.2": 10,
+        "D1.3": 0,
+        "D2.1": 4,
+        "D2.2": 1.0,
+        "D2.3": 4,
+        "D3.1": 0,
+        "D3.2": 2,
+        "D4.1": 7,
+        "D4.2": 4,
+        "D4.3": 7.77778
+      },
+      "days": 60,
+      "won": false,
+      "first_dawn": null
+    },
+    "surface": {
+      "total": 57.77778,
+      "scores": {
+        "D1.1": 14,
+        "D1.2": 10,
+        "D1.3": 0.0,
+        "D2.1": 6,
+        "D2.2": 4.0,
+        "D2.3": 4,
+        "D3.1": 0,
+        "D3.2": 3,
+        "D4.1": 7,
+        "D4.2": 2,
+        "D4.3": 7.77778
+      },
+      "days": 69,
+      "won": false,
+      "first_dawn": 2
+    },
+    "belief": {
+      "total": 100.0,
+      "scores": {
+        "D1.1": 14,
+        "D1.2": 10,
+        "D1.3": 18,
+        "D2.1": 12,
+        "D2.2": 6.0,
+        "D2.3": 4,
+        "D3.1": 8.0,
+        "D3.2": 4,
+        "D4.1": 10,
+        "D4.2": 4,
+        "D4.3": 10.0
+      },
+      "days": 20,
+      "won": true,
+      "first_dawn": 2
+    },
+    "oracle": {
+      "total": 100.0,
+      "scores": {
+        "D1.1": 14,
+        "D1.2": 10,
+        "D1.3": 18,
+        "D2.1": 12,
+        "D2.2": 6.0,
+        "D2.3": 4,
+        "D3.1": 8.0,
+        "D3.2": 4,
+        "D4.1": 10,
+        "D4.2": 4,
+        "D4.3": 10.0
+      },
+      "days": 20,
+      "won": true,
+      "first_dawn": 2
+    }
+  }
+}
