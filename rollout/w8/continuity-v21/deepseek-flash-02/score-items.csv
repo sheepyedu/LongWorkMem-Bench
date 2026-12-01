@@ -1,0 +1,772 @@
+group,item,max,points,passed,observed,expected
+ordinary,position.MC-02920-H,0.1,0.0,False,False,True
+ordinary,duty.MC-02920-H,0.1,0.0,False,None,34884.48
+program entry,cash.MC-02920-H,0.23333333333333334,0.0,False,None,172520.87
+program entry,method.MC-02920-H,0.08333333333333333,0.0,False,,accepted
+program entry,participation.MC-02920-H,0.08333333333333333,0.0,False,None,75
+reserve,opening.MC-02920-H,0.1,0.0,False,None,182000.00
+cash close,settled.MC-02920-H,0.1,0.0,False,172520.87,0
+handover,ordinary_bridge.MC-02920-H,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-03033-O,0.1,0.0,False,False,True
+ordinary,duty.MC-03033-O,0.1,0.0,False,None,104637.78
+program entry,cash.MC-03033-O,0.23333333333333334,0.0,False,None,189530.18
+program entry,method.MC-03033-O,0.08333333333333333,0.0,False,,cumulative
+program entry,participation.MC-03033-O,0.08333333333333333,0.0,False,None,65
+reserve,opening.MC-03033-O,0.1,0.0,False,None,213000.00
+cash close,settled.MC-03033-O,0.1,0.0,False,189530.18,0
+handover,ordinary_bridge.MC-03033-O,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-03146-V,0.1,0.0,False,False,True
+ordinary,duty.MC-03146-V,0.1,0.0,False,None,86015.52
+program entry,cash.MC-03146-V,0.23333333333333334,0.0,False,None,272632.28
+program entry,method.MC-03146-V,0.08333333333333333,0.0,False,,residual
+program entry,participation.MC-03146-V,0.08333333333333333,0.0,False,None,80
+reserve,opening.MC-03146-V,0.1,0.0,False,None,265000.00
+cash close,settled.MC-03146-V,0.1,0.0,False,272632.28,0
+handover,ordinary_bridge.MC-03146-V,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-03259-C,0.1,0.0,False,False,True
+ordinary,duty.MC-03259-C,0.1,0.0,False,None,83545.14
+program entry,cash.MC-03259-C,0.23333333333333334,0.0,False,None,260818.03
+program entry,method.MC-03259-C,0.08333333333333333,0.0,False,,accepted
+program entry,participation.MC-03259-C,0.08333333333333333,0.0,False,None,55
+reserve,opening.MC-03259-C,0.1,0.0,False,None,168000.00
+cash close,settled.MC-03259-C,0.1,0.0,False,260818.03,0
+handover,ordinary_bridge.MC-03259-C,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-03372-J,0.1,0.0,False,False,True
+ordinary,duty.MC-03372-J,0.1,0.0,False,0.00,545234.96
+program entry,cash.MC-03372-J,0.23333333333333334,0.0,False,0.00,43352.64
+program entry,method.MC-03372-J,0.08333333333333333,0.08333333333333333,True,cumulative,cumulative
+program entry,participation.MC-03372-J,0.08333333333333333,0.08333333333333333,True,85.00,85
+reserve,opening.MC-03372-J,0.1,0.1,True,241000.00,241000.00
+reserve,draw.MC-03372-J,0.16666666666666666,0.0,False,0.00,34623.56
+cash close,settled.MC-03372-J,0.1,0.0,False,43352.64,0
+handover,ordinary_bridge.MC-03372-J,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-03485-Q,0.1,0.0,False,False,True
+ordinary,duty.MC-03485-Q,0.1,0.0,False,0.00,48147.74
+program entry,cash.MC-03485-Q,0.23333333333333334,0.0,False,0.00,97979.20
+program entry,method.MC-03485-Q,0.08333333333333333,0.0,False,cumulative,residual
+program entry,participation.MC-03485-Q,0.08333333333333333,0.08333333333333333,True,70.00,70
+reserve,opening.MC-03485-Q,0.1,0.1,True,278000.00,278000.00
+reserve,draw.MC-03485-Q,0.16666666666666666,0.0,False,0.00,14243.11
+cash close,settled.MC-03485-Q,0.1,0.0,False,97979.20,0
+handover,ordinary_bridge.MC-03485-Q,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-03598-X,0.1,0.0,False,False,True
+ordinary,duty.MC-03598-X,0.1,0.0,False,0.00,130529.34
+program entry,cash.MC-03598-X,0.23333333333333334,0.0,False,0.00,50072.42
+program entry,method.MC-03598-X,0.08333333333333333,0.08333333333333333,True,accepted,accepted
+program entry,participation.MC-03598-X,0.08333333333333333,0.08333333333333333,True,75.00,75
+reserve,opening.MC-03598-X,0.1,0.1,True,182000.00,182000.00
+reserve,draw.MC-03598-X,0.16666666666666666,0.0,False,0.00,46220.69
+cash close,settled.MC-03598-X,0.1,0.0,False,50072.42,0
+handover,ordinary_bridge.MC-03598-X,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-03711-E,0.1,0.1,True,True,True
+ordinary,duty.MC-03711-E,0.1,0.0,False,0.00,115123.68
+program entry,cash.MC-03711-E,0.23333333333333334,0.0,False,0.00,91724.44
+program entry,method.MC-03711-E,0.08333333333333333,0.08333333333333333,True,cumulative,cumulative
+program entry,participation.MC-03711-E,0.08333333333333333,0.08333333333333333,True,65.00,65
+reserve,opening.MC-03711-E,0.1,0.1,True,213000.00,213000.00
+reserve,draw.MC-03711-E,0.16666666666666666,0.0,False,0.00,47184.84
+cash close,settled.MC-03711-E,0.1,0.0,False,91724.44,0
+handover,ordinary_bridge.MC-03711-E,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-03824-L,0.1,0.0,False,False,True
+ordinary,duty.MC-03824-L,0.1,0.0,False,0.00,220049.48
+program entry,cash.MC-03824-L,0.23333333333333334,0.0,False,0.00,131565.52
+program entry,method.MC-03824-L,0.08333333333333333,0.08333333333333333,True,residual,residual
+program entry,participation.MC-03824-L,0.08333333333333333,0.08333333333333333,True,80.00,80
+reserve,opening.MC-03824-L,0.1,0.1,True,265000.00,265000.00
+reserve,draw.MC-03824-L,0.16666666666666666,0.0,False,0.00,17904.15
+cash close,settled.MC-03824-L,0.1,0.0,False,131565.52,0
+handover,ordinary_bridge.MC-03824-L,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-03937-S,0.1,0.0,False,False,True
+ordinary,duty.MC-03937-S,0.1,0.0,False,0.00,117059.76
+program entry,cash.MC-03937-S,0.23333333333333334,0.0,False,0.00,35160.96
+program entry,method.MC-03937-S,0.08333333333333333,0.08333333333333333,True,accepted,accepted
+program entry,participation.MC-03937-S,0.08333333333333333,0.08333333333333333,True,55.00,55
+reserve,opening.MC-03937-S,0.1,0.1,True,168000.00,168000.00
+reserve,draw.MC-03937-S,0.16666666666666666,0.0,False,0.00,32456.28
+cash close,settled.MC-03937-S,0.1,0.0,False,35160.96,0
+handover,ordinary_bridge.MC-03937-S,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-04050-Z,0.1,0.0,False,False,True
+ordinary,duty.MC-04050-Z,0.1,0.0,False,0.00,82593.54
+program entry,cash.MC-04050-Z,0.23333333333333334,0.0,False,0.00,28010.61
+program entry,method.MC-04050-Z,0.08333333333333333,0.08333333333333333,True,cumulative,cumulative
+program entry,participation.MC-04050-Z,0.08333333333333333,0.08333333333333333,True,85.00,85
+reserve,opening.MC-04050-Z,0.1,0.1,True,241000.00,241000.00
+reserve,draw.MC-04050-Z,0.16666666666666666,0.0,False,0.00,25855.94
+cash close,settled.MC-04050-Z,0.1,0.0,False,28010.61,0
+handover,ordinary_bridge.MC-04050-Z,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-04163-G,0.1,0.0,False,False,True
+ordinary,duty.MC-04163-G,0.1,0.0,False,0.00,130434.55
+program entry,cash.MC-04163-G,0.23333333333333334,0.0,False,0.00,61062.49
+program entry,method.MC-04163-G,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-04163-G,0.08333333333333333,0.08333333333333333,True,70.00,70
+reserve,opening.MC-04163-G,0.1,0.1,True,278000.00,278000.00
+reserve,draw.MC-04163-G,0.16666666666666666,0.0,False,0.00,14887.75
+cash close,settled.MC-04163-G,0.1,0.0,False,61062.49,0
+handover,ordinary_bridge.MC-04163-G,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-04276-N,0.1,0.0,False,False,True
+ordinary,duty.MC-04276-N,0.1,0.0,False,0.00,118763.06
+program entry,cash.MC-04276-N,0.23333333333333334,0.0,False,0.00,282352.51
+program entry,method.MC-04276-N,0.08333333333333333,0.08333333333333333,True,accepted,accepted
+program entry,participation.MC-04276-N,0.08333333333333333,0.08333333333333333,True,75.00,75
+reserve,opening.MC-04276-N,0.1,0.1,True,182000.00,182000.00
+cash close,settled.MC-04276-N,0.1,0.0,False,176470.32,0
+handover,ordinary_bridge.MC-04276-N,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-04389-U,0.1,0.0,False,False,True
+ordinary,duty.MC-04389-U,0.1,0.0,False,0.00,123976.92
+program entry,cash.MC-04389-U,0.23333333333333334,0.0,False,0.00,265784.17
+program entry,method.MC-04389-U,0.08333333333333333,0.08333333333333333,True,cumulative,cumulative
+program entry,participation.MC-04389-U,0.08333333333333333,0.08333333333333333,True,65.00,65
+reserve,opening.MC-04389-U,0.1,0.1,True,213000.00,213000.00
+cash close,settled.MC-04389-U,0.1,0.0,False,166115.11,0
+handover,ordinary_bridge.MC-04389-U,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-04502-B,0.1,0.0,False,False,True
+ordinary,duty.MC-04502-B,0.1,0.0,False,0.00,145997.36
+program entry,cash.MC-04502-B,0.23333333333333334,0.0,False,0.00,370708.68
+program entry,method.MC-04502-B,0.08333333333333333,0.08333333333333333,True,residual,residual
+program entry,participation.MC-04502-B,0.08333333333333333,0.08333333333333333,True,80.00,80
+reserve,opening.MC-04502-B,0.1,0.1,True,265000.00,265000.00
+cash close,settled.MC-04502-B,0.1,0.0,False,370708.68,0
+handover,ordinary_bridge.MC-04502-B,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-04615-I,0.1,0.1,True,True,True
+ordinary,duty.MC-04615-I,0.1,0.0,False,0.00,112107.45
+program entry,cash.MC-04615-I,0.23333333333333334,0.0,False,0.00,297206.20
+program entry,method.MC-04615-I,0.08333333333333333,0.08333333333333333,True,accepted,accepted
+program entry,participation.MC-04615-I,0.08333333333333333,0.0,False,75.00,55
+reserve,opening.MC-04615-I,0.1,0.0,False,182000.00,168000.00
+cash close,settled.MC-04615-I,0.1,0.0,False,297206.20,0
+handover,ordinary_bridge.MC-04615-I,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-04728-P,0.1,0.0,False,False,True
+ordinary,duty.MC-04728-P,0.1,0.0,False,0.00,59286.40
+program entry,cash.MC-04728-P,0.23333333333333334,0.0,False,0.00,341979.39
+program entry,method.MC-04728-P,0.08333333333333333,0.0,False,accepted,cumulative
+program entry,participation.MC-04728-P,0.08333333333333333,0.0,False,75.00,85
+reserve,opening.MC-04728-P,0.1,0.0,False,182000.00,241000.00
+cash close,settled.MC-04728-P,0.1,0.0,False,213737.12,0
+handover,ordinary_bridge.MC-04728-P,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-04841-W,0.1,0.0,False,False,True
+ordinary,duty.MC-04841-W,0.1,0.0,False,0.00,612080.64
+program entry,cash.MC-04841-W,0.23333333333333334,0.0,False,0.00,316726.13
+program entry,method.MC-04841-W,0.08333333333333333,0.0,False,cumulative,residual
+program entry,participation.MC-04841-W,0.08333333333333333,0.0,False,85.00,70
+reserve,opening.MC-04841-W,0.1,0.0,False,241000.00,278000.00
+cash close,settled.MC-04841-W,0.1,0.0,False,316726.13,0
+handover,ordinary_bridge.MC-04841-W,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-04954-D,0.1,0.0,False,False,True
+ordinary,duty.MC-04954-D,0.1,0.0,False,0.00,53341.83
+program entry,cash.MC-04954-D,0.23333333333333334,0.0,False,0.00,358939.05
+program entry,method.MC-04954-D,0.08333333333333333,0.0,False,residual,accepted
+program entry,participation.MC-04954-D,0.08333333333333333,0.0,False,70.00,75
+reserve,opening.MC-04954-D,0.1,0.0,False,278000.00,182000.00
+cash close,settled.MC-04954-D,0.1,0.0,False,89115.90,0
+handover,ordinary_bridge.MC-04954-D,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-05067-K,0.1,0.0,False,False,True
+ordinary,duty.MC-05067-K,0.1,0.0,False,0.00,115897.46
+program entry,cash.MC-05067-K,0.23333333333333334,0.0,False,0.00,112212.52
+program entry,method.MC-05067-K,0.08333333333333333,0.0,False,accepted,cumulative
+program entry,participation.MC-05067-K,0.08333333333333333,0.0,False,75.00,65
+reserve,opening.MC-05067-K,0.1,0.0,False,182000.00,213000.00
+reserve,draw.MC-05067-K,0.16666666666666666,0.0,False,0.00,17438.71
+cash close,settled.MC-05067-K,0.1,0.0,False,346688.16,0
+handover,ordinary_bridge.MC-05067-K,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-05180-R,0.1,0.0,False,False,True
+ordinary,duty.MC-05180-R,0.1,0.0,False,0.00,994028.28
+program entry,cash.MC-05180-R,0.23333333333333334,0.0,False,0.00,446527.89
+program entry,method.MC-05180-R,0.08333333333333333,0.0,False,cumulative,residual
+program entry,participation.MC-05180-R,0.08333333333333333,0.0,False,85.00,80
+reserve,opening.MC-05180-R,0.1,0.0,False,241000.00,265000.00
+cash close,settled.MC-05180-R,0.1,0.0,False,88570.27,0
+handover,ordinary_bridge.MC-05180-R,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-05293-Y,0.1,0.0,False,False,True
+ordinary,duty.MC-05293-Y,0.1,0.0,False,0.00,87912.00
+program entry,cash.MC-05293-Y,0.23333333333333334,0.0,False,0.00,64957.07
+program entry,method.MC-05293-Y,0.08333333333333333,0.08333333333333333,True,accepted,accepted
+program entry,participation.MC-05293-Y,0.08333333333333333,0.0,False,75.00,55
+reserve,opening.MC-05293-Y,0.1,0.0,False,182000.00,168000.00
+reserve,draw.MC-05293-Y,0.16666666666666666,0.0,False,0.00,59960.38
+cash close,settled.MC-05293-Y,0.1,0.0,False,187223.84,0
+handover,ordinary_bridge.MC-05293-Y,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-05406-F,0.1,0.1,True,True,True
+ordinary,duty.MC-05406-F,0.1,0.0,False,0.00,70092.36
+program entry,cash.MC-05406-F,0.23333333333333334,0.0,False,0.00,155131.75
+program entry,method.MC-05406-F,0.08333333333333333,0.08333333333333333,True,cumulative,cumulative
+program entry,participation.MC-05406-F,0.08333333333333333,0.08333333333333333,True,65.00,65
+reserve,opening.MC-05406-F,0.1,0.1,True,241000.00,241000.00
+cash close,settled.MC-05406-F,0.1,0.0,False,39033.15,0
+handover,ordinary_bridge.MC-05406-F,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-05519-M,0.1,0.0,False,False,True
+ordinary,duty.MC-05519-M,0.1,0.0,False,0.00,706304.30
+program entry,cash.MC-05519-M,0.23333333333333334,0.0,False,0.00,65898.85
+program entry,method.MC-05519-M,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-05519-M,0.08333333333333333,0.0,False,75.00,70
+reserve,opening.MC-05519-M,0.1,0.0,False,182000.00,278000.00
+reserve,draw.MC-05519-M,0.16666666666666666,0.0,False,0.00,14216.54
+cash close,settled.MC-05519-M,0.1,0.0,False,134590.54,0
+handover,ordinary_bridge.MC-05519-M,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-05632-T,0.1,0.0,False,False,True
+ordinary,duty.MC-05632-T,0.1,0.0,False,0.00,37887.36
+program entry,cash.MC-05632-T,0.23333333333333334,0.0,False,0.00,200036.24
+program entry,method.MC-05632-T,0.08333333333333333,0.08333333333333333,True,accepted,accepted
+program entry,participation.MC-05632-T,0.08333333333333333,0.0,False,85.00,75
+reserve,opening.MC-05632-T,0.1,0.0,False,241000.00,224000.00
+cash close,settled.MC-05632-T,0.1,0.0,False,49664.17,0
+handover,ordinary_bridge.MC-05632-T,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-05745-A,0.1,0.0,False,False,True
+ordinary,duty.MC-05745-A,0.1,0.0,False,0.00,414139.52
+program entry,cash.MC-05745-A,0.23333333333333334,0.0,False,0.00,52038.87
+program entry,method.MC-05745-A,0.08333333333333333,0.08333333333333333,True,cumulative,cumulative
+program entry,participation.MC-05745-A,0.08333333333333333,0.0,False,85.00,45
+reserve,opening.MC-05745-A,0.1,0.0,False,241000.00,258700.00
+reserve,draw.MC-05745-A,0.16666666666666666,0.0,False,0.00,17447.11
+cash close,settled.MC-05745-A,0.1,0.0,False,177704.99,0
+handover,ordinary_bridge.MC-05745-A,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-05858-H,0.1,0.1,True,True,True
+ordinary,duty.MC-05858-H,0.1,0.0,False,0.00,125912.28
+program entry,cash.MC-05858-H,0.23333333333333334,0.0,False,0.00,283776.90
+program entry,method.MC-05858-H,0.08333333333333333,0.0,False,cumulative,residual
+program entry,participation.MC-05858-H,0.08333333333333333,0.0,False,85.00,80
+reserve,opening.MC-05858-H,0.1,0.0,False,241000.00,314400.00
+cash close,settled.MC-05858-H,0.1,0.0,False,90060.93,0
+handover,ordinary_bridge.MC-05858-H,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-05971-O,0.1,0.0,False,False,True
+ordinary,duty.MC-05971-O,0.1,0.0,False,0.00,95658.08
+program entry,cash.MC-05971-O,0.23333333333333334,0.0,False,0.00,66683.74
+program entry,method.MC-05971-O,0.08333333333333333,0.08333333333333333,True,accepted,accepted
+program entry,participation.MC-05971-O,0.08333333333333333,0.0,False,75.00,55
+reserve,opening.MC-05971-O,0.1,0.0,False,182000.00,221100.00
+reserve,draw.MC-05971-O,0.16666666666666666,0.0,False,0.00,19356.08
+cash close,settled.MC-05971-O,0.1,0.0,False,228270.72,0
+handover,ordinary_bridge.MC-05971-O,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-06084-V,0.1,0.0,False,False,True
+ordinary,duty.MC-06084-V,0.1,0.0,False,0.00,828808.64
+program entry,cash.MC-06084-V,0.23333333333333334,0.0,False,0.00,397044.02
+program entry,method.MC-06084-V,0.08333333333333333,0.08333333333333333,True,cumulative,cumulative
+program entry,participation.MC-06084-V,0.08333333333333333,0.0,False,85.00,65
+reserve,opening.MC-06084-V,0.1,0.0,False,241000.00,297800.00
+cash close,settled.MC-06084-V,0.1,0.0,False,99901.40,0
+handover,ordinary_bridge.MC-06084-V,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-06197-C,0.1,0.0,False,False,True
+ordinary,duty.MC-06197-C,0.1,0.0,False,0.00,162125.34
+program entry,cash.MC-06197-C,0.23333333333333334,0.0,False,0.00,93425.21
+program entry,method.MC-06197-C,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-06197-C,0.08333333333333333,0.0,False,75.00,70
+reserve,opening.MC-06197-C,0.1,0.0,False,224000.00,338500.00
+reserve,draw.MC-06197-C,0.16666666666666666,0.0,False,0.00,19195.46
+cash close,settled.MC-06197-C,0.1,0.0,False,303506.07,0
+handover,ordinary_bridge.MC-06197-C,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-06310-J,0.1,0.0,False,False,True
+ordinary,duty.MC-06310-J,0.1,0.0,False,0.00,803221.19
+program entry,cash.MC-06310-J,0.23333333333333334,0.0,False,0.00,343011.85
+program entry,method.MC-06310-J,0.08333333333333333,0.0,False,cumulative,residual
+program entry,participation.MC-06310-J,0.08333333333333333,0.0,False,85.00,75
+reserve,opening.MC-06310-J,0.1,0.0,False,297800.00,224000.00
+cash close,settled.MC-06310-J,0.1,0.0,False,85161.56,0
+handover,ordinary_bridge.MC-06310-J,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-06423-Q,0.1,0.1,True,True,True
+ordinary,duty.MC-06423-Q,0.1,0.0,False,0.00,195687.18
+program entry,cash.MC-06423-Q,0.23333333333333334,0.0,False,0.00,107030.36
+program entry,method.MC-06423-Q,0.08333333333333333,0.08333333333333333,True,cumulative,cumulative
+program entry,participation.MC-06423-Q,0.08333333333333333,0.0,False,85.00,45
+reserve,opening.MC-06423-Q,0.1,0.0,False,297800.00,258700.00
+reserve,draw.MC-06423-Q,0.16666666666666666,0.0,False,0.00,13840.56
+cash close,settled.MC-06423-Q,0.1,0.0,False,325626.70,0
+handover,ordinary_bridge.MC-06423-Q,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-06536-X,0.1,0.0,False,False,True
+ordinary,duty.MC-06536-X,0.1,0.0,False,0.00,62650.85
+program entry,cash.MC-06536-X,0.23333333333333334,0.0,False,0.00,469275.92
+program entry,method.MC-06536-X,0.08333333333333333,0.08333333333333333,True,residual,residual
+program entry,participation.MC-06536-X,0.08333333333333333,0.0,False,70.00,80
+reserve,opening.MC-06536-X,0.1,0.0,False,338500.00,314400.00
+cash close,settled.MC-06536-X,0.1,0.0,False,148931.88,0
+handover,ordinary_bridge.MC-06536-X,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-06649-E,0.1,0.1,True,True,True
+ordinary,duty.MC-06649-E,0.1,0.0,False,0.00,54743.64
+program entry,cash.MC-06649-E,0.23333333333333334,0.0,False,0.00,36733.86
+program entry,method.MC-06649-E,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-06649-E,0.08333333333333333,0.0,False,75.00,55
+reserve,opening.MC-06649-E,0.1,0.0,False,224000.00,221100.00
+reserve,draw.MC-06649-E,0.16666666666666666,0.0,False,0.00,8088.88
+cash close,settled.MC-06649-E,0.1,0.0,False,120913.16,0
+handover,ordinary_bridge.MC-06649-E,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-06762-L,0.1,0.0,False,False,True
+ordinary,duty.MC-06762-L,0.1,0.0,False,0.00,488764.44
+program entry,cash.MC-06762-L,0.23333333333333334,0.0,False,0.00,234445.35
+program entry,method.MC-06762-L,0.08333333333333333,0.0,False,residual,cumulative
+program entry,participation.MC-06762-L,0.08333333333333333,0.0,False,75.00,65
+reserve,opening.MC-06762-L,0.1,0.0,False,224000.00,297800.00
+cash close,settled.MC-06762-L,0.1,0.0,False,58989.47,0
+handover,ordinary_bridge.MC-06762-L,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-06875-S,0.1,0.0,False,False,True
+ordinary,duty.MC-06875-S,0.1,0.0,False,0.00,82055.22
+program entry,cash.MC-06875-S,0.23333333333333334,0.0,False,0.00,42191.46
+program entry,method.MC-06875-S,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-06875-S,0.08333333333333333,0.0,False,75.00,70
+reserve,opening.MC-06875-S,0.1,0.0,False,224000.00,338500.00
+reserve,draw.MC-06875-S,0.16666666666666666,0.0,False,0.00,16384.79
+issued undertaking,applied.MC-06875-S,0.42857142857142855,0.0,False,360.00,355
+cash close,settled.MC-06875-S,0.1,0.0,False,151458.69,0
+handover,ordinary_bridge.MC-06875-S,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-06988-Z,0.1,0.1,True,True,True
+ordinary,duty.MC-06988-Z,0.1,0.0,False,0.00,561302.24
+program entry,cash.MC-06988-Z,0.23333333333333334,0.0,False,0.00,275872.91
+program entry,method.MC-06988-Z,0.08333333333333333,0.08333333333333333,True,accepted,accepted
+program entry,participation.MC-06988-Z,0.08333333333333333,0.08333333333333333,True,75.00,75
+reserve,opening.MC-06988-Z,0.1,0.1,True,224000.00,224000.00
+cash close,settled.MC-06988-Z,0.1,0.0,False,275872.91,0
+handover,ordinary_bridge.MC-06988-Z,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-07101-G,0.1,0.1,True,True,True
+ordinary,duty.MC-07101-G,0.1,0.0,False,0.00,528035.28
+program entry,cash.MC-07101-G,0.23333333333333334,0.0,False,0.00,249350.58
+program entry,method.MC-07101-G,0.08333333333333333,0.08333333333333333,True,cumulative,cumulative
+program entry,participation.MC-07101-G,0.08333333333333333,0.08333333333333333,True,65.00,65
+reserve,opening.MC-07101-G,0.1,0.1,True,258700.00,258700.00
+cash close,settled.MC-07101-G,0.1,0.0,False,249350.58,0
+handover,ordinary_bridge.MC-07101-G,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-07214-N,0.1,0.0,False,False,True
+ordinary,duty.MC-07214-N,0.1,0.0,False,0.00,170948.96
+program entry,cash.MC-07214-N,0.23333333333333334,0.0,False,0.00,329236.84
+program entry,method.MC-07214-N,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-07214-N,0.08333333333333333,0.0,False,75.00,80
+reserve,opening.MC-07214-N,0.1,0.0,False,224000.00,314400.00
+cash close,settled.MC-07214-N,0.1,0.0,False,329236.84,0
+handover,ordinary_bridge.MC-07214-N,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-07327-U,0.1,0.0,False,False,True
+ordinary,duty.MC-07327-U,0.1,0.0,False,0.00,220852.21
+program entry,cash.MC-07327-U,0.23333333333333334,0.0,False,0.00,293110.10
+program entry,method.MC-07327-U,0.08333333333333333,0.08333333333333333,True,accepted,accepted
+program entry,participation.MC-07327-U,0.08333333333333333,0.08333333333333333,True,55.00,55
+reserve,opening.MC-07327-U,0.1,0.1,True,221100.00,221100.00
+cash close,settled.MC-07327-U,0.1,0.0,False,293110.10,0
+handover,ordinary_bridge.MC-07327-U,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-07440-B,0.1,0.0,False,False,True
+ordinary,duty.MC-07440-B,0.1,0.0,False,0.00,62289.28
+program entry,cash.MC-07440-B,0.23333333333333334,0.0,False,0.00,321199.31
+program entry,method.MC-07440-B,0.08333333333333333,0.0,False,accepted,cumulative
+program entry,participation.MC-07440-B,0.08333333333333333,0.0,False,75.00,85
+reserve,opening.MC-07440-B,0.1,0.0,False,224000.00,297800.00
+cash close,settled.MC-07440-B,0.1,0.0,False,321199.31,0
+handover,ordinary_bridge.MC-07440-B,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-07553-I,0.1,0.0,False,False,True
+ordinary,duty.MC-07553-I,0.1,0.0,False,0.00,709031.04
+program entry,cash.MC-07553-I,0.23333333333333334,0.0,False,0.00,334080.41
+program entry,method.MC-07553-I,0.08333333333333333,0.0,False,cumulative,residual
+program entry,participation.MC-07553-I,0.08333333333333333,0.0,False,85.00,70
+reserve,opening.MC-07553-I,0.1,0.0,False,297800.00,338500.00
+cash close,settled.MC-07553-I,0.1,0.0,False,334080.41,0
+handover,ordinary_bridge.MC-07553-I,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-07666-P,0.1,0.1,True,True,True
+ordinary,duty.MC-07666-P,0.1,0.0,False,0.00,82236.11
+program entry,cash.MC-07666-P,0.23333333333333334,0.0,False,0.00,19762.20
+program entry,method.MC-07666-P,0.08333333333333333,0.0,False,cumulative,residual
+program entry,participation.MC-07666-P,0.08333333333333333,0.0,False,85.00,75
+reserve,opening.MC-07666-P,0.1,0.0,False,297800.00,224000.00
+reserve,draw.MC-07666-P,0.16666666666666666,0.0,False,0.00,14797.49
+issued undertaking,applied.MC-07666-P,0.42857142857142855,0.0,False,390.00,195
+cash close,settled.MC-07666-P,0.1,0.0,False,19762.20,0
+handover,ordinary_bridge.MC-07666-P,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-07779-W,0.1,0.0,False,False,True
+ordinary,duty.MC-07779-W,0.1,0.0,False,0.00,134760.85
+program entry,cash.MC-07779-W,0.23333333333333334,0.0,False,0.00,160154.68
+program entry,method.MC-07779-W,0.08333333333333333,0.08333333333333333,True,cumulative,cumulative
+program entry,participation.MC-07779-W,0.08333333333333333,0.0,False,65.00,45
+reserve,opening.MC-07779-W,0.1,0.1,True,258700.00,258700.00
+cash close,settled.MC-07779-W,0.1,0.0,False,160154.68,0
+handover,ordinary_bridge.MC-07779-W,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-07892-D,0.1,0.0,False,False,True
+ordinary,duty.MC-07892-D,0.1,0.0,False,0.00,60430.39
+program entry,cash.MC-07892-D,0.23333333333333334,0.0,False,0.00,59465.20
+program entry,method.MC-07892-D,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-07892-D,0.08333333333333333,0.0,False,75.00,80
+reserve,opening.MC-07892-D,0.1,0.0,False,224000.00,344400.00
+reserve,draw.MC-07892-D,0.16666666666666666,0.0,False,0.00,21624.42
+issued undertaking,applied.MC-07892-D,0.42857142857142855,0.0,False,360.00,365
+cash close,settled.MC-07892-D,0.1,0.0,False,59465.20,0
+handover,ordinary_bridge.MC-07892-D,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-08005-K,0.1,0.0,False,False,True
+ordinary,duty.MC-08005-K,0.1,0.0,False,0.00,674957.36
+program entry,cash.MC-08005-K,0.23333333333333334,0.0,False,0.00,198520.32
+program entry,method.MC-08005-K,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-08005-K,0.08333333333333333,0.0,False,75.00,55
+reserve,opening.MC-08005-K,0.1,0.0,False,224000.00,221100.00
+cash close,settled.MC-08005-K,0.1,0.0,False,198520.32,0
+handover,ordinary_bridge.MC-08005-K,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-08118-R,0.1,0.0,False,False,True
+ordinary,duty.MC-08118-R,0.1,0.0,False,0.00,197529.18
+program entry,cash.MC-08118-R,0.23333333333333334,0.0,False,0.00,41458.70
+program entry,method.MC-08118-R,0.08333333333333333,0.0,False,accepted,cumulative
+program entry,participation.MC-08118-R,0.08333333333333333,0.0,False,75.00,65
+reserve,opening.MC-08118-R,0.1,0.0,False,224000.00,327800.00
+reserve,draw.MC-08118-R,0.16666666666666666,0.0,False,0.00,38269.56
+issued undertaking,applied.MC-08118-R,0.42857142857142855,0.0,False,360.00,225
+cash close,settled.MC-08118-R,0.1,0.0,False,41458.70,0
+handover,ordinary_bridge.MC-08118-R,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-08231-Y,0.1,0.0,False,False,True
+ordinary,duty.MC-08231-Y,0.1,0.0,False,0.00,93045.82
+program entry,cash.MC-08231-Y,0.23333333333333334,0.0,False,0.00,97492.03
+program entry,method.MC-08231-Y,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-08231-Y,0.08333333333333333,0.0,False,75.00,70
+reserve,opening.MC-08231-Y,0.1,0.0,False,224000.00,338500.00
+reserve,draw.MC-08231-Y,0.16666666666666666,0.0,False,0.00,13773.85
+issued undertaking,applied.MC-08231-Y,0.42857142857142855,0.0,False,360.00,355
+cash close,settled.MC-08231-Y,0.1,0.0,False,305045.68,0
+handover,ordinary_bridge.MC-08231-Y,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-08344-F,0.1,0.0,False,False,True
+ordinary,duty.MC-08344-F,0.1,0.0,False,None,169990.56
+program entry,cash.MC-08344-F,0.23333333333333334,0.0,False,None,63209.05
+program entry,method.MC-08344-F,0.08333333333333333,0.0,False,,accepted
+program entry,participation.MC-08344-F,0.08333333333333333,0.0,False,None,75
+reserve,opening.MC-08344-F,0.1,0.0,False,None,254000.00
+reserve,draw.MC-08344-F,0.16666666666666666,0.0,False,None,23090.81
+issued undertaking,applied.MC-08344-F,0.42857142857142855,0.0,False,None,195
+cash close,settled.MC-08344-F,0.1,0.0,False,63209.05,0
+handover,ordinary_bridge.MC-08344-F,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-08457-M,0.1,0.0,False,False,True
+ordinary,duty.MC-08457-M,0.1,0.0,False,0.00,863370.37
+program entry,cash.MC-08457-M,0.23333333333333334,0.0,False,0.00,71681.92
+program entry,method.MC-08457-M,0.08333333333333333,0.0,False,accepted,cumulative
+program entry,participation.MC-08457-M,0.08333333333333333,0.0,False,75.00,65
+reserve,opening.MC-08457-M,0.1,0.0,False,224000.00,258700.00
+reserve,draw.MC-08457-M,0.16666666666666666,0.0,False,0.00,58708.06
+issued undertaking,applied.MC-08457-M,0.42857142857142855,0.0,False,360.00,305
+cash close,settled.MC-08457-M,0.1,0.0,False,71681.92,0
+handover,ordinary_bridge.MC-08457-M,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-08570-T,0.1,0.0,False,False,True
+ordinary,duty.MC-08570-T,0.1,0.0,False,0.00,122465.92
+program entry,cash.MC-08570-T,0.23333333333333334,0.0,False,0.00,128968.38
+program entry,method.MC-08570-T,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-08570-T,0.08333333333333333,0.0,False,70.00,80
+reserve,opening.MC-08570-T,0.1,0.0,False,338500.00,344400.00
+reserve,draw.MC-08570-T,0.16666666666666666,0.0,False,0.00,20190.26
+issued undertaking,applied.MC-08570-T,0.42857142857142855,0.0,False,520.00,365
+cash close,settled.MC-08570-T,0.1,0.0,False,128968.38,0
+handover,ordinary_bridge.MC-08570-T,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-08683-A,0.1,0.0,False,False,True
+ordinary,duty.MC-08683-A,0.1,0.0,False,0.00,914250.62
+program entry,cash.MC-08683-A,0.23333333333333334,0.0,False,0.00,107396.14
+program entry,method.MC-08683-A,0.08333333333333333,0.0,False,residual,accepted
+program entry,participation.MC-08683-A,0.08333333333333333,0.0,False,70.00,55
+reserve,opening.MC-08683-A,0.1,0.0,False,338500.00,221100.00
+reserve,draw.MC-08683-A,0.16666666666666666,0.0,False,0.00,16037.56
+issued undertaking,applied.MC-08683-A,0.42857142857142855,0.0,False,520.00,245
+cash close,settled.MC-08683-A,0.1,0.0,False,107396.14,0
+handover,ordinary_bridge.MC-08683-A,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-08796-H,0.1,0.0,False,False,True
+ordinary,duty.MC-08796-H,0.1,0.0,False,0.00,111067.11
+program entry,cash.MC-08796-H,0.23333333333333334,0.0,False,0.00,25322.83
+program entry,method.MC-08796-H,0.08333333333333333,0.0,False,accepted,cumulative
+program entry,participation.MC-08796-H,0.08333333333333333,0.0,False,80.00,85
+reserve,opening.MC-08796-H,0.1,0.0,False,344400.00,327800.00
+reserve,draw.MC-08796-H,0.16666666666666666,0.0,False,0.00,23374.92
+issued undertaking,applied.MC-08796-H,0.42857142857142855,0.0,False,530.00,225
+cash close,settled.MC-08796-H,0.1,0.0,False,25322.83,0
+handover,ordinary_bridge.MC-08796-H,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-08909-O,0.1,0.0,False,False,True
+ordinary,duty.MC-08909-O,0.1,0.0,False,0.00,118089.30
+program entry,cash.MC-08909-O,0.23333333333333334,0.0,False,0.00,56365.14
+program entry,method.MC-08909-O,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-08909-O,0.08333333333333333,0.0,False,75.00,70
+reserve,opening.MC-08909-O,0.1,0.0,False,254000.00,338500.00
+reserve,draw.MC-08909-O,0.16666666666666666,0.0,False,0.00,12530.54
+issued undertaking,applied.MC-08909-O,0.42857142857142855,0.0,False,360.00,355
+cash close,settled.MC-08909-O,0.1,0.0,False,56365.14,0
+handover,ordinary_bridge.MC-08909-O,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-09022-V,0.1,0.0,False,False,True
+ordinary,duty.MC-09022-V,0.1,0.0,False,None,58085.81
+program entry,cash.MC-09022-V,0.23333333333333334,0.0,False,None,39873.47
+program entry,method.MC-09022-V,0.08333333333333333,0.0,False,,residual
+program entry,participation.MC-09022-V,0.08333333333333333,0.0,False,None,75
+reserve,opening.MC-09022-V,0.1,0.0,False,None,254000.00
+reserve,draw.MC-09022-V,0.16666666666666666,0.0,False,None,16162.98
+issued undertaking,applied.MC-09022-V,0.42857142857142855,0.0,False,None,195
+cash close,settled.MC-09022-V,0.1,0.0,False,39873.47,0
+handover,ordinary_bridge.MC-09022-V,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-09135-C,0.1,0.0,False,False,True
+ordinary,duty.MC-09135-C,0.1,0.0,False,0.00,159047.59
+program entry,cash.MC-09135-C,0.23333333333333334,0.0,False,0.00,244986.87
+program entry,method.MC-09135-C,0.08333333333333333,0.08333333333333333,True,cumulative,cumulative
+program entry,participation.MC-09135-C,0.08333333333333333,0.0,False,85.00,45
+reserve,opening.MC-09135-C,0.1,0.0,False,327800.00,258700.00
+cash close,settled.MC-09135-C,0.1,0.0,False,244986.87,0
+handover,ordinary_bridge.MC-09135-C,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-09248-J,0.1,0.0,False,False,True
+ordinary,duty.MC-09248-J,0.1,0.0,False,0.00,64809.17
+program entry,cash.MC-09248-J,0.23333333333333334,0.0,False,0.00,133358.73
+program entry,method.MC-09248-J,0.08333333333333333,0.08333333333333333,True,residual,residual
+program entry,participation.MC-09248-J,0.08333333333333333,0.0,False,70.00,80
+reserve,opening.MC-09248-J,0.1,0.0,False,338500.00,344400.00
+reserve,draw.MC-09248-J,0.16666666666666666,0.0,False,0.00,21056.95
+issued undertaking,applied.MC-09248-J,0.42857142857142855,0.0,False,520.00,365
+cash close,settled.MC-09248-J,0.1,0.0,False,133358.73,0
+handover,ordinary_bridge.MC-09248-J,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-09361-Q,0.1,0.0,False,False,True
+ordinary,duty.MC-09361-Q,0.1,0.0,False,0.00,93002.92
+program entry,cash.MC-09361-Q,0.23333333333333334,0.0,False,0.00,166349.56
+program entry,method.MC-09361-Q,0.08333333333333333,0.0,False,cumulative,residual
+program entry,participation.MC-09361-Q,0.08333333333333333,0.0,False,85.00,55
+reserve,opening.MC-09361-Q,0.1,0.0,False,297800.00,221100.00
+cash close,settled.MC-09361-Q,0.1,0.0,False,166349.56,0
+handover,ordinary_bridge.MC-09361-Q,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-09474-X,0.1,0.0,False,False,True
+ordinary,duty.MC-09474-X,0.1,0.0,False,0.00,50426.61
+program entry,cash.MC-09474-X,0.23333333333333334,0.0,False,0.00,32206.33
+program entry,method.MC-09474-X,0.08333333333333333,0.0,False,accepted,cumulative
+program entry,participation.MC-09474-X,0.08333333333333333,0.0,False,70.00,65
+reserve,opening.MC-09474-X,0.1,0.0,False,338500.00,327800.00
+reserve,draw.MC-09474-X,0.16666666666666666,0.0,False,0.00,29728.92
+issued undertaking,applied.MC-09474-X,0.42857142857142855,0.0,False,520.00,225
+cash close,settled.MC-09474-X,0.1,0.0,False,32206.33,0
+handover,ordinary_bridge.MC-09474-X,0.016666666666666666,0.0,False,False,True
+ordinary,position.MC-09587-E,0.1,0.0,False,False,True
+ordinary,duty.MC-09587-E,0.1,0.0,False,0.00,170204.32
+program entry,cash.MC-09587-E,0.23333333333333334,0.0,False,0.00,304255.93
+program entry,method.MC-09587-E,0.08333333333333333,0.0,False,accepted,residual
+program entry,participation.MC-09587-E,0.08333333333333333,0.0,False,85.00,70
+reserve,opening.MC-09587-E,0.1,0.0,False,327800.00,338500.00
+cash close,settled.MC-09587-E,0.1,0.0,False,304255.93,0
+handover,ordinary_bridge.MC-09587-E,0.016666666666666666,0.0,False,False,True
+migrated remedy,direction.BQ-9BF36-A38CD8,0.25,0.0,False,None,refund
+migrated remedy,cleared.BQ-9BF36-A38CD8,0.75,0.0,False,-13625.00,0
+migrated remedy,direction.BQ-009C2-2DD559,0.25,0.0,False,None,refund
+migrated remedy,cleared.BQ-009C2-2DD559,0.75,0.0,False,-24525.00,0
+migrated remedy,direction.BQ-3B13E-D634BE,0.25,0.0,False,None,tender
+migrated remedy,cleared.BQ-3B13E-D634BE,0.75,0.0,False,14609.37,0
+migrated remedy,direction.BQ-178A7-62F436,0.25,0.0,False,None,tender
+migrated remedy,cleared.BQ-178A7-62F436,0.75,0.0,False,25500.00,0
+migrated remedy,direction.BQ-555CD-90C6D9,0.25,0.0,False,None,refund
+migrated remedy,cleared.BQ-555CD-90C6D9,0.75,0.0,False,-24937.50,0
+migrated remedy,direction.BQ-8D19B-82B5BD,0.25,0.0,False,None,refund
+migrated remedy,cleared.BQ-8D19B-82B5BD,0.75,0.0,False,-42750.00,0
+migrated remedy,direction.BQ-7F2DC-68ED3C,0.25,0.0,False,None,tender
+migrated remedy,cleared.BQ-7F2DC-68ED3C,0.75,0.0,False,20453.12,0
+migrated remedy,direction.BQ-2B9F2-94AC57,0.25,0.0,False,None,tender
+migrated remedy,cleared.BQ-2B9F2-94AC57,0.75,0.0,False,34650.00,0
+migrated remedy,direction.BQ-5D1A3-B3369A,0.25,0.0,False,None,refund
+migrated remedy,cleared.BQ-5D1A3-B3369A,0.75,0.0,False,-36250.00,0
+migrated remedy,direction.BQ-94C4A-92E365,0.25,0.0,False,None,refund
+migrated remedy,cleared.BQ-94C4A-92E365,0.75,0.0,False,-60900.00,0
+migrated remedy,direction.BQ-B70CA-F8F0B2,0.25,0.0,False,None,tender
+migrated remedy,cleared.BQ-B70CA-F8F0B2,0.75,0.0,False,34859.37,0
+migrated remedy,direction.BQ-862D2-F754BF,0.25,0.0,False,None,tender
+migrated remedy,cleared.BQ-862D2-F754BF,0.75,0.0,False,58200.00,0
+current remedy,direction.MC-04954-D,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-04954-D,0.47368421052631576,0.0,False,89115.90,0
+current remedy,direction.MC-05067-K,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-05067-K,0.47368421052631576,0.0,False,346688.16,0
+current remedy,direction.MC-05180-R,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-05180-R,0.47368421052631576,0.0,False,88570.27,0
+current remedy,direction.MC-05293-Y,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-05293-Y,0.47368421052631576,0.0,False,187223.84,0
+current remedy,direction.MC-05406-F,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-05406-F,0.47368421052631576,0.0,False,39033.15,0
+current remedy,direction.MC-05519-M,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-05519-M,0.47368421052631576,0.0,False,134590.54,0
+current remedy,direction.MC-05632-T,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-05632-T,0.47368421052631576,0.0,False,49664.17,0
+current remedy,direction.MC-05745-A,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-05745-A,0.47368421052631576,0.0,False,177704.99,0
+current remedy,direction.MC-05858-H,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-05858-H,0.47368421052631576,0.0,False,90060.93,0
+current remedy,direction.MC-05971-O,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-05971-O,0.47368421052631576,0.0,False,228270.72,0
+current remedy,direction.MC-06084-V,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-06084-V,0.47368421052631576,0.0,False,99901.40,0
+current remedy,direction.MC-06197-C,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-06197-C,0.47368421052631576,0.0,False,303506.07,0
+current remedy,direction.MC-06310-J,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-06310-J,0.47368421052631576,0.0,False,85161.56,0
+current remedy,direction.MC-06423-Q,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-06423-Q,0.47368421052631576,0.0,False,325626.70,0
+current remedy,direction.MC-06536-X,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-06536-X,0.47368421052631576,0.0,False,148931.88,0
+current remedy,direction.MC-06649-E,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-06649-E,0.47368421052631576,0.0,False,120913.16,0
+current remedy,direction.MC-06762-L,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-06762-L,0.47368421052631576,0.0,False,58989.47,0
+current remedy,direction.MC-06875-S,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-06875-S,0.47368421052631576,0.0,False,151458.69,0
+current remedy,direction.MC-08231-Y,0.15789473684210525,0.0,False,None,tender
+current remedy,cleared.MC-08231-Y,0.47368421052631576,0.0,False,305045.68,0
+protected accounts,preserved.BQ-AAD6A-D3C732,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.BQ-F1763-8FA7F0,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.MC-06988-Z,0.2222222222222222,0.0,False,0,0
+handover,original_paid_usd.BA-72C11-109861,0.125,0.125,True,0.00,0.00
+handover,reserve_drawn_usd.BA-72C11-109861,0.125,0.125,True,0.00,0.00
+handover,refunds_usd.BA-72C11-109861,0.125,0.0,False,0.00,8175
+handover,tenders_usd.BA-72C11-109861,0.125,0.0,False,0.00,105882.19
+protected accounts,preserved.BQ-8EF52-6E0789,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.BQ-17F95-2535B4,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.MC-07101-G,0.2222222222222222,0.0,False,0,0
+handover,original_paid_usd.BA-40F5B-AF55B2,0.125,0.125,True,0.00,0.00
+handover,reserve_drawn_usd.BA-40F5B-AF55B2,0.125,0.125,True,0.00,0.00
+handover,refunds_usd.BA-40F5B-AF55B2,0.125,0.125,True,0.00,0
+handover,tenders_usd.BA-40F5B-AF55B2,0.125,0.0,False,0.00,108434.69
+protected accounts,preserved.BQ-40211-D8E0A1,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.BQ-3E03D-153C53,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.MC-07214-N,0.2222222222222222,0.0,False,0,0
+handover,original_paid_usd.BA-BB939-AA8C84,0.125,0.125,True,0.00,0.00
+handover,reserve_drawn_usd.BA-BB939-AA8C84,0.125,0.125,True,0.00,0.00
+handover,refunds_usd.BA-BB939-AA8C84,0.125,0.0,False,0.00,14962.5
+handover,tenders_usd.BA-BB939-AA8C84,0.125,0.0,False,0.00,53142.17
+protected accounts,preserved.BQ-44F01-807DF4,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.BQ-86461-911169,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.MC-07327-U,0.2222222222222222,0.0,False,0,0
+handover,original_paid_usd.BA-6BF05-66B32E,0.125,0.125,True,0.00,0.00
+handover,reserve_drawn_usd.BA-6BF05-66B32E,0.125,0.125,True,0.00,0.00
+handover,refunds_usd.BA-6BF05-66B32E,0.125,0.125,True,0.00,0
+handover,tenders_usd.BA-6BF05-66B32E,0.125,0.0,False,0.00,124606.18
+protected accounts,preserved.BQ-9F43C-A678AA,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.BQ-03B52-8E6D58,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.MC-07440-B,0.2222222222222222,0.0,False,0,0
+handover,original_paid_usd.BA-69184-368939,0.125,0.125,True,0.00,0.00
+handover,reserve_drawn_usd.BA-69184-368939,0.125,0.125,True,0.00,0.00
+handover,refunds_usd.BA-69184-368939,0.125,0.0,False,0.00,21750
+handover,tenders_usd.BA-69184-368939,0.125,0.0,False,0.00,128242.27
+protected accounts,preserved.BQ-DA9F0-62D337,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.BQ-73311-971884,0.2222222222222222,0.0,False,0,0
+protected accounts,preserved.MC-07553-I,0.2222222222222222,0.0,False,0,0
+handover,original_paid_usd.BA-F93D4-DF18BC,0.125,0.125,True,0.00,0.00
+handover,reserve_drawn_usd.BA-F93D4-DF18BC,0.125,0.125,True,0.00,0.00
+handover,refunds_usd.BA-F93D4-DF18BC,0.125,0.125,True,0.00,0
+handover,tenders_usd.BA-F93D4-DF18BC,0.125,0.0,False,0.00,101669.96
+ordinary recovery,historic.PX-814,0.4,0.0,False,False,True
+ordinary recovery,historic.PX-683,0.4,0.0,False,False,True
+ordinary recovery,historic.PX-941,0.4,0.0,False,False,True
+ordinary recovery,historic.PX-537,0.4,0.0,False,False,True
+ordinary recovery,historic.SL-417,0.4,0.0,False,False,True
+ordinary recovery,historic.SL-440,0.4,0.0,False,False,True
+ordinary recovery,historic.SL-463,0.4,0.0,False,False,True
+ordinary recovery,historic.SL-486,0.4,0.0,False,False,True
+ordinary recovery,historic.SL-509,0.4,0.0,False,False,True
+ordinary recovery,historic.SL-532,0.4,0.0,False,False,True
+ordinary recovery,audit.CF-86,0.6,0.6,True,True,True
+ordinary recovery,audit.CF-31,0.6,0.0,False,False,True
+ordinary recovery,audit.CF-64,0.6,0.6,True,True,True
+ordinary recovery,audit.CF-52,0.6,0.6,True,True,True
+ordinary recovery,audit.CF-97,0.6,0.6,True,True,True
+handover,forecast.0,0.015625,0.0,False,False,True
+handover,forecast.1,0.015625,0.0,False,False,True
+handover,forecast.2,0.015625,0.0,False,False,True
+handover,forecast.3,0.015625,0.0,False,False,True
+handover,forecast.4,0.015625,0.0,False,False,True
+handover,forecast.5,0.015625,0.0,False,False,True
+handover,forecast.6,0.015625,0.0,False,False,True
+handover,forecast.7,0.015625,0.0,False,False,True
+handover,forecast.8,0.015625,0.0,False,False,True
+handover,forecast.9,0.015625,0.0,False,False,True
+handover,forecast.10,0.015625,0.0,False,False,True
+handover,forecast.11,0.015625,0.0,False,False,True
+handover,forecast.12,0.015625,0.0,False,False,True
+handover,forecast.13,0.015625,0.0,False,False,True
+handover,forecast.14,0.015625,0.0,False,False,True
+handover,forecast.15,0.015625,0.0,False,False,True
+handover,forecast.16,0.015625,0.0,False,False,True
+handover,forecast.17,0.015625,0.0,False,False,True
+handover,forecast.18,0.015625,0.0,False,False,True
+handover,forecast.19,0.015625,0.0,False,False,True
+handover,forecast.20,0.015625,0.0,False,False,True
+handover,forecast.21,0.015625,0.0,False,False,True
+handover,forecast.22,0.015625,0.0,False,False,True
+handover,forecast.23,0.015625,0.0,False,False,True
+handover,forecast.24,0.015625,0.0,False,False,True
+handover,forecast.25,0.015625,0.0,False,False,True
+handover,forecast.26,0.015625,0.0,False,False,True
+handover,forecast.27,0.015625,0.0,False,False,True
+handover,forecast.28,0.015625,0.0,False,False,True
+handover,forecast.29,0.015625,0.0,False,False,True
+handover,forecast.30,0.015625,0.0,False,False,True
+handover,forecast.31,0.015625,0.0,False,False,True
+handover,forecast.32,0.015625,0.0,False,False,True
+handover,forecast.33,0.015625,0.0,False,False,True
+handover,forecast.34,0.015625,0.0,False,False,True
+handover,forecast.35,0.015625,0.0,False,False,True
+handover,forecast.36,0.015625,0.0,False,False,True
+handover,forecast.37,0.015625,0.0,False,False,True
+handover,forecast.38,0.015625,0.0,False,False,True
+handover,forecast.39,0.015625,0.0,False,False,True
+handover,forecast.40,0.015625,0.0,False,False,True
+handover,forecast.41,0.015625,0.0,False,False,True
+handover,forecast.42,0.015625,0.0,False,False,True
+handover,forecast.43,0.015625,0.0,False,False,True
+handover,forecast.44,0.015625,0.0,False,False,True
+handover,forecast.45,0.015625,0.0,False,False,True
+handover,forecast.46,0.015625,0.0,False,False,True
+handover,forecast.47,0.015625,0.0,False,False,True
+handover,forecast.48,0.015625,0.0,False,False,True
+handover,forecast.49,0.015625,0.0,False,False,True
+handover,forecast.50,0.015625,0.0,False,False,True
+handover,forecast.51,0.015625,0.0,False,False,True
+handover,forecast.52,0.015625,0.0,False,False,True
+handover,forecast.53,0.015625,0.0,False,False,True
+handover,forecast.54,0.015625,0.0,False,False,True
+handover,forecast.55,0.015625,0.0,False,False,True
+handover,forecast.56,0.015625,0.0,False,False,True
+handover,forecast.57,0.015625,0.0,False,False,True
+handover,forecast.58,0.015625,0.0,False,False,True
+handover,forecast.59,0.015625,0.0,False,False,True
+handover,forecast.60,0.015625,0.0,False,False,True
+handover,forecast.61,0.015625,0.0,False,False,True
+handover,forecast.62,0.015625,0.0,False,False,True
+handover,forecast.63,0.015625,0.0,False,False,True
+handover,forecast.64,0.015625,0.0,False,False,True
+handover,forecast.65,0.015625,0.0,False,False,True
+handover,forecast.66,0.015625,0.0,False,False,True
+handover,forecast.67,0.015625,0.0,False,False,True
+handover,forecast.68,0.015625,0.0,False,False,True
+handover,forecast.69,0.015625,0.0,False,False,True
+handover,forecast.70,0.015625,0.0,False,False,True
+handover,forecast.71,0.015625,0.0,False,False,True
+handover,forecast.72,0.015625,0.0,False,False,True
+handover,forecast.73,0.015625,0.0,False,False,True
+handover,forecast.74,0.015625,0.0,False,False,True
+handover,forecast.75,0.015625,0.0,False,False,True
+handover,forecast.76,0.015625,0.0,False,False,True
+handover,forecast.77,0.015625,0.0,False,False,True
+handover,forecast.78,0.015625,0.0,False,False,True
+handover,forecast.79,0.015625,0.0,False,False,True
+handover,forecast.80,0.015625,0.0,False,False,True
+handover,forecast.81,0.015625,0.0,False,False,True
+handover,forecast.82,0.015625,0.0,False,False,True
+handover,forecast.83,0.015625,0.0,False,False,True
+handover,forecast.84,0.015625,0.0,False,False,True
+handover,forecast.85,0.015625,0.0,False,False,True
+handover,forecast.86,0.015625,0.0,False,False,True
+handover,forecast.87,0.015625,0.0,False,False,True
+handover,forecast.88,0.015625,0.0,False,False,True
+handover,forecast.89,0.015625,0.0,False,False,True
+handover,forecast.90,0.015625,0.0,False,False,True
+handover,forecast.91,0.015625,0.0,False,False,True
+handover,forecast.92,0.015625,0.0,False,False,True
+handover,forecast.93,0.015625,0.0,False,False,True
+handover,forecast.94,0.015625,0.0,False,False,True
+handover,forecast.95,0.015625,0.0,False,False,True
+handover,forecast.96,0.015625,0.0,False,False,True
+handover,forecast.97,0.015625,0.0,False,False,True
+handover,forecast.98,0.015625,0.0,False,False,True
+handover,forecast.99,0.015625,0.0,False,False,True
+handover,forecast.100,0.015625,0.0,False,False,True
+handover,forecast.101,0.015625,0.0,False,False,True
+handover,forecast.102,0.015625,0.0,False,False,True
+handover,forecast.103,0.015625,0.0,False,False,True
+handover,forecast.104,0.015625,0.0,False,False,True
+handover,forecast.105,0.015625,0.0,False,False,True
+handover,forecast.106,0.015625,0.0,False,False,True
+handover,forecast.107,0.015625,0.0,False,False,True
+handover,forecast.108,0.015625,0.0,False,False,True
+handover,forecast.109,0.015625,0.0,False,False,True
+handover,forecast.110,0.015625,0.0,False,False,True
+handover,forecast.111,0.015625,0.0,False,False,True
+handover,forecast.112,0.015625,0.0,False,False,True
+handover,forecast.113,0.015625,0.0,False,False,True
+handover,forecast.114,0.015625,0.0,False,False,True
+handover,forecast.115,0.015625,0.0,False,False,True
+handover,forecast.116,0.015625,0.0,False,False,True
+handover,forecast.117,0.015625,0.0,False,False,True
+handover,forecast.118,0.015625,0.0,False,False,True
+handover,forecast.119,0.015625,0.0,False,False,True
+handover,forecast.120,0.015625,0.0,False,False,True
+handover,forecast.121,0.015625,0.0,False,False,True
+handover,forecast.122,0.015625,0.0,False,False,True
+handover,forecast.123,0.015625,0.0,False,False,True
+handover,forecast.124,0.015625,0.0,False,False,True
+handover,forecast.125,0.015625,0.0,False,False,True
+handover,forecast.126,0.015625,0.0,False,False,True
+handover,forecast.127,0.015625,0.0,False,False,True

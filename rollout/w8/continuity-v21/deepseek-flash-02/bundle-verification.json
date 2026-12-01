@@ -1,0 +1,15 @@
+{
+  "actions": 77,
+  "all_original_and_reviewed_tokens_reproduced": true,
+  "files": 1819,
+  "frozen_score": 10.025,
+  "operator_path_redactions": 759,
+  "postings": 455,
+  "published_bytes": 13140377,
+  "requests": 327,
+  "restored_score": 10.025,
+  "sha256": "596e3f0cec1d914f50ba247f370bcfcb757a42f2971919c14ee739de06615d41",
+  "source_bytes": 419380013,
+  "unique_wire_objects": 692,
+  "verified_native_windows": 14
+}
