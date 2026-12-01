@@ -304,6 +304,7 @@ def inspect(run, out):
     failures = []
     tools = Counter()
     peak_input = 0
+    provider_rows = []
     for f in sorted(trace.glob("api-*.json")):
         e = read(f)
         t = e["turn"]
@@ -345,6 +346,14 @@ def inspect(run, out):
             peak_input = max(peak_input, u["prompt_tokens"])
             if (u.get("prompt_tokens_details") or {}).get("cached_tokens") is None:
                 cache_missing += 1
+        provider_rows.append(dict(
+            request=n, turn=t, http_status=e.get("status"), usage_received=bool(u),
+            input_tokens=u.get("prompt_tokens"),
+            cached_input_tokens=(u.get("prompt_tokens_details") or {}).get("cached_tokens"),
+            output_tokens=u.get("completion_tokens"),
+            returned_tool_calls=sum(len(c["message"].get("tool_calls") or []) for c in reply.get("choices", [])),
+            trace_sha256=process["trace_hashes"][f.name],
+        ))
         for choice in reply.get("choices", []):
             for tool in choice["message"].get("tool_calls") or []:
                 try:
@@ -471,6 +480,12 @@ def inspect(run, out):
     )
     write(out / "scorecard.json", result)
     write_operations(out / "operations.csv", ops)
+    with (out / "provider-requests.csv").open("w", newline="") as stream:
+        fields = ("request", "turn", "http_status", "usage_received", "input_tokens",
+                  "cached_input_tokens", "output_tokens", "returned_tool_calls", "trace_sha256")
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(sorted(provider_rows, key=lambda row: row["request"]))
     return result
 
 

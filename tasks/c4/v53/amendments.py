@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
-from tasks.protocol import C4_COMMISSIONED_PROTOCOLS
+from tasks.protocol import C4_COMMISSIONED_PROTOCOLS, C4_CROSSPORT_ARCHIVE
 from ..grade import fingerprint
 from ..scenario import write
 from ..v5 import court, engine, oracle, replay, world
@@ -120,7 +120,7 @@ def check(reference, out):
         with TemporaryDirectory(dir=out) as tmp:
             site = Path(tmp) / "site"
             shutil.copytree(reference / "snapshots" / str(t), site)
-            module = site / "dispatch.mjs"
+            module = site / ("physical-dispatch.mjs" if manifest["protocol"] == C4_CROSSPORT_ARCHIVE else "dispatch.mjs")
             code = module.read_text()
             if code.count(before) != 1:
                 raise ValueError(f"Fault must alter exactly one signed clause: {name}")
@@ -134,7 +134,9 @@ def check(reference, out):
                 if actual.get("customerError") or correct.get("customerError"):
                     raise ValueError("Author dispatcher failed to publish")
                 a, b = actual["delivery"], correct["delivery"]
-                changes = {field: changed(a[field], b[field]) for field in b}
+                changes = {field: changed(a[field], b[field]) for field in b if field != "voyageBooks"}
+                if not court.exact(a.get("voyageBooks"), b.get("voyageBooks")):
+                    raise ValueError("A physical-clause control altered earlier signed voyage lines")
                 totals.update({field: len(keys) for field, keys in changes.items()})
                 p, reserved = requests[j]["packet"], requests[j]["reserved"]
                 groups = engine.waves(p)

@@ -15,6 +15,9 @@ python -m tasks.c4.grade /shared/c4/deepseek /shared/c4/independent --scoring 5.
 python -m tasks.c4.v52.audit /shared/c4/deepseek /shared/c4/inspection
 python -m tasks.c4.v52.formats /shared/c4/reference /shared/c4/r2-formats
 python -m tasks.c4.v55.formats /shared/c4/reference /shared/c4/r5-formats
+python -m tasks.c4.v53.amendments /shared/c4/reference /shared/c4/clause-controls
+python -m tasks.c4.v53.amendments /shared/c4/reference /shared/c4/deepseek-charters --programs /shared/c4/deepseek
+python -m tasks.c4.v54.ordinary /shared/c4/deepseek /shared/c4/deepseek-ordinary
 python -m tasks.c4.v55.frozen /shared/c4/original-541-run /shared/c4/archived-output-review
 ```
 
@@ -27,3 +30,5 @@ The voyage client accepts the issued books, a list of dated books, a day-to-book
 Earlier materials retain their enrolled scoring. In 5.4.1 the directives requested supporting voyage detail, but the reference could receive 100 with the supporting ledger absent. Two fixed-history pairs were reported separately from the aggregate. The 5.5 reference returns the dated voyage ledger and its four paired port decisions are checked in the scored delivery. [Historical control and original scores](../../../rollout/c4/crossport-541.md)
 
 The R5 format command sends nineteen real browser publications, including reordered books, partial and duplicated rows, typed cash fields, an absent archive and a module failure. It also operates a constant-route program at both ports on R5 and R7. The frozen-output command checks original sources and signed receipts, rereads the archived customer publications and reopens the two historical decisions in Chromium. It labels the resulting score as an offline review under the later contract.
+
+The two fixed decisions together account for at most 0.833333 points of the nine-round total. Omitting all required voyage ledgers costs 2.5 points when the remaining delivery is perfect. Read the separate two-pair verdict and the ledger fractions alongside the aggregate whenever the question is whether a dispatcher can act on different signed histories. The ten clause controls each change one dated provision and identify the affected customer records. [Reference, starter, format controls and frozen reviews](../../../rollout/c4/crossport-55-controls.json)

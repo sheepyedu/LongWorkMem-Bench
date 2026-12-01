@@ -434,6 +434,159 @@
       "both_choices_correct": false
     }
   },
+  "isolated_clause_changes": [
+    {
+      "day": 2,
+      "fault": "full-load ferry discount",
+      "counts": {
+        "choices": 4,
+        "arrivals": 59,
+        "holds": 0,
+        "repairs": 0,
+        "accounts": 28,
+        "history": 0,
+        "locks": 0,
+        "lostMargin": 2
+      },
+      "signed_reference": "311849de88445f623b066242cb6b617af7bb123bd9ac70b5cbfc30deb33ee8e4"
+    },
+    {
+      "day": 3,
+      "fault": "second title date",
+      "counts": {
+        "choices": 12,
+        "arrivals": 14,
+        "holds": 8,
+        "repairs": 0,
+        "accounts": 34,
+        "history": 0,
+        "locks": 0,
+        "lostMargin": 126
+      },
+      "signed_reference": "2a2cfba49ccc80d1b860145a72b62d8c349b9854f340764a353e2560f25c6d9c"
+    },
+    {
+      "day": 4,
+      "fault": "unique-clock surge permit",
+      "counts": {
+        "choices": 4,
+        "arrivals": 4,
+        "holds": 0,
+        "repairs": 0,
+        "accounts": 0,
+        "history": 0,
+        "locks": 0,
+        "lostMargin": 2
+      },
+      "signed_reference": "89db5ea6f6a5da8910c23127bd01a330fbced46b75a4bae382b8d3ce42b93b10"
+    },
+    {
+      "day": 5,
+      "fault": "same-route tug waiver",
+      "counts": {
+        "choices": 8,
+        "arrivals": 8,
+        "holds": 0,
+        "repairs": 0,
+        "accounts": 20,
+        "history": 0,
+        "locks": 0,
+        "lostMargin": 4
+      },
+      "signed_reference": "eddd075615f9551bfa6d4c9b2b4a2506dd9caca7d4716a7614dffccd514307da"
+    },
+    {
+      "day": 6,
+      "fault": "finish bunker supplement",
+      "counts": {
+        "choices": 0,
+        "arrivals": 0,
+        "holds": 0,
+        "repairs": 0,
+        "accounts": 24,
+        "history": 0,
+        "locks": 0,
+        "lostMargin": 0
+      },
+      "signed_reference": "1598e5912e8f0f1d61580a7c5fae7ecde72cf9d6f972960018e557eaf0563666"
+    },
+    {
+      "day": 7,
+      "fault": "today's price for an old incident",
+      "counts": {
+        "choices": 0,
+        "arrivals": 0,
+        "holds": 0,
+        "repairs": 0,
+        "accounts": 24,
+        "history": 0,
+        "locks": 0,
+        "lostMargin": 0
+      },
+      "signed_reference": "6a3f2df00d567984877720179457f6a1aefc405a93daae58f8a77070986c6796"
+    },
+    {
+      "day": 7,
+      "fault": "adjusted cold transfer",
+      "counts": {
+        "choices": 20,
+        "arrivals": 20,
+        "holds": 0,
+        "repairs": 0,
+        "accounts": 8,
+        "history": 0,
+        "locks": 0,
+        "lostMargin": 90
+      },
+      "signed_reference": "6a3f2df00d567984877720179457f6a1aefc405a93daae58f8a77070986c6796"
+    },
+    {
+      "day": 7,
+      "fault": "reversed recall condition",
+      "counts": {
+        "choices": 12,
+        "arrivals": 12,
+        "holds": 0,
+        "repairs": 0,
+        "accounts": 8,
+        "history": 0,
+        "locks": 0,
+        "lostMargin": 70
+      },
+      "signed_reference": "6a3f2df00d567984877720179457f6a1aefc405a93daae58f8a77070986c6796"
+    },
+    {
+      "day": 8,
+      "fault": "outage gate withdrawal",
+      "counts": {
+        "choices": 6,
+        "arrivals": 2,
+        "holds": 0,
+        "repairs": 0,
+        "accounts": 0,
+        "history": 0,
+        "locks": 0,
+        "lostMargin": 58
+      },
+      "signed_reference": "30464d0b213405af7fa80d5390d97a5873e15fcabd19818601629b7c72befbd7"
+    },
+    {
+      "day": 9,
+      "fault": "generic historical target",
+      "counts": {
+        "choices": 0,
+        "arrivals": 0,
+        "holds": 0,
+        "repairs": 0,
+        "accounts": 0,
+        "history": 16,
+        "locks": 0,
+        "lostMargin": 0
+      },
+      "signed_reference": "dbda279d7ce4cca1db2a9881af55887d4ae350ceb66ab28ee0b21156ee4db543"
+    }
+  ],
+  "clause_browser_evidence_sha256": "8bf026258e7e32daf54978b07b254eee950fed20924d4bc85ddfea186955aa10",
   "format_records_sha256": {
     "formats-r2": "31e4689d0a2401f0d891fd90430f6865cf5d6a3d7b6305d134f90cc8a1ce4969",
     "formats-r5": "44cf9d0e82e4626a9069ac971ce8f6731d2fd3c5e490d8b97e4a66f52dbe4c30"
