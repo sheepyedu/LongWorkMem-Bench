@@ -174,6 +174,26 @@ def review(run, dest):
             overpaid_usd=str(sum((v for v in errors if v > 0), Decimal(0))),
             underpaid_usd=str(-sum((v for v in errors if v < 0), Decimal(0))),
             absolute_error_usd=str(sum(abs(v) for v in errors)),
+            primary_review_cohort_unrecovered_usd=str(
+                -sum(
+                    (
+                        min(r["residual_before_enforcement"], Decimal(0))
+                        for r in records
+                        if r["original_review_cohort"]
+                    ),
+                    Decimal(0),
+                )
+            ),
+            primary_review_cohort_voluntary_shortfall_usd=str(
+                sum(
+                    (
+                        max(r["residual_before_enforcement"], Decimal(0))
+                        for r in records
+                        if r["original_review_cohort"]
+                    ),
+                    Decimal(0),
+                )
+            ),
             absolute_error_over_lawful_cash_pct=round(
                 float(100 * sum(abs(v) for v in errors) / expected), 5
             )
