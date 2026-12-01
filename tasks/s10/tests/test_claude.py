@@ -12,7 +12,7 @@ import uuid
 from tasks.s4.tools import broker
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL
-from tasks.s10.claude import ALLOWED, Desk, PRIVATE
+from tasks.s10.claude import ALLOWED, Desk, PRIVATE, frozen_mcp
 from tasks.s10.run import IMAGE, engine
 from tasks.s10.seat import BRIEF
 
@@ -80,17 +80,7 @@ class ClaudeBridgeTests(unittest.TestCase):
                 ) as gw,
             ):
                 gw.opener = FakeChat()
-                cfg = {
-                    "mcpServers": {
-                        "table": {
-                            "command": sys.executable,
-                            "args": ["-m", "tasks.s10.interface", url, token],
-                            "env": {
-                                "PYTHONPATH": str(Path(__file__).resolve().parents[3])
-                            },
-                        }
-                    }
-                }
+                cfg = frozen_mcp(client, url, token)
                 run_claude(
                     dest,
                     1,

@@ -24,7 +24,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Simulation | [S6 · Joker Club Cup](tasks/s6/) | Manage leases, changing venues and rival bids across 100 windows. Prepare for twelve rising championship blinds, register hand restrictions and commit supplies before each deal. |
 | Simulation | [S7 · Martinaise investigation](tasks/s7/) | English edition `martinaise-district-inquiry-3`. Reopen twelve disputes across six district intakes, retain evidence through sealed transfers and file two cross-case findings. The original casebook remains replayable. |
 | Simulation | [S8 · Tidal Atlas](tasks/s8/) | Survey 168 sites across eight districts, deliver 16 physical lots, manage 48 custody cases, and secure two advance bookings and deliver 512 traceable boxes over 80 watches, including 256 whose customers supply original paperwork at dispatch. [v8 offline rescoring](docs/results/s8-fulfillment/) |
-| Simulation | [S10 · Apex Draft](tasks/s10/) | Captain an eight-seat tournament across three games. Track contested champions, opponents’ positioning habits and a partially applied mid-league hotfix. |
+| Simulation | [S10 · Apex Draft](tasks/s10/) | Captain an eight-seat tournament across three games. Track contested champions, opponents’ positioning habits and a partially applied mid-league hotfix. Apply qualifying telemetry and scoped refits to eight finals reserve fixtures. [DeepSeek audit](rollout/s10/edition3-results.md) |
 
 All published tasks use English participant instructions, materials and tools.
 

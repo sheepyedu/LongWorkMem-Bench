@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 from tasks.codex_client import Client
 from .catalog import SEED
-from .seat import BRIEF, TOOLS
+from .seat import BRIEF, BRIEF_EDITION, TOOLS
 
 IMAGE = "longworkmem-apex:3.1"
 EDITION = "apex-draft-invitational-3.1"
@@ -97,6 +97,7 @@ def restore_prefix(rpc, source, dest, meta, log):
     prior = json.loads((source / "manifest.json").read_text())
     if (
         prior["edition"] != EDITION
+        or prior.get("briefing") != meta.get("briefing")
         or prior["image"] != meta["image"]
         or prior.get("condition") != "continuous"
         or len(prior["windows"]) < 16
@@ -150,6 +151,7 @@ def run(dest, condition="continuous", source=None):
     ).strip()
     meta = dict(
         edition=EDITION,
+        briefing=BRIEF_EDITION,
         seed=SEED,
         model="gpt-6.1-terra",
         effort="medium",

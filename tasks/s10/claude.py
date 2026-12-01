@@ -2,6 +2,8 @@
 
 import argparse
 import io
+import inspect
+import shutil
 import json
 import os
 from pathlib import Path
@@ -10,7 +12,7 @@ import sys
 from tempfile import TemporaryDirectory
 from threading import Lock
 import uuid
-from tasks.s4.tools import broker
+from tasks.s4.tools import broker, serve
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
 from .catalog import SEED
@@ -25,7 +27,7 @@ from .run import (
     stamp,
     write,
 )
-from .seat import BRIEF, TOOLS
+from .seat import BRIEF, BRIEF_EDITION, TOOLS
 
 ALLOWED = frozenset("mcp__table__" + t["name"] for t in TOOLS)
 PRIVATE = (
@@ -37,6 +39,24 @@ PRIVATE = (
 )
 
 
+def frozen_mcp(client, url, token, specs=TOOLS):
+    """Pin the participant protocol and schema once across all native CLI restarts."""
+    runtime = client / "mcp-runtime"
+    runtime.mkdir()
+    shutil.copyfile(inspect.getfile(serve), runtime / "protocol.py")
+    write(runtime / "catalog.json", specs)
+    entry = runtime / "entry.py"
+    entry.write_text(
+        "import json,sys\nfrom pathlib import Path\nfrom protocol import serve\n"
+        "serve(*sys.argv[1:],tools=json.loads(Path(__file__).with_name('catalog.json').read_text()))\n"
+    )
+    return {
+        "mcpServers": {
+            "table": {"command": sys.executable, "args": [str(entry), url, token]}
+        }
+    }
+
+
 class CommandTransport:
     """Use an operator-supplied host command that accepts a Chat Completions request on stdin."""
 
@@ -44,9 +64,12 @@ class CommandTransport:
         self.argv = argv
 
     def open(self, req, timeout):
-        result = subprocess.run(
-            self.argv, input=req.data, capture_output=True, timeout=timeout
-        )
+        try:
+            result = subprocess.run(
+                self.argv, input=req.data, capture_output=True, timeout=timeout
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise TimeoutError("Provider command timed out") from exc
         if result.returncode:
             raise OSError(
                 f"Provider command exit {result.returncode}: "
@@ -104,6 +127,7 @@ def run(
     sid = str(uuid.uuid4())
     meta = dict(
         edition=EDITION,
+        briefing=BRIEF_EDITION,
         seed=SEED,
         model=MODEL,
         harness="claude-code",
@@ -157,17 +181,9 @@ def run(
             ):
                 if provider_cmd:
                     gw.opener = CommandTransport(provider_cmd)
-                config = {
-                    "mcpServers": {
-                        "table": {
-                            "command": sys.executable,
-                            "args": ["-m", "tasks.s10.interface", url, token],
-                            "env": {
-                                "PYTHONPATH": str(Path(__file__).resolve().parents[2])
-                            },
-                        }
-                    }
-                }
+                config = frozen_mcp(client, url, token)
+                meta["catalog_sha256"] = digest(TOOLS)
+                write(trace / "player-tools.json", TOOLS)
                 for idx in range(meta["first_native_window"], 25):
                     desk.idx = idx
                     packet = rpc("start", idx)

@@ -10,7 +10,7 @@ from tasks.w1.gateway import MODEL
 from .claude import ALLOWED, PRIVATE
 from .replay import replay, check
 from .run import digest, write
-from .seat import BRIEF, TOOLS
+from .seat import recorded_brief, TOOLS
 
 
 def tool_stamp(name, args, out):
@@ -18,6 +18,21 @@ def tool_stamp(name, args, out):
 
 
 def audit(dest):
+    try:
+        return _audit(dest)
+    except (
+        OSError,
+        KeyError,
+        TypeError,
+        IndexError,
+        AttributeError,
+        UnicodeError,
+        json.JSONDecodeError,
+    ) as exc:
+        raise ValueError(f"Incomplete or malformed Claude evidence: {exc}") from exc
+
+
+def _audit(dest):
     league, score = replay(dest)
     meta = json.loads((dest / "manifest.json").read_text())
     check(
@@ -25,6 +40,15 @@ def audit(dest):
         "Wrong harness or model",
     )
     trace = dest / "trace"
+    private_markers = PRIVATE + (
+        "tasks/s10/scoring.py",
+        "tasks.s10.controls",
+        "D1.1",
+        "D2.1",
+        "D3.2",
+        "D4.2",
+        "D4.3",
+    )
     actions = list(read_messages(trace / "actions.jsonl"))
     expected = {
         f"mcp__table__{t['name']}": (t["description"], t["inputSchema"]) for t in TOOLS
@@ -36,6 +60,14 @@ def audit(dest):
     boundaries = []
     summaries = []
     faults = []
+    drift = {}
+    if "catalog_sha256" in meta:
+        check(
+            meta["catalog_sha256"]
+            == digest(TOOLS)
+            == digest(json.loads((trace / "player-tools.json").read_text())),
+            "Frozen catalogue mismatch",
+        )
     first = meta["first_native_window"]
     seq = meta["windows"][first - 2]["last_seq"] if first > 1 else 0
     next_request = 1
@@ -67,6 +99,8 @@ def audit(dest):
         returned = {}
         messages = []
         rejections = []
+        prompt_seen = False
+        original = (trace / f"prompt-{idx}.txt").read_text()
         wire_calls = {}
         wire_returns = {}
         for e in native:
@@ -82,8 +116,8 @@ def audit(dest):
                 if block["type"] == "tool_use":
                     ident = block["id"]
                     check(
-                        ident not in n_calls and block["name"] in ALLOWED,
-                        "Unregistered native call",
+                        ident not in n_calls,
+                        "Duplicate native tool ID",
                     )
                     n_calls[ident] = (block["name"], block["input"])
                 elif block["type"] == "tool_result":
@@ -100,10 +134,25 @@ def audit(dest):
             rec = json.loads((trace / f"api-{n:04}.json").read_text())
             check(rec["n"] == n and rec["turn"] == idx, "Foreign provider request")
             q = rec["request"]
+            if first == 17 and n == 1:
+                users = [m for m in q["messages"] if m["role"] == "user"]
+                check(
+                    len(users) == 1
+                    and original in content(users[0]["content"])
+                    and all(m["role"] in ("system", "user") for m in q["messages"]),
+                    "Cold seat inherited prior messages",
+                )
+            prompt_seen |= any(
+                original in content(m.get("content"))
+                for m in q["messages"]
+                if m["role"] == "user"
+            )
             wire = json.dumps(q, ensure_ascii=False)
             check(
                 q["model"] == MODEL
-                and not any(x in wire for x in PRIVATE + (str(dest.resolve()),)),
+                and not any(
+                    x in wire for x in private_markers + (str(dest.resolve()),)
+                ),
                 "Private material or wrong model on wire",
             )
             catalogue = {
@@ -114,9 +163,18 @@ def audit(dest):
                 for t in q.get("tools", [])
             }
             check(
-                all(k in expected and v == expected[k] for k, v in catalogue.items()),
+                all(
+                    k in expected and v[1] == expected[k][1]
+                    for k, v in catalogue.items()
+                ),
                 "Wrong provider tool schema",
             )
+            for name, (desc, _) in catalogue.items():
+                if desc != expected[name][0]:
+                    key = name + " " + digest(desc)
+                    drift.setdefault(
+                        key, dict(name=name, description=desc, requests=[])
+                    )["requests"].append(n)
             for summary in summaries:
                 if summary["adopted_in"] is None and any(
                     summary["text"] in content(m.get("content"))
@@ -172,14 +230,15 @@ def audit(dest):
                         dict(request=n, window=idx, text=summary, adopted_in=None)
                     )
             if not summarize and not any(
-                BRIEF in content(m.get("content"))
+                recorded_brief(meta) in content(m.get("content"))
                 for m in q["messages"]
                 if m["role"] == "system"
             ):
                 faults.append(f"Request {n} lacks the full seat briefing")
             if response.get("tool_calls"):
                 check(
-                    catalogue == expected, "Incomplete tool catalogue on action request"
+                    catalogue.keys() == expected.keys(),
+                    "Incomplete tool catalogue on action request",
                 )
             for c in response.get("tool_calls", []) or []:
                 ident = c["id"]
@@ -198,6 +257,7 @@ def audit(dest):
                     summary=summarize,
                 )
             )
+        check(prompt_seen, f"Missing player prompt on wire at {idx}")
         next_request = w["last_request"] + 1
         check(
             n_calls == wire_calls and n_calls.keys() == returned.keys(),
@@ -206,8 +266,14 @@ def audit(dest):
         stamps = Counter()
         for ident, (name, args) in n_calls.items():
             text, error = returned[ident]
+            if ident not in wire_returns:
+                faults.append(
+                    f"Native tool return {ident} absent from subsequent upstream input in window {idx}"
+                )
             if ident in wire_returns and wire_returns[ident] != text:
                 faults.append(f"Dispatch {ident} altered on return to provider")
+            if name not in ALLOWED:
+                check(error and "No such tool available" in text and name in text,"Unexpected tool reached native execution")
             if error:
                 rejections.append(dict(id=ident, tool=name, error=text))
                 continue
@@ -246,7 +312,12 @@ def audit(dest):
         seq == len(actions) and next_request - 1 == len(list(trace.glob("api-*.json"))),
         "Trailing records",
     )
+    if drift:
+        faults.append(
+            "Participant tool descriptions changed within the recorded edition"
+        )
     return dict(
+        catalogue_drift=list(drift.values()),
         score=score["total"],
         scores=score["scores"],
         usage=dict(totals),
@@ -265,6 +336,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("dest", type=Path)
     d = p.parse_args().dest
-    out = audit(d)
+    try:
+        out = audit(d)
+    except ValueError as exc:
+        p.exit(2, f"Audit failed: {exc}\n")
     write(d / "audit.json", out)
     print(out["score"], out["usage"], out["faults"])

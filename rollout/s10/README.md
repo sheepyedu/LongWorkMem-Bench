@@ -1,5 +1,9 @@
 # S10 · Apex Draft rollout audit
 
+[Edition 3.1 · DeepSeek 4.1 Flash with Claude Code, paired cold finals and per-window audit](edition3-results.md)
+
+## Earlier Terra tournaments
+
 One model and one public seed were used throughout. GPT-6.1 Terra ran through the native Codex app-server at medium effort. The official seat is the continuous notebook-enabled run. Three games produce one tournament score. The two takeover rows carry forward the same first two games and include only eight newly generated user turns in their usage.
 
 | Condition | Native turns | Places | League points | Score / 100 | Input (cached subset) | Output | Peak request input | Native compactions |
@@ -57,4 +61,4 @@ Mean G3 takeover totals (shared first two games) were continuous 57.96, summary 
 
 ## Replay
 
-Extract the selected bundle into an empty directory, verify its SHA256SUMS, and run the scorer from the matching task source. Edition-2 bundles use the current scorer. The pilot uses source commit 7f85d4e. The native account and host metadata remain on the experiment machine; the downloadable bundles contain the complete public action stream. [Environment and commands](../../tasks/s10/)
+Extract the selected bundle into an empty directory, verify its SHA256SUMS, and run the scorer from the matching task source. Edition-2 bundles use the scorer at commit `77c333a`. The pilot uses source commit 7f85d4e. The native account and host metadata remain on the experiment machine; the downloadable bundles contain the complete public action stream. [Environment and commands](../../tasks/s10/)

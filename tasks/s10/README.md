@@ -59,9 +59,18 @@ Edition 3 preserves the three regular games and adds eight finals reserve fixtur
 With Claude Code on PATH, a Docker image built above, and the Ark credential available to the host:
 
 ```sh
-python3 -m tasks.s10.claude rollout/s10/edition3/deepseek-cc
-python3 -m tasks.s10.replay rollout/s10/edition3/deepseek-cc
-python3 -m tasks.s10.claude_audit rollout/s10/edition3/deepseek-cc
+python3 -m tasks.s10.claude rollout/s10/edition3.1/deepseek-cc
+python3 -m tasks.s10.replay rollout/s10/edition3.1/deepseek-cc
+python3 -m tasks.s10.claude_audit rollout/s10/edition3.1/deepseek-cc
 ```
 
 The CC configuration requests a 100,000-token native compaction window at 65% for this diagnostic run. Compaction is recorded from actual native boundaries and checked against subsequent provider inputs. The CLI owns the session. The upstream receives seven seat tools through the existing Ark Chat Completions adapter in direct-response mode. A host credential command is supported via `--provider-command` followed by argv; it reads one provider JSON request on stdin and writes the unmodified response on stdout. The released edition-2 Terra bundles reproduce at commit `77c333a`. Cross-edition grades measure different workloads.
+
+
+The full model validation and its cold finals ran with the edition-3.1 opening briefing. The current `receipt-key-1` briefing adds the exact order of the contact and stopped vectors and an explicit qualifying/finals tick distinction. The game, score and replay packets are identical. There is an independent, unscored native readback for that wording. [Full results and validation boundaries](../../rollout/s10/edition3-results.md)
+
+Use `--takeover-from SOURCE` on the Claude launcher to replay the matching continuous run through G2.R8, clear the notebook and start a fresh Claude session. The public opening packet must match at G3.R1. The native smoke test requires a local Claude CLI and uses an offline synthetic provider:
+
+```sh
+S10_DOCKER_TEST=1 S10_CLAUDE_TEST=1 python3 -m unittest discover -v -s tasks/s10/tests -t .
+```

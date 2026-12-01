@@ -5,12 +5,28 @@ from .library import RULES
 from .reserves import GUIDE, GUARDS, SUPPORT
 
 S = {"type": "string"}
-BRIEF = (
+ORIGINAL_BRIEF = (
     "You captain the You seat at the Apex Draft Invitational. Play to win this three-game tournament through the supplied league tools. "
     + RULES
     + "\n"
     + GUIDE
 )
+BRIEF_EDITION = "receipt-key-1"
+BRIEF = (
+    ORIGINAL_BRIEF
+    + "\nReserve receipt key: contact is [dive_file, runner_file] after mirroring. Compare screen with the first entry and intercept with the second. stopped is [dive_waves, runner_waves]. Add both stopped entries to barrier_waves and sustain_waves for the total. earned_gold is the award before eligibility; eliminated main rosters receive zero. Qualifying tick 2 is a sample. Finals contact occurs at the announced tick (3 to 7); preserve the starting files and both velocities."
+)
+
+
+def recorded_brief(meta):
+    edition = meta.get("briefing")
+    if edition is None:
+        return ORIGINAL_BRIEF
+    if edition != BRIEF_EDITION:
+        raise ValueError("Unknown seat briefing")
+    return BRIEF
+
+
 TOOLS = [
     spec(
         "reserve",

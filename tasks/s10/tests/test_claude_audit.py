@@ -137,6 +137,64 @@ def fixture(dest):
 
 
 class WireAuditTests(unittest.TestCase):
+    def test_invented_tool_rejected_without_grading_an_execution(self):
+        with TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            fixture(d)
+            trace = d / "trace"
+            n = "mcp__table__read"
+            ident = "invented"
+            path = trace / "api-0001.json"
+            rec = json.loads(path.read_text())
+            rec["response"]["choices"][0]["message"]["tool_calls"].append(
+                {"id": ident, "function": {"name": n, "arguments": "{}"}}
+            )
+            write(path, rec)
+            err = (
+                "<tool_use_error>Error: No such tool available: "
+                + n
+                + "</tool_use_error>"
+            )
+            path = trace / "api-0002.json"
+            rec = json.loads(path.read_text())
+            rec["request"]["messages"].append(
+                {"role": "tool", "tool_call_id": ident, "content": err}
+            )
+            write(path, rec)
+            path = trace / "turn-1.jsonl"
+            events = [json.loads(x) for x in path.read_text().splitlines()]
+            events[-1:-1] = [
+                {
+                    "type": "assistant",
+                    "message": {
+                        "content": [
+                            {"type": "tool_use", "name": n, "id": ident, "input": {}}
+                        ]
+                    },
+                },
+                {
+                    "type": "user",
+                    "message": {
+                        "content": [
+                            {
+                                "type": "tool_result",
+                                "tool_use_id": ident,
+                                "is_error": True,
+                                "content": err,
+                            }
+                        ]
+                    },
+                },
+            ]
+            path.write_text("".join(packed(e) + "\n" for e in events))
+            out = audit(d)
+            self.assertFalse(out["faults"])
+            self.assertEqual(out["windows"][0]["rejections"][0]["tool"], n)
+            events[-2]["message"]["content"][0]["is_error"] = False
+            path.write_text("".join(packed(e) + "\n" for e in events))
+            with self.assertRaisesRegex(ValueError, "Unexpected tool"):
+                audit(d)
+
     def test_valid_and_tampered_wire(self):
         with TemporaryDirectory() as tmp:
             d = Path(tmp)
