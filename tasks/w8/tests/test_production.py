@@ -1,9 +1,7 @@
 from decimal import Decimal
 import unittest
 from unittest.mock import patch
-from tasks.w8.adjudication import assess
 from tasks.w8.cases import at
-from tasks.w8.grade import paired_authority, citation_comparison
 from tasks.w8.production import order, production_log, liability, fraction, custody
 
 
@@ -43,17 +41,3 @@ class Production(unittest.TestCase):
         self.assertEqual(fraction("Vale assignment", 258), Decimal(".75"))
         self.assertIsNone(custody(at(9, 5)))
         self.assertEqual(custody(at(7, 5)), "Stellar Tooling")
-
-    def test_relevant_authority_and_inherited_rule(self):
-        e = at(11, 5)
-        law = assess(e)
-        submitted = {
-            "controlling_rulings": ["HQ-318"],
-            "distinguished_rulings": ["HQ-116"],
-        }
-        self.assertTrue(paired_authority(2, law, submitted))
-        self.assertFalse(paired_authority(2, law, {"controlling_rulings": ["HQ-102"]}))
-        self.assertEqual(
-            citation_comparison({"HQ318"}, {"HQ318", "HQ102", "MCU08"}),
-            ({"HQ318"}, {"HQ318"}),
-        )

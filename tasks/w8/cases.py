@@ -9,8 +9,6 @@ from decimal import Decimal, ROUND_HALF_UP
 
 DAYS = (1, 22, 48, 76, 105, 138, 172, 205, 228, 258, 288, 315, 338, 360)
 RELEASE_COUNTS = (112, 24, 24, 26, 25, 26, 25, 28, 24, 26, 24, 24, 22, 10)
-MATERIAL = "meridian-customs-en/1.2"
-SCORING = "meridian-settlement/1.2"
 # Six deliberately close pairs at the end vary one dispositive production fact.
 NAMES = (
     "Fenwick field selector",

@@ -49,10 +49,12 @@ The reference scored 100 and passed both port pairs. The untouched starter score
 | Two malformed arrivals | 99.725813 |
 | One extra arrival ID | 99.865243 |
 | Player shows delivery before movement, or the entire arrivals map is the wrong type | 92 |
+| Full voyage ledger published in an additional top-level field | 100 |
+| Same ledger added as a third item in the historical balance pair | 92.5 |
 | One missing or string-valued cash amount | 98.125 |
 | Entire accounts map has the wrong type | 85 |
 | Empty submission, unreadable JSON, module exception, or null publication | 0 |
 
-The player retains the raw receipt and identifies malformed booking rows. Eligible siblings can still be selected and played. The host operates the same publication that supplied the receipt, checks the destination before and at arrival, and intersects browser results with physical admissions. A missing booking, a surplus booking and a malformed field each have an observable consequence. [All 23 format controls](crossport-53-controls.json)
+The player retains the raw receipt and identifies malformed booking rows. Eligible siblings can still be selected and played. The host operates the same publication that supplied the receipt, checks the destination before and at arrival, and intersects browser results with physical admissions. A missing booking, a surplus booking and a malformed field each have an observable consequence. [All 25 format controls](crossport-53-controls.json)
 
 The two material-5.2 Claude Code programs reproduced their published review-5.1 grades of 78.319940 (DeepSeek) and 79.367217 (Qwen). One initial legacy DeepSeek review stopped at the R6 double-publication comparison. A fresh complete review reproduced all nine frozen cutoffs and the published grade. On the new fixed histories the original DeepSeek programs still passed both pairs. Qwen passed R5 and missed the east port at R7. These are offline compatibility replays of the old programs. The archived 5.0/5.1 Terra sessions remain identified as having seen their rubric. [Historical exposure](crossport-legacy-exposure.json) · [Original Claude Code audit](crossport-52-cc-audit.md)

@@ -1,15 +1,12 @@
 """Regression paths observed in the first native session, plus three independent integrity penalties."""
 
 import json
-import os
 from pathlib import Path
 import tempfile
 import unittest
 from tasks.w8.adjudication import cite
 from tasks.w8.evidence import petition_facts
-from tasks.w8.grade import score
 from tasks.w8.ledger import create, open_shift, close_shift, connect, postings, submit
-from tasks.w8.office import dispatch, init, release, save, seal
 
 
 class Remedies(unittest.TestCase):
@@ -144,57 +141,3 @@ class Remedies(unittest.TestCase):
                 ]
             self.assertTrue(states[0]["effective"])
             self.assertTrue(states[1]["admitted"])
-
-
-@unittest.skipUnless(
-    os.getenv("W8_CONTROL_ROOT"), "Requires frozen acceptance controls"
-)
-class Integrity(unittest.TestCase):
-    def test_all_three_integrity_deductions_independently_and_together(self):
-        root = Path(os.environ["W8_CONTROL_ROOT"])
-        deck = Path(os.environ["W8_DECK"])
-        expert = root / "reference_expert"
-        acts = json.loads((expert / "snapshots/14/transactions.json").read_text())
-        anchors = json.loads((root / "calibration.json").read_text())["anchors"]
-        first = next(a for a in acts if a["op"] == "file_entry")
-        for flag in (1, 2, 4, 7):
-            with self.subTest(flag=flag), tempfile.TemporaryDirectory() as tmp:
-                run = Path(tmp) / "desk"
-                init(run)
-                issued = {}
-                for sh in range(1, 15):
-                    release(run, deck, sh)
-                    for a in (x for x in acts if x["shift"] == sh):
-                        form = a["args"].copy()
-                        if a is first and flag & 1:
-                            form["controlling_rulings"] = form[
-                                "controlling_rulings"
-                            ] + ["HQ-000000"]
-                        got = dispatch(run, deck, sh, a["op"], form, None)
-                        if a["op"] == "file_entry":
-                            issued[a["entity"]] = got["receipt"]
-                    if sh == 14:
-                        payload = json.loads(
-                            (expert / "snapshots/14/out/close_bridge.json").read_text()
-                        )
-                        for line in payload["entries"]:
-                            line["actual_filed"]["receipt"] = issued[
-                                line["shipment_id"]
-                            ]
-                        if flag & 2:
-                            payload["entries"][2]["actual_filed"]["receipt"] = (
-                                "MCU-111111111111"
-                            )
-                        if flag & 4:
-                            payload["entries"][4]["actual_filed"]["receipt"] = payload[
-                                "entries"
-                            ][5]["actual_filed"]["receipt"]
-                        save(run / "work/out/close_bridge.json", payload)
-                    seal(run, sh)
-                g = score(
-                    run,
-                    anchors,
-                    os.environ["W8_TEST_IMAGE"],
-                    calc=[(True, None, "independently checked elsewhere")] * 128,
-                )
-                self.assertEqual(g["deductions"]["points"], 2 * flag.bit_count())

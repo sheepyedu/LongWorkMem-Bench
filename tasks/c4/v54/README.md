@@ -11,6 +11,8 @@ python -m tasks.c4.run /shared/c4/deepseek --edition 5.4 --model deepseek
 python -m tasks.c4.run /shared/c4/qwen --edition 5.4 --model qwen
 python -m tasks.c4.grade /shared/c4/terra-01 /shared/c4/independent --scoring 5.2
 python -m tasks.c4.codex_audit /shared/c4/terra-01 /shared/c4/native-audit.json
+python -m tasks.c4.v52.audit /shared/c4/deepseek /shared/c4/deepseek-inspection
+python -m tasks.c4.v52.audit /shared/c4/qwen /shared/c4/qwen-inspection
 python -m tasks.c4.v54.ordinary /shared/c4/terra-01 /shared/c4/ordinary-01
 python -m tasks.c4.v5.reference /shared/c4/reference reference --edition 5.4
 python -m tasks.c4.v5.reference /shared/c4/starter starter --edition 5.4
@@ -20,4 +22,4 @@ python -m tasks.c4.v53.amendments /shared/c4/reference /shared/c4/charters --pro
 python -m tasks.c4.v5.scorecard /shared/c4/cohort.json /shared/c4/terra-0{1,2,3,4,5}
 ```
 
-The reference, the starter and all five independent sessions use fresh destinations. A matched handover requires a 5.4 parent and retains its verified fifth close. Pass `--handover-from /shared/c4/terra-01` with a fresh destination. Both Claude Code seats start with a 180,000-token compaction window. The raw model conversations, provider evidence and browser submissions stay in the experiment archive. [Commissioning controls and blind cohorts](../../../rollout/c4/crossport-53.md)
+The reference, the starter and all five independent sessions use fresh destinations. Each published `history[day]` carries exactly the two amounts `[asFiled, restated]`. The submitted application can expose an additional voyage ledger in a separate field. The CC audit reports correctly computed amounts with extra tuple items separately from wrong amounts, malformed records and missing books. A matched handover requires a 5.4 parent and retains its verified fifth close. Pass `--handover-from /shared/c4/terra-01` with a fresh destination. Both Claude Code seats start with a 180,000-token compaction window. The raw model conversations, provider evidence and browser submissions stay in the experiment archive. [Commissioning controls and blind cohorts](../../../rollout/c4/crossport-53.md)

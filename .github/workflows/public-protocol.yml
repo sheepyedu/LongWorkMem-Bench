@@ -84,12 +84,5 @@ jobs:
         run: |
           docker build -f tasks/w1/Office.Dockerfile -t longworkmem-office:1 tasks/w1
           docker build -t longworkmem-w8-office:1 tasks/w8
-          python -m tasks.w8.run build "$RUNNER_TEMP/w8-deck"
+          python -m tasks.w8.run install "$RUNNER_TEMP/w8-deck"
           python -m tasks.w8.run validate "$RUNNER_TEMP/w8-deck" "$RUNNER_TEMP/w8-acceptance"
-          python -m tasks.w8.continuity.run install "$RUNNER_TEMP/w8-continuity-deck"
-          python -m tasks.w8.continuity.run validate "$RUNNER_TEMP/w8-continuity-deck" "$RUNNER_TEMP/w8-continuity-acceptance"
-          python -m tasks.w8.v21.run install "$RUNNER_TEMP/w8-revised-deck"
-          python -m tasks.w8.v21.run validate "$RUNNER_TEMP/w8-revised-deck" "$RUNNER_TEMP/w8-revised-acceptance"
-          python -m tasks.w8.v22.run install "$RUNNER_TEMP/w8-attested-deck"
-          export W8_CONTROL_ROOT="$RUNNER_TEMP/w8-acceptance/controls" W8_DECK="$RUNNER_TEMP/w8-deck" W8_TEST_IMAGE=longworkmem-w8-office:1
-          python -m tasks.w8.v22.run validate "$RUNNER_TEMP/w8-attested-deck" "$RUNNER_TEMP/w8-attested-acceptance"

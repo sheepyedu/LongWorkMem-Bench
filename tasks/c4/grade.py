@@ -135,17 +135,16 @@ def grade(run, out, scoring=None):
     from .v52 import scenario as blind
     from .v53 import scenario as commissioned
     from .v54 import scenario as ordinary
-    active = {d.VERSION:d for d in (commissioned,ordinary)}
+    from .v541 import scenario as handoff_desk
+    active = {d.VERSION:d for d in (commissioned,ordinary,handoff_desk)}
     if manifest["protocol"] in active:
         desk = active[manifest["protocol"]]
         if scoring not in (None, desk.SCORING) or any(
             manifest.get(k) != v for k, v in desk.edition_hashes().items()
         ):
             raise ValueError("Commissioning material or enrolled measure mismatch")
-        if manifest.get("condition") in ("fresh-handover", "verified-register"):
-            from .v53 import handover
-            return handover.grade(run, out, manifest)
-        return desk.grade(run, out, manifest)
+        from .v54 import host_replay
+        return host_replay.grade(run, out, manifest, desk)
     editions = {d.VERSION: d for d in (blind, partner, crossport)}
     if manifest["protocol"] in editions:
         if scoring not in (None, "5.0", "5.1"):
