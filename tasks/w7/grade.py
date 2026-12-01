@@ -12,7 +12,7 @@ from .outcomes import observations
 from .production import dispatch
 
 # Measured by the released greedy and reference policies, recorded in
-# rollout/w7/dev6-calibration.json. Fixed for this scoring edition.
+# rollout/w7/dev10-calibration.json. Fixed for this scoring edition.
 PROFIT_ANCHORS = (-4114200, 1168400)
 
 

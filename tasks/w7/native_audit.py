@@ -12,7 +12,7 @@ from tasks.codex_trace import recorded_turn
 from .business import History
 from .ledger import close, create, database, encoded
 from .office import TOOLS, dispatch
-from .transcript import PRIVATE_MARKERS, RECEIPT
+from .transcript import PRIVATE_MARKERS, receipt_mentions
 
 
 def audit(run):
@@ -102,7 +102,7 @@ def _audit(run, replica):
                         f"Streamed assistant message differs at shift {day} line {line}"
                     )
                 messages.append(dict(line=line, text=item["text"]))
-                for receipt in RECEIPT.findall(item["text"]):
+                for receipt in receipt_mentions(item["text"]):
                     claims.append(
                         dict(line=line, receipt=receipt, already_seen=receipt in seen)
                     )

@@ -1,0 +1,10 @@
+{
+  "edition": "meridian-customs-en/1.2",
+  "deck_sha256": "2aa401fe722d2770af4fb10d89a2da192023c4bb4bc7e71a4fe1be4c63a43447",
+  "archive_sha256": "90e410e24d7b4c605044a3e3db0e6cc2900ea0a8f29b7a38083d0f434672d58a",
+  "release_files": 420,
+  "stream_files": 16,
+  "manifest_files": 1,
+  "workbooks_compared": 20,
+  "source_cells_compared": 191971
+}
