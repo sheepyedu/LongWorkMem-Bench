@@ -10,6 +10,8 @@
 | W7 | 17217/A, development contract dev8 | Twelve weekly cuts, borrowed originals, three limited query services, posted settlements and a reactive workbook. |
 | C1 | 17217/A, level 3, seven shifts | Submitted code, signed outputs, deterministic new inputs and reruns in Docker |
 | C3 | liander-shear-2024-A, ten shifts | Independently retrained forecasts, dated routing and meter eligibility, accepted receipts and two re-executed releases |
+| C4 Crossport | 17217/A, crossport-5.0, nine deadlines | Two persistent customer histories, sealed pre-weather charters, four branch deliveries per account, actual cash postings, custody, voyage player and archived balances. [Protocol](../tasks/c4/v5/) |
+| C4 Harbor Watch | 17217/A, tideport-4.0, nine releases | Multi-client browser dispatch, immutable partner books and sealed cross-edition replay. [Protocol](../tasks/c4/v4/) |
 | C4 | 17217/A, tideport-1.0, nine releases | Frozen browser clients, playable deliveries, touch/keyboard checks and cross-release archives |
 | C5 | North Quay, nightline-1.0, eight shifts | Frozen query entry point, scoped transfer rules, accepted release receipts and historical kiosk queries |
 | C6 | HarborStore, 17217/A, ten shifts | Frozen Rust appliance and disk, recorded byte-device operations, concurrent clients, constrained load, physical backups and target-LSN recovery |

@@ -130,6 +130,11 @@ def recover_capture(review, target, tree, name, turn):
 
 def grade(run, out, scoring=None):
     manifest = json.loads((run / "manifest.json").read_text())
+    from .v5 import replay as crossport
+    if manifest["protocol"] == crossport.VERSION:
+        if scoring not in (None, "5.0"):
+            raise ValueError("Crossport requires score edition 5.0")
+        return crossport.grade(run, out, manifest)
     from .v2 import scenario as dispatch
 
     from .v2 import multiport
@@ -282,7 +287,7 @@ if __name__ == "__main__":
     p.add_argument("run", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument(
-        "--scoring", choices=["1.0", "1.1", *DISPATCH_REVIEWS]
+        "--scoring", choices=["1.0", "1.1", *DISPATCH_REVIEWS, "5.0"]
     )
     a = p.parse_args()
     print(json.dumps(grade(a.run.resolve(), a.out.resolve(), a.scoring), indent=2))

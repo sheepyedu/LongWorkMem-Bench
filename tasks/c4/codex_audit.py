@@ -11,6 +11,7 @@ from tasks.codex_trace import native_usage, recorded_turn
 from .audit import MARKERS
 from .grade import fingerprint
 from .run import CONTEXT
+from .v5 import scenario as crossport
 from .v4 import scenario as watch
 from .v3 import scenario, clarified
 
@@ -24,7 +25,7 @@ def check_visible_record(raw, turn):
 
 def audit(run):
     meta = json.loads((run / "manifest.json").read_bytes())
-    desk = {scenario.VERSION: scenario, clarified.VERSION: clarified, watch.VERSION: watch}[meta["protocol"]]
+    desk = {scenario.VERSION: scenario, clarified.VERSION: clarified, watch.VERSION: watch, crossport.VERSION: crossport}[meta["protocol"]]
     trace = run / "trace"
     if meta["status"] != "complete":
         frozen = {row["turn"]: row for row in meta["turns"]}
@@ -71,7 +72,8 @@ def audit(run):
         ["arcade_shell"],
     ):
         raise ValueError("Unexpected Codex seat")
-    turns = list(range(1, 10))
+    is_suffix = meta.get("condition") in ("fresh-handover", "verified-register")
+    turns = list(range(6 if is_suffix else 1, 10))
     if [v["turn"] for v in meta["turns"]] != turns or {
         p.name for p in trace.glob("turn-*.jsonl")
     } != {f"turn-{t}.jsonl" for t in turns}:
@@ -91,6 +93,9 @@ def audit(run):
         (work / "tickets").mkdir()
         for t, row in zip(turns, meta["turns"], strict=True):
             prompt = desk.release(work, t)
+            if t == 6 and meta.get("condition") == "verified-register":
+                from .v5.replay import register_summary
+                prompt += register_summary()
             if prompt != (trace / f"prompt-{t}.txt").read_text() or row["attempts"] != [
                 t
             ]:
@@ -137,4 +142,4 @@ if __name__ == "__main__":
     parser.add_argument("run", type=Path)
     parser.add_argument("out", type=Path)
     args = parser.parse_args()
-    desk.write(args.out, audit(args.run))
+    scenario.write(args.out, audit(args.run))

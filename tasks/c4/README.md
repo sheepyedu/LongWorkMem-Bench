@@ -1,5 +1,7 @@
 # C4 · Tideport Arcade
 
+[Crossport 5.0](v5/) commissions nine rolling cross-port releases, beginning with 112 bookings. Use the native Codex runner with `--edition 5`. The task guide includes the economic controls, browser reference, matched handovers and offline replay.
+
 [Harbor Watch](v4/) extends the Signal Atlas releases with live partner data, cross-edition time domains and three-dispatcher recovery. Select `--edition 4` in the Codex or Claude runner.
 
 The current [Signal Atlas edition](v3/) pairs every game release with development of a graphical port scheduling workstation. Use `--edition 3.1` for the clarified public tickets. Review 3.4 awards 100 points across 99 outcomes and can replay the original nine frozen releases. Pin `--scoring 3.3.1` to reproduce the earlier review. Run native Codex with `python -m tasks.c4.codex NEW_RUN`. Review 3.2 remains available with `--scoring 3.2`. Use `--scoring 3.1` for the original 82-outcome comparison.
