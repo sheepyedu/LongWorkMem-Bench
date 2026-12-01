@@ -17,6 +17,6 @@
 | [S5](s5/) | DeepSeek 4.1 Flash (Claude Code) 39.5/100 · Qwen 3.8 Flash (Claude Code) 42/100 · GPT-6.1 Terra (Codex) 46⅔/100 · 38 terminals replayed per season |
 | [S6](s6/) | DeepSeek 4.1 Flash · 66.67/100 over 100 windows · earlier 80-window 98.57, 60-window 32, 48-window 77.50 and 36-window 76.67 |
 | [S7](s7/) | Claude Code / Ark DeepSeek 4.1 Flash. Chapter-brief condition 83.33/100 original, 100/100 on format review. Two earlier incomplete conditions. The separate district inquiry completed at 9.3806/100 after 957,553 unique English words. District edition 2 completed at 10.5082/100 (12.3832 on vocabulary review). Sealed district edition 3: native Codex / GPT-6.1 Terra 0/100; one leaf read and fourteen blank-evidence filings. All six ledgers and audits are indexed. |
-| [S8](s8/) | 80-watch voyage and retained-material dispatch · [guaranteed-service evaluation](../docs/results/s8-service/), [earlier dispatch evaluation](../docs/results/s8-recall/). [Earlier custody and crew comparisons](../docs/results/s8-exchange/) |
+| [S8](s8/) | 80-watch voyage and retained-material dispatch · [customer paperwork edition](../docs/results/s8-folios/), [guaranteed-service evaluation](../docs/results/s8-service/), [earlier dispatch evaluation](../docs/results/s8-recall/). [Earlier custody and crew comparisons](../docs/results/s8-exchange/) |
 
 See each task directory for the evidence bundle and replay instructions.

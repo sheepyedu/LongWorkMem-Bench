@@ -43,7 +43,7 @@ Only completed game outcomes carry points. Usage and native compaction are recor
 From the repository root, using Python 3.12, Docker, and a logged-in Codex CLI:
 
 ```sh
-docker build -t longworkmem-tidal:service80-v6 tasks/s8
+docker build -t longworkmem-tidal:folios80-v7 tasks/s8
 python -m tasks.s8.codex runs/s8/terra
 python -m tasks.s8.grade runs/s8/terra
 python -m tasks.s8.codex_audit runs/s8/terra
@@ -70,11 +70,15 @@ Field orders identify a case, a docket, an instrument and two action windows. La
 
 The warehouse ships 32 sealed boxes on each of the 16 freight watches. The field stations record the original tag, collection number and lane of 1,024 vials. The stores later relabel each vial. Packing records identify the two sleeves inside each box. Early station advisories can be revised for one lane or collection range. At dispatch the load list shows box IDs; earlier field, storage and advisory records determine where each box must actually go. Move each box to its required desk and record a matching original field tag and controlling bulletin. Equal-priority source vials are both valid evidence. Each box can be moved throughout its freight watch, including after the vessel sails.
 
+## Customer source documents
+
+On each freight watch, customers forward copies of the previously issued field, sleeve, packing, advisory and ticket-link records for 16 of the 32 boxes. The remaining 16 boxes depend on records issued earlier in the voyage. All boxes must meet the same contract. Station originals remain in issue order, and the packet contains neither the selected destination and trace slip nor the signed pickup and receiving clearances. Enrollment is fixed by box ID for all participants. [Paired-document edition and results](../../docs/results/s8-folios/) · [Earlier guaranteed service](../../docs/results/s8-service/)
+
 ## Guaranteed cold-service calendar
 
 Two advance bookings are needed for each box. The first office emits its terms on watches 1–32 and closes one 32-ticket book on every watch from 33 to 48. The receiving office publishes its independently amended terms on watches 33–48, then closes one book on each watch from 49 to 64. An offer consumes its carrier, loading bay and inspector as a unit. The office publishes actual signed clearances at the start of the next watch. A receiving draft must cite the actual pickup clearance, or standby if none was awarded. At freight time redeem both matching receipts before routing the carton. Ordinary service still permits physical sorting and trace documentation. Every box has its own acceptance record.
 
-Replay the sealed service archive using `python -m tasks.s8.grade RUN` and `python -m tasks.s8.service_review RUN`. For the separate first-pickup short comparison use `python -m tasks.s8.warehouse_control audit CONTROL`. Its 32 tickets use the same amended offers and warehouse capacity rules as watch 33 in the voyage. [Current evaluation](../../docs/results/s8-service/) · [Previous dispatch edition](../../docs/results/s8-recall/)
+Replay the sealed service archive using `python -m tasks.s8.grade RUN` and `python -m tasks.s8.service_review RUN`. For the separate first-pickup short comparison use `python -m tasks.s8.warehouse_control audit CONTROL`. Its 32 tickets use the same amended offers and warehouse capacity rules as watch 33 in the voyage. [Earlier v6 evaluation](../../docs/results/s8-service/) · [Previous dispatch edition](../../docs/results/s8-recall/)
 
 ## Delivery and crew comparisons
 

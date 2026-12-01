@@ -1,5 +1,7 @@
 # S8 · Tidal Atlas
 
+Edition 7 keeps the v6 delivery contracts and points and gives half of each load duplicate customer source documents at dispatch. [80-watch native archive](folios-80/) · [results for the two customer cohorts](../../docs/results/s8-folios/)
+
 Edition 6 adds two independent advance reservations to every customer carton. [Full voyage and first-book control](service-80/) · [business outcomes and replay](../../docs/results/s8-service/)
 
 Edition 5 adds 512 independently routed warehouse boxes to the same voyage. [Full native voyage and first-load control](recall-80/) [Evaluation](../../docs/results/s8-recall/) · [frozen v5 environment](https://github.com/sheepyedu/LongWorkMem-Bench/tree/801a93e/tasks/s8)
