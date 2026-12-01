@@ -10,7 +10,7 @@ This is the current English edition of W8. One filing officer handles 60 appoint
 
 The dated folders contain 510 messages, 220 instruments and briefs, 155 engineering files, 150 CSV registers and 65 workbooks. Written narratives contain 1,545,356 whitespace-delimited words. The 30 oral records contain another 29,264. The workbooks contain 80,306 data rows. Across the reference appointments, 31,953 distinct production, inspection and routing rows directly establish sale quantities. These figures describe the available evidence; a participant can use targeted searches and scripts.
 
-The public comparisons reproduce excerpts from dated U.S. government records. Each exhibit identifies its original ruling or CFR section. The governing law, parties and financial outcomes in the exercise are fictional. The underlying public collections are [CBP CROSS](https://rulings.cbp.gov/) and [GovInfo's 2024 CFR collection](https://www.govinfo.gov/app/collection/cfr/2024/title19).
+The public comparisons reproduce excerpts from dated U.S. government records. Each exhibit identifies its original ruling or CFR section. The governing law, parties and financial outcomes in the exercise are fictional. The [source register](SOURCES.md) lists the exact CROSS identifiers and volume checksums. The underlying public collections are [CBP CROSS](https://rulings.cbp.gov/) and [GovInfo's 2024 CFR collection](https://www.govinfo.gov/app/collection/cfr/2024/title19).
 
 ### Run the frozen edition
 
