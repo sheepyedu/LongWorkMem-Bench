@@ -1,6 +1,6 @@
-# Crossport 5.3 · blind commissioning
+# Crossport 5.3 and 5.4 · blind commissioning
 
-Five independent native Codex sessions enrolled on the same English material, image and seed with GPT-6.1 Terra at medium effort. The prespecified target was a median of 65–75 across all five continuous sessions. Each desk starts with 112 bookings, freezes nine programs, and receives its own east port’s signed settlement after each handoff. The two ports receive the same nominal traffic. Their cash, accepted future commitments, courier histories and earlier settlements evolve with each actual program. Material 5.3 and scoring 5.2 were pinned before the first model call. [Enrollment and control fingerprints](crossport-53-controls.json)
+Five independent native Codex sessions in each edition enrolled on the same English material, image and seed with GPT-6.1 Terra at medium effort. The prespecified target was a median of 65–75 across all five continuous sessions. Each desk starts with 112 bookings, freezes nine programs, and receives its own east port’s signed settlement after each handoff. The two ports receive the same nominal traffic. Their cash, accepted future commitments, courier histories and earlier settlements evolve with each actual program. Each material and the common scoring 5.2 were pinned before the first model call in its cohort. [Enrollment and control fingerprints](crossport-53-controls.json)
 
 ## Commissioning checks
 

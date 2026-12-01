@@ -97,7 +97,7 @@ def checkpoint(run, t, image, states, out):
         k
         for k, v in branch["accounts"].items()
         if not isinstance(declared, dict)
-        or type(declared.get(k)) != int
+        or type(declared.get(k)) is not int
         or declared[k] != v
     ]
     advice = dict(

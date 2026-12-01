@@ -1,6 +1,6 @@
 # C4 · Tideport Arcade
 
-Use the [Crossport 5.3 commissioning desk](v53/) for new Terra/Codex and Claude Code trials. Its nine signed releases cover 112–496 booking IDs. The scorecard records the two opposing-port decisions alongside the total.
+Use the [Crossport 5.4 commissioning desk](v54/) for new Terra/Codex and Claude Code trials. Its nine signed releases cover 112–496 booking IDs. The scorecard records the two opposing-port decisions alongside the total.
 
 The archived [Crossport 5.2 blind desk](v52/) ran with native Claude Code using DeepSeek Flash or local Qwen Flash. Both receive one English work order per cutoff. [Claude Code audit and frozen scores](../../rollout/c4/crossport-52-cc-audit.md)
 

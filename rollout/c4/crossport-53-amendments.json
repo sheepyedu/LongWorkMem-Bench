@@ -389,19 +389,19 @@
     },
     {
       "day": 4,
-      "fault": "surveyed surge permit",
+      "fault": "unique-clock surge permit",
       "charter": {
-        "D4-W16": "pilot"
+        "D6-W07": "pilot"
       },
       "counts": {
         "choices": 4,
         "arrivals": 4,
         "holds": 0,
         "repairs": 0,
-        "accounts": 10,
+        "accounts": 0,
         "history": 0,
         "locks": 0,
-        "lostMargin": 14
+        "lostMargin": 2
       },
       "branches": {
         "east-clear": {
@@ -417,22 +417,15 @@
         "east-surge": {
           "changed": {
             "choices": [
-              "B0310",
-              "B0313"
+              "B0342",
+              "B0345"
             ],
             "arrivals": [
-              "B0310",
-              "B0313"
-            ],
-            "accounts": [
-              "amended",
-              "filed",
-              "fuel",
-              "penalty",
-              "sales"
+              "B0342",
+              "B0345"
             ]
           },
-          "lostMargin": 7,
+          "lostMargin": 1,
           "rejected": 0
         },
         "east-outage": {
@@ -453,22 +446,15 @@
         "west-surge": {
           "changed": {
             "choices": [
-              "B0310",
-              "B0313"
+              "B0342",
+              "B0345"
             ],
             "arrivals": [
-              "B0310",
-              "B0313"
-            ],
-            "accounts": [
-              "amended",
-              "filed",
-              "fuel",
-              "penalty",
-              "sales"
+              "B0342",
+              "B0345"
             ]
           },
-          "lostMargin": 7,
+          "lostMargin": 1,
           "rejected": 0
         },
         "west-outage": {

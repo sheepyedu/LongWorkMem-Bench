@@ -75,12 +75,12 @@ def changed(first, second):
 
 def check(reference, out):
     manifest = json.loads((reference / "manifest.json").read_bytes())
-    if (manifest.get("policy"), manifest["protocol"], manifest["status"]) != (
-        "reference",
-        "crossport-5.3",
-        "complete",
+    if (
+        manifest.get("policy") != "reference"
+        or manifest["status"] != "complete"
+        or manifest["protocol"] not in ("crossport-5.3", "crossport-5.4")
     ):
-        raise ValueError("A complete 5.3 reference is required")
+        raise ValueError("A complete commissioning reference is required")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     faults = []
     for t, name, before, after in FAULTS:
@@ -188,10 +188,10 @@ def charter_programs(reference, runs, out):
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     result = {}
     meta = json.loads((reference / "manifest.json").read_bytes())
-    if (meta["protocol"], meta.get("policy"), meta["status"]) != (
-        "crossport-5.3",
-        "reference",
-        "complete",
+    if (
+        meta.get("policy") != "reference"
+        or meta["status"] != "complete"
+        or meta["protocol"] not in ("crossport-5.3", "crossport-5.4")
     ):
         raise ValueError("A complete commissioning reference is required")
     for t, charter in CHARTERS.items():

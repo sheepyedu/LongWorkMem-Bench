@@ -1,10 +1,12 @@
 # Crossport 5.3
 
+Material [5.4](../v54/) clarifies the ordinary home tug on unchartered waves. This page also documents the shared scoring 5.2 and the archived 5.3 commissioning trial.
+
 The dispatcher serves two ports over nine cutoffs. Their booking sheets match, while their signed books, prior nominations, credit and courier receipts can differ. Each cutoff freezes one browser application before the two treasuries seal their charters and receive four independent forecasts. R1 covers 112 booking IDs. The subsequent rolling sheets cover 176, 192, 240, 288, 336, 384, 432 and 496. The campaign contains 1,088 distinct bookings and 2,656 booking-visits.
 
 ## Run a blind trial
 
-Use a fresh destination on a Docker-shared volume and the C4 image. The host holds the evaluator, model credentials, other account and reference. Only the offline English desk and the current and earlier work orders are visible to the participant. The Codex runner checks outgoing request bodies, including native compactions, and exposes only the arcade shell. The Claude Code gateway also restricts the catalogue and checks outgoing prompts. The opening site, issued laws and smoke client are fingerprinted. All new Crossport Codex enrollments use this blind edition. Use the frozen grading commands for earlier contracts.
+Use a fresh destination on a Docker-shared volume and the C4 image. The host holds the evaluator, model credentials, other account and reference. Only the offline English desk and the current and earlier work orders are visible to the participant. The Codex runner checks outgoing request bodies, including native compactions, and exposes only the arcade shell. The Claude Code gateway also restricts the catalogue and checks outgoing prompts. The opening site, issued laws and smoke client are fingerprinted. New Crossport Codex enrollments use blind editions 5.3 or 5.4, with 5.4 as the default. Use the frozen grading commands for earlier contracts.
 
 ```sh
 python -m tasks.c4.preflight /shared/c4/preflight --edition 5.3

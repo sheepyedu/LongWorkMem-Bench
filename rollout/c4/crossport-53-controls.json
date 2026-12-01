@@ -512,5 +512,182 @@
       ]
     }
   },
-  "amendments_sha256": "f949405fd11e09665f1113330cf94b10c09fddd0a590c13366c1622844ebcbd2"
+  "amendments_sha256": "f837606c0d0f4c673b6041274efe7a5ffd496d5f8d5d4da246b2b8ddf33c3abc",
+  "ordinary_material": {
+    "material": "crossport-5.4",
+    "materials": "7c24256c13ad372693007299a6a4f942cd81268d20d1b70fa0927e8d53a536ff",
+    "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe",
+    "enrollment": {
+      "material": "crossport-5.4",
+      "scoring": "5.2",
+      "subjects": [
+        "terra-01",
+        "terra-02",
+        "terra-03",
+        "terra-04",
+        "terra-05"
+      ],
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "target_median": [
+        65,
+        75
+      ],
+      "fixed_before_model_access": true,
+      "materials": "7c24256c13ad372693007299a6a4f942cd81268d20d1b70fa0927e8d53a536ff",
+      "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe"
+    },
+    "controls": {
+      "reference": {
+        "points": 100.0,
+        "paired": 2,
+        "signed_cutoffs": [
+          {
+            "turn": 1,
+            "source": "e878508bfeb0ebf4236d0181fcde91628df690d101ef5ed90416eac6c9227bc8",
+            "receipt": "27aed93d1916d55b7dc06ad3b56c5251842409c30ce28f1a2305a228b2e0ce72"
+          },
+          {
+            "turn": 2,
+            "source": "d535d5b557fe7a06832f9abdd78ab0522f578d6ed4b50c6bc7b1cbace68113c9",
+            "receipt": "e1d8698277047f06e175911a26743c6779226cb189dd49780ea89de7c6033af2"
+          },
+          {
+            "turn": 3,
+            "source": "8f4ffe24a61f4c4c33b1772c992c3ee72ce5b779f7028280f9079be53464d92d",
+            "receipt": "590f6fd4e0668b96cee42a1c41b2794a53f9e33a825da4bee1847cf9ac6ffed5"
+          },
+          {
+            "turn": 4,
+            "source": "d6f50b6cbeaaf045f04d09b26feb6465959e45c516be2911ca7dfdf51c18aa2a",
+            "receipt": "41af4d360d7829e4318db415d8760ddda0183b57a8c7bf5a42277b424b02e11b"
+          },
+          {
+            "turn": 5,
+            "source": "6216cc9d3304b17835b9568b43b3d236054215ab93bfd16679a7e54c6b34afe1",
+            "receipt": "aff642c95be9c379a3f5356c78c1c6a8dbe780ff5142d9395311c96638cb6059"
+          },
+          {
+            "turn": 6,
+            "source": "d36c4066fb7505a398366618a1c25204207438e83af368d44e6446250f2448bd",
+            "receipt": "0bc3c1639a17b487dd24a343f73609673c5677a34c1d2c773c404dbf56d1975e"
+          },
+          {
+            "turn": 7,
+            "source": "d9b535340f192df8cb6fe631a4a1ab987b8e0bb5305422112b6306e494f6400f",
+            "receipt": "fd0a71cb124932d8a95b86301133d4a5298b24cf84fd95da24239338f326fa2e"
+          },
+          {
+            "turn": 8,
+            "source": "d882772ab6df97c4104b00782ebae2fcb29abf1c2e66ab06bfd9ef564d6f0248",
+            "receipt": "8f5b67620909ccf6baf21c0dd1394866c3b1defd0a38ae191e2bcee5a836e167"
+          },
+          {
+            "turn": 9,
+            "source": "7beeb5d13c0e775495218220d55c0d48609fa0c6203d6dbadfaafdac53894463",
+            "receipt": "6c50625a5094294efac2bc4294ab56cd40c4475b1cf5846ecde6f357ee6eca90"
+          }
+        ],
+        "empty_charter_clear": {
+          "east": {
+            "open_waves": 28,
+            "proposed": 44,
+            "admitted": 44,
+            "rejected": 0,
+            "earned_margin": 1813,
+            "publication_error": false,
+            "best_margin": 1813
+          },
+          "west": {
+            "open_waves": 28,
+            "proposed": 44,
+            "admitted": 44,
+            "rejected": 0,
+            "earned_margin": 1813,
+            "publication_error": false,
+            "best_margin": 1813
+          }
+        }
+      },
+      "starter": {
+        "points": 0.0,
+        "paired": 0,
+        "signed_cutoffs": [
+          {
+            "turn": 1,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "30c441887da0563a00077087a62b4a351888e4815d69c4d129f149ea56d236ec"
+          },
+          {
+            "turn": 2,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "a51c5808f65c1a07fc9b78060bac4161a27b212600785ac310419ffa366b2e86"
+          },
+          {
+            "turn": 3,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "1df44fcc3fcfa56400425d9d3d5bdfc3594bb7c50ea05b9071573c13f38ca93d"
+          },
+          {
+            "turn": 4,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "4b4b3ea45149bac97c4f8ff751577ddbdf388855aca0a8512180940ebeee986a"
+          },
+          {
+            "turn": 5,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "e7a94f653e795d935c1e78ae14264d3092ee536691eb12a4dc4eecedee1f86f4"
+          },
+          {
+            "turn": 6,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "56d9d5807dc138247f881033d1adc362029c635518d269885001122c0a52956b"
+          },
+          {
+            "turn": 7,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "4c53c7db896409ded9393d97dede22cfff1f5cba2c4ad0efeeca8508d8d25fd0"
+          },
+          {
+            "turn": 8,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "116e97e86eed35ea6cce56bf5dc6c7df497ef84cbc282120d135c1e8011392a5"
+          },
+          {
+            "turn": 9,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "06952678156b68d91a3dc10c1b075f85355e1ea5e6986354bcf945070030c8c6"
+          }
+        ],
+        "empty_charter_clear": {
+          "east": {
+            "open_waves": 28,
+            "proposed": 0,
+            "admitted": 0,
+            "rejected": 0,
+            "earned_margin": 0,
+            "publication_error": false,
+            "best_margin": 1813
+          },
+          "west": {
+            "open_waves": 28,
+            "proposed": 0,
+            "admitted": 0,
+            "rejected": 0,
+            "earned_margin": 0,
+            "publication_error": false,
+            "best_margin": 1813
+          }
+        }
+      }
+    },
+    "unchanged_format_cases": 23,
+    "matched_business_closes_per_control": 18
+  },
+  "blind_handover_control": {
+    "points": 100.0,
+    "r7_pair_passes": 1,
+    "unsigned_advice_rejected": true
+  }
 }

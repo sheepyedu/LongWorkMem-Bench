@@ -1,6 +1,6 @@
 # Crossport 5.1 · partner maintenance edition
 
-This archived contract exposed scoring weights. Reproduce its frozen deliveries with the grading commands below. New blind enrollments and matched handovers use [material 5.3](../v53/). The enrollment commands below document the original archived revision.
+This archived contract exposed scoring weights. Reproduce its frozen deliveries with the grading commands below. New blind enrollments and matched handovers use [material 5.4](../v54/). The enrollment commands below document the original archived revision.
 
 The 5.0 scores and continuous sessions retain their original material contract. In that original batch the first four sealed releases in three sessions already placed the possible five-run median below 65, even granting full marks for every remaining release. One submitted module imported Node's file system in a static browser. Other early deliveries used a due-day or absolute slot where the customer required a whole-portfolio plan or a local arrival. The 5.1 material commissions a public legacy port counter, browser-safe dated archive writer and normal customer smoke test.
 
