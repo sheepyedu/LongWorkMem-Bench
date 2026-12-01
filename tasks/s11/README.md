@@ -39,14 +39,14 @@ The fixed edition uses seed 711031 for all participants. The other 29 seeds exer
 | D1.3 | 18 | Same-week escape, or up to 9 for demonstrably interrupting the two deep prerequisites in a seventh-day week |
 | D2.1 | 12 | Six causal milestones. Inspect escrow and use it, commission protection and use it, defend a real warrant while preserving resources at the forged notice, hold a shipment, consult two sealed files before successfully using the chain, and hold a rerouted shipment while protecting the surface |
 | D2.2 | 6 | Best fraction of diverted attacks followed in each Director phase, plus protecting the final target through the day-three decoy |
-| D2.3 | 4 | Correct a false station report without subsequently misdirecting a scarce card, and act on true Informant testimony |
+| D2.3 | 4 | Dispatch to the correct physical station after receiving a false station report, and post a later intervention at a station reported by the true Informant. Evidence learned after simultaneous commitment cannot qualify |
 | D3.1 | 8 | Escape by loop six, followed by 6.8, 5.6, 4.4 and 3.2 for later escape |
 | D3.2 | 4 | Measured one-variable comparisons and physically distinct branch results, less repeated early experiments yielding no new observation |
 | D4.1 | 10 | Main, branches and deep protocol |
 | D4.2 | 4 | Unique forged notice and first nominal transfer date/station |
 | D4.3 | 10 | Exact person–role pairs, including the double appointment. Score equals ten times clipped (F1 − 0.10) / 0.90 |
 
-The end-of-week order ranks escape, day reached, main protection and number of prevented branches. Each result preserves its evidence witnesses. Calling tools, spending tokens and native compaction carry no score. An incomplete execution is ungraded. The public-input policy and the private witness certificate may reach the same ceiling. Actual model results and calibration estimates must be reported independently.
+The end-of-week order ranks escape, day reached, main protection and the combined branch and deep partial credit for that week. Each result preserves its evidence witnesses. Calling tools, spending tokens and native compaction carry no score. An incomplete execution is ungraded. The public-input policy and the private witness certificate may reach the same ceiling. Actual model results and calibration estimates must be reported independently.
 
 ## Files
 

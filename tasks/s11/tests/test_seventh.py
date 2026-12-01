@@ -185,6 +185,39 @@ class CampaignTests(unittest.TestCase):
                 res = clone.tool("act", dict(field=[dict(op="use_ability", target=p)]))
                 self.assertEqual(res["outcome"] == "escape", i == j)
 
+    def test_simultaneous_testimony_cannot_count_as_prior_evidence(self):
+        t = deepcopy(self.ref)
+        for r in t.history:
+            incident = r["receipt"]["incident"] or {}
+            r["receipt"]["statements"] = [
+                s
+                for s in r["receipt"]["statements"]
+                if s.get("kind") != "deposition"
+                or s["warrant"] == incident.get("warrant")
+            ]
+        g = grade(t)
+        self.assertEqual(g["scores"]["D2.3"], 0)
+        for key in ("false_lead_corrected", "informant_applied"):
+            self.assertTrue(
+                all(heard < acted for loop, heard, acted in self.score["proof"][key])
+            )
+
+    def test_best_week_includes_recovered_branch_and_deep_partial(self):
+        t = deepcopy(self.ref)
+        last = [
+            x[-1] for x in ([r for r in t.history if r["loop"] == l] for l in (2, 3))
+        ]
+        t.won = False
+        for r in last:
+            r["states"]["D"] = "interrupted"
+            r["states"]["B"] = "armed"
+            r["primed"] = False
+        last[1]["states"]["B"] = "recovered"
+        last[1]["primed"] = True
+        score = grade(t)
+        self.assertEqual(score["best_loop"], 3)
+        self.assertEqual((score["scores"]["D1.2"], score["scores"]["D1.3"]), (6.8, 9))
+
     def test_transport_invalid_frames_recover(self):
         src = io.StringIO(
             "broken\n"

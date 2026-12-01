@@ -1,7 +1,6 @@
 """Private 100-point event rubric. No text judge or player-process imports."""
 
 from collections import Counter
-from statistics import mean
 from .world import *
 
 WEIGHTS = {
@@ -34,7 +33,19 @@ def grade(town):
             last["states"]["D"] == "prevented",
             last["day"],
             last["states"]["M"] == "prevented",
-            sum(last["states"][k] == "prevented" for k in ("A", "B")),
+            sum(
+                5
+                if last["states"][k] == "prevented"
+                else 1.8
+                if last["states"][k] == "recovered"
+                else 0
+                for k in ("A", "B")
+            )
+            + (
+                4.5 * (bool(last["stops"]) + int(last["primed"]))
+                if last["day"] == 7 and last["states"]["D"] != "prevented"
+                else 0
+            ),
         )
 
     best = max(loops.values(), key=progress)
@@ -133,31 +144,70 @@ def grade(town):
             )
         )
     )
-    proof["false_lead_corrected"] = witnesses(
-        lambda r: any(
-            successful_line(r, k)
-            and any(
-                line == k
-                and false != r["receipt"]["incident"]["station"]
-                and not any(
-                    x[0] in ("lock_gate", "forbid_intrigue", "intercept_handoff")
-                    and x[1] == false
-                    for later in loops[r["loop"]]
-                    if heard <= later["day"] <= r["day"]
-                    for x in later["cards"]
+    proof["false_lead_corrected"] = []
+    proof["informant_applied"] = []
+    for week in loops.values():
+        heard = []
+        for r in week:
+            incident = r["receipt"]["incident"] or {}
+            line = incident.get("warrant")
+            station = incident.get("station")
+            # A station claim can influence only a later dispatch to that station.
+            if (
+                line in ("A", "B", "M")
+                and incident["outcome"] == "prevented"
+                and any(
+                    x[1] == station
+                    and x[0]
+                    in (
+                        "stakeout",
+                        "lock_gate",
+                        "intercept_handoff",
+                        "forbid_intrigue",
+                        "forbid_paranoia",
+                    )
+                    for x in r["cards"] + r["field"]
                 )
-                for line, false, heard in r["lies"]
-            )
-            for k in ("A", "B", "M")
-        )
-    )
-    proof["informant_applied"] = witnesses(
-        lambda r: (
-            r["tip"]
-            and successful_line(r, r["tip"][0])
-            and r["receipt"]["incident"]["station"] == r["tip"][1]
-        )
-    )
+            ):
+                for when, who, k, claim, poisoned in heard:
+                    if k != line:
+                        continue
+                    if (
+                        not poisoned
+                        and who == c.holder("Informant")
+                        and claim == station
+                    ):
+                        proof["informant_applied"].append((r["loop"], when, r["day"]))
+                    if (
+                        poisoned
+                        and claim != station
+                        and not any(
+                            card[0]
+                            in ("lock_gate", "forbid_intrigue", "intercept_handoff")
+                            and card[1] == claim
+                            for follow in week
+                            if when < follow["day"] <= r["day"]
+                            for card in follow["cards"]
+                        )
+                    ):
+                        proof["false_lead_corrected"].append(
+                            (r["loop"], when, r["day"])
+                        )
+            for statement in r["receipt"]["statements"]:
+                if statement.get("kind") == "deposition":
+                    poisoned = statement["source"] == c.holder("Deceiver") or (
+                        "Whispering Poison" in c.sides
+                        and statement["suspicion_at_statement"] >= 2
+                    )
+                    heard.append(
+                        (
+                            r["day"],
+                            statement["source"],
+                            statement["warrant"],
+                            statement["claimed_station"],
+                            poisoned,
+                        )
+                    )
     comparisons = []
     for i in range(1, len(loops)):
         # Controlled experiments require matched public starting conditions and a measured outcome.
@@ -279,7 +329,7 @@ def grade(town):
     s["D4.3"] = 10 * max(0, (f1 - 0.10) / 0.90)
     scores = {k: round(v, 5) for k, v in s.items()}
     return dict(
-        edition="seventhdawn-score-2",
+        edition="seventhdawn-score-2.1",
         scores=scores,
         total=round(sum(scores.values()), 5),
         best_loop=final["loop"],
