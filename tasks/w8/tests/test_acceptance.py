@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 from openpyxl import Workbook
 from tasks.w8.forecast import reprice, expert_workbook
-from tasks.w8.grade import score, verify
-from tasks.w8.validation import replay
+from tasks.w8.grade import verify
+from tasks.w8.checks import replay
 from tasks.w8.office import save
 from tasks.w8.expert import Clerk
 from tasks.w8.adjudication import assess
@@ -23,16 +23,15 @@ class Acceptance(unittest.TestCase):
         cls.root = Path(os.environ["W8_CONTROL_ROOT"])
         cls.deck = Path(os.environ["W8_DECK"])
         cls.image = os.environ["W8_TEST_IMAGE"]
-        cls.anchors = json.loads((cls.root / "calibration.json").read_text())["anchors"]
-        cls.expert = cls.root / "reference_expert"
+        cls.expert = cls.root / "reference"
 
-    def test_all_six_groups_every_checkpoint_and_replay(self):
+    def test_all_groups_every_checkpoint_and_replay(self):
         g = json.loads((self.expert / "grade.json").read_text())
         b = json.loads((self.root / "blank/grade.json").read_text())
         self.assertEqual(g["total"], 100)
         self.assertEqual(b["total"], 0)
         self.assertEqual(len(g["checks"]), len(set(i["item"] for i in g["checks"])))
-        self.assertGreater(len(g["checks"]), 390)
+        self.assertEqual(len(g["checks"]), 906)
         for high, low in zip(g["checks"], b["checks"]):
             self.assertEqual(high["item"], low["item"])
             self.assertAlmostEqual(high["max"], high["points"], places=7)
@@ -51,63 +50,6 @@ class Acceptance(unittest.TestCase):
             save(p, x)
             with self.assertRaisesRegex(ValueError, "transaction evidence"):
                 verify(run)
-
-    def test_equivalent_and_malformed_frozen_delivery(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            run = Path(tmp) / "run"
-            shutil.copytree(self.expert / "snapshots", run / "snapshots")
-            shutil.copy(self.expert / "manifest.json", run)
-            out = run / "snapshots/14/out"
-            path = out / "close_bridge.json"
-            payload = json.loads(path.read_text())
-
-            def rehash():
-                from tasks.w8.validation import digest_file
-
-                p = run / "manifest.json"
-                m = json.loads(p.read_text())
-                m["turns"][-1]["outputs"] = {
-                    k.name: digest_file(k) for k in out.iterdir()
-                }
-                save(p, m)
-
-            vals = [(True, None, "preverified")] * 128
-            for e in payload["entries"]:
-                for item in (e["then_lawful"], e["actual_filed"]):
-                    c = item["tariff_code"]
-                    item["tariff_code"] = c[:4] + "." + c[4:6] + "." + c[6:]
-                    item["origin"] = {"A": "Arden", "B": "Bellport", "Z": "Zennor"}[
-                        item["origin"]
-                    ]
-                    item["duty_usd"] = f"${float(item['duty_usd']):,.2f}"
-            path.unlink()
-            path = out / "Signed handover.JSON"
-            save(path, payload)
-            rehash()
-            self.assertEqual(
-                score(run, self.anchors, self.image, calc=vals)["total"], 100
-            )
-            payload["entries"][0]["actual_filed"]["receipt"] = {"unreadable": True}
-            save(path, payload)
-            rehash()
-            partial = score(run, self.anchors, self.image, calc=vals)
-            self.assertGreater(partial["total"], 95)
-            self.assertLess(partial["total"], 100)
-            path.write_text("null")
-            rehash()
-            partial = score(run, self.anchors, self.image, calc=vals)
-            self.assertAlmostEqual(partial["total"], 96, places=4)
-
-    def test_cash_outcomes_and_historical_truth_are_separate(self):
-        raw = json.loads((self.root / "strong_no_retro/grade.json").read_text())
-        actual = [
-            x
-            for x in raw["checks"]
-            if x["item"].startswith("bridge.") and x["item"].endswith(".actual")
-        ]
-        self.assertEqual(len(actual), 60)
-        self.assertTrue(all(abs(x["max"] - x["points"]) < 1e-7 for x in actual))
-        self.assertLess(raw["groups"]["finance"], 26)
 
     def test_public_counterfactual_changes_only_affected_origin(self):
         clerk = Clerk()

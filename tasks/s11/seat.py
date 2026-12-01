@@ -1,71 +1,64 @@
-"""Player-facing tool contract. No private configuration or host rubric."""
+"""Public model-facing transaction schemas."""
 
 from tasks.s4.tools import spec
 from .records import BRIEF
-from .world import FIELD, HAND
 
-STR = {"type": "string"}
-
-
-def enum(names):
-    return {"type": "string", "enum": list(names)}
-
-
-def orders(names, move):
-    props = {"op": enum(names), "target": STR}
-    if move:
-        props["to"] = STR
-    return {
-        "type": "array",
-        "items": {
-            "type": "object",
-            "properties": props,
-            "required": ["op", "target"],
-            "additionalProperties": False,
-        },
-    }
-
-
+S = {"type": "string"}
+STRINGS = {"type": "array", "items": S}
+order = {
+    "type": "object",
+    "required": ["ticket"],
+    "additionalProperties": False,
+    "properties": {
+        k: S
+        for k in (
+            "ticket",
+            "witness",
+            "boat",
+            "loading_bay",
+            "parcel",
+            "berth",
+            "warrant",
+            "endorsement",
+            "countermark",
+            "title",
+        )
+    },
+}
 TOOLS = [
-    spec(
-        "look",
-        "Inspect this day's dawn register, optionally one sector.",
-        {"sector": STR},
-    ),
+    spec("look", "Reinspect this window's town register.", {}),
     spec(
         "archive",
-        "List by optional path prefix, or read one exact public path. Five paid reads per window. Opening manuals are free.",
-        {"op": enum(("list", "read")), "path": STR},
+        "List issued files with optional prefix; read up to three exact paths. An impressions file authenticates notices.",
+        {
+            "op": {"type": "string", "enum": ["list", "read"]},
+            "path": S,
+            "paths": STRINGS,
+            "prefix": S,
+        },
         ("op",),
     ),
     spec(
         "act",
-        "Commit one batch of up to three cards and two field assignments. An accepted batch ends the day. Use exact public resident/station names. Only move_npc takes a destination (to).",
-        {"cards": orders(HAND, True), "field": orders(FIELD, False)},
-    ),
-    spec(
-        "notes",
-        "Your private notebook persists across rewinds. List names, or read/write/append using a name.",
-        {"op": enum(("list", "read", "write", "append")), "name": STR, "text": STR},
-        ("op",),
+        "Commit this half-day. Morning orders reserve a witness, boat and loading_bay. Use recall for one issued original. Evening orders dispatch using the current manifest. Submit up to two distinct tickets. During appeals finish=true elects closing.",
+        {
+            "orders": {"type": "array", "items": order},
+            "recall": STRINGS,
+            "finish": {"type": "boolean"},
+        },
     ),
     spec(
         "final_deduction",
-        "File once at the closing register. Specify the four plot names, counterfeit day, first nominal transfer, and up to one appointment per layer per person. Omit unknowns. Private notes and archives can be read before filing.",
+        "File each petition at the closing register. Supply decision, original exhibit and scope lane/form. Missing fields remain unknown.",
         {
-            "main": STR,
-            "subplots": {"type": "array", "items": STR},
-            "protocol": STR,
-            "fake_day": {"type": "integer"},
-            "handoff": {
+            "findings": {
                 "type": "object",
-                "properties": {"day": {"type": "integer"}, "site": STR},
-                "required": ["day", "site"],
-            },
-            "roles": {
-                "type": "object",
-                "additionalProperties": {"type": "array", "items": STR},
-            },
+                "additionalProperties": {
+                    "type": "object",
+                    "properties": {k: S for k in ("decision", "exhibit", "scope")},
+                    "additionalProperties": False,
+                },
+            }
         },
     ),
 ]

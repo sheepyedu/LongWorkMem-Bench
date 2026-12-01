@@ -35,7 +35,7 @@ def fingerprint():
     ).hexdigest()
 
 
-def audit(run):
+def audit(run, *, spec=SPEC, evaluator=grade, extra_markers=()):
     meta = json.loads((run / "manifest.json").read_text())
     turns = []
     calls = []
@@ -49,7 +49,7 @@ def audit(run):
             t,
             meta["thread"],
             prompt,
-            [s["name"] for s in SPEC],
+            [s["name"] for s in spec],
             allow_empty_resource_listing=True,
         )
         requests = {}
@@ -102,6 +102,7 @@ def audit(run):
                         "v3-development-expert",
                         "control_latest",
                         "scoring_receipt_private",
+                        *extra_markers,
                     )
                 ):
                     leaks.append([t, i, tool])
@@ -109,7 +110,7 @@ def audit(run):
             raise ValueError("Unpaired business calls")
         turns.append(dict(turn=t, events=n, tools=types, peak_request_input=desk_peak))
         peak = max(peak, desk_peak)
-    result = grade(run)
+    result = evaluator(run)
     if result != json.loads((run / "grade.json").read_text()):
         reviewed = run / "reviewed-grade.json"
         if not reviewed.is_file() or result != json.loads(reviewed.read_text()):
@@ -130,21 +131,35 @@ def audit(run):
     return summary
 
 
-def live(run, receipt):
+def live(
+    run,
+    receipt,
+    *,
+    initialise=init,
+    advance_desk=advance,
+    close_desk=seal,
+    transact=operate,
+    spec=SPEC,
+    evaluator=grade,
+    audit_run=audit,
+    source_hash=fingerprint,
+    opening=None,
+    batch_tools=("office_customs_file",),
+):
     accepted = json.loads(receipt.read_text())
     if not (
         accepted.get("passed")
         and accepted.get("image") == image_id()
-        and accepted.get("source") == fingerprint()
+        and accepted.get("source") == source_hash()
     ):
         raise RuntimeError("Offline acceptance does not match this office.")
-    init(run)
+    initialise(run)
     m = json.loads((run / "manifest.json").read_text())
     m.update(
         model="gpt-6.1-terra",
         effort="low",
         image=image_id(),
-        source=fingerprint(),
+        source=source_hash(),
         acceptance=digest(receipt),
         harness="codex-app-server",
         status="running",
@@ -155,41 +170,42 @@ def live(run, receipt):
             run, m["model"], "low", single_agent=True, allow_empty_resource_listing=True
         ) as c:
             m["thread"] = c.start(
-                "Act as Northstar Holdings' group operating controller in this continuous nine-desk duty and capital engagement. Use only the office tools. Read input/Group customs delegation (the filename also has a document number). Preserve signed outcomes and your own working papers between desks.",
-                SPEC,
+                opening
+                or "Act as Northstar Holdings' group operating controller in this continuous nine-desk duty and capital engagement. Use only the office tools. Read input/Group customs delegation (the filename also has a document number). Preserve signed outcomes and your own working papers between desks.",
+                spec,
                 language="en",
             )
             save(run / "manifest.json", m)
             for t in range(1, 10):
-                prompt = advance(run, t)
+                prompt = advance_desk(run, t)
                 verify_mount(run, t)
                 (run / "trace" / f"prompt-{t}.txt").write_text(prompt)
 
                 def dispatch(name, args):
                     capture = None
-                    if name == "office_customs_file":
+                    if name in batch_tools:
                         observed = run / "observed-batches"
                         observed.mkdir(exist_ok=True)
                         with (run / "trace" / f"turn-{t}.jsonl").open("rb") as trace:
                             line = sum(1 for _ in trace)
                         capture = observed / f"turn-{t}-event-{line}.json"
-                    return operate(
+                    return transact(
                         run, t, name.removeprefix("office_"), args, capture=capture
                     )
 
                 answer, usage = c.turn(t, prompt, dispatch)
                 (run / "trace" / f"answer-{t}.txt").write_text(answer)
-                seal(run, t)
+                close_desk(run, t)
                 m["turns"].append(
                     dict(turn=t, attempts=[t], session=m["thread"], usage=usage)
                 )
                 save(run / "manifest.json", m)
                 print("Sealed desk", t, flush=True)
-        save(run / "grade.json", grade(run))
+        save(run / "grade.json", evaluator(run))
         save(run / "usage.json", native_usage(run, m))
         m["status"] = "complete"
         save(run / "manifest.json", m)
-        audit(run)
+        audit_run(run)
     except BaseException:
         m["status"] = "interrupted"
         save(run / "manifest.json", m)

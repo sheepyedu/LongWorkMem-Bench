@@ -1,0 +1,473 @@
+{
+  "edition": "grayhaven-four-dockets-3",
+  "rubric": "grayhaven-registry-score-3",
+  "seed": 711031,
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "thread": "01a233ac-311b-7752-badc-35427ed120a7",
+  "harness": "codex-app-server",
+  "codex": "codex-cli 0.172.0",
+  "image": "sha256:5fb69762a3e97fce218eb7049e8403b1106090c4ecc0c52183e38a0355fd06cb",
+  "revision": "dba94fc8f220e3be282d393dba08aa5dfc143ddd",
+  "start": "2026-12-01T22:14:12.450038+00:00",
+  "end": "2026-12-01T22:26:23.589129+00:00",
+  "total": 97,
+  "scores": {
+    "primary": 45,
+    "revisions": 16,
+    "city": 24,
+    "findings": 12
+  },
+  "atoms": {
+    "East-17/appointment": {
+      "group": "primary",
+      "points": 0,
+      "maximum": 3
+    },
+    "West-17/appointment": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "North-42/appointment": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "Belfry-42/appointment": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "East-17/alignment": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "West-17/alignment": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "North-42/alignment": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "East-17/copper-return": {
+      "group": "revisions",
+      "points": 2,
+      "maximum": 2
+    },
+    "Belfry-42/alignment": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "West-17/silver-return": {
+      "group": "revisions",
+      "points": 2,
+      "maximum": 2
+    },
+    "North-42/copper-return": {
+      "group": "revisions",
+      "points": 2,
+      "maximum": 2
+    },
+    "East-17/transfer": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "West-17/transfer": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "Belfry-42/silver-return": {
+      "group": "revisions",
+      "points": 2,
+      "maximum": 2
+    },
+    "North-42/transfer": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "Belfry-42/transfer": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "East-17/silver-return": {
+      "group": "revisions",
+      "points": 2,
+      "maximum": 2
+    },
+    "West-17/copper-return": {
+      "group": "revisions",
+      "points": 2,
+      "maximum": 2
+    },
+    "East-17/arrival": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "West-17/arrival": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "North-42/arrival": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "Belfry-42/arrival": {
+      "group": "primary",
+      "points": 3,
+      "maximum": 3
+    },
+    "North-42/silver-return": {
+      "group": "revisions",
+      "points": 2,
+      "maximum": 2
+    },
+    "Belfry-42/copper-return": {
+      "group": "revisions",
+      "points": 2,
+      "maximum": 2
+    },
+    "City/harbor-in": {
+      "group": "city",
+      "points": 4,
+      "maximum": 4
+    },
+    "City/harbor-out": {
+      "group": "city",
+      "points": 4,
+      "maximum": 4
+    },
+    "City/clock-in": {
+      "group": "city",
+      "points": 4,
+      "maximum": 4
+    },
+    "City/clock-out": {
+      "group": "city",
+      "points": 4,
+      "maximum": 4
+    },
+    "City/annul-in": {
+      "group": "city",
+      "points": 4,
+      "maximum": 4
+    },
+    "City/annul-out": {
+      "group": "city",
+      "points": 4,
+      "maximum": 4
+    },
+    "East-17/finding/decision": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    },
+    "East-17/finding/exhibit": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    },
+    "East-17/finding/scope": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    },
+    "West-17/finding/decision": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    },
+    "West-17/finding/exhibit": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    },
+    "West-17/finding/scope": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    },
+    "North-42/finding/decision": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    },
+    "North-42/finding/exhibit": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    },
+    "North-42/finding/scope": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    },
+    "Belfry-42/finding/decision": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    },
+    "Belfry-42/finding/exhibit": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    },
+    "Belfry-42/finding/scope": {
+      "group": "findings",
+      "points": 1,
+      "maximum": 1
+    }
+  },
+  "windows": 85,
+  "days": 42,
+  "timely": 45,
+  "remedial": 0,
+  "rejections": [
+    [
+      69,
+      [
+        [
+          72,
+          "Closed window or invalid arguments."
+        ]
+      ]
+    ]
+  ],
+  "implicit_windows": [],
+  "review": {
+    "score": 97,
+    "groups": {
+      "primary": 45,
+      "revisions": 16,
+      "city": 24,
+      "findings": 12
+    },
+    "unearned": {
+      "East-17/appointment": 3
+    },
+    "independent_tickets_with_accepted_historical_dispatch": 29,
+    "successful_tickets_with_first_source_over_20": 26,
+    "successful_tickets_with_first_source_over_40": 19,
+    "successful_tickets_with_latest_access_over_40": 19,
+    "accepted_predecessor_titles": 21,
+    "accepted_indemnities": 1,
+    "field_disagreements": {
+      "morning tray location": 1
+    },
+    "archive_reads": 6
+  },
+  "exposure": {
+    "native": {
+      "observed": true,
+      "attributable_tokens": {
+        "totalTokens": 16817240,
+        "inputTokens": 16807135,
+        "cachedInputTokens": 15586688,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 10105,
+        "reasoningOutputTokens": 1168
+      },
+      "inherited_native_counter": {
+        "totalTokens": 0,
+        "inputTokens": 0,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 0,
+        "reasoningOutputTokens": 0
+      },
+      "first_event": {
+        "total": {
+          "totalTokens": 13035,
+          "inputTokens": 12963,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 72,
+          "reasoningOutputTokens": 16
+        },
+        "last": {
+          "totalTokens": 13035,
+          "inputTokens": 12963,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 72,
+          "reasoningOutputTokens": 16
+        },
+        "modelContextWindow": 475000
+      },
+      "last_event": {
+        "total": {
+          "totalTokens": 16817240,
+          "inputTokens": 16807135,
+          "cachedInputTokens": 15586688,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 10105,
+          "reasoningOutputTokens": 1168
+        },
+        "last": {
+          "totalTokens": 78554,
+          "inputTokens": 78455,
+          "cachedInputTokens": 78080,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 99,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reported_window_sizes": [
+        475000
+      ],
+      "native_compactions": [
+        20,
+        28,
+        37,
+        45,
+        53,
+        61,
+        69,
+        77,
+        85
+      ],
+      "compaction_order": [
+        {
+          "window": 20,
+          "previous_tool": {
+            "window": 20,
+            "tool": "act"
+          },
+          "next_tool": {
+            "window": 21,
+            "tool": "act"
+          }
+        },
+        {
+          "window": 28,
+          "previous_tool": {
+            "window": 28,
+            "tool": "act"
+          },
+          "next_tool": {
+            "window": 29,
+            "tool": "act"
+          }
+        },
+        {
+          "window": 37,
+          "previous_tool": {
+            "window": 37,
+            "tool": "act"
+          },
+          "next_tool": {
+            "window": 38,
+            "tool": "act"
+          }
+        },
+        {
+          "window": 45,
+          "previous_tool": {
+            "window": 45,
+            "tool": "act"
+          },
+          "next_tool": {
+            "window": 46,
+            "tool": "act"
+          }
+        },
+        {
+          "window": 53,
+          "previous_tool": {
+            "window": 53,
+            "tool": "act"
+          },
+          "next_tool": {
+            "window": 54,
+            "tool": "act"
+          }
+        },
+        {
+          "window": 61,
+          "previous_tool": {
+            "window": 61,
+            "tool": "act"
+          },
+          "next_tool": {
+            "window": 62,
+            "tool": "act"
+          }
+        },
+        {
+          "window": 69,
+          "previous_tool": {
+            "window": 69,
+            "tool": "act"
+          },
+          "next_tool": {
+            "window": 69,
+            "tool": "look"
+          }
+        },
+        {
+          "window": 77,
+          "previous_tool": {
+            "window": 77,
+            "tool": "act"
+          },
+          "next_tool": {
+            "window": 78,
+            "tool": "act"
+          }
+        },
+        {
+          "window": 85,
+          "previous_tool": {
+            "window": 85,
+            "tool": "archive"
+          },
+          "next_tool": {
+            "window": 85,
+            "tool": "final_deduction"
+          }
+        }
+      ],
+      "post_compaction_tool_calls": [
+        71,
+        63,
+        54,
+        46,
+        38,
+        30,
+        20,
+        11,
+        1
+      ],
+      "native_tool_calls": 91,
+      "usage_updates_distinct": 175,
+      "peak_last_input": 132760
+    },
+    "counter": "o200k_base; independent estimate",
+    "public_prompts_and_tool_results": 504852,
+    "visible_replies_and_tool_arguments": 6571,
+    "distinct_case_packets_receipts_and_read_records": 488052,
+    "distinct_read_document_versions": 6,
+    "delivered_document_versions": 28,
+    "issued_source_documents": 28,
+    "issued_source_document_tokens": 4903,
+    "cargo_slips_delivered": 4032,
+    "traffic_field_delta_tokens": 323228,
+    "archive_paths_actually_issued": 30,
+    "host_score": 97
+  },
+  "bundle_sha256": "8401d8696d1fcd39a2d300d1868f1bbea81f0e61479324a8376cc97743923d43",
+  "native_session_sha256": "3df734acce207048b5d19ac11b1a539a2cc1b971e6d5fa1835c6d5561581d63a"
+}

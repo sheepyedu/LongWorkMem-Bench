@@ -15,14 +15,14 @@ def identity():
 
 
 def install(destination):
-    from .run import deck_hash
+    from .runtime import deck_hash
 
     destination = Path(destination)
     if destination.exists():
         raise FileExistsError(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     expected = identity()
-    archive = ROOT / "meridian-customs-en-1.2.tar.gz"
+    archive = ROOT / "office.tar.gz"
     with archive.open("rb") as raw:
         if hashlib.file_digest(raw, "sha256").hexdigest() != expected["archive_sha256"]:
             raise ValueError("Published archive checksum differs")
@@ -51,7 +51,10 @@ def install(destination):
                 out.parent.mkdir(exist_ok=True)
                 with src.extractfile(member) as raw, out.open("xb") as dest:
                     shutil.copyfileobj(raw, dest)
-        if len(seen) != 437 or deck_hash(stage) != expected["deck_sha256"]:
+        if (
+            len(seen) != expected["members"]
+            or deck_hash(stage) != expected["deck_sha256"]
+        ):
             raise ValueError("Published deck identity differs")
         stage.rename(destination)
     return json.loads((destination / "manifest.json").read_text())

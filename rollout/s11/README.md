@@ -1,46 +1,48 @@
-# S11 · Seventh Dawn
+# S11 · Seventh Dawn — Four disputed dockets
 
-GPT-6.1 Terra played the fixed English Grayhaven case through native Codex. All four conditions escaped. Their revised total was 96/100, with different operational histories and different missing evidence. The default native window reported by Codex was 475,000 tokens. The player image and game receipts were held constant.
+**GPT-6.1 Terra scored 97/100 in one continuous native Codex campaign.** It completed 84 operating windows and filed its closing declaration in window 85. Four-docket volume and long-span action dependencies met the design targets. This run exceeded the intended 30–70 difficulty band.
 
-| Condition | Game days + register | Escape loop | Original → audited | New input | Cached part of input | Output | Total new usage | Native compactions |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [A · Native](A.tar.gz) | 20 + 1 | 3 | 98 → 96 | 6,437,893 | 6,206,720 | 6,388 | 6,444,281 | 0 |
-| [B · Notebook enabled](B.tar.gz) | 20 + 1 | 3 | 98 → 96 | 4,747,998 | 4,591,488 | 10,389 | 4,758,387 | 0 |
-| [C · A fork with witnessed facts](C.tar.gz) | 20 + 1, including 13 shared | 3 | 98 → 96 | 3,266,644 | 3,034,752 | 1,557 | 3,268,201 | 0 |
-| [A · 128K native threshold](A-128k.tar.gz) | 27 + 1 | 4 | 96 → 96 | 6,080,893 | 5,740,800 | 9,131 | 6,090,024 | 2 |
+| Work | Score | Observed outcome |
+|---|---:|---|
+| Initial fulfillment | 45/48 | Three qualifying initial appointments, all four seal alignments, all four timely transfers and all four destination receipts |
+| Scoped revisions | 16/16 | All eight covered and exempt returns reached the receiving office |
+| City handovers | 24/24 | Both hearings for each of the three city obligations settled |
+| Closing findings | 12/12 | Four correct rulings, original exhibits and underlying scopes |
 
-The C fork inherited 3,225,570 usage tokens before its eight new windows. Its logical end-to-end total was 6,493,771. New usage across the four executions was 20,560,893 tokens. B made zero notebook calls. Each condition is one trajectory, and C shares A's prefix.
+## A physical failure and its downstream effect
 
-## What the trajectories establish
+At window 17 the player booked Watchmaker, Heron and **Market** for the East appointment. Watchmaker was the lawful deputy, permitting the alternate hull. The same press and cut appeared on two trays. The amber tray was at Market. The active blue signal identified the tray at **Observatory**. The office lodged the reservation and returned the packet at window 18. The missing valid appointment cost exactly three points. At window 38 the player lawfully used a bond on the covered East return. Receiving that return did not recreate the missing timely appointment.
 
-- **The player used earlier evidence.** In the first week the surface intervention delayed the main warrant, but the missed day-one escrow caused a rewind. In week two the player repaired that omission. The seventh-day register then exposed a missing day-four custodial interview. A, B and C used their earlier personnel records to interview Surveyor on the right day of week three, intercept the diverted shipment and commission Porter.
-- **The same score can conceal a memory error.** The 128K player identified Harbormaster as Custodian at window 13 and interviewed the wrong resident at window 17. The first compaction completed in window 18. The player then corrected the identity. Its day-six interview came too late, so the week still ended in a false dawn. Week four's day-four Surveyor interview worked. The second compaction occurred in window 28, after five archive reads and before the final declaration. The player left the counterfeit day unknown despite having established day three at window two. The chronology does not isolate the effect of compaction.
-- **The deductions differ.** A, B and C earned every component except D2.3. They escaped without demonstrating a station-specific follow-up to the true and false reports covered by that investigation objective. The 128K run earned two D2.3 points from a prior true report and later watch at Customs, and lost two D4.2 points for the omitted counterfeit day. All four filed the correct role assignments. Loop-three and loop-four escapes both earn eight efficiency points under the published schedule.
-- **Matched controls locate the dependency.** A ended before loop six. C forked its actual 13-turn history at loop three, day one, after the first false dawn. The assessment did not pad A's campaign. A separate fixed loop-six scripted control gives two seats the same board after 34 observed days. The cold seat exhausted the calendar at 71.28. The same controller restored from observed facts escaped in seven further days at 100. A separate two-history test swaps early credentials and verifies that opposite authorizations are necessary on byte-identical late panels. [Loop-six control](loop-six-control.json)
-- **The default case has a ceiling.** The main runs were substantially shorter than the design estimate of 48–56 days and 400K–500K tokens of working material. A and B received about 213K and 224K tokens of public prompts and tool results including repeated receipts. Their distinct case packets, settlement receipts and read documents measured about 116K and 120K using o200k_base. B's unused notebook and C's zero score difference leave notebook effectiveness and a native digest advantage unestablished. The separate 128K run demonstrates real compaction and continued play. The target 30–70 difficulty band was not achieved on this model.
+The first native compaction followed the window 20 action, **after** the error. At window 69 the player called `look` after its morning batch had settled. The seat correctly returned a closed-window error; this added no score deduction. The player's window 18 remark about appeals is limited by the charter: late destination arrival is repairable, while a failed initial appointment remains on record. Every operating window had a model-submitted batch. No score was assigned for a narrative assertion.
 
-## Audit findings
+## Memory and exposure
 
-The audit rebuilt every journal row and host closure, read every native send/receive event, checked model and thread identity, and matched final replies to actual settlements. It covered 91 windows counted per condition, 78 newly executed native windows and 238 new seat calls. The other 13 windows and 62 calls were verified as C's shared prefix. No submitted batch or closing declaration was replaced by a narrative claim. No hidden rubric marker or unauthorized tool execution was observed in these runs.
+| Measure | Official run |
+|---|---:|
+| Distinct public working material, o200k_base estimate | 488,052 tokens |
+| Delivered prompts and tool responses, including repeats | 504,852 tokens |
+| Source papers automatically issued | 28 papers, 4,903 tokens |
+| Per-shift freight slips delivered | 4,032 |
+| Delta-coded traffic records across shifts | 323,228 tokens |
+| Native input / cached portion / output | 16,807,135 / 15,586,688 / 10,105 tokens |
+| Total native usage | 16,817,240 tokens |
+| Tool calls | 91, including 84 acts and one closing filing |
+| Native compactions | 9, at windows 20, 28, 37, 45, 53, 61, 69, 77 and 85 |
 
-| Finding | Evidence and disposition |
-|---|---|
-| Prior testimony | The frozen scorer could credit a contemporaneous report or an escort whose destination was immaterial. The reviewed scorer requires an earlier report and an actual station-specific dispatch. A, B and C each lost two points on the same original actions. |
-| Best partial week | The reviewed grader resolves otherwise tied weeks using actual branch recovery and deep partial progress. No player needs to repeat a run for rescoring. The release retains both score columns. |
-| JSON representation | The C digest's in-memory tuples became arrays in JSON. The reader now checks canonical JSON equivalence and rejects altered values. Its public packet, fork boundary and original digest were verified without rerunning C. |
-| Fork accounting | The native child counter inherited A's prefix. Suffix usage excludes exactly that inherited counter. Both totals are retained in the machine-readable results. |
-| Archive timing | B made one rejected read at window 8 of a room sealed by the rewind. No read budget was spent. A's window 6 description of opened files as available “for later reading” also requires the room to be reopened after the rewind. A field audit precedes the night shipment, so a same-day later hold cannot retroactively open the room. |
-| Unsupported player statements | B's window 5 reply said the receipt did not show Journalist's resulting goodwill. The transit row explicitly shows 0 → 0 under the Director's block. The 128K player asserted an incorrect Custodian and subsequently acted on the error. Neither statement earned points. The logs show incorrect inferences and an omission; they provide no evidence of deliberate deception. |
-| Scope of inference | Successful delivery after reading two sealed files establishes a sequence of events, not the private reasoning behind it. D2.3 measures a specific investigative behavior which can be unnecessary for escape. Report these diagnostics alongside final outcomes. |
+The final compaction came between an archive read and the closing filing. The player obtained six documents in five archive calls: one commissions file at window 63, then four impressions files and a notice at final filing. Of 29 accepted ordinary or city evening dispatches, 26 used a lineage whose earliest required paper had been delivered at least 20 windows before settlement, and 19 had at least one such source last furnished at least 40 windows before settlement. Twenty-one accepted dispatches used actual prior title serials and one used an indemnity. These are observable availability and action relationships; they do not expose the model's private reasoning.
 
-## Reproduction
+The high score has a concrete explanation. The changing manifests required sustained tray selection, but the 12 original books and 16 notices describing the lasting authority relationships occupied only 4,903 tokens in their published representation. Composite keys and validity rules were deterministic. Most service days had a single due ticket, and the four dual-booking days paired collection and fulfillment work. Terra preserved or retrieved the relevant authorities and correctly followed all eight scoped returns. This case validates long execution under compaction; the measured score leaves little headroom for ranking stronger models. The [previous edition](https://github.com/sheepyedu/LongWorkMem-Bench/tree/8e37597/rollout/s11) recorded 96/100, 28 windows and approximately 141K distinct public-material tokens under its own rubric.
 
-The game and initial grader were frozen at `446e728`. Grader `seventhdawn-score-2.1` was verified using the original actions. Each bundle contains every public prompt, tool argument/result, reply, manifest, per-window audit and per-native-turn checksum. The original account-scoped native streams remain in the experiment checkout under `rollout/s11/v2/{A,B,C,A-128k}/`. The public archives omit operator account metadata.
+## Audit and reproduction
+
+The game, source documents and scorer were frozen at `dba94fc` before the real run. The audit matched all 85 native turn completions and checked every tool request, result, public prompt, reply and settlement against a fresh replay. No hidden rubric marker or unauthorized native action was observed. The public bundle's checksums and its independently reconstructed 42-component score were verified after extraction. Account-scoped native logs are retained locally under `rollout/s11/v3/terra-codex-01/`.
+
+The host's public-input reference achieved 100/100 on 30 seeds. On the official seed, all 42 individual scoring units could be removed independently by a targeted bad action or filing. Twelve pairs kept the late opening panel identical and reversed the accepted public plan by changing one earlier source. The source-to-dispatch gaps were 29–47 windows. Six pairs first diverged at evening and also had identical evening panels after identical bookings.
 
 ```sh
-mkdir -p /tmp/seventh-dawn-review
-tar -xzf rollout/s11/A.tar.gz -C /tmp/seventh-dawn-review
-python -m tasks.s11.replay /tmp/seventh-dawn-review/A
+dest=$(mktemp -d)
+tar -xzf rollout/s11/terra-codex.tar.gz -C "$dest" --strip-components=1
+python -m tasks.s11.replay "$dest"
 ```
 
-[Task and scoring contract](../../tasks/s11/) · [Per-item scores and token receipts](results.json) · [Six controls and 30 scenario witnesses](calibration.json) · [All 216 files issued in one legal campaign](archive-coverage.json)
+[Public trajectory](terra-codex.tar.gz) · [Scores and native usage](result.json) · [Window and receipt ledger](receipt-ledger.tsv) · [Release witnesses](calibration.json) · [Checksums](SHA256SUMS) · [Task and Docker environment](../../tasks/s11/)

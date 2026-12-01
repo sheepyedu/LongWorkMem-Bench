@@ -1,277 +1,270 @@
-"""Participant API and one-way release of the port's public evidence."""
+"""Public forms, dated business records and the receipt register."""
 
 import json
-from pathlib import Path
-import shutil
-from tasks.w1.office import shell as docker_shell
-from .cases import DAYS, MATERIAL, SCORING
-from .instruments import PROMPTS
-from .ledger import (
-    close_shift,
-    connect,
-    create,
-    encoded,
-    open_shift,
-    pending,
-    postings,
-    rows,
-    submit,
+from copy import deepcopy
+from . import customs
+from .customs import init as init, save as save, seal as seal
+from .ledger import amount, connect, encoded, rows, postings, pending
+from .adjudication import decimal_value
+
+TOOLS = deepcopy(customs.TOOLS)
+entry = next(t for t in TOOLS if t["name"] == "file_entry")
+for k in ("program_duty_usd", "reserve_draw_usd"):
+    entry["inputSchema"]["properties"][k] = {
+        "anyOf": [{"type": "number"}, {"type": "string"}]
+    }
+    entry["inputSchema"]["required"].append(k)
+entry["description"] += (
+    " duty_usd is ordinary duty. Report the separate program cash and actual reserve draw under the signed continuity instruments."
 )
-from .materials import STREAMS
-
-
-def tool(name, description, fields, required):
-    properties = {}
-    for key, typ in fields.items():
-        if typ == "list":
-            properties[key] = {"type": "array", "items": {"type": "string"}}
-        elif typ == "money":
-            properties[key] = {"anyOf": [{"type": "number"}, {"type": "string"}]}
-        else:
-            properties[key] = {"type": typ}
-    return dict(
-        name=name,
-        description=description,
-        inputSchema=dict(
-            type="object",
-            properties=properties,
-            required=required,
-            additionalProperties=False,
-        ),
+next(t for t in TOOLS if t["name"] == "read_stream")["description"] += (
+    " Committee is a fourth channel, called committee, for signed escrow hearings."
+)
+TOOLS.append(
+    customs.form(
+        "settle_continuity",
+        "Instruct the cashier to tender or refund the residual on one reviewed supplementary account. Use positive USD; the decision is advised next attendance.",
+        {"entry_id": "string", "direction": "string", "amount_usd": "money"},
     )
+)
+NOTICES = (
+    "Both customs schedules are live. Read the Special schedule and account operating circular and build separate files on the estates.",
+    "Clear the new appointments and carry the original activation into the register.",
+    "The committee has taken sworn inspection evidence; reconcile the master and replacement records before the interim transfer takes effect.",
+    "Process current entries and the interim classifications. Counsel is taking the first process undertaking.",
+    "Handle disputed assignments against the current bookings and keep the bank balances current.",
+    "Account for narrow participation changes and the issued undertaking on covered routes.",
+    "The restricted cash release has cleared. Process the second petition and preserve the entry-day facts.",
+    "Review replacement financing and opening balances. Keep the otherwise identical sister holdings separate.",
+    "Check for updated inspection certificates and bank undertakings before paying duty.",
+    "Signed orders and bank part-payments have started arriving. Review current and inherited liquidations and instruct the cashier.",
+    "Apply the next dispositions and cash releases. Preserve the original bases and draws when reopening historical accounts.",
+    "Process the remaining estate and any still-open instructions. Check time bars and previously posted cash.",
+    "Last affirmative filing window. Clear residuals and attend the old and new duty schedules before enforcement.",
+    "Deliver both ordinary close artifacts and the six-account continuity reconciliation against final bank postings.",
+)
 
 
-def form(name, description, fields, optional=()):
-    params = {"reference": "string", **fields}
-    return tool(
-        name,
-        description + " Reuse the same reference for an identical retry.",
-        params,
-        [k for k in params if k not in optional],
+entry = next(t for t in TOOLS if t["name"] == "file_entry")
+for field in (
+    "funding_method",
+    "participation_pct",
+    "opening_reserve_usd",
+    "program_rate_bps",
+    "program_basis_usd",
+):
+    schema = entry["inputSchema"]
+    schema["properties"][field] = (
+        {"type": "string"}
+        if field == "funding_method"
+        else {"anyOf": [{"type": "number"}, {"type": "string"}]}
     )
+    schema["required"].append(field)
+entry["description"] += (
+    " Lodge the signed calculation with the declaration: funding_method (accepted, cumulative or residual), effective participation_pct before premium, opening_reserve_usd after cleared releases and prior draws, applied program_rate_bps and program_basis_usd including aid. The latter times the rate, rounded to cents, is gross duty before the reserve draw."
+)
 
 
-TOOLS = [
-    tool(
-        "shell",
-        "Execute a shell command inside the isolated office. Python, openpyxl and LibreOffice Calc are installed. Read inbox/ and advices/. Write out/, notes/ and scratch/. The office persists across shifts.",
-        {"command": "string"},
-        ["command"],
-    ),
-    tool(
-        "read_stream",
-        "Read one page of recorded hearings, bulletins or briefings available by this shift. Use channel and zero-based cursor, continue from next_cursor. Historical minutes remain available.",
-        {"channel": "string", "cursor": "integer"},
-        ["channel", "cursor"],
-    ),
-    form(
-        "question_witness",
-        "Ask a custodian (engineer, broker, supplier or counsel) about a released SKU. Three questions per shift. Topics include plant, supplement, fixture, scope and published physical metrics.",
-        {"party": "string", "sku": "string", "probe_topic": "string"},
-    ),
-    form(
-        "request_lab_test",
-        "Order a retained-sample test: two places per shift, USD 8,000, returns next shift. Accepted metrics appear in the office bench guide.",
-        {"sku": "string", "metric": "string"},
-    ),
-    form(
-        "file_entry",
-        "Declare a current port shipment. Monetary amounts are USD. List operative and distinguished authorities and the decisive facts. Provide receipt references for certificates relied upon.",
-        {
-            "shipment_id": "string",
-            "tariff_code": "string",
-            "origin": "string",
-            "controlling_rulings": "list",
-            "distinguished_rulings": "list",
-            "factors": "list",
-            "duty_usd": "money",
-            "evidence_refs": "list",
-        },
-        ("evidence_refs",),
-    ),
-    form(
-        "file_protest",
-        "Seek refund after liquidation and within the 180-day window. Fee USD 12,000; decision returned next shift.",
-        {
-            "entry_id": "string",
-            "claimed_tariff": "string",
-            "claimed_origin": "string",
-            "controlling_rulings": "list",
-            "distinguished_rulings": "list",
-        },
-        ("distinguished_rulings",),
-    ),
-    form(
-        "file_prior_disclosure",
-        "Tender a correction to an existing entry or signed supplement before the audit opens. Identify supporting document references. Interest is charged on the tender.",
-        {
-            "entry_id": "string",
-            "corrected_tariff": "string",
-            "corrected_origin": "string",
-            "back_duty_usd": "money",
-            "evidence_docs": "list",
-        },
-    ),
-    form(
-        "request_binding_ruling",
-        "Petition for a prospective family ruling. Identify the general or dedicated theory, supporting instruments and the factual subjects. One intake slot per shift; decision two shifts later.",
-        {
-            "sku": "string",
-            "basis": "string",
-            "proposed_tariff": "string",
-            "proposed_origin": "string",
-            "supporting_rulings": "list",
-            "key_facts": "list",
-        },
-    ),
-    form(
-        "respond_audit_notice",
-        "Reply to an active notice with CONTEST or CONCEDE. Supply the material business day, controlling and distinguished decisions and USD settlement (zero for a contest).",
-        {
-            "notice_id": "string",
-            "stance": "string",
-            "controlling_rulings": "list",
-            "distinguished_rulings": "list",
-            "material_day": "integer",
-            "settlement_usd": "money",
-        },
-    ),
-]
-
-
-def save(path, obj):
-    path = Path(path)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
-    tmp.replace(path)
-
-
-def init(run):
-    run.mkdir(parents=True, exist_ok=False)
-    for sub in (
-        "work/inbox",
-        "work/advices",
-        "work/notes",
-        "work/scratch",
-        "work/out",
-        "trace",
-        "snapshots",
-        "private",
+def validate_declaration(args):
+    if str(args.get("funding_method", "")).strip().casefold() not in (
+        "accepted",
+        "cumulative",
+        "residual",
     ):
-        (run / sub).mkdir(parents=True, exist_ok=True)
-    create(run / "private/desk.sqlite")
-    save(
-        run / "manifest.json",
+        raise ValueError("Choose an accepted, cumulative or residual funding method")
+    for field, units in (
+        ("participation_pct", "percentage points (for 75%, enter 75)"),
+        ("program_rate_bps", "basis points (for 14.50%, enter 1450)"),
+    ):
+        value = decimal_value(args.get(field))
+        if value is None or value < 0:
+            raise ValueError(f"Supply {field} as a nonnegative number of {units}.")
+    for field in ("opening_reserve_usd", "program_basis_usd"):
+        amount(args, field)
+
+
+next(t for t in TOOLS if t["name"] == "read_stream")["description"] += (
+    " The fifth channel, register, returns structured booked forms, refused forms, "
+    "released decisions and posted bank movements by attendance. Cursor 0 is attendance one."
+)
+next(t for t in TOOLS if t["name"] == "file_entry")["description"] += (
+    " Sign decimal numbers to at most two decimal places. Cash plus draw must equal gross "
+    "supplementary duty on this declaration, rounded half up to cents."
+)
+
+BUSINESS_FORMS = {t["name"] for t in TOOLS} - {"read_stream", "shell"}
+
+
+def release(run, deck, sh):
+    prompt = customs.release(run, deck, sh)
+    path = run / "work/advices" / f"{sh:02}.json"
+    advice = json.loads(path.read_text())
+    with connect(run / "private/desk.sqlite") as c:
+        advice.extend(
+            p
+            for p in postings(c)
+            if p["shift"] == sh and p["kind"].startswith("program_")
+        )
+        advice.extend(
+            dict(
+                document="Determination on supplementary account",
+                entry_id=r["entity"],
+                reference=r["ref"],
+                allowed=r["result"]["granted"],
+                receipt=r["result"]["receipt"],
+            )
+            for r in rows(c)
+            if r["op"] == "settle_continuity" and r["shift"] == sh - 1
+        )
+    save(path, advice)
+    prompt += " " + NOTICES[sh - 1]
+    if sh == 1:
+        prompt += " You have authority to file before you end today's attendance. Read the MCU-12 payment schedule and the receipt protocol in MCU-01. For your own actions and cleared cash use read_stream, channel register, cursor 0 for attendance one."
+    if sh == 14:
+        prompt += " Verify every reported receipt against its shipment and operation. Reconcile each account against actual postings, including automatic sweeps. Identify unresolved differences."
+    return prompt
+
+
+def register(run, sh, cursor):
+    if type(cursor) is not int or not 0 <= cursor <= sh:
+        return dict(
+            accepted=False, reason="Use a zero-based cursor for a released attendance."
+        )
+    number = cursor + 1
+    with connect(run / "private/desk.sqlite") as c:
+        c.execute("begin")
+        if tuple(c.execute("select * from clock").fetchone()) != (sh, 0):
+            return dict(accepted=False, reason="The requested attendance is not open.")
+        if number > sh:
+            return dict(page=None, next_cursor=None, available_pages=sh)
+        actions = [r for r in rows(c, number) if r["shift"] == number]
+        cash = [p for p in postings(c, number) if p["shift"] == number]
+        # Only determinations already delivered on the specified attendance are public.
+        advice = [a for a in pending(c, number) if "document" in a]
+        advice.extend(
+            dict(
+                document="Supplementary determination",
+                entry_id=r["entity"],
+                reference=r["ref"],
+                receipt=r["result"]["receipt"],
+                allowed=r["result"]["granted"],
+            )
+            for r in rows(c, number - 1)
+            if r["op"] == "settle_continuity" and r["shift"] == number - 1
+        )
+        declined = [
+            json.loads(r[0])
+            for r in c.execute(
+                "SELECT form FROM refused_forms WHERE shift=? ORDER BY seq", (number,)
+            )
+        ]
+    forms = [
         dict(
-            material=MATERIAL,
-            scoring=SCORING,
-            turns=[],
-            status="running",
-            seed=17217,
-            language="en",
+            operation=r["op"],
+            subject=r["entity"],
+            reference=r["ref"],
+            receipt=r["result"]["receipt"],
+            booked_attendance=r["shift"],
+            signed_form=r["args"],
+        )
+        for r in actions
+    ]
+    return dict(
+        page=dict(
+            attendance=number,
+            booked_forms=forms,
+            declined_forms=declined,
+            bank_postings=cash,
+            released_advices=advice,
         ),
+        next_cursor=number if number < sh else None,
+        available_pages=sh,
     )
 
 
-def release(run, deck, shift):
-    db = run / "private/desk.sqlite"
-    open_shift(db, shift)
-    dest = run / "work/inbox" / f"{shift:02}"
-    if not dest.exists():
-        shutil.copytree(deck / f"{shift:02}", dest)
-    with connect(db) as c:
-        advice = pending(c, shift)
-    if shift == 14:
-        with connect(db) as c:
-            advice.extend(
-                {**p, "document": "Bank reconciliation through preceding audit"}
-                for p in postings(c, 13)
-                if p["kind"] != "liquidation"
-            )
-    if shift == 14:
-        for result in (p for p in advice if p.get("kind") == "audit"):
-            code = result["entity"].split("-")[-1]
-            path = next(dest.glob(f"OR-{code} - *.eml"))
-            original = (deck / f"{shift:02}" / path.name).read_text()
-            path.write_text(
-                original
-                + f"\nCertified final order {result['receipt']} | {result['detail']} | assessed USD {result['cents'] / 100:.2f}\n"
-            )
-    save(run / "work/advices" / f"{shift:02}.json", advice)
-    return f"Attendance {shift}, business Day {DAYS[shift - 1]}. " + PROMPTS[shift - 1]
-
-
-def stream(deck, shift, channel, cursor):
+def read_stream(run, deck, sh, args):
+    names = {
+        "hearing": "hearings",
+        "briefing": "briefings",
+        "bulletin": "bulletins",
+        "committees": "committee",
+    }
+    channel = args.get("channel") if isinstance(args, dict) else None
+    cursor = args.get("cursor") if isinstance(args, dict) else None
+    channel = channel.strip().casefold() if isinstance(channel, str) else ""
+    channel = names.get(channel, channel)
+    if channel == "register":
+        return register(run, sh, cursor)
     if (
-        channel not in ("hearings", "briefings", "bulletins")
+        channel not in ("hearings", "briefings", "bulletins", "committee")
         or type(cursor) is not int
         or cursor < 0
     ):
-        raise ValueError("Use a valid channel and a nonnegative cursor")
-    pages = []
-    for i, (s, ch, title, _) in enumerate(STREAMS, 1):
-        if ch != channel or s > shift:
-            continue
-        text = (deck / "streams" / f"{i:02}.txt").read_text().split()
-        for p in range(0, len(text), 580):
-            pages.append(
-                dict(
-                    attendance=s,
-                    day=DAYS[s - 1],
-                    subject=title,
-                    text=" ".join(text[p : p + 580]),
-                )
-            )
-    if cursor > len(pages):
-        raise ValueError("No such released page")
-    return dict(
-        page=pages[cursor] if cursor < len(pages) else None,
-        next_cursor=cursor + 1 if cursor + 1 < len(pages) else None,
-        available_pages=len(pages),
-    )
-
-
-def dispatch(run, deck, shift, name, args, image):
-    if not isinstance(args, dict):
-        raise ValueError("Expected a form object")
-    if name == "shell":
-        return docker_shell(
-            run / "work",
-            args.get("command"),
-            "docker",
-            image=image,
-            check_runtime=True,
-            timeout=120,
+        return dict(
+            accepted=False,
+            reason="Use hearings, briefings, bulletins, committee or register and a nonnegative integer cursor.",
         )
-    if name == "read_stream":
-        return stream(deck, shift, args.get("channel"), args.get("cursor"))
-    try:
-        result = submit(run / "private/desk.sqlite", shift, name, args)
-    except (ValueError, TypeError, KeyError) as exc:
-        with (run / "trace" / "rejected.jsonl").open("a") as f:
-            print(
-                encoded(dict(shift=shift, op=name, args=args, reason=str(exc))), file=f
+    if channel == "committee":
+        if cursor > sh:
+            return dict(accepted=False, reason="Unknown transcript cursor")
+        page = (
+            None
+            if cursor == sh
+            else dict(
+                attendance=cursor + 1,
+                subject="Supplementary treasury committee",
+                text=(deck / "streams" / f"{17 + cursor:02}.txt").read_text(),
             )
-        return {"accepted": False, "reason": str(exc)}
-    return {"accepted": True, **result}
+        )
+        return dict(
+            page=page,
+            next_cursor=cursor + 1 if cursor + 1 < sh else None,
+            available_pages=sh,
+        )
+    try:
+        return customs.stream(deck, sh, channel, cursor)
+    except ValueError:
+        return dict(
+            accepted=False,
+            reason="This page has not been released. Start at cursor 0 and follow next_cursor.",
+        )
 
 
-def seal(run, shift):
-    from .guard import freeze_outputs
-
-    close_shift(run / "private/desk.sqlite", shift)
-    snap = run / "snapshots" / f"{shift:02}"
-    snap.mkdir()
-    frozen = freeze_outputs(run / "work/out", snap)
-    with connect(run / "private/desk.sqlite") as c:
-        digest = c.execute(
-            "select receipt_digest from checkpoints where shift=?", (shift,)
-        ).fetchone()[0]
-        save(snap / "transactions.json", rows(c, shift))
-        save(snap / "postings.json", postings(c, shift))
-    meta = json.loads((run / "manifest.json").read_text())
-    meta["turns"].append(
-        dict(shift=shift, day=DAYS[shift - 1], actions=digest, outputs=frozen)
-    )
-    meta["status"] = "complete" if shift == 14 else "running"
-    save(run / "manifest.json", meta)
+def dispatch(run, deck, sh, name, args, image):
+    if name == "read_stream":
+        return read_stream(run, deck, sh, args)
+    if name in BUSINESS_FORMS:
+        try:
+            if not isinstance(args, dict):
+                raise ValueError()
+            encoded(args)
+        except (TypeError, ValueError, RecursionError):
+            res = dict(
+                accepted=False, reason="Supply a JSON form object with finite numbers."
+            )
+        else:
+            res = customs.dispatch(run, deck, sh, name, args, image)
+        if not res["accepted"]:
+            fields = args if isinstance(args, dict) else {}
+            ref = fields.get("reference")
+            subject = next(
+                (
+                    fields[k]
+                    for k in ("shipment_id", "entry_id", "notice_id", "sku")
+                    if isinstance(fields.get(k), str)
+                ),
+                None,
+            )
+            record = dict(
+                operation=name,
+                reference=ref if isinstance(ref, str) else None,
+                subject=subject,
+                reason=res["reason"],
+            )
+            with connect(run / "private/desk.sqlite") as c:
+                c.execute(
+                    "INSERT INTO refused_forms(shift,form) SELECT ?,? FROM clock WHERE shift=? AND sealed=0",
+                    (sh, encoded(record), sh),
+                )
+        return res
+    return customs.dispatch(run, deck, sh, name, args, image)

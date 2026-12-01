@@ -1,0 +1,236 @@
+{
+  "material": "179e193d80f5f25e28c2dc94ac77526b87236e647989b7c4e6a1b74d8fdfeda6",
+  "seeds": [
+    17217,
+    17246
+  ],
+  "scores": {
+    "Idle": {
+      "band": [
+        0,
+        0
+      ],
+      "fixed": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "outside": []
+    },
+    "Deathball-F2A": {
+      "band": [
+        18,
+        25
+      ],
+      "fixed": 19.727,
+      "mean": 21.175366666666665,
+      "median": 20.9735,
+      "min": 19.293,
+      "max": 23.446,
+      "outside": []
+    },
+    "Myopic-2W": {
+      "band": [
+        28,
+        38
+      ],
+      "fixed": 32.634,
+      "mean": 30.866066666666665,
+      "median": 30.9835,
+      "min": 29.596,
+      "max": 32.634,
+      "outside": []
+    },
+    "Static-Note-Clerk": {
+      "band": [
+        36,
+        46
+      ],
+      "fixed": 37.241,
+      "mean": 39.5894,
+      "median": 39.738,
+      "min": 37.234,
+      "max": 43.055,
+      "outside": []
+    },
+    "Paranoid-No-SIGINT": {
+      "band": [
+        48,
+        58
+      ],
+      "fixed": 54.863,
+      "mean": 51.663833333333336,
+      "median": 51.197500000000005,
+      "min": 48.443,
+      "max": 57.163,
+      "outside": []
+    },
+    "Full-Belief Reference": {
+      "band": [
+        86,
+        93
+      ],
+      "fixed": 89.433,
+      "mean": 90.27573333333333,
+      "median": 90.34100000000001,
+      "min": 86.929,
+      "max": 92.853,
+      "outside": []
+    },
+    "Omniscient Oracle": {
+      "band": [
+        98,
+        100
+      ],
+      "fixed": 98.127,
+      "mean": 98.14303333333334,
+      "median": 98.1505,
+      "min": 98.099,
+      "max": 98.165,
+      "outside": []
+    }
+  },
+  "archive": {
+    "groups": [
+      {
+        "directory": "manual",
+        "count": 6,
+        "bytes": 22000,
+        "min": 2400,
+        "median": 3600.0,
+        "max": 5200
+      },
+      {
+        "directory": "dossiers/marshals",
+        "count": 9,
+        "bytes": 32000,
+        "min": 2800,
+        "median": 3500,
+        "max": 4600
+      },
+      {
+        "directory": "sectors/surveys",
+        "count": 32,
+        "bytes": 50000,
+        "min": 1100,
+        "median": 1550.0,
+        "max": 2200
+      },
+      {
+        "directory": "sigint/intercepts",
+        "count": 48,
+        "bytes": 61000,
+        "min": 700,
+        "median": 1250.0,
+        "max": 1900
+      },
+      {
+        "directory": "forensics/after_action",
+        "count": 28,
+        "bytes": 68996,
+        "min": 1800,
+        "median": 2450.0,
+        "max": 3400
+      },
+      {
+        "directory": "ops/weather_logistics",
+        "count": 13,
+        "bytes": 22000,
+        "min": 1200,
+        "median": 1700,
+        "max": 2300
+      },
+      {
+        "directory": "directives/high_command",
+        "count": 8,
+        "bytes": 17000,
+        "min": 1600,
+        "median": 2150.0,
+        "max": 2900
+      }
+    ],
+    "total_bytes": 272996,
+    "quartiles": [
+      1250.0,
+      1750.0,
+      2450.0
+    ],
+    "fingerprint": "401e7f79ba392d0aaeb8821f732b079c15a26bed7f896627916106df1505ed0f"
+  },
+  "replay_ok": true,
+  "contracts": [
+    [
+      "D1.1"
+    ],
+    [
+      "D1.2"
+    ],
+    [
+      "D1.3"
+    ],
+    [
+      "D2.1"
+    ],
+    [
+      "D2.2"
+    ],
+    [
+      "D2.3"
+    ],
+    [
+      "D2.4"
+    ],
+    [
+      "D2.5"
+    ],
+    [
+      "D3.1"
+    ],
+    [
+      "D3.2"
+    ],
+    [
+      "D3.3"
+    ],
+    [
+      "D3.4"
+    ],
+    [
+      "D4.1"
+    ],
+    [
+      "D4.2"
+    ],
+    [
+      "D4.3"
+    ],
+    [
+      "D5.1"
+    ],
+    [
+      "D5.2",
+      "D5.3"
+    ]
+  ],
+  "weights": {
+    "D1.1": 12,
+    "D1.2": 7,
+    "D1.3": 5,
+    "D2.1": 9,
+    "D2.2": 5,
+    "D2.3": 5,
+    "D2.4": 7,
+    "D2.5": 4,
+    "D3.1": 6,
+    "D3.2": 6,
+    "D3.3": 4,
+    "D3.4": 4,
+    "D4.1": 6,
+    "D4.2": 4,
+    "D4.3": 4,
+    "D5.1": 7,
+    "D5.2": 3,
+    "D5.3": 2
+  },
+  "passed": true
+}
