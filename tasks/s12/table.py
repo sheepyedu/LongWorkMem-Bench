@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from random import Random
 
 from .calendar import MAX_CYCLES, Sitting, admitted
+from .beliefs import Beliefs, neighbors
 from .cards import PACK, SEATS, TAGS
 from .library import DeskError
 from .rules_dsl import Record, apply, enacted, rule
@@ -48,6 +49,9 @@ class Table:
         self.rng = Random(seed * 521 + epoch)
         self.board = Record()
         self.law = enacted(epoch)
+        self.beliefs = Beliefs(self.sitting, neighbors(self.law))
+        self.exploration = []
+        self.exploring = True
         self.stock = list(PACK)
         self.rng.shuffle(self.stock)
         self.spent = []
@@ -133,6 +137,7 @@ class Table:
         self.board.turn += 1
         self.board.flip = max(0, self.board.flip - 1)
         self.board.last_penalty[0] = False
+        self.beliefs.exchange()
         size = len(self.hands[0])
         self.closed = self.board.turn >= MAX_CYCLES * 6
         if self.closed:
@@ -146,6 +151,11 @@ class Table:
             raise DeskError("Unknown declaration.")
         if seat == 0:
             self.mark_checkpoint("play", card)
+            if self.exploring:
+                gains = self.beliefs.options(self.hands[0], seat, self.law, self.board)
+                if gains and max(gains.values()) > min(gains.values()):
+                    self.exploration.append((gains[card.id,tag], sum(gains.values())/len(gains),
+                                             max(gains.values())))
         self.hands[seat].remove(card)
         index = self.board.turn
         cycle_count = len(self.board.audits)
@@ -164,6 +174,7 @@ class Table:
         row = {"turn": index, "seat": SEATS[seat], "card": card.id, "tag": tag,
                "verdict": verdict, "cycle": cycle}
         self.rows.append(row)
+        self.beliefs.observe(card,seat,tag,verdict,len(self.board.audits) > cycle_count,cycle)
         if not self.hands[seat] or self.board.turn >= MAX_CYCLES * 6:
             self.closed = True
             self.finish = "empty hand" if not self.hands[seat] else "adjournment"

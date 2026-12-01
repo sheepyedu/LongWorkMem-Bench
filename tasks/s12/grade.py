@@ -1,0 +1,78 @@
+"""Deterministic regrade from accepted decisions. The host retains every deadline."""
+from fractions import Fraction as F
+from .scoring import WEIGHTS, VERSION, final_prophet, fraction, historical, normalized, prophet, rank_credit
+
+
+def streak(rows):
+    consecutive = 0
+    for i,row in enumerate(rows,1):
+        consecutive = consecutive + 1 if row["verdict"] == "accept" else 0
+        if consecutive == 4:
+            return min(F(1), max(F(0), F(12-i,7)))
+    return F(0)
+
+
+def grade(game):
+    components = dict.fromkeys(WEIGHTS, F(0))
+    detail = []
+    historical_hits = final_cards = final_cycles = 0
+    paired = {k:[0,0] for k in ("changed","retained","awakening","aftermath","ordinary","flipped")}
+    # Planned docket counts persist even if an early failed certification ends a sitting.
+    from .game import sealed_docket
+    for e in range(1,25):
+        for q in sealed_docket(e,game.seed)[0]:
+            if q.slice:
+                paired[q.slice][1] += 1
+    all_success = all_attempts = 0
+    for end in game.finished:
+        t = end["table"]
+        e = t.sitting.epoch
+        own = [r for r in t.rows if r["seat"] == "South" and r["card"]]
+        successes = sum(r["verdict"] == "accept" for r in own)
+        w = (10,13,17)[t.sitting.session-1]
+        all_success += w * successes
+        all_attempts += w * len(own)
+        components["D1.2"] += 9 * streak(own) / 24
+        answers = end["hearings"]
+        prefix = 0
+        for q,v,a in answers:
+            ok = v == a
+            if q.history:
+                historical_hits += ok
+            elif e < 24:
+                prefix += ok
+            elif q.block:
+                final_cycles += ok
+            else:
+                final_cards += ok
+            if q.slice:
+                paired[q.slice][0] += ok
+        if e < 24:
+            components["D2.1"] += prophet(e,prefix)
+        g = t.exploration
+        if g:
+            denominator = sum(ceiling-base for x,base,ceiling in g)
+            # Aggregate centered gains before clipping. Low-information actions
+            # cannot remove a negative term by being submitted in a new turn.
+            numerator = sum(x-base for x,base,ceiling in g)
+            if denominator:
+                components["D3.1"] += F(7,24) * normalized(F(str(numerator/denominator)),0)
+        if t.checkpoint and t.checkpoint["correct"]:
+            components["D3.2"] += F(5,18)
+        if own:
+            components["D5.1"] += F(8,24) * rank_credit(t.ranks()[0])
+        detail.append({"epoch":e,"finish":t.finish,"rank":t.ranks()[0],"own_plays":len(own),
+                       "clean":successes,"prophet_prefix":prefix,
+                       "checkpoint": t.checkpoint, "exploration_records":len(g)})
+    components["D1.1"] = 11 * normalized(fraction(all_success,all_attempts),F(22,100),F(9,10)) * F(len(game.finished),24)
+    components["D2.2"] = final_prophet(final_cards,final_cycles)
+    components["D4.1"] = historical(historical_hits)
+    for label, max_points in (("changed",4),("retained",4),("awakening",2),
+                              ("aftermath",2),("ordinary",2),("flipped",2)):
+        group = "D4.2" if label in ("changed","retained") else "D4.3"
+        components[group] += max_points * fraction(*paired[label])
+    assert all(0 <= value <= WEIGHTS[k] for k,value in components.items())
+    return {"version":VERSION,"total":round(float(sum(components.values())),6),
+            "items":{k:round(float(v),6) for k,v in components.items()},
+            "epochs_closed":len(game.finished),"epochs":detail,"paired":paired,
+            "historical_hits":historical_hits,"final_cards":final_cards,"final_blocks":final_cycles}

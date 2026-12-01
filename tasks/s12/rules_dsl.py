@@ -16,6 +16,10 @@ class Law:
     dark_phase: int = 3
     heavy_residue: int = 0
     keep_salt: bool = True
+    sequence: str = "ledger"
+    modifier: str = "solid_parity"
+    declaration: str = "seal"
+    freeze: str = "pair"
 
 
 def enacted(epoch):
@@ -71,11 +75,33 @@ def audit(block, sitting, law):
 
 def alpha_face(s, r, card, law):
     last = r.main[-1] if r.main else None
+    if law.sequence != "ledger" and last:
+        group = last.house in law.positive
+        if law.sequence == "direction":
+            return card.rank >= last.rank if group else card.rank <= last.rank
+        if law.sequence == "paired_rank":
+            return (card.rank == last.rank) == bool(len(r.main) % 2)
+        if law.sequence == "paired_house":
+            return (card.house == last.house) == bool(len(r.main) % 2)
+        if law.sequence == "alternating":
+            return (card.house in law.positive) != group
+        if law.sequence == "run":
+            return not (len(r.main) >= 2 and all((x.house in law.positive) ==
+                        (card.house in law.positive) for x in r.main[-2:]))
+        raise ValueError("Unknown core sequence")
     dark = s.room == "Iron" and s.phase(r.turn) == law.dark_phase and (s.epoch <= 4 or s.epoch >= 14)
-    bound = 1 if s.epoch >= 14 and r.previous_failure and r.turn % 6 < 3 else law.bound
+    bound = 1 if s.epoch >= 14 and r.previous_failure and len(r.cycle_cards) < 3 else law.bound
     balance_ok = abs(r.balance + signed(card, law)) <= bound
     if not balance_ok and not (dark and card.seal == "Double"):
         return False
+    if s.epoch >= 3 and s.room == "Iron" and last:
+        if law.modifier == "face_lock":
+            return not last.face or last.house == card.house
+        if law.modifier == "penalty_parity":
+            return not r.last_penalty[(r.turn - 1) % 5] or last.rank % 2 == card.rank % 2
+        if law.modifier == "parity_run":
+            active = len(r.main) >= 2 and r.main[-2].rank % 2 == last.rank % 2
+            return not active or (card.rank >= last.rank) != (last.house in law.positive)
     if s.epoch >= 3 and s.room == "Iron" and last and last.seal == "Solid":
         if ((last.rank - card.rank) % 2 == 0) == dark:
             return False
@@ -99,11 +125,24 @@ def rule(s, r, card, seat, law, *, intake=None):
                  if intake is None else intake)
     legal = open_lane and (alpha_face(s, r, card, law) if alpha else beta_face(r, card, law))
     cooling = (alpha and s.epoch >= 12) or (not alpha and s.epoch >= 8)
-    if legal and cooling and (card.house, card.weight) in r.cooldown(law.cool_window):
-        legal = False
+    if legal and cooling:
+        if law.freeze == "rank":
+            legal = not any(c.rank == card.rank and r.turn - t <= 6 for t,c in r.rejected)
+        else:
+            legal = (card.house, card.weight) not in r.cooldown(law.cool_window)
     mirror = (alpha and s.epoch >= 5 or not alpha and s.epoch >= 11) and (
         len(r.main) >= law.mirror_lag and r.main[-law.mirror_lag].seal == card.seal)
     tax = (not alpha and s.epoch >= 4 or s.joint) and r.last_penalty[(seat - law.tax_seat) % 5]
+    if (alpha and s.epoch >= 5 or not alpha and s.epoch >= 11) and law.declaration != "seal":
+        last = r.main[-1] if r.main else None
+        tag = "none"
+        if law.declaration == "prime_salute" and last and last.rank in (4,6,8,9,10,12) and card.prime:
+            tag = "salute"
+        elif law.declaration == "house_mirror" and len(r.main) >= 2 and r.main[-2].house == card.house:
+            tag = "mirror"
+        elif law.declaration == "sum_reverse" and last and (last.rank + card.rank) % 3 == 0:
+            tag = "reverse"
+        return Ruling(legal, "tax" if tax else tag, alpha)
     # Both candidates can apply. The court routes the protocol independently.
     tag = "none"
     if mirror and tax:
@@ -129,6 +168,8 @@ def apply(s, r, card, seat, given, law):
             r.balance += signed(card, law)
         reset = (card.weight == "Heavy" and card.rank == 12 if decision.alpha
                  else card.prime and card.seal == "Double")
+        if law.freeze == "rank":
+            reset = card.rank == 12
         if reset:
             r.rejected.clear()
         if s.joint and card.seal == "Double":

@@ -1,5 +1,5 @@
 """Sealed independent demonstrations and counterfactual hearings, replayed with dated law."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from random import Random
 from .calendar import Sitting
 from .cards import PACK, TAGS
@@ -21,6 +21,7 @@ class Hearing:
     tag: str = "none"
     block: tuple = ()
     history: bool = False
+    slice: str = ""
 
     def answer(self, law):
         if self.block:
@@ -93,6 +94,33 @@ def historical_difference(s, seq, r, c, tag):
             != rule(current, other, c, other.turn % 5, now).verdict(tag))
 
 
+def boundary(label, s, seq, r, c, tag):
+    law = enacted(s.epoch)
+    observed = rule(s, r, c, r.turn % 5, law)
+    if label in ("changed", "retained"):
+        old = enacted(1)
+        previous = rule(s, r, c, r.turn % 5, old)
+        if not observed.alpha or not abs(r.balance) == 2:
+            return False
+        if label == "changed":
+            return c.house in ("Iron", "Thorn") and previous.face != observed.face
+        return c.house in ("Sun", "Tide") and previous.face == observed.face and observed.face
+    if label == "awakening":
+        asleep = rule(s, r, c, r.turn % 5, replace(law, dark_phase=8))
+        return s.phase(r.turn) == 3 and observed.face != asleep.face
+    if label == "aftermath":
+        if not r.previous_failure or len(r.cycle_cards) >= 3:
+            return False
+        unbound = rule(s, replace(r, previous_failure=False), c, r.turn % 5, law)
+        return observed.face != unbound.face
+    if label in ("ordinary", "flipped"):
+        if bool(r.flip) != (label == "flipped"):
+            return False
+        other = rule(s, replace(r, flip=0 if r.flip else 1), c, r.turn % 5, law)
+        return observed.verdict(tag) != other.verdict(tag)
+    raise ValueError("Unknown paired hearing")
+
+
 def docket(epoch, seed):
     s = Sitting.at(epoch)
     rng = Random(seed * 4099 + epoch)
@@ -101,6 +129,20 @@ def docket(epoch, seed):
     labels = labels[:count]
     rng.shuffle(labels)
     cards = [card_hearing(s, rng, v) for v in labels]
+    strata = []
+    if epoch in (9, 12, 14, 16, 17, 20, 21, 23, 24):
+        strata += ["changed", "retained"]
+    if epoch in (14, 20):
+        strata += ["awakening", "aftermath"]
+    if s.joint:
+        strata += ["ordinary", "flipped"]
+    for i, label in enumerate(strata):
+        # Condition only on the paired factual decision; no label is sent to South.
+        def accept(s, seq, r, c, tag):
+            return boundary(label, s, seq, r, c, tag)
+        target = "accept" if label == "retained" else labels[i]
+        cards[i] = replace(card_hearing(s, rng, target, accepts=accept), slice=label)
+    rng.shuffle(cards)
     cycles = 6 if epoch == 24 else 1
     # Early sittings hear a dated lower-house cycle training case, since the
     # alpha face court has no block jurisdiction. Its reference is explicit.
