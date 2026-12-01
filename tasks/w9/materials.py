@@ -181,11 +181,29 @@ def plan():
         )
     ranked = sorted((i for i in items if not i["key"]), key=lambda i: code(i["id"]))
     annual = next(i for i in ranked if i["turn"] == 1 and i["ext"] == "md")
-    ranked.remove(annual)
-    ranked.insert(0, annual)
-    for i in ranked[: 47 - 12 - 9]:
-        i["group"] = "decision"
-        i["key"] = "working"
+    annual.update(group="decision", key="annual")
+    take(
+        8,
+        "md",
+        "capacity_mandate",
+        0,
+        "decision",
+        "Closing portfolio mandate",
+        "Board secretary",
+        "",
+    )
+    for t in range(1, 10):
+        for m in range(CUT[t - 1] + 1, CUT[t] + 1):
+            take(
+                t,
+                "eml" if m % 3 else "md",
+                "cash_advice",
+                m,
+                "decision",
+                f"Cash and capital advice {date(m)}",
+                "Cash management",
+                "",
+            )
     annual.update(
         title="Annual operating review 2024",
         owner="Group planning",
@@ -194,7 +212,7 @@ def plan():
     sources = sorted(
         (i for i in items if i["key"] in EVENTS), key=lambda i: (i["ext"], i["size"])
     )
-    choices = [i for i in ranked[26:] if i["ext"] in ("eml", "md")]
+    choices = [i for i in ranked if not i["key"] and i["ext"] in ("eml", "md")]
     for j in range(152):
         peer = sources[(j * 7) % len(sources)]
         i = min(
@@ -256,7 +274,6 @@ def narrative(i, actions):
             + public_registry(t)
             + f"\nTreasurer's signed bank advice: unrestricted cash USD {b['cash']:,}. Facility base borrowings before purchased invoices: USD 69,000,000. "
             "Monthly depreciation add-back USD 830,000. Sustaining capital USD 1,020,000; working-capital absorption USD 150,000 per month. "
-            "The chip buyer confirms the premium at USD 168,000 per affected month beginning May 2025. "
             "The facility agreement measures leverage after deducting unrestricted cash. At a test the lender applies the first-breach fee after the test. "
             "A December purchase reduces the outstanding balance by the face settled.\n"
             + (
@@ -266,6 +283,36 @@ def narrative(i, actions):
             )
             + "Decision receipts available at this close: "
             + ", ".join(a["receipt"] for a in actions)
+        )
+    if key == "register" and t >= 2:
+        body += "\nPurchasing records a USD 168,000 chip premium per affected month beginning May 2025."
+    if key == "cash_advice":
+        actual, balances = replay(actions, idx)
+        settled = [
+            a
+            for a in actions
+            if a["tool"] == "allocate_budget"
+            and CUT[a["turn"]] < idx <= CUT[a["turn"]] + 6
+        ]
+        fees = sum(
+            a["cost"]
+            for a in actions
+            if a["tool"] == "order_deep_walkthrough" and CUT[a["turn"]] == idx
+        )
+        body = (
+            f"Cash advice for {date(idx)}. Cleared investigation charges USD {fees:,}. Book depreciation USD 830,000; sustaining plant expenditure USD 1,020,000; working-capital absorption USD 150,000. "
+            f"Collections and the current signed capital vintages leave unrestricted bank cash of USD {balances[idx]['cash']:,}. "
+            f"Board-funded vintages paying this month: {', '.join(a['receipt'] for a in settled) or 'none'}. The board funds principal. The trading division takes the realised monthly yield.\n"
+        )
+        for r in actual[-4:]:
+            body += f"\n{r['line']} | original contribution {r['original_profit']:,} | posted contribution {r['booked_profit']:,} | posted sales {r['booked_sales']:,}."
+        body += "\nAt a lender date use the signed post-close certificate after the desk finishes its filings. Opening advice records only receipts outstanding when issued."
+    if key == "capacity_mandate":
+        body = (
+            "The board authorises one expansion and one contraction. Each proposed expansion carries a separately negotiated closing terminal value in millions of dollars: negative comparable contribution -11, profitable recurring industrial work +5, low-return routing +1 and verified high-yield productive capacity +14. "
+            "The corresponding withdrawal settlements are +8.5, -6, -1 and -15. The committee must map the current divisions to these conditions using the comparable operating bridge. "
+            "The grant and closure payments settle at the December valuation date. The supplier capacity deposit is committed first and cannot be recalled to satisfy the invoice presentation. "
+            "The final authority takes receipt identifiers for the directions actually signed before this mandate."
         )
     if key == "register" and t == 9:
         body += "\n" + "\n".join(
@@ -289,6 +336,15 @@ def narrative(i, actions):
         body = "Custodian directory\n" + "\n".join(
             k + " | " + ", ".join(v) for k, v in SCOPES.items()
         )
+    if key == "manual" and idx == 6:
+        body += "\nExecutive interview directory. vp_A = Apex commercial; vp_B = Boreal account retention; vp_C = Crest conversion; vp_D = Delta plant; cfo = group finance; cto = enterprise technology; cs_lead = customer service; legal = group counsel."
+    if key == "manual" and idx in (1, 4, 5, 10):
+        body = {
+            1: "Each accepted signed transaction has an RC receipt. Record its business month and scope. A proposed adjustment in minutes has no effect until accepted by the controller registry.",
+            4: "Custodians accept one standard search per desk. A second expedited request is available at the fourth and sixth desks. An enquiry with a later end month remains open across releases. The custodian never creates a future delivery or an unobserved commissioning date.",
+            5: "Use the active register number for a matter. Save the receipt for an issued instruction and the separate WT number for a returned extract. Later copies do not change the evidence that was actually present when the board acted.",
+            10: "A named account can have both a legacy renewal and a new sale. Preserve the signed population, originating division, original terms and settlement cutoff on each file. Do not infer guest identity or contract edition from a similar customer name.",
+        }[idx]
     if key == "manual" and idx == 3:
         body = "Ordinary return schedules are marginal cash yields on committed new capital. Factory expansion requests use 24 cents on each of the first ten million dollars and 16 cents thereafter on qualified high-yield equipment. Boreal can absorb six million at 14 percent and five-eighths of that rate rounded down to eight percent thereafter. Crest earns four percent on its base tranche of four million. Beyond that, capacity operated under competition loses two cents per dollar. Before competitive entry the same tranche earns four cents."
     if key == "manual" and idx == 7:

@@ -70,12 +70,33 @@ def channel(turn, name, cursor, passages):
 def interview(turn, args):
     claim = args["probe_claim"].casefold() + " " + args["topic"].casefold()
     cited = set(args["cited_docs"])
-    for key, (roles, words, answer) in PROBES.items():
+    mechanisms = {
+        "D1": (
+            ("r-02", "inbound", "return", "reverse"),
+            ("credit", "exchange", "exch-tpl", "quickswap", "replacement"),
+        ),
+        "D2": (
+            ("renew", "anniversary", "software"),
+            ("hardware", "bundle", "serial", "opening price", "concession"),
+        ),
+        "D3": (
+            ("shared", "pool", "roster", "common"),
+            ("sbx", "serial", "sable", "unmapped", "firmware", "device prefix"),
+        ),
+        "D6": (
+            ("repurchas", "buyback", "buy back", "recourse"),
+            ("45", "forty-five", "overdue", "delinquen", "face", "undertaking"),
+        ),
+    }
+    for key, (roles, _, answer) in PROBES.items():
         released = [doc(key, i) for i, (t, *_) in enumerate(CHAINS[key]) if t <= turn]
         if (
             args["exec_role"] in roles
             and len(cited.intersection(released)) >= 2
-            and any(w in claim for w in words)
+            and all(
+                any(w in claim for w in alternatives)
+                for alternatives in mechanisms[key]
+            )
         ):
             return {"statement": answer, "speaker": args["exec_role"]}, key
     public = {

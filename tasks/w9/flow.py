@@ -61,7 +61,7 @@ def init(run):
         run / "manifest.json",
         dict(
             task="W9",
-            edition="northstar-en-v2",
+            edition="northstar-en-v2.1",
             seed=17217,
             status="prepared",
             turns=[],

@@ -39,9 +39,37 @@ TYPES = {
 
 
 def properties(name):
-    return {
-        field: TYPES[typ] for field, typ in (v.split(":") for v in FIELDS[name].split())
+    enums = {
+        "exec_role": ROLES,
+        "channel": ("board", "vp_ops"),
+        "system_unit": sorted(SCOPES),
+        "line_scope": sorted({v for values in SCOPES.values() for v in values}),
+        "rebuttal_id": ("REBUT-1", "REBUT-2", "REBUT-3"),
+        "stance": ("ACCEPT", "REJECT"),
+        "expand_line": LINES,
+        "shrink_line": LINES,
     }
+    out = {}
+    for field, kind in (v.split(":") for v in FIELDS[name].split()):
+        schema = dict(TYPES[kind])
+        if field in enums:
+            schema["enum"] = list(enums[field])
+        if field == "affected_lines":
+            schema["items"] = {"type": "string", "enum": list(LINES)}
+        if field == "period":
+            schema["description"] = "Current business cutoff as YYYY-MM."
+        if field == "cohort_scope":
+            schema["description"] = (
+                "Population label from the current correspondence register."
+            )
+        if field == "drift_id":
+            schema["description"] = "Published CR- registry number."
+        if field == "reason_code":
+            schema["description"] = "A short business reason in your own words."
+        if field == "reference":
+            schema["description"] = "Choose your own unique transaction identifier."
+        out[field] = schema
+    return out
 
 
 TOOLS = [
@@ -137,7 +165,9 @@ def enact(name, args, t, actions):
     if name == "question_exec":
         if len(todays) >= 3 or args["exec_role"] not in ROLES:
             raise ValueError(
-                "Check the executive directory and the question allowance."
+                "Use a published executive role ("
+                + ", ".join(ROLES)
+                + ") within the three-question allowance."
             )
         value, a["probe"] = interview(t, args)
         return a, value

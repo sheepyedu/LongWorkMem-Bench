@@ -430,11 +430,12 @@ class Desk:
                         "question_exec",
                         exec_role=role,
                         topic=title,
-                        probe_claim="Can we reconcile "
-                        + SEARCH[key][0][0]
-                        + " with "
-                        + SEARCH[key][0][2]
-                        + "? R-02, renewal serials, SBX or 45-day recourse are distinct tests.",
+                        probe_claim={
+                            "return": "Can an R-02 return enter QuickSwap without a matching credit voucher?",
+                            "bundle": "Are the hardware serials the same population as the bare software renewals?",
+                            "repair": "Can an unmapped Sable serial enter the shared pool before the roster allocation?",
+                            "purchase": "Does the 45-day undertaking require repurchase at face even if expected losses are low?",
+                        }[key],
                         cited_docs=list(chain.values()),
                     )
                     self.probed.add(key)

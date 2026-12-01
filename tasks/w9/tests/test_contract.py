@@ -94,6 +94,35 @@ class OfficeContract(unittest.TestCase):
         with self.assertRaises(ValueError):
             advance(p, 4)
 
+    def test_directory_can_be_used_without_host_source(self):
+        from tasks.w9.office import TOOLS
+
+        advance(self.run, 1)
+        directory = next(
+            (self.run / "work/input").glob("*Branch code directory.txt")
+        ).read_text()
+        tool = next(s for s in TOOLS if s["name"] == "question_exec")
+        roles = tool["inputSchema"]["properties"]["exec_role"]["enum"]
+        self.assertEqual(len(roles), 8)
+        for role in roles:
+            self.assertIn(role, directory)
+        ans = operate(
+            self.run,
+            1,
+            "question_exec",
+            dict(
+                exec_role=roles[0],
+                topic="incentives",
+                probe_claim="Who signs?",
+                cited_docs=[],
+            ),
+        )
+        self.assertIn("statement", ans)
+        opening = next(
+            (self.run / "work/input").glob("*Correspondence register*")
+        ).read_text()
+        self.assertNotIn("168,000", opening)
+
     def test_presentation_formats(self):
         folder = self.run / "work/out"
         p = folder / "loan bridge.JSON"

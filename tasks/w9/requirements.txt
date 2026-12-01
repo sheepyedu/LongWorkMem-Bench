@@ -4,4 +4,3 @@ scipy==1.18.1
 scikit-learn==1.9.1
 ruptures==1.1.10
 pytest==9.2.0
-
