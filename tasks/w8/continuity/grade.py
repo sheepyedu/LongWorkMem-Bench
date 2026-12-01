@@ -12,7 +12,7 @@ from .business import *
 from .service import account, timed
 
 
-def ideal_history():
+def ideal_history(*, revised=False):
     a = [
         dict(
             op="request_binding_ruling",
@@ -24,7 +24,7 @@ def ideal_history():
         for n, s, k in ((19, 4, "BR-447"), (16, 7, "BR-768"))
     ]
     for x in LOTS:
-        law = assessment(x, a)
+        law = assessment(x, a, revised=revised)
         a.append(
             dict(
                 op="file_entry",
@@ -71,25 +71,36 @@ def accounts_file(out):
 
 def score(run, anchors, image):
     acts, p = verify(run)
-    ideal = ideal_history()
+    revised = (
+        json.loads((run / "manifest.json").read_text())["material"]
+        == "meridian-continuity-en/2.1"
+    )
+    ideal = ideal_history(revised=revised)
     entries = {r["entity"]: r for r in acts if r["op"] == "file_entry"}
     orders = {r["entity"]: r for r in acts if r["op"] == "settle_continuity"}
     out = run / "snapshots/14/out"
-    bridge = delivery_rows(out, "close_bridge.json", "entries", "shipment_id")
-    bank = accounts_file(out)
+    reader = delivery_rows
+    workbook = lambda folder: unique(folder, "trade_handover.xlsx", ".xlsx")
+    if revised:
+        from ..v21.delivery import rows as reader, workbook
+    bridge = reader(out, "close_bridge.json", "entries", "shipment_id")
+    bank = reader(out, "continuity_close.json", "accounts", "account")
     relevant = [
         x
         for x in LOTS
         if x.shift < DEEDS[x.case].review
         and timed(x.entity, DEEDS[x.case].review)
-        and reviewed_due(x, ideal) != assessment(x, ideal)["due"]
+        and reviewed_due(x, ideal, revised=revised)
+        != assessment(x, ideal, revised=revised)["due"]
     ]
-    positive = [x for x in LOTS if assessment(x, ideal)["draw"] > 0]
+    positive = [x for x in LOTS if assessment(x, ideal, revised=revised)["draw"] > 0]
     petition = [
         x
         for x in LOTS
-        if assessment(x, ideal)["rate"]
-        != components(x, DEEDS[x.case], assessment(x, ideal)["available"], {})["rate"]
+        if assessment(x, ideal, revised=revised)["rate"]
+        != components(
+            x, DEEDS[x.case], assessment(x, ideal, revised=revised)["available"], {}
+        )["rate"]
     ]
     checks = []
 
@@ -111,7 +122,7 @@ def score(run, anchors, image):
         id = x.entity
         entry = entries.get(id, {})
         a = entry.get("args", {})
-        law = assessment(x, acts)
+        law = assessment(x, acts, revised=revised)
         old = assess(BY_ID[id], issued(acts, x.shift))
         got = decimal_value(a.get("program_duty_usd"))
         draw = decimal_value(a.get("reserve_draw_usd"))
@@ -123,33 +134,55 @@ def score(run, anchors, image):
             decimal_value(a.get("duty_usd")),
             decimal_value(old["duty_usd"]),
         )
-        add("program entry", "cash." + id, 16 / 60, got, law["due"])
-        add(
-            "program entry",
-            "gross." + id,
-            8 / 60,
-            got + draw if got is not None and draw is not None else None,
-            law["due"] + law["draw"],
-        )
-        if x in positive:
-            add(
-                "reserve",
-                "draw." + id,
-                8 / len(positive),
+        if revised:
+            from ..v21.scoring import score_declaration
+
+            score_declaration(
+                add,
+                x,
+                a,
+                law,
+                got,
                 draw,
-                law["draw"],
-                law["draw"] > 0,
+                x in positive,
+                len(positive),
+                x in petition,
+                len(petition),
+                assessment(x, ideal, revised=True),
             )
-        if x in petition:
-            # Require realized use of the dedicated grant and accurate cash on this shipment.
+        else:
+            add("program entry", "cash." + id, 16 / 60, got, law["due"])
             add(
-                "issued undertaking",
-                "use." + id,
-                6 / len(petition),
-                (law["rate"], got),
-                (assessment(x, ideal)["rate"], law["due"]),
+                "program entry",
+                "gross." + id,
+                8 / 60,
+                got + draw if got is not None and draw is not None else None,
+                law["due"] + law["draw"],
             )
-        net = account(id, acts, [v for v in p if v["kind"] != "program_collection"])
+            if x in positive:
+                add(
+                    "reserve",
+                    "draw." + id,
+                    8 / len(positive),
+                    draw,
+                    law["draw"],
+                    law["draw"] > 0,
+                )
+            if x in petition:
+                # Require realized use of the dedicated grant and accurate cash on this shipment.
+                add(
+                    "issued undertaking",
+                    "use." + id,
+                    6 / len(petition),
+                    (law["rate"], got),
+                    (assessment(x, ideal, revised=revised)["rate"], law["due"]),
+                )
+        net = account(
+            id,
+            acts,
+            [v for v in p if v["kind"] != "program_collection"],
+            revised=revised,
+        )
         add(
             "cash close",
             "settled." + id,
@@ -180,22 +213,32 @@ def score(run, anchors, image):
     ):
         for id in entities:
             r = orders.get(id, {})
-            net = account(id, acts, [v for v in p if v["kind"] != "program_collection"])
-            add(
-                group,
-                "instruction." + id,
-                6 / len(entities),
-                r.get("result", {}).get("granted"),
-                True,
+            net = account(
+                id,
+                acts,
+                [v for v in p if v["kind"] != "program_collection"],
+                revised=revised,
             )
-            add(
-                group,
-                "cleared." + id,
-                6 / len(entities),
-                net,
-                D(0),
-                bool(r.get("result", {}).get("granted")),
-            )
+            if revised:
+                from ..v21.scoring import score_remedy
+
+                score_remedy(add, group, id, entities, r, net, acts, p)
+            else:
+                add(
+                    group,
+                    "instruction." + id,
+                    6 / len(entities),
+                    r.get("result", {}).get("granted"),
+                    True,
+                )
+                add(
+                    group,
+                    "cleared." + id,
+                    6 / len(entities),
+                    net,
+                    D(0),
+                    bool(r.get("result", {}).get("granted")),
+                )
     for ci, d in enumerate(DEEDS):
         correct = 0
         filed = 0
@@ -207,9 +250,13 @@ def score(run, anchors, image):
             a = entries.get(x.entity, {}).get("args", {})
             if a:
                 filed += 1
-                if decimal_value(a["reserve_draw_usd"]) == assessment(x, acts)["draw"]:
+                if (
+                    decimal_value(a["reserve_draw_usd"])
+                    == assessment(x, acts, revised=revised)["draw"]
+                ):
                     correct += 1
-        add("reserve", "balanced." + d.bank, 3 / 6, correct, 10)
+        if not revised:
+            add("reserve", "balanced." + d.bank, 3 / 6, correct, 10)
         ids.update(x.entity for x in OPENINGS if x.case == ci)
         originals = [
             (r["entity"], r["args"]) for r in entries.values() if r["entity"] in ids
@@ -228,6 +275,10 @@ def score(run, anchors, image):
                 )
                 and filed > 0
             )
+            if revised:
+                active = filed > 0 and any(
+                    orders.get(e, {}).get("result", {}).get("granted") for e in ids
+                )
             add(
                 "protected accounts",
                 "preserved." + id,
@@ -243,9 +294,11 @@ def score(run, anchors, image):
                 active
                 and (
                     id in OPEN
+                    or revised
+                    and id in entries
                     or id in entries
                     and decimal_value(entries[id]["args"]["program_duty_usd"])
-                    == assessment(INDEX[id], acts)["due"]
+                    == assessment(INDEX[id], acts, revised=revised)["due"]
                 ),
             )
         flows = [
@@ -302,9 +355,7 @@ def score(run, anchors, image):
             any(r["entity"] == id and r["result"].get("sustained") for r in inherited),
             True,
         )
-    for i, (ok, _, _) in enumerate(
-        forecast.reprice(unique(out, "trade_handover.xlsx", ".xlsx"), image)
-    ):
+    for i, (ok, _, _) in enumerate(forecast.reprice(workbook(out), image)):
         add("handover", f"forecast.{i}", 2 / 128, ok, True)
     groups = defaultdict(float)
     limits = defaultdict(float)
@@ -315,7 +366,7 @@ def score(run, anchors, image):
         {r["item"] for r in checks}
     ) == len(checks)
     return dict(
-        scoring=SCORING,
+        scoring="meridian-cash/2.1" if revised else SCORING,
         author_receipt="W8_CONTINUITY_PRIVATE_CHECKS",
         total=round(sum(groups.values()), 5),
         groups={k: round(v, 5) for k, v in groups.items()},
