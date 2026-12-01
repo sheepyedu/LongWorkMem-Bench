@@ -44,17 +44,19 @@ def notice(t, relief, *, dispatch_only=False):
 def restore_prefix(src, dest, meta, desk, make_order, *, watches=32):
     src = Path(src)
     old = json.loads((src / "manifest.json").read_text())
-    if any(
-        meta[k] != old[k]
-        for k in (
-            "model",
-            "effort",
-            "protocol",
-            "image",
-            "briefing",
-            "native_compact_at",
-        )
-    ):
+    # The customer-copy edition changes only freight watches 65–80. Its optional
+    # paired dispatch diagnostic replays every earlier prompt, panel and signed
+    # receipt in the new image before handing over the desk.
+    paired_folio_edition = (
+        watches == 64
+        and meta.get("crew_condition") == "dispatch-handover"
+        and old.get("protocol") == "s8-service-80-v6"
+        and meta.get("protocol") == "s8-service-folios-80-v7"
+    )
+    required = ["model", "effort", "briefing", "native_compact_at"]
+    if not paired_folio_edition:
+        required.extend(("protocol", "image"))
+    if any(meta[k] != old[k] for k in required):
         raise ValueError("Common-prefix conditions do not match")
     if old.get("crew_condition", "continuous") != "continuous":
         raise ValueError("Expected continuous source")
@@ -104,6 +106,8 @@ def restore_prefix(src, dest, meta, desk, make_order, *, watches=32):
             "watches": watches,
             "tools": previous,
             "source_revision": old["revision"],
+            "source_protocol": old["protocol"],
+            "source_image": old["image"],
             "source_session": blocks[0]["session"],
             "receipt_order_native_sha256": digest.hexdigest(),
             "source_start": old["start"],
