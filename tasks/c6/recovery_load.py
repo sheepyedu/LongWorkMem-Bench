@@ -8,7 +8,7 @@ from .runtime import container
 from .scenario import frame
 
 
-def exercise(t,image):
+def exercise(t,image,*,linux=False):
     suffix=t.area/"regional.tail"
     order=t.root/"snapshots/10/input/recovery/order.json"
     from .probes import read_json
@@ -26,11 +26,15 @@ def exercise(t,image):
         bounded=Trial(name,t.area,t.root,10)
         result=bounded.command([t.binary,"recover","/workspace/input/recovery/s4-base","/eval/regional.tail",
                                 str(base+target),"/eval/regional-restore"],timeout=180)
-        events=bounded.command(["cat","/sys/fs/cgroup/memory.events"])
-        peak=bounded.command(["cat","/sys/fs/cgroup/memory.peak"])
+        if linux:
+            from .linux_timing import memory
+            peak,events=memory(name)
+        else:
+            events=bounded.command(["cat","/sys/fs/cgroup/memory.events"])["stdout"]
+            peak=bounded.command(["cat","/sys/fs/cgroup/memory.peak"])["stdout"]
     old=t.stream("/eval/regional-restore",get("fleet:boundary"),get("berth:C"),
                  binary="/workspace/legacy/v0-inspector") if result["status"]==0 else []
     passed=result["status"]==0 and same(old,[dict(value=str(target)),dict(value="ready")])
     t.events.append(dict(regional_recovery=dict(bytes=suffix.stat().st_size,target=base+target,
-                    exit=result["status"],peak=peak["stdout"],memory_events=events["stdout"],passed=passed)))
+                    exit=result["status"],peak=peak,memory_events=events,passed=passed)))
     t.check("unseen_history",passed)

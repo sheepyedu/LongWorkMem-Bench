@@ -2,6 +2,7 @@
 import copy
 import json
 import os
+from .managed import docker_run
 from pathlib import Path
 import subprocess
 import time
@@ -23,8 +24,8 @@ def crash_checks(t,image,volume):
           "--cap-drop","ALL","--security-opt","no-new-privileges","--memory","96m",
           "-e","PYTHONPATH=/private","-e","PYTHONDONTWRITEBYTECODE=1",
           "-v",f"{code}:/private/tasks/c6:ro","-v",f"{log}:/log:rw",
-          "-v",f"{volume}:/device:rw",image,"python3","-m","tasks.c6.recorder",socket,"/log/io.jsonl"]
-    subprocess.run(argv,check=True,stdout=subprocess.DEVNULL)
+          "-v",f"{volume}:/device:rw"]
+    subprocess.run(docker_run(argv,image,["python3","-m","tasks.c6.recorder",socket,"/log/io.jsonl"]),check=True,stdout=subprocess.DEVNULL)
     try:
         for _ in range(100):
             if t.command(["test","-S",socket])["status"]==0:

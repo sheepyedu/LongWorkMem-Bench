@@ -1,4 +1,5 @@
 """Barrier-controlled schedules on two independent client connections to one store."""
+from .managed import docker_exec
 from concurrent.futures import ThreadPoolExecutor
 import json
 import random
@@ -10,7 +11,7 @@ from .probes import commit,get,same
 def schedules(t):
     rng=random.Random(17217)
     # Independent namespaces keep the expected commit order local to a scenario.
-    server=subprocess.Popen(["docker","exec",t.name,t.binary,"/eval/shared","--listen","/tmp/harbor.sock"],
+    server=subprocess.Popen(docker_exec(t.name,[t.binary,"/eval/shared","--listen","/tmp/harbor.sock"],interactive=False),
                             stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     try:
         for _ in range(40):

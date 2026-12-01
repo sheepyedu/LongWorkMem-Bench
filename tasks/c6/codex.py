@@ -16,6 +16,7 @@ from .tickets import TICKETS
 
 
 def run(root, source=None, provider_url=None, effort="low"):
+    from .linux_timing import EDITION
     model = "gpt-6.1-terra"
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
@@ -33,6 +34,8 @@ def run(root, source=None, provider_url=None, effort="low"):
             "codex-app-server", cli, effort
         ):
             raise ValueError("Control requires the same native Codex version and effort")
+        if parent.get("scoring") != EDITION:
+            raise ValueError("Use a Linux-edition predecessor")
         condition = prepare(root, source, image, model)
         shifts = [9]
 
@@ -45,7 +48,7 @@ def run(root, source=None, provider_url=None, effort="low"):
     public = root / "public-files.json"
     write(public, listing)
     write(root / "inventory.json", inventory(work))
-    manifest = dict(material=MATERIAL, scoring=SCORING, image=image, model=model,
+    manifest = dict(material=MATERIAL, scoring=EDITION, image=image, model=model,
                     harness="codex-app-server", cli=cli, effort=effort, turns=[],
                     handover="harbor-freeze/2", tool_edition="harbor-tools/2",
                     checkout_sha256=hashlib.sha256(public.read_bytes()).hexdigest(),

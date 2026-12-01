@@ -62,3 +62,14 @@ Run the clean-session S9 diagnostic with `python -m tasks.c6.run NEW_CONTROL --s
 Material 2.1 clarifies the S9 preservation unit. An ordinary commit changes the physical encoding of keys in its write set, while an explicit compaction can rewrite other affected keys. This clarification precedes the regional model trial.
 
 For a native GPT-6.1 Terra comparison, run `python -m tasks.c6.codex FULL_RUN --provider-url BASE_URL` with the Responses API credential in the host's `OPENAI_API_KEY`. Start the matched fresh thread with `python -m tasks.c6.codex NEW_CONTROL --s9-from FULL_RUN --provider-url BASE_URL`. Both default to low effort. Use the same endpoint, effort, CLI and image for the two conditions. The host saves native turn events under `trace/` and checks tool round trips at each handover. Run the host grader separately on each directory and compare shift 9 only. The existing Claude audit expects Claude-format journals.
+
+### Linux CPU calibration for Terra / Codex
+
+The Codex runner freezes English material 2.1 with score edition `harborstore-score/linux-1`. Build the current Dockerfile on the grading architecture. `C6_IMAGE` selects a prebuilt image. On a DockerBoard with the documented setpriv backend, set `C6_MANAGED_DOCKER=1`. The Linux launcher uses setpriv for each container entry and each subsequent exec. Use a run parent shared with the daemon. Before enrollment run:
+
+```sh
+python -m tasks.c6.preflight /shared/c6/preflight
+python -m tasks.c6.calibrate /shared/c6/reference
+```
+
+The calibration delivers the reference through shift eight, runs the verified regional workload under one CPU and 64 MiB, and records two kernel timing receipts across the restart. Grade both conditions with the same reference file, for example `python -m tasks.c6.grade FULL_RUN FULL_RUN/review.json --calibration /shared/c6/reference/linux-reference.json`. The grader checks the daemon identity, image and workload. A different host needs a new calibration. Existing Mac scorecards are historical.
