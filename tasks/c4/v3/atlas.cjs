@@ -315,10 +315,11 @@ async function second(p) {
   await open(q);
   return q;
 }
-module.exports = async ({ turn, check, capture, retained, scoring, stress, reviewedHistory, visibleLabels, independent: separate }) => {
+module.exports = async ({ turn, check, capture, retained, scoring, stress, reviewedHistory, visibleLabels, independent: separate, watch }) => {
   independent = separate;
   reviewReadouts = scoring === "3.1";
   const test = (id, fn, opts) => check("atlas-" + id, "atlas", 1, fn, opts);
+  if (watch) await require("../v4/browser.cjs")({turn,test,open,bar,btn,click,region,setMove,book,published,capture,retained,has,pigment,visiblePanel});
   if (independent && turn === 1) await test("entry", async p => {
     await p.getByRole("link", {name:"Signal Atlas", exact:true}).click();
     await region(p,"Timetable").waitFor();

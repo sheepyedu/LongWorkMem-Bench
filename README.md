@@ -9,10 +9,11 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Work | [W4 · Four-station service commitments](tasks/w4/) | Reconstruct historical entitlements from contracts and execute dispatch and settlement at the correct counters over twelve days. |
 | Work | [W5 · Subscription migration and restatement](tasks/w5/) | Reconstruct twelve shifts of group filings, settle bank-dependent rights, repair private dispatches and hand over a reactive consolidation model. |
 | Work | [W6 · Industrial group close](tasks/w6/) | Reconcile manufacturing invoices, actual cashier transfers, federal and state tax, consolidated EPS and historical shareholder disclosures across twelve deadlines. |
+| Work | [W7 · Meridian Plant A](tasks/w7/) | Development edition. Operate a twelve-shift plant, carry withdrawn contract terms forward and reconcile actual commitments. [Construction TODO](tasks/w7/TODO.md). |
 | Code | [C1 · Ticket-hour settlement](tasks/c1/) | Maintain one settlement program across seven shifts and two handovers. Reconcile late events while preserving earlier signed results. |
 | Code | [C2 · Customer identity migration and delivery recovery](tasks/c2/) | Preserve booking identity through a cutover, apply a partial withdrawal and resume notification delivery across ten shifts. |
 | Code | [C3 · Wind forecast operations desk](tasks/c3/) | Extend a scikit-learn forecasting service while preserving client contracts, dated routing policy and two accepted model releases over ten shifts. |
-| Code | [C4 · Tideport Arcade](tasks/c4/) | Ship a cargo game and a graphical dispatch atlas across nine releases, including responsive data visualization, concurrent publication and historical recovery. |
+| Code | [C4 · Tideport Arcade](tasks/c4/) · [TODO](rollout/c4/README.md#todo) | Ship a cargo game and a graphical dispatch atlas across nine releases, including responsive data visualization, concurrent publication and historical recovery. |
 | Code | [C5 · Nightline timetable desk](tasks/c5/) | Maintain nighttime departures and directional transfers across eight shifts, then serve current and historical versions through the same client. |
 | Code | [C6 · HarborStore](tasks/c6/) · [TODO](rollout/c6/README.md#todo) | Maintain an embedded Rust appliance through ten deadlines, preserve old snapshots and readers, withdraw a scoped storage policy and recover actual earlier disks. |
 | Code | [C7 · RankLab](tasks/c7/) | Optimize a CPU rank filter across five releases and preserve signed camera profiles during historical rework. |

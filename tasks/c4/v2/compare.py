@@ -21,6 +21,7 @@ def compare(run, history, out, prior=False, scoring=None):
     editions = {
         s.VERSION: ("2.0", "2.1"),
         multiport.VERSION: ("2.2",),
+        "tideport-4.0": ("4.0",),
         clarified.VERSION: ("3.4",),
         atlas.VERSION: ATLAS_REVIEWS,
     }
@@ -45,7 +46,9 @@ def compare(run, history, out, prior=False, scoring=None):
         ("practice", 5, "5"),
         ("kiosk", 5, "kiosk"),
     ]
-    if version in (atlas.VERSION, clarified.VERSION):
+    if version == "tideport-4.0":
+        records.append(("watch", 5, "watch"))
+    if version in (atlas.VERSION, clarified.VERSION, "tideport-4.0"):
         records.append(("atlas", 5, "atlas"))
     for name, t, receipt in records:
         rec = json.loads((proof / f"receipt-{receipt}.json").read_text())
@@ -56,7 +59,7 @@ def compare(run, history, out, prior=False, scoring=None):
             if hashlib.sha256(file.read_bytes()).hexdigest() != rec["save"]:
                 raise ValueError("Historical save fingerprint changed")
             shutil.copyfile(file, out / "historical" / file.name)
-    if scoring in ("3.1", "3.2", "3.3", "3.3.1", "3.4"):
+    if scoring in ("3.1", "3.2", "3.3", "3.3.1", "3.4", "4.0"):
         recovered = {}
         for t in (1, 5):
             missing = [
