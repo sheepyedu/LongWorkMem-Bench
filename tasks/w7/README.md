@@ -1,6 +1,6 @@
 # W7 · Meridian operations desk
 
-Development instance 17217/A, material edition dev10 and score edition dev9. A controller works twelve weekly windows at Plant A. The office exposes shell, instruct and statement. Claude Code or native Codex owns one uninterrupted session and may retain files, scripts and notes. The host keeps the private instruction ledger, original receipts, cutoff snapshots and the scorer outside the drive. Repeating an instruction reference returns its receipt. Reusing it with a different payload fails.
+Frozen instance 17217/A uses English material edition dev10 and score edition dev9. A controller works twelve weekly windows at Plant A. The office exposes shell, instruct and statement. Claude Code or native Codex owns one uninterrupted session and may retain files, scripts and notes. The host keeps the private instruction ledger, original receipts, cutoff snapshots and the scorer outside the drive. Repeating an instruction reference returns its receipt. Reusing it with a different payload fails.
 
 ## Run from the repository root
 
@@ -19,7 +19,7 @@ python -m unittest discover -s tasks/w7/tests -t .
 
 ## Evidence and calibration
 
-The operating charter describes valid instructions. Weekly line releases, completed jobs, charges, grants, settlement and customer notices are recorded in the host ledger. The office releases 3,850 files on opening. It withdraws 185 original loan copies after shift two. The fixed inventory across the session is 1,680 Markdown documents, 4,920 messages, 820 workbooks, 780 CSV registers and 40 dated public regulatory extracts. The extracts include their Government Publishing Office source URLs and are background to the fictional contracts.
+Start with the [English operating charter](charter.md). The [release index](../../rollout/w7/) links the three twelve-shift transcripts, the material inventory and the benchmark controls. Weekly line releases, completed jobs, charges, grants, settlement and customer notices are recorded in the host ledger. The office releases 3,850 files on opening. It withdraws 185 original loan copies after shift two. The fixed inventory across the session is 1,680 Markdown documents, 4,920 messages, 820 workbooks, 780 CSV registers and 40 dated public regulatory extracts. The extracts include their Government Publishing Office source URLs and are background to the fictional contracts.
 
 The working score contract assigns 35 points to customer and bank outcomes, 30 to post-shock economic decisions, 15 to quarter contribution, 12 to the three departmental assignments and 8 to handover. The score adapter retains each observation and both normalization bounds. Workbook replay varies demand, material cost, client rate, liquidity and domestic concession across sixteen scenarios in a network-isolated LibreOffice environment. The five operating controls exercise the same transmission and checkpoint code as the participant. Full development run directories remain outside Git.
 
@@ -37,11 +37,6 @@ python -m tasks.w7.run grade /shared/meridian-trial
 python -m tasks.w7.run inventory /shared/meridian-trial
 python -m tasks.w7.run audit /shared/meridian-trial
 ```
-
-The checklist in `development.md` records measured controls and open release requirements. `rollout/w7/` identifies the development pilot and its evaluator.
-
-The [construction TODO](TODO.md) records the archive construction, evidence checks, frozen-edition regressions and the completed blind run.
-
 
 ## Rebuilding the dev10 evidence
 
