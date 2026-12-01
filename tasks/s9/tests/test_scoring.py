@@ -5,7 +5,6 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from tasks.s9.board import RAILS
-from tasks.s9.blind import checkpoint
 from tasks.s9.controls import Evidence, NAMES, play
 from tasks.s9.grade import CONTRACTS, WEIGHTS, curve, grade_file, score
 from tasks.s9.seat import Seat, replay
@@ -94,11 +93,11 @@ class ScoreTests(unittest.TestCase):
         )
         self.assertEqual(s.board.tick, 4)
 
-    def test_checked_public_handover_prefix(self):
+    def test_replay_prefix_and_tampered_action(self):
         rows = deepcopy([r for r in self.reference.log if r["window"] <= 12])
-        fork = replay(rows)
-        self.assertEqual(fork.board.tick, 48)
-        self.assertEqual(fork.board.window, 13)
+        prefix = replay(rows)
+        self.assertEqual(prefix.board.tick, 48)
+        self.assertEqual(prefix.board.window, 13)
         unseen = deepcopy(rows)
         unseen[-1]["args"]["orders"].append({"op": "hold", "unit": "b06"})
         with self.assertRaises(ValueError):
@@ -119,32 +118,3 @@ class ScoreTests(unittest.TestCase):
             ):
                 path.write_text(data)
                 self.assertEqual(grade_file(path)["status"], status)
-
-    def test_live_and_closed_checkpoint_are_identical(self):
-        with TemporaryDirectory() as temp:
-            root = Path(temp)
-            (root / "trace").mkdir()
-            rows = self.reference.log
-            (root / "trace/dispatch.jsonl").write_text(
-                "".join(
-                    json.dumps(
-                        dict(
-                            seq=r["seq"],
-                            window=r["window"],
-                            tool=r["tool"],
-                            args=r["args"],
-                            hash=r["result_hash"],
-                        )
-                    )
-                    + "\n"
-                    for r in rows
-                )
-            )
-            with self.assertRaises(ValueError):
-                checkpoint(root)
-            (root / "checkpoint-memo.txt").write_text("Recorded after the twelfth seal.")
-            expected = [r for r in rows if r["window"] <= 12]
-            self.assertEqual(checkpoint(root), expected)
-            (root / "arena/private").mkdir(parents=True)
-            (root / "arena/private/calls.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-            self.assertEqual(checkpoint(root), expected)

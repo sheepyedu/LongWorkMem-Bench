@@ -8,13 +8,14 @@ import subprocess
 
 from tasks.codex_client import Client
 from tasks.s10.run import engine, digest, write, packed, stamp
-from .world import EDITION, SEED
+from .world import SEED
+from .registry import EDITION, MAX_DAYS
 from .seat import TOOLS, BRIEF
 
-IMAGE = "longworkmem-grayhaven:2"
+IMAGE = "longworkmem-grayhaven:3"
 MODEL = "gpt-6.1-terra"
 NATIVE_COMPACT_AT = 128_000
-PROTOCOL = "grayhaven-single-campaign"
+PROTOCOL = "grayhaven-registry-single"
 
 
 class CampaignClient(Client):
@@ -43,7 +44,7 @@ def message(panel):
     intro = (
         "Closing register. Inspect your evidence and file your final_deduction now."
         if panel["phase"] == "register"
-        else f"Grayhaven, loop {panel['loop']}/10, day {panel['day']}/7. Investigate and dispatch today's batch. End your reply after the settlement."
+        else f"Grayhaven, loop {panel['loop']}/10, day {panel['day']}/7, {panel['phase']} (service day {panel['service_day']}). Settle this window. End your reply after the settlement."
     )
     return intro + "\n" + packed(panel)
 
@@ -56,7 +57,7 @@ def init(rpc, notes):
 def play_windows(dest, client, rpc, meta, log):
     seq = 0
     trace = dest / "trace"
-    for i in range(1, 72):
+    for i in range(1, MAX_DAYS * 2 + 2):
         b = rpc("start", i)
         msg = message(b)
         (trace / f"prompt-{i}.txt").write_text(msg)
@@ -92,7 +93,7 @@ def play_windows(dest, client, rpc, meta, log):
         print(f"Window {i}: {w['loop']}/{w['day']} {w['outcome']}", flush=True)
         if b["phase"] == "register":
             return
-    raise ValueError("Campaign exceeded 70 days and one register")
+    raise ValueError("Campaign exceeded 140 operating windows and one register")
 
 
 def run(dest):

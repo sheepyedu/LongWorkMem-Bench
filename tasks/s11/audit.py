@@ -29,7 +29,8 @@ def audit(path):
     windows = []
     chars = 0
     markers = [
-        "seventhdawn-score",
+        "grayhaven-registry-score",
+        "accepted_bookings",
         "best_follow_rates",
         "controlled_pairs",
         "role_counts",

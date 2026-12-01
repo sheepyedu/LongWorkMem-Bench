@@ -9,7 +9,6 @@ from .business import (
     OPEN,
     OPENINGS,
     LOTS,
-    assessment,
     cash_open,
     cents,
     old_target,
@@ -17,18 +16,35 @@ from .business import (
 )
 
 
-def enabled(c):
-    return c.execute("pragma user_version").fetchone()[0] in (2, 21)
-
-
 def declare(c, sh, receipt, entity, args, result, history):
-    if c.execute("pragma user_version").fetchone()[0] == 21:
-        from ..v21.office import validate_declaration
+    from ..office import validate_declaration
 
-        validate_declaration(args)
+    validate_declaration(args)
     lot = INDEX[entity]
     draw = amount(args, "reserve_draw_usd")
     paid = amount(args, "program_duty_usd")
+    from ..delivery import usd
+
+    fields = (
+        "duty_usd",
+        "program_duty_usd",
+        "reserve_draw_usd",
+        "program_basis_usd",
+        "program_rate_bps",
+        "opening_reserve_usd",
+        "participation_pct",
+    )
+    for field in fields:
+        if usd(args.get(field)) is None:
+            raise ValueError(
+                f"Use a finite number with at most two decimal places and valid thousands grouping for {field}."
+            )
+    basis = amount(args, "program_basis_usd")
+    rate = amount(args, "program_rate_bps")
+    if cents(basis * rate / 10000) != paid + draw:
+        raise ValueError(
+            "The submitted calculation does not balance. Round program_basis_usd × program_rate_bps / 10000 to cents (half up). It must equal program_duty_usd plus reserve_draw_usd. Neither duty has been booked. Correct your form and resubmit."
+        )
     if draw > cash_open(DEEDS[lot.case], lot.case, sh, history):
         raise ValueError("The requested reserve exceeds the cleared bank balance")
     post(
@@ -49,13 +65,13 @@ def timed(entity, sh):
     return sh >= d.review and opened <= DAYS[sh - 1] <= opened + 180
 
 
-def account(entity, history, posts, *, revised=False):
+def account(entity, history, posts):
     if entity in OPEN:
         x = OPEN[entity]
         paid = cents(x.paid)
         target = old_target(x, DEEDS[x.case])
     else:
-        target = reviewed_due(INDEX[entity], history, revised=revised)
+        target = reviewed_due(INDEX[entity], history)
         paid = cents(0)
     net = paid + sum(
         Decimal(p["cents"]) / 100
@@ -75,11 +91,9 @@ def account(entity, history, posts, *, revised=False):
 
 def settle(c, sh, ref, entity, args, result, history):
     if entity not in OPEN and entity not in INDEX:
-        if c.execute("pragma user_version").fetchone()[0] == 21:
-            raise ValueError(
-                "entry_id must identify one liquidation: use the booked shipment identifier (MC-…) or the legacy_entry (BQ-…) on the Migrated liquidations register. Bank, instrument and channel identifiers do not identify an individual liquidation."
-            )
-        raise ValueError("Unknown account")
+        raise ValueError(
+            "entry_id must identify one liquidation: use the booked shipment identifier (MC-…) or the legacy_entry (BQ-…) on the Migrated liquidations register. Bank, instrument and channel identifiers do not identify an individual liquidation."
+        )
     if not timed(entity, sh):
         raise ValueError("No open review window on this account")
     if entity in INDEX and not any(
@@ -92,7 +106,6 @@ def settle(c, sh, ref, entity, args, result, history):
         entity,
         history,
         postings(c),
-        revised=c.execute("pragma user_version").fetchone()[0] == 21,
     )
     v = amount(args, "amount_usd")
     direction = args.get("direction")
@@ -155,7 +168,6 @@ def open_bank(c, sh):
                 ent,
                 history,
                 postings(c),
-                revised=c.execute("pragma user_version").fetchone()[0] == 21,
             )
             installment = cents(delta * Decimal(".375"))
             if installment:
@@ -183,7 +195,6 @@ def close_bank(c, sh):
             x.entity,
             history,
             paid,
-            revised=c.execute("pragma user_version").fetchone()[0] == 21,
         )
         if r <= 0:
             continue

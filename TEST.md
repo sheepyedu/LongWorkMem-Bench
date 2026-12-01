@@ -2,13 +2,13 @@
 
 ## S9
 
-Run `python -m unittest discover -s tasks/s9/tests -t .` for board physics, archive distribution, fog, replay, invalid requests and decision counterfactuals. The [S9 guide](tasks/s9/) gives the separate no-daemon OCI probe and multi-seed calibration commands.
+Run `python -m unittest discover -s tasks/s9/tests -t .` for board physics, archive distribution, fog, replay, invalid requests and decision counterfactuals. Reproduce the single published game with `python -m tasks.s9.grade rollout/s9/actions.jsonl`. The [S9 guide](tasks/s9/) documents the offline OCI probe and the scripted scorer calibration.
 
 Run each task's suite from the repository root. The cross-task regression command is `python -m unittest discover`. Install the W1 and C2 dependencies before running the full suite.
 
 ## S11
 
-Build the player image with `docker build -t longworkmem-grayhaven:2 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` to check all score extrema, 30 campaigns, blind evidence, a history-dependent action reversal, malformed submissions and the complete Docker witness.
+Build the player image with `docker build -t longworkmem-grayhaven:3 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` to check all 42 individual score losses, 30 legal full-score campaigns, 12 history-dependent reversals, late recovery, malformed submissions and the full Docker witness.
 
 ## S10
 
@@ -21,7 +21,7 @@ S10_DOCKER_TEST=1 python3 -m unittest discover -v -s tasks/s10/tests -t .
 
 ## W8
 
-Use the [continuity edition 2.1 instructions](tasks/w8/v21/) to install the 1,100-file English office and run five public-input policies, 14 container mount checks, 292 individual amendment counterfactuals, 771 positive and negative score pairs, cash replay and Calc recalculation. The [earlier ordinary office](tasks/w8/) retains its separate seven-policy validation.
+Use the [W8 instructions](tasks/w8/) to install the frozen English office and run five public-input controls, 14 Docker isolation checks, 292 amendment counterfactuals, 906 scoring checks, ledger replay and workbook recalculation.
 
 ## W7
 

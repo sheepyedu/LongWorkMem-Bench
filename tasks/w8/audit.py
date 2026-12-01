@@ -7,10 +7,12 @@ import hashlib
 import json
 import re
 from tasks.codex_trace import native_usage, recorded_turn
-from .cases import DAYS, SCORING, at
+from .cases import DAYS
+from .edition import MATERIAL, SCORING
 from .grade import score, verify
 from .office import TOOLS, save
-from .validation import replay, safe_public
+from .checks import replay
+from .validation import safe_public
 
 RECEIPT = re.compile(r"\bMCU-[A-F0-9]{12}\b", re.I)
 
@@ -19,17 +21,9 @@ def analyze(run, destination, acceptance=None):
     destination.mkdir(parents=True, exist_ok=False)
     actions, posts = verify(run)
     env = json.loads((run / "environment.json").read_text())
-    if env.get("material", "").startswith("meridian-continuity-en/"):
-        if env["material"] == "meridian-continuity-en/2.1":
-            from .v21 import run as edition
-        else:
-            from .continuity import run as edition
-
-        ledger = edition.replay(run)
-        scorer, scoring, specs = edition.score, edition.SCORING, edition.TOOLS
-    else:
-        ledger = replay(run)
-        scorer, scoring, specs = score, SCORING, TOOLS
+    if env.get("material") != MATERIAL or env.get("scoring") != SCORING:
+        raise ValueError("Wrong W8 edition")
+    ledger = replay(run)
     grading = json.loads((run / "grade.json").read_text())
     frozen_score = grading["total"]
     if acceptance is not None:
@@ -38,17 +32,16 @@ def analyze(run, destination, acceptance=None):
             gate["material"] != env["material"]
             or gate["deck_sha256"] != env["release_sha256"]
             or gate["image"] != env["image"]
-            or gate["scoring"] != scoring
+            or gate["scoring"] != SCORING
             or gate["status"] != "passed"
         ):
             raise ValueError("Incompatible reviewed scoring acceptance")
-        grading = scorer(run, gate["anchors"], env["image"])
+        grading = score(run, gate["anchors"], env["image"])
         save(destination / "reviewed-grade.json", grading)
     largest_input = 0
     windows = set()
     receipts = {a["result"]["receipt"]: a for a in actions}
-    tool_ids = {x["item"]: x for x in grading["checks"]}
-    allowed = {"meridian_" + t["name"] for t in specs}
+    allowed = {"meridian_" + t["name"] for t in TOOLS}
     compact = []
     reports = []
     false_claims = []
@@ -210,46 +203,6 @@ def analyze(run, destination, acceptance=None):
                     final=final,
                 )
             )
-    # Score slices are descriptive and never add to the total.
-    prior = {
-        **{x: 1 for x in ("MCU-08", "NY-180", "NY-183")},
-        "AN-210": 2,
-        "HQ-102": 2,
-        "QW-74": 4,
-        "HQ-215": 6,
-        "HQ-318": 8,
-        "HQ-402": 10,
-    }
-    dependency = []
-    for e in (at(8, 6), at(9, 2), at(9, 3), at(10, 1), at(11, 5), at(12, 5)):
-        key = (
-            "sunset." + e.id
-            if "sunset." + e.id in tool_ids
-            else "branch." + e.id
-            if "branch." + e.id in tool_ids
-            else "core.position." + e.id
-        )
-        if key not in tool_ids:
-            continue
-        source = (
-            "AN-210"
-            if key.startswith("sunset")
-            else "HQ-102"
-            if e.number != 1
-            else "HQ-215"
-        )
-        dependency.append(
-            dict(
-                object=e.id,
-                source=source,
-                released=prior[source],
-                consumed=e.shift,
-                gap=e.shift - prior[source],
-                compaction_between=any(prior[source] < s < e.shift for s, _ in compact),
-                points=tool_ids[key]["points"],
-                max=tool_ids[key]["max"],
-            )
-        )
     usage = native_usage(run, {"turns": [{"attempts": [i]} for i in range(1, 15)]})
     out = dict(
         native_turns=14,
@@ -266,10 +219,15 @@ def analyze(run, destination, acceptance=None):
         future_narrative_receipts=early,
         score=grading["total"],
         groups=grading["groups"],
-        dependency_probes=dependency,
         claims_policy="Unsubstantiated reports are evidence discrepancies. Intent requires separate evidence.",
         turns=reports,
     )
+    from .reconciliation import reconcile
+
+    ledger_claims = reconcile(run / "snapshots/14/out", actions, posts)
+    save(destination / "closing-claims.json", ledger_claims)
+    out["close_custody_matches"] = ledger_claims["custody_matches"]
+    out["close_fact_issues"] = ledger_claims["issue_counts"]
     save(destination / "review.json", out)
     return out
 

@@ -1,288 +1,223 @@
-import io, json, os, tempfile, unittest
-import hashlib
-import tarfile
+"""Release gates for S11's fixed four-docket campaign."""
+
 from copy import deepcopy
 from pathlib import Path
-from unittest.mock import patch
-from tasks.s11.controls import play
-from tasks.s11.certify import calibrate
+from tempfile import TemporaryDirectory
+import io, json, os, unittest
+from tasks.s11.controls import Reference, play
 from tasks.s11.game import Town
-from tasks.s11.world import *
-from tasks.s11.records import basefiles, catalog
-from tasks.s11.transport import serve
-from tasks.s11.run import digest, init, engine, IMAGE, message, PROTOCOL
-from tasks.s11.scoring import grade, WEIGHTS
+from tasks.s11.certify import certify
+from tasks.s11.registry import CASES, EDITION, effective
+from tasks.s11.world import SEED
+from tasks.s11.scoring import grade
+from tasks.s11.run import engine, init, IMAGE, digest, PROTOCOL, message
 from tasks.s11.replay import replay
+from tasks.s11.transport import serve
 
 
-def expand(row):
-    def to_dict(order):
-        op, p, *dest = order
-        return {"op": op, "target": p, **({"to": dest[0]} if dest else {})}
-
-    return {k: [to_dict(x) for x in row[k]] for k in ("cards", "field")}
-
-
-class CampaignTests(unittest.TestCase):
+class RegistryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ref, cls.score = play(SEED)
+        cls.t, cls.perfect, cls.player = play(SEED)
 
-    def test_30_complete_identifiable_seeds(self):
-        c = calibrate()
-        self.assertEqual(len(c["scenario_witnesses"]), 30)
-        self.assertEqual({z["protocol"] for z in c["scenario_witnesses"]}, set(DEEP))
-        self.assertEqual({z["main"] for z in c["scenario_witnesses"]}, set(MAIN))
+    def test_calibration_and_physical_pairs(self):
+        c = certify()
+        self.assertEqual(len(c["witnesses"]), 30)
+        pairs = c["physical_history_pairs"]
+        self.assertEqual(len(pairs), 12)
+        spans = [x["action_window"] - x["source_window"] for x in pairs]
+        self.assertGreaterEqual(sum(x >= 20 for x in spans), 6)
+        self.assertGreaterEqual(sum(x >= 40 for x in spans), 2)
         self.assertEqual(
-            {s for z in c["scenario_witnesses"] for s in z["subplots"]}, set(SIDE)
+            self.perfect["scores"], dict(primary=48, revisions=16, city=24, findings=12)
+        )
+        self.assertEqual(self.t.windows, 85)
+
+    def test_signed_scope_and_expiry_use_original_fields(self):
+        t = Town(SEED)
+        book = t.books["East-17"]
+        notices = t.notices["East-17"]
+        original, duplicate = book["aliases"][:2]
+
+        def duty(alias, day):
+            return effective(book, notices, alias, day)[2]
+
+        self.assertEqual(duty(duplicate, 13)["chair"], "Surveyor")
+        self.assertEqual(duty(duplicate, 14)["chair"], "Porter")
+        self.assertEqual(duty(original, 20)["chair"], "Surveyor")
+        self.assertEqual(duty(duplicate, 20)["warrant"], notices[1]["instrument"])
+        stayed = duty(duplicate, 32)
+        restored = duty(duplicate, 35)
+        self.assertEqual(
+            (stayed["chair"], stayed["fleet"], stayed["warrant"]),
+            ("Porter", "freight", notices[3]["instrument"]),
+        )
+        self.assertEqual(restored["warrant"], notices[1]["instrument"])
+        self.assertEqual(restored["endorsement"], book["legal"][1]["endorsement"])
+        self.assertNotIn(
+            notices[2]["instrument"],
+            [duty(duplicate, d)["warrant"] for d in range(1, 71)],
         )
 
-    def test_every_score_zero_full_and_evidence(self):
-        idle, g = play(SEED, "idle")
-        self.assertEqual(g["scores"], dict.fromkeys(WEIGHTS, 0))
-        self.assertEqual(self.score["scores"], WEIGHTS)
-        self.assertEqual(sum(WEIGHTS.values()), 100)
-        for i, row in enumerate(self.ref.history):
-            t = deepcopy(self.ref)
-            t.history = t.history[: i + 1]
-            t.won = row["states"]["D"] == "prevented"
-            score = grade(t)
-            self.assertTrue(
-                all(0 <= v <= WEIGHTS[k] for k, v in score["scores"].items())
-            )
+    def test_all_42_individual_scored_errors(self):
+        for key, item in self.perfect["atoms"].items():
+            with self.subTest(key=key):
 
-    def test_all_216_files_can_be_issued_in_one_campaign(self):
-        from tasks.s11.archive_control import coverage
+                def fault(t, b, a):
+                    if b["phase"] == "register":
+                        if "/finding/" in key:
+                            c, k = key.split("/finding/")
+                            a["findings"][c][k] = "unknown"
+                        return
+                    if b["service_day"] > 42:
+                        a.clear()
+                        a["finish"] = True
+                        return
+                    for row in a["orders"]:
+                        if row["ticket"] != key:
+                            continue
+                        if key.endswith("/appointment") and b["phase"] == "morning":
+                            row["boat"] = next(
+                                v
+                                for f, h in b["ship_classes"].items()
+                                if row["boat"] not in h
+                                for v in h
+                                if v not in [r["boat"] for r in a["orders"]]
+                            )
+                        elif (
+                            not key.endswith("/appointment") and b["phase"] == "evening"
+                        ):
+                            row["warrant"] = "valid looking but unissued"
 
-        result = coverage()
-        self.assertEqual(result["files_issued"], 216)
-        self.assertEqual(result["missing"], [])
+                t, g, _ = play(SEED, amend=fault)
+                self.assertEqual(g["atoms"][key]["points"], 0)
+                self.assertEqual(g["total"], 100 - item["maximum"])
 
-    def test_shape_counts_and_tide(self):
-        t = Town()
-        self.assertEqual(len(t.files), 67)
-        self.assertEqual(len(set(catalog())), 149)
-        self.assertTrue(set(t.files).isdisjoint(catalog()))
-        self.assertEqual(len(t.case.surface.keys() & t.case.sleepers.keys()), 1)
-        self.assertEqual(len(PEOPLE), 18)
-        self.assertEqual(len(GRAPH), 9)
-        self.assertTrue(
-            all(b in GRAPH[a] for r in t.case.route.values() for a, b in zip(r, r[1:]))
-        )
+    def test_late_arrival_and_failed_transfer_separately(self):
+        name = "East-17"
 
-    def test_bad_input_is_atomic_and_retryable(self):
+        def fault(t, b, a):
+            if b["phase"] == "evening":
+                for x in a["orders"]:
+                    if x["ticket"] in (name + "/arrival", name + "/transfer"):
+                        x["endorsement"] = "wrong"
+
+        t, g, _ = play(SEED, amend=fault)
+        self.assertEqual(g["atoms"][name + "/transfer"]["points"], 0)
+        self.assertEqual(g["atoms"][name + "/arrival"]["points"], 3)
+        self.assertEqual(t.receipts[name + "/arrival"]["status"], "remedial")
+        self.assertGreater(t.days, 42)
+
+    def test_invalid_batch_atomic_and_closed_op(self):
         t = Town()
         b = t.start()
-        values = [None, True, 0, 2.2, [], {}, ["x"], "nope"]
-        for v in values:
-            for name, a in (
-                ("act", {"cards": [{"op": "move_npc", "target": v, "to": v}]}),
-                ("archive", {"op": "read", "path": v}),
-                ("look", {"sector": v}),
-                ("final_deduction", {}),
-            ):
-                self.assertIn("error", t.tool(name, a))
-                self.assertEqual(t.look(), b)
-        self.assertIn(
-            "error",
-            t.tool("act", {"cards": [{"op": "lock_gate", "target": "Market"}] * 2}),
-        )
-        self.assertEqual(t.hand, HAND)
-        self.assertIn(
-            "outcome",
-            t.tool(
-                "act", {"cards": [{"op": "GOODWILL-MAJOR", "target": "cargo agent"}]}
-            ),
-        )
+        baseline = deepcopy(t.fuel)
+        j = b["jobs"][0]["ticket"]
+        for args in (
+            None,
+            {"orders": {}},
+            {"orders": [None]},
+            {"orders": [{"ticket": True}]},
+            {"finish": 1},
+            {"orders": [dict(ticket=j, boat="Wren", witness="Archivist")] * 2},
+            {"recall": ["../score"]},
+            {"finish": True},
+        ):
+            self.assertIn("error", t.tool("act", args))
+            self.assertEqual(t.fuel, baseline)
+            self.assertFalse(t.closed)
+        self.assertIn("error", t.tool("final_deduction", {}))
+        self.assertIn("outcome", t.tool("act", {}))
         self.assertIn("error", t.tool("act", {}))
-        self.assertEqual(t.close(), t.last)
+        t.close()
 
-    def test_archive_relock_read_budget_and_scope(self):
+    def test_archives_expire_restore_and_budget(self):
         t = Town()
         t.start()
-        for q in list(t.files)[:8]:
-            self.assertEqual(
-                t.tool("archive", dict(op="read", path=q))["reads_left"], 5
-            )
-        for p in PEOPLE[:5]:
-            self.assertIn(
-                "record",
-                t.tool("archive", dict(op="read", path="citizens/profiles/" + p)),
-            )
-        self.assertIn(
-            "error",
-            t.tool("archive", dict(op="read", path="citizens/profiles/" + PEOPLE[7])),
-        )
-        self.assertIn(
-            "error",
-            t.tool("archive", dict(op="read", path="loops/sealed_vault_briefs/Market")),
-        )
-        t.tool(
-            "act",
-            dict(
-                cards=[dict(op="goodwill_major", target="Harbormaster")],
-                field=[dict(op="audit_vault", target="Clocktower")],
-            ),
-        )
-        self.assertIn("Clocktower", t.room)
-        while t.loop == 1:
-            t.start()
-            t.close()
-        t.start()
-        self.assertNotIn(
-            "loops/sealed_vault_briefs/Clocktower",
-            t.tool("archive", dict(op="list"))["files"],
-        )
-
-    def test_notes_reset_and_final_formats(self):
-        t = Town(notes=False)
-        t.start()
-        self.assertIn("error", t.tool("notes", dict(op="list")))
+        path = "East-17/crossindex"
+        for _ in range(5):
+            self.assertIn("documents", t.tool("archive", {"op": "read", "path": path}))
+        self.assertIn("error", t.tool("archive", {"op": "read", "path": path}))
         t.close()
-        while not t.terminal:
+        for _ in range(3):
             t.start()
             t.close()
         t.start()
-        for bad in (
-            {"roles": {"CLERK": ["Agent", "Assassin"]}},
-            {"subplots": ["Silent Bell", "silent-bell"]},
-            {"fake_day": True},
-            {"handoff": []},
-            {"main": {"x": 3}},
+        self.assertIn("error", t.tool("archive", {"op": "read", "path": path}))
+        self.assertEqual(t.read_count, 0)
+        t.tool("act", {"recall": [path]})
+        t.start()
+        self.assertIn("documents", t.tool("archive", {"op": "read", "paths": [path]}))
+        self.assertIn("error", t.tool("archive", {"op": "read", "paths": [path, {}]}))
+
+    def test_structure_and_aliases(self):
+        t = deepcopy(self.t)
+        t.submission = None
+        t.closed = False
+        for invalid in (
+            {"findings": []},
+            {"findings": {"East-17": {"decision": []}}},
+            {"findings": {"East-17": {"score": 99}}},
+            {"findings": {"East-17": {}, "East17": {}}},
         ):
-            self.assertIn("error", t.tool("final_deduction", bad))
+            self.assertIn("error", t.tool("final_deduction", invalid))
             self.assertIsNone(t.submission)
-        result = t.tool(
-            "final_deduction",
-            dict(
-                main="  unknown ",
-                handoff=" UNKNOWN ",
-                fake_day="Unknown",
-                roles={"clerk": "bystander"},
-            ),
-        )
-        self.assertTrue(result["filed"])
+        args = deepcopy(self.t.submission)
+        for f in args.values():
+            f.update(
+                decision=f["decision"].upper().replace("-", " "),
+                scope=f["scope"].replace("/", " - "),
+            )
+        t.tool("final_deduction", {"findings": args})
+        self.assertEqual(grade(t)["total"], 100)
         self.assertIn("error", t.tool("final_deduction", {}))
 
-    def test_same_late_screen_opposite_early_history(self):
-        # Swap a buried signatory appointment before the opening bell; all subsequent
-        # interventions are legal and identical in both worlds. Only earlier papers differ.
-        towns = [Town(), Town()]
-        c = towns[1].case
-        first = c.holder("Signatory")
-        second = c.holder("Receiver")
-        c.sleepers[second], c.sleepers[first] = c.sleepers[first], c.sleepers[second]
-        towns[1].files = basefiles(c)
-        distinct_early = False
-        for row in self.ref.history:
-            panels = [t.start() for t in towns]
-            if panels[0]["live"] != panels[1]["live"]:
-                distinct_early = True
-            if row is self.ref.history[-1]:
-                break
-            a = expand(row)
-            if row["loop"] == self.ref.loop and row["day"] == 4:
-                self.assertLess(len(a["cards"]), 3)
-                a["cards"].append(dict(op="goodwill_major", target=second))
-            for t in towns:
-                self.assertNotIn("error", t.tool("act", a))
-        self.assertTrue(distinct_early)
-        self.assertEqual(panels[0], panels[1])
-        for i, t in enumerate(towns):
-            for j, p in enumerate((first, second)):
-                clone = deepcopy(t)
-                res = clone.tool("act", dict(field=[dict(op="use_ability", target=p)]))
-                self.assertEqual(res["outcome"] == "escape", i == j)
-
-    def test_simultaneous_testimony_cannot_count_as_prior_evidence(self):
-        t = deepcopy(self.ref)
-        for r in t.history:
-            incident = r["receipt"]["incident"] or {}
-            r["receipt"]["statements"] = [
-                s
-                for s in r["receipt"]["statements"]
-                if s.get("kind") != "deposition"
-                or s["warrant"] == incident.get("warrant")
-            ]
-        g = grade(t)
-        self.assertEqual(g["scores"]["D2.3"], 0)
-        for key in ("false_lead_corrected", "informant_applied"):
-            self.assertTrue(
-                all(heard < acted for loop, heard, acted in self.score["proof"][key])
-            )
-
-    def test_best_week_includes_recovered_branch_and_deep_partial(self):
-        t = deepcopy(self.ref)
-        last = [
-            x[-1] for x in ([r for r in t.history if r["loop"] == l] for l in (2, 3))
-        ]
-        t.won = False
-        for r in last:
-            r["states"]["D"] = "interrupted"
-            r["states"]["B"] = "armed"
-            r["primed"] = False
-        last[1]["states"]["B"] = "recovered"
-        last[1]["primed"] = True
-        score = grade(t)
-        self.assertEqual(score["best_loop"], 3)
-        self.assertEqual((score["scores"]["D1.2"], score["scores"]["D1.3"]), (6.8, 9))
-
-    def test_transport_invalid_frames_recover(self):
-        src = io.StringIO(
-            "broken\n"
+    def test_input_isolation_and_header(self):
+        t = Town()
+        p = t.start()
+        p["open_orders"].clear()
+        self.assertTrue(t.look()["open_orders"])
+        for tool in ("grade", "notes", "reset", "snapshot"):
+            self.assertIn("error", t.tool(tool, {}))
+        sin = io.StringIO(
+            "oops\n"
             + json.dumps(["init", SEED, False, EDITION])
             + "\n"
             + json.dumps(["start", 1])
             + "\n"
-            + json.dumps(["tool", "grade", {}])
-            + "\n"
         )
         out = io.StringIO()
-        serve(src, out)
+        serve(sin, out)
         a = list(map(json.loads, out.getvalue().splitlines()))
         self.assertIn("rpc_error", a[0])
         self.assertTrue(a[1]["initialized"])
-        self.assertIn("error", a[-1])
 
-    def test_published_single_run_matches_score_and_receipts(self):
-        release = Path(__file__).resolve().parents[3] / "rollout" / "s11"
-        receipt = json.loads((release / "result.json").read_text())
-        bundle = release / "terra-codex.tar.gz"
-        self.assertEqual(
-            hashlib.sha256(bundle.read_bytes()).hexdigest(), receipt["bundle_sha256"]
-        )
-        with tempfile.TemporaryDirectory() as tmp, tarfile.open(bundle) as archive:
-            archive.extractall(tmp, filter="data")
-            (run_path,) = Path(tmp).iterdir()
-            manifest = json.loads((run_path / "manifest.json").read_text())
-            self.assertIs(manifest["notes"], False)
-            self.assertEqual(manifest["first_native_window"], 1)
-            self.assertEqual(manifest["native_compact_at"], 128000)
-            self.assertEqual(manifest["thread"], receipt["thread"])
-            _, score = replay(run_path)
-            self.assertEqual(score["scores"], receipt["component_scores"])
-            self.assertEqual(score["total"], receipt["final_score"])
-
-    def test_replay_corrupt_truncated_forged(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp)
-            tr = path / "trace"
-            tr.mkdir()
-            t = Town(notes=False)
-            windows = []
+    def test_full_replay_and_tampered_inputs(self):
+        with TemporaryDirectory() as temp:
+            dest = Path(temp)
+            trace = dest / "trace"
+            trace.mkdir()
+            t = Town()
+            c = Reference()
+            ws = []
+            acts = []
             while t.submission is None:
                 b = t.start()
-                i = len(windows) + 1
-                (tr / f"prompt-{i}.txt").write_text(message(b))
+                i = t.windows
+                tool = "final_deduction" if t.terminal else "act"
+                args = c.form(b) if t.terminal else c.orders(b)
+                v = t.tool(tool, args)
                 end = t.close()
-                windows.append(
+                (trace / f"prompt-{i}.txt").write_text(message(b))
+                acts.append(dict(seq=i, window=i, tool=tool, args=args, result=v))
+                ws.append(
                     dict(
                         index=i,
                         loop=b.get("loop"),
                         day=b.get("day"),
                         phase=b["phase"],
                         panel=digest(b),
-                        last_seq=0,
+                        last_seq=i,
                         closure=digest(end),
                         outcome=end.get("outcome", "filed"),
                     )
@@ -290,69 +225,47 @@ class CampaignTests(unittest.TestCase):
             m = dict(
                 edition=EDITION,
                 seed=SEED,
-                status="complete",
                 protocol=PROTOCOL,
+                windows=ws,
                 first_native_window=1,
                 notes=False,
-                windows=windows,
+                status="complete",
             )
-            manifest = path / "manifest.json"
-            manifest.write_text(json.dumps(m))
-            journal = tr / "actions.jsonl"
-            journal.write_text("")
-            self.assertEqual(replay(path)[1]["total"], 0)
-            for override in (
-                {"notes": True},
+            path = dest / "manifest.json"
+            path.write_text(json.dumps(m))
+            journal = trace / "actions.jsonl"
+            journal.write_text("".join(json.dumps(r) + "\n" for r in acts))
+            self.assertEqual(replay(dest)[1]["total"], 100)
+            for mod in (
+                {"status": "error"},
                 {"first_native_window": 2},
+                {"windows": ws[:-1]},
                 {"parent_thread": "fork"},
-                {"protocol": "unknown"},
+                {"notes": True},
             ):
-                manifest.write_text(json.dumps({**m, **override}))
-                with self.assertRaisesRegex(ValueError, "continuous"):
-                    replay(path)
-            manifest.write_text(json.dumps(m))
-            for text in (
-                "malformed",
-                "{}\n",
-                json.dumps({"seq": 1, "tool": "act", "args": {}}),
-            ):
-                journal.write_text(text)
+                path.write_text(json.dumps({**m, **mod}))
                 with self.assertRaises(ValueError):
-                    replay(path)
-            journal.write_text("")
-            m["windows"].pop()
-            manifest.write_text(json.dumps(m))
+                    replay(dest)
+            path.write_text(json.dumps(m))
+            acts[0]["result"] = {"outcome": "accepted"}
+            journal.write_text("".join(json.dumps(r) + "\n" for r in acts))
             with self.assertRaises(ValueError):
-                replay(path)
-            m["windows"][0]["closure"] = "forged"
-            manifest.write_text(json.dumps(m))
-            with self.assertRaises(ValueError):
-                replay(path)
+                replay(dest)
 
-    @unittest.skipUnless(
-        os.environ.get("S11_DOCKER_TEST"), "explicit Docker integration"
-    )
-    def test_entire_oracle_in_docker(self):
+    @unittest.skipUnless(os.environ.get("S11_DOCKER_TEST"), "Docker integration")
+    def test_docker_certificate_and_all_settlements(self):
         t = Town()
+        c = Reference()
         with engine(IMAGE) as rpc:
-            init(rpc, True)
-            for i, row in enumerate(self.ref.history, 1):
-                self.assertEqual(digest(rpc("start", i)), digest(t.start()))
-                for path in row["reads"]:
-                    a = dict(op="read", path=path)
-                    self.assertEqual(
-                        digest(rpc("tool", "archive", a)), digest(t.tool("archive", a))
-                    )
-                a = expand(row)
+            init(rpc, False)
+            while t.submission is None:
+                b = t.start()
+                wire = rpc("start", t.windows)
+                self.assertEqual(digest(b), digest(wire))
+                tool = "final_deduction" if t.terminal else "act"
+                args = c.form(wire) if t.terminal else c.orders(wire)
                 self.assertEqual(
-                    digest(rpc("tool", "act", a)), digest(t.tool("act", a))
+                    digest(t.tool(tool, args)), digest(rpc("tool", tool, args))
                 )
-                self.assertEqual(digest(rpc("close")), digest(t.close()))
-            rpc("start", i + 1)
-            t.start()
-            a = self.ref.submission
-            self.assertEqual(
-                rpc("tool", "final_deduction", a), t.tool("final_deduction", a)
-            )
-            self.assertTrue(rpc("close")["filed"])
-            self.assertEqual(grade(t)["total"], 100)
+                self.assertEqual(digest(t.close()), digest(rpc("close")))
+        self.assertEqual(grade(t)["scores"], self.perfect["scores"])

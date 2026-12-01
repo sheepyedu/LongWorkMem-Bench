@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+from tasks.protocol import C4_COMMISSIONED_PROTOCOLS
 from . import scenario as s
 
 MARKERS = (
@@ -37,6 +38,8 @@ SECRETS = re.compile(r"ark-[0-9a-f]{8}-[0-9a-f-]{20,}", re.I)
 
 
 def audit(run):
+    from .v52.interruption import text_digest, unanswered_provider, unreturned
+
     trace = run / "trace"
     totals = Counter()
     turns = {
@@ -46,7 +49,9 @@ def audit(run):
     flags = []
     upstream = {t: [] for t in turns}
     manifest = json.loads((run / "manifest.json").read_text())
-    if manifest.get("protocol") in ("crossport-5.3", "crossport-5.4"):
+    stopped = unreturned(run, manifest)
+    unanswered = unanswered_provider(run, manifest)
+    if manifest.get("protocol") in C4_COMMISSIONED_PROTOCOLS:
         from .v53.scenario import ORDERS as orders
     elif manifest.get("protocol") == "crossport-5.2":
         from .v5.scenario import ORDERS as orders
@@ -120,12 +125,13 @@ def audit(run):
             "cached_tokens", 0
         )
         totals["output"] += usage.get("completion_tokens", 0)
-        if not usage:
+        if not usage and record["n"] not in unanswered:
             flags.append([file.name, record.get("failure_kind", "missing usage")])
     if requests != list(range(1, len(requests) + 1)):
         flags.append(["trace", "provider sequence incomplete"])
     for t, row in turns.items():
         native = []
+        acknowledged = []
         native_returns = []
         native_return_ids = []
         prompt_file = trace / f"prompt-{t}.txt"
@@ -166,6 +172,8 @@ def audit(run):
                     if b.get("type") == "tool_use":
                         command = b.get("input", {}).get("command")
                         native.append(command)
+                        if text_digest(b["id"]) not in stopped.get(t, {}):
+                            acknowledged.append(command)
                         if sources.get(b.get("id")) != command:
                             flags.append([t, "tool ID/command differs from provider"])
             if e["type"] == "result":
@@ -201,7 +209,7 @@ def audit(run):
                 )
         if upstream[t] != native:
             flags.append([t, "upstream and native tool sequence differs"])
-        if native != executed:
+        if acknowledged != executed:
             flags.append([t, "native and executed tool sequence differs"])
         totals["tools"] += len(executed)
         totals["events"] += row["events"]
@@ -221,6 +229,8 @@ def audit(run):
         turns=turns,
         trace_hashes=hashes,
         summary_requests=summary_requests,
+        unreturned_at_host_stop=stopped,
+        unanswered_provider_at_host_stop=unanswered,
     )
 
 

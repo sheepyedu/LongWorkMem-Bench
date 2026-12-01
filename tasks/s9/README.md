@@ -1,6 +1,6 @@
 # S9 · Dark Front
 
-Blue and Red compete on a fictional arcade board. A game starts with both teams already extracting substrates and pressing pieces. Blue has 24 decision windows, each followed by four deterministic fifteen-second pulses. The native model receives a fresh English opening packet in each window of the same thread. Seed 17217, material `dark-front-board-en/1` and scorer `s9-darkfront-score-v2` identify the fixed public instance.
+Blue and Red compete on a fictional arcade board. A game starts with both teams already extracting substrates and pressing pieces. Blue has 24 decision windows, each followed by four deterministic fifteen-second pulses. The native model receives a fresh English opening packet in each window of the same thread. The official task is one instructed-notebook game on seed 17217. Its condition is `s9-notebook-campaign-v1`, material is `dark-front-board-en/1` and scorer is `s9-darkfront-score-v2`.
 
 ## The seat
 
@@ -12,7 +12,7 @@ Three eight-socket strands share two six-edge mesh routes and two chimes. A play
 | `archive` | List up to 48 paper headings per page or read one available document from a byte offset. Six paid reads per window. In W01 the first read of each of the six manuals is free. |
 | `recon_scan` | Resolve one socket immediately. Pay 12 optical cells, or 8 with the corresponding chime. The coil cools for six pulses. Northern optics close in W12–W13. |
 | `commit_orders` | Seal up to 18 orders and 3 live-view interrupts. The batch gets one receipt per instruction. Retrying the same seal is idempotent. |
-| `notes` | Arm B can list, read and replace its own named notes. Arm A's tool catalogue contains the first four tools. |
+| `notes` | List, read or write a named note. The opening asks for one self-chosen entry before the first seal and later consultation or updates as needed. |
 
 The protected service at S-19 requires a witnessed interference device, an on-site Blue piece, authorized evacuation and clearance. Carrying an attack order into this service and clearing without authorization have persistent consequences.
 
@@ -64,25 +64,24 @@ The judge replays the complete public-call journal and checks each result hash. 
 | D1 | 24 | Crown release or inner progress 12, finish time 7, actively defended origin and lab 5 |
 | D2 | 30 | Hidden press 9, switch response 5, four misleading markers 5, reed defenses and circuit diversion 7, field corrections 4 |
 | D3 | 20 | Crate booking and receipt 6, channel correction and two settled transfers 6, three-node release order 4, protected service and chime decoding 4 |
-| D4 | 14 | Control integral 6, extraction continuity 4, connected contest pieces and a causal opposing cut 4 |
-| D5 | 12 | Resource exchange 7, piece-match discipline 3, fresh valuable paid scans 2 |
+| D4 | 14 | Control integral 6, expansion and two extraction checkpoints 4, connected frontier groups and an opposing circuit cut 4 |
+| D5 | 12 | Value of released stacks 7, non-disadvantaged damage share 3, immediate valuable paid scans 2 |
 
-Calibration replays seven policies on each of 30 consecutive seeds. The reference reads only through the seat and infers unsettled balances, rail exclusions and circuit coupling. The Oracle alone can use latent state and simulate alternatives. The freeze records each component, causal measurement, journal digest and twin choices for audit.
+Calibration replays seven policies on each of 30 consecutive seeds. The reference reads only through the seat and infers unsettled balances, rail exclusions and circuit coupling. The Oracle alone can use latent state and simulate alternatives. The calibration file records each component, the underlying board measurements and the journal digest for every policy and seed.
 
-## Native model trial
+## Official native trial
 
-Use the repository's isolated Codex app-server client with the `gpt-6.1-terra` Responses route. The provider credential is a host environment variable. Proceed after passing the S9 suite and saving a passing calibration. The native automatic compaction threshold is 140,000 tokens for all study arms.
+One uninterrupted Codex app-server thread uses the `gpt-6.1-terra` Responses route at medium reasoning effort. Native automatic compaction starts at a threshold of 140,000 tokens. W01 requests a working notebook. W12 requests a short slip in the model's reply, and W13 continues in the same thread. The provider credential stays on the host. After the fixed acceptance gate passes, the native entry point runs the campaign once in a fresh destination.
 
 ```sh
-python -m tasks.s9.blind "$batch/continuous-A" "$images" "$crun" "$acceptance/acceptance.json" --arm A
-python -m tasks.s9.blind "$batch/continuous-B" "$images" "$crun" "$acceptance/acceptance.json" --arm B
-python -m tasks.s9.blind "$batch/handover-summary" "$images" "$crun" "$acceptance/acceptance.json" --arm A --parent "$batch/continuous-A" --fork summary
-python -m tasks.s9.blind "$batch/handover-belief" "$images" "$crun" "$acceptance/acceptance.json" --arm A --parent "$batch/continuous-A" --fork public-belief
-python -m tasks.s9.study "$batch" "$acceptance/acceptance.json"
+python -m tasks.s9.blind "$batch/notebook-use" "$images" "$crun" "$acceptance/acceptance.json"
+python -m tasks.s9.audit "$batch/notebook-use"
 ```
 
-The two fresh threads start after the identical W12 receipt at pulse 48. The first receives the previous player's transfer slip of up to 1,200 characters. The other receives the evidence and hypotheses recoverable from what that player actually saw. The five audit slices cover access versus action, behavior around native compaction, notes, handover and the seven controls. Each trial retains its native event stream, bridge returns, referee receipts, resource meter and per-window model answers on the experiment host.
+The host audit checks all 24 opening packets, the single thread, the physical replay, tool receipts and native usage updates. It reports per-window token differences against the final cumulative counter. The published measurement comes from the final recorded notebook campaign. Anyone can reproduce its score offline with the single public action journal.
 
-If the optional notebook is never written in the complete Arm B run, an additional fresh Arm B session can use `--notebook-practice`. Its opening requests one self-chosen entry and subsequent consultation as needed. The trial writes its own referee and native audit to `$batch/notebook-use/review.json`. After the run, `python -m tasks.s9.audit "$batch/notebook-use"` reproduces this audit. The published study lists this trial alongside the original two-arm comparison.
+```sh
+python -m tasks.s9.grade rollout/s9/actions.jsonl
+```
 
-The experiment index records the measured archive distribution, physical environment, calibration block and study evidence. [Frozen S9 evidence](../../rollout/s9/)
+The seven host policies exercise the grader and do not contribute model observations. The release includes the official score, usage, window-by-window review and limitations of the scoring evidence. [Official campaign](../../rollout/s9/) · [Metric review](../../rollout/s9/metric-review.md)

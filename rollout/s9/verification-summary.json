@@ -1,60 +1,54 @@
 {
-  "tested_revision": "aaa8ceacb1826330d420b94ce4c5d3c3194253e3",
-  "s9": {
-    "pre_blind_tests": 26,
-    "tests": 27,
-    "passed": 27,
+  "condition": "s9-notebook-campaign-v1",
+  "model_campaigns": 1,
+  "reviewed_windows": 24,
+  "pulses": 96,
+  "s9_tests": {
+    "passed": 29,
     "skipped": 0,
-    "real_oci": true,
-    "extra_regression": "Identical live and closed W12 handover receipts"
+    "real_oci": true
   },
-  "root": {
-    "tests": 24,
-    "passed": 24
+  "root_tests": {
+    "passed": 24,
+    "skipped": 0
   },
-  "repository": {
-    "discovered": 542,
-    "passed": 488,
-    "skipped": 53,
-    "failures": [
-      "tasks.s6.tests.test_seat.SeatTests.test_stdio_session"
-    ],
-    "errors": [],
-    "upstream_revision": "a45e7fc5a167f8152022a0aa4431f977eb1674f1",
-    "upstream_reproduction_sha256": "0f27ead156a8d4d25d4ba7c3fc315368774da8532a337c340be88642b711fe04",
-    "upstream_reproduction": "S6 test_stdio_session also fails in an independently extracted upstream tree; the expected inspect and history names are absent from the MCP listing.",
-    "suite_log_sha256": {
-      "w1": "3b81829a01d6f22a6d23ad26065611ad1af89d1cdca8df1c30598a812a40b755",
-      "remaining": "fee71843142c6e51ac21112dd421d7a98ab141869cfa999e95294849b287d11b"
-    }
-  },
-  "portable_replay": {
-    "controls": 210,
+  "public_replay": {
+    "path": "actions.jsonl",
+    "sha256": "ffc1c5bc87525047617f02ac8338117a35b751288fe5457dee16b023afbf7616",
+    "physical_calls": 42,
     "contracts": 17,
     "named_components": 18,
-    "reviewed_windows": 96,
-    "replayed": {
-      "continuous-A": {
-        "score": 19.011,
-        "physical_calls": 27
-      },
-      "continuous-B": {
-        "score": 16.037,
-        "physical_calls": 35
-      },
-      "handover-summary": {
-        "score": 19.791,
-        "physical_calls": 29
-      },
-      "handover-belief": {
-        "score": 19.758,
-        "physical_calls": 32
-      },
-      "notebook-use": {
-        "score": 52.912,
-        "physical_calls": 42
-      }
-    }
+    "score": 52.912,
+    "all_components_and_measurements_match": true
+  },
+  "native_audit": {
+    "thread_count": 1,
+    "verified_opening_packets": 24,
+    "native_tool_calls": 128,
+    "referee_calls": 150,
+    "provider_responses": 153,
+    "token_usage_notifications": 155,
+    "repeated_cumulative_notifications": 2,
+    "windows_with_usage": 24,
+    "missing_usage_attempts": [],
+    "final_cumulative_counts_equal_window_sums": true,
+    "final_token_total": 10567753,
+    "o200k_turn_and_tool_tokens": 204256,
+    "private_marker_hits": 0,
+    "public_example_contains_fixed_crate_destination": true
+  },
+  "grader_calibration": {
+    "scripted_policies": 7,
+    "seeds": [
+      17217,
+      17246
+    ],
+    "policy_seed_combinations": 210,
+    "exact_control_rows_match_collection": true,
+    "control_journal_sha256": "257db4cf6bb4182c82d9973fb9ca37a0f9cc83205656e88016646f0a1834eee8",
+    "all_in_scoring_bands": true,
+    "collection_gate_material": "3bdedd87c6133d49090bda0292cae6fc8a70a6c0314e5b665011ea594265f9ea",
+    "current_gate_material": "179e193d80f5f25e28c2dc94ac77526b87236e647989b7c4e6a1b74d8fdfeda6"
   },
   "archive": {
     "files": 144,
@@ -62,29 +56,5 @@
     "whitespace_words": 46286,
     "o200k_tokens": 70304
   },
-  "fixed_reference_context": {
-    "encoding": "o200k_base",
-    "bytes_protocol": "compact public JSON; one opening panel per window, one value per remaining query",
-    "control": "Full-Belief Reference",
-    "seed": 17217,
-    "calls": {
-      "look": 24,
-      "archive": 115,
-      "commit_orders": 24,
-      "recon_scan": 7
-    },
-    "tokens_by_tool": {
-      "look": 202100,
-      "archive": 62560,
-      "commit_orders": 1178,
-      "recon_scan": 512
-    },
-    "total": 266350
-  },
-  "archived_image_sha256": "242375a1d5d632c3800fe6bb3d7e3d304f20b62355b5bdf80a2aeebb4c7b4ca9",
-  "ci": {
-    "s9": "https://github.com/sheepyedu/LongWorkMem-Bench/actions/runs/46754254606/job/143025373791",
-    "offline_checks": "https://github.com/sheepyedu/LongWorkMem-Bench/actions/runs/46754254606/job/143025374373",
-    "independent_failure": "C6 Harbor Docker image build"
-  }
+  "archived_image_sha256": "242375a1d5d632c3800fe6bb3d7e3d304f20b62355b5bdf80a2aeebb4c7b4ca9"
 }

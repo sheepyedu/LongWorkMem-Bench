@@ -23,7 +23,7 @@
 | S7 district review | martinaise-district-inquiry-2 | Linked witness context, grouped review filings, evidence-backed conclusions and revised hearings |
 | S7 district | martinaise-district-inquiry-1 | Six sealed intakes, 36 independently routed exhibits, twelve disputes and two cross-case hearings; private deterministic replay |
 | S7 | martinaise-casebook-1, seven field chapters and five inquest volumes | Host-only dialogue edition and portraits, dated evidence access, twelve frozen filings and deterministic replay |
-| S9 | 17217/A, dark-front-board-en/1, 24 windows, 96 pulses | Replayed MCP calls, transient optical observations, press transactions, ribbon transfers, linked tiles and timed releases. The host evaluates 17 contracts with 18 separately recorded components. [Task and isolation](../tasks/s9/) |
+| S9 | 17217, dark-front-board-en/1, s9-notebook-campaign-v1, one continuous game of 24 windows and 96 pulses | Replayed MCP calls, transient optical observations, press transactions, ribbon transfers, linked tiles and timed releases. The host evaluates 17 contracts with 18 separately recorded components. [Task and isolation](../tasks/s9/) |
 
 Start independent trials in fresh run directories. Use the same seed, harness settings, tools and budget for comparisons. Instance seeds determine the business inputs. Model sampling and cache hits can vary between runs. The [English material fingerprints](../tests/english-materials.json) cover the nine W1 releases, seven C1 releases and S1 public bulletins.
 

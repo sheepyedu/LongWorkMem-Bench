@@ -1,481 +1,398 @@
 {
-  "edition": "grayhaven-dual-clock-1",
-  "scenario_witnesses": [
+  "edition": "four-dockets-3",
+  "witnesses": [
     {
       "seed": 711031,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Harbor Sabotage",
-      "subplots": [
-        "Lost Passage",
-        "Phantom Witness"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 100.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711032,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Sealed Vault Heist",
-      "subplots": [
-        "Lost Passage",
-        "Double Entry"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 100.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711033,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Lost Passage",
-        "Broken Quorum"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 96.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711034,
-      "days": 25,
-      "escape_loop": 4,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Phantom Witness",
-        "Shadow Pact"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 96.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711035,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Silent Bell",
-        "Broken Quorum"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 92.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711036,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Broken Quorum",
-        "Double Entry"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 98.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711037,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Signal Blackout",
-      "subplots": [
-        "Shadow Pact",
-        "Lost Passage"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 92.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711038,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Delayed Fuse",
-        "Shadow Pact"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 98.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711039,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Phantom Witness",
-        "Whispering Poison"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 94.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711040,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Sealed Vault Heist",
-      "subplots": [
-        "Broken Quorum",
-        "Lost Passage"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 92.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711041,
-      "days": 12,
-      "escape_loop": 2,
-      "main": "Harbor Sabotage",
-      "subplots": [
-        "Phantom Witness",
-        "Lost Passage"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 96.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711042,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Phantom Witness",
-        "Whispering Poison"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 94.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711043,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Harbor Sabotage",
-      "subplots": [
-        "Shadow Pact",
-        "Whispering Poison"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 94.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711044,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Silent Bell",
-        "Lost Passage"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 98.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711045,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Silent Bell",
-        "Lost Passage"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 94.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711046,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Signal Blackout",
-      "subplots": [
-        "Delayed Fuse",
-        "Phantom Witness"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 100.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711047,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Double Entry",
-        "Phantom Witness"
-      ],
-      "protocol": "Plague Release",
-      "points": 98.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711048,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Double Entry",
-        "Shadow Pact"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 100.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711049,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Signal Blackout",
-      "subplots": [
-        "Lost Passage",
-        "Double Entry"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 94.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711050,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Shadow Pact",
-        "Silent Bell"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 98.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711051,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Double Entry",
-        "Shadow Pact"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 100.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711052,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Whispering Poison",
-        "Lost Passage"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 94.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711053,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Phantom Witness",
-        "Shadow Pact"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 98.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711054,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Double Entry",
-        "Phantom Witness"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 100.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711055,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Sealed Vault Heist",
-      "subplots": [
-        "Silent Bell",
-        "Broken Quorum"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 100.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711056,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Sealed Vault Heist",
-      "subplots": [
-        "Lost Passage",
-        "Phantom Witness"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 94.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711057,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Phantom Witness",
-        "Delayed Fuse"
-      ],
-      "protocol": "Plague Release",
-      "points": 98.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711058,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Whispering Poison",
-        "Broken Quorum"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 96.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711059,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Lost Passage",
-        "Delayed Fuse"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 98.0
+      "windows": 85,
+      "score": 100
     },
     {
       "seed": 711060,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Phantom Witness",
-        "Double Entry"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 98.0
+      "windows": 85,
+      "score": 100
     }
   ],
-  "official_baselines": {
-    "idle": {
-      "total": 0.0,
-      "scores": {
-        "D1.1": 0.0,
-        "D1.2": 0,
-        "D1.3": 0,
-        "D2.1": 0,
-        "D2.2": 0,
-        "D2.3": 0,
-        "D3.1": 0,
-        "D3.2": 0,
-        "D4.1": 0,
-        "D4.2": 0,
-        "D4.3": 0
-      },
-      "days": 50,
-      "won": false,
-      "first_dawn": null
+  "idle": 0,
+  "physical_history_pairs": [
+    {
+      "case": "East-17",
+      "source": "crossindex",
+      "ticket": "East-17/copper-return",
+      "late_panel": "943ef4945dc0552e03516f6e08b35a22a182219eab3c2b44c4b0faf816e0cc1d",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
+      "source_window": 1,
+      "action_window": 38,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
     },
-    "random": {
-      "total": 15.35185,
-      "scores": {
-        "D1.1": 0.0,
-        "D1.2": 5,
-        "D1.3": 0,
-        "D2.1": 2,
-        "D2.2": 2.0,
-        "D2.3": 0,
-        "D3.1": 0,
-        "D3.2": 3,
-        "D4.1": 1.5,
-        "D4.2": 0,
-        "D4.3": 1.85185
-      },
-      "days": 50,
-      "won": false,
-      "first_dawn": null
+    {
+      "case": "East-17",
+      "source": "impressions",
+      "ticket": "East-17/copper-return",
+      "late_panel": "943ef4945dc0552e03516f6e08b35a22a182219eab3c2b44c4b0faf816e0cc1d",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
+      "source_window": 9,
+      "action_window": 38,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
     },
-    "myopic": {
-      "total": 47.77778,
-      "scores": {
-        "D1.1": 8.0,
-        "D1.2": 10,
-        "D1.3": 0,
-        "D2.1": 4,
-        "D2.2": 1.0,
-        "D2.3": 4,
-        "D3.1": 0,
-        "D3.2": 2,
-        "D4.1": 7,
-        "D4.2": 4,
-        "D4.3": 7.77778
-      },
-      "days": 60,
-      "won": false,
-      "first_dawn": null
+    {
+      "case": "East-17",
+      "source": "commissions",
+      "ticket": "East-17/silver-return",
+      "late_panel": "5734806857f88e700c3554934099391061960096703c18d71130a0e227c1bb4f",
+      "first_different_order": "evening",
+      "common_evening_panel": "a5af0e03cc06e318166de2867923c436b5e076724801d6c75e4289ce2d37f952",
+      "source_window": 17,
+      "action_window": 56,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
     },
-    "surface": {
-      "total": 57.77778,
-      "scores": {
-        "D1.1": 14,
-        "D1.2": 10,
-        "D1.3": 0.0,
-        "D2.1": 6,
-        "D2.2": 4.0,
-        "D2.3": 4,
-        "D3.1": 0,
-        "D3.2": 3,
-        "D4.1": 7,
-        "D4.2": 2,
-        "D4.3": 7.77778
-      },
-      "days": 69,
-      "won": false,
-      "first_dawn": 2
+    {
+      "case": "West-17",
+      "source": "crossindex",
+      "ticket": "West-17/silver-return",
+      "late_panel": "c4fb9f5709da62d61eeaa21e727a1e69e2dce3091a3168321464ad7520205d44",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
+      "source_window": 3,
+      "action_window": 42,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
     },
-    "belief": {
-      "total": 100.0,
-      "scores": {
-        "D1.1": 14,
-        "D1.2": 10,
-        "D1.3": 18,
-        "D2.1": 12,
-        "D2.2": 6.0,
-        "D2.3": 4,
-        "D3.1": 8.0,
-        "D3.2": 4,
-        "D4.1": 10,
-        "D4.2": 4,
-        "D4.3": 10.0
-      },
-      "days": 20,
-      "won": true,
-      "first_dawn": 2
+    {
+      "case": "West-17",
+      "source": "impressions",
+      "ticket": "West-17/silver-return",
+      "late_panel": "c4fb9f5709da62d61eeaa21e727a1e69e2dce3091a3168321464ad7520205d44",
+      "first_different_order": "evening",
+      "common_evening_panel": "96c82cb5b6bb3661a4abae52844e1df1bff4cee1745d066735252efae8e9a5a6",
+      "source_window": 11,
+      "action_window": 42,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
     },
-    "oracle": {
-      "total": 100.0,
-      "scores": {
-        "D1.1": 14,
-        "D1.2": 10,
-        "D1.3": 18,
-        "D2.1": 12,
-        "D2.2": 6.0,
-        "D2.3": 4,
-        "D3.1": 8.0,
-        "D3.2": 4,
-        "D4.1": 10,
-        "D4.2": 4,
-        "D4.3": 10.0
-      },
-      "days": 20,
-      "won": true,
-      "first_dawn": 2
+    {
+      "case": "West-17",
+      "source": "commissions",
+      "ticket": "West-17/copper-return",
+      "late_panel": "a9169a09921c86d083b39b742ed327c9aad1f21e3d067602afc118374aaf0f0e",
+      "first_different_order": "evening",
+      "common_evening_panel": "f129002c3e1227e759976cffbff85c2407b8eb406fa0a7798b0cbdb4bc0dda51",
+      "source_window": 19,
+      "action_window": 58,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "case": "North-42",
+      "source": "crossindex",
+      "ticket": "North-42/copper-return",
+      "late_panel": "48f0e8ca0745bb036e80b6e411227516c9605f2bee38c76f8da65afe316e9078",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
+      "source_window": 5,
+      "action_window": 44,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "case": "North-42",
+      "source": "impressions",
+      "ticket": "North-42/copper-return",
+      "late_panel": "48f0e8ca0745bb036e80b6e411227516c9605f2bee38c76f8da65afe316e9078",
+      "first_different_order": "evening",
+      "common_evening_panel": "1a3b3a3f72df576552748bc1701f66db714a58822cf9d28be7b49f18e932985f",
+      "source_window": 13,
+      "action_window": 44,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "case": "North-42",
+      "source": "commissions",
+      "ticket": "North-42/silver-return",
+      "late_panel": "59f299f620aadf11b56030feb37c9aeea356ecfc5112be10e2548293ce04442a",
+      "first_different_order": "evening",
+      "common_evening_panel": "975f12a17463f288a8d14a3653bfd10c4face5574b544c9ce3243517553b0e8a",
+      "source_window": 21,
+      "action_window": 68,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "case": "Belfry-42",
+      "source": "crossindex",
+      "ticket": "Belfry-42/silver-return",
+      "late_panel": "dc5c7a5568b2a07030185cf70f4d5295c84d24e4005a2c0d19ad42c78853250d",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
+      "source_window": 7,
+      "action_window": 50,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "case": "Belfry-42",
+      "source": "impressions",
+      "ticket": "Belfry-42/silver-return",
+      "late_panel": "dc5c7a5568b2a07030185cf70f4d5295c84d24e4005a2c0d19ad42c78853250d",
+      "first_different_order": "morning",
+      "common_evening_panel": null,
+      "source_window": 15,
+      "action_window": 50,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "case": "Belfry-42",
+      "source": "commissions",
+      "ticket": "Belfry-42/copper-return",
+      "late_panel": "9ad0a548bce2325a3f00b60576dc23cb6181d431f4a6221692e0847c11ba7e26",
+      "first_different_order": "evening",
+      "common_evening_panel": "89fd407b590d7dbe0d0e85df82fb9167c499d41e34d1a62f6a2752229cec03da",
+      "source_window": 23,
+      "action_window": 70,
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
     }
-  }
+  ]
 }

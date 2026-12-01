@@ -1,128 +1,113 @@
-"""Release calibration and legal witness certificate, using only ordinary seat calls to settle."""
+"""Physical release witnesses, including four-way swaps on identical late boards."""
 
-from collections import Counter
 from copy import deepcopy
-from pathlib import Path
-import json
-from .controls import play, PublicCoach
-from .world import *
-from .records import basefiles, catalog
-from .scoring import grade, WEIGHTS
 from .game import Town
-from tasks.s10.run import digest
+from .controls import Reference, play
+from .registry import CASES
+from .world import SEED
+from .run import digest
 
 
-def oracle(seed):
-    # Search a candidate public schedule, then independently replay it against the
-    # complete commissioned case. Private information is only used on the host.
-    exemplar, _ = play(seed)
-    t = Town(seed)
-    case = t.case
-    for row in exemplar.history:
-        t.start()
-        for path in row["reads"]:
-            assert "record" in t.tool("archive", {"op": "read", "path": path})
-
-        def obj(order):
-            op, target, *to = order
-            return dict(op=op, target=target, **({"to": to[0]} if to else {}))
-
-        result = t.tool(
-            "act",
-            dict(
-                cards=[obj(o) for o in row["cards"]],
-                field=[obj(o) for o in row["field"]],
-            ),
+def paired(seed, case, leaf):
+    towns = [Town(seed), Town(seed)]
+    b = towns[1].books[case]
+    job = next(
+        j
+        for j in towns[0].jobs
+        if j.case == case
+        and j.stage == ("exempt" if leaf == "commissions" else "changed")
+    )
+    idx = job.tab
+    if leaf == "crossindex":
+        a, z = b["roots"][idx], b["roots"][idx ^ 1]
+        for k in ("notch", "folio"):
+            a[k], z[k] = z[k], a[k]
+    elif leaf == "impressions":
+        a, z = b["prints"][idx], b["prints"][idx ^ 1]
+        a["form"], z["form"] = z["form"], a["form"]
+    else:
+        b["legal"][idx]["endorsement"], b["legal"][idx ^ 1]["endorsement"] = (
+            b["legal"][idx ^ 1]["endorsement"],
+            b["legal"][idx]["endorsement"],
         )
-        if "error" in result:
-            raise ValueError(result)
-    t.start()
-    declaration = dict(
-        main=case.main,
-        subplots=case.sides,
-        protocol=case.deep,
-        fake_day=case.fake,
-        handoff=dict(day=case.tide, site=case.tunnel),
-        roles={
-            p: [v[p] for v in (case.surface, case.sleepers) if p in v] for p in PEOPLE
-        },
-    )
-    assert t.tool("final_deduction", declaration)["filed"]
-    return t, grade(t)
-
-
-def unique(t):
-    # Enumerate alternative cases against the decoder's public register; the private
-    # labels are checked only AFTER each candidate set is proven to be a singleton.
-    from .controls import Notebook
-    from .records import COLORS
-
-    mem = Notebook()
-    for hint in t.facts:
-        for s in hint.get("booth_scans", []):
-            mem.watch[s["resident"]] = s["upper_watch"]
-            mem.dyes[s["resident"]] = s["wet_dye"]
-        if "kiln_return" in hint:
-            mem.legend = hint["kiln_return"]["wet_to_fired"]
-    assert len(mem.watch) == len(mem.dyes) == 18 and mem.legend
-    for p in PEOPLE:
-        profile = t.files["citizens/profiles/" + p]
-        s = (profile["upper_tint"], mem.watch[p])
-        c = COLORS[
-            (COLORS.index(mem.legend[mem.dyes[p]]) - profile["wheel_offset"]) % 4
-        ]
-        lower = (c, profile["lower_watch"])
-        for observed, labels, layer, expected in (
-            (s, ROLES, "surface", t.case.surface),
-            (lower, SLEEP, "deep", t.case.sleepers),
-        ):
-            candidates = [
-                r for r in (*labels, "Bystander") if badge(r, layer) == observed
-            ]
-            assert candidates == [expected.get(p, "Bystander")]
-    slips = {
-        x["duty_slip"]["line"]: x["duty_slip"]["mark"]
-        for x in t.facts
-        if "duty_slip" in x
-    }
-    for kind, table, k in (
-        (t.case.main, MAIN_RULES, "M"),
-        (t.case.sides[0], SIDE_RULES, "A"),
-        (t.case.sides[1], SIDE_RULES, "B"),
-    ):
-        assert [name for name, v in table.items() if v[0] == slips[k]] == [kind]
-    stamp = next(
-        x["kiln_return"]["active_stamp"] for x in t.facts if "kiln_return" in x
-    )
-    assert [name for name, v in DEEP_RULES.items() if v[0] == stamp] == [t.case.deep]
-
-
-def calibrate():
-    seeds = []
-    for seed in range(SEED, SEED + 30):
-        t, g = oracle(seed)
-        assert t.won
-        unique(t)
-        seeds.append(
-            dict(
-                seed=seed,
-                days=g["days"],
-                escape_loop=t.loop,
-                main=t.case.main,
-                subplots=t.case.sides,
-                protocol=t.case.deep,
-                points=g["total"],
+    plans = []
+    screens = []
+    evening_screens = []
+    for t in towns:
+        coach = Reference()
+        while True:
+            panel = t.start()
+            coach.observe(panel)
+            if t.days == job.day:
+                break
+            t.close()
+        screens.append(digest(panel))
+        am = coach.orders(panel)
+        # The same frozen environment can evaluate either observed plan.
+        clone = deepcopy(t)
+        clone.tool("act", am)
+        evening = clone.start()
+        evening_screens.append(digest(evening))
+        pm = coach.orders(evening)
+        plans.append((am, pm))
+    if screens[0] != screens[1]:
+        raise ValueError("Late panel revealed an earlier mutation")
+    identical_booking = plans[0][0] == plans[1][0]
+    if identical_booking and evening_screens[0] != evening_screens[1]:
+        raise ValueError("Evening panel revealed history")
+    matrix = []
+    for t in towns:
+        results = []
+        for am, pm in plans:
+            clone = deepcopy(t)
+            clone.tool("act", am)
+            clone.start()
+            res = clone.tool("act", pm)
+            results.append(
+                any(
+                    e.get("outcome") == "accepted" and e["ticket"] == job.name
+                    for e in res.get("events", [])
+                )
             )
-        )
-    baselines = {}
-    for p in ("idle", "random", "myopic", "surface", "belief", "oracle"):
-        t, g = oracle(SEED) if p == "oracle" else play(SEED, p)
-        baselines[p] = {
-            k: g[k] for k in ("total", "scores", "days", "won", "first_dawn")
-        }
-    assert baselines["idle"]["total"] == 0 and baselines["oracle"]["total"] == 100
-    return dict(edition=EDITION, scenario_witnesses=seeds, official_baselines=baselines)
+        matrix.append(results)
+    if matrix != [[True, False], [False, True]]:
+        raise ValueError((case, leaf, matrix))
+    return dict(
+        case=case,
+        source=leaf,
+        ticket=job.name,
+        late_panel=screens[0],
+        first_different_order="evening" if identical_booking else "morning",
+        common_evening_panel=evening_screens[0] if identical_booking else None,
+        source_window=2 * towns[0].release[case + "/" + leaf] - 1,
+        action_window=2 * job.day,
+        matrix=matrix,
+    )
+
+
+def certify():
+    witnesses = []
+    for seed in range(SEED, SEED + 30):
+        t, g, _ = play(seed)
+        if g["total"] != 100:
+            raise ValueError((seed, g))
+        witnesses.append(dict(seed=seed, windows=t.windows, score=g["total"]))
+    _, idle, _ = play(SEED, "idle")
+    assert idle["total"] == 0
+    pairs = [
+        paired(SEED, c, s)
+        for c in CASES
+        for s in ("crossindex", "impressions", "commissions")
+    ]
+    return dict(
+        edition="four-dockets-3",
+        witnesses=witnesses,
+        idle=idle["total"],
+        physical_history_pairs=pairs,
+    )
 
 
 if __name__ == "__main__":
-    print(json.dumps(calibrate(), indent=2))
+    import json
+
+    print(json.dumps(certify(), indent=2))

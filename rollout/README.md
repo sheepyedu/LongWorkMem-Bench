@@ -8,7 +8,7 @@
 | [W5](w5/) | Grade 3.2, twelve shifts on 17217/A · GPT-6.1 Terra 9.6000/100 and Ark DeepSeek 4.1 Flash 26.4667/100. English prompts, redacted business transcripts and independently replayed deliveries. |
 | [W6](w6/) | English industrial close. DeepSeek and Terra frozen trajectories, original grades and v1.3 / score/3 replay. |
 | [W7](w7/) | Dev10 [Claude Code pair](w7/dev10-cc/) · DeepSeek 78.830974, local Qwen 24.402272. [Terra / native Codex](w7/dev10-terra/) 24.001037. Full-archive reference 100. |
-| [W8](w8/) | [Continuity office 2.1](w8/continuity-v21/). Two 14-attendance native Claude Code / DeepSeek Flash trials scored **11.85729** and **10.02500** on reviewed scoring. Both complete trace archives, the [earlier Terra trial](w8/continuity-v2/) and version-specific controls are available. |
+| [W8](w8/) | Meridian customs desk 2.2. [Validation evidence](w8/validation.json) for five control policies and a 14-attendance native interface check. No model score has been recorded for this edition. |
 | [W9](w9/) | Northstar Holdings. [DeepSeek Flash on restricted trusts](w9/v41-flash-audit.md), [Terra on v4](w9/v4-audit.md), prior duty and operating reviews, and public replay bundles. |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
@@ -22,8 +22,8 @@
 | [S6](s6/) | DeepSeek 4.1 Flash · 66.67/100 over 100 windows · earlier 80-window 98.57, 60-window 32, 48-window 77.50 and 36-window 76.67 |
 | [S7](s7/) | Claude Code / Ark DeepSeek 4.1 Flash. Chapter-brief condition 83.33/100 original, 100/100 on format review. Two earlier incomplete conditions. The separate district inquiry completed at 9.3806/100 after 957,553 unique English words. District edition 2 completed at 10.5082/100 (12.3832 on vocabulary review). Sealed district edition 3: native Codex / GPT-6.1 Terra 0/100; one leaf read and fourteen blank-evidence filings. All six ledgers and audits are indexed. |
 | [S8](s8/) | [v8 offline rescoring](../docs/results/s8-fulfillment/) of two sealed v7 trajectories. |
-| [S9](s9/) | Dark Front. Native Codex / GPT-6.1 Terra scored 19.011 without notes and 16.037 with optional notes. The instructed notebook trial scored 52.912. Five replays, 96 reviewed windows and seven deterministic controls across 30 seeds. |
-| [S11](s11/) | Seventh Dawn · One continuous Terra campaign, 96/100, two native compactions and a replayable action ledger. |
+| [S9](s9/) | Dark Front. One continuous Codex / GPT-6.1 Terra campaign with an instructed notebook. The model scored 52.912/100 over 24 windows and used 10,567,753 tokens. |
+| [S11](s11/) | Seventh Dawn four-docket registry · 97/100 across 85 windows, nine native compactions and a complete public replay. |
 | [S10](s10/) | [Apex Draft 3.2 scripted calibration and run instructions](s10/). |
 
 See each task directory for the evidence bundle and replay instructions.

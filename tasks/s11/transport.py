@@ -3,7 +3,7 @@
 import json
 import sys
 from .game import Town, Invalid
-from .world import EDITION
+from .registry import EDITION
 
 
 def serve(stream, output):

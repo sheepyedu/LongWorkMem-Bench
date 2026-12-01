@@ -6,7 +6,8 @@ from tasks.codex_trace import read_messages
 from tasks.s10.run import digest
 from .game import Town
 from .run import PROTOCOL, message
-from .world import SEED, EDITION
+from .world import SEED
+from .registry import EDITION, MAX_DAYS
 from .scoring import grade
 
 
@@ -38,10 +39,7 @@ def _replay(path):
         and m["status"] == "complete",
         "Wrong edition or incomplete campaign",
     )
-    # The retained frozen run used the former manifest name for this same seat.
-    identified = (m.get("protocol") == PROTOCOL and "arm" not in m) or (
-        "protocol" not in m and m.get("arm") == "A"
-    )
+    identified = m.get("protocol") == PROTOCOL and "arm" not in m
     require(
         identified
         and m["notes"] is False
@@ -57,7 +55,7 @@ def _replay(path):
     actions = list(read_messages(path / "trace/actions.jsonl"))
     j = 0
     ws = m["windows"]
-    require(type(ws) is list and 1 <= len(ws) <= 71, "Window count")
+    require(type(ws) is list and 1 <= len(ws) <= MAX_DAYS * 2 + 1, "Window count")
     for i, w in enumerate(ws, 1):
         b = t.start()
         require(

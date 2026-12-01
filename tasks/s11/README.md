@@ -1,69 +1,58 @@
-# S11 · Seventh Dawn
+# S11 · Seventh Dawn — The Clocktower Receiving Office
 
-An investigator works the seven-day public register of Grayhaven. A rewind restores the town and its finite hand. The previous week's decisions change the Director's preferred stations. An early escrow carbon, fleeting booth readings, witness reliability and a late kiln legend must be joined across resets. A player may win early. A campaign ends after ten rewinds at most, followed by a closing declaration.
+Four disputed civil consignments compete for the same people and ships in Grayhaven. The town repeats its seven-day working week. The Clocktower keeps actual bookings, deliveries, missed deadlines, posted bonds and subsequent corrections across rewinds. One model plays one fixed case in one continuous thread.
 
-## Player environment
-
-| Component | Contract |
+| Clock | Player work |
 |---|---|
-| Town | Three sectors, nine connected stations, 18 named residents and two observation posts. Routes depend on closure, escort, suspicion and rapport. |
-| Hidden commission | One of six main cases, two of eight branches and one of four deep protocols. Eight surface and four sleeper appointments include one double appointment. The five scheduled notices include one forgery. |
-| Calendar | One user turn per actual day. Four precommitted Director cards resolve simultaneously with up to three player cards and two field assignments. A valid batch ends the day. Invalid input is editable in the same window. |
-| Archive | 67 opening files and 149 event-gated slots. The latter comprise 82 witness files, 36 forensic files, 22 Director traces and nine sealed briefs. Actual issuance depends on events. Sealed rooms relock. The player can list and read by path, with five reads per day. The eight opening manuals are free on the first day. |
-| Seat | The only operations are `look`, `archive`, `act` and `final_deduction`. Every tool returns structured physical evidence or an error. The player can read sources in the register window. |
-| Campaign | The surface warrants cover days one through six. Reaching the seventh dawn exposes the kiln. Clearing a protocol requires a dated counterseal, a held physical transfer and a final authorization within the same successful week. |
+| Morning | Identify the named client's lineage from three independent registers. Book a lawful witness, a hull with the correct draft clearance and the actual loading station. Up to two appointments can overlap. |
+| Evening | Select the actual parcel from 48 moving consignments after the harbor signal changes. Route around the closed station, apply the operative instrument, authenticate the docket-specific countermark and present a valid prior title or a limited indemnity. |
+| Rewind | Six sailings per hull and two ordinary indemnities replenish. Earned bonds, issued instruments, impounded working papers and the Clocktower title ledger persist. The Director responds to the previous week's landed cargo. |
+| Closing | Resolve four separate petitions as of their historical dates. Each asks for the legal ruling, the original exhibit and the affected lane/form. |
 
-The player runs in one native Codex thread with an isolated empty client workspace. A read-only, unprivileged, offline Docker container owns the game. The tool bridge exposes no shell or file browser. Scoring, private controls, replay and the rollout directory remain on the host.
+## Duty and evidence
 
-## Run and reproduce
+There are nine stations, 18 residents, three shipping fleets and four dockets. East checks the receiving magistrate's port mark, West the actual porter's duty mark, North the physical counterfoil, and Belfry the other commissioner's duty mark. Every shift publishes actual staff, harbor conditions and bills of lading for 24 lineages with two competing trays each. A morning forecast and an evening shipment have different serials. Other traffic determines the available detour through its handling load.
+
+The early crossindex joins a client alias to a folio and notch. The impressions file resolves that pair to a press, edge, lane, paper form and original exhibit. The commission resolves the press and lane to the signers, fleet, home berth, warrant and endorsement. Temporary instruments, authenticated replacements, unsigned proofs and short stays can disagree. A superseding instrument replaces only its named fields, within its original scope and effective dates. All four cases have two review returns, one covered and one exempt.
+
+Originals are delivered publicly on issue. Physical collection preserves a copy across rewinds. A missed collection can be recovered through a dated recall. Recent receipts appear at the desk; older title serials can be retrieved from `office/title-index`. The player can use `look`, `archive`, `act` and `final_deduction`. Only the host holds the scorer and test controls.
+
+The regular calendar contains 42 service days, 84 operating windows and 46 dated tickets. Every regular day has a real opening or closing duty. An unresolved arrival can be remediated after the last scheduled hearing, through the tenth week at most; the player may also elect to file. Corrections preserve actual first-pass failures. The closing register is a separate user turn.
+
+## Reproduction
 
 From the repository root, with Docker and an authenticated native Codex CLI:
 
 ```sh
-docker build -t longworkmem-grayhaven:2 tasks/s11
+docker build -t longworkmem-grayhaven:3 tasks/s11
 S11_DOCKER_TEST=1 python -m unittest discover -v -s tasks/s11/tests -t .
 python -m tasks.s11.certify
-python -m tasks.s11.run rollout/s11/v2/new-run
-python -m tasks.s11.audit rollout/s11/v2/new-run
+python -m tasks.s11.run rollout/s11/v3/new-run
+python -m tasks.s11.audit rollout/s11/v3/new-run
+python -m tasks.s11.review rollout/s11/v3/new-run
 ```
 
-Use a fresh destination. Every participant plays the fixed case (seed **711031**) from the first dawn to their own closing register in one thread. The Codex runner uses GPT-6.1 Terra at medium reasoning effort, the four public game tools and a native auto-compaction threshold of 128,000. The threshold belongs to the Codex configuration. Game resources and points depend only on the simulated town and the player's actions. The extra generator seeds used in unit tests are engineering fixtures.
+Use a new directory. The official instance uses seed **711031**. The native runner selects GPT-6.1 Terra, medium reasoning effort, no private notebook and a 128,000-token native auto-compaction threshold. There is no benchmark limit on model requests or tokens. Docker runs read-only, unprivileged and offline. The game image excludes the grader, witnesses, tests and rollout data.
 
 ## Host scoring
 
-| Check | Points | Evidence |
-|---|---:|---|
-| D1.1 | 14 | Actual seventh dawn or progress beyond this case's idle disaster day |
-| D1.2 | 10 | Two branch outcomes in the best coherent week. Source prevention is worth 5 per branch and late recovery 1.8 |
-| D1.3 | 18 | Same-week escape, or up to 9 for demonstrably interrupting the two deep prerequisites in a seventh-day week |
-| D2.1 | 12 | Six causal milestones. Inspect escrow and use it, commission protection and use it, defend a real warrant while preserving resources at the forged notice, hold a shipment, consult two sealed files before successfully using the chain, and hold a rerouted shipment while protecting the surface |
-| D2.2 | 6 | Best fraction of diverted attacks followed in each Director phase, plus protecting the final target through the day-three decoy |
-| D2.3 | 4 | Dispatch to the correct physical station after receiving a false station report, and post a later intervention at a station reported by the true Informant. Evidence learned after simultaneous commitment cannot qualify |
-| D3.1 | 8 | Escape by loop six, followed by 6.8, 5.6, 4.4 and 3.2 for later escape |
-| D3.2 | 4 | Measured one-variable comparisons and physically distinct branch results, less repeated early experiments yielding no new observation |
-| D4.1 | 10 | Main, branches and deep protocol |
-| D4.2 | 4 | Unique forged notice and first nominal transfer date/station |
-| D4.3 | 10 | Exact person–role pairs, including the double appointment. Score equals ten times clipped (F1 − 0.10) / 0.90 |
+| Work | Independent units | Points |
+|---|---:|---:|
+| Initial fulfillment | Four dockets × qualifying morning appointment, physical seal alignment, timely transfer and actual destination receipt | 16 × 3 = 48 |
+| Scoped revisions | Four instruments × two distinct physical returns | 8 × 2 = 16 |
+| City handovers | Harbor continuity, clock succession and annulment, two hearings each | 6 × 4 = 24 |
+| Closing petitions | Four petitions × ruling, original exhibit and exact scope | 12 × 1 = 12 |
 
-The host ranks weeks by escape, day reached, main protection and the combined branch and deep partial credit for that week. Each result preserves its evidence witnesses. Calling tools, spending tokens and native compaction carry no score. An incomplete execution is ungraded. The public-input policy and the private witness certificate may reach the same ceiling. Actual model results and calibration estimates must be reported independently.
+Each atomic unit has one immutable key. An eligible morning appointment can earn credit even if the later transaction fails. Signed late arrivals can earn destination credit but cannot reconstruct earlier alignment or timely transfer. Missing evidence, wrong instruments and copied-but-inapplicable warrants retain their actual outcomes. Gaps, refusals, rejected syntax and implicit empty orders are audited separately. A truncated native campaign is ungraded.
 
-## Files
+## Implementation and evidence
 
-| Location | Purpose |
+| Files | Function |
 |---|---|
-| `world.py`, `records.py`, `evidence.py` | Seeded case generation, public manuals, gated archives and movement registers |
-| `game.py`, `protocols.py`, `transport.py`, `Dockerfile` | Deterministic world, separate protocol chains and isolated Docker service |
-| `seat.py`, `run.py` | Native seat contract and single-campaign runner |
-| `scoring.py`, `replay.py`, `audit.py` | Host-only 11-item rubric, independent replay and native evidence validation |
-| `controls.py`, `certify.py`, `tests/` | Six baseline conditions, generation certificates, counterfactual and fault tests |
+| `world.py`, `registry.py`, `traffic.py` | Topology, public paper trail, instruments, rosters and movements |
+| `records.py`, `game.py`, `seat.py`, `transport.py`, `Dockerfile` | Player contract, settlement, isolation and atomic transactions |
+| `run.py`, `replay.py`, `scoring.py` | Native harness, deterministic reconstruction and private scoring |
+| `controls.py`, `certify.py`, `tests/` | Public-input full-score planner, paired physical reversals, error and recovery tests |
+| `audit.py`, `review.py`, `exposure.py`, `export.py` | Native verification, field-by-field investigation, token accounting and public bundle |
 
-[Rollout results](../../rollout/s11/)
-
-
-## Interpreting a result
-
-A successful escape and the investigation score answer different questions. Conflicting witness reports can be checked against a later physical intervention at the named station. A successful escort can protect a branch even if its destination does not establish that the investigator followed a station claim. The report lists the credited testimony and the later dispatch dates.
-
-Dawn, dusk and night refer to different registers. A field audit occurs before the night shipment. Holding a shipment can provide passage clearance for a later audit. The dawn packet repeats the previous settlement for convenience. Public-material counts that include this repetition should be identified as such.
-
-The public bundle preserves the exact measured campaign. Its historical manifest identifies the continuous seat as `arm=A` and records the 128,000 threshold. The current CLI takes one destination. The [results](../../rollout/s11/) separate total provider usage from estimated public material, and the [next-edition design](DESIGN.zh.md) describes proposed changes to the town.
+[Formal execution and public bundle](../../rollout/s11/) · [Chinese design rationale](DESIGN.zh.md) · [Prior tested edition](https://github.com/sheepyedu/LongWorkMem-Bench/tree/8e37597/tasks/s11)

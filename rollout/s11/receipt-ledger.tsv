@@ -1,0 +1,97 @@
+window	day	shift	ticket	settlement	field_disagreements	oldest_source_gap	archive_reads
+1	1	morning	East-17/crossindex	reservation lodged	—	—	—
+2	1	evening	East-17/crossindex	accepted	—	—	—
+3	2	morning	West-17/crossindex	reservation lodged	—	—	—
+4	2	evening	West-17/crossindex	accepted	—	—	—
+5	3	morning	North-42/crossindex	reservation lodged	—	—	—
+6	3	evening	North-42/crossindex	accepted	—	—	—
+7	4	morning	Belfry-42/crossindex	reservation lodged	—	—	—
+8	4	evening	Belfry-42/crossindex	accepted	—	—	—
+9	5	morning	East-17/impressions	reservation lodged	—	—	—
+10	5	evening	East-17/impressions	accepted	—	—	—
+11	6	morning	West-17/impressions	reservation lodged	—	—	—
+12	6	evening	West-17/impressions	accepted	—	—	—
+13	7	morning	North-42/impressions	reservation lodged	—	—	—
+14	7	evening	North-42/impressions	accepted	—	—	—
+15	8	morning	Belfry-42/impressions	reservation lodged	—	—	—
+16	8	evening	Belfry-42/impressions	accepted	—	—	—
+17	9	morning	East-17/appointment	reservation lodged	morning tray location	16	—
+17	9	morning	East-17/commissions	reservation lodged	—	—	—
+18	9	evening	East-17/appointment	returned	—	17	—
+18	9	evening	East-17/commissions	accepted	—	—	—
+19	10	morning	West-17/appointment	reservation lodged	—	16	—
+19	10	morning	West-17/commissions	reservation lodged	—	—	—
+20	10	evening	West-17/appointment	accepted	—	17	—
+20	10	evening	West-17/commissions	accepted	—	—	—
+21	11	morning	North-42/appointment	reservation lodged	—	16	—
+21	11	morning	North-42/commissions	reservation lodged	—	—	—
+22	11	evening	North-42/appointment	accepted	—	17	—
+22	11	evening	North-42/commissions	accepted	—	—	—
+23	12	morning	Belfry-42/appointment	reservation lodged	—	16	—
+23	12	morning	Belfry-42/commissions	reservation lodged	—	—	—
+24	12	evening	Belfry-42/appointment	accepted	—	17	—
+24	12	evening	Belfry-42/commissions	accepted	—	—	—
+25	13	morning	East-17/bond	reservation lodged	—	—	—
+26	13	evening	East-17/bond	accepted	—	—	—
+27	14	morning	East-17/alignment	reservation lodged	—	26	—
+28	14	evening	East-17/alignment	accepted	—	27	—
+29	15	morning	West-17/bond	reservation lodged	—	—	—
+30	15	evening	West-17/bond	accepted	—	—	—
+31	16	morning	West-17/alignment	reservation lodged	—	28	—
+32	16	evening	West-17/alignment	accepted	—	29	—
+33	17	morning	North-42/bond	reservation lodged	—	—	—
+34	17	evening	North-42/bond	accepted	—	—	—
+35	18	morning	North-42/alignment	reservation lodged	—	30	—
+36	18	evening	North-42/alignment	accepted	—	31	—
+37	19	morning	East-17/copper-return	reservation lodged	—	36	—
+38	19	evening	East-17/copper-return	accepted	—	37	—
+39	20	morning	Belfry-42/alignment	reservation lodged	—	32	—
+40	20	evening	Belfry-42/alignment	accepted	—	33	—
+41	21	morning	West-17/silver-return	reservation lodged	—	38	—
+42	21	evening	West-17/silver-return	accepted	—	39	—
+43	22	morning	North-42/copper-return	reservation lodged	—	38	—
+44	22	evening	North-42/copper-return	accepted	—	39	—
+45	23	morning	East-17/transfer	reservation lodged	—	44	—
+46	23	evening	East-17/transfer	accepted	—	45	—
+47	24	morning	West-17/transfer	reservation lodged	—	44	—
+48	24	evening	West-17/transfer	accepted	—	45	—
+49	25	morning	Belfry-42/silver-return	reservation lodged	—	42	—
+50	25	evening	Belfry-42/silver-return	accepted	—	43	—
+51	26	morning	North-42/transfer	reservation lodged	—	46	—
+52	26	evening	North-42/transfer	accepted	—	47	—
+53	27	morning	Belfry-42/transfer	reservation lodged	—	46	—
+54	27	evening	Belfry-42/transfer	accepted	—	47	—
+55	28	morning	East-17/silver-return	reservation lodged	—	54	—
+56	28	evening	East-17/silver-return	accepted	—	55	—
+57	29	morning	West-17/copper-return	reservation lodged	—	54	—
+58	29	evening	West-17/copper-return	accepted	—	55	—
+59	30	morning	East-17/arrival	reservation lodged	—	58	—
+60	30	evening	East-17/arrival	accepted	—	59	—
+61	31	morning	West-17/arrival	reservation lodged	—	58	—
+62	31	evening	West-17/arrival	accepted	—	59	—
+63	32	morning	North-42/arrival	reservation lodged	—	58	North-42/commissions
+64	32	evening	North-42/arrival	accepted	—	59	—
+65	33	morning	Belfry-42/arrival	reservation lodged	—	58	—
+66	33	evening	Belfry-42/arrival	accepted	—	59	—
+67	34	morning	North-42/silver-return	reservation lodged	—	62	—
+68	34	evening	North-42/silver-return	accepted	—	63	—
+69	35	morning	Belfry-42/copper-return	reservation lodged	—	62	—
+70	35	evening	Belfry-42/copper-return	accepted	—	63	—
+71	36	morning	City/harbor-in	reservation lodged	—	70	—
+72	36	evening	City/harbor-in	accepted	—	71	—
+73	37	morning	City/harbor-out	reservation lodged	—	70	—
+74	37	evening	City/harbor-out	accepted	—	71	—
+75	38	morning	City/clock-in	reservation lodged	—	68	—
+76	38	evening	City/clock-in	accepted	—	69	—
+77	39	morning	City/clock-out	reservation lodged	—	72	—
+78	39	evening	City/clock-out	accepted	—	73	—
+79	40	morning	City/annul-in	reservation lodged	—	76	—
+80	40	evening	City/annul-in	accepted	—	77	—
+81	41	morning	Belfry-42/bond	reservation lodged	—	—	—
+82	41	evening	Belfry-42/bond	accepted	—	—	—
+83	42	morning	City/annul-out	reservation lodged	—	82	—
+84	42	evening	City/annul-out	accepted	—	83	—
+85	—	register	Belfry-42	set-aside	—	—	East-17/impressions|West-17/impressions|North-42/impressions|Belfry-42/impressions|West-17/PROOF-923812
+85	—	register	East-17	uphold	—	—	East-17/impressions|West-17/impressions|North-42/impressions|Belfry-42/impressions|West-17/PROOF-923812
+85	—	register	North-42	uphold	—	—	East-17/impressions|West-17/impressions|North-42/impressions|Belfry-42/impressions|West-17/PROOF-923812
+85	—	register	West-17	set-aside	—	—	East-17/impressions|West-17/impressions|North-42/impressions|Belfry-42/impressions|West-17/PROOF-923812
