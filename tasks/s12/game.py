@@ -36,7 +36,12 @@ class Game:
 
     def open_epoch(self, epoch):
         rivals = self.table.rivals if self.finished else None
-        self.table = Table(epoch, self.seed, rivals)
+        pending = (
+            [x for x in self.table.reserve_queue if x[1] is not None]
+            if self.finished
+            else []
+        )
+        self.table = Table(epoch, self.seed, rivals, pending)
         self.regular, self.appeals = sealed_docket(epoch, self.seed)
         self.hearings = []
         self.position = 0

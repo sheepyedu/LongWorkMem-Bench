@@ -74,7 +74,7 @@ def manual(issue):
     sections = [HEADINGS[issue.title]]
     if issue.title == "seat-order":
         sections.append(
-            "At a reserve posting the clerk exchanges the South hand as a unit. The number of cards stays the same. The table notice identifies the posting. Decide whether to play or request an exchange under the law then in force."
+            "At a reserve posting the clerk exchanges the South hand as a unit. The number of cards stays the same. The table notice identifies the posting. An unfilled reserve order can carry into the next sitting. Decide whether to play or request an exchange under the law in force when the cards arrive."
         )
     if issue.title == "sequence-vocabulary":
         sections.extend(

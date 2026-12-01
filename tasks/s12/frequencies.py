@@ -9,8 +9,8 @@ from .rules_dsl import Record, apply, enacted, rule, alpha_face, beta_face, sign
 from .table import Table
 
 
-def observations(seed, epoch):
-    t = Table(epoch, seed)
+def observations(seed, epoch, pending=()):
+    t = Table(epoch, seed, pending_reserves=pending)
     rng = Random(881 * seed + epoch)
     while not t.closed:
         cards = [
@@ -84,11 +84,19 @@ def observations(seed, epoch):
         "end": t.finish,
         "checkpoint": t.checkpoint is not None,
         "reserve_target": t.reserve_target,
+        "issued": [(x["origin_epoch"], len(x["legal"])) for x in t.checkpoints],
+        "pending": [x for x in t.reserve_queue if x[1] is not None],
     }
 
 
 def sample_sittings(seed):
-    return seed, [observations(seed, e) for e in range(1, 25)]
+    results = []
+    pending = []
+    for e in range(1, 25):
+        rows, end = observations(seed, e, pending)
+        results.append((rows, end))
+        pending = end["pending"]
+    return seed, results
 
 
 def sampled(seeds, workers):
@@ -109,14 +117,16 @@ def report(seeds, workers=1):
     terminal = Counter()
     issued = Counter()
     missing = []
+    deferred = []
     for seed, sittings in sampled(seeds, workers):
         for e, (rows, end) in enumerate(sittings, 1):
             terminal[end["end"]] += 1
-            if end["reserve_target"] is not None:
-                if end["checkpoint"]:
-                    issued[end["reserve_target"]] += 1
-                else:
-                    missing.append((seed, e, end["turns"]))
+            for origin, want in end["issued"]:
+                issued[want] += 1
+                if origin != e:
+                    deferred.append((seed, origin, e, want))
+            if e == 24:
+                missing.extend((seed, origin, want) for origin, want in end["pending"])
             for flags, seat, v in rows:
                 if seat != "South":
                     rival[seat][v] += 1
@@ -147,6 +157,7 @@ def report(seeds, workers=1):
         "termination": terminal,
         "reserve_opportunities": dict(issued),
         "missing_reserves": missing,
+        "deferred_and_served": deferred,
         "rival_findings": rival,
         "guard_frequencies": rates,
         "all_within_band": all(x["within_band"] for x in rates),

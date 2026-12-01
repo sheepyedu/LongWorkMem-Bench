@@ -119,8 +119,7 @@ def grade(game):
         for actual, base, best in g:
             experiment_surplus += actual - base
             experiment_ceiling += best - base
-        if t.checkpoint and t.checkpoint["correct"]:
-            components["D3.2"] += F(5, 18)
+        components["D3.2"] += F(5, 18) * sum(x["correct"] for x in t.checkpoints)
         if own:
             components["D5.1"] += F(8, 24) * rank_credit(t.ranks()[0])
         detail.append(
@@ -132,6 +131,7 @@ def grade(game):
                 "clean": successes,
                 "prophet_prefix": prefix,
                 "checkpoint": t.checkpoint,
+                "reserve_postings": t.checkpoints,
                 "exploration_records": len(g),
             }
         )

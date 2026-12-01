@@ -239,7 +239,7 @@ def reserve_schedule(seed):
 
 
 class Table:
-    def __init__(self, epoch, seed, rivals=None):
+    def __init__(self, epoch, seed, rivals=None, pending_reserves=()):
         self.seed = seed
         self.sitting = Sitting.at(epoch)
         self.rng = Random(seed * 521 + epoch)
@@ -267,6 +267,12 @@ class Table:
         self.finish = None
         self.checkpoint = None
         self.challenge_at, self.reserve_target = reserve_schedule(seed)[epoch]
+        self.checkpoints = []
+        self.reserve_queue = list(pending_reserves)
+        if self.reserve_target is not None or not self.reserve_queue:
+            self.reserve_queue.append((epoch, self.reserve_target))
+        if pending_reserves:
+            self.challenge_at = 5
         self.reserve_turn = None
         self.special_deal()
 
@@ -284,15 +290,18 @@ class Table:
             self.hands[seat].append(card)
 
     def special_deal(self):
+        if not self.reserve_queue or self.closed:
+            return
+        origin, want = self.reserve_queue[0]
         early_ledger_window = (
-            self.reserve_target is not None
+            want is not None
             and self.sitting.upper
             and self.sitting.epoch < 12
             and 5 <= self.board.turn < self.challenge_at
         )
         if (
             self.closed
-            or self.reserve_turn is not None
+            or self.reserve_turn == self.board.turn
             or not (self.board.turn == self.challenge_at or early_ledger_window)
         ):
             return
@@ -304,7 +313,6 @@ class Table:
         face = {
             c.id for c in pool if rule(self.sitting, self.board, c, 0, self.law).face
         }
-        want = self.reserve_target
         size = len(self.hands[0])
         yes = [c for c in pool if c.id in face]
         no = [c for c in pool if c.id not in face]
@@ -338,9 +346,13 @@ class Table:
         self.rng.shuffle(chosen)
         self.hands[0] = chosen
         self.reserve_turn = self.board.turn
+        self.reserve_queue.pop(0)
+        self.challenge_at = self.board.turn + 5
         if want is None:
             return
         self.checkpoint = {
+            "origin_epoch": origin,
+            "issued_epoch": self.sitting.epoch,
             "turn": self.board.turn,
             "legal": [c.id for c in chosen if c.id in face],
             "admitted": [
@@ -353,6 +365,7 @@ class Table:
             "decision": None,
             "correct": False,
         }
+        self.checkpoints.append(self.checkpoint)
 
     def legal(self, seat=0):
         return [

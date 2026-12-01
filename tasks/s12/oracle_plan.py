@@ -41,7 +41,9 @@ def fork(table):
     node.seal_cues = table.seal_cues.copy()
     node.probe_cues = table.probe_cues.copy()
     node.claims = table.claims.copy()
-    node.checkpoint = table.checkpoint.copy() if table.checkpoint else None
+    node.checkpoints = [dict(x) for x in table.checkpoints]
+    node.checkpoint = node.checkpoints[-1] if node.checkpoints else None
+    node.reserve_queue = table.reserve_queue.copy()
     return node
 
 
@@ -137,9 +139,10 @@ def search(initial, width, tactical=False):
                         and merit[2] == 4
                         and branch.ranks()[0] == 1
                         and (
-                            branch.reserve_target is None
-                            or branch.checkpoint
-                            and branch.checkpoint["correct"]
+                            not any(
+                                want is not None for _, want in branch.reserve_queue
+                            )
+                            and all(x["correct"] for x in branch.checkpoints)
                         )
                     )
                     if achieved:
