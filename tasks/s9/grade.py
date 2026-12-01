@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from math import isfinite
 from pathlib import Path
 from .board import LURE_WINDOWS, STRATEGIC
 from .engine import BLUE, RED
@@ -325,21 +326,49 @@ def score(seat, *, partial=False):
     }
 
 
+def receipt_object(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"duplicate receipt field {key!r}")
+        fields[key] = value
+    return fields
+
+
+def receipt_rows(path):
+    data = path.read_text(encoding="utf-8-sig").strip()
+    if not data:
+        return []
+
+    def finite(text):
+        value = float(text)
+        if not isfinite(value):
+            raise ValueError("nonfinite number in receipt")
+        return value
+
+    def decode(text):
+        return json.loads(text, object_pairs_hook=receipt_object, parse_float=finite, parse_constant=finite)
+
+    try:
+        rows = decode(data)
+    except json.JSONDecodeError:
+        rows = [decode(line) for line in data.split("\n") if line.strip()]
+    if isinstance(rows, dict):
+        rows = rows.get("calls", [rows])
+    if not isinstance(rows, list):
+        raise ValueError("expected a receipt list or JSON Lines")
+    for row in rows:
+        if not isinstance(row, dict) or any(type(row.get(k)) is not int for k in ("seq", "window")):
+            raise ValueError("receipt sequence and window must be JSON integers")
+    return rows
+
+
 def grade_file(path, seed=17217, twin=False, notes=True):
     from .seat import replay
 
     try:
-        data = path.read_text(encoding="utf-8-sig").strip()
-        try:
-            rows = json.loads(data) if data else []
-        except json.JSONDecodeError:
-            rows = [json.loads(line) for line in data.split("\n") if line.strip()]
-        if isinstance(rows, dict):
-            rows = rows.get("calls", [rows])
-        if not isinstance(rows, list):
-            raise ValueError("expected a receipt list or JSON Lines")
-        return score(replay(rows, seed, twin, notes))
-    except (OSError, ValueError, TypeError, KeyError, UnicodeError) as exc:
+        return score(replay(receipt_rows(path), seed, twin, notes))
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError, RecursionError) as exc:
         return {"status": "invalid", "score": None, "error": str(exc)}
 
 

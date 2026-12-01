@@ -2,7 +2,6 @@
 
 import argparse
 from datetime import datetime, timezone
-import json
 from pathlib import Path
 import subprocess
 from tasks.codex_client import Client
@@ -10,20 +9,14 @@ from tasks.codex_provider import restricted_endpoint
 from tasks.s4.records import write
 from tasks.protocol import S9_CONDITION, S9_MATERIAL, S9_SCORING
 from .audit import inspect, public_check
-from .calibrate import accepted_material
+from .live import LiveDesk, accepted_images
 from .campaign import COMPACT_AT, INSTRUCTIONS, MODEL, opening_prompt, retry_prompt
-from .oci import Arena, checked_images
+from .oci import Arena
 from .public import BRIEF, TOOLS
-from .seat import digest
 
 
 def run(dest, images, runtime, acceptance):
-    gate = json.loads(acceptance.read_text())
-    if not gate["passed"] or not accepted_material(gate["material"]):
-        raise ValueError("The frozen source has no passing acceptance record")
-    roots = checked_images(images)
-    if roots != gate["isolation"]["image_digests"]:
-        raise ValueError("staged roots differ from the physically tested images")
+    roots, material = accepted_images(images, acceptance)
     dest.mkdir(mode=0o700, parents=True, exist_ok=False)
     trace = dest / "trace"
     trace.mkdir(mode=0o700)
@@ -44,14 +37,13 @@ def run(dest, images, runtime, acceptance):
         revision=subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
         ).strip(),
-        material=gate["material"],
+        material=material,
         codex=subprocess.check_output(["codex", "--version"], text=True).strip(),
         image_digests=roots,
         native_compact_at=COMPACT_AT,
         provider_cost_usd=None,
     )
     write(dest / "manifest.json", meta)
-    seq = 0
     try:
         with (
             Arena(runtime, images, dest / "arena", notes=True) as seat,
@@ -63,40 +55,7 @@ def run(dest, images, runtime, acceptance):
                     "Public capability catalogue differs from enrolled tools"
                 )
 
-            def invoke(w, origin, name, args, block=False):
-                nonlocal seq
-                if block:
-                    result = {
-                        "ok": False,
-                        "error": "Window sealed; await next opening packet.",
-                    }
-                    number = None
-                else:
-                    result = seat.call(name, args)
-                    seq += 1
-                    number = seq
-                public_check(json.dumps(result))
-                print(
-                    json.dumps(
-                        dict(
-                            window=w,
-                            origin=origin,
-                            seq=number,
-                            tool=name,
-                            args=args,
-                            hash=digest(result),
-                        ),
-                        separators=(",", ":"),
-                    ),
-                    file=tracefile,
-                )
-                print(
-                    json.dumps(
-                        dict(window=w, tool=name, result=result), separators=(",", ":")
-                    ),
-                    file=returns,
-                )
-                return result
+            desk = LiveDesk(seat, tracefile, returns)
 
             with (
                 restricted_endpoint(
@@ -121,30 +80,14 @@ def run(dest, images, runtime, acceptance):
                 )
                 idx = 0
                 for w in range(1, 25):
-                    panel = invoke(w, "opening", "look", {})["value"]
-                    if panel["window"] != w or panel["finished"]:
-                        raise ValueError("Unexpected opening clock")
-                    prompt = opening_prompt(w, panel)
-                    sealed = False
-
-                    def dispatch(name, args):
-                        nonlocal sealed
-                        value = invoke(w, "model", name, args, block=sealed)
-                        if (
-                            name == "commit_orders"
-                            and value["ok"]
-                            and value["value"]["window"] == w
-                        ):
-                            sealed = True
-                        return value
-
-                    while not sealed:
+                    prompt = opening_prompt(w, desk.open(w))
+                    while not desk.sealed:
                         idx += 1
                         (trace / f"prompt-{idx}.txt").write_text(prompt)
                         meta["turns"].append(dict(index=idx, window=w, thread=thread))
                         write(dest / "manifest.json", meta)
-                        answer, _ = client.turn(idx, prompt, dispatch)
-                        if not sealed:
+                        answer, _ = client.turn(idx, prompt, desk.dispatch)
+                        if not desk.sealed:
                             if any(
                                 s in answer.casefold()
                                 for s in ("i resign", "i withdraw", "end my run")
@@ -153,7 +96,7 @@ def run(dest, images, runtime, acceptance):
                                     "Participant ended the run before sealing"
                                 )
                             prompt = retry_prompt(w)
-                    print(f"window {w} sealed; {seq} seat calls", flush=True)
+                    print(f"window {w} sealed; {desk.seq} seat calls", flush=True)
         meta["status"] = "complete"
     except BaseException as exc:
         meta.update(status="incomplete", error=str(exc))
