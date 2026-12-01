@@ -22,6 +22,8 @@ MARKERS = (
     "v3/production.cjs",
     "v3/rubric-3.3.json",
     "v3/rubric-3.4.json",
+    "v4/browser.cjs",
+    "v4/rubric.json",
     "v3/rubric-3.2.json",
     "v3/rubric.json",
     "v2/layout.cjs",
@@ -41,7 +43,9 @@ def audit(run):
     flags = []
     upstream = {t: [] for t in turns}
     manifest = json.loads((run / "manifest.json").read_text())
-    if manifest.get("protocol") == "tideport-3.1":
+    if manifest.get("protocol") == "tideport-4.0":
+        from .v4.scenario import ORDERS as orders
+    elif manifest.get("protocol") == "tideport-3.1":
         from .v3.clarified import ORDERS as orders
     elif manifest.get("protocol") == "tideport-3.0":
         from .v3.scenario import ORDERS as orders

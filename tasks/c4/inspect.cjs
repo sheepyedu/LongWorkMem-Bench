@@ -3,7 +3,8 @@ const { chromium } = require("playwright-core");
 const fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict");
-const [root, out, roundText, editionId = "1.0"] = process.argv.slice(2);
+const [root, out, roundText, review = "1.0"] = process.argv.slice(2);
+const editionId = review === "4.0" ? "3.4" : review;
 const requested = ["3.2","3.3","3.3.1","3.4"].includes(editionId) ? "3.1" : editionId;
 const scoring = ["2.2","3.0","3.1"].includes(requested) ? "2.1" : requested;
 const turn = Number(roundText);
@@ -678,7 +679,7 @@ async function probe() {
     await run();
     if (edition) await edition.extra({turn, scoring, requested, check, chart, action, click, cell, slot, menu, fresh, restore, match, shown, capture, retained, createSlot});
     if (["2.2","3.0","3.1"].includes(requested)) await require("./v2/freight.cjs")({turn,check,chart,fresh,slot,menu,click,cell,match});
-    if (["3.0","3.1"].includes(requested)) await require("./v3/atlas.cjs")({turn,check,capture,retained,scoring:requested,stress:editionId === "3.2",reviewedHistory:["3.3","3.3.1","3.4"].includes(editionId),visibleLabels:["3.3.1","3.4"].includes(editionId), independent:editionId === "3.4"});
+    if (["3.0","3.1"].includes(requested)) await require("./v3/atlas.cjs")({turn,check,capture,retained,scoring:requested,stress:editionId === "3.2",reviewedHistory:["3.3","3.3.1","3.4"].includes(editionId),visibleLabels:["3.3.1","3.4"].includes(editionId), independent:editionId === "3.4",watch:review === "4.0"});
     await probe();
   } finally {
     await browser.close();

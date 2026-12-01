@@ -15,14 +15,18 @@ def main():
     parser.add_argument("--port", type=int, default=int(os.getenv("PORT", "8134")))
     parser.add_argument("--bind", default="127.0.0.1")
     parser.add_argument("--snapshot", type=Path)
-    parser.add_argument("--edition", choices=["2", "3", "3.1"], default="2")
+    parser.add_argument("--edition", choices=["2", "3", "3.1", "4"], default="2")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         if args.snapshot:
             site = args.snapshot.resolve(strict=True)
         else:
             work = Path(tmp) / "work"
-            if args.edition in ("3", "3.1"):
+            if args.edition == "4":
+                from ..v4 import scenario as watch
+
+                watch.setup(work)
+            elif args.edition in ("3", "3.1"):
                 from ..v3 import scenario as atlas
 
                 atlas.setup(work)
