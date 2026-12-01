@@ -49,3 +49,11 @@ Native Codex is supported through `python -m tasks.w8.v21.run codex DECK RUN ACC
 All 771 checks have a fixed denominator. Every perfect-control and blank-control item is tested. A grant check requires actual issue, the correct rate and a gross debit consistent with the signed basis. Directions receive limited independent credit. Cash settlement requires a supported instruction and a reconciled account. The grader uses frozen transactions and actual bank postings. Equivalent monetary representations, renamed tables, identical copies and unrelated attachments are tested separately. Ambiguous unsigned values affect only the disputed fields.
 
 The single-inspection-version control earns 66.00/100. A uniform-allocation clerk earns 69.72807, and a clerk that omits supplementary review earns 70.10. These controls have different failure mechanisms. Model results and complete replay evidence are recorded in the [W8 rollout index](../../../rollout/w8/).
+
+### Tool and score versions in the Flash audit
+
+Both blind sessions received the same signed business documents. The first used the original 2.1 tool adapter. In the second, desk-tools 2.1.1 accepted singular and plural stream names and kept the MCP connection usable after a rejected request. Both runs are reported on cash scorer 2.1.1. It recognizes the forecast by its business interface when the conventional filename contains another workbook. Independently delivered forecasts with conflicting answers are evaluated per scenario cell. The original frozen score and all native evidence are retained for each session.
+
+The published desk-tools 2.1.2 adds explanatory text to two kinds of rejected form. The error identifies the individual shipment or migrated liquidation expected by the cashier, and gives the correct units for participation and basis points. No scoring weight, data row, accepted transaction or cash posting changes. This last message change is tested by chronological replay and native/offline acceptance. The two formal model sessions did not receive that added text.
+
+[Flash audit and complete replay packages](../../../rollout/w8/continuity-v21/)
