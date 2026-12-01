@@ -41,8 +41,10 @@ def export(root):
                 inventory=read(root/"inventory.json"),receipts=receipts,turns=checked["turns"],usage=checked["usage"],
                 tool_schema_digests=checked["tool_schema_digests"],native_transformations=len(checked["transport_transformations"]),
                 journal_files=len(trace_digests),journal_commitment=commitment,
+                continuations=[{k:v[k] for k in ("shift","after_request","same_native_session","same_container")}
+                               for name,v in manifest.items() if name.endswith("technical_continuation")],
                 provenance_flags=len(checked["flags"]),journal_exceptions=len(audit["exceptions"]),
-                evidence_sha256={p.name:fingerprint(p) for p in [root/"manifest.json",review/"audit.json",*sorted(review.glob("*pair.json"))]},
+                evidence_sha256={p.name:fingerprint(p) for p in [root/"manifest.json",review/"audit.json",*sorted(review.glob("*pair.json")),*sorted(review.glob("block-unit.json"))]},
                 leaves=by_shift)
 
 

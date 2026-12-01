@@ -129,12 +129,27 @@
   "native_transformations": 7,
   "journal_files": 866,
   "journal_commitment": "912fc25488042fac99abe9827f113eef8019f943bb4ec3c3d145fbf360e7a351",
+  "continuations": [
+    {
+      "shift": 9,
+      "after_request": 635,
+      "same_native_session": true,
+      "same_container": true
+    },
+    {
+      "shift": 10,
+      "after_request": 765,
+      "same_native_session": true,
+      "same_container": true
+    }
+  ],
   "provenance_flags": 0,
   "journal_exceptions": 0,
   "evidence_sha256": {
     "manifest.json": "70bed346aa9a682f5532f5bcd8faafb98e8deff8aaa86e8edd0082c7cf15ddca",
     "audit.json": "6c9daf8b25aca1415f9dac96bd00f1dcab0bddd03397a2bb44c2b320910d6af0",
-    "base-lsn-pair.json": "f905b74b726f62bc8e8d87d77b0936fefbfb181a0f6f2a9e05d2d79fcbd91c7a"
+    "base-lsn-pair.json": "f905b74b726f62bc8e8d87d77b0936fefbfb181a0f6f2a9e05d2d79fcbd91c7a",
+    "block-unit.json": "56b8974f8e44f64805428365e2c17b1f36b4fd89f58f4e55393426b6a613db68"
   },
   "leaves": {
     "1": [
