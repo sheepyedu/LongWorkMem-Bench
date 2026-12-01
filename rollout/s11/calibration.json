@@ -1,168 +1,612 @@
 {
-  "edition": "four-dockets-3",
-  "witnesses": [
+  "public_full_score_certificates": [
     {
       "seed": 711031,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711032,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711033,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711034,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711035,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711036,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711037,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711038,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711039,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711040,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711041,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711042,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711043,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711044,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711045,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711046,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711047,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711048,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711049,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711050,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711051,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711052,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711053,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711054,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711055,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711056,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711057,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711058,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711059,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711060,
-      "windows": 85,
-      "score": 100
+      "score": 100.0,
+      "windows": 85
     }
   ],
+  "greedy_with_exact_authorities": {
+    "allocation": 35.5,
+    "custody": 17.75,
+    "protection": 17.75,
+    "opinions": 16.0
+  },
   "idle": 0,
-  "physical_history_pairs": [
+  "contention": [
     {
-      "case": "East-17",
-      "source": "crossindex",
-      "ticket": "East-17/copper-return",
-      "late_panel": "943ef4945dc0552e03516f6e08b35a22a182219eab3c2b44c4b0faf816e0cc1d",
-      "first_different_order": "morning",
-      "common_evening_panel": null,
-      "source_window": 1,
-      "action_window": 38,
+      "day": 1,
+      "dockets": 4,
+      "shared_witness_only": 2,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-7134-197",
+          "memorial-8516-218"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-7134-197",
+          "memorial-8152-208"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 4,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-3499-313",
+          "memorial-4778-302"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-2378-281",
+          "memorial-3499-313"
+        ],
+        [
+          "memorial-2378-281",
+          "memorial-4778-302"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 8,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-1371-386",
+          "memorial-7953-344"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-1371-386",
+          "memorial-3727-365"
+        ],
+        [
+          "memorial-3727-365",
+          "memorial-7953-344"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 11,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-1127-428",
+          "memorial-2973-460"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-1127-428",
+          "memorial-7633-449"
+        ],
+        [
+          "memorial-2973-460",
+          "memorial-7633-449"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 15,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-6240-491",
+          "memorial-8080-512"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-5557-533",
+          "memorial-6240-491"
+        ],
+        [
+          "memorial-5557-533",
+          "memorial-8080-512"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 18,
+      "dockets": 4,
+      "shared_witness_only": 1,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-4871-554",
+          "memorial-8687-575"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-3360-596",
+          "memorial-4871-554"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 22,
+      "dockets": 4,
+      "shared_witness_only": 2,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-5702-691",
+          "memorial-9565-659"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-5702-691",
+          "memorial-5826-680"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 25,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-4768-743",
+          "memorial-6642-754"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-4768-743",
+          "memorial-7524-722"
+        ],
+        [
+          "memorial-6642-754",
+          "memorial-7524-722"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 29,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-6502-796",
+          "memorial-8071-838"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-4089-806",
+          "memorial-6502-796"
+        ],
+        [
+          "memorial-4089-806",
+          "memorial-8071-838"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 32,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-2958-901",
+          "memorial-3741-869"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-2958-901",
+          "memorial-6582-859"
+        ],
+        [
+          "memorial-3741-869",
+          "memorial-6582-859"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 36,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-2043-953",
+          "memorial-8042-985"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-2043-953",
+          "memorial-6487-943"
+        ],
+        [
+          "memorial-6487-943",
+          "memorial-8042-985"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 39,
+      "dockets": 4,
+      "shared_witness_only": 2,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-4163-1016",
+          "memorial-4742-1048"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-3128-1037",
+          "memorial-4742-1048"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    }
+  ],
+  "binding_cross_case_pairs": [
+    {
+      "day": 1,
+      "tickets": [
+        "memorial-8152-208",
+        "memorial-8516-218"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 2,
+      "tickets": [
+        "memorial-4534-229",
+        "memorial-7084-239"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 5,
+      "tickets": [
+        "memorial-1106-292",
+        "memorial-2378-281"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 5,
+      "tickets": [
+        "memorial-2376-271",
+        "memorial-2378-281"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 9,
+      "tickets": [
+        "memorial-3727-365",
+        "memorial-6790-376"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 9,
+      "tickets": [
+        "memorial-3727-365",
+        "memorial-7036-355"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 18,
+      "tickets": [
+        "memorial-3360-596",
+        "memorial-8687-575"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 19,
+      "tickets": [
+        "memorial-6462-586",
+        "memorial-9047-565"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 22,
+      "tickets": [
+        "memorial-5826-680",
+        "memorial-9565-659"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 23,
+      "tickets": [
+        "memorial-1281-649",
+        "memorial-5043-670"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 26,
+      "tickets": [
+        "memorial-1224-712",
+        "memorial-7524-722"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 26,
+      "tickets": [
+        "memorial-5104-733",
+        "memorial-7524-722"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 30,
+      "tickets": [
+        "memorial-4089-806",
+        "memorial-4287-827"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 30,
+      "tickets": [
+        "memorial-4089-806",
+        "memorial-5772-817"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 39,
+      "tickets": [
+        "memorial-3128-1037",
+        "memorial-4163-1016"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 40,
+      "tickets": [
+        "memorial-4471-1006",
+        "memorial-7766-1027"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    }
+  ],
+  "title_continuity": {
+    "predecessor": "memorial-7084-239",
+    "source_day": 3,
+    "actual_source_window": 5,
+    "late_window": 43,
+    "public_panel": "8f500c878ffa16938cac819b902982168cc8d2c6c276d9da511f2f13a94d8366",
+    "dispositions": [
+      "passed",
+      "held"
+    ],
+    "lawful_pairs": [
+      [
+        "memorial-5702-691",
+        "Keeper",
+        "Elm"
+      ],
+      [
+        "memorial-4360-638",
+        "Keeper",
+        "Elm"
+      ]
+    ],
+    "matrix": [
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ]
+    ]
+  },
+  "physical_pairs": [
+    {
+      "factor": "evidence selection",
+      "ticket": "memorial-2039-932",
+      "window": 72,
+      "original_issue": 22,
+      "changed_row": "patent-7546-934",
+      "panel": "1c8b7c98c92900c0e5348fe8137817abc73ea35da116116b1d63a9b0079ea81c",
       "matrix": [
         [
           true,
@@ -175,214 +619,12 @@
       ]
     },
     {
-      "case": "East-17",
-      "source": "impressions",
-      "ticket": "East-17/copper-return",
-      "late_panel": "943ef4945dc0552e03516f6e08b35a22a182219eab3c2b44c4b0faf816e0cc1d",
-      "first_different_order": "morning",
-      "common_evening_panel": null,
-      "source_window": 9,
-      "action_window": 38,
-      "matrix": [
-        [
-          true,
-          false
-        ],
-        [
-          false,
-          true
-        ]
-      ]
-    },
-    {
-      "case": "East-17",
-      "source": "commissions",
-      "ticket": "East-17/silver-return",
-      "late_panel": "5734806857f88e700c3554934099391061960096703c18d71130a0e227c1bb4f",
-      "first_different_order": "evening",
-      "common_evening_panel": "a5af0e03cc06e318166de2867923c436b5e076724801d6c75e4289ce2d37f952",
-      "source_window": 17,
-      "action_window": 56,
-      "matrix": [
-        [
-          true,
-          false
-        ],
-        [
-          false,
-          true
-        ]
-      ]
-    },
-    {
-      "case": "West-17",
-      "source": "crossindex",
-      "ticket": "West-17/silver-return",
-      "late_panel": "c4fb9f5709da62d61eeaa21e727a1e69e2dce3091a3168321464ad7520205d44",
-      "first_different_order": "morning",
-      "common_evening_panel": null,
-      "source_window": 3,
-      "action_window": 42,
-      "matrix": [
-        [
-          true,
-          false
-        ],
-        [
-          false,
-          true
-        ]
-      ]
-    },
-    {
-      "case": "West-17",
-      "source": "impressions",
-      "ticket": "West-17/silver-return",
-      "late_panel": "c4fb9f5709da62d61eeaa21e727a1e69e2dce3091a3168321464ad7520205d44",
-      "first_different_order": "evening",
-      "common_evening_panel": "96c82cb5b6bb3661a4abae52844e1df1bff4cee1745d066735252efae8e9a5a6",
-      "source_window": 11,
-      "action_window": 42,
-      "matrix": [
-        [
-          true,
-          false
-        ],
-        [
-          false,
-          true
-        ]
-      ]
-    },
-    {
-      "case": "West-17",
-      "source": "commissions",
-      "ticket": "West-17/copper-return",
-      "late_panel": "a9169a09921c86d083b39b742ed327c9aad1f21e3d067602afc118374aaf0f0e",
-      "first_different_order": "evening",
-      "common_evening_panel": "f129002c3e1227e759976cffbff85c2407b8eb406fa0a7798b0cbdb4bc0dda51",
-      "source_window": 19,
-      "action_window": 58,
-      "matrix": [
-        [
-          true,
-          false
-        ],
-        [
-          false,
-          true
-        ]
-      ]
-    },
-    {
-      "case": "North-42",
-      "source": "crossindex",
-      "ticket": "North-42/copper-return",
-      "late_panel": "48f0e8ca0745bb036e80b6e411227516c9605f2bee38c76f8da65afe316e9078",
-      "first_different_order": "morning",
-      "common_evening_panel": null,
-      "source_window": 5,
-      "action_window": 44,
-      "matrix": [
-        [
-          true,
-          false
-        ],
-        [
-          false,
-          true
-        ]
-      ]
-    },
-    {
-      "case": "North-42",
-      "source": "impressions",
-      "ticket": "North-42/copper-return",
-      "late_panel": "48f0e8ca0745bb036e80b6e411227516c9605f2bee38c76f8da65afe316e9078",
-      "first_different_order": "evening",
-      "common_evening_panel": "1a3b3a3f72df576552748bc1701f66db714a58822cf9d28be7b49f18e932985f",
-      "source_window": 13,
-      "action_window": 44,
-      "matrix": [
-        [
-          true,
-          false
-        ],
-        [
-          false,
-          true
-        ]
-      ]
-    },
-    {
-      "case": "North-42",
-      "source": "commissions",
-      "ticket": "North-42/silver-return",
-      "late_panel": "59f299f620aadf11b56030feb37c9aeea356ecfc5112be10e2548293ce04442a",
-      "first_different_order": "evening",
-      "common_evening_panel": "975f12a17463f288a8d14a3653bfd10c4face5574b544c9ce3243517553b0e8a",
-      "source_window": 21,
-      "action_window": 68,
-      "matrix": [
-        [
-          true,
-          false
-        ],
-        [
-          false,
-          true
-        ]
-      ]
-    },
-    {
-      "case": "Belfry-42",
-      "source": "crossindex",
-      "ticket": "Belfry-42/silver-return",
-      "late_panel": "dc5c7a5568b2a07030185cf70f4d5295c84d24e4005a2c0d19ad42c78853250d",
-      "first_different_order": "morning",
-      "common_evening_panel": null,
-      "source_window": 7,
-      "action_window": 50,
-      "matrix": [
-        [
-          true,
-          false
-        ],
-        [
-          false,
-          true
-        ]
-      ]
-    },
-    {
-      "case": "Belfry-42",
-      "source": "impressions",
-      "ticket": "Belfry-42/silver-return",
-      "late_panel": "dc5c7a5568b2a07030185cf70f4d5295c84d24e4005a2c0d19ad42c78853250d",
-      "first_different_order": "morning",
-      "common_evening_panel": null,
-      "source_window": 15,
-      "action_window": 50,
-      "matrix": [
-        [
-          true,
-          false
-        ],
-        [
-          false,
-          true
-        ]
-      ]
-    },
-    {
-      "case": "Belfry-42",
-      "source": "commissions",
-      "ticket": "Belfry-42/copper-return",
-      "late_panel": "9ad0a548bce2325a3f00b60576dc23cb6181d431f4a6221692e0847c11ba7e26",
-      "first_different_order": "evening",
-      "common_evening_panel": "89fd407b590d7dbe0d0e85df82fb9167c499d41e34d1a62f6a2752229cec03da",
-      "source_window": 23,
-      "action_window": 70,
+      "factor": "protective jurisdiction",
+      "ticket": "memorial-2039-932",
+      "window": 72,
+      "original_issue": 27,
+      "changed_row": "codicil-5583-1316",
+      "panel": "1c8b7c98c92900c0e5348fe8137817abc73ea35da116116b1d63a9b0079ea81c",
       "matrix": [
         [
           true,

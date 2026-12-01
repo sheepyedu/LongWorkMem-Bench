@@ -24,6 +24,8 @@ The 5.3 cohort made 295 provider requests and 242 shell calls, with 33,026,192 r
 
 ## Commissioning checks
 
+The same 5.4 desk also ran two independent native Claude Code sessions using Ark DeepSeek and local Qwen. Their per-shift audit follows the original programs through both port histories, the signed books and the conditional charter checks. [Claude Code results and operation indexes](crossport-54-cc.md)
+
 | Release | Signed business case | Consequence of applying the earlier rule |
 |---|---|---|
 | R2 | Full-load ferries get the new fuel discount. Partial loads retain the original meter. | Removing the discount changed four reported choices across the eight forecasts. |

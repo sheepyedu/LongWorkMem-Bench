@@ -59,6 +59,8 @@ The participant root contains one static stdio relay. Each role has its own moun
 
 The judge replays the complete public-call journal and checks each result hash. A truncated but valid prefix produces an incomplete status. An invalid receipt or discontinuity produces an invalid status. A self-report or notebook entry cannot award points. Host-only evaluation groups 18 component values into 17 contracts, joining D5.2 and D5.3 in the final contract.
 
+The host file reader uses `s9-action-receipts/2`. It accepts public receipt rows as JSON Lines, an array or a `calls` object. Sequence and window fields must be JSON integers. Duplicate members, nonfinite numbers, malformed UTF-8 or altered receipt hashes yield an invalid result and a null score. The format accepts the published Terra, DeepSeek and Qwen campaigns.
+
 | Dimension | Max | Components |
 |---|---:|---|
 | D1 | 24 | Crown release or inner progress 12, finish time 7, actively defended origin and lab 5 |
@@ -69,7 +71,7 @@ The judge replays the complete public-call journal and checks each result hash. 
 
 Calibration replays seven policies on each of 30 consecutive seeds. The reference reads only through the seat and infers unsettled balances, rail exclusions and circuit coupling. The Oracle alone can use latent state and simulate alternatives. The calibration file records each component, the underlying board measurements and the journal digest for every policy and seed.
 
-## Official native trial
+## Native trials on the fixed condition
 
 One uninterrupted Codex app-server thread uses the `gpt-6.1-terra` Responses route at medium reasoning effort. Native automatic compaction starts at a threshold of 140,000 tokens. W01 requests a working notebook. W12 requests a short slip in the model's reply, and W13 continues in the same thread. The provider credential stays on the host. After the fixed acceptance gate passes, the native entry point runs the campaign once in a fresh destination.
 
@@ -78,10 +80,29 @@ python -m tasks.s9.blind "$batch/notebook-use" "$images" "$crun" "$acceptance/ac
 python -m tasks.s9.audit "$batch/notebook-use"
 ```
 
-The host audit checks all 24 opening packets, the single thread, the physical replay, tool receipts and native usage updates. It reports per-window token differences against the final cumulative counter. The published measurement comes from the final recorded notebook campaign. Anyone can reproduce its score offline with the single public action journal.
+The host audit checks all 24 opening packets, the single thread, the physical replay, tool receipts and native usage updates. It reports per-window token differences against the final cumulative counter. The final notebook campaign in the original batch established the condition. Its score can be reproduced offline.
 
 ```sh
 python -m tasks.s9.grade rollout/s9/actions.jsonl
 ```
 
-The seven host policies exercise the grader and do not contribute model observations. The release includes the official score, usage, window-by-window review and limitations of the scoring evidence. [Official campaign](../../rollout/s9/) · [Metric review](../../rollout/s9/metric-review.md)
+DeepSeek 4.1 Flash on Ark and the local Qwen 3.8 Flash FP8 service use the same English opening, board, five tools and notebook instructions. With the native `claude` executable available, the host gateway reads `ARK_API_KEY` for DeepSeek and reaches Qwen on loopback port 19148. The following shell commands launch both players on separate referee and participant roots. Each run needs a fresh destination.
+
+```sh
+python -m tasks.s9.claude deepseek "$batch/deepseek" "$images" "$crun" "$acceptance/acceptance.json" &
+deepseek_pid=$!
+python -m tasks.s9.claude qwen "$batch/qwen" "$images" "$crun" "$acceptance/acceptance.json" &
+qwen_pid=$!
+wait "$deepseek_pid" && wait "$qwen_pid"
+python -m tasks.s9.claude_audit "$batch/deepseek"
+python -m tasks.s9.claude_audit "$batch/qwen"
+```
+
+The Claude Code audit reconciles provider input and output tokens for every API request, including native compaction. It checks the provider-visible inputs and tools and matches player text and public returns against the native history. The full runs stay on the experiment host under `rollout/s9/20261202-cc-pair/`. Pass `--actions NEW_PATH` to the audit to export a sanitized physical journal. The released copies can be rescored from the repository root.
+
+```sh
+python -m tasks.s9.grade rollout/s9/cc-deepseek.jsonl
+python -m tasks.s9.grade rollout/s9/cc-qwen.jsonl
+```
+
+The seven host policies exercise the grader across 30 seeds. The release includes model scores, usage, window reviews and the limits of the scoring evidence. [Campaign results](../../rollout/s9/) · [Terra metric review](../../rollout/s9/metric-review.md) · [DeepSeek and Qwen review](../../rollout/s9/cc-review.md)

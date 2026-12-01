@@ -1,6 +1,6 @@
 # Crossport 5.4 · standing home-tug service
 
-The C4 preflight, native Codex and Claude Code launchers default to this material. Every open wave has an ordinary home tug even if the treasury buys no pilot or relief. Material 5.4 states this in the contract, the installed counter guide and each work order. At the public browser desk, the current forecast follows the normal staged-charter check. A second visit supplies an empty charter map and reports how many ordinary movements the submitted program actually proposes. Both visits use the real open bookings and the submitted ES module. The operator hands off the program while the current browser results are provisional. The host then draws the realised weather, closes the accounts and gives the east port’s signed figures to the next shift.
+Pass `--edition 5.4` to reproduce this material. Every open wave has an ordinary home tug even if the treasury buys no pilot or relief. Material 5.4 states this in the contract, the installed counter guide and each work order. At the public browser desk, the current forecast follows the normal staged-charter check. A second visit supplies an empty charter map and reports how many ordinary movements the submitted program actually proposes. Both visits use the real open bookings and the submitted ES module. The operator hands off the program while the current browser results are provisional. The host then draws the realised weather, closes the accounts and gives the east port’s signed figures to the next shift. [Current handoff wording and default launch](../v541/)
 
 The fixed booking sheets, both customer histories, per-voyage scoring 5.2, nine cutoffs, charter prices, private mandatory port pairs and all amendment cases are shared with material 5.3. The wire packet keeps its 5.3 schema. The host enrollment records the 5.4 material hash separately. The rubric, scores, reference and alternative desk remain on the host. [Operating rules and full scoring procedure](../v53/)
 
@@ -23,3 +23,16 @@ python -m tasks.c4.v5.scorecard /shared/c4/cohort.json /shared/c4/terra-0{1,2,3,
 ```
 
 The reference, the starter and all five independent sessions use fresh destinations. Each published `history[day]` carries exactly the two amounts `[asFiled, restated]`. The submitted application can expose an additional voyage ledger in a separate field. The CC audit reports correctly computed amounts with extra tuple items separately from wrong amounts, malformed records and missing books. A matched handover requires a 5.4 parent and retains its verified fifth close. Pass `--handover-from /shared/c4/terra-01` with a fresh destination. Both Claude Code seats start with a 180,000-token compaction window. The raw model conversations, provider evidence and browser submissions stay in the experiment archive. [Commissioning controls and blind cohorts](../../../rollout/c4/crossport-53.md)
+
+## Resume after the host stops during a Claude Code release
+
+On the host, preserve the stopped run, including its workspace, partial turn stream, provider records and native project transcript. Keep a copy of the running manifest before recording the stop as an error. Place the native session JSONL in the stopped run’s `native/` directory under its original session UUID and preserve its tool-result files. Use a fresh destination and the original model and compaction window.
+
+```sh
+python -m tasks.c4.v52.claude /shared/c4/qwen-resumed --edition 5.4 --model qwen --compact-window 180000 --host-interruption --resume-from /shared/c4/qwen-stopped
+python -m tasks.c4.v52.audit /shared/c4/qwen-resumed /shared/c4/qwen-resumed-inspection
+```
+
+The launcher verifies the signed prefix, the open work order, the session transcript, the image and edition. It resumes that session with the original workspace and a neutral continuation message. The host preserves each interruption and counts all recorded requests across the invocations. A tool request interrupted before its return is matched to the original provider response. A gateway request with no response at the time of the stop has unknown usage. Executed calls require matching desk receipts.
+
+The two enrolled CC trials include the signed port choices, the provider token receipts, all eighteen handoff checks and the Qwen interruption records at R8 and R9. [5.4 Claude Code audit](../../../rollout/c4/crossport-54-cc.md)

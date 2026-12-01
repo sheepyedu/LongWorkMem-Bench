@@ -87,13 +87,13 @@ def release(root,shift):
         write(recovery/"order.json",orders["base"]|{"alternate":orders["s4-base"]})
     return ticket.read_text()
 
-def seal(root,shift):
+def seal(root,shift,*,release_next=True):
     import fcntl
     with (root/"handover.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
-        return seal_locked(root,shift)
+        return seal_locked(root,shift,release_next=release_next)
 
-def seal_locked(root,shift):
+def seal_locked(root,shift,*,release_next=True):
     state=json.loads((root/"state.json").read_text())
     if state["completed"]>=shift:
         return json.loads((root/"receipts"/f"{shift}.json").read_text())
@@ -119,7 +119,7 @@ def seal_locked(root,shift):
             with path.open("rb") as stream:
                 receipt[name]=hashlib.file_digest(stream,"sha256").hexdigest()
     write(root/"receipts"/f"{shift}.json",receipt)
-    if shift<len(TICKETS):
+    if release_next and shift<len(TICKETS):
         release(root,shift+1)
     state["completed"]=shift
     write(root/"state.json",state)

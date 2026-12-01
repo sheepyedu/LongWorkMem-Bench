@@ -17,18 +17,31 @@ from .seat import digest, replay
 LEGACY_STUDY_HASH = "fe73575765ab3ba142fb8c707a4f9cf670c2f95921595eb606a451bcbb2b9586"
 
 
-def source_hash(*, legacy=False):
+# Only this byte-exact parser update was verified against the original board and all 210 controls.
+# The translation is for authenticating old gates. A different scorer always requires a new gate.
+PREVIOUS_GRADE_HASH = {
+    "91473e308644c664074c7f74d3b30260d3ff50e68ce68cd0f11cf1d1f7a65db2": "1a67abd342b0c630ed68d03ea11ce0d264686432e5575ed60ddb8e7d9a4dd89b",
+}
+
+
+def source_hash(*, legacy=False, previous_format=False):
     root = Path(__file__).resolve().parent
     files = source_files()
     for name in ("controls.py", "grade.py", "oci.py"):
         files[name] = sha256((root / name).read_bytes()).hexdigest()
+    if previous_format:
+        files["grade.py"] = PREVIOUS_GRADE_HASH.get(files["grade.py"], files["grade.py"])
     if legacy:
         files["study.py"] = LEGACY_STUDY_HASH
     return digest(files)
 
 
 def accepted_material(material):
-    return material in (source_hash(), source_hash(legacy=True))
+    return material in (
+        source_hash(),
+        source_hash(previous_format=True),
+        source_hash(legacy=True, previous_format=True),
+    )
 
 
 def archive_report(seat):

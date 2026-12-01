@@ -34,3 +34,4 @@ C4_COMMISSIONED_PROTOCOLS = (C4_CROSSPORT_COMMISSION, C4_CROSSPORT_ORDINARY, C4_
 S9_CONDITION = "s9-notebook-campaign-v1"
 S9_MATERIAL = "dark-front-board-en/1"
 S9_SCORING = "s9-darkfront-score-v2"
+S9_RECEIPT_FORMAT = "s9-action-receipts/2"

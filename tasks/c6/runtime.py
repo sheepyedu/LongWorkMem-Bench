@@ -24,8 +24,8 @@ def container(work, image=IMAGE, *, memory="800m", writable=WRITABLE, mounts=(),
         argv+=["-v",f"{path.resolve()}:/workspace/{namepart}:rw"]
     for source, target, mode in mounts:
         argv+=["-v",f"{source}:{target}:{mode}"]
-    subprocess.run(docker_run(argv,image,["sleep","infinity"]),check=True,stdout=subprocess.DEVNULL)
     try:
+        subprocess.run(docker_run(argv,image,["sleep","infinity"]),check=True,stdout=subprocess.DEVNULL)
         yield name
     finally:
         subprocess.run(["docker","rm","-f",name],check=False,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
