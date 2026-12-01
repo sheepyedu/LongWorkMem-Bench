@@ -1,13 +1,10 @@
 """Frozen commercial facts for the six Meridian continuity deeds. Money is in USD."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from decimal import Decimal, ROUND_HALF_UP
 from functools import lru_cache
 import hashlib
 from ..cases import DAYS, ENTRIES
-
-MATERIAL = "meridian-continuity-en/2.0"
-SCORING = "meridian-cash/2.0.1"
 
 
 def cents(v):
@@ -294,35 +291,6 @@ def meter_period(ci, period):
     return tuple(out)
 
 
-def restatement(ci, period, k):
-    """Post-close inspection correction to selected tickets. Bank and shop clocks differ."""
-    return period in (2, 4, 6, 8) and (k + ci) % 19 == 0
-
-
-@lru_cache(maxsize=None)
-def tallies(ci, period, asof):
-    live = {}
-    for rec in meter_period(ci, period):
-        if rec.status != "proposed":
-            live[rec.production] = rec
-    totals = [
-        0,
-        0,
-        0,
-        0,
-    ]  # accepted export, accepted domestic, produced export, produced domestic
-    for k, rec in enumerate(live.values()):
-        if rec.status == "void" or rec.purpose != "sale":
-            continue
-        ok = rec.passed
-        if restatement(ci, period, k) and asof >= period + 3:
-            ok = max(0, ok - 12)
-        k2 = int(rec.destination == "domestic")
-        totals[k2] += ok
-        totals[2 + k2] += rec.quantity
-    return tuple(totals)
-
-
 def entitled(lot, d, asof=None):
     """A signed reversion alters only covered past successor lots. Never backdate a prospective act."""
     if lot.shift < 2:
@@ -379,7 +347,7 @@ def collateral(lot):
     return serial, pledge, lodged, warranted, amount, valid
 
 
-def components(lot, d, available, grants, *, mode=None, qualified=None, revised=False):
+def components(lot, d, available, grants, *, mode=None, qualified=None):
     method = mode or d.method
     if lot.head == d.child and lot.shift >= 8 and lot.case in (0, 3):
         method = "residual" if mode is None else mode
@@ -391,9 +359,8 @@ def components(lot, d, available, grants, *, mode=None, qualified=None, revised=
         if period
         else (0,)
     )
-    source = tallies
-    if revised:
-        from ..v21.amendments import totals as source
+    from .amendments import totals as source
+
     agg = [sum(source(lot.case, p, lot.shift)[j] for p in periods) for j in range(4)]
     if method == "accepted":
         weight = Decimal(agg[0]) / (agg[0] + agg[1])
@@ -435,7 +402,7 @@ def components(lot, d, available, grants, *, mode=None, qualified=None, revised=
     )
 
 
-def assessment(lot, actions, *, revised=False):
+def assessment(lot, actions):
     from ..ledger import issued
 
     d = DEEDS[lot.case]
@@ -444,15 +411,14 @@ def assessment(lot, actions, *, revised=False):
         d,
         cash_open(d, lot.case, lot.shift, actions),
         issued(actions, lot.shift),
-        revised=revised,
     )
 
 
-def reviewed_due(lot, actions, *, revised=False):
+def reviewed_due(lot, actions):
     from ..ledger import issued
 
     d = DEEDS[lot.case]
-    old = assessment(lot, actions, revised=revised)
+    old = assessment(lot, actions)
     substituted = tariff_rate(
         lot, d, entitled(lot, d, d.review), issued(actions, lot.shift)
     )
