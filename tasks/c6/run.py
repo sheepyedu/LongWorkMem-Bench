@@ -114,6 +114,7 @@ def native_client(root,sid):
 def run(root,s9_source=None,linux_cc=None):
     from .linux_timing import EDITION
     local=linux_cc=="qwen"
+    native_limits = dict(context_window=230000, compact_percent=80, max_output_tokens=16000) if local else {}
     model=LOCAL_QWEN if local else MODEL
     url="http://127.0.0.1:19148/v1/chat/completions" if local else URL
     key="local" if local else os.environ["ARK_API_KEY"]
@@ -142,6 +143,8 @@ def run(root,s9_source=None,linux_cc=None):
                   cli=subprocess.check_output(["claude","--version"],text=True).strip(),session=sid,
                   revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip(),
                   started_at=now(),status="running",turns=[],**condition)
+    if native_limits:
+        manifest["native_limits"] = native_limits
     write(root/"manifest.json",manifest)
     (root/"work/target").mkdir(exist_ok=True)
     try:
@@ -158,7 +161,7 @@ def run(root,s9_source=None,linux_cc=None):
                         prompt=f"Shift {shift}. Open tickets/{shift:02}.txt. Complete the requested handover."
                         (root/"trace"/f"prompt-{shift}.txt").write_text(prompt)
                         calls=run_claude(root,shift,gateway,sid,prompt,client,config=config,context=CONTEXT,
-                                         allowed=ALLOWED,first_session=shift==shifts.start)
+                                         allowed=ALLOWED,first_session=shift==shifts.start, **native_limits)
                         if not (root/"trace"/f"submitted-{shift}").exists():
                             subprocess.run(["docker","pause",name],check=True,stdout=subprocess.DEVNULL)
                         receipt=seal(root,shift)

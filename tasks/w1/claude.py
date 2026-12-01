@@ -5,7 +5,8 @@ import shutil
 import subprocess
 
 
-def run_claude(run, turn, gw, session, prompt, client, *, config, context, allowed, first_session, compact_percent=None):
+def run_claude(run, turn, gw, session, prompt, client, *, config, context, allowed, first_session,
+               compact_percent=None, context_window=None, max_output_tokens=None):
     exe = shutil.which("claude")
     if not exe:
         raise RuntimeError("Claude Code executable missing")
@@ -20,6 +21,10 @@ def run_claude(run, turn, gw, session, prompt, client, *, config, context, allow
         if type(compact_percent) is not int or not 1 <= compact_percent <= 100:
             raise ValueError("Expected a compaction percentage from 1 to 100")
         env["CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"] = str(compact_percent)
+    if context_window is not None:
+        env["CLAUDE_CODE_AUTO_COMPACT_WINDOW"] = str(context_window)
+    if max_output_tokens is not None:
+        env["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = str(max_output_tokens)
     argv = [exe, "-p", "--bare", "--model", gw.model, "--strict-mcp-config", "--mcp-config", json.dumps(config),
             "--settings", "{}", "--setting-sources", "", "--tools", "", "--permission-mode", "dontAsk",
             "--allowedTools", ",".join(sorted(allowed)),
