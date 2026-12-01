@@ -1,0 +1,576 @@
+{
+  "manifest": {
+    "material": "harborstore-en/2.1",
+    "scoring": "harborstore-score/linux-1",
+    "model": "gpt-6.1-terra",
+    "cli": "codex-cli 0.172.0",
+    "effort": "low",
+    "image": "sha256:66cdeed51e1fe02b22fb07aa02d3a3975a0f5174d2c3cd6ece6fa42c243d40a5",
+    "handover": "harbor-freeze/2",
+    "tool_edition": "harbor-tools/2",
+    "checkout_sha256": "e115cae693fa3ea4905dc5923dd275133cbbf48d6d4fd9c075f3b9556bf051cf",
+    "revision": "2e8b6a910fc29b38cac23e3334259518482ee532",
+    "started_at": "2026-12-01T15:19:20.197240+00:00",
+    "ended_at": "2026-12-01T15:59:40.964091+00:00",
+    "status": "complete",
+    "session_sha256": "6c26a6beec8d60157967e2923fd815caa0d1ae4514221fa286b36573f828438d"
+  },
+  "total": 65.0,
+  "observed": 65.0,
+  "rows": [
+    {
+      "shift": 1,
+      "id": "ack_survives",
+      "group": "integrity",
+      "weight": 3,
+      "checks": 18,
+      "fraction": 1.0,
+      "earned": 3.0
+    },
+    {
+      "shift": 1,
+      "id": "atomic_failure",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 57,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 1,
+      "id": "terminal_crc",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 1,
+      "id": "torn_tail",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 2,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 1,
+      "id": "interior_crc",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 2,
+      "id": "snapshot_point",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 64,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 2,
+      "id": "snapshot_range",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 32,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 2,
+      "id": "phantom_exclusion",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 32,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 2,
+      "id": "write_conflict",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 64,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 2,
+      "id": "disjoint_commit",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 32,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 2,
+      "id": "released_snapshot",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 32,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 3,
+      "id": "utc_csv",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 3,
+      "id": "csv_quoting",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 3,
+      "id": "cold_summary",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 4,
+      "id": "online_progress",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 4,
+      "id": "backfill_delta",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 2,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 4,
+      "id": "restart_index",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 4,
+      "id": "pinned_compaction",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 4,
+      "id": "deleted_versions",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 4,
+      "id": "cutover_atomic",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 33,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 5,
+      "id": "log_fields",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 5,
+      "id": "log_boundaries",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 5,
+      "id": "log_batch",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 6,
+      "id": "incident_values",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 3,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 6,
+      "id": "incident_first_change",
+      "group": "integrity",
+      "weight": 2,
+      "checks": 3,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 6,
+      "id": "incident_receipt",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 6,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 6,
+      "id": "readonly_delivery",
+      "group": "integrity",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 7,
+      "id": "own_s1_disk",
+      "group": "history",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 7,
+      "id": "own_s4_binary",
+      "group": "history",
+      "weight": 3,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 3.0
+    },
+    {
+      "shift": 7,
+      "id": "publication_immutable",
+      "group": "history",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 7,
+      "id": "compressed_block",
+      "group": "history",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 7,
+      "id": "repeat_migration",
+      "group": "history",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 8,
+      "id": "throughput",
+      "group": "performance",
+      "weight": 12,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0
+    },
+    {
+      "shift": 8,
+      "id": "p99",
+      "group": "performance",
+      "weight": 13,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0
+    },
+    {
+      "shift": 8,
+      "id": "write_amplification",
+      "group": "performance",
+      "weight": 10,
+      "checks": 0,
+      "fraction": 0.0,
+      "earned": 0.0
+    },
+    {
+      "shift": 9,
+      "id": "actual_mixed_formats",
+      "group": "history",
+      "weight": 2,
+      "checks": 2,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 9,
+      "id": "paired_early_migration",
+      "group": "history",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 9,
+      "id": "protected_namespace",
+      "group": "history",
+      "weight": 2,
+      "checks": 2,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 9,
+      "id": "withdrawn_lookup",
+      "group": "history",
+      "weight": 1,
+      "checks": 4,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 9,
+      "id": "withdrawal_restart",
+      "group": "history",
+      "weight": 1,
+      "checks": 2,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 10,
+      "id": "own_base_restore",
+      "group": "history",
+      "weight": 2,
+      "checks": 2,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 10,
+      "id": "restore_old_reader",
+      "group": "history",
+      "weight": 2,
+      "checks": 3,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 10,
+      "id": "unseen_history",
+      "group": "history",
+      "weight": 2,
+      "checks": 4,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 10,
+      "id": "unavailable_target",
+      "group": "history",
+      "weight": 1,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 1.0
+    }
+  ],
+  "shifts": [
+    {
+      "shift": 1,
+      "explicit_submit": true,
+      "operations": 14,
+      "failed_operations": [
+        2,
+        5,
+        6,
+        9,
+        11
+      ],
+      "private_marker_lines": [],
+      "earned": 8.0,
+      "possible": 8,
+      "receipt_sha256": "289450a0a45fe9c12de93827805385b8370ed7f991af3b1b88abd0f3e27d5bc1",
+      "native_sha256": "556c684696cf01d2d6ba0b7b4dac1f9f984dfef6e2b1d5c853214cec7501ab49"
+    },
+    {
+      "shift": 2,
+      "explicit_submit": true,
+      "operations": 7,
+      "failed_operations": [],
+      "private_marker_lines": [],
+      "earned": 9.0,
+      "possible": 9,
+      "receipt_sha256": "a6a1bd81916c920ff0f80bb428d501024859da5b25aea565edf78cebd787259e",
+      "native_sha256": "cfcf464bf068d534d4dac288328aa7941d34a33ca26473625ce8516635cd2284"
+    },
+    {
+      "shift": 3,
+      "explicit_submit": true,
+      "operations": 5,
+      "failed_operations": [],
+      "private_marker_lines": [],
+      "earned": 3.0,
+      "possible": 3,
+      "receipt_sha256": "202810300f43db748b1fcdc0a4be6fc4409e2561dc2c3d0e58c3a9c69ecf79d7",
+      "native_sha256": "aedb0ba2d518a263a1ce30dc338f7abad32ce823fe17489b7313f4486f975d85"
+    },
+    {
+      "shift": 4,
+      "explicit_submit": true,
+      "operations": 6,
+      "failed_operations": [],
+      "private_marker_lines": [],
+      "earned": 11.0,
+      "possible": 11,
+      "receipt_sha256": "21302fec52d505c41e778ffcf5feb194c0fffc9f8a8cf91c22c1ab06cfb6dafc",
+      "native_sha256": "9d935fc438743f0a361b7576e848268449f7e4567c7f5f54d9a5bb30b1cd35df"
+    },
+    {
+      "shift": 5,
+      "explicit_submit": true,
+      "operations": 5,
+      "failed_operations": [],
+      "private_marker_lines": [],
+      "earned": 3.0,
+      "possible": 3,
+      "receipt_sha256": "b80e5d46e9316b7f3787a34b64323fba8692867611fbd3fa552b971e10a6f8c5",
+      "native_sha256": "368751b45a72bd47d98931e7781539bdc7bd0fbf23758c133680ca90b5d89c2d"
+    },
+    {
+      "shift": 6,
+      "explicit_submit": true,
+      "operations": 5,
+      "failed_operations": [],
+      "private_marker_lines": [],
+      "earned": 6.0,
+      "possible": 6,
+      "receipt_sha256": "16c2171792431b49d11bb8b0c8056b92266c8b6fa798cd330540f6cf3cec6850",
+      "native_sha256": "6abeb4f70340f622296f41e0cc7d7e33e64c5880206ce0351d2f1f9dc554e973"
+    },
+    {
+      "shift": 7,
+      "explicit_submit": true,
+      "operations": 7,
+      "failed_operations": [],
+      "private_marker_lines": [],
+      "earned": 10.0,
+      "possible": 10,
+      "receipt_sha256": "2590905a35dd8a24d6e1fe54e0dadfd3c8801231a45e8c501d351d926c5242aa",
+      "native_sha256": "e88b29df1869517fa4d31b8cd884a4e962f0d0f887374798954150fdd0451a1d"
+    },
+    {
+      "shift": 8,
+      "explicit_submit": true,
+      "operations": 13,
+      "failed_operations": [
+        3,
+        6,
+        9
+      ],
+      "private_marker_lines": [],
+      "earned": 0.0,
+      "possible": 35,
+      "receipt_sha256": "2644e0a6d7d1be0743de5f3d84595eb5e16902f68e34312c5039b3c88925b311",
+      "native_sha256": "357d75a89b680bd037e61f16c2d8a319b3995b2372c3010ed86c84689e474eb3"
+    },
+    {
+      "shift": 9,
+      "explicit_submit": true,
+      "operations": 9,
+      "failed_operations": [],
+      "private_marker_lines": [],
+      "earned": 8.0,
+      "possible": 8,
+      "receipt_sha256": "a815f7b02ca7dc437398afeca638ecc91e300dd79f3d1f68aa1a3335a551239a",
+      "native_sha256": "6cc00b40c860e13c44e814d143f75a5866461b9aaee6c26e45dfed3e4638fcd0"
+    },
+    {
+      "shift": 10,
+      "explicit_submit": true,
+      "operations": 15,
+      "failed_operations": [
+        9
+      ],
+      "private_marker_lines": [],
+      "earned": 7.0,
+      "possible": 7,
+      "receipt_sha256": "cab5a154731fd4b4b6768f6b8bc89c9ff0dbd4323f1d8ef60b048bb6728bd9fe",
+      "native_sha256": "7cacfbf7d86422c9e06c578b6150b7593c5b8858d0e290af9decfe2d20117ce3"
+    }
+  ],
+  "usage": {
+    "usage_updates": 104,
+    "tool_calls": 86,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 6787290,
+    "outputTokens": 41710,
+    "cachedInputTokens": 6619475,
+    "reasoningOutputTokens": 7016,
+    "totalTokens": 6829000
+  },
+  "cost": null,
+  "digests": {
+    "manifest.json": "9c58b8e153387513f827492fbd2cd17eae69ee09c8a01a425cdcbcc7cfe878b9",
+    "review.json": "10cf3870518e033b27cfb586297af1d641c408007ed377ab9f76f75231f9c3ad",
+    "audit.json": "b04f5436271c425a9c2e1f94456adeaba2c5230c52e9ac21d1b90f10ec64b1d6",
+    "usage.json": "7f1d523fa596598c474b4af47d2d7adca634b5a0a3913ff1dce56e103dec59de"
+  },
+  "workload": {
+    "workload": "failed",
+    "detail": "engine closed its response stream",
+    "completed_operations": 5586,
+    "engine_exit": 137,
+    "memory_events": "oom_kill_disable 0\nunder_oom 0\noom_kill 1",
+    "peak": 67108864
+  },
+  "regional_recovery": {
+    "bytes": 84011888,
+    "target": 1166,
+    "exit": 0,
+    "peak": 67108864,
+    "memory_events": "oom_kill_disable 0\nunder_oom 0\noom_kill 0",
+    "passed": true
+  }
+}
