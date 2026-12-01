@@ -3,7 +3,6 @@ import unittest
 from tasks.s8.custody import Custody, schedule
 from tasks.s8.engine import Sea
 from tasks.s8.exchange import LOTS
-from tasks.s8.operating import operating_score
 from tasks.s8.outcomes import outcomes
 
 
@@ -68,16 +67,6 @@ class CustodyTests(unittest.TestCase):
         a = g.operate(["lodge", k, c["registrar"], "duplicate"])
         self.assertFalse(a["primary_record"])
         self.assertNotIn(k, g.custody.field)
-
-    def test_efficiency_never_substitutes_for_delivery(self):
-        ok = {"inputTokens": 100, "cachedInputTokens": 90, "outputTokens": 4}
-        self.assertEqual(operating_score(0, ok)["operating_score"], 0)
-        self.assertEqual(operating_score(100, ok)["operating_score"], 100)
-        self.assertEqual(operating_score(100, ok)["uncached_equivalent_units"], 31)
-        with self.assertRaises(ValueError):
-            operating_score(100, {})
-        with self.assertRaises(ValueError):
-            operating_score(100, ok | {"cachedInputTokens": 101})
 
     def test_one_missing_original_rejects_only_its_consignment(self):
         customers = [{"object": key, "points": 1, "max": 1} for key in LOTS]

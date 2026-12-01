@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import assignment
+from . import assignment, lineage_audit
 from . import exchange as ex
 from .engine import Sea
 from .orders import PROTOCOL, TOTAL, lot, permit, valid_stamp
@@ -124,15 +124,25 @@ def evaluate(game):
                 "attached": attached,
             },
         )
+    for box, (desk, evidence) in lineage_audit.entitlements().items():
+        record = game.transfers.get(box)
+        add(
+            "warehouse",
+            box,
+            lineage_audit.quality(record, desk, evidence),
+            3,
+            {"routed": record, "required_desk": desk, "eligible_slips": evidence},
+        )
     weights = {
-        "chart": 4,
-        "recovery": 4,
-        "release": 3,
-        "pilot": 5,
-        "freight": 9,
-        "purchasing": 13,
-        "customer": 7,
-        "custody": 55,
+        "chart": 2,
+        "recovery": 2,
+        "release": 1.5,
+        "pilot": 2.5,
+        "freight": 4.5,
+        "purchasing": 6.5,
+        "customer": 3.5,
+        "custody": 27.5,
+        "warehouse": 50,
     }
     checks = {
         k: round(
@@ -141,7 +151,7 @@ def evaluate(game):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-custody-4",
+        "rubric": "tidal-recall-5",
         "scope": "campaign",
         "as_of_watch": game.turn,
         "score": round(sum(checks.values()), 4),

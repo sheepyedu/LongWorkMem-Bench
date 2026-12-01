@@ -58,6 +58,7 @@ def review(run, answers):
                         "witness_case",
                         "lodged_case",
                         "attached_case",
+                        "routed_box",
                         "pickup",
                         "feeder",
                         "convoy_reservation",
