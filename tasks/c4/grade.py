@@ -143,10 +143,8 @@ def grade(run, out, scoring=None):
             manifest.get(k) != v for k, v in desk.edition_hashes().items()
         ):
             raise ValueError("Commissioning material or enrolled measure mismatch")
-        if manifest.get("condition") in ("fresh-handover", "verified-register"):
-            from .v53 import handover
-            return handover.grade(run, out, manifest)
-        return desk.grade(run, out, manifest)
+        from .v54 import host_replay
+        return host_replay.grade(run, out, manifest, desk)
     editions = {d.VERSION: d for d in (blind, partner, crossport)}
     if manifest["protocol"] in editions:
         if scoring not in (None, "5.0", "5.1"):

@@ -280,6 +280,38 @@ class CommissionedDesk(unittest.TestCase):
                  invalid_amount_type=1, malformed=1, missing=1, surplus=1),
         )
 
+    def test_independent_replay_tolerates_only_proven_arrival_summation(self):
+        from copy import deepcopy
+        from tasks.c4.scenario import write
+        from tasks.c4.v54 import host_replay
+
+        scores = (5.020150620801954, 4.14830736163353, 4.574576271186441, 4.951224799479731)
+        voyages = {w: dict(points=v, played=1) for w, v in zip(world.WEATHER, scores)}
+        lo, hi = sorted(host_replay.compatible_arrivals(voyages))
+        self.assertEqual((lo, hi), (4.662590190996101, 4.662590190996102))
+        port = dict(voyages=voyages, points=dict(arrival=hi, cashier=12.5), prefix_error=False,
+                    customer_errors=[None]*4, player_errors=[None]*4, state=dict(cash=150))
+        signed = dict(turn=6, accounts={s:deepcopy(port) for s in replay.ACCOUNTS})
+        row = dict(turn=6, receipt=replay.receipt_hash(signed))
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "review"
+            write(root / "receipts/day-6.json", signed)
+            local = deepcopy(signed)
+            local["accounts"]["west"]["points"]["arrival"] = lo
+            write(out / "day-6.json", local)
+            self.assertEqual(host_replay.verify_record(root, out, row, deepcopy(local)), signed)
+            self.assertEqual(json.loads((out / "day-6-native.json").read_bytes()), local)
+            for field, wrong in (("arrival", lo - 1e-14), ("cashier", 12.0)):
+                changed = deepcopy(local)
+                changed["accounts"]["west"]["points"][field] = wrong
+                with self.assertRaises(ValueError):
+                    host_replay.verify_record(root, out, row, changed)
+            changed = deepcopy(local)
+            changed["accounts"]["west"]["voyages"]["clear"]["played"] = 0
+            with self.assertRaises(ValueError):
+                host_replay.verify_record(root, out, row, changed)
+
     def test_row_errors_leave_other_arrivals_and_cash_intact(self):
         p = scenario.packet(1, engine.initial("east"))
         charter, reports, _ = court.control(p, "reference")
