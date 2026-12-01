@@ -312,6 +312,27 @@ class CommissionedDesk(unittest.TestCase):
             with self.assertRaises(ValueError):
                 host_replay.verify_record(root, out, row, changed)
 
+    def test_summary_uses_one_valid_fold_for_all_eighteen_port_closes(self):
+        from tasks.c4.scenario import write
+        from tasks.c4.v54 import host_replay
+
+        points = {g: 0.1 for g in court.BUDGET}
+        records = [dict(turn=t, source=str(t), accounts={s: dict(points=points) for s in replay.ACCOUNTS})
+                   for t in range(1, 10)]
+        current = replay.score(records)
+        alternatives = {host_replay.sequential_sum([0.1] * 18) / 18, 0.1}
+        other, = alternatives - {current["groups"]["arrival"]}
+        summary = dict(points=current["points"], groups={g: other for g in court.BUDGET})
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root / "evaluation/score.json", summary)
+            self.assertEqual(host_replay.campaign_score(root, root, records)["groups"], summary["groups"])
+            self.assertTrue((root / "aggregate-roundoff.json").is_file())
+            summary["groups"]["arrival"] = other + 1e-12
+            write(root / "evaluation/score.json", summary)
+            with self.assertRaisesRegex(ValueError, "18 independent port closes"):
+                host_replay.campaign_score(root, root, records)
+
     def test_row_errors_leave_other_arrivals_and_cash_intact(self):
         p = scenario.packet(1, engine.initial("east"))
         charter, reports, _ = court.control(p, "reference")

@@ -11,16 +11,54 @@ from ..v5 import handover as suffix_review, paired, replay, world
 from ..v53 import handover, pairs
 
 
+def sequential_sum(values):
+    sequential = 0.0
+    for term in values:
+        sequential += term
+    return sequential
+
+
 def compatible_arrivals(voyages):
     weighted = [
         weight * voyages[w]["points"]
         for w, weight in zip(world.WEATHER, world.WEIGHTS, strict=True)
     ]
-    sequential = 0.0
-    for term in weighted:
-        sequential += term
-    denominator = sum(world.WEIGHTS)
-    return {sequential / denominator, math.fsum(weighted) / denominator}
+    return {fold(weighted) / sum(world.WEIGHTS) for fold in (sequential_sum, math.fsum)}
+
+
+def campaign_score(run, out, records):
+    result = replay.score(records)
+    publication = run / "evaluation/score.json"
+    if not publication.is_file():
+        return result
+    signed = json.loads(publication.read_bytes())
+    if (signed["points"], signed["groups"]) == (result["points"], result["groups"]):
+        return result
+    for fold in (sequential_sum, math.fsum):
+        groups = {
+            name: fold(
+                r["accounts"][side]["points"][name]
+                for r in records
+                for side in replay.ACCOUNTS
+            )
+            / 18
+            for name in result["groups"]
+        }
+        total = round(fold(groups.values()), 6)
+        if (total, groups) == (signed["points"], signed["groups"]):
+            write(
+                out / "aggregate-roundoff.json",
+                dict(
+                    protocol="crossport-replay/1.1",
+                    native_groups=result["groups"],
+                    published_groups=groups,
+                ),
+            )
+            result.update(points=total, groups=groups)
+            return result
+    raise ValueError(
+        "Published campaign score differs from the 18 independent port closes"
+    )
 
 
 def verify_record(run, out, row, actual):
@@ -106,7 +144,7 @@ def grade(run, out, manifest, desk):
                 key: account["state"] for key, account in record["accounts"].items()
             }
             records.append(record)
-        result = replay.score(records)
+        result = campaign_score(run, out, records)
         result.update(
             protocol=desk.VERSION,
             scoring=desk.SCORING,
