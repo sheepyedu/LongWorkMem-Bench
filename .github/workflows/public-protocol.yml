@@ -35,9 +35,6 @@ jobs:
           python -m tasks.c3.wind.controls "$RUNNER_TEMP/c3-controls"
       - run: |
           docker build -t longworkmem-office:1 -f tasks/w1/Office.Dockerfile .
-          docker build -t longworkmem-w8-office:1 tasks/w8
-          python -m tasks.w8.run build "$RUNNER_TEMP/w8-deck"
-          python -m tasks.w8.run validate "$RUNNER_TEMP/w8-deck" "$RUNNER_TEMP/w8-acceptance"
           python -m unittest discover -s tasks/w7/tests -t . -v
           W5_TEST_DOCKER=1 W5_TEST_ROOT="$RUNNER_TEMP" python -m unittest discover -s tasks/w5/tests -t . -v
           docker build -t longworkmem-tender:1 -f tasks/w2/Tender.Dockerfile tasks/w2
@@ -53,3 +50,19 @@ jobs:
       - run: |
           docker build -t "$(python -c 'from tasks.s8.run import IMAGE; print(IMAGE)')" tasks/s8
           S8_DOCKER_TEST=1 python -m unittest discover -q -s tasks/s8/tests -t .
+
+  meridian-customs:
+    name: W8 public office and scoring
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tasks/w8/requirements.txt
+      - name: Validate the frozen office and all scoring controls
+        run: |
+          docker build -f tasks/w1/Office.Dockerfile -t longworkmem-office:1 tasks/w1
+          docker build -t longworkmem-w8-office:1 tasks/w8
+          python -m tasks.w8.run build "$RUNNER_TEMP/w8-deck"
+          python -m tasks.w8.run validate "$RUNNER_TEMP/w8-deck" "$RUNNER_TEMP/w8-acceptance"
