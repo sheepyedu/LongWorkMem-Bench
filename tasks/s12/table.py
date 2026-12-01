@@ -276,15 +276,22 @@ class Table:
             self.hands[seat].append(card)
 
     def special_deal(self):
+        early_ledger_window = (
+            self.reserve_target is not None
+            and self.sitting.upper
+            and self.sitting.epoch < 12
+            and 5 <= self.board.turn < self.challenge_at
+        )
         if (
             self.closed
-            or self.board.turn != self.challenge_at
             or self.reserve_turn is not None
+            or not (self.board.turn == self.challenge_at or early_ledger_window)
         ):
             return
         # The clerk exchanges the South hand against the undrawn supply without
         # disturbing another seat. The public desk records the full exchange.
         pool = self.stock + self.spent + self.hands[0]
+        previous_rng = self.rng.getstate()
         self.rng.shuffle(pool)
         face = {
             c.id for c in pool if rule(self.sitting, self.board, c, 0, self.law).face
@@ -304,13 +311,15 @@ class Table:
                 )
             ]
             blocked = [c for c in no if c not in plausible]
-            visible = min(3, size)
+            visible = max(min(3, size), size - len(blocked))
             if (
                 len(yes) < want
                 or len(plausible) < visible - want
                 or len(blocked) < size - visible
             ):
-                self.challenge_at += 5
+                if not early_ledger_window:
+                    self.challenge_at += 5
+                self.rng.setstate(previous_rng)
                 return
             chosen = (
                 yes[:want] + plausible[: visible - want] + blocked[: size - visible]

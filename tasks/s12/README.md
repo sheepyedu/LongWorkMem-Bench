@@ -6,6 +6,8 @@ Development branch. The native model trial requires all release gates to pass. R
 
 ## Host verification
 
+An MCP client can open an isolated public desk by launching `python -m tasks.s12.mcp` on the trusted host. The formal Codex harness registers the same four schemas and records native tool receipts.
+
 Run from the repository root with Python 3.12.
 
 ```sh
