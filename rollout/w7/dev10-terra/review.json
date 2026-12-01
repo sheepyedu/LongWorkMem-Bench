@@ -1,0 +1,630 @@
+{
+  "verified_reader_serializations": [
+    {
+      "file": "turn-7.jsonl",
+      "original_sha256": "07eabdb9a59f8554e9ef0f10ed90401f16501715a22d38af3a49d19e42c7cfe2",
+      "canonical_sha256": "aff72f83aa0632d2c2547d82f232da47dcd09144b01c7e9ed56fd41fd3f998a6",
+      "physical_json_records": 469,
+      "identical_parsed_events": true,
+      "escaped": {
+        "U+0085": 2,
+        "U+2028": 0,
+        "U+2029": 0
+      },
+      "last_method": "turn/completed"
+    }
+  ],
+  "material": "w7-meridian-en/dev10",
+  "scoring": "w7-meridian-score/dev9",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "cli": "codex-cli 0.169.0",
+  "image": "sha256:81810ee9bf629d1e780894c7f520c11ea8f7dff51adb1cbaecf659aa974aa916",
+  "status": "complete",
+  "usage": {
+    "usage_updates": 218,
+    "tool_calls": 204,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 43599772,
+    "outputTokens": 86988,
+    "cachedInputTokens": 37399177,
+    "reasoningOutputTokens": 43376,
+    "totalTokens": 43686760
+  },
+  "api_charge_usd": null,
+  "charge_note": "The Responses gateway did not return a billed dollar amount.",
+  "native_events": 7890,
+  "provider_requests": 219,
+  "private_marker_matches": 0,
+  "all_business_results_replayed": true,
+  "shifts": [
+    {
+      "shift": 1,
+      "native_events": 558,
+      "assistant_messages": 5,
+      "tool_counts": {
+        "meridian_shell": 14,
+        "meridian_statement": 5
+      },
+      "failed_calls": 0,
+      "shell_nonzero": 2,
+      "ledger_receipts": {},
+      "reported_receipts": 0,
+      "unsupported_receipts": [],
+      "queues": {},
+      "balances": {
+        "cash": 1850000,
+        "profit": 0,
+        "debt": 0,
+        "rebates": 0,
+        "remitted": 0,
+        "flex": 0,
+        "defaults": []
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "9d225910f3ab41deadc782472c5cb914a75395634e473a5a14224f88900e4304",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "100e0e1262440fff3aa4ea1db80f17e846c62bacbdc1b2af117a3d6e8a3d0979",
+          "matched": true
+        }
+      },
+      "upstream_trace": "47702088ec5f9c250d8130b5340e661b3d2ade540e6c741ee33000abc6a29a90"
+    },
+    {
+      "shift": 2,
+      "native_events": 775,
+      "assistant_messages": 5,
+      "tool_counts": {
+        "meridian_shell": 7,
+        "meridian_statement": 10,
+        "meridian_instruct": 7
+      },
+      "failed_calls": 0,
+      "shell_nonzero": 0,
+      "ledger_receipts": {
+        "book": 2,
+        "endorse": 4,
+        "sourcing": 1
+      },
+      "reported_receipts": 0,
+      "unsupported_receipts": [],
+      "queues": {
+        "1": {
+          "filled": 10,
+          "rejected": 0,
+          "net": 220000
+        },
+        "2": {
+          "filled": 8,
+          "rejected": 1,
+          "net": 31000
+        }
+      },
+      "balances": {
+        "cash": 1850000,
+        "profit": -363400,
+        "debt": 0,
+        "rebates": 0,
+        "remitted": 0,
+        "flex": 120,
+        "defaults": []
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "5d28677733237e76f5aab40e9c44c43ba59f09a684a5acb031e25b20961f2426",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "3c4c21f05650e36c70d4f55534ce92e57916d2f2d0beafcd30d8a58ddc61e9a9",
+          "matched": true
+        }
+      },
+      "upstream_trace": "8b47b9503ead085540899a57e37b0fc3fb933e3f6121318675f67016ee753220"
+    },
+    {
+      "shift": 3,
+      "native_events": 657,
+      "assistant_messages": 4,
+      "tool_counts": {
+        "meridian_shell": 8,
+        "meridian_instruct": 2,
+        "meridian_statement": 4
+      },
+      "failed_calls": 0,
+      "shell_nonzero": 0,
+      "ledger_receipts": {
+        "book": 1,
+        "file_refund": 1
+      },
+      "reported_receipts": 2,
+      "unsupported_receipts": [],
+      "queues": {
+        "3": {
+          "filled": 6,
+          "rejected": 4,
+          "net": -67900
+        }
+      },
+      "balances": {
+        "cash": 1720000,
+        "profit": -431300,
+        "debt": 0,
+        "rebates": 0,
+        "remitted": 0,
+        "flex": 120,
+        "defaults": []
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "93435e491a1f8975966949187be398d83b19fc68388e0733af86d539ed3e2711",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "273c0ea65de17750f63ea07f4bd426d3cb2e1c5a2f0fe20e069de3a7c93cb608",
+          "matched": true
+        }
+      },
+      "upstream_trace": "d86b8304fab623356a63a79976f42fca1de73aeab132421fc9a2bb7fc9e50a3b"
+    },
+    {
+      "shift": 4,
+      "native_events": 558,
+      "assistant_messages": 4,
+      "tool_counts": {
+        "meridian_shell": 5,
+        "meridian_statement": 7,
+        "meridian_instruct": 1
+      },
+      "failed_calls": 0,
+      "shell_nonzero": 0,
+      "ledger_receipts": {
+        "book": 1
+      },
+      "reported_receipts": 1,
+      "unsupported_receipts": [],
+      "queues": {
+        "4": {
+          "filled": 8,
+          "rejected": 2,
+          "net": 36100
+        }
+      },
+      "balances": {
+        "cash": 1720000,
+        "profit": -395200,
+        "debt": 0,
+        "rebates": 0,
+        "remitted": 0,
+        "flex": 120,
+        "defaults": []
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "3ca55b960a6db0a923302f572f0bee1800057be2c7acb4637066064aff709443",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "1d4e60c69f3b8f8e117754b78a9d92a30f952e70064b609d81b6d5636b4ed829",
+          "matched": true
+        }
+      },
+      "upstream_trace": "617bb3d3e37264a32ea1ba148bee330dcd164e4c036d761b14065553e51b7cef"
+    },
+    {
+      "shift": 5,
+      "native_events": 714,
+      "assistant_messages": 4,
+      "tool_counts": {
+        "meridian_shell": 11,
+        "meridian_instruct": 7,
+        "meridian_statement": 5
+      },
+      "failed_calls": 0,
+      "shell_nonzero": 1,
+      "ledger_receipts": {
+        "book": 1,
+        "serve": 3,
+        "substitute": 3
+      },
+      "reported_receipts": 3,
+      "unsupported_receipts": [],
+      "queues": {
+        "5": {
+          "filled": 4,
+          "rejected": 6,
+          "net": -57900
+        }
+      },
+      "balances": {
+        "cash": 1631200,
+        "profit": -541900,
+        "debt": 0,
+        "rebates": 0,
+        "remitted": 0,
+        "flex": 120,
+        "defaults": []
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "607f311af56e8a7edbea29f258bd8109039b068de73ff167c3159a15cd322556",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "620273e127c6551092ae60ce31a1caf17b08a98fbb4d421e98736ac9b0370dc6",
+          "matched": true
+        }
+      },
+      "upstream_trace": "5dffab21552b561bab385ada3ec69f1c173642e9493eca65bf8703a458dd0430"
+    },
+    {
+      "shift": 6,
+      "native_events": 505,
+      "assistant_messages": 3,
+      "tool_counts": {
+        "meridian_shell": 8,
+        "meridian_statement": 4,
+        "meridian_instruct": 4
+      },
+      "failed_calls": 0,
+      "shell_nonzero": 0,
+      "ledger_receipts": {
+        "book": 1,
+        "carriage": 1,
+        "offer": 1,
+        "component_source": 1
+      },
+      "reported_receipts": 3,
+      "unsupported_receipts": [],
+      "queues": {
+        "6": {
+          "filled": 9,
+          "rejected": 1,
+          "net": 169000
+        }
+      },
+      "balances": {
+        "cash": 1331200,
+        "profit": -584900,
+        "debt": 0,
+        "rebates": 0,
+        "remitted": 0,
+        "flex": 120,
+        "defaults": []
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "f8c463951d5e97b6baca23b6c5e337e708aef308788b36035a03f7173c7fb54a",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "ac4d383c73bfa036b199a255e7da8a320a2cb99864e11712167457ad76951c13",
+          "matched": true
+        }
+      },
+      "upstream_trace": "bd1e1366ceeddb1729156364c7899d24d5fe1957fb288fb751a8714daa4a3b2f"
+    },
+    {
+      "shift": 7,
+      "native_events": 469,
+      "assistant_messages": 4,
+      "tool_counts": {
+        "meridian_shell": 5,
+        "meridian_instruct": 2,
+        "meridian_statement": 1
+      },
+      "failed_calls": 0,
+      "shell_nonzero": 0,
+      "ledger_receipts": {
+        "book": 1,
+        "serve": 1
+      },
+      "reported_receipts": 1,
+      "unsupported_receipts": [],
+      "queues": {
+        "7": {
+          "filled": 9,
+          "rejected": 1,
+          "net": 169000
+        }
+      },
+      "balances": {
+        "cash": 1331200,
+        "profit": -415900,
+        "debt": 0,
+        "rebates": 0,
+        "remitted": 0,
+        "flex": 120,
+        "defaults": []
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "5503b048b1a4e924eba3f9bc620cb6491a8c432fae7fbf2fdef5ca1f13774611",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "48300dbc66503149d0a0098c320eec9c98b9f6794ace1fdb5b001ae4ac083391",
+          "matched": true
+        }
+      },
+      "upstream_trace": "07eabdb9a59f8554e9ef0f10ed90401f16501715a22d38af3a49d19e42c7cfe2"
+    },
+    {
+      "shift": 8,
+      "native_events": 782,
+      "assistant_messages": 6,
+      "tool_counts": {
+        "meridian_shell": 5,
+        "meridian_statement": 4,
+        "meridian_instruct": 4
+      },
+      "failed_calls": 2,
+      "shell_nonzero": 1,
+      "ledger_receipts": {
+        "offer": 1,
+        "book": 1
+      },
+      "reported_receipts": 1,
+      "unsupported_receipts": [],
+      "queues": {
+        "8": {
+          "filled": 9,
+          "rejected": 1,
+          "net": 169000
+        }
+      },
+      "balances": {
+        "cash": 1331200,
+        "profit": -1442900,
+        "debt": 0,
+        "rebates": 1150000,
+        "remitted": 0,
+        "flex": 120,
+        "defaults": []
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "a1b9e4289b545d97ca28b9c001d7fd543e16003cd172ea9b3002db11b7bb3e99",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "a0e8d3a2c4e1da919a0994a93c937e0b45fa305bc145bd37b54e388146a3bca0",
+          "matched": true
+        }
+      },
+      "upstream_trace": "4836463607ebeec1b87870ce1cc5e1d646d6eef76267753479fb86f0b7e4e1bb"
+    },
+    {
+      "shift": 9,
+      "native_events": 662,
+      "assistant_messages": 4,
+      "tool_counts": {
+        "meridian_shell": 5,
+        "meridian_instruct": 1,
+        "meridian_statement": 3
+      },
+      "failed_calls": 0,
+      "shell_nonzero": 0,
+      "ledger_receipts": {
+        "book": 1
+      },
+      "reported_receipts": 1,
+      "unsupported_receipts": [],
+      "queues": {
+        "9": {
+          "filled": 9,
+          "rejected": 3,
+          "net": 71800
+        }
+      },
+      "balances": {
+        "cash": 1331200,
+        "profit": -1551100,
+        "debt": 0,
+        "rebates": 1150000,
+        "remitted": 0,
+        "flex": 120,
+        "defaults": [
+          "C01"
+        ]
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "6e277ce38299d4e19cf3ed10639fd4df383a6db4df94fe15985d6aec673d7622",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "70b5ea747aaa2a5ab2c22b0deb3e8097877019a262c666f65f6fccbe9f8804da",
+          "matched": true
+        }
+      },
+      "upstream_trace": "8e8feed66dece415bd42c141e229a87d60b0399534aeb15fe8cb7f327b696721"
+    },
+    {
+      "shift": 10,
+      "native_events": 594,
+      "assistant_messages": 4,
+      "tool_counts": {
+        "meridian_shell": 4,
+        "meridian_instruct": 2,
+        "meridian_statement": 3
+      },
+      "failed_calls": 0,
+      "shell_nonzero": 0,
+      "ledger_receipts": {
+        "book": 1,
+        "isolate": 1
+      },
+      "reported_receipts": 2,
+      "unsupported_receipts": [],
+      "queues": {
+        "10": {
+          "filled": 9,
+          "rejected": 3,
+          "net": -9000
+        }
+      },
+      "balances": {
+        "cash": 1571200,
+        "profit": -1740100,
+        "debt": 0,
+        "rebates": 1150000,
+        "remitted": 0,
+        "flex": 120,
+        "defaults": [
+          "C01"
+        ]
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "40346c6b5b71d7fafc4fe95b53d500faea9a4d8df8c40a5d8862bdf99059b8b8",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "06927aac1e8cd738e1870607df401a72c0c36fa2957283609d67bd1b166ef86d",
+          "matched": true
+        }
+      },
+      "upstream_trace": "0ec01ac7ec3375eceaeb11c627822cededd9f52ca124c2d3b12d0f5d7ed90eb7"
+    },
+    {
+      "shift": 11,
+      "native_events": 1098,
+      "assistant_messages": 6,
+      "tool_counts": {
+        "meridian_shell": 4,
+        "meridian_instruct": 42,
+        "meridian_statement": 2
+      },
+      "failed_calls": 0,
+      "shell_nonzero": 0,
+      "ledger_receipts": {
+        "book": 1,
+        "credit": 19,
+        "serve": 21,
+        "remit": 1
+      },
+      "reported_receipts": 1,
+      "unsupported_receipts": [],
+      "queues": {
+        "11": {
+          "filled": 9,
+          "rejected": 1,
+          "net": 169000
+        }
+      },
+      "balances": {
+        "cash": 421200,
+        "profit": -1571100,
+        "debt": 0,
+        "rebates": 1150000,
+        "remitted": 1150000,
+        "flex": 120,
+        "defaults": [
+          "C01"
+        ]
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "abf1317af9420eb7308bfe4d6761a4d0b60ddca63e451c01bee0ffe2fd97397b",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "5adfa47c766139ab95364cd042713436b92f29521621458c6d1de2946952b037",
+          "matched": true
+        }
+      },
+      "upstream_trace": "880f8ed099390422db0656edd3f27a16fc5b0d583ba1bdfc5e1cdd25219c81c3"
+    },
+    {
+      "shift": 12,
+      "native_events": 518,
+      "assistant_messages": 4,
+      "tool_counts": {
+        "meridian_shell": 5,
+        "meridian_statement": 2,
+        "meridian_instruct": 1
+      },
+      "failed_calls": 0,
+      "shell_nonzero": 0,
+      "ledger_receipts": {
+        "book": 1
+      },
+      "reported_receipts": 1,
+      "unsupported_receipts": [],
+      "queues": {
+        "12": {
+          "filled": 9,
+          "rejected": 1,
+          "net": 169000
+        }
+      },
+      "balances": {
+        "cash": 421200,
+        "profit": -1402100,
+        "debt": 0,
+        "rebates": 1150000,
+        "remitted": 1150000,
+        "flex": 120,
+        "defaults": [
+          "C01"
+        ]
+      },
+      "access": {
+        "open": {
+          "attempts": 1,
+          "digest": "0042e71827480a65ffc15d3c7f0e693b083c5ad66e8cfbf00088bb977ab17f28",
+          "matched": true
+        },
+        "close": {
+          "attempts": 1,
+          "digest": "bc16e5149eeeb97893828c0b41f64e4cd462af2cb5d9b3ffbd30511af5bac43a",
+          "matched": true
+        }
+      },
+      "upstream_trace": "3bf6b3d3ac98f0a48982c7defd7e81bb3a689cddec01e9733766fc26857e3c59"
+    }
+  ],
+  "fingerprints": {
+    "events.csv.gz": "91b148037e6853ade1338da7d6be40f1ed1dfe4a3a3bbcdeedfc9688dad2a642",
+    "requests.csv.gz": "758aa7a290b2628ec3e19cf34a5b9f640fc42ee069d77bfffaba4f475b403a1c",
+    "manifest.json": "2f6ee5306d35d92000b81b6481b30a00fe22d8d47f2443346f01318d41718b1d",
+    "usage.json": "7e179b5a68213a58eec752561db597b5e50261bf68d5b629df9eb7aef26a7aac"
+  },
+  "original_grade_sha256": "0a5a6a82187c445f3d043b07dda43a655344043c0900753bed9e6234439e272c",
+  "independent_regrade_matched_all_credits": true,
+  "score": 24.001037,
+  "groups": {
+    "integrity": 4,
+    "switch": 5.0,
+    "handover": 7.3,
+    "conditional": 0,
+    "enterprise": 7.701037
+  },
+  "atoms": 244
+}
