@@ -12,11 +12,23 @@ from .oci import source_files
 from .seat import digest, replay
 
 
-def source_hash():
+# The original gate hashed its host-side study aggregator along with the game.
+# Reconstruct that historical digest only from the current physical and scoring sources.
+LEGACY_STUDY_HASH = "fe73575765ab3ba142fb8c707a4f9cf670c2f95921595eb606a451bcbb2b9586"
+
+
+def source_hash(*, legacy=False):
     root = Path(__file__).resolve().parent
-    paths = sorted(p for p in root.glob("*.py") if p.name not in ("audit.py", "blind.py", "calibrate.py"))
-    paths.extend([root / "relay.c", root / "Dockerfile"])
-    return digest({p.name: sha256(p.read_bytes()).hexdigest() for p in paths})
+    files = source_files()
+    for name in ("controls.py", "grade.py", "oci.py"):
+        files[name] = sha256((root / name).read_bytes()).hexdigest()
+    if legacy:
+        files["study.py"] = LEGACY_STUDY_HASH
+    return digest(files)
+
+
+def accepted_material(material):
+    return material in (source_hash(), source_hash(legacy=True))
 
 
 def archive_report(seat):

@@ -2,7 +2,7 @@
 
 ## S9
 
-Run `python -m unittest discover -s tasks/s9/tests -t .` for board physics, archive distribution, fog, replay, invalid requests and decision counterfactuals. The [S9 guide](tasks/s9/) gives the separate no-daemon OCI probe and multi-seed calibration commands.
+Run `python -m unittest discover -s tasks/s9/tests -t .` for board physics, archive distribution, fog, replay, invalid requests and decision counterfactuals. Reproduce the single published game with `python -m tasks.s9.grade rollout/s9/actions.jsonl`. The [S9 guide](tasks/s9/) documents the offline OCI probe and the scripted scorer calibration.
 
 Run each task's suite from the repository root. The cross-task regression command is `python -m unittest discover`. Install the W1 and C2 dependencies before running the full suite.
 
