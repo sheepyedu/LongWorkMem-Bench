@@ -669,6 +669,20 @@ def audit(run, dest):
             narrative_receipts=narrative_flags,
         ),
     )
+    history_path = trace / "native-session.jsonl"
+    internal = Counter()
+    session_ids = set()
+    if history_path.is_file():
+        for line in history_path.open("rb"):
+            item = json.loads(line)
+            safe_public(item)
+            internal[item.get("type", "unknown")] += 1
+            if item.get("sessionId"):
+                session_ids.add(item["sessionId"])
+        require(
+            session_ids == {env["thread"]},
+            "Native persistence file belongs to a different session",
+        )
     cash = inspect_cash(acts, posts, dest)
     out = dict(
         model=MODEL,
@@ -681,6 +695,8 @@ def audit(run, dest):
         maxima=g["maxima"],
         checks=len(g["checks"]),
         native_events=event_count,
+        native_persistence_records=sum(internal.values()),
+        native_persistence_types=dict(internal),
         tool_calls=dict(all_calls),
         host_calls=len(journal),
         requests=next_n - 1,
