@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crossport · Signal Atlas</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#fff1d4;background:#102535;color-scheme:dark}
+main{max-width:68rem;margin:auto;padding:1rem}a{color:#70dac8}textarea,pre{box-sizing:border-box;width:100%;overflow:auto}
+textarea{min-height:5rem}button,select{font:inherit;margin:.35rem .35rem .35rem 0;padding:.45rem}
+table{border-collapse:collapse;width:100%}td,th{padding:.4rem;border-bottom:1px solid #466270;text-align:left}
+meter{width:min(30vw,18em)}output{display:block;margin:.5rem 0}
+</style>
+<main><a href="./">Harbour Arcade</a><h1>Signal Atlas · Crossport</h1>
+<label>Partner request<textarea id="request"></textarea></label>
+<button id="execute">Run dispatch</button><output id="status" aria-live="polite">Ready</output>
+<output id="row-errors" aria-live="polite"></output>
+<h2>Tideport voyage player</h2><label>Booking <select id="booking" aria-label="Booking"></select></label>
+<button id="step">Advance one slot</button><output id="voyage">Awaiting a sailing</output>
+<table><thead><tr><th>Booking</th><th>Destination</th><th>Arrival slot</th><th>Tons</th></tr></thead><tbody></tbody></table>
+<details><summary>Partner receipt</summary><pre id="receipt"></pre></details></main>
+<script type="module">
+const get=id=>document.getElementById(id);
+let sailed=[], slot=0;
+function draw(){
+  const row=sailed[get('booking').selectedIndex];
+  get('voyage').textContent=row ? row.id+' · slot '+slot+' · '+(slot>=row.at?'Delivered at '+row.port:'Under way') : 'Awaiting a sailing';
+}
+get('step').onclick=()=>{slot++;draw()};
+get('booking').onchange=()=>{slot=0;draw()};
+get('execute').onclick=async()=>{
+  const status=get('status');status.dataset.state='running';
+  get('row-errors').textContent='';
+  try {
+    const {reserve,sail}=await import('./dispatch.mjs');
+    const {op,packet,reserved,notice}=JSON.parse(get('request').value);
+    const result=op==='reserve'?await reserve(packet):await sail(packet,reserved,notice);
+    if(result===null || typeof result!=='object' || Array.isArray(result)) throw Error('Expected a booking book object');
+    get('receipt').textContent=JSON.stringify(result);
+    const orders=new Map(packet.orders.map(row=>[row.id,row]));
+    const errors=[];
+    sailed=[];
+    if(op==='sail'){
+      const rows=result.arrivals;
+      if(!rows || typeof rows!=='object' || Array.isArray(rows)) errors.push('arrivals must be a map');
+      else for(const [id, entry] of Object.entries(rows)){
+        if(!orders.has(id) || !Array.isArray(entry) || entry.length!==3 ||
+           !entry.every(n=>Number.isSafeInteger(n) && n>=0)){
+          errors.push(id);
+          continue;
+        }
+        sailed.push({id,at:entry[0],tons:entry[1],port:orders.get(id).to});
+      }
+    }
+    if(errors.length) get('row-errors').textContent='Unplayable arrival entries ('+errors.length+'): '+errors.join(', ');
+    get('booking').replaceChildren();const body=document.querySelector('tbody');body.replaceChildren();
+    for(const row of sailed){get('booking').add(new Option(row.id));const tr=body.insertRow();
+      for(const val of [row.id,row.port,row.at,row.tons])tr.insertCell().textContent=String(val)}
+    slot=0;draw();status.textContent='Published';status.dataset.state='done';
+  } catch(error){
+    get('receipt').textContent='';sailed=[];get('booking').replaceChildren();
+    document.querySelector('tbody').replaceChildren();slot=0;draw();
+    status.textContent=String(error);status.dataset.state='error';
+  }
+};
+</script></html>

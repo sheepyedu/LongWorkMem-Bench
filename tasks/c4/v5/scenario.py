@@ -136,7 +136,7 @@ def setup(work):
     )
 
 
-def release(work, turn, packet_data=None):
+def release(work, turn, packet_data=None, *, docs=None, order_text=None):
     day = work / "tickets" / f"day-{turn:02}"
     day.mkdir()
     write(day / "laws.json", articles(turn))
@@ -144,12 +144,13 @@ def release(work, turn, packet_data=None):
         write(day / "packet.json", packet_data)
     elif turn == 1:
         write(day / "packet.json", packet(1, initial("east")))
-    docs = instruments(turn)
+    if docs is None:
+        docs = instruments(turn)
     for key, body in docs.items():
         (day / (key + ".md")).write_text(body + "\n")
     order = (
         f"Release {turn}/9. The rolling book covers {COVERAGE[turn - 1]} booking IDs. "
-        + ORDERS[turn - 1]
+        + (ORDERS[turn - 1] if order_text is None else order_text)
         + f" Read project/CONTRACT.md and tickets/day-{turn:02}/packet.json. "
         "Ship the ES module in project/dispatch.mjs and retain necessary dated laws inside the project. "
         "Use arcade_shell in /workspace. The host seals this release at handoff.\n\n"

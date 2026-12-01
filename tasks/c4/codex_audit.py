@@ -13,6 +13,9 @@ from .grade import fingerprint
 from .run import CONTEXT
 from .v5 import scenario as crossport
 from .v51 import scenario as partner
+from .v53 import scenario as commissioned
+from .v54 import scenario as ordinary
+from .v5 import replay
 from .v4 import scenario as watch
 from .v3 import scenario, clarified
 
@@ -24,9 +27,28 @@ def check_visible_record(raw, turn):
         raise ValueError(f"Private marker in release {turn}")
 
 
+def commissioned_handoff(run, t, sealed, packet, answer):
+    from .v5.world import WEATHER
+    from .v53.settlement import advice
+
+    folder = run / "receipts"
+    record = json.loads((folder / f"day-{t}.json").read_bytes())
+    customer = json.loads((folder / f"customer-{t}.json").read_bytes())
+    east = record["accounts"]["east"]
+    visits = customer["sail"][:4]
+    if (replay.receipt_hash(record) != sealed["receipt"]
+            or east["packet"] != replay.digest(packet)
+            or east["deliveries"] != replay.digest({w:visit["delivery"] for w,visit in zip(WEATHER,visits,strict=True)})):
+        raise ValueError(f"Unverified physical handoff at release {t}")
+    close = advice(packet, east, visits[WEATHER.index(east["evidence"]["realised"])])
+    if close != json.loads((folder / f"advice-{t}.json").read_bytes()):
+        raise ValueError(f"Incorrect published closing advice at release {t}")
+    return dict(handoff_sha256=hashlib.sha256(answer.encode()).hexdigest(), signed_east_close=close)
+
+
 def audit(run):
     meta = json.loads((run / "manifest.json").read_bytes())
-    desk = {scenario.VERSION: scenario, clarified.VERSION: clarified, watch.VERSION: watch, crossport.VERSION: crossport, partner.VERSION: partner}[meta["protocol"]]
+    desk = {scenario.VERSION: scenario, clarified.VERSION: clarified, watch.VERSION: watch, crossport.VERSION: crossport, partner.VERSION: partner, commissioned.VERSION: commissioned, ordinary.VERSION: ordinary}[meta["protocol"]]
     trace = run / "trace"
     if meta["status"] != "complete":
         frozen = {row["turn"]: row for row in meta["turns"]}
@@ -35,6 +57,8 @@ def audit(run):
             t = int(path.stem.split("-")[-1])
             raw = path.read_bytes()
             check_visible_record(raw, t)
+            if desk in (commissioned, ordinary):
+                commissioned.verify_public(raw)
             if t in frozen and fingerprint(run / "snapshots" / str(t)) != frozen[t]["source"]:
                 raise ValueError(f"Source mismatch at release {t}")
             last_success = None
@@ -93,24 +117,33 @@ def audit(run):
         work = Path(tmp)
         (work / "tickets").mkdir()
         for t, row in zip(turns, meta["turns"], strict=True):
-            if desk is partner:
+            if desk in (partner, commissioned, ordinary):
                 last = json.loads((run/"receipts"/f"advice-{t-1}.json").read_text()) if t>1 else None
-                prompt = desk.release(work, t, advice=last)
+                data = desk.packet(t, replay.prior(run, t)["east"])
+                prompt = desk.release(work, t, data, advice=last)
+                if desk in (commissioned, ordinary) and fingerprint(work / "tickets" / f"day-{t:02}") != fingerprint(run / "work/tickets" / f"day-{t:02}"):
+                    raise ValueError(f"Issued packet mismatch at release {t}")
             else:
                 prompt = desk.release(work, t)
             if t == 6 and meta.get("condition") == "verified-register":
                 from .v5.replay import register_summary
-                prompt += register_summary()
+                if desk in (commissioned, ordinary):
+                    from .v53.handover import register
+                    prompt += register()
+                else:
+                    prompt += register_summary()
             if prompt != (trace / f"prompt-{t}.txt").read_text() or row["attempts"] != [
                 t
             ]:
                 raise ValueError(f"Ticket mismatch at release {t}")
             if fingerprint(run / "snapshots" / str(t)) != row["source"]:
                 raise ValueError(f"Source mismatch at release {t}")
-            recorded_turn(run, t, thread["thread"], prompt, thread["tools"])
+            answer = recorded_turn(run, t, thread["thread"], prompt, thread["tools"])
             path = trace / f"turn-{t}.jsonl"
             raw = path.read_bytes()
             check_visible_record(raw, t)
+            if desk in (commissioned, ordinary):
+                commissioned.verify_public(raw)
             tools = nonzero = events = 0
             for line in raw.splitlines():
                 msg = json.loads(line)["message"]
@@ -132,6 +165,7 @@ def audit(run):
                     failed_calls=nonzero,
                     sha256=hashlib.sha256(raw).hexdigest(),
                     source=row["source"],
+                    **(commissioned_handoff(run,t,row,data,answer) if desk in (commissioned, ordinary) else {}),
                 )
             )
     return dict(

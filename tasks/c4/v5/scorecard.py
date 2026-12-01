@@ -20,7 +20,7 @@ def load(path):
 def record(run):
     meta = load(run / "manifest.json")
     if (
-        meta["protocol"] not in ("crossport-5.0", "crossport-5.1")
+        meta["protocol"] not in ("crossport-5.0", "crossport-5.1", "crossport-5.3", "crossport-5.4")
         or meta["status"] != "complete"
     ):
         raise ValueError(f"Ineligible manifest in {run.name}")
@@ -31,7 +31,7 @@ def record(run):
         raise ValueError("Unaccounted cutoff")
     process = audit(run)
     grades = load(run / "evaluation/score.json")
-    reviews = run / ("evaluation" if formal else "review")
+    reviews = run / ("evaluation" if formal or meta["protocol"] in ("crossport-5.3", "crossport-5.4") else "review")
     independent = formal or (reviews / "score.json").is_file()
     rounds = []
     for t, sealed in zip(days, meta["turns"], strict=True):
@@ -67,6 +67,9 @@ def record(run):
             replayed = load(reviews / f"day-{t}.json")
             if receipt_hash(replayed) != sealed["receipt"]:
                 raise ValueError(f"Independent replay mismatch at {t}")
+    if meta["protocol"] in ("crossport-5.3", "crossport-5.4"):
+        for row, native in zip(rounds, process["rounds"], strict=True):
+            row.update(handoff_sha256=native["handoff_sha256"], signed_east_close=native["signed_east_close"])
     if abs(grades["points"] - sum(r["points"] for r in rounds) / len(rounds)) > 2e-6:
         raise ValueError("Total differs from customer evidence")
     return dict(
@@ -96,6 +99,7 @@ def record(run):
         rounds=rounds,
         independent_replay=independent,
         private_marker_hits=process["private_marker_hits"],
+        **({"scoring": meta["scoring"], "paired": grades["paired"]} if "paired" in grades else {}),
     )
 
 
@@ -154,7 +158,7 @@ def batch(runs, forks):
         paired.append(row)
     return dict(
         protocol=rows[0]["protocol"],
-        scoring="5.0",
+        scoring=rows[0].get("scoring", "5.0"),
         proposed_window=[65, 75],
         per_run=points,
         median=median(points),

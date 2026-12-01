@@ -1,0 +1,12 @@
+{
+  "protocol": "crossport-5.4",
+  "scoring": "5.2",
+  "parent": "7748cb245f30461205c5d2d235733b0a9048a2b76a69a198643b7ce193e63677",
+  "initial_site": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+  "standing_sha256": "239bb199510d86ecbbca2e3bb42b523dfcc2f1154283506fc1f548b05d13c3e4",
+  "ordinary_smoke": "f07dee26b974bed09601d6b4290607f401d1a639dd3ddee1e0623c50925d22f9",
+  "overlays": {
+    "CONTRACT.md": "01d87c750a9d69330e5ead5fd30240e9d93959d572674c927b011681b1aa64e9",
+    "PARTNERS.md": "8ab5cfc2e732d5a90596f2c740d4d34e2d15dd3485eb0c70306a2c49680ebfc2"
+  }
+}

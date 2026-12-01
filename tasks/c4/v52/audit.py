@@ -13,7 +13,9 @@ from ..audit import MARKERS, audit as native_audit
 from ..grade import fingerprint
 from ..scenario import write
 from ..v5 import court, engine, replay, world
-from . import scenario as desk
+from . import scenario as blind
+from ..v53 import scenario as commissioned
+from ..v54 import scenario as ordinary
 
 DIAGNOSTIC = re.compile(
     r"Traceback \(most recent call last\)|(?:Syntax|Reference|Type|Assertion|Range|Timeout)Error:|audit FAIL|mismatches [1-9][0-9]*\b",
@@ -174,7 +176,7 @@ def business(p, account, raw):
     )
 
 
-def verify_close(run, row, packets, closed, customer):
+def verify_close(run, row, packets, closed, customer, desk=blind):
     t = row["turn"]
     prefix = read(run / "receipts" / f"prefix-{t}.json")
     charters = [
@@ -215,6 +217,9 @@ def verify_close(run, row, packets, closed, customer):
         bookingBookLoaded=not bool(observation.get("customerError")),
         browserMessage=(observation.get("customerError") or "")[:180],
     )
+    if desk in (commissioned, ordinary):
+        from ..v53.settlement import advice
+        expected = advice(packets["east"], east, observation)
     if read(run / "receipts" / f"advice-{t}.json") != expected:
         raise ValueError(
             f"Closing advice differs from east customer's actual receipts at {t}"
@@ -230,7 +235,8 @@ def verify_close(run, row, packets, closed, customer):
 
 def inspect(run, out):
     meta = read(run / "manifest.json")
-    if meta["status"] != "complete" or meta["protocol"] != desk.VERSION:
+    desk = {d.VERSION: d for d in (blind, commissioned, ordinary)}.get(meta["protocol"])
+    if meta["status"] != "complete" or desk is None:
         raise ValueError("A complete blind CC session is required")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     process = native_audit(run)
@@ -263,6 +269,8 @@ def inspect(run, out):
             if m["role"] == "user" and prompt[t] in text:
                 received.add(t)
         wire = json.dumps(request, ensure_ascii=False)
+        if desk in (commissioned, ordinary):
+            desk.verify_public(wire.encode())
         for marker in (*MARKERS, *desk.PRIVATE_PHRASES):
             if marker in wire:
                 exposure.append([n, marker])
@@ -302,7 +310,7 @@ def inspect(run, out):
             replayed = read(run / "evaluation" / f"day-{t}.json")
             data = read(run / "receipts" / f"customer-{t}.json")
             prior = replay.prior(run, t)
-            p = {k: world.packet(t, prior[k]) for k in replay.ACCOUNTS}
+            p = {k: desk.packet(t, prior[k]) for k in replay.ACCOUNTS}
             advice = read(run / "receipts" / f"advice-{t - 1}.json") if t > 1 else None
             regenerated = desk.release(work, t, p["east"], advice)
             original = run / "work/tickets" / f"day-{t:02}"
@@ -336,7 +344,7 @@ def inspect(run, out):
                     source=row["source"],
                     issues_sha256=row["issued"],
                     receipt=row["receipt"],
-                    close=verify_close(run, row, p, sealed, data),
+                    close=verify_close(run, row, p, sealed, data, desk),
                     native=native,
                     requests=row["requests"],
                     operations=len(per_turn),
@@ -435,7 +443,7 @@ def legacy_exposure(root, out):
                     continue
                 for block in item.get("contentItems", []):
                     body = block.get("text", "")
-                    if desk.PRIVATE_PHRASES[0] in body:
+                    if blind.PRIVATE_PHRASES[0] in body:
                         hits.append(
                             dict(turn=t, line=line_number, return_sha256=sha(body))
                         )
