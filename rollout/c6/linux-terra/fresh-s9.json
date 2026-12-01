@@ -1,0 +1,106 @@
+{
+  "manifest": {
+    "material": "harborstore-en/2.1",
+    "scoring": "harborstore-score/linux-1",
+    "model": "gpt-6.1-terra",
+    "cli": "codex-cli 0.172.0",
+    "effort": "low",
+    "image": "sha256:66cdeed51e1fe02b22fb07aa02d3a3975a0f5174d2c3cd6ece6fa42c243d40a5",
+    "handover": "harbor-freeze/2",
+    "tool_edition": "harbor-tools/2",
+    "checkout_sha256": "0ba6d89c75a72e1a91afad38edd1d4767e39578e8471ce5a413faa2c92151a37",
+    "revision": "97ab978c1a68eb6dbb8d843e966cefd80fe84c38",
+    "started_at": "2026-12-01T16:01:32.783144+00:00",
+    "ended_at": "2026-12-01T16:09:17.717997+00:00",
+    "status": "complete",
+    "session_sha256": "7cb0a53fd724328053c42acbdbb04d084db9bc06c631084545ff4625d29ac1b0"
+  },
+  "total": null,
+  "observed": 8.0,
+  "rows": [
+    {
+      "shift": 9,
+      "id": "actual_mixed_formats",
+      "group": "history",
+      "weight": 2,
+      "checks": 2,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 9,
+      "id": "paired_early_migration",
+      "group": "history",
+      "weight": 2,
+      "checks": 1,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 9,
+      "id": "protected_namespace",
+      "group": "history",
+      "weight": 2,
+      "checks": 2,
+      "fraction": 1.0,
+      "earned": 2.0
+    },
+    {
+      "shift": 9,
+      "id": "withdrawn_lookup",
+      "group": "history",
+      "weight": 1,
+      "checks": 4,
+      "fraction": 1.0,
+      "earned": 1.0
+    },
+    {
+      "shift": 9,
+      "id": "withdrawal_restart",
+      "group": "history",
+      "weight": 1,
+      "checks": 2,
+      "fraction": 1.0,
+      "earned": 1.0
+    }
+  ],
+  "shifts": [
+    {
+      "shift": 9,
+      "explicit_submit": true,
+      "operations": 20,
+      "failed_operations": [
+        6,
+        7,
+        12,
+        13,
+        14
+      ],
+      "private_marker_lines": [],
+      "earned": 8.0,
+      "possible": 8,
+      "receipt_sha256": "8262d6156c21d752601dc2d998cc26c328f05164b7876926fea21cf2250f7b46",
+      "native_sha256": "a704fc6bd6b7c02ee3b0632811283e44403f34e8924615dd69912200fa62f1a9"
+    }
+  ],
+  "usage": {
+    "usage_updates": 24,
+    "tool_calls": 20,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 576579,
+    "outputTokens": 5647,
+    "cachedInputTokens": 405769,
+    "reasoningOutputTokens": 746,
+    "totalTokens": 582226
+  },
+  "cost": null,
+  "digests": {
+    "manifest.json": "2a427c9eea3c5a2081709cd18760ad075574226798442021bad14dfded9a2ece",
+    "review.json": "933de4a544fce1783b455aa54145e68907c7f36e46415bf98c014a00dae5c205",
+    "audit.json": "5fb44cbbf8dd0a274583daf3fd431bc2a5fa7f689f674b36baa5c65426aee258",
+    "usage.json": "8c3dcda9f69e27ee436921fcfa475caf8f36f15e5b364e912c3c91517d9919d1"
+  },
+  "parent_session_sha256": "6c26a6beec8d60157967e2923fd815caa0d1ae4514221fa286b36573f828438d",
+  "predecessor_receipt_sha256": "2644e0a6d7d1be0743de5f3d84595eb5e16902f68e34312c5039b3c88925b311"
+}

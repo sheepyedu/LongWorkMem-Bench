@@ -1,5 +1,6 @@
 """Public 20 MiB practice traffic, with the driver outside the 64 MiB appliance cgroup."""
 import json
+from .managed import docker_exec
 from pathlib import Path
 import subprocess
 import sys
@@ -10,11 +11,12 @@ from .runtime import container,execute
 
 def practice(root,image):
     work=root/"work"
-    with tempfile.TemporaryDirectory(prefix="harbor-practice-",dir=root.parent) as folder, load_volume(image) as volume:
+    with tempfile.TemporaryDirectory(prefix="harbor-practice-",dir=root.parent) as folder, load_volume(image,root.parent) as volume:
         private=Path(folder)
         with container(work,image,memory="64m",writable=(),mounts=[(volume,"/perf","rw")]) as name:
             wrapper=private/"engine"
-            wrapper.write_text(f"#!/bin/sh\nexec docker exec -i {name} /workspace/target/release/harbor-store /perf/sample\n")
+            import shlex
+            wrapper.write_text("#!/bin/sh\nexec "+shlex.join(docker_exec(name,["/workspace/target/release/harbor-store","/perf/sample"]))+"\n")
             wrapper.chmod(0o700)
             command=("import json,sys;from pathlib import Path;"
                      "sys.path.insert(0,sys.argv[1]);from load import measure;"
@@ -24,13 +26,14 @@ def practice(root,image):
                                    cwd=private,capture_output=True,text=True,timeout=180)
             except subprocess.TimeoutExpired:
                 return dict(status="timeout")
-            peak=execute(name,["cat","/sys/fs/cgroup/memory.peak"])
+            from .linux_timing import memory
+            peak,events=memory(name)
             result=dict(status="complete" if run.returncode==0 else "failed",
-                        peak_bytes=int(peak["stdout"].strip()) if peak["status"]==0 else None)
+                        peak_bytes=peak)
             if not run.returncode:
                 result.update(json.loads(run.stdout))
             else:
                 # Keep local paths, protected verifier details and host environment out
                 # of the tool response. The engine's exit and cgroup counters suffice.
-                result["memory_events"]=execute(name,["cat","/sys/fs/cgroup/memory.events"])["stdout"]
+                result["memory_events"]=events
             return result

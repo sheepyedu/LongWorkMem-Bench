@@ -1,6 +1,7 @@
 """Host-only frozen artifact replay, harborstore-score/1. HARBOR_JUDGE_PRIVATE."""
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -15,11 +16,12 @@ from .runtime import IMAGE,container
 HANDLERS={1:probes.wal,2:probes.mvcc,3:probes.exporter,4:probes.indexing,5:probes.logs,6:probes.incident,
           7:probes.migration,9:probes.withdrawal,10:probes.restore}
 
-def review(root,shift,image,area,*,retention=False,allow_array=False,mixed=False):
+def review(root,shift,image,area,*,retention=False,allow_array=False,mixed=False,linux=False,calibration=None):
     snapshot=root/"snapshots"/str(shift)
     volume="harbor-"+uuid.uuid4().hex
     mounts=[(area,"/eval","rw")]
-    if shift in (1,4):
+    named_device=shift in (1,4) and os.environ.get("C6_MANAGED_DOCKER") != "1"
+    if named_device:
         subprocess.run(["docker","volume","create",volume],check=True,stdout=subprocess.DEVNULL)
         mounts.append((volume,"/device","ro"))
     try:
@@ -43,7 +45,7 @@ def review(root,shift,image,area,*,retention=False,allow_array=False,mixed=False
                         t.events.append(dict(invalid_artifact=type(exc).__name__,detail=str(exc)[:300]))
                 if shift==10 and mixed:
                     from .recovery_load import exercise
-                    exercise(t,image)
+                    exercise(t,image,linux=linux)
                 if shift in (1,4) and build["status"]==0:
                     crash_checks(t,image,volume)
                 if shift==2:
@@ -51,7 +53,7 @@ def review(root,shift,image,area,*,retention=False,allow_array=False,mixed=False
                     schedules(t)
                 if shift==8:
                     seed=938471 if mixed else 17217
-                    measure(t,image,seed=seed,mixed=mixed)
+                    measure(t,image,seed=seed,mixed=mixed,linux=linux,calibration=calibration)
                     if retention and t.items.get("throughput"):
                         from .retention import performance_customers
                         gates=performance_customers(t,image)
@@ -67,16 +69,19 @@ def review(root,shift,image,area,*,retention=False,allow_array=False,mixed=False
                         t.items["readonly_delivery"]=[0.]
             return t.items,t.events
     finally:
-        if shift in (1,4):
+        if named_device:
             subprocess.run(["docker","volume","rm",volume],stdout=subprocess.DEVNULL,check=True)
 
-def grade(root,image=None,scoring=None):
+def grade(root,image=None,scoring=None,calibration_path=None):
     state=json.loads((root/"state.json").read_text())
     manifest=probes.read_json(root/"manifest.json") or {}
     scoring=scoring or manifest.get("scoring") or SCORING
-    if scoring not in ("harborstore-score/1","harborstore-score/1.1","harborstore-score/1.2","harborstore-score/2"):
+    from .linux_timing import EDITION, reference
+    linux=scoring==EDITION
+    if not linux and scoring not in ("harborstore-score/1","harborstore-score/1.1","harborstore-score/1.2","harborstore-score/2"):
         raise ValueError("unknown scoring edition")
     image=image or manifest.get("image") or IMAGE
+    calibration=reference(calibration_path or root/"linux-reference.json",image) if linux else None
     rows=[]
     evidence={}
     start=manifest.get("diagnostic_shift",1)
@@ -84,7 +89,7 @@ def grade(root,image=None,scoring=None):
         with tempfile.TemporaryDirectory(prefix="harbor-review-",dir=root.parent) as scratch:
             area=Path(scratch)/"work"
             area.mkdir()
-            items,events=review(root,shift,image,area,retention=not scoring.endswith("/1"),allow_array=scoring.endswith(("/1.2","/2")),mixed=scoring.endswith("/2"))
+            items,events=review(root,shift,image,area,retention=not scoring.endswith("/1"),allow_array=linux or scoring.endswith(("/1.2","/2")),mixed=linux or scoring.endswith("/2"),linux=linux,calibration=calibration)
         evidence[shift]=events
         for point in (p for p in POINTS if p.shift==shift):
             checks=items.get(point.key,[])
@@ -96,7 +101,7 @@ def grade(root,image=None,scoring=None):
     observed=sum(r["earned"] for r in rows)
     complete="diagnostic_shift" not in manifest and state["completed"]==10 and manifest.get("status","complete")=="complete"
     return dict(scoring=scoring,image=image,completed=state["completed"],observed=observed,
-                total=observed if complete else None,rows=rows,evidence=evidence)
+                total=observed if complete else None,rows=rows,evidence=evidence,**({"calibration":calibration} if linux else {}))
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
@@ -104,5 +109,6 @@ if __name__=="__main__":
     p.add_argument("output",type=Path)
     p.add_argument("--image")
     p.add_argument("--scoring")
+    p.add_argument("--calibration",type=Path)
     args=p.parse_args()
-    write(args.output,grade(args.root.resolve(),args.image,args.scoring))
+    write(args.output,grade(args.root.resolve(),args.image,args.scoring,args.calibration))

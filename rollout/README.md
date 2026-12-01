@@ -12,7 +12,7 @@
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
 | [C3](c3/) | [v3.1.1 paired trial](c3/README.md) · Claude Code / DeepSeek 69.65 and Codex / GPT-6.1-terra 87.41 |
 | [C4](c4/) | Crossport native Terra/Codex blind trials, independent browser replays and R5 handovers. Earlier Tideport, Signal Atlas and [Harbor Watch](c4/#harbor-watch-40) releases retain their receipts. |
-| [C6](c6/) | HarborStore · ten frozen storage releases, deterministic crash replay, historical readers and bounded regional workloads. |
+| [C6](c6/) | [Material 2.1 Linux CPU trial](c6/linux-terra/) · Terra / Codex 65/100, matched shift 9 continuous and fresh 8/8 each. |
 | [C7](c7/) | RankLab · DeepSeek 4.1 Flash 70.60 and GPT-6.1 Terra 54.16. Five published releases and 35 final grading receipts per run. |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |

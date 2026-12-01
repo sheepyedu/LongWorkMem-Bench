@@ -1,0 +1,114 @@
+{
+  "calibration": {
+    "edition": "harborstore-score/linux-1",
+    "hardware": {
+      "image": "sha256:66cdeed51e1fe02b22fb07aa02d3a3975a0f5174d2c3cd6ece6fa42c243d40a5",
+      "daemon_sha256": "b805ef2043fa2c81bf63128943e865a890947adf9786ffe475dd94c44ccb4869"
+    },
+    "workload": "complete",
+    "shape": "regional-mixed",
+    "unique_keys": 1131027,
+    "values": 1382400,
+    "mib": 300,
+    "seed": 938471,
+    "seconds": 488.6124021600117,
+    "raw": {
+      "throughput": 91.2154497163264,
+      "p99": 0.05045296999742277,
+      "write_amplification": 10.998841145833333
+    },
+    "peak": 69185536,
+    "kernel_receipts": [
+      {
+        "user_us": 8595906,
+        "system_us": 5420166,
+        "output_blocks": 2336216
+      },
+      {
+        "user_us": 24506838,
+        "system_us": 26071889,
+        "output_blocks": 4421472
+      }
+    ],
+    "operations": 44569
+  },
+  "calibration_sha256": "b6eff7ed19038d3bd742347b9ed66abc73ec2956193568c5469986b0793d2f7f",
+  "reference_total": 99.97220605187874,
+  "reference_repeat": {
+    "workload": "complete",
+    "shape": "regional-mixed",
+    "unique_keys": 1131027,
+    "values": 1382400,
+    "mib": 300,
+    "seed": 938471,
+    "seconds": 482.59456672897795,
+    "raw": {
+      "throughput": 92.35288391680064,
+      "p99": 0.048189834982622415,
+      "write_amplification": 11.041302083333333
+    },
+    "peak": 69201920,
+    "kernel_receipts": [
+      {
+        "user_us": 13243092,
+        "system_us": 10602670,
+        "output_blocks": 2360664
+      },
+      {
+        "user_us": 22853126,
+        "system_us": 24294547,
+        "output_blocks": 4423112
+      }
+    ],
+    "operations": 44569
+  },
+  "reference_grade_sha256": "6562102509b9fab9b76775ca0c55a175268d5b6bd0d32a8c4d6ffaef5e0606ce",
+  "starter_total": 0.0,
+  "starter_grade_sha256": "2ba4a9a452232e7ab14b7616c7af04911e5872688646a1e358eabefc59ea6234",
+  "fault": {
+    "fault": "unsynced-ack",
+    "shift": 1,
+    "leaf": "ack_survives",
+    "passed": 0,
+    "checks": 18
+  },
+  "predecessor": {
+    "rows": {
+      "withdrawn_lookup": 0.5,
+      "withdrawal_restart": 0.0,
+      "protected_namespace": 2.0,
+      "actual_mixed_formats": 1.0,
+      "paired_early_migration": 2.0
+    },
+    "observed": 5.5,
+    "items": {
+      "withdrawn_lookup": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "withdrawal_restart": [
+        false,
+        false
+      ],
+      "protected_namespace": [
+        true,
+        true
+      ],
+      "actual_mixed_formats": [
+        true,
+        false
+      ],
+      "paired_early_migration": [
+        true
+      ]
+    }
+  },
+  "matched": {
+    "files": 2051,
+    "sha256": "35dddec935673db43d5dad738cae3b03eaaf85cfef430733d5d7dbb55cd9d1c5",
+    "same_prompt": true,
+    "same_files": true
+  }
+}

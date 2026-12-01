@@ -17,7 +17,11 @@ Each formal run uses ten English tickets in one Claude Code session. Host receip
 
 The author controls include an unchanged starter, an independent storage implementation, and four single-fault variants. The deterministic byte device models data and directory sync separately. Its power-loss evidence applies to the published device model. The independent S2 → S7 → S4 base-LSN pair changes only the early transaction base and records the resulting old-reader observations. It carries no additional points.
 
-## Uniform-value trial
+## Current Linux CPU trial
+
+Terra / native Codex completed material 2.1 on Linux and scored 65/100. Both matched shift 9 sessions scored 8/8. The same-server reference, diagnostic controls and audited scorecards are in the [Linux trial](linux-terra/).
+
+## Historical uniform-value trial
 
 Claude Code 2.1.314 with DeepSeek 4.1 Flash explicitly submitted all ten shifts. The source revision was `ed5a96fb9a114c954def1acea886411816bc9909`. The host resumed the same native session and workspace after technical interruptions in S9 and S10. The original and 1.1 receipts were 88.2747/100. Review 1.2 awarded all six incident points to the submitted ordered array, giving **94.2747/100**. The deployed primary remained byte-identical across S5 and S6. All three receipts use the same verified performance measurement. See `uniform-scorecard.json` for every leaf, usage, and evidence digests.
 
@@ -44,9 +48,11 @@ The first timed replay lost its process-I/O observation. An external meter shari
 
 The reference implementation completed the 300 MiB regional workload in 828.85 seconds over 1,131,027 distinct keys and 1,382,400 values. It reached 53.77 operations/s with p99 59.12 ms and write amplification 10.7885. Its ten frozen releases earned 65/65 functional points and 88.5678/100 overall. The separate S10 bounded restoration returned the requested values through the old inspector with zero kernel OOM kills. The reference used the 2.0 candidate wording. The 2.1 wording clarifies ordinary S9 writes and uses the same evaluator.
 
-## TODO
+## Trial acceptance
 
-- [ ] Finish the second Claude Code / DeepSeek 4.1 Flash run on material 2.1. Verify all ten frozen handovers and replay them with the host evaluator for score edition 2.
-- [ ] Read the full trajectory shift by shift. Reconcile participant claims with receipts, check for rubric exposure, and investigate ambiguous instructions, scoring errors and valid alternative output formats.
-- [ ] Run S9 in a fresh session from the same frozen S8 state. Compare its customer-visible results with the continuous session on the same probes.
-- [ ] Publish the redacted scorecard and audit findings. Compare the observed score with the 30–70 calibration target. If a revision is needed, version it and validate it in a new run.
+- [x] Complete the requested Terra / native Codex run on material 2.1, freeze all ten handovers and grade on the Linux CPU edition.
+- [x] Reconcile native events and host receipts, audit failed operations and review the observed deductions.
+- [x] Compare a fresh shift 9 from the same shift 8 state and measure the unchanged predecessor on identical probes.
+- [x] Publish the redacted trial scorecards and assess the 30–70 target.
+
+The separate within-model Claude Code / DeepSeek replication on score edition 2 has no result here. The Linux calibration and the Terra comparison use their own receipts.

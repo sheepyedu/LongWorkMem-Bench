@@ -10,7 +10,7 @@ def check(root):
     init(root)
     work=root/"work"
     build(work,IMAGE)
-    (work/"target").mkdir()
+    (work/"target").mkdir(exist_ok=True)
     counts=inventory(work)
     with container(work) as name:
         steps=[

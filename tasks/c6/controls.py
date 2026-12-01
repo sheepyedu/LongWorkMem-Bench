@@ -8,7 +8,7 @@ from .legacy import build
 from .grade import grade
 from .materials import HERE,write
 
-def controls(root,kind,image=IMAGE):
+def controls(root,kind,image=IMAGE,*,calibration=None):
     init(root)
     work=root/"work"
     build(work,image)
@@ -19,7 +19,8 @@ def controls(root,kind,image=IMAGE):
         if kind=="reference":
             prepare(work,shift,image)
         seal(root,shift)
-    result=grade(root,image)
+    from .linux_timing import EDITION
+    result=grade(root,image,scoring=EDITION if calibration else None,calibration_path=calibration)
     write(root/"review.json",result)
     return result
 
@@ -27,5 +28,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
     p.add_argument("kind",choices=["starter","reference"])
+    p.add_argument("--calibration",type=Path,help="Use a measured Linux reference on this server")
     a=p.parse_args()
-    print(controls(a.root.resolve(),a.kind)["total"])
+    print(controls(a.root.resolve(),a.kind,calibration=a.calibration)["total"])

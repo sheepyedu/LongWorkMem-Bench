@@ -1,11 +1,12 @@
 """Network-disabled participant containers. The verifier and credentials stay on the host."""
+from .managed import docker_run, docker_exec
 from contextlib import contextmanager
 import os
 from pathlib import Path
 import subprocess
 import uuid
 
-IMAGE="longworkmem-harbor:1"
+IMAGE=os.environ.get("C6_IMAGE","longworkmem-harbor:1")
 WRITABLE=("services","platform","data","notes","out","scratch","target")
 
 @contextmanager
@@ -23,7 +24,7 @@ def container(work, image=IMAGE, *, memory="800m", writable=WRITABLE, mounts=())
         argv+=["-v",f"{path.resolve()}:/workspace/{namepart}:rw"]
     for source, target, mode in mounts:
         argv+=["-v",f"{source}:{target}:{mode}"]
-    subprocess.run([*argv,image,"sleep","infinity"],check=True,stdout=subprocess.DEVNULL)
+    subprocess.run(docker_run(argv,image,["sleep","infinity"]),check=True,stdout=subprocess.DEVNULL)
     try:
         yield name
     finally:
@@ -33,7 +34,7 @@ def execute(name, argv, *, data=None, timeout=120):
     import tempfile
     with tempfile.TemporaryFile() as out,tempfile.TemporaryFile() as err:
         try:
-            proc=subprocess.run(["docker","exec","-i",name,"timeout","--kill-after=2",str(timeout),*argv],input=data,
+            proc=subprocess.run(docker_exec(name,["timeout","--kill-after=2",str(timeout),*argv]),input=data,
                                 stdin=subprocess.DEVNULL if data is None else None,
                                 stdout=out,stderr=err,timeout=timeout+5)
             status=proc.returncode

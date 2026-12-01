@@ -70,3 +70,7 @@ Edition 2 retains the 44 leaves and the curve anchors. A regional workload alter
 The mixed regional judge uses a separate fixed traffic seed from the public practice client. Each successful measurement records the actual private seed for offline replay of the same load.
 
 The regional S10 historical-query leaf also restores a nonterminal cutoff on an 80 MiB logical suffix containing repeated updates and a torn final frame. The restorer has a 64 MiB cgroup and 180 seconds. The installed old inspector independently checks the requested marker and a protected S4 base value, outside the recovery cgroup.
+
+## Linux CPU edition
+
+`harborstore-score/linux-1` retains the regional workload, weights and historical correctness gates. On the grading daemon, a fresh independent reference sets the full-credit anchor for each of throughput, reciprocal p99 latency and reciprocal write amplification. One quarter of the reference rate earns zero, half earns half credit, with log interpolation between the bounds. Linux wait4 supplies user/system CPU time and 512-byte output blocks for each completed engine lifetime and its waited-for children. Throughput and latency still use the driver's monotonic clock. The meter runs with the engine's memory limit. Peaks and OOM counters are read from the cgroup v1 or v2 files present on the node. The fresh machine calibration supplies the only performance anchors for this edition.
