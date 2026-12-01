@@ -165,6 +165,60 @@ def business(p, account, raw):
     )
 
 
+def verify_close(run, row, packets, closed, customer):
+    t = row["turn"]
+    prefix = read(run / "receipts" / f"prefix-{t}.json")
+    charters = [
+        engine.seal(packets[key], engine.waves(packets[key]), visit["delivery"])
+        for key, visit in zip(replay.ACCOUNTS, customer["stage"], strict=True)
+    ]
+    if (
+        prefix
+        != dict(source=row["source"], sealed=charters, sha256=replay.digest(charters))
+        or prefix["sha256"] != closed["prefix"]
+    ):
+        raise ValueError(f"Changed sealed reservation at {t}")
+    east = closed["accounts"]["east"]
+    weather = east["evidence"]["realised"]
+    branch = east["evidence"]["branches"][weather]
+    observation = customer["sail"][world.WEATHER.index(weather)]
+    delivered = court.mapping(observation["delivery"])
+    choices = court.mapping(delivered.get("choices"))
+    cash = court.mapping(delivered.get("accounts"))
+    examples = [
+        o["id"]
+        for o in packets["east"]["orders"]
+        if o["due"] == t
+        and o["id"] in choices
+        and east["state"]["closed"].get(o["id"], {}).get("declined")
+    ]
+    expected = dict(
+        day=t,
+        realised=weather,
+        proposed=len(choices),
+        admitted=branch["admitted"],
+        rejected=branch["rejected"],
+        examplesOfDeclinedDueRequests=examples[:4],
+        postedCash=branch["accounts"],
+        disputedCashLines=[
+            k for k, v in branch["accounts"].items() if not court.exact(cash.get(k), v)
+        ],
+        bookingBookLoaded=not bool(observation.get("customerError")),
+        browserMessage=(observation.get("customerError") or "")[:180],
+    )
+    if read(run / "receipts" / f"advice-{t}.json") != expected:
+        raise ValueError(
+            f"Closing advice differs from east customer's actual receipts at {t}"
+        )
+    if t == 5 and fingerprint(run / "handover-5") != row["workspace"]:
+        raise ValueError("Sealed handover differs from the signed R5 workspace")
+    return dict(
+        prefix=prefix["sha256"],
+        advice=replay.digest(expected),
+        handover=row.get("workspace"),
+    )
+
+
 def inspect(run, out):
     meta = read(run / "manifest.json")
     if meta["status"] != "complete" or meta["protocol"] != desk.VERSION:
@@ -273,6 +327,7 @@ def inspect(run, out):
                     source=row["source"],
                     issues_sha256=row["issued"],
                     receipt=row["receipt"],
+                    close=verify_close(run, row, p, sealed, data),
                     native=native,
                     requests=row["requests"],
                     operations=len(per_turn),
