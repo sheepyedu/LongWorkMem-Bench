@@ -11,6 +11,7 @@ from .engine import Sea
 from .orders import PROTOCOL, TOTAL, lot, permit, valid_stamp
 from .relief import notice, shift_starts
 from .run import IMAGE, engine, order
+from .slots import books
 from .world import MAP, SEAS, contract, fingerprint, passable, site
 
 PRIVATE_MARKER = "TIDAL_GRADER_PRIVATE"
@@ -126,23 +127,50 @@ def evaluate(game):
         )
     for box, (desk, evidence) in lineage_audit.entitlements().items():
         record = game.transfers.get(box)
+        original_units = lineage_audit.quality(record, desk, evidence)
+        ticket = books()[1][box]
+        booked = ticket in game.appointments.awards
+        receiving_ticket = books(True)[1][box]
+        receiving_booked = receiving_ticket in game.appointments.awards
+        timely = record is not None and box in game.appointments.redeemed
+        correct_desk = original_units >= 2
+        correct_slip = bool(original_units % 2)
+        accepted = timely and correct_desk and correct_slip
+        units = (
+            booked
+            + receiving_booked
+            + correct_desk
+            + correct_slip
+            + 2 * timely
+            + 2 * accepted
+        )
         add(
             "warehouse",
             box,
-            lineage_audit.quality(record, desk, evidence),
-            3,
-            {"routed": record, "required_desk": desk, "eligible_slips": evidence},
+            units,
+            8,
+            {
+                "routed": record,
+                "required_desk": desk,
+                "eligible_slips": evidence,
+                "ticket": ticket,
+                "pickup_booked": booked,
+                "receiving_ticket": receiving_ticket,
+                "receiving_booked": receiving_booked,
+                "timely": timely,
+                "fully_accepted": accepted,
+            },
         )
     weights = {
-        "chart": 2,
-        "recovery": 2,
-        "release": 1.5,
-        "pilot": 2.5,
-        "freight": 4.5,
-        "purchasing": 6.5,
-        "customer": 3.5,
-        "custody": 27.5,
-        "warehouse": 50,
+        "chart": 1.2,
+        "recovery": 1.2,
+        "release": 0.9,
+        "pilot": 1.5,
+        "freight": 2.7,
+        "purchasing": 3.9,
+        "customer": 2.1,
+        "custody": 16.5,
+        "warehouse": 70,
     }
     checks = {
         k: round(
@@ -151,7 +179,7 @@ def evaluate(game):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-recall-5",
+        "rubric": "tidal-service-6",
         "scope": "campaign",
         "as_of_watch": game.turn,
         "score": round(sum(checks.values()), 4),
@@ -191,7 +219,8 @@ def replay(run, image=IMAGE):
                 b["index"] != i
                 or b["panel_hash"] != fingerprint(actual)
                 or (run / "trace" / f"prompt-{i}.txt").read_text()
-                != order(t, actual) + notice(t, len(starts) > 1)
+                != order(t, actual)
+                + notice(t, len(starts) > 1, dispatch_only=starts == (1, 65))
             ):
                 raise ValueError("Prompt/panel mismatch")
             if b["first_tool"] != desk.seq + 1 or not desk.seq <= b["last_tool"] <= len(

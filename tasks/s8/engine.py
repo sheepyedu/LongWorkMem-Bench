@@ -37,6 +37,7 @@ def pick(x, choices):
 from .custody import Custody
 from .exchange import Exchange
 from .lineage import transfer
+from .slots import Appointments
 
 
 class Sea:
@@ -55,6 +56,8 @@ class Sea:
         self.exchange = Exchange()
         self.custody = Custody()
         self.transfers = {}
+        self.appointments = Appointments()
+        self.clearance = {}
         self.convoys = set()
         self.freight = {}
 
@@ -67,6 +70,7 @@ class Sea:
         self.clocks[self.s] = value
 
     def start(self, t):
+        self.clearance = self.appointments.clear(t)
         if t in (33, 49, 65):
             # Direct fixtures can jump to a watch; unresolved books settle at spot.
             for d, close in enumerate((32, 48, 64)):
@@ -132,6 +136,7 @@ class Sea:
             }
         return {
             "station": SEAS[self.s],
+            "ticket_clearance": dict(self.clearance),
             "clearing": self.exchange.panel(self.turn),
             "desk": self.mode,
             "watch": self.turn,
@@ -329,8 +334,14 @@ class Sea:
             raise ValueError("Operation must be a nonempty JSON array.")
         args = [norm(x) for x in args]
         op, *a = args
+        if op in ("bookslot", "bookreturn", "redeem"):
+            return self.appointments.act(self.turn, op, a, self.transfers)
         if op == "route":
-            return transfer(self.turn, self.transfers, a)
+            receipt = transfer(self.turn, self.transfers, a)
+            receipt["service"] = (
+                "guaranteed" if a[0] in self.appointments.redeemed else "ordinary"
+            )
+            return receipt
         if op in ("commission", "attend", "lodge", "attach"):
             return self.custody.operate(self.turn, op, a, self.item, self.closed)
         if op == "tender" and len(a) == 3:

@@ -172,7 +172,30 @@ def crosscheck(rows, score):
     expected["custody"] = custody_units
     from .lineage import notice
     from .lineage_reference import WarehouseClerk
+    from .slot_reference import BookingClerk
+    from .slots import notice as booking_notice
 
+    booking_clerk = BookingClerk()
+    for t in range(1, 65):
+        booking_clerk.ingest(booking_notice(t))
+    drafts = {}
+    for row in rows:
+        for receipt in row["result"].get("receipts", []):
+            if "draft_ticket" in receipt:
+                drafts[receipt["draft_ticket"]] = receipt["offer"]
+    awarded = set()
+    for t in range(33, min(65, score["as_of_watch"])):
+        call = next(
+            line
+            for line in booking_notice(t).splitlines()
+            if line.startswith("Booking call in service order: ")
+        )
+        occupied = set()
+        for ticket in call.split(": ")[1].split():
+            chosen = booking_clerk.options[ticket].get(drafts.get(ticket))
+            if chosen and occupied.isdisjoint(chosen):
+                awarded.add(ticket)
+                occupied.update(chosen)
     clerk = WarehouseClerk()
     routed = {}
     for row in rows:
@@ -206,7 +229,17 @@ def crosscheck(rows, score):
                     ):
                         units += 1
                         break
-            expected["warehouse"][box] = units
+            timely = bool(result and result["service"] == "guaranteed")
+            correct_desk = units >= 2
+            slip = units % 2
+            expected["warehouse"][box] = (
+                int(booking_clerk.links[box, "k"] in awarded)
+                + int(booking_clerk.links[box, "r"] in awarded)
+                + correct_desk
+                + slip
+                + 2 * timely
+                + 2 * (timely and correct_desk and bool(slip))
+            )
     for group, values in expected.items():
         items = score["items"][group]
         actual = {a["object"]: a["points"] for a in items}

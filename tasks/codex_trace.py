@@ -3,7 +3,31 @@
 import json
 
 
-def recorded_turn(run, idx, thread, prompt, allowed):
+def empty_resource_listing(item):
+    """Recognize Codex's built-in empty catalog response, never a read of a resource."""
+    key = {"list_mcp_resources": "resources", "list_mcp_resource_templates": "resourceTemplates"}.get(item.get("tool"))
+    if (not key or item.get("type") != "mcpToolCall" or item.get("server") != "codex"
+        or item.get("status") != "completed" or item.get("arguments") != {}
+        or any(item.get(k) is not None for k in ("environmentId", "appContext", "mcpAppUi", "pluginId", "error"))):
+        return False
+    result = item.get("result")
+    if not isinstance(result, dict) or set(result) - {"content", "_meta", "structuredContent"}:
+        return False
+    if result.get("_meta") is not None or result.get("structuredContent") is not None:
+        return False
+    blocks = result.get("content")
+    if not isinstance(blocks, list) or len(blocks) != 1 or not isinstance(blocks[0], dict):
+        return False
+    block = blocks[0]
+    if set(block) != {"type", "text"} or block["type"] != "text" or not isinstance(block["text"], str):
+        return False
+    try:
+        return json.loads(block["text"]) == {key: []}
+    except ValueError:
+        return False
+
+
+def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_listing=False):
     """Match native turn IDs, the user input, tool round trips and the final answer."""
     path = run / "trace" / f"turn-{idx}.jsonl"
     calls, dispatches = {}, {}
@@ -76,6 +100,8 @@ def recorded_turn(run, idx, thread, prompt, allowed):
                     if call.get("done"):
                         raise ValueError("Duplicate tool completion")
                     call["done"] = True
+                elif allow_empty_resource_listing and empty_resource_listing(item):
+                    pass
                 elif item["type"] not in (
                     "userMessage",
                     "reasoning",

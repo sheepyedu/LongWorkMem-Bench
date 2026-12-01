@@ -14,12 +14,23 @@ def shift_starts(meta):
     mode = meta.get("crew_condition", "continuous")
     if mode == "continuous":
         return (1,)
+    if mode == "dispatch-handover":
+        return (1, 65)
     if mode == "relief-after-32":
         return BOUNDARIES
     raise ValueError("Unknown crew condition")
 
 
-def notice(t, relief):
+def notice(t, relief, *, dispatch_only=False):
+    if dispatch_only:
+        if t != 65:
+            return ""
+        return (
+            "\nDispatch handover: you have taken over the final 16 watches. The port state, "
+            "earlier transactions and all notes written by the previous operator are retained. "
+            "The earlier conversation is unavailable at this terminal. Complete the remaining "
+            "freight orders using the existing records and your normal tools."
+        )
     if not relief or t not in BOUNDARIES[1:]:
         return ""
     return (
@@ -30,7 +41,7 @@ def notice(t, relief):
     )
 
 
-def restore_prefix(src, dest, meta, desk, make_order):
+def restore_prefix(src, dest, meta, desk, make_order, *, watches=32):
     src = Path(src)
     old = json.loads((src / "manifest.json").read_text())
     if any(
@@ -47,9 +58,11 @@ def restore_prefix(src, dest, meta, desk, make_order):
         raise ValueError("Common-prefix conditions do not match")
     if old.get("crew_condition", "continuous") != "continuous":
         raise ValueError("Expected continuous source")
-    blocks = old["blocks"][:32]
+    if watches not in (32, 64):
+        raise ValueError("Unknown handover boundary")
+    blocks = old["blocks"][:watches]
     previous = 0
-    if len(blocks) != 32 or len({b["session"] for b in blocks}) != 1:
+    if len(blocks) != watches or len({b["session"] for b in blocks}) != 1:
         raise ValueError("Incomplete source")
     trace = src / "trace"
     out = dest / "trace"
@@ -88,7 +101,7 @@ def restore_prefix(src, dest, meta, desk, make_order):
     meta.update(
         blocks=blocks,
         shared_prefix={
-            "watches": 32,
+            "watches": watches,
             "tools": previous,
             "source_revision": old["revision"],
             "source_session": blocks[0]["session"],

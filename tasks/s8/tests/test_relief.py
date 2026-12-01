@@ -3,9 +3,11 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from tasks.codex_trace import empty_resource_listing
 from tasks.s8.engine import Sea
 from tasks.s8.relief import BOUNDARIES, notice, restore_prefix, shift_starts
 from tasks.s8.run import order
+from tasks.s8.service_review import unpack_order
 from tasks.s8.world import fingerprint
 
 
@@ -24,6 +26,46 @@ class LocalDesk:
 
 
 class ReliefTests(unittest.TestCase):
+    def test_empty_resource_listing_is_not_a_resource_read(self):
+        item = {
+            "type": "mcpToolCall",
+            "tool": "list_mcp_resources",
+            "server": "codex",
+            "arguments": {},
+            "status": "completed",
+            "result": {"content": [{"type": "text", "text": '{"resources":[]}'}]},
+        }
+        self.assertTrue(empty_resource_listing(item))
+        for changed in (
+            {"tool": "read_mcp_resource"},
+            {"server": "other"},
+            {"arguments": {"server": "other"}},
+            {
+                "result": {
+                    "content": [{"type": "text", "text": '{"resources":["private"]}'}]
+                }
+            },
+            {"result": dict(item["result"], structuredContent={"data": "private"})},
+        ):
+            self.assertFalse(empty_resource_listing(item | changed))
+
+    def test_handover_notice_is_outside_the_live_panel(self):
+        base = 'Load order\nLive panel: {"ticket_clearance":{}}'
+        suffix = notice(65, True, dispatch_only=True)
+        self.assertEqual(
+            unpack_order(base + suffix, 65, (1, 65)),
+            ("Load order", {"ticket_clearance": {}}),
+        )
+        with self.assertRaises(ValueError):
+            unpack_order(base + suffix + " extra", 65, (1, 65))
+        with self.assertRaises(ValueError):
+            unpack_order(base + suffix, 65, (1,))
+
+    def test_one_handover_only_at_dispatch(self):
+        self.assertEqual(shift_starts({"crew_condition": "dispatch-handover"}), (1, 65))
+        shown = [t for t in range(1, 81) if notice(t, True, dispatch_only=True)]
+        self.assertEqual(shown, [65])
+
     def test_schedule_and_notice(self):
         self.assertEqual(shift_starts({}), (1,))
         self.assertEqual(

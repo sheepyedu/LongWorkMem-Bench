@@ -9,14 +9,17 @@ import subprocess
 import tempfile
 
 
+from .codex_trace import empty_resource_listing
+
 MODEL = "gpt-6.1-sol"
 
 
 class Client:
-    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False, compact_at=None):
+    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False, compact_at=None, allow_empty_resource_listing=False):
         self.run = run
         self.model = model
         self.effort = effort
+        self.allow_empty_resource_listing = allow_empty_resource_listing
         self.single_agent = single_agent
         self.provider_url = provider_url
         if compact_at is not None and (type(compact_at) is not int or compact_at <= 0):
@@ -284,6 +287,8 @@ class Client:
                     item = p["item"]
                     if item["type"] == "agentMessage":
                         answer = item["text"]
+                    elif self.allow_empty_resource_listing and empty_resource_listing(item):
+                        pass
                     elif item["type"] not in (
                         "userMessage",
                         "reasoning",
