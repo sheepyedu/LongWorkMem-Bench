@@ -131,6 +131,11 @@ def recover_capture(review, target, tree, name, turn):
 def grade(run, out, scoring=None):
     manifest = json.loads((run / "manifest.json").read_text())
     from .v5 import replay as crossport
+    from .v51 import scenario as partner
+    if manifest["protocol"] == partner.VERSION:
+        if scoring not in (None, "5.0"):
+            raise ValueError("The partner edition uses the frozen 5.0 score")
+        return partner.grade(run, out, manifest)
     if manifest["protocol"] == crossport.VERSION:
         if scoring not in (None, "5.0"):
             raise ValueError("Crossport requires score edition 5.0")

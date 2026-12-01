@@ -42,7 +42,7 @@ function possible(p,r,mode,name,drift){
     let width=gate.width-Number(name==='surge');
     if(r.dated.gate>=4 && mode==='pilot' && name==='surge')width++;
     if(r.dated.gate>=8 && r.lane%3===0 && name==='outage')width-=2;
-    if(!relay && clocks.some(([b,d])=>(absolute+b+d*Math.floor(absolute/96)+gate.phase)%7>=width))continue;
+    if(!relay && clocks.some(([b,d])=>((absolute+b+d*Math.floor(absolute/96)+gate.phase)%7+7)%7>=width))continue;
     let age=r.coldAge+arrival-start+3*Number(name==='outage')-relay*cold.relayIce-2*Number(mode==='relief');
     if(r.dated.cold>=7 && !(r.roots[1] in blocked))age+=r.transfer%3;
     if(age>cold.limit)continue;

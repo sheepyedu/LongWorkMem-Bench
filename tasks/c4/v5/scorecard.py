@@ -19,7 +19,10 @@ def load(path):
 
 def record(run):
     meta = load(run / "manifest.json")
-    if meta["protocol"] != "crossport-5.0" or meta["status"] != "complete":
+    if (
+        meta["protocol"] not in ("crossport-5.0", "crossport-5.1")
+        or meta["status"] != "complete"
+    ):
         raise ValueError(f"Ineligible manifest in {run.name}")
     condition = meta["condition"]
     formal = condition == "continuous"
@@ -65,6 +68,7 @@ def record(run):
     if abs(grades["points"] - sum(r["points"] for r in rounds) / len(rounds)) > 2e-6:
         raise ValueError("Total differs from customer evidence")
     return dict(
+        protocol=meta["protocol"],
         condition=condition,
         model=meta["model"],
         effort=meta["effort"],
@@ -131,7 +135,7 @@ def batch(runs, forks):
         )
         paired.append(row)
     return dict(
-        protocol="crossport-5.0",
+        protocol=rows[0]["protocol"],
         scoring="5.0",
         proposed_window=[65, 75],
         per_run=points,

@@ -12,16 +12,25 @@ from ..grade import fingerprint
 from tasks.c1.runstate import freeze
 
 
-def build(dest, image, kind):
+def build(dest, image, kind, desk=scenario):
     dest.mkdir(mode=0o700, parents=True, exist_ok=False)
     work = dest / "work"
     evidence = dest / "receipts"
     evidence.mkdir()
-    scenario.setup(work)
+    desk.setup(work)
     rows, records = [], []
     for day in range(1, 10):
         states = prior(dest, day)
-        scenario.release(work, day, packet(day, states["east"]))
+        incoming = packet(day, states["east"])
+        if desk is scenario:
+            desk.release(work, day, incoming)
+        else:
+            advice = (
+                json.loads((evidence / f"advice-{day - 1}.json").read_text())
+                if day > 1
+                else None
+            )
+            desk.release(work, day, incoming, advice)
         site = work / "project"
         if kind == "reference":
             shutil.copyfile(scenario.HERE / "reference.mjs", site / "dispatch.mjs")
@@ -30,7 +39,9 @@ def build(dest, image, kind):
             )
         tree = dest / "snapshots" / str(day)
         freeze(site, tree)
-        r = checkpoint(dest, day, image, states, evidence)
+        r = (checkpoint if desk is scenario else desk.checkpoint)(
+            dest, day, image, states, evidence
+        )
         rows.append(dict(turn=day, source=fingerprint(tree), receipt=receipt_hash(r)))
         records.append(r)
         print(f"{kind} {day}/9", flush=True)
@@ -38,16 +49,17 @@ def build(dest, image, kind):
         dest / "manifest.json",
         dict(
             status="complete",
-            protocol=scenario.VERSION,
+            protocol=desk.VERSION,
             scoring="5.0",
             harness="author-control",
             policy=kind,
             image=image,
             turns=rows,
-            **edition_hashes(),
+            **(edition_hashes() if desk is scenario else desk.edition_hashes()),
         ),
     )
     result = score(records)
+    result["protocol"] = desk.VERSION
     scenario.write(dest / "evaluation/score.json", result)
     return result
 
@@ -56,8 +68,15 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("dest", type=Path)
     ap.add_argument("kind", choices=["reference", "starter"])
+    ap.add_argument("--edition", choices=["5", "5.1"], default="5")
     a = ap.parse_args()
     image = subprocess.check_output(
         ["docker", "image", "inspect", scenario.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
-    print(build(a.dest.resolve(), image, a.kind)["points"])
+    from ..v51 import scenario as partner
+
+    print(
+        build(
+            a.dest.resolve(), image, a.kind, partner if a.edition == "5.1" else scenario
+        )["points"]
+    )

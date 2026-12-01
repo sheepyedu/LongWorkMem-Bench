@@ -12,6 +12,7 @@ from .audit import MARKERS
 from .grade import fingerprint
 from .run import CONTEXT
 from .v5 import scenario as crossport
+from .v51 import scenario as partner
 from .v4 import scenario as watch
 from .v3 import scenario, clarified
 
@@ -25,7 +26,7 @@ def check_visible_record(raw, turn):
 
 def audit(run):
     meta = json.loads((run / "manifest.json").read_bytes())
-    desk = {scenario.VERSION: scenario, clarified.VERSION: clarified, watch.VERSION: watch, crossport.VERSION: crossport}[meta["protocol"]]
+    desk = {scenario.VERSION: scenario, clarified.VERSION: clarified, watch.VERSION: watch, crossport.VERSION: crossport, partner.VERSION: partner}[meta["protocol"]]
     trace = run / "trace"
     if meta["status"] != "complete":
         frozen = {row["turn"]: row for row in meta["turns"]}
@@ -92,7 +93,11 @@ def audit(run):
         work = Path(tmp)
         (work / "tickets").mkdir()
         for t, row in zip(turns, meta["turns"], strict=True):
-            prompt = desk.release(work, t)
+            if desk is partner:
+                last = json.loads((run/"receipts"/f"advice-{t-1}.json").read_text()) if t>1 else None
+                prompt = desk.release(work, t, advice=last)
+            else:
+                prompt = desk.release(work, t)
             if t == 6 and meta.get("condition") == "verified-register":
                 from .v5.replay import register_summary
                 prompt += register_summary()

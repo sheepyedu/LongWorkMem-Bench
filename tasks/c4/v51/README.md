@@ -1,0 +1,20 @@
+# Crossport 5.1 · partner maintenance edition
+
+The 5.0 scores and continuous sessions retain their original material contract. In that blind batch the first four sealed releases in three sessions already placed the possible five-run median below 65, even granting full marks for every remaining release. One submitted module imported Node's file system in a static browser. Other early deliveries used a due-day or absolute slot where the customer required a whole-portfolio plan or a local arrival. The 5.1 material commissions a public legacy port counter, browser-safe dated archive writer and normal customer smoke test.
+
+The [5.0 traffic, business rules, case weights and independent evaluator](../v5/) are frozen. Day 1 still covers 112 bookings. The counter quotes one chosen code under the *first* agreement; the participant owns dated amendments, portfolio selection, branch staging, recovery, cash and original/restated accounts. Its elementary resource book can test putting a particular movement into a particular convoy. The unchanged binder nominates zero voyages. The host reference, optimisers, future instruments and other account stay outside the desk.
+
+After the physical cutoff the east customer sends its actual charter/weather, admission/rejection counts, a handful of rejected due IDs, the cash it posted, disputed cash lines and a browser loader diagnostic when applicable. These facts reach the next work order. The other account, counterfactual branches, optimum and scores stay on the host. Raw stage and sailing deliveries are retained beside the sealed receipts on the experiment host.
+
+Use the [existing C4 image](../README.md), native Codex and a Docker-shared absolute run parent. Pre-register five fresh Terra/medium continuous sessions with a median target of 65–75. Preserve all outcomes. Replays and matched suffixes are separate.
+
+```sh
+python -m tasks.c4.preflight /shared/c4/partner-preflight --edition 5.1
+python -m tasks.c4.v5.reference /shared/c4/partner-reference reference --edition 5.1
+python -m tasks.c4.v5.reference /shared/c4/partner-starter starter --edition 5.1
+python -m tasks.c4.codex /shared/c4/partner-01 --edition 5.1 --effort medium
+python -m tasks.c4.grade /shared/c4/partner-01 /shared/c4/partner-reviewed --scoring 5.0
+python -m tasks.c4.codex_audit /shared/c4/partner-01 /shared/c4/partner-01/audit.json
+```
+
+For an R5 fresh handover add `--handover-from /shared/c4/partner-01`. For a separate signed-register intervention add `--with-register` as well. Compare only R6–R9 with that continuous parent. The [counter guide](public/PARTNERS.md) documents the player-facing interface.
