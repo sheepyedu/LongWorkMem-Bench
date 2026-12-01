@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from .exchange import SPOT, STANDARD, net_quotes, settle, transfers
+from .exchange import SPOT, net_quotes, settle, transfers
 
 
 def cheapest(rows):
@@ -120,8 +120,12 @@ def optimum(d, previous):
     )
 
 
-def score_cost(total, optimum):
+def score_cost(total, optimum, contracted):
+    """Each additional contract outranks the entire within-coverage price bonus."""
     from .exchange import N
 
-    ceiling = N * STANDARD
-    return max(0, min(1, (ceiling - total) / (ceiling - optimum)))
+    if contracted == N:
+        price_bonus = optimum / total
+    else:
+        price_bonus = 1 - total / (N * SPOT)
+    return (contracted + price_bonus) / (N + 1)

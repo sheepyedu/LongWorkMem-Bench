@@ -10,6 +10,7 @@ from tasks.s8.engine import Sea
 from tasks.s8.grade import evaluate, replay
 from tasks.s8.orders import PROTOCOL, TOTAL, prompt
 from tasks.s8.run import IMAGE, engine, order
+from tasks.s8.service_review import review as review_service
 from tasks.s8.world import TIDES, contract, fingerprint, site
 
 
@@ -83,6 +84,9 @@ class Official(unittest.TestCase):
                 )
             )
             grade = replay(root)
+            business = review_service(root)
+            self.assertEqual(business["totals"]["units"], 512 * 12)
+            self.assertEqual(business["totals"]["fully_accepted"], 512)
             self.assertEqual(grade["score"], 100)
             self.assertTrue(
                 all(

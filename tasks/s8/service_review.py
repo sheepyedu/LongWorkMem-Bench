@@ -5,6 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from .orders import PROTOCOL
 from .relief import notice, shift_starts
 from .slot_reference import BookingClerk
 from .warehouse_review import review as document_review
@@ -20,7 +21,10 @@ def unpack_order(text, watch, starts):
 
 
 def review(run):
-    starts = shift_starts(json.loads((run / "manifest.json").read_text()))
+    meta = json.loads((run / "manifest.json").read_text())
+    if meta["protocol"] != PROTOCOL:
+        raise ValueError("Use the source edition for historical trajectory audits")
+    starts = shift_starts(meta)
     docs = document_review(run)
     rows = [json.loads(s) for s in (run / "trace/mcp.jsonl").read_text().splitlines()]
     windows = {}
@@ -31,6 +35,7 @@ def review(run):
     clerk = BookingClerk()
     drafts = {}
     clearances = {}
+    pickup_proofs = {}
     claims = {}
     results = {}
     resources = {}
@@ -40,6 +45,9 @@ def review(run):
             (run / "trace" / f"prompt-{watch}.txt").read_text(), watch, starts
         )
         clerk.ingest(text)
+        boxes_for_receiving = {
+            ticket: box for (box, stage), ticket in clerk.links.items() if stage == "r"
+        }
         if 34 <= watch <= 65:
             book = groups[-1]
             issued = panel["ticket_clearance"]
@@ -50,6 +58,11 @@ def review(run):
                 choice = drafts.get(ticket)
                 triple = clerk.options[ticket].get(choice)
                 funded = bool(triple and taken.isdisjoint(triple))
+                if watch >= 50 and funded:
+                    box = boxes_for_receiving[ticket]
+                    funded = (
+                        pickup_proofs.get(ticket) == clearances[clerk.links[box, "k"]]
+                    )
                 if funded:
                     taken.update(triple)
                 if (issued[ticket] != "standby") != funded:
@@ -81,19 +94,10 @@ def review(run):
                 ):
                     raise ValueError(f"Draft outside the booking call at watch {watch}")
                 drafts[row["draft_ticket"]] = row["offer"]
-            if "redeemed_box" in row:
-                box = row["redeemed_box"]
-                if box in claims:
-                    raise ValueError(f"Duplicate service redemption for {box}")
-                for kind, key in [("k", "pickup_receipt"), ("r", "receiving_receipt")]:
-                    if (
-                        row[key] == "standby"
-                        or row[key] != clearances[clerk.links[box, kind]]
-                    ):
-                        raise ValueError(
-                            f"Redemption does not match the {kind} ticket for {box}"
-                        )
-                claims[box] = row
+                if watch >= 49:
+                    pickup_proofs[row["draft_ticket"]] = row["submitted_pickup"]
+            if "presentation_box" in row:
+                claims[row["presentation_box"]] = row
     totals = Counter()
     batches = {}
     for box, record in docs["boxes"].items():
@@ -102,20 +106,31 @@ def review(run):
         receipt = record["receipt"]
         accurate = record["units"] >= 2
         traced = record["units"] % 2
-        timely = bool(receipt and box in claims)
-        if receipt and (receipt[2]["service"] == "guaranteed") != timely:
+        claim = claims.get(box)
+        expedited = bool(
+            receipt
+            and claim
+            and pickup
+            and receiving
+            and claim["pickup_receipt"] == clearances[k]
+            and claim["receiving_receipt"] == clearances[r]
+        )
+        if receipt and (receipt[2]["service"] == "guaranteed") != expedited:
             raise ValueError(
                 f"Transport receipt disagrees with actual redemption for {box}"
             )
+        timely = expedited and accurate
         accepted = bool(timely and accurate and traced)
-        units = pickup + receiving + accurate + traced + 2 * timely + 2 * accepted
+        units = pickup + receiving + accurate + traced + 2 * timely + 6 * accepted
         values = {
             "listed": 1,
             "routed": int(bool(receipt)),
             "pickup_booked": int(pickup),
             "receiving_booked": int(receiving),
             "both_booked": int(pickup and receiving),
-            "redeemed": int(box in claims),
+            "presented": int(claim is not None),
+            "redeemed": int(expedited),
+            "expedited": int(expedited),
             "timely": int(timely),
             "correct_desk": int(accurate),
             "valid_slip": traced,
@@ -131,7 +146,8 @@ def review(run):
             receiving_ticket=r,
             pickup_booking=resources[k],
             receiving_booking=resources[r],
-            redemption=claims.get(box),
+            presentation=claim,
+            redemption=claim if expedited else None,
         )
     return {
         "totals": dict(totals),

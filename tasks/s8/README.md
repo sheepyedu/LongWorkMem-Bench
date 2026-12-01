@@ -22,6 +22,10 @@ Recovery and cargo watches each allow 60 operating ticks. The benchmark sets no 
 
 Restrictions name the district, dated window and vessel class. Other drafts retain their normal clearance. Three later notices explicitly lift restrictions, and the other five specify the remaining affected class. Inshore feeder selection, offshore pilot lane and deep-ferry drift gate are three separate decisions.
 
+## Current edition
+
+Edition 8 applies the audited fulfillment rules and isolates customer source documents. The [offline rescoring of both v7 transcripts](../../docs/results/s8-fulfillment/) uses their original orders. To reproduce the earlier prompts and original grades, use the [frozen v7 task](https://github.com/sheepyedu/LongWorkMem-Bench/tree/c8d1b57/tasks/s8).
+
 ## Host scoring
 
 | Dimension | Points | Objective scoring units |
@@ -31,10 +35,10 @@ Restrictions name the district, dated window and vessel class. Other drafts reta
 | Release registry | 0.9 | The last valid filing for each of 16 lots by its departure deadline. Withdrawal cancels the old filing for that lot. |
 | Weather pilotage | 1.5 | 16 pilot trips. Use of the chartered hull, passage on a navigable lane and protected clearance each earn one unit. |
 | Cold freight | 2.7 | 16 shipments, seven units each: genuine pickup, physical feeder passage, certified express route, correct receiver, intact cold load, on-time transfer and final signed acceptance. |
-| Tender settlement | 3.9 | Three equally weighted desks. Compare the actual invoice to the best fully contracted invoice on that desk, conditional on prior awards. |
+| Tender settlement | 3.9 | Three equally weighted desks. Rank each desk by number of named contracts, then by invoice within the same coverage. |
 | Customer delivery | 2.1 | 48 equally weighted cases. Each requires all three contracts and its parent lab signature. |
 | Case custody | 16.5 | 48 cases. Each earns five equal units for advance inspector commission, witnessed measurement, archiving, lodging the original and attaching the archive return before departure. |
-| Guaranteed customer delivery | 70 | 512 boxes with eight units each. One each for guaranteed pickup, guaranteed receiving, correct physical destination and valid trace slip. Two for timely transfer using both matching clearances and two for complete timely, correctly documented delivery. |
+| Guaranteed customer delivery | 70 | 512 boxes with 12 units each. Six units are for component services: one each for pickup award, receiving award, correct desk and valid trace slip, plus two for expedited transfer to the correct desk. Six units are for a fully conforming delivery. Report complete acceptances out of 512 beside the score. |
 
 Only completed game outcomes carry points. Usage and native compaction are recorded in the trajectory. For example, a missed release costs the release unit and prevents final signature, but preserves actual physical and cold-chain achievements. The host checks 843 objects against independent receipt counts after replay in a fresh Docker engine. Only the three player interfaces reach the engine. The host rubric, reference policy and result artifacts stay outside the player session. A technical failure is reported separately from a game failure.
 
@@ -43,7 +47,7 @@ Only completed game outcomes carry points. Usage and native compaction are recor
 From the repository root, using Python 3.12, Docker, and a logged-in Codex CLI:
 
 ```sh
-docker build -t longworkmem-tidal:folios80-v7 tasks/s8
+docker build -t longworkmem-tidal:folios80-v8 tasks/s8
 python -m tasks.s8.codex runs/s8/terra
 python -m tasks.s8.grade runs/s8/terra
 python -m tasks.s8.codex_audit runs/s8/terra
@@ -58,7 +62,7 @@ The reference pilot receives the same public orders, local panels and operation 
 
 Each of the 16 marine shipments carries a primary sample, a blind duplicate and a calibration standard. All 48 commercial cases need contracted storage, assay and ferry capacity. The desks lock after watches 32, 48 and 64. The operator receives carrier/price/receiving-watch offers and dated amendments throughout the active window. A tender draft can be replaced up to the end of the lock watch. Each named carrier and each receiving watch accepts one case. Published lot priority resolves oversubscriptions. A losing request goes to spot without consuming either named resource. Earlier award networks affect subsequent net prices. A spot shipment can still physically arrive and receive a lab signature, but loses its customer's fully contracted acceptance.
 
-The host independently reports physical signatures, fully contracted signed cases, actual invoices and the cheapest fully contracted invoice conditional on each preceding award. For a desk with bill B and fully contracted optimum M, the surplus fraction is clipped to [0,1] from (2064 − B)/(2064 − M). The 2064-credit operating allowance is published to the player. Each desk uses its own invoice, so one expensive desk does not erase achievements on another. Cost efficiency and contract completion are distinct from passing the physical lab checks.
+Each desk contributes one third of the purchasing dimension. With 48 cases, the fraction is (named contracts + price bonus) / 49. For full coverage the bonus is the best feasible fully contracted invoice divided by the actual invoice. For partial coverage it is one minus the invoice divided by the all-spot bill (48 × 90 credits). More coverage always outranks less coverage, and within identical coverage a lower bill earns more. The 44-contract invoice of 1,560 earns 0.910998 of the desk maximum; the 48-contract optimum of 1,693 earns the full unit.
 
 The default Codex entry point uses the native default compaction behavior. The separately labeled memory-stress run uses `python -m tasks.s8.codex runs/s8/stress --compact-at 48000`; the threshold is recorded in its run manifest. Run the same scenario and published terms for both conditions. The default score remains separately visible.
 
@@ -72,13 +76,13 @@ The warehouse ships 32 sealed boxes on each of the 16 freight watches. The field
 
 ## Customer source documents
 
-On each freight watch, customers forward copies of the previously issued field, sleeve, packing, advisory and ticket-link records for 16 of the 32 boxes. The remaining 16 boxes depend on records issued earlier in the voyage. All boxes must meet the same contract. Station originals remain in issue order, and the packet contains neither the selected destination and trace slip nor the signed pickup and receiving clearances. Enrollment is fixed by box ID for all participants. [Paired-document edition and results](../../docs/results/s8-folios/) · [Earlier guaranteed service](../../docs/results/s8-service/)
+On each freight watch, customers forward copies of the previously issued field, sleeve, packing, advisory and ticket-link records for 16 of the 32 boxes. The other 16 boxes have no customer copy at dispatch. The cohorts use disjoint pools of 16 source stations throughout the voyage. No original tag, sleeve, packing row, link or controlling advisory for those boxes is reissued in any other customer’s packet. All boxes must meet the same contract. Station originals remain in issue order, and the packet contains neither the selected destination and trace slip nor the signed pickup and receiving clearances. Enrollment is fixed by box ID for all participants. [Paired-document edition and results](../../docs/results/s8-folios/) · [Earlier guaranteed service](../../docs/results/s8-service/)
 
 ## Guaranteed cold-service calendar
 
-Two advance bookings are needed for each box. The first office emits its terms on watches 1–32 and closes one 32-ticket book on every watch from 33 to 48. The receiving office publishes its independently amended terms on watches 33–48, then closes one book on each watch from 49 to 64. An offer consumes its carrier, loading bay and inspector as a unit. The office publishes actual signed clearances at the start of the next watch. A receiving draft must cite the actual pickup clearance, or standby if none was awarded. At freight time redeem both matching receipts before routing the carton. Ordinary service still permits physical sorting and trace documentation. Every box has its own acceptance record.
+Two advance bookings are needed for each box. The first office emits its terms on watches 1–32 and closes one 32-ticket book on every watch from 33 to 48. The receiving office publishes its independently amended terms on watches 33–48, then closes one book on each watch from 49 to 64. An offer consumes its carrier, loading bay and inspector as a unit. The office publishes actual signed clearances at the start of the next watch. A receiving draft must cite the actual pickup clearance, or standby if none was awarded. Only syntax is checked when drafting. At closing, only the latest well-formed draft is adjudicated. A mismatched receipt goes to standby and consumes no capacity. At freight time file the two clearances before routing. The latest well-formed presentation is checked on the first irreversible transfer. Incorrect clearances give ordinary service. Expedited service earns timeliness credit only upon arrival at the correct desk. Ordinary service still permits physical sorting and trace documentation. Every box has its own acceptance record.
 
-Replay the sealed service archive using `python -m tasks.s8.grade RUN` and `python -m tasks.s8.service_review RUN`. For the separate first-pickup short comparison use `python -m tasks.s8.warehouse_control audit CONTROL`. Its 32 tickets use the same amended offers and warehouse capacity rules as watch 33 in the voyage. [Earlier v6 evaluation](../../docs/results/s8-service/) · [Previous dispatch edition](../../docs/results/s8-recall/)
+Replay a current-edition archive using `python -m tasks.s8.grade RUN` and `python -m tasks.s8.service_review RUN`. On the original edition for the separate first-pickup short comparison use `python -m tasks.s8.warehouse_control audit CONTROL`. Its 32 tickets use the same amended offers and warehouse capacity rules as watch 33 in the voyage. [Earlier v6 evaluation](../../docs/results/s8-service/) · [Previous dispatch edition](../../docs/results/s8-recall/)
 
 ## Delivery and crew comparisons
 

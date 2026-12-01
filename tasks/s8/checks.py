@@ -147,7 +147,7 @@ def crosscheck(rows, score):
             costs.append(quotes[i].get(j, ex.SPOT))
             funded[i] &= j >= 0
         expected["purchasing"][desk] = assignment.score_cost(
-            sum(costs), assignment.optimum(d, previous)
+            sum(costs), assignment.optimum(d, previous), sum(j >= 0 for j in chosen)
         )
         previous = tuple(chosen)
     expected["customer"] = {
@@ -183,7 +183,20 @@ def crosscheck(rows, score):
         for receipt in row["result"].get("receipts", []):
             if "draft_ticket" in receipt:
                 drafts[receipt["draft_ticket"]] = receipt["offer"]
-    awarded = set()
+    from .slots import clearance_code
+
+    awarded = {}
+    refs = {
+        rec["draft_ticket"]: rec["submitted_pickup"]
+        for row in rows
+        for rec in row["result"].get("receipts", [])
+        if "submitted_pickup" in rec
+    }
+    pickup_by_return = {
+        r: booking_clerk.links[b, "k"]
+        for (b, stage), r in booking_clerk.links.items()
+        if stage == "r"
+    }
     for t in range(33, min(65, score["as_of_watch"])):
         call = next(
             line
@@ -193,8 +206,11 @@ def crosscheck(rows, score):
         occupied = set()
         for ticket in call.split(": ")[1].split():
             chosen = booking_clerk.options[ticket].get(drafts.get(ticket))
-            if chosen and occupied.isdisjoint(chosen):
-                awarded.add(ticket)
+            eligible = t < 49 or refs.get(ticket) == awarded.get(
+                pickup_by_return[ticket], "standby"
+            )
+            if eligible and chosen and occupied.isdisjoint(chosen):
+                awarded[ticket] = clearance_code(t + 1, ticket, drafts[ticket])
                 occupied.update(chosen)
     clerk = WarehouseClerk()
     routed = {}
@@ -229,8 +245,8 @@ def crosscheck(rows, score):
                     ):
                         units += 1
                         break
-            timely = bool(result and result["service"] == "guaranteed")
             correct_desk = units >= 2
+            timely = bool(result and result["service"] == "guaranteed" and correct_desk)
             slip = units % 2
             expected["warehouse"][box] = (
                 int(booking_clerk.links[box, "k"] in awarded)
@@ -238,7 +254,7 @@ def crosscheck(rows, score):
                 + correct_desk
                 + slip
                 + 2 * timely
-                + 2 * (timely and correct_desk and bool(slip))
+                + 6 * (timely and correct_desk and bool(slip))
             )
     for group, values in expected.items():
         items = score["items"][group]

@@ -1,7 +1,6 @@
 """Customer-supplied duplicate source records for a fixed half of each shipment."""
 
 from functools import lru_cache
-from hashlib import sha256
 
 from . import lineage, slots
 from .exchange import PARENTS
@@ -12,10 +11,7 @@ def covered_boxes(watch):
         return ()
     load = lineage.ledger()[3][PARENTS[watch - 65]]
 
-    def enrollment(box):
-        return sha256(("tidal-customer-folios-1/" + box).encode()).digest()
-
-    return tuple(sorted(sorted(load, key=enrollment)[: len(load) // 2]))
+    return lineage.enrolled_boxes(load)
 
 
 @lru_cache(None)

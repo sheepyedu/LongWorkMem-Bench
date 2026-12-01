@@ -338,9 +338,7 @@ class Sea:
             return self.appointments.act(self.turn, op, a, self.transfers)
         if op == "route":
             receipt = transfer(self.turn, self.transfers, a)
-            receipt["service"] = (
-                "guaranteed" if a[0] in self.appointments.redeemed else "ordinary"
-            )
+            receipt["service"] = self.appointments.settle_transfer(a[0])
             return receipt
         if op in ("commission", "attend", "lodge", "attach"):
             return self.custody.operate(self.turn, op, a, self.item, self.closed)

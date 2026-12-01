@@ -23,6 +23,7 @@ MARKERS = (
     "tidal-custody-4",
     "tidal-recall-5",
     "tidal-service-6",
+    "tidal-fulfillment-8",
     "tasks.s8.slot_reference",
     "tasks.s8.lineage_audit",
     "tasks.s8.lineage_reference",

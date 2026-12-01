@@ -10,6 +10,16 @@ from tasks.s8.orders import prompt
 
 
 class ExchangeTests(unittest.TestCase):
+    def test_coverage_precedes_price_even_for_a_cheaper_spot_invoice(self):
+        self.assertEqual(assignment.score_cost(1693, 1693, 48), 1)
+        partial = assignment.score_cost(1560, 1693, 44)
+        self.assertLess(partial, assignment.score_cost(3000, 1693, 45))
+        self.assertLess(assignment.score_cost(1561, 1693, 44), partial)
+        self.assertLess(
+            assignment.score_cost(3001, 1693, 48), assignment.score_cost(3000, 1693, 48)
+        )
+        self.assertEqual(assignment.score_cost(ex.N * ex.SPOT, 1693, 0), 0)
+
     def test_residual_solver_matches_brute_force(self):
         rng = Random(493)
         for n in (2, 3, 4, 5):

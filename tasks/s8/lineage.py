@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from functools import lru_cache
+from hashlib import sha256
 from random import Random
 
 from .exchange import PARENTS
@@ -14,6 +15,13 @@ Retained-material dispatch: a second warehouse holds 32 individually sealed boxe
 Read the pipe-delimited dispatch journal. FIELD | tag | station | collection number | lane records a vial. SLEEVE | sleeve | original tag records the relabeling at storage. PACK | box | sleeve | sleeve records the two vials actually packed. ADVICE | bulletin | station | lane (or all) | first collection | last collection | destination is effective at dispatch. For each vial take the LAST PUBLISHED matching advice for that station whose lane matches (or all) and whose inclusive range covers the original collection number. Nonmatching later bulletins leave the earlier instruction in force. Every station has a standing all-lane advisory. Compare the two resulting desks and take the stricter one: isolate above retest above review above release. Trace the supporting tag and bulletin to THAT vial. If tied, either vial with its own matching bulletin is valid.
 Use [route, BOX, DESTINATION, ORIGINAL_TAG, BULLETIN] once per box on its listed freight watch. This physically transfers the retained box and signs the supplied trace slip; the first accepted transfer is final. A known destination can be used with 'unknown' in either evidence field. Transfer is available throughout this watch, including after vessel dispatch. Unrouted boxes stay in the dock store. Receipts acknowledge the transfer and record the submitted slip; the receiving laboratory reconciles ancestry after the voyage. No vessel ticks are spent in the warehouse.
 """
+
+
+def enrolled_boxes(load):
+    def enrollment(box):
+        return sha256(("tidal-customer-folios-1/" + box).encode()).digest()
+
+    return tuple(sorted(sorted(load, key=enrollment)[: len(load) // 2]))
 
 
 @lru_cache(None)
@@ -33,7 +41,7 @@ def ledger():
     sleeves_to_tags = dict(zip(sleeves, tags, strict=True))
     for i, tag in enumerate(tags):
         fields[tag] = (rng.choice(stations), rng.randint(1, 96), rng.choice(LANES))
-        records[1 + i % 32].append(("FIELD", tag, *fields[tag]))
+
     rng.shuffle(sleeves)
     for i, sleeve in enumerate(sleeves):
         records[17 + i % 32].append(("SLEEVE", sleeve, sleeves_to_tags[sleeve]))
@@ -48,6 +56,20 @@ def ledger():
         parent: tuple(sorted(boxes[i * PER_LOT : (i + 1) * PER_LOT]))
         for i, parent in enumerate(PARENTS)
     }
+
+    # Independent station pools prevent one customer's papers from reissuing a
+    # controlling advisory for a box in the historical-record cohort.
+    for load in loads.values():
+        supplied = set(enrolled_boxes(load))
+        for box in load:
+            offset = 0 if box in supplied else 16
+            for sleeve in packing[box]:
+                tag = sleeves_to_tags[sleeve]
+                station, number, lane = fields[tag]
+                index = stations.index(station) % 16 + offset
+                fields[tag] = stations[index], number, lane
+    for i, tag in enumerate(tags):
+        records[1 + i % 32].append(("FIELD", tag, *fields[tag]))
 
     # Each broad notice can be narrowed by later, partially overlapping authorizations.
     bulletins = labels("a", len(stations) * 8)

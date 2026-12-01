@@ -79,13 +79,15 @@ def evaluate(game):
         awards = game.exchange.cleared.get(d)
         floor = assignment.optimum(d, previous)
         total = sum(price for _, price in awards) if awards else ex.N * ex.SPOT
+        contracted = sum(slot >= 0 for slot, _ in (awards or ()))
         add(
             "purchasing",
             desk,
-            assignment.score_cost(total, floor),
+            assignment.score_cost(total, floor, contracted),
             1,
             {
                 "invoice": total,
+                "contracted": contracted,
                 "best_feasible": floor,
                 "awards": ex.public_record(awards) if awards else {},
             },
@@ -132,23 +134,15 @@ def evaluate(game):
         booked = ticket in game.appointments.awards
         receiving_ticket = books(True)[1][box]
         receiving_booked = receiving_ticket in game.appointments.awards
-        timely = record is not None and box in game.appointments.redeemed
-        correct_desk = original_units >= 2
-        correct_slip = bool(original_units % 2)
-        accepted = timely and correct_desk and correct_slip
-        units = (
-            booked
-            + receiving_booked
-            + correct_desk
-            + correct_slip
-            + 2 * timely
-            + 2 * accepted
+        expedited = record is not None and box in game.appointments.redeemed
+        units, timely, accepted = warehouse_credit(
+            booked, receiving_booked, original_units, expedited
         )
         add(
             "warehouse",
             box,
             units,
-            8,
+            12,
             {
                 "routed": record,
                 "required_desk": desk,
@@ -157,10 +151,27 @@ def evaluate(game):
                 "pickup_booked": booked,
                 "receiving_ticket": receiving_ticket,
                 "receiving_booked": receiving_booked,
+                "expedited": expedited,
                 "timely": timely,
                 "fully_accepted": accepted,
             },
         )
+    return total_grade(parts, game.turn)
+
+
+def warehouse_credit(pickup, receiving, document_units, expedited):
+    correct_desk = document_units >= 2
+    valid_slip = bool(document_units % 2)
+    timely = expedited and correct_desk
+    accepted = timely and valid_slip
+    return (
+        pickup + receiving + correct_desk + valid_slip + 2 * timely + 6 * accepted,
+        timely,
+        accepted,
+    )
+
+
+def total_grade(parts, watch):
     weights = {
         "chart": 1.2,
         "recovery": 1.2,
@@ -179,9 +190,9 @@ def evaluate(game):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-service-6",
+        "rubric": "tidal-fulfillment-8",
         "scope": "campaign",
-        "as_of_watch": game.turn,
+        "as_of_watch": watch,
         "score": round(sum(checks.values()), 4),
         "maximum": 100,
         "checks": checks,

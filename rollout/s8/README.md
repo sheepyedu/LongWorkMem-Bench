@@ -1,5 +1,7 @@
 # S8 · Tidal Atlas
 
+Edition 8 uses corrected fulfillment scoring, deferred credential checks and isolated customer source records. [Offline rescoring of the two sealed v7 voyages](../../docs/results/s8-fulfillment/). No new model voyage was collected for this revision.
+
 Edition 7 keeps the v6 delivery contracts and points and gives half of each load duplicate customer source documents at dispatch. [80-watch native archive](folios-80/) · [matched 16-watch handover](folios-handover/) · [results for the two customer cohorts](../../docs/results/s8-folios/)
 
 Edition 6 adds two independent advance reservations to every customer carton. [Full voyage and first-book control](service-80/) · [single dispatch handover and interrupted attempt](service-handover/) · [business outcomes and replay](../../docs/results/s8-service/)

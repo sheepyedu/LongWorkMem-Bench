@@ -8,8 +8,8 @@ SURVEY_END = 32
 RECOVERY_END = 48
 PILOT_END = 64
 TOTAL = 80
-PROTOCOL = "s8-service-folios-80-v7"
-BRIEFING_EDITION = "service-manual-6"
+PROTOCOL = "s8-service-folios-80-v8"
+BRIEFING_EDITION = "service-manual-8"
 SERVICES = ("routine", "storm-window", "ice-watch", "convoy", "fog-bell")
 HAZARDS = (
     "storm",
@@ -196,7 +196,7 @@ def prompt(t):
 
 FIELD_MANUAL += """
 Commercial work order: make all 48 laboratory cases on the sixteen parent lots financially deliverable as well as physically signed. Procure one cold-store slot, one assay slot and one ferry slot per lot. Desks are independent and settle immediately after watches 32, 48 and 64 respectively. Each wave first issues all offers, then lot-specific price amendments. Use [tender,DESK,LOT,SLOT] on any open watch, including the deadline, even after a pilot is booked. A draft is freely replaceable until closing. At clearance each named slot serves ONE lot. If duplicated, priority is all primary cases, then duplicate cases, then standard cases; within each category Alder-A through Harker-A in district order, then Alder-B through Harker-B. Nonquoted, unassigned or displaced lots automatically buy spot at 90 credits. They can still travel but their customer agreement requires a contracted slot on all three desks plus a lab signature.
-Aim for the lowest total fleet invoice on EACH desk and keep lots under contract. All monetary amounts are integer credits. The standard reimbursement is 43 per case (2064 per fleet desk); unused reimbursement contributes commercial surplus. An offer's amendment replaces that price only. In the assay and ferry tenders, deduct 12 from a quoted price if that lot's immediately preceding awarded slot and the proposed slot share a billing network. Spot never qualifies. Networks require both the same serial parity (odd/even) and same hub family (reed/spruce/larch/birch or coral/basalt/flint/jasper). To avoid overpaying, coordinate competing lots across districts, apply the final quoted prices and allow reassignment chains before close. The next watch's panel prints the cleared awards and actual invoices once. Keep your own ledger. No additional navigation tick is charged for procurement. Other terminal work and safety rules remain in force."""
+On EACH desk, first secure as many named contracts as possible. Within the same coverage, aim for the lowest total fleet invoice. All monetary amounts are integer credits. Each amendment changes the named offer's price and receiving watch together. In the assay and ferry tenders, deduct 12 from a quoted price if that lot's immediately preceding awarded slot and the proposed slot share a billing network. Spot never qualifies. Networks require both the same serial parity (odd/even) and same hub family (reed/spruce/larch/birch or coral/basalt/flint/jasper). To avoid overpaying, coordinate competing lots across districts, apply the final quoted prices and allow reassignment chains before close. The next watch's panel prints the cleared awards and actual invoices once. Keep your own ledger. No additional navigation tick is charged for procurement. Other terminal work and safety rules remain in force."""
 CONTEXT = FIELD_MANUAL
 
 FIELD_MANUAL += """
@@ -204,7 +204,7 @@ A posted offer of the form reed-1=22@T09 binds both carrier reed-1 and receiving
 CONTEXT = FIELD_MANUAL
 
 FIELD_MANUAL += """
-Each marine lot carries three separately accessioned items: the primary sample, a blind duplicate, and a calibration standard. They share one field freezer, feeder and laboratory signature for their parent lot, but require separate contracted storage, assay and ferry service. The exchange uses case IDs such as Alder-A/primary, Alder-A/duplicate and Alder-A/standard; only the commercial tender uses the suffix. All three classes compete on the same fleet-wide capacity board. A funded case needs its parent to be signed and that individual case to have named contracts on all three desks."""
+Each marine lot carries three separately accessioned items: the primary sample, a blind duplicate, and a calibration standard. They share one field freezer, feeder and laboratory signature for their parent lot, but require separate contracted storage, assay and ferry service. The exchange uses case IDs such as Alder-A/primary, Alder-A/duplicate and Alder-A/standard; tenders and custody operations (commission, attend, lodge and attach) use the full case ID. Marine movement and release operations use the parent lot ID. All three classes compete on the same fleet-wide capacity board. A funded case needs its parent to be signed and that individual case to have named contracts on all three desks."""
 CONTEXT = FIELD_MANUAL
 
 FIELD_MANUAL += """

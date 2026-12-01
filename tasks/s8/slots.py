@@ -1,5 +1,6 @@
 """Cold-store carrier, dock and inspection reservations for the retained cartons."""
 
+import re
 from collections import defaultdict
 from functools import lru_cache
 from hashlib import sha256
@@ -10,9 +11,9 @@ from .lineage import ledger
 SIZE = 32
 MANUAL = (
     """
-The retained cartons also need advance refrigerated transport. Each departure has its own independent auction-free capacity book for 32 tickets, all equally entitled to guaranteed service. SELECT | ticket | offer=carrier/dock/inspection ... gives four alternatives. AMEND | ticket | offer=carrier/dock/inspection replaces that one complete alternative. All other offers stand. The carrier, loading dock and inspection crew named in each selected offer each have one slot per book. All three resources are required together. Plan across the whole batch. All alternatives and amendments issue by watch 32. One fully compatible manifest exists for each departure.
+The retained cartons also need advance refrigerated transport. Each departure has its own independent auction-free capacity book for 32 tickets, all equally entitled to guaranteed service. SELECT | ticket | offer=carrier/dock/inspection ... gives four alternatives. AMEND | ticket | offer=carrier/dock/inspection replaces that one complete alternative. All other offers stand. The carrier, loading dock and inspection crew named in each selected offer each have one slot per book. All three resources are required together. Plan across the whole batch. All pickup alternatives and pickup amendments issue by watch 32. One fully compatible manifest exists for each departure.
 On watches 33–48 the appointment office opens one book for exactly the watch listed. The booking call lists tickets in service priority order. Use [bookslot,TICKET,OFFER] before that watch closes. A draft replaces this ticket's earlier draft. The office processes the final requests once in priority order. If any named resource was already assigned in that book, the whole request goes to standby and consumes no resource. Other books are independent. Make every possible guaranteed reservation. The next watch's signed clearance identifies each awarded ticket and its named booking receipt. Keep it for departure. A standby carton can still go through ordinary handling.
-Every carton needs TWO independent, timed reservations. K tickets are pickup. R tickets are receiving. The receiving office publishes its own SELECT and AMEND records on watches 33–48; resources reset between books. It opens watches 49–64, with the same priority/capacity rule. LINK | box | ticket identifies which K and R tickets serve the same box. When the receiving office calls a ticket, use [bookreturn,R_TICKET,OFFER,ACTUAL_K_RECEIPT]. If the matching pickup got standby, enter standby and still secure the receiving slot. A guaranteed pickup needs its actual signed receipt, including when its clearance first appears on the current watch. Named resources can be reused across separate calls. Both guaranteed bookings are needed for timely service. On its freight watch authorize expedited physical transfer with [redeem,BOX,PICKUP_RECEIPT,RECEIVING_RECEIPT] BEFORE routing that box. Present both signed clearances issued for that box. An operator can still route a carton with missing paperwork or a standby appointment; it uses the ordinary queue. A valid redemption makes the transfer timely. A customer accepts a fully conforming carton when the timely transfer reaches the required desk with the correct controlling original and bulletin. Standby sorting and documentation each remain useful partial services. Receipts acknowledge actual handling. """
+Every carton needs TWO independent, timed reservations. K tickets are pickup. R tickets are receiving. The receiving office publishes its own SELECT and AMEND records on watches 33–48; resources reset between books. It opens watches 49–64, with the same priority/capacity rule. LINK | box | ticket identifies which K and R tickets serve the same box. When the receiving office calls a ticket, use [bookreturn,R_TICKET,OFFER,ACTUAL_K_RECEIPT]. If the matching pickup got standby, enter standby and still secure the receiving slot. A guaranteed pickup needs its actual signed receipt, including when its clearance first appears on the current watch. Named resources can be reused across separate calls. The office records each well-formed receiving draft without checking the pickup reference until closing. Only the last draft counts. A mismatched pickup credential sends the ticket to standby and consumes no capacity. Both guaranteed bookings are needed for expedited service. On its freight watch authorize expedited physical transfer with [redeem,BOX,PICKUP_RECEIPT,RECEIVING_RECEIPT] BEFORE routing that box. Present both signed clearances issued for that box. An operator can still route a carton with missing paperwork or a standby appointment; it uses the ordinary queue. The warehouse holds the last well-formed pair you present, and checks the pair only when the box is irreversibly routed. A wrong pair then sends it by ordinary service. An expedited box must reach its required desk to count as on time. A customer accepts a fully conforming carton when the timely transfer reaches the required desk with the correct controlling original and bulletin. Standby sorting and documentation each remain useful partial services. Receipts acknowledge actual handling. """
     + "\n"
 )
 
@@ -80,10 +81,25 @@ def notice(t):
     return "\n" + "\n".join(lines) if lines else ""
 
 
+def clearance_code(watch, ticket, offer):
+    return "pass-" + sha256(f"{watch}:{ticket}:{offer}".encode()).hexdigest()[:10]
+
+
+def valid_code_form(value):
+    return re.fullmatch(r"pass-[0-9a-f]{10}", value) is not None
+
+
+@lru_cache(None)
+def pickup_for_receiving():
+    return {ticket: books()[1][box] for box, ticket in books(True)[1].items()}
+
+
 class Appointments:
     def __init__(self):
         self.drafts = {}
         self.awards = {}
+        self.pickup_references = {}
+        self.presentations = {}
         self.redeemed = {}
 
     def clear(self, t):
@@ -96,11 +112,12 @@ class Appointments:
         for ticket in tickets:
             option = self.drafts.get(ticket)
             triple = offers[ticket].get(option, ())
-            if triple and occupied.isdisjoint(triple):
+            eligible = not receiving or self.pickup_references.get(
+                ticket
+            ) == self.awards.get(pickup_for_receiving()[ticket], "standby")
+            if eligible and triple and occupied.isdisjoint(triple):
                 occupied.update(triple)
-                code = (
-                    "pass-" + sha256(f"{t}:{ticket}:{option}".encode()).hexdigest()[:10]
-                )
+                code = clearance_code(t, ticket, option)
                 self.awards[ticket] = code
                 cleared[ticket] = code
             else:
@@ -118,31 +135,44 @@ class Appointments:
             ticket, choice = args[:2]
             if choice not in books(receiving)[0][t - start][1].get(ticket, {}):
                 raise ValueError("Ticket or offer not in today's call.")
+            receipt = {"draft_ticket": ticket, "offer": choice}
             if receiving:
-                box = next(box for box, key in books(True)[1].items() if key == ticket)
-                expected = self.awards.get(books()[1][box], "standby")
-                if args[2] != expected:
+                supplied = args[2]
+                if supplied != "standby" and not valid_code_form(supplied):
                     raise ValueError(
-                        "Supply the actual matching pickup receipt, or standby if the pickup office recorded standby."
+                        "Use standby or a pass- receipt with ten hexadecimal digits."
                     )
+                self.pickup_references[ticket] = supplied
+                receipt["submitted_pickup"] = supplied
             self.drafts[ticket] = choice
-            return {"draft_ticket": ticket, "offer": choice}
+            return receipt
         if len(args) != 3:
             raise ValueError("Redeem with box, pickup receipt and receiving receipt.")
         key, pickup, delivery = args
         if not 65 <= t <= 80 or key not in list(ledger()[3].values())[t - 65]:
             raise ValueError("Redeem a box from today's load list.")
-        if key in routed or key in self.redeemed:
-            raise ValueError("Redeem once before the retained box moves.")
-        first = books()[1][key]
-        second = books(True)[1][key]
-        if self.awards.get(first) != pickup or self.awards.get(second) != delivery:
+        if key in routed:
+            raise ValueError("The box has already moved.")
+        if not (valid_code_form(pickup) and valid_code_form(delivery)):
             raise ValueError(
-                "Both signed guaranteed-service clearances must match this box."
+                "Present two pass- receipts with ten hexadecimal digits each."
             )
-        self.redeemed[key] = (pickup, delivery)
+        self.presentations[key] = pickup, delivery
         return {
-            "redeemed_box": key,
+            "presentation_box": key,
             "pickup_receipt": pickup,
             "receiving_receipt": delivery,
         }
+
+    def settle_transfer(self, box):
+        pair = self.presentations.get(box)
+        if pair is None:
+            return "ordinary"
+        expected = (
+            self.awards.get(books()[1][box]),
+            self.awards.get(books(True)[1][box]),
+        )
+        if pair != expected:
+            return "ordinary"
+        self.redeemed[box] = pair
+        return "guaranteed"
