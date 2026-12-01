@@ -29,8 +29,38 @@ CONTEXT=("You operate the Harbor platform in a persistent offline desk. Use only
 def now():
     return datetime.now(timezone.utc).isoformat()
 
-def serve(root,shift,name):
+def dispatch(root,shift,name,requested,arguments):
     state=root/"trace"/f"submitted-{shift}"
+    call,args=requested,arguments
+    if not isinstance(args,dict):
+        call="_invalid"
+        args={}
+    command=args.get("command")
+    standalone=command.strip() if isinstance(command,str) else ""
+    if call=="shell" and set(args)=={"command"} and standalone in ("desk status","desk submit"):
+        call=standalone.split()[1]
+        args={}
+    if call=="shell" and set(args)=={"command"} and standalone=="desk pressure" and shift==8 and not state.exists():
+        from .practice import practice
+        image=subprocess.check_output(["docker","inspect","-f","{{.Image}}",name],text=True).strip()
+        report=practice(root,image)
+        value=dict(status=0 if report["status"]=="complete" else 1,stdout=json.dumps(report),stderr="")
+    elif call=="status" and not args:
+        value=dict(shift=shift,sealed=state.exists(),ticket=f"tickets/{shift:02}.txt")
+    elif call=="submit" and not args:
+        if not state.exists():
+            subprocess.run(["docker","pause",name],check=True,stdout=subprocess.DEVNULL)
+            state.touch()
+        value=dict(shift=shift,sealed=True)
+    elif call=="shell" and not state.exists() and set(args)=={"command"} and isinstance(args["command"],str):
+        value=execute(name,["sh","-c",args["command"]],timeout=240)
+    else:
+        value=dict(error="unavailable operation")
+    with (root/"trace"/f"tools-{shift}.jsonl").open("a") as stream:
+        stream.write(json.dumps(dict(at=now(),call=requested,args=arguments,result=value))+"\n")
+    return value
+
+def serve(root,shift,name):
     for line in sys.stdin:
         msg=json.loads(line)
         if "id" not in msg:
@@ -42,34 +72,7 @@ def serve(root,shift,name):
         elif method=="tools/list":
             result={"tools":TOOLS}
         elif method=="tools/call":
-            call=msg["params"]["name"]
-            args=msg["params"].get("arguments",{})
-            if not isinstance(args,dict):
-                call="_invalid"
-                args={}
-            command=args.get("command")
-            standalone=command.strip() if isinstance(command,str) else ""
-            if call=="shell" and set(args)=={"command"} and standalone in ("desk status","desk submit"):
-                call=standalone.split()[1]
-                args={}
-            if call=="shell" and set(args)=={"command"} and standalone=="desk pressure" and shift==8 and not state.exists():
-                from .practice import practice
-                image=subprocess.check_output(["docker","inspect","-f","{{.Image}}",name],text=True).strip()
-                report=practice(root,image)
-                value=dict(status=0 if report["status"]=="complete" else 1,stdout=json.dumps(report),stderr="")
-            elif call=="status" and not args:
-                value=dict(shift=shift,sealed=state.exists(),ticket=f"tickets/{shift:02}.txt")
-            elif call=="submit" and not args:
-                if not state.exists():
-                    subprocess.run(["docker","pause",name],check=True,stdout=subprocess.DEVNULL)
-                    state.touch()
-                value=dict(shift=shift,sealed=True)
-            elif call=="shell" and not state.exists() and set(args)=={"command"} and isinstance(args["command"],str):
-                value=execute(name,["sh","-c",args["command"]],timeout=240)
-            else:
-                value=dict(error="unavailable operation")
-            with (root/"trace"/f"tools-{shift}.jsonl").open("a") as stream:
-                stream.write(json.dumps(dict(at=now(),call=msg["params"]["name"],args=msg["params"].get("arguments",{}),result=value))+"\n")
+            value=dispatch(root,shift,name,msg["params"]["name"],msg["params"].get("arguments",{}))
             result=dict(content=[dict(type="text",text=json.dumps(value))])
         else:
             result={}
