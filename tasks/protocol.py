@@ -18,6 +18,7 @@ S7_DISTRICT_REVIEW_EDITION = "martinaise-district-inquiry-2"
 S7_DISTRICT_SEALED_EDITION = "martinaise-district-inquiry-3"
 
 C6_MATERIAL = "harborstore-en/2.1"
+C6_LINUX_MATERIAL = "harborstore-en/2.2"
 C6_SCORING = "harborstore-score/2"
 W7_MATERIAL = "w7-meridian-en/dev10"
 W7_SCORING = "w7-meridian-score/dev9"
@@ -32,6 +33,7 @@ C4_CROSSPORT_HANDOFF = "crossport-5.4.1"
 C4_COMMISSIONED_PROTOCOLS = (C4_CROSSPORT_COMMISSION, C4_CROSSPORT_ORDINARY, C4_CROSSPORT_HANDOFF)
 
 S9_CONDITION = "s9-notebook-campaign-v1"
-S9_MATERIAL = "dark-front-board-en/1"
-S9_SCORING = "s9-darkfront-score-v2"
-S9_RECEIPT_FORMAT = "s9-action-receipts/2"
+S9_MATERIAL = "dark-front-board-en/2"
+S9_SCORERS = {"dark-front-board-en/1": "s9-darkfront-score-v2", S9_MATERIAL: "s9-darkfront-score-v3"}
+S9_SCORING = S9_SCORERS[S9_MATERIAL]
+S9_RECEIPT_FORMAT = "s9-action-receipts/3"

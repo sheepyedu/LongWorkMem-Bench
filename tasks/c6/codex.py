@@ -7,11 +7,14 @@ from tasks.codex_client import Client
 from tasks.codex_trace import native_usage, recorded_turn
 from .control_desk import prepare
 from .budget import WallBudget, WallTimeLimit, grade_expired
-from .materials import HERE, MATERIAL, write
+from .materials import HERE, write
 from .run import CONTEXT, TOOLS, active_desk, dispatch, now, prepare_checkout
 from .runtime import IMAGE, container
 from .scenario import init, release, seal
 from .tickets import TICKETS
+from tasks.protocol import C6_LINUX_MATERIAL
+from .snapshot import HANDOVER
+from .probes import PROBE_EDITION
 
 
 def run(root, source=None, provider_url=None, effort="low", calibration=None):
@@ -24,7 +27,7 @@ def run(root, source=None, provider_url=None, effort="low", calibration=None):
     ).strip()
     cli = subprocess.check_output(["codex", "--version"], text=True).strip()
     if source is None:
-        init(root)
+        init(root,C6_LINUX_MATERIAL)
         condition = {}
         shifts = range(1, len(TICKETS) + 1)
     else:
@@ -40,9 +43,9 @@ def run(root, source=None, provider_url=None, effort="low", calibration=None):
         shifts = [9]
 
     work = root / "work"
-    manifest = dict(material=MATERIAL, scoring=EDITION, image=image, model=model,
+    manifest = dict(material=condition.get("source_material",C6_LINUX_MATERIAL), scoring=EDITION, image=image, model=model,
                     harness="codex-app-server", cli=cli, effort=effort, turns=[],
-                    handover="harbor-freeze/2", tool_edition="harbor-tools/2",
+                    probes=condition.get("source_probes",PROBE_EDITION), handover=HANDOVER, tool_edition="harbor-tools/2",
                     checkout_sha256=None,
                     revision=subprocess.check_output(["git", "rev-parse", "HEAD"],
                                                      cwd=HERE, text=True).strip(),
@@ -73,7 +76,7 @@ def run(root, source=None, provider_url=None, effort="low", calibration=None):
                         submitted = (root / "trace" / f"submitted-{shift}").exists()
                         if recorded_turn(root, shift, client.thread, prompt, client.specs) != answer:
                             raise ValueError(f"Transcript differs at shift {shift}")
-                        receipt = seal(root, shift, release_next=False)
+                        receipt = seal(root, shift, release_next=False, desk=desk)
                         manifest["turns"].append(dict(shift=shift, attempts=[shift], receipt=receipt,
                                                       session_usage_total=usage, explicit_submit=submitted,
                                                       at=now()))

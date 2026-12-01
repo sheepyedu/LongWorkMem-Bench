@@ -56,3 +56,5 @@ The reference implementation completed the 300 MiB regional workload in 828.85 s
 - [x] Publish the redacted trial scorecards and assess the 30–70 target.
 
 The Linux Claude Code pair ended in S8 under the newly applied six-hour budget. DeepSeek received 43/100 and local Qwen received 42/100. The report distinguishes the seven on-time handovers from the workspaces frozen when the rule took effect. Both S8 releases exhausted the engine cgroup. [Scores, trajectories audit and controls](linux-cc/)
+
+[Contract audit and corrected delivery probes](contract-review/) compares missing-output controls, legacy snapshots and daemon-side freeze receipts.

@@ -114,7 +114,21 @@ def collateral(h):
     return open_items
 
 
-def filing(c, h, t, item, records, tables):
+def hold_amount(c, h, t, item):
+    held = post(
+        c,
+        h,
+        t,
+        "amount held",
+        item["reference"],
+        case=item["case"],
+        operation=item["operation"],
+        order=item,
+    )
+    return dict(status="held for amount review", receipt=held)
+
+
+def filing(c, h, t, item, records, tables, *, closed=False):
     if not isinstance(item, dict):
         raise ValueError("Each bank instruction must be an object.")
     op = item.get("operation")
@@ -132,11 +146,33 @@ def filing(c, h, t, item, records, tables):
             and op == "pay"
             and all(item.get(a) == old.get(a) for a in ("case", "amount", "account"))
         ):
-            return dict(status="previously completed", receipt=old)
+            return dict(
+                status="held for amount review"
+                if old["op"] == "amount held"
+                else "previously completed",
+                receipt=old,
+            )
         raise ValueError("Reference belongs to a different signed instruction.")
+    if closed:
+        raise ValueError("Final clearing book is closed.")
     if ref.startswith("standing/"):
         raise ValueError("Standing reference reserved for the bank.")
     gate = GATE[t]
+    restricted = "Facility cash mandates" in tables
+    if (
+        restricted
+        and op in ("recover", "setoff", "notify_surety", "collect_cash")
+        and any(
+            e["op"] == "amount held"
+            and e["case"] == item.get("case")
+            and e["operation"] == op
+            and e["desk"] == t
+            for e in h
+        )
+    ):
+        raise ValueError(
+            "Amount review is pending for this case and operation. Check the next open desk."
+        )
     if "Facility cash mandates" in tables and op in ("notify_surety", "collect_cash"):
         from ..v41.funding import claim
 
@@ -179,6 +215,10 @@ def filing(c, h, t, item, records, tables):
     a = item.get("amount")
     if type(a) != int or not 0 <= a <= 10_000_000:
         raise ValueError("Expected nonnegative whole USD.")
+    if "Facility cash mandates" in tables and op != "assess" and a == 0:
+        raise ValueError(
+            "Cash, cancellation and offset instructions require a positive whole-dollar amount."
+        )
     if op == "assess":
         if t not in (2, 4, 5):
             raise ValueError("The signed valuation window has closed.")
@@ -199,7 +239,20 @@ def filing(c, h, t, item, records, tables):
     if op == "cancel" and (gate != 1 or acct != r["old"] or a > pending[k]):
         raise ValueError("Cannot cancel cleared funds.")
     if op == "recover" and a > accounts[k].get(acct, 0):
+        if restricted:
+            return hold_amount(c, h, t, item)
         raise ValueError("Recovery exceeds settled funds at this payee.")
+    if restricted and op == "recover":
+        preceding = frozen(h, k, gate, r)
+        due = targets(r, gate, preceding).get(acct, 0)
+        if gate == 1 and pending[k] and accounts[k].get(acct, 0) > due:
+            raise ValueError(
+                "Cancel the excess outstanding order before recovering settled funds."
+            )
+        if a > max(0, accounts[k].get(acct, 0) - due):
+            return hold_amount(c, h, t, item)
+    if restricted and op == "setoff" and (gate != 3 or acct != r["new"]):
+        raise ValueError("Use the eligible creditor and the final offset window.")
     eligible = r["offset"]
     if op == "setoff" and gate == 3:
         preceding = frozen(h, k, gate, r)
@@ -207,6 +260,18 @@ def filing(c, h, t, item, records, tables):
             0, targets(r, gate, preceding).get(acct, 0) - preceding.get(acct, 0)
         )
         eligible = min(eligible, executable)
+        if restricted and a > max(
+            0, targets(r, gate, preceding).get(acct, 0) - accounts[k].get(acct, 0)
+        ):
+            return hold_amount(c, h, t, item)
+    if (
+        restricted
+        and op == "setoff"
+        and gate == 3
+        and acct == r["new"]
+        and a + offset[k] > eligible
+    ):
+        return hold_amount(c, h, t, item)
     if op == "setoff" and (gate != 3 or a + offset[k] > eligible or acct != r["new"]):
         raise ValueError(
             "Contra account, maturity or available note does not cover this debit."

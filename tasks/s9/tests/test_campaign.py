@@ -9,7 +9,8 @@ from tasks.s9.audit import TOKEN_FIELDS, check_campaign, verified_openings
 from tasks.s9.calibrate import accepted_material, source_hash
 from tasks.s9.campaign import COMPACT_AT, INSTRUCTIONS, MODEL, NOTE_INSTRUCTION, opening_prompt
 from tasks.s9.grade import grade_file
-from tasks.s9.public import BRIEF, TOOLS
+from tasks.s9 import BOARD_V1
+from tasks.s9.public import BRIEF, BRIEF_V1, TOOLS
 from tasks.s9.seat import digest
 
 RELEASE = Path(__file__).resolve().parents[3] / "rollout" / "s9"
@@ -42,12 +43,13 @@ class OfficialCampaignTests(unittest.TestCase):
             twin=False,
             turns=turns,
         )
-        frozen = dict(settings, arm="B", notebook_practice=True, fork=None)
+        frozen = dict(settings, edition=BOARD_V1, score_edition="s9-darkfront-score-v2", arm="B", notebook_practice=True, fork=None)
         current = dict(settings, condition=S9_CONDITION)
-        for good in (frozen, current):
-            self.assertEqual(check_campaign(good, [th]), catalogue)
+        self.assertEqual(check_campaign(frozen, [dict(th, context=BRIEF_V1)]), catalogue)
+        self.assertEqual(check_campaign(current, [th]), catalogue)
         for bad in (
             settings,
+            dict(settings, arm="B", notebook_practice=True),
             dict(frozen, notebook_practice=False),
             dict(current, arm="A"),
             dict(current, notes=False),

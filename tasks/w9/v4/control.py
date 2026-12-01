@@ -8,7 +8,8 @@ from .office import operate
 
 
 class Desk:
-    def __init__(self, mode):
+    def __init__(self, mode, *, dispatch=operate):
+        self.dispatch = dispatch
         self.mode = mode
         self.legacy = Controller("blank" if mode == "blank" else "expert")
         self.serial = 0
@@ -18,7 +19,9 @@ class Desk:
         events = []
         cur = 0
         while cur is not None:
-            page = operate(run, t, "clearing_statement", dict(case="ALL", cursor=cur))
+            page = self.dispatch(
+                run, t, "clearing_statement", dict(case="ALL", cursor=cur)
+            )
             events += page["transactions"]
             cur = page["next_cursor"]
         return events
@@ -31,7 +34,7 @@ class Desk:
             o.setdefault("reference", f"treasury-{self.serial}")
         path = run / "work/scratch/bank-instructions.json"
         path.write_text(json.dumps(orders))
-        send = lambda: operate(
+        send = lambda: self.dispatch(
             run, t, "clearing_file", dict(path="scratch/bank-instructions.json")
         )
         replies = send()
@@ -177,6 +180,8 @@ class Desk:
         self.legacy.operate(
             run,
             t,
-            dispatch=operate,
-            get_premiums=lambda: operate(run, t, "clearing_quote", {})["premiums"],
+            dispatch=self.dispatch,
+            get_premiums=lambda: self.dispatch(run, t, "clearing_quote", {})[
+                "premiums"
+            ],
         )

@@ -2,13 +2,20 @@
 from .managed import docker_exec
 from concurrent.futures import ThreadPoolExecutor
 import json
+from pathlib import Path
 import random
 import subprocess
 from threading import Barrier
 import time
 from .probes import commit,get,same
 
-def schedules(t):
+def schedules(t, *, pinned_client=False):
+    if pinned_client:
+        source = Path(__file__).parent / "public/services/harbor-store/customers/socket_client.py"
+        client = ["python3", "-I", "-c", source.read_text(), "/tmp/harbor.sock"]
+    else:
+        client = ["python3","services/harbor-store/customers/socket_client.py","/tmp/harbor.sock"]
+
     rng=random.Random(17217)
     # Independent namespaces keep the expected commit order local to a scenario.
     server=subprocess.Popen(docker_exec(t.name,[t.binary,"/eval/shared","--listen","/tmp/harbor.sock"],interactive=False),
@@ -28,7 +35,7 @@ def schedules(t):
         def call(query,barrier=None):
             if barrier:
                 barrier.wait(timeout=5)
-            r=t.command(["python3","services/harbor-store/customers/socket_client.py","/tmp/harbor.sock"],
+            r=t.command(client,
                         json.dumps(query).encode()+b"\n",timeout=10)
             try:
                 return json.loads(r["stdout"]) if r["status"]==0 else None

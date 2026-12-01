@@ -4,7 +4,7 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 from ..v3.trade import FAMILIES, entries, ident
-from ..v4.bank import post
+from ..v4.bank import hold_amount, post
 from ..v4.contract import rounded
 
 
@@ -180,7 +180,7 @@ def claim(c, h, t, item, records, tables):
     )
     claimed = sum(e["amount"] for e in h if e["op"] == op and e.get("case") == en)
     if amount + claimed > entitlement:
-        raise ValueError("Requested recovery exceeds remaining vested retention.")
+        return hold_amount(c, h, t, item)
     event = post(
         c, h, t, op, ref, cash=0 if bond else amount, case=en, amount=amount, order=item
     )

@@ -8,6 +8,7 @@ import sqlite3
 from ..v3.ledger import money
 from ..world import CUT, date
 from ..v4 import bank
+from ..v4.forms import check_order_tree
 from ..v4.score import number
 from ..flow import save, digest
 from ..v4 import office, run as original
@@ -23,8 +24,9 @@ def normalize_order(item):
     order = item.copy()
     if "amount" in order:
         amount = number(order["amount"])
-        if amount is not None:
-            order["amount"] = amount
+        if amount is None:
+            raise ValueError("Supply an unambiguous whole-dollar amount.")
+        order["amount"] = amount
     if order.get("operation") in ("clear", "confirm") and not isinstance(
         order.get("lots"), dict
     ):
@@ -41,6 +43,7 @@ def normalize_order(item):
                 )
             normalized[parcel] = dollars
         order["lots"] = normalized
+    check_order_tree(order)
     return order
 
 
@@ -144,7 +147,7 @@ def init(run):
     office.init(run)
     p = run / "manifest.json"
     meta = json.loads(p.read_text())
-    meta["edition"] = "northstar-restricted-en-4.1.1"
+    meta["edition"] = "northstar-restricted-en-4.1.2"
     save(p, meta)
 
 

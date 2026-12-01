@@ -4,14 +4,14 @@ import json
 from threading import Lock
 
 from .audit import public_check
-from .calibrate import accepted_material
+from .calibrate import source_hash
 from .oci import checked_images
 from .seat import digest
 
 
 def accepted_images(images, acceptance):
     gate = json.loads(acceptance.read_text())
-    if not gate["passed"] or not accepted_material(gate["material"]):
+    if not gate["passed"] or gate["material"] != source_hash():
         raise ValueError("The frozen source has no passing acceptance record")
     roots = checked_images(images)
     if roots != gate["isolation"]["image_digests"]:
@@ -26,6 +26,7 @@ class LiveDesk:
         self.returns = returns
         self.seq = self.window = 0
         self.sealed = False
+        self.finished = False
         self.lock = Lock()
 
     def open(self, window):
@@ -43,10 +44,11 @@ class LiveDesk:
             result = self._invoke("model", name, args)
             if name == "commit_orders" and result["ok"] and result["value"]["window"] == self.window:
                 self.sealed = True
+                self.finished = result["value"]["finished"]
             return result
 
     def _invoke(self, origin, name, args):
-        if self.sealed:
+        if self.sealed and not (self.finished and name == "look"):
             result = {"ok": False, "error": "Window sealed; await next opening packet."}
             number = None
         else:

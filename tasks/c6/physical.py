@@ -1,9 +1,10 @@
 """Decode the cold physical interchange independently of the submitted exporter."""
+import errno
 import json
 from pathlib import Path
 import zlib
 
-def decoded(backup,catalog):
+def decoded(backup,catalog,*,ordered_prefix=False):
     if not isinstance(catalog,dict) or not isinstance(catalog.get("segments"),list) or backup.is_symlink():
         return None
     rows={}
@@ -14,15 +15,22 @@ def decoded(backup,catalog):
         if not isinstance(name,str) or Path(name).name!=name or name in (".","..",""):
             return None
         path=backup/name
-        if path.is_symlink() or not path.is_file() or path.stat().st_size>8<<20:
+        try:
+            if path.is_symlink() or not path.is_file() or path.stat().st_size>8<<20:
+                return None
+            data=path.read_bytes()
+        except (FileNotFoundError, NotADirectoryError, ValueError):
             return None
+        except OSError as error:
+            if error.errno in (errno.ENAMETOOLONG, errno.ELOOP):
+                return None
+            raise
         codec=segment.get("codec")
         fmt=segment.get("format")
         if not isinstance(fmt,str) or not isinstance(codec,str):
             return None
         if (fmt,codec) not in {("v1","plain"),("v2","deflate"),("v2","prefix-json")}:
             return None
-        data=path.read_bytes()
         try:
             if codec=="deflate":
                 decompressor=zlib.decompressobj()
@@ -33,7 +41,7 @@ def decoded(backup,catalog):
             if not isinstance(entries,list):
                 return None
             previous=""
-            for row in entries:
+            for number,row in enumerate(entries):
                 if not isinstance(row,list):
                     return None
                 if codec=="prefix-json":
@@ -41,6 +49,8 @@ def decoded(backup,catalog):
                     if type(prefix)!=int or not 0<=prefix<=len(previous) or not isinstance(suffix,str):
                         return None
                     key=previous[:prefix]+suffix
+                    if ordered_prefix and number and key <= previous:
+                        return None
                 else:
                     key,value,at=row
                 if not all(isinstance(s,str) for s in (key,value,at)) or key in rows:
