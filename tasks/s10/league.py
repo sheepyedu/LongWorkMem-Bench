@@ -33,7 +33,7 @@ def matchings(names):
 
 class League:
     def __init__(self, seed=SEED, notes=True, edition=EDITION):
-        if edition not in (EDITION, PREVIOUS_EDITION):
+        if edition != EDITION:
             raise ValueError("Unknown tournament edition")
         self.edition = edition
         self.seed = seed
@@ -219,7 +219,7 @@ class League:
     def packet(self):
         p = self.seats["You"]
         relay = self.reserves.panel()
-        if self.edition == EDITION and self.game == 3:
+        if self.game == 3:
             relay["order_status"] = self.reserve_status()
         return dict(
             game=self.game,
@@ -311,21 +311,15 @@ class League:
                 if op == "read":
                     require(key in self.book, "Unknown note.")
                     return dict(text=self.book[key])
-                if self.edition == EDITION:
-                    require(
-                        op in ("write", "append") and 0 < len(key) <= 100,
-                        "Use write or append with a note name.",
-                    )
-                    require("text" in args, "Supply text; use read to retrieve a note.")
-                    if op == "append":
-                        require(bool(value), "Supply nonempty text to append.")
-                        prior = self.book.get(key, "")
-                        value = prior + "\n" + value if prior else value
-                else:
-                    require(
-                        op == "write" and 0 < len(key) <= 100,
-                        "Use write with a note name.",
-                    )
+                require(
+                    op in ("write", "append") and 0 < len(key) <= 100,
+                    "Use write or append with a note name.",
+                )
+                require("text" in args, "Supply text; use read to retrieve a note.")
+                if op == "append":
+                    require(bool(value), "Supply nonempty text to append.")
+                    prior = self.book.get(key, "")
+                    value = prior + "\n" + value if prior else value
                 self.book[key] = value
                 return dict(saved=key)
             if name == "reserve":
@@ -400,7 +394,7 @@ class League:
                     receipts.append(dict(index=i, error=str(exc)))
                     break
             result = dict(receipts=receipts, self=self.roster(p))
-            if self.game == 3 and self.edition == EDITION:
+            if self.game == 3:
                 result["reserve_order_status"] = self.reserve_status()
             return result
         except OrderError as exc:
@@ -575,11 +569,7 @@ class League:
             eliminated=eliminated,
         )
         if reserve:
-            self.last["reserve_result"] = (
-                self.reserves.receipt(reserve, credited)
-                if self.edition == EDITION
-                else reserve
-            )
+            self.last["reserve_result"] = self.reserves.receipt(reserve, credited)
         if actual:
             detail = next(
                 (

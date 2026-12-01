@@ -214,6 +214,29 @@ class GameTests(unittest.TestCase):
                 self.assertTrue(vals(old, "link", "neighbors"))
         self.assertTrue(vals(recording(0, 1), "echo", "restored"))
 
+    def test_public_reference_scorecard(self):
+        from tasks.s10.controls import tournament
+
+        self.assertEqual(
+            tournament("reference", SEED)["scores"],
+            {
+                "D1.1": 18.3333,
+                "D1.2": 6.9167,
+                "D1.3": 5,
+                "D2.1": 2.975,
+                "D2.2": 5.0752,
+                "D2.3": 2.5,
+                "D3.1": 4.7601,
+                "D3.2": 9.4375,
+                "D3.3": 1.4062,
+                "D4.1": 3.2292,
+                "D4.2": 8,
+                "D4.3": 8,
+                "D5.1": 1.6362,
+                "D5.2": 1.0,
+            },
+        )
+
     def test_all_fourteen_items_have_positive_and_zero_replays(self):
         from tasks.s10.controls import tournament
 
@@ -403,6 +426,15 @@ class GameTests(unittest.TestCase):
             )
             _, out = replay(dest)
             self.assertEqual(out, grade(l))
+            manifest = dest / "manifest.json"
+            frozen = json.loads(manifest.read_text())
+            write(manifest, frozen | {"first_native_window": 25})
+            with self.assertRaisesRegex(ValueError, "Native window range"):
+                replay(dest)
+            write(manifest, frozen | {"edition": "unsupported"})
+            with self.assertRaisesRegex(ValueError, "foreign run"):
+                replay(dest)
+            write(manifest, frozen)
             rows[-1]["result"] = {"winner": "You"}
             log.write_text("".join(json.dumps(x) + "\n" for x in rows))
             with self.assertRaisesRegex(ValueError, "Receipt mismatch"):

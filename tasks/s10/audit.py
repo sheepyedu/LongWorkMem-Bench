@@ -7,7 +7,7 @@ from tasks.codex_trace import native_usage, recorded_turn, read_messages
 from .scoring import reserve_delivery
 from .replay import replay, check
 from .run import digest, write
-from .seat import recorded_brief, recorded_tools
+from .seat import recorded_brief, TOOLS
 
 PRIVATE = (
     "s10-apexdraft-score",
@@ -25,11 +25,7 @@ def audit(dest):
     manifest = json.loads((dest / "manifest.json").read_text())
     trace = dest / "trace"
     threads = list(read_messages(trace / "threads.jsonl"))
-    names = [
-        t["name"]
-        for t in recorded_tools(manifest)
-        if manifest["notes"] or t["name"] != "notes"
-    ]
+    names = [t["name"] for t in TOOLS if manifest["notes"] or t["name"] != "notes"]
     check(
         len(threads) == 1
         and threads[0]["thread"] == manifest["thread"]
@@ -106,7 +102,7 @@ def audit(dest):
     check(cursor == len(actions), "Unconsumed journal entries")
     for body in [
         recorded_brief(manifest),
-        json.dumps(recorded_tools(manifest)),
+        json.dumps(TOOLS),
         threads[0].get("developer_instructions", ""),
         *public,
     ]:

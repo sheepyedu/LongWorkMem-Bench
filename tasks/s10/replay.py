@@ -3,7 +3,7 @@
 import argparse
 import json
 from pathlib import Path
-from .catalog import PREVIOUS_EDITION, SEED
+from .catalog import SEED
 from .league import League
 from .run import digest, prompt, EDITION, write
 from .scoring import grade
@@ -32,7 +32,7 @@ def replay(dest):
 def _verified_replay(dest):
     meta = json.loads((dest / "manifest.json").read_text())
     check(
-        meta.get("edition") in (EDITION, PREVIOUS_EDITION)
+        meta.get("edition") == EDITION
         and meta.get("seed") == SEED
         and meta.get("status") == "complete",
         "Incomplete or foreign run",

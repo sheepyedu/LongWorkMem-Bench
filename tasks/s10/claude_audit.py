@@ -8,11 +8,10 @@ from tasks.codex_trace import read_messages
 from tasks.s4.audit import content
 from tasks.w1.gateway import MODEL
 from .claude import ALLOWED, PRIVATE
-from .catalog import EDITION
 from .scoring import reserve_delivery
 from .replay import replay, check
 from .run import digest, write
-from .seat import recorded_brief, recorded_tools
+from .seat import recorded_brief, TOOLS
 
 
 def tool_stamp(name, args, out):
@@ -53,8 +52,7 @@ def _audit(dest):
     )
     actions = list(read_messages(trace / "actions.jsonl"))
     expected = {
-        f"mcp__table__{t['name']}": (t["description"], t["inputSchema"])
-        for t in recorded_tools(meta)
+        f"mcp__table__{t['name']}": (t["description"], t["inputSchema"]) for t in TOOLS
     }
     totals = Counter()
     upstream_ids = set()
@@ -64,15 +62,13 @@ def _audit(dest):
     summaries = []
     faults = []
     drift = {}
-    if meta["edition"] == EDITION:
-        check("catalog_sha256" in meta, "Missing frozen tool catalogue fingerprint")
-    if "catalog_sha256" in meta:
-        check(
-            meta["catalog_sha256"]
-            == digest(recorded_tools(meta))
-            == digest(json.loads((trace / "player-tools.json").read_text())),
-            "Frozen catalogue mismatch",
-        )
+    check("catalog_sha256" in meta, "Missing frozen tool catalogue fingerprint")
+    check(
+        meta["catalog_sha256"]
+        == digest(TOOLS)
+        == digest(json.loads((trace / "player-tools.json").read_text())),
+        "Frozen catalogue mismatch",
+    )
     first = meta["first_native_window"]
     seq = meta["windows"][first - 2]["last_seq"] if first > 1 else 0
     next_request = 1
