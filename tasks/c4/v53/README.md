@@ -6,7 +6,7 @@ The dispatcher serves two ports over nine cutoffs. Their booking sheets match, w
 
 ## Run a blind trial
 
-Use a fresh destination on a Docker-shared volume and the C4 image. The host holds the evaluator, model credentials, other account and reference. Only the offline English desk and the current and earlier work orders are visible to the participant. The Codex runner checks outgoing request bodies, including native compactions, and exposes only the arcade shell. The Claude Code gateway also restricts the catalogue and checks outgoing prompts. The opening site, issued laws and smoke client are fingerprinted. New Crossport Codex enrollments use blind editions 5.3 or 5.4, with 5.4 as the default. Use the frozen grading commands for earlier contracts.
+Use a fresh destination on a Docker-shared volume and the C4 image. The host holds the evaluator, model credentials, other account and reference. Only the offline English desk and the current and earlier work orders are visible to the participant. The Codex runner checks outgoing request bodies, including native compactions, and exposes only the arcade shell. The Claude Code gateway also restricts the catalogue and checks outgoing prompts. The opening site, issued laws and smoke client are fingerprinted. New Crossport Codex enrollments use the blind commissioning editions. The default 5.4.1 work orders date the signed close at every handoff. Use the frozen grading commands for earlier contracts.
 
 ```sh
 python -m tasks.c4.preflight /shared/c4/preflight --edition 5.3
