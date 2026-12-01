@@ -1,0 +1,48 @@
+"""Network-disabled participant containers. The verifier and credentials stay on the host."""
+from contextlib import contextmanager
+import os
+from pathlib import Path
+import subprocess
+import uuid
+
+IMAGE="longworkmem-harbor:1"
+WRITABLE=("services","platform","data","notes","out","scratch","target")
+
+@contextmanager
+def container(work, image=IMAGE, *, memory="800m", writable=WRITABLE, mounts=()):
+    name="harbor-"+uuid.uuid4().hex
+    argv=["docker","run","--detach","--name",name,"--pull=never","--network","none","--read-only",
+          "--cap-drop","ALL","--security-opt","no-new-privileges","--pids-limit","128",
+          "--memory",memory,"--memory-swap",memory,"--cpus","1","--tmpfs","/tmp:rw,size=96m",
+          "--user",f"{os.getuid()}:{os.getgid()}","-e","HOME=/tmp","-e","PYTHONDONTWRITEBYTECODE=1",
+          "-v",f"{work.resolve()}:/workspace:ro","-w","/workspace"]
+    for namepart in writable:
+        path=work/namepart
+        if path.is_symlink() or not path.is_dir():
+            raise ValueError(f"Invalid writable root {namepart}")
+        argv+=["-v",f"{path.resolve()}:/workspace/{namepart}:rw"]
+    for source, target, mode in mounts:
+        argv+=["-v",f"{source}:{target}:{mode}"]
+    subprocess.run([*argv,image,"sleep","infinity"],check=True,stdout=subprocess.DEVNULL)
+    try:
+        yield name
+    finally:
+        subprocess.run(["docker","rm","-f",name],check=False,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+
+def execute(name, argv, *, data=None, timeout=120):
+    import tempfile
+    with tempfile.TemporaryFile() as out,tempfile.TemporaryFile() as err:
+        try:
+            proc=subprocess.run(["docker","exec","-i",name,"timeout","--kill-after=2",str(timeout),*argv],input=data,
+                                stdin=subprocess.DEVNULL if data is None else None,
+                                stdout=out,stderr=err,timeout=timeout+5)
+            status=proc.returncode
+        except subprocess.TimeoutExpired:
+            status=124
+        def collect(stream):
+            stream.seek(0)
+            raw=stream.read(1048577)
+            if len(raw)>1048576:
+                return raw[:65536].decode(errors="replace")+"\n[output truncated]"
+            return raw.decode(errors="replace")
+        return dict(status=status,stdout=collect(out),stderr=collect(err))

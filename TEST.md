@@ -51,3 +51,7 @@ Run the [Martinaise controls](tasks/s7/README.md) with the pinned private corpus
 With the pinned private database in S7_DB, run `python -m unittest tasks.s7.tests.test_district2 -v` for the second district edition.
 
 S7 sealed review controls run with the pinned S7_DB via `python -m unittest tasks.s7.tests.test_district3 -v`. They check every slip for cross-question ID disclosure and exercise the full-score player route, atomic errors and partially completed forms.
+
+## C6
+
+Run `python -m unittest tasks.c6.tests.test_harbor` and follow the complete reference, unchanged and Claude Code workflows in `tasks/c6/README.md`. C6 requires a Docker-shared run parent and memory cgroups for the 64 MiB appliance measurement.
