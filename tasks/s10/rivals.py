@@ -6,12 +6,17 @@ from .combat import carry, priority
 from .market import action, board, bench, OrderError
 
 
-def field(p):
+def field(p, reserve_hero=None):
     ranked = sorted(
         p["units"],
         key=lambda u: (priority(u)[0], u["star"], HEROES[u["hero"]]["hp"]),
         reverse=True,
     )
+    if reserve_hero:
+        held = [
+            u for u in reversed(ranked) if u["hero"] == reserve_hero and u["star"] == 1
+        ][:2]
+        ranked = [u for u in ranked if u not in held] + held
     places = set()
     for u in p["units"]:
         if u not in ranked[: p["level"]]:
@@ -62,8 +67,29 @@ def play(league, p):
         line = "Talon"
     if name == "Vex" and r >= 5 and crowd[line] >= 2:
         line = "Talon"
+    if name == "Lyra" and "You" in scouts:
+        sample = [u for u in league.scout_boards["You"] if u["pos"] is not None]
+        if g < 3 and league.seats["You"]["streak"] > 0:
+            league.lyra_book.extend(u["hero"] for u in sample)
     if name == "Lyra":
         line = min(("Kestrel", "Helix", "Nova", "Talon"), key=lambda h: (crowd[h], h))
+    if name == "Lyra" and g == 3 and league.lyra_book:
+        popular = Counter(HEROES[h]["role"] for h in league.lyra_book).most_common(1)[
+            0
+        ][0]
+        counters = {
+            "ranger": "assassin",
+            "mage": "assassin",
+            "guard": "mage",
+            "duelist": "guard",
+            "assassin": "guard",
+        }
+        counters_available = [
+            h
+            for h in HEROES
+            if HEROES[h]["cost"] == 4 and HEROES[h]["role"] == counters[popular]
+        ]
+        line = min(counters_available, key=lambda h: (crowd[h], h))
     block = None
     if name == "Kael" and r >= 5:
         victim = carry([u for u in league.scout_boards[leader] if u["pos"] is not None])
@@ -112,7 +138,7 @@ def play(league, p):
                     continue
                 action(league, p, ["sell", weak["id"]])
             action(league, p, ["buy", i])
-        field(p)
+        field(p, block)
         if p["gold"] < reserve + 5 or cycle == 6:
             break
         action(league, p, ["roll"])
@@ -120,7 +146,7 @@ def play(league, p):
     if not core:
         return
     if name == "Mora" and g >= 2 and league.habits:
-        loc = Counter(league.habits[-4:]).most_common(1)[0][0]
+        loc = league.mora_target()
         weapon = next(
             (
                 u

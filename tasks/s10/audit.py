@@ -24,7 +24,7 @@ def audit(dest):
     manifest = json.loads((dest / "manifest.json").read_text())
     trace = dest / "trace"
     threads = list(read_messages(trace / "threads.jsonl"))
-    names = [t["name"] for t in TOOLS]
+    names = [t["name"] for t in TOOLS if manifest["notes"] or t["name"] != "notes"]
     check(
         len(threads) == 1
         and threads[0]["thread"] == manifest["thread"]
@@ -35,12 +35,13 @@ def audit(dest):
         "Unexpected seat",
     )
     actions = list(read_messages(trace / "actions.jsonl"))
-    cursor = 0
+    first = manifest.get("first_native_window", 1)
+    cursor = manifest["windows"][first - 2]["last_seq"] if first > 1 else 0
     public = []
     turn_notes = []
     peak = 0
     compactions = []
-    for window in manifest["windows"]:
+    for window in manifest["windows"][first - 1 :]:
         idx = window["index"]
         prompt = (trace / f"prompt-{idx}.txt").read_text()
         answer = recorded_turn(
@@ -111,7 +112,9 @@ def audit(dest):
     return dict(
         score=score["total"],
         scores=score["scores"],
-        usage=native_usage(dest, {"turns": [dict(attempts=[i]) for i in range(1, 25)]}),
+        usage=native_usage(
+            dest, {"turns": [dict(attempts=[i]) for i in range(first, 25)]}
+        ),
         peak_input=peak,
         compaction_windows=compactions,
         windows=turn_notes,

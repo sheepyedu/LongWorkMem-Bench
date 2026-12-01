@@ -4,7 +4,7 @@ An English text-only auto-battler tournament for one native agent seat. Three ga
 
 ## Environment and player interface
 
-Each window opens at the preparation desk. The captain sees their five-slot store, roster, 4×7 deployment area, nine-slot bench, health, economy, released archive paths and public ticker. The other seven benches, exact stock and future pairings are private. The archive has 21 released paths at opening and 112 at the end: six manuals, four patch notes, fourteen scouting reports, 54 fight logs, 27 public digests and seven league bulletins. Logs hold actual timed events; sizes vary with combat.
+Each window opens at the preparation desk. Newly released paths are listed once. Current league notices and the third-game hotfix are delivered in the packet. The captain sees their five-slot store, roster, 4×7 deployment area, nine-slot bench, health, economy, released archive paths and public ticker. The other seven benches, exact stock and future pairings are private. The archive has 21 released paths at opening and 112 at the end: six manuals, four patch notes, fourteen scouting reports, 54 fight logs, 27 public digests and seven league bulletins. Logs hold actual timed events; sizes vary with combat.
 
 | Operation | Effect |
 |---|---|
@@ -22,7 +22,7 @@ The shared draft has 42 champions, 12 traits and 28 recipes. Showcased cards res
 From the repository root with Python 3.12+, Docker and a logged-in native Codex CLI:
 
 ```sh
-docker build -t longworkmem-apex:1 tasks/s10
+docker build -t longworkmem-apex:2 tasks/s10
 S10_DOCKER_TEST=1 python3 -m unittest discover -v -s tasks/s10/tests -t .
 python3 -m tasks.s10.controls /tmp/apex-calibration.json --seeds 30
 python3 -m tasks.s10.run rollout/s10/official/terra-01

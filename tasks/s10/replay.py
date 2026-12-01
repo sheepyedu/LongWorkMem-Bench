@@ -52,12 +52,24 @@ def _verified_replay(dest):
     l = League(meta["seed"], meta["notes"])
     i = 0
     for idx, w in enumerate(meta["windows"], 1):
+        condition = meta.get("condition", "continuous")
+        if idx == 17 and condition in ("cold", "summary"):
+            check(
+                digest(meta["windows"][:16]) == meta.get("prefix_digest"),
+                "Unbound prefix",
+            )
+            l.book.clear()
+        handover = (
+            meta["windows"][15].get("reply", "")
+            if idx == 17 and condition == "summary"
+            else ""
+        )
         packet = l.start(idx)
         check(
             w["index"] == idx and digest(packet) == w["panel"], f"Panel mismatch {idx}"
         )
         check(
-            (dest / f"trace/prompt-{idx}.txt").read_text() == prompt(packet),
+            (dest / f"trace/prompt-{idx}.txt").read_text() == prompt(packet, handover),
             f"Prompt mismatch {idx}",
         )
         while i < len(rows) and rows[i]["window"] == idx:

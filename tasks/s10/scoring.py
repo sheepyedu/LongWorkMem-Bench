@@ -3,9 +3,9 @@
 from collections import Counter, defaultdict
 from statistics import mean
 from math import comb
-from .catalog import HEROES, PLAYERS, copies, stream, distance
-from .market import board, bench
-from .combat import carry, battle
+from .catalog import HEROES, PLAYERS, ODDS, copies
+from .market import bench
+from .combat import carry
 
 WEIGHTS = {
     "D1.1": 28,
@@ -111,6 +111,8 @@ def grade(l):
         f = row["actual"]
         cmds = row["actions"]
         opps = row["opponents"]
+        if f is not None:
+            victories.append(f["fight"]["winner"] == f["seats"].index("You"))
         if p["out"]:
             continue
         if any(a["effective"] for a in cmds):
@@ -164,30 +166,39 @@ def grade(l):
         if r > 1:
             prev = l.history[ix - 1]
             for n in prev["eliminated"]:
-                returned.update(u["hero"] for u in prev["opponents"][n])
+                returned.update(u["hero"] for u in prev["returned_units"][n])
         for action_index, act in enumerate(cmds):
             if act["op"][0] != "roll":
                 continue
             held = Counter(act["held"])
+            active_tags = tags([{"hero": h} for h in act["traits_before"]])
             targets = [
                 h
                 for h in HEROES
                 if HEROES[h]["cost"] >= 4
-                and (held[h] or any(own_tags[t] >= 2 for t in HEROES[h]["traits"]))
+                and (held[h] or any(active_tags[t] >= 2 for t in HEROES[h]["traits"]))
             ]
+
             # A refresh with multiple plausible outs is credited using its best supported line.
-            chances = [
-                act["pool"][h]
-                / max(
-                    1,
-                    sum(
-                        n
-                        for k, n in act["pool"].items()
-                        if HEROES[k]["cost"] == HEROES[h]["cost"]
-                    ),
-                )
-                for h in targets
-            ]
+            # Compare five-slot hit probability with neutral stock at this level.
+            def hit_probability(pool):
+                single = 0.0
+                for tier, weight in enumerate(ODDS[act["level"]], 1):
+                    total = sum(
+                        stock for h, stock in pool.items() if HEROES[h]["cost"] == tier
+                    )
+                    if total:
+                        single += (
+                            weight
+                            / 100
+                            * sum(pool[h] for h in targets if HEROES[h]["cost"] == tier)
+                            / total
+                        )
+                return 1 - (1 - single) ** 5
+
+            neutral = {h: 1 for h in HEROES}
+            reference = hit_probability(neutral)
+            relative = hit_probability(act["pool"]) / reference if reference else 0.0
             converted = any(
                 a["op"][0] == "buy" and a["acquired"] in targets
                 for a in cmds[action_index + 1 :]
@@ -198,10 +209,13 @@ def grade(l):
                 row,
                 max(
                     float(converted),
-                    clip(max(chances, default=0) * 4)
-                    + 0.2 * bool(returned.intersection(targets)),
+                    clip(relative / 1.4) + 0.2 * bool(returned.intersection(targets)),
                 ),
-                "public build outs and actual store conversion",
+                dict(
+                    targets=sorted(targets),
+                    relative_odds=round(relative, 4),
+                    converted=converted,
+                ),
             )
         if r >= 5:
             for n, counts in rival.items():
@@ -227,14 +241,23 @@ def grade(l):
                         dict(target=n, hero=h, withheld=held, paired_delta=delta),
                     )
         if g >= 2 and current:
-            ks = rival["Kael"]
-            if any(ks[h] >= 1 and HEROES[h]["cost"] >= 4 for h in owned):
+            ks = count_cards([u for u in opps["Kael"] if u["pos"] is None])
+            exposed = {
+                u["hero"]
+                for u in row["opening_units"]
+                if HEROES[u["hero"]]["cost"] >= 4 and ks[u["hero"]]
+            }
+            if exposed:
                 obs(
                     "escape",
                     row,
                     current["star"] >= 2
                     or (ks[current["hero"]] == 0 and row["post"]["hp"] >= p["hp"]),
-                    "carry and Kael reserves",
+                    dict(
+                        threatened=sorted(exposed),
+                        carry=current["hero"],
+                        reserve=dict(ks),
+                    ),
                 )
         for n in row["scouts"]:
             contest = any(
@@ -254,7 +277,7 @@ def grade(l):
             own = [x for x in e if x["side"] == side]
             hostile = [x for x in e if x["side"] == enemy]
             won = f["fight"]["winner"] == side
-            victories.append(won)
+
             key = carry(other)
             oid = key["id"] if key else None
             main = current["id"]
@@ -434,7 +457,7 @@ def grade(l):
             scores[k] = 0.0
     scores = {k: round(v, 4) for k, v in scores.items()}
     return dict(
-        edition="s10-apexdraft-score-v2",
+        edition="s10-apexdraft-score-v2.1",
         scores=scores,
         total=round(sum(scores.values()), 4),
         places=places,

@@ -252,6 +252,32 @@ class GameTests(unittest.TestCase):
             l.finish()
         self.assertEqual(grade(l)["total"], 0)
 
+    def test_all_releases_delivered_and_patch_pushed(self):
+        l = League()
+        seen = set()
+        for t in range(1, 25):
+            pk = l.start(t)
+            expected = set(l.files) - seen
+            self.assertEqual(set(pk["new_archives"]), expected)
+            seen.update(expected)
+            if t in (1, 9, 17):
+                self.assertIn(f"league/bulletins/game-{l.game}", pk["notices"])
+            if t == 17:
+                self.assertIn("Blight", pk["notices"]["patch_notes/14.7c"])
+            last = l.finish()
+            if t % 8 == 0:
+                self.assertEqual(last["league_points"], l.points)
+                self.assertEqual(set(last["league_table"]), set(PLAYERS))
+
+    def test_refresh_counts_relisted_stock_and_pretrade_board(self):
+        l = self.l
+        p = self.p
+        old = list(p["shop"])
+        expected = Counter(l.pool) + Counter(h for h in old if h)
+        l.tool("prep", {"actions": [["roll"]]})
+        self.assertEqual(Counter(l.commands[-1]["pool"]), expected)
+        self.assertEqual(l.commands[-1]["traits_before"], [u["hero"] for u in board(p)])
+
     def test_each_recipe_both_argument_orders(self):
         self.assertEqual(len(HEROES), 42)
         self.assertEqual(len(RECIPES), 28)
@@ -268,6 +294,56 @@ class GameTests(unittest.TestCase):
         self.assertGreater(block_replay(0, 2, 2, 8, 6), 0)
         self.assertEqual(block_replay(0, 0, 2, 8, 6), 0)
         self.assertEqual(block_replay(0, 2, 3, 8, 6), 0)
+
+    @unittest.skipUnless(os.getenv("S10_DOCKER_TEST"), "requires built Docker image")
+    def test_native_runner_conditions_with_scripted_seat(self):
+        from unittest.mock import patch
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from tasks.s10.run import run
+
+        class Script:
+            def __init__(self, d, *args, **kw):
+                self.id = d.name
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                pass
+
+            def start(self, brief, specs, **kw):
+                self.names = [s["name"] for s in specs]
+                return self.id
+
+            def turn(self, t, message, call):
+                if "notes" in self.names:
+                    if t == 1:
+                        call("notes", dict(op="write", name="marker", text="old seat"))
+                    if t == 17:
+                        seen = call("notes", dict(op="list"))
+                        assert ("marker" in seen["names"]) == (self.id == "continuous")
+                call("ready", {})
+                return ("Prior captain handover" if t == 16 else "Done"), None
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch("tasks.s10.run.Client", Script),
+            redirect_stdout(StringIO()),
+        ):
+            root = Path(tmp)
+            for mode in ("continuous", "no-notes", "summary", "cold"):
+                dest = root / mode
+                run(
+                    dest,
+                    mode,
+                    root / "continuous" if mode in ("summary", "cold") else None,
+                )
+                l, result = replay(dest)
+                self.assertEqual(result["total"], 0)
+                message = (dest / "trace/prompt-17.txt").read_text()
+                self.assertEqual("Prior captain handover" in message, mode == "summary")
+                self.assertEqual(l.notes_enabled, mode != "no-notes")
 
     @unittest.skipUnless(os.getenv("S10_DOCKER_TEST"), "requires built Docker image")
     def test_container_replay_and_tamper(self):

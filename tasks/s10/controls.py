@@ -62,7 +62,9 @@ class Coach:
                     )["body"]
                     if "overflow" in notice:
                         self.changes.update(("reset", "barrier"))
-                for path in panel["new_archives"]:
+                for path in [
+                    k for k in panel["new_archives"] if r != 1 or f"G{g}_stage2" in k
+                ]:
                     if "combat_logs" not in path:
                         continue
                     body = l.tool("archive", {"op": "read", "path": path})["body"]

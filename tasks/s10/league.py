@@ -36,8 +36,11 @@ class League:
         self.notes_enabled = notes
         self.book = {}
         self.files = {}
+        self.announced = set()
         self.points = dict.fromkeys(PLAYERS, 0)
         self.habits = []
+        self.past_corners = []
+        self.lyra_book = []
         self.champions = []
         self.results = []
         self.history = []
@@ -47,6 +50,9 @@ class League:
         self.last = {}
         self.step = 0
         self.closed = False
+
+    def mora_target(self):
+        return Counter(self.habits[-4:] + self.past_corners).most_common(1)[0][0]
 
     def reset(self):
         self.pool = {
@@ -157,6 +163,8 @@ class League:
         self.opening_units = self.scout_boards["You"]
         self.opening_pool = self.pool.copy()
         library.unlock(self)
+        self.new_paths = [path for path in self.files if path not in self.announced]
+        self.announced.update(self.new_paths)
         return self.packet()
 
     def public(self):
@@ -166,7 +174,7 @@ class League:
         }
 
     def roster(self, p):
-        return deepcopy(
+        visible = deepcopy(
             {
                 k: p[k]
                 for k in (
@@ -188,20 +196,48 @@ class League:
             }
         )
 
+        for u in visible["units"]:
+            h = HEROES[u["hero"]]
+            u["card"] = dict(
+                cost=h["cost"],
+                role=h["role"],
+                traits=h["traits"],
+                base_hp=round(h["hp"] * 1.65 ** (u["star"] - 1)),
+                base_attack=round(h["atk"] * 1.52 ** (u["star"] - 1)),
+                speed=h["speed"],
+                range=h["reach"],
+                mana_cap=h["mana"],
+            )
+        return visible
+
     def packet(self):
         p = self.seats["You"]
-        prefix = f"G{self.game}_R{self.round - 1}_"
-        latest = [k for k in self.files if prefix in k]
-        if self.round == 1:
-            latest = [k for k in self.files if f"G{self.game}_stage2" in k]
         return dict(
             game=self.game,
             round=self.round,
             league_points=self.points.copy(),
             self=self.roster(p),
             ticker=self.public(),
+            shop_cards=[
+                dict(slot=i, hero=h, **HEROES[h]) for i, h in enumerate(p["shop"]) if h
+            ],
+            economy=dict(
+                interest_if_locked=min(5, p["gold"] // 10),
+                xp_to_level=XP.get(p["level"], p["xp"]) - p["xp"],
+                shop_percent_by_cost=list(ODDS[p["level"]]),
+                bench_free=9 - len(bench(p)),
+                board_free=p["level"] - len(board(p)),
+            ),
             last=deepcopy(self.last),
-            new_archives=latest,
+            new_archives=self.new_paths[:],
+            notebook_available=self.notes_enabled,
+            notices={
+                k: self.files[k]
+                for k in self.new_paths
+                if k.startswith("league/bulletins/")
+                and not k.endswith("/charter")
+                or k == "patch_notes/14.7c"
+            },
             scouts_remaining=2 - self.scans,
             archive_reads_remaining=4 - self.reads,
             locked=self.locked,
@@ -294,6 +330,10 @@ class League:
                         if isinstance(op, list) and op and op[0] == "roll"
                         else {}
                     )
+                    if pre:
+                        for h in p["shop"]:
+                            if h:
+                                pre[h] += 1
                     acquired = None
                     if (
                         isinstance(op, list)
@@ -309,6 +349,8 @@ class League:
                             effective=(p != previous),
                             op=deepcopy(op),
                             pool=pre,
+                            level=previous["level"],
+                            traits_before=[u["hero"] for u in board(previous)],
                             acquired=acquired,
                             source=p["refresh"],
                             store=p["refresh"],
@@ -370,7 +412,8 @@ class League:
             if not self.seats[n]["out"]:
                 play(self, self.seats[n])
                 if n == "Mora" and self.habits:
-                    aim = Counter(self.habits[-4:]).most_common(1)[0][0]
+                    aim = self.mora_target()
+        returned_units = {}
         fights = []
         eliminated = []
         income = {}
@@ -422,6 +465,7 @@ class League:
             if p["hp"] <= 0:
                 p["out"] = self.round
                 eliminated.append(n)
+                returned_units[n] = deepcopy(p["units"])
                 release_shop(self.pool, p)
                 for u in p["units"]:
                     self.pool[u["hero"]] += copies(u["star"])
@@ -509,6 +553,7 @@ class League:
                 income=income,
                 pool=self.pool.copy(),
                 eliminated=eliminated,
+                returned_units=returned_units,
                 fights=fights,
                 actual=actual,
                 post=self.roster(player),
@@ -540,5 +585,12 @@ class League:
             champ = carry(board(self.seats[order[0]]))
             if champ:
                 self.champions.append(deepcopy(champ))
+            if self.habits:
+                self.past_corners.append(Counter(self.habits[-8:]).most_common(1)[0][0])
             self.last["game_finish"] = order
+            self.last["league_table"] = sorted(
+                PLAYERS,
+                key=lambda n: (-self.points[n], order.index(n), PLAYERS.index(n)),
+            )
+            self.last["league_points"] = self.points.copy()
         return deepcopy(self.last)

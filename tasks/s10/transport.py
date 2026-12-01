@@ -19,6 +19,11 @@ def main():
                 value = league.start(*args)
             elif call == "tool":
                 value = league.tool(*args)
+            elif call == "handover":
+                if league.step != 16 or not league.locked:
+                    raise ValueError("Handover requires the closed second game")
+                league.book.clear()
+                value = {"seat_released": True}
             elif call == "close":
                 value = league.finish() if not league.locked else league.last
             else:

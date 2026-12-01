@@ -11,8 +11,8 @@ from tasks.codex_client import Client
 from .catalog import SEED
 from .seat import BRIEF, TOOLS
 
-IMAGE = "longworkmem-apex:1"
-EDITION = "apex-draft-invitational-1"
+IMAGE = "longworkmem-apex:2"
+EDITION = "apex-draft-invitational-2"
 
 
 def packed(value):
@@ -33,9 +33,14 @@ def stamp():
     return datetime.now(timezone.utc).isoformat()
 
 
-def prompt(panel):
+def prompt(panel, handover=""):
+    instruction = ""
+    if panel["game"] == 2 and panel["round"] == 8:
+        instruction = " After settlement, leave a concise coaching handover (up to 250 words) in your reply. Record the field evidence, opponent habits and open decisions most useful for the finals."
+    if handover:
+        instruction += " Previous captain’s coaching handover:\n" + handover
     return (
-        f"Game {panel['game']}, preparation window {panel['round']} of 8. Manage your seat, then lock the board.\n"
+        f"Game {panel['game']}, preparation window {panel['round']} of 8. Manage your seat, then lock the board.{instruction}\n"
         + packed(panel)
     )
 
@@ -84,7 +89,59 @@ def engine(image):
                 raise RuntimeError(f"Docker engine exited {proc.returncode}")
 
 
-def run(dest):
+def restore_prefix(rpc, source, dest, meta, log):
+    """Reconstruct only G1-G2 in Docker. The fresh native thread receives no copied prompts."""
+    from tasks.codex_trace import read_messages
+    from itertools import islice
+
+    prior = json.loads((source / "manifest.json").read_text())
+    if (
+        prior["edition"] != EDITION
+        or prior["image"] != meta["image"]
+        or prior.get("condition") != "continuous"
+        or len(prior["windows"]) < 16
+    ):
+        raise ValueError(
+            "Expected 16 settled windows from the matching continuous tournament."
+        )
+    windows = prior["windows"][:16]
+    journal = iter(
+        islice(read_messages(source / "trace/actions.jsonl"), windows[-1]["last_seq"])
+    )
+    seq = 0
+    for w in windows:
+        idx = w["index"]
+        packet = rpc("start", idx)
+        msg = (source / f"trace/prompt-{idx}.txt").read_text()
+        if digest(packet) != w["panel"] or msg != prompt(packet):
+            raise ValueError(f"Prefix packet {idx}")
+        (dest / f"trace/prompt-{idx}.txt").write_text(msg)
+        while seq < w["last_seq"]:
+            row = next(journal)
+            seq += 1
+            if (
+                row["seq"] != seq
+                or row["window"] != idx
+                or digest(rpc("tool", row["tool"], row["args"]))
+                != digest(row["result"])
+            ):
+                raise ValueError(f"Prefix call {seq}")
+            print(packed(row), file=log)
+        if digest(rpc("close")) != digest(w["closure"]):
+            raise ValueError(f"Prefix settlement {idx}")
+    rpc("handover")
+    meta.update(
+        parent_thread=prior["thread"],
+        prefix_digest=digest(windows),
+        windows=windows.copy(),
+    )
+    return seq
+
+
+def run(dest, condition="continuous", source=None):
+    exchange = condition in ("cold", "summary")
+    if exchange != (source is not None):
+        raise ValueError("Cold and summary restarts require a continuous prefix.")
     dest.mkdir(mode=0o700, parents=True)
     trace = dest / "trace"
     trace.mkdir()
@@ -97,7 +154,9 @@ def run(dest):
         model="gpt-6.1-terra",
         effort="medium",
         harness="codex-app-server",
-        notes=True,
+        notes=condition != "no-notes",
+        condition=condition,
+        first_native_window=17 if exchange else 1,
         image=image,
         revision=subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
@@ -120,12 +179,20 @@ def run(dest):
             ) as client,
             (trace / "actions.jsonl").open("x", buffering=1) as log,
         ):
-            rpc("init", SEED, True)
-            meta["thread"] = client.start(BRIEF, TOOLS, language="en")
-            seq = 0
-            for idx in range(1, 25):
+            rpc("init", SEED, meta["notes"])
+            seq = restore_prefix(rpc, source, dest, meta, log) if exchange else 0
+            specs = [t for t in TOOLS if meta["notes"] or t["name"] != "notes"]
+            meta["thread"] = client.start(BRIEF, specs, language="en")
+            if exchange and meta["thread"] == meta["parent_thread"]:
+                raise ValueError("Handoff requires a new native session")
+            for idx in range(meta["first_native_window"], 25):
                 packet = rpc("start", idx)
-                message = prompt(packet)
+                message = prompt(
+                    packet,
+                    meta["windows"][15]["reply"]
+                    if condition == "summary" and idx == 17
+                    else "",
+                )
                 (trace / f"prompt-{idx}.txt").write_text(message)
 
                 def dispatch(name, args):
@@ -169,4 +236,11 @@ def run(dest):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
-    run(parser.parse_args().destination)
+    parser.add_argument(
+        "--condition",
+        choices=("continuous", "no-notes", "cold", "summary"),
+        default="continuous",
+    )
+    parser.add_argument("--source", type=Path)
+    a = parser.parse_args()
+    run(a.destination, a.condition, a.source)

@@ -152,7 +152,10 @@ def battle(left, right, game):
                 foes, key=lambda a: (distance(a["pos"], u["pos"]), a["hp"], a["id"])
             )
             if distance(v["pos"], u["pos"]) > u["reach"]:
+                old = u["pos"]
                 advance(u, v, {a["pos"] for a in live if a is not u})
+                if u["pos"] != old:
+                    log(tick, "move", u, v, origin=old, dest=u["pos"])
                 continue
             u["cool"] -= 0.5
             cast = u["mana"] >= u["cap"]
@@ -221,6 +224,10 @@ def battle(left, right, game):
                 v,
                 damage=round(actual),
                 shield=round(shield),
+                hp_after=round(v["hp"]),
+                mana_after=round(v["mana"]),
+                caster_mana=round(u["mana"]),
+                range_at_impact=distance(u["pos"], v["pos"]),
             )
             if "VampiricCrest" in u["items"] and u["hp"] > 0:
                 raw = round(actual * 0.55)
