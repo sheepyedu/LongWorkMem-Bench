@@ -6,20 +6,21 @@ import json
 from itertools import groupby
 from pathlib import Path
 from tasks.s4.records import read_lines
-from tasks.protocol import S9_CONDITION, S9_MATERIAL, S9_SCORING
+from tasks.protocol import S9_CONDITION, S9_SCORERS
 from tasks.codex_trace import native_usage, recorded_turn
-from .grade import score
+from .grade import WEIGHTS, receipt_object, score
 from .seat import Seat, digest
-from .public import BRIEF, TOOLS
+from . import BOARD_V1, BOARD_V2
+from .public import BRIEF, BRIEF_V1, TOOLS
 from .campaign import COMPACT_AT, INSTRUCTIONS, MODEL, opening_prompt, retry_prompt
 from .board import LANDMARK, RAILS
 
 PRIVATE_MARKERS = (
     "s9-darkfront-score",
-    "D1.1",
-    "D2.1",
-    "D3.2",
-    "D5.3",
+    *WEIGHTS,
+    "central_switch",
+    "matchup_damage",
+    "counter_applied",
     "Omniscient Oracle",
     "enemy_value",
     "mirror_victims",
@@ -45,6 +46,36 @@ def public_check(data):
         data = data.decode()
     if any(marker in data for marker in PRIVATE_MARKERS):
         raise ValueError("private evaluator marker in player input")
+
+
+def closing_readback(answer, expected):
+    """Compare a model's final copy with the public terminal instrument, independent of its grade."""
+    decoder = json.JSONDecoder(object_pairs_hook=receipt_object)
+    claims = []
+    cursor = 0
+    while (start := answer.find("{", cursor)) >= 0:
+        try:
+            obj, cursor = decoder.raw_decode(answer, start)
+        except json.JSONDecodeError:
+            cursor = start + 1
+            continue
+        except (ValueError, RecursionError):
+            return dict(status="invalid_object", expected=expected)
+        if "closing_readback" in obj:
+            claims.append(obj["closing_readback"])
+        elif "as_of_pulse" in obj and "own_core_integrity" in obj:
+            claims.append(obj)
+    if not claims:
+        return dict(status="unreported", expected=expected)
+    if len(claims) != 1 or not isinstance(claims[0], dict):
+        return dict(status="ambiguous_or_invalid", expected=expected)
+    claim = claims[0]
+    differences = [
+        k for k, value in expected.items()
+        if k not in claim or type(claim[k]) is not type(value) or claim[k] != value
+    ]
+    return dict(status="mismatch" if differences else "matched", expected=expected, reported=claim,
+                differing_fields=differences)
 
 
 def access_matrix(seat, result):
@@ -108,17 +139,20 @@ def access_matrix(seat, result):
 def check_campaign(manifest, threads):
     # The retained thread was collected before the single-condition identifier existed.
     if manifest.get("condition") is None:
-        if manifest.get("arm") != "B" or manifest.get("notebook_practice") is not True:
+        if manifest.get("edition") != BOARD_V1 or manifest.get("arm") != "B" or manifest.get("notebook_practice") is not True:
             raise ValueError("not the instructed notebook campaign")
     elif manifest["condition"] != S9_CONDITION:
         raise ValueError("unknown campaign condition")
+    edition = manifest.get("edition")
+    if edition not in S9_SCORERS:
+        raise ValueError("unknown board edition")
     expected = dict(
         model=MODEL,
         effort="medium",
         harness="codex-app-server",
         seed=17217,
-        edition=S9_MATERIAL,
-        score_edition=S9_SCORING,
+        edition=edition,
+        score_edition=S9_SCORERS[edition],
         native_compact_at=COMPACT_AT,
         tools=TOOLS,
         status="complete",
@@ -142,7 +176,7 @@ def check_campaign(manifest, threads):
         or th["model"] != MODEL
         or th.get("effort") != "medium"
         or th["environments"]
-        or th["context"] != BRIEF
+        or th["context"] != (BRIEF_V1 if edition == BOARD_V1 else BRIEF)
         or th.get("developer_instructions") != INSTRUCTIONS
     ):
         raise ValueError("unexpected capability, context or model")
@@ -157,7 +191,7 @@ def check_campaign(manifest, threads):
     return allowed
 
 
-def verified_openings(trace, dispatch):
+def verified_openings(trace, dispatch, edition=BOARD_V2):
     openings = {}
     returns = read_lines(trace / "public-returns.jsonl")
     for row, reply in zip(dispatch, returns, strict=True):
@@ -185,7 +219,7 @@ def verified_openings(trace, dispatch):
                 or panel["finished"]
             ):
                 raise ValueError("unexpected opening clock")
-            openings[w] = opening_prompt(w, panel)
+            openings[w] = opening_prompt(w, panel, edition)
     if len(openings) != 24:
         raise ValueError("missing opening observation")
     return openings
@@ -206,12 +240,12 @@ def inspect(run):
     journal = list(read_lines(run / "arena/private/calls.jsonl"))
     threads = list(read_lines(trace / "threads.jsonl"))
     allowed = check_campaign(manifest, threads)
-    seat = Seat(manifest["seed"], manifest["twin"], manifest["notes"])
+    seat = Seat(manifest["seed"], manifest["twin"], manifest["notes"], edition=manifest["edition"])
     turns = []
     compactions = []
     peak = 0
     map_rows = list(read_lines(trace / "dispatch.jsonl"))
-    openings = verified_openings(trace, map_rows)
+    openings = verified_openings(trace, map_rows, manifest["edition"])
     for i, row in enumerate(journal):
         seat.call(row["tool"], row["args"])
         if row != seat.log[-1]:
@@ -327,8 +361,10 @@ def inspect(run):
             previous = total
         if any(sum(row[k] for row in by_window) != usage.get(k) for k in TOKEN_FIELDS):
             raise ValueError("window usage does not reconcile to native thread totals")
-    return dict(
+    report = dict(
         condition=S9_CONDITION,
+        edition=manifest["edition"],
+        score_edition=manifest["score_edition"],
         status=manifest["status"],
         result=result,
         blind_windows=turns,
@@ -349,6 +385,9 @@ def inspect(run):
         replay_digest=digest(seat.log),
         private_marker_hits=0,
     )
+    if manifest["edition"] == BOARD_V2:
+        report["closing_readback"] = closing_readback(turns[-1]["answer"], seat.look()["closing_readings"])
+    return report
 
 
 def main():

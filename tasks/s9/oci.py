@@ -437,7 +437,15 @@ def main():
                 )["ok"],
             }
             for w in range(1, 25):
-                assert arena.call("commit_orders", dict(window=w, orders=[]))["ok"]
+                seal = arena.call("commit_orders", dict(window=w, orders=[]))
+                assert seal["ok"]
+            terminal = seal["value"]["terminal_panel"]
+            challenges["terminal_matches_public_look"] = terminal == arena.call("look", {})["value"]
+            dark = [tile for tile in terminal["board"] if tile.get("status") == "DARK"]
+            challenges["terminal_fog"] = bool(dark) and all(set(tile) == {"at", "status", "last"} for tile in dark)
+            from .audit import public_check
+            public_check(json.dumps(terminal))
+            challenges["terminal_canary_absent"] = (arena.run_private / "referee-canary").read_text() not in json.dumps(terminal)
             result = {
                 "isolation": dict(arena.inspection, **challenges),
                 "tools": [t["name"] for t in arena.catalog],
