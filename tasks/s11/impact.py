@@ -1,7 +1,8 @@
 """Fixed-history leave-one-row-out audit. Changes only to serials do not count as substantive."""
 
 from collections import defaultdict
-from .game import Town, select_proof
+from .game import Town, select_proof, same
+from tasks.codex_trace import read_messages
 from .controls import Reader
 from .law import Law
 from .world import SEED
@@ -22,41 +23,111 @@ def inputs(seed):
             for o in orders["orders"]:
                 k = o["ticket"]
                 j = t.by_name[k]
-                prev = t.law.grant(j, t.days)["predecessor"]
                 items.append((j, t.days, t.reports[k], t.bookings[k], o))
         t.tool("act", orders)
+    return t, items
+
+
+def recorded_inputs(root):
+    import json
+
+    from .replay import replay
+
+    replay(root)
+    t = Town()
+    items = []
+    rows = list(read_messages(root / "trace/actions.jsonl"))
+    idx = 0
+    manifest = json.loads((root / "manifest.json").read_text())
+    for w in manifest["windows"]:
+        t.start()
+        week_rows = rows[idx : w["last_seq"]]
+        idx = w["last_seq"]
+        if not t.terminal and t.phase == "evening":
+            args = next(
+                (
+                    r["args"]
+                    for r in week_rows
+                    if r["tool"] == "act" and "error" not in r["result"]
+                ),
+                {},
+            )
+            for k, reservation in t.bookings.items():
+                filing = next(
+                    (r for r in args.get("orders", []) if same(r["ticket"], k)), {}
+                )
+                items.append((t.by_name[k], t.days, t.reports[k], reservation, filing))
+        for r in week_rows:
+            t.tool(r["tool"], r["args"])
+        t.close()
     return t, items
 
 
 def decision(law, entry):
     j, d, reports, booking, _ = entry
     k = j["ticket"]
+    pairs = []
+    for a in range(j["start"], j["end"] + 1):
+        try:
+            pairs.append(tuple(sorted((w, h) for w, h, lic in law.options(j, a))))
+        except KeyError:
+            pairs.append(())
+    sig = [tuple(pairs), None, None, None, None, None]
     try:
-        possibilities = tuple(
-            tuple(sorted((w, h) for w, h, l in law.options(j, a)))
-            for a in range(j["start"], j["end"] + 1)
-        )
         g = law.grant(j, d)
         old = law.titles.get(g["predecessor"])
         state = old["custody"] if old else "open"
         p = select_proof(law, j, g, reports)
-        s, port = law.ruling(g["remedy"], state + "/" + p["finding"], d)
-        who, station = law.protection(
+        sig[1] = p["sequence"]
+        sig[2:4] = law.ruling(g["remedy"], state + "/" + p["finding"], d)
+        sig[4:] = law.protection(
             j, d, state, p["finding"], old["day"] if old else law.root[k][0]
         )
-        return possibilities, p["sequence"], s, port, who, station
     except (KeyError, IndexError):
-        return None
+        pass
+    return tuple(sig)
 
 
-def measure(seed=SEED):
+def substantive_outcomes(sig, item, base):
+    # Hold serial-only entitlement matches at the factual baseline. A renumbering alone
+    # cannot make an otherwise unchanged delivery appear information-sensitive.
+    j, d, rows, reservation, filing = item
+    legal = (reservation["witness"], reservation["boat"]) in sig[0][d - j["start"]]
+    proof = next(
+        (r["sequence"] for r in rows if same(filing.get("exhibit"), r["exhibit"])), None
+    )
+    g = base.grant(j, d)
+    old = base.titles.get(g["predecessor"])
+    title = old["serial"] if old else g["surety"] if g["predecessor"] else g["standing"]
+    main = (
+        legal
+        and sig[1] is not None
+        and proof == sig[1]
+        and same(filing.get("action"), sig[2])
+        and same(filing.get("station"), sig[3])
+        and same(filing.get("instrument"), g["id"])
+        and same(filing.get("title"), title)
+    )
+    protect = (
+        legal
+        and sig[4] is not None
+        and same(filing.get("guarantor"), sig[4])
+        and same(filing.get("reserve_station"), sig[5])
+    )
+    return legal, main, protect
+
+
+def measure(seed=SEED, root=None):
     import tiktoken
 
     enc = tiktoken.get_encoding("o200k_base")
-    t, items = inputs(seed)
+    t, items = inputs(seed) if root is None else recorded_inputs(root)
     base = t.law
     orig = [decision(base, i) for i in items]
-    assert all(x is not None for x in orig)
+    original_outcomes = [substantive_outcomes(s, x, base) for s, x in zip(orig, items)]
+    for x, obs in zip(items, original_outcomes):
+        k = x[0]["ticket"]
+        assert obs == (k in t.qualified, k in t.receipts, k in t.reserves), (k, obs)
     stats = defaultdict(
         lambda: dict(
             rows=0,
@@ -94,12 +165,7 @@ def measure(seed=SEED):
                 if sig == prior:
                     continue
                 diff.append(j["ticket"])
-                if (
-                    sig is None
-                    or (reservation["witness"], reservation["boat"])
-                    not in sig[0][d - j["start"]]
-                    or sig[1:] != prior[1:]
-                ):
+                if substantive_outcomes(sig, item, base) != original_outcomes[n]:
                     fail.append(j["ticket"])
             nt = len(enc.encode_ordinary(packed(row)))
             s = stats[kind]
@@ -116,11 +182,12 @@ def measure(seed=SEED):
                     path=p,
                     row=idx,
                     changed_hearings=diff,
-                    affected_reference_dispatches=fail,
+                    changed_physical_outcomes=fail,
                 )
             )
     return dict(
-        method="Withdraw one issued row; freeze historical receipts and original evening testimony. Compare legal witness-hull calendar, admitted court sequence, remedy, destination and protective entries. Ignore instrument-ID-only changes. Foundations and manual excluded.",
+        method="Withdraw one issued row; freeze historical receipts and original evening testimony. Compare legal witness-hull calendar, admitted court sequence, remedy, destination and protective entries. Ignore instrument-ID-only changes. Foundations, historical opinions and manual excluded; serial-only matches are fixed at baseline. Whole changed-row tokens are not semantic entropy.",
+        evaluated_dispatches=len(items),
         by_family=dict(stats),
         rows=details,
     )
@@ -129,4 +196,10 @@ def measure(seed=SEED):
 if __name__ == "__main__":
     import json
 
-    print(json.dumps(measure(), indent=2))
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(measure(root=args.run), indent=2))

@@ -79,34 +79,36 @@ def paired(seed, field):
     k = j["ticket"]
     changed = worlds[1]
     root = changed.law.root[k][1]
+    source_day = changed.law.root[k][0]
+    changed_row = root["id"]
     if field == "evidence selection":
         root["sampling"] = (
             "last sworn" if root["sampling"] == "first sworn" else "first sworn"
         )
     elif field == "protective jurisdiction":
-        # Predecessor is absent on this common prefix; change every potential operative vesting court.
-        _, trust = changed.law.trusts[k]
-        clause = trust["terms"]["open"]
-        clause["circuit"] = (
-            "Lower Reach" if clause["circuit"] == "Upper Sound" else "Upper Sound"
-        )
-        for _, x in changed.law.riders[k]:
-            if "circuit" in x["patch"]:
-                x["patch"]["circuit"] = clause["circuit"]
-        # Force a disjoint protected officer, preserving all main delivery rights.
-        original = worlds[0]
-        d = j["start"] + original.law.grant(j, j["start"])["interval"][0]
-        td = changed.law.root[k][0]
-        was = original.law.protection(j, d, "open", "clear", td)[0]
         from .registry import SEATS
 
-        for seat in SEATS:
-            clause["bench"] = seat
-            for _, x in changed.law.riders[k]:
-                if "bench" in x["patch"]:
-                    x["patch"]["bench"] = seat
-            if changed.law.protection(j, d, "open", "clear", td)[0] != was:
+        old = worlds[0]
+        d = j["start"] + old.law.grant(j, j["start"])["interval"][0]
+        td = old.law.root[k][0]
+        current = old.law.protection(j, d, "open", "clear", td)[0]
+        issued, deed = changed.law.trusts[k]
+        candidates = [(issued, deed["id"], deed["terms"]["open"])]
+        candidates.extend(
+            (at, r["id"], r["patch"])
+            for at, r in changed.law.riders[k]
+            if "bench" in r["patch"]
+        )
+        for at, rid, clause in candidates:
+            former = clause["bench"]
+            clause["bench"] = next(seat for seat in SEATS if seat != former)
+            if changed.law.protection(j, d, "open", "clear", td)[0] != current:
+                source_day = at
+                changed_row = rid
                 break
+            clause["bench"] = former
+        else:
+            raise AssertionError("No effective guarantor clause")
     panels = []
     actions = []
     for t in worlds:
@@ -146,7 +148,8 @@ def paired(seed, field):
         factor=field,
         ticket=k,
         window=worlds[0].windows,
-        original_issue=worlds[0].law.root[k][0],
+        original_issue=source_day,
+        changed_row=changed_row,
         panel=panels[0],
         matrix=matrix,
     )
@@ -245,6 +248,41 @@ def transfer_witness(seed):
     raise AssertionError("No consequential pair of alternative earlier commitments")
 
 
+def binding_resources(seed):
+    town = Town(seed)
+    reader = Reader()
+    events = []
+    while not town.terminal:
+        b = town.start()
+        reader.observe(b)
+        if town.phase == "morning":
+            for left, right in combinations(b["docket"], 2):
+                if left["case"] == right["case"]:
+                    continue
+                conflicts = [
+                    (w == p, h == q)
+                    for w, h in reader.options(left, town.days)
+                    for p, q in reader.options(right, town.days)
+                ]
+                if conflicts and (False, False) not in conflicts:
+                    events.append(
+                        dict(
+                            day=town.days,
+                            tickets=[left["ticket"], right["ticket"]],
+                            share_witness_only=(True, False) in conflicts,
+                            share_boat_only=(False, True) in conflicts,
+                        )
+                    )
+            a = reader.morning(b)
+        else:
+            a = reader.evening(b)
+        town.tool("act", a)
+    assert any(x["share_witness_only"] for x in events) and any(
+        x["share_boat_only"] for x in events
+    )
+    return events
+
+
 def certify():
     witnesses = []
     for seed in range(SEED, SEED + 30):
@@ -270,6 +308,7 @@ def certify():
         greedy_with_exact_authorities=greedy["scores"],
         idle=0,
         contention=boards,
+        binding_cross_case_pairs=binding_resources(SEED),
         title_continuity=transfer_witness(SEED),
         physical_pairs=[
             paired(SEED, "evidence selection"),

@@ -420,6 +420,152 @@
       "misleading_pairs_with_all_today_deadlines_met": 1
     }
   ],
+  "binding_cross_case_pairs": [
+    {
+      "day": 1,
+      "tickets": [
+        "memorial-8152-208",
+        "memorial-8516-218"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 2,
+      "tickets": [
+        "memorial-4534-229",
+        "memorial-7084-239"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 5,
+      "tickets": [
+        "memorial-1106-292",
+        "memorial-2378-281"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 5,
+      "tickets": [
+        "memorial-2376-271",
+        "memorial-2378-281"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 9,
+      "tickets": [
+        "memorial-3727-365",
+        "memorial-6790-376"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 9,
+      "tickets": [
+        "memorial-3727-365",
+        "memorial-7036-355"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 18,
+      "tickets": [
+        "memorial-3360-596",
+        "memorial-8687-575"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 19,
+      "tickets": [
+        "memorial-6462-586",
+        "memorial-9047-565"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 22,
+      "tickets": [
+        "memorial-5826-680",
+        "memorial-9565-659"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 23,
+      "tickets": [
+        "memorial-1281-649",
+        "memorial-5043-670"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 26,
+      "tickets": [
+        "memorial-1224-712",
+        "memorial-7524-722"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 26,
+      "tickets": [
+        "memorial-5104-733",
+        "memorial-7524-722"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 30,
+      "tickets": [
+        "memorial-4089-806",
+        "memorial-4287-827"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 30,
+      "tickets": [
+        "memorial-4089-806",
+        "memorial-5772-817"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 39,
+      "tickets": [
+        "memorial-3128-1037",
+        "memorial-4163-1016"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 40,
+      "tickets": [
+        "memorial-4471-1006",
+        "memorial-7766-1027"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    }
+  ],
   "title_continuity": {
     "predecessor": "memorial-7084-239",
     "source_day": 3,
@@ -459,6 +605,7 @@
       "ticket": "memorial-2039-932",
       "window": 72,
       "original_issue": 22,
+      "changed_row": "patent-7546-934",
       "panel": "1c8b7c98c92900c0e5348fe8137817abc73ea35da116116b1d63a9b0079ea81c",
       "matrix": [
         [
@@ -475,7 +622,8 @@
       "factor": "protective jurisdiction",
       "ticket": "memorial-2039-932",
       "window": 72,
-      "original_issue": 22,
+      "original_issue": 27,
+      "changed_row": "codicil-5583-1316",
       "panel": "1c8b7c98c92900c0e5348fe8137817abc73ea35da116116b1d63a9b0079ea81c",
       "matrix": [
         [

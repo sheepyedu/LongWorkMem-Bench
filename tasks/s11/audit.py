@@ -30,13 +30,12 @@ def audit(path):
     chars = 0
     markers = [
         "grayhaven-contested-score",
-        "accepted_bookings",
-        "best_follow_rates",
-        "controlled_pairs",
-        "role_counts",
-        "D1.1",
-        "D2.2",
-        "D4.3",
+        "physical_return_row_tokens",
+        "substantive_row_tokens",
+        "queue_selection_loss",
+        "assignment_loss",
+        "qualified_wrong_",
+        "public_full_score_certificates",
     ]
 
     def visible(text):

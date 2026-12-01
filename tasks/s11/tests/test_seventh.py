@@ -170,6 +170,51 @@ class ContestedTests(unittest.TestCase):
         serve(src, out)
         self.assertIn("rpc_error", json.loads(out.getvalue().splitlines()[0]))
 
+    def test_stay_restores_exchange_in_original_order(self):
+        from tasks.s11.law import Law
+        from tasks.s11.registry import SEATS, CIRCUITS
+
+        base = deepcopy(self.full.files["charter/foundations"])
+        c = CIRCUITS[0]
+        desk = CASES[0]
+        key = base["seals"][desk]
+        u, v, w = SEATS[:3]
+        directory = base["directories"][c]["benches"]
+        start = [directory[i] for i in (u, v, w)]
+
+        def order(id, a, b):
+            return dict(
+                id=id,
+                desk=desk,
+                seal=key,
+                circuit=c,
+                register="benches",
+                exchange=[a, b],
+                term=[1, 42],
+            )
+
+        docs = {
+            "charter/foundations": base,
+            "Clocktower/exchanges/one": {"issued": 1, "entries": [order("ex-1", u, v)]},
+            "Clocktower/exchanges/two": {"issued": 2, "entries": [order("ex-2", v, w)]},
+            "Clocktower/stays/three": {
+                "issued": 3,
+                "entries": [
+                    dict(id="stay-3", desk=desk, seal=key, suspend="ex-1", term=[3, 4])
+                ],
+            },
+        }
+        law = Law(docs)
+        expected = {
+            2: [start[1], start[2], start[0]],
+            3: [start[0], start[2], start[1]],
+            5: [start[1], start[2], start[0]],
+        }
+        for day, people in expected.items():
+            self.assertEqual(
+                [law.board(c, day)["benches"][k] for k in (u, v, w)], people
+            )
+
     def test_replay_and_corruption(self):
         with TemporaryDirectory() as tmp:
             dst = Path(tmp)
