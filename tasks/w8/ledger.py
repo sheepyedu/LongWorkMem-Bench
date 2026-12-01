@@ -411,11 +411,12 @@ def submit(path, shift, op, args):
         c.execute("begin immediate")
         if tuple(c.execute("select * from clock").fetchone()) != (shift, 0):
             raise ValueError("Window is closed")
-        if shift == 14:
+        attested = c.execute("pragma user_version").fetchone()[0] == 22
+        prev = c.execute("select * from actions where ref=?", (ref,)).fetchone()
+        if shift == 14 and not (attested and prev):
             raise ValueError(
                 "Treasury close: entries and affirmative remedies are closed"
             )
-        prev = c.execute("select * from actions where ref=?", (ref,)).fetchone()
         if prev:
             if prev["op"] != op or prev["payload"] != payload:
                 raise ValueError("Reference belongs to a different submission")
@@ -435,6 +436,19 @@ def submit(path, shift, op, args):
             .hexdigest()[:12]
             .upper()
         )
+        if attested:
+            salt = 0
+            while c.execute(
+                "select 1 from actions where json_extract(response, '$.receipt')=?",
+                (receipt,),
+            ).fetchone():
+                salt += 1
+                receipt = (
+                    "MCU-"
+                    + hashlib.sha256(encoded([op, ref, payload, salt]).encode())
+                    .hexdigest()[:12]
+                    .upper()
+                )
         result = dict(receipt=receipt)
         day = DAYS[shift - 1]
         entity = str(
@@ -444,6 +458,10 @@ def submit(path, shift, op, args):
             or args.get("sku")
             or ""
         )
+        if attested:
+            result.update(
+                operation=op, subject=entity, reference=ref, booked_attendance=shift
+            )
         if op in (
             "file_entry",
             "file_protest",

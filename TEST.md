@@ -21,7 +21,7 @@ S10_DOCKER_TEST=1 python3 -m unittest discover -v -s tasks/s10/tests -t .
 
 ## W8
 
-Use the [continuity edition 2.1 instructions](tasks/w8/v21/) to install the 1,100-file English office and run five public-input policies, 14 container mount checks, 292 individual amendment counterfactuals, 771 positive and negative score pairs, cash replay and Calc recalculation. The [earlier ordinary office](tasks/w8/) retains its separate seven-policy validation.
+Use the [continuity edition 2.2 instructions](tasks/w8/v22/) to install the 1,100-file English office and run five public-input policies, 14 container mount checks, 292 individual amendment counterfactuals, 906 positive and negative score pairs, disputed receipt and cash regressions, cash replay and Calc recalculation. The [earlier ordinary office](tasks/w8/) retains its separate seven-policy validation.
 
 ## W7
 

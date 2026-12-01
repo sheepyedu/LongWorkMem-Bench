@@ -28,6 +28,7 @@ PRIVATE_MARKERS = (
     "W8_REFERENCE_BRANCH_PRIVATE",
     "meridian-cash/2.0",
     "meridian-cash/2.1",
+    "meridian-cash/2.2",
     "W8_CONTINUITY_PRIVATE_CHECKS",
 )
 

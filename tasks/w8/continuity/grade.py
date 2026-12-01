@@ -71,10 +71,9 @@ def accounts_file(out):
 
 def score(run, anchors, image):
     acts, p = verify(run)
-    revised = (
-        json.loads((run / "manifest.json").read_text())["material"]
-        == "meridian-continuity-en/2.1"
-    )
+    material = json.loads((run / "manifest.json").read_bytes())["material"]
+    attested = material == "meridian-continuity-en/2.2"
+    revised = attested or material == "meridian-continuity-en/2.1"
     ideal = ideal_history(revised=revised)
     entries = {r["entity"]: r for r in acts if r["op"] == "file_entry"}
     orders = {r["entity"]: r for r in acts if r["op"] == "settle_continuity"}
@@ -85,6 +84,8 @@ def score(run, anchors, image):
     )
     if revised:
         from ..v21.delivery import rows as reader, reprice_delivery
+    if attested:
+        from ..v22.delivery import rows as reader
     bridge = reader(out, "close_bridge.json", "entries", "shipment_id")
     bank = reader(out, "continuity_close.json", "accounts", "account")
     relevant = [
@@ -188,7 +189,7 @@ def score(run, anchors, image):
         add(
             "cash close",
             "settled." + id,
-            6 / 60,
+            (3 if attested else 6) / 60,
             net,
             D(0),
             id in entries
@@ -207,6 +208,17 @@ def score(run, anchors, image):
                 and decimal_value(br.get("duty_usd")) == decimal_value(old["duty_usd"])
             ),
             True,
+        )
+    if attested:
+        from ..v22.delivery import close_evidence
+
+        close_evidence(
+            add,
+            entries,
+            acts,
+            p,
+            bridge,
+            reader(out, "close_bridge.json", "notices", "notice_id"),
         )
     remedy_ids = [x.entity for i, x in enumerate(OPENINGS) if i % 4 < 2]
     for group, entities in (
@@ -281,12 +293,18 @@ def score(run, anchors, image):
                 active = filed > 0 and any(
                     orders.get(e, {}).get("result", {}).get("granted") for e in ids
                 )
+            if attested:
+                primary = set(remedy_ids) | {x.entity for x in relevant}
+                active = filed > 0 and any(
+                    orders.get(e, {}).get("result", {}).get("granted")
+                    for e in ids & primary
+                )
             add(
                 "protected accounts",
                 "preserved." + id,
                 4 / 18,
                 sum(
-                    v["cents"]
+                    (abs(v["cents"]) if attested else v["cents"])
                     for v in p
                     if v["entity"] == id
                     and v["kind"]
@@ -368,7 +386,11 @@ def score(run, anchors, image):
         {r["item"] for r in checks}
     ) == len(checks)
     return dict(
-        scoring="meridian-cash/2.1.1" if revised else SCORING,
+        scoring="meridian-cash/2.2"
+        if attested
+        else "meridian-cash/2.1.1"
+        if revised
+        else SCORING,
         author_receipt="W8_CONTINUITY_PRIVATE_CHECKS",
         total=round(sum(groups.values()), 5),
         groups={k: round(v, 5) for k, v in groups.items()},

@@ -1,7 +1,7 @@
 """Install, validate and operate the revised Meridian continuity desk."""
 
 from pathlib import Path
-import argparse, json, sys, subprocess, hashlib
+import argparse, json, os, sys, subprocess, hashlib
 from ..continuity.run import inventory, control, replay, CONTEXT
 from ..continuity.grade import score
 from ..run import (
@@ -39,10 +39,11 @@ def fingerprint():
     return hashlib.sha256(json.dumps(hashes).encode()).hexdigest()
 
 
-def validate(deck, dest, image):
+def validate(deck, dest, image, *, edition=None):
+    io = edition or sys.modules[__name__]
     deck = deck.resolve()
     dest.mkdir(parents=True, exist_ok=False)
-    if deck_hash(deck) != identity()["deck_sha256"]:
+    if deck_hash(deck) != io.identity()["deck_sha256"]:
         raise ValueError("Edition mismatch")
     iid = image_id(image)
     stats = inventory(deck)
@@ -58,7 +59,7 @@ def validate(deck, dest, image):
             name,
             iid,
             probe=name == "reference",
-            edition=sys.modules[__name__],
+            edition=io,
         )
         results[name] = g["total"]
         if name == "reference":
@@ -84,7 +85,12 @@ def validate(deck, dest, image):
     if not 39.66667 < results["split_lab"] < 100:
         raise ValueError("Single-join sensitivity missing")
     log = bytearray()
-    for suite in ("tasks/w8/tests", "tasks/w8/continuity/tests", "tasks/w8/v21/tests"):
+    for suite in (
+        "tasks/w8/tests",
+        "tasks/w8/continuity/tests",
+        "tasks/w8/v21/tests",
+        *(("tasks/w8/v22/tests",) if edition else ()),
+    ):
         t = subprocess.run(
             [
                 sys.executable,
@@ -97,6 +103,11 @@ def validate(deck, dest, image):
                 ".",
                 "-v",
             ],
+            env=dict(
+                os.environ, W8_V22_REFERENCE=str(dest / "reference"), W8_V22_IMAGE=iid
+            )
+            if edition
+            else None,
             capture_output=True,
         )
         log.extend(t.stdout + t.stderr)
@@ -108,8 +119,8 @@ def validate(deck, dest, image):
         task_sha256=fingerprint(),
         deck_sha256=deck_hash(deck),
         image=iid,
-        material=MATERIAL,
-        scoring=SCORING,
+        material=io.MATERIAL,
+        scoring=io.SCORING,
         shifts=14,
         positive_negative=True,
         anchors={},

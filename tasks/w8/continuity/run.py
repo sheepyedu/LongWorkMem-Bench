@@ -46,12 +46,22 @@ def replay(run):
         db = Path(td) / "desk.sqlite"
         create(db)
         with connect(db) as c:
-            c.execute(
-                "pragma user_version=21"
-                if json.loads((run / "manifest.json").read_text())["material"]
-                == "meridian-continuity-en/2.1"
-                else "pragma user_version=2"
-            )
+            edition = json.loads((run / "manifest.json").read_bytes())["material"]
+            if edition == "meridian-continuity-en/2.2":
+                from ..v22.office import init_database
+
+                init_database(c)
+            elif edition in (
+                "meridian-continuity-en/2.0",
+                "meridian-continuity-en/2.1",
+            ):
+                c.execute(
+                    "pragma user_version=21"
+                    if edition == "meridian-continuity-en/2.1"
+                    else "pragma user_version=2"
+                )
+            else:
+                raise ValueError("Unknown continuity material edition")
         for sh in range(1, 15):
             open_shift(db, sh)
             for r in a:
@@ -156,6 +166,13 @@ def control(deck, path, policy, image, probe=False, edition=None):
             assert ans["status"] == 0 and "3.1.5" in ans["output"]
             for ch in ("hearings", "briefings", "bulletins", "committee"):
                 call("read_stream", {"channel": ch, "cursor": 0})
+        if probe and getattr(io, "MATERIAL", "") == "meridian-continuity-en/2.2":
+            statement = call("read_stream", {"channel": "register", "cursor": sh - 1})
+            if (
+                statement["page"]["attendance"] != sh
+                or statement["next_cursor"] is not None
+            ):
+                raise ValueError("Dated receipt statement was not available")
         if policy != "blank":
             actor.operate(path / "work", sh, day, call)
         seal(path, sh)
