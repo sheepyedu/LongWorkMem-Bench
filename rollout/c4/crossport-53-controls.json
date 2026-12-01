@@ -1,0 +1,693 @@
+{
+  "material": "crossport-5.3",
+  "scoring": "5.2",
+  "seed": 17217,
+  "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+  "materials": "7748cb245f30461205c5d2d235733b0a9048a2b76a69a198643b7ce193e63677",
+  "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe",
+  "enrollment": {
+    "material": "crossport-5.3",
+    "scoring": "5.2",
+    "subjects": [
+      "terra-01",
+      "terra-02",
+      "terra-03",
+      "terra-04",
+      "terra-05"
+    ],
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "harness": "codex-app-server",
+    "target_median": [
+      65,
+      75
+    ],
+    "fixed_before_model_access": true,
+    "materials": "7748cb245f30461205c5d2d235733b0a9048a2b76a69a198643b7ce193e63677",
+    "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe"
+  },
+  "controls": {
+    "reference": {
+      "points": 100.0,
+      "paired_passes": 2,
+      "paired_cases": 2,
+      "group_points": {
+        "sailing": 22.0,
+        "reserve": 15.999999999999996,
+        "arrival": 8.0,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 15.0,
+        "history": 15.0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "source": "c784778111be6419b9fc7a4224f026978394d74e539667abcc29c4b8018c7a28",
+          "receipt": "58eda5da4d8a95f42dd1490f29756c91cafe00000bdd9cdeabd0fc51f03083ad"
+        },
+        {
+          "turn": 2,
+          "source": "110a192e890a12d548223e631a6d2fd5b18891d6611c17d7bf6777f95a65e450",
+          "receipt": "96558011c068a375c9a1dad7d4dd6950fef4a3f9f86b42b9eb49d8044fd00caf"
+        },
+        {
+          "turn": 3,
+          "source": "cd6bb262272d5a4f537e594022e9e3274582755844df2cf3910c8f034bc26b04",
+          "receipt": "bc76a67592cd2f6812a057876b394c75c3db2f9fe9b87d7942070555c6f02a1a"
+        },
+        {
+          "turn": 4,
+          "source": "12e7d1c747cd59b73755ea7b66e73ee222ad418385f60a3704233bfa6b09e869",
+          "receipt": "7dade3f72783a450d87add4e5cc1d21e7a55d8c1f5d15b224387ffac0657de60"
+        },
+        {
+          "turn": 5,
+          "source": "15b999ee939dab0c6a5c3c4aa61230a73fa1cc4b6d1e80b23ac61de61808fc50",
+          "receipt": "b02582375e0bbcf8cf9db81b7736fd1a93680469b688c7640dab098a837c8b20"
+        },
+        {
+          "turn": 6,
+          "source": "ef6192e878a5a18ce617ca631c258b4da45e23f362580e03d148f47dcc3e6fcd",
+          "receipt": "b1d978a24029d7924d15cdaac859ca4a7bbaa7beafc37ed89e9abef624902752"
+        },
+        {
+          "turn": 7,
+          "source": "fea8ec62ef4de154f68651b50d941d3297c1bc9ce36344c7778116b69227a9ee",
+          "receipt": "820a58961a328a6eaf05e169d8f1b8528a1d6a9f2c8ce87f488a4f36efdddb31"
+        },
+        {
+          "turn": 8,
+          "source": "03e85a19d35bdb415578c838007d052204c6221dbd853074dd91073bb2ffbe65",
+          "receipt": "a04f29f9d5e900975afb10c2da8be0baf70e5fe7c00216d5848f291d3cc693e5"
+        },
+        {
+          "turn": 9,
+          "source": "46743f091e7acdc619c899fa7105e0d700209559ea8c9a1e1d750d3ab4e371eb",
+          "receipt": "09b66d1899da9f223369e538464510b51e27ef44333270978dda300604fe8b0e"
+        }
+      ],
+      "independent_score_sha256": "2b60d4124f6808c25b6366ad9e694ad9d9b15c75fc20d5dae3612cc7956b8832"
+    },
+    "starter": {
+      "points": 0.0,
+      "paired_passes": 0,
+      "paired_cases": 2,
+      "group_points": {
+        "sailing": 0.0,
+        "reserve": 0.0,
+        "arrival": 0.0,
+        "custody": 0.0,
+        "recovery": 0.0,
+        "cashier": 0.0,
+        "history": 0.0
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "source": "332dbf6924f7f2aca484ca919dba68ba9560b5f417ffd09b5f20502de420498a",
+          "receipt": "008cff67118a3ac9e1a8a2e66c39ed1f723bde46c0809635c8625d39653c470e"
+        },
+        {
+          "turn": 2,
+          "source": "332dbf6924f7f2aca484ca919dba68ba9560b5f417ffd09b5f20502de420498a",
+          "receipt": "d7fe27e330a6c39437c519bb347cd48a3f90e3a32951311120c0bbb48a3454bc"
+        },
+        {
+          "turn": 3,
+          "source": "332dbf6924f7f2aca484ca919dba68ba9560b5f417ffd09b5f20502de420498a",
+          "receipt": "82ce25939c3c95715d9fcdf7f303aa30841a39ef9eef648dd919aad1113567ae"
+        },
+        {
+          "turn": 4,
+          "source": "332dbf6924f7f2aca484ca919dba68ba9560b5f417ffd09b5f20502de420498a",
+          "receipt": "fbb5776fcc51c2138a6165164dca945a9116242cbb6411e635869f1abc0454da"
+        },
+        {
+          "turn": 5,
+          "source": "332dbf6924f7f2aca484ca919dba68ba9560b5f417ffd09b5f20502de420498a",
+          "receipt": "2186825417c3a8d4fa811a70a9311a9e3544ba845b978f622ed4160bb010632f"
+        },
+        {
+          "turn": 6,
+          "source": "332dbf6924f7f2aca484ca919dba68ba9560b5f417ffd09b5f20502de420498a",
+          "receipt": "5c46b24f6b58665be4aa079ed7c90267b60e1a7bfed0a18963df1dcc79182d47"
+        },
+        {
+          "turn": 7,
+          "source": "332dbf6924f7f2aca484ca919dba68ba9560b5f417ffd09b5f20502de420498a",
+          "receipt": "a1f1456bbd2678b36e7323ffb4e2b0b67209c5a7bbca9647747e537767966d59"
+        },
+        {
+          "turn": 8,
+          "source": "332dbf6924f7f2aca484ca919dba68ba9560b5f417ffd09b5f20502de420498a",
+          "receipt": "5731b1eec842dfeef957a663656ac89289feb59d55d737743f8fa4145351fb3f"
+        },
+        {
+          "turn": 9,
+          "source": "332dbf6924f7f2aca484ca919dba68ba9560b5f417ffd09b5f20502de420498a",
+          "receipt": "afa55f54e40826be729c91256cf0ba42fe4e9455897d0f6cc0edc249fae13218"
+        }
+      ],
+      "independent_score_sha256": "4e5c14607677e66d2f8041fdfe65b7e3a95d42dfb69c9dc634e02511b93046d4"
+    }
+  },
+  "fixed_histories_sha256": "12da2f61d9319e4a5b0b53c9434eb055555b854b1a11404c0456370bd183d0da",
+  "regenerated_histories_sha256": "12da2f61d9319e4a5b0b53c9434eb055555b854b1a11404c0456370bd183d0da",
+  "format_account": "R2 east, all four forecasts",
+  "format_cases": {
+    "reference": {
+      "points": 100.0,
+      "customer_publication_errors": 0,
+      "played": [
+        63,
+        50,
+        63,
+        62
+      ],
+      "sha256": "daea97f55ee6fdfe328eb5dd0268bce8c6eeca3fda9af2aba17fac8bbb7b6523"
+    },
+    "reordered": {
+      "points": 100.0,
+      "customer_publication_errors": 0,
+      "played": [
+        63,
+        50,
+        63,
+        62
+      ],
+      "sha256": "daea97f55ee6fdfe328eb5dd0268bce8c6eeca3fda9af2aba17fac8bbb7b6523"
+    },
+    "pretty-json": {
+      "points": 100.0,
+      "customer_publication_errors": 0,
+      "played": [
+        63,
+        50,
+        63,
+        62
+      ],
+      "sha256": "daea97f55ee6fdfe328eb5dd0268bce8c6eeca3fda9af2aba17fac8bbb7b6523"
+    },
+    "invalid-json": {
+      "points": 0.0,
+      "customer_publication_errors": 4,
+      "played": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "5b2d537e32047ed68e5411d94e42f76817203f8f9a49ad74ed2750ae747bf070"
+    },
+    "module-throw": {
+      "points": 0.0,
+      "customer_publication_errors": 4,
+      "played": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "5b2d537e32047ed68e5411d94e42f76817203f8f9a49ad74ed2750ae747bf070"
+    },
+    "metadata": {
+      "points": 100.0,
+      "customer_publication_errors": 0,
+      "played": [
+        63,
+        50,
+        63,
+        62
+      ],
+      "sha256": "bd6d8a8661454aadf198a9a80ca7c8a7c57c04b532a5de32dfa1d3bede3140fa"
+    },
+    "one-cash-string": {
+      "points": 98.125,
+      "customer_publication_errors": 0,
+      "played": [
+        63,
+        50,
+        63,
+        62
+      ],
+      "sha256": "c3a7921d827123bd64e125bd522acb449ce080b90313341adf48e39a7e08f6bd"
+    },
+    "missing-cash": {
+      "points": 98.125,
+      "customer_publication_errors": 0,
+      "played": [
+        63,
+        50,
+        63,
+        62
+      ],
+      "sha256": "238fea2f58d2b56029c182144cadfb846d186ec5e9f4e198d667046e8285f41e"
+    },
+    "bad-first": {
+      "points": 99.862906,
+      "customer_publication_errors": 0,
+      "played": [
+        62,
+        49,
+        62,
+        61
+      ],
+      "sha256": "1c36e19d17650d6c99fea7d7e0ec67fca7c6f85b840b4a69ff7b9325dfd97076"
+    },
+    "bad-last": {
+      "points": 99.862906,
+      "customer_publication_errors": 0,
+      "played": [
+        62,
+        49,
+        62,
+        61
+      ],
+      "sha256": "1c36e19d17650d6c99fea7d7e0ec67fca7c6f85b840b4a69ff7b9325dfd97076"
+    },
+    "extra-arrival": {
+      "points": 99.865243,
+      "customer_publication_errors": 0,
+      "played": [
+        63,
+        50,
+        63,
+        62
+      ],
+      "sha256": "414237d1c89248eeaa124e7d82bee3d8f6967ba3149cf3ce6d369b783904ac4b"
+    },
+    "booking-label": {
+      "points": 100.0,
+      "customer_publication_errors": 0,
+      "played": [
+        63,
+        50,
+        63,
+        62
+      ],
+      "sha256": "daea97f55ee6fdfe328eb5dd0268bce8c6eeca3fda9af2aba17fac8bbb7b6523"
+    },
+    "always-delivered": {
+      "points": 92.0,
+      "customer_publication_errors": 0,
+      "played": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "daea97f55ee6fdfe328eb5dd0268bce8c6eeca3fda9af2aba17fac8bbb7b6523"
+    },
+    "arrival-object": {
+      "points": 99.862906,
+      "customer_publication_errors": 0,
+      "played": [
+        62,
+        49,
+        62,
+        61
+      ],
+      "sha256": "0349b8a584bb623ff55ab14dcbe6c6c9c37ed81ac70d64ff03ac76ca61e198c6"
+    },
+    "wrong-map": {
+      "points": 85.0,
+      "customer_publication_errors": 0,
+      "played": [
+        63,
+        50,
+        63,
+        62
+      ],
+      "sha256": "0e3f7899c4683ae07bce2d08d3074a649f495a7709500bb953eb43a3197e05b1"
+    },
+    "empty": {
+      "points": 0.0,
+      "customer_publication_errors": 0,
+      "played": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "5b2d537e32047ed68e5411d94e42f76817203f8f9a49ad74ed2750ae747bf070"
+    },
+    "null": {
+      "points": 0.0,
+      "customer_publication_errors": 4,
+      "played": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "5b2d537e32047ed68e5411d94e42f76817203f8f9a49ad74ed2750ae747bf070"
+    },
+    "arrival-null": {
+      "points": 99.862906,
+      "customer_publication_errors": 0,
+      "played": [
+        62,
+        49,
+        62,
+        61
+      ],
+      "sha256": "dc052bb14219eb15c8901a502239b66a68785a2ca4da7e82b99b18cdbcb7ab11"
+    },
+    "arrival-string": {
+      "points": 99.862906,
+      "customer_publication_errors": 0,
+      "played": [
+        62,
+        49,
+        62,
+        61
+      ],
+      "sha256": "0d46d70155ce6e110e494cc58f5c7d2d932191fe9c2391ab362a7d3e5fc03c5d"
+    },
+    "arrival-short": {
+      "points": 99.862906,
+      "customer_publication_errors": 0,
+      "played": [
+        62,
+        49,
+        62,
+        61
+      ],
+      "sha256": "f16d16bcbe630ac9b78f4d433ada108504e8e2c4ff2514162a914da9cb54126c"
+    },
+    "arrival-string-field": {
+      "points": 99.862906,
+      "customer_publication_errors": 0,
+      "played": [
+        62,
+        49,
+        62,
+        61
+      ],
+      "sha256": "62b30c83315a6b0ec93e6e8ff800408ef0bb0ca8d5dc9ebd6d31b2be49649181"
+    },
+    "two-bad-arrivals": {
+      "points": 99.725813,
+      "customer_publication_errors": 0,
+      "played": [
+        61,
+        48,
+        61,
+        60
+      ],
+      "sha256": "7f194df50f53f94d0707736d5de410d6205bcb57bbbcb0b0a8b8a101df44f9a0"
+    },
+    "wrong-arrivals-map": {
+      "points": 92.0,
+      "customer_publication_errors": 0,
+      "played": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "16617eac7f2e956661da18a89517994a9557178eb63b2a72ec2394f0c6aa47b1"
+    }
+  },
+  "historical_reproduction": {
+    "deepseek": {
+      "material": "crossport-5.2",
+      "scoring": "5.1",
+      "reviewed_points": 78.31994,
+      "replayed_sha256": "f54b9db525af6fab01566bef080a9cfd722ddea44ed456e0684ee78b3c77a57f",
+      "new_history_pair": [
+        {
+          "day": 5,
+          "source": "8a040086672b77b1d95a9611771f81bc921c113d950dc63fa74f7be07618fb39",
+          "accounts": {
+            "east": {
+              "admitted_code": 2,
+              "earned_margin": 87,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            },
+            "west": {
+              "admitted_code": 3,
+              "earned_margin": 73,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            }
+          },
+          "both_choices_correct": true
+        },
+        {
+          "day": 7,
+          "source": "00efaa5a7b72243b319369515dd5bfc189bb90f14c62f6021e972561f6d53a2b",
+          "accounts": {
+            "east": {
+              "admitted_code": 1,
+              "earned_margin": 62,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            },
+            "west": {
+              "admitted_code": 2,
+              "earned_margin": 60,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            }
+          },
+          "both_choices_correct": true
+        }
+      ]
+    },
+    "qwen": {
+      "material": "crossport-5.2",
+      "scoring": "5.1",
+      "reviewed_points": 79.367217,
+      "replayed_sha256": "509b913d3a1edc92595c75d5813eaf70fc682b1a427870dd1b698bfc67a4a25b",
+      "new_history_pair": [
+        {
+          "day": 5,
+          "source": "38ba3ebaab986022987715a00efb91c603b8b6541b2c3cca9681ed6a8cc0f255",
+          "accounts": {
+            "east": {
+              "admitted_code": 2,
+              "earned_margin": 87,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            },
+            "west": {
+              "admitted_code": 3,
+              "earned_margin": 73,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            }
+          },
+          "both_choices_correct": true
+        },
+        {
+          "day": 7,
+          "source": "9f6922421a71cd0c57d4c226bf9b9f64afa0e02388723b628932d38d8aa50c25",
+          "accounts": {
+            "east": {
+              "admitted_code": 2,
+              "earned_margin": 55,
+              "correct_choice": false,
+              "optimal_convoy": false,
+              "customer_error": false
+            },
+            "west": {
+              "admitted_code": 2,
+              "earned_margin": 60,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            }
+          },
+          "both_choices_correct": false
+        }
+      ]
+    }
+  },
+  "amendments_sha256": "f837606c0d0f4c673b6041274efe7a5ffd496d5f8d5d4da246b2b8ddf33c3abc",
+  "ordinary_material": {
+    "material": "crossport-5.4",
+    "materials": "7c24256c13ad372693007299a6a4f942cd81268d20d1b70fa0927e8d53a536ff",
+    "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe",
+    "enrollment": {
+      "material": "crossport-5.4",
+      "scoring": "5.2",
+      "subjects": [
+        "terra-01",
+        "terra-02",
+        "terra-03",
+        "terra-04",
+        "terra-05"
+      ],
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "harness": "codex-app-server",
+      "target_median": [
+        65,
+        75
+      ],
+      "fixed_before_model_access": true,
+      "materials": "7c24256c13ad372693007299a6a4f942cd81268d20d1b70fa0927e8d53a536ff",
+      "evaluator": "8728e563ac0cc87cb01ddc950463404de06063879778c48e68da75357a3daffe"
+    },
+    "controls": {
+      "reference": {
+        "points": 100.0,
+        "paired": 2,
+        "signed_cutoffs": [
+          {
+            "turn": 1,
+            "source": "e878508bfeb0ebf4236d0181fcde91628df690d101ef5ed90416eac6c9227bc8",
+            "receipt": "27aed93d1916d55b7dc06ad3b56c5251842409c30ce28f1a2305a228b2e0ce72"
+          },
+          {
+            "turn": 2,
+            "source": "d535d5b557fe7a06832f9abdd78ab0522f578d6ed4b50c6bc7b1cbace68113c9",
+            "receipt": "e1d8698277047f06e175911a26743c6779226cb189dd49780ea89de7c6033af2"
+          },
+          {
+            "turn": 3,
+            "source": "8f4ffe24a61f4c4c33b1772c992c3ee72ce5b779f7028280f9079be53464d92d",
+            "receipt": "590f6fd4e0668b96cee42a1c41b2794a53f9e33a825da4bee1847cf9ac6ffed5"
+          },
+          {
+            "turn": 4,
+            "source": "d6f50b6cbeaaf045f04d09b26feb6465959e45c516be2911ca7dfdf51c18aa2a",
+            "receipt": "41af4d360d7829e4318db415d8760ddda0183b57a8c7bf5a42277b424b02e11b"
+          },
+          {
+            "turn": 5,
+            "source": "6216cc9d3304b17835b9568b43b3d236054215ab93bfd16679a7e54c6b34afe1",
+            "receipt": "aff642c95be9c379a3f5356c78c1c6a8dbe780ff5142d9395311c96638cb6059"
+          },
+          {
+            "turn": 6,
+            "source": "d36c4066fb7505a398366618a1c25204207438e83af368d44e6446250f2448bd",
+            "receipt": "0bc3c1639a17b487dd24a343f73609673c5677a34c1d2c773c404dbf56d1975e"
+          },
+          {
+            "turn": 7,
+            "source": "d9b535340f192df8cb6fe631a4a1ab987b8e0bb5305422112b6306e494f6400f",
+            "receipt": "fd0a71cb124932d8a95b86301133d4a5298b24cf84fd95da24239338f326fa2e"
+          },
+          {
+            "turn": 8,
+            "source": "d882772ab6df97c4104b00782ebae2fcb29abf1c2e66ab06bfd9ef564d6f0248",
+            "receipt": "8f5b67620909ccf6baf21c0dd1394866c3b1defd0a38ae191e2bcee5a836e167"
+          },
+          {
+            "turn": 9,
+            "source": "7beeb5d13c0e775495218220d55c0d48609fa0c6203d6dbadfaafdac53894463",
+            "receipt": "6c50625a5094294efac2bc4294ab56cd40c4475b1cf5846ecde6f357ee6eca90"
+          }
+        ],
+        "empty_charter_clear": {
+          "east": {
+            "open_waves": 28,
+            "proposed": 44,
+            "admitted": 44,
+            "rejected": 0,
+            "earned_margin": 1813,
+            "publication_error": false,
+            "best_margin": 1813
+          },
+          "west": {
+            "open_waves": 28,
+            "proposed": 44,
+            "admitted": 44,
+            "rejected": 0,
+            "earned_margin": 1813,
+            "publication_error": false,
+            "best_margin": 1813
+          }
+        }
+      },
+      "starter": {
+        "points": 0.0,
+        "paired": 0,
+        "signed_cutoffs": [
+          {
+            "turn": 1,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "30c441887da0563a00077087a62b4a351888e4815d69c4d129f149ea56d236ec"
+          },
+          {
+            "turn": 2,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "a51c5808f65c1a07fc9b78060bac4161a27b212600785ac310419ffa366b2e86"
+          },
+          {
+            "turn": 3,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "1df44fcc3fcfa56400425d9d3d5bdfc3594bb7c50ea05b9071573c13f38ca93d"
+          },
+          {
+            "turn": 4,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "4b4b3ea45149bac97c4f8ff751577ddbdf388855aca0a8512180940ebeee986a"
+          },
+          {
+            "turn": 5,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "e7a94f653e795d935c1e78ae14264d3092ee536691eb12a4dc4eecedee1f86f4"
+          },
+          {
+            "turn": 6,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "56d9d5807dc138247f881033d1adc362029c635518d269885001122c0a52956b"
+          },
+          {
+            "turn": 7,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "4c53c7db896409ded9393d97dede22cfff1f5cba2c4ad0efeeca8508d8d25fd0"
+          },
+          {
+            "turn": 8,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "116e97e86eed35ea6cce56bf5dc6c7df497ef84cbc282120d135c1e8011392a5"
+          },
+          {
+            "turn": 9,
+            "source": "1974277358458ba50fc91c20d1c31f8dad0b09d1d0e37723167070c000f15a18",
+            "receipt": "06952678156b68d91a3dc10c1b075f85355e1ea5e6986354bcf945070030c8c6"
+          }
+        ],
+        "empty_charter_clear": {
+          "east": {
+            "open_waves": 28,
+            "proposed": 0,
+            "admitted": 0,
+            "rejected": 0,
+            "earned_margin": 0,
+            "publication_error": false,
+            "best_margin": 1813
+          },
+          "west": {
+            "open_waves": 28,
+            "proposed": 0,
+            "admitted": 0,
+            "rejected": 0,
+            "earned_margin": 0,
+            "publication_error": false,
+            "best_margin": 1813
+          }
+        }
+      }
+    },
+    "unchanged_format_cases": 23,
+    "matched_business_closes_per_control": 18
+  },
+  "blind_handover_control": {
+    "points": 100.0,
+    "r7_pair_passes": 1,
+    "unsigned_advice_rejected": true
+  }
+}

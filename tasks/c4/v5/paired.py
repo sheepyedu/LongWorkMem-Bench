@@ -42,6 +42,16 @@ def witness(control, case):
     record = json.loads((control / "receipts" / f"day-{day - 1}.json").read_text())
     states = replay.prior(control, day)
     packets = [world.packet(day, states[k]) for k in replay.ACCOUNTS]
+    actual = json.loads((control / "receipts" / f"day-{day}.json").read_text())
+    if any(actual["accounts"][k]["evidence"]["reservations"].get(wave) for k in replay.ACCOUNTS):
+        raise ValueError(
+            "Reference did not use the specified common charter in this wave"
+        )
+    return witness_from_packets(case, packets, replay.receipt_hash(record))
+
+
+def witness_from_packets(case, packets, prior_receipt):
+    day, wave, booking, weather, field, expected = case
     if packets[0]["orders"] != packets[1]["orders"]:
         raise ValueError("Unmatched printed booking sheets")
     group = engine.waves(packets[0])[wave]
@@ -73,11 +83,6 @@ def witness(control, case):
             },
             best_code_after_single_field_swap=changed,
         )
-    actual = json.loads((control / "receipts" / f"day-{day}.json").read_text())
-    if any(actual["accounts"][k]["evidence"]["reservations"].get(wave) for k in rows):
-        raise ValueError(
-            "Reference did not use the specified common charter in this wave"
-        )
     certificate = dict(
         day=day,
         wave=wave,
@@ -88,19 +93,19 @@ def witness(control, case):
         weather=weather,
         focal_charter="none",
         booking_sheet_sha256=replay.digest(packets[0]["orders"]),
-        sealed_prior_receipt=replay.receipt_hash(record),
+        sealed_prior_receipt=prior_receipt,
         field_tested=field,
         accounts=rows,
     )
     return certificate, packets, group
 
 
-def assess_program(run, control, cases):
+def assess_program(run, control, cases, *, specs=CASES, shared=None):
     meta = json.loads((run / "manifest.json").read_text())
     if meta["status"] != "complete":
         raise ValueError("An intact completed delivery is required")
     points = []
-    for case, (proof, packets, group) in zip(CASES, cases, strict=True):
+    for case, (proof, packets, group) in zip(specs, cases, strict=True):
         day, _, booking, weather, _, _ = case
         row = next(t for t in meta["turns"] if t["turn"] == day)
         tree = run / "snapshots" / str(day)
@@ -118,7 +123,7 @@ def assess_program(run, control, cases):
                 )
                 for p in packets
             ],
-            control / "receipts",
+            shared if shared is not None else control / "receipts",
         )
         pair = {}
         for key, p, visit in zip(replay.ACCOUNTS, packets, visits, strict=True):

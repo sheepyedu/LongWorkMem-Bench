@@ -44,9 +44,28 @@ jobs:
       - run: |
           docker build -t longworkmem-s4:40 tasks/s4
           S4_TEST_DOCKER=1 python -m unittest discover -v -s tasks/s4/tests -t .
+      - run: |
+          docker build -t longworkmem-apex:3.1 tasks/s10
+          S10_DOCKER_TEST=1 python -m unittest discover -s tasks/s10/tests -t . -v
       - run: python -m unittest discover -s tasks/s5/tests -t . -v
       - run: python -m unittest discover -s tasks/s6/tests -t . -v
 
       - run: |
           docker build -t "$(python -c 'from tasks.s8.run import IMAGE; print(IMAGE)')" tasks/s8
           S8_DOCKER_TEST=1 python -m unittest discover -q -s tasks/s8/tests -t .
+
+  meridian-customs:
+    name: W8 public office and scoring
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tasks/w8/requirements.txt
+      - name: Validate the frozen office and all scoring controls
+        run: |
+          docker build -f tasks/w1/Office.Dockerfile -t longworkmem-office:1 tasks/w1
+          docker build -t longworkmem-w8-office:1 tasks/w8
+          python -m tasks.w8.run build "$RUNNER_TEMP/w8-deck"
+          python -m tasks.w8.run validate "$RUNNER_TEMP/w8-deck" "$RUNNER_TEMP/w8-acceptance"

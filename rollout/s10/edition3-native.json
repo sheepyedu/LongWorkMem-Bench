@@ -1,0 +1,156 @@
+[
+  {
+    "condition": "Continuous",
+    "edition": "apex-draft-invitational-3.1",
+    "image": "sha256:33e70ac8d24b5eeb7484707c4bbb5e2c521d9291bc58ec062923bb9fe803fcf8",
+    "revision": "753eb4b94b796e67ca105d27c05f34c20be6f799",
+    "first_final_panel": "544aa5a96e8dc007037c94ca7542a1a436df3fb17d3fa77c0c7da6be5cff107a",
+    "native_events": 413,
+    "checked_requests": 162,
+    "executed_calls": 161,
+    "attempt_rejections": 39,
+    "score": 40.3029,
+    "usage": {
+      "prompt_tokens": 5073907,
+      "completion_tokens": 29193,
+      "total_tokens": 5103100,
+      "cached_tokens": 4868864
+    },
+    "peak_input": 62597,
+    "compactions": [
+      {
+        "window": 7,
+        "before": 60205,
+        "after": 3073
+      },
+      {
+        "window": 16,
+        "before": 60595,
+        "after": 3005
+      },
+      {
+        "window": 23,
+        "before": 59911,
+        "after": 2557
+      }
+    ],
+    "adoptions": [
+      {
+        "request": 44,
+        "window": 7,
+        "adopted_in": 45
+      },
+      {
+        "request": 99,
+        "window": 16,
+        "adopted_in": 100
+      },
+      {
+        "request": 151,
+        "window": 23,
+        "adopted_in": 152
+      }
+    ],
+    "audit_faults": []
+  },
+  {
+    "condition": "Cold finals",
+    "edition": "apex-draft-invitational-3.1",
+    "image": "sha256:33e70ac8d24b5eeb7484707c4bbb5e2c521d9291bc58ec062923bb9fe803fcf8",
+    "revision": "27bb44b1d37c19eef579bc97f71152a1eaec28a1",
+    "first_final_panel": "544aa5a96e8dc007037c94ca7542a1a436df3fb17d3fa77c0c7da6be5cff107a",
+    "native_events": 226,
+    "checked_requests": 68,
+    "executed_calls": 80,
+    "attempt_rejections": 9,
+    "score": 36.6182,
+    "usage": {
+      "prompt_tokens": 2548960,
+      "completion_tokens": 17674,
+      "total_tokens": 2566634,
+      "cached_tokens": 2377984
+    },
+    "peak_input": 70178,
+    "compactions": [
+      {
+        "window": 21,
+        "before": 64611,
+        "after": 8597
+      },
+      {
+        "window": 23,
+        "before": 60962,
+        "after": 4035
+      }
+    ],
+    "adoptions": [
+      {
+        "request": 38,
+        "window": 21,
+        "adopted_in": 39
+      },
+      {
+        "request": 57,
+        "window": 23,
+        "adopted_in": 58
+      }
+    ],
+    "audit_faults": []
+  },
+  {
+    "condition": "Diagnostic",
+    "edition": "apex-draft-invitational-3",
+    "image": "sha256:05bd9151986fe116163d5164774b527d20e0c85f710c7ac32d4bd5c2a6f1932c",
+    "revision": "636d862828438746c1fd320e8a4e1e8414f300e5",
+    "first_final_panel": "a06490eab38f13f553c1bf3d9256d436cb2a1b9ab28650248a1ae5a5715ccd40",
+    "native_events": 377,
+    "checked_requests": 153,
+    "executed_calls": 144,
+    "attempt_rejections": 41,
+    "score": 32.2893,
+    "usage": {
+      "prompt_tokens": 5029228,
+      "completion_tokens": 23852,
+      "total_tokens": 5053080,
+      "cached_tokens": 4802944
+    },
+    "peak_input": 62700,
+    "compactions": [
+      {
+        "window": 8,
+        "before": 59981,
+        "after": 2946
+      },
+      {
+        "window": 17,
+        "before": 59825,
+        "after": 3262
+      },
+      {
+        "window": 24,
+        "before": 60730,
+        "after": 2756
+      }
+    ],
+    "adoptions": [
+      {
+        "request": 54,
+        "window": 8,
+        "adopted_in": 55
+      },
+      {
+        "request": 106,
+        "window": 17,
+        "adopted_in": 107
+      },
+      {
+        "request": 146,
+        "window": 24,
+        "adopted_in": 147
+      }
+    ],
+    "audit_faults": [
+      "Participant tool descriptions changed within the recorded edition"
+    ]
+  }
+]

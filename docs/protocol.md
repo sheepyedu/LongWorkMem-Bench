@@ -7,7 +7,7 @@
 | W4 | 17217/A, business contract v4.6, twelve days | Counterparty receipts, customer-day fulfilment, direct and custodial settlement, letters and handover workbook |
 | W5 | 17217/A, eight controller shifts, w5-en/1 | Frozen actual and restated vault filings, cashier returns, private corrections and five Calc scenarios. [Protocol and scoring](../tasks/w5/) |
 | W6 | 17217/A, industrial close v1.3, twelve windows, scoring v3 (v1 and v1.1 replay on scoring v1, v1.2 on scoring v2) | Frozen business schedules, actual cashier postings, corporate earnings wire, annual supplement and return-to-provision reconciliation |
-| W7 | 17217/A, development contract dev8 | Twelve weekly cuts, borrowed originals, three limited query services, posted settlements and a reactive workbook. |
+| W7 | 17217/A, English material dev10, scoring dev9 | Twelve weekly cuts, borrowed originals, three limited query services, posted settlements and a reactive workbook. |
 | C1 | 17217/A, level 3, seven shifts | Submitted code, signed outputs, deterministic new inputs and reruns in Docker |
 | C3 | liander-shear-2024-A, ten shifts | Independently retrained forecasts, dated routing and meter eligibility, accepted receipts and two re-executed releases |
 | C4 Crossport | 17217/A, crossport-5.2, 5.1 and 5.0, nine deadlines, enrolled scoring 5.0 | Two persistent histories share nine rolling booking sheets. Freeze a charter, deliver four forecasts per account and post the realised settlement. Material 5.2 removes the exposed scoring weights from the 5.1 desk. Review 5.1 checks every admitted player voyage. [Blind participant seat](../tasks/c4/v52/) [Maintenance edition](../tasks/c4/v51/) · [Traffic and scoring](../tasks/c4/v5/) |

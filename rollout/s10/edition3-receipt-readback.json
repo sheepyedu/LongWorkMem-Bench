@@ -1,0 +1,37 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "harness": "claude-code",
+  "briefing": "receipt-key-1",
+  "source_window": 17,
+  "reply": {
+    "dive_file": 5,
+    "runner_file": 3,
+    "dive_waves": 0,
+    "runner_waves": 0,
+    "total_waves": 6,
+    "gold_credited": 3
+  },
+  "expected": {
+    "dive_file": 5,
+    "runner_file": 3,
+    "dive_waves": 0,
+    "runner_waves": 0,
+    "total_waves": 6,
+    "gold_credited": 3
+  },
+  "match": true,
+  "usage": {
+    "completion_tokens": 60,
+    "prompt_tokens": 1335,
+    "total_tokens": 1395,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "native_events": 4,
+  "requests": 1,
+  "prompt_sha256": "ae40933c21b51786f19bd91a9bee867567bc8a2ecb932c45d1f2920dd14d77c4"
+}

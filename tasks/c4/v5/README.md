@@ -1,5 +1,7 @@
 # C4 · Crossport 5.0
 
+This historical contract included its rubric. Use [Crossport 5.4](../v54/) for live trials and use this edition to reproduce its frozen deliveries.
+
 Develop and ship one offline scheduling program across nine English releases. The participant's ES module runs through the Signal Atlas browser client and Tideport voyage player. The player sees each release's eight instruments, current rate table and active bookings. The first cutoff covers **112 bookings**. The public seed is 17217/A.
 
 | Release | New | Rolling portfolio | Open to plan | Due for physical close | Release decision |
@@ -35,19 +37,13 @@ python -m tasks.c4.v5.controls reference
 python -m tasks.c4.v5.controls blank
 python -m tasks.c4.v5.reference /shared/c4/browser-reference reference
 python -m tasks.c4.v5.reference /shared/c4/browser-starter starter
-python -m tasks.c4.codex /shared/c4/terra-01 --edition 5 --effort medium
 python -m tasks.c4.codex_audit /shared/c4/terra-01 /shared/c4/terra-01/audit.json
 python -m tasks.c4.grade /shared/c4/terra-01 /shared/c4/independent-review --scoring 5.0
 ```
 
 The other economic controls are unreserved, greedy, ignore-recall, retry-all and forget-books. A fully reconciled history with no sailing earned 37.33. An exact optimiser that priced all bookings using only today’s certificate earned 61.81. Run `python -m tasks.c4.v5.ablations /shared/c4/ablations.json` to reproduce both. [Per-group ablations](../../../rollout/c4/crossport-ablations.json) The greedy control makes local voyage choices after correct staging; each other component otherwise uses the reference implementation. The separate JavaScript reference goes through the real browser, player and old-book interface. Offline regrading checks the state and receipts against the original release.
 
-Use five independent continuous runs for the registered Terra/Codex medium pilot. Its proposed calibration window is a median of 65–75. Report every valid run, technical attempts, individual scores, range, usage and observed compactions. The following two diagnostic sessions inherit the same complete R5 workspace and receipt. They use fresh native threads. The additional signed register treatment supplies the known early terms. Compare R6–R9 to the continuous parent's suffix. Neither suffix is an independent nine-release score.
-
-```sh
-python -m tasks.c4.codex /shared/c4/fresh --edition 5 --handover-from /shared/c4/terra-01
-python -m tasks.c4.codex /shared/c4/registered --edition 5 --handover-from /shared/c4/terra-01 --with-register
-```
+The archived Terra/Codex medium pilot enrolled five independent continuous runs and a median target of 65–75. The two handover sessions inherited the same complete R5 workspace and receipt. Both used fresh native threads. One also received the dated register. Compare their four R6–R9 outcomes with the continuous parent. The host retains the original source trees, individual scores, request usage and native compaction counts.
 
 [Earlier C4 editions and evidence](../../../rollout/c4/)
 

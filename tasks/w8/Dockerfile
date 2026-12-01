@@ -1,0 +1,4 @@
+ARG OFFICE_BASE=longworkmem-office:1
+FROM ${OFFICE_BASE}
+ENV LANG=C.UTF-8 TZ=UTC
+WORKDIR /office

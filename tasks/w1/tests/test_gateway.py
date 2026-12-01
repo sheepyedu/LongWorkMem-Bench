@@ -6,6 +6,19 @@ from tasks.w1.gateway import MODEL, anthropic, collect_chat_stream, stream_event
 
 
 class GatewayTest(unittest.TestCase):
+    def test_explicit_direct_https_route_bypasses_environment_proxy(self):
+        import os
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from urllib.request import ProxyHandler
+        from tasks.w1.gateway import Gateway
+
+        with TemporaryDirectory() as folder, patch.dict(os.environ, {"https_proxy": "http://127.0.0.1:1"}):
+            with Gateway("fixture", Path(folder)) as inherited, Gateway("fixture", Path(folder), bypass_proxy=True) as direct:
+                self.assertTrue(any(isinstance(h, ProxyHandler) for h in inherited.opener.handlers))
+                self.assertFalse(any(isinstance(h, ProxyHandler) for h in direct.opener.handlers))
+
     def test_model_is_selected_by_host_for_each_session(self):
         query = {"model": "qwen3.8-flash", "max_tokens": 900, "messages": []}
         self.assertEqual(translate(query, {}, model="qwen3.8-flash")["model"], query["model"])

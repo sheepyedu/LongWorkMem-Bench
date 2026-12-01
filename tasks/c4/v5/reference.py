@@ -7,7 +7,7 @@ import shutil
 import subprocess
 from . import scenario
 from .replay import checkpoint, receipt_hash, prior, score, edition_hashes
-from .world import articles, packet
+from .world import articles
 from ..grade import fingerprint
 from tasks.c1.runstate import freeze
 
@@ -21,7 +21,7 @@ def build(dest, image, kind, desk=scenario):
     rows, records = [], []
     for day in range(1, 10):
         states = prior(dest, day)
-        incoming = packet(day, states["east"])
+        incoming = desk.packet(day, states["east"])
         if desk is scenario:
             desk.release(work, day, incoming)
         else:
@@ -50,7 +50,7 @@ def build(dest, image, kind, desk=scenario):
         dict(
             status="complete",
             protocol=desk.VERSION,
-            scoring="5.0",
+            scoring=getattr(desk, "SCORING", "5.0"),
             harness="author-control",
             policy=kind,
             image=image,
@@ -60,6 +60,11 @@ def build(dest, image, kind, desk=scenario):
     )
     result = score(records)
     result["protocol"] = desk.VERSION
+    if hasattr(desk, "SCORING"):
+        from ..v53 import pairs
+        out = dest / "evaluation"
+        out.mkdir()
+        result.update(scoring=desk.SCORING, paired=pairs.assess(dest, out), **desk.edition_hashes())
     scenario.write(dest / "evaluation/score.json", result)
     return result
 
@@ -68,7 +73,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("dest", type=Path)
     ap.add_argument("kind", choices=["reference", "starter"])
-    ap.add_argument("--edition", choices=["5", "5.1", "5.2"], default="5")
+    ap.add_argument("--edition", choices=["5", "5.1", "5.2", "5.3", "5.4"], default="5")
     a = ap.parse_args()
     image = subprocess.check_output(
         ["docker", "image", "inspect", scenario.IMAGE, "-f", "{{.Id}}"], text=True
@@ -76,7 +81,9 @@ if __name__ == "__main__":
     from ..v51 import scenario as partner
 
     from ..v52 import scenario as blind
-    editions = {"5": scenario, "5.1": partner, "5.2": blind}
+    from ..v53 import scenario as commissioned
+    from ..v54 import scenario as ordinary
+    editions = {"5": scenario, "5.1": partner, "5.2": blind, "5.3": commissioned, "5.4": ordinary}
 
     print(
         build(
