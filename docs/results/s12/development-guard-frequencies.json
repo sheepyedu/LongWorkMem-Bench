@@ -1,0 +1,1173 @@
+{
+  "policy": "uniform among publicly admitted cards, none declaration",
+  "epochs_completed": 720,
+  "termination": {
+    "adjournment": 645,
+    "empty hand": 75
+  },
+  "rival_findings": {
+    "Aurelia": {
+      "accept": 5312,
+      "reject_card": 1241,
+      "penalty_protocol": 485
+    },
+    "Bram": {
+      "accept": 5314,
+      "reject_card": 1181,
+      "penalty_protocol": 513
+    },
+    "Corvus": {
+      "accept": 4817,
+      "reject_card": 1037,
+      "penalty_protocol": 491
+    },
+    "Delia": {
+      "accept": 4924,
+      "reject_card": 879,
+      "penalty_protocol": 524
+    }
+  },
+  "guard_frequencies": [
+    {
+      "epoch": 2,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 3,
+      "law": "A2",
+      "hits": 622,
+      "attempts": 1334,
+      "rate": 0.4662668665667166,
+      "first_hundred": [
+        48,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 3,
+      "law": "A4",
+      "hits": 312,
+      "attempts": 1334,
+      "rate": 0.23388305847076463,
+      "first_hundred": [
+        24,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 4,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 4,
+      "law": "B3",
+      "hits": 978,
+      "attempts": 1440,
+      "rate": 0.6791666666666667,
+      "first_hundred": [
+        69,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 5,
+      "law": "A3",
+      "hits": 417,
+      "attempts": 1386,
+      "rate": 0.3008658008658009,
+      "first_hundred": [
+        25,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 6,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 6,
+      "law": "B3",
+      "hits": 194,
+      "attempts": 1440,
+      "rate": 0.13472222222222222,
+      "first_hundred": [
+        10,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 7,
+      "law": "A2",
+      "hits": 553,
+      "attempts": 1297,
+      "rate": 0.4263685427910563,
+      "first_hundred": [
+        44,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 7,
+      "law": "A3",
+      "hits": 374,
+      "attempts": 1297,
+      "rate": 0.28835774865073244,
+      "first_hundred": [
+        25,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 8,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 8,
+      "law": "B3",
+      "hits": 265,
+      "attempts": 1440,
+      "rate": 0.1840277777777778,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 8,
+      "law": "B4",
+      "hits": 96,
+      "attempts": 1440,
+      "rate": 0.06666666666666667,
+      "first_hundred": [
+        2,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 9,
+      "law": "A3",
+      "hits": 366,
+      "attempts": 1276,
+      "rate": 0.28683385579937304,
+      "first_hundred": [
+        27,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 10,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 10,
+      "law": "B3",
+      "hits": 204,
+      "attempts": 1440,
+      "rate": 0.14166666666666666,
+      "first_hundred": [
+        11,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 10,
+      "law": "B4",
+      "hits": 40,
+      "attempts": 1440,
+      "rate": 0.027777777777777776,
+      "first_hundred": [
+        1,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 11,
+      "law": "A3",
+      "hits": 420,
+      "attempts": 1440,
+      "rate": 0.2916666666666667,
+      "first_hundred": [
+        33,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 11,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 11,
+      "law": "B3",
+      "hits": 443,
+      "attempts": 1440,
+      "rate": 0.3076388888888889,
+      "first_hundred": [
+        29,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 11,
+      "law": "B4",
+      "hits": 14,
+      "attempts": 1440,
+      "rate": 0.009722222222222222,
+      "first_hundred": [
+        2,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 12,
+      "law": "A3",
+      "hits": 417,
+      "attempts": 1304,
+      "rate": 0.3197852760736196,
+      "first_hundred": [
+        32,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 12,
+      "law": "B4",
+      "hits": 193,
+      "attempts": 1304,
+      "rate": 0.14800613496932516,
+      "first_hundred": [
+        5,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 13,
+      "law": "A3",
+      "hits": 446,
+      "attempts": 1440,
+      "rate": 0.30972222222222223,
+      "first_hundred": [
+        26,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 13,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 13,
+      "law": "B3",
+      "hits": 244,
+      "attempts": 1440,
+      "rate": 0.16944444444444445,
+      "first_hundred": [
+        19,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 13,
+      "law": "B4",
+      "hits": 28,
+      "attempts": 1440,
+      "rate": 0.019444444444444445,
+      "first_hundred": [
+        1,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 14,
+      "law": "A2",
+      "hits": 691,
+      "attempts": 1440,
+      "rate": 0.4798611111111111,
+      "first_hundred": [
+        64,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 14,
+      "law": "A3",
+      "hits": 433,
+      "attempts": 1440,
+      "rate": 0.30069444444444443,
+      "first_hundred": [
+        34,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 14,
+      "law": "A4",
+      "hits": 360,
+      "attempts": 1440,
+      "rate": 0.25,
+      "first_hundred": [
+        28,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 14,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 14,
+      "law": "B4",
+      "hits": 142,
+      "attempts": 1440,
+      "rate": 0.09861111111111111,
+      "first_hundred": [
+        18,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 14,
+      "law": "cycle-coupling",
+      "hits": 549,
+      "attempts": 1440,
+      "rate": 0.38125,
+      "first_hundred": [
+        39,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 15,
+      "law": "A3",
+      "hits": 427,
+      "attempts": 1439,
+      "rate": 0.29673384294649063,
+      "first_hundred": [
+        33,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 15,
+      "law": "B2",
+      "hits": 239,
+      "attempts": 1439,
+      "rate": 0.16608756080611536,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 15,
+      "law": "B3",
+      "hits": 229,
+      "attempts": 1439,
+      "rate": 0.15913829047949965,
+      "first_hundred": [
+        22,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 15,
+      "law": "B4",
+      "hits": 24,
+      "attempts": 1439,
+      "rate": 0.01667824878387769,
+      "first_hundred": [
+        1,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 16,
+      "law": "A2",
+      "hits": 804,
+      "attempts": 1440,
+      "rate": 0.5583333333333333,
+      "first_hundred": [
+        46,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 16,
+      "law": "A3",
+      "hits": 437,
+      "attempts": 1440,
+      "rate": 0.3034722222222222,
+      "first_hundred": [
+        33,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 16,
+      "law": "A4",
+      "hits": 360,
+      "attempts": 1440,
+      "rate": 0.25,
+      "first_hundred": [
+        24,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 16,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 16,
+      "law": "B4",
+      "hits": 200,
+      "attempts": 1440,
+      "rate": 0.1388888888888889,
+      "first_hundred": [
+        12,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 16,
+      "law": "cycle-coupling",
+      "hits": 540,
+      "attempts": 1440,
+      "rate": 0.375,
+      "first_hundred": [
+        39,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 17,
+      "law": "A3",
+      "hits": 450,
+      "attempts": 1440,
+      "rate": 0.3125,
+      "first_hundred": [
+        28,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 17,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 17,
+      "law": "B3",
+      "hits": 976,
+      "attempts": 1440,
+      "rate": 0.6777777777777778,
+      "first_hundred": [
+        71,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 17,
+      "law": "B4",
+      "hits": 65,
+      "attempts": 1440,
+      "rate": 0.04513888888888889,
+      "first_hundred": [
+        5,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 17,
+      "law": "M1",
+      "hits": 346,
+      "attempts": 1440,
+      "rate": 0.24027777777777778,
+      "first_hundred": [
+        20,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 17,
+      "law": "cycle-coupling",
+      "hits": 225,
+      "attempts": 613,
+      "rate": 0.367047308319739,
+      "first_hundred": [
+        36,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 18,
+      "law": "A3",
+      "hits": 465,
+      "attempts": 1440,
+      "rate": 0.3229166666666667,
+      "first_hundred": [
+        28,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 18,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 18,
+      "law": "B3",
+      "hits": 393,
+      "attempts": 1440,
+      "rate": 0.27291666666666664,
+      "first_hundred": [
+        24,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 18,
+      "law": "B4",
+      "hits": 68,
+      "attempts": 1440,
+      "rate": 0.04722222222222222,
+      "first_hundred": [
+        3,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 18,
+      "law": "M1",
+      "hits": 402,
+      "attempts": 1440,
+      "rate": 0.2791666666666667,
+      "first_hundred": [
+        28,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 18,
+      "law": "cycle-coupling",
+      "hits": 339,
+      "attempts": 929,
+      "rate": 0.36490850376749195,
+      "first_hundred": [
+        35,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 19,
+      "law": "A3",
+      "hits": 444,
+      "attempts": 1440,
+      "rate": 0.30833333333333335,
+      "first_hundred": [
+        36,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 19,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 19,
+      "law": "B3",
+      "hits": 204,
+      "attempts": 1440,
+      "rate": 0.14166666666666666,
+      "first_hundred": [
+        14,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 19,
+      "law": "B4",
+      "hits": 22,
+      "attempts": 1440,
+      "rate": 0.015277777777777777,
+      "first_hundred": [
+        1,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 19,
+      "law": "M1",
+      "hits": 449,
+      "attempts": 1440,
+      "rate": 0.31180555555555556,
+      "first_hundred": [
+        30,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 19,
+      "law": "cycle-coupling",
+      "hits": 318,
+      "attempts": 955,
+      "rate": 0.33298429319371725,
+      "first_hundred": [
+        34,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 20,
+      "law": "A2",
+      "hits": 520,
+      "attempts": 709,
+      "rate": 0.7334273624823695,
+      "first_hundred": [
+        78,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 20,
+      "law": "A3",
+      "hits": 453,
+      "attempts": 1440,
+      "rate": 0.3145833333333333,
+      "first_hundred": [
+        37,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 20,
+      "law": "A4",
+      "hits": 225,
+      "attempts": 709,
+      "rate": 0.31734837799717913,
+      "first_hundred": [
+        30,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 20,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 20,
+      "law": "B3",
+      "hits": 462,
+      "attempts": 1440,
+      "rate": 0.32083333333333336,
+      "first_hundred": [
+        50,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 20,
+      "law": "B4",
+      "hits": 119,
+      "attempts": 1440,
+      "rate": 0.08263888888888889,
+      "first_hundred": [
+        20,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 20,
+      "law": "M1",
+      "hits": 358,
+      "attempts": 1440,
+      "rate": 0.24861111111111112,
+      "first_hundred": [
+        21,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 20,
+      "law": "cycle-coupling",
+      "hits": 254,
+      "attempts": 709,
+      "rate": 0.35825105782792666,
+      "first_hundred": [
+        41,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 21,
+      "law": "A3",
+      "hits": 489,
+      "attempts": 1440,
+      "rate": 0.33958333333333335,
+      "first_hundred": [
+        33,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 21,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 21,
+      "law": "B3",
+      "hits": 261,
+      "attempts": 1440,
+      "rate": 0.18125,
+      "first_hundred": [
+        18,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 21,
+      "law": "B4",
+      "hits": 44,
+      "attempts": 1440,
+      "rate": 0.030555555555555555,
+      "first_hundred": [
+        2,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 21,
+      "law": "M1",
+      "hits": 426,
+      "attempts": 1440,
+      "rate": 0.29583333333333334,
+      "first_hundred": [
+        29,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 21,
+      "law": "cycle-coupling",
+      "hits": 154,
+      "attempts": 508,
+      "rate": 0.3031496062992126,
+      "first_hundred": [
+        27,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 22,
+      "law": "A3",
+      "hits": 458,
+      "attempts": 1440,
+      "rate": 0.31805555555555554,
+      "first_hundred": [
+        29,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 22,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 22,
+      "law": "B3",
+      "hits": 238,
+      "attempts": 1440,
+      "rate": 0.16527777777777777,
+      "first_hundred": [
+        13,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 22,
+      "law": "B4",
+      "hits": 37,
+      "attempts": 1440,
+      "rate": 0.025694444444444443,
+      "first_hundred": [
+        0,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 22,
+      "law": "M1",
+      "hits": 451,
+      "attempts": 1440,
+      "rate": 0.31319444444444444,
+      "first_hundred": [
+        32,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 22,
+      "law": "cycle-coupling",
+      "hits": 293,
+      "attempts": 993,
+      "rate": 0.29506545820745217,
+      "first_hundred": [
+        30,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 23,
+      "law": "A2",
+      "hits": 325,
+      "attempts": 561,
+      "rate": 0.5793226381461676,
+      "first_hundred": [
+        57,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 23,
+      "law": "A3",
+      "hits": 407,
+      "attempts": 1439,
+      "rate": 0.2828353022932592,
+      "first_hundred": [
+        24,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 23,
+      "law": "A4",
+      "hits": 113,
+      "attempts": 561,
+      "rate": 0.2014260249554367,
+      "first_hundred": [
+        17,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 23,
+      "law": "B2",
+      "hits": 239,
+      "attempts": 1439,
+      "rate": 0.16608756080611536,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 23,
+      "law": "B3",
+      "hits": 260,
+      "attempts": 1439,
+      "rate": 0.18068102849200834,
+      "first_hundred": [
+        17,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 23,
+      "law": "B4",
+      "hits": 29,
+      "attempts": 1439,
+      "rate": 0.020152883947185545,
+      "first_hundred": [
+        0,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 23,
+      "law": "M1",
+      "hits": 417,
+      "attempts": 1439,
+      "rate": 0.2897845726198749,
+      "first_hundred": [
+        32,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 23,
+      "law": "cycle-coupling",
+      "hits": 204,
+      "attempts": 561,
+      "rate": 0.36363636363636365,
+      "first_hundred": [
+        39,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 24,
+      "law": "A3",
+      "hits": 449,
+      "attempts": 1440,
+      "rate": 0.31180555555555556,
+      "first_hundred": [
+        28,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 24,
+      "law": "B2",
+      "hits": 240,
+      "attempts": 1440,
+      "rate": 0.16666666666666666,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 24,
+      "law": "B3",
+      "hits": 219,
+      "attempts": 1440,
+      "rate": 0.15208333333333332,
+      "first_hundred": [
+        16,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 24,
+      "law": "B4",
+      "hits": 28,
+      "attempts": 1440,
+      "rate": 0.019444444444444445,
+      "first_hundred": [
+        4,
+        100
+      ],
+      "within_band": false
+    },
+    {
+      "epoch": 24,
+      "law": "M1",
+      "hits": 449,
+      "attempts": 1440,
+      "rate": 0.31180555555555556,
+      "first_hundred": [
+        34,
+        100
+      ],
+      "within_band": true
+    },
+    {
+      "epoch": 24,
+      "law": "cycle-coupling",
+      "hits": 344,
+      "attempts": 940,
+      "rate": 0.3659574468085106,
+      "first_hundred": [
+        30,
+        100
+      ],
+      "within_band": true
+    }
+  ],
+  "all_within_band": false
+}

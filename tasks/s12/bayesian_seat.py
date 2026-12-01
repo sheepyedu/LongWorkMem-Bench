@@ -12,6 +12,7 @@ ROW = re.compile(r"^(\d+) (\w+) after (?:C\d+|opening), \w+: "
 
 def depositions(body):
     group=[]
+    compact=[]
     for line in body.splitlines():
         if line.startswith("Sealed deposition (fresh registers): "):
             compact=[]
@@ -21,6 +22,12 @@ def depositions(body):
                     "s":"salute","r":"reverse"}[ink],"verdict":{"A":"accept","R":"reject_card",
                     "P":"penalty_protocol"}[code[0]],"cycle":{"+":True,"-":False}.get(code[1:])})
             yield compact
+            continue
+        if line.startswith("Independent alternatives: "):
+            for item in line.split(": ",1)[1].split():
+                card,tag,verdict=item.split("/")
+                yield [*compact,{"turn":len(compact),"card":card,"tag":tag,"verdict":verdict,
+                                 "cycle":None,"counterfactual":True}]
             continue
         if line.startswith("Exhibit "):
             if group:
@@ -49,6 +56,8 @@ class BayesianSeat:
 
     def enter(self,ep,rows):
         fs,blocks=features(ep,rows)
+        if rows and rows[-1].get("counterfactual"):
+            fs,blocks=fs[-1:],[]
         self.samples[ep].extend(fs)
         self.blocks[ep].extend(blocks)
 

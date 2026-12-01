@@ -58,6 +58,17 @@ def search(initial, width, tactical=False):
         next_queue = []
         for t,path in queue:
             moves = [(c,rule(t.sitting,t.board,c,0,t.law).tag) for c in t.legal()]
+            if tactical and t.exploring and moves:
+                gains=t.beliefs.options(t.hands[0],0,t.law,t.board)
+                if gains and max(gains.values())>0:
+                    pairs={(c.id,tag) for c,tag in moves}
+                    for c in t.hands[0]:
+                        for tag in ("none","tax","mirror"):
+                            if (c.id,tag) not in pairs and gains[c.id,tag]==max(gains.values()):
+                                moves.append((c,tag))
+                if t.board.turn == 0:
+                    moves.extend((c,"none") for c in t.hands[0] if not rule(t.sitting,t.board,c,0,t.law).face)
+                    moves.extend((c,"tax") for c in t.legal())
             if not moves:
                 moves = [(None,None)]
             elif tactical and not t.exploring and t.board.turn >= 20 and not any(
@@ -75,7 +86,7 @@ def search(initial, width, tactical=False):
                 if branch.exploring and branch.exploratory_plays and branch.board.turn >= 5:
                     # Take office after an informative probe. If all candidates
                     # already agree on every card, another probe cannot help.
-                    if branch.exploration or branch.board.turn >= 15:
+                    if branch.exploration or branch.board.turn >= (10 if tactical else 15):
                         branch.exploring = False
                         if not branch.closed:
                             steps += ({"op":"declare_prophet"},)

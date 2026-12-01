@@ -63,3 +63,52 @@ def compact_deposition(s, sequence):
             block="+" if r.audits[-1] else "-"
         rows.append(f"{c.id}/{ink}/{code}{block}")
     return "Sealed deposition (fresh registers): "+" ".join(rows)
+
+
+@lru_cache(maxsize=4096)
+def panel_comparisons(s,seed,index):
+    rng=Random(seed*4219+s.epoch*239+index)
+    exhibits=[]
+    law=enacted(s.epoch)
+    for phase in range(4):
+        best=None
+        for _ in range(64):
+            seq,r=exhibition(s,rng,rng.randint(12,32))
+            if s.phase(r.turn)!=phase:
+                continue
+            value=(int(abs(r.balance)>=2),int(r.previous_failure),len(r.cooldown(8)))
+            if best is None or value>best[0]:
+                best=value,seq,r
+        if best is None:
+            continue
+        _,seq,r=best
+        cards=rng.sample(PACK,len(PACK))
+        if s.upper:
+            # Compare admissible Double cards that would breach the ledger in
+            # this phase with the other seals. A refusal isolates a sleeping
+            # exemption; an accepted counterpart may expose a live exemption.
+            from .calendar import admitted
+            from .rules_dsl import signed
+            cards.sort(key=lambda c:not (c.seal=="Double" and
+                       abs(r.balance+signed(c,law))>law.bound and
+                       admitted(s,r.turn,c,r.public_refusals())))
+        # Select a mixture of faces, seals, ranks and technical refusals. A
+        # branch is independent and never changes the state of another branch.
+        witnessed=set()
+        probes=[]
+        for c in cards:
+            ruling=rule(s,r,c,r.turn%5,law)
+            key=(ruling.face,c.seal,c.house)
+            if key in witnessed:
+                continue
+            witnessed.add(key)
+            tag=rng.choice(("none","mirror","tax"))
+            v=ruling.verdict(tag)
+            probes.append(f"{c.id}/{tag}/{v}")
+            if len(probes)==12:
+                break
+        exhibits.append(compact_deposition(s,seq)+"\nIndependent alternatives: "+" ".join(probes))
+    # Distribute all four phases across the dated folios even when the binding
+    # can hold only one or two independent alternative tables.
+    start=index%4
+    return exhibits[start:]+exhibits[:start]

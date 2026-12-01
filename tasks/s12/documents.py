@@ -9,7 +9,7 @@ from .dockets import exhibition
 from .public_text import HEADINGS, legend, timetable, topology
 from .register import CATEGORIES, ISSUES, MANUAL, STATUTE, LEDGER, CASE, TRIAL, TELEMETRY, RIVAL
 from .rules_dsl import Record, apply, enacted, audit
-from .witnesses import comparisons, compact_deposition
+from .witnesses import comparisons, compact_deposition, panel_comparisons
 
 
 def target(issue):
@@ -94,9 +94,16 @@ def binding(issue, table, hearings):
         # block findings from that same code so the two jobs can be distinguished.
         rng = Random(19073*issue.epoch+issue.n)
         precedents = []
-        for k in range(10):
-            block = rng.sample(PACK,6)
+        from .public_inference import CYCLES,block_prediction
+        compatible=list(CYCLES)
+        for k in range(13):
+            options=[rng.sample(PACK,6) for _ in range(32 if k>=9 else 1)]
+            def splits(block):
+                votes=sum(block_prediction(block,v) for v in compatible)
+                return min(votes,len(compatible)-votes)
+            block=max(options,key=splits)
             finding = audit(block,s,enacted(s.epoch))
+            compatible=[v for v in compatible if block_prediction(block,v)==finding]
             precedents.append("Block exhibit "+",".join(c.id for c in block)+" | "
                               +("pass" if finding else "fail"))
         return [f"At issue, {len(table.rows)} seat actions appear in the current sitting.",
@@ -180,6 +187,9 @@ def issue_document(issue, table, hearings, seed):
         i=cases.index(issue)
         suite=comparisons(issue.epoch,seed)
         sections.extend(compact_deposition(table.sitting,seq) for seq in suite[i::len(cases)])
+        for exhibit in panel_comparisons(table.sitting,seed,i):
+            if len(heading)+sum(len(x)+1 for x in sections)+len(exhibit)<target(issue)-190:
+                sections.append(exhibit)
     base = "\n".join([heading, *sections]) + "\n"
     limit = target(issue)
     if len(base.encode()) >= limit:

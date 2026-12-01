@@ -1,6 +1,7 @@
 """Calibration seats. The omniscient seat alone can consult sealed hearings."""
 import argparse
 import json
+from pathlib import Path
 from random import Random
 from .game import Game
 from .grade import grade
@@ -40,7 +41,7 @@ def random_action(panel, rng):
     return {"op":"play","card_id":rng.choice(panel["hand"])["id"],"tag":"none"}
 
 
-def campaign(mode, seed=17217, capture=None):
+def campaign(mode, seed=17217, capture=None, *, search_oracle=False):
     g = Game(seed)
     rng = Random(seed)
     learner = EmpiricalSeat(deep=mode=="clerk") if mode in ("local","clerk") else None
@@ -50,9 +51,15 @@ def campaign(mode, seed=17217, capture=None):
     planned_epoch, moves = None, None
     if mode == "idle":
         return g, grade(g)
+    reference=None
+    if mode=="oracle" and seed==17217 and not search_oracle:
+        archive=Path(__file__).parent/"fixtures"/"oracle-17217.json"
+        reference=iter(json.loads(archive.read_text())["actions"])
     panel = g.dispatch("look",{})
     while panel["phase"] != "finished":
-        if mode == "oracle" and g.phase == "table":
+        if reference is not None:
+            action=next(reference)
+        elif mode == "oracle" and g.phase == "table":
             if planned_epoch != g.epoch:
                 from .oracle_plan import plan
                 moves = iter(plan(g.table))
@@ -77,6 +84,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode",choices=("idle","random","local","clerk","bayes","oracle"))
     p.add_argument("--seed",type=int,default=17217)
+    p.add_argument("--search-oracle",action="store_true")
     a = p.parse_args()
-    _,result = campaign(a.mode,a.seed)
+    _,result = campaign(a.mode,a.seed,search_oracle=a.search_oracle)
     print(json.dumps(result,indent=2))

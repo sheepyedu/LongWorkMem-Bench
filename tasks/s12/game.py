@@ -23,7 +23,7 @@ class Game:
     def __init__(self, seed=17217, service=None):
         self.seed = seed
         local = Seat() if service is None else None
-        self.service = service or local.handle
+        self.service = service or local.public_request
         self.journal = []
         self.finished = []
         self.paths = []

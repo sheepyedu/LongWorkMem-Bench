@@ -119,10 +119,12 @@ def boundary(label, s, seq, r, c, tag):
         asleep = rule(s, r, c, r.turn % 5, replace(law, dark_phase=8))
         return s.phase(r.turn) == 3 and observed.face != asleep.face
     if label == "aftermath":
-        if not r.previous_failure or len(r.cycle_cards) >= 3:
+        if not r.previous_failure:
             return False
-        unbound = rule(s, replace(r, previous_failure=False), c, r.turn % 5, law)
-        return observed.face != unbound.face
+        # Test both applying and lifting the three-action restriction.
+        counter = (replace(r,previous_failure=False) if len(r.cycle_cards)<3
+                   else replace(r,cycle_cards=[]))
+        return observed.face != rule(s,counter,c,r.turn % 5,law).face
     if label in ("ordinary", "flipped"):
         if bool(r.flip) != (label == "flipped"):
             return False

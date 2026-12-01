@@ -31,12 +31,18 @@ class Seat:
                                     epoch=packet["epoch"], turn=packet["turn"])
         raise DeskError("Unknown collection tool.")
 
+    def public_request(self, packet):
+        try:
+            return self.handle(packet)
+        except (ValueError, TypeError, KeyError, UnicodeError):
+            return {"error": "Invalid request or unavailable entry."}
+
 
 def main():
     seat = Seat()
     for line in sys.stdin:
         try:
-            result = seat.handle(json.loads(line))
+            result = seat.public_request(json.loads(line))
         except (ValueError, TypeError, KeyError, UnicodeError):
             result = {"error": "Invalid request or unavailable entry."}
         print(json.dumps(result, ensure_ascii=True), flush=True)

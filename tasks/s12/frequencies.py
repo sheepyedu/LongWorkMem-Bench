@@ -1,0 +1,83 @@
+"""Observe guarded clauses and opponent evidence on real five-seat trajectories."""
+from collections import Counter,defaultdict
+import json
+from random import Random
+from .calendar import admitted
+from .cards import BY_ID
+from .rules_dsl import Record,apply,enacted,rule
+from .table import Table
+
+
+def observations(seed,epoch):
+    t=Table(epoch,seed)
+    rng=Random(881*seed+epoch)
+    while not t.closed:
+        cards=[c for c in t.hands[0] if admitted(t.sitting,t.board.turn,c,t.board.public_refusals())]
+        if not cards:
+            t.no_play()
+        else:
+            t.south(rng.choice(cards).id,"none")
+    r=Record()
+    stamps=[]
+    for row in t.rows:
+        if not row["card"]:
+            r.turn+=1
+            r.last_penalty[0]=False
+            r.flip=max(0,r.flip-1)
+            continue
+        c,s=BY_ID[row["card"]],t.sitting
+        seat=r.turn%5
+        d=rule(s,r,c,seat,enacted(epoch))
+        last=r.main[-1] if r.main else None
+        flags={}
+        if d.alpha and s.room=="Iron" and epoch>=3:
+            flags["A2"]=bool(last and last.seal=="Solid")
+            if epoch<=4 or epoch>=14:
+                flags["A4"]=s.phase(r.turn)==3
+        if d.alpha and epoch>=5 or not d.alpha and epoch>=11:
+            flags["A3"]=len(r.main)>=3 and r.main[-3].seal==c.seal
+        if not d.alpha and epoch>=4 or s.joint:
+            flags["B3"]=r.last_penalty[(seat-2)%5]
+        if d.alpha and epoch>=12 or not d.alpha and epoch>=8:
+            flags["B4"]=(c.house,c.weight) in r.cooldown(8)
+        if not s.upper or s.joint or epoch>=14:
+            flags["B2"]=len(r.cycle_cards)==5
+        if d.alpha and epoch>=14:
+            flags["cycle-coupling"]=r.previous_failure and len(r.cycle_cards)<3
+        if s.joint:
+            flags["M1"]=d.face and c.seal=="Double"
+        stamps.append((flags,row["seat"],row["verdict"]))
+        apply(s,r,c,seat,row["tag"],enacted(epoch))
+    return stamps,{"turns":r.turn,"end":t.finish,"checkpoint":t.checkpoint is not None}
+
+
+def report(seeds):
+    stats=defaultdict(lambda:[0,0])
+    early=defaultdict(lambda:[0,0])
+    rival=defaultdict(Counter)
+    terminal=Counter()
+    for seed in seeds:
+        for e in range(1,25):
+            rows,end=observations(seed,e)
+            terminal[end["end"]]+=1
+            for flags,seat,v in rows:
+                if seat!="South":
+                    rival[seat][v]+=1
+                for law,hit in flags.items():
+                    k=(e,law)
+                    stats[k][0]+=hit
+                    stats[k][1]+=1
+                    if early[k][1]<100:
+                        early[k][0]+=hit
+                        early[k][1]+=1
+    rates=[{"epoch":e,"law":law,"hits":h,"attempts":n,"rate":h/n,
+            "first_hundred":early[e,law],"within_band":.12<=h/n<=.38}
+           for (e,law),(h,n) in sorted(stats.items())]
+    return {"policy":"uniform among publicly admitted cards, none declaration",
+            "epochs_completed":sum(terminal.values()),"termination":terminal,
+            "rival_findings":rival,"guard_frequencies":rates,
+            "all_within_band":all(x["within_band"] for x in rates)}
+
+
+if __name__=="__main__":
+    print(json.dumps(report(range(30)),indent=2))
