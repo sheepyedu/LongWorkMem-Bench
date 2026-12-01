@@ -18,6 +18,7 @@ from .adjudication import (
     same_duty,
 )
 from .evidence import petition_facts
+from .pair_evidence import discriminates
 from .cases import (
     SCORING,
     AUDITS,
@@ -255,7 +256,7 @@ def score(run, anchors, image, *, calc=None):
             passed = (
                 same_conclusion(a, law)
                 and same_duty(a, law)
-                and key(decisive) in cite(a.get("factors"))
+                and discriminates(e, a.get("factors"), decisive)
                 and paired_authority(i, law, a)
             )
             observed.append(bool(passed))

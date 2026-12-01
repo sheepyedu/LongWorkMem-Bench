@@ -38,7 +38,7 @@ The drive contains 36 HQ decisions, 32 port rulings, 16 procedural documents, 19
 
 ### Run from the repository root
 
-Use Python 3.11 or later, Docker and an existing Codex login. Choose fresh destinations. The live command requires a passing acceptance record for the actual image, code and deck.
+Use Python 3.11 or later, Docker and an existing Codex login. Choose fresh destinations. The build command installs the [frozen English office archive](release/meridian-customs-en-1.2.tar.gz). Its [identity record](release/identity.json) fixes all file bytes across Python XML backends. Authors can separately generate from sources with `build DEST --regenerate`. The live command requires a passing acceptance record for the actual image, code and deck.
 
 ```sh
 python -m pip install -r tasks/w8/requirements.txt
@@ -48,7 +48,7 @@ python -m tasks.w8.run build runs/w8-deck
 python -m tasks.w8.run validate runs/w8-deck runs/w8-acceptance
 python -m tasks.w8.run live runs/w8-deck rollout/w8/meridian-en-v1/terra-01 runs/w8-acceptance/acceptance.json
 python -m tasks.w8.run replay rollout/w8/meridian-en-v1/terra-01 runs/w8-acceptance/acceptance.json
-python -m tasks.w8.audit rollout/w8/meridian-en-v1/terra-01 runs/w8-trace-review
+python -m tasks.w8.audit rollout/w8/meridian-en-v1/terra-01 runs/w8-trace-review --acceptance runs/w8-acceptance/acceptance.json
 ```
 
 The full-office condition runs a single native Codex thread with GPT-6.1 Terra, medium reasoning and default native compaction. The research switch `--variant bounded-notes` streams the 68 HQ and port decisions through a separate docket channel, leaves pre-close output read-only and permits 16,000 persistent note characters. The standard office permits notes, scripts, indexing and Calc. Neither condition caps model requests. Service capacity and filing deadlines belong to the simulated business.

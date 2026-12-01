@@ -7,20 +7,35 @@ import hashlib
 import json
 import re
 from tasks.codex_trace import native_usage, recorded_turn
-from .cases import DAYS, at
-from .grade import verify
+from .cases import DAYS, SCORING, at
+from .grade import score, verify
 from .office import TOOLS, save
 from .validation import replay, safe_public
 
 RECEIPT = re.compile(r"\bMCU-[A-F0-9]{12}\b", re.I)
 
 
-def analyze(run, destination):
+def analyze(run, destination, acceptance=None):
     destination.mkdir(parents=True, exist_ok=False)
     actions, posts = verify(run)
     ledger = replay(run)
     env = json.loads((run / "environment.json").read_text())
     grading = json.loads((run / "grade.json").read_text())
+    frozen_score = grading["total"]
+    if acceptance is not None:
+        gate = json.loads(acceptance.read_text())
+        if (
+            gate["material"] != env["material"]
+            or gate["deck_sha256"] != env["release_sha256"]
+            or gate["image"] != env["image"]
+            or gate["scoring"] != SCORING
+            or gate["status"] != "passed"
+        ):
+            raise ValueError("Incompatible reviewed scoring acceptance")
+        grading = score(run, gate["anchors"], env["image"])
+        save(destination / "reviewed-grade.json", grading)
+    largest_input = 0
+    windows = set()
     receipts = {a["result"]["receipt"]: a for a in actions}
     tool_ids = {x["item"]: x for x in grading["checks"]}
     allowed = {"meridian_" + t["name"] for t in TOOLS}
@@ -58,6 +73,13 @@ def analyze(run, destination):
                     msg = record["message"]
                     p = msg.get("params", {})
                     method = msg.get("method", "response")
+                    if method == "thread/tokenUsage/updated":
+                        u = p.get("tokenUsage", {})
+                        largest_input = max(
+                            largest_input, u.get("last", {}).get("inputTokens", 0)
+                        )
+                        if u.get("modelContextWindow"):
+                            windows.add(u["modelContextWindow"])
                     events[method] += 1
                     index.write(
                         json.dumps(
@@ -226,6 +248,10 @@ def analyze(run, destination):
         ledger=ledger,
         compactions=compact,
         usage=usage,
+        highest_observed_request_input=largest_input or None,
+        reported_context_windows=sorted(windows),
+        original_frozen_score=frozen_score,
+        reported_scoring=grading["scoring"],
         unsupported_narrative_receipts=false_claims,
         future_narrative_receipts=early,
         score=grading["total"],
@@ -242,6 +268,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("run", type=Path)
     ap.add_argument("output", type=Path)
+    ap.add_argument(
+        "--acceptance",
+        type=Path,
+        help="Recompute a host-only score for this same frozen environment",
+    )
     a = ap.parse_args()
-    d = analyze(a.run, a.output)
+    d = analyze(a.run, a.output, a.acceptance)
     print(d["physical_event_lines"], d["score"])

@@ -33,3 +33,5 @@ The authoring split of primary, adjacent and operating material counts whole doc
 The frozen pre-trial package contains 418 positive score items. Every item is exercised on both the full reference trace and empty trace. The six category totals and the diagnostic pair-level results are computed separately. See the [acceptance evidence](../../rollout/w8/author-validation.json).
 
 The exhibit adjustment and the production-aid adjustment are independent parts of the declared basis. A signed warrant, approved ticket revisions across the last two completed periods and the dated buyer share determine the pool adjustment. Drafts, voids, rework and scrap cannot be counted as accepted export units. Record the actual historical charge in the bridge.
+
+The published host-only settlement 1.2 also accepts precise factor annotations such as `surface=51`, `calibration: accepted` or `firmware=transferred copy`. An explicitly contradictory value fails the factual item. This normalization changes no service response, cash posting, prompt or public file. Original grades remain in the trajectory archives. A reviewed grade is written alongside the independent event audit.

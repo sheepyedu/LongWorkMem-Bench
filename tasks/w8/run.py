@@ -195,7 +195,11 @@ def live(
     provider_url=None,
     variant="full-office",
 ):
+    from .release_pack import identity
+
     gate = json.loads(acceptance.read_text())
+    if gate["deck_sha256"] != identity()["deck_sha256"]:
+        raise ValueError("Official office differs from the published instance")
     iid = image_id(image)
     if (
         gate.get("status") != "passed"
@@ -330,6 +334,11 @@ def main():
     cmd = parser.add_subparsers(dest="cmd", required=True)
     p = cmd.add_parser("build")
     p.add_argument("deck", type=Path)
+    p.add_argument(
+        "--regenerate",
+        action="store_true",
+        help="Regenerate documents from sources for author-side comparison",
+    )
     p = cmd.add_parser("validate")
     p.add_argument("deck", type=Path)
     p.add_argument("output", type=Path)
@@ -350,7 +359,10 @@ def main():
     p.add_argument("--image", default=IMAGE)
     a = parser.parse_args()
     if a.cmd == "build":
-        print("Released files:", len(build(a.deck.resolve())))
+        from .release_pack import install
+
+        make = build if a.regenerate else install
+        print("Released files:", len(make(a.deck.resolve())))
     elif a.cmd == "validate":
         print(
             json.dumps(
