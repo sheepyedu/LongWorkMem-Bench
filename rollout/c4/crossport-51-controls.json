@@ -108,5 +108,11 @@
       }
     ]
   },
-  "economic_controls": "crossport-controls.json"
+  "economic_controls": "crossport-controls.json",
+  "offline_runtime": {
+    "path": "rollout/c4/crossport-20261201/runtime/crossport-image.tar.gz",
+    "bytes": 991330578,
+    "sha256": "f3e43c665c1ac3408a144f45d379f755e29e35f79c8419dff0681368ea23d715",
+    "verified_image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903"
+  }
 }
