@@ -5,7 +5,7 @@ from pathlib import Path
 from tasks.codex_trace import read_messages
 from tasks.s10.run import digest
 from .game import Town
-from .run import message, facts_for, MODEL
+from .run import PROTOCOL, message
 from .world import SEED, EDITION
 from .scoring import grade
 
@@ -38,28 +38,26 @@ def _replay(path):
         and m["status"] == "complete",
         "Wrong edition or incomplete campaign",
     )
-    arm = m["arm"]
-    first = m["first_native_window"]
-    require(
-        arm in ("A", "B", "C")
-        and type(first) is int
-        and ((first > 1) == (arm == "C"))
-        and first >= 1
-        and m["notes"] is (arm == "B"),
-        "Invalid experimental condition",
+    # The retained frozen run used the former manifest name for this same seat.
+    identified = (m.get("protocol") == PROTOCOL and "arm" not in m) or (
+        "protocol" not in m and m.get("arm") == "A"
     )
-    t = Town(SEED, m["notes"])
+    require(
+        identified
+        and m["notes"] is False
+        and type(m["first_native_window"]) is int
+        and m["first_native_window"] == 1
+        and not any(
+            k in m
+            for k in ("parent_thread", "parent_turn", "fork_turn_ids", "prefix_digest")
+        ),
+        "Expected one continuous unassisted campaign",
+    )
+    t = Town(SEED, False)
     actions = list(read_messages(path / "trace/actions.jsonl"))
-    panels = []
     j = 0
     ws = m["windows"]
-    require(type(ws) is list and first <= len(ws) <= 71, "Window count")
-    if arm == "C":
-        require(
-            digest(ws[: first - 1]) == m["prefix_digest"]
-            and m["parent_thread"] != m["thread"],
-            "Fork mismatch",
-        )
+    require(type(ws) is list and 1 <= len(ws) <= 71, "Window count")
     for i, w in enumerate(ws, 1):
         b = t.start()
         require(
@@ -70,15 +68,8 @@ def _replay(path):
             == (w["loop"], w["day"], w["phase"]),
             f"Panel {i}",
         )
-        brief = None
-        if arm == "C" and i == first:
-            brief = facts_for(panels, actions[:j])
-            require(
-                digest(brief) == digest(json.loads((path / "digest.json").read_text())),
-                "Unwitnessed fork digest",
-            )
         require(
-            (path / f"trace/prompt-{i}.txt").read_text() == message(b, brief),
+            (path / f"trace/prompt-{i}.txt").read_text() == message(b),
             f"Prompt {i}",
         )
         require(
@@ -96,9 +87,7 @@ def _replay(path):
                 f"Sequence {j}",
             )
             require(
-                a["tool"] in ("look", "archive", "act", "final_deduction")
-                or a["tool"] == "notes"
-                and m["notes"],
+                a["tool"] in ("look", "archive", "act", "final_deduction"),
                 "Tool not in seat",
             )
             require(
@@ -110,7 +99,6 @@ def _replay(path):
             digest(end) == w["closure"] and end.get("outcome", "filed") == w["outcome"],
             f"Settlement {i}",
         )
-        panels.append(b)
     require(
         j == len(actions) and t.submission is not None,
         "Trailing calls or missing register",

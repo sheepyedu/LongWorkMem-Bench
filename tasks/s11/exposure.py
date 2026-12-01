@@ -9,13 +9,12 @@ from .replay import replay
 
 def accounting(root):
     m = json.loads((root / "manifest.json").read_text())
-    first = m["first_native_window"]
     all_values = []
     comp = []
     calls_at_compaction = []
     calls = []
     contexts = set()
-    for w in m["windows"][first - 1 :]:
+    for w in m["windows"]:
         i = w["index"]
         for row in read_messages(root / f"trace/turn-{i}.jsonl"):
             e = row["message"]
@@ -35,27 +34,11 @@ def accounting(root):
                 calls.append(i)
     if not all_values:
         return {"observed": False, "native_compactions": comp}
-    # A first event on a native fork can carry the parent's total as a snapshot.
-    # Subtract its exact inherited total; do not count the shared prefix twice.
-    inherited = {k: 0 for k in all_values[0][1]["total"]}
-    sum_last = {k: 0 for k in inherited}
-    for _, v in all_values:
-        for k in sum_last:
-            sum_last[k] += v["last"].get(k, 0)
-    if first > 1:
-        baseline = m["windows"][first - 2]["usage"]
-        initial = all_values[0][1]
-        for k in inherited:
-            diff = initial["total"][k] - initial["last"][k]
-            prior = baseline.get(k, 0)
-            inherited[k] = (
-                prior if initial["total"][k] == prior or diff == prior else diff
-            )
-    total = {k: v - inherited[k] for k, v in all_values[-1][1]["total"].items()}
+    total = all_values[-1][1]["total"]
     return dict(
         observed=True,
         attributable_tokens=total,
-        inherited_native_counter=inherited,
+        inherited_native_counter=dict.fromkeys(total, 0),
         first_event=all_values[0][1],
         last_event=all_values[-1][1],
         reported_window_sizes=sorted(x for x in contexts if x),
@@ -78,7 +61,6 @@ def measure(root):
     read_docs = {}
     public_material = {}
     sent = outputs = 0
-    prefix = m["first_native_window"] - 1
     for w in m["windows"]:
         i = w["index"]
         msg = (root / f"trace/prompt-{i}.txt").read_text()
@@ -86,14 +68,12 @@ def measure(root):
         panel.pop("previous_resolution", None)
         panel.pop("last_resolution", None)
         public_material[packed(panel)] = 1
-        if i > prefix:
-            sent += count(msg)
-            outputs += count(w["reply"])
+        sent += count(msg)
+        outputs += count(w["reply"])
     for a in acts:
         val = a["result"]
-        if a["window"] > prefix:
-            sent += count(json.dumps(val, ensure_ascii=False))
-            outputs += count(packed(a["args"]))
+        sent += count(json.dumps(val, ensure_ascii=False))
+        outputs += count(packed(a["args"]))
         if a["tool"] == "archive" and "record" in val:
             read_docs[packed([val["path"], val["record"]])] = 1
         if a["tool"] == "act" and "outcome" in val:

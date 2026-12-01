@@ -12,11 +12,7 @@ def archive(root, output):
     for p in sorted((root / "trace").glob("turn-*.jsonl")):
         with p.open("rb") as f:
             native[p.name] = hashlib.file_digest(f, "sha256").hexdigest()
-    files = {
-        p.name: p.read_bytes()
-        for p in (root / "manifest.json", root / "digest.json")
-        if p.is_file()
-    }
+    files = {"manifest.json": (root / "manifest.json").read_bytes()}
     for p in sorted((root / "trace").iterdir()):
         if p.name in ("actions.jsonl", "threads.jsonl") or p.name.startswith("prompt-"):
             files["trace/" + p.name] = p.read_bytes()

@@ -12,8 +12,7 @@ from .seat import TOOLS
 def audit(path):
     t, g = replay(path)
     m = json.loads((path / "manifest.json").read_text())
-    names = [x["name"] for x in TOOLS if m["notes"] or x["name"] != "notes"]
-    first = m["first_native_window"]
+    names = [x["name"] for x in TOOLS if x["name"] != "notes"]
     tr = path / "trace"
     identity = list(read_messages(tr / "threads.jsonl"))
     require(
@@ -59,7 +58,7 @@ def audit(path):
                     "Native seat history differs",
                 )
                 require(
-                    sm.get("forked_from_id") == m.get("parent_thread"),
+                    sm.get("forked_from_id") is None,
                     "Native parent identity",
                 )
             if item["type"] == "turn_context":
@@ -75,9 +74,8 @@ def audit(path):
         msg = (tr / f"prompt-{i}.txt").read_text()
         visible(msg)
         chars += len(msg)
-        th = m["parent_thread"] if i < first else m["thread"]
         answer = recorded_turn(
-            path, i, th, msg, names, allow_empty_resource_listing=True
+            path, i, m["thread"], msg, names, allow_empty_resource_listing=True
         )
         require(answer == w["reply"], f"Reply {i}")
         calls = []
@@ -137,17 +135,11 @@ def audit(path):
     require(cursor == len(actions), "Extra journal rows")
     if session_file.exists():
         require(
-            native_turn_ids == completed_ids[first - 1 :],
+            native_turn_ids == completed_ids,
             "Unexpected native turn chronology",
         )
-    if first > 1:
-        require(
-            completed_ids[: first - 1] == m["fork_turn_ids"]
-            and completed_ids[first - 2] == m["parent_turn"],
-            "Fork boundary differs from native history",
-        )
     usage = native_usage(
-        path, {"turns": [{"attempts": [i]} for i in range(first, len(windows) + 1)]}
+        path, {"turns": [{"attempts": [i]} for i in range(1, len(windows) + 1)]}
     )
     from .exposure import accounting
 
