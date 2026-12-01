@@ -52,10 +52,10 @@ class Desk:
             ):
                 raise ValueError(results)
 
-    def step(self, run, t):
+    def step(self, run, t, *, bond_pools=None, release_desk=5):
         tables = primary(run / "work", t)
         data = values(tables, latest=self.mode == "latest")
-        if self.mode != "blank" and t in (2, 4, 5, 7, 8, 9):
+        if self.mode != "blank" and t in (2, 4, 5, release_desk, 7, 8, 9):
             h = self.statement(run, t)
             books, info = account_book(h)
             orders = []
@@ -71,6 +71,8 @@ class Desk:
             if t == 2:
                 for i, (pool, _) in enumerate(tables["Underwriting facility"].items()):
                     bond = (i in (1, 4)) if self.mode == "alternate" else (i in (0, 2))
+                    if bond_pools is not None:
+                        bond = pool in bond_pools
                     orders.append(
                         dict(operation="bond" if bond else "escrow", pool=pool)
                     )
@@ -85,7 +87,7 @@ class Desk:
                                 reference=e["reference"],
                             )
                         )
-            if t == 5:
+            if t == release_desk:
                 for pool, r in tables["Surety correspondence"].items():
                     if r["decision"] == "executed release":
                         orders.append(dict(operation="release", pool=pool))
