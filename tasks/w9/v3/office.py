@@ -331,23 +331,37 @@ def operate(run, t, name, args, *, capture=None, normalize_order=None):
         raw = p.read_bytes()
         if capture is not None:
             capture.write_bytes(raw)
-        items = json.loads(raw.decode("utf-8-sig"))
+        if normalize_order is None:
+            items = json.loads(raw.decode("utf-8-sig"))
+        else:
+            from ..v4.forms import read_form
+
+            items = read_form(raw.decode("utf-8-sig"))
         if not isinstance(items, list) or len(items) > 512:
             raise ValueError("Expected a list of at most 512 rows per transmission.")
-        if financial_closed and not any(
-            isinstance(it, dict) and it.get("operation") == "confirm" for it in items
+        if (
+            normalize_order is None
+            and financial_closed
+            and not any(
+                isinstance(it, dict) and it.get("operation") == "confirm"
+                for it in items
+            )
         ):
             raise ValueError("The signed portfolio closes the filing desk.")
         result = []
         for i, item in enumerate(items):
             try:
-                if financial_closed and (
-                    not isinstance(item, dict) or item.get("operation") != "confirm"
+                if (
+                    normalize_order is None
+                    and financial_closed
+                    and (
+                        not isinstance(item, dict) or item.get("operation") != "confirm"
+                    )
                 ):
                     raise ValueError("The signed portfolio closes the filing desk.")
                 if normalize_order is not None:
                     item = normalize_order(item)
-                r, new = ledger.transact(current, t, item)
+                r, new = ledger.transact(current, t, item, closed=financial_closed)
                 if new:
                     append(c, r)
                     current.append(r)

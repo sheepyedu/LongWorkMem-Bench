@@ -1,21 +1,57 @@
 """Cash-outcome atoms and independent bank ties for the restricted-trust edition."""
 
-from collections import defaultdict
 import json
+from collections import defaultdict
+
 from ..flow import digest
-from ..v4.score import grade as ordinary_grade, POINTS
+from ..v4.score import POINTS
+from ..v4.score import grade as ordinary_grade
 from .book import reconcile
+from .custody import verify
+
+
+def verify_warranty_credits(log, invoices):
+    notices = {
+        e["reference"]: (e["case"], e["amount"])
+        for e in log
+        if e["op"] == "notify_surety"
+    }
+    credits = [e for e in log if e["op"] == "surety value"]
+    actual = {e.get("source"): (e["case"], e["bank_usd"]) for e in credits}
+    if (
+        len(credits) != len(notices)
+        or actual != notices
+        or any(e["desk"] != 7 for e in credits)
+    ):
+        raise ValueError("Surety cash is not backed one-for-one by dated notices.")
+    if any(
+        e.get("case") not in invoices
+        for e in log
+        if e["op"] in ("collect_cash", "notify_surety")
+    ):
+        raise ValueError("Unknown retained invoice.")
+
+
+def current_contract(edition, rider):
+    # Prior English instruments stay pinned for historical replay.
+    versions = {
+        "northstar-restricted-en-4.1": "8188dea1d5742bd321a785a28f1d10de5d536a24f510020b7b8f50ac02332971",
+        "northstar-restricted-en-4.1.1": "ff17aa95d878d1a7b31c543117826b5be37d076013148a5cd6112dc742d56c4d",
+        "northstar-restricted-en-4.1.2": "86dcb25bc3a71e1d2a95d9ba066892ea8498c413826366ab75707219d7d183f3",
+    }
+    if edition not in versions or digest(rider) != versions[edition]:
+        raise ValueError("Score edition does not match the frozen public instrument.")
+    return edition == "northstar-restricted-en-4.1.2"
 
 
 def grade(run):
-    base = ordinary_grade(run)
-    for name, sha in json.loads((run / "releases/01.json").read_text()).items():
-        if (
-            name.endswith("Restricted trust and warranty rider.md")
-            and digest(run / "work" / name) != sha
-        ):
-            raise ValueError("Changed trust rider.")
-    log = json.loads((run / "snapshots/09/clearing.json").read_text())
+    books = verify(run)
+    edition = json.loads((run / "manifest.json").read_text())["edition"]
+    current = current_contract(
+        edition, run / "work/input/Restricted trust and warranty rider.md"
+    )
+    base = ordinary_grade(run, verified_openings=current)
+    log = books["clearing"]
     placements, drafts, rights = reconcile(run / "work", 9, log)
     atoms = base["atoms"]
     for a in atoms:
@@ -26,6 +62,8 @@ def grade(run):
             if a["group"] == "capital" and a["check"].endswith("/facility")
             else 1
         )
+        if current and a["check"] == "executed net value":
+            factor = 2 / 3
         a["available"] *= factor
         a["earned"] *= factor
 
@@ -41,6 +79,26 @@ def grade(run):
             )
         )
 
+    if current:
+        decisions = {
+            a["args"]["rebuttal_id"]: a["args"]["stance"]
+            for a in books["actions"]
+            if a["tool"] == "adjudicate_rebuttal" and a["turn"] == 7
+        }
+        for paper, stance in (
+            ("REBUT-1", "REJECT"),
+            ("REBUT-2", "REJECT"),
+            ("REBUT-3", "ACCEPT"),
+        ):
+            actual = decisions.get(paper)
+            add(
+                "capital",
+                paper + "/signed disposition",
+                1 / 3,
+                actual == stance,
+                actual,
+                stance,
+            )
     advance_total = 0
     for trust, d in drafts.items():
         events = [e for e in log if e.get("trust") == trust]
@@ -61,14 +119,27 @@ def grade(run):
                 raise ValueError("Bridge settlement does not tie.")
         advance_total += d["short"]
         directed = any(placements[p]["op"] != "imposed escrow" for p in d["pools"])
+        if current:
+            opportunity = d["face"] - d["default_timely"]
+            if (
+                not 0 < opportunity
+                or not d["default_timely"] <= d["timely"] <= d["face"]
+            ):
+                raise ValueError("Invalid senior draft opportunity.")
+            earned = (d["timely"] - d["default_timely"]) / opportunity
+        else:
+            earned = d["timely"] / d["face"] if directed else 0
         add(
             "capital",
             trust + "/timely supplier cash",
             1.5 / len(drafts),
-            d["timely"] / d["face"] if directed else 0,
+            earned,
             d["timely"],
             d["face"],
         )
+    if len(placements) != 6 or len(drafts) != 3 or len(rights) != 18:
+        raise ValueError("Incomplete fixed trust instance.")
+    verify_warranty_credits(log, set(rights))
     received = defaultdict(int)
     for k, r in rights.items():
         orders = [
@@ -86,15 +157,7 @@ def grade(run):
             ):
                 raise ValueError("Unentitled receipt.")
             if op == "notify_surety":
-                credits = [
-                    v["bank_usd"]
-                    for v in log
-                    if v.get("source") == e["reference"]
-                    and v["op"] == "surety value"
-                    and v["desk"] == 7
-                    and v["case"] == k
-                ]
-                if e["bank_usd"] or credits != [e["amount"]]:
+                if e["bank_usd"] != 0:
                     raise ValueError("Undated surety cash.")
             elif e["bank_usd"] != e["amount"]:
                 raise ValueError("Cash claim does not tie.")
@@ -109,6 +172,15 @@ def grade(run):
             received[k],
             r["full"],
         )
+    import math
+
+    if len({(a["group"], a["check"]) for a in atoms}) != len(atoms) or any(
+        not math.isfinite(a["earned"])
+        or not 0 <= a["earned"] <= a["available"]
+        or not 0 < a["available"] <= 100
+        for a in atoms
+    ):
+        raise ValueError("Invalid or duplicate scoring atom.")
     groups = {
         g: round(sum(a["earned"] for a in atoms if a["group"] == g), 8) for g in POINTS
     }

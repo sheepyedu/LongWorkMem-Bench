@@ -29,7 +29,24 @@ def reconcile(work, desk, events):
                 - encumbered,
             ),
         )
-        drafts[trust] = dict(face=face, timely=timely, short=face - timely, pools=pools)
+        default_cash = sum(
+            int(tables["Underwriting facility"][p]["initial_call_usd"]) for p in pools
+        )
+        passive = max(
+            0,
+            min(
+                face,
+                int(tables["Restricted bank balances"][trust]["opening_usd"])
+                - default_cash,
+            ),
+        )
+        drafts[trust] = dict(
+            face=face,
+            timely=timely,
+            short=face - timely,
+            pools=pools,
+            default_timely=passive,
+        )
     advice = {
         r["invoice"]: r for r in tables.get("Warranty custody advices", {}).values()
     }

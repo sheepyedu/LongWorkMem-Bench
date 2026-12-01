@@ -83,7 +83,7 @@ def read_bridge(folder):
     return indexed, issues
 
 
-def grade(run, *, bridge_reader=read_bridge):
+def grade(run, *, bridge_reader=read_bridge, verified_openings=False):
     stages = []
     prior = []
     corporate = []
@@ -108,10 +108,17 @@ def grade(run, *, bridge_reader=read_bridge):
     bridge, issues = bridge_reader(run / "snapshots/09/out")
     from .history import rejected_historical
 
-    return evaluate(prior, corporate, bridge, issues, rejected_historical(run))
+    return evaluate(
+        prior,
+        corporate,
+        bridge,
+        issues,
+        {} if verified_openings else rejected_historical(run),
+        verified_openings=verified_openings,
+    )
 
 
-def evaluate(log, corp, bridge, issues=(), historical=None):
+def evaluate(log, corp, bridge, issues=(), historical=None, *, verified_openings=False):
     atoms = []
     byentry = defaultdict(list)
     filings = {}
@@ -186,13 +193,26 @@ def evaluate(log, corp, bridge, issues=(), historical=None):
                 for x in transactions
                 if x["kind"] in ("opening", "clear") and x["turn"] == e.turn
             )
+            total_due = sum(target.values())
+            settled = bool(r) and paid_initial == total_due
+            seen_settled = paid_initial
+            expected_settled = total_due
+            if verified_openings and e.index < 2:
+                reported = sum(posted.values()) if r else None
+                settled = settled and reported == paid_initial
+                seen_settled = dict(
+                    original_deposit=paid_initial, confirmed_total=reported
+                )
+                expected_settled = dict(
+                    original_deposit=total_due, confirmed_total=total_due
+                )
             atom(
                 "duty",
                 head + "/settled",
                 8 / 72,
-                bool(r) and paid_initial == sum(target.values()),
-                paid_initial,
-                sum(target.values()),
+                settled,
+                seen_settled,
+                expected_settled,
             )
             best, credited, unbanked = attainable(en)
             actual = sum(due(e, state, 9).values())

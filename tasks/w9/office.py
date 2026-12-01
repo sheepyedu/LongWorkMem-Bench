@@ -90,6 +90,9 @@ TOOLS = [
 def validate(name, args):
     if not isinstance(args, dict) or set(args) != set(properties(name)):
         raise ValueError("Supply the fields in the tool description.")
+    reference = args.get("reference")
+    if isinstance(reference, str) and reference.startswith(("bank/", "clearing/")):
+        raise ValueError("This reference prefix belongs to bank postings.")
     for key, s in properties(name).items():
         v = args[key]
         if (

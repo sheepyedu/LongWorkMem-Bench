@@ -63,7 +63,7 @@ The original v4.1 task passed 38 regression tests before the live run. The revie
 The archive contains the nine native streams, full session transcript, provider exchanges, original bank packets, released office, working papers, snapshots, both grades and the independent audit. Repeated provider message objects are stored once. The export redacts operator-local paths; restoration verifies file hashes. The participant cannot access this host-side archive.
 
 ```sh
-python rollout/w8/flash_bundle.py restore rollout/w9/flash-v41.tar.gz "$HOME/northstar-v41-replay"
+python rollout/w9/restore_flash.py rollout/w9/flash-v41.tar.gz "$HOME/northstar-v41-replay"
 python -m tasks.w9.v41.claude grade "$HOME/northstar-v41-replay"
 PYTHONPATH=. python rollout/w9/review_v41.py "$HOME/northstar-v41-replay"
 ```
