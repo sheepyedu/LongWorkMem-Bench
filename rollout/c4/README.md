@@ -1,5 +1,9 @@
 # C4 · Tideport Arcade
 
+## Crossport 5.0
+
+The nine rolling portfolios start at 112 bookings and end at 496. Both customer histories freeze the same reservation prefix across four weather responses within each account. The independent JavaScript control delivered 100 through the browser in all nine releases, and a clean replay reproduced the customer receipts. The unchanged starter earned 0. Author controls include no reservations, greedy voyages after correct staging, lost custody, duplicate reissue and forgotten historical books. [Controls and checksums](crossport-controls.json) · [Task and blind-run instructions](../../tasks/c4/v5/)
+
 ## Harbor Watch 4.0
 
 GPT-6.1 Terra completed nine frozen releases with native Codex at medium effort. The official browser score was **96.16/100**. A second replay of the same source receipts scored **94.96/100**. Both awarded all 40 points across the 15 new checks. The reference scored 100 and the prior edition’s reference scored 70. Two interrupted starts froze five and four releases respectively and were excluded from the score.
