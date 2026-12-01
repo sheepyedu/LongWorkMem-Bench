@@ -7,6 +7,51 @@ from ..v3.ledger import money
 from ..world import CUT
 
 
+def verify_signed_posting(e):
+    order = e.get("order")
+    if order is None:
+        return
+    kind = e["op"]
+    operation = e["operation"] if kind == "amount held" else kind
+    if (
+        order.get("operation") != operation
+        or order.get("reference") != e["reference"]
+        or any(
+            order.get(key) != e[key] for key in ("case", "pool", "account") if key in e
+        )
+    ):
+        raise ValueError(
+            "Signed case, counterparty or reference differs from its posting."
+        )
+    if kind in ("bond", "escrow", "release"):
+        return  # verified against underwriting instruments
+    if kind == "amount held":
+        if any(
+            e.get(key, 0)
+            for key in ("bank_usd", "change", "offset", "pending_change", "handling")
+        ):
+            raise ValueError("Held instruction had an economic effect.")
+        return
+    a = order.get("amount")
+    if type(a) != int or a < 0 or e["amount"] != a:
+        raise ValueError("Signed amount differs from the bank posting.")
+    charge = (a + 99) // 100 if kind == "recover" else 0
+    expected = {
+        "assess": (0, 0, 0, 0),
+        "notify_surety": (0, 0, 0, 0),
+        "collect_cash": (a, 0, 0, 0),
+        "pay": (-a, a, 0, 0),
+        "recover": (a - charge, -a, 0, 0),
+        "cancel": (0, 0, -a, 0),
+        "setoff": (0, a, 0, a),
+    }
+    actual = tuple(
+        e.get(key, 0) for key in ("bank_usd", "change", "pending_change", "offset")
+    )
+    if actual != expected.get(kind) or e.get("handling", 0) != charge:
+        raise ValueError("Signed instruction and financial effects differ.")
+
+
 def verify(run):
     available = {}
     prior = {name: [] for name in ("actions", "trade", "clearing")}
@@ -59,6 +104,8 @@ def verify(run):
                 raise ValueError(f"Nonconsecutive {name} ledger at desk {t}.")
             prior[name] = stages
             books[name] = stages[len(old) :]
+        for e in books["clearing"]:
+            verify_signed_posting(e)
         expected = {e["receipt"]: money(e) for e in books["trade"] if money(e)}
         expected.update(
             {

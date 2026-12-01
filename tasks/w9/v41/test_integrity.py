@@ -249,3 +249,46 @@ def test_score_edition_is_bound_to_the_published_instrument():
     assert current_contract("northstar-restricted-en-4.1.2", rider)
     with pytest.raises(ValueError, match="edition"):
         current_contract("northstar-restricted-en-4.1", rider)
+
+
+def test_signed_amount_and_settlement_are_independent_evidence():
+    from .custody import verify_signed_posting
+
+    order = dict(operation="recover", case="F", account="B", reference="R", amount=101)
+    e = dict(
+        op="recover",
+        case="F",
+        account="B",
+        reference="R",
+        amount=101,
+        order=order,
+        change=-101,
+        handling=2,
+        bank_usd=99,
+    )
+    verify_signed_posting(e)
+    for change in (
+        dict(amount=100),
+        dict(bank_usd=100),
+        dict(account="A"),
+        dict(handling=1),
+    ):
+        with pytest.raises(ValueError):
+            verify_signed_posting(dict(e, **change))
+
+
+def test_financial_release_requires_its_dated_authority():
+    from .book import verify_facilities
+
+    tables = {
+        "Underwriting facility": {"P": {"initial_call_usd": "500"}},
+        "Surety correspondence": {
+            "P": {"effective_desk": "6", "decision": "executed release"}
+        },
+    }
+    p = dict(op="escrow", pool="P", amount=500, bank_usd=-500, desk=3)
+    r = dict(op="release", pool="P", amount=500, bank_usd=500, desk=6)
+    assert verify_facilities([p, r], tables) == {"P": p}
+    for events in ([p, dict(r, desk=5)], [dict(p, amount=300)], [p, r, r]):
+        with pytest.raises(ValueError):
+            verify_facilities(events, tables)

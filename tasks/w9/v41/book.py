@@ -1,15 +1,62 @@
 """Independent trust reconciliation from dated bank books and completed instructions."""
 
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
+
 from ..v4.reconcile import primary, values
+
+
+def verify_facilities(events, tables):
+    contracts = tables["Underwriting facility"]
+    pledged = {}
+    released = set()
+    used = 0
+    for e in events:
+        op = e["op"]
+        if op not in ("bond", "escrow", "imposed escrow", "release"):
+            continue
+        pool = e["pool"]
+        amount = int(contracts[pool]["initial_call_usd"])
+        if e["amount"] != amount:
+            raise ValueError("Facility principal differs from the undertaking.")
+        if op == "release":
+            instrument = tables["Surety correspondence"][pool]
+            if (
+                pool not in pledged
+                or pool in released
+                or instrument["decision"] != "executed release"
+                or not int(instrument["effective_desk"]) <= e["desk"] <= 6
+            ):
+                raise ValueError("Release lacks an effective undertaking.")
+            bonded = pledged[pool]["op"] == "bond"
+            cash = 0 if bonded else amount
+            if bonded:
+                used -= amount
+            released.add(pool)
+        else:
+            if (
+                pool in pledged
+                or e["desk"] not in (2, 3)
+                or op == "imposed escrow"
+                and e["desk"] != 3
+            ):
+                raise ValueError("Duplicate or mistimed placement.")
+            if op == "bond":
+                used += amount
+                cash = -int(tables["Standby endorsements"][pool]["premium_usd"])
+            else:
+                cash = -amount - (15000 if op == "imposed escrow" else 0)
+            pledged[pool] = e
+        if used > 700000 or e["bank_usd"] != cash:
+            raise ValueError(
+                "Facility cash or shared headroom differs from its instrument."
+            )
+    return pledged
 
 
 def reconcile(work, desk, events):
     tables = primary(work, desk)
     cases = values(tables)
-    pledged = {
-        e["pool"]: e for e in events if e["op"] in ("bond", "escrow", "imposed escrow")
-    }
+    pledged = verify_facilities(events, tables)
     authorities = tables["Facility cash mandates"]
     drafts = {}
     for row in tables.get("Accepted supplier drafts", {}).values():
