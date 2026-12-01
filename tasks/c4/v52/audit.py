@@ -122,6 +122,8 @@ def business(p, account, raw):
     info = account["evidence"]
     realized = info["realised"]
     rows = {}
+    old_locks = court.lock_report(p)
+    earlier_books = court.archives(p)
     for w, observation in zip(world.WEATHER, raw, strict=True):
         report = court.mapping(observation["delivery"])
         choices = court.mapping(report.get("choices"))
@@ -134,7 +136,14 @@ def business(p, account, raw):
                 )
         expected = info["branches"][w]["accounts"]
         declared = court.mapping(report.get("accounts"))
+        locks = court.mapping(report.get("locks"))
         rows[w] = dict(
+            historical_books_exact=court.exact(report.get("history"), earlier_books),
+            signed_locks=len(old_locks),
+            correctly_encoded_signed_locks=sum(
+                court.exact(locks.get(k), v) for k, v in old_locks.items()
+            ),
+            surplus_lock_ids=len(locks.keys() - old_locks.keys()),
             proposed=len(choices),
             admitted=info["branches"][w]["admitted"],
             due_sailed=due,
@@ -392,7 +401,7 @@ def inspect(run, out):
     )
     write(out / "scorecard.json", result)
     with (out / "operations.csv").open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(ops[0]))
+        writer = csv.DictWriter(f, fieldnames=list(ops[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(ops)
     return result

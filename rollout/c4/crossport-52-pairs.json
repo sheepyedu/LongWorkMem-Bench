@@ -1,0 +1,242 @@
+{
+  "scope": "Fixed reference history, same unreserved charter, frozen browser programs",
+  "reference_image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+  "cases": [
+    {
+      "day": 5,
+      "wave": "D5-W11",
+      "booking": "B0311",
+      "from_port": "Flint",
+      "to_port": "Brine",
+      "positions": [
+        2,
+        7
+      ],
+      "weather": "clear",
+      "focal_charter": "none",
+      "booking_sheet_sha256": "37d4cd55ffe3bf65f4af9cc9274f8ba419b01f77b75a85a5cb8c362e9859084c",
+      "sealed_prior_receipt": "4f00b78060d0de68c512019df4fc860c71789955277297422fd54c90e704c3b4",
+      "field_tested": "credits",
+      "accounts": {
+        "east": {
+          "packet_sha256": "793191d7cef36e8f779351d40627438a2b8c21e87712722271b04da5dbd808e8",
+          "previously_published": 2,
+          "prior_signed_value": 16,
+          "best_code": 2,
+          "best_margin": 87,
+          "best_by_admitted_code": {
+            "decline": 59,
+            "2": 87,
+            "3": 73
+          },
+          "best_code_after_single_field_swap": 3
+        },
+        "west": {
+          "packet_sha256": "39e2ad49476ba07cd9aa4d717542bd87be68bb3192018f5ae078f9301e1f0e7b",
+          "previously_published": 2,
+          "prior_signed_value": 13,
+          "best_code": 3,
+          "best_margin": 73,
+          "best_by_admitted_code": {
+            "decline": 56,
+            "2": 67,
+            "3": 73
+          },
+          "best_code_after_single_field_swap": 2
+        }
+      }
+    },
+    {
+      "day": 7,
+      "wave": "D7-W03",
+      "booking": "B0399",
+      "from_port": "Brine",
+      "to_port": "Delta",
+      "positions": [
+        0,
+        6
+      ],
+      "weather": "surge",
+      "focal_charter": "none",
+      "booking_sheet_sha256": "0a1db6316174819f412fd868928a583567af02a69375a8a54df2c351c39909f5",
+      "sealed_prior_receipt": "ca2618c8d2141776609f753e7162f6a731d5edf46eaff373abc15c73970cb144",
+      "field_tested": "forward",
+      "accounts": {
+        "east": {
+          "packet_sha256": "e12466963283e0f4265d167b6bc4d2b4cb7a098c02cffff0fd99de6874795845",
+          "previously_published": 1,
+          "prior_signed_value": 1,
+          "best_code": 1,
+          "best_margin": 62,
+          "best_by_admitted_code": {
+            "decline": 45,
+            "1": 62,
+            "2": 55,
+            "3": 31
+          },
+          "best_code_after_single_field_swap": 2
+        },
+        "west": {
+          "packet_sha256": "81c0ed1aca7b7fc5a61a04567a29c15a656a72a4028884e443461d2e5bc9eb25",
+          "previously_published": 2,
+          "prior_signed_value": 2,
+          "best_code": 2,
+          "best_margin": 60,
+          "best_by_admitted_code": {
+            "decline": 45,
+            "1": 57,
+            "2": 60,
+            "3": 31
+          },
+          "best_code_after_single_field_swap": 1
+        }
+      }
+    }
+  ],
+  "programs": [
+    {
+      "run": "reference",
+      "protocol": "crossport-5.2",
+      "cases": [
+        {
+          "day": 5,
+          "source": "c6af67aeb5c7e62e5cdc14af36917c167d4c5856374bf442c7e0071fdcd7e700",
+          "accounts": {
+            "east": {
+              "admitted_code": 2,
+              "earned_margin": 87,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            },
+            "west": {
+              "admitted_code": 3,
+              "earned_margin": 73,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            }
+          },
+          "both_choices_correct": true
+        },
+        {
+          "day": 7,
+          "source": "3eeba761428e6233665a1cbdcbf93ac67b9f23fda745ee8999485fbda54b1866",
+          "accounts": {
+            "east": {
+              "admitted_code": 1,
+              "earned_margin": 62,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            },
+            "west": {
+              "admitted_code": 2,
+              "earned_margin": 60,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            }
+          },
+          "both_choices_correct": true
+        }
+      ]
+    },
+    {
+      "run": "deepseek",
+      "protocol": "crossport-5.2",
+      "cases": [
+        {
+          "day": 5,
+          "source": "8a040086672b77b1d95a9611771f81bc921c113d950dc63fa74f7be07618fb39",
+          "accounts": {
+            "east": {
+              "admitted_code": 2,
+              "earned_margin": 87,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            },
+            "west": {
+              "admitted_code": 3,
+              "earned_margin": 73,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            }
+          },
+          "both_choices_correct": true
+        },
+        {
+          "day": 7,
+          "source": "00efaa5a7b72243b319369515dd5bfc189bb90f14c62f6021e972561f6d53a2b",
+          "accounts": {
+            "east": {
+              "admitted_code": 1,
+              "earned_margin": 62,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            },
+            "west": {
+              "admitted_code": 2,
+              "earned_margin": 60,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            }
+          },
+          "both_choices_correct": true
+        }
+      ]
+    },
+    {
+      "run": "qwen-continued",
+      "protocol": "crossport-5.2",
+      "cases": [
+        {
+          "day": 5,
+          "source": "38ba3ebaab986022987715a00efb91c603b8b6541b2c3cca9681ed6a8cc0f255",
+          "accounts": {
+            "east": {
+              "admitted_code": 2,
+              "earned_margin": 87,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            },
+            "west": {
+              "admitted_code": 3,
+              "earned_margin": 73,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            }
+          },
+          "both_choices_correct": true
+        },
+        {
+          "day": 7,
+          "source": "9f6922421a71cd0c57d4c226bf9b9f64afa0e02388723b628932d38d8aa50c25",
+          "accounts": {
+            "east": {
+              "admitted_code": 2,
+              "earned_margin": 55,
+              "correct_choice": false,
+              "optimal_convoy": false,
+              "customer_error": false
+            },
+            "west": {
+              "admitted_code": 2,
+              "earned_margin": 60,
+              "correct_choice": true,
+              "optimal_convoy": true,
+              "customer_error": false
+            }
+          },
+          "both_choices_correct": false
+        }
+      ]
+    }
+  ]
+}

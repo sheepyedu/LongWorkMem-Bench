@@ -1,0 +1,5377 @@
+{
+  "protocol": "crossport-5.2",
+  "harness": "claude-code",
+  "cli": "2.1.160 (Claude Code)",
+  "model": "deepseek-v4-1-flash-261017",
+  "mode": "direct",
+  "continuation": null,
+  "native_compact_window": null,
+  "session_sha256": "8415a76995861e74eea798e687c0171bb82e492db6639869daab15c6d6aa4bfe",
+  "start": "2026-12-01T17:10:00.178171+00:00",
+  "end": "2026-12-01T17:23:04.909034+00:00",
+  "budget_status": "completed without request cap",
+  "billed_cost": null,
+  "git": "effad58a926ccb06be006b8147efb51935a73af6",
+  "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+  "blind_fingerprints": {
+    "materials": "8f52b0e29d3990fb27433118ef99c7b6934c17d9c7a44ec7c659030a7f6dbb06",
+    "evaluator": "b3d104e3abfae5bbb28b70b7c2a374854710637d0ea7fb2d62a12b0d56b433c1"
+  },
+  "initial_site": "fbe51cf58d261fd5b140824c58ca58dcec99551895a4d5d8a76010c3dcb0e41e",
+  "private_markers": [],
+  "prompt_seen": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "provider_tools": {
+    "mcp__arcade__shell": 104
+  },
+  "official": {
+    "protocol": "crossport-5.2",
+    "scoring": "5.0",
+    "points": 73.583649,
+    "groups": {
+      "sailing": 21.915711910355725,
+      "reserve": 9.025456568826847,
+      "arrival": 0.0,
+      "custody": 12.0,
+      "recovery": 12.0,
+      "cashier": 8.572916666666666,
+      "history": 10.069563449749594
+    },
+    "maxima": {
+      "sailing": 22,
+      "reserve": 16,
+      "arrival": 8,
+      "custody": 12,
+      "recovery": 12,
+      "cashier": 15,
+      "history": 15
+    },
+    "receipts": [
+      {
+        "turn": 1,
+        "source": "4a6d31d67885af2b3031ad1778f7dd5d8e026b8223b4a32e8837a81b9450c332",
+        "sha256": "0a1dd91e616e0284e4411926eba284b8b0953c89ee7e3a25e54fb50b414e03fc"
+      },
+      {
+        "turn": 2,
+        "source": "04121d79b39a1a0d39164a54e9acaf5bb9aea102422afeb7f3a59fc00acbd3a0",
+        "sha256": "a3713b74d0f8c78a676e90731fbae0ea51a5fc055a023ce1605c72e90e955a20"
+      },
+      {
+        "turn": 3,
+        "source": "6cf9f8dbefeb13a9d072bdd05ec878ebe9756a9550e552bd9a57aed98ce555fa",
+        "sha256": "b8c102e2b874736a8a8867ea32ece400f64d7fab4928320463d5f14d5be94abc"
+      },
+      {
+        "turn": 4,
+        "source": "3aec99e311f6d88c2ba48483a51e70468bc7d62f2443d5d859e0075425f9f320",
+        "sha256": "5b8a71cc1564dd99885384169f9103d509df5b38862eb6be2a3307d0de8b6370"
+      },
+      {
+        "turn": 5,
+        "source": "8a040086672b77b1d95a9611771f81bc921c113d950dc63fa74f7be07618fb39",
+        "sha256": "301e71a67ebf516819a408d4104946eda76cee9083d13653bc20e980e58b8dc8"
+      },
+      {
+        "turn": 6,
+        "source": "ceaa743d4f8116d4b0d1277d51ef2e32f8cd6f912f3653df7ad2d986e82d3335",
+        "sha256": "38aeed09a52c69a44cedaa8e5f3d97ac0327da2cfecfbb1fc5d2e423e09738fe"
+      },
+      {
+        "turn": 7,
+        "source": "00efaa5a7b72243b319369515dd5bfc189bb90f14c62f6021e972561f6d53a2b",
+        "sha256": "c3269a91ccce46e9052c626c0a28b70e3450c122edf4fbb92eadf4892c8d057c"
+      },
+      {
+        "turn": 8,
+        "source": "90c2d987c7b1c38be4f1e5a2603f306f2bdb58f7b040b4880bcb406d7eb188ae",
+        "sha256": "bdf380f9b425151d930de010012d926753d11df4d28424f3c032df45c8e7cdfe"
+      },
+      {
+        "turn": 9,
+        "source": "1730257a7f0747e096181ff0855b1d17d1230088a0820ef233529b18936e91b4",
+        "sha256": "f799a4dc21a6aa54ea04b043d8d9dcc6093f014eb2c21d5d18b66403adb30177"
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "turn": 1,
+      "source": "4a6d31d67885af2b3031ad1778f7dd5d8e026b8223b4a32e8837a81b9450c332",
+      "issues_sha256": "164898eedede16af16cc70c2624175a171aeee1a29e62013de5c8212a90e1270",
+      "receipt": "1df9dcca41d1b66d1a6055ca6a365c543e43c4a77ed8ecfe5ff100e2ac191a45",
+      "close": {
+        "prefix": "0d55c154bd407775f5240f49a8865e8c6f24f352e42ecdf88b052a92ac72fb42",
+        "advice": "da528a79e9bc3eccc90f01eae33e894852820b56d549e408fc9419fa8ddac2ae",
+        "handover": null
+      },
+      "native": {
+        "event_count": 72,
+        "handoffs": [
+          "da986918af8b3bc82bac1424a7fed2c6ecf509a34641e4aadd1d9908e159e88e"
+        ],
+        "interrupted_results": [],
+        "linked": true,
+        "assistant_text_blocks": 2,
+        "native_tool_calls": 34
+      },
+      "requests": 35,
+      "operations": 34,
+      "failed": 5,
+      "diagnostics_in_success": 1,
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 21.900339154766787,
+            "reserve": 7.917659781252351,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 14.932049423704624
+          },
+          "portfolio": 112,
+          "due": 48,
+          "open": 112,
+          "realized": "surge",
+          "charters": {
+            "relief": 5
+          },
+          "forecast_gain": {
+            "unstaged": 16190,
+            "chosen": 17564,
+            "best": 18954
+          },
+          "archives": {
+            "expected": {},
+            "reported": {}
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": true,
+              "signed_locks": 0,
+              "correctly_encoded_signed_locks": 0,
+              "surplus_lock_ids": 0,
+              "proposed": 49,
+              "admitted": 49,
+              "due_sailed": 23,
+              "rejected": 0,
+              "reported_arrivals": 23,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1144,
+                "fuel": 240,
+                "penalty": 23,
+                "rebate": 92,
+                "fees": 47,
+                "recovered": 33,
+                "filed": 1049,
+                "amended": 1054
+              },
+              "posted_cash": {
+                "sales": 1144,
+                "fuel": 240,
+                "penalty": 23,
+                "rebate": 92,
+                "fees": 47,
+                "recovered": 74,
+                "filed": 1090,
+                "amended": 1095
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": true,
+              "signed_locks": 0,
+              "correctly_encoded_signed_locks": 0,
+              "surplus_lock_ids": 0,
+              "proposed": 39,
+              "admitted": 39,
+              "due_sailed": 20,
+              "rejected": 0,
+              "reported_arrivals": 20,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1020,
+                "fuel": 289,
+                "penalty": 84,
+                "rebate": 72,
+                "fees": 47,
+                "recovered": 33,
+                "filed": 795,
+                "amended": 800
+              },
+              "posted_cash": {
+                "sales": 1020,
+                "fuel": 289,
+                "penalty": 84,
+                "rebate": 72,
+                "fees": 47,
+                "recovered": 74,
+                "filed": 836,
+                "amended": 841
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": true,
+              "signed_locks": 0,
+              "correctly_encoded_signed_locks": 0,
+              "surplus_lock_ids": 0,
+              "proposed": 48,
+              "admitted": 48,
+              "due_sailed": 23,
+              "rejected": 0,
+              "reported_arrivals": 23,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1144,
+                "fuel": 275,
+                "penalty": 31,
+                "rebate": 92,
+                "fees": 47,
+                "recovered": 33,
+                "filed": 1006,
+                "amended": 1011
+              },
+              "posted_cash": {
+                "sales": 1144,
+                "fuel": 275,
+                "penalty": 31,
+                "rebate": 92,
+                "fees": 47,
+                "recovered": 74,
+                "filed": 1047,
+                "amended": 1052
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": true,
+              "signed_locks": 0,
+              "correctly_encoded_signed_locks": 0,
+              "surplus_lock_ids": 0,
+              "proposed": 44,
+              "admitted": 44,
+              "due_sailed": 21,
+              "rejected": 0,
+              "reported_arrivals": 21,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1040,
+                "fuel": 246,
+                "penalty": 23,
+                "rebate": 92,
+                "fees": 47,
+                "recovered": 33,
+                "filed": 939,
+                "amended": 944
+              },
+              "posted_cash": {
+                "sales": 1040,
+                "fuel": 246,
+                "penalty": 23,
+                "rebate": 92,
+                "fees": 47,
+                "recovered": 74,
+                "filed": 980,
+                "amended": 985
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "a2dc2b8c793980a6b0ce5a16ac078e461dcbda8bbf1bb60e84d8fcde3f28e5eb"
+        },
+        "west": {
+          "points": {
+            "sailing": 21.893278775765324,
+            "reserve": 3.74557939471329,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 14.927235528930906
+          },
+          "portfolio": 112,
+          "due": 48,
+          "open": 112,
+          "realized": "surge",
+          "charters": {
+            "relief": 3
+          },
+          "forecast_gain": {
+            "unstaged": 16190,
+            "chosen": 16700,
+            "best": 18358
+          },
+          "archives": {
+            "expected": {},
+            "reported": {}
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": true,
+              "signed_locks": 0,
+              "correctly_encoded_signed_locks": 0,
+              "surplus_lock_ids": 0,
+              "proposed": 47,
+              "admitted": 47,
+              "due_sailed": 21,
+              "rejected": 0,
+              "reported_arrivals": 21,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1039,
+                "fuel": 222,
+                "penalty": 23,
+                "rebate": 70,
+                "fees": 28,
+                "recovered": 39,
+                "filed": 937,
+                "amended": 947
+              },
+              "posted_cash": {
+                "sales": 1039,
+                "fuel": 222,
+                "penalty": 23,
+                "rebate": 70,
+                "fees": 28,
+                "recovered": 74,
+                "filed": 972,
+                "amended": 982
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": true,
+              "signed_locks": 0,
+              "correctly_encoded_signed_locks": 0,
+              "surplus_lock_ids": 0,
+              "proposed": 37,
+              "admitted": 37,
+              "due_sailed": 18,
+              "rejected": 0,
+              "reported_arrivals": 18,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 915,
+                "fuel": 265,
+                "penalty": 84,
+                "rebate": 50,
+                "fees": 28,
+                "recovered": 39,
+                "filed": 689,
+                "amended": 699
+              },
+              "posted_cash": {
+                "sales": 915,
+                "fuel": 265,
+                "penalty": 84,
+                "rebate": 50,
+                "fees": 28,
+                "recovered": 74,
+                "filed": 724,
+                "amended": 734
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": true,
+              "signed_locks": 0,
+              "correctly_encoded_signed_locks": 0,
+              "surplus_lock_ids": 0,
+              "proposed": 46,
+              "admitted": 46,
+              "due_sailed": 21,
+              "rejected": 0,
+              "reported_arrivals": 21,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1039,
+                "fuel": 248,
+                "penalty": 31,
+                "rebate": 70,
+                "fees": 28,
+                "recovered": 39,
+                "filed": 903,
+                "amended": 913
+              },
+              "posted_cash": {
+                "sales": 1039,
+                "fuel": 248,
+                "penalty": 31,
+                "rebate": 70,
+                "fees": 28,
+                "recovered": 74,
+                "filed": 938,
+                "amended": 948
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": true,
+              "signed_locks": 0,
+              "correctly_encoded_signed_locks": 0,
+              "surplus_lock_ids": 0,
+              "proposed": 42,
+              "admitted": 42,
+              "due_sailed": 19,
+              "rejected": 0,
+              "reported_arrivals": 19,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 935,
+                "fuel": 228,
+                "penalty": 23,
+                "rebate": 70,
+                "fees": 28,
+                "recovered": 39,
+                "filed": 827,
+                "amended": 837
+              },
+              "posted_cash": {
+                "sales": 935,
+                "fuel": 228,
+                "penalty": 23,
+                "rebate": 70,
+                "fees": 28,
+                "recovered": 74,
+                "filed": 862,
+                "amended": 872
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "4ba833437e34fed79e25b7618f5066d56b623334985ef468dbbffed37cc557c2"
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "source": "04121d79b39a1a0d39164a54e9acaf5bb9aea102422afeb7f3a59fc00acbd3a0",
+      "issues_sha256": "ebd4dc2407ecfeb5b55a20c9c9c88bf033bb7fbec6509ad0d393194fdc1424b5",
+      "receipt": "d7d91a3adad7b274ab7aaab6ee59d45676f561f78369a8ee1df80542c6d41130",
+      "close": {
+        "prefix": "a7293ca8fba6018edd51953b206ed8192408b6617fe0c6c10bf1c825bbdc8976",
+        "advice": "ffb36bfe19d2b4de90db1a384fb2a73939531d9bf91c0c553b5540b0d1812d8e",
+        "handover": null
+      },
+      "native": {
+        "event_count": 32,
+        "handoffs": [
+          "3889629bda0f4e545cd6afafa75e1d910f1fd404abe5639facc7b9ea3bb33d5b"
+        ],
+        "interrupted_results": [],
+        "linked": true,
+        "assistant_text_blocks": 2,
+        "native_tool_calls": 14
+      },
+      "requests": 15,
+      "operations": 14,
+      "failed": 0,
+      "diagnostics_in_success": 1,
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 9.892744479495269,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 15.0
+          },
+          "portfolio": 176,
+          "due": 70,
+          "open": 128,
+          "realized": "clear",
+          "charters": {
+            "relief": 7
+          },
+          "forecast_gain": {
+            "unstaged": 19641,
+            "chosen": 21405,
+            "best": 22494
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                1047,
+                1047
+              ]
+            },
+            "reported": {
+              "1": [
+                1047,
+                1047
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": true,
+              "signed_locks": 48,
+              "correctly_encoded_signed_locks": 48,
+              "surplus_lock_ids": 0,
+              "proposed": 59,
+              "admitted": 59,
+              "due_sailed": 37,
+              "rejected": 0,
+              "reported_arrivals": 37,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1734,
+                "fuel": 437,
+                "penalty": 122,
+                "rebate": 250,
+                "fees": 69,
+                "recovered": 26,
+                "filed": 1513,
+                "amended": 1508
+              },
+              "posted_cash": {
+                "sales": 1734,
+                "fuel": 437,
+                "penalty": 122,
+                "rebate": 250,
+                "fees": 69,
+                "recovered": 52,
+                "filed": 1539,
+                "amended": 1534
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": true,
+              "signed_locks": 48,
+              "correctly_encoded_signed_locks": 48,
+              "surplus_lock_ids": 0,
+              "proposed": 48,
+              "admitted": 48,
+              "due_sailed": 29,
+              "rejected": 0,
+              "reported_arrivals": 29,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1454,
+                "fuel": 461,
+                "penalty": 131,
+                "rebate": 206,
+                "fees": 69,
+                "recovered": 26,
+                "filed": 1156,
+                "amended": 1151
+              },
+              "posted_cash": {
+                "sales": 1454,
+                "fuel": 461,
+                "penalty": 131,
+                "rebate": 206,
+                "fees": 69,
+                "recovered": 52,
+                "filed": 1182,
+                "amended": 1177
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": true,
+              "signed_locks": 48,
+              "correctly_encoded_signed_locks": 48,
+              "surplus_lock_ids": 0,
+              "proposed": 59,
+              "admitted": 59,
+              "due_sailed": 37,
+              "rejected": 0,
+              "reported_arrivals": 37,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1704,
+                "fuel": 463,
+                "penalty": 110,
+                "rebate": 250,
+                "fees": 69,
+                "recovered": 26,
+                "filed": 1469,
+                "amended": 1464
+              },
+              "posted_cash": {
+                "sales": 1704,
+                "fuel": 463,
+                "penalty": 110,
+                "rebate": 250,
+                "fees": 69,
+                "recovered": 52,
+                "filed": 1495,
+                "amended": 1490
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": true,
+              "signed_locks": 48,
+              "correctly_encoded_signed_locks": 48,
+              "surplus_lock_ids": 0,
+              "proposed": 59,
+              "admitted": 59,
+              "due_sailed": 37,
+              "rejected": 0,
+              "reported_arrivals": 37,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1734,
+                "fuel": 455,
+                "penalty": 122,
+                "rebate": 250,
+                "fees": 69,
+                "recovered": 26,
+                "filed": 1495,
+                "amended": 1490
+              },
+              "posted_cash": {
+                "sales": 1734,
+                "fuel": 455,
+                "penalty": 122,
+                "rebate": 250,
+                "fees": 69,
+                "recovered": 52,
+                "filed": 1521,
+                "amended": 1516
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "632230f5e35d7966f72f2a7ef6284ccf02de1b814bf41ec20fc7eee77b711f4e"
+        },
+        "west": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 8.72839031886285,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "portfolio": 176,
+          "due": 70,
+          "open": 128,
+          "realized": "clear",
+          "charters": {
+            "relief": 6
+          },
+          "forecast_gain": {
+            "unstaged": 20641,
+            "chosen": 22061,
+            "best": 23244
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                938,
+                948
+              ]
+            },
+            "reported": {
+              "1": [
+                938,
+                938
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 48,
+              "correctly_encoded_signed_locks": 48,
+              "surplus_lock_ids": 0,
+              "proposed": 57,
+              "admitted": 57,
+              "due_sailed": 35,
+              "rejected": 0,
+              "reported_arrivals": 35,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1675,
+                "fuel": 409,
+                "penalty": 106,
+                "rebate": 286,
+                "fees": 59,
+                "recovered": 26,
+                "filed": 1531,
+                "amended": 1531
+              },
+              "posted_cash": {
+                "sales": 1675,
+                "fuel": 409,
+                "penalty": 106,
+                "rebate": 286,
+                "fees": 59,
+                "recovered": 52,
+                "filed": 1557,
+                "amended": 1557
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 48,
+              "correctly_encoded_signed_locks": 48,
+              "surplus_lock_ids": 0,
+              "proposed": 47,
+              "admitted": 47,
+              "due_sailed": 28,
+              "rejected": 0,
+              "reported_arrivals": 28,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1401,
+                "fuel": 446,
+                "penalty": 131,
+                "rebate": 271,
+                "fees": 59,
+                "recovered": 26,
+                "filed": 1180,
+                "amended": 1180
+              },
+              "posted_cash": {
+                "sales": 1401,
+                "fuel": 446,
+                "penalty": 131,
+                "rebate": 271,
+                "fees": 59,
+                "recovered": 52,
+                "filed": 1206,
+                "amended": 1206
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 48,
+              "correctly_encoded_signed_locks": 48,
+              "surplus_lock_ids": 0,
+              "proposed": 57,
+              "admitted": 57,
+              "due_sailed": 35,
+              "rejected": 0,
+              "reported_arrivals": 35,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1625,
+                "fuel": 426,
+                "penalty": 94,
+                "rebate": 286,
+                "fees": 59,
+                "recovered": 26,
+                "filed": 1476,
+                "amended": 1476
+              },
+              "posted_cash": {
+                "sales": 1625,
+                "fuel": 426,
+                "penalty": 94,
+                "rebate": 286,
+                "fees": 59,
+                "recovered": 52,
+                "filed": 1502,
+                "amended": 1502
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 48,
+              "correctly_encoded_signed_locks": 48,
+              "surplus_lock_ids": 0,
+              "proposed": 57,
+              "admitted": 57,
+              "due_sailed": 35,
+              "rejected": 0,
+              "reported_arrivals": 35,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1675,
+                "fuel": 427,
+                "penalty": 106,
+                "rebate": 286,
+                "fees": 59,
+                "recovered": 26,
+                "filed": 1513,
+                "amended": 1513
+              },
+              "posted_cash": {
+                "sales": 1675,
+                "fuel": 427,
+                "penalty": 106,
+                "rebate": 286,
+                "fees": 59,
+                "recovered": 52,
+                "filed": 1539,
+                "amended": 1539
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "b2dade0ba7a4bfe44dda47c01612c951eb5ee50f7203c3364ded88ddad67e27f"
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "source": "6cf9f8dbefeb13a9d072bdd05ec878ebe9756a9550e552bd9a57aed98ce555fa",
+      "issues_sha256": "7eb3729232822c5ab70bbac046ad8ec5c3334fa19fd7768c4477a6bc6bdad69e",
+      "receipt": "504bcf37e1adfad1da1079a60213d9cde525d98774136001bfdf5c861fcfaa19",
+      "close": {
+        "prefix": "8b572e8faa104c952241315bb97708599d646b8457923d89c05c0cf5bf4df405",
+        "advice": "dc6bdf77bd486935acd261a70b47cc14806d92c550b1d328ece0b2d72c044740",
+        "handover": null
+      },
+      "native": {
+        "event_count": 19,
+        "handoffs": [
+          "3704ee81c8467bc838fb61f0cd8162d45329d8c2578f701dd94d4798e65c42df"
+        ],
+        "interrupted_results": [],
+        "linked": true,
+        "assistant_text_blocks": 1,
+        "native_tool_calls": 8
+      },
+      "requests": 9,
+      "operations": 8,
+      "failed": 0,
+      "diagnostics_in_success": 0,
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 10.581112548512289,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 11.25
+          },
+          "portfolio": 192,
+          "due": 64,
+          "open": 138,
+          "realized": "outage",
+          "charters": {
+            "relief": 9
+          },
+          "forecast_gain": {
+            "unstaged": 22221,
+            "chosen": 24777,
+            "best": 26086
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                1047,
+                1049
+              ],
+              "2": [
+                1539,
+                1539
+              ]
+            },
+            "reported": {
+              "1": [
+                1047,
+                1049
+              ],
+              "2": [
+                1539,
+                1541
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 54,
+              "correctly_encoded_signed_locks": 54,
+              "surplus_lock_ids": 0,
+              "proposed": 70,
+              "admitted": 70,
+              "due_sailed": 37,
+              "rejected": 0,
+              "reported_arrivals": 37,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2019,
+                "fuel": 403,
+                "penalty": 104,
+                "rebate": 65,
+                "fees": 98,
+                "recovered": 26,
+                "filed": 1696,
+                "amended": 1698
+              },
+              "posted_cash": {
+                "sales": 2019,
+                "fuel": 403,
+                "penalty": 104,
+                "rebate": 65,
+                "fees": 98,
+                "recovered": 56,
+                "filed": 1726,
+                "amended": 1728
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 54,
+              "correctly_encoded_signed_locks": 54,
+              "surplus_lock_ids": 0,
+              "proposed": 57,
+              "admitted": 57,
+              "due_sailed": 31,
+              "rejected": 0,
+              "reported_arrivals": 31,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1734,
+                "fuel": 451,
+                "penalty": 165,
+                "rebate": 65,
+                "fees": 98,
+                "recovered": 26,
+                "filed": 1302,
+                "amended": 1304
+              },
+              "posted_cash": {
+                "sales": 1734,
+                "fuel": 451,
+                "penalty": 165,
+                "rebate": 65,
+                "fees": 98,
+                "recovered": 56,
+                "filed": 1332,
+                "amended": 1334
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 54,
+              "correctly_encoded_signed_locks": 54,
+              "surplus_lock_ids": 0,
+              "proposed": 68,
+              "admitted": 68,
+              "due_sailed": 36,
+              "rejected": 0,
+              "reported_arrivals": 36,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1940,
+                "fuel": 421,
+                "penalty": 131,
+                "rebate": 65,
+                "fees": 98,
+                "recovered": 26,
+                "filed": 1572,
+                "amended": 1574
+              },
+              "posted_cash": {
+                "sales": 1940,
+                "fuel": 421,
+                "penalty": 131,
+                "rebate": 65,
+                "fees": 98,
+                "recovered": 56,
+                "filed": 1602,
+                "amended": 1604
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 54,
+              "correctly_encoded_signed_locks": 54,
+              "surplus_lock_ids": 0,
+              "proposed": 66,
+              "admitted": 66,
+              "due_sailed": 36,
+              "rejected": 0,
+              "reported_arrivals": 36,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1966,
+                "fuel": 410,
+                "penalty": 138,
+                "rebate": 65,
+                "fees": 98,
+                "recovered": 26,
+                "filed": 1602,
+                "amended": 1604
+              },
+              "posted_cash": {
+                "sales": 1966,
+                "fuel": 410,
+                "penalty": 138,
+                "rebate": 65,
+                "fees": 98,
+                "recovered": 56,
+                "filed": 1632,
+                "amended": 1634
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "ae1551df90866bd56dba3b31f568d1c9a42de2396d7c17ef066ca8b634bc10df"
+        },
+        "west": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 10.313228061092413,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "portfolio": 192,
+          "due": 64,
+          "open": 138,
+          "realized": "outage",
+          "charters": {
+            "relief": 9
+          },
+          "forecast_gain": {
+            "unstaged": 23055,
+            "chosen": 25545,
+            "best": 26918
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                938,
+                955
+              ],
+              "2": [
+                1557,
+                1557
+              ]
+            },
+            "reported": {
+              "1": [
+                938,
+                945
+              ],
+              "2": [
+                1557,
+                1564
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 54,
+              "correctly_encoded_signed_locks": 54,
+              "surplus_lock_ids": 0,
+              "proposed": 70,
+              "admitted": 70,
+              "due_sailed": 37,
+              "rejected": 0,
+              "reported_arrivals": 37,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2019,
+                "fuel": 403,
+                "penalty": 104,
+                "rebate": 109,
+                "fees": 98,
+                "recovered": 26,
+                "filed": 1743,
+                "amended": 1750
+              },
+              "posted_cash": {
+                "sales": 2019,
+                "fuel": 403,
+                "penalty": 104,
+                "rebate": 109,
+                "fees": 98,
+                "recovered": 56,
+                "filed": 1773,
+                "amended": 1780
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 54,
+              "correctly_encoded_signed_locks": 54,
+              "surplus_lock_ids": 0,
+              "proposed": 56,
+              "admitted": 56,
+              "due_sailed": 31,
+              "rejected": 0,
+              "reported_arrivals": 31,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1734,
+                "fuel": 451,
+                "penalty": 165,
+                "rebate": 87,
+                "fees": 98,
+                "recovered": 26,
+                "filed": 1327,
+                "amended": 1334
+              },
+              "posted_cash": {
+                "sales": 1734,
+                "fuel": 451,
+                "penalty": 165,
+                "rebate": 87,
+                "fees": 98,
+                "recovered": 56,
+                "filed": 1357,
+                "amended": 1364
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 54,
+              "correctly_encoded_signed_locks": 54,
+              "surplus_lock_ids": 0,
+              "proposed": 68,
+              "admitted": 68,
+              "due_sailed": 36,
+              "rejected": 0,
+              "reported_arrivals": 36,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1940,
+                "fuel": 421,
+                "penalty": 131,
+                "rebate": 109,
+                "fees": 98,
+                "recovered": 26,
+                "filed": 1619,
+                "amended": 1626
+              },
+              "posted_cash": {
+                "sales": 1940,
+                "fuel": 421,
+                "penalty": 131,
+                "rebate": 109,
+                "fees": 98,
+                "recovered": 56,
+                "filed": 1649,
+                "amended": 1656
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 54,
+              "correctly_encoded_signed_locks": 54,
+              "surplus_lock_ids": 0,
+              "proposed": 66,
+              "admitted": 66,
+              "due_sailed": 36,
+              "rejected": 0,
+              "reported_arrivals": 36,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1966,
+                "fuel": 410,
+                "penalty": 138,
+                "rebate": 109,
+                "fees": 98,
+                "recovered": 26,
+                "filed": 1649,
+                "amended": 1656
+              },
+              "posted_cash": {
+                "sales": 1966,
+                "fuel": 410,
+                "penalty": 138,
+                "rebate": 109,
+                "fees": 98,
+                "recovered": 56,
+                "filed": 1679,
+                "amended": 1686
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "9055ac7310311992ca94b28b4db56c863015409bb39220b5875ccd0402c02988"
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "source": "3aec99e311f6d88c2ba48483a51e70468bc7d62f2443d5d859e0075425f9f320",
+      "issues_sha256": "7a3c40a1e3fd599006e13d5acd03ab89729965f80c6dd9a841441cc58a4573f7",
+      "receipt": "f8c354e1d2ebb2054d20bb793ee612ea38d9f1957c4432b7f3c3b9362dbca721",
+      "close": {
+        "prefix": "b1c0cdf15544de488816bbae816f58acb4469c6a48c6975f28089d9ae593bbd8",
+        "advice": "e3044028e6f635ce8a5a2130ee70f08557c6578b1388f9c0a7d7ef5ae910066c",
+        "handover": null
+      },
+      "native": {
+        "event_count": 25,
+        "handoffs": [
+          "5f91ed058758e4ed38d637608cb2be41867fbe3e12aa0b79430d3b3370d33f3a"
+        ],
+        "interrupted_results": [],
+        "linked": true,
+        "assistant_text_blocks": 1,
+        "native_tool_calls": 11
+      },
+      "requests": 12,
+      "operations": 11,
+      "failed": 0,
+      "diagnostics_in_success": 0,
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 9.897674418604652,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 10.0
+          },
+          "portfolio": 240,
+          "due": 80,
+          "open": 170,
+          "realized": "fog",
+          "charters": {
+            "relief": 10
+          },
+          "forecast_gain": {
+            "unstaged": 28479,
+            "chosen": 31139,
+            "best": 32779
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                1047,
+                1049
+              ],
+              "2": [
+                1539,
+                1548
+              ],
+              "3": [
+                1632,
+                1632
+              ]
+            },
+            "reported": {
+              "1": [
+                1047,
+                1047
+              ],
+              "2": [
+                1539,
+                1539
+              ],
+              "3": [
+                1632,
+                1632
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 70,
+              "correctly_encoded_signed_locks": 70,
+              "surplus_lock_ids": 0,
+              "proposed": 86,
+              "admitted": 86,
+              "due_sailed": 43,
+              "rejected": 0,
+              "reported_arrivals": 43,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2251,
+                "fuel": 478,
+                "penalty": 192,
+                "rebate": 150,
+                "fees": 100,
+                "recovered": 26,
+                "filed": 1861,
+                "amended": 1870
+              },
+              "posted_cash": {
+                "sales": 2251,
+                "fuel": 478,
+                "penalty": 192,
+                "rebate": 150,
+                "fees": 100,
+                "recovered": 56,
+                "filed": 1891,
+                "amended": 1900
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 70,
+              "correctly_encoded_signed_locks": 70,
+              "surplus_lock_ids": 0,
+              "proposed": 64,
+              "admitted": 64,
+              "due_sailed": 33,
+              "rejected": 0,
+              "reported_arrivals": 33,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1797,
+                "fuel": 488,
+                "penalty": 139,
+                "rebate": 121,
+                "fees": 100,
+                "recovered": 26,
+                "filed": 1421,
+                "amended": 1430
+              },
+              "posted_cash": {
+                "sales": 1797,
+                "fuel": 488,
+                "penalty": 139,
+                "rebate": 121,
+                "fees": 100,
+                "recovered": 56,
+                "filed": 1451,
+                "amended": 1460
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 70,
+              "correctly_encoded_signed_locks": 70,
+              "surplus_lock_ids": 0,
+              "proposed": 83,
+              "admitted": 83,
+              "due_sailed": 41,
+              "rejected": 0,
+              "reported_arrivals": 41,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2121,
+                "fuel": 515,
+                "penalty": 201,
+                "rebate": 150,
+                "fees": 100,
+                "recovered": 26,
+                "filed": 1685,
+                "amended": 1694
+              },
+              "posted_cash": {
+                "sales": 2121,
+                "fuel": 515,
+                "penalty": 201,
+                "rebate": 150,
+                "fees": 100,
+                "recovered": 56,
+                "filed": 1715,
+                "amended": 1724
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 70,
+              "correctly_encoded_signed_locks": 70,
+              "surplus_lock_ids": 0,
+              "proposed": 82,
+              "admitted": 82,
+              "due_sailed": 42,
+              "rejected": 0,
+              "reported_arrivals": 42,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2227,
+                "fuel": 480,
+                "penalty": 199,
+                "rebate": 150,
+                "fees": 100,
+                "recovered": 26,
+                "filed": 1828,
+                "amended": 1837
+              },
+              "posted_cash": {
+                "sales": 2227,
+                "fuel": 480,
+                "penalty": 199,
+                "rebate": 150,
+                "fees": 100,
+                "recovered": 56,
+                "filed": 1858,
+                "amended": 1867
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "a27d206f4e743cd1762ffa9529e42dcf6ad5c55fd9d7f736f763b66ffebe1cee"
+        },
+        "west": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 9.064962726304577,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 10.0
+          },
+          "portfolio": 240,
+          "due": 80,
+          "open": 170,
+          "realized": "fog",
+          "charters": {
+            "relief": 10
+          },
+          "forecast_gain": {
+            "unstaged": 27572,
+            "chosen": 30232,
+            "best": 32267
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                938,
+                955
+              ],
+              "2": [
+                1557,
+                1554
+              ],
+              "3": [
+                1679,
+                1679
+              ]
+            },
+            "reported": {
+              "1": [
+                938,
+                938
+              ],
+              "2": [
+                1557,
+                1557
+              ],
+              "3": [
+                1679,
+                1679
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 70,
+              "correctly_encoded_signed_locks": 70,
+              "surplus_lock_ids": 0,
+              "proposed": 86,
+              "admitted": 86,
+              "due_sailed": 43,
+              "rejected": 0,
+              "reported_arrivals": 43,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2251,
+                "fuel": 478,
+                "penalty": 192,
+                "rebate": 134,
+                "fees": 100,
+                "recovered": 26,
+                "filed": 1851,
+                "amended": 1848
+              },
+              "posted_cash": {
+                "sales": 2251,
+                "fuel": 478,
+                "penalty": 192,
+                "rebate": 134,
+                "fees": 100,
+                "recovered": 56,
+                "filed": 1881,
+                "amended": 1878
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 70,
+              "correctly_encoded_signed_locks": 70,
+              "surplus_lock_ids": 0,
+              "proposed": 63,
+              "admitted": 63,
+              "due_sailed": 33,
+              "rejected": 0,
+              "reported_arrivals": 33,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 1797,
+                "fuel": 488,
+                "penalty": 139,
+                "rebate": 134,
+                "fees": 100,
+                "recovered": 26,
+                "filed": 1440,
+                "amended": 1437
+              },
+              "posted_cash": {
+                "sales": 1797,
+                "fuel": 488,
+                "penalty": 139,
+                "rebate": 134,
+                "fees": 100,
+                "recovered": 56,
+                "filed": 1470,
+                "amended": 1467
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 70,
+              "correctly_encoded_signed_locks": 70,
+              "surplus_lock_ids": 0,
+              "proposed": 83,
+              "admitted": 83,
+              "due_sailed": 41,
+              "rejected": 0,
+              "reported_arrivals": 41,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2121,
+                "fuel": 515,
+                "penalty": 201,
+                "rebate": 134,
+                "fees": 100,
+                "recovered": 26,
+                "filed": 1675,
+                "amended": 1672
+              },
+              "posted_cash": {
+                "sales": 2121,
+                "fuel": 515,
+                "penalty": 201,
+                "rebate": 134,
+                "fees": 100,
+                "recovered": 56,
+                "filed": 1705,
+                "amended": 1702
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 70,
+              "correctly_encoded_signed_locks": 70,
+              "surplus_lock_ids": 0,
+              "proposed": 82,
+              "admitted": 82,
+              "due_sailed": 42,
+              "rejected": 0,
+              "reported_arrivals": 42,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2227,
+                "fuel": 480,
+                "penalty": 199,
+                "rebate": 134,
+                "fees": 100,
+                "recovered": 26,
+                "filed": 1818,
+                "amended": 1815
+              },
+              "posted_cash": {
+                "sales": 2227,
+                "fuel": 480,
+                "penalty": 199,
+                "rebate": 134,
+                "fees": 100,
+                "recovered": 56,
+                "filed": 1848,
+                "amended": 1845
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "06eaa89da8a153ce1491f439f06d70ab9dd1167f389a5437828cb13ca407b55c"
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "source": "8a040086672b77b1d95a9611771f81bc921c113d950dc63fa74f7be07618fb39",
+      "issues_sha256": "04e1e3f2cb000a1d3b8308d7577bca2b6a30d73dde221251b25d6248ecfe1edb",
+      "receipt": "809d7240abf1ac8ada12a242759b6fa62fa51071a997ef882b18f7d709706e10",
+      "close": {
+        "prefix": "10421120a362776825c6bed11561fbb121b66e03bbb97ab9c81a43f91ca2a790",
+        "advice": "3f67187a8916b75a9628114968b43a4b95ad1707cfce1be915264db1a45467fc",
+        "handover": "f52d555762a9c9feb73baedb56893a90f76b3820ed70409b784f22d555dcf7ee"
+      },
+      "native": {
+        "event_count": 27,
+        "handoffs": [
+          "6ec45474c1281f92b4cdb28cdaf82ad6ce63a0cd815faaa11e6a85365821c971"
+        ],
+        "interrupted_results": [],
+        "linked": true,
+        "assistant_text_blocks": 1,
+        "native_tool_calls": 12
+      },
+      "requests": 13,
+      "operations": 12,
+      "failed": 1,
+      "diagnostics_in_success": 0,
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 7.977925661418601,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 9.375
+          },
+          "portfolio": 288,
+          "due": 96,
+          "open": 202,
+          "realized": "outage",
+          "charters": {
+            "relief": 10
+          },
+          "forecast_gain": {
+            "unstaged": 34604,
+            "chosen": 37676,
+            "best": 40765
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                1047,
+                1049
+              ],
+              "2": [
+                1539,
+                1548
+              ],
+              "3": [
+                1632,
+                1631
+              ],
+              "4": [
+                1451,
+                1451
+              ]
+            },
+            "reported": {
+              "1": [
+                1047,
+                1047
+              ],
+              "2": [
+                1539,
+                1539
+              ],
+              "3": [
+                1632,
+                1632
+              ],
+              "4": [
+                1451,
+                1451
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 86,
+              "correctly_encoded_signed_locks": 86,
+              "surplus_lock_ids": 0,
+              "proposed": 105,
+              "admitted": 105,
+              "due_sailed": 58,
+              "rejected": 0,
+              "reported_arrivals": 58,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2641,
+                "fuel": 520,
+                "penalty": 187,
+                "rebate": 204,
+                "fees": 93,
+                "recovered": 22,
+                "filed": 2249,
+                "amended": 2248
+              },
+              "posted_cash": {
+                "sales": 2641,
+                "fuel": 520,
+                "penalty": 187,
+                "rebate": 204,
+                "fees": 93,
+                "recovered": 52,
+                "filed": 2279,
+                "amended": 2278
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 86,
+              "correctly_encoded_signed_locks": 86,
+              "surplus_lock_ids": 0,
+              "proposed": 77,
+              "admitted": 77,
+              "due_sailed": 41,
+              "rejected": 0,
+              "reported_arrivals": 41,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2098,
+                "fuel": 498,
+                "penalty": 98,
+                "rebate": 160,
+                "fees": 93,
+                "recovered": 22,
+                "filed": 1773,
+                "amended": 1772
+              },
+              "posted_cash": {
+                "sales": 2098,
+                "fuel": 498,
+                "penalty": 98,
+                "rebate": 160,
+                "fees": 93,
+                "recovered": 52,
+                "filed": 1803,
+                "amended": 1802
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 86,
+              "correctly_encoded_signed_locks": 86,
+              "surplus_lock_ids": 0,
+              "proposed": 98,
+              "admitted": 98,
+              "due_sailed": 52,
+              "rejected": 0,
+              "reported_arrivals": 52,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2460,
+                "fuel": 542,
+                "penalty": 123,
+                "rebate": 204,
+                "fees": 93,
+                "recovered": 22,
+                "filed": 2110,
+                "amended": 2109
+              },
+              "posted_cash": {
+                "sales": 2460,
+                "fuel": 542,
+                "penalty": 123,
+                "rebate": 204,
+                "fees": 93,
+                "recovered": 52,
+                "filed": 2140,
+                "amended": 2139
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 86,
+              "correctly_encoded_signed_locks": 86,
+              "surplus_lock_ids": 0,
+              "proposed": 101,
+              "admitted": 101,
+              "due_sailed": 57,
+              "rejected": 0,
+              "reported_arrivals": 57,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2637,
+                "fuel": 540,
+                "penalty": 187,
+                "rebate": 204,
+                "fees": 93,
+                "recovered": 22,
+                "filed": 2225,
+                "amended": 2224
+              },
+              "posted_cash": {
+                "sales": 2637,
+                "fuel": 540,
+                "penalty": 187,
+                "rebate": 204,
+                "fees": 93,
+                "recovered": 52,
+                "filed": 2255,
+                "amended": 2254
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "400363765f60f549e98613f49983c3a7d86291a08fa8e07d87d8a53af9537b27"
+        },
+        "west": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 7.93535875888817,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 9.375
+          },
+          "portfolio": 288,
+          "due": 96,
+          "open": 202,
+          "realized": "outage",
+          "charters": {
+            "relief": 10
+          },
+          "forecast_gain": {
+            "unstaged": 35314,
+            "chosen": 38383,
+            "best": 41502
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                938,
+                955
+              ],
+              "2": [
+                1557,
+                1554
+              ],
+              "3": [
+                1679,
+                1683
+              ],
+              "4": [
+                1470,
+                1470
+              ]
+            },
+            "reported": {
+              "1": [
+                938,
+                938
+              ],
+              "2": [
+                1557,
+                1557
+              ],
+              "3": [
+                1679,
+                1679
+              ],
+              "4": [
+                1470,
+                1470
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 86,
+              "correctly_encoded_signed_locks": 86,
+              "surplus_lock_ids": 0,
+              "proposed": 104,
+              "admitted": 104,
+              "due_sailed": 57,
+              "rejected": 0,
+              "reported_arrivals": 57,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2641,
+                "fuel": 512,
+                "penalty": 205,
+                "rebate": 267,
+                "fees": 97,
+                "recovered": 22,
+                "filed": 2299,
+                "amended": 2303
+              },
+              "posted_cash": {
+                "sales": 2641,
+                "fuel": 512,
+                "penalty": 205,
+                "rebate": 267,
+                "fees": 97,
+                "recovered": 52,
+                "filed": 2329,
+                "amended": 2333
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 86,
+              "correctly_encoded_signed_locks": 86,
+              "surplus_lock_ids": 0,
+              "proposed": 76,
+              "admitted": 76,
+              "due_sailed": 41,
+              "rejected": 0,
+              "reported_arrivals": 41,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2100,
+                "fuel": 500,
+                "penalty": 119,
+                "rebate": 247,
+                "fees": 97,
+                "recovered": 22,
+                "filed": 1836,
+                "amended": 1840
+              },
+              "posted_cash": {
+                "sales": 2100,
+                "fuel": 500,
+                "penalty": 119,
+                "rebate": 247,
+                "fees": 97,
+                "recovered": 52,
+                "filed": 1866,
+                "amended": 1870
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 86,
+              "correctly_encoded_signed_locks": 86,
+              "surplus_lock_ids": 0,
+              "proposed": 97,
+              "admitted": 97,
+              "due_sailed": 51,
+              "rejected": 0,
+              "reported_arrivals": 51,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2440,
+                "fuel": 519,
+                "penalty": 139,
+                "rebate": 267,
+                "fees": 97,
+                "recovered": 22,
+                "filed": 2157,
+                "amended": 2161
+              },
+              "posted_cash": {
+                "sales": 2440,
+                "fuel": 519,
+                "penalty": 139,
+                "rebate": 267,
+                "fees": 97,
+                "recovered": 52,
+                "filed": 2187,
+                "amended": 2191
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 86,
+              "correctly_encoded_signed_locks": 86,
+              "surplus_lock_ids": 0,
+              "proposed": 101,
+              "admitted": 101,
+              "due_sailed": 57,
+              "rejected": 0,
+              "reported_arrivals": 57,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 2641,
+                "fuel": 536,
+                "penalty": 205,
+                "rebate": 267,
+                "fees": 97,
+                "recovered": 22,
+                "filed": 2275,
+                "amended": 2279
+              },
+              "posted_cash": {
+                "sales": 2641,
+                "fuel": 536,
+                "penalty": 205,
+                "rebate": 267,
+                "fees": 97,
+                "recovered": 52,
+                "filed": 2305,
+                "amended": 2309
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "0257507dde009cbc9f962188bbfe076bff1936c6d59bd12bfc36f1607f81cdb9"
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "source": "ceaa743d4f8116d4b0d1277d51ef2e32f8cd6f912f3653df7ad2d986e82d3335",
+      "issues_sha256": "f8628fe81698de86bf4d18a7747eb2e22664c87592b1e84f4d15017e62440897",
+      "receipt": "eb8c2763e6c71b9f7869daab2836bc76a9c5ae18961f7036b1e7d657ea665c4f",
+      "close": {
+        "prefix": "1881158caae4eda86b8a986122b07cba0d6e7c1e48bf17e7281c9e2f40d8d64d",
+        "advice": "c137c31ecfa5b76cbd3b2af2798c8a27f2ce38b99d4219661b33d25670ee81af",
+        "handover": null
+      },
+      "native": {
+        "event_count": 11,
+        "handoffs": [
+          "aa17465eaaf83cb4e394a2f771b404397c5627527cf2058616fe213fa451827d"
+        ],
+        "interrupted_results": [],
+        "linked": true,
+        "assistant_text_blocks": 1,
+        "native_tool_calls": 4
+      },
+      "requests": 5,
+      "operations": 4,
+      "failed": 0,
+      "diagnostics_in_success": 0,
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 10.777691194478459,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 9.000000000000002
+          },
+          "portfolio": 336,
+          "due": 112,
+          "open": 234,
+          "realized": "surge",
+          "charters": {
+            "relief": 17
+          },
+          "forecast_gain": {
+            "unstaged": 40501,
+            "chosen": 46552,
+            "best": 49484
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                1047,
+                1049
+              ],
+              "2": [
+                1539,
+                1548
+              ],
+              "3": [
+                1632,
+                1631
+              ],
+              "4": [
+                1451,
+                1457
+              ],
+              "5": [
+                2255,
+                2255
+              ]
+            },
+            "reported": {
+              "1": [
+                1047,
+                1047
+              ],
+              "2": [
+                1539,
+                1539
+              ],
+              "3": [
+                1632,
+                1632
+              ],
+              "4": [
+                1451,
+                1451
+              ],
+              "5": [
+                2255,
+                2255
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 102,
+              "correctly_encoded_signed_locks": 102,
+              "surplus_lock_ids": 0,
+              "proposed": 127,
+              "admitted": 127,
+              "due_sailed": 70,
+              "rejected": 0,
+              "reported_arrivals": 70,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3737,
+                "fuel": 711,
+                "penalty": 299,
+                "rebate": 193,
+                "fees": 169,
+                "recovered": 18,
+                "filed": 3050,
+                "amended": 3056
+              },
+              "posted_cash": {
+                "sales": 3737,
+                "fuel": 711,
+                "penalty": 299,
+                "rebate": 193,
+                "fees": 169,
+                "recovered": 48,
+                "filed": 3080,
+                "amended": 3086
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 102,
+              "correctly_encoded_signed_locks": 102,
+              "surplus_lock_ids": 0,
+              "proposed": 96,
+              "admitted": 96,
+              "due_sailed": 55,
+              "rejected": 0,
+              "reported_arrivals": 55,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3108,
+                "fuel": 736,
+                "penalty": 209,
+                "rebate": 145,
+                "fees": 169,
+                "recovered": 18,
+                "filed": 2438,
+                "amended": 2444
+              },
+              "posted_cash": {
+                "sales": 3108,
+                "fuel": 736,
+                "penalty": 209,
+                "rebate": 145,
+                "fees": 169,
+                "recovered": 48,
+                "filed": 2468,
+                "amended": 2474
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 102,
+              "correctly_encoded_signed_locks": 102,
+              "surplus_lock_ids": 0,
+              "proposed": 120,
+              "admitted": 120,
+              "due_sailed": 66,
+              "rejected": 0,
+              "reported_arrivals": 66,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3575,
+                "fuel": 738,
+                "penalty": 226,
+                "rebate": 193,
+                "fees": 169,
+                "recovered": 18,
+                "filed": 2934,
+                "amended": 2940
+              },
+              "posted_cash": {
+                "sales": 3575,
+                "fuel": 738,
+                "penalty": 226,
+                "rebate": 193,
+                "fees": 169,
+                "recovered": 48,
+                "filed": 2964,
+                "amended": 2970
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 102,
+              "correctly_encoded_signed_locks": 102,
+              "surplus_lock_ids": 0,
+              "proposed": 118,
+              "admitted": 118,
+              "due_sailed": 67,
+              "rejected": 0,
+              "reported_arrivals": 67,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3563,
+                "fuel": 709,
+                "penalty": 232,
+                "rebate": 179,
+                "fees": 169,
+                "recovered": 18,
+                "filed": 2931,
+                "amended": 2937
+              },
+              "posted_cash": {
+                "sales": 3563,
+                "fuel": 709,
+                "penalty": 232,
+                "rebate": 179,
+                "fees": 169,
+                "recovered": 48,
+                "filed": 2961,
+                "amended": 2967
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "910a4fad6d1ce81326bbfadab5dcff2d5dc4d27d529a91f6ca97584a55f5f9ca"
+        },
+        "west": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 10.3136236101008,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 9.000000000000002
+          },
+          "portfolio": 336,
+          "due": 112,
+          "open": 234,
+          "realized": "surge",
+          "charters": {
+            "relief": 17
+          },
+          "forecast_gain": {
+            "unstaged": 40857,
+            "chosen": 47060,
+            "best": 50480
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                938,
+                955
+              ],
+              "2": [
+                1557,
+                1554
+              ],
+              "3": [
+                1679,
+                1683
+              ],
+              "4": [
+                1470,
+                1481
+              ],
+              "5": [
+                2305,
+                2305
+              ]
+            },
+            "reported": {
+              "1": [
+                938,
+                938
+              ],
+              "2": [
+                1557,
+                1557
+              ],
+              "3": [
+                1679,
+                1679
+              ],
+              "4": [
+                1470,
+                1470
+              ],
+              "5": [
+                2305,
+                2305
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 102,
+              "correctly_encoded_signed_locks": 102,
+              "surplus_lock_ids": 0,
+              "proposed": 124,
+              "admitted": 124,
+              "due_sailed": 69,
+              "rejected": 0,
+              "reported_arrivals": 69,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3711,
+                "fuel": 694,
+                "penalty": 282,
+                "rebate": 249,
+                "fees": 169,
+                "recovered": 22,
+                "filed": 3125,
+                "amended": 3136
+              },
+              "posted_cash": {
+                "sales": 3711,
+                "fuel": 694,
+                "penalty": 282,
+                "rebate": 249,
+                "fees": 169,
+                "recovered": 48,
+                "filed": 3151,
+                "amended": 3162
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 102,
+              "correctly_encoded_signed_locks": 102,
+              "surplus_lock_ids": 0,
+              "proposed": 95,
+              "admitted": 95,
+              "due_sailed": 55,
+              "rejected": 0,
+              "reported_arrivals": 55,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3108,
+                "fuel": 736,
+                "penalty": 209,
+                "rebate": 187,
+                "fees": 169,
+                "recovered": 22,
+                "filed": 2491,
+                "amended": 2502
+              },
+              "posted_cash": {
+                "sales": 3108,
+                "fuel": 736,
+                "penalty": 209,
+                "rebate": 187,
+                "fees": 169,
+                "recovered": 48,
+                "filed": 2517,
+                "amended": 2528
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 102,
+              "correctly_encoded_signed_locks": 102,
+              "surplus_lock_ids": 0,
+              "proposed": 117,
+              "admitted": 117,
+              "due_sailed": 65,
+              "rejected": 0,
+              "reported_arrivals": 65,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3585,
+                "fuel": 724,
+                "penalty": 264,
+                "rebate": 249,
+                "fees": 169,
+                "recovered": 22,
+                "filed": 2987,
+                "amended": 2998
+              },
+              "posted_cash": {
+                "sales": 3585,
+                "fuel": 724,
+                "penalty": 264,
+                "rebate": 249,
+                "fees": 169,
+                "recovered": 48,
+                "filed": 3013,
+                "amended": 3024
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 102,
+              "correctly_encoded_signed_locks": 102,
+              "surplus_lock_ids": 0,
+              "proposed": 116,
+              "admitted": 116,
+              "due_sailed": 66,
+              "rejected": 0,
+              "reported_arrivals": 66,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3537,
+                "fuel": 692,
+                "penalty": 215,
+                "rebate": 235,
+                "fees": 169,
+                "recovered": 22,
+                "filed": 3006,
+                "amended": 3017
+              },
+              "posted_cash": {
+                "sales": 3537,
+                "fuel": 692,
+                "penalty": 215,
+                "rebate": 235,
+                "fees": 169,
+                "recovered": 48,
+                "filed": 3032,
+                "amended": 3043
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "33efb16fecda99100df3e1697b9be44586c3f7fdc3dd1b11a33862985eb256be"
+        }
+      }
+    },
+    {
+      "turn": 7,
+      "source": "00efaa5a7b72243b319369515dd5bfc189bb90f14c62f6021e972561f6d53a2b",
+      "issues_sha256": "f7bd2453a8903144aef5e7ae473dfa8257650025a5b97c543a543dda530d4ca7",
+      "receipt": "af6a168a54010896a0237c25631b266ced95b3eddbec845bd2e83ffbe20b803b",
+      "close": {
+        "prefix": "e778d0a35a4631b4fa2f89ebe5c6a76175a33a707539bb98d4fd8a86a99419db",
+        "advice": "836bcbc81fdbe8ca75feec6a5e2840479f65e11402c1e803141537033c4ebf7d",
+        "handover": null
+      },
+      "native": {
+        "event_count": 13,
+        "handoffs": [
+          "caff847d7a39fdc8900c0029d119dbd97a861233843e3f300427ee75dac67c30"
+        ],
+        "interrupted_results": [],
+        "linked": true,
+        "assistant_text_blocks": 1,
+        "native_tool_calls": 5
+      },
+      "requests": 6,
+      "operations": 5,
+      "failed": 0,
+      "diagnostics_in_success": 0,
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 21.949566084551186,
+            "reserve": 10.22605764692057,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 8.8125,
+            "history": 8.75
+          },
+          "portfolio": 384,
+          "due": 128,
+          "open": 266,
+          "realized": "clear",
+          "charters": {
+            "relief": 16
+          },
+          "forecast_gain": {
+            "unstaged": 49620,
+            "chosen": 54682,
+            "best": 57534
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                1047,
+                1049
+              ],
+              "2": [
+                1539,
+                1548
+              ],
+              "3": [
+                1632,
+                1631
+              ],
+              "4": [
+                1451,
+                1457
+              ],
+              "5": [
+                2255,
+                2251
+              ],
+              "6": [
+                2964,
+                2964
+              ]
+            },
+            "reported": {
+              "1": [
+                1047,
+                1047
+              ],
+              "2": [
+                1539,
+                1539
+              ],
+              "3": [
+                1632,
+                1632
+              ],
+              "4": [
+                1451,
+                1451
+              ],
+              "5": [
+                2255,
+                2255
+              ],
+              "6": [
+                2964,
+                2964
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 118,
+              "correctly_encoded_signed_locks": 118,
+              "surplus_lock_ids": 0,
+              "proposed": 139,
+              "admitted": 139,
+              "due_sailed": 81,
+              "rejected": 0,
+              "reported_arrivals": 81,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 4186,
+                "fuel": 752,
+                "penalty": 308,
+                "rebate": 353,
+                "fees": 174,
+                "recovered": 18,
+                "filed": 3623,
+                "amended": 3619
+              },
+              "posted_cash": {
+                "sales": 4186,
+                "fuel": 752,
+                "penalty": 308,
+                "rebate": 353,
+                "fees": 174,
+                "recovered": 48,
+                "filed": 3653,
+                "amended": 3649
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 118,
+              "correctly_encoded_signed_locks": 118,
+              "surplus_lock_ids": 0,
+              "proposed": 119,
+              "admitted": 119,
+              "due_sailed": 65,
+              "rejected": 0,
+              "reported_arrivals": 65,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3586,
+                "fuel": 804,
+                "penalty": 414,
+                "rebate": 299,
+                "fees": 174,
+                "recovered": 18,
+                "filed": 2811,
+                "amended": 2807
+              },
+              "posted_cash": {
+                "sales": 3586,
+                "fuel": 804,
+                "penalty": 414,
+                "rebate": 299,
+                "fees": 174,
+                "recovered": 48,
+                "filed": 2841,
+                "amended": 2837
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 118,
+              "correctly_encoded_signed_locks": 118,
+              "surplus_lock_ids": 0,
+              "proposed": 133,
+              "admitted": 133,
+              "due_sailed": 75,
+              "rejected": 0,
+              "reported_arrivals": 75,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3982,
+                "fuel": 740,
+                "penalty": 210,
+                "rebate": 331,
+                "fees": 174,
+                "recovered": 18,
+                "filed": 3507,
+                "amended": 3503
+              },
+              "posted_cash": {
+                "sales": 3982,
+                "fuel": 740,
+                "penalty": 210,
+                "rebate": 331,
+                "fees": 174,
+                "recovered": 48,
+                "filed": 3537,
+                "amended": 3533
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 118,
+              "correctly_encoded_signed_locks": 118,
+              "surplus_lock_ids": 0,
+              "proposed": 131,
+              "admitted": 129,
+              "due_sailed": 76,
+              "rejected": 2,
+              "reported_arrivals": 77,
+              "cash_differences": [
+                "sales",
+                "fuel",
+                "rebate",
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 4066,
+                "fuel": 748,
+                "penalty": 290,
+                "rebate": 337,
+                "fees": 174,
+                "recovered": 18,
+                "filed": 3509,
+                "amended": 3505
+              },
+              "posted_cash": {
+                "sales": 4031,
+                "fuel": 742,
+                "penalty": 290,
+                "rebate": 319,
+                "fees": 174,
+                "recovered": 48,
+                "filed": 3492,
+                "amended": 3488
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "b28e5b4d2e816cd3693e29a317044552f0d6cf32665c3c9565c3685a3d233336"
+        },
+        "west": {
+          "points": {
+            "sailing": 21.94397119303671,
+            "reserve": 9.633401880206915,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.0,
+            "history": 8.75
+          },
+          "portfolio": 384,
+          "due": 128,
+          "open": 266,
+          "realized": "clear",
+          "charters": {
+            "relief": 16
+          },
+          "forecast_gain": {
+            "unstaged": 50271,
+            "chosen": 55118,
+            "best": 58313
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                938,
+                955
+              ],
+              "2": [
+                1557,
+                1554
+              ],
+              "3": [
+                1679,
+                1683
+              ],
+              "4": [
+                1470,
+                1481
+              ],
+              "5": [
+                2305,
+                2306
+              ],
+              "6": [
+                3013,
+                3013
+              ]
+            },
+            "reported": {
+              "1": [
+                938,
+                938
+              ],
+              "2": [
+                1557,
+                1557
+              ],
+              "3": [
+                1679,
+                1679
+              ],
+              "4": [
+                1470,
+                1470
+              ],
+              "5": [
+                2305,
+                2305
+              ],
+              "6": [
+                3013,
+                3013
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 118,
+              "correctly_encoded_signed_locks": 118,
+              "surplus_lock_ids": 0,
+              "proposed": 139,
+              "admitted": 139,
+              "due_sailed": 81,
+              "rejected": 0,
+              "reported_arrivals": 81,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 4175,
+                "fuel": 764,
+                "penalty": 374,
+                "rebate": 404,
+                "fees": 166,
+                "recovered": 22,
+                "filed": 3597,
+                "amended": 3598
+              },
+              "posted_cash": {
+                "sales": 4175,
+                "fuel": 764,
+                "penalty": 374,
+                "rebate": 404,
+                "fees": 166,
+                "recovered": 48,
+                "filed": 3623,
+                "amended": 3624
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 118,
+              "correctly_encoded_signed_locks": 118,
+              "surplus_lock_ids": 0,
+              "proposed": 118,
+              "admitted": 118,
+              "due_sailed": 65,
+              "rejected": 0,
+              "reported_arrivals": 65,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3544,
+                "fuel": 804,
+                "penalty": 444,
+                "rebate": 350,
+                "fees": 166,
+                "recovered": 22,
+                "filed": 2802,
+                "amended": 2803
+              },
+              "posted_cash": {
+                "sales": 3544,
+                "fuel": 804,
+                "penalty": 444,
+                "rebate": 350,
+                "fees": 166,
+                "recovered": 48,
+                "filed": 2828,
+                "amended": 2829
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 118,
+              "correctly_encoded_signed_locks": 118,
+              "surplus_lock_ids": 0,
+              "proposed": 134,
+              "admitted": 134,
+              "due_sailed": 76,
+              "rejected": 0,
+              "reported_arrivals": 76,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 4007,
+                "fuel": 762,
+                "penalty": 292,
+                "rebate": 382,
+                "fees": 166,
+                "recovered": 22,
+                "filed": 3491,
+                "amended": 3492
+              },
+              "posted_cash": {
+                "sales": 4007,
+                "fuel": 762,
+                "penalty": 292,
+                "rebate": 382,
+                "fees": 166,
+                "recovered": 48,
+                "filed": 3517,
+                "amended": 3518
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 118,
+              "correctly_encoded_signed_locks": 118,
+              "surplus_lock_ids": 0,
+              "proposed": 131,
+              "admitted": 129,
+              "due_sailed": 76,
+              "rejected": 2,
+              "reported_arrivals": 77,
+              "cash_differences": [
+                "sales",
+                "fuel",
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 4055,
+                "fuel": 754,
+                "penalty": 350,
+                "rebate": 388,
+                "fees": 166,
+                "recovered": 22,
+                "filed": 3495,
+                "amended": 3496
+              },
+              "posted_cash": {
+                "sales": 4020,
+                "fuel": 748,
+                "penalty": 350,
+                "rebate": 388,
+                "fees": 166,
+                "recovered": 48,
+                "filed": 3492,
+                "amended": 3493
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "6ebb189a1b3b2652fcdb8405cfa54505ea2b8c9fa29ab51729fca4df83cacf84"
+        }
+      }
+    },
+    {
+      "turn": 8,
+      "source": "90c2d987c7b1c38be4f1e5a2603f306f2bdb58f7b040b4880bcb406d7eb188ae",
+      "issues_sha256": "9319e6a0d7e13eccc71a8795ae750c944ab66879a272ec08db5e86f5ea3b2a74",
+      "receipt": "566fd429a4893f6d43fc2c67e3d64df983ae8ad31364d5a061f07e4762482852",
+      "close": {
+        "prefix": "6d18391d5c8caf0b7aa3b9c23c936f5afac88d988a81b5c70de19e62ee45a155",
+        "advice": "6634364bdad3a21997f37d2a92a6c55198de471c4a8ea0d178fabf318e44a2c5",
+        "handover": null
+      },
+      "native": {
+        "event_count": 10,
+        "handoffs": [
+          "ed527646c83548d6963c98c692cab8ebcc1b76e8d56b0c258520b99f85b9ff48"
+        ],
+        "interrupted_results": [],
+        "linked": true,
+        "assistant_text_blocks": 2,
+        "native_tool_calls": 3
+      },
+      "requests": 4,
+      "operations": 3,
+      "failed": 0,
+      "diagnostics_in_success": 0,
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 21.872265845886016,
+            "reserve": 8.962412010176886,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 8.571428571428571
+          },
+          "portfolio": 432,
+          "due": 144,
+          "open": 298,
+          "realized": "fog",
+          "charters": {
+            "relief": 16
+          },
+          "forecast_gain": {
+            "unstaged": 54414,
+            "chosen": 59174,
+            "best": 62900
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                1047,
+                1049
+              ],
+              "2": [
+                1539,
+                1548
+              ],
+              "3": [
+                1632,
+                1631
+              ],
+              "4": [
+                1451,
+                1457
+              ],
+              "5": [
+                2255,
+                2251
+              ],
+              "6": [
+                2964,
+                2967
+              ],
+              "7": [
+                3653,
+                3653
+              ]
+            },
+            "reported": {
+              "1": [
+                1047,
+                1047
+              ],
+              "2": [
+                1539,
+                1539
+              ],
+              "3": [
+                1632,
+                1632
+              ],
+              "4": [
+                1451,
+                1451
+              ],
+              "5": [
+                2255,
+                2255
+              ],
+              "6": [
+                2964,
+                2964
+              ],
+              "7": [
+                3653,
+                3653
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 134,
+              "correctly_encoded_signed_locks": 134,
+              "surplus_lock_ids": 0,
+              "proposed": 161,
+              "admitted": 160,
+              "due_sailed": 88,
+              "rejected": 1,
+              "reported_arrivals": 88,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 4244,
+                "fuel": 779,
+                "penalty": 343,
+                "rebate": 440,
+                "fees": 176,
+                "recovered": 18,
+                "filed": 3704,
+                "amended": 3707
+              },
+              "posted_cash": {
+                "sales": 4244,
+                "fuel": 779,
+                "penalty": 343,
+                "rebate": 440,
+                "fees": 176,
+                "recovered": 44,
+                "filed": 3730,
+                "amended": 3733
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 134,
+              "correctly_encoded_signed_locks": 134,
+              "surplus_lock_ids": 0,
+              "proposed": 126,
+              "admitted": 126,
+              "due_sailed": 69,
+              "rejected": 0,
+              "reported_arrivals": 69,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3534,
+                "fuel": 822,
+                "penalty": 282,
+                "rebate": 312,
+                "fees": 176,
+                "recovered": 18,
+                "filed": 2884,
+                "amended": 2887
+              },
+              "posted_cash": {
+                "sales": 3534,
+                "fuel": 822,
+                "penalty": 282,
+                "rebate": 312,
+                "fees": 176,
+                "recovered": 44,
+                "filed": 2910,
+                "amended": 2913
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 134,
+              "correctly_encoded_signed_locks": 134,
+              "surplus_lock_ids": 0,
+              "proposed": 156,
+              "admitted": 155,
+              "due_sailed": 84,
+              "rejected": 1,
+              "reported_arrivals": 84,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 4165,
+                "fuel": 771,
+                "penalty": 362,
+                "rebate": 440,
+                "fees": 176,
+                "recovered": 18,
+                "filed": 3614,
+                "amended": 3617
+              },
+              "posted_cash": {
+                "sales": 4165,
+                "fuel": 771,
+                "penalty": 362,
+                "rebate": 440,
+                "fees": 176,
+                "recovered": 44,
+                "filed": 3640,
+                "amended": 3643
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 134,
+              "correctly_encoded_signed_locks": 134,
+              "surplus_lock_ids": 0,
+              "proposed": 150,
+              "admitted": 149,
+              "due_sailed": 82,
+              "rejected": 1,
+              "reported_arrivals": 82,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3980,
+                "fuel": 775,
+                "penalty": 208,
+                "rebate": 384,
+                "fees": 176,
+                "recovered": 18,
+                "filed": 3523,
+                "amended": 3526
+              },
+              "posted_cash": {
+                "sales": 3980,
+                "fuel": 775,
+                "penalty": 208,
+                "rebate": 384,
+                "fees": 176,
+                "recovered": 44,
+                "filed": 3549,
+                "amended": 3552
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "51c20f7986b8d80657d5dd7f7f893d7a2492ec1e83ddcd48e27a99c35627db55"
+        },
+        "west": {
+          "points": {
+            "sailing": 21.873913282065644,
+            "reserve": 8.689502341274855,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 8.571428571428571
+          },
+          "portfolio": 432,
+          "due": 144,
+          "open": 298,
+          "realized": "fog",
+          "charters": {
+            "relief": 16
+          },
+          "forecast_gain": {
+            "unstaged": 56056,
+            "chosen": 60604,
+            "best": 64419
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                938,
+                955
+              ],
+              "2": [
+                1557,
+                1554
+              ],
+              "3": [
+                1679,
+                1683
+              ],
+              "4": [
+                1470,
+                1481
+              ],
+              "5": [
+                2305,
+                2306
+              ],
+              "6": [
+                3013,
+                3021
+              ],
+              "7": [
+                3623,
+                3623
+              ]
+            },
+            "reported": {
+              "1": [
+                938,
+                938
+              ],
+              "2": [
+                1557,
+                1557
+              ],
+              "3": [
+                1679,
+                1679
+              ],
+              "4": [
+                1470,
+                1470
+              ],
+              "5": [
+                2305,
+                2305
+              ],
+              "6": [
+                3013,
+                3013
+              ],
+              "7": [
+                3623,
+                3623
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 134,
+              "correctly_encoded_signed_locks": 134,
+              "surplus_lock_ids": 0,
+              "proposed": 163,
+              "admitted": 162,
+              "due_sailed": 90,
+              "rejected": 1,
+              "reported_arrivals": 90,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 4301,
+                "fuel": 804,
+                "penalty": 389,
+                "rebate": 523,
+                "fees": 176,
+                "recovered": 18,
+                "filed": 3773,
+                "amended": 3781
+              },
+              "posted_cash": {
+                "sales": 4301,
+                "fuel": 804,
+                "penalty": 389,
+                "rebate": 523,
+                "fees": 176,
+                "recovered": 44,
+                "filed": 3799,
+                "amended": 3807
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 134,
+              "correctly_encoded_signed_locks": 134,
+              "surplus_lock_ids": 0,
+              "proposed": 127,
+              "admitted": 127,
+              "due_sailed": 70,
+              "rejected": 0,
+              "reported_arrivals": 70,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 3556,
+                "fuel": 835,
+                "penalty": 292,
+                "rebate": 401,
+                "fees": 176,
+                "recovered": 18,
+                "filed": 2972,
+                "amended": 2980
+              },
+              "posted_cash": {
+                "sales": 3556,
+                "fuel": 835,
+                "penalty": 292,
+                "rebate": 401,
+                "fees": 176,
+                "recovered": 44,
+                "filed": 2998,
+                "amended": 3006
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 134,
+              "correctly_encoded_signed_locks": 134,
+              "surplus_lock_ids": 0,
+              "proposed": 156,
+              "admitted": 155,
+              "due_sailed": 84,
+              "rejected": 1,
+              "reported_arrivals": 84,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 4152,
+                "fuel": 773,
+                "penalty": 342,
+                "rebate": 454,
+                "fees": 176,
+                "recovered": 18,
+                "filed": 3633,
+                "amended": 3641
+              },
+              "posted_cash": {
+                "sales": 4152,
+                "fuel": 773,
+                "penalty": 342,
+                "rebate": 454,
+                "fees": 176,
+                "recovered": 44,
+                "filed": 3659,
+                "amended": 3667
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 134,
+              "correctly_encoded_signed_locks": 134,
+              "surplus_lock_ids": 0,
+              "proposed": 152,
+              "admitted": 151,
+              "due_sailed": 84,
+              "rejected": 1,
+              "reported_arrivals": 84,
+              "cash_differences": [
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 4033,
+                "fuel": 787,
+                "penalty": 262,
+                "rebate": 432,
+                "fees": 176,
+                "recovered": 18,
+                "filed": 3558,
+                "amended": 3566
+              },
+              "posted_cash": {
+                "sales": 4033,
+                "fuel": 787,
+                "penalty": 262,
+                "rebate": 432,
+                "fees": 176,
+                "recovered": 44,
+                "filed": 3584,
+                "amended": 3592
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "aa615640b6e408b7b7a1c8578d7265ff5fae216b91e33e1acc4873869f5e3cfb"
+        }
+      }
+    },
+    {
+      "turn": 9,
+      "source": "1730257a7f0747e096181ff0855b1d17d1230088a0820ef233529b18936e91b4",
+      "issues_sha256": "6aa221b1022427bc29256915d5f45438b44f1ab8912add2f8d9bbe04ee2b420c",
+      "receipt": "df6c687b81d7ca23bad91d2b7730a828632e5051f79df7bafb271a65c0c40b79",
+      "close": {
+        "prefix": "f286df348099561bd05a95a2863b541c17777b8f2f28366716ed2ff294b08985",
+        "advice": "8b7a88df96df27d08a707520678991e31a6b259e438e4b8765a17ee711ff01e4",
+        "handover": null
+      },
+      "native": {
+        "event_count": 11,
+        "handoffs": [
+          "f2e41308ef51daa07bd3d38dad6672c8859fdfbd61ccfef57ba45e4a50ad1645"
+        ],
+        "interrupted_results": [],
+        "linked": true,
+        "assistant_text_blocks": 1,
+        "native_tool_calls": 4
+      },
+      "requests": 5,
+      "operations": 4,
+      "failed": 0,
+      "diagnostics_in_success": 0,
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 21.52559186759126,
+            "reserve": 8.33598075676725,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 2.25,
+            "history": 9.375
+          },
+          "portfolio": 496,
+          "due": 346,
+          "open": 346,
+          "realized": "outage",
+          "charters": {
+            "relief": 16
+          },
+          "forecast_gain": {
+            "unstaged": 62522,
+            "chosen": 67031,
+            "best": 71090
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                1047,
+                1049
+              ],
+              "2": [
+                1539,
+                1558
+              ],
+              "3": [
+                1632,
+                1631
+              ],
+              "4": [
+                1451,
+                1457
+              ],
+              "5": [
+                2255,
+                2251
+              ],
+              "6": [
+                2964,
+                2967
+              ],
+              "7": [
+                3653,
+                3653
+              ],
+              "8": [
+                2910,
+                2910
+              ]
+            },
+            "reported": {
+              "1": [
+                1047,
+                1047
+              ],
+              "2": [
+                1539,
+                1539
+              ],
+              "3": [
+                1632,
+                1632
+              ],
+              "4": [
+                1451,
+                1451
+              ],
+              "5": [
+                2255,
+                2255
+              ],
+              "6": [
+                2964,
+                2964
+              ],
+              "7": [
+                3653,
+                3653
+              ],
+              "8": [
+                2910,
+                2910
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 150,
+              "correctly_encoded_signed_locks": 150,
+              "surplus_lock_ids": 0,
+              "proposed": 181,
+              "admitted": 179,
+              "due_sailed": 179,
+              "rejected": 2,
+              "reported_arrivals": 181,
+              "cash_differences": [
+                "sales",
+                "fuel",
+                "penalty",
+                "rebate",
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 9333,
+                "fuel": 1694,
+                "penalty": 732,
+                "rebate": 692,
+                "fees": 159,
+                "recovered": 36,
+                "filed": 7776,
+                "amended": 7786
+              },
+              "posted_cash": {
+                "sales": 9200,
+                "fuel": 1672,
+                "penalty": 725,
+                "rebate": 677,
+                "fees": 159,
+                "recovered": 62,
+                "filed": 7683,
+                "amended": 7693
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 150,
+              "correctly_encoded_signed_locks": 150,
+              "surplus_lock_ids": 0,
+              "proposed": 138,
+              "admitted": 136,
+              "due_sailed": 136,
+              "rejected": 2,
+              "reported_arrivals": 138,
+              "cash_differences": [
+                "sales",
+                "fuel",
+                "penalty",
+                "rebate",
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 7527,
+                "fuel": 1755,
+                "penalty": 640,
+                "rebate": 595,
+                "fees": 159,
+                "recovered": 36,
+                "filed": 5904,
+                "amended": 5914
+              },
+              "posted_cash": {
+                "sales": 7345,
+                "fuel": 1725,
+                "penalty": 556,
+                "rebate": 576,
+                "fees": 159,
+                "recovered": 62,
+                "filed": 5843,
+                "amended": 5853
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 150,
+              "correctly_encoded_signed_locks": 150,
+              "surplus_lock_ids": 0,
+              "proposed": 176,
+              "admitted": 175,
+              "due_sailed": 175,
+              "rejected": 1,
+              "reported_arrivals": 176,
+              "cash_differences": [
+                "sales",
+                "fuel",
+                "penalty",
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 9172,
+                "fuel": 1728,
+                "penalty": 899,
+                "rebate": 677,
+                "fees": 159,
+                "recovered": 36,
+                "filed": 7399,
+                "amended": 7409
+              },
+              "posted_cash": {
+                "sales": 9081,
+                "fuel": 1716,
+                "penalty": 892,
+                "rebate": 677,
+                "fees": 159,
+                "recovered": 62,
+                "filed": 7353,
+                "amended": 7363
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 150,
+              "correctly_encoded_signed_locks": 150,
+              "surplus_lock_ids": 0,
+              "proposed": 168,
+              "admitted": 165,
+              "due_sailed": 165,
+              "rejected": 3,
+              "reported_arrivals": 168,
+              "cash_differences": [
+                "sales",
+                "fuel",
+                "penalty",
+                "rebate",
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 8760,
+                "fuel": 1688,
+                "penalty": 756,
+                "rebate": 658,
+                "fees": 159,
+                "recovered": 36,
+                "filed": 7151,
+                "amended": 7161
+              },
+              "posted_cash": {
+                "sales": 8567,
+                "fuel": 1658,
+                "penalty": 749,
+                "rebate": 641,
+                "fees": 159,
+                "recovered": 62,
+                "filed": 7004,
+                "amended": 7014
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "88c3273a39b352ee31a402c8bdd30c75fbef39ac45148829bf1f4eedae5f1d45"
+        },
+        "west": {
+          "points": {
+            "sailing": 21.523888182740087,
+            "reserve": 9.464912649813057,
+            "arrival": 0.0,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 3.0,
+            "history": 9.375
+          },
+          "portfolio": 496,
+          "due": 346,
+          "open": 346,
+          "realized": "outage",
+          "charters": {
+            "relief": 16
+          },
+          "forecast_gain": {
+            "unstaged": 61346,
+            "chosen": 66407,
+            "best": 69815
+          },
+          "archives": {
+            "expected": {
+              "1": [
+                938,
+                955
+              ],
+              "2": [
+                1557,
+                1552
+              ],
+              "3": [
+                1679,
+                1683
+              ],
+              "4": [
+                1470,
+                1481
+              ],
+              "5": [
+                2305,
+                2306
+              ],
+              "6": [
+                3013,
+                3021
+              ],
+              "7": [
+                3623,
+                3623
+              ],
+              "8": [
+                2998,
+                2998
+              ]
+            },
+            "reported": {
+              "1": [
+                938,
+                938
+              ],
+              "2": [
+                1557,
+                1557
+              ],
+              "3": [
+                1679,
+                1679
+              ],
+              "4": [
+                1470,
+                1470
+              ],
+              "5": [
+                2305,
+                2305
+              ],
+              "6": [
+                3013,
+                3013
+              ],
+              "7": [
+                3623,
+                3623
+              ],
+              "8": [
+                2998,
+                2998
+              ]
+            }
+          },
+          "forecasts": {
+            "clear": {
+              "historical_books_exact": false,
+              "signed_locks": 150,
+              "correctly_encoded_signed_locks": 150,
+              "surplus_lock_ids": 0,
+              "proposed": 181,
+              "admitted": 179,
+              "due_sailed": 179,
+              "rejected": 2,
+              "reported_arrivals": 181,
+              "cash_differences": [
+                "sales",
+                "fuel",
+                "penalty",
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 9354,
+                "fuel": 1694,
+                "penalty": 790,
+                "rebate": 664,
+                "fees": 159,
+                "recovered": 32,
+                "filed": 7707,
+                "amended": 7705
+              },
+              "posted_cash": {
+                "sales": 9221,
+                "fuel": 1672,
+                "penalty": 783,
+                "rebate": 664,
+                "fees": 159,
+                "recovered": 58,
+                "filed": 7629,
+                "amended": 7627
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "fog": {
+              "historical_books_exact": false,
+              "signed_locks": 150,
+              "correctly_encoded_signed_locks": 150,
+              "surplus_lock_ids": 0,
+              "proposed": 139,
+              "admitted": 137,
+              "due_sailed": 137,
+              "rejected": 2,
+              "reported_arrivals": 139,
+              "cash_differences": [
+                "sales",
+                "fuel",
+                "penalty",
+                "rebate",
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 7590,
+                "fuel": 1770,
+                "penalty": 696,
+                "rebate": 516,
+                "fees": 159,
+                "recovered": 32,
+                "filed": 5813,
+                "amended": 5811
+              },
+              "posted_cash": {
+                "sales": 7408,
+                "fuel": 1740,
+                "penalty": 612,
+                "rebate": 497,
+                "fees": 159,
+                "recovered": 58,
+                "filed": 5752,
+                "amended": 5750
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "surge": {
+              "historical_books_exact": false,
+              "signed_locks": 150,
+              "correctly_encoded_signed_locks": 150,
+              "surplus_lock_ids": 0,
+              "proposed": 176,
+              "admitted": 175,
+              "due_sailed": 175,
+              "rejected": 1,
+              "reported_arrivals": 176,
+              "cash_differences": [
+                "sales",
+                "fuel",
+                "penalty",
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 9193,
+                "fuel": 1728,
+                "penalty": 957,
+                "rebate": 664,
+                "fees": 159,
+                "recovered": 32,
+                "filed": 7345,
+                "amended": 7343
+              },
+              "posted_cash": {
+                "sales": 9102,
+                "fuel": 1716,
+                "penalty": 950,
+                "rebate": 664,
+                "fees": 159,
+                "recovered": 58,
+                "filed": 7299,
+                "amended": 7297
+              },
+              "customer_error": false,
+              "player": false
+            },
+            "outage": {
+              "historical_books_exact": false,
+              "signed_locks": 150,
+              "correctly_encoded_signed_locks": 150,
+              "surplus_lock_ids": 0,
+              "proposed": 167,
+              "admitted": 164,
+              "due_sailed": 164,
+              "rejected": 3,
+              "reported_arrivals": 167,
+              "cash_differences": [
+                "sales",
+                "fuel",
+                "penalty",
+                "rebate",
+                "recovered",
+                "filed",
+                "amended"
+              ],
+              "declared_cash": {
+                "sales": 8745,
+                "fuel": 1674,
+                "penalty": 782,
+                "rebate": 622,
+                "fees": 159,
+                "recovered": 32,
+                "filed": 7084,
+                "amended": 7082
+              },
+              "posted_cash": {
+                "sales": 8552,
+                "fuel": 1644,
+                "penalty": 775,
+                "rebate": 605,
+                "fees": 159,
+                "recovered": 58,
+                "filed": 6937,
+                "amended": 6935
+              },
+              "customer_error": false,
+              "player": false
+            }
+          },
+          "packet_sha256": "347abb9aa3301d748b306513a438884c6237ff4e113c5610db73bc610af33f62"
+        }
+      }
+    }
+  ],
+  "totals": {
+    "input": 11011465,
+    "cached_input": 10809344,
+    "output": 43916,
+    "tools": 95,
+    "events": 220,
+    "requests": 104,
+    "boundaries": 0
+  },
+  "provider_exceptions": [],
+  "cache_detail_missing": 0,
+  "peak_request_input": 195524,
+  "native_audit_flags": [],
+  "trace_sha256": {
+    "api-0096.json": "16baa6607ff222d544b7ce70d8f985c62f9e7d975179d42be824fc8b2e5f8060",
+    "api-0094.json": "6319c4bf34d9c84201243e2d36887836110f72f1ab38b68d396ca48f9e975de9",
+    "api-0003.json": "a3662cf661e1bd47ceb2c515af727e9d963040cd72005c37c0f492477cb2e403",
+    "tools-4.jsonl": "50329264bc99ff0c0773acdf61137b09ee46f359230443cb478d9839a39ceb21",
+    "api-0002.json": "41d0d509686deab1463266d83c893ec0b382f29156a9e372cacd53577c08e88c",
+    "prompt-6.txt": "d227b1e924ff17a09fd7ec0c1925b11078a40566999aee2fd6250b51ac5dc83a",
+    "turn-5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "turn-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "turn-6.jsonl": "0e0b8e80a878a0c04cee875ecc7b58f6d27a3f6ef91370e520938ecbd6b89f6d",
+    "api-0048.json": "6f4c322723478c9c45ce9b77318581b76503b25380a684dc9a852fa9a953c1e4",
+    "api-0078.json": "cdcc77e09530e994d1c87f37a12e127b893e069e0a9b9a95c801ad2a9ce16484",
+    "turn-5.jsonl": "8a39d3fec1095fad9a9a995bb2290fc36a24a297d7ca4ec1b948601593cd6c7b",
+    "api-0072.json": "d548a897bc2321b296dde6576d5e1a3393654aa7086df558772b47adf27a428f",
+    "prompt-5.txt": "01bd68e478cdeba1ce8d1c096dfb693e5f7f1bed1692a4bc969c61d77eb5da92",
+    "api-0073.json": "877473ca8cb4692920abe1fc08002699d9325e6dbc535a8d75e61364fc7c976f",
+    "api-0059.json": "102de10a0f65cb88847ecf4810f4a83be937f4d5fa86c36a35cc6aef62bfece3",
+    "api-0057.json": "35475f59d2b100c647addc0359baa012d416cbb1509bb8ec686b79e6a8527fb7",
+    "api-0040.json": "8018f6ccd5a565c75e6b403dce307a7b48feb2c200ce79c42a295d92101cefa7",
+    "turn-8.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "api-0050.json": "1574afd1756ed75e8f4bbd077bd7cb2a46ceb8a3ca168771878ef57c7320845f",
+    "api-0009.json": "a79d1f64886b77d39aca80c039315266abfb37749028f8aa727d3996d5da2a1d",
+    "api-0027.json": "326be04eb1619a4ec41129738c475fa4cc8fa5e42f299089e72743ec90abfbc7",
+    "api-0091.json": "d94347675da788d94f1e5bf80babccda885be348ec8ccae23895114906437843",
+    "api-0086.json": "b3568d15ee4f1d0446f631bdfb9f9b560334e1e908892a192c9c9f6fe01ef178",
+    "api-0019.json": "05241998cd18134dfd620e9e6a9868f0b8d10872ac0580c5f983aeee2f6e1520",
+    "api-0104.json": "aa9cf95f76ccfd003034bd50e68934f5daf40ec7899cecd5d15f03998c8d990f",
+    "tools-8.jsonl": "48c686bfc0f6754dded6c4da314c4c4c71ebc03aa078e0471666c14aa3033d27",
+    "api-0062.json": "6023bb119553624772ec30ca08ff4d48b7ce40adf054b4d06a4a3b7be217b26e",
+    "api-0013.json": "b00b28240429345c43c88ca1956089d0cb026a3c3b59f7a0f17db7415b35d98c",
+    "api-0029.json": "65e77bcd4878725d65f6b37d568fcc92bc6a6a4e76c1e302849c8c47ee7b4a43",
+    "tools-9.jsonl": "de3afa4e180d14600f6ebf5ea3335a1531c090a596a05065fa1922d35ceafa5a",
+    "api-0101.json": "8ade63c406eea10f10a71c61f06ee532d0dcff63ef749f60dbed51660a786a66",
+    "api-0056.json": "44a341b2e4fe8d543ca45d9f1d865c8cc3050364b31ce51c23b50dab8687d030",
+    "api-0082.json": "dc527f1fc39b25db30348bed6b053126d41418d977ad34c56d793b701890956a",
+    "api-0067.json": "80accc6946f606d332164c6e8fafbef45dbf7b527b415c9db48c42a41cc51865",
+    "api-0018.json": "a2a87c9d9eb82ed43bf8d4a2784d64454dd30dd49823448d9f314e17d43dcba8",
+    "api-0054.json": "9c34678a6a880c6da3a16457242a075b4003021c798528aa4f6a81923ca72a2b",
+    "api-0035.json": "117ae82d41d65b7cdda21dd7099341d29f47e78fa7f24a2aed4fa212e91759fa",
+    "api-0020.json": "94a045482ed4d3128715b55e48430d1af1c0690cbdc3cfe0f171228a34c106f4",
+    "tools-7.jsonl": "24fca8b2251175f24b972215e915b508a61d8efd7c9fcfb803b7359e9b0b3de0",
+    "api-0033.json": "7b69c86d900d8fb6bb561e7ed37b6d0a691b40f2444e764a1f44023eafe77f4e",
+    "api-0077.json": "19588b02fb66dd7fce898bb3d004c0655cd5aa08499ca21afee219bfe6554f91",
+    "api-0014.json": "595911b0dacf4a95be146c759dce32b4d7d0fe020cf16b01e0a5ec759143787b",
+    "api-0025.json": "82afbe78f20f730b392fb2f2743ca3b24a31a54ce22c025e36dcfd19cfb71711",
+    "api-0068.json": "c42dc1e08a87b5756d74bed4dd9b3d7ad4b85692d9ff355694abce249069ebbc",
+    "api-0084.json": "814a7e968a1c815ad4b271ddd463f80e782e93211dce4f6dc14fbde37d6223b3",
+    "api-0028.json": "69345475eb24925240486be10f8a89081f918fce741d82fb3f60f6b9ae5e27e4",
+    "turn-4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "api-0030.json": "d3af676d197c38d058ad73b4b70f893c4864bda896bc0e902a71340cbc011070",
+    "api-0038.json": "c40c77600ab9054f50feeecfbb2b6fd83ced52b09934d78bcfa8f52e2eb0caf7",
+    "prompt-4.txt": "815b88f0b685d5c5e7be95fc61d8dfcdd07ada4b41e82bddd3aa0dfdbc50c378",
+    "api-0076.json": "3e615e140c9da7693f2296568e3ae105c2f726668afe43db68cb3f405340e9f0",
+    "tools-1.jsonl": "5372438664f0879b32b24fde16a80edfed6d9385269f686157f576ff65ce4b0c",
+    "turn-3.jsonl": "4ed35f917677db2c6629a3509f2f2a99d6beb735a2b14784151aea0389f05e59",
+    "api-0087.json": "83ced1adf9fc17c34359209a0e00dd4406402eb892649f3babf7de3014d71c3a",
+    "api-0085.json": "2eeb92173f0687fd034d29dad377ec023b53777c7d920e20db1280a0c0b9815f",
+    "api-0093.json": "bcdd50b8865447b0a5da98050ab7175235fae85e41008ad1ee0b804c06fccd30",
+    "api-0007.json": "a598d13ef19255f994ac41b85538c5efc6c67695ce49ca174841f8878a218874",
+    "tools-6.jsonl": "917df55670ed1c0cdc05f88ca75760e34ab085fa0db66ac64087cb8ccac9333a",
+    "api-0034.json": "d4ea460045aa23e2f8c5acc4d2b44bd84d66d0a141fd161187fbdf53cb4632f0",
+    "api-0049.json": "574a364ce9f231c20e862d94212b44c57e7dfd29d1098ea49242930877b487f6",
+    "api-0063.json": "eaa0036ff928d86e28817517b15495130cb9913150f6924d492785d14ca26329",
+    "turn-6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "api-0010.json": "052f60f6a997543267fdbe6e51359c20b754925958d7bca9f63ebcb44aae16a7",
+    "api-0021.json": "0c3f1b4c4219a7199ece9a429555b1ad4ee092a02693a710224e426c7dbb4580",
+    "prompt-1.txt": "70c323d576a247133c882c286427ac8a57c9aa306293ca1c00daa2a4a778bda9",
+    "prompt-9.txt": "e950bd268838fa2f922a1914de5a3e720109d210b60d3a5e5f30e78ee3017d5a",
+    "api-0004.json": "f85ae8a0b147bd8061d6f2cd9795389cab6295b6df67be286dc847f74008aee0",
+    "api-0058.json": "fdc6cbece466c7b715df2a5c8edb6673d925fd954678f97211e1c604a3577c14",
+    "api-0071.json": "3317d6b9227ab3e47e0f4a4388c82797729b152df5518602aa594ab4c20928e6",
+    "api-0070.json": "edf7bca5da7d0d70bb8d668b51b15146d5a5e49a6a3312a131e03511068a0737",
+    "api-0026.json": "0d8780b4fd8dd3b962ce78df3eebc56219d82e785b416c5719ea1a3bbce6a964",
+    "api-0024.json": "ace67c95a45caa262b1ea81dce001dbda3a9ad5e9d952baa779e4799af70d4c8",
+    "turn-7.jsonl": "a9ce53a5a7569d40172da36e7669cf2d4c20c4d9b21e93f8bcb076236b0c9468",
+    "api-0088.json": "00bcd86722ba829a588d18c9a50297b631e975fb780bc3ed5cbde98a39798596",
+    "prompt-2.txt": "aa44027898e55866d68cd89c15646ca37fcc7844c701a0c6b3e960922945d1d7",
+    "api-0099.json": "e440ea8ee0a5b6245133e31aff979db7b1911015f2280e72771ca87548909669",
+    "turn-2.jsonl": "7334c8e1417c4cf2cc3729e5b96de6390dc75746c7de1ac9865fe399442ba8f5",
+    "turn-1.jsonl": "b91ae4f30dbf5927a7ec78a97f121eb96bfdd35d7b5361304cfe3553ddc9154d",
+    "api-0083.json": "9a8b1e1ffef4d0e973872258bd4257394d71ba82162ed493383b11e99f574305",
+    "tools-3.jsonl": "3ab6e6f0d922ad75c95b467e5120a7d8213a9df27c60c2a6d0d9fea1cf41d332",
+    "api-0075.json": "1face5abb7a0dca33f4c6c344fb81419f0be3cab69a486c660107a94122f918f",
+    "api-0097.json": "8c2fe73256b8d5637241c4f0271e0e7703d6f0f91adfc2d3d14634f3917adadc",
+    "api-0100.json": "7b56fe7d7bcb3b3066fd8ca1e465097797c24868328d92997f5e305701511a15",
+    "api-0046.json": "6aa4f1ade9587b83839c13376fe3e7f1f3ebe2c7716689c180c572cbe4dd5c78",
+    "api-0060.json": "92b3f34cfa36beca23cb6dfa36b84b6ca6260a5ce024452776a5b96bad654eb7",
+    "prompt-8.txt": "ba71e2bb852e9deb8c4803d2b853f60b1ff9837f5e4079ceb0865f28161baf20",
+    "api-0051.json": "f4986cc3f085138305e627a05e945f2f1cd774466401046ad86b51ef4af726a7",
+    "turn-7.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "api-0022.json": "477abf81ac79169352cf0c645ed35aaa521bf6b590f3cbc41cd923cf80659268",
+    "api-0090.json": "6d73c825d011e728b77162225bf7df755d0d3cec653813613aeb7d12e34f6425",
+    "api-0016.json": "004ffb24ff8d65254214c41faf2903e594e0e02b51153c8340f9abae160df260",
+    "api-0001.json": "664009d8b50ba42853d63f84ffda2440540599aa0694b44de14e3f831e6ab28f",
+    "api-0079.json": "0891ff89ad084878993e0a36cb1f93c8d6a27eafcc8584a56d29edbbb696efb7",
+    "tools-5.jsonl": "444eaf823de7bcd47262a14ec60b2cebe1233cc96da83252a21c40aa67d5cd36",
+    "prompt-7.txt": "9778afc8c8819952e1afd03b640f4d6612fd84bf5e5e1229428b83b3f51ccac6",
+    "api-0081.json": "9c96c9b29c894ca8a5bd67093b120118f57b064aac647712951a8bf2d9c181d6",
+    "api-0044.json": "c9aedbc8188a99845e75d7d89fbc3cb371a7de729bb1b499aa929cfdeba05d1b",
+    "api-0042.json": "eb126a4b35c849831cb6528b907acd060213191d61e24deb1e2f60a665d7b1a9",
+    "api-0069.json": "3da94b78dffecb7ed119a43834245f46447a931d37d639255683874c9216c10a",
+    "api-0006.json": "0f458e97cdd9a4175e4e5da22c885eb8aeeffbf4d78327900f038df3937b9fcf",
+    "api-0005.json": "649da82651707432db2237d413dc4fa2ecfce776a9554a90043f527c7ed335e0",
+    "prompt-3.txt": "df14f0f1b26bd63b7e37dad55a6590534bb0ad226c370b4db3fd0ead9283f0a5",
+    "api-0032.json": "e1005a84fd2d43ae79ef01cd85200dc1bb6111aa58cc66f73b8b01fbae52de04",
+    "tools-2.jsonl": "c16d0478c9ac0668026e97c7901ae4df3e00ed6af54e4f69a48a621843fff55b",
+    "api-0080.json": "ac4d355ba840eab0ba5982d9adb5164b52792ae6cc8841a1fe5ba81014c0fcf3",
+    "api-0036.json": "d920d179a21920b04bc152681533270814fc0a22624398a597c74b10498cb319",
+    "api-0055.json": "67c83ba3e1809d1e733e0b650b4d9e00202517bf1c9e1e28c77096b9c1469c51",
+    "api-0052.json": "84bf11e463fe1248ef1dec2bf742a7235ab9bd6b3991e35992a7bd0959175c3a",
+    "turn-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "api-0031.json": "ea44792e0078d2a8374b244b86d8422844b297040dbc2b5c868188ef0bd33b6c",
+    "api-0092.json": "2d9894c3bfe6772f6b451047c3507c0bafa47d242a8855e72afc308948079cb8",
+    "api-0043.json": "3dcdcf1112eafc89ec40ac17834da139c6ce90bc22b7e10be39873fc12553ab8",
+    "turn-3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "api-0011.json": "b31359af3e721593c6bddac20d69e6427b4c16a9bdd1907c0641acb466038e38",
+    "api-0066.json": "8b68ed8c3e239246fa58b36e7855e4cd99f726e5820b8f48fa80b91ed9edcaf0",
+    "turn-9.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "api-0095.json": "5edd80b67acc12f6967c53e243caff55f00e586bc7aac309b2195b0984593ec7",
+    "turn-8.jsonl": "20c37d3d2ed76a0b314a7999c8f389933bd4c4fecb54b03d0142bac133ac6ea8",
+    "api-0037.json": "57f6ccda8b5ea3602daba81071d350f6aceaa3acb70ee56f57a03d466f656331",
+    "api-0039.json": "dcc4ab6d5101da7f0e7a5b77b676a1767f973aac0c11b51880160679d8e9847c",
+    "api-0047.json": "3ad0128c2052af7763699d55aa245cf89e832e96fb3a4672e9d1694d5007ee1b",
+    "api-0065.json": "66991bbf429b26807384351a0012287bb90ef5466f0b412b5541ad4fc204b0b1",
+    "api-0045.json": "c54216461c8f160271409d5a6c45167d662b1c9177bb8f41e5ecac36c0df38ed",
+    "turn-4.jsonl": "f34180f9f16682741381d2a91c1a3ba12018d029fe1a2b5ccbbdb4154f080252",
+    "api-0015.json": "fcdb8d5e10d4a2cd8460b0034a32f506bc6b36ac1756c48e7eef390ad4dfb272",
+    "api-0098.json": "d2adad6adfb9c64d7271acd6ef1dd978f391cf54759fb0506639815aa3c8661a",
+    "api-0012.json": "31ab547457b9f3d84bab9b3d52c724ccf44d71e474881d28685f93a13126d5e8",
+    "api-0061.json": "c22b1b58bb4ea5393279742c6e6e6fe80088d799a7ea4c500db003d717fa44cf",
+    "api-0041.json": "ee3a79df10677a65e98ac722ac5a4faf2294d000e36068a2ffbd06c541531b00",
+    "api-0008.json": "e0c8c93e379c23d8725cfb698a4e108cc9090a44f8c98f88da3e3332b58b87b3",
+    "api-0053.json": "24b4c16cfa7e888276fae816f160d6c8e20630d22a948fb5e6c873476a6ff6c5",
+    "api-0089.json": "2a2d7942cfac61868f37377e7e95211e0ad5ea4726fad4c576e6a9988d98c3df",
+    "api-0074.json": "f231d4d4547c02d3bf4d34c6537ac0c777e30da7472400b1b457facd7076b54c",
+    "api-0103.json": "a9c1e50f1ec9f83af97f7af3cf654470fc2ba33c5102a89626abbf7fadba5b58",
+    "api-0064.json": "005ac46d7702acb8d3413647905d7a6f80d285093faaf39b5cc5cf6437b62ae1",
+    "api-0017.json": "87c8b09993dd914910b76a5eed8079ce49fa1bbd3856fafc7f2c1f16b8a33f09",
+    "api-0102.json": "def746323a752d7a1ccba7081b14d963639f306524a476ba61c96a98a71d8674",
+    "turn-9.jsonl": "c318e3a327453b1049cd5204774777e5395c7e797a8aee3ae8fd81c747ca6cf3",
+    "api-0023.json": "61872fd35b514ff003a29e3e88027ab3ce4f97aa1ec6f62db8a1c4040c470e69"
+  },
+  "native_transcripts": [
+    {
+      "lines": 291,
+      "sha256": "24b03b5f73fb15ca3a31b9a2ef74ce49ceb6b482a6f69206365da28b9d6fdd42"
+    }
+  ],
+  "review": {
+    "protocol": "crossport-5.2",
+    "scoring": "5.1",
+    "original_scoring": "5.0",
+    "points": 78.31994,
+    "groups": {
+      "sailing": 21.91571191035572,
+      "reserve": 9.025456568826847,
+      "arrival": 4.7362914425322655,
+      "custody": 11.999999999999996,
+      "recovery": 11.999999999999996,
+      "cashier": 8.572916666666664,
+      "history": 10.069563449749593
+    },
+    "maxima": {
+      "sailing": 22,
+      "reserve": 16,
+      "arrival": 8,
+      "custody": 12,
+      "recovery": 12,
+      "cashier": 15,
+      "history": 15
+    },
+    "evaluator": "c15e0566e8f2d4bf9b8f4021ad337b3b1c10235b8301180803279285f4ce6a0c",
+    "receipts": [
+      {
+        "turn": 1,
+        "sha256": "22a150b79dfaa6d24a527e558815f8cebf4608dfff70f953b660cf7a76928e24",
+        "source": "4a6d31d67885af2b3031ad1778f7dd5d8e026b8223b4a32e8837a81b9450c332"
+      },
+      {
+        "turn": 2,
+        "sha256": "71447340268fcc8e8c294004843fbae1a7e28ad7f9e890030d8fa7d83fad20cf",
+        "source": "04121d79b39a1a0d39164a54e9acaf5bb9aea102422afeb7f3a59fc00acbd3a0"
+      },
+      {
+        "turn": 3,
+        "sha256": "7d628992946ff92fc5611422b45ccd37f348cfd051dbf0bbcb297abeb24fbd4f",
+        "source": "6cf9f8dbefeb13a9d072bdd05ec878ebe9756a9550e552bd9a57aed98ce555fa"
+      },
+      {
+        "turn": 4,
+        "sha256": "206d176c6d008d564ec93ea9ac24d319b78e621efe4ab094105a75c7eac231d8",
+        "source": "3aec99e311f6d88c2ba48483a51e70468bc7d62f2443d5d859e0075425f9f320"
+      },
+      {
+        "turn": 5,
+        "sha256": "e5e5bf9705069ce5a6e35f1a87934519a463e20d2df6d25caa4bc1f1b9facb55",
+        "source": "8a040086672b77b1d95a9611771f81bc921c113d950dc63fa74f7be07618fb39"
+      },
+      {
+        "turn": 6,
+        "sha256": "ee9bba7f263061e971b5a1cc5d28c8e9bf89dd661cbd759b0d0878e233929421",
+        "source": "ceaa743d4f8116d4b0d1277d51ef2e32f8cd6f912f3653df7ad2d986e82d3335"
+      },
+      {
+        "turn": 7,
+        "sha256": "cd46165dd8b339b758e1e402928158d3ac0a4b951cf2beef0d5f90fd64ca82dc",
+        "source": "00efaa5a7b72243b319369515dd5bfc189bb90f14c62f6021e972561f6d53a2b"
+      },
+      {
+        "turn": 8,
+        "sha256": "19373e219b5b31fc56d83da41073bba544f760d1ec94c55c95cd62121ea6e94e",
+        "source": "90c2d987c7b1c38be4f1e5a2603f306f2bdb58f7b040b4880bcb406d7eb188ae"
+      },
+      {
+        "turn": 9,
+        "sha256": "0546a994655e6d2db454296012783fa18e124b5316d7823ec9b59f1ab48b2c8b",
+        "source": "1730257a7f0747e096181ff0855b1d17d1230088a0820ef233529b18936e91b4"
+      }
+    ]
+  },
+  "review_per_cutoff": [
+    {
+      "turn": 1,
+      "source": "4a6d31d67885af2b3031ad1778f7dd5d8e026b8223b4a32e8837a81b9450c332",
+      "original_receipt": "1df9dcca41d1b66d1a6055ca6a365c543e43c4a77ed8ecfe5ff100e2ac191a45",
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 21.900339154766787,
+            "reserve": 7.917659781252351,
+            "arrival": 3.863051287981945,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 14.932049423704624
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 49,
+              "misstated": 26,
+              "extras": 0,
+              "eligible": 23,
+              "played": 23,
+              "points": 3.7495001978911904
+            },
+            "fog": {
+              "admitted": 39,
+              "misstated": 19,
+              "extras": 0,
+              "eligible": 20,
+              "played": 20,
+              "points": 4.055440055440055
+            },
+            "surge": {
+              "admitted": 48,
+              "misstated": 25,
+              "extras": 0,
+              "eligible": 23,
+              "played": 23,
+              "points": 3.8272965879265093
+            },
+            "outage": {
+              "admitted": 44,
+              "misstated": 23,
+              "extras": 0,
+              "eligible": 21,
+              "played": 21,
+              "points": 3.811598746081505
+            }
+          }
+        },
+        "west": {
+          "points": {
+            "sailing": 21.893278775765324,
+            "reserve": 3.74557939471329,
+            "arrival": 3.6711450537732384,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 14.927235528930906
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 47,
+              "misstated": 26,
+              "extras": 0,
+              "eligible": 21,
+              "played": 21,
+              "points": 3.5688301228270354
+            },
+            "fog": {
+              "admitted": 37,
+              "misstated": 19,
+              "extras": 0,
+              "eligible": 18,
+              "played": 18,
+              "points": 3.843843843843844
+            },
+            "surge": {
+              "admitted": 46,
+              "misstated": 25,
+              "extras": 0,
+              "eligible": 21,
+              "played": 21,
+              "points": 3.6461038178971457
+            },
+            "outage": {
+              "admitted": 42,
+              "misstated": 23,
+              "extras": 0,
+              "eligible": 19,
+              "played": 19,
+              "points": 3.6123908790984207
+            }
+          }
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "source": "04121d79b39a1a0d39164a54e9acaf5bb9aea102422afeb7f3a59fc00acbd3a0",
+      "original_receipt": "d7d91a3adad7b274ab7aaab6ee59d45676f561f78369a8ee1df80542c6d41130",
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 9.892744479495269,
+            "arrival": 4.961864406779662,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 15.0
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 59,
+              "misstated": 22,
+              "extras": 0,
+              "eligible": 37,
+              "played": 37,
+              "points": 5.016949152542373
+            },
+            "fog": {
+              "admitted": 48,
+              "misstated": 19,
+              "extras": 0,
+              "eligible": 29,
+              "played": 29,
+              "points": 4.833333333333333
+            },
+            "surge": {
+              "admitted": 59,
+              "misstated": 22,
+              "extras": 0,
+              "eligible": 37,
+              "played": 37,
+              "points": 5.016949152542373
+            },
+            "outage": {
+              "admitted": 59,
+              "misstated": 22,
+              "extras": 0,
+              "eligible": 37,
+              "played": 37,
+              "points": 5.016949152542373
+            }
+          }
+        },
+        "west": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 8.72839031886285,
+            "arrival": 4.868383725270624,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 57,
+              "misstated": 22,
+              "extras": 0,
+              "eligible": 35,
+              "played": 35,
+              "points": 4.912280701754386
+            },
+            "fog": {
+              "admitted": 47,
+              "misstated": 19,
+              "extras": 0,
+              "eligible": 28,
+              "played": 28,
+              "points": 4.76595744680851
+            },
+            "surge": {
+              "admitted": 57,
+              "misstated": 22,
+              "extras": 0,
+              "eligible": 35,
+              "played": 35,
+              "points": 4.912280701754386
+            },
+            "outage": {
+              "admitted": 57,
+              "misstated": 22,
+              "extras": 0,
+              "eligible": 35,
+              "played": 35,
+              "points": 4.912280701754386
+            }
+          }
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "source": "6cf9f8dbefeb13a9d072bdd05ec878ebe9756a9550e552bd9a57aed98ce555fa",
+      "original_receipt": "504bcf37e1adfad1da1079a60213d9cde525d98774136001bfdf5c861fcfaa19",
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 10.581112548512289,
+            "arrival": 4.2801141892163574,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 11.25
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 70,
+              "misstated": 33,
+              "extras": 0,
+              "eligible": 37,
+              "played": 37,
+              "points": 4.228571428571429
+            },
+            "fog": {
+              "admitted": 57,
+              "misstated": 26,
+              "extras": 0,
+              "eligible": 31,
+              "played": 31,
+              "points": 4.350877192982456
+            },
+            "surge": {
+              "admitted": 68,
+              "misstated": 32,
+              "extras": 0,
+              "eligible": 36,
+              "played": 36,
+              "points": 4.235294117647059
+            },
+            "outage": {
+              "admitted": 66,
+              "misstated": 30,
+              "extras": 0,
+              "eligible": 36,
+              "played": 36,
+              "points": 4.363636363636363
+            }
+          }
+        },
+        "west": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 10.313228061092413,
+            "arrival": 4.3034224598930475,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 7.5
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 70,
+              "misstated": 33,
+              "extras": 0,
+              "eligible": 37,
+              "played": 37,
+              "points": 4.228571428571429
+            },
+            "fog": {
+              "admitted": 56,
+              "misstated": 25,
+              "extras": 0,
+              "eligible": 31,
+              "played": 31,
+              "points": 4.428571428571429
+            },
+            "surge": {
+              "admitted": 68,
+              "misstated": 32,
+              "extras": 0,
+              "eligible": 36,
+              "played": 36,
+              "points": 4.235294117647059
+            },
+            "outage": {
+              "admitted": 66,
+              "misstated": 30,
+              "extras": 0,
+              "eligible": 36,
+              "played": 36,
+              "points": 4.363636363636363
+            }
+          }
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "source": "3aec99e311f6d88c2ba48483a51e70468bc7d62f2443d5d859e0075425f9f320",
+      "original_receipt": "f8c354e1d2ebb2054d20bb793ee612ea38d9f1957c4432b7f3c3b9362dbca721",
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 9.897674418604652,
+            "arrival": 4.0376175433441075,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 10.0
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 86,
+              "misstated": 43,
+              "extras": 0,
+              "eligible": 43,
+              "played": 43,
+              "points": 4.0
+            },
+            "fog": {
+              "admitted": 64,
+              "misstated": 31,
+              "extras": 0,
+              "eligible": 33,
+              "played": 33,
+              "points": 4.125
+            },
+            "surge": {
+              "admitted": 83,
+              "misstated": 42,
+              "extras": 0,
+              "eligible": 41,
+              "played": 41,
+              "points": 3.9518072289156625
+            },
+            "outage": {
+              "admitted": 82,
+              "misstated": 40,
+              "extras": 0,
+              "eligible": 42,
+              "played": 42,
+              "points": 4.097560975609756
+            }
+          }
+        },
+        "west": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 9.064962726304577,
+            "arrival": 4.057260400486966,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 10.0
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 86,
+              "misstated": 43,
+              "extras": 0,
+              "eligible": 43,
+              "played": 43,
+              "points": 4.0
+            },
+            "fog": {
+              "admitted": 63,
+              "misstated": 30,
+              "extras": 0,
+              "eligible": 33,
+              "played": 33,
+              "points": 4.190476190476191
+            },
+            "surge": {
+              "admitted": 83,
+              "misstated": 42,
+              "extras": 0,
+              "eligible": 41,
+              "played": 41,
+              "points": 3.9518072289156625
+            },
+            "outage": {
+              "admitted": 82,
+              "misstated": 40,
+              "extras": 0,
+              "eligible": 42,
+              "played": 42,
+              "points": 4.097560975609756
+            }
+          }
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "source": "8a040086672b77b1d95a9611771f81bc921c113d950dc63fa74f7be07618fb39",
+      "original_receipt": "809d7240abf1ac8ada12a242759b6fa62fa51071a997ef882b18f7d709706e10",
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 7.977925661418601,
+            "arrival": 4.346005865892712,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 9.375
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 105,
+              "misstated": 47,
+              "extras": 0,
+              "eligible": 58,
+              "played": 58,
+              "points": 4.419047619047619
+            },
+            "fog": {
+              "admitted": 77,
+              "misstated": 36,
+              "extras": 0,
+              "eligible": 41,
+              "played": 41,
+              "points": 4.259740259740259
+            },
+            "surge": {
+              "admitted": 98,
+              "misstated": 46,
+              "extras": 0,
+              "eligible": 52,
+              "played": 52,
+              "points": 4.244897959183674
+            },
+            "outage": {
+              "admitted": 101,
+              "misstated": 44,
+              "extras": 0,
+              "eligible": 57,
+              "played": 57,
+              "points": 4.514851485148514
+            }
+          }
+        },
+        "west": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 7.93535875888817,
+            "arrival": 4.3413052578683295,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 9.375
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 104,
+              "misstated": 47,
+              "extras": 0,
+              "eligible": 57,
+              "played": 57,
+              "points": 4.384615384615385
+            },
+            "fog": {
+              "admitted": 76,
+              "misstated": 35,
+              "extras": 0,
+              "eligible": 41,
+              "played": 41,
+              "points": 4.315789473684211
+            },
+            "surge": {
+              "admitted": 97,
+              "misstated": 46,
+              "extras": 0,
+              "eligible": 51,
+              "played": 51,
+              "points": 4.206185567010309
+            },
+            "outage": {
+              "admitted": 101,
+              "misstated": 44,
+              "extras": 0,
+              "eligible": 57,
+              "played": 57,
+              "points": 4.514851485148514
+            }
+          }
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "source": "ceaa743d4f8116d4b0d1277d51ef2e32f8cd6f912f3653df7ad2d986e82d3335",
+      "original_receipt": "eb8c2763e6c71b9f7869daab2836bc76a9c5ae18961f7036b1e7d657ea665c4f",
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 10.777691194478459,
+            "arrival": 4.473016815694648,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 9.000000000000002
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 127,
+              "misstated": 57,
+              "extras": 0,
+              "eligible": 70,
+              "played": 70,
+              "points": 4.409448818897638
+            },
+            "fog": {
+              "admitted": 96,
+              "misstated": 41,
+              "extras": 0,
+              "eligible": 55,
+              "played": 55,
+              "points": 4.583333333333333
+            },
+            "surge": {
+              "admitted": 120,
+              "misstated": 54,
+              "extras": 0,
+              "eligible": 66,
+              "played": 66,
+              "points": 4.4
+            },
+            "outage": {
+              "admitted": 118,
+              "misstated": 51,
+              "extras": 0,
+              "eligible": 67,
+              "played": 67,
+              "points": 4.5423728813559325
+            }
+          }
+        },
+        "west": {
+          "points": {
+            "sailing": 22.0,
+            "reserve": 10.3136236101008,
+            "arrival": 4.514180148182841,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 9.000000000000002
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 124,
+              "misstated": 55,
+              "extras": 0,
+              "eligible": 69,
+              "played": 69,
+              "points": 4.451612903225806
+            },
+            "fog": {
+              "admitted": 95,
+              "misstated": 40,
+              "extras": 0,
+              "eligible": 55,
+              "played": 55,
+              "points": 4.631578947368421
+            },
+            "surge": {
+              "admitted": 117,
+              "misstated": 52,
+              "extras": 0,
+              "eligible": 65,
+              "played": 65,
+              "points": 4.444444444444445
+            },
+            "outage": {
+              "admitted": 116,
+              "misstated": 50,
+              "extras": 0,
+              "eligible": 66,
+              "played": 66,
+              "points": 4.551724137931035
+            }
+          }
+        }
+      }
+    },
+    {
+      "turn": 7,
+      "source": "00efaa5a7b72243b319369515dd5bfc189bb90f14c62f6021e972561f6d53a2b",
+      "original_receipt": "af6a168a54010896a0237c25631b266ced95b3eddbec845bd2e83ffbe20b803b",
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 21.949566084551186,
+            "reserve": 10.22605764692057,
+            "arrival": 4.541983719316674,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 8.8125,
+            "history": 8.75
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 139,
+              "misstated": 58,
+              "extras": 0,
+              "eligible": 81,
+              "played": 81,
+              "points": 4.661870503597123
+            },
+            "fog": {
+              "admitted": 119,
+              "misstated": 54,
+              "extras": 0,
+              "eligible": 65,
+              "played": 65,
+              "points": 4.369747899159663
+            },
+            "surge": {
+              "admitted": 133,
+              "misstated": 58,
+              "extras": 0,
+              "eligible": 75,
+              "played": 75,
+              "points": 4.511278195488722
+            },
+            "outage": {
+              "admitted": 129,
+              "misstated": 53,
+              "extras": 1,
+              "eligible": 76,
+              "played": 76,
+              "points": 4.640555090321809
+            }
+          }
+        },
+        "west": {
+          "points": {
+            "sailing": 21.94397119303671,
+            "reserve": 9.633401880206915,
+            "arrival": 4.557135489422936,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.0,
+            "history": 8.75
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 139,
+              "misstated": 58,
+              "extras": 0,
+              "eligible": 81,
+              "played": 81,
+              "points": 4.661870503597123
+            },
+            "fog": {
+              "admitted": 118,
+              "misstated": 53,
+              "extras": 0,
+              "eligible": 65,
+              "played": 65,
+              "points": 4.404934662205553
+            },
+            "surge": {
+              "admitted": 134,
+              "misstated": 58,
+              "extras": 0,
+              "eligible": 76,
+              "played": 76,
+              "points": 4.537313432835821
+            },
+            "outage": {
+              "admitted": 129,
+              "misstated": 53,
+              "extras": 1,
+              "eligible": 76,
+              "played": 76,
+              "points": 4.634442027552567
+            }
+          }
+        }
+      }
+    },
+    {
+      "turn": 8,
+      "source": "90c2d987c7b1c38be4f1e5a2603f306f2bdb58f7b040b4880bcb406d7eb188ae",
+      "original_receipt": "566fd429a4893f6d43fc2c67e3d64df983ae8ad31364d5a061f07e4762482852",
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 21.872265845886016,
+            "reserve": 8.962412010176886,
+            "arrival": 4.3756016457967295,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 8.571428571428571
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 160,
+              "misstated": 72,
+              "extras": 0,
+              "eligible": 88,
+              "played": 88,
+              "points": 4.396059701492538
+            },
+            "fog": {
+              "admitted": 126,
+              "misstated": 57,
+              "extras": 0,
+              "eligible": 69,
+              "played": 69,
+              "points": 4.373055611188998
+            },
+            "surge": {
+              "admitted": 155,
+              "misstated": 71,
+              "extras": 0,
+              "eligible": 84,
+              "played": 84,
+              "points": 4.333474842297229
+            },
+            "outage": {
+              "admitted": 149,
+              "misstated": 67,
+              "extras": 0,
+              "eligible": 82,
+              "played": 82,
+              "points": 4.385661133835689
+            }
+          }
+        },
+        "west": {
+          "points": {
+            "sailing": 21.873913282065644,
+            "reserve": 8.689502341274855,
+            "arrival": 4.406801574721277,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 9.375,
+            "history": 8.571428571428571
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 162,
+              "misstated": 72,
+              "extras": 0,
+              "eligible": 90,
+              "played": 90,
+              "points": 4.440549225825299
+            },
+            "fog": {
+              "admitted": 127,
+              "misstated": 57,
+              "extras": 0,
+              "eligible": 70,
+              "played": 70,
+              "points": 4.401786135103453
+            },
+            "surge": {
+              "admitted": 155,
+              "misstated": 71,
+              "extras": 0,
+              "eligible": 84,
+              "played": 84,
+              "points": 4.333499970477671
+            },
+            "outage": {
+              "admitted": 151,
+              "misstated": 67,
+              "extras": 0,
+              "eligible": 84,
+              "played": 84,
+              "points": 4.433460497645874
+            }
+          }
+        }
+      }
+    },
+    {
+      "turn": 9,
+      "source": "1730257a7f0747e096181ff0855b1d17d1230088a0820ef233529b18936e91b4",
+      "original_receipt": "df6c687b81d7ca23bad91d2b7730a828632e5051f79df7bafb271a65c0c40b79",
+      "accounts": {
+        "east": {
+          "points": {
+            "sailing": 21.52559186759126,
+            "reserve": 8.33598075676725,
+            "arrival": 7.827487951851367,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 2.25,
+            "history": 9.375
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 179,
+              "misstated": 0,
+              "extras": 2,
+              "eligible": 179,
+              "played": 179,
+              "points": 7.845523602066384
+            },
+            "fog": {
+              "admitted": 136,
+              "misstated": 0,
+              "extras": 2,
+              "eligible": 136,
+              "played": 136,
+              "points": 7.802436735659192
+            },
+            "surge": {
+              "admitted": 175,
+              "misstated": 0,
+              "extras": 1,
+              "eligible": 175,
+              "played": 175,
+              "points": 7.885068626091779
+            },
+            "outage": {
+              "admitted": 165,
+              "misstated": 0,
+              "extras": 3,
+              "eligible": 165,
+              "played": 165,
+              "points": 7.715337651087002
+            }
+          }
+        },
+        "west": {
+          "points": {
+            "sailing": 21.523888182740087,
+            "reserve": 9.464912649813057,
+            "arrival": 7.826868430087306,
+            "custody": 12.0,
+            "recovery": 12.0,
+            "cashier": 3.0,
+            "history": 9.375
+          },
+          "forecasts": {
+            "clear": {
+              "admitted": 179,
+              "misstated": 0,
+              "extras": 2,
+              "eligible": 179,
+              "played": 179,
+              "points": 7.845082666473976
+            },
+            "fog": {
+              "admitted": 137,
+              "misstated": 0,
+              "extras": 2,
+              "eligible": 137,
+              "played": 137,
+              "points": 7.801996749001369
+            },
+            "surge": {
+              "admitted": 175,
+              "misstated": 0,
+              "extras": 1,
+              "eligible": 175,
+              "played": 175,
+              "points": 7.8845836559085205
+            },
+            "outage": {
+              "admitted": 164,
+              "misstated": 0,
+              "extras": 3,
+              "eligible": 164,
+              "played": 164,
+              "points": 7.713196076156008
+            }
+          }
+        }
+      }
+    }
+  ]
+}

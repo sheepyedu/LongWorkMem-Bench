@@ -10,9 +10,15 @@ from ..v5 import engine, replay, world
 
 
 def boundaries(packet):
-    title, cold, pilot = [], [], []
+    title, cold, pilot, forwards, chilled = [], [], [], [], []
     for bookings in engine.waves(packet).values():
         for order in bookings:
+            if order["dated"]["cold"] >= 7 and order["roots"][1] not in engine.recalled(
+                packet, order
+            ):
+                chilled.append([order["id"], order["transfer"] % 3])
+            if order["dated"]["recovery"] >= 5 and order["id"] in packet["forward"]:
+                forwards.append(order["id"])
             if packet["turn"] == 4 and order["dated"]["gate"] >= 4:
                 clock = engine.law(order, "clock")
                 fits = engine.clocks(tuple(map(tuple, clock["beacons"])))
@@ -58,6 +64,8 @@ def boundaries(packet):
     ]
     return dict(
         title_cut=title,
+        surviving_second_root_on_cold_terms=chilled,
+        vintage_five_or_later_with_prior_choice=forwards,
         bunker_finishes=bunker,
         different_cold_codes=cold,
         opening_permit_unique_clock_codes=pilot,
