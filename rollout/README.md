@@ -23,7 +23,7 @@
 | [S7](s7/) | Claude Code / Ark DeepSeek 4.1 Flash. Chapter-brief condition 83.33/100 original, 100/100 on format review. Two earlier incomplete conditions. The separate district inquiry completed at 9.3806/100 after 957,553 unique English words. District edition 2 completed at 10.5082/100 (12.3832 on vocabulary review). Sealed district edition 3: native Codex / GPT-6.1 Terra 0/100; one leaf read and fourteen blank-evidence filings. All six ledgers and audits are indexed. |
 | [S8](s8/) | [v8 offline rescoring](../docs/results/s8-fulfillment/) of two sealed v7 trajectories. |
 | [S9](s9/) | Dark Front. One fixed 24-window notebook campaign per model. Terra with Codex scored 52.912/100. In concurrent Claude Code runs, DeepSeek Flash scored 26.695 and local Qwen Flash scored 28.586. [Usage and review of both runs](s9/cc-review.md) |
-| [S11](s11/) | Contested authorizations and two hearing counters · Terra 77.75/100 across 85 windows, 7 native compactions and a complete public replay. |
+| [S11](s11/) | Vested liens · Claude Code / DeepSeek Flash 7/100 over 85 windows. [Terra on the preceding edition](s11/terra-v4/) scored 77.75/100. |
 | [S10](s10/) | [Apex Draft 3.2 scripted calibration and run instructions](s10/). |
 
 See each task directory for the evidence bundle and replay instructions.

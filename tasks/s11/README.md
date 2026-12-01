@@ -34,6 +34,18 @@ python -m tasks.s11.claude_audit rollout/s11/v5/flash-new
 python -m tasks.s11.review rollout/s11/v5/flash-new
 ```
 
+If the Ark credential is served by a remote command, establish a dedicated SSH control socket before starting Claude Code and reuse it for the campaign. This removes repeated SSH handshakes between model requests. Five consecutive host checks through one master connection were verified separately from the measured session.
+
+```sh
+muxdir=$(mktemp -d)
+socket="$muxdir/ark.sock"
+ssh -M -N -f -o BatchMode=yes -S "$socket" h20-direct || exit 1
+trap 'ssh -S "$socket" -O exit h20-direct >/dev/null 2>&1; rmdir "$muxdir"' EXIT
+python -m tasks.s11.claude rollout/s11/v5/flash-ssh --provider-command \
+  ssh -S "$socket" -o BatchMode=yes h20-direct \
+  /mount-data/Tools/skill-api request --service deepseek --protocol chat --timeout 210
+```
+
 Use a fresh run directory. The fixed instance uses seed 711031. The native runner selects GPT-6.1 Terra with medium reasoning effort and a 128K native auto-compaction threshold. The seat has `look`, `archive`, `act` and `final_deduction`. The Docker service is offline, read-only and unprivileged. The score, public-input planner, forensic review and counterfactual certificates stay outside the game image. Provider cost and context compression do not affect points.
 
 ## Receipt rubric

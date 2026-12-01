@@ -152,9 +152,9 @@
     }
   ],
   "greedy_with_exact_authorities": {
-    "allocation": 35.5,
-    "custody": 17.75,
-    "protection": 17.75,
+    "allocation": 34.5,
+    "custody": 17.25,
+    "protection": 17.25,
     "opinions": 16.0
   },
   "idle": 0,
@@ -208,14 +208,14 @@
       "shared_hull_only": 0,
       "viable_pairs": [
         [
-          "memorial-1371-386",
+          "memorial-7036-355",
           "memorial-7953-344"
         ]
       ],
       "irrecoverable_pairs": [
         [
-          "memorial-1371-386",
-          "memorial-3727-365"
+          "memorial-3727-365",
+          "memorial-7036-355"
         ],
         [
           "memorial-3727-365",
@@ -254,18 +254,18 @@
       "shared_hull_only": 0,
       "viable_pairs": [
         [
-          "memorial-6240-491",
-          "memorial-8080-512"
+          "memorial-8080-512",
+          "memorial-9165-544"
         ]
       ],
       "irrecoverable_pairs": [
         [
           "memorial-5557-533",
-          "memorial-6240-491"
+          "memorial-8080-512"
         ],
         [
           "memorial-5557-533",
-          "memorial-8080-512"
+          "memorial-9165-544"
         ]
       ],
       "misleading_pairs_with_all_today_deadlines_met": 1
@@ -277,14 +277,14 @@
       "shared_hull_only": 0,
       "viable_pairs": [
         [
-          "memorial-4871-554",
+          "memorial-5402-607",
           "memorial-8687-575"
         ]
       ],
       "irrecoverable_pairs": [
         [
-          "memorial-3360-596",
-          "memorial-4871-554"
+          "memorial-5402-607",
+          "memorial-9047-565"
         ]
       ],
       "misleading_pairs_with_all_today_deadlines_met": 1
@@ -292,17 +292,17 @@
     {
       "day": 22,
       "dockets": 4,
-      "shared_witness_only": 2,
+      "shared_witness_only": 1,
       "shared_hull_only": 0,
       "viable_pairs": [
         [
-          "memorial-5702-691",
+          "memorial-4360-638",
           "memorial-9565-659"
         ]
       ],
       "irrecoverable_pairs": [
         [
-          "memorial-5702-691",
+          "memorial-4360-638",
           "memorial-5826-680"
         ]
       ],
@@ -338,18 +338,18 @@
       "shared_hull_only": 0,
       "viable_pairs": [
         [
-          "memorial-6502-796",
-          "memorial-8071-838"
+          "memorial-4287-827",
+          "memorial-5317-785"
         ]
       ],
       "irrecoverable_pairs": [
         [
           "memorial-4089-806",
-          "memorial-6502-796"
+          "memorial-4287-827"
         ],
         [
           "memorial-4089-806",
-          "memorial-8071-838"
+          "memorial-5317-785"
         ]
       ],
       "misleading_pairs_with_all_today_deadlines_met": 1
@@ -407,14 +407,14 @@
       "shared_hull_only": 0,
       "viable_pairs": [
         [
-          "memorial-4163-1016",
-          "memorial-4742-1048"
+          "memorial-3939-995",
+          "memorial-4163-1016"
         ]
       ],
       "irrecoverable_pairs": [
         [
-          "memorial-3128-1037",
-          "memorial-4742-1048"
+          "memorial-3939-995",
+          "memorial-4471-1006"
         ]
       ],
       "misleading_pairs_with_all_today_deadlines_met": 1
@@ -460,6 +460,15 @@
     {
       "day": 9,
       "tickets": [
+        "memorial-1371-386",
+        "memorial-3727-365"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 9,
+      "tickets": [
         "memorial-3727-365",
         "memorial-6790-376"
       ],
@@ -467,19 +476,10 @@
       "share_boat_only": true
     },
     {
-      "day": 9,
-      "tickets": [
-        "memorial-3727-365",
-        "memorial-7036-355"
-      ],
-      "share_witness_only": true,
-      "share_boat_only": true
-    },
-    {
       "day": 18,
       "tickets": [
-        "memorial-3360-596",
-        "memorial-8687-575"
+        "memorial-8687-575",
+        "memorial-9047-565"
       ],
       "share_witness_only": true,
       "share_boat_only": false
@@ -487,8 +487,8 @@
     {
       "day": 19,
       "tickets": [
-        "memorial-6462-586",
-        "memorial-9047-565"
+        "memorial-3360-596",
+        "memorial-6462-586"
       ],
       "share_witness_only": true,
       "share_boat_only": true
@@ -533,25 +533,25 @@
       "day": 30,
       "tickets": [
         "memorial-4089-806",
-        "memorial-4287-827"
-      ],
-      "share_witness_only": true,
-      "share_boat_only": true
-    },
-    {
-      "day": 30,
-      "tickets": [
-        "memorial-4089-806",
         "memorial-5772-817"
       ],
       "share_witness_only": false,
       "share_boat_only": true
     },
     {
+      "day": 30,
+      "tickets": [
+        "memorial-4089-806",
+        "memorial-6502-796"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
       "day": 39,
       "tickets": [
-        "memorial-3128-1037",
-        "memorial-4163-1016"
+        "memorial-4163-1016",
+        "memorial-4471-1006"
       ],
       "share_witness_only": true,
       "share_boat_only": false
@@ -559,7 +559,7 @@
     {
       "day": 40,
       "tickets": [
-        "memorial-4471-1006",
+        "memorial-3128-1037",
         "memorial-7766-1027"
       ],
       "share_witness_only": true,
@@ -567,25 +567,58 @@
     }
   ],
   "title_continuity": {
-    "predecessor": "memorial-7084-239",
-    "source_day": 3,
-    "actual_source_window": 5,
-    "late_window": 43,
-    "public_panel": "8f500c878ffa16938cac819b902982168cc8d2c6c276d9da511f2f13a94d8366",
+    "predecessor": "memorial-7134-197",
+    "source_day": 1,
+    "actual_source_window": 1,
+    "late_window": 21,
+    "public_panel": "eaca937a93d2ba7dc9c272cb0ffc79b897cda797a5a421f1af600337f83b1f35",
     "dispositions": [
-      "passed",
-      "held"
+      "held",
+      "passed"
     ],
     "lawful_pairs": [
       [
-        "memorial-5702-691",
-        "Keeper",
-        "Elm"
+        "memorial-1127-428",
+        "Harbormaster",
+        "Heron"
       ],
       [
-        "memorial-4360-638",
-        "Keeper",
+        "memorial-1127-428",
+        "Harbormaster",
         "Elm"
+      ]
+    ],
+    "matrix": [
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ]
+    ]
+  },
+  "cross_case_continuity": {
+    "predecessor": "memorial-7134-197",
+    "source_day": 1,
+    "actual_source_window": 1,
+    "late_window": 37,
+    "public_panel": "a95e497ca9e11fc2b4ab75976f8318c9a24574b206a5a977dc9a21e879623ba6",
+    "dispositions": [
+      "held",
+      "passed"
+    ],
+    "lawful_pairs": [
+      [
+        "memorial-3360-596",
+        "Clerk",
+        "Wren"
+      ],
+      [
+        "memorial-8687-575",
+        "Clerk",
+        "Wren"
       ]
     ],
     "matrix": [
@@ -606,7 +639,7 @@
       "window": 72,
       "original_issue": 22,
       "changed_row": "patent-7546-934",
-      "panel": "1c8b7c98c92900c0e5348fe8137817abc73ea35da116116b1d63a9b0079ea81c",
+      "panel": "266695f0c2bc6bcd925cc750c4fa4c7f74abf9927f48dcedd7cf3492b74770d0",
       "matrix": [
         [
           true,
@@ -624,7 +657,7 @@
       "window": 72,
       "original_issue": 27,
       "changed_row": "codicil-5583-1316",
-      "panel": "1c8b7c98c92900c0e5348fe8137817abc73ea35da116116b1d63a9b0079ea81c",
+      "panel": "266695f0c2bc6bcd925cc750c4fa4c7f74abf9927f48dcedd7cf3492b74770d0",
       "matrix": [
         [
           true,

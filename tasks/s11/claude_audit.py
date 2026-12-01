@@ -44,6 +44,14 @@ def check_campaign(root):
     request_ids = set()
     block_counts = Counter()
     adoptions = []
+    native = root / "native" / (m["thread"] + ".jsonl")
+    saved_session = list(read_messages(native))
+    compact_texts = [
+        content(e["message"]["content"])
+        for e in saved_session
+        if e.get("isCompactSummary")
+    ]
+    uses = [None] * len(compact_texts)
     previous = cursor = 0
     records = []
     for w in m["windows"]:
@@ -137,6 +145,21 @@ def check_campaign(root):
             else:
                 usage["cached_tokens"] += cached
             msg = reply["choices"][0]["message"]
+            for j, wording in enumerate(compact_texts):
+                if (
+                    uses[j] is None
+                    and wording
+                    and any(
+                        wording in content(qm.get("content"))
+                        for qm in messages
+                        if qm["role"] == "user"
+                    )
+                ):
+                    uses[j] = {
+                        "request": n,
+                        "window": i,
+                        "sha256": hashlib.sha256(wording.encode()).hexdigest(),
+                    }
             body = content(msg.get("content"))
             if reply["id"] in texts:
                 wire_text[reply["id"]] = body
@@ -154,7 +177,7 @@ def check_campaign(root):
                     )
             for c in msg.get("tool_calls") or []:
                 require(
-                    c["id"] not in from_provider and c["function"]["name"] in CATALOG,
+                    c["id"] not in from_provider,
                     f"Unexpected provider call {n}",
                 )
                 try:
@@ -186,6 +209,11 @@ def check_campaign(root):
         saved_results = []
         for ident, (tool, args) in calls.items():
             val, err = results[ident]
+            if tool not in CATALOG:
+                require(
+                    err and "No such tool available" in val and tool in val,
+                    f"Unadvertised tool was not blocked by Claude Code {i}",
+                )
             if err:
                 client_errors.append(dict(tool=tool, args=args, error=val))
                 continue
@@ -250,8 +278,6 @@ def check_campaign(root):
         previous == len(list(trace.glob("api-*.json"))) and cursor == len(journal),
         "Trailing provider or game evidence",
     )
-    native = root / "native" / (m["thread"] + ".jsonl")
-    saved_session = list(read_messages(native))
     require(
         all(e.get("sessionId") == m["thread"] for e in saved_session),
         "Mixed native sessions",
@@ -269,6 +295,7 @@ def check_campaign(root):
         usage=dict(usage),
         missing_usage=dict(missing),
         native_compactions=boundaries,
+        native_summary_uses=uses,
         adoptions=[{k: v for k, v in s.items() if k != "text"} for s in adoptions],
         failures=failures,
         requests=records,
