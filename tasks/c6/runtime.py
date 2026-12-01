@@ -10,9 +10,9 @@ IMAGE=os.environ.get("C6_IMAGE","longworkmem-harbor:1")
 WRITABLE=("services","platform","data","notes","out","scratch","target")
 
 @contextmanager
-def container(work, image=IMAGE, *, memory="800m", writable=WRITABLE, mounts=()):
+def container(work, image=IMAGE, *, memory="800m", writable=WRITABLE, mounts=(), reap_children=False):
     name="harbor-"+uuid.uuid4().hex
-    argv=["docker","run","--detach","--name",name,"--pull=never","--network","none","--read-only",
+    argv=["docker","run",*(["--init"] if reap_children else []),"--detach","--name",name,"--pull=never","--network","none","--read-only",
           "--cap-drop","ALL","--security-opt","no-new-privileges","--pids-limit","128",
           "--memory",memory,"--memory-swap",memory,"--cpus","1","--tmpfs","/tmp:rw,size=96m",
           "--user",f"{os.getuid()}:{os.getgid()}","-e","HOME=/tmp","-e","PYTHONDONTWRITEBYTECODE=1",

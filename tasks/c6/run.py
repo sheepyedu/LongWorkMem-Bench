@@ -152,7 +152,7 @@ def run(root,s9_source=None,linux_cc=None):
             key,root,model=model,url=url,allowed=ALLOWED,timeout=600,direct_response=bool(linux_cc),
             private_markers=("HARBOR_JUDGE_PRIVATE","tasks/c6/grade.py","tasks/c6/reference","harborstore-score/","linux-reference.json")) as gateway:
             (client/"desk").mkdir()
-            with container(root/"work",image) as primary:
+            with container(root/"work",image,reap_children=bool(linux_cc)) as primary:
                 for shift in shifts:
                     with active_desk(root/"work",image,primary,shift) as name:
                         config={"mcpServers":{"harbor":dict(command=sys.executable,

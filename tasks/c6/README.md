@@ -79,3 +79,5 @@ On managed DockerBoard the performance volume is a fresh directory on the shared
 For the material 2.1 Linux Claude Code pair, start independent directories with `python -m tasks.c6.run DEEPSEEK_RUN --linux-cc deepseek` and `python -m tasks.c6.run QWEN_RUN --linux-cc qwen`. Both use the direct-response Chat Completions adapter and the three Harbor seat tools. The Ark credential stays on the host. Local Qwen uses the loopback server on port 19148. Use the same `C6_IMAGE`, Docker host and `C6_MANAGED_DOCKER` setting for both. After the shifts, grade each directory with the same Linux calibration file. Run `python -m tasks.c6.audit RUN RUN/review.json RUN/audit.json` on the host to reconcile provider records, native events and handover receipts.
 
 For new local Qwen sessions the runner records a 230,000-token Claude Code compaction window, an 80% threshold and a 16,000-token output cap in the manifest. These settings leave room under the local server’s 262,144-token limit.
+
+The long-lived Linux Claude Code desk uses Docker’s init process to reap orphaned test processes. This keeps finished child processes from consuming the 128-PID allowance in later shifts.
