@@ -1,6 +1,7 @@
 """Issue English records using dated demonstrations and actual table receipts."""
 from itertools import count
 from random import Random
+import re
 
 from .calendar import Sitting, admitted
 from .cards import PACK, PHASES, SEATS
@@ -14,11 +15,20 @@ def target(issue):
     n, lo, mid, hi = CATEGORIES[issue.category]
     # Issue compact and extended folios on alternating dates.
     ix = issue.n // 2 if issue.n % 2 == 0 else n - 1 - issue.n // 2
-    if ix < n // 2 - 1:
-        return round(lo + 45 + (mid - lo - 45) * ix / (n // 2 - 1))
-    if ix <= n // 2:
-        return mid
-    return round(mid + (hi - 50 - mid) * (ix - n // 2) / (n - 1 - n // 2))
+    cutoffs = {MANUAL: (), STATUTE: (22,36,0), LEDGER: (0,33,78),
+               CASE: (37,69,102), TRIAL: (29,48,0), TELEMETRY: (27,39,0),
+               RIVAL: (8,18,20)}
+    points = {0:lo, n-1:hi, n//2-1:mid, n//2:mid}
+    for count_at, value in zip(cutoffs[issue.category], (1800,2200,2700)):
+        if count_at:
+            points[count_at-2] = points[count_at-1] = value
+    if issue.category == MANUAL:
+        ix = (ix + 5) % n  # The catalogue needs the larger binding.
+    left = max(i for i in points if i <= ix)
+    right = min(i for i in points if i >= ix)
+    if left == right:
+        return points[left]
+    return round(points[left] + (points[right]-points[left])*(ix-left)/(right-left))
 
 
 def attempt(row):
@@ -42,9 +52,12 @@ def binding(issue, table, hearings):
     if issue.category == MANUAL:
         return manual(issue)
     if issue.category == STATUTE:
+        serial = table.board.turn
+        examples = [c.id for c in PACK if admitted(s, serial, c, table.board.public_refusals())]
         return [f"The clerk convenes epoch {s.epoch} in {s.room}.",
                 f"Entered instruments: {topology(s.epoch)}.",
-                HEADINGS["precedence"], HEADINGS["public-intake"]]
+                f"At seat action {serial+1} the following identities have an open intake lane: "
+                + ", ".join(examples) + ".", HEADINGS["precedence"]]
     if issue.category == LEDGER:
         number = int(issue.title[4])
         blocks = [[]]
@@ -144,8 +157,39 @@ def issue_document(issue, table, hearings, seed):
     size = sum(len(x.encode()) for x in write)
     for line in source:
         cost = len(line.encode()) + 1
-        if size + cost > limit:
+        if size + cost + 180 > limit:
             break
         write.append(line + "\n")
         size += cost
-    return "".join(write)
+    text = "".join(write)
+    return text + card_index(text,limit-size)
+
+
+def card_index(body, available):
+    """Use the remaining folio space for a keyed index of cards cited above."""
+    heading = "Card index\n"
+    if available < len(heading):
+        return ""
+    by_id = {c.id:c for c in PACK}
+    keys = list(dict.fromkeys(re.findall(r"\bC[0-9]{2}\b",body)))
+    # Each card can have one entry. The short form indexes occurrences; fuller
+    # entries add actual printed attributes for the reader who has space.
+    choices = {0:()}
+    goal = available - len(heading)
+    for key in keys:
+        c = by_id[key]
+        count_in_text = len(re.findall(r"\b"+key+r"\b",body))
+        options = [f"{key} x{count_in_text}", f"{key} {c.house}",
+                   f"{key} rank {c.rank}", f"{key}: {c.seal}, {c.weight}",
+                   f"{key}: rank {c.rank}, {c.house}, {c.seal}, {c.weight}"]
+        previous = tuple(choices.items())
+        for option in options:
+            line = option+"\n"
+            for old, rows in previous:
+                size = old + len(line)
+                if size <= goal and size not in choices:
+                    choices[size] = (*rows, line)
+        if goal in choices:
+            break
+    best = max(choices)
+    return heading + "".join(choices[best]) if best else ""

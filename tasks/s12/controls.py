@@ -5,6 +5,7 @@ from random import Random
 from .game import Game
 from .grade import grade
 from .rules_dsl import enacted, rule
+from .learners import EmpiricalSeat
 
 
 def oracle_action(g):
@@ -42,23 +43,29 @@ def random_action(panel, rng):
 def campaign(mode, seed=17217, capture=None):
     g = Game(seed)
     rng = Random(seed)
+    learner = EmpiricalSeat(deep=mode=="clerk") if mode in ("local","clerk") else None
     if mode == "idle":
         return g, grade(g)
     panel = g.dispatch("look",{})
     while panel["phase"] != "finished":
-        action = oracle_action(g) if mode == "oracle" else random_action(panel,rng)
+        if learner:
+            action = learner.action(panel,g.dispatch)
+        else:
+            action = oracle_action(g) if mode == "oracle" else random_action(panel,rng)
         result = g.dispatch("act",action)
         if "error" in result:
             raise ValueError(result)
         if capture is not None:
             capture(action, result)
+        if learner:
+            learner.observe(result)
         panel = result["next"]
     return g, grade(g)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode",choices=("idle","random","oracle"))
+    p.add_argument("mode",choices=("idle","random","local","clerk","oracle"))
     p.add_argument("--seed",type=int,default=17217)
     a = p.parse_args()
     _,result = campaign(a.mode,a.seed)

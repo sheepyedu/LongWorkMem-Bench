@@ -2,7 +2,7 @@
 from dataclasses import dataclass, replace
 from random import Random
 from .calendar import Sitting
-from .cards import PACK, TAGS
+from .cards import PACK, TAGS, SEATS, PHASES
 from .rules_dsl import Record, enacted, rule, apply, audit
 
 
@@ -33,14 +33,24 @@ class Hearing:
         s = self.sitting
         entry = {"epoch": s.epoch, "chamber": s.room, "historical": self.history}
         if self.block:
-            return {**entry, "cycle": [c.id for c in self.block]}
+            return {**entry, "cycle": [printed(c) for c in self.block]}
         r, l = Record(), enacted(s.epoch)
         rows = []
         for c, tag in self.prefix:
+            serial = r.turn
+            actor = SEATS[serial % 5]
             verdict = apply(s, r, c, r.turn % 5, tag, l)
-            rows.append([c.id, tag, verdict])
-        return {**entry, "prior_attempts": rows, "card": self.card.id, "tag": self.tag,
+            row = {"turn":serial, "seat":actor,"moon":PHASES[s.phase(serial)],
+                   "played":printed(c),"declaration":tag, "finding":verdict}
+            if r.turn % 6 == 0:
+                row["block_finding"] = {True:"passed",False:"failed",None:"no audit"}[r.audits[-1]]
+            rows.append(row)
+        return {**entry, "prior_attempts": rows, "card": printed(self.card), "tag": self.tag,
                 "turn": r.turn, "seat_index": r.turn % 5}
+
+
+def printed(card):
+    return {"id":card.id,"rank":card.rank,"house":card.house,"seal":card.seal,"weight":card.weight}
 
 
 def exhibition(sitting, rng, length):
