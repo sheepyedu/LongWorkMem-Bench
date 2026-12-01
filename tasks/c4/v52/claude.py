@@ -22,6 +22,7 @@ from ..grade import fingerprint, grade
 from ..run import ALLOWED, CONTEXT
 from ..v5 import replay
 from . import scenario as blind
+from . import interruption
 
 
 def now():
@@ -61,7 +62,7 @@ def native_client(dest, session, prior=None):
 
 @contextmanager
 def resumed_trace(trace, turn):
-    # Keep every native event, including the service error that ended the first invocation.
+    # Preserve the complete pre-interruption prefix along with the resumed invocation.
     before = trace.parent / "interruption"
     before.mkdir()
     names = [f"turn-{turn}.jsonl", f"turn-{turn}.stderr"]
@@ -102,19 +103,16 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind, host_int
             parent["protocol"] != desk.VERSION
             or parent["status"] != "error"
             or parent["model"] != model
-            or (parent["turns"] and not host_interruption)
         ):
-            raise ValueError(
-                "This continuation requires an interrupted opening shift on the same model and material"
-            )
+            raise ValueError("The stopped session must use the same model and material")
         if host_interruption:
-            from .interruption import verify
-
-            interrupted = verify(prior, parent, desk, image, compact_window)
+            interrupted = interruption.verify(prior, parent, desk, image, compact_window)
             previous_calls = interrupted["previous_calls"]
             pending_calls = interrupted["partial_release_calls"]
             resume_turn = interrupted["partial_release"]
         else:
+            if parent["turns"]:
+                raise ValueError("Context-limit continuation requires an interrupted opening shift")
             calls = sorted((prior / "trace").glob("api-*.json"))
             last = json.loads(calls[-1].read_bytes())
             if (
@@ -192,7 +190,7 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind, host_int
     if interrupted:
         meta["continuation"] = dict(
             time=now(), parent_git=parent["git"], same_session=True,
-            trigger="host process interrupted during unfinished release", **interrupted,
+            trigger=interruption.HOST_STOP, **interrupted,
         )
     elif prior:
         meta["continuation"] = dict(

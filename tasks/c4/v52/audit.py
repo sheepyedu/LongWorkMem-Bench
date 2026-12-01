@@ -14,6 +14,7 @@ from ..grade import fingerprint
 from ..scenario import write
 from ..v5 import court, engine, replay, world
 from . import scenario as blind
+from .interruption import json_lines
 from ..v53 import scenario as commissioned
 from ..v54 import scenario as ordinary
 
@@ -31,7 +32,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def turn_trace(run, t, output, calls):
+def turn_trace(run, t, output, calls, unreturned=None):
     trace = run / "trace"
     responses = {}
     commands = {}
@@ -39,8 +40,9 @@ def turn_trace(run, t, output, calls):
     final = []
     interruptions = []
     all_text = []
-    for line in (trace / f"turn-{t}.jsonl").open():
-        e = json.loads(line)
+    event_count = 0
+    for e in json_lines(trace / f"turn-{t}.jsonl"):
+        event_count += 1
         parts = e.get("message", {}).get("content", [])
         for b in parts if isinstance(parts, list) else []:
             if b.get("type") == "tool_use":
@@ -60,13 +62,18 @@ def turn_trace(run, t, output, calls):
         if e["type"] == "result":
             (interruptions if e.get("is_error") else final).append(e["result"])
     candidates = defaultdict(deque)
+    stopped = unreturned or {}
     for ident in native_order:
-        candidates[commands[ident], responses.get(ident)].append(ident)
+        if sha(ident) in stopped:
+            if (stopped[sha(ident)] != sha(commands[ident]) or ident in responses
+                    or (t, ident) not in calls or calls[t, ident][1] != commands[ident]):
+                raise ValueError("Interrupted request differs from its provider or native receipt")
+        else:
+            candidates[commands[ident], responses.get(ident)].append(ident)
     operations = []
     evidence = []
     host = trace / f"tools-{t}.jsonl"
-    for i, line in enumerate(host.open() if host.exists() else [], 1):
-        entry = json.loads(line)
+    for i, entry in enumerate(json_lines(host) if host.exists() else [], 1):
         cmd = entry["params"]["arguments"]["command"]
         body = entry["result"]["content"][0]["text"]
         try:
@@ -98,7 +105,7 @@ def turn_trace(run, t, output, calls):
         evidence.append(dict(op=i, status=status, command=cmd, output=stdout))
     linked = (
         all(o["joined"] for o in operations)
-        and len(operations) == len(native_order)
+        and len(operations) + len(stopped) == len(native_order)
         and not any(candidates.values())
     )
     write(
@@ -111,12 +118,13 @@ def turn_trace(run, t, output, calls):
         ),
     )
     return operations, dict(
-        event_count=sum(1 for _ in (trace / f"turn-{t}.jsonl").open()),
+        event_count=event_count,
         handoffs=[sha(v) for v in final],
         interrupted_results=[sha(v) for v in interruptions],
         linked=linked,
         assistant_text_blocks=len(all_text),
         native_tool_calls=len(native_order),
+        unreturned_tool_calls=len(stopped),
     )
 
 
@@ -335,7 +343,7 @@ def inspect(run, out):
         (work / "tickets").mkdir()
         for row in meta["turns"]:
             t = row["turn"]
-            per_turn, native = turn_trace(run, t, out, calls)
+            per_turn, native = turn_trace(run, t, out, calls, process["unreturned_at_host_stop"].get(t))
             ops.extend(per_turn)
             sealed = read(run / "receipts" / f"day-{t}.json")
             replayed = read(run / "evaluation" / f"day-{t}.json")
@@ -435,6 +443,7 @@ def inspect(run, out):
         cache_detail_missing=cache_missing,
         peak_request_input=peak_input,
         native_audit_flags=process["flags"],
+        unreturned_at_host_stop=process["unreturned_at_host_stop"],
         trace_sha256=process["trace_hashes"],
         native_transcripts=list(transcripts.values()),
     )
