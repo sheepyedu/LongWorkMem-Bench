@@ -9,3 +9,5 @@ All 587 Claude events and 216 upstream request records were reviewed. All 267 to
 See the [construction TODO](../../tasks/w7/TODO.md) for the dev5 continuation, final corpus checks and frozen-edition blind evaluation.
 
 The [dev8 five-policy calibration](dev8-calibration.json) records the scores, group breakdowns and profit anchors from a complete control run with Docker workbook replay. The reference clerk scored 100. The second blind run uses dev5 and has no published final score.
+
+The host-side [drafting review checkpoint](drafting-review.json) records two independent provider reviews of 6,084 historical documents, the expanded manufacturing and credit instruments, normalized phrase reuse and the inventory of an offline default-desk copy. The package and source hashes identify the authoring candidates. The published participant edition remains dev8.
