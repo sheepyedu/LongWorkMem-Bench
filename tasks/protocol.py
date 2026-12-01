@@ -21,3 +21,6 @@ C6_MATERIAL = "harborstore-en/2.1"
 C6_SCORING = "harborstore-score/2"
 W7_MATERIAL = "w7-meridian-en/dev8"
 W7_SCORING = "w7-meridian-score/dev8"
+
+# Nine deadline Crossport campaign; traffic seed and scores are part of edition 5.
+C4_CROSSPORT_MATERIAL = "crossport-5.0"

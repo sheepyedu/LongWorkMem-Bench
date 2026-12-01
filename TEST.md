@@ -38,6 +38,8 @@ Build the [W2 office images](tasks/w2/). Run `W2_TEST_DOCKER=1 W2_TEST_ROOT=/pat
 
 ## C4
 
+Crossport 5.0 uses the [nine-deadline economic and browser controls](tasks/c4/v5/). Run `python -m unittest tasks.c4.tests.test_crossport`, both independent customer histories and a frozen browser replay.
+
 Signal Atlas materials and scoring budgets are covered by `python -m unittest tasks.c4.tests.test_atlas`. See `tasks/c4/v3/README.md` for the full Chromium controls.
 
 Run the [dispatch edition controls](tasks/c4/v2/) and the desk tests. Regrade all nine snapshots into a fresh evidence directory. The [first-edition guide](tasks/c4/) retains its six original controls.

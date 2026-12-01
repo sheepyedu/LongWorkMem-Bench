@@ -15,17 +15,20 @@ from .checkpoint import retain
 from .codex_provider import restricted_endpoint
 from .grade import fingerprint, grade
 from .run import CONTEXT, TOOLS
+from .v5 import scenario as crossport, replay as port_replay
 from .v4 import scenario as watch
 from .v3 import clarified, scenario
 
 
-def run(dest, provider_url, effort, edition="3.1"):
+def run(dest, provider_url, effort, edition="3.1", *, handover=None, summary=False):
+    if (handover and edition != "5") or (summary and not handover):
+        raise ValueError("Matched handovers require edition 5 and a source run")
     if not provider_url:
         raise ValueError(
             "Set OPENAI_BASE_URL for the tool-restricted native arcade run"
         )
     model = "gpt-6.1-terra"
-    desk, scoring = {"3": (scenario, "3.3"), "3.1": (clarified, "3.4"), "4": (watch, "4.0")}[edition]
+    desk, scoring = {"3": (scenario, "3.3"), "3.1": (clarified, "3.4"), "4": (watch, "4.0"), "5": (crossport, "5.0")}[edition]
     image = subprocess.check_output(
         ["docker", "image", "inspect", desk.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -33,7 +36,11 @@ def run(dest, provider_url, effort, edition="3.1"):
     trace = dest / "trace"
     trace.mkdir()
     work = dest / "work"
-    desk.setup(work)
+    inherited = None
+    if handover:
+        inherited = port_replay.start_handover(handover.resolve(), dest)
+    else:
+        desk.setup(work)
     meta = dict(
         protocol=desk.VERSION,
         scoring=scoring,
@@ -51,6 +58,9 @@ def run(dest, provider_url, effort, edition="3.1"):
         limit=None,
         turns=[],
     )
+    if desk is crossport:
+        meta.update(condition=("verified-register" if summary else "fresh-handover") if handover else "continuous",
+                    inherited=inherited, billed_cost=None, budget_status="open", **port_replay.edition_hashes())
     desk.write(dest / "manifest.json", meta)
 
     def dispatch(name, args):
@@ -95,8 +105,14 @@ def run(dest, provider_url, effort, edition="3.1"):
                 language="en",
                 seat_instructions="Work independently in this single thread. Use only arcade_shell for the offline work in /workspace. Complete the release yourself.",
             )
-            for t in range(1, 10):
-                prompt = desk.release(work, t)
+            for t in range(6 if handover else 1, 10):
+                if desk is crossport:
+                    states = port_replay.prior(dest, t)
+                    prompt = desk.release(work, t, crossport.packet(t, states["east"]))
+                    if t == 6 and summary:
+                        prompt += port_replay.register_summary()
+                else:
+                    prompt = desk.release(work, t)
                 (trace / f"prompt-{t}.txt").write_text(prompt)
                 answer, usage = client.turn(t, prompt, dispatch)
                 if (
@@ -106,11 +122,21 @@ def run(dest, provider_url, effort, edition="3.1"):
                     raise ValueError("Native handoff mismatch")
                 tree = dest / "snapshots" / str(t)
                 omitted = freeze(work / "project", tree)
-                if t in (1, 5):
+                receipt = {}
+                if desk is crossport:
+                    evidence = dest / "receipts"
+                    evidence.mkdir(exist_ok=True)
+                    record = port_replay.checkpoint(dest, t, image, states, evidence)
+                    receipt["receipt"] = port_replay.receipt_hash(record)
+                    if t == 5:
+                        freeze(work, dest / "handover-5")
+                        receipt["workspace"] = fingerprint(dest / "handover-5")
+                elif t in (1, 5):
                     retain(dest, t, image, scoring)
                 meta["turns"].append(
                     dict(
                         turn=t,
+                        **receipt,
                         attempts=[t],
                         source=fingerprint(tree),
                         omitted=omitted,
@@ -120,23 +146,33 @@ def run(dest, provider_url, effort, edition="3.1"):
                 desk.write(dest / "manifest.json", meta)
                 print(f"Frozen release {t}/9", flush=True)
         meta["status"] = "complete"
+        if desk is crossport:
+            meta["budget_status"] = "completed without request cap"
     except BaseException:
         meta["status"] = "error"
+        if desk is crossport:
+            meta["budget_status"] = "interrupted"
         raise
     finally:
         meta["end"] = datetime.now(timezone.utc).isoformat()
         desk.write(dest / "manifest.json", meta)
     desk.write(dest / "usage.json", native_usage(dest, meta))
+    if handover:
+        result = port_replay.score_suffix(dest)
+        desk.write(dest / "evaluation/score.json", result)
+        return result
     return grade(dest, dest / "evaluation", scoring)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dest", type=Path)
-    parser.add_argument("--edition", choices=["3", "3.1", "4"], default="3.1")
+    parser.add_argument("--edition", choices=["3", "3.1", "4", "5"], default="3.1")
     parser.add_argument("--effort", choices=["low", "medium", "high"], default="medium")
+    parser.add_argument("--handover-from", type=Path)
+    parser.add_argument("--with-register", action="store_true")
     args = parser.parse_args()
     url = os.getenv("OPENAI_BASE_URL")
     if url and not os.getenv("OPENAI_API_KEY"):
         os.environ["OPENAI_API_KEY"] = getpass.getpass("Provider key: ")
-    print(run(args.dest.resolve(), url, args.effort, args.edition)["points"])
+    print(run(args.dest.resolve(), url, args.effort, args.edition, handover=args.handover_from, summary=args.with_register)["points"])
