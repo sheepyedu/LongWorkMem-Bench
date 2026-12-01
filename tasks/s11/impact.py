@@ -1,6 +1,6 @@
 """Fixed-history leave-one-row-out audit. Changes only to serials do not count as substantive."""
 
-from collections import defaultdict
+from collections import defaultdict, Counter
 from .game import Town, select_proof, same
 from tasks.codex_trace import read_messages
 from .controls import Reader
@@ -152,6 +152,8 @@ def measure(seed=SEED, root=None):
             alt = Law(docs)
             alt.titles = t.receipts
             alt.reserve_entries = t.reserves
+            dimensions = set()
+            gaps = []
             diff = []
             fail = []
             for n, item in enumerate(items):
@@ -165,6 +167,17 @@ def measure(seed=SEED, root=None):
                 if sig == prior:
                     continue
                 diff.append(j["ticket"])
+                gaps.append(2 * d - (2 * t.release[p] - 1))
+                if [bool(x) for x in prior[0]] != [bool(x) for x in sig[0]]:
+                    dimensions.add("lawful service days")
+                if any(x and y and x != y for x, y in zip(prior[0], sig[0])):
+                    dimensions.add("commissioned pair")
+                if prior[1] != sig[1]:
+                    dimensions.add("admissible observation")
+                if prior[2:4] != sig[2:4]:
+                    dimensions.add("main remedy or station")
+                if prior[4:] != sig[4:]:
+                    dimensions.add("protective officer or station")
                 if substantive_outcomes(sig, item, base) != original_outcomes[n]:
                     fail.append(j["ticket"])
             nt = len(enc.encode_ordinary(packed(row)))
@@ -182,6 +195,8 @@ def measure(seed=SEED, root=None):
                     path=p,
                     row=idx,
                     changed_hearings=diff,
+                    dimensions=sorted(dimensions),
+                    longest_issue_to_hearing_gap=max(gaps, default=0),
                     changed_physical_outcomes=fail,
                 )
             )
@@ -189,6 +204,15 @@ def measure(seed=SEED, root=None):
         method="Withdraw one issued row; freeze historical receipts and original evening testimony. Compare legal witness-hull calendar, admitted court sequence, remedy, destination and protective entries. Ignore instrument-ID-only changes. Foundations, historical opinions and manual excluded; serial-only matches are fixed at baseline. Whole changed-row tokens are not semantic entropy.",
         evaluated_dispatches=len(items),
         by_family=dict(stats),
+        dimension_counts=dict(
+            Counter(k for entry in details for k in entry["dimensions"])
+        ),
+        rows_affecting_multiple_attended_hearings=sum(
+            len(e["changed_hearings"]) > 1 for e in details
+        ),
+        rows_with_issue_to_affected_hearing_gap_at_least_28=sum(
+            e["longest_issue_to_hearing_gap"] >= 28 for e in details
+        ),
         rows=details,
     )
 
