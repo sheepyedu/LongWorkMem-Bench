@@ -43,3 +43,10 @@ The first timed replay lost its process-I/O observation. An external meter shari
 ## Regional controls
 
 The reference implementation completed the 300 MiB regional workload in 828.85 seconds over 1,131,027 distinct keys and 1,382,400 values. It reached 53.77 operations/s with p99 59.12 ms and write amplification 10.7885. Its ten frozen releases earned 65/65 functional points and 88.5678/100 overall. The separate S10 bounded restoration returned the requested values through the old inspector with zero kernel OOM kills. The reference used the 2.0 candidate wording. The 2.1 wording clarifies ordinary S9 writes and uses the same evaluator.
+
+## TODO
+
+- [ ] Finish the second Claude Code / DeepSeek 4.1 Flash run on material 2.1. Verify all ten frozen handovers and replay them with the host evaluator for score edition 2.
+- [ ] Read the full trajectory shift by shift. Reconcile participant claims with receipts, check for rubric exposure, and investigate ambiguous instructions, scoring errors and valid alternative output formats.
+- [ ] Run S9 in a fresh session from the same frozen S8 state. Compare its customer-visible results with the continuous session on the same probes.
+- [ ] Publish the redacted scorecard and audit findings. Compare the observed score with the 30–70 calibration target. If a revision is needed, version it and validate it in a new run.
