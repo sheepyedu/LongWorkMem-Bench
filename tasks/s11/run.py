@@ -19,6 +19,21 @@ MODEL = "gpt-6.1-terra"
 
 
 class CampaignClient(Client):
+    def preserve_session(self):
+        """Keep the isolated native history when its transient client home is cleaned."""
+        target = self.run / "native-session.jsonl"
+        sessions = Path(self.desk).parent / "client" / "sessions"
+        found = list(sessions.glob("*/*/*/*-" + self.thread + ".jsonl"))
+        if len(found) == 1:
+            if target.exists():
+                if not target.samefile(found[0]):
+                    shutil.copyfile(found[0], target)
+            else:
+                try:
+                    target.hardlink_to(found[0])
+                except OSError:
+                    shutil.copyfile(found[0], target)
+
     def rpc(self, method, params):
         if method == "thread/start":
             params = {**params, "ephemeral": False}
@@ -142,6 +157,7 @@ def play_windows(dest, client, rpc, meta, log, seq, first, briefing=None):
             return result
 
         answer, usage = client.turn(i, msg, dispatch)
+        client.preserve_session()
         close = rpc("close")
         w = dict(
             index=i,

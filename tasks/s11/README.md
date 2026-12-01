@@ -46,7 +46,7 @@ The fixed edition uses seed 711031 for all participants. The other 29 seeds exer
 | D4.2 | 4 | Unique forged notice and first nominal transfer date/station |
 | D4.3 | 10 | Exact person–role pairs, including the double appointment. Score equals ten times clipped (F1 − 0.10) / 0.90 |
 
-The end-of-week order ranks escape, day reached, main protection and the combined branch and deep partial credit for that week. Each result preserves its evidence witnesses. Calling tools, spending tokens and native compaction carry no score. An incomplete execution is ungraded. The public-input policy and the private witness certificate may reach the same ceiling. Actual model results and calibration estimates must be reported independently.
+The host ranks weeks by escape, day reached, main protection and the combined branch and deep partial credit for that week. Each result preserves its evidence witnesses. Calling tools, spending tokens and native compaction carry no score. An incomplete execution is ungraded. The public-input policy and the private witness certificate may reach the same ceiling. Actual model results and calibration estimates must be reported independently.
 
 ## Files
 
@@ -59,3 +59,12 @@ The end-of-week order ranks escape, day reached, main protection and the combine
 | `controls.py`, `certify.py`, `tests/` | Six baseline conditions, generation certificates, counterfactual and fault tests |
 
 [Rollout results](../../rollout/s11/)
+
+
+## Interpreting a result
+
+A successful escape and the investigation score answer different questions. Conflicting witness reports can be checked against a later physical intervention at the named station. A successful escort can protect a branch even if its destination does not establish that the investigator followed a station claim. The report lists the credited testimony and the later dispatch dates.
+
+Dawn, dusk and night refer to different registers. A field audit occurs before the night shipment. Holding a shipment can provide passage clearance for a later audit. The dawn packet repeats the previous settlement for convenience. Public-material counts that include this repetition should be identified as such.
+
+For the exact loop-six scripted cold/digest comparison, run `python -m tasks.s11.memory_control`. The native harness's optional `--compact-at 128000` setting selects a diagnostic context pressure. It changes neither game resources nor grading. The standard run uses the model's native default. Provider usage totals and estimated fresh public dialogue use separate units of accounting. `tasks.s11.exposure` optionally uses tiktoken's o200k_base for a reproducible estimate.

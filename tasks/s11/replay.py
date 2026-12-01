@@ -74,7 +74,7 @@ def _replay(path):
         if arm == "C" and i == first:
             brief = facts_for(panels, actions[:j])
             require(
-                brief == json.loads((path / "digest.json").read_text()),
+                digest(brief) == digest(json.loads((path / "digest.json").read_text())),
                 "Unwitnessed fork digest",
             )
         require(

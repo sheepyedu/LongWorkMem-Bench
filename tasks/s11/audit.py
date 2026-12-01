@@ -46,6 +46,31 @@ def audit(path):
         )
 
     visible(BRIEF)
+    native_turn_ids = []
+    session_file = path / "native-session.jsonl"
+    if session_file.exists():
+        for item in read_messages(session_file):
+            if item["type"] == "session_meta":
+                sm = item["payload"]
+                require(
+                    sm["id"] == m["thread"]
+                    and sm["base_instructions"]["text"] == BRIEF
+                    and [tool["name"] for tool in sm["dynamic_tools"]] == names,
+                    "Native seat history differs",
+                )
+                require(
+                    sm.get("forked_from_id") == m.get("parent_thread"),
+                    "Native parent identity",
+                )
+            if item["type"] == "turn_context":
+                info = item["payload"]
+                require(
+                    info["model"] == MODEL and info["effort"] == m["effort"],
+                    "Native model identity",
+                )
+                if info["turn_id"] not in native_turn_ids:
+                    native_turn_ids.append(info["turn_id"])
+    completed_ids = []
     for i, w in enumerate(m["windows"], 1):
         msg = (tr / f"prompt-{i}.txt").read_text()
         visible(msg)
@@ -61,6 +86,8 @@ def audit(path):
         items = []
         for row in read_messages(tr / f"turn-{i}.jsonl"):
             e = row["message"]
+            if e.get("method") == "turn/completed":
+                completed_ids.append(e["params"]["turn"]["id"])
             if e.get("method") != "item/completed":
                 continue
             obj = e["params"]["item"]
@@ -108,9 +135,27 @@ def audit(path):
             )
         )
     require(cursor == len(actions), "Extra journal rows")
+    if session_file.exists():
+        require(
+            native_turn_ids == completed_ids[first - 1 :],
+            "Unexpected native turn chronology",
+        )
+    if first > 1:
+        require(
+            completed_ids[: first - 1] == m["fork_turn_ids"]
+            and completed_ids[first - 2] == m["parent_turn"],
+            "Fork boundary differs from native history",
+        )
     usage = native_usage(
         path, {"turns": [{"attempts": [i]} for i in range(first, len(windows) + 1)]}
     )
+    from .exposure import accounting
+
+    costs = accounting(path)
+    if not usage["missing_usage_attempts"] and costs["observed"]:
+        usage.update(costs["attributable_tokens"])
+    usage["inherited_counter"] = costs.get("inherited_native_counter")
+    usage["native_compaction_windows"] = costs.get("native_compactions", [])
     return dict(
         score=g,
         usage=usage,

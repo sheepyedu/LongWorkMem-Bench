@@ -235,6 +235,32 @@ class CampaignTests(unittest.TestCase):
         self.assertTrue(a[1]["initialized"])
         self.assertIn("error", a[-1])
 
+    def test_loop_six_digest_reconstructs_a_physical_solution(self):
+        from tasks.s11.memory_control import contrast
+
+        pair = contrast()["conditions"]
+        self.assertFalse(pair["cold"]["won"])
+        self.assertTrue(pair["verified_digest"]["won"])
+        self.assertEqual(
+            pair["cold"]["initial_panel"], pair["verified_digest"]["initial_panel"]
+        )
+
+    def test_fork_digest_survives_json_transport(self):
+        t = Town()
+        panel = t.start()
+        path = "archives/pre_loop/tide-QuarantineVault"
+        read = dict(
+            window=1,
+            tool="archive",
+            result=t.tool("archive", {"op": "read", "path": path}),
+        )
+        facts = facts_for([panel], [read])
+        public = json.loads(json.dumps(facts))
+        self.assertEqual(digest(public), digest(facts))
+        self.assertEqual(message(panel, public), message(panel, facts))
+        public[path]["value"] = []
+        self.assertNotEqual(digest(public), digest(facts))
+
     def test_public_digest_provenance(self):
         t = Town()
         p = t.start()
