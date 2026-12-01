@@ -143,7 +143,11 @@ class Client:
             self.p.wait(timeout=8)
         except subprocess.TimeoutExpired:
             self.p.terminate()
-            self.p.wait(timeout=8)
+            try:
+                self.p.wait(timeout=8)
+            except subprocess.TimeoutExpired:
+                self.p.kill()
+                self.p.wait()
         self.p.stdout.close()
 
     def __exit__(self, *exc):

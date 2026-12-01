@@ -56,16 +56,33 @@ def run(dest, provider_url, effort, edition="3.1"):
     def dispatch(name, args):
         if name != "arcade_shell" or set(args) != {"command"}:
             raise ValueError("Unexpected arcade call")
-        return shell(
-            work,
-            args["command"],
-            "docker",
-            writable=desk.WRITABLE,
-            image=image,
-            mount="/workspace",
-            timeout=90,
-            check_runtime=True,
-        )
+        try:
+            return shell(
+                work,
+                args["command"],
+                "docker",
+                writable=desk.WRITABLE,
+                image=image,
+                mount="/workspace",
+                timeout=90,
+                check_runtime=True,
+            )
+        except RuntimeError as exc:
+            if not str(exc).startswith("Docker could not start the sandbox:"):
+                raise
+            # No container ID was issued and no participant command ran.
+            return {"status": 125, "output": "Arcade sandbox failed to start. Retry the command."}
+        except subprocess.TimeoutExpired as exc:
+            # A timed-out shell may have run. Never replay that command automatically.
+            if not isinstance(exc.cmd, list) or exc.cmd[:3] != ["docker", "rm", "-f"]:
+                raise
+            container = exc.cmd[-1]
+            result = subprocess.run(["docker", "rm", "-f", container], capture_output=True,
+                                    text=True, timeout=60)
+            if result.returncode and "No such container" not in result.stderr:
+                raise RuntimeError("Could not confirm the timed-out arcade shell stopped") from exc
+            return {"status": 124, "output": "Arcade shell timed out. Inspect your work before retrying."}
+
 
     try:
         endpoint = restricted_endpoint(provider_url, trace, model)
