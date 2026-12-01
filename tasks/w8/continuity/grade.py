@@ -80,9 +80,11 @@ def score(run, anchors, image):
     orders = {r["entity"]: r for r in acts if r["op"] == "settle_continuity"}
     out = run / "snapshots/14/out"
     reader = delivery_rows
-    workbook = lambda folder: unique(folder, "trade_handover.xlsx", ".xlsx")
+    reprice_delivery = lambda folder, image: forecast.reprice(
+        unique(folder, "trade_handover.xlsx", ".xlsx"), image
+    )
     if revised:
-        from ..v21.delivery import rows as reader, workbook
+        from ..v21.delivery import rows as reader, reprice_delivery
     bridge = reader(out, "close_bridge.json", "entries", "shipment_id")
     bank = reader(out, "continuity_close.json", "accounts", "account")
     relevant = [
@@ -355,7 +357,7 @@ def score(run, anchors, image):
             any(r["entity"] == id and r["result"].get("sustained") for r in inherited),
             True,
         )
-    for i, (ok, _, _) in enumerate(forecast.reprice(workbook(out), image)):
+    for i, (ok, _, _) in enumerate(reprice_delivery(out, image)):
         add("handover", f"forecast.{i}", 2 / 128, ok, True)
     groups = defaultdict(float)
     limits = defaultdict(float)
@@ -366,7 +368,7 @@ def score(run, anchors, image):
         {r["item"] for r in checks}
     ) == len(checks)
     return dict(
-        scoring="meridian-cash/2.1" if revised else SCORING,
+        scoring="meridian-cash/2.1.1" if revised else SCORING,
         author_receipt="W8_CONTINUITY_PRIVATE_CHECKS",
         total=round(sum(groups.values()), 5),
         groups={k: round(v, 5) for k, v in groups.items()},

@@ -8,7 +8,7 @@ from ..adjudication import decimal_value
 import json
 
 MATERIAL = "meridian-continuity-en/2.1"
-SCORING = "meridian-cash/2.1"
+SCORING = "meridian-cash/2.1.1"
 TOOLS = deepcopy(office.TOOLS)
 entry = next(t for t in TOOLS if t["name"] == "file_entry")
 for field in (
@@ -56,4 +56,37 @@ def init(run):
 
 
 release = office.release
-dispatch = office.dispatch
+INTERFACE = "meridian-desk-tools/2.1.1"
+
+
+def dispatch(run, deck, sh, name, args, image):
+    if name != "read_stream":
+        return office.dispatch(run, deck, sh, name, args, image)
+    channel = args.get("channel") if isinstance(args, dict) else None
+    cursor = args.get("cursor") if isinstance(args, dict) else None
+    names = {
+        "hearing": "hearings",
+        "briefing": "briefings",
+        "bulletin": "bulletins",
+        "committees": "committee",
+    }
+    channel = channel.strip().casefold() if isinstance(channel, str) else ""
+    channel = names.get(channel, channel)
+    if (
+        channel not in ("hearings", "briefings", "bulletins", "committee")
+        or type(cursor) is not int
+        or cursor < 0
+    ):
+        return dict(
+            accepted=False,
+            reason="Use channel hearings, briefings, bulletins or committee and a zero-based nonnegative integer cursor.",
+        )
+    try:
+        return office.dispatch(
+            run, deck, sh, name, dict(channel=channel, cursor=cursor), image
+        )
+    except ValueError:
+        return dict(
+            accepted=False,
+            reason="This page has not been released. Start at cursor 0 and follow next_cursor.",
+        )

@@ -1,14 +1,42 @@
 """Install, validate and operate the revised Meridian continuity desk."""
 
 from pathlib import Path
-import argparse, json, sys, subprocess
+import argparse, json, sys, subprocess, hashlib
 from ..continuity.run import inventory, control, replay, CONTEXT
 from ..continuity.grade import score
-from ..run import now, image_id, deck_hash, fingerprint, IMAGE, live
+from ..run import (
+    now,
+    image_id,
+    deck_hash,
+    fingerprint as office_fingerprint,
+    IMAGE,
+    live,
+)
 from ..office import save
 from .office import MATERIAL, SCORING, TOOLS, release, dispatch, init, seal
 from .materials import identity, install
 from .checks import certificate_changes
+
+
+def fingerprint():
+    root = Path(__file__).resolve().parents[3]
+    shared = (
+        "tasks/w1/claude.py",
+        "tasks/w1/gateway.py",
+        "tasks/w1/office.py",
+        "tasks/s4/tools.py",
+        "tasks/s10/claude.py",
+        "tasks/codex_client.py",
+        "tasks/codex_trace.py",
+    )
+    hashes = [
+        office_fingerprint(),
+        *(
+            (name, hashlib.sha256((root / name).read_bytes()).hexdigest())
+            for name in shared
+        ),
+    ]
+    return hashlib.sha256(json.dumps(hashes).encode()).hexdigest()
 
 
 def validate(deck, dest, image):

@@ -48,6 +48,10 @@ class Contracts(unittest.TestCase):
             wb.save(root / "cargo.xlsx")
             wb.close()
             (root / "broken.xlsx").write_bytes(b"nonexcel")
+            w = Workbook()
+            w.active.title = "Handover notes"
+            w.save(root / "trade_handover.xlsx")
+            w.close()
             self.assertIn(workbook(root).name, ("signed.xlsx", "copy.XLSX"))
 
     def test_bad_form_rolls_back_and_accepts_a_commercial_error(self):

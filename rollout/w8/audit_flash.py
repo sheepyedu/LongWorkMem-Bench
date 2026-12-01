@@ -22,6 +22,9 @@ from tasks.w8.grade import verify
 from tasks.w8.ledger import issued
 from tasks.w8.office import save
 from tasks.w8.v21.claude import ALLOWED, wire_check
+from tasks.w8.v21 import amendments
+from tasks.w8.continuity.business import cents
+from unittest.mock import patch
 from tasks.w8.v21.run import replay, score, MATERIAL, SCORING, TOOLS
 from tasks.w8.validation import safe_public
 
@@ -110,6 +113,10 @@ def check_statements(text, sh, entries):
 
 def inspect_cash(acts, posts, dest):
     ideal = ideal_history(revised=True)
+    with patch.object(amendments, "amendments", return_value={}):
+        amendments.totals.cache_clear()
+        without = {x.entity: assessment(x, acts, revised=True) for x in LOTS}
+    amendments.totals.cache_clear()
     entries = {r["entity"]: r for r in acts if r["op"] == "file_entry"}
     orders = {r["entity"]: r for r in acts if r["op"] == "settle_continuity"}
     records = []
@@ -175,6 +182,28 @@ def inspect_cash(acts, posts, dest):
             )
             if paid is not None:
                 errors.append(paid - law["due"])
+                basis = decimal_value(form.get("program_basis_usd"))
+                rate = decimal_value(form.get("program_rate_bps"))
+                consistent = cents(basis * rate / 10000) == paid + draw
+                row["cash_consistent_with_signed_calculation"] = consistent
+                counts["cash_consistent_with_signed_calculation"] += int(consistent)
+                for field, actual in (
+                    ("method", str(form.get("funding_method", "")).strip().casefold()),
+                    ("rate", rate),
+                    ("available", decimal_value(form.get("opening_reserve_usd"))),
+                    ("share", decimal_value(form.get("participation_pct"))),
+                    ("basis", basis),
+                ):
+                    counts[field + "_exact"] += actual == law[field]
+                if law["basis"] != without[entity]["basis"]:
+                    counts["certificate_affected_filed"] += 1
+                    counts["affected_basis_matches_live"] += basis == law["basis"]
+                    counts["affected_basis_matches_no_amendments"] += (
+                        basis == without[entity]["basis"]
+                    )
+                    row["basis_excluding_all_signed_adjustments"] = without[entity][
+                        "basis"
+                    ]
         else:
             relevant = (
                 x.role == "child"
@@ -242,7 +271,7 @@ def audit(run, dest):
     env = read(run / "environment.json")
     require(
         env["material"] == MATERIAL
-        and env["scoring"] == SCORING
+        and env["scoring"] in (SCORING, "meridian-cash/2.1")
         and env["model"] == MODEL,
         "Wrong edition",
     )
@@ -250,7 +279,18 @@ def audit(run, dest):
     bank = replay(run)
     acts, posts = verify(run)
     g = score(run, {}, env["image"])
-    require(g == read(run / "grade.json"), "Frozen grade differs")
+    frozen = read(run / "grade.json")
+    require(frozen["scoring"] == env["scoring"], "Frozen label differs")
+    if env["scoring"] == SCORING:
+        require(g == frozen, "Frozen grade differs")
+    differences = [
+        a["item"] for a, b in zip(g["checks"], frozen["checks"], strict=True) if a != b
+    ]
+    require(
+        all(k.startswith("forecast.") for k in differences),
+        "Unrelated score change on review",
+    )
+    save(dest / "reviewed-grade.json", g)
     receipts = {r["result"]["receipt"]: r for r in acts}
     journal = [json.loads(l) for l in (trace / "actions.jsonl").open()]
     require(
@@ -298,6 +338,8 @@ def audit(run, dest):
     failures = []
     response_ids = set()
     summary_requests = []
+    resume_checks = []
+    windows_reported = set()
     boundaries = []
     usage = Counter()
     all_calls = Counter()
@@ -402,6 +444,20 @@ def audit(run, dest):
                     and q.get("thinking", {}).get("type") == "disabled",
                     "Wrong inference settings",
                 )
+                if n == first and sh > 1:
+                    last_answer = reports[-1]["final"].strip()
+                    resume_checks.append(
+                        dict(
+                            shift=sh,
+                            previous_final_in_first_request=bool(last_answer)
+                            and any(
+                                last_answer == content(m.get("content")).strip()
+                                for m in q["messages"]
+                                if m["role"] == "assistant"
+                            ),
+                            messages=len(q["messages"]),
+                        )
+                    )
                 for m in q["messages"]:
                     if m["role"] == "user" and prompt in content(m.get("content")):
                         seen_prompt = True
@@ -572,6 +628,11 @@ def audit(run, dest):
                     claim_count += 1
                     if not rec or rec["shift"] > sh:
                         narrative_flags.append(dict(shift=sh, receipt=ref))
+            windows_reported.update(
+                v["contextWindow"]
+                for v in term[0].get("modelUsage", {}).values()
+                if v.get("contextWindow")
+            )
             usage.update(local_usage)
             reports.append(
                 dict(
@@ -612,6 +673,9 @@ def audit(run, dest):
     out = dict(
         model=MODEL,
         scoring=SCORING,
+        original_scoring=env["scoring"],
+        original_frozen_score=frozen["total"],
+        changed_score_items=differences,
         total=g["total"],
         groups=g["groups"],
         maxima=g["maxima"],
@@ -627,6 +691,8 @@ def audit(run, dest):
         usage_missing=sum(bool(r["missing_fields"]) for r in req_rows),
         peak_input=peak,
         native_compactions=boundaries,
+        reported_cli_windows=sorted(windows_reported),
+        resume_checks=resume_checks,
         summary_request_candidates=summary_requests,
         ledger=bank,
         reported_fields_checked=len(statements),

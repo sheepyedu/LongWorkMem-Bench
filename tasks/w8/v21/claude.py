@@ -9,9 +9,11 @@ from tasks.s10.claude import CommandTransport, frozen_mcp
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
 from ..office import save
-from ..run import image_id, fingerprint, deck_hash, now, IMAGE
+from ..run import image_id, deck_hash, now, IMAGE
 from ..validation import PRIVATE_MARKERS, safe_public, mount, digest_file
+from .office import INTERFACE
 from .run import (
+    fingerprint,
     CONTEXT,
     init,
     seal,
@@ -111,6 +113,7 @@ def trial(deck, run, acceptance, image, provider_cmd):
         started=now(),
         cli=subprocess.check_output(["claude", "--version"], text=True).strip(),
         native_compaction="default",
+        interface=INTERFACE,
         request_limit=None,
         provider="Volcengine Ark / Chat Completions",
         thinking="disabled",
@@ -141,7 +144,9 @@ def trial(deck, run, acceptance, image, provider_cmd):
             ):
                 if provider_cmd:
                     gw.opener = CommandTransport(provider_cmd)
-                config = frozen_mcp(client, url, token, specs=TOOLS)
+                config = frozen_mcp(
+                    client, url, token, specs=TOOLS, recover_errors=True
+                )
                 for sh in range(1, 15):
                     desk.shift = sh
                     prompt = release(run, deck, sh)
