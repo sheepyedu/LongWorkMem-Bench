@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from functools import lru_cache
 import re
+from . import BOARD_V2
 from .board import ADJ, LANDMARK, NORTHERN, PIECES, PROXIES, RAILS, TECH, TERRAINS, TILES, number
 
 DIRECTORIES = (
@@ -342,8 +343,9 @@ def bench_rows(layout, site, i):
 
 
 class Library:
-    def __init__(self, layout):
+    def __init__(self, layout, edition):
         self.layout = layout
+        self.edition = edition
         self.docs = {}
         self.signal_index = {}
         self._prepare()
@@ -357,7 +359,10 @@ class Library:
     def _prepare(self):
         z = self.layout
         for i, title in enumerate(MANUALS):
-            self.add(0, i, 1, title, [MANUAL_TEXT[i], SHIFT], handbook(z, i))
+            text = MANUAL_TEXT[i]
+            if self.edition == BOARD_V2 and i == 4:
+                text += " The first accepted booking locks one socket. Every seal records the submitted orders and their individual results. The last seal includes a view of the closing board."
+            self.add(0, i, 1, title, [text, SHIFT], handbook(z, i))
         for i in range(9):
             name = DOSSIERS[i % 3]
             site = ("N3", "C3", "S3")[i % 3]
@@ -546,7 +551,15 @@ class Library:
                 [msg],
                 stock_rows(z, TILES[i:] + TILES[:i], "Bench ticket"),
             )
-        for i, (w, msg) in enumerate(DIRECTIVES.items()):
+        rulings = DIRECTIVES
+        if self.edition == BOARD_V2:
+            rulings = {
+                **DIRECTIVES,
+                4: "The protected Porcelain Ring has a continuing interlock. Witness the unlicensed emitter in person or with the optical coil. Send a live mobile Blue piece to the Ring, authorize evacuation with evacuate, then clear. Directing an attack_move into the Ring before evacuation or attempting clearance on site without authorization breaks the seal. An off-site service request is refused at dispatch.",
+                6: "The fork samples Blue control and an attending Blue piece once per pulse during windows seven through nine. Twelve successive guarded pulses span three four-pulse windows and open the sealed Korr volume. A gap resets the count. The reel receipt gives its unit and completion pulse.",
+                11: "Reserve one reception socket with claim_drop during windows eleven through thirteen. The first accepted filing locks that socket for the whole reception. A second filing at another socket is refused. Only a grade B rail with its lift and bridge still live can carry the crate. Hold its blue circuit through windows fourteen to sixteen. A projecting red oscillator prevents receipt. The receiving clerk records actual delivery at the close of window sixteen.",
+            }
+        for i, (w, msg) in enumerate(rulings.items()):
             self.add(
                 6,
                 i,
@@ -563,5 +576,5 @@ class Library:
 
 
 @lru_cache(maxsize=32)
-def library(layout):
-    return Library(layout)
+def library(layout, edition=BOARD_V2):
+    return Library(layout, edition)

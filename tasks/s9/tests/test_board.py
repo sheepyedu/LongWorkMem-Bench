@@ -182,7 +182,7 @@ class PublishedBoardTests(unittest.TestCase):
         u.at = PROTECTED
         b.make(RED, "Emitter", PROTECTED, 1, "fixture")
         self.assertIn("required", b.execute(dict(op="evacuate", unit=u.id)))
-        self.assertEqual(b.execute(dict(op="clear", unit=u.id)), "interlock closed")
+        self.assertIn("breach recorded", b.execute(dict(op="clear", unit=u.id)))
         b.observe()
         self.assertEqual(b.execute(dict(op="evacuate", unit=u.id)), "accepted")
         self.assertEqual(b.execute(dict(op="clear", unit=u.id)), "accepted")

@@ -6,7 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tasks.protocol import S9_CONDITION, S9_RECEIPT_FORMAT
+from tasks.protocol import S9_CONDITION
+from tasks.s9 import BOARD_V1
 from tasks.s9.claude import CATALOG, check_wire
 from tasks.s9.grade import CONTRACTS, WEIGHTS, grade_file, score
 from tasks.s9.live import LiveDesk
@@ -49,7 +50,7 @@ class ClaudeCampaignTests(unittest.TestCase):
     def test_both_published_scores_and_usage_ledgers_reconcile(self):
         published = json.loads((RELEASE / "cc-results.json").read_text())
         self.assertEqual(
-            (published["condition"], published["receipt_format"]), (S9_CONDITION, S9_RECEIPT_FORMAT)
+            (published["condition"], published["receipt_format"]), (S9_CONDITION, "s9-action-receipts/2")
         )
         self.assertEqual(published["runs_per_model"], 1)
         self.assertGreater(published["simultaneous_seconds"], 0)
@@ -87,7 +88,7 @@ class ClaudeCampaignTests(unittest.TestCase):
             ({(11, "C6")}, "N3", [], 0),
             ({(11, "C6"), (13, "N3")}, "C4", [64], 6),
         ):
-            seat = Seat()
+            seat = Seat(edition=BOARD_V1)
             for row in rows:
                 args = deepcopy(row["args"])
                 if row["tool"] == "commit_orders":

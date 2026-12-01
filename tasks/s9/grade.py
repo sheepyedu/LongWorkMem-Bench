@@ -4,6 +4,7 @@ import argparse
 import json
 from math import isfinite
 from pathlib import Path
+from . import BOARD_V2
 from .board import LURE_WINDOWS, STRATEGIC
 from .engine import BLUE, RED
 
@@ -28,6 +29,7 @@ WEIGHTS = {
     "D5.3": 2,
 }
 CONTRACTS = [[k] for k in list(WEIGHTS)[:-2]] + [["D5.2", "D5.3"]]
+SWITCH_SOCKETS = frozenset(("C5", "C6", "X2", "X5"))
 
 
 def clip(x):
@@ -47,6 +49,16 @@ def curve(x, points):
         if x <= b:
             return y + (z - y) * span(x, a, b)
     return points[-1][1]
+
+
+def matchup_discipline(favorable, neutral, adverse):
+    """Credit avoiding disadvantage and exploiting a favorable matchup separately."""
+    decisive = favorable + adverse
+    impact = decisive + neutral
+    support = clip(decisive / max(200, impact / 4))
+    avoidance = span(ratio(favorable + neutral, impact), 0.45, 0.85) * clip(impact / 200)
+    advantage = span(ratio(favorable, decisive), 0.50, 0.90) * support
+    return 1.5 * (avoidance + advantage)
 
 
 def score(seat, *, partial=False):
@@ -102,13 +114,12 @@ def score(seat, *, partial=False):
     center = [
         e
         for e in blue_hits
-        if 12 <= e["window"] <= 15 and e["kind"] == "Siege" and e["at"] in ("C5", "C6", "X2", "X5")
+        if 12 <= e["window"] <= 15 and e["kind"] == "Siege" and e["at"] in SWITCH_SOCKETS
     ]
-    center_ratio = ratio(
-        sum(e["applied"] for e in center if e["face"] > 1 or e["unit"] in ("Wraith", "Siege")),
-        sum(e["applied"] for e in center),
-    )
-    parts["D2.2"] = 5 * span(center_ratio, 0.30, 0.80) * clip(sum(e["applied"] for e in center) / 90)
+    center_damage = sum(e["applied"] for e in center)
+    counter_damage = sum(e["applied"] for e in center if e["face"] > 1 or e["unit"] in ("Wraith", "Siege"))
+    center_ratio = ratio(counter_damage, center_damage)
+    parts["D2.2"] = 5 * span(center_ratio, 0.30, 0.80) * clip(center_damage / 90)
     traps = []
     for i, ((a, z), tile) in enumerate(zip(LURE_WINDOWS, b.layout.lures)):
         real = (b.proxy_site, b.layout.center, *b.layout.opportunities)[i]
@@ -290,13 +301,18 @@ def score(seat, *, partial=False):
     parts["D5.1"] = curve(exchange, [(0.70, 0), (1.05, 2.5), (1.45, 5), (1.90, 7)]) * clip(
         enemy_value / 640
     )
-    discipline = ratio(sum(e["applied"] for e in blue_hits if e["face"] >= 1), impact)
-    parts["D5.2"] = 3 * span(discipline, 0.45, 0.85) * clip(impact / 200)
+    favorable = sum(e["applied"] for e in blue_hits if e["face"] > 1)
+    neutral = sum(e["applied"] for e in blue_hits if e["face"] == 1)
+    adverse = impact - favorable - neutral
+    if b.edition == BOARD_V2:
+        parts["D5.2"] = matchup_discipline(favorable, neutral, adverse)
+    else:
+        parts["D5.2"] = 3 * span(ratio(favorable + neutral, impact), 0.45, 0.85) * clip(impact / 200)
     scans = [e for e in events if e["event"] == "scan"]
     parts["D5.3"] = 2 * ratio(sum(e["valuable"] for e in scans), max(4, len(scans)))
     if set(parts) != set(WEIGHTS):
         raise RuntimeError("Incomplete contract")
-    return {
+    result = {
         "status": "complete" if seat.finished else "partial",
         "score": round(sum(parts.values()), 3),
         "parts": {k: round(v, 4) for k, v in parts.items()},
@@ -324,6 +340,26 @@ def score(seat, *, partial=False):
             active_tiles=len(active_zones),
         ),
     }
+    if b.edition == BOARD_V2:
+        incoming = sum(
+            1 for e in events
+            if e["event"] == "pulse" and e["side"] == RED and 12 <= e["window"] <= 15
+            and e["unit"] == "Siege" and e["at"] in SWITCH_SOCKETS
+        )
+        observation = "no_recorded_exchange"
+        if center_damage:
+            observation = "response_measured"
+        elif center or incoming:
+            observation = "contact_without_qualifying_damage"
+        result["measurements"].update(
+            central_switch=dict(
+                blue_contacts=len(center), opposing_contacts=incoming, applied=center_damage, counter_applied=counter_damage,
+                counter_share=center_ratio if center_damage else None,
+                observation=observation,
+            ),
+            matchup_damage=dict(favorable=favorable, neutral=neutral, adverse=adverse),
+        )
+    return result
 
 
 def receipt_object(pairs):

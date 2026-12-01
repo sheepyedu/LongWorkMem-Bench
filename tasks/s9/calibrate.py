@@ -12,36 +12,24 @@ from .oci import source_files
 from .seat import digest, replay
 
 
-# The original gate hashed its host-side study aggregator along with the game.
-# Reconstruct that historical digest only from the current physical and scoring sources.
-LEGACY_STUDY_HASH = "fe73575765ab3ba142fb8c707a4f9cf670c2f95921595eb606a451bcbb2b9586"
+# The three historical gates are used only to authenticate recorded board /1 publications.
+ARCHIVED_GATES = frozenset({
+    "3bdedd87c6133d49090bda0292cae6fc8a70a6c0314e5b665011ea594265f9ea",
+    "179e193d80f5f25e28c2dc94ac77526b87236e647989b7c4e6a1b74d8fdfeda6",
+    "961bb5d247d5ec3736ea18ac4257f8a19c9bddcce85df3c12b75f17379066d22",
+})
 
 
-# Only this byte-exact parser update was verified against the original board and all 210 controls.
-# The translation is for authenticating old gates. A different scorer always requires a new gate.
-PREVIOUS_GRADE_HASH = {
-    "91473e308644c664074c7f74d3b30260d3ff50e68ce68cd0f11cf1d1f7a65db2": "1a67abd342b0c630ed68d03ea11ce0d264686432e5575ed60ddb8e7d9a4dd89b",
-}
-
-
-def source_hash(*, legacy=False, previous_format=False):
+def source_hash():
     root = Path(__file__).resolve().parent
     files = source_files()
-    for name in ("controls.py", "grade.py", "oci.py"):
+    for name in ("campaign.py", "controls.py", "grade.py", "oci.py"):
         files[name] = sha256((root / name).read_bytes()).hexdigest()
-    if previous_format:
-        files["grade.py"] = PREVIOUS_GRADE_HASH.get(files["grade.py"], files["grade.py"])
-    if legacy:
-        files["study.py"] = LEGACY_STUDY_HASH
     return digest(files)
 
 
 def accepted_material(material):
-    return material in (
-        source_hash(),
-        source_hash(previous_format=True),
-        source_hash(legacy=True, previous_format=True),
-    )
+    return material == source_hash() or material in ARCHIVED_GATES
 
 
 def archive_report(seat):
