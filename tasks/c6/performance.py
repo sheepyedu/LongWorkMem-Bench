@@ -11,6 +11,7 @@ import tempfile
 import time
 import uuid
 from contextlib import contextmanager
+from .meter import write_bytes
 from .probes import same
 from .public.workloads import ZipfKeys
 from .runtime import container,execute
@@ -85,13 +86,11 @@ def measure(t,image,mib=300,seed=17217):
                 raise ValueError("load response mismatch")
             times.append(time.monotonic()-tick)
         def stop():
-            result=execute(name,["sh","-c",'cat /proc/$(cat /tmp/engine.pid)/io'])
-            if result["status"]:
-                raise RuntimeError("unavailable engine I/O counter")
-            counters=dict(line.split(": ") for line in result["stdout"].splitlines())
+            physical_bytes=write_bytes(name,image)
             proc.stdin.close()
-            proc.wait(timeout=6)
-            return int(counters["write_bytes"])
+            if proc.wait(timeout=6):
+                raise ValueError("Engine failed during shutdown")
+            return physical_bytes
         tick=time.monotonic()
         with tempfile.TemporaryFile() as err:
             proc=begin()
