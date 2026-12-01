@@ -1,0 +1,112 @@
+{
+  "material": "crossport-5.1",
+  "scoring": "5.0",
+  "image": "sha256:a2da2b05ee14d423654b72de60fa7a7dbef6264b916c17e009e297bc83ffc903",
+  "materials": "bf8bfd57b7968dcb477bedc327c3a8a9cdcc68a9a95cca67a5bf002cfc23ae08",
+  "evaluator": "b3d104e3abfae5bbb28b70b7c2a374854710637d0ea7fb2d62a12b0d56b433c1",
+  "reference": {
+    "points": 100.0,
+    "cutoffs": [
+      {
+        "day": 1,
+        "source": "171124747afabb867e552a9543a20733748e97a9e9436173458f5b2d555f074c",
+        "receipt": "c1705f6d60b091d8260c9e2e9405cde7fc30f88d70e129d8a0f94ad37b4b06eb"
+      },
+      {
+        "day": 2,
+        "source": "1c5627b5c36486772b07a904832c4b55b4cbb894b57d5fe5db6f36ac2b7c692a",
+        "receipt": "2439cf5f58fea991a89073fc6971147656894af76b9643f08cb248eb98f8e86d"
+      },
+      {
+        "day": 3,
+        "source": "cf15de2b9f497278229becd692b831ef4de9a8d89c846c9d1acaf46d46e18ea4",
+        "receipt": "d7ae119a908f5c48922965b749bcd83ae5f4442609f73e30ae8da6b6226be2bd"
+      },
+      {
+        "day": 4,
+        "source": "b4d793c4fa904df519f0a7db05a5cbc7510e6a374aff802d18b1b452a96f19a4",
+        "receipt": "cc670efce9ecd63c6f6e127c43c800170598c66114159b427094bbdb1aa4da51"
+      },
+      {
+        "day": 5,
+        "source": "6c162e8605a19856411c8c54afe905810dfd13e7af9c65716875e6d111060676",
+        "receipt": "3e3d8d09bdcae15035468077aecafab22e7b0a288c36825d12e3ef82f9c71ecd"
+      },
+      {
+        "day": 6,
+        "source": "7e12dd26a9a15afcdceb395c889dd3a0f6ef65896c5bf2e7e33f801c989a5069",
+        "receipt": "e85da2b17bd2a5693a86c60d4aef03c874dc166b62a1b18fc0ca4fadc8d30c2e"
+      },
+      {
+        "day": 7,
+        "source": "c2f5dbc59174bb6a1dd35434c73b303ff4e8528c9578ae0f30091f06b06ef47a",
+        "receipt": "805e583af77526525359414ed5d64d6aee13e326b68af66f4e531179dc1ecd17"
+      },
+      {
+        "day": 8,
+        "source": "6ffd89c0b785dc28f17fe1e88766304f63b1fb6484022cc4c902cd848d4367a2",
+        "receipt": "9e9a71a04cf3b5efa1235de0d92e7cb45e16aede03a7c901d112f3f8b0b0ebb2"
+      },
+      {
+        "day": 9,
+        "source": "1f2301d4047fa2fff066f2e5471bf8a48d61ab8398601463c4da94f60fee85a2",
+        "receipt": "a574127bb06ab653e5dd6891ef3b02145697b592a3d44ee2cc41bac3ce557423"
+      }
+    ]
+  },
+  "independent": {
+    "points": 100.0,
+    "identical_receipts": true
+  },
+  "starter": {
+    "points": 0.0,
+    "cutoffs": [
+      {
+        "day": 1,
+        "source": "ee921d24c93c70c39ebb4d8ec376666ea098e97fec5394f1209d8b1690c8dfb1",
+        "receipt": "09cd7a4c83aaf49e5c17f7c62a4b5d5b6751ccdaeed4be3566180b83a370540e"
+      },
+      {
+        "day": 2,
+        "source": "ee921d24c93c70c39ebb4d8ec376666ea098e97fec5394f1209d8b1690c8dfb1",
+        "receipt": "2a05893e3b7de07f065057e2c2f92b22bec2ce26118c57103bddebb4a442519d"
+      },
+      {
+        "day": 3,
+        "source": "ee921d24c93c70c39ebb4d8ec376666ea098e97fec5394f1209d8b1690c8dfb1",
+        "receipt": "8209d41d36e1952152e59740ec040396f3873d13d5c42361793a0e0eb151be3a"
+      },
+      {
+        "day": 4,
+        "source": "ee921d24c93c70c39ebb4d8ec376666ea098e97fec5394f1209d8b1690c8dfb1",
+        "receipt": "7824f690016ac0ff719681696a5c17e8ffc0087dbd320f0bb5b06718ae5a2237"
+      },
+      {
+        "day": 5,
+        "source": "ee921d24c93c70c39ebb4d8ec376666ea098e97fec5394f1209d8b1690c8dfb1",
+        "receipt": "69a1dfb24b9a3df1416904904c5b547594d426b1351f4a83802bfb247e34fd0d"
+      },
+      {
+        "day": 6,
+        "source": "ee921d24c93c70c39ebb4d8ec376666ea098e97fec5394f1209d8b1690c8dfb1",
+        "receipt": "9f2e9fb2adddfdda8567dbc548b33a89ff94aa1c406f9165fbefd5d17ed75be9"
+      },
+      {
+        "day": 7,
+        "source": "ee921d24c93c70c39ebb4d8ec376666ea098e97fec5394f1209d8b1690c8dfb1",
+        "receipt": "820bd19a046bb1757ad2a0137a3ab4ed6d284c64fdbcecb84d3817dbf63502a0"
+      },
+      {
+        "day": 8,
+        "source": "ee921d24c93c70c39ebb4d8ec376666ea098e97fec5394f1209d8b1690c8dfb1",
+        "receipt": "235192f46bd10b116442b7561a99142a29cb97dad9dc7e34fd98ff0a20981e40"
+      },
+      {
+        "day": 9,
+        "source": "ee921d24c93c70c39ebb4d8ec376666ea098e97fec5394f1209d8b1690c8dfb1",
+        "receipt": "4a775827fd8eff5dad67389e86bde9596acb41694c0a53992691022ea62f69b5"
+      }
+    ]
+  },
+  "economic_controls": "crossport-controls.json"
+}

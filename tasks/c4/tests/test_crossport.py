@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from itertools import product
 
-from tasks.c4.v5 import court, engine, oracle, replay, scenario, world
+from tasks.c4.v5 import court, engine, oracle, paired, replay, scenario, world
 
 
 class Crossport(unittest.TestCase):
@@ -72,6 +72,27 @@ class Crossport(unittest.TestCase):
                 feasible.append(sum(table[w][m][0] for w, m in zip(groups, choices)))
         self.assertEqual(max(feasible), bound)
         self.assertEqual(engine.seal(p, groups, accepted), accepted)
+
+    def test_one_signed_field_reverses_the_unique_fleet_decision(self):
+        p = world.packet(5, engine.initial("east"))
+        group = engine.waves(p)["D5-W11"]
+        p["fleet"][11] = {"at": "Flint", "fuel": 39}
+        p["forward"].update(B0311=2, B0314=5, B0320=4)
+        p["credits"][11] = 16
+        east = paired.attainable(p, group, "B0311", "clear")
+        self.assertEqual((paired.winners(east), east[2], east[3]), ([2], 87, 73))
+        p["credits"][11] = 13
+        west = paired.attainable(p, group, "B0311", "clear")
+        self.assertEqual(paired.winners(west), [3])
+
+        q = world.packet(7, engine.initial("east"))
+        group = engine.waves(q)["D7-W03"]
+        q["fleet"][3] = {"at": "Brine", "fuel": 48}
+        q["credits"][3] = 5
+        for code in (1, 2):
+            q["forward"]["B0399"] = code
+            values = paired.attainable(q, group, "B0399", "surge")
+            self.assertEqual(paired.winners(values), [code])
 
     def test_blank_witness_and_single_fault(self):
         p = world.packet(1, engine.initial("east"))

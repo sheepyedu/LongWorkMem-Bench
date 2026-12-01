@@ -132,14 +132,14 @@ def grade(run, out, scoring=None):
     manifest = json.loads((run / "manifest.json").read_text())
     from .v5 import replay as crossport
     from .v51 import scenario as partner
-    if manifest["protocol"] == partner.VERSION:
-        if scoring not in (None, "5.0"):
-            raise ValueError("The partner edition uses the frozen 5.0 score")
-        return partner.grade(run, out, manifest)
-    if manifest["protocol"] == crossport.VERSION:
+    if manifest["protocol"] in (partner.VERSION, crossport.VERSION):
         if scoring not in (None, "5.0"):
             raise ValueError("Crossport requires score edition 5.0")
-        return crossport.grade(run, out, manifest)
+        if manifest.get("condition") in ("fresh-handover", "verified-register"):
+            from .v5.handover import review
+            return review(run, out, manifest)
+        desk = partner if manifest["protocol"] == partner.VERSION else crossport
+        return desk.grade(run, out, manifest)
     from .v2 import scenario as dispatch
 
     from .v2 import multiport

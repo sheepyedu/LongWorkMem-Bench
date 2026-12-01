@@ -38,7 +38,7 @@ Build the [W2 office images](tasks/w2/). Run `W2_TEST_DOCKER=1 W2_TEST_ROOT=/pat
 
 ## C4
 
-Crossport 5.0 uses the [nine-deadline economic and browser controls](tasks/c4/v5/). Run `python -m unittest tasks.c4.tests.test_crossport`, both independent customer histories and a frozen browser replay.
+Run `python -m unittest discover -s tasks/c4/tests -t .` for the Crossport booking desk, its public quote and register interfaces, and compatibility with earlier browser clients. Use the [5.1 guide](tasks/c4/v51/) for Chromium preflight, both nine-release browser controls, the native participant seat and clean regrading. The [5.0 guide](tasks/c4/v5/) documents the traffic, score groups and seven economic controls.
 
 Signal Atlas materials and scoring budgets are covered by `python -m unittest tasks.c4.tests.test_atlas`. See `tasks/c4/v3/README.md` for the full Chromium controls.
 

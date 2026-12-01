@@ -4,13 +4,19 @@
 
 The nine rolling portfolios start at 112 bookings and end at 496. Both customer histories freeze the same reservation prefix across four weather responses within each account. The independent JavaScript control delivered 100 through the browser in all nine releases, and a clean replay reproduced the customer receipts. The unchanged starter earned 0. Author controls include no reservations, greedy voyages after correct staging, lost custody, duplicate reissue and forgotten historical books. [Controls and checksums](crossport-controls.json) · [Task and blind-run instructions](../../tasks/c4/v5/)
 
+GPT-6.1 Terra with native Codex at medium effort earned **59.73, 41.32, 6.21, 32.59 and 77.82** in five fresh sessions. The median was **41.32**. From the first session's R5 handover, the continuous R6–R9 delivery earned 92.50, a fresh thread earned 87.58 and a fresh thread with the verified register earned 92.50. All five complete sessions ran without an observed native compaction. The provider did not supply a billed amount. Two of the five R5 programs chose both correct B0311 departures on the fixed paired inputs. The same two R7 programs chose both correct B0399 routes. [Full blind scorecard](crossport-50-terra.json) · [Fixed-history decisions](crossport-50-pairs.json)
+
+A ledger-only operator correctly posted every custody, recovery and prior-book answer and submitted no voyages. It earned 37.33. An exact optimiser that applied only the current day’s signed terms to every booking earned 61.81. Both use the same physical evaluator as the blind trials. [Group scores and nine cutoff hashes](crossport-ablations.json)
+
 ## Harbor Watch 4.0
 
 GPT-6.1 Terra completed nine frozen releases with native Codex at medium effort. The official browser score was **96.16/100**. A second replay of the same source receipts scored **94.96/100**. Both awarded all 40 points across the 15 new checks. The reference scored 100 and the prior edition’s reference scored 70. Two interrupted starts froze five and four releases respectively and were excluded from the score.
 
 The two replays agree on six failures across R6 and R7, including the simultaneous publication case (1.92 points). Only the R4 carrier index (0.96) and R6 published chart (0.24) changed from pass to fail. The cause is open. The native audit recorded zero private-marker hits. The scorecard includes all 114 paired checks, nine source receipts, trace hashes and reported usage. Full trajectories stay on the experiment host. [Scorecard](harbor-watch-terra.json) · [Run and replay instructions](../../tasks/c4/v4/README.md)
 
-## TODO
+<a id="todo"></a>
+
+## Harbor Watch TODO
 
 - [ ] Replay R4 `atlas-carrier-index` and R6 `published-chart` repeatedly from the frozen submissions. Capture the UI and storage state at each assertion and determine why the same sources differed by 1.20 points.
 - [ ] Compare the R7 simultaneous-publish failure with the passing three-dispatcher and acknowledgement-recovery cases. Document which operation order each case covers and verify that a deliberately racy implementation loses the intended points.

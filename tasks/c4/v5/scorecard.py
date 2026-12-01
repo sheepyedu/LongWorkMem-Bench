@@ -31,6 +31,8 @@ def record(run):
         raise ValueError("Unaccounted cutoff")
     process = audit(run)
     grades = load(run / "evaluation/score.json")
+    reviews = run / ("evaluation" if formal else "review")
+    independent = formal or (reviews / "score.json").is_file()
     rounds = []
     for t, sealed in zip(days, meta["turns"], strict=True):
         raw = load(run / "receipts" / f"day-{t}.json")
@@ -61,8 +63,8 @@ def record(run):
                 ),
             )
         )
-        if formal:
-            replayed = load(run / "evaluation" / f"day-{t}.json")
+        if independent:
+            replayed = load(reviews / f"day-{t}.json")
             if receipt_hash(replayed) != sealed["receipt"]:
                 raise ValueError(f"Independent replay mismatch at {t}")
     if abs(grades["points"] - sum(r["points"] for r in rounds) / len(rounds)) > 2e-6:
@@ -92,7 +94,7 @@ def record(run):
         points=grades["points"],
         groups=grades["groups"],
         rounds=rounds,
-        independent_replay=formal,
+        independent_replay=independent,
         private_marker_hits=process["private_marker_hits"],
     )
 
@@ -107,6 +109,7 @@ def batch(runs, forks):
     ):
         raise ValueError("Five independent continuous sessions required")
     for key in (
+        "protocol",
         "model",
         "effort",
         "harness",
@@ -128,8 +131,23 @@ def batch(runs, forks):
             if r["rounds"][4]["receipt_sha256"] == row["inherited"]["receipt"]
             and r["rounds"][4]["source"] == row["inherited"]["source"]
         ]
-        if not parents:
-            raise ValueError("Unknown continuous parent")
+        if len(parents) != 1 or row["protocol"] != parents[0]["protocol"]:
+            raise ValueError("Unknown or ambiguous continuous parent")
+        if row["session_sha256"] in identifiers:
+            raise ValueError("Handover reused a native session")
+        identifiers.add(row["session_sha256"])
+        for key in (
+            "effort",
+            "model",
+            "seed",
+            "materials",
+            "evaluator",
+            "image",
+            "cli",
+            "harness",
+        ):
+            if row[key] != parents[0][key]:
+                raise ValueError("Unmatched handover: " + key)
         row["parent_suffix_points"] = (
             sum(d["points"] for d in parents[0]["rounds"][5:]) / 4
         )
