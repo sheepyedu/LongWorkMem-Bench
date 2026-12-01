@@ -84,7 +84,7 @@ def inspect(run):
                 flags.append([t,"session mismatch"])
             if e.get("subtype")=="compact_boundary":
                 compactions+=1
-            if e.get("type")=="result":
+            if e.get("type")=="result" and not e.get("is_error"):
                 finals.append(e.get("result","").strip())
             for b in e.get("message",{}).get("content",[]):
                 if not isinstance(b,dict):
@@ -117,11 +117,17 @@ def inspect(run):
                         result=json.loads(feedback)
                     except ValueError:
                         stored=re.search(r"Output has been saved to [^\n]+/tool-results/(mcp-harbor-shell-[0-9]+\.txt)",feedback)
+                        if not stored:
+                            stored = re.search(r"Full output saved to: [^\n]+/tool-results/(call_[A-Za-z0-9_-]+\.json)\s", feedback)
+                            if stored and stored[1] != cid + ".json":
+                                stored = None
                         spill=run/"native"/"tool-results"/stored[1] if stored else None
                         if spill is None or not spill.is_file() or spill.is_symlink():
                             flags.append([t,cid,"non-JSON tool return"])
                             continue
                         result=json.loads(spill.read_bytes())
+                        if spill.suffix == ".json":
+                            result = json.loads(result_text(result))
                         transformations.append(dict(shift=t,id=cid,kind="native output size limit",file=spill.name,
                                                     saved_sha256=hashlib.sha256(spill.read_bytes()).hexdigest()))
                     entry=enc([name.split("__")[-1],args,result])
@@ -132,7 +138,9 @@ def inspect(run):
                 interruptions.append(dict(shift=t,id=cid,kind="host interrupted before tool receipt"))
         if any(actual.values()) or native:
             flags.append([t,"unmatched native/host calls",sum(abs(n) for n in actual.values()),len(native)])
-        if not finals or finals[-1] not in answers.get(t,[]):
+        if turn.get("termination") == "wall_time_limit" and not finals:
+            interruptions.append(dict(shift=t,kind="budget expired before native final answer"))
+        elif not finals or finals[-1] not in answers.get(t,[]):
             flags.append([t,"handover differs from upstream text"])
         count=sum(a["shift"]==t for a in attempts)
         if count!=turn["calls"]:
