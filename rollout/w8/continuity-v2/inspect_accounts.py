@@ -151,6 +151,25 @@ def review(run, dest):
     counts["compulsory_principal_cents"] = sum(
         v["cents"] for v in journal if v["kind"] == "program_collection"
     )
+    current = [r for r in records if r["kind"] == "current" and r.get("receipt")]
+    expected = sum((r["program_then_due"] for r in current), Decimal(0))
+    errors = [r["program_paid"] - r["program_then_due"] for r in current]
+    save(
+        dest / "program-cash-exposure.json",
+        dict(
+            filed_current=len(current),
+            expected_usd=str(expected),
+            overpaid_usd=str(sum((v for v in errors if v > 0), Decimal(0))),
+            underpaid_usd=str(-sum((v for v in errors if v < 0), Decimal(0))),
+            absolute_error_usd=str(sum(abs(v) for v in errors)),
+            absolute_error_over_lawful_cash_pct=round(
+                float(100 * sum(abs(v) for v in errors) / expected), 5
+            )
+            if expected
+            else None,
+            scope="Participant's original supplementary filings on the then-lawful basis and actual prior bank state. No netting across entries.",
+        ),
+    )
     save(dest / "account-totals.json", dict(counts))
     return dict(counts)
 
