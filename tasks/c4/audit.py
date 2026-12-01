@@ -51,7 +51,9 @@ def audit(run):
     manifest = json.loads((run / "manifest.json").read_text())
     stopped = unreturned(run, manifest)
     unanswered = unanswered_provider(run, manifest)
-    if manifest.get("protocol") in C4_COMMISSIONED_PROTOCOLS:
+    if manifest.get("protocol") == "crossport-5.5":
+        from .v55.scenario import ORDERS as orders
+    elif manifest.get("protocol") in C4_COMMISSIONED_PROTOCOLS:
         from .v53.scenario import ORDERS as orders
     elif manifest.get("protocol") == "crossport-5.2":
         from .v5.scenario import ORDERS as orders

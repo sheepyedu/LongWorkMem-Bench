@@ -18,6 +18,7 @@ from .interruption import json_lines
 from ..v53 import scenario as commissioned
 from ..v54 import scenario as ordinary
 from ..v541 import scenario as handoff_desk
+from ..v55 import scenario as archive_desk
 
 DIAGNOSTIC = re.compile(
     r"Traceback \(most recent call last\)|(?:Syntax|Reference|Type|Assertion|Range|Timeout)Error:|audit FAIL|mismatches [1-9][0-9]*\b",
@@ -98,7 +99,7 @@ def turn_trace(run, t, output, calls, unreturned=None):
             output_bytes=len(stdout.encode()),
             output_truncated="[Output truncated:" in stdout,
             diagnostic_in_success=bool(status == 0 and DIAGNOSTIC.search(stdout)),
-            command=cmd.strip().splitlines()[0][:160],
+            command=cmd.strip().partition("\n")[0][:160],
             command_sha256=sha(cmd),
             return_sha256=digest,
         )
@@ -231,35 +232,36 @@ def verify_close(run, row, packets, closed, customer, desk=blind):
         raise ValueError(f"Changed sealed reservation at {t}")
     east = closed["accounts"]["east"]
     weather = east["evidence"]["realised"]
-    branch = east["evidence"]["branches"][weather]
     observation = customer["sail"][world.WEATHER.index(weather)]
-    delivered = court.mapping(observation["delivery"])
-    choices = court.mapping(delivered.get("choices"))
-    cash = court.mapping(delivered.get("accounts"))
-    examples = [
-        o["id"]
-        for o in packets["east"]["orders"]
-        if o["due"] == t
-        and o["id"] in choices
-        and east["state"]["closed"].get(o["id"], {}).get("declined")
-    ]
-    expected = dict(
-        day=t,
-        realised=weather,
-        proposed=len(choices),
-        admitted=branch["admitted"],
-        rejected=branch["rejected"],
-        examplesOfDeclinedDueRequests=examples[:4],
-        postedCash=branch["accounts"],
-        disputedCashLines=[
-            k for k, v in branch["accounts"].items() if not court.exact(cash.get(k), v)
-        ],
-        bookingBookLoaded=not bool(observation.get("customerError")),
-        browserMessage=(observation.get("customerError") or "")[:180],
-    )
-    if desk in (commissioned, ordinary, handoff_desk):
+    if desk in (commissioned, ordinary, handoff_desk, archive_desk):
         from ..v53.settlement import advice
         expected = advice(packets["east"], east, observation)
+    else:
+        branch = east["evidence"]["branches"][weather]
+        delivered = court.mapping(observation["delivery"])
+        choices = court.mapping(delivered.get("choices"))
+        cash = court.mapping(delivered.get("accounts"))
+        examples = [
+            o["id"]
+            for o in packets["east"]["orders"]
+            if o["due"] == t
+            and o["id"] in choices
+            and east["state"]["closed"].get(o["id"], {}).get("declined")
+        ]
+        expected = dict(
+            day=t,
+            realised=weather,
+            proposed=len(choices),
+            admitted=branch["admitted"],
+            rejected=branch["rejected"],
+            examplesOfDeclinedDueRequests=examples[:4],
+            postedCash=branch["accounts"],
+            disputedCashLines=[
+                k for k, v in branch["accounts"].items() if not court.exact(cash.get(k), v)
+            ],
+            bookingBookLoaded=not bool(observation.get("customerError")),
+            browserMessage=(observation.get("customerError") or "")[:180],
+        )
     if read(run / "receipts" / f"advice-{t}.json") != expected:
         raise ValueError(
             f"Closing advice differs from east customer's actual receipts at {t}"
@@ -275,7 +277,7 @@ def verify_close(run, row, packets, closed, customer, desk=blind):
 
 def inspect(run, out):
     meta = read(run / "manifest.json")
-    desk = {d.VERSION: d for d in (blind, commissioned, ordinary, handoff_desk)}.get(meta["protocol"])
+    desk = {d.VERSION: d for d in (blind, commissioned, ordinary, handoff_desk, archive_desk)}.get(meta["protocol"])
     if meta["status"] != "complete" or desk is None:
         raise ValueError("A complete blind CC session is required")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -309,7 +311,7 @@ def inspect(run, out):
             if m["role"] == "user" and prompt[t] in text:
                 received.add(t)
         wire = json.dumps(request, ensure_ascii=False)
-        if desk in (commissioned, ordinary, handoff_desk):
+        if desk in (commissioned, ordinary, handoff_desk, archive_desk):
             desk.verify_public(wire.encode())
         for marker in (*MARKERS, *desk.PRIVATE_PHRASES):
             if marker in wire:

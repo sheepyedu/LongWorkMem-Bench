@@ -100,10 +100,13 @@ def verify_record(run, out, row, actual):
 
 def grade(run, out, manifest, desk):
     by_day = {row["turn"]: row for row in manifest["turns"]}
+    records = []
 
     def checkpoint(folder, t, image, states, target):
         observed = desk.checkpoint(folder, t, image, states, target)
-        return verify_record(folder, target, by_day[t], observed)
+        verified = verify_record(folder, target, by_day[t], observed)
+        records.append(verified)
+        return verified
 
     if manifest.get("condition") in ("fresh-handover", "verified-register"):
         if manifest.get("suffix_evaluator") != handover.verifier_hash():
@@ -111,21 +114,14 @@ def grade(run, out, manifest, desk):
         result = suffix_review.review(
             run, out, manifest, scoring=desk.SCORING, checkpoint=checkpoint
         )
-        cases = pairs.witnesses(
-            json.loads(gzip.decompress(pairs.FIXTURE.read_bytes()))
-        )[1:]
-        visits = paired.assess_program(
-            run, run, cases, specs=pairs.CASES[1:], shared=out
-        )["cases"]
-        result.update(
-            protocol=desk.VERSION,
-            scoring=desk.SCORING,
-            paired=dict(
-                passed=sum(v["both_choices_correct"] for v in visits),
-                total=len(visits),
-                cases=visits,
-            ),
-        )
+        if hasattr(desk, "paired_report"):
+            comparison = desk.paired_report(records)
+        else:
+            cases = pairs.witnesses(json.loads(gzip.decompress(pairs.FIXTURE.read_bytes())))[1:]
+            visits = paired.assess_program(run, run, cases, specs=pairs.CASES[1:], shared=out)["cases"]
+            comparison = dict(passed=sum(v["both_choices_correct"] for v in visits),
+                              total=len(visits), cases=visits)
+        result.update(protocol=desk.VERSION, scoring=desk.SCORING, paired=comparison)
     else:
         if (
             manifest["status"] != "complete"
@@ -135,7 +131,6 @@ def grade(run, out, manifest, desk):
             raise ValueError("A complete commissioning campaign is required")
         out.mkdir(mode=0o700, parents=True, exist_ok=False)
         states = replay.prior(run, 1)
-        records = []
         for t, row in by_day.items():
             if fingerprint(run / "snapshots" / str(t)) != row["source"]:
                 raise ValueError(f"Changed frozen site at release {t}")
@@ -143,12 +138,11 @@ def grade(run, out, manifest, desk):
             states = {
                 key: account["state"] for key, account in record["accounts"].items()
             }
-            records.append(record)
         result = campaign_score(run, out, records)
         result.update(
             protocol=desk.VERSION,
             scoring=desk.SCORING,
-            paired=pairs.assess(run, out),
+            paired=desk.paired_report(records) if hasattr(desk, "paired_report") else pairs.assess(run, out),
             **desk.edition_hashes(),
         )
     write(out / "score.json", result)
