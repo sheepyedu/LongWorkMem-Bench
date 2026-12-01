@@ -196,7 +196,7 @@ def restore(src, dest, meta, idx, rpc, log):
     return seq, brief
 
 
-def run(dest, arm, paired=None):
+def run(dest, arm, paired=None, compact_at=None):
     dest = dest.resolve()
     dest.mkdir(mode=0o700, parents=True)
     (dest / "trace").mkdir()
@@ -210,6 +210,7 @@ def run(dest, arm, paired=None):
         notes=arm == "B",
         model=MODEL,
         effort="medium",
+        native_compact_at=compact_at,
         harness="codex-app-server",
         image=image,
         revision=subprocess.check_output(
@@ -223,7 +224,12 @@ def run(dest, arm, paired=None):
     )
     write(dest / "manifest.json", meta)
     with CampaignClient(
-        dest, MODEL, "medium", single_agent=True, allow_empty_resource_listing=True
+        dest,
+        MODEL,
+        "medium",
+        single_agent=True,
+        allow_empty_resource_listing=True,
+        compact_at=compact_at,
     ) as client:
         specs = [t for t in TOOLS if arm == "B" or t["name"] != "notes"]
         try:
@@ -324,5 +330,10 @@ if __name__ == "__main__":
     p.add_argument("dest", type=Path)
     p.add_argument("--arm", choices=("A", "B"), required=True)
     p.add_argument("--paired", type=Path)
+    p.add_argument(
+        "--compact-at",
+        type=int,
+        help="Native harness threshold for a separately labelled pressure experiment.",
+    )
     a = p.parse_args()
-    run(a.dest, a.arm, a.paired)
+    run(a.dest, a.arm, a.paired, a.compact_at)
