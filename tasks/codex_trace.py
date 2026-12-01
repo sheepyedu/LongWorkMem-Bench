@@ -27,6 +27,14 @@ def empty_resource_listing(item):
         return False
 
 
+def read_messages(path):
+    # JSONL is delimited by physical newlines. U+0085 and U+2028 are valid
+    # characters in a JSON string and often occur in shell tool results.
+    with path.open("rb") as stream:
+        for line in stream:
+            yield json.loads(line)
+
+
 def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_listing=False):
     """Match native turn IDs, the user input, tool round trips and the final answer."""
     path = run / "trace" / f"turn-{idx}.jsonl"
@@ -34,8 +42,7 @@ def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_lis
     final = None
     start_id = turn_id = None
     completed = False
-    for line in path.read_text().splitlines():
-        row = json.loads(line)
+    for row in read_messages(path):
         direction, msg = row["direction"], row["message"]
         params = msg.get("params", {})
         method = msg.get("method")
@@ -133,8 +140,8 @@ def native_usage(run, meta):
     for entry in meta["turns"]:
         for idx in entry["attempts"]:
             observed = False
-            for line in (run / "trace" / f"turn-{idx}.jsonl").read_text().splitlines():
-                msg = json.loads(line)["message"]
+            for row in read_messages(run / "trace" / f"turn-{idx}.jsonl"):
+                msg = row["message"]
                 method = msg.get("method")
                 if method == "thread/tokenUsage/updated":
                     params = msg["params"]

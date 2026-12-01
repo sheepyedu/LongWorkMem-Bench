@@ -66,6 +66,18 @@ class CodexReplayTest(unittest.TestCase):
         )
         return recorded_turn(self.run, 1, thread, "R1", ["office_shell"])
 
+    def test_unicode_line_separators_inside_native_message(self):
+        text = "first\u0085second\u2028third\u2029last"
+        for row in self.rows:
+            item = row["message"].get("params", {}).get("item", {})
+            if item.get("type") == "agentMessage":
+                item["text"] = text
+        (self.trace / "turn-1.jsonl").write_text(
+            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in self.rows)
+        )
+        self.assertEqual(recorded_turn(self.run, 1, "first", "R1", ["office_shell"]), text)
+        self.assertEqual(native_usage(self.run, {"turns": [{"attempts": [1]}]})["tool_calls"], 1)
+
     def test_round_trip_and_fresh_thread(self):
         self.assertEqual(self.replay(), "done")
         with self.assertRaises(ValueError):
