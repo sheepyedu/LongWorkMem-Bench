@@ -2,6 +2,10 @@
 
 Run each task's suite from the repository root. The cross-task regression command is `python -m unittest discover`. Install the W1 and C2 dependencies before running the full suite.
 
+## W7
+
+Install `tasks/w7/requirements.txt` and run `python -m unittest discover -s tasks/w7/tests -t .`. The [desk instructions](tasks/w7/) cover the five-policy calibration, offline Calc replay and independent review of a completed session.
+
 ## W6
 
 Run `python -m unittest discover -s tasks/w6/tests -t .` for frozen replay, cash receipts, format handling and the signed packing-history counterfactual. The [W6 instructions](tasks/w6/) cover the full office and Claude Code run.

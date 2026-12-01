@@ -1,0 +1,37 @@
+# W7 · Meridian operations desk
+
+Development instance 17217/A. A controller works twelve weekly windows at Plant A. The office exposes shell, instruct and statement. Claude Code owns one uninterrupted session and may retain files, scripts and notes. The host keeps the private instruction ledger, original receipts, cutoff snapshots and the scorer outside the drive. Repeating an instruction reference returns its receipt. Reusing it with a different payload fails.
+
+## Run from the repository root
+
+Install Python 3.12 and the packages in tasks/w7/requirements.txt. Build the W1 office image and select its Docker socket via DOCKER_HOST. Use a new directory on a volume writable by the container. ARK_API_KEY is read only on the host. The live runner uses the W1 gateway for deepseek-v4-1-flash-261017. No model request budget is imposed.
+
+```sh
+python -m tasks.w7.run preview /shared/meridian-preview --through 5
+python -m tasks.w7.run live /shared/meridian-trial
+python -m tasks.w7.run replay /shared/meridian-trial
+python -m unittest discover -s tasks/w7/tests -t .
+```
+
+## Evidence and calibration
+
+The operating charter describes valid instructions. Weekly line releases, completed jobs, charges, grants, settlement and customer notices are recorded in the host ledger. The office releases 3,850 files on opening. It withdraws 185 original loan copies after shift two. The fixed inventory across the session is 1,680 Markdown documents, 4,920 messages, 820 workbooks, 780 CSV registers and 40 dated public regulatory extracts. The extracts include their Government Publishing Office source URLs and are background to the fictional contracts.
+
+The working score contract assigns 35 points to customer and bank outcomes, 30 to post-shock economic decisions, 15 to quarter contribution, 12 to the three departmental assignments and 8 to handover. The score adapter retains each observation and both normalization bounds. Workbook replay varies demand, material cost, client rate, liquidity and domestic concession across sixteen scenarios in a network-isolated LibreOffice environment. The five operating controls exercise the same transmission and checkpoint code as the participant. Full development run directories remain outside Git.
+
+This edition is undergoing calibration. Its legal loan, archive diversity, conditional-profit comparison and baseline score distributions require review before formal publication.
+
+The background library redistributes selected United States CFR sections from the 2024 GovInfo XML edition and a short source note on ICC UCP 600. The fictional export program, account covenants and changeover charges are office-specific contracts.
+
+Development commands for the private evaluator are available from the repository root. A calibration replays all five policies from the same initial office state and checks their ordering and target ranges. The inventory command counts actual XML rows and fingerprints withdrawn originals as well as current documents.
+
+```sh
+python -m tasks.w7.run calibrate /shared/new-w7-controls
+python -m tasks.w7.run grade /shared/meridian-trial
+python -m tasks.w7.run inventory /shared/meridian-trial
+python -m tasks.w7.run audit /shared/meridian-trial
+```
+
+The checklist in `development.md` records measured controls and open release requirements. `rollout/w7/` identifies the development pilot and its evaluator.
+
+The [construction TODO](TODO.md) tracks the local archive drafts, evidence checks, frozen-edition regressions and remaining blind runs.
