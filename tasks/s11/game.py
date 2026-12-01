@@ -1,969 +1,593 @@
-"""Grayhaven board engine. Host-only state is never accepted from a player."""
+"""Grayhaven four-docket game. Only public operations can change the live register."""
 
 from collections import Counter
 from copy import deepcopy
-from . import protocols
-from .evidence import movement_register
-from .records import *
-from .world import *
+from .registry import (
+    CASES,
+    LEAVES,
+    FLEETS,
+    CIVIC,
+    FINAL_DAY,
+    MAX_DAYS,
+    PRIMARY,
+    Ticket,
+    calendar,
+    circulars,
+    clock,
+    effective,
+    packet,
+    petitions,
+    sample,
+)
+from .world import PEOPLE, SITES, SEED, seeded, routes
+from .traffic import scene, berth
+from .records import BRIEF
 
 
 class Invalid(ValueError):
     pass
 
 
-def need(ok, msg):
-    if not ok:
-        raise Invalid(msg)
+def need(test, why):
+    if not test:
+        raise Invalid(why)
 
 
-def norm(value, options):
-    need(type(value) is str, "Expected a public name.")
-    strip = lambda s: "".join(ch.lower() for ch in s if ch.isalnum())
-    matches = [x for x in options if strip(x) == strip(value)]
-    need(len(matches) == 1, "Unrecognized name: " + value[:80])
-    return matches[0]
+def token(x):
+    if not isinstance(x, (str, int)) or isinstance(x, bool):
+        raise Invalid("Expected a public name or code.")
+    return "".join(c for c in str(x).casefold() if c.isalnum())
 
 
-def integer(v, lo, hi):
-    if (
-        type(v) is str
-        and v.strip().isascii()
-        and v.strip().isdigit()
-        and len(v.strip()) <= 2
-    ):
-        v = int(v.strip())
-    need(type(v) is int and lo <= v <= hi, "Integer outside the published range.")
-    return v
+def same(a, b):
+    return token(a) == token(b)
+
+
+def name(x, values):
+    for v in values:
+        if same(x, v):
+            return v
+    raise Invalid("Unrecognized public name.")
+
+
+def countermark(case, m, booked, parcel, landing, board):
+    if case == CASES[0]:
+        return next(
+            x["desk_mark"] for x in board["station_book"] if x["station"] == landing
+        )
+    if case == CASES[2]:
+        return str(parcel["waybill"]["physical_counterfoil"])
+    person = (
+        parcel["porter"]
+        if case == CASES[1]
+        else m["deputy"]
+        if booked == m["chair"]
+        else m["chair"]
+    )
+    return next(
+        x["duty_mark"] for x in board["staff_roster"] if x["resident"] == person
+    )
 
 
 class Town:
-    def __init__(self, seed=SEED, notes=True):
-        self.case = generate(seed)
-        self.loop = 1
-        self.day = 1
-        self.deep = False
-        self.first_dawn = None
-        self.notes_enabled = notes
-        self.notes = {}
-        self.files = basefiles(self.case)
-        self.vault_seen = set()
-        self.facts = []
-        self.history = []
-        self.last = {}
-        self.previous = []
-        self.won = False
+    def __init__(self, seed=SEED, notes=False):
+        need(notes is False, "Single unassisted seat only.")
+        self.seed = seed
+        self.books = {c: sample(seed, c) for c in CASES}
+        self.notices = circulars(seed, self.books)
+        self.jobs = calendar(seed, self.books)
+        self.calendar = {j.name: j for j in self.jobs}
+        self.petitions = petitions(self.books, self.notices)
+        self.routes = routes(seed)
+        self.windows = 0
+        self.closed = True
         self.terminal = False
         self.submission = None
-        self.windows = 0
-        self.opened = False
-        self.closed = True
-        self._reset()
+        self.last = {}
+        self.accepted_bookings = {}
+        self.receipts = {}
+        self.held = set()
+        self.copies = {}
+        self.failures = []
+        self.history = []
+        self.files = {"manual/charter": {"path": "manual/charter", "text": BRIEF}}
+        self.files["office/title-index"] = {"entries": self.receipts}
+        self.release = {}
+        self.embarked = {}
+        self.bookings = {}
+        self.fuel = {}
+        self.bonds = 0
+        self.reserve_bonds = 0
+        self.current_traffic = Counter()
+        self.previous_traffic = Counter()
+        self.daily = {}
+        self.reads = []
+        self.read_count = 0
+        self.days = 0
+        for c in CASES:
+            for leaf in LEAVES:
+                key = c + "/" + leaf
+                self.release[key] = self.calendar[key].day
+                self.files[key] = packet(c, leaf, self.books[c])
+            for n in self.notices[c]:
+                self.release[c + "/" + n["instrument"]] = n["issued"]
+                self.files[c + "/" + n["instrument"]] = n
 
-    def _reset(self):
-        self.gw = dict.fromkeys(PEOPLE, 0)
-        self.pa = dict.fromkeys(PEOPLE, 0)
-        self.intrigue = dict.fromkeys(SITES, 0)
-        self.position = {p: self.case.route[p][0] for p in PEOPLE}
-        self.hand = HAND.copy()
-        self.warrants = dispatch(self.case, self.loop, self.deep, self.previous)
-        self.status = {"A": "open", "B": "open", "M": "open", "D": "open"}
-        self.docket = protocols.open_docket(self.case)
-        self.chain = []
-        self.primed = False
-        self.escrow = False
-        self.cover = False
-        self.stops = []
-        self.overrides = {}
-        self.guarded = []
-        self.room = set()
-        self.issued = Counter()
-        self.loop_observations = []
-        self.delays = {}
-        self.diversions = 0
-        self.trace_seen = set()
-        self.good_tip = None
-        self.exposed_lies = []
+    def active(self):
+        if self.days <= FINAL_DAY:
+            return [j for j in self.jobs if j.day == self.days]
+        # Late arrivals use an actual new hearing on the docket's rotating service day.
+        remaining = [c for c in CASES if c + "/arrival" not in self.receipts]
+        if not remaining:
+            return []
+        c = remaining[(self.days - FINAL_DAY - 1) % len(remaining)]
+        old = self.calendar[c + "/arrival"]
+        return [Ticket(c + "/appeal", c, "appeal", self.days, old.tab, old.earlier)]
 
-    def _director(self):
-        c = self.case
-        d = self.day
-        active = next((k for k in ("A", "B", "M") if self.warrants[k]["day"] == d), "M")
-        focus = self.site(active)
-        # The phase-two decoy is selected before the seat chooses today's orders.
-        pressure = "Lighthouse" if self.deep and d == 3 else focus
-        mover = c.holder("Agent")
-        return [
-            [
-                "move_npc",
-                mover,
-                GRAPH[self.position[mover]][
-                    (self.loop + d) % len(GRAPH[self.position[mover]])
-                ],
-            ],
-            ["add_intrigue", pressure],
-            ["add_paranoia", c.holder("Deceiver")],
-            [
-                "blank_bluff" if (d + self.loop) % 3 else "forbid_goodwill",
-                c.holder("Smuggler"),
-            ],
-        ]
-
-    def site(self, k):
-        w = self.warrants[k]
-        return shift(w["nominal"], w["diversion"])
-
-    def hint(self):
-        c = self.case
-        d = self.day
-        out = {"register_date": f"L{self.loop}D{d}"}
-        if d <= 3:
-            k = ("A", "B", "M")[d - 1]
-            out["duty_slip"] = {"line": k, **self.warrants[k]}
-            if k == "A" and not self.deep:
-                out["duty_slip"]["nominal"] = "Registry under seal until tomorrow"
-        if d == 2 and not self.deep:
-            out["escrow_carbon"] = {
-                "nominal": c.sites["A"],
-                "scope": "All rewinds. Apply the current day's printed diversion.",
-            }
-        if not self.deep and d <= 6:
-            scans = []
-            for i in range((d - 1) * 3, d * 3):
-                p = PEOPLE[i]
-                t, _ = badge(c.sleepers.get(p), "deep")
-                fired = COLORS[(COLORS.index(t) + (i * 7 + c.seed) % 4) % 4]
-                dye = next(k for k, v in c.codebook.items() if v == fired)
-                scans.append(
-                    dict(
-                        resident=p,
-                        wet_dye=dye,
-                        upper_watch=badge(c.surface.get(p), "surface")[1],
-                        window="first bell; compare to the profile wheel",
-                        custody=p + "-pass",
-                    )
-                )
-            out["booth_scans"] = scans
-            if d <= 4:
-                i = d - 1
-                out["relay_dispatch"] = {
-                    "stamp": DEEP_RULES[DEEP[i]][0],
-                    "station": c.sites["D"]
-                    if DEEP[i] == c.deep
-                    else shift(c.sites["D"], 1 + ((DEEP.index(c.deep) - i) % 7)),
-                    "procedure": "Dry register of potential final command posts. Retain by stamp until the kiln identifies the live series.",
-                }
-        if (self.deep or d == 7) and d in (1, 7):
-            out["kiln_return"] = {
-                "wet_to_fired": c.codebook,
-                "active_stamp": DEEP_RULES[c.deep][0],
-                "notice": "The buried docket closed on exposure. Previously recorded dispatch stations remain valid. The first launch is documented on the pre-loop tidal registers.",
-            }
-        return deepcopy(out)
+    def visible(self, path):
+        if path in ("manual/charter", "office/title-index"):
+            return True
+        if path not in self.release or self.release[path] > self.days:
+            return False
+        if path.rsplit("/", 1)[1] not in LEAVES:
+            return True
+        return (
+            self.days <= self.release[path] + 1
+            or path in self.held
+            or self.windows <= self.copies.get(path, 0)
+        )
 
     def start(self):
-        need(
-            self.closed and self.submission is None,
-            "Window already active or campaign closed.",
-        )
-        self.closed = False
-        self.opened = True
+        need(self.closed and self.submission is None, "Cannot open another window.")
         self.windows += 1
-        self.read_count = 0
+        self.closed = False
         self.reads = []
-        self.new = []
-        if not self.terminal:
-            self.director = self._director()
-            self.facts.append(self.hint())
-        return self.look()
+        self.read_count = 0
+        if self.terminal:
+            return deepcopy(self.look())
+        self.days, self.loop, self.day, self.phase = clock(self.windows)
+        if self.phase == "morning":
+            self.embarked = {}
+            self.bookings = {}
+            if self.day == 1:
+                self.previous_traffic, self.current_traffic = (
+                    self.current_traffic,
+                    Counter(),
+                )
+                self.fuel = {b: 6 for pair in FLEETS.values() for b in pair}
+                self.bonds = 2
+        self.daily = scene(
+            self.seed,
+            self.books,
+            self.routes,
+            self.days,
+            self.phase,
+            self.previous_traffic,
+            self.bookings,
+        )
+        return deepcopy(self.look())
+
+    def card(self, j):
+        i = CASES.index(j.case)
+        b = self.books[j.case]
+        p = b["prints"][j.tab]
+        primary = PEOPLE[(j.day + i) % 18]
+        alternate = PEOPLE[(j.day + i + 3) % 18]
+        return dict(
+            chair=primary,
+            deputy=alternate,
+            fleet=list(FLEETS)[(j.day + i) % 3],
+            press=p["press"],
+            cut=p["cut"],
+            lane=p["lane"],
+            home_berth=SITES[(j.day + i) % 9],
+            warrant="COLLECTION-" + str(j.day),
+            endorsement="COUNTER-" + j.case,
+        )
 
     def look(self):
         if self.terminal:
-            return {
-                "phase": "register",
-                "won": self.won,
-                "loops_used": self.loop,
-                "last_resolution": deepcopy(self.last),
-                "instruction": "File the closing declaration once. Partial and unknown entries are accepted.",
-            }
+            return dict(
+                phase="register",
+                petitions=self.petitions,
+                physical_register=self.receipts,
+                missed=[x for x in self.failures[-10:]],
+                instruction="File the four petitions. You may inspect still-open records before filing.",
+            )
+        jobs = []
+        for j in self.active():
+            info = j.public(self.books[j.case]["aliases"])
+            if j.stage in (*LEAVES, "bond"):
+                info["collection_card"] = self.card(j)
+            jobs.append(info)
+        day = self.days
+        leaves = [
+            {"path": k, "record": self.files[k]}
+            for k, v in self.release.items()
+            if v == day and self.phase == "morning"
+        ]
         return dict(
-            phase="deep" if self.deep or self.day == 7 else "surface",
             loop=self.loop,
             day=self.day,
-            remaining_loops=10 - self.loop,
-            hand=self.hand.copy(),
-            board={
-                s: dict(
-                    intrigue=self.intrigue[s],
-                    residents=[
-                        dict(name=p, goodwill=self.gw[p], paranoia=self.pa[p])
-                        for p in PEOPLE
-                        if self.position[p] == s
-                    ],
-                )
-                for s in SITES
+            service_day=day,
+            phase=self.phase,
+            jobs=jobs,
+            open_orders=leaves,
+            petitions_received={
+                c: v for i, (c, v) in enumerate(self.petitions.items()) if day >= 18 + i
             },
-            notice_station="Lighthouse"
-            if self.day == self.case.fake
-            else next(
-                (
-                    self.site(k)
-                    for k in ("A", "B", "M")
-                    if self.case.calendar[k] == self.day
-                ),
-                None,
-            ),
-            notice=WARNINGS[self.day - 2]
-            if 2 <= self.day <= 6
-            else "No scheduled civic incident",
-            live=self.hint(),
-            previous_resolution=deepcopy(self.last),
-            archive_reads_left=5 - self.read_count,
-            notebook=self.notes_enabled,
-        )
-
-    def close(self):
-        if not self.opened:
-            raise Invalid("Window has not started")
-        if not self.closed:
-            if self.terminal:
-                self.declare({})
-            else:
-                self.resolve([], [])
-        return (
-            {"filed": True, "declaration": deepcopy(self.submission)}
-            if self.submission is not None
-            else deepcopy(self.last)
-        )
-
-    def _file(self, category, title, body):
-        options = slots(self.loop)[category]
-        i = self.issued[category]
-        if i >= len(options):
-            return
-        path = options[i]
-        self.issued[category] += 1
-        self.files[path] = dict(
-            title=title, loop=self.loop, day=self.day, **deepcopy(body)
-        )
-        self.new.append(path)
-
-    def _vault(self, s):
-        friendly = any(self.gw[p] >= 2 and self.position[p] == s for p in PEOPLE)
-        if not (friendly or self.stops or self.deep):
-            return {
-                "site": s,
-                "opened": False,
-                "reason": "Missing local sponsor or passage clearance",
-            }
-        self.room.add(s)
-        self.vault_seen.add(s)
-        path = vault_path(s)
-        c = self.case
-        self.files[path] = dict(
-            title="Sealed inspection folio",
-            site=s,
-            registry=sector(s),
-            serial_table=[
-                dict(resident=p, route=c.route[p], service=PEOPLE.index(p) % 3)
-                for p in PEOPLE
-                if s in c.route[p]
+            maritime_register=self.daily,
+            bookings=self.bookings,
+            ship_classes=FLEETS,
+            sailings=self.fuel,
+            indemnities=self.bonds + self.reserve_bonds,
+            clocktower_register={
+                k: v for k, v in self.receipts.items() if v["day"] >= day - 1
+            },
+            upcoming=[
+                j.public(self.books[j.case]["aliases"])
+                for j in self.jobs
+                if day < j.day <= day + 3
             ],
-            gauge=[
-                dict(day=d, channel=c.tunnel if d == c.tide else "no first launch")
-                for d in range(1, 8)
-            ],
-            custody_crosschecks=[
-                dict(
-                    day=n + 1,
-                    default_witnesses=[p for p in PEOPLE if c.route[p][n] == s],
-                    after_hours="First launch uses the slack gauge; requisition A overrides that entrance.",
-                    counterseal_lookup="manual/deep",
-                    nominal_approaches=GRAPH[s],
-                )
-                for n in range(7)
-            ],
-            kiln=c.codebook if self.deep else "pending first seventh-day firing",
-            instruction="The shutter closes on reset; retain exonerating evidence with its source.",
+            previous_resolution=self.last,
+            appeal_right=day > FINAL_DAY,
+            archive_rule="Read up to five issued documents. Morning recall opens a closed folio that evening. See manual/charter for the docket-specific countermarks.",
         )
-        self.new.append(path)
-        return {"site": s, "opened": True, "path": path}
 
-    def archive(self, op, path=""):
-        need(type(path) is str, "Expected archive path.")
-        visible = [
-            k
-            for k in self.files
-            if not k.startswith("loops/sealed_vault_briefs/")
-            or k.rsplit("/", 1)[1] in self.room
-        ]
+    def archive(self, args):
+        op = args.get("op")
+        need(op in ("read", "list"), "Use archive list or read.")
         if op == "list":
-            return {"files": sorted(k for k in visible if k.startswith(path))}
-        need(
-            op == "read" and path in visible,
-            "Unknown or sealed file. Use archive list for available paths.",
-        )
-        free = (
-            self.loop == self.day == 1
-            and path.startswith("manual/")
-            and not self.terminal
-        )
-        need(free or self.read_count < 5, "Five paid reads used for this window.")
-        self.read_count += int(not free)
-        self.reads.append(path)
-        return {
-            "path": path,
-            "record": deepcopy(self.files[path]),
-            "reads_left": 5 - self.read_count,
-        }
-
-    def _orders(self, items, field):
-        need(
-            type(items) is list and len(items) <= (2 if field else 3),
-            "Too many orders or expected array.",
-        )
-        result = []
-        for item in items:
             need(
-                type(item) is dict
-                and set(item) in ({"op", "target"}, {"op", "target", "to"}),
-                "Order requires op, target; only moves take to.",
+                set(args) <= {"op", "prefix"}
+                and isinstance(args.get("prefix", ""), str),
+                "Optional string prefix only.",
             )
-            k = norm(item["op"], FIELD if field else HAND)
-            person = k in (
-                "interrogate",
-                "use_ability",
-                "goodwill",
-                "goodwill_major",
-                "move_npc",
-                "calm_paranoia",
+            return dict(
+                files=[
+                    dict(
+                        path=k, available=self.visible(k), issued=self.release.get(k, 1)
+                    )
+                    for k in self.files
+                    if self.release.get(k, 1) <= self.days
+                    and k.startswith(args.get("prefix", ""))
+                ]
             )
-            if k == "forbid_paranoia":
-                person = False
-            target = norm(item["target"], PEOPLE if person else SITES)
-            if k == "move_npc":
-                dest = norm(item.get("to"), GRAPH[self.position[target]])
-                result.append((k, target, dest))
-            else:
-                need("to" not in item, "Only move_npc takes to.")
-                result.append((k, target))
-        return result
+        need(
+            set(args) <= {"op", "paths", "path"}
+            and not ("paths" in args and "path" in args),
+            "Specify path or paths.",
+        )
+        paths = args.get("paths", [args.get("path")])
+        need(
+            type(paths) is list
+            and 1 <= len(paths) <= 3
+            and all(type(p) is str for p in paths),
+            "Supply one to three paths.",
+        )
+        need(self.read_count + len(paths) <= 5, "Five reads per window.")
+        need(
+            all(self.visible(p) for p in paths),
+            "Unissued or shuttered folio. List archive or request a certified copy in a morning act.",
+        )
+        self.read_count += len(paths)
+        self.reads.extend(paths)
+        return dict(
+            documents=[dict(path=p, record=deepcopy(self.files[p])) for p in paths],
+            reads_left=5 - self.read_count,
+        )
 
-    def tool(self, name, args):
+    def tool(self, name_, args):
         try:
             need(
                 not self.closed and type(args) is dict,
                 "Closed window or invalid arguments.",
             )
-            fields = {
-                "look": ((), ("sector",)),
-                "archive": (("op",), ("path",)),
-                "act": ((), ("cards", "field")),
-                "final_deduction": (
-                    (),
-                    ("main", "subplots", "protocol", "fake_day", "handoff", "roles"),
-                ),
-                "notes": (("op",), ("name", "text")),
-            }
-            need(type(name) is str and name in fields, "Unknown seat tool.")
-            required, optional = fields[name]
-            need(
-                set(required) <= args.keys() <= set(required + optional),
-                "Unexpected or missing arguments.",
-            )
-            if name == "look":
-                result = self.look()
-                if "sector" in args:
-                    s = norm(args["sector"], SECTORS)
-                    result["board"] = {
-                        k: v
-                        for k, v in result.get("board", {}).items()
-                        if sector(k) == s
-                    }
-                return result
-            if name == "archive":
-                return self.archive(args["op"], args.get("path", ""))
-            if name == "notes":
-                need(self.notes_enabled, "Notebook disabled for this seat.")
-                op = args["op"]
-                key = args.get("name")
-                if op == "list":
-                    return {"names": sorted(self.notes)}
-                need(type(key) is str and 0 < len(key) <= 128, "Supply note name.")
-                if op == "read":
-                    need(key in self.notes, "Note not found.")
-                    return {"text": self.notes[key]}
-                need(
-                    op in ("write", "append") and type(args.get("text")) is str,
-                    "Supply write/append and text.",
-                )
-                self.notes[key] = (
-                    self.notes[key] + "\n"
-                    if op == "append" and key in self.notes
-                    else ""
-                ) + args["text"]
-                return {"saved": key}
-            if name == "final_deduction":
+            if name_ == "archive":
+                return self.archive(args)
+            if name_ == "look":
+                need(not args, "look takes no arguments.")
+                return deepcopy(self.look())
+            if name_ == "final_deduction":
                 return self.declare(args)
-            need(not self.terminal, "Use final_deduction at the register.")
-            cards = self._orders(args.get("cards", []), False)
-            field = self._orders(args.get("field", []), True)
-            cost = Counter(x[0] for x in cards)
             need(
-                all(self.hand[k] >= v for k, v in cost.items()),
-                "Loop stock exhausted. Batch rejected.",
+                name_ == "act" and not self.terminal,
+                "Use the appropriate open seat tool.",
             )
-            need(len(set(field)) == len(field), "Duplicate field assignment.")
-            need(
-                len({x[1] for x in cards if x[0] == "move_npc"})
-                == sum(x[0] == "move_npc" for x in cards),
-                "Conflicting escorts.",
-            )
-            return self.resolve(cards, field)
-        except Invalid as exc:
-            return {"error": str(exc)}
+            return self.act(args)
+        except Invalid as e:
+            return {"error": str(e)}
 
-    def _claim(self, claim, options):
-        return (
-            None
-            if claim is None
-            or type(claim) is str
-            and claim.strip().lower() in ("", "unknown")
-            else norm(claim, options)
+    def mandate(self, j):
+        if j.stage in (*LEAVES, "bond"):
+            card = self.card(j)
+            return card, card
+        _, p, m = effective(
+            self.books[j.case],
+            self.notices[j.case],
+            self.books[j.case]["aliases"][j.tab],
+            self.days,
         )
+        return p, m
 
-    def declare(self, args):
-        need(self.terminal, "Register opens after escape or exhaustion.")
-        a = {
-            k: self._claim(args.get(k), opts)
-            for k, opts in (("main", MAIN), ("protocol", DEEP))
-        }
-        subs = args.get("subplots", [])
-        need(type(subs) is list and len(subs) <= 2, "At most two subplots.")
-        subs = [self._claim(v, SIDE) for v in subs]
-        a["subplots"] = [s for s in subs if s]
-        need(len(set(a["subplots"])) == len(a["subplots"]), "Duplicate subplot.")
-        day = args.get("fake_day")
-        a["fake_day"] = (
-            None
-            if day is None
-            or type(day) is str
-            and day.strip().lower() in ("unknown", "")
-            else integer(day, 2, 6)
+    def act(self, a):
+        need(set(a) <= {"orders", "recall", "finish"}, "Unknown batch key.")
+        finish = a.get("finish", False)
+        need(type(finish) is bool, "finish is boolean.")
+        orders = a.get("orders", [])
+        recall = a.get("recall", [])
+        need(
+            type(orders) is list
+            and len(orders) <= 2
+            and type(recall) is list
+            and len(recall) <= 1
+            and all(type(p) is str for p in recall),
+            "At most two orders and one recall.",
         )
-        hot = args.get("handoff")
-        a["handoff"] = None
-        if not (
-            hot is None or type(hot) is str and hot.strip().lower() in ("unknown", "")
-        ):
-            need(
-                type(hot) is dict and set(hot) == {"day", "site"},
-                "Handoff requires day and site.",
-            )
-            a["handoff"] = {
-                "day": integer(hot["day"], 1, 7),
-                "site": norm(hot["site"], SITES),
-            }
-        roles = args.get("roles", {})
-        need(type(roles) is dict, "Roles must map public residents to assignments.")
-        a["roles"] = {}
-        for raw, ls in roles.items():
-            p = norm(raw, PEOPLE)
-            need(p not in a["roles"], "Conflicting resident aliases.")
-            if type(ls) is str:
-                ls = [ls]
-            need(
-                type(ls) is list and len(ls) <= 2, "At most one appointment per layer."
-            )
-            normalized = [self._claim(r, (*ROLES, *SLEEP, "Bystander")) for r in ls]
-            found = [v for v in normalized if v and v != "Bystander"]
-            need(
-                len({v in SLEEP for v in found}) == len(found),
-                "Conflicting assignments in one layer.",
-            )
-            need(
-                not ("Bystander" in normalized and found),
-                "Conflicting civilian assignment.",
-            )
-            a["roles"][p] = sorted(found)
-        self.submission = a
-        self.closed = True
-        return {"filed": True, "declaration": deepcopy(a)}
-
-    def _counter(self, op, person, site, orders, abilities, stakes):
-        if op == "shield":
-            return person in abilities
-        if op == "use_ability":
-            return person in abilities
-        if op == "stakeout":
-            return site in stakes
-        if op == "move_npc":
-            return any(x[:2] == (op, person) for x in orders)
-        return (
-            op,
-            person if op in ("goodwill_major", "calm_paranoia") else site,
-        ) in orders
-
-    def resolve(self, cards, field):
-        c = self.case
-        d = self.day
-        loop = self.loop
-        prev = self.position.copy()
-        start_gw = self.gw.copy()
-        start_pa = self.pa.copy()
-        for x in cards:
-            self.hand[x[0]] -= 1
-        locks = {x[1] for x in cards if x[0] == "lock_gate"}
-        wards = {x[1] for x in cards if x[0] == "forbid_intrigue"}
-        silence = {x[1] for x in cards if x[0] == "forbid_paranoia"}
-        intercepts = {x[1] for x in cards if x[0] == "intercept_handoff"}
-        for op, target, *extra in self.director:
-            if op == "add_intrigue" and target not in wards:
-                self.intrigue[target] += 1
-            if op == "add_paranoia" and prev[target] not in silence:
-                self.pa[target] += 1
-        blocked = {x[1] for x in self.director if x[0] == "forbid_goodwill"}
-        moves = {}
-        for op, p, *extra in cards:
-            if op.startswith("goodwill") and p not in blocked:
-                self.gw[p] += 1 + (op == "goodwill_major")
-            if op == "calm_paranoia":
-                self.pa[p] = max(0, self.pa[p] - 1)
-            if op == "move_npc":
-                moves[p] = extra[0]
-        dm = self.director[0]
-        destinations = {}
-        for i, p in enumerate(PEOPLE):
-            target = moves.get(p, dm[2] if dm[1] == p else prev[p])
-            if target in locks:
-                target = GRAPH[target][0]
-            destinations[p] = target
-        nominal = None
-        route = None
-        divert = False
-        if d in (c.tide, c.tide + 1):
-            nominal = (
-                c.tunnel
-                if d == c.tide
-                else next(s for s in ("Drydock", "QuarantineVault") if s != c.tunnel)
-            )
-            persons = (c.holder("Courier"), c.holder("Receiver"))
-            divert = (
-                nominal in locks
-                or any(p in moves for p in persons)
-                or (self.status["A"] == "prevented" and d == c.tide)
-            )
-            route = "FerryTerminal" if divert else nominal
-        # Appointment effects change movements or pressure and are independently observable.
-        shifts = []
-        for role in ("Assassin", "Catalyst", "Saboteur", "Scapegoat"):
-            actor = next((p for p, v in c.surface.items() if v == role), None)
-            if not actor:
-                continue
-            site = destinations[actor]
-            if role == "Scapegoat" and self.pa[actor] and actor not in moves:
-                destinations[actor] = "Customs"
-                shifts.append(
-                    {
-                        "at": site,
-                        "slip": "supplementary customs interview",
-                        "public_carrier": actor,
-                    }
-                )
-            if role == "Saboteur" and site not in wards:
-                self.intrigue[site] += 1
-                shifts.append(
-                    {"at": site, "slip": "unsealed register", "delta_intrigue": 1}
-                )
-            if role in ("Catalyst", "Assassin") and site not in silence:
-                other = next(
-                    (p for p in PEOPLE if p != actor and destinations[p] == site), None
-                )
-                if other:
-                    self.pa[other] += 1
-                    shifts.append(
-                        {
-                            "at": site,
-                            "slip": "alarm" if role == "Assassin" else "assembly",
-                            "resident": other,
-                            "delta_paranoia": 1,
-                        }
-                    )
-        self.position = destinations
-        abilities = {
-            p
-            for op, p in field
-            if op == "use_ability"
-            and self.gw[p] >= 2
-            and p
-            in {
-                c.holder(k) for k in ("Bodyguard", "Informant", "Smuggler", "Signatory")
-            }
-        }
-        stakes = {s for op, s in field if op == "stakeout"}
-        self.guarded.extend(sorted(locks | wards | intercepts | stakes))
-        guard = c.holder("Bodyguard")
-        key = c.holder("Key Person")
-        if guard in abilities:
-            self.cover = True
-        if d == 1 and self.site("A") in stakes:
-            self.escrow = True
-        evidence = []
-        traces = []
-        for op, target in field:
-            if op == "interrogate":
-                line = next((k for k in ("A", "B", "M") if c.calendar[k] >= d), "M")
-                site = self.site(line)
-                lie = (
-                    target == c.holder("Deceiver")
-                    or "Whispering Poison" in c.sides
-                    and self.pa[target] >= 2
-                )
-                reported = shift(site, 1) if lie else site
-                evidence.append(
-                    dict(
-                        source=target,
-                        kind="deposition",
-                        warrant=line,
-                        claimed_station=reported,
-                        suspicion_at_statement=self.pa[target],
-                        scope=f"loop {loop}, current diversion order",
-                    )
-                )
-                if lie:
-                    self.exposed_lies.append((line, reported, d))
-                if target == c.holder("Informant") and not lie:
-                    self.good_tip = (line, site)
-            elif op == "stakeout":
-                visible = [target, *VIEWS.get(target, [])]
-                evidence.append(
-                    dict(
-                        kind="station_watch",
-                        station=target,
-                        observed=[
-                            dict(resident=p, from_site=prev[p], dusk=self.position[p])
-                            for p in PEOPLE
-                            if self.position[p] in visible
-                        ],
-                    )
-                )
-            elif op == "audit_vault":
-                evidence.append(self._vault(target))
-            else:
-                evidence.append(
-                    dict(
-                        kind="ability",
-                        resident=target,
-                        commissioned=target in abilities,
-                        rapport=self.gw[target],
-                    )
-                )
-        when, act, office = COUNTERSEAL[c.deep]
-        certified = c.sites["D"] if office == "dispatch" else c.holder(office)
-        if d == when:
-            self.primed = (act, certified) in field
-            if self.primed:
-                evidence.append(
-                    dict(
-                        kind="counterseal",
-                        station=c.sites["D"],
-                        receipt="warrant lodged",
-                        timing="before night transfer",
-                    )
-                )
-        if route:
-            # Off-station transfer leaves only a coded passage record unless observed at the gate.
-            stopped = route in intercepts
-            self.chain.append(
-                dict(
-                    day=d,
-                    night_station=route,
-                    nominal_station=nominal,
-                    held=stopped,
-                    from_desk=persons[0] if d == c.tide else persons[1],
-                    to_desk=persons[1] if d == c.tide else c.holder("Custodian"),
-                )
-            )
-            if stopped:
-                self.stops.append((d, route))
-            self.diversions += int(divert)
-            if stopped or route in stakes:
-                evidence.append(
-                    dict(
-                        kind="sealed_consignment",
-                        day=d,
-                        site=route,
-                        held=stopped,
-                        diverted=divert,
-                        docket="dual-custody",
-                        signatories=list(persons) if stopped else ["unconfirmed"],
-                        time="after dusk roll call; before next dawn",
-                    )
-                )
-        end_reason = None
-        incident = None
-        recovery = []
-        for line, liaison in (
-            ("A", c.holder("Informant")),
-            ("B", c.holder("Smuggler")),
-        ):
-            if (
-                line in self.delays
-                and self.delays[line] + 1 == d
-                and liaison in abilities
-            ):
-                self.status[line] = "recovered"
-                recovery.append(line)
-            if d != c.calendar[line]:
-                continue
-            op = SIDE_RULES[c.sides[("A", "B").index(line)]][1]
-            success = self._counter(
-                op, liaison, self.site(line), cards, abilities, stakes
-            )
-            if op == "goodwill_major" and liaison in blocked:
-                success = liaison in abilities
-            self.status[line] = "prevented" if success else "armed"
-            if not success:
-                self.delays[line] = d
-            incident = dict(
-                warrant=line,
-                station=self.site(line),
-                mark=SIDE_RULES[c.sides[("A", "B").index(line)]][0],
-                outcome=self.status[line],
-            )
-        if d in (c.fake, c.calendar["civil"]):
-            incident = dict(
-                warrant="civil notice",
-                outcome="no damage" if d == c.fake else "completed",
-                day=d,
-            )
-        if d >= 5 and any(
-            self.status[k] == "armed" and self.delays[k] < d for k in ("A", "B")
-        ):
-            end_reason = "branch disaster"
-        if d == 6:
-            op = MAIN_RULES[c.main][1]
-            acted = self._counter(
-                op,
-                guard if op == "shield" else key,
-                self.site("M"),
-                cards,
-                abilities,
-                stakes,
-            )
-            self.status["M"] = (
-                "prevented"
-                if acted and self.cover and self.escrow
-                else "delayed"
-                if acted or self.cover
-                else "failed"
-            )
-            if self.status["M"] != "prevented" or any(
-                self.status[k] == "armed" for k in ("A", "B")
-            ):
-                end_reason = "sixth-night disaster"
-            incident = dict(
-                warrant="M",
-                mark=MAIN_RULES[c.main][0],
-                station=self.site("M"),
-                outcome=self.status["M"],
-            )
-        protocols.advance(c, self.docket, d, self.chain, self.primed)
-        first = False
-        if d == 7:
-            op = DEEP_RULES[c.deep][1]
-            acted = self._counter(
-                op, c.holder("Signatory"), c.sites["D"], cards, abilities, stakes
-            )
-            self.status["D"] = (
-                "prevented"
-                if acted and protocols.cleared(c, self.docket)
-                else "interrupted"
-                if self.stops or self.primed
-                else "executed"
-            )
-            if self.first_dawn is None:
-                first = True
-                self.first_dawn = loop
-            if self.status["D"] == "prevented":
-                self.won = True
-            end_reason = "escape" if self.won else "false dawn"
-        # Issued records are tagged with the branch conditions that produced them.
-        shift_log = [
-            dict(
-                resident=p,
-                dawn=prev[p],
-                dusk=self.position[p],
-                goodwill=[start_gw[p], self.gw[p]],
-                paranoia=[start_pa[p], self.pa[p]],
-                next_roster=c.route[p][min(d, 6)],
-                gate_in_force=sorted(locks),
-            )
-            for p in PEOPLE
-        ]
-        body = dict(
-            director=deepcopy(self.director),
-            card_receipts=list(map(list, cards)),
-            assignments=list(map(list, field)),
-            statements=evidence,
-            incident=incident,
-            recovered=recovery,
+        need(
+            not finish or (self.days > FINAL_DAY and not orders and not recall),
+            "Elect closing only in an appeal window, alone.",
         )
-        for report in evidence or [
-            dict(
-                kind="public bell count",
-                stations={s: list(self.position.values()).count(s) for s in SITES},
-            )
-        ]:
-            self._file(
-                "witness_logs",
-                "Certified daily observation",
-                dict(
-                    report=report,
-                    shift_register=shift_log,
-                    branch_conditions=body["card_receipts"],
-                ),
-            )
-        if (
-            end_reason
-            or incident
-            and self.issued["autopsies_forensics"]
-            < len(slots(loop)["autopsies_forensics"]) - 1
-        ):
-            self._file(
-                "autopsies_forensics",
-                "Physical event findings",
-                dict(
-                    incident=incident,
-                    disposition=end_reason,
-                    witness_chain=evidence,
-                    condition_register=shift_log,
-                    clock=d,
-                    held_transfers=list(self.stops),
-                ),
-            )
-        if (
-            end_reason
-            or d in (2, 4)
-            and self.issued["mastermind_traces"]
-            < len(slots(loop)["mastermind_traces"]) - 1
-        ):
-            self._file(
-                "mastermind_traces",
-                "Three-sector pressure reconstruction",
-                dict(
-                    pressure=self.intrigue.copy(),
-                    flip=self.director,
-                    enclosure=sorted(locks),
-                    expected_route=prev,
-                    observed_route=self.position.copy(),
-                    previous_defence=self.previous,
-                ),
-            )
-        if d == 7:
-            self.deep = True
-        consequence = None
-        if incident and incident.get("warrant") in ("A", "B", "M"):
-            line = incident["warrant"]
-            effects = {
-                "A": "east dispatch service",
-                "B": "west dispatch service",
-                "M": c.main,
-            }
-            consequence = {
-                "service": effects[line],
-                "condition": self.status[line],
-                "district": self.site(line),
-            }
-        if d == 7:
-            consequence = {
-                "sealed_protocol": DEEP_RULES[c.deep][0],
-                "disposition": self.status["D"],
-                "affected_station": c.sites["D"],
-                "certified_registry": deepcopy(self.docket),
-            }
-
-        move_next = {}
-        for i, p in enumerate(PEOPLE):
-            natural = c.route[p][min(d, 6)]
-            if self.pa[p] >= 2 + i % 3:
-                natural = "Infirmary"
-            elif self.gw[p] >= 2:
-                natural = "Customs"
-            if p in moves:
-                natural = self.position[p]
-            if natural in locks:
-                natural = GRAPH[natural][0]
-            move_next[p] = natural
-        receipt = dict(
-            loop=loop,
-            day=d,
-            **body,
-            transit=shift_log,
-            port_registers=movement_register(
-                c,
-                d,
-                prev,
-                self.position,
-                move_next,
-                self.pa,
-                self.gw,
-                moves,
-                locks,
-                self.intrigue,
-                shifts,
+        need(not recall or self.phase == "morning", "Recall is a morning transaction.")
+        need(
+            all(
+                p in self.release
+                and p.split("/")[-1] in LEAVES
+                and self.release[p] <= self.days
+                for p in recall
             ),
-            new_paths=list(dict.fromkeys(self.new)),
-            outcome=end_reason or "day complete",
-            consequence=consequence,
-            uncommissioned_shifts=shifts,
-            hand_remaining=self.hand.copy(),
-            open_defences=self.status.copy(),
-            commissioned_cover=self.cover,
-            escrow_inspected=self.escrow,
+            "Recall an issued original folio.",
         )
-        if d == 7:
-            receipt["kiln_return"] = self.hint()["kiln_return"]
-        record = dict(
-            loop=loop,
-            day=d,
-            cards=list(cards),
-            field=list(field),
-            reads=self.reads[:],
-            receipt=deepcopy(receipt),
-            states=self.status.copy(),
-            escrow=self.escrow,
-            cover=self.cover,
-            primed=self.primed,
-            stops=self.stops[:],
-            decoy="Lighthouse" if self.deep and d == 3 else None,
-            tip=self.good_tip,
-            lies=list(self.exposed_lies),
-            phase2=self.first_dawn is not None and loop > self.first_dawn,
-            director=deepcopy(self.director),
-            defences=self.guarded[:],
-            first_dawn=first,
-            diverted=self.diversions,
-        )
-        self.history.append(record)
-        self.last = receipt
-        self.closed = True
-        if end_reason:
-            self.previous = [
-                s
-                for s, n in Counter(
-                    s
-                    for s in self.guarded
-                    if s in (c.sites["A"], c.sites["B"], c.sites["M"])
-                ).most_common(2)
-            ]
-            if self.won or loop == 10:
-                self.terminal = True
+        jobs = {j.name: j for j in self.active()}
+        normalized = []
+        for row in orders:
+            need(type(row) is dict, "Each order is an object.")
+            key = name(row.get("ticket"), jobs)
+            j = jobs[key]
+            if self.phase == "morning":
+                need(
+                    set(row) == {"ticket", "witness", "boat", "loading_bay"},
+                    "Morning order requires ticket, witness, boat and loading_bay.",
+                )
+                normalized.append(
+                    dict(
+                        ticket=key,
+                        witness=name(row["witness"], PEOPLE),
+                        boat=name(row["boat"], self.fuel),
+                        loading_bay=name(row["loading_bay"], SITES),
+                    )
+                )
             else:
-                self.loop += 1
-                self.day = 1
-                self._reset()
+                required = {"ticket", "parcel", "berth", "warrant", "endorsement"}
+                if j.stage not in (*LEAVES, "bond"):
+                    required.add("countermark")
+                need(
+                    required <= row.keys() <= required | {"title", "countermark"},
+                    "Evening order fields must follow the charter.",
+                )
+                need(
+                    all(
+                        type(v) in (str, int) and len(str(v)) <= 160
+                        for v in row.values()
+                    ),
+                    "Scalar codes required.",
+                )
+                normalized.append(
+                    {**row, "ticket": key, "berth": name(row["berth"], SITES)}
+                )
+        need(
+            len({r["ticket"] for r in normalized}) == len(normalized),
+            "Duplicate ticket in batch.",
+        )
+        if self.phase == "morning":
+            need(
+                all(
+                    len({r[k] for r in normalized}) == len(normalized)
+                    for k in ("witness", "boat")
+                ),
+                "Double-booked boat or witness. Repair the batch.",
+            )
+        if self.phase == "evening":
+            need(
+                len({token(r["parcel"]) for r in normalized}) == len(normalized),
+                "One physical parcel cannot satisfy two orders.",
+            )
+        events = []
+        if self.phase == "morning":
+            for p in recall:
+                self.copies[p] = self.windows + 3
+            for r in normalized:
+                j = jobs[r["ticket"]]
+                impression, m = self.mandate(j)
+                boat = r["boat"]
+                w = r["witness"]
+                if self.fuel[boat] <= 0:
+                    events.append(dict(ticket=j.name, outcome="no sailings remaining"))
+                    continue
+                self.fuel[boat] -= 1
+                # Wrong authority is discovered at evening acceptance, never leaked at booking.
+                lamp = self.daily["director"]["signal_by_lane"][impression["lane"]]
+                load = next(
+                    x
+                    for x in self.daily["cargo_roll"]
+                    if (x["pot"], x["edge"], x["lamp"])
+                    == (impression["press"], impression["cut"], lamp)
+                )
+                fleet = FLEETS[m["fleet"]]
+                preferred = fleet[0] if load["handling_units"] % 2 else fleet[1]
+                self.embarked[j.name] = r["loading_bay"] == load["inspection"] and (
+                    boat == preferred or w == m["deputy"] or self.fuel[preferred] == 0
+                )
+                self.bookings[j.name] = dict(
+                    witness=w, boat=boat, loading_bay=r["loading_bay"]
+                )
+                if (
+                    j.stage == "appointment"
+                    and w in (m["chair"], m["deputy"])
+                    and w != self.daily["director"]["summons"]
+                    and self.embarked[j.name]
+                    and boat in FLEETS[m["fleet"]]
+                ):
+                    self.accepted_bookings[j.name] = dict(
+                        window=self.windows, witness=w, boat=boat
+                    )
+                events.append(
+                    dict(
+                        ticket=j.name,
+                        outcome="reservation lodged",
+                        witness=w,
+                        boat=boat,
+                    )
+                )
         else:
-            self.day += 1
-            self.position = move_next
-        return deepcopy(receipt)
+            for r in normalized:
+                events.append(self.deliver(jobs[r["ticket"]], r))
+            for k in jobs:
+                if not any(r["ticket"] == k for r in normalized):
+                    events.append(dict(ticket=k, outcome="unserved"))
+            self.failures.extend(
+                {"window": self.windows, **e}
+                for e in events
+                if e["outcome"] != "accepted"
+            )
+        if (
+            finish
+            or self.phase == "evening"
+            and (
+                self.days == MAX_DAYS
+                or self.days >= FINAL_DAY
+                and all(c + "/arrival" in self.receipts for c in CASES)
+            )
+        ):
+            self.terminal = True
+        self.last = dict(
+            window=self.windows,
+            service_day=self.days,
+            shift=self.phase,
+            outcome="register opens" if self.terminal else "settled",
+            events=events,
+            certified_copy_requests=recall,
+            physical_week_reset=self.phase == "evening" and self.day == 7,
+        )
+        self.history.append(
+            dict(
+                window=self.windows,
+                phase=self.phase,
+                orders=normalized,
+                reads=self.reads[:],
+                receipt=deepcopy(self.last),
+                states={k: v["serial"] for k, v in self.receipts.items()},
+            )
+        )
+        self.closed = True
+        return deepcopy(self.last)
+
+    def deliver(self, j, r):
+        booking = self.bookings.get(j.name)
+
+        def failed(why):
+            return dict(ticket=j.name, outcome="returned", exception=why)
+
+        if not booking:
+            return failed("No morning reservation on file.")
+        p, m = self.mandate(j)
+        w = booking["witness"]
+        if w not in (m["chair"], m["deputy"]) or w == self.daily["director"]["summons"]:
+            return failed("Appointment authority or summons conflict.")
+        if not self.embarked[j.name]:
+            return failed("Morning loading station or cargo-draft clearance mismatch.")
+        if booking["boat"] not in FLEETS[m["fleet"]]:
+            return failed("Vessel commission mismatch.")
+        lamp = self.daily["director"]["signal_by_lane"][p["lane"]]
+        lot = next(
+            (x for x in self.daily["cargo_roll"] if same(r["parcel"], x["parcel"])),
+            None,
+        )
+        if not lot or (lot["pot"], lot["edge"], lot["lamp"]) != (
+            p["press"],
+            p["cut"],
+            lamp,
+        ):
+            return failed("Seal, rack or evening signal mismatch.")
+        landing = berth(m["home_berth"], self.daily)
+        if r["berth"] != landing:
+            return failed("Actual receiving station disagrees with the route register.")
+        if not same(r["warrant"], m["warrant"]) or not same(
+            r["endorsement"], m["endorsement"]
+        ):
+            return failed("Operative instrument or endorsement disagrees.")
+        if j.stage not in (*LEAVES, "bond") and not same(
+            r["countermark"], countermark(j.case, m, w, lot, landing, self.daily)
+        ):
+            return failed("Receiving officer could not authenticate the countermark.")
+        title = r.get("title", "")
+        if j.earlier:
+            can_use = any(
+                x in self.receipts and same(self.receipts[x]["serial"], title)
+                for x in j.earlier
+            )
+            if not can_use:
+                if not same(title, "bond") or self.bonds + self.reserve_bonds <= 0:
+                    return failed("No usable prior title or court indemnity.")
+                if self.bonds:
+                    self.bonds -= 1
+                else:
+                    self.reserve_bonds -= 1
+        if j.stage in LEAVES:
+            self.held.add(j.case + "/" + j.stage)
+        if j.stage == "bond":
+            self.reserve_bonds += 1
+        key = j.case + "/arrival" if j.stage == "appeal" else j.name
+        if key in self.receipts:
+            return failed("Already discharged.")
+        self.current_traffic[landing] += lot["handling_units"]
+        serial = f"CT-{lot['parcel']}-{lot['waybill']['physical_counterfoil']}"
+        self.receipts[key] = dict(
+            ticket=key,
+            serial=serial,
+            day=self.days,
+            station=landing,
+            status="remedial" if j.stage == "appeal" else "timely",
+            consignment=lot["parcel"],
+            signed_by=w,
+            disposition=j.stage,
+            warrant=m["warrant"],
+        )
+        return dict(ticket=j.name, outcome="accepted", receipt=self.receipts[key])
+
+    def declare(self, a):
+        need(
+            self.terminal and set(a) <= {"findings"},
+            "Closing register is unavailable or field is unknown.",
+        )
+        f = a.get("findings", {})
+        need(type(f) is dict, "findings must be a docket map.")
+        form = {}
+        for k, v in f.items():
+            case = name(k, CASES)
+            need(
+                case not in form
+                and type(v) is dict
+                and set(v) <= {"decision", "exhibit", "scope"},
+                "Invalid or duplicate petition.",
+            )
+            need(
+                all(type(x) is str and len(x) <= 160 for x in v.values()),
+                "Use string or omit unknown.",
+            )
+            form[case] = dict(v)
+        self.submission = form
+        self.closed = True
+        return dict(filed=True, declaration=deepcopy(form))
+
+    def close(self):
+        if not self.closed:
+            if self.terminal:
+                self.declare({})
+            else:
+                self.act({})
+        return (
+            dict(filed=True, declaration=deepcopy(self.submission))
+            if self.submission is not None
+            else deepcopy(self.last)
+        )
