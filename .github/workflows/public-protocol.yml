@@ -71,3 +71,5 @@ jobs:
           python -m tasks.w8.run validate "$RUNNER_TEMP/w8-deck" "$RUNNER_TEMP/w8-acceptance"
           python -m tasks.w8.continuity.run install "$RUNNER_TEMP/w8-continuity-deck"
           python -m tasks.w8.continuity.run validate "$RUNNER_TEMP/w8-continuity-deck" "$RUNNER_TEMP/w8-continuity-acceptance"
+          python -m tasks.w8.v21.run install "$RUNNER_TEMP/w8-revised-deck"
+          python -m tasks.w8.v21.run validate "$RUNNER_TEMP/w8-revised-deck" "$RUNNER_TEMP/w8-revised-acceptance"
