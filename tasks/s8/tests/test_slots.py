@@ -1,5 +1,7 @@
 import unittest
 
+from tasks.s8.controls import reference
+from tasks.s8.grade import evaluate
 from tasks.s8.slot_reference import BookingClerk
 from tasks.s8.slots import Appointments, books, notice
 
@@ -52,3 +54,20 @@ class ColdServiceTests(unittest.TestCase):
             else:
                 self.assertNotEqual(final[t], "standby")
                 seen.update(resources)
+
+    def test_receipt_controls_preserve_routing_and_partial_credit(self):
+        for omitted, expected, receiving in (
+            (("redeem",), 65.0, 512),
+            (("bookreturn", "redeem"), 56.25, 0),
+        ):
+            with self.subTest(omitted=omitted):
+                score = evaluate(reference(omit_customer_actions=omitted))
+                self.assertEqual(score["score"], expected)
+                evidence = [r["evidence"] for r in score["items"]["warehouse"]]
+                self.assertTrue(
+                    all(v["routed"] and v["pickup_booked"] for v in evidence)
+                )
+                self.assertEqual(
+                    sum(v["receiving_booked"] for v in evidence), receiving
+                )
+                self.assertFalse(any(v["timely"] for v in evidence))

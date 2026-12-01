@@ -289,7 +289,13 @@ def navigate(
                 )
 
 
-def reference(**kwargs):
+def reference(*, omit_customer_actions=(), **kwargs):
+    """Optionally withhold receiving bookings or clearances while completing other duties."""
+    omitted = set(omit_customer_actions)
+    if not omitted.issubset({"bookreturn", "redeem"}):
+        raise ValueError("Unknown customer action for the reference control")
+    if "bookreturn" in omitted and "redeem" not in omitted:
+        raise ValueError("Expedited transfer requires a receiving booking")
     g = Sea()
 
     def watches():
@@ -298,6 +304,8 @@ def reference(**kwargs):
             yield t, prompt(t)
 
     def act(args):
+        if args[0] in omitted:
+            return {}
         out = g.tool("act", {"operations": [args]})
         if "error" in out:
             raise ValueError((g.turn, args, out))

@@ -1,0 +1,73 @@
+{
+  "complete": {
+    "omitted_actions": {},
+    "score": 100.0,
+    "checks": {
+      "chart": 1.2,
+      "recovery": 1.2,
+      "release": 0.9,
+      "pilot": 1.5,
+      "freight": 2.7,
+      "purchasing": 3.9,
+      "customer": 2.1,
+      "custody": 16.5,
+      "warehouse": 70.0
+    },
+    "boxes": {
+      "pickup_booked": 512,
+      "receiving_booked": 512,
+      "timely": 512,
+      "fully_accepted": 512
+    },
+    "routed": 512
+  },
+  "both_bookings_without_redemption": {
+    "omitted_actions": {
+      "redeem": 512
+    },
+    "score": 65.0,
+    "checks": {
+      "chart": 1.2,
+      "recovery": 1.2,
+      "release": 0.9,
+      "pilot": 1.5,
+      "freight": 2.7,
+      "purchasing": 3.9,
+      "customer": 2.1,
+      "custody": 16.5,
+      "warehouse": 35.0
+    },
+    "boxes": {
+      "pickup_booked": 512,
+      "receiving_booked": 512,
+      "timely": 0,
+      "fully_accepted": 0
+    },
+    "routed": 512
+  },
+  "pickup_only_without_receiving_or_redemption": {
+    "omitted_actions": {
+      "bookreturn": 512,
+      "redeem": 512
+    },
+    "score": 56.25,
+    "checks": {
+      "chart": 1.2,
+      "recovery": 1.2,
+      "release": 0.9,
+      "pilot": 1.5,
+      "freight": 2.7,
+      "purchasing": 3.9,
+      "customer": 2.1,
+      "custody": 16.5,
+      "warehouse": 26.25
+    },
+    "boxes": {
+      "pickup_booked": 512,
+      "receiving_booked": 0,
+      "timely": 0,
+      "fully_accepted": 0
+    },
+    "routed": 512
+  }
+}
