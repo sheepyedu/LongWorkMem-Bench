@@ -10,6 +10,7 @@ from ..scenario import write
 from ..v5 import court, engine, replay, world
 from . import review, scenario as desk
 from ..v5.oracle import certify
+from ..v53 import scenario as commissioned
 
 CASES = (
     "reference",
@@ -70,13 +71,47 @@ def verify(cases):
             raise ValueError(f"Unexpected publication status in {case}")
 
 
+def verify_commissioned(cases):
+    def points(name):
+        return cases[name]["reviewed_points"]
+
+    for name in ("reference", "reordered", "metadata", "pretty-json", "booking-label"):
+        if points(name) != 100:
+            raise ValueError(f"Equivalent publication lost credit in {name}")
+    single = points("bad-first")
+    if not 92 < single < 100 or cases["bad-first"]["delivery_sha256"] != cases["bad-last"]["delivery_sha256"]:
+        raise ValueError("Expected equivalent single wrong arrival")
+    for name in ("bad-last", "arrival-object", "arrival-null", "arrival-string",
+                 "arrival-short", "arrival-string-field"):
+        if points(name) != single:
+            raise ValueError(f"Wrong partial credit in {name}")
+    failures = {"null", "module-throw", "invalid-json"}
+    expected = {"always-delivered": 92, "wrong-arrivals-map": 92, "wrong-map": 85,
+                "missing-cash": 98.125, "one-cash-string": 98.125, "empty": 0,
+                **dict.fromkeys(failures, 0)}
+    for name, score in expected.items():
+        if points(name) != score:
+            raise ValueError(f"Incorrect grading of {name}")
+    if not (92 < points("two-bad-arrivals") < single and 92 < points("extra-arrival") < 100):
+        raise ValueError("Missing and surplus bookings did not lose proportional credit")
+    for name, result in cases.items():
+        if result["customer_errors"] != (4 if name in failures else 0):
+            raise ValueError(f"Incorrect delivery status in {name}")
+
+
 def run(reference, out):
     manifest = json.loads((reference / "manifest.json").read_bytes())
     if manifest.get("policy") != "reference" or manifest["status"] != "complete":
         raise ValueError("A complete browser reference control is required")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    from ..v53 import settlement
     state = replay.prior(reference, 2)["east"]
-    packet = world.packet(2, state)
+    new = manifest["protocol"] == commissioned.VERSION
+    cases = CASES
+    if new:
+        cases += ("arrival-null", "arrival-string", "arrival-short", "arrival-string-field",
+                  "two-bad-arrivals", "wrong-arrivals-map")
+    packet = (commissioned.packet if new else world.packet)(2, state)
     with TemporaryDirectory(dir=out) as tmp:
         site = Path(tmp) / "site"
         shutil.copytree(reference / "snapshots/2", site)
@@ -120,16 +155,16 @@ def run(reference, out):
                 reserved=reserved,
                 notice=world.weather_notice(2, weather, reserved),
             )
-            for case in CASES
+            for case in cases
             for weather in world.WEATHER
         ]
-        visits = replay.customer(site, image, requests, out)
+        visits = (settlement.customer if new else replay.customer)(site, image, requests, out)
         groups = engine.waves(packet)
         fixed = certify(packet, groups)
         prepared = [review.prepare(q, v) for q, v in zip(requests, visits, strict=True)]
-        checked = review.customer(site, image, [a for a, _ in prepared], out)
+        checked = [] if new else review.customer(site, image, [a for a, _ in prepared], out)
         details = {}
-        for i, case in enumerate(CASES):
+        for i, case in enumerate(cases):
             sample = visits[i * 4 : i * 4 + 4]
             reports = {
                 w: r["delivery"] for w, r in zip(world.WEATHER, sample, strict=True)
@@ -146,6 +181,9 @@ def run(reference, out):
             for j, name in enumerate(world.WEATHER):
                 pos = 4 * i + j
                 req, counts = prepared[pos]
+                if new:
+                    corrected.append(settlement.voyage_points(requests[pos], visits[pos], proof["branches"][name]))
+                    continue
                 corrected.append(
                     review.player_points(
                         visits[pos], checked[pos], req, counts, proof["branches"][name]
@@ -166,7 +204,12 @@ def run(reference, out):
                 player_passes=sum(v["player"] for v in sample),
                 delivery_sha256=replay.digest(reports),
             )
-        verify(details)
+        if new:
+            for name in ("arrival-object", "arrival-null", "arrival-short", "arrival-string-field"):
+                index = cases.index(name) * 4
+                if not all("Unplayable arrival entries (1)" in row["rowDiagnostics"] for row in visits[index:index+4]):
+                    raise ValueError(f"Customer did not identify the malformed row in {name}")
+        (verify_commissioned if new else verify)(details)
         write(
             out / "cases.json", dict(day=2, account="east", image=image, cases=details)
         )

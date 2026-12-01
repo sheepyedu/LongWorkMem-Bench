@@ -13,6 +13,8 @@ from .grade import fingerprint
 from .run import CONTEXT
 from .v5 import scenario as crossport
 from .v51 import scenario as partner
+from .v53 import scenario as commissioned
+from .v5 import replay
 from .v4 import scenario as watch
 from .v3 import scenario, clarified
 
@@ -26,7 +28,7 @@ def check_visible_record(raw, turn):
 
 def audit(run):
     meta = json.loads((run / "manifest.json").read_bytes())
-    desk = {scenario.VERSION: scenario, clarified.VERSION: clarified, watch.VERSION: watch, crossport.VERSION: crossport, partner.VERSION: partner}[meta["protocol"]]
+    desk = {scenario.VERSION: scenario, clarified.VERSION: clarified, watch.VERSION: watch, crossport.VERSION: crossport, partner.VERSION: partner, commissioned.VERSION: commissioned}[meta["protocol"]]
     trace = run / "trace"
     if meta["status"] != "complete":
         frozen = {row["turn"]: row for row in meta["turns"]}
@@ -35,6 +37,8 @@ def audit(run):
             t = int(path.stem.split("-")[-1])
             raw = path.read_bytes()
             check_visible_record(raw, t)
+            if desk is commissioned:
+                commissioned.verify_public(raw)
             if t in frozen and fingerprint(run / "snapshots" / str(t)) != frozen[t]["source"]:
                 raise ValueError(f"Source mismatch at release {t}")
             last_success = None
@@ -93,9 +97,12 @@ def audit(run):
         work = Path(tmp)
         (work / "tickets").mkdir()
         for t, row in zip(turns, meta["turns"], strict=True):
-            if desk is partner:
+            if desk in (partner, commissioned):
                 last = json.loads((run/"receipts"/f"advice-{t-1}.json").read_text()) if t>1 else None
-                prompt = desk.release(work, t, advice=last)
+                data = desk.packet(t, replay.prior(run, t)["east"])
+                prompt = desk.release(work, t, data, advice=last)
+                if desk is commissioned and fingerprint(work / "tickets" / f"day-{t:02}") != fingerprint(run / "work/tickets" / f"day-{t:02}"):
+                    raise ValueError(f"Issued packet mismatch at release {t}")
             else:
                 prompt = desk.release(work, t)
             if t == 6 and meta.get("condition") == "verified-register":
@@ -111,6 +118,8 @@ def audit(run):
             path = trace / f"turn-{t}.jsonl"
             raw = path.read_bytes()
             check_visible_record(raw, t)
+            if desk is commissioned:
+                commissioned.verify_public(raw)
             tools = nonzero = events = 0
             for line in raw.splitlines():
                 msg = json.loads(line)["message"]

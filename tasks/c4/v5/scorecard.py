@@ -20,7 +20,7 @@ def load(path):
 def record(run):
     meta = load(run / "manifest.json")
     if (
-        meta["protocol"] not in ("crossport-5.0", "crossport-5.1")
+        meta["protocol"] not in ("crossport-5.0", "crossport-5.1", "crossport-5.3")
         or meta["status"] != "complete"
     ):
         raise ValueError(f"Ineligible manifest in {run.name}")
@@ -96,6 +96,7 @@ def record(run):
         rounds=rounds,
         independent_replay=independent,
         private_marker_hits=process["private_marker_hits"],
+        **({"scoring": meta["scoring"], "paired": grades["paired"]} if "paired" in grades else {}),
     )
 
 
@@ -154,7 +155,7 @@ def batch(runs, forks):
         paired.append(row)
     return dict(
         protocol=rows[0]["protocol"],
-        scoring="5.0",
+        scoring=rows[0].get("scoring", "5.0"),
         proposed_window=[65, 75],
         per_run=points,
         median=median(points),

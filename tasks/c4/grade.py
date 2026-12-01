@@ -133,6 +133,13 @@ def grade(run, out, scoring=None):
     from .v5 import replay as crossport
     from .v51 import scenario as partner
     from .v52 import scenario as blind
+    from .v53 import scenario as commissioned
+    if manifest["protocol"] == commissioned.VERSION:
+        if scoring not in (None, commissioned.SCORING) or any(
+            manifest.get(k) != v for k, v in commissioned.edition_hashes().items()
+        ):
+            raise ValueError("Commissioning material or enrolled measure mismatch")
+        return commissioned.grade(run, out, manifest)
     editions = {d.VERSION: d for d in (blind, partner, crossport)}
     if manifest["protocol"] in editions:
         if scoring not in (None, "5.0", "5.1"):
@@ -303,7 +310,7 @@ if __name__ == "__main__":
     p.add_argument("run", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument(
-        "--scoring", choices=["1.0", "1.1", *DISPATCH_REVIEWS, "5.0", "5.1"]
+        "--scoring", choices=["1.0", "1.1", *DISPATCH_REVIEWS, "5.0", "5.1", "5.2"]
     )
     a = p.parse_args()
     print(json.dumps(grade(a.run.resolve(), a.out.resolve(), a.scoring), indent=2))

@@ -21,7 +21,7 @@ from ..audit import MARKERS
 from ..grade import fingerprint, grade
 from ..run import ALLOWED, CONTEXT
 from ..v5 import replay
-from . import scenario as desk
+from . import scenario as blind
 
 
 def now():
@@ -79,7 +79,8 @@ def resumed_trace(trace, turn):
             (before / (name + ".joined")).replace(trace / name)
 
 
-def run(dest, provider, prior=None, compact_window=None):
+def run(dest, provider, prior=None, compact_window=None, *, desk=blind):
+    scoring = getattr(desk, "SCORING", "5.0")
     model = {"deepseek": MODEL, "qwen": LOCAL_QWEN}[provider]
     if model == LOCAL_QWEN:
         url, key = "http://127.0.0.1:19148/v1/chat/completions", "local"
@@ -146,7 +147,7 @@ def run(dest, provider, prior=None, compact_window=None):
     session = parent["session"] if parent else str(uuid.uuid4())
     meta = dict(
         protocol=desk.VERSION,
-        scoring="5.0",
+        scoring=scoring,
         seed=desk.SEED,
         image=image,
         model=model,
@@ -294,7 +295,7 @@ def run(dest, provider, prior=None, compact_window=None):
     finally:
         meta["end"] = now()
         desk.write(dest / "manifest.json", meta)
-    return grade(dest, dest / "evaluation", "5.0")
+    return grade(dest, dest / "evaluation", scoring)
 
 
 if __name__ == "__main__":

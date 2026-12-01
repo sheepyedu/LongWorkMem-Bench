@@ -37,10 +37,10 @@ def setup(work):
     shutil.copytree(HERE / "public", work / "project", dirs_exist_ok=True)
 
 
-def release(work, turn, packet_data=None, advice=None):
-    ticket = base.release(work, turn, packet_data)
+def release(work, turn, packet_data=None, advice=None, *, smoke=None, **ticket_options):
+    ticket = base.release(work, turn, packet_data, **ticket_options)
     day = work / "tickets" / f"day-{turn:02}"
-    shutil.copy(HERE / "customer-check.cjs", day)
+    shutil.copy(smoke or HERE / "customer-check.cjs", day)
     message = "This is the opening shift."
     if turn > 1:
         if advice is None:
