@@ -59,7 +59,7 @@ Build the [W2 office images](tasks/w2/). Run `W2_TEST_DOCKER=1 W2_TEST_ROOT=/pat
 
 ## C4
 
-Run `python -m unittest discover -s tasks/c4/tests -t .` for the Crossport booking desk, its public quote and register interfaces, and compatibility with earlier browser clients. Use the [5.2 guide](tasks/c4/v52/) for Chromium preflight, both nine-release controls, two native Claude Code seats, per-operation evidence and equivalent-JSON browser fixtures. Use the [5.1 guide](tasks/c4/v51/) for the earlier Codex seat. The [5.0 guide](tasks/c4/v5/) documents the traffic, score groups and seven economic controls.
+Run `python -m unittest discover -s tasks/c4/tests -t .` for the Crossport booking desk, its public quote and register interfaces, and compatibility with earlier browser clients. The 5.4.1 guide gives the Chromium preflight, nine-release reference and starter runs, blind model commands, native trace audit, frozen score replay and public-format checks. [Current commands](tasks/c4/v541/) · [Blind results and replay controls](rollout/c4/crossport-541.md) · [5.4 Claude Code audit](rollout/c4/crossport-54-cc.md) · [5.2 archive](tasks/c4/v52/) · [5.1 Codex seat](tasks/c4/v51/) · [Traffic, score groups and seven economic controls](tasks/c4/v5/)
 
 Signal Atlas materials and scoring budgets are covered by `python -m unittest tasks.c4.tests.test_atlas`. See `tasks/c4/v3/README.md` for the full Chromium controls.
 

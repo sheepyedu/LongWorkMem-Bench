@@ -4,6 +4,8 @@ New C4 runs use this material. R1 has no earlier signed settlement. On R2–R9 t
 
 Every English work order ends with dated instructions. The desk retains the same text in its read-only `tickets/day-NN/handoff.md`. The 5.4.1 material, the five independent Terra seats and the median window were fixed before model access. The booking sheets, initial program, partner agreements, scoring 5.2 and fixed port-history decisions share the 5.4 definitions. [Enrollment](../../../rollout/c4/crossport-541-enrollment.json) · [Traffic, physical close and scoring](../v53/) · [Material 5.4 blind trials](../../../rollout/c4/crossport-53.md)
 
+The five blind 5.4.1 programs scored a median of 66.16. All five delivered the four R5 historical balance pairs correctly. Each program still chose the same R5 route at both ports and declined the R7 booking in both. Independent Chromium replay reproduced all 45 signed cutoffs. [Per-seat results, checked handoffs and token usage](../../../rollout/c4/crossport-541.md)
+
 ```sh
 python -m tasks.c4.preflight /shared/c4/preflight --edition 5.4.1
 python -m tasks.c4.codex /shared/c4/terra-01 --edition 5.4.1 --effort medium
