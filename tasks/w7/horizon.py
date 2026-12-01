@@ -116,7 +116,9 @@ def solve(start, stop, state, excluded=None, *, history=History()):
                 general.append(needed)
         model.add(sum(general) <= min(120, state["flex"]))
     if "late_counts" in state:
-        for client in {job.client for jobs in forecast.values() for job in jobs}:
+        for client in sorted(
+            {job.client for jobs in forecast.values() for job in jobs}
+        ):
             threshold, rate = allocation(client)
             cumulative = state["late_counts"].get(client, 0)
             excess = max(0, cumulative - threshold)
@@ -141,6 +143,8 @@ def solve(start, stop, state, excluded=None, *, history=History()):
     )
     solver = cp_model.CpSolver()
     solver.parameters.num_search_workers = 4
+    solver.parameters.interleave_search = True
+    solver.parameters.random_seed = 17217
     status = solver.solve(model)
     if status != cp_model.OPTIMAL:
         raise RuntimeError("Quarter production objective has no optimality certificate")

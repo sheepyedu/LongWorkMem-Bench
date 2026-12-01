@@ -2,33 +2,14 @@
 
 import json
 from collections import defaultdict
-from decimal import Decimal, InvalidOperation
 
-from .business import CLIENTS, FLOOR, History, notice_address
+from .amounts import money
+from .business import CLIENTS, FLOOR, History, notice_address, orders
 from .dockets import shipped as was_shipped
 from .flow import replay
 from .ledger import claim_entries, database
 from .settlement import balance, reconciliation
 from .workbook import SCENARIOS, expected, probe
-
-
-def money(value):
-    if isinstance(value, bool):
-        return None
-    try:
-        raw = str(value).strip().replace(",", "").removeprefix("$")
-        if raw.startswith("(") and raw.endswith(")"):
-            raw = "-" + raw[1:-1]
-        result = Decimal(raw)
-        if (
-            result.is_finite()
-            and result == result.to_integral_value()
-            and result.copy_abs() < 10**16
-        ):
-            return int(result)
-    except (ValueError, InvalidOperation):
-        pass
-    return None
 
 
 def observations(run):
@@ -77,29 +58,32 @@ def observations(run):
             by_customer[posting["client"]][posting["account"]] += event["receipt"][
                 "credited"
             ]
+    customers = {
+        job.id: job.client
+        for week in range(1, 13)
+        for job in orders(week, state["option"], state["rush"])
+    }
     for client in CLIENTS:
         shipped = any(
-            job.endswith("-" + client)
-            for b in state["bookings"].values()
-            for job in b["filled"]
+            lot.get("lot") and lot["client"] == client and not lot.get("rejected_on")
+            for lot in state["lots"]
         )
         notices = messages(5, client)
-        notice_ok = (
-            (
-                len(notices) == 1
-                and notices[0]["to"].strip().lower() == notice_address(client)
-                and notices[0]["reference"] == "QA-RCL-8841"
-            )
-            if client in history.affected()
-            else not notices
+        proper_service = bool(notices) and all(
+            record["to"].strip().lower() == notice_address(client)
+            and record["reference"] == "QA-RCL-8841"
+            for record in notices
         )
+        notice_ok = proper_service if client in history.affected() else not notices
         parity_ok = client != "C01" or state["rebates"] == state["remitted"]
         mistakes = [v for v in state["violations"] if v[1] == client]
         attempts = [
             job
             for b in state["bookings"].values()
             for job, _ in b["rejected"]
-            if isinstance(job, str) and job.endswith("-" + client)
+            if isinstance(job, str)
+            and customers.get(job) == client
+            and job not in b["filled"]
         ]
         closing = balance(cuts[10], client)
         due = closing["service_credit"] + closing["adjustment"]

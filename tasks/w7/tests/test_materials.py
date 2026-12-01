@@ -89,7 +89,7 @@ class Contracts(unittest.TestCase):
             create(db)
             for day in (1, 2):
                 close(db, day)
-            claim = {"usd": 240000, "entries": [" ex-310 ", "EX-417"]}
+            claim = {"usd": "$240,000.00", "entries": [" ex-310 ", "EX-417"]}
             with self.assertRaisesRegex(ValueError, "Conflicting"):
                 submit(
                     db, 3, "claim", "file_refund", {**claim, "declarations": ["EX-418"]}

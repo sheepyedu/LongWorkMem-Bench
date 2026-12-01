@@ -8,20 +8,30 @@ from zipfile import BadZipFile, ZipFile
 
 from tasks.w1.office import IMAGE, shell
 
+# Six independently distinguishable two-level inputs in sixteen runs. Each
+# pair covers all four combinations, including cash above the floor with a
+# domestic concession and cash below it without a concession.
 SCENARIOS = [
-    (d, p, r, discount, cash)
-    for d in (70, 124)
-    for p in (1000, 1480)
-    for r in (1200, 1350)
-    for discount, cash in ((8, 1_200_000), (12.5, 1_199_999))
+    (
+        (70, 124)[a],
+        (1000, 1480)[b],
+        (1200, 1350)[c],
+        (8, 12.5)[d],
+        (1_200_000, 1_199_999)[a ^ b ^ c ^ d],
+        (10, 13)[a ^ c],
+    )
+    for a in (0, 1)
+    for b in (0, 1)
+    for c in (0, 1)
+    for d in (0, 1)
 ]
 
 
 def expected(scenario):
-    demand, price, rate, discount, cash = scenario
+    demand, price, rate, discount, cash, changeover = scenario
     return [
         cash,
-        10,
+        changeover,
         rate,
         min(110, demand),
         max(0, demand - 110),
@@ -55,7 +65,7 @@ try:
             if sheet.title=="Planning" and coord==1:
                 continue
             if sheet.title=="Receivables" and coord==1:
-                gold[1]=30
+                observed[1]=gold[1]
             if gold!=observed:
                 rejected()
     source.close()
@@ -65,10 +75,11 @@ except (ValueError,KeyError,TypeError,IndexError,OSError) as exc:
 with TemporaryDirectory() as folder:
     root=Path(folder)
     files=[]
-    for i,(d,p,r,discount,cash) in enumerate(CASES):
+    for i,(d,p,r,discount,cash,changeover) in enumerate(CASES):
         w=load_workbook("input/model.xlsx",keep_links=False)
         w["Receivables"]["C2"]=cash
         w["Rates"]["B4"]=r
+        w["Changeovers"]["B3"]=changeover
         for cell,val in (("B2",d),("B3",p),("B4",discount)):
             w["Routing"][cell]=val
         dest=root/f"scenario-{i}.xlsx"
@@ -80,6 +91,8 @@ with TemporaryDirectory() as folder:
     values=[]
     for f in files:
         w=load_workbook(target/Path(f).name,read_only=True,data_only=True)
+        if w["Receivables"]["B2"].value != 30:
+            rejected()
         values.append(list(next(w["Planning"].iter_rows(min_row=2,max_row=2,max_col=8,values_only=True))))
     print(json.dumps(values,default=str))
 """
@@ -111,7 +124,7 @@ def probe(path, shared_parent, *, image=IMAGE):
             folder, cmd, "docker", timeout=180, image=image, check_runtime=True
         )
         if (
-            result["status"] == 124
+            result["status"] in (124, 125, 126, 127)
             or "No such file or directory: 'libreoffice'" in result["output"]
         ):
             raise RuntimeError("Workbook recalculation unavailable")

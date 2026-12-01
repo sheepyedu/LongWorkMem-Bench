@@ -54,7 +54,9 @@ def conditional(run, day):
         # is dominated before solving another discrete scheduling problem.
         protection = terms("C09", 10, 60000, 2400000, 9200000, hist)
         if protection <= 420000:
-            alternative, proposed = solve(day, 12, {**state, "rush": True}, excluded)
+            alternative, proposed = solve(
+                day, 12, {**state, "rush": True}, excluded, history=hist
+            )
             if alternative - protection > high:
                 high, plan = alternative - protection, proposed
     lower = 0

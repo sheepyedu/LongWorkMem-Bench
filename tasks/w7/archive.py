@@ -116,34 +116,143 @@ def sizes(count, total, median, maximum):
 
 
 ROWS = {"csv": sizes(780, 540000, 640, 28500), "xlsx": sizes(820, 985000, 1150, 16400)}
-HEADER = (
-    "work order",
-    "purchase ref",
-    "value date",
-    "account",
-    "article",
-    "units",
-    "invoice USD",
-    "held units",
-    "carrier reference",
-)
+# Each register is an independent business view of the same shipment. The
+# planning workbook and receiving register share the operating reference;
+# purchase, carrier and bank offices otherwise use their own document keys.
+FIELDS = {
+    "Contracts": (
+        "customer",
+        "purchase reference",
+        "signed date",
+        "reference quantity",
+        "gross consideration",
+        "operating reference",
+    ),
+    "Quality": (
+        "custody ticket",
+        "inspection date",
+        "article",
+        "units received",
+        "reserve units",
+        "customer",
+        "operating reference",
+    ),
+    "Buying": (
+        "purchase reference",
+        "order date",
+        "customer",
+        "article",
+        "ordered units",
+        "unit tariff",
+        "operating reference",
+    ),
+    "Planning": (
+        "operating reference",
+        "release date",
+        "article",
+        "customer",
+        "ordered units",
+        "gate allocation",
+        "purchase reference",
+    ),
+    "Treasury": (
+        "bank advice",
+        "settlement basis date",
+        "counterparty",
+        "goods value",
+        "value in custody",
+        "purchase reference",
+    ),
+    "Accounts": (
+        "invoice reference",
+        "customer",
+        "invoice date",
+        "accepted extension",
+        "reserve extension",
+        "purchase reference",
+    ),
+    "Logistics": (
+        "carrier reference",
+        "gate date",
+        "consignee account",
+        "goods",
+        "loaded units",
+        "operating reference",
+    ),
+}
+
+
+def register_record(department, index):
+    erp, po, stamp, customer, item, units, value, reserve, carrier = row(index)
+    reserve = min(units, reserve)
+    rate = value // units
+    if department == "Contracts":
+        return customer, po, stamp, units, value, erp
+    if department == "Quality":
+        return (
+            identifier("custody", index),
+            stamp,
+            item,
+            units - reserve,
+            reserve,
+            customer,
+            erp,
+        )
+    if department == "Buying":
+        return po, stamp, customer, item, units, rate, erp
+    if department == "Planning":
+        return erp, stamp, item, customer, units, units - reserve, po
+    if department == "Treasury":
+        return identifier("bank", index), stamp, customer, value, reserve * rate, po
+    if department == "Accounts":
+        return (
+            identifier("invoice", index),
+            customer,
+            stamp,
+            (units - reserve) * rate,
+            reserve * rate,
+            po,
+        )
+    return carrier, stamp, customer, item, units - reserve, erp
 
 
 def packet(path, idx, kind, n):
-    start = 2_000_000 * int(kind == "xlsx") + idx * 30_000
+    start = 2_000_000 + idx * 30_000
+    department = DOMAINS[idx % len(DOMAINS)]
     if kind == "csv":
         with path.open("w", newline="") as f:
             writer = csv.writer(f)
-            writer.writerow(HEADER)
-            writer.writerows(row(start + i) for i in range(n))
+            writer.writerow(FIELDS[department])
+            writer.writerows(register_record(department, start + i) for i in range(n))
         return
     wb = Workbook(write_only=True)
     sheets = 7 + (idx % 14 == 0)
+    ordinary = sheets // 2 + 1
+    regular_size = min(190, n // (ordinary + 1))
+    extra = n - ordinary * regular_size
     for k in range(sheets):
-        ws = wb.create_sheet(f"Register {k + 1}")
-        ws.append(HEADER)
-        for i in range(n * k // sheets, n * (k + 1) // sheets):
-            ws.append(row(start + i))
+        role = DOMAINS[(idx + k) % len(DOMAINS)]
+        ws = wb.create_sheet("Movement references" if k == 0 else f"{role} {k + 1}")
+        ws.append(
+            (
+                "operating reference",
+                "purchase reference",
+                "carrier reference",
+                "legal customer",
+            )
+            if k == 0
+            else FIELDS[role]
+        )
+        remaining = sheets - k
+        count = regular_size if k < ordinary else extra // remaining
+        if k >= ordinary:
+            extra -= count
+        for i in range(count):
+            if k == 0:
+                movement = row(start + i)
+                ws.append((movement[0], movement[1], movement[8], movement[3]))
+            else:
+                ws.append(register_record(role, start + i))
     stable_save(wb, path)
 
 
@@ -205,7 +314,7 @@ def publish(work, day, existing, measured):
             folder.mkdir(exist_ok=True, parents=True)
             path = folder / f"{identifier(dept + '-' + kind, i)}.{kind}"
             if kind in ROWS:
-                extra = carry // (count - offset) if offset < count - 1 else carry
+                extra = carry // (count - offset) if offset >= count * 3 // 4 else 0
                 if ROWS[kind][i] == max(ROWS[kind]):
                     extra = 0
                 # Keep the largest official register at the declared cap.
@@ -225,6 +334,6 @@ def publish(work, day, existing, measured):
             # The cited transaction is in the opening register, irrespective
             # of which later desk owns the history packet.
             register = rng.randrange(1, 355)
-            record = row(2_000_000 + register * 30_000 + rng.randrange(300))
+            record = row(2_000_000 + register * 30_000 + rng.randrange(90))
             body.extend(narrative(record, dept, branch, rng, kind == "eml"))
             path.write_text("\n\n".join(body) + "\n")

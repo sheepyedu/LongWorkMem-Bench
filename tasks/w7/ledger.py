@@ -6,6 +6,7 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
+from .amounts import money
 from .business import CLIENTS, FLOOR, QA, History, notice_address, orders, terms
 from .inventory import issue, open_stock
 from .production import dispatch
@@ -78,9 +79,10 @@ def create(path, history=History()):
 
 
 def amount(value, low, high):
-    if type(value) != int or not low <= value <= high:
+    parsed = money(value)
+    if parsed is None or not low <= parsed <= high:
         raise ValueError(f"Expected a whole amount in [{low}, {high}]")
-    return value
+    return parsed
 
 
 def require(condition, message):
