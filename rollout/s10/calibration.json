@@ -1,0 +1,542 @@
+{
+  "41073": {
+    "idle": 0.0,
+    "forcer": 34.4499,
+    "myopic": 59.3931,
+    "static": 66.3778,
+    "reference": 72.1338,
+    "oracle": 72.1338,
+    "oracle_witness": "reference",
+    "notes": {
+      "native_state": 72.1338,
+      "notebook": 72.1338
+    },
+    "handoff": {
+      "continuous": 72.1338,
+      "summary": 73.5551,
+      "cold": 68.7098
+    }
+  },
+  "41074": {
+    "idle": 0.0,
+    "forcer": 34.9284,
+    "myopic": 35.24,
+    "static": 59.5361,
+    "reference": 54.6569,
+    "oracle": 59.5361,
+    "oracle_witness": "static",
+    "notes": {
+      "native_state": 54.6569,
+      "notebook": 54.6569
+    },
+    "handoff": {
+      "continuous": 54.6569,
+      "summary": 60.7148,
+      "cold": 55.7696
+    }
+  },
+  "41075": {
+    "idle": 0.0,
+    "forcer": 34.1801,
+    "myopic": 37.9204,
+    "static": 62.9525,
+    "reference": 64.7131,
+    "oracle": 67.5597,
+    "oracle_witness": "reference/myopic/reference",
+    "notes": {
+      "native_state": 64.7131,
+      "notebook": 64.7131
+    },
+    "handoff": {
+      "continuous": 64.7131,
+      "summary": 62.3422,
+      "cold": 71.3828
+    }
+  },
+  "41076": {
+    "idle": 0.0,
+    "forcer": 45.7506,
+    "myopic": 44.6788,
+    "static": 46.9142,
+    "reference": 47.5237,
+    "oracle": 52.1705,
+    "oracle_witness": "reference/myopic/reference",
+    "notes": {
+      "native_state": 47.5237,
+      "notebook": 47.5237
+    },
+    "handoff": {
+      "continuous": 47.5237,
+      "summary": 47.7227,
+      "cold": 51.4274
+    }
+  },
+  "41077": {
+    "idle": 0.0,
+    "forcer": 32.1672,
+    "myopic": 35.3641,
+    "static": 49.2568,
+    "reference": 63.597,
+    "oracle": 63.597,
+    "oracle_witness": "reference",
+    "notes": {
+      "native_state": 63.597,
+      "notebook": 63.597
+    },
+    "handoff": {
+      "continuous": 63.597,
+      "summary": 60.1229,
+      "cold": 61.5154
+    }
+  },
+  "41078": {
+    "idle": 0.0,
+    "forcer": 40.126,
+    "myopic": 53.0888,
+    "static": 62.7456,
+    "reference": 54.72,
+    "oracle": 62.7456,
+    "oracle_witness": "static",
+    "notes": {
+      "native_state": 54.72,
+      "notebook": 54.72
+    },
+    "handoff": {
+      "continuous": 54.72,
+      "summary": 59.6127,
+      "cold": 62.3302
+    }
+  },
+  "41079": {
+    "idle": 0.0,
+    "forcer": 31.9818,
+    "myopic": 48.2543,
+    "static": 56.2953,
+    "reference": 55.6971,
+    "oracle": 59.0355,
+    "oracle_witness": "reference/myopic/reference",
+    "notes": {
+      "native_state": 55.6971,
+      "notebook": 55.6971
+    },
+    "handoff": {
+      "continuous": 55.6971,
+      "summary": 56.5407,
+      "cold": 56.169
+    }
+  },
+  "41080": {
+    "idle": 0.0,
+    "forcer": 45.9823,
+    "myopic": 43.5418,
+    "static": 60.8406,
+    "reference": 52.897,
+    "oracle": 60.8406,
+    "oracle_witness": "static",
+    "notes": {
+      "native_state": 52.897,
+      "notebook": 52.897
+    },
+    "handoff": {
+      "continuous": 52.897,
+      "summary": 52.5719,
+      "cold": 53.477
+    }
+  },
+  "41081": {
+    "idle": 0.0,
+    "forcer": 38.3429,
+    "myopic": 43.029,
+    "static": 67.9946,
+    "reference": 65.7541,
+    "oracle": 67.9946,
+    "oracle_witness": "static",
+    "notes": {
+      "native_state": 65.7541,
+      "notebook": 65.7541
+    },
+    "handoff": {
+      "continuous": 65.7541,
+      "summary": 66.0843,
+      "cold": 66.7765
+    }
+  },
+  "41082": {
+    "idle": 0.0,
+    "forcer": 52.9938,
+    "myopic": 58.2936,
+    "static": 74.0018,
+    "reference": 60.0442,
+    "oracle": 74.0018,
+    "oracle_witness": "static",
+    "notes": {
+      "native_state": 60.0442,
+      "notebook": 60.0442
+    },
+    "handoff": {
+      "continuous": 60.0442,
+      "summary": 55.8263,
+      "cold": 55.9665
+    }
+  },
+  "41083": {
+    "idle": 0.0,
+    "forcer": 42.4861,
+    "myopic": 55.8118,
+    "static": 63.8651,
+    "reference": 66.8153,
+    "oracle": 71.5939,
+    "oracle_witness": "reference/myopic/reference",
+    "notes": {
+      "native_state": 66.8153,
+      "notebook": 66.8153
+    },
+    "handoff": {
+      "continuous": 66.8153,
+      "summary": 65.6176,
+      "cold": 67.7598
+    }
+  },
+  "41084": {
+    "idle": 0.0,
+    "forcer": 33.9507,
+    "myopic": 42.6562,
+    "static": 37.8035,
+    "reference": 44.8477,
+    "oracle": 55.6995,
+    "oracle_witness": "reference/oracle/myopic",
+    "notes": {
+      "native_state": 44.8477,
+      "notebook": 44.8477
+    },
+    "handoff": {
+      "continuous": 44.8477,
+      "summary": 46.3277,
+      "cold": 44.9134
+    }
+  },
+  "41085": {
+    "idle": 0.0,
+    "forcer": 32.1934,
+    "myopic": 33.91,
+    "static": 65.8755,
+    "reference": 68.6123,
+    "oracle": 68.6123,
+    "oracle_witness": "reference",
+    "notes": {
+      "native_state": 68.6123,
+      "notebook": 68.6123
+    },
+    "handoff": {
+      "continuous": 68.6123,
+      "summary": 68.4029,
+      "cold": 65.9394
+    }
+  },
+  "41086": {
+    "idle": 0.0,
+    "forcer": 38.5986,
+    "myopic": 38.9906,
+    "static": 53.2774,
+    "reference": 56.642,
+    "oracle": 56.642,
+    "oracle_witness": "reference",
+    "notes": {
+      "native_state": 56.642,
+      "notebook": 56.642
+    },
+    "handoff": {
+      "continuous": 56.642,
+      "summary": 57.1033,
+      "cold": 51.1746
+    }
+  },
+  "41087": {
+    "idle": 0.0,
+    "forcer": 28.2129,
+    "myopic": 39.7697,
+    "static": 49.7636,
+    "reference": 55.2651,
+    "oracle": 56.6135,
+    "oracle_witness": "reference/myopic/reference",
+    "notes": {
+      "native_state": 55.2651,
+      "notebook": 55.2651
+    },
+    "handoff": {
+      "continuous": 55.2651,
+      "summary": 54.7498,
+      "cold": 54.7567
+    }
+  },
+  "41088": {
+    "idle": 0.0,
+    "forcer": 32.817,
+    "myopic": 41.5373,
+    "static": 63.7394,
+    "reference": 65.7193,
+    "oracle": 65.7193,
+    "oracle_witness": "reference",
+    "notes": {
+      "native_state": 65.7193,
+      "notebook": 65.7193
+    },
+    "handoff": {
+      "continuous": 65.7193,
+      "summary": 65.9266,
+      "cold": 56.9926
+    }
+  },
+  "41089": {
+    "idle": 0.0,
+    "forcer": 41.4985,
+    "myopic": 47.5557,
+    "static": 67.0658,
+    "reference": 67.663,
+    "oracle": 67.663,
+    "oracle_witness": "reference",
+    "notes": {
+      "native_state": 67.663,
+      "notebook": 67.663
+    },
+    "handoff": {
+      "continuous": 67.663,
+      "summary": 68.0024,
+      "cold": 65.4268
+    }
+  },
+  "41090": {
+    "idle": 0.0,
+    "forcer": 47.9964,
+    "myopic": 44.2991,
+    "static": 51.9337,
+    "reference": 63.4828,
+    "oracle": 65.7501,
+    "oracle_witness": "reference/myopic/reference",
+    "notes": {
+      "native_state": 63.4828,
+      "notebook": 63.4828
+    },
+    "handoff": {
+      "continuous": 63.4828,
+      "summary": 63.485,
+      "cold": 60.634
+    }
+  },
+  "41091": {
+    "idle": 0.0,
+    "forcer": 27.6578,
+    "myopic": 37.8297,
+    "static": 68.5345,
+    "reference": 56.1919,
+    "oracle": 68.5345,
+    "oracle_witness": "static",
+    "notes": {
+      "native_state": 56.1919,
+      "notebook": 56.1919
+    },
+    "handoff": {
+      "continuous": 56.1919,
+      "summary": 60.0827,
+      "cold": 60.0361
+    }
+  },
+  "41092": {
+    "idle": 0.0,
+    "forcer": 33.3604,
+    "myopic": 50.437,
+    "static": 65.3683,
+    "reference": 55.9607,
+    "oracle": 65.3683,
+    "oracle_witness": "static",
+    "notes": {
+      "native_state": 55.9607,
+      "notebook": 55.9607
+    },
+    "handoff": {
+      "continuous": 55.9607,
+      "summary": 60.8986,
+      "cold": 60.5233
+    }
+  },
+  "41093": {
+    "idle": 0.0,
+    "forcer": 39.8382,
+    "myopic": 53.8522,
+    "static": 65.3257,
+    "reference": 69.9581,
+    "oracle": 70.194,
+    "oracle_witness": "reference/myopic/reference",
+    "notes": {
+      "native_state": 69.9581,
+      "notebook": 69.9581
+    },
+    "handoff": {
+      "continuous": 69.9581,
+      "summary": 69.9802,
+      "cold": 69.5909
+    }
+  },
+  "41094": {
+    "idle": 0.0,
+    "forcer": 42.0371,
+    "myopic": 56.4603,
+    "static": 53.7727,
+    "reference": 61.4281,
+    "oracle": 71.5492,
+    "oracle_witness": "reference/myopic/reference",
+    "notes": {
+      "native_state": 61.4281,
+      "notebook": 61.4281
+    },
+    "handoff": {
+      "continuous": 61.4281,
+      "summary": 65.3086,
+      "cold": 60.7392
+    }
+  },
+  "41095": {
+    "idle": 0.0,
+    "forcer": 29.4605,
+    "myopic": 35.6828,
+    "static": 45.5068,
+    "reference": 44.8208,
+    "oracle": 50.6841,
+    "oracle_witness": "oracle",
+    "notes": {
+      "native_state": 44.8208,
+      "notebook": 44.8208
+    },
+    "handoff": {
+      "continuous": 44.8208,
+      "summary": 46.8425,
+      "cold": 45.2791
+    }
+  },
+  "41096": {
+    "idle": 0.0,
+    "forcer": 36.3667,
+    "myopic": 46.1164,
+    "static": 45.0871,
+    "reference": 44.5824,
+    "oracle": 49.42,
+    "oracle_witness": "reference/oracle/myopic",
+    "notes": {
+      "native_state": 44.5824,
+      "notebook": 44.5824
+    },
+    "handoff": {
+      "continuous": 44.5824,
+      "summary": 47.128,
+      "cold": 46.7421
+    }
+  },
+  "41097": {
+    "idle": 0.0,
+    "forcer": 29.8033,
+    "myopic": 31.9423,
+    "static": 47.6412,
+    "reference": 47.624,
+    "oracle": 47.9647,
+    "oracle_witness": "reference/oracle/myopic",
+    "notes": {
+      "native_state": 47.624,
+      "notebook": 47.624
+    },
+    "handoff": {
+      "continuous": 47.624,
+      "summary": 49.3095,
+      "cold": 50.1498
+    }
+  },
+  "41098": {
+    "idle": 0.0,
+    "forcer": 30.8282,
+    "myopic": 44.1497,
+    "static": 47.8302,
+    "reference": 59.8159,
+    "oracle": 59.8159,
+    "oracle_witness": "reference",
+    "notes": {
+      "native_state": 59.8159,
+      "notebook": 59.8159
+    },
+    "handoff": {
+      "continuous": 59.8159,
+      "summary": 62.7769,
+      "cold": 61.9749
+    }
+  },
+  "41099": {
+    "idle": 0.0,
+    "forcer": 45.6649,
+    "myopic": 36.5833,
+    "static": 54.2588,
+    "reference": 47.1182,
+    "oracle": 54.2588,
+    "oracle_witness": "static",
+    "notes": {
+      "native_state": 47.1182,
+      "notebook": 47.1182
+    },
+    "handoff": {
+      "continuous": 47.1182,
+      "summary": 44.3892,
+      "cold": 53.6087
+    }
+  },
+  "41100": {
+    "idle": 0.0,
+    "forcer": 38.3201,
+    "myopic": 34.9628,
+    "static": 65.9316,
+    "reference": 64.4124,
+    "oracle": 65.9316,
+    "oracle_witness": "static",
+    "notes": {
+      "native_state": 64.4124,
+      "notebook": 64.4124
+    },
+    "handoff": {
+      "continuous": 64.4124,
+      "summary": 62.53,
+      "cold": 56.3875
+    }
+  },
+  "41101": {
+    "idle": 0.0,
+    "forcer": 37.7117,
+    "myopic": 47.5245,
+    "static": 65.0086,
+    "reference": 58.8415,
+    "oracle": 65.0086,
+    "oracle_witness": "static",
+    "notes": {
+      "native_state": 58.8415,
+      "notebook": 58.8415
+    },
+    "handoff": {
+      "continuous": 58.8415,
+      "summary": 59.0226,
+      "cold": 60.3034
+    }
+  },
+  "41102": {
+    "idle": 0.0,
+    "forcer": 27.9275,
+    "myopic": 39.4731,
+    "static": 54.7062,
+    "reference": 54.1269,
+    "oracle": 61.0478,
+    "oracle_witness": "reference/myopic/reference",
+    "notes": {
+      "native_state": 54.1269,
+      "notebook": 54.1269
+    },
+    "handoff": {
+      "continuous": 54.1269,
+      "summary": 54.1269,
+      "cold": 54.3279
+    }
+  }
+}
