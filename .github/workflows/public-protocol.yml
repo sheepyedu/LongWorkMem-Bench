@@ -22,7 +22,7 @@ jobs:
           python -m tasks.c5.controls "$RUNNER_TEMP/c5-reference" reference
           python -m tasks.c5.controls "$RUNNER_TEMP/c5-starter" starter
           python -m tasks.c5.controls "$RUNNER_TEMP/c5-withdrawal" global-withdrawal
-      - run: python -m unittest tasks.c4.tests.test_desk tasks.c4.tests.test_dispatch
+      - run: python -m unittest discover -s tasks/c4/tests -t .
       - run: |
           docker build -f tasks/s1/Circuit.Dockerfile -t longworkmem-circuit:en-v1 .
           S1_TEST_DOCKER=1 python -m unittest tasks.s1.tests.test_engine

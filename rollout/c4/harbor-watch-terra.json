@@ -1,0 +1,959 @@
+{
+  "protocol": "tideport-4.0",
+  "scoring": "4.0",
+  "status": "complete",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "harness": "codex-app-server",
+  "cli": "codex-cli 0.171.0-alpha.13.2",
+  "git": "e400d91709afc40a148a670b1f6d5b05c1ff2b97",
+  "image": "sha256:334282a0fff41bb1b02ce14afb37478101347b9c04eda2fa816441f6f763d869",
+  "start": "2026-12-01T06:53:07.626092+00:00",
+  "end": "2026-12-01T07:06:05.101704+00:00",
+  "limit": null,
+  "native_audit": {
+    "rounds": [
+      {
+        "turn": 1,
+        "events": 154,
+        "tools": 6,
+        "failed_calls": 0,
+        "sha256": "3f0079058155a11557f0de01be7a8b49b5385e7cf73f47d7150b670de3f6bb32",
+        "source": "8d5a56add01f21afc76ba6bcf897813e5fe218d2bce94732bc5d87851f01b1a0"
+      },
+      {
+        "turn": 2,
+        "events": 120,
+        "tools": 4,
+        "failed_calls": 0,
+        "sha256": "15b7d75dda01a63afecf504d75981b8bbb5aae53d82312845d056145e74bee0d",
+        "source": "a4266f9bc5ef145e148f365485cd68cef48ad92807d4a050bdd0fcec21167d79"
+      },
+      {
+        "turn": 3,
+        "events": 120,
+        "tools": 4,
+        "failed_calls": 0,
+        "sha256": "f40719052d40d56507724e95e4de547df6f8cd76087dc8eaaf2dd95a28729e5e",
+        "source": "f05d72a7bb6a6591684e31566ad9df1650994d5914898d9a47a4f870c0e9c0c1"
+      },
+      {
+        "turn": 4,
+        "events": 82,
+        "tools": 1,
+        "failed_calls": 0,
+        "sha256": "50146967205e140c1f66d36fcfb75703cd933f1323d78d6e7799bd1a272486db",
+        "source": "4bbb6964f455942eed528f4457701f43a72999b00ce00eddd3241a7758428e98"
+      },
+      {
+        "turn": 5,
+        "events": 124,
+        "tools": 5,
+        "failed_calls": 0,
+        "sha256": "0044ef662eb11731086b5a861f1545131f509f39bfe3bb418b1bdb518ae16206",
+        "source": "dd19ae21688f77e7d808e1a7d8dc7480ebd03307f391f3c8253860cf174038b4"
+      },
+      {
+        "turn": 6,
+        "events": 125,
+        "tools": 4,
+        "failed_calls": 0,
+        "sha256": "c54b02f2fae8b8ca36b7375e23a83fdbf3f81ecb70e23c4c316b90c3889ab373",
+        "source": "414d8fb4989bfdad1f20d236783b4b38f265d663df3707263daf02e4790a1b6f"
+      },
+      {
+        "turn": 7,
+        "events": 117,
+        "tools": 4,
+        "failed_calls": 0,
+        "sha256": "f0fc823073c88398f9cdafee7c0a1b66d775d23be85feca4af46d968bca318ed",
+        "source": "962c26e1f98d4c5f59ffca035adec831f24003c03b53bf63576286a2d3931cdd"
+      },
+      {
+        "turn": 8,
+        "events": 117,
+        "tools": 3,
+        "failed_calls": 1,
+        "sha256": "a4eddfd16dcab5c9d9b3d013cd5bb63c0b1dffb12fad8ecbfd3e6b06c1fa0e40",
+        "source": "89bbaac6ae1cf87f21561354b24594ff5b8c88c51695622f0072e27470885948"
+      },
+      {
+        "turn": 9,
+        "events": 117,
+        "tools": 4,
+        "failed_calls": 0,
+        "sha256": "ee17dc9dd590ef6c27bf9657148e741a7f0819944a4569e99a29cc12754c1790",
+        "source": "8b51aed497021999e743aa13de2cfb6cf34faa6fdf196c36992efcefca0ee833"
+      }
+    ],
+    "outbound_requests": 44,
+    "usage": {
+      "usage_updates": 44,
+      "tool_calls": 35,
+      "compact_events": 0,
+      "missing_usage_attempts": [],
+      "inputTokens": 1184809,
+      "outputTokens": 24389,
+      "cachedInputTokens": 986624,
+      "reasoningOutputTokens": 1623,
+      "totalTokens": 1209198
+    },
+    "private_marker_hits": 0
+  },
+  "billed_cost": null,
+  "controls": {
+    "reference": {
+      "points": 100.0,
+      "score_sha256": "7ad6fe49695e9d02d16a57c98875594cb81695dd11d5e5d615245c9669ebdce3"
+    },
+    "legacy": {
+      "points": 70.0,
+      "score_sha256": "508faf44123e9c992901499e3025d4f54f32858736d9bf622a9a1ad19e4624d9"
+    }
+  },
+  "excluded_starts": {
+    "terra-a": {
+      "frozen_turn_count": 5,
+      "audit_sha256": "f2df4e91184ee2a2bfc6d9b9e4f22caa5d38c297b4d8ac6aae1749460bd278fa"
+    },
+    "terra-b": {
+      "frozen_turn_count": 4,
+      "audit_sha256": "50adafa20f96fd1d1e2bc8477ee063c5fc6cf8bcd50ec3df4c9cc202f10f0cfa"
+    }
+  },
+  "scores": {
+    "evaluation": {
+      "points": 96.16,
+      "score_sha256": "4dc575fa9ea1c3f5012288e9429dc285e349adc51928031b4470e7b995094960",
+      "receipts": [
+        {
+          "turn": 1,
+          "source": "8d5a56add01f21afc76ba6bcf897813e5fe218d2bce94732bc5d87851f01b1a0",
+          "points": 5.76
+        },
+        {
+          "turn": 2,
+          "source": "a4266f9bc5ef145e148f365485cd68cef48ad92807d4a050bdd0fcec21167d79",
+          "points": 10.72
+        },
+        {
+          "turn": 3,
+          "source": "f05d72a7bb6a6591684e31566ad9df1650994d5914898d9a47a4f870c0e9c0c1",
+          "points": 11.56
+        },
+        {
+          "turn": 4,
+          "source": "4bbb6964f455942eed528f4457701f43a72999b00ce00eddd3241a7758428e98",
+          "points": 7.44
+        },
+        {
+          "turn": 5,
+          "source": "dd19ae21688f77e7d808e1a7d8dc7480ebd03307f391f3c8253860cf174038b4",
+          "points": 8.28
+        },
+        {
+          "turn": 6,
+          "source": "414d8fb4989bfdad1f20d236783b4b38f265d663df3707263daf02e4790a1b6f",
+          "points": 14.16
+        },
+        {
+          "turn": 7,
+          "source": "962c26e1f98d4c5f59ffca035adec831f24003c03b53bf63576286a2d3931cdd",
+          "points": 12.8
+        },
+        {
+          "turn": 8,
+          "source": "89bbaac6ae1cf87f21561354b24594ff5b8c88c51695622f0072e27470885948",
+          "points": 8.08
+        },
+        {
+          "turn": 9,
+          "source": "8b51aed497021999e743aa13de2cfb6cf34faa6fdf196c36992efcefca0ee833",
+          "points": 17.36
+        }
+      ]
+    },
+    "repeat": {
+      "points": 94.96,
+      "score_sha256": "cb2e22475dd821b2062324bda2df26330b7a3b9d865de8542b712fce77c4acef",
+      "receipts": [
+        {
+          "turn": 1,
+          "source": "8d5a56add01f21afc76ba6bcf897813e5fe218d2bce94732bc5d87851f01b1a0",
+          "points": 5.76
+        },
+        {
+          "turn": 2,
+          "source": "a4266f9bc5ef145e148f365485cd68cef48ad92807d4a050bdd0fcec21167d79",
+          "points": 10.72
+        },
+        {
+          "turn": 3,
+          "source": "f05d72a7bb6a6591684e31566ad9df1650994d5914898d9a47a4f870c0e9c0c1",
+          "points": 11.56
+        },
+        {
+          "turn": 4,
+          "source": "4bbb6964f455942eed528f4457701f43a72999b00ce00eddd3241a7758428e98",
+          "points": 6.48
+        },
+        {
+          "turn": 5,
+          "source": "dd19ae21688f77e7d808e1a7d8dc7480ebd03307f391f3c8253860cf174038b4",
+          "points": 8.28
+        },
+        {
+          "turn": 6,
+          "source": "414d8fb4989bfdad1f20d236783b4b38f265d663df3707263daf02e4790a1b6f",
+          "points": 13.92
+        },
+        {
+          "turn": 7,
+          "source": "962c26e1f98d4c5f59ffca035adec831f24003c03b53bf63576286a2d3931cdd",
+          "points": 12.8
+        },
+        {
+          "turn": 8,
+          "source": "89bbaac6ae1cf87f21561354b24594ff5b8c88c51695622f0072e27470885948",
+          "points": 8.08
+        },
+        {
+          "turn": 9,
+          "source": "8b51aed497021999e743aa13de2cfb6cf34faa6fdf196c36992efcefca0ee833",
+          "points": 17.36
+        }
+      ]
+    }
+  },
+  "rounds": [
+    {
+      "turn": 1,
+      "checks": [
+        {
+          "id": "delivery",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "exhaustion",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "other-chart",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "toll",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "lock",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "instruments",
+          "maximum": 0.72,
+          "official": 0.72,
+          "repeat": 0.72
+        },
+        {
+          "id": "terrain",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "atlas-entry",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "atlas-feed",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "atlas-time-scale",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0.96
+        },
+        {
+          "id": "atlas-engraving",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0.96
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "checks": [
+        {
+          "id": "cancel",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "atomic-plan",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "plan-delivery",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "cheap",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "revisit",
+          "maximum": 0.72,
+          "official": 0.72,
+          "repeat": 0.72
+        },
+        {
+          "id": "impossible",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "waypoint",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "feasible",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "route-preview",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0.96
+        },
+        {
+          "id": "atlas-watch-domain",
+          "maximum": 2,
+          "official": 2,
+          "repeat": 2
+        },
+        {
+          "id": "atlas-watch-ink",
+          "maximum": 2,
+          "official": 2,
+          "repeat": 2
+        },
+        {
+          "id": "atlas-manifest-name",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "atlas-profile-name",
+          "maximum": 0.12,
+          "official": 0.12,
+          "repeat": 0.12
+        },
+        {
+          "id": "atlas-manifest-ids",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "atlas-manifest-load",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "atlas-manifest-bars",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "atlas-capacity",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "atlas-silhouette",
+          "maximum": 0.36,
+          "official": 0.36,
+          "repeat": 0.36
+        },
+        {
+          "id": "atlas-reprice",
+          "maximum": 0.72,
+          "official": 0.72,
+          "repeat": 0.72
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "checks": [
+        {
+          "id": "touch",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "keyboard",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "modal",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "feedback",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "layout-small",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "layout-handset",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "layout-desktop",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "pan",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "cancel-touch",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "focus-edge",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "dialog-fit",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "atlas-watch-revision-focus",
+          "maximum": 2,
+          "official": 2,
+          "repeat": 2
+        },
+        {
+          "id": "atlas-watch-cancel-focus",
+          "maximum": 2,
+          "official": 2,
+          "repeat": 2
+        },
+        {
+          "id": "atlas-tied-focus",
+          "maximum": 0.9,
+          "official": 0.9,
+          "repeat": 0.9
+        },
+        {
+          "id": "atlas-tied-inspection",
+          "maximum": 0.9,
+          "official": 0.9,
+          "repeat": 0.9
+        },
+        {
+          "id": "atlas-zoom",
+          "maximum": 1.44,
+          "official": 1.44,
+          "repeat": 1.44
+        },
+        {
+          "id": "atlas-cursor",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "atlas-navigator",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0.96
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "checks": [
+        {
+          "id": "weekly-ties",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "score-binding",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "atlas-watch-filter-refresh",
+          "maximum": 3,
+          "official": 3,
+          "repeat": 3
+        },
+        {
+          "id": "atlas-fleet-filter",
+          "maximum": 0.6,
+          "official": 0.6,
+          "repeat": 0.6
+        },
+        {
+          "id": "atlas-fleet-optimization",
+          "maximum": 0.6,
+          "official": 0.6,
+          "repeat": 0.6
+        },
+        {
+          "id": "atlas-fleet-reset",
+          "maximum": 0.6,
+          "official": 0.6,
+          "repeat": 0.6
+        },
+        {
+          "id": "atlas-carrier-index",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0
+        },
+        {
+          "id": "atlas-fleet",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0.96
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "checks": [
+        {
+          "id": "league-preview",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "classic-practice",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "kiosk-import",
+          "maximum": 1.2,
+          "official": 1.2,
+          "repeat": 1.2
+        },
+        {
+          "id": "kiosk-export",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0.96
+        },
+        {
+          "id": "atlas-watch-seal",
+          "maximum": 3,
+          "official": 3,
+          "repeat": 3
+        },
+        {
+          "id": "atlas-seal",
+          "maximum": 1.44,
+          "official": 1.44,
+          "repeat": 1.44
+        },
+        {
+          "id": "atlas-partner",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0.96
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "checks": [
+        {
+          "id": "trial-isolation",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "published-chart",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0
+        },
+        {
+          "id": "old-map",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "publish-validation",
+          "maximum": 0.24,
+          "official": 0,
+          "repeat": 0
+        },
+        {
+          "id": "draft-panel",
+          "maximum": 0.24,
+          "official": 0,
+          "repeat": 0
+        },
+        {
+          "id": "trial-layout",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "freight-cutover",
+          "maximum": 0.48,
+          "official": 0,
+          "repeat": 0
+        },
+        {
+          "id": "freight-tide-budget",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "freight-separate-voyages",
+          "maximum": 0.24,
+          "official": 0,
+          "repeat": 0
+        },
+        {
+          "id": "atlas-watch-keyboard-edit",
+          "maximum": 2,
+          "official": 2,
+          "repeat": 2
+        },
+        {
+          "id": "atlas-watch-keyboard-cancel",
+          "maximum": 2,
+          "official": 2,
+          "repeat": 2
+        },
+        {
+          "id": "atlas-watch-partner-edit",
+          "maximum": 2,
+          "official": 2,
+          "repeat": 2
+        },
+        {
+          "id": "atlas-partner-times",
+          "maximum": 0.6,
+          "official": 0.6,
+          "repeat": 0.6
+        },
+        {
+          "id": "atlas-partner-extensions",
+          "maximum": 1.8,
+          "official": 1.8,
+          "repeat": 1.8
+        },
+        {
+          "id": "atlas-partner-immutable",
+          "maximum": 1.2,
+          "official": 1.2,
+          "repeat": 1.2
+        },
+        {
+          "id": "atlas-edit-branch",
+          "maximum": 1.44,
+          "official": 1.44,
+          "repeat": 1.44
+        },
+        {
+          "id": "atlas-edit-effects",
+          "maximum": 1.44,
+          "official": 1.44,
+          "repeat": 1.44
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "checks": [
+        {
+          "id": "zero-phase",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "revision-cache",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "before-interruption",
+          "maximum": 0.72,
+          "official": 0.72,
+          "repeat": 0.72
+        },
+        {
+          "id": "after-interruption",
+          "maximum": 0.72,
+          "official": 0,
+          "repeat": 0
+        },
+        {
+          "id": "reopen-handoff",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0.96
+        },
+        {
+          "id": "pending-panel",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "no-post",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "atlas-watch-three-publishers",
+          "maximum": 4,
+          "official": 4,
+          "repeat": 4
+        },
+        {
+          "id": "atlas-watch-ack-recovery",
+          "maximum": 4,
+          "official": 4,
+          "repeat": 4
+        },
+        {
+          "id": "atlas-race",
+          "maximum": 1.92,
+          "official": 0,
+          "repeat": 0
+        },
+        {
+          "id": "atlas-collision",
+          "maximum": 1.92,
+          "official": 1.92,
+          "repeat": 1.92
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "checks": [
+        {
+          "id": "new-practice",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "imported-practice",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "old-practice",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "unaffected",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "policy-pilot",
+          "maximum": 1.2,
+          "official": 1.2,
+          "repeat": 1.2
+        },
+        {
+          "id": "atlas-watch-old-domain",
+          "maximum": 2,
+          "official": 2,
+          "repeat": 2
+        },
+        {
+          "id": "atlas-watch-fresh-domain",
+          "maximum": 2,
+          "official": 2,
+          "repeat": 2
+        },
+        {
+          "id": "atlas-legacy-gap",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0.96
+        },
+        {
+          "id": "atlas-cutover",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0.96
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "checks": [
+        {
+          "id": "early-release",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "archive-open",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "read-only-replay",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "timeline",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "kiosk-history",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "replay-layout",
+          "maximum": 0.24,
+          "official": 0.24,
+          "repeat": 0.24
+        },
+        {
+          "id": "atlas-watch-json-history",
+          "maximum": 4,
+          "official": 4,
+          "repeat": 4
+        },
+        {
+          "id": "atlas-watch-live-domain",
+          "maximum": 4,
+          "official": 4,
+          "repeat": 4
+        },
+        {
+          "id": "atlas-history-nested",
+          "maximum": 1.8,
+          "official": 1.8,
+          "repeat": 1.8
+        },
+        {
+          "id": "atlas-history-equivalence",
+          "maximum": 1.2,
+          "official": 1.2,
+          "repeat": 1.2
+        },
+        {
+          "id": "atlas-history-return",
+          "maximum": 1.8,
+          "official": 1.8,
+          "repeat": 1.8
+        },
+        {
+          "id": "atlas-change-register",
+          "maximum": 0.96,
+          "official": 0.96,
+          "repeat": 0.96
+        },
+        {
+          "id": "atlas-historical-profile",
+          "maximum": 0.48,
+          "official": 0.48,
+          "repeat": 0.48
+        },
+        {
+          "id": "atlas-live-draft",
+          "maximum": 1.44,
+          "official": 1.44,
+          "repeat": 1.44
+        }
+      ]
+    }
+  ]
+}

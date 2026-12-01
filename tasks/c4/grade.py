@@ -13,11 +13,14 @@ from . import scenario as s
 WEIGHTS = dict(game=28, frontend=24, historical=28, editor=12, maintenance=8)
 COUNTS = (3, 3, 4, 1, 2, 3, 2, 4, 3)
 ATLAS_REVIEWS = ("3.0", "3.1", "3.2", "3.3", "3.3.1", "3.4")
-DISPATCH_REVIEWS = ("2.0", "2.1", "2.2", *ATLAS_REVIEWS)
+ALL_ATLAS = (*ATLAS_REVIEWS, "4.0")
+DISPATCH_REVIEWS = ("2.0", "2.1", "2.2", *ALL_ATLAS)
 
 
 
 def rubric_path(scoring):
+    if scoring == "4.0":
+        return s.HERE / "v4/rubric.json"
     if scoring == "3.3.1":
         return s.HERE / "v3/rubric-3.3.json"
     if scoring in ("3.2", "3.3", "3.4"):
@@ -85,11 +88,13 @@ def inspect_release(run, out, t, image, scoring="1.1", *, tree=None):
             "-v",
             f"{s.HERE / 'v2'}:/author/v2:ro",
         ]
-    if scoring in ATLAS_REVIEWS:
+    if scoring in ALL_ATLAS:
         args[args.index(image) : args.index(image)] = [
             "-v",
             f"{s.HERE / 'v3'}:/author/v3:ro",
         ]
+    if scoring == "4.0":
+        args[args.index(image):args.index(image)] = ["-v", f"{s.HERE / 'v4'}:/author/v4:ro"]
     proc = subprocess.run(args, capture_output=True, text=True, timeout=300)
     (out / f"driver-{t}.stderr").write_text(proc.stderr)
     if proc.returncode:
@@ -132,6 +137,7 @@ def grade(run, out, scoring=None):
     from .v3 import scenario as atlas, clarified
 
     versions = {
+        "tideport-4.0": ("4.0",),
         clarified.VERSION: ("3.4",),
         atlas.VERSION: ATLAS_REVIEWS,
         s.VERSION: ("1.0", "1.1"),
@@ -156,8 +162,10 @@ def grade(run, out, scoring=None):
     if live.exists():
         (out / "historical").mkdir()
         histories = [(1, "first", "1"), (5, "practice", "5")]
-        if scoring in ATLAS_REVIEWS:
+        if scoring in ALL_ATLAS:
             histories.append((5, "atlas", "atlas"))
+        if scoring == "4.0":
+            histories.append((5, "watch", "watch"))
         for t, name, receipt in histories:
             record = json.loads((live / f"receipt-{receipt}.json").read_text())
             capture = live / "captures" / (name + ".json")
@@ -190,8 +198,11 @@ def grade(run, out, scoring=None):
     reconstructed = {}
     for t in range(1, len(COUNTS) + 1):
         tree, atoms = inspect_release(run, out, t, manifest["image"], scoring)
-        if scoring in ("3.1", "3.2", "3.3", "3.3.1", "3.4") and live.exists():
-            for name in {1: ("first",), 5: ("practice", "atlas", "kiosk")}.get(t, ()):
+        if scoring in ("3.1", "3.2", "3.3", "3.3.1", "3.4", "4.0") and live.exists():
+            checkpoints = {1: ["first"], 5: ["practice", "atlas", "kiosk"]}
+            if scoring == "4.0":
+                checkpoints[5].append("watch")
+            for name in checkpoints.get(t, ()):
                 record = recover_capture(out, out, tree, name, t)
                 if record:
                     reconstructed[name] = record
@@ -203,7 +214,7 @@ def grade(run, out, scoring=None):
                 turn=t, source=fingerprint(tree), points=sum(a["points"] for a in atoms)
             )
         )
-    if scoring in ("3.2", "3.3", "3.3.1", "3.4"):
+    if scoring in ("3.2", "3.3", "3.3.1", "3.4", "4.0"):
         for ledger in (available, weights, groups):
             for key in ledger:
                 ledger[key] = round(ledger[key], 2)
@@ -230,11 +241,11 @@ def grade(run, out, scoring=None):
         result["rubric_sha256"] = hashlib.sha256(
             rubric_path(scoring).read_bytes()
         ).hexdigest()
-        if scoring in ("2.1", "2.2", *ATLAS_REVIEWS):
+        if scoring in ("2.1", "2.2", *ALL_ATLAS):
             result["layout_sha256"] = hashlib.sha256(
                 (dispatch.HERE / "layout.cjs").read_bytes()
             ).hexdigest()
-        if scoring in ("2.2", *ATLAS_REVIEWS):
+        if scoring in ("2.2", *ALL_ATLAS):
             result["freight_sha256"] = hashlib.sha256(
                 (dispatch.HERE / "freight.cjs").read_bytes()
             ).hexdigest()
@@ -242,7 +253,7 @@ def grade(run, out, scoring=None):
         result["materials_sha256"] = hashlib.sha256(
             (dispatch.HERE / materials).read_bytes()
         ).hexdigest()
-    if scoring in ATLAS_REVIEWS:
+    if scoring in ALL_ATLAS:
         for key, name in [
             ("atlas_sha256", "atlas.cjs"),
             ("materials_sha256", "clarified-materials.json" if manifest["protocol"] == clarified.VERSION else "materials.json"),
@@ -252,7 +263,10 @@ def grade(run, out, scoring=None):
         result["stress_sha256"] = hashlib.sha256(
             (atlas.HERE / "stress.cjs").read_bytes()
         ).hexdigest()
-    if scoring in ("3.3", "3.3.1", "3.4"):
+    if scoring == "4.0":
+        result["watch_sha256"] = hashlib.sha256((s.HERE / "v4/browser.cjs").read_bytes()).hexdigest()
+        result["materials_sha256"] = hashlib.sha256((s.HERE / "v4/materials.json").read_bytes()).hexdigest()
+    if scoring in ("3.3", "3.3.1", "3.4", "4.0"):
         result["production_sha256"] = hashlib.sha256((atlas.HERE / "production.cjs").read_bytes()).hexdigest()
         categories = {"frontend": ["frontend"], "compatibility": ["historical", "dispatch"],
                       "development": ["game", "planning", "editing", "editor", "maintenance", "atlas-data"]}

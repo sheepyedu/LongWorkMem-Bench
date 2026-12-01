@@ -1,6 +1,8 @@
 // Host calibration client. The participant builds this surface from the tickets.
 const release = RELEASE;
 const feed = await (await fetch("/atlas-feed.json")).json();
+const watch = document.documentElement.hasAttribute("data-watch") ? await import("./watch.js") : null;
+const openingHorizon = feed.horizon;
 const el = (id) => document.getElementById(id);
 const copy = structuredClone;
 const ascii = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -20,6 +22,7 @@ let base = latest() || {
   rows: feedRows(),
   gap: release >= 8 ? 1 : 0,
 };
+if (watch) feed.horizon = base.horizon ?? openingHorizon;
 let rows = copy(base.rows),
   gap = base.gap ?? 0,
   carrier = null,
@@ -148,6 +151,16 @@ function draw() {
         top: 26 + track * 38 + "px",
       });
       b.onkeydown = (e) => {
+        if (watch && release >= 6 && e.key === "Enter" && viewed === null) {
+          e.preventDefault();
+          inspect(r.id);
+          watch.dialog(r, feed.horizon, (start,end) => {
+            el("start").value = start;
+            el("end").value = end;
+            edit();
+          }, locate);
+          return;
+        }
         if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
         e.preventDefault();
         inspect(
@@ -216,6 +229,8 @@ async function publish() {
       return;
     }
     base = { edition: base.edition + 1, rows: copy(rows) };
+    if (watch) base.horizon = feed.horizon;
+    if (watch && release >= 7) base.requestId = crypto.randomUUID();
     if (release >= 8) base.gap = gap;
     localStorage.setItem(
       "atlas.book",
@@ -224,8 +239,22 @@ async function publish() {
     undo = [];
     redo = [];
     notice = "";
+    if (watch && release >= 7) {
+      sessionStorage.setItem("atlas.pendingAck", base.requestId);
+      return retryAck();
+    }
     render();
   });
+}
+async function retryAck() {
+  const id = sessionStorage.getItem("atlas.pendingAck");
+  if (!id) return;
+  try {
+    await watch.acknowledgePublication(id);
+    sessionStorage.removeItem("atlas.pendingAck");
+    notice = "Acknowledged";
+  } catch { notice = "Pending"; }
+  render();
 }
 function same(a, b) {
   if (a === b) return true;
@@ -278,8 +307,10 @@ function historyStep(direction) {
   );
   if (viewed === null)
     live = { rows, selected, chosen, carrier, gap, notice, minute };
+  if (watch && viewed === null) live.horizon = feed.horizon;
   viewed = target;
   const e = editions[target];
+  if (watch) { feed.horizon = e.horizon ?? openingHorizon; minute = Math.min(minute, feed.horizon-1); }
   rows = copy(e.rows);
   gap = e.gap ?? 0;
   carrier = null;
@@ -291,6 +322,7 @@ function historyStep(direction) {
 function exitHistory() {
   if (viewed === null) return;
   ({ rows, selected, chosen, carrier, gap, notice, minute } = live);
+  if (watch) feed.horizon = live.horizon;
   viewed = null;
   render();
 }
@@ -418,8 +450,9 @@ for (const [turn, name, fn] of [
   [
     8,
     "New board",
-    () => {
+    async () => {
       if (viewed !== null) return;
+      if (watch) { Object.assign(feed, await (await fetch("/atlas-feed.json")).json()); minute = 0; }
       base = latest() ?? { edition: 0, rows: [] };
       rows = feedRows();
       gap = 1;
@@ -444,4 +477,25 @@ if (release >= 6)
     label.append(input);
     el("editing").append(label);
   }
+if (watch && release >= 3) window.addEventListener("atlas:update", event => {
+  if (viewed !== null || undo.length) return;
+  const focused = [...bars.values()].includes(document.activeElement);
+  const berth = current()?.berth;
+  const order = visible().filter(r => r.berth === berth)
+    .sort((a,b) => a.start-b.start || ascii(a.id,b.id)).map(r => r.id);
+  const at = order.indexOf(selected);
+  feed.events.push(...event.detail.events);
+  rows = feedRows();
+  const ids = new Set(visible().map(r => r.id));
+  if (!ids.has(selected)) {
+    selected = [...order.slice(at+1), ...order.slice(0,at).reverse()].find(id => ids.has(id)) ?? visible()[0]?.id;
+  }
+  chosen = [];
+  render();
+  if (focused) locate();
+});
+if (watch && release >= 7) {
+  button(actions, "Retry publication", retryAck);
+  if (sessionStorage.getItem("atlas.pendingAck")) notice = "Pending";
+}
 render();
