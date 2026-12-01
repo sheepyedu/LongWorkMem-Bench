@@ -1,6 +1,6 @@
 """Public fleet notices and watch schedule for the fixed eight-sea campaign."""
 
-from . import custody, exchange, lineage, slots
+from . import custody, exchange, folios, lineage, slots
 from .world import GATES, HULLS, SEAS, TIDES
 
 SURVEY_WATCHES = 4
@@ -8,7 +8,7 @@ SURVEY_END = 32
 RECOVERY_END = 48
 PILOT_END = 64
 TOTAL = 80
-PROTOCOL = "s8-service-80-v6"
+PROTOCOL = "s8-service-folios-80-v7"
 BRIEFING_EDITION = "service-manual-6"
 SERVICES = ("routine", "storm-window", "ice-watch", "convoy", "fog-bell")
 HAZARDS = (
@@ -190,6 +190,7 @@ def prompt(t):
         + custody.notices(t)
         + lineage.notice(t)
         + slots.notice(t)
+        + folios.notice(t)
     )
 
 
