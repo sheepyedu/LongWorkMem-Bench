@@ -18,6 +18,7 @@ from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, LOCAL_QWEN, MODEL as DEEPSEEK, URL
 from .audit import PRIVATE_MARKERS, public_check
 from .campaign import COMPACT_AT, INSTRUCTIONS, opening_prompt, retry_prompt
+from .grade import WEIGHTS
 from .live import LiveDesk, accepted_images
 from .oci import Arena
 from .public import BRIEF, TOOLS
@@ -34,6 +35,8 @@ def now():
 
 def check_wire(body):
     public_check(body)
+    if any(k.encode() in body for k in WEIGHTS):
+        raise ValueError("Private scoring label in provider payload")
     tools = json.loads(body).get("tools", [])
     if tools:
         actual = {
