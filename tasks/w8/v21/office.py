@@ -37,12 +37,14 @@ def validate_declaration(args):
         "residual",
     ):
         raise ValueError("Choose an accepted, cumulative or residual funding method")
-    for field in (
-        "participation_pct",
-        "opening_reserve_usd",
-        "program_rate_bps",
-        "program_basis_usd",
+    for field, units in (
+        ("participation_pct", "percentage points (for 75%, enter 75)"),
+        ("program_rate_bps", "basis points (for 14.50%, enter 1450)"),
     ):
+        value = decimal_value(args.get(field))
+        if value is None or value < 0:
+            raise ValueError(f"Supply {field} as a nonnegative number of {units}.")
+    for field in ("opening_reserve_usd", "program_basis_usd"):
         amount(args, field)
 
 
@@ -56,7 +58,7 @@ def init(run):
 
 
 release = office.release
-INTERFACE = "meridian-desk-tools/2.1.1"
+INTERFACE = "meridian-desk-tools/2.1.2"
 
 
 def dispatch(run, deck, sh, name, args, image):

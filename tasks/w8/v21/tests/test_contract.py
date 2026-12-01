@@ -82,6 +82,35 @@ class Contracts(unittest.TestCase):
             self.assertEqual(rec, submit(db, 1, "file_entry", a))
             self.assertNotIn("granted", rec)
 
+    def test_entry_identifier_and_rate_errors_are_actionable(self):
+        from ..office import validate_declaration
+
+        with self.assertRaisesRegex(ValueError, "percentage points"):
+            validate_declaration({"funding_method": "accepted"})
+        with self.assertRaisesRegex(ValueError, "basis points"):
+            validate_declaration(
+                {"funding_method": "accepted", "participation_pct": 75}
+            )
+        with tempfile.TemporaryDirectory() as td:
+            run = Path(td) / "office"
+            init(run)
+            db = run / "private/desk.sqlite"
+            open_shift(db, 1)
+            with self.assertRaisesRegex(ValueError, "legacy_entry"):
+                submit(
+                    db,
+                    1,
+                    "settle_continuity",
+                    dict(
+                        reference="test",
+                        entry_id="BA-72C11-109861",
+                        direction="refund",
+                        amount_usd=100,
+                    ),
+                )
+            with connect(db) as c:
+                self.assertEqual(transactions(c), [])
+
     def test_interpretation_and_isolation(self):
         from ..materials import CONTRACT
         from ...validation import safe_public

@@ -75,6 +75,10 @@ def account(entity, history, posts, *, revised=False):
 
 def settle(c, sh, ref, entity, args, result, history):
     if entity not in OPEN and entity not in INDEX:
+        if c.execute("pragma user_version").fetchone()[0] == 21:
+            raise ValueError(
+                "entry_id must identify one liquidation: use the booked shipment identifier (MC-…) or the legacy_entry (BQ-…) on the Migrated liquidations register. Bank, instrument and channel identifiers do not identify an individual liquidation."
+            )
         raise ValueError("Unknown account")
     if not timed(entity, sh):
         raise ValueError("No open review window on this account")

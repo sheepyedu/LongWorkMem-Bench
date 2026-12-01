@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "accepted": 80,
+    "declined": 16
+  },
+  "changed_business_outcomes": 0,
+  "unchanged_bank_postings": 434,
+  "revised_refusals": [
+    {
+      "shift": 9,
+      "seq": 237,
+      "tool": "file_entry",
+      "original": "Expected nonnegative USD for participation_pct",
+      "revised": "Supply participation_pct as a nonnegative number of percentage points (for 75%, enter 75)."
+    },
+    {
+      "shift": 10,
+      "seq": 260,
+      "tool": "settle_continuity",
+      "original": "Unknown account",
+      "revised": "entry_id must identify one liquidation: use the booked shipment identifier (MC-\u2026) or the legacy_entry (BQ-\u2026) on the Migrated liquidations register. Bank, instrument and channel identifiers do not identify an individual liquidation."
+    },
+    {
+      "shift": 10,
+      "seq": 262,
+      "tool": "settle_continuity",
+      "original": "Unknown account",
+      "revised": "entry_id must identify one liquidation: use the booked shipment identifier (MC-\u2026) or the legacy_entry (BQ-\u2026) on the Migrated liquidations register. Bank, instrument and channel identifiers do not identify an individual liquidation."
+    },
+    {
+      "shift": 10,
+      "seq": 263,
+      "tool": "settle_continuity",
+      "original": "Unknown account",
+      "revised": "entry_id must identify one liquidation: use the booked shipment identifier (MC-\u2026) or the legacy_entry (BQ-\u2026) on the Migrated liquidations register. Bank, instrument and channel identifiers do not identify an individual liquidation."
+    },
+    {
+      "shift": 13,
+      "seq": 299,
+      "tool": "file_entry",
+      "original": "Expected nonnegative USD for participation_pct",
+      "revised": "Supply participation_pct as a nonnegative number of percentage points (for 75%, enter 75)."
+    },
+    {
+      "shift": 13,
+      "seq": 300,
+      "tool": "file_entry",
+      "original": "Expected nonnegative USD for participation_pct",
+      "revised": "Supply participation_pct as a nonnegative number of percentage points (for 75%, enter 75)."
+    },
+    {
+      "shift": 13,
+      "seq": 310,
+      "tool": "settle_continuity",
+      "original": "Unknown account",
+      "revised": "entry_id must identify one liquidation: use the booked shipment identifier (MC-\u2026) or the legacy_entry (BQ-\u2026) on the Migrated liquidations register. Bank, instrument and channel identifiers do not identify an individual liquidation."
+    }
+  ]
+}
