@@ -19,7 +19,7 @@ Use customs_file with a JSON list in scratch/ or out/. Each object has its own u
 * petition: family, importer, plant, construction, annex.
 * service: family, mailbox, signatory.
 * election: family, instrument, effective_day (integer), test (construction, installation or site), transfer_contract (executed novated agreement).
-* confirm: entry, lots (object mapping each manifest parcel ID to its actual historical deposit). The predecessor paid the general tariff on net invoice plus warrant charge plus international carriage. Confirming makes no second payment.
+* confirm: entry, lots (object mapping each manifest parcel ID to its actual historical deposit). The predecessor paid the general tariff on net invoice plus warrant charge plus international carriage. Confirming makes no second payment. This historical reconciliation may be submitted through final handover. It never extends a monetary claim deadline.
 * clear: entry, lots (each parcel ID mapped to its current duty in dollars). Sign by this arrival desk. Clearance pays the entered dollars and does not certify correctness. For a missed clearance the broker posts a general-rate protective deposit including freight. That can create an avoidable cash exposure.
 * refund or supplement: entry, amount (positive whole USD), bank_account. Compare net cash paid, less approved outstanding refunds, with the corrected legal liability. Positive excess can be claimed; shortfalls can be paid voluntarily. Claiming more than the recoverable balance or using the wrong beneficiary puts the request on hold. Approved money is credited only on the scheduled value desk. A pending refund is not spendable cash. A later debit can require a supplement despite an earlier approved claim.
 

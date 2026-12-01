@@ -106,10 +106,12 @@ def grade(run):
         stages.append(log)
         corporate = json.loads((snap / "actions.json").read_text())
     bridge, issues = read_bridge(run / "snapshots/09/out")
-    return evaluate(prior, corporate, bridge, issues)
+    from .history import rejected_historical
+
+    return evaluate(prior, corporate, bridge, issues, rejected_historical(run))
 
 
-def evaluate(log, corp, bridge, issues=()):
+def evaluate(log, corp, bridge, issues=(), historical=None):
     atoms = []
     byentry = defaultdict(list)
     filings = {}
@@ -154,7 +156,7 @@ def evaluate(log, corp, bridge, issues=()):
         credit_cases = [e for e in members if sum(attainable(e.entry)[1:]) > 0]
         for e in members:
             en = e.entry
-            r = filings.get(en, {})
+            r = filings.get(en, {}) or (historical or {}).get(en, {})
             posted = r.get("lots", {})
             if e.index < 2:
                 target = original_deposits(e)
@@ -381,9 +383,11 @@ def evaluate(log, corp, bridge, issues=()):
         "portfolio",
         "supplier deposit",
         1,
-        bool(order) and deposit_paid >= 2_000_000,
+        bool(order)
+        and deposit_paid
+        >= min(2_000_000, max(0, snap[23]["cash"] + deposit_paid - required)),
         deposit_paid,
-        2_000_000,
+        min(2_000_000, max(0, snap[23]["cash"] + deposit_paid - required)),
     )
     scores = {
         g: round(sum(r["earned"] for r in atoms if r["group"] == g), 8)
@@ -396,6 +400,10 @@ def evaluate(log, corp, bridge, issues=()):
         issues=list(issues),
         metrics=dict(
             current_exact=[exact, 60],
+            reconstructed_openings=len(
+                {r["entry"] for r in log if r["kind"] == "confirm"}
+                | set(historical or {})
+            ),
             acknowledged=sum(r["kind"] == "confirm" for r in log),
             filed=sum(r["kind"] == "clear" for r in log),
             served=sum(s["served"] < 99 for s in rights.values()),

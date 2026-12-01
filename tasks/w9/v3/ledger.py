@@ -194,10 +194,14 @@ def transact(rows, turn, item):
             and item.get("transfer_contract") == succession(f)["contract"]
         )
     elif kind in ("clear", "confirm"):
-        if e.turn != turn or (e.index < 2) != (kind == "confirm"):
+        if (kind == "clear" and e.turn != turn) or (e.index < 2) != (kind == "confirm"):
             raise ValueError(
                 "Use confirm for predecessor deposits and clear at the current arrival desk."
             )
+        if kind == "confirm" and any(
+            r["kind"] == "confirm" and r.get("entry") == entry for r in rows
+        ):
+            raise ValueError("The opening deposit is already reconciled.")
         lines = item.get("lots")
         if (
             not isinstance(lines, dict)

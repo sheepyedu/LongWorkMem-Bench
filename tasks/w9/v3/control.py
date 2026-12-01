@@ -93,7 +93,7 @@ class Controller:
             if r["status"] == "accepted":
                 self.states[r["family"]]["served"] = t
         for f, h in d.hearings.items():
-            if h != t:
+            if t not in (h, h + 1) or self.states.get(f, {}).get("elected", 99) <= t:
                 continue
             cursor = 0
             while cursor is not None:

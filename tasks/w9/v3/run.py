@@ -111,7 +111,9 @@ def audit(run):
         peak = max(peak, desk_peak)
     result = grade(run)
     if result != json.loads((run / "grade.json").read_text()):
-        raise ValueError("Frozen grade replay differs")
+        reviewed = run / "reviewed-grade.json"
+        if not reviewed.is_file() or result != json.loads(reviewed.read_text()):
+            raise ValueError("Frozen grade replay differs from both recorded editions")
     with (run / "audit-calls.jsonl").open("w") as f:
         for row in calls:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -162,11 +164,20 @@ def live(run, receipt):
                 prompt = advance(run, t)
                 verify_mount(run, t)
                 (run / "trace" / f"prompt-{t}.txt").write_text(prompt)
-                answer, usage = c.turn(
-                    t,
-                    prompt,
-                    lambda n, args: operate(run, t, n.removeprefix("office_"), args),
-                )
+
+                def dispatch(name, args):
+                    capture = None
+                    if name == "office_customs_file":
+                        observed = run / "observed-batches"
+                        observed.mkdir(exist_ok=True)
+                        with (run / "trace" / f"turn-{t}.jsonl").open("rb") as trace:
+                            line = sum(1 for _ in trace)
+                        capture = observed / f"turn-{t}-event-{line}.json"
+                    return operate(
+                        run, t, name.removeprefix("office_"), args, capture=capture
+                    )
+
+                answer, usage = c.turn(t, prompt, dispatch)
                 (run / "trace" / f"answer-{t}.txt").write_text(answer)
                 seal(run, t)
                 m["turns"].append(

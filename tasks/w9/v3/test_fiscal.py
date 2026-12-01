@@ -104,6 +104,23 @@ class FiscalContract(unittest.TestCase):
             )
             self.assertTrue(accepted["valid"])
 
+    def test_non_cash_reconciliation_and_binding_monetary_cutoffs(self):
+        e = next(e for e in entries() if e.index == 0)
+        filing = dict(
+            operation="confirm",
+            reference="reconcile",
+            entry=e.entry,
+            lots=original_deposits(e),
+        )
+        row, _ = ledger.transact([], 9, filing)
+        self.assertEqual(ledger.money(row), 0)
+        self.assertEqual(row["lots"], original_deposits(e))
+        with self.assertRaises(ValueError):
+            ledger.transact([row], 9, dict(filing, reference="duplicate"))
+        new = next(e for e in entries() if e.index == 2)
+        with self.assertRaises(ValueError):
+            ledger.transact([], 9, dict(filing, operation="clear", entry=new.entry))
+
     def test_approval_is_not_cash(self):
         f = FAMILIES[1]
         e = next(e for e in entries() if e.family == f.family)
