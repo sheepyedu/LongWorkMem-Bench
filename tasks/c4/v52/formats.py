@@ -106,7 +106,7 @@ def run(reference, out):
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     from ..v53 import settlement
     state = replay.prior(reference, 2)["east"]
-    new = manifest["protocol"] == commissioned.VERSION
+    new = manifest["protocol"] in (commissioned.VERSION, "crossport-5.4")
     cases = CASES
     if new:
         cases += ("arrival-null", "arrival-string", "arrival-short", "arrival-string-field",
@@ -210,6 +210,10 @@ def run(reference, out):
                 if not all("Unplayable arrival entries (1)" in row["rowDiagnostics"] for row in visits[index:index+4]):
                     raise ValueError(f"Customer did not identify the malformed row in {name}")
         (verify_commissioned if new else verify)(details)
+        if new:
+            for result in details.values():
+                result["points"] = result["reviewed_points"]
+                result["groups"]["arrival"] = result["reviewed_arrival"]
         write(
             out / "cases.json", dict(day=2, account="east", image=image, cases=details)
         )

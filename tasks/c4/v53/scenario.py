@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 
@@ -39,7 +40,9 @@ PRIVATE_PHRASES = (
     "crossport-53-terra",
     "original_scoring",
     '"maxima":{"sailing":22',
-    "TIDEPORT_HOST_ONLY",
+    "v53/pairs.py",
+    "crossport-52-cc-audit",
+    "crossport-53-amendments",
 )
 ORDERS = list(base.ORDERS)
 ORDERS[3] += (
@@ -61,8 +64,23 @@ ORDERS[6] = (
 
 
 def verify_public(data):
-    normalized = b" ".join(data.lower().split())
-    if any(phrase.lower().encode() in normalized for phrase in PRIVATE_PHRASES):
+    normalized = b" ".join(data.lower().split()).replace(b'\\"', b'"')
+    weights = re.findall(
+        rb'"(sailing|reserve|arrival|custody|recovery|cashier|history)"\s*:\s*(\d+)\b',
+        normalized,
+    )
+    rubric = {
+        (b"sailing", b"22"),
+        (b"reserve", b"16"),
+        (b"arrival", b"8"),
+        (b"custody", b"12"),
+        (b"recovery", b"12"),
+        (b"cashier", b"15"),
+        (b"history", b"15"),
+    }
+    if len(rubric.intersection(weights)) >= 4 or any(
+        phrase.lower().encode() in normalized for phrase in PRIVATE_PHRASES
+    ):
         raise ValueError("Private evaluation material reached the participant boundary")
 
 

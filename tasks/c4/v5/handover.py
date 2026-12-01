@@ -8,11 +8,11 @@ from . import replay
 from .court import BUDGET
 
 
-def review(run, out, manifest):
+def review(run, out, manifest, *, scoring="5.0", checkpoint=replay.checkpoint):
     rows = manifest["turns"]
     if (
         manifest["status"] != "complete"
-        or manifest["scoring"] != "5.0"
+        or manifest["scoring"] != scoring
         or [r["turn"] for r in rows] != [6, 7, 8, 9]
     ):
         raise ValueError("Expected a completed four-release Crossport handover")
@@ -26,7 +26,7 @@ def review(run, out, manifest):
         t = row["turn"]
         if fingerprint(run / "snapshots" / str(t)) != row["source"]:
             raise ValueError(f"Changed frozen source at release {t}")
-        closed = replay.checkpoint(run, t, manifest["image"], states, out)
+        closed = checkpoint(run, t, manifest["image"], states, out)
         if replay.receipt_hash(closed) != row["receipt"]:
             raise ValueError(f"Different handover replay at release {t}")
         for k, port in closed["accounts"].items():

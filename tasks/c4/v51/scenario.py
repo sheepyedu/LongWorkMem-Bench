@@ -124,9 +124,9 @@ def grade(run, out, manifest):
     return replay
 
 
-def start_handover(source, dest):
+def start_handover(source, dest, *, protocol=VERSION):
     meta = json.loads((source / "manifest.json").read_text())
-    if meta["protocol"] != VERSION or meta["condition"] != "continuous":
+    if meta["protocol"] != protocol or meta["condition"] != "continuous":
         raise ValueError("Expected an independent partner-edition handover")
     from ..grade import fingerprint
 

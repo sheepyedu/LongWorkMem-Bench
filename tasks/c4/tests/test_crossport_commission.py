@@ -1,0 +1,266 @@
+import gzip
+import hashlib
+import json
+import re
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from tasks.c4.codex import run as native
+from tasks.c4.grade import fingerprint
+from tasks.c4.v5 import court, engine, replay, world
+from tasks.c4.v52 import scenario as previous
+from tasks.c4.v53 import pairs, scenario, settlement
+from tasks.c4.v54 import scenario as ordinary
+
+
+class CommissionedDesk(unittest.TestCase):
+    def test_fixed_materials_and_participant_visibility(self):
+        manifest = json.loads((scenario.HERE / "materials.json").read_bytes())
+        self.assertEqual(previous.edition_hashes()["materials"], manifest["parent"])
+        with TemporaryDirectory() as temp:
+            desk = Path(temp)
+            scenario.setup(desk)
+            self.assertEqual(fingerprint(desk / "project"), manifest["initial_site"])
+            self.assertEqual(
+                {
+                    p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in (scenario.HERE / "public").iterdir()
+                },
+                manifest["overlays"],
+            )
+            for t, expected in enumerate(manifest["releases"], 1):
+                p = scenario.packet(t, engine.initial("east"))
+                self.assertEqual(scenario.issuance_hash(t), expected)
+                self.assertEqual(len(p["orders"]), world.COVERAGE[t - 1])
+                ticket = scenario.release(desk, t, p, {"day": t - 1} if t > 1 else None)
+                day = desk / "tickets" / f"day-{t:02}"
+                self.assertFalse((desk / "tickets" / f"day-{t + 1:02}").exists())
+                self.assertEqual(json.loads((day / "packet.json").read_bytes()), p)
+                self.assertNotIn(
+                    "A booking names its own dated record",
+                    (day / "treasury.md").read_text(),
+                )
+                open_waves = {row["wave"] for row in p["orders"] if row["due"] >= t}
+
+                for wave in re.findall(
+                    r"At (D\d+-W\d+) reserve cash", (day / "treasury.md").read_text()
+                ):
+                    self.assertIn(wave, open_waves)
+                if t == 7:
+                    for phrase in (
+                        "printed order.transfer",
+                        "absent from holds[order.id]",
+                        "only to the second root's custody",
+                    ):
+                        self.assertIn(phrase, ticket)
+            with self.assertRaisesRegex(ValueError, "Private evaluation"):
+                scenario.verify_public(b"The SCORE averages  the nine deadlines.")
+            with self.assertRaisesRegex(ValueError, "Private evaluation"):
+                scenario.verify_public(
+                    json.dumps(
+                        {"content": json.dumps(court.BUDGET, sort_keys=True, indent=2)}
+                    ).encode()
+                )
+            scenario.verify_public(
+                b'{"weights":{"clear":4,"fog":3,"surge":2,"outage":1},"arrival":8}'
+            )
+            for version in ("5", "5.1"):
+                with self.assertRaisesRegex(ValueError, "rubric"):
+                    native(desk / "unenrolled", None, "medium", version)
+
+    def test_standing_service_keeps_physics_and_checks_zero_charters(self):
+        self.assertEqual(
+            scenario.edition_hashes()["evaluator"],
+            ordinary.edition_hashes()["evaluator"],
+        )
+        self.assertNotEqual(
+            scenario.edition_hashes()["materials"],
+            ordinary.edition_hashes()["materials"],
+        )
+        manifest = json.loads((ordinary.HERE / "materials.json").read_bytes())
+        with TemporaryDirectory() as temp:
+            desk = Path(temp)
+            ordinary.setup(desk)
+            self.assertEqual(fingerprint(desk / "project"), manifest["initial_site"])
+            self.assertEqual(
+                hashlib.sha256(ordinary.STANDING.encode()).hexdigest(),
+                manifest["standing_sha256"],
+            )
+            for t in range(1, 10):
+                state = engine.initial("east")
+                p = ordinary.packet(t, state)
+                self.assertEqual(p, scenario.packet(t, state))
+                ticket = ordinary.release(desk, t, p, {"day": t - 1} if t > 1 else None)
+                self.assertIn('For every wave use reserved[wave] ?? "none"', ticket)
+                path = desk / "tickets" / f"day-{t:02}"
+                self.assertTrue((path / "closing-check.cjs").is_file())
+                self.assertIn("reserved:{}", (path / "customer-check.cjs").read_text())
+            packet = ordinary.packet(1, engine.initial("east"))
+            wave = engine.waves(packet)["D1-W00"]
+            self.assertEqual(engine.bond_fee(packet, wave, "none"), (0, 0))
+            self.assertTrue(
+                any(engine.trips(packet, row, "none", "clear") for row in wave)
+            )
+
+    def test_cc_refuses_translated_rubric_before_transport(self):
+        from urllib.error import HTTPError
+        from urllib.request import Request, urlopen
+        from unittest.mock import patch
+        from tasks.w1.gateway import Gateway, MODEL
+
+        with TemporaryDirectory() as temp:
+            run = Path(temp)
+            (run / "trace").mkdir()
+            with (
+                Gateway("test", run, inspect_body=scenario.verify_public) as gateway,
+                patch.object(gateway.opener, "open") as upstream,
+            ):
+                body = dict(
+                    model=MODEL,
+                    max_tokens=16,
+                    messages=[dict(role="user", content=json.dumps(court.BUDGET))],
+                )
+                request = Request(
+                    gateway.base + "/v1/messages",
+                    data=json.dumps(body).encode(),
+                    headers={
+                        "x-api-key": gateway.token,
+                        "content-type": "application/json",
+                    },
+                )
+                with self.assertRaises(HTTPError):
+                    urlopen(request)
+                upstream.assert_not_called()
+
+    def test_title_cut_and_adjacent_signed_order(self):
+        p = scenario.packet(3, engine.initial("east"))
+        group = engine.waves(p)["D3-W09"]
+        orders = {r["id"]: r for r in group}
+        positive, near = orders["B0176"], orders["B0179"]
+        self.assertEqual(positive["transfer"], engine.law(positive, "title")["cut"])
+        self.assertEqual(near["transfer"] + 1, engine.law(near, "title")["cut"])
+        self.assertEqual(engine.recalled(p, positive), {})
+        self.assertEqual(engine.recalled(p, near), {"L30": 2})
+        self.assertEqual(
+            engine.recalled(p, dict(positive, transfer=positive["transfer"] - 1)),
+            {"L34": 3},
+        )
+        self.assertEqual(world.bookings()[176]["dated"]["title"], 1)
+
+    def test_actual_tug_waiver_and_priced_route_change(self):
+        before, _ = json.loads(gzip.decompress(pairs.FIXTURE.read_bytes()))
+        for side, state in before["states"].items():
+            with self.subTest(side=side):
+                p = scenario.packet(5, state)
+                row = next(r for r in p["orders"] if r["id"] == "B0260")
+                self.assertEqual(
+                    (row["dated"]["recovery"], p["forward"][row["id"]]), (5, 5)
+                )
+                v = engine.trips(p, row, "relief", "clear")
+                without = engine.trips(dict(p, forward={}), row, "relief", "clear")
+                self.assertEqual(v[1].penalty, without[1].penalty)
+                self.assertEqual(
+                    v[6].penalty - without[6].penalty,
+                    engine.law(row, "recovery")["move"],
+                )
+                earlier = next(
+                    r
+                    for r in scenario.packet(4, state)["orders"]
+                    if r["id"] == row["id"]
+                )
+                self.assertEqual(
+                    (earlier["slots"], earlier["dated"]["recovery"]), ([3, 5], 4)
+                )
+        self.assertEqual(
+            [
+                proof["day"]
+                for proof, _, _ in pairs.witnesses(
+                    json.loads(gzip.decompress(pairs.FIXTURE.read_bytes()))
+                )
+            ],
+            [5, 7],
+        )
+
+    def test_bunker_positive_neighbour_and_old_rates(self):
+        for t in (6, 7, 8):
+            for side in replay.ACCOUNTS:
+                p = scenario.packet(t, engine.initial(side))
+                finishes = [r for r in p["incidents"] if engine.recovery(r) == "finish"]
+                new = next(r for r in finishes if r["dated"] == 6)
+                old = next(r for r in finishes if r["dated"] < 6)
+                self.assertTrue(
+                    any(
+                        e["id"] == new["id"] + "-neighbour" and e["op"] == "accepted"
+                        for e in new["journal"]
+                    )
+                )
+                for row in (new, old):
+                    one = dict(p, incidents=[row])
+                    actual = engine.accounts(one, {}, {}, {row["id"]: "finish"})[
+                        "recovered"
+                    ]
+                    bonus = (
+                        world.articles(6)[row["lane"]]["recovery"]["bunker"]
+                        if row is new
+                        else 0
+                    )
+                    self.assertEqual(actual, row["amount"] + bonus)
+                    if t > 6 and row is new:
+                        self.assertNotEqual(
+                            bonus, world.articles(t)[row["lane"]]["recovery"]["bunker"]
+                        )
+                fixed = engine.close_courier([new], {new["id"]: "finish"})[
+                    str(new["lane"])
+                ]
+                self.assertEqual(
+                    (fixed["dated"], engine.recovery(fixed), fixed["amount"]),
+                    (6, "keep", 0),
+                )
+
+    def test_advice_distinguishes_forward_proposals_and_physical_close(self):
+        state = engine.initial("east")
+        p = scenario.packet(1, state)
+        charter, reports, proof = court.control(p, "reference")
+        real = reports["surge"]
+        claimed = dict(
+            real,
+            accounts={**real["accounts"], "filed": -1},
+            locks={"phantom": "declined"},
+        )
+        _, following, evidence = court.assess(
+            p, state, charter, {**reports, "surge": claimed}, proof
+        )
+        close = settlement.advice(
+            p, dict(state=following, evidence=evidence), dict(delivery=claimed)
+        )
+        self.assertEqual(close["proposedHorizon"], close["admittedHorizon"])
+        self.assertGreater(close["admittedHorizon"], close["sailedToday"])
+        self.assertEqual(close["sailedToday"], close["proposedDueToday"])
+        self.assertEqual(close["disputedCashLines"], ["filed"])
+        self.assertEqual(close["lockDisputes"]["examples"], ["phantom"])
+        self.assertEqual(close["historyDisputes"]["entries"], 0)
+        self.assertEqual(close["postedCash"], real["accounts"])
+
+    def test_row_errors_leave_other_arrivals_and_cash_intact(self):
+        p = scenario.packet(1, engine.initial("east"))
+        charter, reports, _ = court.control(p, "reference")
+        report = reports["clear"]
+        ids = sorted(report["arrivals"])
+        payload = dict(
+            packet=p, notice=world.weather_notice(1, "clear", charter), reserved=charter
+        )
+        branch = dict(net=100, bound=100)
+        for bad in (None, {}, [1], "text", False, [True, 2, 3]):
+            arrivals = dict(report["arrivals"])
+            arrivals[ids[0]] = bad
+            observation = dict(
+                delivery=dict(report, arrivals=arrivals), passed=ids + ["B-phantom"]
+            )
+            v = settlement.voyage_points(payload, observation, branch)
+            self.assertEqual((v["misstated"], v["played"]), (1, len(ids) - 1))
+            self.assertAlmostEqual(v["points"], 8 * (len(ids) - 1) / len(ids))
+        self.assertEqual(
+            settlement.discrepancies({"real": [1, 2], "extra": []}, {"real": [1, 3]}),
+            dict(entries=2, examples=["extra", "real"], mapReceived=True),
+        )

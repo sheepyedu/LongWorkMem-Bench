@@ -197,6 +197,7 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind):
                 timeout=600,
                 direct_response=True,
                 private_markers=(*MARKERS, *desk.PRIVATE_PHRASES),
+                inspect_body=getattr(desk, "verify_public", None),
             ) as gateway,
         ):
             gateway.count = previous_calls

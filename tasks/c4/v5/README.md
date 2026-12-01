@@ -1,5 +1,7 @@
 # C4 · Crossport 5.0
 
+This historical contract included its rubric. Use [Crossport 5.3](../v53/) for live trials and use this edition to reproduce its frozen deliveries.
+
 Develop and ship one offline scheduling program across nine English releases. The participant's ES module runs through the Signal Atlas browser client and Tideport voyage player. The player sees each release's eight instruments, current rate table and active bookings. The first cutoff covers **112 bookings**. The public seed is 17217/A.
 
 | Release | New | Rolling portfolio | Open to plan | Due for physical close | Release decision |

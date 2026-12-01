@@ -153,11 +153,12 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class Gateway:
-    def __init__(self, key, run: Path, limit=None, *, allowed=OFFICE_TOOLS, private_markers=(), model=MODEL, url=URL, timeout=180, direct_response=False, stream_upstream=False):
+    def __init__(self, key, run: Path, limit=None, *, allowed=OFFICE_TOOLS, private_markers=(), model=MODEL, url=URL, timeout=180, direct_response=False, stream_upstream=False, inspect_body=None):
         if limit is not None and (type(limit) is not int or limit < 1):
             raise ValueError("experiment request budget must be positive")
         self.allowed = frozenset(allowed)
         self.private_markers = tuple(private_markers)
+        self.inspect_body = inspect_body
         self.token = secrets.token_hex(32)
         self.turn, self.count, self.limit = 0, 0, limit
         self.budget_exhausted = False
@@ -225,6 +226,8 @@ class Gateway:
                     wire = json.dumps(payload, ensure_ascii=False)
                     if any(marker in wire for marker in (str(gw.trace.parent.resolve()), str(Path(__file__).resolve().parent), *gw.private_markers)):
                         raise ValueError("Private deployment path in model input")
+                    if gw.inspect_body is not None:
+                        gw.inspect_body(wire.encode())
                     record["request"] = payload
                     prefix.with_suffix(".json").write_text(json.dumps(record, ensure_ascii=False))
                     req = urllib.request.Request(gw.url, data=wire.encode(),

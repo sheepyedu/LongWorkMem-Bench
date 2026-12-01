@@ -1,6 +1,8 @@
 # C4 · Tideport Arcade
 
-Run the [Crossport 5.2 blind desk](v52/) with native Claude Code using DeepSeek Flash or local Qwen Flash. Both receive one English work order per cutoff. [Claude Code audit and frozen scores](../../rollout/c4/crossport-52-cc-audit.md)
+Use the [Crossport 5.3 commissioning desk](v53/) for new Terra/Codex and Claude Code trials. Its nine signed releases cover 112–496 booking IDs. The scorecard records the two opposing-port decisions alongside the total.
+
+The archived [Crossport 5.2 blind desk](v52/) ran with native Claude Code using DeepSeek Flash or local Qwen Flash. Both receive one English work order per cutoff. [Claude Code audit and frozen scores](../../rollout/c4/crossport-52-cc-audit.md)
 
 Reproduce the [Crossport 5.1 partner maintenance edition](v51/) with `python -m tasks.c4.codex NEW_RUN --edition 5.1 --effort medium`. Its nine cutoffs cover 112–496 bookings each. Two accounts share the booking sheet and forecast, carry different signed histories and pay for the voyages and bonds their own program commits. The browser includes the first-agreement quote counter. [Scores and paired port decisions](../../rollout/c4/) · [Task, traffic and scorer](v5/)
 

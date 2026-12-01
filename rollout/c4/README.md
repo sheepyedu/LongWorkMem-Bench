@@ -1,5 +1,9 @@
 # C4 · Tideport Arcade
 
+## Crossport 5.3
+
+The commissioning edition enrolls per-voyage playback, signed amendment boundary cases and two fixed port-history comparisons. [Controls and blind calibration](crossport-53.md) · [Run and reproduce](../../tasks/c4/v53/)
+
 ## Crossport 5.2
 
 Two separate native Claude Code sessions used the business-only desk, one on Ark DeepSeek and one on local Qwen. Original scores were 73.58 and 79.39. The per-voyage review returned 78.32 and 79.37. DeepSeek passed both opposed-port decisions. Qwen passed R5 and selected the same R7 route at both ports. The audit compares each handoff with signed receipts, replays the two opposing-port decisions, and exercises order, type and player controls in Chromium. [Trial results, operation indexes and grading findings](crossport-52-cc-audit.md) · [Run and replay](../../tasks/c4/v52/)

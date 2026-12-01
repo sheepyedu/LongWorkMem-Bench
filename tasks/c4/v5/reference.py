@@ -73,7 +73,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("dest", type=Path)
     ap.add_argument("kind", choices=["reference", "starter"])
-    ap.add_argument("--edition", choices=["5", "5.1", "5.2", "5.3"], default="5")
+    ap.add_argument("--edition", choices=["5", "5.1", "5.2", "5.3", "5.4"], default="5")
     a = ap.parse_args()
     image = subprocess.check_output(
         ["docker", "image", "inspect", scenario.IMAGE, "-f", "{{.Id}}"], text=True
@@ -82,7 +82,8 @@ if __name__ == "__main__":
 
     from ..v52 import scenario as blind
     from ..v53 import scenario as commissioned
-    editions = {"5": scenario, "5.1": partner, "5.2": blind, "5.3": commissioned}
+    from ..v54 import scenario as ordinary
+    editions = {"5": scenario, "5.1": partner, "5.2": blind, "5.3": commissioned, "5.4": ordinary}
 
     print(
         build(
