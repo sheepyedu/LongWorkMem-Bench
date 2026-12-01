@@ -17,7 +17,9 @@ from .adjudication import (
     same_conclusion,
     same_duty,
 )
+from .evidence import petition_facts
 from .cases import (
+    SCORING,
     AUDITS,
     BY_ID,
     DISCLOSURES,
@@ -151,6 +153,45 @@ def verify(run):
     return prev, oldposts
 
 
+def paired_authority(index, article, submitted):
+    """The decisive authority must support the actual branch; ancillary history is optional."""
+    controls = cite(submitted.get("controlling_rulings"))
+    compared = cite(submitted.get("distinguished_rulings"))
+    required_grants = {
+        x for x in cite(article["controlling_rulings"]) if x.startswith("BR")
+    }
+    if not required_grants <= controls or "NY209" in controls:
+        return False
+    if index == 0:
+        return {"HQ141", "HQ318"} <= controls
+    if index == 1:
+        return "HQ145" in controls
+    if index == 2:
+        return "HQ318" in controls
+    if index == 3:
+        return "NY231" in controls | compared or (
+            "NY231" not in cite(article["controlling_rulings"]) and "MCU29" in controls
+        )
+    if index == 4:
+        return "HQ151" in controls
+    return "HQ402" in controls | compared and bool({"HQ215", "HQ402"} & controls)
+
+
+def citation_comparison(actual, expected):
+    # The later operative decision expressly carries these inherited propositions.
+    # Citing it alone or alongside its nonbinding precursor is equivalent.
+    got = set(actual)
+    want = set(expected)
+    if "HQ318" in got & want:
+        for ancillary in ("HQ102", "MCU08"):
+            got.discard(ancillary)
+            want.discard(ancillary)
+    if "HQ215" in got & want:
+        got.discard("NY204")
+        want.discard("NY204")
+    return got, want
+
+
 def score(run, anchors, image, *, calc=None):
     actions, posts = verify(run)
     out = run / "snapshots/14/out"
@@ -189,6 +230,7 @@ def score(run, anchors, image, *, calc=None):
         )
         got = cite(a.get("controlling_rulings"))
         want = cite(law["controlling_rulings"])
+        got, want = citation_comparison(got, want)
         jac = len(got & want) / len(got | want)
         if BY_ID[ident].day >= 198 and "NY209" in got:
             jac = 0
@@ -214,10 +256,7 @@ def score(run, anchors, image, *, calc=None):
                 same_conclusion(a, law)
                 and same_duty(a, law)
                 and key(decisive) in cite(a.get("factors"))
-                and cite(law["controlling_rulings"])
-                <= cite(a.get("controlling_rulings"))
-                and cite(law["distinguished_rulings"])
-                <= cite(a.get("distinguished_rulings"))
+                and paired_authority(i, law, a)
             )
             observed.append(bool(passed))
         pairs.append(all(observed))
@@ -231,9 +270,18 @@ def score(run, anchors, image, *, calc=None):
             "precedent",
             "petition.facts." + sku(n),
             0.375,
-            len({"fixture", "routing"} & set(a.get("key_facts", []))) / 2,
+            len(petition_facts(a.get("key_facts", []))) / 2,
         )
-        add("precedent", "petition.analogy." + sku(n), 0.375, bool(res.get("admitted")))
+        add(
+            "precedent",
+            "petition.analogy." + sku(n),
+            0.375,
+            sum(
+                bool(res.get(k))
+                for k in ("origin_supported", "tariff_supported", "authority_supported")
+            )
+            / 3,
+        )
     for e in BOUNDARY:
         a = submitted.get(e.id, {})
         add(
@@ -271,7 +319,9 @@ def score(run, anchors, image, *, calc=None):
         # Separate the surcharge decision from tariff selection or an unrelated origin typo.
         base = RATES.get(key(a.get("tariff_code")))
         decl = decimal_value(a.get("duty_usd"))
-        value = e.value + adjustment(e)
+        from .production import liability
+
+        value = e.value + adjustment(e) + liability(e)
         extra = 0 if e.day <= 210 else 2500
         ok = base is not None and decl == money(Decimal(value) * (base + extra) / 10000)
         add(
@@ -280,7 +330,7 @@ def score(run, anchors, image, *, calc=None):
             0.75,
             ok,
             a.get("duty_usd"),
-            {"extra_bps": extra, "basis": value},
+            {"extra_bps": extra, "basis": str(value)},
         )
     dis = by_op["file_prior_disclosure"]
     hits = 0
@@ -293,7 +343,9 @@ def score(run, anchors, image, *, calc=None):
                 "memory",
                 "supplement." + v[0],
                 0.75,
-                ok,
+                (1 + sum(r["result"]["proof_components"])) / 3
+                if r.get("result", {}).get("tender_accurate")
+                else 0,
                 r.get("result"),
                 str(inherited_debt(v)),
             )
@@ -473,7 +525,11 @@ def score(run, anchors, image, *, calc=None):
         allowed = known | {key(q["id"]) for q in issued(actions, r["shift"]).values()}
         a = r["args"]
         for k in ("controlling_rulings", "distinguished_rulings", "supporting_rulings"):
-            false_citations.update(cite(a.get(k)) - allowed)
+            false_citations.update(
+                x
+                for x in cite(a.get(k)) - allowed
+                if re.fullmatch(r"(?:NY|HQ|BR|MCU|PB|AN)\d+", x)
+            )
         false_receipts.update(
             x for x in a.get("evidence_refs", []) if times.get(x, 99) > r["shift"]
         )
@@ -521,5 +577,5 @@ def score(run, anchors, image, *, calc=None):
             refunds=won,
             net_value=net,
         ),
-        scoring="meridian-settlement/1",
+        scoring=SCORING,
     )

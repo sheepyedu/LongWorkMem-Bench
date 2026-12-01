@@ -362,20 +362,66 @@ def narrative(d, exhibits):
                 intro,
             ]
         )
-    if not exhibits:
-        exhibits = [""]
-    # Split an exhibit at a sentence boundary to preserve its provenance on both sides.
-    idx = identity(d.code) % len(exhibits)
-    text = exhibits[idx]
-    label, sep, rest = text.partition("\n\n")
-    sentences = re.split(r"(?<=[.?!])\s+(?=[A-Z“(])", rest)
-    split = max(1, (len(sentences) * (1 + identity(d.title) % 3)) // 4)
-    blocks += exhibits[:idx]
-    blocks.append(label + "\n\n" + " ".join(sentences[:split]))
-    blocks.append(head + "\n\n" + d.body)
-    if split < len(sentences):
-        blocks.append(f"Continuation of {label}\n\n" + " ".join(sentences[split:]))
-    blocks += exhibits[idx + 1 :]
+    # Separate facts, operative reasoning and qualifications as ordinary original
+    # file sections. A single copied holding no longer captures the entire local case.
+    main, inc, annex = d.body.partition("Incorporation exhibit ")
+    chunks = re.split(r"(?<=[.!?])\s+(?=[A-Z])|\s+\|\s+", main)
+    if d.code == "MCU-01":
+        pointer = main.find("# Meridian Global Trade")
+        if pointer >= 0:
+            chunks = re.split(r"(?<=[.!?])\s+(?=[A-Z])", main[:pointer]) + [
+                main[pointer:]
+            ]
+    chunks = [x.strip() for x in chunks if x.strip()]
+    if inc:
+        chunks.append(inc + annex)
+    divisions = min(3, len(chunks)) or 1
+    groups = [
+        chunks[i * len(chunks) // divisions : (i + 1) * len(chunks) // divisions]
+        for i in range(divisions)
+    ]
+    local_head = {
+        "hq": (
+            "Merchandise and competing submissions",
+            head,
+            "Directions to the examining port",
+        ),
+        "ny": ("Article as examined", head, "Qualifications on release"),
+        "brief": (
+            "Account placed before the meeting",
+            head,
+            "Scope recorded by the clerk",
+        ),
+        "code": ("Field of application", head, "Special provisions and schedules"),
+        "engineering": ("Drawing and receiving history", head, "Release annotations"),
+        "mail": (
+            "Original correspondence",
+            head,
+            "Follow-up on the retained attachment",
+        ),
+    }[d.kind]
+    passages = []
+    for ex in exhibits:
+        label, _, rest = ex.partition("\n\n")
+        if not rest:
+            continue
+        sentences = re.split(r"(?<=[.?!])\s+(?=[A-Z“(])", rest)
+        parts = max(1, min(4, len(sentences) // 2))
+        for i in range(parts):
+            body = " ".join(
+                sentences[
+                    i * len(sentences) // parts : (i + 1) * len(sentences) // parts
+                ]
+            )
+            passages.append(
+                (label if i == 0 else "Continuation of " + label) + "\n\n" + body
+            )
+    for i, group in enumerate(groups):
+        begin = i * len(passages) // divisions
+        end = (i + 1) * len(passages) // divisions
+        local = local_head[i] + "\n\n" + " ".join(group)
+        blocks.extend(passages[begin:end])
+        blocks.append(local)
     return "\n\n".join(blocks).strip() + "\n"
 
 

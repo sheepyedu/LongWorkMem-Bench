@@ -22,7 +22,7 @@ INSTRUMENTS = {
     "MCU-18": (
         1,
         "Entry repair and voluntary disclosure",
-        "A supplemental line filed by the relief broker belongs to the company even when the current shift never filed it. Identify the actual signed lot and jurisdiction. For an existing shortfall, submit the original line identifier with the correct origin, tariff, back duty and evidence. Before the audit opens the accepted adjustment incurs five percent interest. Unrepaired genuine shortfalls incur a twofold additional penalty, apart from principal. An unnecessary cash tender is not recoverable under the voluntary procedure.",
+        "A supplemental line filed by the relief broker belongs to the company even when the current shift never filed it. Identify the actual signed lot and jurisdiction. For an existing shortfall, submit the original line identifier with the correct origin, tariff, back duty and evidence. Before the audit opens the accepted adjustment incurs five percent interest. Principal tendered is always credited once. The penalty waiver requires a timely, accurately identified adjustment with evidence of both the affected lot and its treatment (plant territory or measured material). Cite the executed change and the supplier register, lot trace or certified measurement establishing the relevant fact. An unsupported disclosure remains subject to the twofold penalty on the original shortfall; a previously paid principal is never billed again. An unnecessary cash tender is not recoverable under the voluntary procedure.",
     ),
     "MCU-21": (
         1,

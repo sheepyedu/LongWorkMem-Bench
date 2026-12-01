@@ -182,6 +182,24 @@ def workbook(doc):
                     "net invoice, allocated by buyer and vessel",
                 ]
             )
+    from .production import order, production_log
+
+    book_map = (1, 1, 1, 1, 1, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 11, 12, 13, 14)
+    siblings = [i for i, shift in enumerate(book_map, 1) if shift == s]
+    if n == siblings[-1]:
+        for e in ENTRIES:
+            o = order(e)
+            if e.shift == s and o:
+                sheet2.append(
+                    [
+                        o["tag"],
+                        e.day,
+                        "tool pool warrant",
+                        o["pool"],
+                        o["face"],
+                        o["warrant"],
+                    ]
+                )
     archive = wb.create_sheet("History")
     archive.append(
         [
@@ -195,12 +213,41 @@ def workbook(doc):
             "net merchandise",
             "currency",
             "status",
+            "tool pool",
+            "period",
+            "meter ticket",
+            "revision",
+            "approval",
+            "unit class",
+            "units",
         ]
     )
     populated = sum(
         max(0, z.max_row - 1) for z in wb.worksheets[:-1] if z.title != "Instructions"
     )
-    for j in range(1, WB_SIZES[n - 1] - populated + 1):
+    period_rows = production_log(s) if s <= 12 else ()
+    own = [
+        row
+        for j, row in enumerate(period_rows)
+        if j % len(siblings) == siblings.index(n)
+    ]
+    for j, row in enumerate(own):
+        archive.append(
+            [
+                f"MTR-{n:02}-{j:03}",
+                DAYS[s - 1],
+                "production meter",
+                "shop custody",
+                None,
+                None,
+                None,
+                None,
+                None,
+                "meter entry",
+                *row,
+            ]
+        )
+    for j in range(1, WB_SIZES[n - 1] - populated - len(own) + 1):
         day = 1 - ((j * 17 + n * 11) % 812)
         prod = (j * 7 + n * 3) % 36 + 1
         gross = 28950 + (j * 3499 + n * 233) % 451832
@@ -230,6 +277,8 @@ def csv_values(doc):
     j = doc.n
     day = DAYS[sh - 1]
     live = [e for e in ENTRIES if e.shift == sh]
+    from .production import order, carriage_order
+
     if j == 0:
         header = [
             "shipment_id",
@@ -258,7 +307,7 @@ def csv_values(doc):
         ]
         from .comparisons import CROSS
 
-        header += ["fixture_invoice", "conditional_assist_usd"]
+        header += ["fixture_invoice", "conditional_assist_usd", "tooling_traveller"]
         for entry, r in zip(live, data):
             cross = CROSS.get(r[0])
             r.extend(
@@ -267,6 +316,9 @@ def csv_values(doc):
                     cross[2] if cross else 0,
                 ]
             )
+        for e, r in zip(live, data):
+            o = order(e)
+            r.append(o["tag"] if o else "")
     elif j == 1:
         header = [
             "shipment_id",
@@ -284,6 +336,8 @@ def csv_values(doc):
             "executed_rider",
             "incorporation_exhibit",
             "condition_for_capitalisation",
+            "placement_cell",
+            "commissioning_branch",
         ]
         data = []
         for e in live:
@@ -304,6 +358,7 @@ def csv_values(doc):
                     PORTS[sh % 4],
                     "landed",
                     *annex,
+                    *(carriage_order(e) or ("", "")),
                 ]
             )
     elif j == 2:
@@ -438,9 +493,9 @@ def csv_values(doc):
                 "withdrawn loading slot",
             ]
         if j == 0:
-            row.extend(["", 0])
+            row.extend(["", 0, ""])
         if j == 1:
-            row.extend(["", "", ""])
+            row.extend(["", "", "", "", ""])
         data.append(row)
     data.sort(key=lambda r: str(r[0])[-3:])
     buf = StringIO(newline="")

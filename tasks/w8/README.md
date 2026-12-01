@@ -32,6 +32,8 @@ flowchart LR
 | 13 | 338 | 22 | 4 | Respond separately to each proposed assessment; clear the final cargo. |
 | 14 | 360 | 10 | 0 | Reconcile the final bank account and five signed orders. Deliver the sixty-line historical bridge and recalculable forecasting workbook. |
 
+Edition 1.2 adds buyer-supplied tooling to 28 clearances. Assemble each charge from its executed warrant, the last two completed production periods, revised meter tickets, and the dated buyer share. Current commissioning orders and ordinary platform petitions have distinct scope. All changes stay within the same fourteen attendances and file count.
+
 The drive contains 36 HQ decisions, 32 port rulings, 16 procedural documents, 196 emails, 36 engineering files, 20 workbooks with 11,500 data rows, 72 CSV exports and 12 code articles. Sixteen hearing and briefing records are paged separately. The domestic MCU and its eight-digit tariff schedule are fictional. The [source register](sources/provenance.json) documents 36 named US decisions, 46 verified in-corpus references and dispositions, and five deliberate domestic departures. Each source can be traced to [CBP CROSS](https://rulings.cbp.gov/).
 
 ### Run from the repository root

@@ -12,6 +12,9 @@ from decimal import Decimal, ROUND_HALF_UP
 from .forecast import expert_workbook
 
 
+DAYS_PUBLIC = (1, 22, 48, 76, 105, 138, 172, 205, 228, 258, 288, 315, 338, 360)
+
+
 def usd(v):
     return Decimal(str(v)).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
 
@@ -41,6 +44,8 @@ class Clerk:
         self.notices = {}
         self.bank = defaultdict(lambda: usd(0))
         self.authorities = {}
+        self.meters = []
+        self.warrants = {}
         self.stream_notes = ""
         self.testimony = {}
 
@@ -58,6 +63,17 @@ class Clerk:
                 self.grants.append((d["instrument"], int(d["object"][-2:]), d["basis"]))
             if d.get("kind") == "refund" and d["entity"] in self.entries:
                 self.refunds[d["entity"]] = usd(d["cents"] / 100)
+        from openpyxl import load_workbook
+
+        for path in folder.glob("*.xlsx"):
+            wb = load_workbook(path, read_only=True, data_only=True)
+            for rec in wb["Signed records"].values:
+                if rec[2] == "tool pool warrant":
+                    self.warrants[rec[0]] = (rec[3], rec[4], rec[5])
+            for rec in wb["History"].values:
+                if len(rec) >= 17 and rec[9] == "meter entry":
+                    self.meters.append(rec[10:17])
+            wb.close()
         self.csvs = [
             list(csv.DictReader(p.open())) for p in sorted(folder.glob("*.csv"))
         ]
@@ -140,6 +156,20 @@ class Clerk:
         plant = extract(r"booked board population at ([^.]+)", routing)
         if history and n == 14 and day >= 138:
             plant = "Stellar Tooling"
+        carrier = self.riders[r["shipment_id"]]
+        if history and carrier.get("commissioning_branch") == "base":
+            if (
+                carrier["placement_cell"] == "S-12"
+                and day >= 138
+                and "AC-71" in self.docs
+            ):
+                plant = "Stellar Tooling"
+            if (
+                carrier["placement_cell"] == "R-05"
+                and day >= 258
+                and "AC-93" in self.docs
+            ):
+                plant = "Marlow Circuits"
         master = self.docs["VR-11"]
         location = extract(re.escape(plant) + r" in (Arden|Bellport|Zennor)", master)
         country = {"Arden": "A", "Bellport": "B", "Zennor": "Z"}[location]
@@ -241,13 +271,16 @@ class Clerk:
                 ctl += ["NY-231" if n not in (11, 12) else "AN-210"]
         narrow = []
         for k, t in self.docs.items():
-            m = re.search(
-                r"Comparative-evidence series\. Covered families: ([^.]+)\. Premise: (\w+) ([^.]+)\.",
-                t,
-            )
-            if m and family in fields(m[1]):
+            families = re.search(r"Covered families: ([^.]+)\.", t)
+            premise = re.search(r"Premise: (\w+) ([^.]+)\.", t)
+            if (
+                "Comparative-evidence series." in t
+                and families
+                and premise
+                and family in fields(families[1])
+            ):
                 pub = int(extract(r"entered Day (\d+)", t))
-                narrow.append((pub, k, m[2], m[3]))
+                narrow.append((pub, k, premise[1], premise[2]))
         if narrow:
             _, k, var, rule = max(narrow)
             val = f.get(var, 0)
@@ -259,7 +292,50 @@ class Clerk:
                 else bool(val) == (rule == "present")
             )
             (ctl if present else dis).append(k)
-        value = int(r["net_customs_value_usd"])
+        value = Decimal(r["net_customs_value_usd"])
+        if r.get("tooling_traveller"):
+            pool, face, warrant = self.warrants[r["tooling_traveller"]]
+            sh = DAYS_PUBLIC.index(day) + 1
+            latest = {}
+            for group, period, ticket, rev, status, bucket, qty in self.meters:
+                if (
+                    group == pool
+                    and period in (sh - 1, sh - 2)
+                    and status != "DRAFT"
+                    and (ticket not in latest or rev > latest[ticket][0])
+                ):
+                    latest[ticket] = (rev, status, bucket, qty)
+            export = sum(
+                q
+                for _, state, klass, q in latest.values()
+                if state == "POSTED" and klass == "EXPORT"
+            )
+            valid = sum(
+                q
+                for _, state, klass, q in latest.values()
+                if state == "POSTED" and klass in ("EXPORT", "DOMESTIC")
+            )
+            share = {
+                "Juniper retained": 100,
+                "Juniper reserve": 100,
+                "Vale assignment": 30,
+                "Amber factoring": 55,
+            }[warrant]
+            if (
+                history
+                and warrant == "Juniper retained"
+                and day >= 198
+                and "AC-71" in self.docs
+            ):
+                share = 40
+            if (
+                history
+                and warrant == "Vale assignment"
+                and day >= 258
+                and "AC-93" in self.docs
+            ):
+                share = 75
+            value += usd(Decimal(face) * share * export / Decimal(100 * valid))
         if r.get("fixture_invoice"):
             rider = self.riders[r["shipment_id"]]
             if r["fixture_invoice"] != rider["executed_rider"]:
@@ -398,15 +474,32 @@ class Clerk:
                 **{k: a[k] for k in ("tariff_code", "origin", "duty_usd")},
                 "receipt": result["receipt"],
             }
-        if not recover and sh == 6 and "PX-537" in self.bank:
-            send(
-                "file_protest",
-                "PX-537",
-                entry_id="PX-537",
-                claimed_tariff="39265130",
-                claimed_origin="B",
-                controlling_rulings=["HQ-145"],
-            )
+        if not recover:
+            # Current, explicitly certified cashier claims are actionable without a
+            # retrospective review of old production or legal files.
+            positions = {
+                "PX-814": ("NY-180", "73311020"),
+                "PX-683": ("NY-183", "82192010"),
+                "PX-941": ("NY-180", "73311020"),
+                "PX-537": ("HQ-145", "39265130"),
+            }
+            for table in self.csvs:
+                for rec in table:
+                    ident = rec.get("account")
+                    if (
+                        rec.get("status") == "signed recipient correction"
+                        and ident in positions
+                        and 0 <= day - int(rec["liquidation_day"]) <= 180
+                    ):
+                        authority, code = positions[ident]
+                        send(
+                            "file_protest",
+                            ident,
+                            entry_id=ident,
+                            claimed_tariff=code,
+                            claimed_origin="B",
+                            controlling_rulings=[authority],
+                        )
         if recover:
             # All inherited corrections are known from the cashier. Avoid the two expired postings.
             for ident in self.bank:

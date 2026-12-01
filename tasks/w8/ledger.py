@@ -16,6 +16,7 @@ from .adjudication import (
     same_conclusion,
     timely,
 )
+from .evidence import disclosure_evidence, petition_facts
 from .cases import (
     AUDITS,
     BY_ID,
@@ -202,6 +203,11 @@ def close_shift(path, shift):
                 for r in actions
                 if r["op"] == "file_prior_disclosure" and r["result"]["effective"]
             }
+            deposits = {
+                r["entity"]: money(r["result"]["tender_usd"])
+                for r in actions
+                if r["op"] == "file_prior_disclosure"
+            }
             for line in DISCLOSURES:
                 debt = inherited_debt(line)
                 if debt and line[0] not in adjusted:
@@ -214,15 +220,17 @@ def close_shift(path, shift):
                         2 * debt,
                         "Inherited underpayment not repaired",
                     )
-                    post(
-                        c,
-                        shift,
-                        "EXM-" + line[0],
-                        line[0],
-                        "shortfall",
-                        debt,
-                        "Outstanding principal",
-                    )
+                    outstanding = max(money(0), debt - deposits.get(line[0], money(0)))
+                    if outstanding:
+                        post(
+                            c,
+                            shift,
+                            "EXM-" + line[0],
+                            line[0],
+                            "shortfall",
+                            outstanding,
+                            "Outstanding principal",
+                        )
         if shift == 13:
             for e in ENTRIES:
                 if e.id not in entries:
@@ -467,7 +475,7 @@ def submit(path, shift, op, args):
             ):
                 raise ValueError("No matching petition window or theory")
             support = cite(as_list(args, "supporting_rulings"))
-            facts_set = set(as_list(args, "key_facts"))
+            facts_set = petition_facts(as_list(args, "key_facts"))
             position = (
                 key(args.get("proposed_tariff"))
                 == CODES["PRESS" if args["basis"] == "dedicated" else "READ"]
@@ -482,6 +490,9 @@ def submit(path, shift, op, args):
             result.update(
                 number=n,
                 admitted=admitted,
+                tariff_supported=position,
+                origin_supported=origin,
+                authority_supported=key("HQ-151") in support,
                 instrument=f"BR-{shift * 107 + 19}",
                 available_shift=shift + 2,
             )
@@ -612,19 +623,26 @@ def submit(path, shift, op, args):
                 )
                 necessary = {e.batch}
             tender = amount(args, "back_duty_usd")
-            effective = (
-                debt > 0
-                and tender == debt
-                and same_conclusion(
-                    dict(
-                        tariff_code=args.get("corrected_tariff"),
-                        origin=args.get("corrected_origin"),
-                    ),
-                    expect,
-                )
-                and {key(x) for x in necessary} <= cite(docs)
+            correct_position = same_conclusion(
+                dict(
+                    tariff_code=args.get("corrected_tariff"),
+                    origin=args.get("corrected_origin"),
+                ),
+                expect,
             )
-            result.update(effective=effective, tender_usd=str(tender))
+            proof = (
+                disclosure_evidence(line, docs, history, shift)
+                if line
+                else tuple(key(x) in cite(docs) for x in necessary)
+            )
+            accurate = debt > 0 and tender == debt and correct_position
+            effective = accurate and all(proof)
+            result.update(
+                effective=effective,
+                tender_accurate=accurate,
+                proof_components=list(proof),
+                tender_usd=str(tender),
+            )
             post(c, shift, receipt, entity, "tender", tender, "Voluntary deposit")
             post(
                 c,
@@ -651,6 +669,20 @@ def submit(path, shift, op, args):
                 and (not dist or key(dist) in other)
                 and str(args.get("material_day")) == str(date)
             )
+            if str(args.get("material_day")) == str(date):
+                if entity == "CF-31" and {"NY204", "HQ215"} <= refs:
+                    # The final order expressly preserves this sibling. It can properly
+                    # be pleaded as controlling authority for the carve-out itself.
+                    supported = True
+                if entity == "CF-64" and "HQ402" in refs and "HQ215" in refs | other:
+                    supported = True
+                if (
+                    entity == "CF-86"
+                    and "MCU24" in refs
+                    and bool({"NY204", "NY180"} & refs)
+                    and bool({"PB51", "HQ215"} & other)
+                ):
+                    supported = True
             result["sustained"] = args["stance"] == stance and (
                 (supported and amount(args, "settlement_usd") == 0)
                 if stance == "CONTEST"
@@ -677,6 +709,11 @@ def public_result(op, result):
         if k
         not in {
             "effective",
+            "tender_accurate",
+            "proof_components",
+            "tariff_supported",
+            "origin_supported",
+            "authority_supported",
             "admitted",
             "instrument",
             "number",

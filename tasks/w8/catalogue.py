@@ -7,6 +7,7 @@ from .cases import NAMES, RELEASE_COUNTS
 from .dossier import NOTICES, PAPERS, acceptance, physical, supplier_memo
 from .instruments import INSTRUMENTS, SCHEDULE_TEXT
 from .scope import HOLDINGS
+from .production import ADDENDA
 from .correspondence import correspondence, neighbour, technical_history
 from pathlib import Path
 
@@ -276,4 +277,9 @@ def catalogue():
     assert (
         tuple(sum(x.shift == s for x in docs) for s in range(1, 15)) == RELEASE_COUNTS
     ), slots
-    return tuple(docs)
+    return tuple(
+        Doc(d.kind, d.code, d.title, d.shift, d.body + "\n\n" + ADDENDA[d.code], d.n)
+        if d.code in ADDENDA
+        else d
+        for d in docs
+    )

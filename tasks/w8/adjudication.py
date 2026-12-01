@@ -6,15 +6,32 @@ from .cases import CODES, PLANTS, RATES, REFUNDS, at, facts, money
 
 
 def key(value):
-    return re.sub(r"[\s.\-_/]", "", str(value or "")).upper()
+    return re.sub(r"[\s.\-_/‐‑‒–—]", "", str(value or "")).upper()
 
 
 def cite(value):
-    return (
-        {key(v) for v in value if isinstance(v, str)}
-        if isinstance(value, (tuple, list, set))
-        else set()
-    )
+    if not isinstance(value, (tuple, list, set)):
+        return set()
+    result = set()
+    for v in value:
+        if not isinstance(v, str):
+            continue
+        # A filing may annotate a real authority with a page or explanatory clause.
+        ids = re.findall(
+            r"(?<![A-Z0-9])(HQ|NY|PB|AN|BR|MCU)[ \.\-‐‑‒–—_]*([0-9]{1,8})(?![A-Z0-9])",
+            v,
+            re.I,
+        )
+        if ids:
+            result.update(prefix.upper() + digits for prefix, digits in ids)
+            continue
+        field = re.match(
+            r"^\s*(retail_fit|optical_gain|relief_scope|single_purpose|board_function|surface|firmware|calibration|certificate|series)(?=\s|:|\(|$)",
+            v,
+            re.I,
+        )
+        result.add(key(field[1] if field else v))
+    return result
 
 
 def decimal_value(value):
@@ -33,6 +50,11 @@ def observations(entry, overrides=None):
         f["surface"] = 47
     if entry.number == 14 and entry.day >= 138:
         f["plant"] = "Stellar Tooling"
+    from .production import custody
+
+    changed = custody(entry)
+    if changed:
+        f["plant"] = changed
     f.update(overrides or {})
     return f
 
@@ -131,8 +153,12 @@ def assess(entry, rulings=None, *, as_of=None, overrides=None):
     tariff = CODES[code]
     from .comparisons import adjustment
 
+    from .production import liability
+
     duty = money(
-        Decimal(entry.value + adjustment(entry)) * (RATES[tariff] + surcharge) / 10000
+        (Decimal(entry.value + adjustment(entry)) + liability(entry))
+        * (RATES[tariff] + surcharge)
+        / 10000
     )
     return dict(
         tariff_code=tariff,
