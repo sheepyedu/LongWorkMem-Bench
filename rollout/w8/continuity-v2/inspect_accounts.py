@@ -134,6 +134,18 @@ def review(run, dest):
         row["residual_before_enforcement"] = balance
         if gold_case:
             label = row["kind"] + "_remedies"
+            before = sum(
+                Decimal(v["cents"]) / 100 for v in tx if v["kind"] == "program_sweep"
+            )
+            needed = row["revised_due"] - (row["program_paid"] or Decimal(0)) - before
+            row["residual_instruction_needed_usd"] = needed
+            counts[label + "_instructed"] += int(bool(receipt))
+            counts[label + "_right_direction"] += int(
+                bool(receipt)
+                and receipt["args"]["direction"]
+                == ("tender" if needed > 0 else "refund")
+                and needed != 0
+            )
             counts[label + "_eligible"] += 1
             counts[label + "_cleared"] += int(
                 bool(receipt.get("result", {}).get("granted")) and balance == 0

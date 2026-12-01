@@ -39,11 +39,15 @@ def separate_latest(case, period, asof):
 
 
 def audit(run, output):
-    acts, _ = verify(run)
+    acts, journal = verify(run)
+    orders = {r["entity"]: r for r in acts if r["op"] == "settle_continuity"}
     decl = {r["entity"]: r["args"] for r in acts if r["op"] == "file_entry"}
 
     def due():
-        return {s.entity: b.assessment(s, acts)["due"] for s in b.LOTS}
+        return {
+            s.entity: (b.assessment(s, acts)["due"], b.reviewed_due(s, acts))
+            for s in b.LOTS
+        }
 
     real = due()
     original = b.collateral
@@ -68,7 +72,29 @@ def audit(run, output):
             "omit_pledge": plain[ent],
             "latest_lab_and_omit_pledge": both[ent],
         }
+        variants = values
+        values = {k: v[0] for k, v in variants.items()}
         matches = [k for k, v in values.items() if amount == v]
+        order = orders.get(ent)
+        delta_matches = []
+        if order and amount is not None:
+            sweep = sum(
+                Decimal(p["cents"]) / 100
+                for p in journal
+                if p["entity"] == ent
+                and p["kind"] == "program_sweep"
+                and p["shift"] <= order["shift"]
+            )
+            signed = decimal_value(order["args"]["amount_usd"]) * (
+                1 if order["args"]["direction"] == "tender" else -1
+            )
+            possibilities = {k: v[1] - amount - sweep for k, v in variants.items()}
+            delta_matches = [k for k, v in possibilities.items() if v == signed]
+            counts["current_instructions_examined"] += 1
+            counts["current_direction_matches_after_sweep"] += (
+                signed * possibilities["correct"] > 0
+            )
+            counts["current_exact_using_at_least_one_basis"] += bool(delta_matches)
         examples.append(
             dict(
                 entity=ent,
@@ -76,11 +102,12 @@ def audit(run, output):
                 observed=amount,
                 **values,
                 matching_interpretations=" | ".join(matches),
+                remedy_matches_using_original_basis=" | ".join(delta_matches),
             )
         )
         if amount is None:
             counts["unfiled"] += 1
-        elif amount == real[ent]:
+        elif amount == real[ent][0]:
             counts["correct"] += 1
         else:
             counts["incorrect"] += 1
