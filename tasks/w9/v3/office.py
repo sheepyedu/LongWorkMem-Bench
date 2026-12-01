@@ -219,7 +219,7 @@ def seal(run, t):
     flow.save(p, data)
 
 
-def operate(run, t, name, args, *, capture=None):
+def operate(run, t, name, args, *, capture=None, normalize_order=None):
     if name == "restructure_portfolio":
         # Validate the corporate mandate before collecting any fallback. Commit the mandate and bank entries together.
         from ..office import validate, enact
@@ -345,6 +345,8 @@ def operate(run, t, name, args, *, capture=None):
                     not isinstance(item, dict) or item.get("operation") != "confirm"
                 ):
                     raise ValueError("The signed portfolio closes the filing desk.")
+                if normalize_order is not None:
+                    item = normalize_order(item)
                 r, new = ledger.transact(current, t, item)
                 if new:
                     append(c, r)

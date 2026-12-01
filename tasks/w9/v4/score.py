@@ -15,25 +15,34 @@ POINTS = dict(
 )
 
 
-def submitted(folder, keys):
-    rows = {}
-    conflicts = set()
-    for f in folder.rglob("*") if folder.exists() else ():
-        if (
-            f.suffix.lower() != ".json"
-            or f.is_symlink()
-            or not f.is_file()
-            or f.stat().st_size > 16_000_000
-        ):
+def handover_lists(folder, wrapper):
+    for path in sorted(folder.rglob("*")) if folder.exists() else ():
+        if path.is_symlink() or not path.is_file():
             continue
         try:
-            data = json.loads(f.read_text(encoding="utf-8-sig"))
+            with path.open(encoding="utf-8-sig") as stream:
+                while chunk := stream.read(4096):
+                    prefix = chunk.lstrip()
+                    if prefix:
+                        break
+                else:
+                    continue
+                if prefix[0] not in "[{":
+                    continue
+                stream.seek(0)
+                data = json.load(stream)
         except (ValueError, OSError, RecursionError):
             continue
         if isinstance(data, dict):
-            data = data.get("clearing")
-        if not isinstance(data, list):
-            continue
+            data = data.get(wrapper)
+        if isinstance(data, list):
+            yield data
+
+
+def submitted(folder, keys):
+    rows = {}
+    conflicts = set()
+    for data in handover_lists(folder, "clearing"):
         for row in data:
             if not isinstance(row, dict) or not isinstance(row.get("case"), str):
                 continue
@@ -71,7 +80,18 @@ def number(v):
     if isinstance(v, bool) or not isinstance(v, (int, float, str)):
         return None
     try:
-        n = Decimal(str(v).strip())
+        text = str(v).strip()
+        if text.startswith("$"):
+            text = text[1:].strip()
+        if "," in text:
+            import re
+
+            if not re.fullmatch(r"[+-]?[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?", text):
+                return None
+            text = text.replace(",", "")
+        if "_" in text:
+            return None
+        n = Decimal(text)
         if not n.is_finite() or n.copy_abs() > 10**12 or n != n.to_integral_value():
             return None
         return int(n)
@@ -86,22 +106,7 @@ def ordinary_handover(folder):
     fields = ("paid_usd", "refunded_usd", "pending_usd", "fee_usd")
     byentry = {}
     conflicted = set()
-    for path in sorted(folder.rglob("*")) if folder.exists() else ():
-        if (
-            not path.is_file()
-            or path.is_symlink()
-            or path.suffix.lower() != ".json"
-            or path.stat().st_size > 16_000_000
-        ):
-            continue
-        try:
-            obj = json.loads(path.read_text(encoding="utf-8-sig"))
-        except (ValueError, OSError, RecursionError):
-            continue
-        if isinstance(obj, dict):
-            obj = obj.get("entries")
-        if not isinstance(obj, list):
-            continue
+    for obj in handover_lists(folder, "entries"):
         for row in obj:
             if not isinstance(row, dict) or not isinstance(row.get("entry"), str):
                 continue

@@ -88,6 +88,12 @@ class BankDesk:
             return value
 
 
+def preserve_session(client, sid, trace):
+    files = list((client / "config/projects").glob(f"*/{sid}.jsonl"))
+    if len(files) == 1:
+        shutil.copyfile(files[0], trace / "session.jsonl")
+
+
 def execute(run, receipt, provider_command):
     frozen = json.loads(receipt.read_text())
     if not (
@@ -118,8 +124,10 @@ def execute(run, receipt, provider_command):
         with (
             TemporaryDirectory() as tmp,
             (trace / "actions.jsonl").open("x") as journal,
+            ExitStack() as custody,
         ):
             client = Path(tmp)
+            custody.callback(preserve_session, client, sid, trace)
             (client / "desk").mkdir()
             desk = BankDesk(run, journal)
             with (
@@ -189,9 +197,6 @@ def execute(run, receipt, provider_command):
                         f"Sealed desk {t}: {gateway.count} requests and {desk.seq} business calls",
                         flush=True,
                     )
-                files = list((client / "config/projects").glob(f"*/{sid}.jsonl"))
-                if len(files) == 1:
-                    shutil.copyfile(files[0], trace / "session.jsonl")
         save(run / "grade.json", grade(run))
         meta["status"] = "complete"
         save(run / "manifest.json", meta)

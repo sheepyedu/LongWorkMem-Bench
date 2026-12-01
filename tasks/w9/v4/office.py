@@ -144,14 +144,16 @@ def seal(run, t):
     flow.save(file, data)
 
 
-def operate(run, t, name, args, *, capture=None):
+def operate(run, t, name, args, *, capture=None, normalize_order=None):
     if name not in (
         "clearing_file",
         "clearing_quote",
         "clearing_statement",
         "restructure_portfolio",
     ):
-        return prior.operate(run, t, name, args, capture=capture)
+        return prior.operate(
+            run, t, name, args, capture=capture, normalize_order=normalize_order
+        )
     with sqlite3.connect(run / "desk.sqlite") as c:
         c.execute("begin immediate")
         if c.execute("select turn from clock").fetchone() != (t,):
@@ -240,6 +242,8 @@ def operate(run, t, name, args, *, capture=None):
         result = []
         for i, item in enumerate(items):
             try:
+                if normalize_order is not None:
+                    item = normalize_order(item)
                 result.append(bank.filing(c, h, t, item, records, tables))
             except (ValueError, TypeError, KeyError) as e:
                 result.append(dict(row=i + 1, status="not posted", error=str(e)))
