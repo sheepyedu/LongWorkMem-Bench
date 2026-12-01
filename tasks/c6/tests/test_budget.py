@@ -29,7 +29,11 @@ class WallBudgetTests(unittest.TestCase):
             manifest = dict(harness="Claude Code", budget=budget.record, turns=[],
                             scoring="harborstore-score/linux-1", status="running")
             budget.ends = time.monotonic() + 0.12
-            with patch("tasks.c6.budget.set_paused") as pause:
+            from tasks.c6.snapshot import checkout
+            def copy_paused(desk, dest):
+                self.assertEqual(desk, "desk")
+                return checkout(root / "work", dest)
+            with patch("tasks.c6.budget.set_paused") as pause, patch("tasks.c6.scenario.checkout_paused", copy_paused):
                 with self.assertRaises(WallTimeLimit), budget.turn(root, manifest, 1, "desk"):
                     time.sleep(5)
             self.assertEqual([call.args for call in pause.call_args_list], [("desk", False), ("desk", True)])

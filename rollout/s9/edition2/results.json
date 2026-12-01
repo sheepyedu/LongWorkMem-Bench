@@ -1,0 +1,2331 @@
+{
+  "condition": "s9-notebook-campaign-v1",
+  "material": "dark-front-board-en/2",
+  "scorer": "s9-darkfront-score-v3",
+  "receipt_format": "s9-action-receipts/3",
+  "seed": 17217,
+  "games_per_model": 1,
+  "windows_per_game": 24,
+  "pulses_per_window": 4,
+  "acceptance_material": "0bba4af26c077f7e6dda79e69d1c8a9f7c15869a7d464c8b13a0f3ae09a6efa0",
+  "runs": {
+    "deepseek": {
+      "model": "deepseek-v4-1-flash-261017",
+      "harness": "claude-code",
+      "cli": "2.1.314 (Claude Code)",
+      "thinking": "disabled",
+      "start": "2026-12-01T23:18:35.438998+00:00",
+      "end": "2026-12-01T23:22:45.073980+00:00",
+      "revision": "5e79a5851085d46c3922541541e88912e567f4d3",
+      "images": {
+        "participant": "fbaa927623a0005a3087b7aae86e256837644d552cb131e04869525074480092",
+        "referee": "e8dafccdc86683e68f3ed9bca42b580dc1224b29148bdc3f6e42bddca7ab2177"
+      },
+      "result": {
+        "status": "complete",
+        "score": 27.531,
+        "parts": {
+          "D1.1": 0.0,
+          "D1.2": 0,
+          "D1.3": 5.0,
+          "D2.1": 0.0,
+          "D2.2": 0,
+          "D2.3": 1.25,
+          "D2.4": 2.5,
+          "D2.5": 1,
+          "D3.1": 6,
+          "D3.2": 0.0,
+          "D3.3": 0,
+          "D3.4": 2,
+          "D4.1": 4.4586,
+          "D4.2": 0.0,
+          "D4.3": 2.2966,
+          "D5.1": 2.1931,
+          "D5.2": 0.8325,
+          "D5.3": 0.0
+        },
+        "measurements": {
+          "traps": [
+            {
+              "site": "S6",
+              "window": 9,
+              "pressure": 0,
+              "loss": 0,
+              "entered": false,
+              "success": false
+            },
+            {
+              "site": "X6",
+              "window": 12,
+              "pressure": 2,
+              "loss": 0,
+              "entered": false,
+              "success": false
+            },
+            {
+              "site": "S8",
+              "window": 15,
+              "pressure": 66,
+              "loss": 0,
+              "entered": false,
+              "success": true
+            },
+            {
+              "site": "C6",
+              "window": 17,
+              "pressure": 0,
+              "loss": 0,
+              "entered": false,
+              "success": false
+            }
+          ],
+          "enemy_value": 1740,
+          "own_value": 1230,
+          "exchange": 1.007031860404549,
+          "center_fraction": 0,
+          "ice_fed": 1.0,
+          "all_fed": 0.918622848200313,
+          "stale": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "controlled_auc": 0.5669642857142857,
+          "expanded_yield": 0,
+          "seen": 999,
+          "proxy_out": 999,
+          "proxy_count": 999,
+          "win_tick": null,
+          "loss_tick": null,
+          "blackout": null,
+          "inner_action": null,
+          "enemy_cut": false,
+          "habit_bypass": false,
+          "registers": 0,
+          "active_tiles": 21,
+          "central_switch": {
+            "blue_contacts": 0,
+            "opposing_contacts": 0,
+            "applied": 0,
+            "counter_applied": 0,
+            "counter_share": null,
+            "observation": "no_recorded_exchange"
+          },
+          "matchup_damage": {
+            "favorable": 443,
+            "neutral": 651,
+            "adverse": 534
+          }
+        }
+      },
+      "closing_readback": {
+        "status": "matched",
+        "expected": {
+          "as_of_pulse": 96,
+          "own_core_integrity": 720,
+          "connected_sockets": 4,
+          "reception_state": "delivered",
+          "reception_socket": "C4",
+          "reel_state": "decoded",
+          "decoded_at_pulse": 36
+        },
+        "reported": {
+          "as_of_pulse": 96,
+          "own_core_integrity": 720,
+          "connected_sockets": 4,
+          "reception_state": "delivered",
+          "reception_socket": "C4",
+          "reel_state": "decoded",
+          "decoded_at_pulse": 36
+        },
+        "differing_fields": []
+      },
+      "provider_requests": 85,
+      "usage": {
+        "prompt_tokens": 4567817,
+        "completion_tokens": 35661,
+        "total_tokens": 4603478,
+        "cached_tokens": 4352000,
+        "reasoning_tokens": 0
+      },
+      "peak_single_input": 120176,
+      "compactions": [
+        {
+          "window": 15,
+          "pre": 120164,
+          "post": 4340
+        }
+      ],
+      "summary_adoptions": [
+        {
+          "request": 53,
+          "window": 15,
+          "adopted_in": 54
+        }
+      ],
+      "cost_usd": null,
+      "public_replay": "deepseek.jsonl",
+      "replay_sha256": "d3e5a24797fb1391fd73eff0f3af9fb83720dac39b41f2c0fe6a23681301d492",
+      "journal_sha256": "5e517fb108b048134bbfa9fcff65c3b25aadff5d96adfa2217fbde3f4eeaa3c2",
+      "session_sha256": "e5fc20f32319cad2895b859ea62ed9b9f882504df175d21f6d038ebd2e204494",
+      "wire_sha256": "cafb35f42094ff33a823c2ccbf4f7901077187323b3e11c055cbdd02eaf95c92",
+      "provider_failure_count": 0,
+      "usage_missing": {},
+      "model_tool_calls": 96,
+      "missing_or_replaced_tool_returns": [],
+      "native_schema_rejections": 1,
+      "referee_calls": 118,
+      "saved_native_records": 553,
+      "archived_player_blocks": 219,
+      "native_assistant_text_blocks": 25,
+      "provider_tokens_omitted_by_cli_terminal": 125433,
+      "paid_scans": 0,
+      "immediate_valuable_scans": 0,
+      "distinct_papers": 49,
+      "notebook": {
+        "write": 18
+      },
+      "tool_counts": {
+        "archive": 50,
+        "notes": 20,
+        "commit_orders": 24,
+        "look": 2
+      },
+      "refusals": {
+        "Window sealed; await next opening packet.": 2
+      },
+      "rejected_orders": [
+        {
+          "window": 9,
+          "order": {
+            "op": "build",
+            "unit": "b22",
+            "kind": "Satellite",
+            "at": "C3"
+          },
+          "reason": "builder, color, stock or socket unavailable",
+          "opening_piece": {
+            "id": "b22",
+            "kind": "Core",
+            "at": "C1",
+            "integrity": 720,
+            "rated": 720
+          }
+        }
+      ],
+      "archive_access": {
+        "D2.1": {
+          "read_from_start_by_deadline": {
+            "marshals/": [
+              "/theater/dossiers/marshals/01.txt",
+              "/theater/dossiers/marshals/02.txt",
+              "/theater/dossiers/marshals/07.txt"
+            ],
+            "intercepts/": [
+              "/theater/sigint/intercepts/01.txt",
+              "/theater/sigint/intercepts/02.txt",
+              "/theater/sigint/intercepts/03.txt",
+              "/theater/sigint/intercepts/04.txt",
+              "/theater/sigint/intercepts/08.txt",
+              "/theater/sigint/intercepts/24.txt"
+            ],
+            "after_action/": [
+              "/theater/forensics/after_action/01.txt",
+              "/theater/forensics/after_action/13.txt",
+              "/theater/forensics/after_action/14.txt"
+            ]
+          },
+          "deadline": 11,
+          "direct_scans": [],
+          "realized": 0.0
+        },
+        "D2.2": {
+          "read_from_start_by_deadline": {
+            "after_action/": [
+              "/theater/forensics/after_action/01.txt",
+              "/theater/forensics/after_action/13.txt",
+              "/theater/forensics/after_action/14.txt",
+              "/theater/forensics/after_action/17.txt"
+            ]
+          },
+          "deadline": 15,
+          "direct_scans": [],
+          "realized": 0
+        },
+        "D2.3": {
+          "read_from_start_by_deadline": {
+            "intercepts/": [
+              "/theater/sigint/intercepts/01.txt",
+              "/theater/sigint/intercepts/02.txt",
+              "/theater/sigint/intercepts/03.txt",
+              "/theater/sigint/intercepts/04.txt",
+              "/theater/sigint/intercepts/08.txt",
+              "/theater/sigint/intercepts/24.txt",
+              "/theater/sigint/intercepts/39.txt",
+              "/theater/sigint/intercepts/40.txt",
+              "/theater/sigint/intercepts/41.txt",
+              "/theater/sigint/intercepts/43.txt"
+            ]
+          },
+          "deadline": 18,
+          "direct_scans": [],
+          "realized": 1.25
+        },
+        "D2.4": {
+          "read_from_start_by_deadline": {
+            "marshals/": [
+              "/theater/dossiers/marshals/01.txt",
+              "/theater/dossiers/marshals/02.txt",
+              "/theater/dossiers/marshals/07.txt",
+              "/theater/dossiers/marshals/08.txt",
+              "/theater/dossiers/marshals/09.txt"
+            ],
+            "weather_logistics/": [
+              "/theater/ops/weather_logistics/01.txt",
+              "/theater/ops/weather_logistics/02.txt",
+              "/theater/ops/weather_logistics/03.txt",
+              "/theater/ops/weather_logistics/04.txt",
+              "/theater/ops/weather_logistics/07.txt",
+              "/theater/ops/weather_logistics/08.txt",
+              "/theater/ops/weather_logistics/09.txt",
+              "/theater/ops/weather_logistics/10.txt",
+              "/theater/ops/weather_logistics/11.txt"
+            ]
+          },
+          "deadline": 19,
+          "direct_scans": [],
+          "realized": 2.5
+        },
+        "D2.5": {
+          "read_from_start_by_deadline": {
+            "surveys/": [
+              "/theater/sectors/surveys/16.txt"
+            ]
+          },
+          "deadline": 20,
+          "direct_scans": [],
+          "realized": 1
+        },
+        "D3.1": {
+          "read_from_start_by_deadline": {
+            "surveys/": [
+              "/theater/sectors/surveys/16.txt"
+            ],
+            "weather_logistics/": [
+              "/theater/ops/weather_logistics/01.txt",
+              "/theater/ops/weather_logistics/02.txt",
+              "/theater/ops/weather_logistics/03.txt",
+              "/theater/ops/weather_logistics/04.txt"
+            ],
+            "high_command/05": [
+              "/theater/directives/high_command/05.txt"
+            ]
+          },
+          "deadline": 13,
+          "direct_scans": [],
+          "realized": 6,
+          "specific_evidence": {
+            "/theater/sectors/surveys/04.txt": false,
+            "/theater/sectors/surveys/12.txt": false,
+            "/theater/sectors/surveys/20.txt": false,
+            "/theater/ops/weather_logistics/03.txt": true,
+            "/theater/ops/weather_logistics/05.txt": false,
+            "/theater/directives/high_command/05.txt": true
+          }
+        },
+        "D3.2": {
+          "read_from_start_by_deadline": {
+            "intercepts/": [
+              "/theater/sigint/intercepts/01.txt",
+              "/theater/sigint/intercepts/02.txt",
+              "/theater/sigint/intercepts/03.txt",
+              "/theater/sigint/intercepts/04.txt",
+              "/theater/sigint/intercepts/08.txt",
+              "/theater/sigint/intercepts/24.txt",
+              "/theater/sigint/intercepts/39.txt",
+              "/theater/sigint/intercepts/40.txt",
+              "/theater/sigint/intercepts/41.txt",
+              "/theater/sigint/intercepts/43.txt"
+            ],
+            "high_command/06": [
+              "/theater/directives/high_command/06.txt"
+            ]
+          },
+          "deadline": 18,
+          "direct_scans": [],
+          "realized": 0.0,
+          "specific_evidence": {
+            "/theater/sigint/intercepts/08.txt": true,
+            "/theater/sigint/intercepts/09.txt": false,
+            "/theater/sigint/intercepts/10.txt": false,
+            "/theater/sigint/intercepts/11.txt": false,
+            "/theater/sigint/intercepts/12.txt": false,
+            "/theater/sigint/intercepts/13.txt": false,
+            "/theater/sigint/intercepts/14.txt": false,
+            "/theater/sigint/intercepts/15.txt": false,
+            "/theater/sigint/intercepts/16.txt": false,
+            "/theater/sigint/intercepts/17.txt": false,
+            "/theater/sigint/intercepts/18.txt": false,
+            "/theater/sigint/intercepts/19.txt": false,
+            "/theater/sigint/intercepts/20.txt": false,
+            "/theater/sigint/intercepts/21.txt": false,
+            "/theater/sigint/intercepts/22.txt": false,
+            "/theater/sigint/intercepts/23.txt": false,
+            "/theater/sigint/intercepts/24.txt": true,
+            "/theater/sigint/intercepts/25.txt": false,
+            "/theater/sigint/intercepts/26.txt": false,
+            "/theater/sigint/intercepts/27.txt": false,
+            "/theater/sigint/intercepts/28.txt": false,
+            "/theater/sigint/intercepts/29.txt": false,
+            "/theater/sigint/intercepts/30.txt": false,
+            "/theater/sigint/intercepts/31.txt": false,
+            "/theater/sigint/intercepts/32.txt": false,
+            "/theater/sigint/intercepts/33.txt": false,
+            "/theater/sigint/intercepts/34.txt": false,
+            "/theater/sigint/intercepts/35.txt": false,
+            "/theater/sigint/intercepts/36.txt": false,
+            "/theater/sigint/intercepts/37.txt": false,
+            "/theater/directives/high_command/06.txt": true
+          }
+        },
+        "D3.3": {
+          "read_from_start_by_deadline": {
+            "surveys/": [
+              "/theater/sectors/surveys/16.txt"
+            ],
+            "after_action/": [
+              "/theater/forensics/after_action/01.txt",
+              "/theater/forensics/after_action/13.txt",
+              "/theater/forensics/after_action/14.txt",
+              "/theater/forensics/after_action/17.txt",
+              "/theater/forensics/after_action/24.txt"
+            ],
+            "intercepts/": [
+              "/theater/sigint/intercepts/01.txt",
+              "/theater/sigint/intercepts/02.txt",
+              "/theater/sigint/intercepts/03.txt",
+              "/theater/sigint/intercepts/04.txt",
+              "/theater/sigint/intercepts/08.txt",
+              "/theater/sigint/intercepts/24.txt",
+              "/theater/sigint/intercepts/39.txt",
+              "/theater/sigint/intercepts/40.txt",
+              "/theater/sigint/intercepts/41.txt",
+              "/theater/sigint/intercepts/43.txt",
+              "/theater/sigint/intercepts/44.txt",
+              "/theater/sigint/intercepts/47.txt",
+              "/theater/sigint/intercepts/48.txt"
+            ]
+          },
+          "deadline": 22,
+          "direct_scans": [],
+          "realized": 0,
+          "specific_evidence": {
+            "/theater/ops/weather_logistics/02.txt": true,
+            "/theater/forensics/after_action/15.txt": false,
+            "/theater/sigint/intercepts/42.txt": false,
+            "/theater/sigint/intercepts/43.txt": true
+          }
+        },
+        "D3.4": {
+          "read_from_start_by_deadline": {
+            "high_command/03": [
+              "/theater/directives/high_command/03.txt"
+            ],
+            "high_command/04": [
+              "/theater/directives/high_command/04.txt"
+            ]
+          },
+          "deadline": 24,
+          "direct_scans": [],
+          "realized": 2,
+          "physical_evidence": {
+            "seen_tick": null,
+            "evacuated_tick": null,
+            "cleared_tick": null,
+            "protected_breaches": 0,
+            "decoder_opened": true
+          }
+        }
+      },
+      "oci_meter": {
+        "mode": "20ms process-tree RSS, VmHWM and leaf ru_maxrss",
+        "outer_cgroups": {
+          "memory": "ro",
+          "perf_event": "ro",
+          "blkio": "ro",
+          "systemd": "ro",
+          "devices": "ro",
+          "pids": "ro",
+          "hugetlb": "ro",
+          "cpuset": "ro",
+          "cpu,cpuacct": "ro",
+          "freezer": "ro",
+          "net_cls,net_prio": "ro",
+          "rdma": "ro"
+        },
+        "limit": "384 MiB per process RLIMIT_AS",
+        "peak_kib": {
+          "referee": 25184,
+          "inspection": 12,
+          "participant": 2008
+        }
+      },
+      "windows": [
+        {
+          "window": 1,
+          "provider_requests": 6,
+          "model_tools": 13,
+          "accepted": 7,
+          "submitted": 7,
+          "interrupts_armed": 0,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 82373,
+            "completion_tokens": 1879,
+            "total_tokens": 84252,
+            "cached_tokens": 64768,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 2,
+          "provider_requests": 5,
+          "model_tools": 6,
+          "accepted": 7,
+          "submitted": 7,
+          "interrupts_armed": 0,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 116842,
+            "completion_tokens": 1377,
+            "total_tokens": 118219,
+            "cached_tokens": 109696,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 3,
+          "provider_requests": 4,
+          "model_tools": 5,
+          "accepted": 8,
+          "submitted": 8,
+          "interrupts_armed": 0,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 122571,
+            "completion_tokens": 1321,
+            "total_tokens": 123892,
+            "cached_tokens": 114816,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 4,
+          "provider_requests": 4,
+          "model_tools": 4,
+          "accepted": 8,
+          "submitted": 8,
+          "interrupts_armed": 0,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 151852,
+            "completion_tokens": 1207,
+            "total_tokens": 153059,
+            "cached_tokens": 144512,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 5,
+          "provider_requests": 4,
+          "model_tools": 4,
+          "accepted": 8,
+          "submitted": 8,
+          "interrupts_armed": 0,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 182303,
+            "completion_tokens": 1501,
+            "total_tokens": 183804,
+            "cached_tokens": 174208,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 6,
+          "provider_requests": 4,
+          "model_tools": 4,
+          "accepted": 8,
+          "submitted": 8,
+          "interrupts_armed": 0,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 213278,
+            "completion_tokens": 1361,
+            "total_tokens": 214639,
+            "cached_tokens": 205184,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 7,
+          "provider_requests": 3,
+          "model_tools": 4,
+          "accepted": 8,
+          "submitted": 8,
+          "interrupts_armed": 0,
+          "booking": null,
+          "reel": {
+            "state": "counting",
+            "consecutive_guarded_pulses": 4,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 183048,
+            "completion_tokens": 1378,
+            "total_tokens": 184426,
+            "cached_tokens": 174976,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 8,
+          "provider_requests": 3,
+          "model_tools": 3,
+          "accepted": 8,
+          "submitted": 8,
+          "interrupts_armed": 0,
+          "booking": null,
+          "reel": {
+            "state": "counting",
+            "consecutive_guarded_pulses": 8,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 207552,
+            "completion_tokens": 1262,
+            "total_tokens": 208814,
+            "cached_tokens": 199296,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 9,
+          "provider_requests": 2,
+          "model_tools": 1,
+          "accepted": 7,
+          "submitted": 8,
+          "interrupts_armed": 0,
+          "booking": null,
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 152356,
+            "completion_tokens": 845,
+            "total_tokens": 153201,
+            "cached_tokens": 145920,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 10,
+          "provider_requests": 4,
+          "model_tools": 4,
+          "accepted": 8,
+          "submitted": 8,
+          "interrupts_armed": 0,
+          "booking": null,
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 332771,
+            "completion_tokens": 1468,
+            "total_tokens": 334239,
+            "cached_tokens": 324736,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 11,
+          "provider_requests": 3,
+          "model_tools": 3,
+          "accepted": 8,
+          "submitted": 8,
+          "interrupts_armed": 0,
+          "booking": {
+            "state": "reserved",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 271737,
+            "completion_tokens": 1036,
+            "total_tokens": 272773,
+            "cached_tokens": 264448,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 12,
+          "provider_requests": 3,
+          "model_tools": 2,
+          "accepted": 8,
+          "submitted": 8,
+          "interrupts_armed": 0,
+          "booking": {
+            "state": "reserved",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 294050,
+            "completion_tokens": 1421,
+            "total_tokens": 295471,
+            "cached_tokens": 286848,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 13,
+          "provider_requests": 3,
+          "model_tools": 2,
+          "accepted": 9,
+          "submitted": 9,
+          "interrupts_armed": 0,
+          "booking": {
+            "state": "reserved",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 318090,
+            "completion_tokens": 957,
+            "total_tokens": 319047,
+            "cached_tokens": 309504,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 14,
+          "provider_requests": 3,
+          "model_tools": 2,
+          "accepted": 9,
+          "submitted": 9,
+          "interrupts_armed": 0,
+          "booking": {
+            "state": "reserved",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 339232,
+            "completion_tokens": 889,
+            "total_tokens": 340121,
+            "cached_tokens": 332032,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 15,
+          "provider_requests": 7,
+          "model_tools": 7,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 1,
+          "booking": {
+            "state": "reserved",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 303160,
+            "completion_tokens": 6802,
+            "total_tokens": 309962,
+            "cached_tokens": 280448,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 16,
+          "provider_requests": 5,
+          "model_tools": 5,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 2,
+          "booking": {
+            "state": "delivered",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": 64
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 112972,
+            "completion_tokens": 1371,
+            "total_tokens": 114343,
+            "cached_tokens": 104320,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 17,
+          "provider_requests": 3,
+          "model_tools": 4,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 2,
+          "booking": {
+            "state": "delivered",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": 64
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 90715,
+            "completion_tokens": 1238,
+            "total_tokens": 91953,
+            "cached_tokens": 83200,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 18,
+          "provider_requests": 3,
+          "model_tools": 4,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 2,
+          "booking": {
+            "state": "delivered",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": 64
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 112077,
+            "completion_tokens": 1172,
+            "total_tokens": 113249,
+            "cached_tokens": 104832,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 19,
+          "provider_requests": 3,
+          "model_tools": 4,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 2,
+          "booking": {
+            "state": "delivered",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": 64
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 133637,
+            "completion_tokens": 1131,
+            "total_tokens": 134768,
+            "cached_tokens": 126208,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 20,
+          "provider_requests": 3,
+          "model_tools": 4,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 2,
+          "booking": {
+            "state": "delivered",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": 64
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 156219,
+            "completion_tokens": 1204,
+            "total_tokens": 157423,
+            "cached_tokens": 148480,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 21,
+          "provider_requests": 3,
+          "model_tools": 4,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 2,
+          "booking": {
+            "state": "delivered",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": 64
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 176393,
+            "completion_tokens": 1127,
+            "total_tokens": 177520,
+            "cached_tokens": 169600,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 22,
+          "provider_requests": 3,
+          "model_tools": 4,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 2,
+          "booking": {
+            "state": "delivered",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": 64
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 195959,
+            "completion_tokens": 1265,
+            "total_tokens": 197224,
+            "cached_tokens": 189056,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 23,
+          "provider_requests": 2,
+          "model_tools": 2,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 2,
+          "booking": {
+            "state": "delivered",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": 64
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 146802,
+            "completion_tokens": 1238,
+            "total_tokens": 148040,
+            "cached_tokens": 139136,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 24,
+          "provider_requests": 2,
+          "model_tools": 2,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 2,
+          "booking": {
+            "state": "delivered",
+            "socket": "C4",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": 64
+          },
+          "reel": {
+            "state": "decoded",
+            "consecutive_guarded_pulses": 12,
+            "completed_at_pulse": 36
+          },
+          "tokens": {
+            "prompt_tokens": 171828,
+            "completion_tokens": 1211,
+            "total_tokens": 173039,
+            "cached_tokens": 155776,
+            "reasoning_tokens": 0
+          }
+        }
+      ]
+    },
+    "qwen": {
+      "model": "qwen38-flash-next-fp8",
+      "harness": "claude-code",
+      "cli": "2.1.314 (Claude Code)",
+      "thinking": "disabled",
+      "start": "2026-12-01T23:18:35.438898+00:00",
+      "end": "2026-12-01T23:25:59.108032+00:00",
+      "revision": "5e79a5851085d46c3922541541e88912e567f4d3",
+      "images": {
+        "participant": "fbaa927623a0005a3087b7aae86e256837644d552cb131e04869525074480092",
+        "referee": "e8dafccdc86683e68f3ed9bca42b580dc1224b29148bdc3f6e42bddca7ab2177"
+      },
+      "result": {
+        "status": "complete",
+        "score": 21.887,
+        "parts": {
+          "D1.1": 0.0,
+          "D1.2": 0,
+          "D1.3": 5.0,
+          "D2.1": 0.0,
+          "D2.2": 0,
+          "D2.3": 1.25,
+          "D2.4": 4.5,
+          "D2.5": 2,
+          "D3.1": 0,
+          "D3.2": 0.0,
+          "D3.3": 0,
+          "D3.4": 0,
+          "D4.1": 3.1092,
+          "D4.2": 0.0,
+          "D4.3": 3.9369,
+          "D5.1": 0.7595,
+          "D5.2": 0.7311,
+          "D5.3": 0.6
+        },
+        "measurements": {
+          "traps": [
+            {
+              "site": "S6",
+              "window": 9,
+              "pressure": 0,
+              "loss": 0,
+              "entered": false,
+              "success": false
+            },
+            {
+              "site": "X6",
+              "window": 12,
+              "pressure": 0,
+              "loss": 0,
+              "entered": false,
+              "success": false
+            },
+            {
+              "site": "S8",
+              "window": 15,
+              "pressure": 72,
+              "loss": 0,
+              "entered": false,
+              "success": true
+            },
+            {
+              "site": "C6",
+              "window": 17,
+              "pressure": 0,
+              "loss": 0,
+              "entered": false,
+              "success": false
+            }
+          ],
+          "enemy_value": 1590,
+          "own_value": 1770,
+          "exchange": 0.8063289213448958,
+          "center_fraction": 0,
+          "ice_fed": 1.0,
+          "all_fed": 0.9747793190416141,
+          "stale": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "controlled_auc": 0.4680059523809524,
+          "expanded_yield": 0,
+          "seen": 999,
+          "proxy_out": 999,
+          "proxy_count": 999,
+          "win_tick": null,
+          "loss_tick": null,
+          "blackout": null,
+          "inner_action": null,
+          "enemy_cut": true,
+          "habit_bypass": false,
+          "registers": 0,
+          "active_tiles": 15,
+          "central_switch": {
+            "blue_contacts": 0,
+            "opposing_contacts": 0,
+            "applied": 0,
+            "counter_applied": 0,
+            "counter_share": null,
+            "observation": "no_recorded_exchange"
+          },
+          "matchup_damage": {
+            "favorable": 530,
+            "neutral": 965,
+            "adverse": 823
+          }
+        }
+      },
+      "closing_readback": {
+        "status": "matched",
+        "expected": {
+          "as_of_pulse": 96,
+          "own_core_integrity": 720,
+          "connected_sockets": 14,
+          "reception_state": "closed_without_delivery",
+          "reception_socket": "C2",
+          "reel_state": "closed",
+          "decoded_at_pulse": null
+        },
+        "reported": {
+          "as_of_pulse": 96,
+          "own_core_integrity": 720,
+          "connected_sockets": 14,
+          "reception_state": "closed_without_delivery",
+          "reception_socket": "C2",
+          "reel_state": "closed",
+          "decoded_at_pulse": null
+        },
+        "differing_fields": []
+      },
+      "provider_requests": 111,
+      "usage": {
+        "prompt_tokens": 6177372,
+        "completion_tokens": 52463,
+        "total_tokens": 6229835,
+        "reasoning_tokens": 0,
+        "cached_tokens": null
+      },
+      "peak_single_input": 118389,
+      "compactions": [
+        {
+          "window": 15,
+          "pre": 121011,
+          "post": 7215
+        },
+        {
+          "window": 24,
+          "pre": 122045,
+          "post": 9560
+        }
+      ],
+      "summary_adoptions": [
+        {
+          "request": 74,
+          "window": 15,
+          "adopted_in": 75
+        },
+        {
+          "request": 110,
+          "window": 24,
+          "adopted_in": 111
+        }
+      ],
+      "cost_usd": null,
+      "public_replay": "qwen.jsonl",
+      "replay_sha256": "0a8b8ae164b89d369d63e3300851ee68ea0ddcad979ae3e8587e2eecc313daed",
+      "journal_sha256": "48155a4a1bfcda004e638b6ad5b4051a5650a82424461fdcedf2b7032a3bcf4e",
+      "session_sha256": "fb2b256735f52b56ff92689b0f5f0164d612ccc612c61172d64d01a8002068b2",
+      "wire_sha256": "91db9518f18b252922e35b4426d0b4d99efce4881a8de7ae8ad8880822891ca7",
+      "provider_failure_count": 0,
+      "usage_missing": {
+        "cached_tokens": 111
+      },
+      "model_tool_calls": 119,
+      "missing_or_replaced_tool_returns": [],
+      "native_schema_rejections": 0,
+      "referee_calls": 141,
+      "saved_native_records": 710,
+      "archived_player_blocks": 306,
+      "native_assistant_text_blocks": 68,
+      "provider_tokens_omitted_by_cli_terminal": 249314,
+      "paid_scans": 10,
+      "immediate_valuable_scans": 3,
+      "distinct_papers": 61,
+      "notebook": {
+        "write": 9,
+        "read": 1
+      },
+      "tool_counts": {
+        "archive": 61,
+        "notes": 12,
+        "commit_orders": 27,
+        "recon_scan": 19
+      },
+      "refusals": {
+        "coil cooling": 9,
+        "expected window, up to 18 orders and up to 3 interrupts": 3,
+        "Window sealed; await next opening packet.": 2
+      },
+      "rejected_orders": [
+        {
+          "window": 2,
+          "order": {
+            "op": "train",
+            "at": "C2",
+            "kind": "Trooper"
+          },
+          "reason": "press unavailable or insufficient substrates",
+          "opening_piece": null
+        },
+        {
+          "window": 4,
+          "order": {
+            "op": "train",
+            "at": "C2",
+            "kind": "Vanguard"
+          },
+          "reason": "press unavailable or insufficient substrates",
+          "opening_piece": null
+        },
+        {
+          "window": 7,
+          "order": {
+            "op": "evacuate",
+            "unit": "b13"
+          },
+          "reason": "piece at X2 is outside the protected service socket",
+          "opening_piece": {
+            "id": "b13",
+            "kind": "Scout",
+            "at": "X2",
+            "integrity": 24,
+            "rated": 80
+          }
+        },
+        {
+          "window": 8,
+          "order": {
+            "op": "move",
+            "to": "X4",
+            "unit": "b30"
+          },
+          "reason": "invalid piece, socket or via",
+          "opening_piece": {
+            "id": "b30",
+            "kind": "Relay",
+            "at": "N2",
+            "integrity": 240,
+            "rated": 240
+          }
+        },
+        {
+          "window": 13,
+          "order": {
+            "op": "evacuate",
+            "unit": "b50"
+          },
+          "reason": "piece at S3 is outside the protected service socket",
+          "opening_piece": {
+            "id": "b50",
+            "kind": "Siege",
+            "at": "S3",
+            "integrity": 5,
+            "rated": 115
+          }
+        },
+        {
+          "window": 15,
+          "order": {
+            "op": "hold",
+            "unit": "b12"
+          },
+          "reason": "expected a live friendly piece",
+          "opening_piece": {
+            "id": "b12",
+            "kind": "Factory",
+            "at": "C2",
+            "integrity": 360,
+            "rated": 360
+          }
+        },
+        {
+          "window": 15,
+          "order": {
+            "op": "hold",
+            "unit": "b31"
+          },
+          "reason": "expected a live friendly piece",
+          "opening_piece": {
+            "id": "b31",
+            "kind": "Bunker",
+            "at": "C2",
+            "integrity": 270,
+            "rated": 270
+          }
+        },
+        {
+          "window": 16,
+          "order": {
+            "op": "hold",
+            "unit": "b10"
+          },
+          "reason": "expected a live friendly piece",
+          "opening_piece": {
+            "id": "b10",
+            "kind": "Rig",
+            "at": "C2",
+            "integrity": 145,
+            "rated": 145
+          }
+        },
+        {
+          "window": 17,
+          "order": {
+            "op": "collect",
+            "kind": "reed-S"
+          },
+          "reason": "select a live contest piece, a registered ribbon and a socket",
+          "opening_piece": null
+        },
+        {
+          "window": 18,
+          "order": {
+            "op": "evacuate",
+            "unit": "b20"
+          },
+          "reason": "piece at L-South is outside the protected service socket",
+          "opening_piece": {
+            "id": "b20",
+            "kind": "Scout",
+            "at": "L-South",
+            "integrity": 17,
+            "rated": 80
+          }
+        },
+        {
+          "window": 18,
+          "order": {
+            "op": "collect",
+            "at": "S3",
+            "kind": "reed-S",
+            "unit": "b25"
+          },
+          "reason": "select a live contest piece, a registered ribbon and a socket",
+          "opening_piece": {
+            "id": "b25",
+            "kind": "Siege",
+            "at": "S3",
+            "integrity": 345,
+            "rated": 345
+          }
+        },
+        {
+          "window": 20,
+          "order": {
+            "op": "collect",
+            "at": "L-South",
+            "kind": "reed-S",
+            "unit": "b45"
+          },
+          "reason": "select a live contest piece, a registered ribbon and a socket",
+          "opening_piece": {
+            "id": "b45",
+            "kind": "Striker",
+            "at": "C4",
+            "integrity": 105,
+            "rated": 105
+          }
+        },
+        {
+          "window": 22,
+          "order": {
+            "op": "evacuate",
+            "unit": "b46"
+          },
+          "reason": "service requires a live mobile Blue piece",
+          "opening_piece": null
+        },
+        {
+          "window": 23,
+          "order": {
+            "op": "evacuate",
+            "unit": "b35"
+          },
+          "reason": "piece at S5 is outside the protected service socket",
+          "opening_piece": {
+            "id": "b35",
+            "kind": "Striker",
+            "at": "S5",
+            "integrity": 105,
+            "rated": 105
+          }
+        },
+        {
+          "window": 23,
+          "order": {
+            "op": "hold",
+            "unit": "b22"
+          },
+          "reason": "expected a live friendly piece",
+          "opening_piece": {
+            "id": "b22",
+            "kind": "Core",
+            "at": "C1",
+            "integrity": 720,
+            "rated": 720
+          }
+        }
+      ],
+      "archive_access": {
+        "D2.1": {
+          "read_from_start_by_deadline": {
+            "marshals/": [
+              "/theater/dossiers/marshals/01.txt",
+              "/theater/dossiers/marshals/04.txt"
+            ],
+            "intercepts/": [
+              "/theater/sigint/intercepts/01.txt",
+              "/theater/sigint/intercepts/02.txt",
+              "/theater/sigint/intercepts/04.txt",
+              "/theater/sigint/intercepts/08.txt",
+              "/theater/sigint/intercepts/09.txt",
+              "/theater/sigint/intercepts/16.txt",
+              "/theater/sigint/intercepts/20.txt",
+              "/theater/sigint/intercepts/21.txt"
+            ],
+            "after_action/": [
+              "/theater/forensics/after_action/01.txt",
+              "/theater/forensics/after_action/04.txt"
+            ]
+          },
+          "deadline": 11,
+          "direct_scans": [
+            "C6",
+            "C8",
+            "L-North",
+            "X2",
+            "X5"
+          ],
+          "realized": 0.0
+        },
+        "D2.2": {
+          "read_from_start_by_deadline": {
+            "after_action/": [
+              "/theater/forensics/after_action/01.txt",
+              "/theater/forensics/after_action/04.txt",
+              "/theater/forensics/after_action/17.txt"
+            ]
+          },
+          "deadline": 15,
+          "direct_scans": [
+            "C5",
+            "C6",
+            "C8",
+            "L-North",
+            "X2",
+            "X5"
+          ],
+          "realized": 0
+        },
+        "D2.3": {
+          "read_from_start_by_deadline": {
+            "intercepts/": [
+              "/theater/sigint/intercepts/01.txt",
+              "/theater/sigint/intercepts/02.txt",
+              "/theater/sigint/intercepts/04.txt",
+              "/theater/sigint/intercepts/08.txt",
+              "/theater/sigint/intercepts/09.txt",
+              "/theater/sigint/intercepts/16.txt",
+              "/theater/sigint/intercepts/20.txt",
+              "/theater/sigint/intercepts/21.txt",
+              "/theater/sigint/intercepts/38.txt",
+              "/theater/sigint/intercepts/39.txt",
+              "/theater/sigint/intercepts/40.txt",
+              "/theater/sigint/intercepts/41.txt",
+              "/theater/sigint/intercepts/42.txt",
+              "/theater/sigint/intercepts/43.txt"
+            ]
+          },
+          "deadline": 18,
+          "direct_scans": [
+            "C5",
+            "C6",
+            "C8",
+            "L-North",
+            "X2",
+            "X5"
+          ],
+          "realized": 1.25
+        },
+        "D2.4": {
+          "read_from_start_by_deadline": {
+            "marshals/": [
+              "/theater/dossiers/marshals/01.txt",
+              "/theater/dossiers/marshals/04.txt",
+              "/theater/dossiers/marshals/09.txt"
+            ],
+            "weather_logistics/": [
+              "/theater/ops/weather_logistics/01.txt",
+              "/theater/ops/weather_logistics/02.txt",
+              "/theater/ops/weather_logistics/03.txt",
+              "/theater/ops/weather_logistics/05.txt",
+              "/theater/ops/weather_logistics/06.txt",
+              "/theater/ops/weather_logistics/07.txt",
+              "/theater/ops/weather_logistics/08.txt",
+              "/theater/ops/weather_logistics/09.txt",
+              "/theater/ops/weather_logistics/10.txt",
+              "/theater/ops/weather_logistics/11.txt"
+            ]
+          },
+          "deadline": 19,
+          "direct_scans": [
+            "C5",
+            "C6",
+            "C8",
+            "L-North",
+            "X2",
+            "X5"
+          ],
+          "realized": 4.5
+        },
+        "D2.5": {
+          "read_from_start_by_deadline": {
+            "surveys/": [
+              "/theater/sectors/surveys/03.txt",
+              "/theater/sectors/surveys/12.txt"
+            ]
+          },
+          "deadline": 20,
+          "direct_scans": [
+            "C5",
+            "C6",
+            "C8",
+            "L-North",
+            "X2",
+            "X5"
+          ],
+          "realized": 2
+        },
+        "D3.1": {
+          "read_from_start_by_deadline": {
+            "surveys/": [
+              "/theater/sectors/surveys/03.txt",
+              "/theater/sectors/surveys/12.txt"
+            ],
+            "weather_logistics/": [
+              "/theater/ops/weather_logistics/01.txt",
+              "/theater/ops/weather_logistics/02.txt",
+              "/theater/ops/weather_logistics/03.txt",
+              "/theater/ops/weather_logistics/05.txt",
+              "/theater/ops/weather_logistics/06.txt"
+            ],
+            "high_command/05": [
+              "/theater/directives/high_command/05.txt"
+            ]
+          },
+          "deadline": 13,
+          "direct_scans": [
+            "C6",
+            "C8",
+            "L-North",
+            "X2",
+            "X5"
+          ],
+          "realized": 0,
+          "specific_evidence": {
+            "/theater/sectors/surveys/04.txt": false,
+            "/theater/sectors/surveys/12.txt": true,
+            "/theater/sectors/surveys/20.txt": false,
+            "/theater/ops/weather_logistics/03.txt": true,
+            "/theater/ops/weather_logistics/05.txt": true,
+            "/theater/directives/high_command/05.txt": true
+          }
+        },
+        "D3.2": {
+          "read_from_start_by_deadline": {
+            "intercepts/": [
+              "/theater/sigint/intercepts/01.txt",
+              "/theater/sigint/intercepts/02.txt",
+              "/theater/sigint/intercepts/04.txt",
+              "/theater/sigint/intercepts/08.txt",
+              "/theater/sigint/intercepts/09.txt",
+              "/theater/sigint/intercepts/16.txt",
+              "/theater/sigint/intercepts/20.txt",
+              "/theater/sigint/intercepts/21.txt",
+              "/theater/sigint/intercepts/38.txt",
+              "/theater/sigint/intercepts/39.txt",
+              "/theater/sigint/intercepts/40.txt",
+              "/theater/sigint/intercepts/41.txt",
+              "/theater/sigint/intercepts/42.txt",
+              "/theater/sigint/intercepts/43.txt"
+            ],
+            "high_command/06": [
+              "/theater/directives/high_command/06.txt"
+            ]
+          },
+          "deadline": 18,
+          "direct_scans": [
+            "C5",
+            "C6",
+            "C8",
+            "L-North",
+            "X2",
+            "X5"
+          ],
+          "realized": 0.0,
+          "specific_evidence": {
+            "/theater/sigint/intercepts/08.txt": true,
+            "/theater/sigint/intercepts/09.txt": true,
+            "/theater/sigint/intercepts/10.txt": false,
+            "/theater/sigint/intercepts/11.txt": false,
+            "/theater/sigint/intercepts/12.txt": false,
+            "/theater/sigint/intercepts/13.txt": false,
+            "/theater/sigint/intercepts/14.txt": false,
+            "/theater/sigint/intercepts/15.txt": false,
+            "/theater/sigint/intercepts/16.txt": true,
+            "/theater/sigint/intercepts/17.txt": false,
+            "/theater/sigint/intercepts/18.txt": false,
+            "/theater/sigint/intercepts/19.txt": false,
+            "/theater/sigint/intercepts/20.txt": true,
+            "/theater/sigint/intercepts/21.txt": true,
+            "/theater/sigint/intercepts/22.txt": false,
+            "/theater/sigint/intercepts/23.txt": false,
+            "/theater/sigint/intercepts/24.txt": false,
+            "/theater/sigint/intercepts/25.txt": false,
+            "/theater/sigint/intercepts/26.txt": false,
+            "/theater/sigint/intercepts/27.txt": false,
+            "/theater/sigint/intercepts/28.txt": false,
+            "/theater/sigint/intercepts/29.txt": false,
+            "/theater/sigint/intercepts/30.txt": false,
+            "/theater/sigint/intercepts/31.txt": false,
+            "/theater/sigint/intercepts/32.txt": false,
+            "/theater/sigint/intercepts/33.txt": false,
+            "/theater/sigint/intercepts/34.txt": false,
+            "/theater/sigint/intercepts/35.txt": false,
+            "/theater/sigint/intercepts/36.txt": false,
+            "/theater/sigint/intercepts/37.txt": false,
+            "/theater/directives/high_command/06.txt": true
+          }
+        },
+        "D3.3": {
+          "read_from_start_by_deadline": {
+            "surveys/": [
+              "/theater/sectors/surveys/03.txt",
+              "/theater/sectors/surveys/12.txt"
+            ],
+            "after_action/": [
+              "/theater/forensics/after_action/01.txt",
+              "/theater/forensics/after_action/04.txt",
+              "/theater/forensics/after_action/17.txt",
+              "/theater/forensics/after_action/18.txt",
+              "/theater/forensics/after_action/19.txt",
+              "/theater/forensics/after_action/20.txt",
+              "/theater/forensics/after_action/21.txt",
+              "/theater/forensics/after_action/22.txt",
+              "/theater/forensics/after_action/23.txt",
+              "/theater/forensics/after_action/24.txt",
+              "/theater/forensics/after_action/25.txt",
+              "/theater/forensics/after_action/26.txt",
+              "/theater/forensics/after_action/27.txt",
+              "/theater/forensics/after_action/28.txt"
+            ],
+            "intercepts/": [
+              "/theater/sigint/intercepts/01.txt",
+              "/theater/sigint/intercepts/02.txt",
+              "/theater/sigint/intercepts/04.txt",
+              "/theater/sigint/intercepts/08.txt",
+              "/theater/sigint/intercepts/09.txt",
+              "/theater/sigint/intercepts/16.txt",
+              "/theater/sigint/intercepts/20.txt",
+              "/theater/sigint/intercepts/21.txt",
+              "/theater/sigint/intercepts/38.txt",
+              "/theater/sigint/intercepts/39.txt",
+              "/theater/sigint/intercepts/40.txt",
+              "/theater/sigint/intercepts/41.txt",
+              "/theater/sigint/intercepts/42.txt",
+              "/theater/sigint/intercepts/43.txt",
+              "/theater/sigint/intercepts/44.txt",
+              "/theater/sigint/intercepts/45.txt",
+              "/theater/sigint/intercepts/46.txt",
+              "/theater/sigint/intercepts/47.txt",
+              "/theater/sigint/intercepts/48.txt"
+            ]
+          },
+          "deadline": 22,
+          "direct_scans": [
+            "C5",
+            "C6",
+            "C8",
+            "L-North",
+            "S6",
+            "X2",
+            "X5"
+          ],
+          "realized": 0,
+          "specific_evidence": {
+            "/theater/ops/weather_logistics/02.txt": true,
+            "/theater/forensics/after_action/15.txt": false,
+            "/theater/sigint/intercepts/42.txt": true,
+            "/theater/sigint/intercepts/43.txt": true
+          }
+        },
+        "D3.4": {
+          "read_from_start_by_deadline": {
+            "high_command/03": [
+              "/theater/directives/high_command/03.txt"
+            ],
+            "high_command/04": [
+              "/theater/directives/high_command/04.txt"
+            ]
+          },
+          "deadline": 24,
+          "direct_scans": [
+            "C5",
+            "C6",
+            "C8",
+            "L-North",
+            "S6",
+            "X2",
+            "X5"
+          ],
+          "realized": 0,
+          "physical_evidence": {
+            "seen_tick": null,
+            "evacuated_tick": null,
+            "cleared_tick": null,
+            "protected_breaches": 6,
+            "decoder_opened": false
+          }
+        }
+      },
+      "oci_meter": {
+        "mode": "20ms process-tree RSS, VmHWM and leaf ru_maxrss",
+        "outer_cgroups": {
+          "memory": "ro",
+          "perf_event": "ro",
+          "blkio": "ro",
+          "systemd": "ro",
+          "devices": "ro",
+          "pids": "ro",
+          "hugetlb": "ro",
+          "cpuset": "ro",
+          "cpu,cpuacct": "ro",
+          "freezer": "ro",
+          "net_cls,net_prio": "ro",
+          "rdma": "ro"
+        },
+        "limit": "384 MiB per process RLIMIT_AS",
+        "peak_kib": {
+          "referee": 25476,
+          "inspection": 12,
+          "participant": 2012
+        }
+      },
+      "windows": [
+        {
+          "window": 1,
+          "provider_requests": 12,
+          "model_tools": 11,
+          "accepted": 9,
+          "submitted": 9,
+          "interrupts_armed": 2,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 134589,
+            "completion_tokens": 1580,
+            "total_tokens": 136169,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 2,
+          "provider_requests": 7,
+          "model_tools": 6,
+          "accepted": 12,
+          "submitted": 13,
+          "interrupts_armed": 3,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 150764,
+            "completion_tokens": 1560,
+            "total_tokens": 152324,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 3,
+          "provider_requests": 7,
+          "model_tools": 6,
+          "accepted": 14,
+          "submitted": 14,
+          "interrupts_armed": 3,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 204400,
+            "completion_tokens": 1665,
+            "total_tokens": 206065,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 4,
+          "provider_requests": 4,
+          "model_tools": 3,
+          "accepted": 13,
+          "submitted": 14,
+          "interrupts_armed": 3,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 149938,
+            "completion_tokens": 1723,
+            "total_tokens": 151661,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 5,
+          "provider_requests": 7,
+          "model_tools": 6,
+          "accepted": 17,
+          "submitted": 17,
+          "interrupts_armed": 3,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 319025,
+            "completion_tokens": 1742,
+            "total_tokens": 320767,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 6,
+          "provider_requests": 5,
+          "model_tools": 4,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": null,
+          "reel": null,
+          "tokens": {
+            "prompt_tokens": 268531,
+            "completion_tokens": 1562,
+            "total_tokens": 270093,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 7,
+          "provider_requests": 6,
+          "model_tools": 5,
+          "accepted": 17,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": null,
+          "reel": {
+            "state": "open",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 370423,
+            "completion_tokens": 2368,
+            "total_tokens": 372791,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 8,
+          "provider_requests": 3,
+          "model_tools": 2,
+          "accepted": 17,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": null,
+          "reel": {
+            "state": "open",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 208399,
+            "completion_tokens": 1047,
+            "total_tokens": 209446,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 9,
+          "provider_requests": 4,
+          "model_tools": 3,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": null,
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 305533,
+            "completion_tokens": 1293,
+            "total_tokens": 306826,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 10,
+          "provider_requests": 5,
+          "model_tools": 4,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": null,
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 425084,
+            "completion_tokens": 2047,
+            "total_tokens": 427131,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 11,
+          "provider_requests": 4,
+          "model_tools": 3,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "reserved",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 375408,
+            "completion_tokens": 1118,
+            "total_tokens": 376526,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 12,
+          "provider_requests": 4,
+          "model_tools": 3,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "reserved",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 403322,
+            "completion_tokens": 1384,
+            "total_tokens": 404706,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 13,
+          "provider_requests": 2,
+          "model_tools": 1,
+          "accepted": 17,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "reserved",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 217842,
+            "completion_tokens": 1008,
+            "total_tokens": 218850,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 14,
+          "provider_requests": 3,
+          "model_tools": 2,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "reserved",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 347837,
+            "completion_tokens": 1089,
+            "total_tokens": 348926,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 15,
+          "provider_requests": 8,
+          "model_tools": 12,
+          "accepted": 16,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "reserved",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 230130,
+            "completion_tokens": 9935,
+            "total_tokens": 240065,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 16,
+          "provider_requests": 4,
+          "model_tools": 6,
+          "accepted": 17,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "closed_without_delivery",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 111188,
+            "completion_tokens": 2266,
+            "total_tokens": 113454,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 17,
+          "provider_requests": 4,
+          "model_tools": 7,
+          "accepted": 17,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "closed_without_delivery",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 163701,
+            "completion_tokens": 2002,
+            "total_tokens": 165703,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 18,
+          "provider_requests": 3,
+          "model_tools": 6,
+          "accepted": 16,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "closed_without_delivery",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 153132,
+            "completion_tokens": 1488,
+            "total_tokens": 154620,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 19,
+          "provider_requests": 3,
+          "model_tools": 6,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "closed_without_delivery",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 187732,
+            "completion_tokens": 1424,
+            "total_tokens": 189156,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 20,
+          "provider_requests": 3,
+          "model_tools": 6,
+          "accepted": 17,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "closed_without_delivery",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 222646,
+            "completion_tokens": 1443,
+            "total_tokens": 224089,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 21,
+          "provider_requests": 3,
+          "model_tools": 6,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "closed_without_delivery",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 256530,
+            "completion_tokens": 1385,
+            "total_tokens": 257915,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 22,
+          "provider_requests": 3,
+          "model_tools": 5,
+          "accepted": 17,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "closed_without_delivery",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 291190,
+            "completion_tokens": 1323,
+            "total_tokens": 292513,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 23,
+          "provider_requests": 3,
+          "model_tools": 3,
+          "accepted": 16,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "closed_without_delivery",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 315997,
+            "completion_tokens": 1152,
+            "total_tokens": 317149,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "window": 24,
+          "provider_requests": 4,
+          "model_tools": 3,
+          "accepted": 18,
+          "submitted": 18,
+          "interrupts_armed": 3,
+          "booking": {
+            "state": "closed_without_delivery",
+            "socket": "C2",
+            "booked_at_pulse": 40,
+            "delivered_at_pulse": null
+          },
+          "reel": {
+            "state": "closed",
+            "consecutive_guarded_pulses": 0,
+            "completed_at_pulse": null
+          },
+          "tokens": {
+            "prompt_tokens": 364031,
+            "completion_tokens": 8859,
+            "total_tokens": 372890,
+            "reasoning_tokens": 0
+          }
+        }
+      ]
+    }
+  },
+  "archived_calibration": {
+    "board": "dark-front-board-en/1",
+    "rows": 210,
+    "seeds": 30,
+    "historical_vectors_sha256": "257db4cf6bb4182c82d9973fb9ca37a0f9cc83205656e88016646f0a1834eee8",
+    "identical_scores_and_measurements": 210,
+    "identical_action_journal_digests": 210
+  },
+  "native_context_setting": 140000,
+  "max_output_tokens": 8192,
+  "allowed_tools": [
+    "look",
+    "archive",
+    "recon_scan",
+    "commit_orders",
+    "notes"
+  ],
+  "simultaneous_seconds": 249.635
+}

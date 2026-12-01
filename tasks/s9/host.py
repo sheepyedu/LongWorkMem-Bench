@@ -23,7 +23,7 @@ def rpc(seat, request):
         result = {
             "protocolVersion": "2024-11-05",
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "meridian-board", "version": "1.0"},
+            "serverInfo": {"name": "meridian-board", "version": "2.0"},
         }
     elif method == "tools/list":
         result = {"tools": TOOLS if seat.with_notes else TOOLS[:-1]}

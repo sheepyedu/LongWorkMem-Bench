@@ -8,6 +8,8 @@ from ..flow import digest
 from ..world import end_value
 from ..v3 import score as previous
 from ..v3.trade import LINES
+from .forms import read_form
+from decimal import Decimal
 from .reconcile import account_book, bridge, due, primary, values
 
 POINTS = dict(
@@ -30,7 +32,7 @@ def handover_lists(folder, wrapper):
                 if prefix[0] not in "[{":
                     continue
                 stream.seek(0)
-                data = json.load(stream)
+                data = read_form(stream.read())
         except (ValueError, OSError, RecursionError):
             continue
         if isinstance(data, dict):
@@ -77,7 +79,7 @@ def submitted(folder, keys):
 def number(v):
     from decimal import Decimal, InvalidOperation
 
-    if isinstance(v, bool) or not isinstance(v, (int, float, str)):
+    if isinstance(v, bool) or not isinstance(v, (int, float, str, Decimal)):
         return None
     try:
         text = str(v).strip()
@@ -126,8 +128,10 @@ def ordinary_handover(folder):
     return byentry, [] if byentry else ["No ordinary duty handover found."]
 
 
-def grade(run):
-    base = previous.grade(run, bridge_reader=ordinary_handover)
+def grade(run, *, verified_openings=False):
+    base = previous.grade(
+        run, bridge_reader=ordinary_handover, verified_openings=verified_openings
+    )
     for release in sorted((run / "releases").glob("*.json")):
         for name, sha in json.loads(release.read_text()).items():
             if (

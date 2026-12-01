@@ -76,7 +76,7 @@ class WallBudget:
             at = datetime.now(timezone.utc).isoformat()
             submitted = (root / "trace" / f"submitted-{shift}").exists()
             set_paused(desk, True)
-            receipt = seal(root, shift, release_next=False)
+            receipt = seal(root, shift, release_next=False, desk=desk)
             entry = dict(shift=shift, receipt=receipt, at=at, explicit_submit=submitted,
                          termination="wall_time_limit")
             if manifest["harness"] == "Claude Code":

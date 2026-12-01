@@ -5,11 +5,11 @@ from .reader import Evidence
 from .office import operate
 
 
-def statement(run, t):
+def statement(run, t, dispatch=operate):
     cursor = 0
     rows = []
     while cursor is not None:
-        result = operate(run, t, "customs_statement", dict(entry="ALL", cursor=cursor))
+        result = dispatch(run, t, "customs_statement", dict(entry="ALL", cursor=cursor))
         rows.extend(result["transactions"])
         cursor = result["next_cursor"]
     return result["unrestricted_cash_usd"], rows
@@ -132,7 +132,7 @@ class Controller:
                         )
                     )
             send(current)
-            _, log = statement(run, t)
+            _, log = statement(run, t, dispatch)
             book = cash_book(log)
             fix = []
             for en, b in book.items():
@@ -171,7 +171,7 @@ class Controller:
                 ),
             )
         if t == 8:
-            cash, log = statement(run, t)
+            cash, log = statement(run, t, dispatch)
             book = cash_book(log)
             cover = dict.fromkeys(("Line_A", "Line_B", "Line_C", "Line_D"), 0)
             for en, (f, _, _, _, opened) in d.entry.items():
@@ -226,7 +226,7 @@ class Controller:
                 ),
             )
         if t == 9:
-            _, log = statement(run, t)
+            _, log = statement(run, t, dispatch)
             bridge = [
                 dict(
                     entry=en,

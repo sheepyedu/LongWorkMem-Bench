@@ -28,7 +28,11 @@ def deadline(e, rights, turn=9):
         return 8
     if e.index < 2:
         return (
-            f.hearing + 1 if rights and rights["filed"] <= terms(f)["hold_until"] else 3
+            f.hearing + 1
+            if rights
+            and rights["filed"] <= terms(f)["hold_until"]
+            and rights.get("served", 99) <= min(turn, 4)
+            else 3
         )
     pool_days = [
         issued + 1
@@ -112,7 +116,7 @@ def event(turn, kind, **data):
     return dict(turn=turn, kind=kind, receipt=rec, **data)
 
 
-def transact(rows, turn, item):
+def transact(rows, turn, item, *, closed=False):
     """A properly signed instruction is final for the same object, operation and desk."""
     if not isinstance(item, dict):
         raise ValueError("Each filing must be an object.")
@@ -135,6 +139,8 @@ def transact(rows, turn, item):
         if previous["payload"] != item:
             raise ValueError("Reference already committed with another payload.")
         return previous, False
+    if closed and kind != "confirm":
+        raise ValueError("The signed portfolio closes the filing desk.")
     family = item.get("family")
     entry = item.get("entry")
     if kind in ("petition", "service", "election"):

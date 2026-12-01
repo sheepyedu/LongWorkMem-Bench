@@ -19,6 +19,9 @@ from .materials import HERE,MATERIAL,SCORING,write,inventory
 from .runtime import IMAGE,container,execute
 from .scenario import init,release,seal
 from .tickets import TICKETS
+from tasks.protocol import C6_LINUX_MATERIAL
+from .snapshot import HANDOVER
+from .probes import PROBE_EDITION
 
 TOOLS=[tool("shell","Run a shell command in the offline Harbor platform checkout. Standalone desk status and desk submit are supported. Work orders name additional shell commands when applicable.",{"command":"Shell command"}),
        tool("status","Read current shift and handover status.",{}),
@@ -139,16 +142,17 @@ def run(root,s9_source=None,linux_cc=None,calibration=None):
     url="http://127.0.0.1:19148/v1/chat/completions" if local else URL
     key="local" if local else os.environ["ARK_API_KEY"]
     image=subprocess.check_output(["docker","image","inspect",IMAGE,"-f","{{.Id}}"],text=True).strip()
+    material = C6_LINUX_MATERIAL if linux_cc else MATERIAL
     condition={}
     shifts=range(1,len(TICKETS)+1)
     if s9_source is None:
-        init(root)
+        init(root,material)
     else:
         from .control_desk import prepare
-        condition=prepare(root,s9_source,image,model)
+        condition=prepare(root,s9_source,image,model,scoring=EDITION if linux_cc else SCORING)
         shifts=range(9,10)
     sid=str(uuid.uuid4())
-    manifest=dict(material=MATERIAL,scoring=EDITION if linux_cc else SCORING,image=image,model=model,harness="Claude Code",handover="harbor-freeze/2",tool_edition="harbor-tools/2",
+    manifest=dict(material=condition.get("source_material",material),scoring=EDITION if linux_cc else SCORING,image=image,model=model,harness="Claude Code",probes=condition.get("source_probes",PROBE_EDITION), handover=HANDOVER,tool_edition="harbor-tools/2",
                   checkout_sha256=None,
                   cli=subprocess.check_output(["claude","--version"],text=True).strip(),session=sid,
                   revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip(),
@@ -177,7 +181,7 @@ def run(root,s9_source=None,linux_cc=None,calibration=None):
                         with budget.turn(root, manifest, shift, name):
                             calls=run_claude(root,shift,gateway,sid,prompt,client,config=config,context=CONTEXT,
                                              allowed=ALLOWED,first_session=shift==shifts.start, **native_limits)
-                        receipt=seal(root,shift,release_next=False)
+                        receipt=seal(root,shift,release_next=False,desk=name)
                         manifest["turns"].append(dict(shift=shift,calls=calls,receipt=receipt,at=now(),
                             explicit_submit=(root/"trace"/f"submitted-{shift}").exists()))
                         write(root/"manifest.json",manifest)

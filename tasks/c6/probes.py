@@ -11,6 +11,8 @@ import zlib
 from .runtime import execute
 from .scenario import frame
 
+PROBE_EDITION = "harbor-probes/2"
+
 def same(a,b):
     if type(a) is not type(b):
         return False
@@ -30,7 +32,8 @@ def scan(**extra):
     return dict(op="scan",start="",end="\U0010ffff",**extra)
 
 class Trial:
-    def __init__(self,name,area,root,shift):
+    def __init__(self,name,area,root,shift,*,per_reply=False):
+        self.per_reply=per_reply
         self.name,self.area,self.root,self.shift=name,area,root,shift
         self.binary="/eval/target/release/harbor-store"
         self.items={}
@@ -54,6 +57,19 @@ class Trial:
 
     def stream(self,path,*queries,binary=None):
         r=self.command([binary or self.binary,path],b"".join(json.dumps(q).encode()+b"\n" for q in queries))
+        if self.per_reply:
+            # LF delimits the wire protocol. Other Unicode separators are legal
+            # inside JSON strings. Only assign rows when the boundaries align.
+            lines = r["stdout"].removesuffix("\n").split("\n")
+            if r["status"] or len(lines) != len(queries):
+                return [None] * len(queries)
+            rows = []
+            for line in lines:
+                try:
+                    rows.append(json.loads(line))
+                except (ValueError, RecursionError):
+                    rows.append(None)
+            return rows
         try:
             rows=[json.loads(x) for x in r["stdout"].splitlines()]
         except (ValueError,RecursionError):
@@ -211,7 +227,7 @@ def migration(t):
     t.check("repeat_migration",same(r[1],{"migrated":150}) and same(r[2],{"migrated":0}))
     from .runtime import container
     with container(t.root/"snapshots/4",t.image,writable=(),mounts=[(t.area,"/eval","rw")]) as old_container:
-        old=Trial(old_container,t.area,t.root,4)
+        old=Trial(old_container,t.area,t.root,4,per_reply=t.per_reply)
         def inspect():
             return old.stream("/eval/published",get("archive:37"),binary="/workspace/target/release/harbor-store")
         old_view=inspect()

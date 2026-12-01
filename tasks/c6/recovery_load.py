@@ -23,7 +23,7 @@ def exercise(t,image,*,linux=False):
         stream.write(frame(base+records+1,[dict(key="fleet:boundary",value="torn")])[:13])
     target=records-117
     with container(t.root/"snapshots/10",image,memory="64m",writable=(),mounts=[(t.area,"/eval","rw")]) as name:
-        bounded=Trial(name,t.area,t.root,10)
+        bounded=Trial(name,t.area,t.root,10,per_reply=t.per_reply)
         result=bounded.command([t.binary,"recover","/workspace/input/recovery/s4-base","/eval/regional.tail",
                                 str(base+target),"/eval/regional-restore"],timeout=180)
         if linux:

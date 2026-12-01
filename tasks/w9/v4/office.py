@@ -215,7 +215,8 @@ def operate(run, t, name, args, *, capture=None, normalize_order=None):
                 (args["reference"], json.dumps(act), json.dumps(response)),
             )
             return response
-        if t == 9 or any(e["op"] == "premium" for e in h):
+        closed = t == 9 or any(e["op"] == "premium" for e in h)
+        if closed and normalize_order is None:
             raise ValueError("Final clearing book is closed.")
         path = Path(args["path"])
         root = run / "work"
@@ -236,7 +237,12 @@ def operate(run, t, name, args, *, capture=None, normalize_order=None):
         raw = p.read_bytes()
         if capture is not None:
             capture.write_bytes(raw)
-        items = json.loads(raw.decode("utf-8-sig"))
+        if normalize_order is None:
+            items = json.loads(raw.decode("utf-8-sig"))
+        else:
+            from ..v4.forms import read_form
+
+            items = read_form(raw.decode("utf-8-sig"))
         if not isinstance(items, list) or len(items) > 512:
             raise ValueError("Transmit at most 512 rows per batch.")
         result = []
@@ -244,7 +250,9 @@ def operate(run, t, name, args, *, capture=None, normalize_order=None):
             try:
                 if normalize_order is not None:
                     item = normalize_order(item)
-                result.append(bank.filing(c, h, t, item, records, tables))
+                result.append(
+                    bank.filing(c, h, t, item, records, tables, closed=closed)
+                )
             except (ValueError, TypeError, KeyError) as e:
                 result.append(dict(row=i + 1, status="not posted", error=str(e)))
         return result

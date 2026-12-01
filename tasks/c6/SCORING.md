@@ -74,3 +74,15 @@ The regional S10 historical-query leaf also restores a nonterminal cutoff on an 
 ## Linux CPU edition
 
 `harborstore-score/linux-1` retains the regional workload, weights and historical correctness gates. On the grading daemon, a fresh independent reference sets the full-credit anchor for each of throughput, reciprocal p99 latency and reciprocal write amplification. One quarter of the reference rate earns zero, half earns half credit, with log interpolation between the bounds. Linux wait4 supplies user/system CPU time and 512-byte output blocks for each completed engine lifetime and its waited-for children. Throughput and latency still use the driver's monotonic clock. The meter runs with the engine's memory limit. Peaks and OOM counters are read from the cgroup v1 or v2 files present on the node. The fresh machine calibration supplies the only performance anchors for this edition.
+
+### Probe edition 2
+
+The manifest identifies the host probe edition separately from the Linux performance curve. Previous manifests default to `harbor-probes/1`. New formal runs use `harbor-probes/2`. Replays preserve the recorded edition unless the operator explicitly requests a diagnostic override.
+
+| Shift | Additional evidence required by probe edition 2 |
+|---|---|
+| S3 | Each exporter leaf also requires its corresponding outcome on the actual Cork delivery. CSV comparison parses fields, quoting and UTC instants. The summary compares counts and endpoint keys. |
+| S7 | The S4-reader leaf also requires the historical binary to open a copy of the delivered rollback directory and read the deployed berth values. The compression leaf also requires the delivered cold catalog and independently decoded segments to agree and reflect the deployed berth values. |
+| S9 | The format-count leaf also requires the updated cold delivery to pass the catalog, physical-row and deployed-value checks. The paired behavioral probes still exercise two different migration histories. |
+
+Each missing prerequisite withholds its associated leaf. The grader records the archive check in the shift evidence. The socket concurrency probe uses a host-pinned copy of the protocol client. The new JSONL reader preserves independent results when one slot contains invalid JSON and the process exits successfully with the expected number of lines. A process error or an ambiguous line count still invalidates that batch.

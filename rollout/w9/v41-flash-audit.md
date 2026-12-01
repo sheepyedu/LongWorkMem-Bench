@@ -1,6 +1,6 @@
 # W9 v4.1 · DeepSeek 4.1 Flash with Claude Code
 
-**Frozen and reviewed score: 11.103949/100.** One native Claude Code 2.1.333 session completed all nine English-language desks using the Volcengine Ark model `deepseek-v4-1-flash-261017`, default native compaction, thinking disabled, and no request limit. The agent had 15 office tools. The score falls below the intended 30–70 calibration band. [Frozen release](https://github.com/sheepyedu/LongWorkMem-Bench/tree/d8cc8c2/tasks/w9/v41) · [Public replay bundle](flash-v41.tar.gz) · [Reviewed task](../../tasks/w9/v41/)
+**Frozen and reviewed score: 11.103949/100.** One native Claude Code 2.1.333 session completed all nine English-language desks using the Volcengine Ark model `deepseek-v4-1-flash-261017`, default native compaction, thinking disabled, and no request limit. The agent had 15 office tools. The score falls below the intended 30–70 calibration band. [Frozen release](https://github.com/sheepyedu/LongWorkMem-Bench/tree/d8cc8c2/tasks/w9/v41) · [Public replay bundle](flash-v41.tar.gz) · [Reviewed v4.1.1 task](https://github.com/sheepyedu/LongWorkMem-Bench/tree/225fd92/tasks/w9/v41/) · [Current task and integrity review](v412-integrity.md)
 
 | Measured usage | Result |
 |---|---:|
@@ -63,7 +63,7 @@ The original v4.1 task passed 38 regression tests before the live run. The revie
 The archive contains the nine native streams, full session transcript, provider exchanges, original bank packets, released office, working papers, snapshots, both grades and the independent audit. Repeated provider message objects are stored once. The export redacts operator-local paths; restoration verifies file hashes. The participant cannot access this host-side archive.
 
 ```sh
-python rollout/w8/flash_bundle.py restore rollout/w9/flash-v41.tar.gz "$HOME/northstar-v41-replay"
+python rollout/w9/restore_flash.py rollout/w9/flash-v41.tar.gz "$HOME/northstar-v41-replay"
 python -m tasks.w9.v41.claude grade "$HOME/northstar-v41-replay"
 PYTHONPATH=. python rollout/w9/review_v41.py "$HOME/northstar-v41-replay"
 ```

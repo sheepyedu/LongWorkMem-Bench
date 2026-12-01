@@ -181,7 +181,13 @@ def review(run):
                 )
             if tool not in ("clearing_file", "customs_file") or not isinstance(v, list):
                 continue
-            packet = read(run / "bank-packets" / f"{a['seq']:05}.json")
+            packet_file = run / "bank-packets" / f"{a['seq']:05}.json"
+            if meta["edition"] == "northstar-restricted-en-4.1.2":
+                from tasks.w9.v4.forms import read_form
+
+                packet = read_form(packet_file.read_text(encoding="utf-8-sig"))
+            else:
+                packet = read(packet_file)
             if not isinstance(packet, list) or len(packet) != len(v):
                 raise ValueError("Incorrect captured packet.")
             rows_seen += len(v)
@@ -189,14 +195,19 @@ def review(run):
                 if (
                     row.get("error")
                     or row.get("kind") == "remedy_held"
-                    or row.get("status") in ("remanded", "held for counter-signature")
+                    or row.get("status")
+                    in (
+                        "remanded",
+                        "held for counter-signature",
+                        "held for amount review",
+                    )
                 ):
                     business[
                         str(row.get("status") or row.get("kind") or row.get("error"))
                     ] += 1
-                if (
-                    row.get("receipt")
-                    and meta["edition"] == "northstar-restricted-en-4.1.1"
+                if row.get("receipt") and meta["edition"] in (
+                    "northstar-restricted-en-4.1.1",
+                    "northstar-restricted-en-4.1.2",
                 ):
                     order = normalize_order(order)
                 if tool == "clearing_file" and row.get("receipt"):
@@ -210,7 +221,10 @@ def review(run):
                 if tool == "customs_file" and row.get("receipt"):
                     e = pc[row["receipt"]]
                     form = public(e)
-                    if meta["edition"] == "northstar-restricted-en-4.1.1":
+                    if meta["edition"] in (
+                        "northstar-restricted-en-4.1.1",
+                        "northstar-restricted-en-4.1.2",
+                    ):
                         form = explain_receipt(form)
                     if e["payload"] != order or form != row:
                         raise ValueError("Incorrect signed customs payload.")

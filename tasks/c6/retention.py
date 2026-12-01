@@ -33,7 +33,7 @@ def performance_customers(t,image):
     durable=same(result[4],receipt) and same(persisted,[dict(value="changed"),dict(value=None)])
     read=same(result[6],dict(rows=[["north","berth-1"],["south","berth-2"]])) and same(result[8],dict(keys=["north"]))
     with container(t.root/"snapshots/4",image,writable=(),mounts=[(t.area,"/eval","rw")]) as old_container:
-        old=Trial(old_container,t.area,t.root,4)
+        old=Trial(old_container,t.area,t.root,4,per_reply=t.per_reply)
         response=old.stream("/eval/stable-v1",get("north"),get("south"),binary="/workspace/target/release/harbor-store")
     rollback=same(result[-1],dict(published=True,lsn=2)) and same(response,persisted) and durable
     return dict(throughput=durable,p99=read,write_amplification=rollback)

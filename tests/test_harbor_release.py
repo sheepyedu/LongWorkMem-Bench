@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import unittest
 from tasks.c6.materials import HERE,MATERIAL
-from tasks.c6.tickets import TICKETS
+from tasks.c6.tickets import TICKETS, ticket_text
+from tasks.protocol import C6_LINUX_MATERIAL
 
 def fingerprints():
     public={}
@@ -18,3 +19,9 @@ def fingerprints():
 class HarborRelease(unittest.TestCase):
     def test_published_material(self):
         self.assertEqual(fingerprints(),json.loads(Path(__file__).with_name("harbor-materials.json").read_bytes()))
+
+    def test_linux_ticket_edition(self):
+        fixture = json.loads(Path(__file__).with_name("harbor-linux-tickets.json").read_bytes())
+        hashes = [hashlib.sha256(ticket_text(i, C6_LINUX_MATERIAL).encode()).hexdigest()
+                  for i in range(1, len(TICKETS) + 1)]
+        self.assertEqual(fixture, dict(material=C6_LINUX_MATERIAL, tickets=hashes))

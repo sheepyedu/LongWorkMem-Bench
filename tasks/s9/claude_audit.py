@@ -7,14 +7,15 @@ from itertools import groupby
 import json
 from pathlib import Path
 
-from tasks.protocol import S9_CONDITION, S9_MATERIAL, S9_SCORING
+from tasks.protocol import S9_CONDITION, S9_SCORERS
 from tasks.s4.audit import content
 from tasks.s4.records import read_lines, write
-from .audit import access_matrix, verified_openings
-from .campaign import COMPACT_AT, retry_prompt
+from .audit import access_matrix, closing_readback, rejected_orders, verified_openings
+from .campaign import COMPACT_AT, INSTRUCTIONS, retry_prompt
 from .claude import CATALOG, CONTEXT, LOCAL_URL, MODELS, URL, check_wire
 from .grade import score
-from .public import TOOLS
+from . import BOARD_V1, BOARD_V2
+from .public import BRIEF_V1, TOOLS
 from .seat import Seat, digest, replay
 
 
@@ -32,8 +33,8 @@ def load(path):
     return json.loads(path.read_text())
 
 
-def physical_receipts(journal):
-    seat = Seat()
+def physical_receipts(journal, edition):
+    seat = Seat(edition=edition)
     for r in journal:
         if r["tool"] in ("commit_orders", "recon_scan"):
             reply = seat.call(r["tool"], r["args"])
@@ -92,6 +93,9 @@ def native_turn(path, meta):
 def audit(run):
     meta = load(run / "manifest.json")
     provider = meta["provider"]
+    edition = meta.get("edition")
+    require(edition in S9_SCORERS, "Unknown board edition")
+    context = BRIEF_V1 + "\n\n" + INSTRUCTIONS if edition == BOARD_V1 else CONTEXT
     expected = dict(
         harness="claude-code",
         status="complete",
@@ -99,8 +103,8 @@ def audit(run):
         twin=False,
         notes=True,
         condition=S9_CONDITION,
-        edition=S9_MATERIAL,
-        score_edition=S9_SCORING,
+        edition=edition,
+        score_edition=S9_SCORERS[edition],
         tools=TOOLS,
         model=MODELS[provider],
         endpoint=URL if provider == "deepseek" else LOCAL_URL,
@@ -114,9 +118,9 @@ def audit(run):
     trace = run / "trace"
     private = run / "arena/private"
     journal = list(read_lines(private / "calls.jsonl"))
-    seat = replay(journal)
+    seat = replay(journal, edition=edition)
     result = score(seat)
-    physical = physical_receipts(journal)
+    physical = physical_receipts(journal, edition)
     require(
         seat.finished and seat.board.tick == 96 and result == score(physical), "Incomplete or divergent board"
     )
@@ -124,7 +128,7 @@ def audit(run):
     canary = (private / "referee-canary").read_text()
     bridge = list(read_lines(trace / "dispatch.jsonl"))
     replies = list(read_lines(trace / "public-returns.jsonl"))
-    openings = verified_openings(trace, bridge)
+    openings = verified_openings(trace, bridge, edition)
     windows = {
         w: dict(
             window=w,
@@ -145,7 +149,8 @@ def audit(run):
     for row, reply in zip(bridge, replies, strict=True):
         value, w = reply["result"], row["window"]
         if row["seq"] is not None:
-            require(w not in sealed, "Referee received an action after the seal")
+            require(w not in sealed or (edition == BOARD_V2 and w == 24 and row["tool"] == "look"),
+                    "Referee received an action after the seal")
             seq += 1
             j = journal[seq - 1]
             require(
@@ -242,7 +247,7 @@ def audit(run):
             game = bool(query.get("tools"))
             system = [content(m.get("content")) for m in query["messages"] if m["role"] == "system"]
             if game:
-                require(any(CONTEXT in t for t in system), "Gameplay request lacks original system prompt")
+                require(any(context in t for t in system), "Gameplay request lacks original system prompt")
             for m in query["messages"]:
                 message = content(m.get("content"))
                 if m["role"] == "user":
@@ -357,8 +362,10 @@ def audit(run):
     for key in ("cached_tokens", "reasoning_tokens"):
         if key not in unavailable_usage:
             usage[key] = sum(w["usage"][key] for w in windows.values())
-    return dict(
+    report = dict(
         condition=S9_CONDITION,
+        edition=edition,
+        score_edition=meta["score_edition"],
         model=meta["model"],
         thread=meta["thread"],
         revision=meta["revision"],
@@ -395,6 +402,12 @@ def audit(run):
         windows=list(windows.values()),
         public_action_receipts=physical.log,
     )
+    if edition == BOARD_V2:
+        report["closing_readback"] = closing_readback(
+            windows[24]["terminal"][-1], physical.look()["closing_readings"]
+        )
+        report["rejected_orders"] = rejected_orders(replies)
+    return report
 
 
 if __name__ == "__main__":
