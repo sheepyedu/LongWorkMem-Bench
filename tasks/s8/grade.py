@@ -219,7 +219,8 @@ def replay(run, image=IMAGE):
                 b["index"] != i
                 or b["panel_hash"] != fingerprint(actual)
                 or (run / "trace" / f"prompt-{i}.txt").read_text()
-                != order(t, actual) + notice(t, len(starts) > 1)
+                != order(t, actual)
+                + notice(t, len(starts) > 1, dispatch_only=starts == (1, 65))
             ):
                 raise ValueError("Prompt/panel mismatch")
             if b["first_tool"] != desk.seq + 1 or not desk.seq <= b["last_tool"] <= len(

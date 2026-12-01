@@ -24,6 +24,11 @@ class LocalDesk:
 
 
 class ReliefTests(unittest.TestCase):
+    def test_one_handover_only_at_dispatch(self):
+        self.assertEqual(shift_starts({"crew_condition": "dispatch-handover"}), (1, 65))
+        shown = [t for t in range(1, 81) if notice(t, True, dispatch_only=True)]
+        self.assertEqual(shown, [65])
+
     def test_schedule_and_notice(self):
         self.assertEqual(shift_starts({}), (1,))
         self.assertEqual(
