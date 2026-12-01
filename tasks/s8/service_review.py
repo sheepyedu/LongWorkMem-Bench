@@ -5,11 +5,22 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from .relief import notice, shift_starts
 from .slot_reference import BookingClerk
 from .warehouse_review import review as document_review
 
 
+def unpack_order(text, watch, starts):
+    suffix = notice(watch, len(starts) > 1, dispatch_only=starts == (1, 65))
+    if suffix and not text.endswith(suffix):
+        raise ValueError(f"Missing crew notice for watch {watch}")
+    body = text.removesuffix(suffix) if suffix else text
+    instruction, panel = body.split("\nLive panel: ", 1)
+    return instruction, json.loads(panel)
+
+
 def review(run):
+    starts = shift_starts(json.loads((run / "manifest.json").read_text()))
     docs = document_review(run)
     rows = [json.loads(s) for s in (run / "trace/mcp.jsonl").read_text().splitlines()]
     windows = {}
@@ -25,12 +36,9 @@ def review(run):
     resources = {}
     groups = []
     for watch in range(1, 81):
-        text, panel = (
-            (run / "trace" / f"prompt-{watch}.txt")
-            .read_text()
-            .split("\nLive panel: ", 1)
+        text, panel = unpack_order(
+            (run / "trace" / f"prompt-{watch}.txt").read_text(), watch, starts
         )
-        panel = json.loads(panel)
         clerk.ingest(text)
         if 34 <= watch <= 65:
             book = groups[-1]
