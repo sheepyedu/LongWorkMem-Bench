@@ -4,13 +4,13 @@ Use the [Crossport 5.4 commissioning desk](v54/) for new Terra/Codex and Claude 
 
 The archived [Crossport 5.2 blind desk](v52/) ran with native Claude Code using DeepSeek Flash or local Qwen Flash. Both receive one English work order per cutoff. [Claude Code audit and frozen scores](../../rollout/c4/crossport-52-cc-audit.md)
 
-Reproduce the [Crossport 5.1 partner maintenance edition](v51/) with `python -m tasks.c4.codex NEW_RUN --edition 5.1 --effort medium`. Its nine cutoffs cover 112–496 bookings each. Two accounts share the booking sheet and forecast, carry different signed histories and pay for the voyages and bonds their own program commits. The browser includes the first-agreement quote counter. [Scores and paired port decisions](../../rollout/c4/) · [Task, traffic and scorer](v5/)
+Regrade a frozen Crossport 5.1 partner delivery with `python -m tasks.c4.grade FROZEN_RUN NEW_REVIEW --scoring 5.0`. [Archived partner edition](v51/) Its nine cutoffs cover 112–496 bookings each. Two accounts share the booking sheet and forecast, carry different signed histories and pay for the voyages and bonds their own program commits. The browser includes the first-agreement quote counter. [Scores and paired port decisions](../../rollout/c4/) · [Task, traffic and scorer](v5/)
 
-Use `--edition 5` for the original Crossport cohort with published rubric weights. Earlier editions use their own material and evidence.
+The original Crossport cohort used material 5.0 with published rubric weights. Its frozen deliveries use `--scoring 5.0`. Earlier editions use their own material and evidence.
 
 [Harbor Watch](v4/) extends the Signal Atlas releases with live partner data, cross-edition time domains and three-dispatcher recovery. Select `--edition 4` in the Codex or Claude runner.
 
-The [Signal Atlas edition](v3/) pairs every game release with development of a graphical port scheduling workstation. Use `--edition 3.1` for the clarified public tickets. Review 3.4 awards 100 points across 99 outcomes and can replay the original nine frozen releases. Pin `--scoring 3.3.1` to reproduce the earlier review. Run native Codex with `python -m tasks.c4.codex NEW_RUN`. Review 3.2 remains available with `--scoring 3.2`. Use `--scoring 3.1` for the original 82-outcome comparison.
+The [Signal Atlas edition](v3/) pairs every game release with development of a graphical port scheduling workstation. Use `--edition 3.1` for the clarified public tickets. Review 3.4 awards 100 points across 99 outcomes and can replay the original nine frozen releases. Pin `--scoring 3.3.1` to reproduce the earlier review. Run native Codex with `python -m tasks.c4.codex NEW_RUN --edition 3.1`. Review 3.2 remains available with `--scoring 3.2`. Use `--scoring 3.1` for the original 82-outcome comparison.
 
 The previous **multiport dispatch edition, tideport-2.1**, adds fuel-optimal navigation, timed locks, screen-reader landmarks, real touch gestures, a separately deployed kiosk and durable command recovery. The fixed nine releases carry 12, 18, 12, 3, 12, 12, 15, 9 and 7 points. See the [environment, scoring and replay guide](v2/) for its fixed trials. Frozen first-edition runs remain replayable with their original contracts.
 

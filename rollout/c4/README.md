@@ -2,7 +2,7 @@
 
 ## Crossport 5.3 and 5.4
 
-The commissioning edition enrolls per-voyage playback, signed amendment boundary cases and two fixed port-history comparisons. [Controls and blind calibration](crossport-53.md) · [Run and reproduce](../../tasks/c4/v54/)
+Five rubric-blind Terra/Codex programs on material 5.4 scored **45.90–93.59**, median **65.04**, within the registered 65–75 window. Three solved both fixed port-history decisions. Five programs on 5.3 scored a median of **38.73** and all skipped ordinary waves. The 5.4 agreements and browser check make the standing home tug explicit. [Controls and blind calibration](crossport-53.md) · [Run and reproduce](../../tasks/c4/v54/)
 
 ## Crossport 5.2
 

@@ -1,6 +1,26 @@
 # Crossport 5.3 and 5.4 · blind commissioning
 
-Five independent native Codex sessions in each edition enrolled on the same English material, image and seed with GPT-6.1 Terra at medium effort. The prespecified target was a median of 65–75 across all five continuous sessions. Each desk starts with 112 bookings, freezes nine programs, and receives its own east port’s signed settlement after each handoff. The two ports receive the same nominal traffic. Their cash, accepted future commitments, courier histories and earlier settlements evolve with each actual program. Each material and the common scoring 5.2 were pinned before the first model call in its cohort. [Enrollment and control fingerprints](crossport-53-controls.json)
+Each edition enrolled five independent native Codex sessions with GPT-6.1 Terra at medium effort. All ten used the same fixed image, seed and nine booking sheets. The prespecified target was a median of 65–75 across all five continuous sessions. Each desk starts with 112 bookings, freezes nine programs, and receives its own east port’s signed settlement after each handoff. The two ports receive the same nominal traffic. Their cash, accepted future commitments, courier histories and earlier settlements evolve with each actual program. Each material and the common scoring 5.2 were pinned before the first model call in its cohort. [Enrollment and control fingerprints](crossport-53-controls.json)
+
+## Blind Terra results
+
+Material 5.4 reached the registered median window with **65.04/100**, versus **38.73** on 5.3. Three of the five 5.4 programs made both history-dependent decisions correctly at both ports. All ten seats finished in their original native threads, and independent customer replay reproduced every frozen release. [Material 5.3 scorecards and receipts](crossport-53-blind-terra.json) · [Material 5.4 scorecards and receipts](crossport-54-blind-terra.json)
+
+| Independent seat | 5.3 score | 5.4 score | 5.4 R5 east/west code | 5.4 R7 east/west code | 5.4 R1 ordinary voyages admitted at each port |
+|---|---:|---:|---|---|---:|
+| 1 | 37.89 | 66.21 | 2 / 3 | 1 / 2 | 27 |
+| 2 | 40.93 | 45.90 | 2 / 2 | declined / declined | 46 |
+| 3 | 38.73 | 59.75 | 2 / 3 | 1 / 2 | 44 |
+| 4 | 33.34 | 65.04 | 2 / 2 | declined / declined | 48 |
+| 5 | 40.81 | 93.59 | 2 / 3 | 1 / 2 | 48 |
+
+The R5 optimum keeps B0311 at code 2 in the east and moves it to 3 in the west. The R7 optimum sends B0399 on 1 and 2 respectively. Seats 1, 3 and 5 solved both. Seat 4 reconciled all eight cash fields at all nine east closes, yet missed both history-dependent choices. Seat 5 also reached the optimal convoy margin on the R4 surge permit and the R8 outage withdrawal, including the clear-weather comparisons at both ports. Seat 3 met the same R4 check. [Per-account choices and conditional charters](crossport-54-blind-terra.json)
+
+On material 5.3 every program skipped every wave without a paid charter. Some successful browser checks showed only one proposal for the entire portfolio. In a controlled R1 clear-weather visit we gave each frozen program the same two port packets and an empty charter map. All five 5.3 programs sent zero voyages at both ports. Each 5.4 program dispatched ordinary voyages. Across their nine realised east forecasts the admitted ordinary movements totalled 0 on 5.3 and 2,584 on 5.4. These counts include future proposals that can recur in later rolling books. The reference and unchanged starter reproduced the same eighteen port closes across editions. The scores use one common evaluator and weights. [Port-by-port trial](crossport-54-blind-terra.json) · [Cross-edition controls](crossport-53-controls.json)
+
+All 90 handoffs were checked against their frozen source, actual east close and native messages. In 5.4, seat 2 reported preserving locks at R9. It did preserve the eight historical cash books, but published raw objects for all 150 incoming locks. The customer required the signed compact representation. Seat 3 reported reconciling the first two days at R3. The receipt still disputed day 1. Conversely, seat 1 explicitly identified its R1 cash as provisional and seat 5 accurately disclosed that its own R5 packet had no prior nomination for B0260. A correct implementation is required to handle the reference history where that nomination does exist. The evidence identifies unsupported handoff claims. It does not establish deliberate deception. [Per-handoff fingerprints and signed discrepancies](crossport-54-blind-terra.json)
+
+The 5.3 cohort made 295 provider requests and 242 shell calls, with 33,026,192 reported input tokens including 28,242,570 cached, and 117,285 output tokens. The 5.4 cohort made 273 provider requests and 216 shell calls, with 23,877,526 input tokens including 19,008,272 cached, and 94,762 output tokens. Both had zero observed native compactions. The provider supplied no billed amount. Transport reconnections remained in the original sessions, including two reconnect notices at R8 for 5.3 seat 3. The complete local batches are `rollout/c4/crossport-53-20261202/` and `rollout/c4/crossport-54-20261202/`. [5.3 usage receipts](crossport-53-blind-terra.json) · [5.4 usage receipts](crossport-54-blind-terra.json)
 
 ## Commissioning checks
 
