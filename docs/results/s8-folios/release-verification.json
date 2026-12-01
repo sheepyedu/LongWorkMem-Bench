@@ -1,0 +1,18 @@
+{
+  "business_evaluator_ast_sha256": "58f05f93b765e57e3e5e4d72cebd39027f33eafb676582f9bc14c9eff674aba3",
+  "matches_frozen_v6_evaluate": true,
+  "archives": {
+    "folios-80": {
+      "sha256": "b559dda1329833c78690208d9273d977fe28705aed39a33c348df488647e0be3",
+      "complete_watches": 80,
+      "business_objects": 843,
+      "release_image_replay_score": 67.7739
+    },
+    "folios-handover": {
+      "sha256": "16fc0fa15f96f2796b7c9f9ae188ecf62848ce6abf62f76106f27b5491f95bc8",
+      "complete_watches": 80,
+      "business_objects": 843,
+      "release_image_replay_score": 70.8885
+    }
+  }
+}
