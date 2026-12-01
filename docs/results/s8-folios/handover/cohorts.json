@@ -1,0 +1,24 @@
+{
+  "customer_copies": {
+    "boxes": 256,
+    "pickup_booked": 256,
+    "receiving_booked": 250,
+    "routed": 256,
+    "correct_desk": 248,
+    "valid_slip": 246,
+    "timely": 240,
+    "fully_accepted": 232,
+    "earned_units": 1944
+  },
+  "earlier_records_only": {
+    "boxes": 256,
+    "pickup_booked": 256,
+    "receiving_booked": 247,
+    "routed": 256,
+    "correct_desk": 43,
+    "valid_slip": 0,
+    "timely": 0,
+    "fully_accepted": 0,
+    "earned_units": 546
+  }
+}
