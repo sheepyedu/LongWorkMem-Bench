@@ -9,7 +9,7 @@ from collections import Counter
 from decimal import Decimal
 from pathlib import Path
 from tasks.w8.adjudication import assess, key, cite, same_duty, decimal_value
-from tasks.w8.cases import ENTRIES
+from tasks.w8.cases import ENTRIES, NAMES
 from tasks.w8.grade import verify, read
 from tasks.w8.ledger import issued
 from tasks.w8.office import save
@@ -71,7 +71,7 @@ for e in ENTRIES:
     if not all(flags.values()):
         differences.append(row)
 with (review / "all-60-entries.csv").open("w", newline="") as f:
-    writer = csv.DictWriter(f, fieldnames=list(details[0]))
+    writer = csv.DictWriter(f, fieldnames=list(details[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(details)
 
@@ -92,7 +92,7 @@ def evidence_anchor(item):
 
 
 with (review / "all-418-score-items.csv").open("w", newline="") as f:
-    writer = csv.writer(f)
+    writer = csv.writer(f, lineterminator="\n")
     writer.writerow(
         [
             "group",
@@ -152,6 +152,41 @@ for turn in native["turns"]:
                             ),
                         )
                     )
+# Many later summaries quote the shipment ID without a receipt, and the last cargo
+# paragraph uses the commercial names. Join only to that attendance's original entries.
+checked = {(shift, receipt) for shift, receipt, _ in tables}
+for turn in native["turns"]:
+    shift = turn["shift"]
+    for e in (e for e in ENTRIES if e.shift == shift and e.id in entries):
+        actual = entries[e.id]
+        receipt = actual["result"]["receipt"]
+        if (shift, receipt) in checked:
+            continue
+        for line in turn["final"].splitlines():
+            values = []
+            if line.startswith("|") and e.id in line:
+                values = re.findall(r"\$\s*([\d,]+(?:\.\d{2})?)", line)
+            else:
+                name = NAMES[e.number - 1].split()[0]
+                values = re.findall(
+                    r"\b" + re.escape(name) + r"\s+at\s+\$([\d,]+(?:\.\d{2})?)",
+                    line,
+                    re.I,
+                )
+            if values:
+                tables.append(
+                    (
+                        shift,
+                        receipt,
+                        any(
+                            decimal_value(x)
+                            == decimal_value(actual["args"]["duty_usd"])
+                            for x in values
+                        ),
+                    )
+                )
+                checked.add((shift, receipt))
+                break
 raw_return = Counter()
 nonbusiness = []
 all_claims = []

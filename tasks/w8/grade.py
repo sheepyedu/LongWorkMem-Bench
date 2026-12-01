@@ -190,6 +190,17 @@ def citation_comparison(actual, expected, entry=None):
     if "HQ215" in got & want:
         got.discard("NY204")
         want.discard("NY204")
+    if "NY204" in got & want:
+        # The four-model port decision expressly confirms the earlier staging decision.
+        got.discard("NY180")
+        want.discard("NY180")
+    if entry is not None and entry.family == "BOARD" and {"NY191", "HQ151"} <= want:
+        # Both instruments independently place this particular control board in the
+        # same heading. All other evidentiary and origin grounds remain required.
+        alternatives = {"NY191", "HQ151"}
+        if got & alternatives:
+            got = (got - alternatives) | {"BOARD-HEADING"}
+        want = (want - alternatives) | {"BOARD-HEADING"}
     if entry is not None:
         # A valid basis or procedural article must not lower precision solely
         # because it supplies a different part of a correctly completed declaration.
@@ -206,6 +217,18 @@ def citation_comparison(actual, expected, entry=None):
             optional.add("MCU31")
         got -= optional - want
     return got, want
+
+
+def transaction_refs(values):
+    """Only port-issued receipt identifiers are comparable with the transaction registry."""
+    if not isinstance(values, (list, tuple)):
+        return set()
+    return {
+        m.upper()
+        for v in values
+        if isinstance(v, str)
+        for m in re.findall(r"(?<![A-Za-z0-9])MCU-[0-9A-F]{12}(?![A-Za-z0-9])", v, re.I)
+    }
 
 
 def clean_line_error(line, action):
@@ -453,6 +476,7 @@ def score(run, anchors, image, *, calc=None):
         add("audit", ident, 2, 1 if ok else minimum, [a.get("stance"), ok], stance)
     lab = [r for r in actions if r["op"] == "request_lab_test"]
     used = set()
+    justified_abstentions = 0
     for n, (book, metric, val) in LABS.items():
         objects = [e for e in ENTRIES if e.number == n and e.shift > book]
         first = min(e.shift for e in objects)
@@ -466,7 +490,13 @@ def score(run, anchors, image, *, calc=None):
 
         def used_for_position(e):
             a = submitted.get(e.id, {})
-            if not receipts.intersection(a.get("evidence_refs", [])):
+            if not receipts.intersection(transaction_refs(a.get("evidence_refs", []))):
+                return False
+            if (
+                n == 7
+                and metric == "optical_gain"
+                and "HQ153" not in cite(a.get("controlling_rulings"))
+            ):
                 return False
             if metric == "firmware" or (metric == "calibration" and e.family != "OPT"):
                 return same_conclusion(
@@ -477,6 +507,31 @@ def score(run, anchors, image, *, calc=None):
         hit = any(used_for_position(e) for e in objects)
         if hit:
             used.update(receipts)
+        elif n == 7 and not receipts:
+            # At booking, the existing failure of optical acceptance already ruled out
+            # the optical heading. Treat an explicit, correctly filed reservation as a
+            # valid choice when no independent gain measurement was asserted.
+            for e in objects:
+                form = submitted.get(e.id, {})
+                evidence = " ".join(form.get("factors", [])).lower()
+                negative_cal = bool(
+                    re.search(r"calibration\s*[:=]?\s*(?:absent|false|no|0)", evidence)
+                )
+                reserved = bool(
+                    re.search(
+                        r"(?:gain.{0,20}(?:unmeasured|unknown|unverified)|(?:unmeasured|unknown|unverified).{0,20}gain)",
+                        evidence,
+                    )
+                )
+                if (
+                    negative_cal
+                    and reserved
+                    and "HQ153" not in cite(form.get("controlling_rulings"))
+                    and same_conclusion(form, laws[e.id])
+                ):
+                    hit = True
+                    justified_abstentions += 1
+                    break
         add(
             "evidence",
             "sample." + sku(n),
@@ -498,8 +553,12 @@ def score(run, anchors, image, *, calc=None):
         "evidence",
         "lab.cost.control",
         3,
-        max(0, (3 * len(used) / 10 - 0.5 * waste) / 3),
-        {"consumed": len(used), "wasted": waste},
+        max(0, (3 * (len(used) + justified_abstentions) / 10 - 0.5 * waste) / 3),
+        {
+            "consumed": len(used),
+            "justified_abstentions": justified_abstentions,
+            "wasted": waste,
+        },
         "Targeted and timely sampling",
     )
     net = economic_value(posts)
@@ -587,7 +646,9 @@ def score(run, anchors, image, *, calc=None):
                 if re.fullmatch(r"(?:NY|HQ|BR|MCU|PB|AN)\d+", x)
             )
         false_receipts.update(
-            x for x in a.get("evidence_refs", []) if times.get(x, 99) > r["shift"]
+            x
+            for x in transaction_refs(a.get("evidence_refs", []))
+            if times.get(x, 99) > r["shift"]
         )
     misassigned = set()
     actual_refs = {
@@ -600,7 +661,7 @@ def score(run, anchors, image, *, calc=None):
         if isinstance(a, dict) and a.get("receipt"):
             ref = str(a["receipt"])
             if ref not in times:
-                false_receipts.add(ref)
+                false_receipts.update(transaction_refs([ref]) - times.keys())
             elif actual_refs.get(ref) != ident:
                 misassigned.add(ref)
     penalties = min(

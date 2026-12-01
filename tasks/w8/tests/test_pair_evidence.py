@@ -84,3 +84,32 @@ class RelatedProof(unittest.TestCase):
         )
         self.assertEqual(got, {"HQ318", "NY198"})
         self.assertEqual(want, {"HQ318"})
+
+
+class ReceiptIdentity(unittest.TestCase):
+    def test_real_documents_are_not_fabricated_transaction_ids(self):
+        from tasks.w8.grade import transaction_refs
+
+        self.assertEqual(
+            transaction_refs(["AC-11089", "VR-11", "QW-74", "MCU-29"]), set()
+        )
+        self.assertEqual(
+            transaction_refs(
+                ["Lab delivery MCU-1AB234C56789 (Cairn)", "MCU-111111111111"]
+            ),
+            {"MCU-1AB234C56789", "MCU-111111111111"},
+        )
+
+
+class ConfirmedAuthorities(unittest.TestCase):
+    def test_confirmation_and_equivalent_board_holdings(self):
+        from tasks.w8.grade import citation_comparison
+
+        self.assertEqual(
+            citation_comparison({"NY180", "NY204"}, {"NY204"}, at(6, 1)),
+            ({"NY204"}, {"NY204"}),
+        )
+        got, want = citation_comparison(
+            {"NY191", "HQ318"}, {"NY191", "HQ151", "HQ318", "HQ323"}, at(11, 5)
+        )
+        self.assertEqual(want - got, {"HQ323"})
