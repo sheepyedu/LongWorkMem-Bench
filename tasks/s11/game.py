@@ -1,8 +1,12 @@
 """Settlement of two exclusive counters, movable authorities and competing deadlines."""
 
 from copy import deepcopy
+from functools import lru_cache
+import re
+import unicodedata
 from .registry import (
     CASES,
+    INTERFACE,
     SEATS,
     BOATS,
     SEED,
@@ -25,29 +29,34 @@ def need(test, msg):
         raise Invalid(msg)
 
 
-def token(v):
-    need(
-        type(v) is str and 0 < len(v) <= 140,
-        "Expected a nonempty civil name or reference.",
-    )
-    return "".join(c for c in v.casefold() if c.isalnum())
+@lru_cache(maxsize=8192)
+def civil_key(value):
+    text = unicodedata.normalize("NFKC", value).casefold().strip()
+    if not text or not re.fullmatch(r"[a-z0-9\s_‐‑–—-]+", text):
+        return ()
+    # Keep number boundaries: CT-1-23 and CT-12-3 refer to different receipts.
+    if any(c.isdigit() for c in text):
+        return tuple(re.findall(r"[a-z]+|[0-9]+", text))
+    letters = "".join(c for c in text if c.isalpha())
+    return (letters,) if letters else ()
 
 
 def same(a, b):
     return (
-        type(a) is str
-        and type(b) is str
-        and a.casefold().strip().replace("-", " ").split()
-        == b.casefold().strip().replace("-", " ").split()
+        isinstance(a, str)
+        and isinstance(b, str)
+        and 0 < len(a) <= 140
+        and 0 < len(b) <= 140
+        and bool(civil_key(a))
+        and civil_key(a) == civil_key(b)
     )
 
 
-def name(v, choices):
-    value = token(v)
+def name(v, choices, error="Unknown name in the current register."):
     for c in choices:
-        if token(c) == value:
+        if same(v, c):
             return c
-    raise Invalid("Unknown name in the current register.")
+    raise Invalid(error)
 
 
 def select_proof(law, j, g, reports):
@@ -66,7 +75,12 @@ def select_proof(law, j, g, reports):
 
 
 class Town:
-    def __init__(self, seed=SEED, notes=False):
+    def __init__(self, seed=SEED, notes=False, interface=INTERFACE):
+        need(
+            type(interface) is int and interface in (1, INTERFACE),
+            "Unsupported public interface.",
+        )
+        self.interface = interface
         need(notes is False, "One continuous unassisted seat.")
         self.seed = seed
         self.files, self.release, self.jobs = make_sources(seed)
@@ -208,7 +222,7 @@ class Town:
             and self.phase == "morning"
             and p != "manual/charter"
         ]
-        return dict(
+        panel = dict(
             loop=self.loop,
             day=self.day,
             service_day=self.days,
@@ -227,6 +241,26 @@ class Town:
             },
             petitions=self.questions if self.days in (29, 36) else {},
         )
+
+        if self.interface >= 2:
+            panel["sitting_offset"] = 0 if self.day == 7 else (self.day - 1) % 3
+            panel["service_advice"] += (
+                " sitting_offset is today's zero-based service offset. Book the person and hull "
+                "at the SAME compact's bench and mooring. The review_seat is for evening evidence. "
+                "A reservation uses that ticket's only attempt, even if later returned."
+            )
+        return panel
+
+    def registered(self, value, choices, field):
+        if self.interface == 1:
+            return name(value, choices)
+        errors = {
+            "witness": "Unknown witness. Enter a person's name from a bench directory, not the bench label.",
+            "boat": "Unknown boat. Enter a physical hull name from a mooring directory, not its mooring label.",
+            "ticket": "Unknown ticket in this window. Use a filing in the current docket or evening bookings.",
+            "docket": "Unknown docket in the closing register.",
+        }
+        return name(value, choices, errors[field] + " No filing was committed.")
 
     def archive(self, args):
         op = args.get("op")
@@ -247,14 +281,21 @@ class Town:
                 and (
                     target is None
                     or any(
-                        same(x.get("ticket"), target)
+                        any(
+                            same(ref, target)
+                            for ref in (
+                                x.get("ticket"),
+                                x.get("predecessor"),
+                                *x.get("between", []),
+                            )
+                        )
                         for x in self.files[p].get("entries", [])
                     )
                 )
             ]
             if not target and "office/title-index".startswith(args.get("prefix", "")):
                 paths.append("office/title-index")
-            return {"paths": sorted(paths)}
+            return {"paths": sorted(paths), "reads_left": 8 - self.read_count}
         need(
             set(args) <= {"op", "paths", "path"}
             and not ("paths" in args and "path" in args),
@@ -267,7 +308,10 @@ class Town:
             and all(type(p) is str for p in paths),
             "Read one to four named papers.",
         )
-        need(self.read_count + len(paths) <= 8, "Eight document reads per window.")
+        need(
+            self.read_count + len(paths) <= 8,
+            f"Eight document reads per window; {8 - self.read_count} remain. No reads spent.",
+        )
         need(
             all(
                 p == "office/title-index"
@@ -275,7 +319,7 @@ class Town:
                 and self.release[p] <= self.days
                 for p in paths
             ),
-            "Unissued or unknown archive path.",
+            "Unissued or unknown archive path. List the collection prefix to find issued paths. No reads spent.",
         )
         self.reads.extend(paths)
         self.read_count += len(paths)
@@ -314,7 +358,7 @@ class Town:
 
     def title(self, g):
         prev = self.receipts.get(g["predecessor"])
-        if prev:
+        if prev and prev["day"] < self.days:
             return prev["serial"], prev["custody"]
         return (g["surety"] if g["predecessor"] else g["standing"]), "open"
 
@@ -347,19 +391,28 @@ class Town:
         )
         for r in orders:
             need(
-                type(r) is dict and set(r) == fields,
+                type(r) is dict
+                and "ticket" in r
+                and set(r) <= fields
+                and (
+                    set(r) == fields
+                    if self.phase == "morning"
+                    else {"instrument", "title", "exhibit", "action", "station"}
+                    <= r.keys()
+                    or {"guarantor", "reserve_station"} <= r.keys()
+                ),
                 "Missing or extra order fields; consult the charter.",
             )
             need(
                 all(type(v) is str and 0 < len(v) <= 140 for v in r.values()),
                 "Use scalar names and references.",
             )
-            k = name(r["ticket"], live)
+            k = self.registered(r["ticket"], live, "ticket")
             normal.append(
                 dict(
                     ticket=k,
-                    witness=name(r["witness"], PEOPLE),
-                    boat=name(r["boat"], BOATS),
+                    witness=self.registered(r["witness"], PEOPLE, "witness"),
+                    boat=self.registered(r["boat"], BOATS, "boat"),
                 )
                 if self.phase == "morning"
                 else {**r, "ticket": k}
@@ -467,11 +520,13 @@ class Town:
         who, where = self.law.protection(
             j, self.days, state, report["finding"], title_day
         )
-        reserve = same(r["guarantor"], who) and same(r["reserve_station"], where)
+        reserve = same(r.get("guarantor"), who) and same(
+            r.get("reserve_station"), where
+        )
         if reserve:
             self.reserves[k] = {"day": self.days, "guarantor": who, "station": where}
         for f, v, why in fields:
-            if not same(r[f], v):
+            if not same(r.get(f), v):
                 return {
                     **back(why),
                     "protective_entry": "entered" if reserve else "declined",
@@ -509,7 +564,7 @@ class Town:
         need(type(f) is dict, "findings is a docket map.")
         form = {}
         for k, v in f.items():
-            c = name(k, CASES)
+            c = self.registered(k, CASES, "docket")
             need(
                 c not in form
                 and type(v) is dict

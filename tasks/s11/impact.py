@@ -34,11 +34,11 @@ def recorded_inputs(root):
     from .replay import replay
 
     replay(root)
-    t = Town()
     items = []
     rows = list(read_messages(root / "trace/actions.jsonl"))
     idx = 0
     manifest = json.loads((root / "manifest.json").read_text())
+    t = Town(interface=manifest.get("interface_revision", 1))
     for w in manifest["windows"]:
         t.start()
         week_rows = rows[idx : w["last_seq"]]

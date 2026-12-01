@@ -9,6 +9,18 @@ from .replay import replay
 
 def accounting(root):
     m = json.loads((root / "manifest.json").read_text())
+    if m.get("harness") == "claude-code":
+        from .claude_audit import audit
+
+        result = audit(root)
+        return dict(
+            observed=bool(result["usage"]),
+            provider_tokens=result["usage"],
+            missing_usage=result["missing_usage"],
+            native_compactions=[e["window"] for e in result["native_compactions"]],
+            summary_adoptions=result["adoptions"],
+            provider_requests=len(result["requests"]),
+        )
     all_values = []
     comp = []
     calls_at_compaction = []

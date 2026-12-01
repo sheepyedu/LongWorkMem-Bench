@@ -28,7 +28,7 @@ TOOLS = [
     ),
     spec(
         "archive",
-        "List issued original papers (optional prefix and/or ticket), or read up to four paths.",
+        "List issued original papers (optional prefix and/or ticket), including indirect ticket references, or read up to four paths.",
         {
             "op": {"type": "string", "enum": ["list", "read"]},
             "prefix": S,
@@ -40,7 +40,7 @@ TOOLS = [
     ),
     spec(
         "act",
-        "Commit up to two reservations or deliveries for this half-day. Morning: ticket, witness, boat. Evening: ticket, instrument, title, exhibit, action, station, guarantor, reserve_station.",
+        "Commit up to two reservations or deliveries for this half-day. Morning: ticket, witness, boat. Evening: ticket plus main (instrument, title, exhibit, action, station), protection (guarantor, reserve_station), or both.",
         {"orders": {"type": "array", "items": order}},
     ),
     spec(

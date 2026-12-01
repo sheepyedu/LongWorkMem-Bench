@@ -3,7 +3,8 @@
 from collections import defaultdict
 from .world import PEOPLE, SITES, SEED, seeded
 
-EDITION = "grayhaven-contested-authorities-4"
+EDITION = "grayhaven-vested-liens-5"
+INTERFACE = 2
 CASES = ("East-17", "West-17", "North-42", "Belfry-42")
 SEATS = ("Quay", "Reed", "Bell", "Lock", "Crown", "Lamp")
 MOORINGS = ("white", "black", "red", "green", "blue", "gold")
@@ -20,7 +21,7 @@ def clock(w):
 
 
 def make_sources(seed=SEED):
-    rng = seeded(seed, EDITION)
+    rng = seeded(seed, "grayhaven-contested-authorities-4")
     docs = {}
     release = {}
     jobs = []
@@ -170,6 +171,8 @@ def make_sources(seed=SEED):
                     ),
                 )
 
+    sitting_registers = {}
+
     def make_block(number, start, length, mode):
         # Three constrained matching problems. Each has a full calendar but local earliest-deadline
         # tie breaking or greedy resource assignment can eliminate later hearings.
@@ -206,6 +209,7 @@ def make_sources(seed=SEED):
         )
         seats = rng.sample(list(SEATS), 3)
         hulls = rng.sample(list(MOORINGS), 3)
+        sitting_registers[number] = seats, hulls
         # Dockets stay distinct in every planted pair; re-labeling hides template positions.
         order = rng.sample(list(CASES), 4)
         circuit = CIRCUITS[(number // 2 + mode) % 2]
@@ -415,9 +419,11 @@ def make_sources(seed=SEED):
                     **signed(d, issuer),
                 ),
             )
-        origin = rng.choice(earlier)
+        # A later sitting can depend on title history from several cycles ago.
+        origin = rng.choice(earlier[: max(1, len(earlier) // 2)])
         d = max(1, start - rng.randint(4, 13))
-        labels = SEATS if block % 2 else MOORINGS
+        benches, moorings = sitting_registers[block]
+        a, b, c = benches if block % 2 else moorings
         issue(
             d,
             "Clocktower",
@@ -426,9 +432,8 @@ def make_sources(seed=SEED):
                 id=ident("lien"),
                 circuit=current[0]["circuit"],
                 register="benches" if block % 2 else "moorings",
-                exchange=rng.sample(list(labels), 2),
+                assignments={"open": [a, b], "held": [a, c], "passed": [b, c]},
                 predecessor=origin["ticket"],
-                on_custody=("held", "passed")[block % 2],
                 term=[start, min(42, end + (2 if block % 3 else 7))],
                 **signed(d, origin["case"]),
             ),

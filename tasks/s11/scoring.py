@@ -47,7 +47,7 @@ def grade(t):
     if sum(a["maximum"] for a in atoms.values()) != 100:
         raise ValueError("Invalid point schedule")
     return dict(
-        edition="grayhaven-contested-score-4",
+        edition="grayhaven-contested-score-5",
         scores=groups,
         atoms=atoms,
         total=sum(groups.values()),

@@ -56,7 +56,7 @@ def player_block_hashes(events):
                     yield digest([message.get("id"), block])
 
 
-def native_turn(path, meta):
+def native_turn(path, meta, *, catalog=CATALOG):
     events = list(read_lines(path))
     init = [e for e in events if e.get("subtype") == "init"]
     terminal = [e for e in events if e.get("type") == "result"]
@@ -64,8 +64,8 @@ def native_turn(path, meta):
         len(init) == 1
         and init[0]["session_id"] == meta["thread"]
         and init[0]["model"] == meta["model"]
-        and set(init[0]["tools"]) == set(CATALOG)
-        and len(init[0]["tools"]) == len(CATALOG)
+        and set(init[0]["tools"]) == set(catalog)
+        and len(init[0]["tools"]) == len(catalog)
         and [(x["name"], x["status"]) for x in init[0]["mcp_servers"]] == [("table", "connected")],
         f"Unexpected Claude session or capabilities in {path.name}",
     )

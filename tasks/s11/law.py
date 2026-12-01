@@ -82,8 +82,12 @@ class Law:
                     m = v[r["register"]]
                     m[a], m[b] = m[b], m[a]
             for _, r in self.active("liens", d):
-                if r["circuit"] == circuit and self.triggered(r, d):
-                    a, b = r["exchange"]
+                if r["circuit"] == circuit:
+                    receipt = self.titles.get(r["predecessor"])
+                    status = (
+                        receipt["custody"] if receipt and receipt["day"] < d else "open"
+                    )
+                    a, b = r["assignments"][status]
                     m = v[r["register"]]
                     m[a], m[b] = m[b], m[a]
             self.boards[key] = v

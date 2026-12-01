@@ -258,6 +258,7 @@ class ContestedTests(unittest.TestCase):
                 seed=SEED,
                 notes=False,
                 first_native_window=1,
+                interface_revision=t.interface,
                 status="complete",
                 windows=ws,
             )
@@ -265,7 +266,11 @@ class ContestedTests(unittest.TestCase):
             path.write_text(json.dumps(m))
             journal = tr / "actions.jsonl"
             journal.write_text("".join(json.dumps(o) + "\n" for o in calls))
-            self.assertEqual(replay(dst)[1]["total"], 100)
+            frozen = replay(dst)[1]
+            self.assertEqual(frozen["total"], 100)
+            from tasks.s11.verify_entries import verify
+
+            self.assertEqual(verify(dst, m, calls, frozen)["checked"], 276)
             for mod in (
                 {"windows": ws[:-1]},
                 {"status": "error"},

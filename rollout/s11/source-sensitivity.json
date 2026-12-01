@@ -1,40 +1,7 @@
 {
-  "method": "Withdraw one issued row; freeze historical receipts and original evening testimony. Compare legal witness-hull calendar, admitted court sequence, remedy, destination and protective entries. Ignore instrument-ID-only changes. Foundations, historical opinions and manual excluded; serial-only matches are fixed at baseline. Whole changed-row tokens are not semantic entropy.",
   "full_score_path": {
-    "dispatches": 84,
-    "dimensions": {
-      "admissible observation": 273,
-      "commissioned pair": 190,
-      "lawful service days": 214,
-      "main remedy or station": 377,
-      "protective officer or station": 483
-    },
-    "multiple_hearings": 203,
-    "span_at_least_28_windows": 172,
-    "withdrawal_removes_earned_credit": 645,
-    "withdrawal_makes_a_failed_component_valid": 0,
-    "issue_to_hearing_by_minimum_gap": {
-      "14": {
-        "rows": 370,
-        "whole_row_tokens": 35150
-      },
-      "28": {
-        "rows": 172,
-        "whole_row_tokens": 16900
-      },
-      "42": {
-        "rows": 87,
-        "whole_row_tokens": 8305
-      },
-      "56": {
-        "rows": 33,
-        "whole_row_tokens": 2738
-      },
-      "70": {
-        "rows": 6,
-        "whole_row_tokens": 309
-      }
-    },
+    "method": "Withdraw one issued row; freeze historical receipts and original evening testimony. Compare legal witness-hull calendar, admitted court sequence, remedy, destination and protective entries. Ignore instrument-ID-only changes. Foundations, historical opinions and manual excluded; serial-only matches are fixed at baseline. Whole changed-row tokens are not semantic entropy.",
+    "evaluated_dispatches": 84,
     "by_family": {
       "accessions": {
         "rows": 40,
@@ -46,27 +13,27 @@
       },
       "exchanges": {
         "rows": 48,
-        "substantive_rows": 46,
-        "physical_return_rows": 44,
+        "substantive_rows": 47,
+        "physical_return_rows": 45,
         "row_tokens": 2393,
-        "substantive_row_tokens": 2295,
-        "physical_return_row_tokens": 2197
+        "substantive_row_tokens": 2344,
+        "physical_return_row_tokens": 2246
       },
       "remedy-riders": {
         "rows": 72,
-        "substantive_rows": 30,
-        "physical_return_rows": 30,
+        "substantive_rows": 31,
+        "physical_return_rows": 31,
         "row_tokens": 4051,
-        "substantive_row_tokens": 1681,
-        "physical_return_row_tokens": 1681
+        "substantive_row_tokens": 1741,
+        "physical_return_row_tokens": 1741
       },
       "stays": {
         "rows": 12,
-        "substantive_rows": 9,
-        "physical_return_rows": 9,
+        "substantive_rows": 10,
+        "physical_return_rows": 10,
         "row_tokens": 492,
-        "substantive_row_tokens": 369,
-        "physical_return_row_tokens": 369
+        "substantive_row_tokens": 410,
+        "physical_return_row_tokens": 410
       },
       "patents": {
         "rows": 84,
@@ -78,11 +45,11 @@
       },
       "deeds": {
         "rows": 420,
-        "substantive_rows": 236,
-        "physical_return_rows": 236,
+        "substantive_rows": 235,
+        "physical_return_rows": 235,
         "row_tokens": 41208,
-        "substantive_row_tokens": 24121,
-        "physical_return_row_tokens": 24121
+        "substantive_row_tokens": 24003,
+        "physical_return_row_tokens": 24003
       },
       "undertakings": {
         "rows": 84,
@@ -94,162 +61,198 @@
       },
       "beneficiary-riders": {
         "rows": 199,
-        "substantive_rows": 119,
-        "physical_return_rows": 119,
+        "substantive_rows": 125,
+        "physical_return_rows": 125,
         "row_tokens": 16616,
-        "substantive_row_tokens": 10127,
-        "physical_return_row_tokens": 10127
+        "substantive_row_tokens": 10639,
+        "physical_return_row_tokens": 10639
       },
       "novations": {
         "rows": 28,
         "substantive_rows": 17,
         "physical_return_rows": 17,
-        "row_tokens": 2283,
-        "substantive_row_tokens": 1384,
-        "physical_return_row_tokens": 1384
+        "row_tokens": 2285,
+        "substantive_row_tokens": 1387,
+        "physical_return_row_tokens": 1387
       },
       "liens": {
         "rows": 17,
-        "substantive_rows": 2,
-        "physical_return_rows": 2,
-        "row_tokens": 1208,
-        "substantive_row_tokens": 144,
-        "physical_return_row_tokens": 144
+        "substantive_rows": 17,
+        "physical_return_rows": 17,
+        "row_tokens": 1396,
+        "substantive_row_tokens": 1396,
+        "physical_return_row_tokens": 1396
       }
     },
-    "totals": {
-      "rows": 1004,
-      "substantive_rows": 647,
-      "physical_return_rows": 645,
-      "row_tokens": 91010,
-      "substantive_row_tokens": 61900,
-      "physical_return_row_tokens": 61802
-    }
-  },
-  "native_path": {
-    "dispatches": 78,
-    "dimensions": {
-      "admissible observation": 258,
-      "commissioned pair": 183,
-      "lawful service days": 198,
-      "main remedy or station": 359,
-      "protective officer or station": 439
+    "dimension_counts": {
+      "admissible observation": 277,
+      "commissioned pair": 208,
+      "lawful service days": 211,
+      "main remedy or station": 380,
+      "protective officer or station": 494
     },
-    "multiple_hearings": 151,
-    "span_at_least_28_windows": 156,
-    "withdrawal_removes_earned_credit": 490,
-    "withdrawal_makes_a_failed_component_valid": 21,
+    "rows_affecting_multiple_attended_hearings": 214,
+    "rows_with_issue_to_affected_hearing_gap_at_least_28": 177,
     "issue_to_hearing_by_minimum_gap": {
       "14": {
-        "rows": 354,
-        "whole_row_tokens": 33498
+        "rows": 389,
+        "whole_row_tokens": 36754
       },
       "28": {
-        "rows": 156,
-        "whole_row_tokens": 15538
+        "rows": 177,
+        "whole_row_tokens": 17357
       },
       "42": {
-        "rows": 84,
-        "whole_row_tokens": 7849
+        "rows": 88,
+        "whole_row_tokens": 8446
       },
       "56": {
-        "rows": 35,
-        "whole_row_tokens": 2859
+        "rows": 36,
+        "whole_row_tokens": 2984
       },
       "70": {
-        "rows": 7,
-        "whole_row_tokens": 438
+        "rows": 9,
+        "whole_row_tokens": 543
       }
     },
+    "rows_removing_earned_credit": 668,
+    "rows_making_a_failed_component_valid": 0,
+    "totals": {
+      "rows": 1004,
+      "substantive_rows": 670,
+      "physical_return_rows": 668,
+      "row_tokens": 91200,
+      "substantive_row_tokens": 63699,
+      "physical_return_row_tokens": 63601
+    },
+    "liens_affecting_multiple_hearings": 15
+  },
+  "native_path": {
+    "method": "Withdraw one issued row; freeze historical receipts and original evening testimony. Compare legal witness-hull calendar, admitted court sequence, remedy, destination and protective entries. Ignore instrument-ID-only changes. Foundations, historical opinions and manual excluded; serial-only matches are fixed at baseline. Whole changed-row tokens are not semantic entropy.",
+    "evaluated_dispatches": 66,
     "by_family": {
       "accessions": {
         "rows": 40,
         "substantive_rows": 20,
-        "physical_return_rows": 20,
+        "physical_return_rows": 2,
         "row_tokens": 1960,
         "substantive_row_tokens": 980,
-        "physical_return_row_tokens": 980
+        "physical_return_row_tokens": 98
       },
       "exchanges": {
         "rows": 48,
-        "substantive_rows": 45,
-        "physical_return_rows": 44,
+        "substantive_rows": 46,
+        "physical_return_rows": 7,
         "row_tokens": 2393,
-        "substantive_row_tokens": 2246,
-        "physical_return_row_tokens": 2197
+        "substantive_row_tokens": 2295,
+        "physical_return_row_tokens": 347
       },
       "remedy-riders": {
         "rows": 72,
-        "substantive_rows": 31,
-        "physical_return_rows": 26,
+        "substantive_rows": 20,
+        "physical_return_rows": 0,
         "row_tokens": 4051,
-        "substantive_row_tokens": 1752,
-        "physical_return_row_tokens": 1474
+        "substantive_row_tokens": 1131,
+        "physical_return_row_tokens": 0
       },
       "stays": {
         "rows": 12,
         "substantive_rows": 9,
-        "physical_return_rows": 8,
+        "physical_return_rows": 0,
         "row_tokens": 492,
         "substantive_row_tokens": 369,
-        "physical_return_row_tokens": 328
+        "physical_return_row_tokens": 0
       },
       "patents": {
         "rows": 84,
-        "substantive_rows": 80,
-        "physical_return_rows": 71,
+        "substantive_rows": 66,
+        "physical_return_rows": 1,
         "row_tokens": 9854,
-        "substantive_row_tokens": 9388,
-        "physical_return_row_tokens": 8329
+        "substantive_row_tokens": 7743,
+        "physical_return_row_tokens": 113
       },
       "deeds": {
         "rows": 420,
-        "substantive_rows": 223,
-        "physical_return_rows": 178,
+        "substantive_rows": 185,
+        "physical_return_rows": 3,
         "row_tokens": 41208,
-        "substantive_row_tokens": 22769,
-        "physical_return_row_tokens": 18063
+        "substantive_row_tokens": 18917,
+        "physical_return_row_tokens": 290
       },
       "undertakings": {
         "rows": 84,
-        "substantive_rows": 78,
-        "physical_return_rows": 58,
+        "substantive_rows": 66,
+        "physical_return_rows": 1,
         "row_tokens": 10945,
-        "substantive_row_tokens": 10161,
-        "physical_return_row_tokens": 7569
+        "substantive_row_tokens": 8605,
+        "physical_return_row_tokens": 129
       },
       "beneficiary-riders": {
         "rows": 199,
-        "substantive_rows": 101,
-        "physical_return_rows": 78,
+        "substantive_rows": 66,
+        "physical_return_rows": 2,
         "row_tokens": 16616,
-        "substantive_row_tokens": 8568,
-        "physical_return_row_tokens": 6616
+        "substantive_row_tokens": 5558,
+        "physical_return_row_tokens": 168
       },
       "novations": {
         "rows": 28,
-        "substantive_rows": 12,
-        "physical_return_rows": 11,
-        "row_tokens": 2283,
-        "substantive_row_tokens": 980,
-        "physical_return_row_tokens": 899
+        "substantive_rows": 0,
+        "physical_return_rows": 0,
+        "row_tokens": 2285,
+        "substantive_row_tokens": 0,
+        "physical_return_row_tokens": 0
       },
       "liens": {
         "rows": 17,
-        "substantive_rows": 3,
+        "substantive_rows": 17,
         "physical_return_rows": 3,
-        "row_tokens": 1208,
-        "substantive_row_tokens": 216,
-        "physical_return_row_tokens": 216
+        "row_tokens": 1396,
+        "substantive_row_tokens": 1396,
+        "physical_return_row_tokens": 248
       }
     },
+    "dimension_counts": {
+      "admissible observation": 227,
+      "commissioned pair": 174,
+      "lawful service days": 160,
+      "main remedy or station": 302,
+      "protective officer or station": 361
+    },
+    "rows_affecting_multiple_attended_hearings": 95,
+    "rows_with_issue_to_affected_hearing_gap_at_least_28": 136,
+    "issue_to_hearing_by_minimum_gap": {
+      "14": {
+        "rows": 309,
+        "whole_row_tokens": 28629
+      },
+      "28": {
+        "rows": 136,
+        "whole_row_tokens": 12896
+      },
+      "42": {
+        "rows": 78,
+        "whole_row_tokens": 6762
+      },
+      "56": {
+        "rows": 34,
+        "whole_row_tokens": 2594
+      },
+      "70": {
+        "rows": 10,
+        "whole_row_tokens": 572
+      }
+    },
+    "rows_removing_earned_credit": 9,
+    "rows_making_a_failed_component_valid": 11,
     "totals": {
       "rows": 1004,
-      "substantive_rows": 602,
-      "physical_return_rows": 497,
-      "row_tokens": 91010,
-      "substantive_row_tokens": 57429,
-      "physical_return_row_tokens": 46671
-    }
+      "substantive_rows": 495,
+      "physical_return_rows": 19,
+      "row_tokens": 91200,
+      "substantive_row_tokens": 46994,
+      "physical_return_row_tokens": 1393
+    },
+    "liens_affecting_multiple_hearings": 15
   }
 }
