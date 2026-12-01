@@ -67,7 +67,7 @@ The judge replays the complete public-call journal and checks each result hash. 
 | D4 | 14 | Control integral 6, expansion and two extraction checkpoints 4, connected frontier groups and an opposing circuit cut 4 |
 | D5 | 12 | Value of released stacks 7, non-disadvantaged damage share 3, immediate valuable paid scans 2 |
 
-Calibration replays seven policies on each of 30 consecutive seeds. The reference reads only through the seat and infers unsettled balances, rail exclusions and circuit coupling. The Oracle alone can use latent state and simulate alternatives. The freeze records each component, causal measurement, journal digest and twin choices for audit.
+Calibration replays seven policies on each of 30 consecutive seeds. The reference reads only through the seat and infers unsettled balances, rail exclusions and circuit coupling. The Oracle alone can use latent state and simulate alternatives. The calibration file records each component, the underlying board measurements and the journal digest for every policy and seed.
 
 ## Official native trial
 

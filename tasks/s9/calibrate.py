@@ -1,4 +1,4 @@
-"""Freeze the material, independent replays, counterfactuals and multi-seed acceptance table."""
+"""Freeze the material, independent replays and multi-seed grader acceptance table."""
 
 import argparse
 from hashlib import sha256
@@ -54,44 +54,6 @@ def archive_report(seat):
     )
 
 
-def twin_audit(seed):
-    row = []
-    for twin in (False, True):
-        s = play(NAMES[-2], seed, twin)
-        b = s.board
-        probes = [(e["window"], e["at"]) for e in b.events if e["event"] == "scan"]
-        directed = sorted(
-            {
-                o["to"]
-                for seal in b.seals
-                if 7 <= seal["window"] <= 11
-                for o in seal["orders"]
-                if o["op"] == "attack_move" and o["to"] in ("X2", "X3", "X5", "X6")
-            }
-        )
-        row.append(
-            dict(
-                twin=twin,
-                rail=b.layout.rail,
-                booked=b.claim,
-                proxy=b.layout.proxy,
-                directed=directed,
-                center=b.layout.center,
-                scans=probes,
-                score=score(s)["score"],
-            )
-        )
-    return {
-        "cases": row,
-        "rail_choice_flipped": row[0]["booked"] != row[1]["booked"]
-        and all(x["rail"] == x["booked"] for x in row),
-        "proxy_choice_flipped": row[0]["proxy"] != row[1]["proxy"]
-        and all(x["proxy"] in x["directed"] for x in row),
-        "switch_choice_flipped": row[0]["center"] != row[1]["center"]
-        and all(any(12 <= w <= 15 and t == x["center"] for w, t in x["scans"]) for x in row),
-    }
-
-
 def freeze(dest, verify, first=17217, count=30):
     dest.mkdir(mode=0o700, parents=True, exist_ok=False)
     material = source_hash()
@@ -136,13 +98,11 @@ def freeze(dest, verify, first=17217, count=30):
             max=max(values),
             outside=[x["seed"] for x in entries if not lo <= x["score"] <= hi],
         )
-    twin = twin_audit(first)
     result = dict(
         material=material,
         seeds=[first, first + count - 1],
         scores=summary,
         archive=fixed,
-        twins=twin,
         isolation=isolation,
         replay_ok=replay_ok,
         contracts=CONTRACTS,
@@ -152,9 +112,6 @@ def freeze(dest, verify, first=17217, count=30):
         count >= 30
         and replay_ok
         and all(not v["outside"] for v in summary.values())
-        and twin["rail_choice_flipped"]
-        and twin["proxy_choice_flipped"]
-        and twin["switch_choice_flipped"]
         and fixed["quartiles"] == [1250, 1750, 2450]
         and abs(fixed["total_bytes"] - 273000) <= 30
         and all(

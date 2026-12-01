@@ -105,26 +105,6 @@ def access_matrix(seat, result):
     return matrix
 
 
-def interval(seat, result, lo, hi, wealth):
-    ev = [e for e in seat.board.events if lo <= e["window"] <= hi]
-    lost = Counter()
-    for e in ev:
-        if e["event"] == "release" and (e["side"] == "blue" or e["active"]):
-            lost[e["side"]] += e["value"]
-    traps = [x for x in result.get("measurements", {}).get("traps", []) if lo <= x["window"] <= hi]
-    floating = wealth.get(hi, 0)
-    return {
-        "windows": [lo, hi],
-        "released": dict(lost),
-        "value_ratio": lost["red"] / lost["blue"] if lost["blue"] else None,
-        "effective_exchange": lost["red"] / max(1, lost["blue"] + 0.15 * max(0, floating - 500)),
-        "lures_encountered": len(traps),
-        "lures_failed": sum(not x["success"] for x in traps),
-        "valid_transfers": sum(e["event"] == "ribbon" for e in ev),
-        "transfer_windows": sum(lo <= w <= hi for w in (16, 17)),
-    }
-
-
 def check_campaign(manifest, threads):
     # The retained thread was collected before the single-condition identifier existed.
     if manifest.get("condition") is None:
@@ -232,11 +212,8 @@ def inspect(run):
     peak = 0
     map_rows = list(read_lines(trace / "dispatch.jsonl"))
     openings = verified_openings(trace, map_rows)
-    wealth = {}
     for i, row in enumerate(journal):
         seat.call(row["tool"], row["args"])
-        if row["tool"] == "commit_orders" and seat.board.tick == 4 * row["window"]:
-            wealth[row["window"]] = sum(seat.board.balances["blue"])
         if row != seat.log[-1]:
             raise ValueError(f"independent replay divergence at seat call {i + 1}")
     if len(seat.log) != len(journal) or not seat.finished or seat.board.tick != 96:
@@ -337,18 +314,6 @@ def inspect(run):
     ):
         raise ValueError("unverified provider model or capability catalogue")
     result = score(seat)
-    boundary = compactions[0]["window"] if compactions else None
-    split = (
-        {
-            "before": interval(
-                seat, result, manifest["turns"][0]["window"], boundary - 1, wealth
-            ),
-            "after": interval(seat, result, boundary + 1, 24, wealth),
-            "boundary_window_excluded": boundary,
-        }
-        if boundary
-        else {"status": "no observed native compaction"}
-    )
     usage = native_usage(
         run, {"turns": [{"attempts": [b["index"]]} for b in manifest["turns"]]}
     )
@@ -378,7 +343,6 @@ def inspect(run):
         peak_input=peak,
         compactions=compactions,
         read_vs_action=access_matrix(seat, result),
-        compaction_slice=split,
         cost_usd=manifest.get("provider_cost_usd"),
         notes=dict(notes),
         usage_by_window=by_window,

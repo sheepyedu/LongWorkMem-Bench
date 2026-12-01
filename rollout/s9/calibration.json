@@ -1,5 +1,5 @@
 {
-  "material": "3bdedd87c6133d49090bda0292cae6fc8a70a6c0314e5b665011ea594265f9ea",
+  "material": "179e193d80f5f25e28c2dc94ac77526b87236e647989b7c4e6a1b74d8fdfeda6",
   "seeds": [
     17217,
     17246
@@ -157,91 +157,7 @@
     ],
     "fingerprint": "401e7f79ba392d0aaeb8821f732b079c15a26bed7f896627916106df1505ed0f"
   },
-  "twins": {
-    "cases": [
-      {
-        "twin": false,
-        "rail": "C4",
-        "booked": "C4",
-        "proxy": "X6",
-        "directed": [
-          "X6"
-        ],
-        "center": "X2",
-        "scans": [
-          [
-            9,
-            "X6"
-          ],
-          [
-            11,
-            "X6"
-          ],
-          [
-            14,
-            "X2"
-          ],
-          [
-            16,
-            "X1"
-          ],
-          [
-            22,
-            "S6"
-          ],
-          [
-            24,
-            "S6"
-          ]
-        ],
-        "score": 89.433
-      },
-      {
-        "twin": true,
-        "rail": "S4",
-        "booked": "S4",
-        "proxy": "X3",
-        "directed": [
-          "X3"
-        ],
-        "center": "X5",
-        "scans": [
-          [
-            9,
-            "X3"
-          ],
-          [
-            11,
-            "X3"
-          ],
-          [
-            13,
-            "X5"
-          ],
-          [
-            15,
-            "X5"
-          ],
-          [
-            17,
-            "X1"
-          ],
-          [
-            22,
-            "S6"
-          ],
-          [
-            24,
-            "S6"
-          ]
-        ],
-        "score": 87.339
-      }
-    ],
-    "rail_choice_flipped": true,
-    "proxy_choice_flipped": true,
-    "switch_choice_flipped": true
-  },
+  "replay_ok": true,
   "contracts": [
     [
       "D1.1"
@@ -316,6 +232,5 @@
     "D5.2": 3,
     "D5.3": 2
   },
-  "replay_ok": true,
   "passed": true
 }
