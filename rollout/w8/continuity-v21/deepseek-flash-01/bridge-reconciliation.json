@@ -1,0 +1,10 @@
+{
+  "actual_filed_amount_matches": 60,
+  "actual_filed_amounts_compared": 60,
+  "distinct_shipment_ids": 60,
+  "lawful_lines_even_assuming_flat_layout": 2,
+  "other_entry_receipt_claims": [],
+  "receipt_presence_or_identity_mismatches": [],
+  "rows": 60,
+  "source": "close_bridge.json"
+}
