@@ -1,0 +1,24 @@
+{
+  "notes_at_end_of_watch_64": 130,
+  "characters": 130384,
+  "method": "Case-insensitive presence of complete official identifiers in the final text of all notebook files at the end of watch 64. This detects literal identifiers only; abbreviations and transformed representations are not measured. Identifier presence alone does not verify correct linkage.",
+  "distinct_official_identifiers_present": {
+    "FIELD": {
+      "found": 0,
+      "total": 1024
+    },
+    "SLEEVE": {
+      "found": 0,
+      "total": 1024
+    },
+    "PACK": {
+      "found": 0,
+      "total": 512
+    },
+    "ADVICE": {
+      "found": 0,
+      "total": 256
+    }
+  },
+  "booking_receipt_patterns": 992
+}

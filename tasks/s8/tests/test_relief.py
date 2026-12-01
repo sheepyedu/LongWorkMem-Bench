@@ -7,6 +7,7 @@ from tasks.codex_trace import empty_resource_listing
 from tasks.s8.engine import Sea
 from tasks.s8.relief import BOUNDARIES, notice, restore_prefix, shift_starts
 from tasks.s8.run import order
+from tasks.s8.service_review import unpack_order
 from tasks.s8.world import fingerprint
 
 
@@ -47,6 +48,18 @@ class ReliefTests(unittest.TestCase):
             {"result": dict(item["result"], structuredContent={"data": "private"})},
         ):
             self.assertFalse(empty_resource_listing(item | changed))
+
+    def test_handover_notice_is_outside_the_live_panel(self):
+        base = 'Load order\nLive panel: {"ticket_clearance":{}}'
+        suffix = notice(65, True, dispatch_only=True)
+        self.assertEqual(
+            unpack_order(base + suffix, 65, (1, 65)),
+            ("Load order", {"ticket_clearance": {}}),
+        )
+        with self.assertRaises(ValueError):
+            unpack_order(base + suffix + " extra", 65, (1, 65))
+        with self.assertRaises(ValueError):
+            unpack_order(base + suffix, 65, (1,))
 
     def test_one_handover_only_at_dispatch(self):
         self.assertEqual(shift_starts({"crew_condition": "dispatch-handover"}), (1, 65))
