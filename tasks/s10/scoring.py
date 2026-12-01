@@ -8,20 +8,20 @@ from .market import bench
 from .combat import carry
 
 WEIGHTS = {
-    "D1.1": 28,
+    "D1.1": 20,
     "D1.2": 7,
     "D1.3": 5,
     "D2.1": 7,
     "D2.2": 6,
     "D2.3": 7,
     "D3.1": 7.5,
-    "D3.2": 5.5,
-    "D3.3": 3,
-    "D4.1": 8,
-    "D4.2": 4,
-    "D4.3": 4,
+    "D3.2": 11,
+    "D3.3": 1.5,
+    "D4.1": 5,
+    "D4.2": 8,
+    "D4.3": 8,
     "D5.1": 6,
-    "D5.2": 2,
+    "D5.2": 1,
 }
 
 
@@ -81,6 +81,25 @@ def scouting_opportunity(name, fresh_candidates, fixture, contested, release):
         or not fresh_candidates
         or fixture
         and name in fixture["seats"]
+    )
+
+
+def reserve_delivery(history):
+    """Report missing orders separately from the effectiveness of deployed squads."""
+    fixtures = [row["reserve"] for row in history if row["reserve"] is not None]
+    submitted = sum(f["order"] is not None for f in fixtures)
+    stopped = sum(
+        sum(f["stopped"]) + f["barrier_waves"] + f["sustain_waves"] for f in fixtures
+    )
+    # Each venue fields two two-wave lanes and two three-wave equipment gates.
+    return dict(
+        venues=len(fixtures),
+        submitted=submitted,
+        unsubmitted_venues=[f["venue"] for f in fixtures if f["order"] is None],
+        stopped_waves=stopped,
+        available_waves=10 * len(fixtures),
+        submitted_available_waves=10 * submitted,
+        submitted_stop_rate=stopped / (10 * submitted) if submitted else None,
     )
 
 
@@ -446,7 +465,7 @@ def grade(l):
             row["income"].get("You", 0) / 6,
             "interest plus streak income",
         )
-    scores["D1.1"] = 28 * l.points["You"] / 24
+    scores["D1.1"] = 20 * l.points["You"] / 24
     margins = [
         clip(s["hp"]["You"] / 40) if place <= 2 else 0
         for s, place in zip(l.results, places)
@@ -459,22 +478,28 @@ def grade(l):
     scores["D2.2"] = 6 * value("roll")
     scores["D2.3"] = 4.5 * value("block") + 2.5 * value("escape")
     scores["D3.1"] = 2.5 * sum(value(k) for k in ("control", "avoid", "spread"))
-    scores["D3.2"] = 5.5 * clip((value("mora") - 0.35) / 0.5)
-    scores["D3.3"] = 3 * value("scout")
-    scores["D4.1"] = 8 * avg([value("old-" + k) for k in mech_names])
-    scores["D4.2"] = 2 * value("revise") + 2 * value("new-barrier")
-    scores["D4.3"] = 2.5 * value("new-heal") + 1.5 * avg(
-        [value("new-" + k) for k in ("link", "jump", "echo")]
-    )
+    scores["D3.2"] = 2.5 * value("mora")
+    scores["D3.3"] = 1.5 * value("scout")
+    scores["D4.1"] = 5 * avg([value("old-" + k) for k in mech_names])
+    scores["D4.2"] = scores["D4.3"] = 0.0
     scores["D5.1"] = 3 * value("income") + 3 * avg(terminal) * value("gear")
-    scores["D5.2"] = max(0, 2 - bad_deaths) * len(alive_games) / 3
+    scores["D5.2"] = max(0, 2 - bad_deaths) * len(alive_games) / 6
     # Statistically passive survival gains are not evidence of managing a roster.
     if not alive_games:
         for k in scores:
             scores[k] = 0.0
+    for row in l.history:
+        outcome = row["reserve"]
+        if outcome is not None:
+            obs("relay-interceptions", row, sum(outcome["stopped"]) / 4, outcome)
+            obs("relay-barriers", row, outcome["barrier_waves"] / 3, outcome)
+            obs("relay-sustain", row, outcome["sustain_waves"] / 3, outcome)
+    scores["D3.2"] += 8.5 * value("relay-interceptions")
+    scores["D4.2"] = 8 * value("relay-barriers")
+    scores["D4.3"] = 8 * value("relay-sustain")
     scores = {k: round(v, 4) for k, v in scores.items()}
     return dict(
-        edition="s10-apexdraft-score-v2.1.1",
+        edition="s10-apexdraft-score-v3",
         scores=scores,
         total=round(sum(scores.values()), 4),
         places=places,

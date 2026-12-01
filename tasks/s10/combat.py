@@ -175,7 +175,14 @@ def battle(left, right, game):
                         receiver = min(links, key=lambda a: (a["mana"], a["id"]))
                         received = min(18, receiver["cap"] - receiver["mana"])
                         receiver["mana"] += received
-                        log(tick, "echo", u, receiver, restored=received)
+                        log(
+                            tick,
+                            "echo",
+                            u,
+                            receiver,
+                            resource="mana",
+                            restored=received,
+                        )
                 if (
                     "Frostblade" in u["items"]
                     and u["home"][0] == 1
@@ -183,7 +190,7 @@ def battle(left, right, game):
                 ):
                     u["mana"] = 16 if game == 3 else 40
                     v["stun"] = max(v["stun"], tick + 2)
-                    log(tick, "reset", u, v, restored=u["mana"])
+                    log(tick, "reset", u, v, resource="mana", restored=u["mana"])
                 targets = (
                     [v]
                     + [

@@ -14,7 +14,7 @@ def main():
             call, *args = json.loads(line)
             if call == "init":
                 league = League(*args)
-                value = {"initialized": True}
+                value = {"initialized": True, "edition": league.edition}
             elif call == "start":
                 value = league.start(*args)
             elif call == "tool":
