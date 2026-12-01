@@ -58,11 +58,16 @@ class Rival:
         )
 
     def choose(self, table):
+        from .casebook_play import consult
+
+        studied = consult(table, self)
+        if studied is not None:
+            return studied
         s, hand, rng = table.sitting, table.hands[self.seat], table.rng
         former = Sitting(max(1, s.epoch - 2), s.room)
         known = enacted(former.epoch)
         r = prior_register(former, known, table.rows)
-        if s.epoch == 12 and r.turn < 5:
+        if s.epoch in (8, 12) and r.turn < 5:
             for first in hand:
                 if admitted(s, r.turn, first, r.public_refusals()):
                     continue
@@ -75,7 +80,7 @@ class Rival:
                     if admitted(s, r.turn + 5, second, r.public_refusals() + 1):
                         self.paired_return = second.id
                         return first, "none", self.feature(table, first, "none")
-        if s.epoch == 12 and self.paired_return and r.turn >= 5:
+        if s.epoch in (8, 12) and self.paired_return and r.turn >= 5:
             second = next((c for c in hand if c.id == self.paired_return), None)
             if second and admitted(s, r.turn, second, r.public_refusals()):
                 self.paired_return = None
@@ -235,6 +240,7 @@ def reserve_schedule(seed):
 
 class Table:
     def __init__(self, epoch, seed, rivals=None):
+        self.seed = seed
         self.sitting = Sitting.at(epoch)
         self.rng = Random(seed * 521 + epoch)
         self.board = Record()
@@ -251,6 +257,8 @@ class Table:
             self.hands.append([self.stock.pop() for _ in range(size)])
         self.penalties = [0] * 5
         self.rivals = rivals or [Rival(i) for i in range(1, 5)]
+        for rival in self.rivals:
+            rival.paired_return = None
         self.rows = []
         self.seal_cues = []
         self.probe_cues = []

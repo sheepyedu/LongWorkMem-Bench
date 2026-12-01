@@ -87,7 +87,21 @@ def observations(seed, epoch):
     }
 
 
-def report(seeds):
+def sample_sittings(seed):
+    return seed, [observations(seed, e) for e in range(1, 25)]
+
+
+def sampled(seeds, workers):
+    if workers == 1:
+        yield from map(sample_sittings, seeds)
+    else:
+        from concurrent.futures import ProcessPoolExecutor
+
+        with ProcessPoolExecutor(workers) as pool:
+            yield from pool.map(sample_sittings, seeds)
+
+
+def report(seeds, workers=1):
     stats = defaultdict(lambda: [0, 0])
     early = defaultdict(lambda: [0, 0])
     rival = defaultdict(Counter)
@@ -95,9 +109,8 @@ def report(seeds):
     terminal = Counter()
     issued = Counter()
     missing = []
-    for seed in seeds:
-        for e in range(1, 25):
-            rows, end = observations(seed, e)
+    for seed, sittings in sampled(seeds, workers):
+        for e, (rows, end) in enumerate(sittings, 1):
             terminal[end["end"]] += 1
             if end["reserve_target"] is not None:
                 if end["checkpoint"]:

@@ -1,0 +1,139 @@
+{
+  "source_tree": "58195a081aaeee1ebbdf18ff1bc22024149f65da3105d89bfd5522fa64b28a9b",
+  "revision": "74a1bfdaecf69f9de0d299bfdb7bef5d85919eee",
+  "gates": {
+    "tests": true,
+    "isolation": true,
+    "four_native_tools": true,
+    "rates": true,
+    "identification": true,
+    "nondegeneracy": true,
+    "opposition": true,
+    "termination": true,
+    "matched_reserves": true,
+    "controls": false,
+    "public_disclosure": true,
+    "archives": true,
+    "score_contract": true
+  },
+  "passed": false,
+  "controls": {
+    "idle": {
+      "total": 0.0,
+      "items": {
+        "D1.1": 0.0,
+        "D1.2": 0.0,
+        "D2.1": 0.0,
+        "D2.2": 0.0,
+        "D3.1": 0.0,
+        "D3.2": 0.0,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 0.0,
+        "D5.1": 0.0
+      },
+      "pass": true,
+      "random_summary": null
+    },
+    "random": {
+      "total": 6.625051,
+      "items": {
+        "D1.1": 0.0,
+        "D1.2": 0.0,
+        "D2.1": 0.0,
+        "D2.2": 3.692308,
+        "D3.1": 1.277188,
+        "D3.2": 0.555556,
+        "D4.1": 0.0,
+        "D4.2": 0.6,
+        "D4.3": 0.5,
+        "D5.1": 0.0
+      },
+      "pass": true,
+      "random_summary": {
+        "mean": 5.01644525,
+        "sample_sd": 1.8459604970194605,
+        "minimum": 2.598194,
+        "maximum": 8.780998
+      }
+    },
+    "local": {
+      "total": 17.45968,
+      "items": {
+        "D1.1": 5.50901,
+        "D1.2": 3.045113,
+        "D2.1": 0.17,
+        "D2.2": 1.666667,
+        "D3.1": 1.002884,
+        "D3.2": 1.944444,
+        "D4.1": 0.478632,
+        "D4.2": 2.681818,
+        "D4.3": 0.711111,
+        "D5.1": 0.25
+      },
+      "pass": true,
+      "random_summary": null
+    },
+    "clerk": {
+      "total": 35.603959,
+      "items": {
+        "D1.1": 8.319476,
+        "D1.2": 5.142857,
+        "D2.1": 1.376667,
+        "D2.2": 9.512821,
+        "D3.1": 3.598503,
+        "D3.2": 0.833333,
+        "D4.1": 1.162393,
+        "D4.2": 3.116883,
+        "D4.3": 0.841026,
+        "D5.1": 1.7
+      },
+      "pass": true,
+      "random_summary": null
+    },
+    "bayes": {
+      "total": 92.646011,
+      "items": {
+        "D1.1": 11.0,
+        "D1.2": 8.390977,
+        "D2.1": 22.0,
+        "D2.2": 14.0,
+        "D3.1": 3.210589,
+        "D3.2": 4.444444,
+        "D4.1": 8.0,
+        "D4.2": 7.6,
+        "D4.3": 7.866667,
+        "D5.1": 6.133333
+      },
+      "pass": false,
+      "random_summary": null
+    },
+    "oracle": {
+      "total": 100.0,
+      "items": {
+        "D1.1": 11.0,
+        "D1.2": 9.0,
+        "D2.1": 22.0,
+        "D2.2": 14.0,
+        "D3.1": 7.0,
+        "D3.2": 5.0,
+        "D4.1": 8.0,
+        "D4.2": 8.0,
+        "D4.3": 8.0,
+        "D5.1": 8.0
+      },
+      "pass": true,
+      "random_summary": null
+    }
+  },
+  "files": {
+    "controls.json": "1c6e380f390fba637bc67a4a7413a1291722ca49c0311e0cc0746c970a24d77e",
+    "frequencies.json": "916917d87b283068afd9774cf96908565352507da60056dd137005240cd2c37f",
+    "identification.json": "4a4bd2df60af3fd8754081d9a2e816c2d67f22d32c8727ea3587939f8428de0a",
+    "isolation.json": "d74d5e3cdbad22d68585746cce632433a579b0bbe5ace47057f7c1b3ca5bc66e",
+    "native-wire-offline.json": "8a87dc70c7941a818577fa214f8c94c035531d8f91f14605b48a77d2d559aa0d",
+    "rates.json": "b85ed0a2256b25e8a96ba00d1e18d21fcf1dff44fca4e687e55da0182e8522dc",
+    "release-gates.json": "044c3c47e24de733f64d95d656af45609ab8ebb328ae1e89642e89a5a18636b4",
+    "tests.log": "68af17451c54f494f7eb7a0452714008689ea5618225c11835e65f5e49f57b7e"
+  }
+}

@@ -139,7 +139,7 @@ def run(dest, workers, public, native, relay):
             observations.append(row)
             write(dest / "identification.json", observations)
     outcomes["identification"] = all(r["passed"] for r in observations)
-    frequency = report(range(30))
+    frequency = report(range(30), workers)
     write(dest / "frequencies.json", frequency)
     enrolled = [
         r

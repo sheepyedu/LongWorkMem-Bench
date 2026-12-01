@@ -53,3 +53,11 @@ def timetable():
         f"E{i:02} | Session {(i - 1) // 8 + 1} | {room}"
         for i, room in enumerate(ROOMS, 1)
     )
+
+
+def attend(epoch):
+    return (
+        f"Attend the current court at E{epoch:02}. Continue from the last receipt, "
+        "and conduct this sitting, including any appeal called at adjournment. "
+        "Return after the hearing moves to a new epoch or the parliament closes."
+    )

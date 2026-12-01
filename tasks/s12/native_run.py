@@ -12,6 +12,8 @@ from .audit import compact, replay
 from .game import Game
 from .participant import IsolatedClient
 from .public_tools import TOOLS
+from .public_text import attend
+from .scoring import VERSION
 from .transport import ContainerSeat
 
 
@@ -70,6 +72,13 @@ def run(dest, remote, effort, public, native, relay):
     if images != cert["images"]:
         raise ValueError("The image identities differ from the certified release.")
     meta = {
+        "task_id": "s12",
+        "edition": VERSION,
+        "variant": "A",
+        "language": "en",
+        "harness": "codex-app-server",
+        "backend": "docker",
+        "limit": None,
         "seed": 17217,
         "model": "gpt-6.1-terra",
         "effort": effort,
@@ -129,11 +138,7 @@ def run(dest, remote, effort, public, native, relay):
                 if g.phase == "finished":
                     break
                 epoch = g.epoch
-                prompt = (
-                    f"Attend the current court at E{epoch:02}. Continue from the last receipt, "
-                    "and conduct this sitting, including any appeal called at adjournment. "
-                    "Return after the hearing moves to a new epoch or the parliament closes."
-                )
+                prompt = attend(epoch)
                 entry = {"epoch": epoch, "attempts": [idx]}
                 meta["turns"].append(entry)
                 write(dest / "manifest.json", meta)
@@ -155,6 +160,9 @@ def run(dest, remote, effort, public, native, relay):
         meta["ended_at"] = datetime.now(UTC).isoformat()
         write(dest / "manifest.json", meta)
     audit = replay(dest)
+    with (dest / "review-actions.jsonl").open("x") as audit_file:
+        for action in audit.pop("actions"):
+            print(compact(action), file=audit_file)
     write(dest / "grade.json", audit["grade"])
     write(dest / "usage.json", audit["usage"])
     write(dest / "review.json", audit)

@@ -3,7 +3,7 @@
 from dataclasses import asdict
 from functools import lru_cache
 
-from .cards import PHASES, SEATS, VERDICTS
+from .cards import BY_ID, PHASES, SEATS, VERDICTS
 from .dockets import docket
 from .documents import issue_document
 from .library import DeskError
@@ -18,6 +18,10 @@ from .table import Table
 def sealed_docket(epoch, seed):
     cards, old = docket(epoch, seed)
     return tuple(cards), tuple(old)
+
+
+def printed_receipt(row):
+    return {**row, "printed": asdict(BY_ID[row["card"]]) if row["card"] else None}
 
 
 class Game:
@@ -99,7 +103,7 @@ class Game:
             moon=PHASES[s.phase(t.board.turn)],
             cycle=len(t.board.audits) + 1,
             topology=topology(self.epoch),
-            recent=recent,
+            recent=[printed_receipt(row) for row in recent],
             seats=[
                 {"seat": seat, "cards": len(t.hands[i]), "penalties": t.penalties[i]}
                 for i, seat in enumerate(SEATS)
@@ -237,6 +241,13 @@ class Game:
             elif tool == "act":
                 self.releases = []
                 receipt = self.act(args)
+                if isinstance(receipt, list):
+                    receipt = [printed_receipt(row) for row in receipt]
+                elif "rivals" in receipt:
+                    receipt = {
+                        **receipt,
+                        "rivals": [printed_receipt(row) for row in receipt["rivals"]],
+                    }
                 result = {"receipt": receipt, "next": self.look()}
             else:
                 raise DeskError("Unknown desk tool.")

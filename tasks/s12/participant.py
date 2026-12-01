@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 from threading import Thread
 from tasks.codex_client import Client
+from .provider_trace import Inputs
 
 
 def docker(*args, **kwargs):
@@ -158,9 +159,14 @@ class IsolatedClient(Client):
         remote_script = source + "exec python3 -c " + shlex.quote(provider)
         trace = self.run / "trace" / "upstream.jsonl"
         try:
-            with trace.open("x", buffering=1) as audit:
+            with (
+                trace.open("x", buffering=1) as audit,
+                Inputs(self.run / "trace") as inputs,
+            ):
                 for i, line in enumerate(self.bridge.stdout):
-                    path = json.loads(line)["path"]
+                    packet = json.loads(line)
+                    inputs.record(packet, i)
+                    path = packet["path"]
                     print(
                         json.dumps({"index": i, "event": "attempt", "path": path}),
                         file=audit,

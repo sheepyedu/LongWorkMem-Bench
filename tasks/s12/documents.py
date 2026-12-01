@@ -209,9 +209,16 @@ def binding(issue, table, hearings):
         ]
     if issue.category == RIVAL:
         seat = issue.title.split("-")[0].title()
+        profiles = {
+            "Aurelia": "Aurelia balances the seals in the main line and tests local precedents against successive hands.",
+            "Bram": "Bram opens with experiments. After three completed blocks he compares the published case files and chooses a card and declaration with the highest observed chance of a clean play.",
+            "Corvus": "Corvus seeks replicated refusals and tries another card from the same house and weight when testing a newly received instrument.",
+            "Delia": "Delia studies the published cases after two completed blocks. Near block close she weighs the cost of a collective draw as well as the cost of her own breach.",
+            "Joint": "The joint court retains the four seats' prior findings. Its public case files and ordered seat receipts can be used to compare their reactions to reinstated provisions.",
+        }
         observed = [r for r in table.rows if r["seat"] == seat]
         return [
-            f"Rival desk record for {seat}. Entries from the live court follow.",
+            f"Rival desk record for {seat}. {profiles[seat]} Entries from the live court follow.",
             *(attempt(r) for r in observed),
         ]
     return [

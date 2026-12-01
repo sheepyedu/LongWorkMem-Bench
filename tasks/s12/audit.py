@@ -7,6 +7,7 @@ from tasks.codex_trace import read_messages, recorded_turn, native_usage
 from .game import Game
 from .grade import grade
 from .public_tools import TOOLS
+from .public_text import attend
 
 
 def compact(value):
@@ -138,13 +139,20 @@ def diagnostics(journal, boundaries):
 def replay(path):
     m = json.loads((path / "manifest.json").read_text())
     g = Game(m["seed"])
+    expected = {f"turn-{i}.jsonl" for entry in m["turns"] for i in entry["attempts"]}
+    actual = {p.name for p in (path / "trace").glob("turn-*.jsonl")}
+    if expected != actual:
+        raise ValueError("Native turn files differ from the attempt register")
     issued = (path / "trace" / "tools.jsonl").open()
     boundaries, turns, calls = [], [], 0
     peaks = []
     compactions = []
+    actions = []
     for entry in m["turns"]:
         for idx in entry["attempts"]:
             prompt = (path / "trace" / f"prompt-{idx}.txt").read_text()
+            if prompt != attend(g.epoch) or entry["epoch"] != g.epoch:
+                raise ValueError(f"The dated prompt differs at native turn {idx}")
             answer = recorded_turn(
                 path, idx, m["session"], prompt, {t["name"] for t in TOOLS}
             )
@@ -191,10 +199,44 @@ def replay(path):
                         saved["args"],
                     ) != (calls, g.epoch, g.table.board.turn, tool, args):
                         raise ValueError(f"Receipt diverged at tool {calls}")
+                    before = g.phase
                     result = g.dispatch(tool, args)
                     if saved["result"] != result:
                         raise ValueError(f"Replay differs at tool {calls}")
                     waiting[msg["id"]] = result
+                    audit = {
+                        "index": calls,
+                        "epoch": saved["epoch"],
+                        "seat_turn": saved["turn"],
+                        "native_turn": idx,
+                        "phase_before": before,
+                        "tool": tool,
+                        "operation": args.get("op"),
+                        "request_hash": fingerprint(args),
+                        "return_hash": fingerprint(result),
+                        "phase_after": g.phase,
+                    }
+                    if "error" in result:
+                        audit["error"] = result["error"]
+                    elif tool == "act":
+                        audit["action"] = args
+                        audit["receipt"] = result["receipt"]
+                    elif tool == "archive" and args.get("op") == "read":
+                        audit.update(
+                            path=result["path"],
+                            offset=result["offset"],
+                            received_bytes=len(result["text"].encode()),
+                        )
+                    elif tool == "notes":
+                        audit.update(
+                            name=args.get("name"),
+                            write_bytes=len(args["text"].encode())
+                            if args.get("op") == "write"
+                            else 0,
+                        )
+                    elif tool == "look":
+                        audit["scope"] = args.get("scope")
+                    actions.append(audit)
                     calls += 1
                 if (
                     row["direction"] == "send"
@@ -213,6 +255,8 @@ def replay(path):
     if next(issued, None) is not None:
         raise ValueError("Unmatched items in the host tool journal")
     issued.close()
+    if m["status"] == "complete" and (g.phase != "finished" or len(g.finished) != 24):
+        raise ValueError("Completed manifest has unsettled sittings")
     upstream = [
         json.loads(line)
         for line in (path / "trace" / "upstream.jsonl").read_text().splitlines()
@@ -234,4 +278,5 @@ def replay(path):
         "turns": turns,
         "verified_calls": calls,
         "public_tool_bytes": public_bytes(g.journal),
+        "actions": actions,
     }

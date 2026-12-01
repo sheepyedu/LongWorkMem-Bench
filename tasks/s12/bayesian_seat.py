@@ -90,6 +90,7 @@ class BayesianSeat:
         self.last_fit = -1
         self.claim_refused = False
         self.pending = None
+        self.raw_fits = {}
 
     def enter(self, ep, rows):
         fs, blocks = features(ep, rows)
@@ -125,7 +126,44 @@ class BayesianSeat:
         fs, blocks = features(ep, self.live if ep == self.epoch else [])
         rows = self.samples[ep] + fs
         if rows:
-            model = fit(rows, self.blocks[ep] + blocks, ep)
+            cached = self.raw_fits.get(ep)
+            raw = None
+            if cached:
+                nr, nb, prior = cached
+                # When every surviving program predicts every new observation,
+                # the exact posterior stays unchanged. Avoid enumerating the
+                # complete grammar again for a nondiscriminating receipt.
+                if (
+                    prior["loss"] == 0
+                    and sum(
+                        len(f) + len(t)
+                        for _, chs in prior["controllers"]
+                        for f, t in chs.values()
+                    )
+                    < 2000
+                ):
+                    new_rows = self.samples[ep][nr:] + fs
+                    new_blocks = self.blocks[ep][nb:] + blocks
+                    same_faces = all(
+                        all(
+                            not p or v == sample.v
+                            for v, p in zip(VERDICTS, distribution(sample, prior))
+                        )
+                        for sample in new_rows
+                    )
+                    same_blocks = all(
+                        all(
+                            block_prediction(block, c) == outcome
+                            for c in prior["cycles"]
+                        )
+                        for block, outcome in new_blocks
+                    )
+                    if same_faces and same_blocks:
+                        raw = prior
+            if raw is None:
+                raw = fit(rows, self.blocks[ep] + blocks, ep)
+            self.raw_fits[ep] = (len(self.samples[ep]), len(self.blocks[ep]), raw)
+            model = dict(raw)
             # When multiple block statutes still fit this docket, retain the
             # most recently corroborated interpretation of its jurisdiction.
             past = sorted(
