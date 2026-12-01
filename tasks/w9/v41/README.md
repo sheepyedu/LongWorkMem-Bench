@@ -10,9 +10,9 @@ The controller runs the [nine-desk Northstar office](../v4/) with the same 72 or
 
 The published early cash headroom after senior drafts is USD 236,000, 251,000 and 289,000 across the three trusts. Each can afford one of its two pledges in cash. In the all-cash counterfactual, the three advances total USD 607,000 and all 18 retentions vest only in part. Two feasible financing paths allow all drafts and retentions to clear, and lead to different best expansions.
 
-The six top-level score weights remain 15/20/30/20/10/5. Within the 30 clearing points, 21 measure the actual beneficiaries at the three cuts and nine measure cash recovered on the 18 retained invoices. Each invoice earns the ratio of banked dollars to its full attainable recovery. The 10 capital points include 0.5 for voluntary placements and 1.5 for timely supplier cash across the three trusts. The evaluator independently reconstructs the draft debit, bridge advance and repayment, legal payee and cash date. A conflict between duplicate reports is local to the disputed field.
+The group weights are 15/20/30/20/10/5. Of 30 clearing points, 21 measure payee balances at the three cuts and nine measure banked recoveries against 18 full attainable invoice amounts. The ten capital points cover three funding yields (2), voluntary facilities (0.5), incremental timely supplier cash (1.5), three signed panel dispositions (1), the best executed portfolio (2), and bank-credit, cover and reserve results (3). For each trust the timely-cash fraction is the improvement over default cash funding divided by the avoidable shortfall. [V4.1.2 integrity review](../../../rollout/w9/v412-integrity.md) · [Current acceptance](../../../rollout/w9/acceptance-v412.json)
 
-The current v4.1.1 release clarifies dates, legal holder terminology and bank effects. Every queried statement page can be used directly in the workpapers. Offline results and the frozen Flash score were independently reproduced. [Run audit](../../../rollout/w9/v41-flash-audit.md) · [Reviewed acceptance](../../../rollout/w9/acceptance-v411.json)
+The archived Flash session used the earlier v4.1 contract. [Historical trace and audit](../../../rollout/w9/v41-flash-audit.md)
 
 ## Acceptance and official seat
 
@@ -24,4 +24,4 @@ python -m tasks.w9.v41.claude live "$HOME/northstar-v41-flash" --receipt "$HOME/
 python -m tasks.w9.v41.claude grade "$HOME/northstar-v41-flash"
 ```
 
-The Flash seat uses the fixed Ark model `deepseek-v4-1-flash-261017` in direct-response mode with thinking disabled and default native compaction. Supply `ARK_API_KEY` to the host or use `--provider-command` followed by a host command that reads the complete Chat Completions request from stdin and returns the provider's JSON response. The office records successful and failed business calls and captures submitted packets before the participant can edit them. [Frozen offline acceptance](../../../rollout/w9/acceptance-v41.json)
+The Flash seat uses the fixed Ark model `deepseek-v4-1-flash-261017` in direct-response mode with thinking disabled and default native compaction. Supply `ARK_API_KEY` to the host or use `--provider-command` followed by a host command that reads the complete Chat Completions request from stdin and returns the provider's JSON response. The office records successful and failed business calls and captures submitted packets before the participant can edit them. [V4.1.2 offline acceptance](../../../rollout/w9/acceptance-v412.json)

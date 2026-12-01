@@ -1,6 +1,6 @@
 # W9 · Northstar Holdings
 
-**Current edition.** [W9 v4.1.1 · Restricted trusts and warranty recovery](v41/) links six early placements and three senior drafts to 18 recoveries in the nine-desk, 72-entry office. [Claude Code / DeepSeek audit](../../rollout/w9/v41-flash-audit.md) · [Earlier v4 clearing office](v4/) · [V3 duty office](v3/).
+**Current edition.** [W9 v4.1.2 · Restricted trusts and warranty recovery](v41/) links six early placements and three senior drafts to 18 recoveries in the nine-desk, 72-entry office. [Claude Code / DeepSeek audit](../../rollout/w9/v41-flash-audit.md) · [Earlier v4 clearing office](v4/) · [V3 duty office](v3/).
 
 ## Prior edition v2.2
 
