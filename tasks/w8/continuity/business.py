@@ -7,7 +7,7 @@ import hashlib
 from ..cases import DAYS, ENTRIES
 
 MATERIAL = "meridian-continuity-en/2.0"
-SCORING = "meridian-cash/2.0"
+SCORING = "meridian-cash/2.0.1"
 
 
 def cents(v):

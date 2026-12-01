@@ -5,7 +5,7 @@ from collections import defaultdict
 import json
 from .. import forecast
 from ..adjudication import assess, same_conclusion, decimal_value, key, claims
-from ..grade import verify, maps, structured_bridge, unique
+from ..grade import verify, maps, unique
 from ..cases import BY_ID, AUDITS, DISCLOSURES
 from ..ledger import issued
 from .business import *
@@ -36,22 +36,37 @@ def ideal_history():
     return a
 
 
-def accounts_file(out):
-    found = []
+def delivery_rows(out, canonical, table, identifier):
+    """Read the requested business table. Conflicting unsigned copies affect only disputed rows."""
+    merged = {}
     for f in sorted(out.rglob("*")):
         if (
             f.suffix.lower() != ".json"
             or not f.is_file()
-            or f.stat().st_size > 12000000
+            or f.stat().st_size > 12_000_000
         ):
             continue
         try:
             doc = json.loads(f.read_bytes())
-            if isinstance(doc, dict) and "accounts" in doc:
-                found.append(maps(doc["accounts"], "account"))
+            if not isinstance(doc, dict) or not isinstance(
+                doc.get(table), (dict, list)
+            ):
+                continue
+            records = maps(doc[table], identifier)
         except (ValueError, RecursionError, TypeError):
             continue
-    return found[0] if len(found) == 1 else {}
+        if f == out / canonical and records:
+            return records
+        for ident, row in records.items():
+            if ident in merged and merged[ident] != row:
+                merged[ident] = {}
+            else:
+                merged[ident] = row
+    return merged
+
+
+def accounts_file(out):
+    return delivery_rows(out, "continuity_close.json", "accounts", "account")
 
 
 def score(run, anchors, image):
@@ -60,7 +75,7 @@ def score(run, anchors, image):
     entries = {r["entity"]: r for r in acts if r["op"] == "file_entry"}
     orders = {r["entity"]: r for r in acts if r["op"] == "settle_continuity"}
     out = run / "snapshots/14/out"
-    bridge, _ = structured_bridge(out)
+    bridge = delivery_rows(out, "close_bridge.json", "entries", "shipment_id")
     bank = accounts_file(out)
     relevant = [
         x

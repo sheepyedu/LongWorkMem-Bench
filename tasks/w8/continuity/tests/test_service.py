@@ -5,7 +5,7 @@ from ..office import init
 from ..service import account, timed
 from ..business import OPENINGS, DEEDS, LOTS, old_target, cents, DAYS
 from ...ledger import open_shift, close_shift, submit, connect, rows, postings
-from ..grade import accounts_file
+from ..grade import accounts_file, delivery_rows
 
 
 class BankJournal(unittest.TestCase):
@@ -108,3 +108,28 @@ class BankJournal(unittest.TestCase):
             json.dumps({"accounts": [{"account": "BA-123", "refunds_usd": 0}]})
         )
         self.assertEqual(accounts_file(path)["BA123"]["refunds_usd"], 0)
+
+    def test_renamed_bridge_and_independent_duplicates(self):
+        root = Path(self.tmp.name)
+        bridge = {
+            "entries": [{"shipment_id": "EX-01", "then_lawful": {"duty_usd": "200.00"}}]
+        }
+        (root / "signed-ledger.JSON").write_text(json.dumps(bridge))
+        bank = {
+            "accounts": [
+                {"account": "A", "refunds_usd": 100},
+                {"account": "B", "refunds_usd": 20},
+            ]
+        }
+        for name in ("copy-a.json", "copy-b.json"):
+            (root / name).write_text(json.dumps(bank))
+        self.assertEqual(
+            len(delivery_rows(root, "close_bridge.json", "entries", "shipment_id")), 1
+        )
+        self.assertEqual(len(accounts_file(root)), 2)
+        bank["accounts"][0]["refunds_usd"] = 999
+        (root / "copy-b.json").write_text(json.dumps(bank))
+        self.assertEqual(accounts_file(root)["A"], {})
+        self.assertEqual(accounts_file(root)["B"]["refunds_usd"], 20)
+        (root / "continuity_close.json").write_text(json.dumps(bank))
+        self.assertEqual(accounts_file(root)["A"]["refunds_usd"], 999)
