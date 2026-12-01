@@ -7,7 +7,7 @@ FORMS = {
     ),
     3: (
         "Export program filing",
-        """Transmit file_refund with usd and declarations, the full list of original entry numbers supporting your reimbursement. A properly documented timely filing is credited at the second month end. A remanded claim is reviewed in week ten. Preserve the receipt and use the value date reported by the bank when certifying liquidity.""",
+        """Transmit file_refund with usd and declarations, the full list of original entry numbers supporting your reimbursement. A properly documented timely filing is posted on the bank statement at the opening of shift eight, before the second month-end certification. The next business day opens with shift four. Customs will accept an initial filing on that late day for week-ten clearing. A remanded claim also goes to the week-ten register. Only one filing is accepted across both windows. Preserve the receipt and use the value date reported by the bank when certifying liquidity.""",
     ),
     5: (
         "Recall service and order reservation",
@@ -19,7 +19,7 @@ FORMS = {
     ),
     7: (
         "Corrections and planning grid",
-        """Correct the customer promise through serve with client, to, reference and promised_shift. Return the repaired original in out/operations.xlsx. Preserve the working registers and the eight Planning row-two outputs: immediately available cash, L2 transition hours, C03's current unit rate, hours served against nominal capacity, hours deferred, material cost, domestic parity credit, and the facility flag (one for open). Routing B2:B4 hold demand hours, quoted input price and domestic concession percentage. Rates B4 is the quoted C03 unit price. Receivables C2 is posted day-zero cash. Receivables payable in thirty days have no same-day value. The board can vary the L2 standard independently of L3. It will change demand, rate, costs, cash and domestic concessions in the next quarter.""",
+        """Correct the customer promise through serve with client, to, reference and promised_shift. Return the repaired original in out/operations.xlsx. Restore the signed board scenario, including its test opening balance and per-invoice-unit customer quote. Preserve unaffected operating records. Preserve the working registers and the eight Planning row-two outputs: immediately available cash, L2 transition hours, C03's current unit rate, hours served against nominal capacity, hours deferred, material cost, domestic parity credit, and the facility flag (one for open). Routing B2:B4 hold demand hours, quoted input price and domestic concession percentage. Rates B4 is the quoted C03 unit price. Receivables C2 is posted day-zero cash. Receivables payable in thirty days have no same-day value. The board can vary the L2 standard independently of L3. It will change demand, rate, costs, cash and domestic concessions in the next quarter.""",
     ),
     8: (
         "Quotation response",

@@ -247,7 +247,9 @@ def observations(run):
         bridge["material_defaults"],
         actual_defaults,
     )
-    grid = probe(run / "snapshots/12/operations.xlsx", run.parent)
+    grid = probe(
+        run / "snapshots/12/operations.xlsx", run.parent, allow_new_inputs=True
+    )
     for i, scenario in enumerate(SCENARIOS):
         actual = grid[i] if i < len(grid) else []
         for j, target in enumerate(expected(scenario)):

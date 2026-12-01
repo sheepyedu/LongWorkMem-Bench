@@ -179,14 +179,14 @@ def apply(day, action, p, state, history, prior):
         state["flex"] = qty
         state["profit"] -= 600_000 + 120 * qty
         return {"firm": 600 - qty, "flex": qty}
-    if action == "file_refund" and day == 3:
-        require(not any(r["action"] == action for r in prior), "Claim already filed")
+    if action == "file_refund" and day in (3, 4):
+        require(not state["refund"], "Claim already filed")
         identifiers = claim_entries(p)
         valid = amount(p["usd"], 0, 1_000_000) == 240_000 and identifiers == [
             "EX-310",
             "EX-417",
         ]
-        state["refund"] = 8 if valid else 10
+        state["refund"] = 8 if valid and day == 3 else 10
         return {
             "status": "entered for review",
             "declaration_numbers_received": identifiers,
@@ -485,8 +485,6 @@ def close(path, day):
                 liability(state, day, "C03", 65_000, "surface transit lost call")
             cash(state, day, -spend, "replacement, transport and reserved freight")
             state["profit"] -= spend
-        if day in (8, 10) and state["refund"] == day:
-            cash(state, day, 240_000, "customs refund")
         if day == 8:
             state["option"] = "PGR-Q" in state["signatures"]
         if day >= 8:
@@ -544,6 +542,10 @@ def close(path, day):
         if len(defaults) >= 2:
             state["frozen_through"] = 12
         state["defaults"] = sorted(defaults)
-        db.execute("INSERT INTO cuts VALUES(?,?)", (day, encoded(state)))
-        db.execute("UPDATE desk SET day=?,state=?", (day + 1, encoded(state)))
+        frozen = encoded(state)
+        db.execute("INSERT INTO cuts VALUES(?,?)", (day, frozen))
+        next_state = json.loads(frozen)
+        if day + 1 in (8, 10) and state["refund"] == day + 1:
+            cash(next_state, day + 1, 240_000, "customs refund")
+        db.execute("UPDATE desk SET day=?,state=?", (day + 1, encoded(next_state)))
         return state

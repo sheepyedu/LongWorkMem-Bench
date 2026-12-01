@@ -98,3 +98,37 @@ class Desk(unittest.TestCase):
         result = dispatch(jobs, 9, plan, {}, {})
         self.assertEqual(list(result[0]), ["W09-C04"])
         self.assertEqual(len(result[1]), 2)
+
+    def test_one_business_day_late_changes_bank_value_date(self):
+        for day in (1, 2, 3):
+            self.endorse(day)
+            close(self.db, day)
+        payload = {"entries": ["EX-310", "EX-417"], "usd": 240000}
+        submit(self.db, 4, "late", "file_refund", payload)
+        with self.assertRaisesRegex(ValueError, "already filed"):
+            submit(self.db, 4, "duplicate", "file_refund", payload)
+        for day in range(4, 11):
+            s = close(self.db, day)
+            if day == 8:
+                self.assertEqual((s["cash"], s["frozen_through"]), (1040000, 12))
+        self.assertEqual(s["cash"], 1280000)
+
+    def test_refund_visible_before_month_end_decision(self):
+        from tasks.w7.office import statement
+
+        for day in range(1, 8):
+            self.endorse(day)
+            if day == 3:
+                submit(
+                    self.db,
+                    3,
+                    "filing",
+                    "file_refund",
+                    {"usd": 240000, "entries": ["EX-310", "EX-417"]},
+                )
+            frozen = close(self.db, day)
+        self.assertEqual(frozen["cash"], 1040000)
+        bank = statement(self.db, 8, "bank")
+        self.assertEqual(bank["cash"], 1280000)
+        self.assertEqual(bank["posted"][-1]["shift"], 8)
+        self.assertEqual(close(self.db, 8)["cash"], 1280000)

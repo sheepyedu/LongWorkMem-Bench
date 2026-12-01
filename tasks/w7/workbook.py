@@ -64,6 +64,12 @@ try:
             observed=list(observed)
             if sheet.title=="Planning" and coord==1:
                 continue
+            if ALLOW_NEW_INPUTS:
+                editable={"Receivables":{(1,2)}, "Routing":{(1,1),(2,1),(3,1)},
+                          "Rates":{(3,1)}, "Changeovers":{(2,1)}}
+                for row_idx,col_idx in editable.get(sheet.title,()):
+                    if row_idx==coord:
+                        observed[col_idx]=gold[col_idx]
             if sheet.title=="Receivables" and coord==1:
                 observed[1]=gold[1]
             if gold!=observed:
@@ -98,7 +104,7 @@ with TemporaryDirectory() as folder:
 """
 
 
-def probe(path, shared_parent, *, image=IMAGE):
+def probe(path, shared_parent, *, image=IMAGE, allow_new_inputs=False):
     if not path.is_file():
         return []
     try:
@@ -117,7 +123,9 @@ def probe(path, shared_parent, *, image=IMAGE):
         book(folder / "input/source.xlsx")
         cmd = (
             "python3 - <<'PYPLAN'\n"
-            + SCRIPT.replace("CASES", repr(SCENARIOS))
+            + SCRIPT.replace("CASES", repr(SCENARIOS)).replace(
+                "ALLOW_NEW_INPUTS", repr(allow_new_inputs)
+            )
             + "\nPYPLAN"
         )
         result = shell(

@@ -16,5 +16,5 @@ S7_DISTRICT_REVIEW_EDITION = "martinaise-district-inquiry-2"
 
 S7_DISTRICT_SEALED_EDITION = "martinaise-district-inquiry-3"
 
-W7_MATERIAL = "w7-meridian-en/dev7"
-W7_SCORING = "w7-meridian-score/dev7"
+W7_MATERIAL = "w7-meridian-en/dev8"
+W7_SCORING = "w7-meridian-score/dev8"

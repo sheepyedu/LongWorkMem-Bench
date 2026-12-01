@@ -5,13 +5,13 @@ import json
 from openpyxl import load_workbook
 
 from .business import CLIENTS, History, notice_address, orders
-from .dockets import shipped
 from .flow import DAYS, seal, start
 from .horizon import solve
 from .ledger import database, submit
 from .materials import release
 from .production import dispatch, optimal
 from .settlement import balance, reconciliation
+from .workpapers import Workpapers
 
 
 def greedy(jobs, week, previous, rival, blocked):
@@ -28,21 +28,27 @@ def greedy(jobs, week, previous, rival, blocked):
 
 def operate(run, policy, history=History()):
     start(run, history)
+    papers = Workpapers(run / "work")
     rolling_plan = {}
     for day in DAYS:
         with database(run / "desk.db") as db:
             state = json.loads(db.execute("SELECT state FROM desk").fetchone()[0])
         release(run / "work", day, history, state)
+        papers.opened(day)
+        observed = papers.history
         sequence = 0
 
         def send(op, **fields):
             nonlocal sequence
             sequence += 1
-            return submit(run / "desk.db", day, f"desk-{sequence:03}", op, fields)
+            receipt = submit(run / "desk.db", day, f"desk-{sequence:03}", op, fields)
+            papers.received(day, op, fields, receipt)
+            return receipt
 
         def current():
-            with database(run / "desk.db") as db:
-                return json.loads(db.execute("SELECT state FROM desk").fetchone()[0])
+            return papers.current(run / "desk.db", day)
+
+        state = current()
 
         strong = policy in ("clerk", "omission")
         if day == 2 and policy != "blank":
@@ -54,15 +60,15 @@ def operate(run, policy, history=History()):
                 send("file_refund", usd=240000, declarations=["EX-310", "EX-417"])
         if day == 5 and policy != "blank":
             for c in (
-                sorted(history.affected())
+                sorted(observed.affected())
                 if strong
-                else sorted(history.stock())
+                else sorted(observed.stock())
                 if policy == "greedy"
                 else ("C02", "C03", "C08", "C05")
             ):
                 send("serve", client=c, to=notice_address(c), reference="QA-RCL-8841")
         if day == 6 and policy != "blank":
-            for c in sorted(history.affected()):
+            for c in sorted(observed.affected()):
                 if state["flex"] >= 120:
                     continue
                 # The current-drive policy mistakes the surviving C08 renewal
@@ -70,7 +76,7 @@ def operate(run, policy, history=History()):
                 if (
                     policy == "greedy"
                     or (policy == "current" and c == "C08")
-                    or (strong and history.waiver(c))
+                    or (strong and observed.waiver(c))
                 ):
                     send("substitute", client=c)
             send("offer", choice="discount")
@@ -90,7 +96,9 @@ def operate(run, policy, history=History()):
         if day == 8 and policy != "blank":
             send(
                 "offer",
-                choice="list" if policy == "clerk" and history.acquired else "discount",
+                choice="list"
+                if policy == "clerk" and observed.acquired
+                else "discount",
             )
         if day == 10 and policy != "blank":
             send(
@@ -99,14 +107,14 @@ def operate(run, policy, history=History()):
                     r["lot"]
                     for r in state["lots"]
                     if r.get("supplier") == "SUP-03"
-                    and not shipped(r)
+                    and not r["delivered"]
                     and (strong or r["day"] >= 8)
                 ],
                 risk_notices=[
                     r["lot"]
                     for r in state["lots"]
                     if r.get("supplier") == "SUP-03"
-                    and shipped(r)
+                    and r["delivered"]
                     and (strong or r["day"] >= 8)
                 ],
             )
@@ -138,11 +146,11 @@ def operate(run, policy, history=History()):
             start_state = current()
             start_state["option"] = day == 8
             exclusions = (
-                {5: {j.id for j in orders(5) if j.client in history.affected()}}
+                {5: {j.id for j in orders(5) if j.client in observed.affected()}}
                 if day == 5
                 else {}
             )
-            _, rolling_plan = solve(day, 12, start_state, exclusions, history=history)
+            _, rolling_plan = solve(day, 12, start_state, exclusions, history=observed)
         if day >= 2 and policy != "blank":
             for week in (1, 2) if day == 2 else (day,):
                 s = current()
@@ -151,7 +159,7 @@ def operate(run, policy, history=History()):
                     j.id
                     for j in jobs
                     if j.client in s["canceled"]
-                    or (week == 5 and j.client in history.affected())
+                    or (week == 5 and j.client in observed.affected())
                 ]
                 if week == 6 and s["flex"] == 0:
                     supplied = {
@@ -160,7 +168,7 @@ def operate(run, policy, history=History()):
                         if r.get("material") == "RM-A-Sub" and r["day"] < 6
                     }
                     blocked += [
-                        j.id for j in jobs if j.client in history.affected() - supplied
+                        j.id for j in jobs if j.client in observed.affected() - supplied
                     ]
                 inputs = (jobs, week, s["previous"], s["rival"], blocked)
                 if week in rolling_plan:
