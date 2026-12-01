@@ -1,4 +1,5 @@
 """The public physical pack. Every combination in the catalogue names one card."""
+
 from dataclasses import dataclass
 
 HOUSES = ("Sun", "Tide", "Iron", "Thorn")

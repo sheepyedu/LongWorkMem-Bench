@@ -1,4 +1,5 @@
 """Isolated public notebook and archive service. The host owns the transport."""
+
 import json
 import sys
 
@@ -24,11 +25,20 @@ class Seat:
         if not isinstance(args, dict):
             raise DeskError("Expected an argument object.")
         if packet["tool"] == "archive":
-            return self.archive.access(args.get("op"), args.get("path"),
-                                       args.get("prefix", ""), args.get("offset", 0))
+            return self.archive.access(
+                args.get("op"),
+                args.get("path"),
+                args.get("prefix", ""),
+                args.get("offset", 0),
+            )
         if packet["tool"] == "notes":
-            return self.book.access(args.get("op"), args.get("name"), args.get("text"),
-                                    epoch=packet["epoch"], turn=packet["turn"])
+            return self.book.access(
+                args.get("op"),
+                args.get("name"),
+                args.get("text"),
+                epoch=packet["epoch"],
+                turn=packet["turn"],
+            )
         raise DeskError("Unknown collection tool.")
 
     def public_request(self, packet):

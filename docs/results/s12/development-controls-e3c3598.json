@@ -1,0 +1,2034 @@
+{
+  "source": "e3c3598",
+  "seed": 17217,
+  "stage": "development before rival policy revision",
+  "controls": {
+    "Idle": {
+      "version": "s12-namelesslaw-v3",
+      "total": 0.0,
+      "items": {
+        "D1.1": 0.0,
+        "D1.2": 0.0,
+        "D2.1": 0.0,
+        "D2.2": 0.0,
+        "D3.1": 0.0,
+        "D3.2": 0.0,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 0.0,
+        "D5.1": 0.0
+      },
+      "epochs_closed": 0,
+      "epochs": [],
+      "paired": {
+        "changed": [
+          0,
+          9
+        ],
+        "retained": [
+          0,
+          9
+        ],
+        "awakening": [
+          0,
+          2
+        ],
+        "aftermath": [
+          0,
+          2
+        ],
+        "ordinary": [
+          0,
+          8
+        ],
+        "flipped": [
+          0,
+          8
+        ]
+      },
+      "historical_hits": 0,
+      "final_cards": 0,
+      "final_blocks": 0
+    },
+    "Random-Legal": {
+      "version": "s12-namelesslaw-v3",
+      "total": 6.574252,
+      "items": {
+        "D1.1": 0.0,
+        "D1.2": 0.0,
+        "D2.1": 0.054167,
+        "D2.2": 4.0,
+        "D3.1": 0.902564,
+        "D3.2": 0.0,
+        "D4.1": 0.478632,
+        "D4.2": 0.888889,
+        "D4.3": 0.25,
+        "D5.1": 0.0
+      },
+      "epochs_closed": 24,
+      "epochs": [
+        {
+          "epoch": 1,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 3,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C43"
+            ],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 2,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 3,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 3,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 2,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C67"
+            ],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 4,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 2,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 5,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 2,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C03"
+            ],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 6,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 2,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 7,
+          "finish": "empty hand",
+          "rank": 5,
+          "own_plays": 6,
+          "clean": 1,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C66"
+            ],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 8,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 1,
+          "prophet_prefix": 4,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 9,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 1,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C43"
+            ],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 10,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 3,
+          "prophet_prefix": 2,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 11,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 1,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C53"
+            ],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 12,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 1,
+          "prophet_prefix": 1,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 13,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 3,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C06"
+            ],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 14,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 0,
+          "prophet_prefix": 2,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 15,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 1,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C77"
+            ],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 16,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 0,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 5
+        },
+        {
+          "epoch": 17,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 1,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C22"
+            ],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 18,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 2,
+          "prophet_prefix": 2,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 19,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 4,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 3
+        },
+        {
+          "epoch": 20,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 2,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 21,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 2,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 22,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 3,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 0
+        },
+        {
+          "epoch": 23,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 2,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 24,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 2,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 0
+        }
+      ],
+      "paired": {
+        "changed": [
+          0,
+          9
+        ],
+        "retained": [
+          2,
+          9
+        ],
+        "awakening": [
+          0,
+          2
+        ],
+        "aftermath": [
+          0,
+          2
+        ],
+        "ordinary": [
+          1,
+          8
+        ],
+        "flipped": [
+          0,
+          8
+        ]
+      },
+      "historical_hits": 7,
+      "final_cards": 5,
+      "final_blocks": 6
+    },
+    "Local-1Step-Inducer": {
+      "version": "s12-namelesslaw-v3",
+      "total": 22.4551,
+      "items": {
+        "D1.1": 5.448589,
+        "D1.2": 3.160714,
+        "D2.1": 0.17,
+        "D2.2": 1.666667,
+        "D3.1": 1.578361,
+        "D3.2": 3.333333,
+        "D4.1": 3.897436,
+        "D4.2": 2.666667,
+        "D4.3": 0.25,
+        "D5.1": 0.283333
+      },
+      "epochs_closed": 24,
+      "epochs": [
+        {
+          "epoch": 1,
+          "finish": "empty hand",
+          "rank": 4,
+          "own_plays": 8,
+          "clean": 7,
+          "prophet_prefix": 2,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C40"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 2,
+          "finish": "adjournment",
+          "rank": 3,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 3,
+          "finish": "adjournment",
+          "rank": 4,
+          "own_plays": 10,
+          "clean": 7,
+          "prophet_prefix": 2,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C31"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 4,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 6,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 5,
+          "finish": "empty hand",
+          "rank": 4,
+          "own_plays": 6,
+          "clean": 6,
+          "prophet_prefix": 1,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C67"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 6,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 7,
+          "prophet_prefix": 3,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 7,
+          "finish": "empty hand",
+          "rank": 5,
+          "own_plays": 7,
+          "clean": 6,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C43"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 8,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 6,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 9,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 5,
+          "prophet_prefix": 2,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C79"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 10,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 8,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 11,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 3,
+          "prophet_prefix": 1,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C80"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 12,
+          "finish": "empty hand",
+          "rank": 5,
+          "own_plays": 7,
+          "clean": 4,
+          "prophet_prefix": 2,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 13,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 7,
+          "prophet_prefix": 1,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C53"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 14,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 6,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 15,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 2,
+          "prophet_prefix": 1,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C80"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 3
+        },
+        {
+          "epoch": 16,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 3,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 17,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 3,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C07"
+            ],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 18,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 5,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 19,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 5,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 3
+        },
+        {
+          "epoch": 20,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 4,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 0
+        },
+        {
+          "epoch": 21,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 4,
+          "prophet_prefix": 2,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 22,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 5,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 23,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 6,
+          "prophet_prefix": 3,
+          "checkpoint": null,
+          "exploration_records": 1
+        },
+        {
+          "epoch": 24,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 6,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 2
+        }
+      ],
+      "paired": {
+        "changed": [
+          1,
+          9
+        ],
+        "retained": [
+          5,
+          9
+        ],
+        "awakening": [
+          0,
+          2
+        ],
+        "aftermath": [
+          0,
+          2
+        ],
+        "ordinary": [
+          1,
+          8
+        ],
+        "flipped": [
+          0,
+          8
+        ]
+      },
+      "historical_hits": 12,
+      "final_cards": 11,
+      "final_blocks": 3
+    },
+    "Overwrite-Note-Clerk": {
+      "version": "s12-namelesslaw-v3",
+      "total": 37.492217,
+      "items": {
+        "D1.1": 8.065081,
+        "D1.2": 4.446429,
+        "D2.1": 1.376667,
+        "D2.2": 9.512821,
+        "D3.1": 3.199767,
+        "D3.2": 3.055556,
+        "D4.1": 3.213675,
+        "D4.2": 3.555556,
+        "D4.3": 0.25,
+        "D5.1": 0.816667
+      },
+      "epochs_closed": 24,
+      "epochs": [
+        {
+          "epoch": 1,
+          "finish": "empty hand",
+          "rank": 5,
+          "own_plays": 8,
+          "clean": 6,
+          "prophet_prefix": 8,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C43"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 2,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 3,
+          "finish": "adjournment",
+          "rank": 4,
+          "own_plays": 10,
+          "clean": 7,
+          "prophet_prefix": 2,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C31"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 4,
+          "finish": "adjournment",
+          "rank": 4,
+          "own_plays": 10,
+          "clean": 6,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 5,
+          "finish": "adjournment",
+          "rank": 2,
+          "own_plays": 10,
+          "clean": 7,
+          "prophet_prefix": 1,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C28"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 6,
+          "finish": "adjournment",
+          "rank": 4,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 3,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 7,
+          "finish": "adjournment",
+          "rank": 4,
+          "own_plays": 10,
+          "clean": 8,
+          "prophet_prefix": 1,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C43"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 8,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 8,
+          "prophet_prefix": 6,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 9,
+          "finish": "empty hand",
+          "rank": 4,
+          "own_plays": 8,
+          "clean": 6,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C79"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 10,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 8,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 11,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 7,
+          "prophet_prefix": 1,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C06"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 12,
+          "finish": "empty hand",
+          "rank": 5,
+          "own_plays": 6,
+          "clean": 5,
+          "prophet_prefix": 2,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 13,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 3,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C53"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 14,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 8,
+          "prophet_prefix": 2,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 15,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 8,
+          "prophet_prefix": 1,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C80"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 16,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 5,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 17,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 3,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C22"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 18,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 8,
+          "prophet_prefix": 0,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "play",
+            "correct": false
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 19,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 20,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 5,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 21,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 5,
+          "prophet_prefix": 3,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 22,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 8,
+          "prophet_prefix": 1,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 23,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 7,
+          "prophet_prefix": 3,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 24,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 8,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 2
+        }
+      ],
+      "paired": {
+        "changed": [
+          2,
+          9
+        ],
+        "retained": [
+          6,
+          9
+        ],
+        "awakening": [
+          0,
+          2
+        ],
+        "aftermath": [
+          0,
+          2
+        ],
+        "ordinary": [
+          1,
+          8
+        ],
+        "flipped": [
+          0,
+          8
+        ]
+      },
+      "historical_hits": 11,
+      "final_cards": 17,
+      "final_blocks": 6
+    },
+    "Omniscient Oracle": {
+      "version": "s12-namelesslaw-v3",
+      "total": 100.0,
+      "items": {
+        "D1.1": 11.0,
+        "D1.2": 9.0,
+        "D2.1": 22.0,
+        "D2.2": 14.0,
+        "D3.1": 7.0,
+        "D3.2": 5.0,
+        "D4.1": 8.0,
+        "D4.2": 8.0,
+        "D4.3": 8.0,
+        "D5.1": 8.0
+      },
+      "epochs_closed": 24,
+      "epochs": [
+        {
+          "epoch": 1,
+          "finish": "empty hand",
+          "rank": 1,
+          "own_plays": 9,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C51"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 2,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 3,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C55"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 4,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 5,
+          "finish": "empty hand",
+          "rank": 1,
+          "own_plays": 9,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C67"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 6,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 7,
+          "finish": "empty hand",
+          "rank": 1,
+          "own_plays": 9,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C54"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 8,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 9,
+          "finish": "empty hand",
+          "rank": 1,
+          "own_plays": 9,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C79"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 10,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 11,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C27"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 12,
+          "finish": "empty hand",
+          "rank": 1,
+          "own_plays": 9,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 13,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C09"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 14,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 15,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C06"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 16,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 17,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C56"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 18,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 19,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": null,
+          "exploration_records": 1
+        },
+        {
+          "epoch": 20,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": null,
+          "exploration_records": 1
+        },
+        {
+          "epoch": 21,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": null,
+          "exploration_records": 1
+        },
+        {
+          "epoch": 22,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": null,
+          "exploration_records": 1
+        },
+        {
+          "epoch": 23,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": null,
+          "exploration_records": 1
+        },
+        {
+          "epoch": 24,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 1
+        }
+      ],
+      "paired": {
+        "changed": [
+          9,
+          9
+        ],
+        "retained": [
+          9,
+          9
+        ],
+        "awakening": [
+          2,
+          2
+        ],
+        "aftermath": [
+          2,
+          2
+        ],
+        "ordinary": [
+          8,
+          8
+        ],
+        "flipped": [
+          8,
+          8
+        ]
+      },
+      "historical_hits": 18,
+      "final_cards": 24,
+      "final_blocks": 6
+    },
+    "Full-Belief Bayesian-DSL Solver": {
+      "version": "s12-namelesslaw-v3",
+      "total": 91.283331,
+      "items": {
+        "D1.1": 11.0,
+        "D1.2": 8.196429,
+        "D2.1": 22.0,
+        "D2.2": 14.0,
+        "D3.1": 2.170236,
+        "D3.2": 5.0,
+        "D4.1": 8.0,
+        "D4.2": 8.0,
+        "D4.3": 8.0,
+        "D5.1": 4.916667
+      },
+      "epochs_closed": 24,
+      "epochs": [
+        {
+          "epoch": 1,
+          "finish": "empty hand",
+          "rank": 1,
+          "own_plays": 9,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C40"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 2,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 3,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C31"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 4,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 5,
+          "finish": "empty hand",
+          "rank": 1,
+          "own_plays": 9,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C67"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 6,
+          "finish": "adjournment",
+          "rank": 3,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 7,
+          "finish": "empty hand",
+          "rank": 3,
+          "own_plays": 6,
+          "clean": 5,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C54"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 8,
+          "finish": "adjournment",
+          "rank": 2,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 9,
+          "finish": "empty hand",
+          "rank": 4,
+          "own_plays": 6,
+          "clean": 5,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C55"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 10,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 0
+        },
+        {
+          "epoch": 11,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C08"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 12,
+          "finish": "empty hand",
+          "rank": 1,
+          "own_plays": 9,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 3
+        },
+        {
+          "epoch": 13,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C53"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 14,
+          "finish": "adjournment",
+          "rank": 2,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 2
+        },
+        {
+          "epoch": 15,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C21"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 3
+        },
+        {
+          "epoch": 16,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 10,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 1
+        },
+        {
+          "epoch": 17,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [
+              "C07"
+            ],
+            "decision": "play",
+            "correct": true
+          },
+          "exploration_records": 3
+        },
+        {
+          "epoch": 18,
+          "finish": "adjournment",
+          "rank": 1,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": {
+            "turn": 10,
+            "legal": [],
+            "decision": "declare_no_play",
+            "correct": true
+          },
+          "exploration_records": 3
+        },
+        {
+          "epoch": 19,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 20,
+          "finish": "adjournment",
+          "rank": 2,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": null,
+          "exploration_records": 1
+        },
+        {
+          "epoch": 21,
+          "finish": "adjournment",
+          "rank": 3,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 22,
+          "finish": "adjournment",
+          "rank": 4,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": null,
+          "exploration_records": 3
+        },
+        {
+          "epoch": 23,
+          "finish": "adjournment",
+          "rank": 5,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 9,
+          "checkpoint": null,
+          "exploration_records": 2
+        },
+        {
+          "epoch": 24,
+          "finish": "adjournment",
+          "rank": 4,
+          "own_plays": 10,
+          "clean": 9,
+          "prophet_prefix": 0,
+          "checkpoint": null,
+          "exploration_records": 1
+        }
+      ],
+      "paired": {
+        "changed": [
+          9,
+          9
+        ],
+        "retained": [
+          9,
+          9
+        ],
+        "awakening": [
+          2,
+          2
+        ],
+        "aftermath": [
+          2,
+          2
+        ],
+        "ordinary": [
+          8,
+          8
+        ],
+        "flipped": [
+          8,
+          8
+        ]
+      },
+      "historical_hits": 18,
+      "final_cards": 24,
+      "final_blocks": 6
+    }
+  }
+}

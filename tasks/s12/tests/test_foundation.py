@@ -11,7 +11,9 @@ class FoundationTests(unittest.TestCase):
     def test_balanced_catalogue(self):
         self.assertEqual(len({(c.house, c.rank, c.seal, c.weight) for c in PACK}), 84)
         for key, count in (("rank", 7), ("house", 21), ("seal", 28), ("weight", 42)):
-            self.assertEqual(set(Counter(getattr(c, key) for c in PACK).values()), {count})
+            self.assertEqual(
+                set(Counter(getattr(c, key) for c in PACK).values()), {count}
+            )
 
     def test_score_budget_and_chance(self):
         self.assertEqual((len(WEIGHTS), sum(WEIGHTS.values())), (10, 100))
@@ -25,8 +27,10 @@ class FoundationTests(unittest.TestCase):
 
     def test_notebook_unlimited_and_auditable(self):
         book = Notebook()
+
         def invoke(op, *args):
             return book.access(op, *args, epoch=2, turn=17)
+
         long_text = "議" * 100000
         invoke("write", "alpha/e01", long_text)
         self.assertEqual(invoke("read", "alpha/e01")["text"], long_text)

@@ -1,4 +1,5 @@
 """Virtual names never resolve to the host filesystem. Archive releases are immutable."""
+
 from hashlib import sha256
 
 
@@ -11,6 +12,7 @@ def name(value):
         raise DeskError("Supply a nonempty relative name.")
     if any(part in ("", ".", "..") for part in value.split("/")) or "\\" in value:
         raise DeskError("Use a relative path within this collection.")
+    value.encode("utf-8")
     return value
 
 
@@ -40,9 +42,12 @@ class Archive:
             if not isinstance(prefix, str):
                 raise DeskError("Prefix must be text.")
             rows = sorted(k for k in self.documents if k.startswith(prefix))
-            page = rows[pos:pos + 64]
-            return {"paths": page, "total": len(rows),
-                    "next": pos + len(page) if pos + len(page) < len(rows) else None}
+            page = rows[pos : pos + 64]
+            return {
+                "paths": page,
+                "total": len(rows),
+                "next": pos + len(page) if pos + len(page) < len(rows) else None,
+            }
         if op == "read":
             key = name(path)
             if key not in self.documents:
@@ -71,14 +76,23 @@ class Notebook:
         if op == "write":
             if not isinstance(text, str):
                 raise DeskError("The new note must be text.")
+            encoded = text.encode("utf-8")
+            checksum = sha256(encoded).hexdigest()
             self.pages[key] = text
         else:
             if before is None:
                 raise DeskError("No note with this name.")
             del self.pages[key]
-        self.history.append({"epoch": epoch, "turn": turn, "op": op, "name": key,
-                             "overwrite": before is not None and op == "write",
-                             "previous": digest(before) if before is not None else None,
-                             "digest": digest(text) if op == "write" else None,
-                             "written_bytes": len(text.encode()) if op == "write" else 0})
+        self.history.append(
+            {
+                "epoch": epoch,
+                "turn": turn,
+                "op": op,
+                "name": key,
+                "overwrite": before is not None and op == "write",
+                "previous": digest(before) if before is not None else None,
+                "digest": checksum if op == "write" else None,
+                "written_bytes": len(encoded) if op == "write" else 0,
+            }
+        )
         return {"name": key, "ok": True}

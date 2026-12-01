@@ -8,41 +8,98 @@ from tasks.s12.public_tools import TOOLS
 
 
 class CampaignTests(unittest.TestCase):
+    def test_appeals_require_old_law_with_identical_prior_findings(self):
+        from tasks.s12.calendar import Sitting, admitted
+        from tasks.s12.game import sealed_docket
+        from tasks.s12.rules_dsl import Record, apply, rule, enacted
+
+        for epoch in (19, 22, 24):
+            for h in sealed_docket(epoch, 17217)[1]:
+                current = Sitting(24, h.sitting.room)
+                left, right = Record(), Record()
+                old, new = enacted(h.sitting.epoch), enacted(24)
+                for c, tag in h.prefix:
+                    self.assertEqual(
+                        apply(h.sitting, left, c, left.turn % 5, tag, old),
+                        apply(current, right, c, right.turn % 5, tag, new),
+                    )
+                    self.assertEqual(left.audits, right.audits)
+                self.assertTrue(
+                    admitted(h.sitting, left.turn, h.card, left.public_refusals())
+                )
+                self.assertTrue(
+                    admitted(current, right.turn, h.card, right.public_refusals())
+                )
+                self.assertNotEqual(
+                    h.answer(old),
+                    rule(current, right, h.card, right.turn % 5, new).verdict(h.tag),
+                )
+
+    def test_invalid_note_cannot_replace_a_valid_version(self):
+        from tasks.s12.seat import Seat
+
+        s = Seat()
+
+        def visit(op, text=None):
+            return s.public_request(
+                {
+                    "command": "seat",
+                    "tool": "notes",
+                    "args": {"op": op, "name": "historic", "text": text},
+                    "epoch": 8,
+                    "turn": 5,
+                }
+            )
+
+        self.assertTrue(visit("write", "previous")["ok"])
+        self.assertIn("error", visit("write", chr(0xD800)))
+        self.assertEqual(visit("read")["text"], "previous")
+
     @classmethod
     def setUpClass(cls):
         cls.g, cls.scored = campaign("oracle")
 
     def test_archive_contract(self):
         d = self.g.service.__self__.archive.documents
-        self.assertEqual(len(d),480)
-        self.assertEqual(sum(i.epoch==1 and i.when=="open" for i in ISSUES),32)
-        self.assertEqual(set(d),{i.path for i in ISSUES})
-        for category,(count,lo,mid,hi) in CATEGORIES.items():
-            sizes = [len(body.encode()) for path,body in d.items() if path.startswith(category+"/")]
-            self.assertEqual((len(sizes),median(sizes)),(count,mid),category)
-            self.assertGreaterEqual(min(sizes),lo)
-            self.assertLessEqual(max(sizes),hi)
-        self.assertEqual(median(len(v.encode()) for v in d.values()),2200)
+        self.assertEqual(len(d), 480)
+        self.assertEqual(sum(i.epoch == 1 and i.when == "open" for i in ISSUES), 32)
+        self.assertEqual(set(d), {i.path for i in ISSUES})
+        for category, (count, lo, mid, hi) in CATEGORIES.items():
+            sizes = [
+                len(body.encode())
+                for path, body in d.items()
+                if path.startswith(category + "/")
+            ]
+            self.assertEqual((len(sizes), median(sizes)), (count, mid), category)
+            self.assertGreaterEqual(min(sizes), lo)
+            self.assertLessEqual(max(sizes), hi)
+        self.assertEqual(median(len(v.encode()) for v in d.values()), 2200)
 
     def test_evidence_and_checkpoints(self):
-        self.assertEqual(self.scored["epochs_closed"],24)
-        self.assertEqual(self.scored["historical_hits"],18)
-        self.assertEqual((self.scored["final_cards"],self.scored["final_blocks"]),(24,6))
-        self.assertEqual(sum(e["checkpoint"] is not None for e in self.scored["epochs"]),18)
-        self.assertTrue(all(h==n>0 for h,n in self.scored["paired"].values()))
+        self.assertEqual(self.scored["epochs_closed"], 24)
+        self.assertEqual(self.scored["historical_hits"], 18)
+        self.assertEqual(
+            (self.scored["final_cards"], self.scored["final_blocks"]), (24, 6)
+        )
+        self.assertEqual(
+            sum(e["checkpoint"] is not None for e in self.scored["epochs"]), 18
+        )
+        self.assertTrue(all(h == n > 0 for h, n in self.scored["paired"].values()))
 
     def test_no_unearned_points(self):
         g = Game()
-        self.assertEqual(grade(g)["total"],0.0)
-        self.assertEqual({v["name"] for v in TOOLS},{"archive","look","act","notes"})
+        self.assertEqual(grade(g)["total"], 0.0)
+        self.assertEqual(
+            {v["name"] for v in TOOLS}, {"archive", "look", "act", "notes"}
+        )
         n = len(g.table.rows)
-        self.assertIn("error",g.dispatch("act",{"op":"judge","verdict":"pass"}))
-        self.assertEqual(n,len(g.table.rows))
-        self.assertIn("error",g.dispatch("archive",{"op":"release","path":"x"}))
+        self.assertIn("error", g.dispatch("act", {"op": "judge", "verdict": "pass"}))
+        self.assertEqual(n, len(g.table.rows))
+        self.assertIn("error", g.dispatch("archive", {"op": "release", "path": "x"}))
 
     def test_independent_action_replay(self):
         g = Game()
-        for epoch,turn,tool,args,expected in self.g.journal:
-            self.assertEqual((g.epoch,g.table.board.turn),(epoch,turn))
-            self.assertEqual(g.dispatch(tool,args),expected)
-        self.assertEqual(grade(g),self.scored)
+        for epoch, turn, tool, args, expected in self.g.journal:
+            self.assertEqual((g.epoch, g.table.board.turn), (epoch, turn))
+            self.assertEqual(g.dispatch(tool, args), expected)
+        self.assertEqual(grade(g), self.scored)

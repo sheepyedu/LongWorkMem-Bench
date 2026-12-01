@@ -13,8 +13,10 @@ class LawTests(unittest.TestCase):
         self.assertTrue(rule(post, record, c, 0, enacted(9), intake=True).face)
 
     def test_historical_cycle(self):
-        block = [next(c for c in PACK if c.weight == "Heavy" and c.rank == n)
-                 for n in (1, 2, 3, 4, 5, 6)]
+        block = [
+            next(c for c in PACK if c.weight == "Heavy" and c.rank == n)
+            for n in (1, 2, 3, 4, 5, 6)
+        ]
         self.assertFalse(audit(block, Sitting.at(10), enacted(10)))
         self.assertTrue(audit(block, Sitting.at(11), enacted(11)))
 

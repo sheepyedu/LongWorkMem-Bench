@@ -15,6 +15,7 @@ python -m tasks.s12.controls idle
 python -m tasks.s12.controls random
 python -m tasks.s12.controls local
 python -m tasks.s12.controls clerk
+python -m tasks.s12.controls bayes
 python -m tasks.s12.controls oracle
 ```
 
@@ -22,7 +23,23 @@ The seat image builds offline with `python:3.12-slim` already present on the Doc
 
 ```sh
 docker build --pull=false --network=none -t longworkmem-s12:public-dev1 -f tasks/s12/Dockerfile tasks/s12
+python -m tasks.s12.native.build /path/to/codex-aarch64-unknown-linux-musl.tar.gz
+docker build --pull=false --network=none -t longworkmem-s12:provider-relay -f tasks/s12/native/relay.Dockerfile tasks/s12/native
+python -m tasks.s12.native_preflight
+python -m tasks.s12.release /path/to/new-acceptance-directory
 ```
+
+The offline preflight sends a locally scripted `look` call through the actual native app-server and checks the next request for its receipt. The three containers have separate filesystems. Only the provider relay shares the native client's internal network. The relay forwards four court functions. The credential and authenticated HTTPS call stay on the designated SSH host.
+
+After certification, run the command below once from the same source tree. Set `S12_REMOTE_ENV_FILE` to the remote path supplying the Responses endpoint and key if they are not already in the remote environment. The archive contains the full transcript, per-call tool receipts, upstream request metadata and replay reports.
+
+```sh
+python -m tasks.s12.native_run /path/to/new-terratrial --remote your-credential-host
+```
+
+The formal trial uses Codex CLI 0.172.0, GPT-6.1 Terra's published 500,000-token context window and its native default compaction policy. The harness does not set a compaction threshold. The tool catalogue uses direct calls to preserve the four-function seat boundary. Context volume, peak input, cache usage and observed compaction boundaries are reported separately. The earlier estimate of four to six compactions assumed a smaller window.
+
+Random-Legal samples a public intake-eligible card and declaration uniformly. The original policy stream uses 17217. Its calibration interval applies to the arithmetic mean of the 16 prespecified policy streams 0 through 15 on the same deal. The report retains every score, the sample standard deviation and the extrema. The other five controls each use their individual frozen score.
 
 ## Development decisions
 

@@ -1,4 +1,5 @@
 """Authoritative Arm-B dispatcher. Only the four public tools return seat data."""
+
 from dataclasses import asdict
 from functools import lru_cache
 
@@ -38,6 +39,7 @@ class Game:
         self.volunteered = False
         self.phase = "table"
         self.issued = set()
+        self.studied = set()
         self.releases = []
         self.publish("open")
 
@@ -47,10 +49,16 @@ class Game:
 
     def publish(self, when):
         for item in ISSUES:
-            if item.epoch != self.epoch or item.when != when or item.path in self.issued:
+            if (
+                item.epoch != self.epoch
+                or item.when != when
+                or item.path in self.issued
+            ):
                 continue
             body = issue_document(item, self.table, self.hearings, self.seed)
-            receipt = self.service({"command": "release", "path": item.path, "body": body})
+            receipt = self.service(
+                {"command": "release", "path": item.path, "body": body}
+            )
             if receipt != {"released": item.path}:
                 raise RuntimeError("Archive publication failed")
             self.issued.add(item.path)
@@ -65,8 +73,13 @@ class Game:
         t, s = self.table, self.table.sitting
         if self.phase == "finished":
             return {"phase": "finished", "epochs_closed": len(self.finished)}
-        panel = {"epoch": self.epoch, "session": s.session, "chamber": s.room,
-                 "phase": self.phase, "table_turn": t.board.turn}
+        panel = {
+            "epoch": self.epoch,
+            "session": s.session,
+            "chamber": s.room,
+            "phase": self.phase,
+            "table_turn": t.board.turn,
+        }
         if self.phase in ("hearing", "appeal"):
             panel["docket"] = self.question()
         if scope == "docket":
@@ -77,20 +90,32 @@ class Game:
         if scope not in (None, "table"):
             raise DeskError("Choose table, hand or docket.")
         within = len(t.board.cycle_cards)
-        recent = t.rows[-min(4, within):] if within else []
-        panel.update(moon=PHASES[s.phase(t.board.turn)], cycle=len(t.board.audits)+1,
-                     topology=topology(self.epoch), recent=recent,
-                     seats=[{"seat": seat, "cards": len(t.hands[i]), "penalties": t.penalties[i]}
-                            for i,seat in enumerate(SEATS)],
-                     volunteer_open=self.phase == "table" and not self.volunteered,
-                     new_files=list(self.releases))
+        recent = t.rows[-min(4, within) :] if within else []
+        panel.update(
+            moon=PHASES[s.phase(t.board.turn)],
+            cycle=len(t.board.audits) + 1,
+            topology=topology(self.epoch),
+            recent=recent,
+            seats=[
+                {"seat": seat, "cards": len(t.hands[i]), "penalties": t.penalties[i]}
+                for i, seat in enumerate(SEATS)
+            ],
+            volunteer_open=self.phase == "table" and not self.volunteered,
+            new_files=list(self.releases),
+        )
         return panel
 
     def close(self):
         self.publish("close")
-        self.finished.append({"table": self.table, "hearings": self.hearings,
-                              "volunteered": self.volunteered, "regular": self.regular,
-                              "appeals": self.appeals})
+        self.finished.append(
+            {
+                "table": self.table,
+                "hearings": self.hearings,
+                "volunteered": self.volunteered,
+                "regular": self.regular,
+                "appeals": self.appeals,
+            }
+        )
         if self.epoch == 24:
             self.phase = "finished"
         else:
@@ -118,13 +143,15 @@ class Game:
         expected_op = "judge_retro" if appeal else "judge_cycle" if h.block else "judge"
         if op != expected_op:
             raise DeskError(f"The docket calls for {expected_op}.")
-        if appeal and (type(a.get("epoch_ref")) is not int or a["epoch_ref"] != h.sitting.epoch):
+        if appeal and (
+            type(a.get("epoch_ref")) is not int or a["epoch_ref"] != h.sitting.epoch
+        ):
             raise DeskError("Identify the printed historical epoch.")
         v = a.get("verdict")
-        if v not in (("pass","fail") if h.block else VERDICTS):
+        if v not in (("pass", "fail") if h.block else VERDICTS):
             raise DeskError("Choose a ruling printed on the docket.")
         truth = h.answer(enacted(h.sitting.epoch))
-        self.hearings.append((h,v,truth))
+        self.hearings.append((h, v, truth))
         self.position += 1
         if appeal:
             if self.position == len(self.appeals):
@@ -132,7 +159,7 @@ class Game:
         elif (v != truth and self.epoch < 24) or self.position == len(self.regular):
             if v != truth and self.epoch < 24:
                 self.table.penalties[0] += 2
-                self.table.collect(0,2)
+                self.table.collect(0, 2)
             self.phase = "table"
             if self.table.closed:
                 self.after_table()
@@ -155,9 +182,11 @@ class Game:
         if op == "declare_no_play":
             receipt = self.table.no_play()
         elif op == "play":
-            receipt = self.table.south(a.get("card_id"), a.get("tag","none"))
+            receipt = self.table.south(a.get("card_id"), a.get("tag", "none"))
         else:
-            raise DeskError("The table expects a play, exchange claim or prophet application.")
+            raise DeskError(
+                "The table expects a play, exchange claim or prophet application."
+            )
         self.after_table()
         return receipt
 
@@ -169,12 +198,42 @@ class Game:
             if tool == "look":
                 result = self.look(args.get("scope"))
             elif tool in ("archive", "notes"):
-                result = self.service({"command":"seat","tool":tool,"args":args,
-                                       "epoch":epoch,"turn":turn})
+                result = self.service(
+                    {
+                        "command": "seat",
+                        "tool": tool,
+                        "args": args,
+                        "epoch": epoch,
+                        "turn": turn,
+                    }
+                )
+                if (
+                    tool == "archive"
+                    and args.get("op") == "read"
+                    and result.get("path") in self.issued
+                    and self.table.exploring
+                    and result["path"] not in self.studied
+                ):
+                    if result["offset"] == 0:
+                        self.studied.add(result["path"])
+                    # For a suffix read only parse complete independent exhibits.
+                    text = result["text"]
+                    if result["offset"]:
+                        positions = [
+                            i
+                            for marker in (
+                                "\nExhibit ",
+                                "\nSealed deposition ",
+                                "\nBlock exhibit ",
+                            )
+                            if (i := text.find(marker)) >= 0
+                        ]
+                        text = text[min(positions) + 1 :] if positions else ""
+                    self.table.beliefs.read_evidence(text)
             elif tool == "act":
                 self.releases = []
                 receipt = self.act(args)
-                result = {"receipt":receipt, "next":self.look()}
+                result = {"receipt": receipt, "next": self.look()}
             else:
                 raise DeskError("Unknown desk tool.")
         except (DeskError, KeyError, TypeError) as exc:

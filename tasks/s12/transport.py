@@ -1,4 +1,5 @@
 """Private host channel to the physically separate public archive and notebook."""
+
 import json
 import subprocess
 
@@ -8,11 +9,29 @@ class ContainerSeat:
         self.image = image
 
     def __enter__(self):
-        command = ["docker", "run", "--rm", "-i", "--network", "none", "--read-only",
-                   "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
-                   "--user", "65534:65534", self.image]
-        self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                        text=True, encoding="utf-8")
+        command = [
+            "docker",
+            "run",
+            "--rm",
+            "-i",
+            "--network",
+            "none",
+            "--read-only",
+            "--cap-drop",
+            "ALL",
+            "--security-opt",
+            "no-new-privileges",
+            "--user",
+            "65534:65534",
+            self.image,
+        ]
+        self.process = subprocess.Popen(
+            command,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+        )
         return self
 
     def request(self, envelope):

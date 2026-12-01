@@ -1,9 +1,20 @@
 """Host-only v3 arithmetic. All denominators are frozen opportunities."""
+
 from fractions import Fraction as F
 
 VERSION = "s12-namelesslaw-v3"
-WEIGHTS = {"D1.1": 11, "D1.2": 9, "D2.1": 22, "D2.2": 14, "D3.1": 7,
-           "D3.2": 5, "D4.1": 8, "D4.2": 8, "D4.3": 8, "D5.1": 8}
+WEIGHTS = {
+    "D1.1": 11,
+    "D1.2": 9,
+    "D2.1": 22,
+    "D2.2": 14,
+    "D3.1": 7,
+    "D3.2": 5,
+    "D4.1": 8,
+    "D4.2": 8,
+    "D4.3": 8,
+    "D5.1": 8,
+}
 
 
 def fraction(hits, opportunities):
@@ -34,8 +45,9 @@ def prophet(epoch, correct_prefix):
 
 
 def final_prophet(cards, cycles):
-    return (10 * normalized(fraction(cards, 24), F(35, 100))
-            + 4 * normalized(fraction(cycles, 6), F(1, 2)))
+    return 10 * normalized(fraction(cards, 24), F(35, 100)) + 4 * normalized(
+        fraction(cycles, 6), F(1, 2)
+    )
 
 
 def historical(correct):
