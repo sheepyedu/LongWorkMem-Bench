@@ -1,0 +1,155 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from tasks.s10.claude import ALLOWED
+from tasks.s10.claude_audit import audit
+from tasks.s10.run import EDITION, digest, prompt, write, packed
+from tasks.s10.catalog import SEED
+from tasks.s10.seat import TOOLS, BRIEF
+from tasks.s10.league import League
+from tasks.w1.gateway import MODEL
+
+
+def fixture(dest):
+    t = dest / "trace"
+    t.mkdir()
+    l = League()
+    ws = []
+    schemas = [
+        dict(
+            type="function",
+            function=dict(
+                name="mcp__table__" + s["name"],
+                description=s["description"],
+                parameters=s["inputSchema"],
+            ),
+        )
+        for s in TOOLS
+    ]
+    with (t / "actions.jsonl").open("w") as log:
+        for i in range(1, 25):
+            panel = l.start(i)
+            pid = digest(panel)
+            msg = prompt(panel)
+            (t / f"prompt-{i}.txt").write_text(msg)
+            result = l.tool("ready", {})
+            ident = f"call-{i}"
+            name = "mcp__table__ready"
+            print(
+                packed(dict(window=i, seq=i, tool="ready", args={}, result=result)),
+                file=log,
+            )
+            ws.append(
+                dict(
+                    index=i,
+                    panel=pid,
+                    closure=result,
+                    reply="locked",
+                    last_seq=i,
+                    first_request=i * 2 - 1,
+                    last_request=i * 2,
+                )
+            )
+            events = [
+                dict(
+                    type="system",
+                    subtype="init",
+                    session_id="seat",
+                    model=MODEL,
+                    tools=sorted(ALLOWED),
+                    mcp_servers=[dict(name="table", status="connected")],
+                ),
+                dict(
+                    type="assistant",
+                    message=dict(
+                        content=[dict(type="tool_use", name=name, id=ident, input={})]
+                    ),
+                ),
+                dict(
+                    type="user",
+                    message=dict(
+                        content=[
+                            dict(
+                                type="tool_result",
+                                tool_use_id=ident,
+                                content=packed(result),
+                            )
+                        ]
+                    ),
+                ),
+                dict(type="result", result="locked", session_id="seat"),
+            ]
+            (t / f"turn-{i}.jsonl").write_text(
+                "".join(packed(e) + "\n" for e in events)
+            )
+            msgs = [dict(role="system", content=BRIEF), dict(role="user", content=msg)]
+            for n in (2 * i - 1, 2 * i):
+                assistant = dict(role="assistant", content="locked")
+                if n % 2:
+                    assistant = dict(
+                        role="assistant",
+                        content="",
+                        tool_calls=[
+                            dict(id=ident, function=dict(name=name, arguments="{}"))
+                        ],
+                    )
+                else:
+                    msgs.extend(
+                        [
+                            previous,
+                            dict(
+                                role="tool", tool_call_id=ident, content=packed(result)
+                            ),
+                        ]
+                    )
+                previous = assistant
+                write(
+                    t / f"api-{n:04}.json",
+                    dict(
+                        n=n,
+                        turn=i,
+                        request=dict(model=MODEL, tools=schemas, messages=msgs),
+                        response=dict(
+                            model=MODEL,
+                            id=str(n),
+                            choices=[dict(message=assistant)],
+                            usage=dict(
+                                prompt_tokens=8, completion_tokens=2, total_tokens=10
+                            ),
+                        ),
+                    ),
+                )
+    write(
+        dest / "manifest.json",
+        dict(
+            edition=EDITION,
+            seed=SEED,
+            status="complete",
+            notes=True,
+            harness="claude-code",
+            model=MODEL,
+            first_native_window=1,
+            thread="seat",
+            windows=ws,
+        ),
+    )
+
+
+class WireAuditTests(unittest.TestCase):
+    def test_valid_and_tampered_wire(self):
+        with TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            fixture(d)
+            out = audit(d)
+            self.assertEqual(out["usage"]["total_tokens"], 480)
+            self.assertEqual(out["faults"], [])
+            path = d / "trace/api-0002.json"
+            record = json.loads(path.read_text())
+            record["request"]["messages"][-1]["content"] = "fabricated"
+            write(path, record)
+            self.assertTrue(audit(d)["faults"])
+            record["request"]["messages"][0]["content"] = "s10-apexdraft-score"
+            write(path, record)
+            with self.assertRaisesRegex(ValueError, "Private material"):
+                audit(d)

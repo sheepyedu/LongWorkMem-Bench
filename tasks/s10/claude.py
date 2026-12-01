@@ -14,7 +14,17 @@ from tasks.s4.tools import broker
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
 from .catalog import SEED
-from .run import EDITION, IMAGE, digest, engine, packed, prompt, stamp, write
+from .run import (
+    EDITION,
+    IMAGE,
+    digest,
+    engine,
+    packed,
+    prompt,
+    restore_prefix,
+    stamp,
+    write,
+)
 from .seat import BRIEF, TOOLS
 
 ALLOWED = frozenset("mcp__table__" + t["name"] for t in TOOLS)
@@ -78,7 +88,13 @@ class Desk:
             return result
 
 
-def run(dest, provider_cmd=None, compact_window=100000, compact_percent=65):
+def run(
+    dest,
+    provider_cmd=None,
+    compact_window=100000,
+    compact_percent=65,
+    takeover_from=None,
+):
     dest.mkdir(mode=0o700, parents=True)
     trace = dest / "trace"
     trace.mkdir()
@@ -92,9 +108,9 @@ def run(dest, provider_cmd=None, compact_window=100000, compact_percent=65):
         model=MODEL,
         harness="claude-code",
         claude=subprocess.check_output(["claude", "--version"], text=True).strip(),
-        condition="continuous",
+        condition="cold" if takeover_from else "continuous",
         notes=True,
-        first_native_window=1,
+        first_native_window=17 if takeover_from else 1,
         thread=sid,
         image=image,
         revision=subprocess.check_output(
@@ -116,6 +132,12 @@ def run(dest, provider_cmd=None, compact_window=100000, compact_percent=65):
         ):
             desk = Desk(rpc, journal)
             rpc("init", SEED, True)
+            if takeover_from:
+                prior = json.loads((takeover_from / "manifest.json").read_text())
+                if prior.get("model") != MODEL or prior.get("harness") != "claude-code":
+                    raise ValueError("Expected an Ark/Claude prefix")
+                desk.seq = restore_prefix(rpc, takeover_from, dest, meta, journal)
+                write(dest / "manifest.json", meta)
             client = Path(tmp)
             (client / "desk").mkdir()
             with (
@@ -146,7 +168,7 @@ def run(dest, provider_cmd=None, compact_window=100000, compact_percent=65):
                         }
                     }
                 }
-                for idx in range(1, 25):
+                for idx in range(meta["first_native_window"], 25):
                     desk.idx = idx
                     packet = rpc("start", idx)
                     message = prompt(packet)
@@ -162,7 +184,7 @@ def run(dest, provider_cmd=None, compact_window=100000, compact_percent=65):
                         config=config,
                         context=BRIEF,
                         allowed=ALLOWED,
-                        first_session=idx == 1,
+                        first_session=idx == meta["first_native_window"],
                         compact_percent=compact_percent,
                         compact_window=compact_window,
                         max_output_tokens=8192,
@@ -205,6 +227,13 @@ if __name__ == "__main__":
     parser.add_argument("dest", type=Path)
     parser.add_argument("--compact-window", type=int, default=100000)
     parser.add_argument("--compact-percent", type=int, default=65)
+    parser.add_argument("--takeover-from", type=Path)
     parser.add_argument("--provider-command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    run(args.dest, args.provider_command, args.compact_window, args.compact_percent)
+    run(
+        args.dest,
+        args.provider_command,
+        args.compact_window,
+        args.compact_percent,
+        args.takeover_from,
+    )

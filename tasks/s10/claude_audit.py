@@ -36,12 +36,15 @@ def audit(dest):
     boundaries = []
     summaries = []
     faults = []
-    seq = 0
+    first = meta["first_native_window"]
+    seq = meta["windows"][first - 2]["last_seq"] if first > 1 else 0
     next_request = 1
     peak = 0
     missing = []
     failures = []
-    for w, h in zip(meta["windows"], league.history, strict=True):
+    for w, h in zip(
+        meta["windows"][first - 1 :], league.history[first - 1 :], strict=True
+    ):
         idx = w["index"]
         native = list(read_messages(trace / f"turn-{idx}.jsonl"))
         init = [e for e in native if e.get("subtype") == "init"]

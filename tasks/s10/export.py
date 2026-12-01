@@ -13,21 +13,26 @@ from .run import packed
 
 
 def export(dest, target):
-    audit(dest)
-    _, score = replay(dest)
     meta = json.loads((dest / "manifest.json").read_text())
+    if meta["harness"] == "claude-code":
+        from .claude_audit import audit as check_claude
+
+        report = check_claude(dest)
+        if report["faults"]:
+            raise ValueError(report["faults"])
+    else:
+        audit(dest)
+    _, score = replay(dest)
     safe = {
         k: meta[k]
         for k in (
             "edition",
             "seed",
             "model",
-            "effort",
             "harness",
             "notes",
             "revision",
             "image",
-            "codex",
             "start",
             "end",
             "status",
@@ -36,6 +41,16 @@ def export(dest, target):
             "first_native_window",
         )
     }
+    for k in (
+        "effort",
+        "codex",
+        "claude",
+        "compact_window",
+        "compact_percent",
+        "direct_response",
+    ):
+        if k in meta:
+            safe[k] = meta[k]
     if "prefix_digest" in meta:
         safe["prefix_digest"] = meta["prefix_digest"]
     contents = {
