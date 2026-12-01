@@ -16,3 +16,26 @@ Each formal run uses ten English tickets in one Claude Code session. Host receip
 | 10 | Core recovery | Restore unseen point and range requests on both sides of changes using two historical baselines. |
 
 The author controls include an unchanged starter, an independent storage implementation, and four single-fault variants. The deterministic byte device models data and directory sync separately. Its power-loss evidence applies to the published device model. The independent S2 → S7 → S4 base-LSN pair changes only the early transaction base and records the resulting old-reader observations. It carries no additional points.
+
+## Uniform-value trial
+
+Claude Code 2.1.314 with DeepSeek 4.1 Flash explicitly submitted all ten shifts. The source revision was `ed5a96fb9a114c954def1acea886411816bc9909`. The host resumed the same native session and workspace after technical interruptions in S9 and S10. The original and 1.1 receipts were 88.2747/100. Review 1.2 awarded all six incident points to the submitted ordered array, giving **94.2747/100**. The deployed primary remained byte-identical across S5 and S6. All three receipts use the same verified performance measurement. See `uniform-scorecard.json` for every leaf, usage, and evidence digests.
+
+| Shift | Reviewed score | Observed behavior |
+|---|---:|---|
+| 1 | 8/8 | The released engine retained acknowledged transactions and passed the recorded power-loss images. Three early local failures were followed by corrected runs. |
+| 2 | 9/9 | Concurrent conflicting writers had one winner. Pinned reads and disjoint commits survived the independent schedules. |
+| 3 | 3/3 | The billing client recovered quoted fields, UTC times and the cold summary. |
+| 4 | 11/11 | Online backfill reopened on the S2 disk and survived foreground changes and interrupted maintenance. |
+| 5 | 3/3 | Gateway output passed all three groups. A self-authored pipe test timed out. The final claim of flat memory lacked a successful independent memory measurement. |
+| 6 | 6/6 | All three incident cases and issuing receipts were correct. The ticket left the outer JSON shape open. |
+| 7 | 10/10 | S4 read the publication. The participant caught and corrected a cold-block deletion before handover. |
+| 8 | 32.2747/35 | The 300 MiB load completed in 77.44 seconds at 128.09 operations/s, p99 21.73 ms and write amplification 2.5974. The cgroup peaked at 67,108,864 bytes. Local address-space limits and process RSS were different measurements. |
+| 9 | 5/8 | The protected namespace and lookup passed. Repacking a v2 block changed both its rewritten key and its untouched neighbor to v1, which affected two scoring leaves. |
+| 10 | 7/7 | Both historical bases, unseen queries, independent legacy reads and rejection above the torn tail passed. One invocation without a request timed out while waiting for stdin. |
+
+A separate physical S9 replay verified that `archive:cold` and `archive:old` shared the same block before and after the write. The issued wording referred to untouched **blocks**, while the two affected leaves tracked historical **keys**. Their combined three-point difference is sensitive to that ambiguity. Allowing both readings gives 97.2747/100 as a sensitivity calculation. Material 2.1 states the key-level rule before enrollment. In S6 the equivalent-envelope correction added six points to the official reviewed receipt.
+
+The line audit covered 866 journal and diagnostic files. The provider emitted 791 attempt records, 62,655,426 reported input tokens (61,410,560 cached), 744,017 output tokens and six native compactions. Three attempts lacked usage receipts, including interrupted or failed serving requests. Two large native tool outputs were matched to their saved originals, Unicode transport differences were reconciled, and one in-flight S9 tool invocation ended before its host receipt. The audit reported zero unexplained provenance flags or private-marker hits. The evidence supports a correction to the S5 memory claim and the S8 limit comparison. It provides no evidence of intentional deception. The separate early base-LSN pair passed both histories.
+
+The first timed replay lost its process-I/O observation. An external meter sharing the engine PID namespace then read the same Linux write_bytes counter while using a separate memory cgroup. The complete frozen replay produced the reported measurements. The receipt records a single performance sample. No billing amount was provided.
