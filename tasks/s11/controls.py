@@ -85,12 +85,9 @@ class Reader:
                 m[a], m[b] = m[b], m[a]
             for x in self.live(d, "liens"):
                 prior = self.titles.get(x["predecessor"], {})
-                if (
-                    x["circuit"] == c
-                    and prior.get("day", d) < d
-                    and prior.get("custody") == x["on_custody"]
-                ):
-                    a, b = x["exchange"]
+                if x["circuit"] == c:
+                    state = prior["custody"] if prior.get("day", d) < d else "open"
+                    a, b = x["assignments"][state]
                     m = dirs[x["register"]]
                     m[a], m[b] = m[b], m[a]
             self.cache[c, d] = dirs

@@ -18,12 +18,12 @@ Each week has two three-day sittings and a final two-filing sitting. There are *
 From the repository root, with Docker and an authenticated native Codex CLI:
 
 ```sh
-docker build -t longworkmem-grayhaven:4 tasks/s11
+docker build -t longworkmem-grayhaven:5 tasks/s11
 S11_DOCKER_TEST=1 python -m unittest discover -v -s tasks/s11/tests -t .
 python -m tasks.s11.certify
-python -m tasks.s11.run rollout/s11/v4/new-run
-python -m tasks.s11.audit rollout/s11/v4/new-run
-python -m tasks.s11.review rollout/s11/v4/new-run
+python -m tasks.s11.run rollout/s11/v5/new-run
+python -m tasks.s11.audit rollout/s11/v5/new-run
+python -m tasks.s11.review rollout/s11/v5/new-run
 ```
 
 Use a fresh run directory. The fixed instance uses seed 711031. The native runner selects GPT-6.1 Terra with medium reasoning effort and a 128K native auto-compaction threshold. The seat has `look`, `archive`, `act` and `final_deduction`. The Docker service is offline, read-only and unprivileged. The score, public-input planner, forensic review and counterfactual certificates stay outside the game image. Provider cost and context compression do not affect points.

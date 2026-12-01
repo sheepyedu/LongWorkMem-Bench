@@ -12,7 +12,7 @@ from .world import SEED
 from .registry import EDITION, MAX_DAYS
 from .seat import TOOLS, BRIEF
 
-IMAGE = "longworkmem-grayhaven:4"
+IMAGE = "longworkmem-grayhaven:5"
 MODEL = "gpt-6.1-terra"
 NATIVE_COMPACT_AT = 128_000
 PROTOCOL = "grayhaven-contested-single"

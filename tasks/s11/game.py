@@ -1,6 +1,9 @@
 """Settlement of two exclusive counters, movable authorities and competing deadlines."""
 
 from copy import deepcopy
+from functools import lru_cache
+import re
+import unicodedata
 from .registry import (
     CASES,
     SEATS,
@@ -25,27 +28,32 @@ def need(test, msg):
         raise Invalid(msg)
 
 
-def token(v):
-    need(
-        type(v) is str and 0 < len(v) <= 140,
-        "Expected a nonempty civil name or reference.",
-    )
-    return "".join(c for c in v.casefold() if c.isalnum())
+@lru_cache(maxsize=8192)
+def civil_key(value):
+    text = unicodedata.normalize("NFKC", value).casefold().strip()
+    if not text or not re.fullmatch(r"[a-z0-9\s_‐‑–—-]+", text):
+        return ()
+    # Keep number boundaries: CT-1-23 and CT-12-3 refer to different receipts.
+    if any(c.isdigit() for c in text):
+        return tuple(re.findall(r"[a-z]+|[0-9]+", text))
+    letters = "".join(c for c in text if c.isalpha())
+    return (letters,) if letters else ()
 
 
 def same(a, b):
     return (
-        type(a) is str
-        and type(b) is str
-        and a.casefold().strip().replace("-", " ").split()
-        == b.casefold().strip().replace("-", " ").split()
+        isinstance(a, str)
+        and isinstance(b, str)
+        and 0 < len(a) <= 140
+        and 0 < len(b) <= 140
+        and bool(civil_key(a))
+        and civil_key(a) == civil_key(b)
     )
 
 
 def name(v, choices):
-    value = token(v)
     for c in choices:
-        if token(c) == value:
+        if same(v, c):
             return c
     raise Invalid("Unknown name in the current register.")
 
@@ -247,14 +255,21 @@ class Town:
                 and (
                     target is None
                     or any(
-                        same(x.get("ticket"), target)
+                        any(
+                            same(ref, target)
+                            for ref in (
+                                x.get("ticket"),
+                                x.get("predecessor"),
+                                *x.get("between", []),
+                            )
+                        )
                         for x in self.files[p].get("entries", [])
                     )
                 )
             ]
             if not target and "office/title-index".startswith(args.get("prefix", "")):
                 paths.append("office/title-index")
-            return {"paths": sorted(paths)}
+            return {"paths": sorted(paths), "reads_left": 8 - self.read_count}
         need(
             set(args) <= {"op", "paths", "path"}
             and not ("paths" in args and "path" in args),
@@ -267,7 +282,10 @@ class Town:
             and all(type(p) is str for p in paths),
             "Read one to four named papers.",
         )
-        need(self.read_count + len(paths) <= 8, "Eight document reads per window.")
+        need(
+            self.read_count + len(paths) <= 8,
+            f"Eight document reads per window; {8 - self.read_count} remain. No reads spent.",
+        )
         need(
             all(
                 p == "office/title-index"
@@ -275,7 +293,7 @@ class Town:
                 and self.release[p] <= self.days
                 for p in paths
             ),
-            "Unissued or unknown archive path.",
+            "Unissued or unknown archive path. List the collection prefix to find issued paths. No reads spent.",
         )
         self.reads.extend(paths)
         self.read_count += len(paths)
@@ -314,7 +332,7 @@ class Town:
 
     def title(self, g):
         prev = self.receipts.get(g["predecessor"])
-        if prev:
+        if prev and prev["day"] < self.days:
             return prev["serial"], prev["custody"]
         return (g["surety"] if g["predecessor"] else g["standing"]), "open"
 
@@ -347,7 +365,16 @@ class Town:
         )
         for r in orders:
             need(
-                type(r) is dict and set(r) == fields,
+                type(r) is dict
+                and "ticket" in r
+                and set(r) <= fields
+                and (
+                    set(r) == fields
+                    if self.phase == "morning"
+                    else {"instrument", "title", "exhibit", "action", "station"}
+                    <= r.keys()
+                    or {"guarantor", "reserve_station"} <= r.keys()
+                ),
                 "Missing or extra order fields; consult the charter.",
             )
             need(
@@ -467,11 +494,13 @@ class Town:
         who, where = self.law.protection(
             j, self.days, state, report["finding"], title_day
         )
-        reserve = same(r["guarantor"], who) and same(r["reserve_station"], where)
+        reserve = same(r.get("guarantor"), who) and same(
+            r.get("reserve_station"), where
+        )
         if reserve:
             self.reserves[k] = {"day": self.days, "guarantor": who, "station": where}
         for f, v, why in fields:
-            if not same(r[f], v):
+            if not same(r.get(f), v):
                 return {
                     **back(why),
                     "protective_entry": "entered" if reserve else "declined",
