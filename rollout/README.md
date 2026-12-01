@@ -23,7 +23,7 @@
 | [S7](s7/) | Claude Code / Ark DeepSeek 4.1 Flash. Chapter-brief condition 83.33/100 original, 100/100 on format review. Two earlier incomplete conditions. The separate district inquiry completed at 9.3806/100 after 957,553 unique English words. District edition 2 completed at 10.5082/100 (12.3832 on vocabulary review). Sealed district edition 3: native Codex / GPT-6.1 Terra 0/100; one leaf read and fourteen blank-evidence filings. All six ledgers and audits are indexed. |
 | [S8](s8/) | [v8 offline rescoring](../docs/results/s8-fulfillment/) of two sealed v7 trajectories. |
 | [S9](s9/) | Dark Front. Native Codex / GPT-6.1 Terra scored 19.011 without notes and 16.037 with optional notes. The instructed notebook trial scored 52.912. Five replays, 96 reviewed windows and seven deterministic controls across 30 seeds. |
-| [S11](s11/) | Seventh Dawn · One continuous Terra campaign, 96/100, two native compactions and a replayable action ledger. |
+| [S11](s11/) | Seventh Dawn four-docket registry · 97/100 across 85 windows, nine native compactions and a complete public replay. |
 | [S10](s10/) | [Apex Draft 3.2 scripted calibration and run instructions](s10/). |
 
 See each task directory for the evidence bundle and replay instructions.

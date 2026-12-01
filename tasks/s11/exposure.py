@@ -68,6 +68,7 @@ def measure(root):
     acts = list(read_messages(root / "trace/actions.jsonl"))
     read_docs = set()
     delivered_docs = set()
+    issue_packet_documents = set()
     public_material = set()
     previous_fields = {}
     field_delta_tokens = 0
@@ -91,6 +92,7 @@ def measure(root):
         panel.pop("previous_resolution", None)
         for x in panel.pop("open_orders", []):
             delivered_docs.add(packed(x))
+            issue_packet_documents.add(packed(x))
         ocean = panel.get("maritime_register", {})
         cargo_count += len(ocean.get("cargo_roll", []))
         for family, fields in (
@@ -133,6 +135,8 @@ def measure(root):
         + sum(map(count, delivered_docs)),
         distinct_read_document_versions=len(read_docs),
         delivered_document_versions=len(delivered_docs),
+        issued_source_documents=len(issue_packet_documents),
+        issued_source_document_tokens=sum(map(count, issue_packet_documents)),
         cargo_slips_delivered=cargo_count,
         traffic_field_delta_tokens=field_delta_tokens,
         archive_paths_actually_issued=sum(
