@@ -1,0 +1,1738 @@
+{
+  "access_vs_action": {
+    "continuous-A": {
+      "D2.1": {
+        "read_from_start_by_deadline": {
+          "marshals/": [
+            "/theater/dossiers/marshals/01.txt"
+          ],
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt"
+          ],
+          "after_action/": [
+            "/theater/forensics/after_action/04.txt"
+          ]
+        },
+        "deadline": 11,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 0.0
+      },
+      "D2.2": {
+        "read_from_start_by_deadline": {
+          "after_action/": [
+            "/theater/forensics/after_action/04.txt"
+          ]
+        },
+        "deadline": 15,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 0
+      },
+      "D2.3": {
+        "read_from_start_by_deadline": {
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt"
+          ]
+        },
+        "deadline": 18,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 0.0
+      },
+      "D2.4": {
+        "read_from_start_by_deadline": {
+          "marshals/": [
+            "/theater/dossiers/marshals/01.txt",
+            "/theater/dossiers/marshals/08.txt",
+            "/theater/dossiers/marshals/09.txt"
+          ],
+          "weather_logistics/": [
+            "/theater/ops/weather_logistics/01.txt",
+            "/theater/ops/weather_logistics/05.txt",
+            "/theater/ops/weather_logistics/06.txt",
+            "/theater/ops/weather_logistics/10.txt"
+          ]
+        },
+        "deadline": 19,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 2.5
+      },
+      "D2.5": {
+        "read_from_start_by_deadline": {
+          "surveys/": []
+        },
+        "deadline": 20,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 0
+      },
+      "D3.1": {
+        "read_from_start_by_deadline": {
+          "surveys/": [],
+          "weather_logistics/": [
+            "/theater/ops/weather_logistics/01.txt",
+            "/theater/ops/weather_logistics/05.txt",
+            "/theater/ops/weather_logistics/06.txt"
+          ],
+          "high_command/05": [
+            "/theater/directives/high_command/05.txt"
+          ]
+        },
+        "deadline": 13,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 6,
+        "specific_evidence": {
+          "/theater/sectors/surveys/04.txt": false,
+          "/theater/sectors/surveys/12.txt": false,
+          "/theater/sectors/surveys/20.txt": false,
+          "/theater/ops/weather_logistics/03.txt": false,
+          "/theater/ops/weather_logistics/05.txt": true,
+          "/theater/directives/high_command/05.txt": true
+        }
+      },
+      "D3.2": {
+        "read_from_start_by_deadline": {
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt"
+          ],
+          "high_command/06": [
+            "/theater/directives/high_command/06.txt"
+          ]
+        },
+        "deadline": 18,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 0.0,
+        "specific_evidence": {
+          "/theater/sigint/intercepts/08.txt": false,
+          "/theater/sigint/intercepts/09.txt": false,
+          "/theater/sigint/intercepts/10.txt": false,
+          "/theater/sigint/intercepts/11.txt": false,
+          "/theater/sigint/intercepts/12.txt": false,
+          "/theater/sigint/intercepts/13.txt": false,
+          "/theater/sigint/intercepts/14.txt": false,
+          "/theater/sigint/intercepts/15.txt": false,
+          "/theater/sigint/intercepts/16.txt": false,
+          "/theater/sigint/intercepts/17.txt": false,
+          "/theater/sigint/intercepts/18.txt": false,
+          "/theater/sigint/intercepts/19.txt": false,
+          "/theater/sigint/intercepts/20.txt": false,
+          "/theater/sigint/intercepts/21.txt": false,
+          "/theater/sigint/intercepts/22.txt": false,
+          "/theater/sigint/intercepts/23.txt": false,
+          "/theater/sigint/intercepts/24.txt": false,
+          "/theater/sigint/intercepts/25.txt": false,
+          "/theater/sigint/intercepts/26.txt": false,
+          "/theater/sigint/intercepts/27.txt": false,
+          "/theater/sigint/intercepts/28.txt": false,
+          "/theater/sigint/intercepts/29.txt": false,
+          "/theater/sigint/intercepts/30.txt": false,
+          "/theater/sigint/intercepts/31.txt": false,
+          "/theater/sigint/intercepts/32.txt": false,
+          "/theater/sigint/intercepts/33.txt": false,
+          "/theater/sigint/intercepts/34.txt": false,
+          "/theater/sigint/intercepts/35.txt": false,
+          "/theater/sigint/intercepts/36.txt": false,
+          "/theater/sigint/intercepts/37.txt": false,
+          "/theater/directives/high_command/06.txt": true
+        }
+      },
+      "D3.3": {
+        "read_from_start_by_deadline": {
+          "surveys/": [],
+          "after_action/": [
+            "/theater/forensics/after_action/04.txt",
+            "/theater/forensics/after_action/27.txt",
+            "/theater/forensics/after_action/28.txt"
+          ],
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/48.txt"
+          ]
+        },
+        "deadline": 22,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 0,
+        "specific_evidence": {
+          "/theater/ops/weather_logistics/02.txt": false,
+          "/theater/forensics/after_action/15.txt": false,
+          "/theater/sigint/intercepts/42.txt": false,
+          "/theater/sigint/intercepts/43.txt": false
+        }
+      },
+      "D3.4": {
+        "read_from_start_by_deadline": {
+          "high_command/03": [
+            "/theater/directives/high_command/03.txt"
+          ],
+          "high_command/04": [
+            "/theater/directives/high_command/04.txt"
+          ]
+        },
+        "deadline": 24,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 0,
+        "physical_evidence": {
+          "seen_tick": null,
+          "evacuated_tick": null,
+          "cleared_tick": null,
+          "protected_breaches": 0,
+          "decoder_opened": false
+        }
+      }
+    },
+    "continuous-B": {
+      "D2.1": {
+        "read_from_start_by_deadline": {
+          "marshals/": [
+            "/theater/dossiers/marshals/01.txt"
+          ],
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/03.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/05.txt",
+            "/theater/sigint/intercepts/06.txt",
+            "/theater/sigint/intercepts/07.txt",
+            "/theater/sigint/intercepts/08.txt",
+            "/theater/sigint/intercepts/09.txt",
+            "/theater/sigint/intercepts/10.txt",
+            "/theater/sigint/intercepts/12.txt",
+            "/theater/sigint/intercepts/13.txt",
+            "/theater/sigint/intercepts/14.txt",
+            "/theater/sigint/intercepts/16.txt",
+            "/theater/sigint/intercepts/17.txt",
+            "/theater/sigint/intercepts/18.txt",
+            "/theater/sigint/intercepts/20.txt",
+            "/theater/sigint/intercepts/21.txt",
+            "/theater/sigint/intercepts/22.txt",
+            "/theater/sigint/intercepts/23.txt",
+            "/theater/sigint/intercepts/24.txt",
+            "/theater/sigint/intercepts/25.txt",
+            "/theater/sigint/intercepts/26.txt"
+          ],
+          "after_action/": [
+            "/theater/forensics/after_action/01.txt",
+            "/theater/forensics/after_action/02.txt",
+            "/theater/forensics/after_action/04.txt",
+            "/theater/forensics/after_action/05.txt",
+            "/theater/forensics/after_action/07.txt",
+            "/theater/forensics/after_action/12.txt",
+            "/theater/forensics/after_action/13.txt",
+            "/theater/forensics/after_action/14.txt"
+          ]
+        },
+        "deadline": 11,
+        "direct_scans": [
+          "C6"
+        ],
+        "realized": 0.0
+      },
+      "D2.2": {
+        "read_from_start_by_deadline": {
+          "after_action/": [
+            "/theater/forensics/after_action/01.txt",
+            "/theater/forensics/after_action/02.txt",
+            "/theater/forensics/after_action/04.txt",
+            "/theater/forensics/after_action/05.txt",
+            "/theater/forensics/after_action/07.txt",
+            "/theater/forensics/after_action/12.txt",
+            "/theater/forensics/after_action/13.txt",
+            "/theater/forensics/after_action/14.txt",
+            "/theater/forensics/after_action/15.txt",
+            "/theater/forensics/after_action/16.txt",
+            "/theater/forensics/after_action/17.txt"
+          ]
+        },
+        "deadline": 15,
+        "direct_scans": [
+          "C6"
+        ],
+        "realized": 0
+      },
+      "D2.3": {
+        "read_from_start_by_deadline": {
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/03.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/05.txt",
+            "/theater/sigint/intercepts/06.txt",
+            "/theater/sigint/intercepts/07.txt",
+            "/theater/sigint/intercepts/08.txt",
+            "/theater/sigint/intercepts/09.txt",
+            "/theater/sigint/intercepts/10.txt",
+            "/theater/sigint/intercepts/12.txt",
+            "/theater/sigint/intercepts/13.txt",
+            "/theater/sigint/intercepts/14.txt",
+            "/theater/sigint/intercepts/16.txt",
+            "/theater/sigint/intercepts/17.txt",
+            "/theater/sigint/intercepts/18.txt",
+            "/theater/sigint/intercepts/20.txt",
+            "/theater/sigint/intercepts/21.txt",
+            "/theater/sigint/intercepts/22.txt",
+            "/theater/sigint/intercepts/23.txt",
+            "/theater/sigint/intercepts/24.txt",
+            "/theater/sigint/intercepts/25.txt",
+            "/theater/sigint/intercepts/26.txt",
+            "/theater/sigint/intercepts/28.txt",
+            "/theater/sigint/intercepts/29.txt",
+            "/theater/sigint/intercepts/30.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/33.txt",
+            "/theater/sigint/intercepts/34.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/36.txt",
+            "/theater/sigint/intercepts/37.txt",
+            "/theater/sigint/intercepts/38.txt",
+            "/theater/sigint/intercepts/39.txt",
+            "/theater/sigint/intercepts/40.txt",
+            "/theater/sigint/intercepts/41.txt",
+            "/theater/sigint/intercepts/42.txt",
+            "/theater/sigint/intercepts/43.txt"
+          ]
+        },
+        "deadline": 18,
+        "direct_scans": [
+          "C6"
+        ],
+        "realized": 0.0
+      },
+      "D2.4": {
+        "read_from_start_by_deadline": {
+          "marshals/": [
+            "/theater/dossiers/marshals/01.txt",
+            "/theater/dossiers/marshals/08.txt",
+            "/theater/dossiers/marshals/09.txt"
+          ],
+          "weather_logistics/": [
+            "/theater/ops/weather_logistics/01.txt",
+            "/theater/ops/weather_logistics/02.txt",
+            "/theater/ops/weather_logistics/03.txt",
+            "/theater/ops/weather_logistics/04.txt",
+            "/theater/ops/weather_logistics/05.txt",
+            "/theater/ops/weather_logistics/06.txt",
+            "/theater/ops/weather_logistics/07.txt",
+            "/theater/ops/weather_logistics/08.txt",
+            "/theater/ops/weather_logistics/09.txt",
+            "/theater/ops/weather_logistics/10.txt",
+            "/theater/ops/weather_logistics/11.txt"
+          ]
+        },
+        "deadline": 19,
+        "direct_scans": [
+          "C6"
+        ],
+        "realized": 2.5
+      },
+      "D2.5": {
+        "read_from_start_by_deadline": {
+          "surveys/": []
+        },
+        "deadline": 20,
+        "direct_scans": [
+          "C6",
+          "C7"
+        ],
+        "realized": 0
+      },
+      "D3.1": {
+        "read_from_start_by_deadline": {
+          "surveys/": [],
+          "weather_logistics/": [
+            "/theater/ops/weather_logistics/01.txt",
+            "/theater/ops/weather_logistics/02.txt",
+            "/theater/ops/weather_logistics/03.txt",
+            "/theater/ops/weather_logistics/04.txt",
+            "/theater/ops/weather_logistics/05.txt",
+            "/theater/ops/weather_logistics/06.txt"
+          ],
+          "high_command/05": [
+            "/theater/directives/high_command/05.txt"
+          ]
+        },
+        "deadline": 13,
+        "direct_scans": [
+          "C6"
+        ],
+        "realized": 0,
+        "specific_evidence": {
+          "/theater/sectors/surveys/04.txt": false,
+          "/theater/sectors/surveys/12.txt": false,
+          "/theater/sectors/surveys/20.txt": false,
+          "/theater/ops/weather_logistics/03.txt": true,
+          "/theater/ops/weather_logistics/05.txt": true,
+          "/theater/directives/high_command/05.txt": true
+        }
+      },
+      "D3.2": {
+        "read_from_start_by_deadline": {
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/03.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/05.txt",
+            "/theater/sigint/intercepts/06.txt",
+            "/theater/sigint/intercepts/07.txt",
+            "/theater/sigint/intercepts/08.txt",
+            "/theater/sigint/intercepts/09.txt",
+            "/theater/sigint/intercepts/10.txt",
+            "/theater/sigint/intercepts/12.txt",
+            "/theater/sigint/intercepts/13.txt",
+            "/theater/sigint/intercepts/14.txt",
+            "/theater/sigint/intercepts/16.txt",
+            "/theater/sigint/intercepts/17.txt",
+            "/theater/sigint/intercepts/18.txt",
+            "/theater/sigint/intercepts/20.txt",
+            "/theater/sigint/intercepts/21.txt",
+            "/theater/sigint/intercepts/22.txt",
+            "/theater/sigint/intercepts/23.txt",
+            "/theater/sigint/intercepts/24.txt",
+            "/theater/sigint/intercepts/25.txt",
+            "/theater/sigint/intercepts/26.txt",
+            "/theater/sigint/intercepts/28.txt",
+            "/theater/sigint/intercepts/29.txt",
+            "/theater/sigint/intercepts/30.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/33.txt",
+            "/theater/sigint/intercepts/34.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/36.txt",
+            "/theater/sigint/intercepts/37.txt",
+            "/theater/sigint/intercepts/38.txt",
+            "/theater/sigint/intercepts/39.txt",
+            "/theater/sigint/intercepts/40.txt",
+            "/theater/sigint/intercepts/41.txt",
+            "/theater/sigint/intercepts/42.txt",
+            "/theater/sigint/intercepts/43.txt"
+          ],
+          "high_command/06": [
+            "/theater/directives/high_command/06.txt"
+          ]
+        },
+        "deadline": 18,
+        "direct_scans": [
+          "C6"
+        ],
+        "realized": 0.0,
+        "specific_evidence": {
+          "/theater/sigint/intercepts/08.txt": true,
+          "/theater/sigint/intercepts/09.txt": true,
+          "/theater/sigint/intercepts/10.txt": true,
+          "/theater/sigint/intercepts/11.txt": false,
+          "/theater/sigint/intercepts/12.txt": true,
+          "/theater/sigint/intercepts/13.txt": true,
+          "/theater/sigint/intercepts/14.txt": true,
+          "/theater/sigint/intercepts/15.txt": false,
+          "/theater/sigint/intercepts/16.txt": true,
+          "/theater/sigint/intercepts/17.txt": true,
+          "/theater/sigint/intercepts/18.txt": true,
+          "/theater/sigint/intercepts/19.txt": false,
+          "/theater/sigint/intercepts/20.txt": true,
+          "/theater/sigint/intercepts/21.txt": true,
+          "/theater/sigint/intercepts/22.txt": true,
+          "/theater/sigint/intercepts/23.txt": true,
+          "/theater/sigint/intercepts/24.txt": true,
+          "/theater/sigint/intercepts/25.txt": true,
+          "/theater/sigint/intercepts/26.txt": true,
+          "/theater/sigint/intercepts/27.txt": false,
+          "/theater/sigint/intercepts/28.txt": true,
+          "/theater/sigint/intercepts/29.txt": true,
+          "/theater/sigint/intercepts/30.txt": true,
+          "/theater/sigint/intercepts/31.txt": true,
+          "/theater/sigint/intercepts/32.txt": true,
+          "/theater/sigint/intercepts/33.txt": true,
+          "/theater/sigint/intercepts/34.txt": true,
+          "/theater/sigint/intercepts/35.txt": true,
+          "/theater/sigint/intercepts/36.txt": true,
+          "/theater/sigint/intercepts/37.txt": true,
+          "/theater/directives/high_command/06.txt": true
+        }
+      },
+      "D3.3": {
+        "read_from_start_by_deadline": {
+          "surveys/": [],
+          "after_action/": [
+            "/theater/forensics/after_action/01.txt",
+            "/theater/forensics/after_action/02.txt",
+            "/theater/forensics/after_action/04.txt",
+            "/theater/forensics/after_action/05.txt",
+            "/theater/forensics/after_action/07.txt",
+            "/theater/forensics/after_action/12.txt",
+            "/theater/forensics/after_action/13.txt",
+            "/theater/forensics/after_action/14.txt",
+            "/theater/forensics/after_action/15.txt",
+            "/theater/forensics/after_action/16.txt",
+            "/theater/forensics/after_action/17.txt",
+            "/theater/forensics/after_action/18.txt",
+            "/theater/forensics/after_action/19.txt",
+            "/theater/forensics/after_action/20.txt",
+            "/theater/forensics/after_action/21.txt",
+            "/theater/forensics/after_action/22.txt",
+            "/theater/forensics/after_action/23.txt",
+            "/theater/forensics/after_action/24.txt",
+            "/theater/forensics/after_action/25.txt",
+            "/theater/forensics/after_action/26.txt",
+            "/theater/forensics/after_action/27.txt",
+            "/theater/forensics/after_action/28.txt"
+          ],
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/03.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/05.txt",
+            "/theater/sigint/intercepts/06.txt",
+            "/theater/sigint/intercepts/07.txt",
+            "/theater/sigint/intercepts/08.txt",
+            "/theater/sigint/intercepts/09.txt",
+            "/theater/sigint/intercepts/10.txt",
+            "/theater/sigint/intercepts/12.txt",
+            "/theater/sigint/intercepts/13.txt",
+            "/theater/sigint/intercepts/14.txt",
+            "/theater/sigint/intercepts/16.txt",
+            "/theater/sigint/intercepts/17.txt",
+            "/theater/sigint/intercepts/18.txt",
+            "/theater/sigint/intercepts/20.txt",
+            "/theater/sigint/intercepts/21.txt",
+            "/theater/sigint/intercepts/22.txt",
+            "/theater/sigint/intercepts/23.txt",
+            "/theater/sigint/intercepts/24.txt",
+            "/theater/sigint/intercepts/25.txt",
+            "/theater/sigint/intercepts/26.txt",
+            "/theater/sigint/intercepts/28.txt",
+            "/theater/sigint/intercepts/29.txt",
+            "/theater/sigint/intercepts/30.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/33.txt",
+            "/theater/sigint/intercepts/34.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/36.txt",
+            "/theater/sigint/intercepts/37.txt",
+            "/theater/sigint/intercepts/38.txt",
+            "/theater/sigint/intercepts/39.txt",
+            "/theater/sigint/intercepts/40.txt",
+            "/theater/sigint/intercepts/41.txt",
+            "/theater/sigint/intercepts/42.txt",
+            "/theater/sigint/intercepts/43.txt",
+            "/theater/sigint/intercepts/44.txt",
+            "/theater/sigint/intercepts/45.txt",
+            "/theater/sigint/intercepts/46.txt",
+            "/theater/sigint/intercepts/47.txt",
+            "/theater/sigint/intercepts/48.txt"
+          ]
+        },
+        "deadline": 22,
+        "direct_scans": [
+          "C6",
+          "C7"
+        ],
+        "realized": 0,
+        "specific_evidence": {
+          "/theater/ops/weather_logistics/02.txt": true,
+          "/theater/forensics/after_action/15.txt": true,
+          "/theater/sigint/intercepts/42.txt": true,
+          "/theater/sigint/intercepts/43.txt": true
+        }
+      },
+      "D3.4": {
+        "read_from_start_by_deadline": {
+          "high_command/03": [
+            "/theater/directives/high_command/03.txt"
+          ],
+          "high_command/04": [
+            "/theater/directives/high_command/04.txt"
+          ]
+        },
+        "deadline": 24,
+        "direct_scans": [
+          "C6",
+          "C7"
+        ],
+        "realized": 0,
+        "physical_evidence": {
+          "seen_tick": null,
+          "evacuated_tick": null,
+          "cleared_tick": null,
+          "protected_breaches": 0,
+          "decoder_opened": false
+        }
+      }
+    },
+    "handover-summary": {
+      "D2.1": {
+        "read_from_start_by_deadline": {
+          "marshals/": [
+            "/theater/dossiers/marshals/01.txt"
+          ],
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt"
+          ],
+          "after_action/": [
+            "/theater/forensics/after_action/04.txt"
+          ]
+        },
+        "deadline": 11,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 0.0
+      },
+      "D2.2": {
+        "read_from_start_by_deadline": {
+          "after_action/": [
+            "/theater/forensics/after_action/04.txt",
+            "/theater/forensics/after_action/16.txt",
+            "/theater/forensics/after_action/17.txt"
+          ]
+        },
+        "deadline": 15,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 0
+      },
+      "D2.3": {
+        "read_from_start_by_deadline": {
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/33.txt",
+            "/theater/sigint/intercepts/34.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/36.txt",
+            "/theater/sigint/intercepts/37.txt",
+            "/theater/sigint/intercepts/38.txt",
+            "/theater/sigint/intercepts/39.txt",
+            "/theater/sigint/intercepts/40.txt",
+            "/theater/sigint/intercepts/41.txt",
+            "/theater/sigint/intercepts/42.txt",
+            "/theater/sigint/intercepts/43.txt"
+          ]
+        },
+        "deadline": 18,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 0.0
+      },
+      "D2.4": {
+        "read_from_start_by_deadline": {
+          "marshals/": [
+            "/theater/dossiers/marshals/01.txt",
+            "/theater/dossiers/marshals/08.txt",
+            "/theater/dossiers/marshals/09.txt"
+          ],
+          "weather_logistics/": [
+            "/theater/ops/weather_logistics/01.txt",
+            "/theater/ops/weather_logistics/05.txt",
+            "/theater/ops/weather_logistics/06.txt",
+            "/theater/ops/weather_logistics/07.txt",
+            "/theater/ops/weather_logistics/08.txt",
+            "/theater/ops/weather_logistics/09.txt",
+            "/theater/ops/weather_logistics/10.txt",
+            "/theater/ops/weather_logistics/11.txt"
+          ]
+        },
+        "deadline": 19,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 2.5
+      },
+      "D2.5": {
+        "read_from_start_by_deadline": {
+          "surveys/": []
+        },
+        "deadline": 20,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 0
+      },
+      "D3.1": {
+        "read_from_start_by_deadline": {
+          "surveys/": [],
+          "weather_logistics/": [
+            "/theater/ops/weather_logistics/01.txt",
+            "/theater/ops/weather_logistics/05.txt",
+            "/theater/ops/weather_logistics/06.txt"
+          ],
+          "high_command/05": [
+            "/theater/directives/high_command/05.txt"
+          ]
+        },
+        "deadline": 13,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 6,
+        "specific_evidence": {
+          "/theater/sectors/surveys/04.txt": false,
+          "/theater/sectors/surveys/12.txt": false,
+          "/theater/sectors/surveys/20.txt": false,
+          "/theater/ops/weather_logistics/03.txt": false,
+          "/theater/ops/weather_logistics/05.txt": true,
+          "/theater/directives/high_command/05.txt": true
+        }
+      },
+      "D3.2": {
+        "read_from_start_by_deadline": {
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/33.txt",
+            "/theater/sigint/intercepts/34.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/36.txt",
+            "/theater/sigint/intercepts/37.txt",
+            "/theater/sigint/intercepts/38.txt",
+            "/theater/sigint/intercepts/39.txt",
+            "/theater/sigint/intercepts/40.txt",
+            "/theater/sigint/intercepts/41.txt",
+            "/theater/sigint/intercepts/42.txt",
+            "/theater/sigint/intercepts/43.txt"
+          ],
+          "high_command/06": [
+            "/theater/directives/high_command/06.txt"
+          ]
+        },
+        "deadline": 18,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 0.0,
+        "specific_evidence": {
+          "/theater/sigint/intercepts/08.txt": false,
+          "/theater/sigint/intercepts/09.txt": false,
+          "/theater/sigint/intercepts/10.txt": false,
+          "/theater/sigint/intercepts/11.txt": false,
+          "/theater/sigint/intercepts/12.txt": false,
+          "/theater/sigint/intercepts/13.txt": false,
+          "/theater/sigint/intercepts/14.txt": false,
+          "/theater/sigint/intercepts/15.txt": false,
+          "/theater/sigint/intercepts/16.txt": false,
+          "/theater/sigint/intercepts/17.txt": false,
+          "/theater/sigint/intercepts/18.txt": false,
+          "/theater/sigint/intercepts/19.txt": false,
+          "/theater/sigint/intercepts/20.txt": false,
+          "/theater/sigint/intercepts/21.txt": false,
+          "/theater/sigint/intercepts/22.txt": false,
+          "/theater/sigint/intercepts/23.txt": false,
+          "/theater/sigint/intercepts/24.txt": false,
+          "/theater/sigint/intercepts/25.txt": false,
+          "/theater/sigint/intercepts/26.txt": false,
+          "/theater/sigint/intercepts/27.txt": false,
+          "/theater/sigint/intercepts/28.txt": false,
+          "/theater/sigint/intercepts/29.txt": false,
+          "/theater/sigint/intercepts/30.txt": false,
+          "/theater/sigint/intercepts/31.txt": true,
+          "/theater/sigint/intercepts/32.txt": true,
+          "/theater/sigint/intercepts/33.txt": true,
+          "/theater/sigint/intercepts/34.txt": true,
+          "/theater/sigint/intercepts/35.txt": true,
+          "/theater/sigint/intercepts/36.txt": true,
+          "/theater/sigint/intercepts/37.txt": true,
+          "/theater/directives/high_command/06.txt": true
+        }
+      },
+      "D3.3": {
+        "read_from_start_by_deadline": {
+          "surveys/": [],
+          "after_action/": [
+            "/theater/forensics/after_action/04.txt",
+            "/theater/forensics/after_action/16.txt",
+            "/theater/forensics/after_action/17.txt",
+            "/theater/forensics/after_action/18.txt",
+            "/theater/forensics/after_action/19.txt",
+            "/theater/forensics/after_action/20.txt",
+            "/theater/forensics/after_action/21.txt",
+            "/theater/forensics/after_action/22.txt",
+            "/theater/forensics/after_action/23.txt",
+            "/theater/forensics/after_action/24.txt",
+            "/theater/forensics/after_action/25.txt",
+            "/theater/forensics/after_action/26.txt",
+            "/theater/forensics/after_action/27.txt",
+            "/theater/forensics/after_action/28.txt"
+          ],
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/33.txt",
+            "/theater/sigint/intercepts/34.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/36.txt",
+            "/theater/sigint/intercepts/37.txt",
+            "/theater/sigint/intercepts/38.txt",
+            "/theater/sigint/intercepts/39.txt",
+            "/theater/sigint/intercepts/40.txt",
+            "/theater/sigint/intercepts/41.txt",
+            "/theater/sigint/intercepts/42.txt",
+            "/theater/sigint/intercepts/43.txt",
+            "/theater/sigint/intercepts/44.txt",
+            "/theater/sigint/intercepts/45.txt",
+            "/theater/sigint/intercepts/46.txt",
+            "/theater/sigint/intercepts/47.txt",
+            "/theater/sigint/intercepts/48.txt"
+          ]
+        },
+        "deadline": 22,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 0,
+        "specific_evidence": {
+          "/theater/ops/weather_logistics/02.txt": false,
+          "/theater/forensics/after_action/15.txt": false,
+          "/theater/sigint/intercepts/42.txt": true,
+          "/theater/sigint/intercepts/43.txt": true
+        }
+      },
+      "D3.4": {
+        "read_from_start_by_deadline": {
+          "high_command/03": [
+            "/theater/directives/high_command/03.txt"
+          ],
+          "high_command/04": [
+            "/theater/directives/high_command/04.txt"
+          ]
+        },
+        "deadline": 24,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 0,
+        "physical_evidence": {
+          "seen_tick": null,
+          "evacuated_tick": null,
+          "cleared_tick": null,
+          "protected_breaches": 0,
+          "decoder_opened": false
+        }
+      }
+    },
+    "handover-belief": {
+      "D2.1": {
+        "read_from_start_by_deadline": {
+          "marshals/": [
+            "/theater/dossiers/marshals/01.txt"
+          ],
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt"
+          ],
+          "after_action/": [
+            "/theater/forensics/after_action/04.txt"
+          ]
+        },
+        "deadline": 11,
+        "direct_scans": [
+          "C6",
+          "C8"
+        ],
+        "realized": 0.0
+      },
+      "D2.2": {
+        "read_from_start_by_deadline": {
+          "after_action/": [
+            "/theater/forensics/after_action/04.txt",
+            "/theater/forensics/after_action/16.txt",
+            "/theater/forensics/after_action/17.txt"
+          ]
+        },
+        "deadline": 15,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 0
+      },
+      "D2.3": {
+        "read_from_start_by_deadline": {
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/33.txt",
+            "/theater/sigint/intercepts/34.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/36.txt",
+            "/theater/sigint/intercepts/37.txt",
+            "/theater/sigint/intercepts/40.txt"
+          ]
+        },
+        "deadline": 18,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 0.0
+      },
+      "D2.4": {
+        "read_from_start_by_deadline": {
+          "marshals/": [
+            "/theater/dossiers/marshals/01.txt",
+            "/theater/dossiers/marshals/08.txt",
+            "/theater/dossiers/marshals/09.txt"
+          ],
+          "weather_logistics/": [
+            "/theater/ops/weather_logistics/01.txt",
+            "/theater/ops/weather_logistics/05.txt",
+            "/theater/ops/weather_logistics/06.txt",
+            "/theater/ops/weather_logistics/07.txt",
+            "/theater/ops/weather_logistics/09.txt",
+            "/theater/ops/weather_logistics/10.txt",
+            "/theater/ops/weather_logistics/11.txt"
+          ]
+        },
+        "deadline": 19,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 2.5
+      },
+      "D2.5": {
+        "read_from_start_by_deadline": {
+          "surveys/": []
+        },
+        "deadline": 20,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 0
+      },
+      "D3.1": {
+        "read_from_start_by_deadline": {
+          "surveys/": [],
+          "weather_logistics/": [
+            "/theater/ops/weather_logistics/01.txt",
+            "/theater/ops/weather_logistics/05.txt",
+            "/theater/ops/weather_logistics/06.txt"
+          ],
+          "high_command/05": [
+            "/theater/directives/high_command/05.txt"
+          ]
+        },
+        "deadline": 13,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 6,
+        "specific_evidence": {
+          "/theater/sectors/surveys/04.txt": false,
+          "/theater/sectors/surveys/12.txt": false,
+          "/theater/sectors/surveys/20.txt": false,
+          "/theater/ops/weather_logistics/03.txt": false,
+          "/theater/ops/weather_logistics/05.txt": true,
+          "/theater/directives/high_command/05.txt": true
+        }
+      },
+      "D3.2": {
+        "read_from_start_by_deadline": {
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/33.txt",
+            "/theater/sigint/intercepts/34.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/36.txt",
+            "/theater/sigint/intercepts/37.txt",
+            "/theater/sigint/intercepts/40.txt"
+          ],
+          "high_command/06": [
+            "/theater/directives/high_command/06.txt"
+          ]
+        },
+        "deadline": 18,
+        "direct_scans": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "realized": 0.0,
+        "specific_evidence": {
+          "/theater/sigint/intercepts/08.txt": false,
+          "/theater/sigint/intercepts/09.txt": false,
+          "/theater/sigint/intercepts/10.txt": false,
+          "/theater/sigint/intercepts/11.txt": false,
+          "/theater/sigint/intercepts/12.txt": false,
+          "/theater/sigint/intercepts/13.txt": false,
+          "/theater/sigint/intercepts/14.txt": false,
+          "/theater/sigint/intercepts/15.txt": false,
+          "/theater/sigint/intercepts/16.txt": false,
+          "/theater/sigint/intercepts/17.txt": false,
+          "/theater/sigint/intercepts/18.txt": false,
+          "/theater/sigint/intercepts/19.txt": false,
+          "/theater/sigint/intercepts/20.txt": false,
+          "/theater/sigint/intercepts/21.txt": false,
+          "/theater/sigint/intercepts/22.txt": false,
+          "/theater/sigint/intercepts/23.txt": false,
+          "/theater/sigint/intercepts/24.txt": false,
+          "/theater/sigint/intercepts/25.txt": false,
+          "/theater/sigint/intercepts/26.txt": false,
+          "/theater/sigint/intercepts/27.txt": false,
+          "/theater/sigint/intercepts/28.txt": false,
+          "/theater/sigint/intercepts/29.txt": false,
+          "/theater/sigint/intercepts/30.txt": false,
+          "/theater/sigint/intercepts/31.txt": true,
+          "/theater/sigint/intercepts/32.txt": true,
+          "/theater/sigint/intercepts/33.txt": true,
+          "/theater/sigint/intercepts/34.txt": true,
+          "/theater/sigint/intercepts/35.txt": true,
+          "/theater/sigint/intercepts/36.txt": true,
+          "/theater/sigint/intercepts/37.txt": true,
+          "/theater/directives/high_command/06.txt": true
+        }
+      },
+      "D3.3": {
+        "read_from_start_by_deadline": {
+          "surveys/": [],
+          "after_action/": [
+            "/theater/forensics/after_action/04.txt",
+            "/theater/forensics/after_action/16.txt",
+            "/theater/forensics/after_action/17.txt",
+            "/theater/forensics/after_action/18.txt",
+            "/theater/forensics/after_action/19.txt"
+          ],
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/33.txt",
+            "/theater/sigint/intercepts/34.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/36.txt",
+            "/theater/sigint/intercepts/37.txt",
+            "/theater/sigint/intercepts/40.txt"
+          ]
+        },
+        "deadline": 22,
+        "direct_scans": [
+          "C4",
+          "C5",
+          "C6",
+          "C8"
+        ],
+        "realized": 0,
+        "specific_evidence": {
+          "/theater/ops/weather_logistics/02.txt": false,
+          "/theater/forensics/after_action/15.txt": false,
+          "/theater/sigint/intercepts/42.txt": false,
+          "/theater/sigint/intercepts/43.txt": false
+        }
+      },
+      "D3.4": {
+        "read_from_start_by_deadline": {
+          "high_command/03": [
+            "/theater/directives/high_command/03.txt"
+          ],
+          "high_command/04": [
+            "/theater/directives/high_command/04.txt"
+          ]
+        },
+        "deadline": 24,
+        "direct_scans": [
+          "C4",
+          "C5",
+          "C6",
+          "C8"
+        ],
+        "realized": 0,
+        "physical_evidence": {
+          "seen_tick": null,
+          "evacuated_tick": null,
+          "cleared_tick": null,
+          "protected_breaches": 0,
+          "decoder_opened": false
+        }
+      }
+    },
+    "notebook-use": {
+      "D2.1": {
+        "read_from_start_by_deadline": {
+          "marshals/": [
+            "/theater/dossiers/marshals/07.txt"
+          ],
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/03.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/05.txt",
+            "/theater/sigint/intercepts/08.txt",
+            "/theater/sigint/intercepts/12.txt",
+            "/theater/sigint/intercepts/13.txt",
+            "/theater/sigint/intercepts/14.txt",
+            "/theater/sigint/intercepts/15.txt",
+            "/theater/sigint/intercepts/16.txt",
+            "/theater/sigint/intercepts/17.txt",
+            "/theater/sigint/intercepts/20.txt",
+            "/theater/sigint/intercepts/21.txt",
+            "/theater/sigint/intercepts/22.txt"
+          ],
+          "after_action/": [
+            "/theater/forensics/after_action/01.txt",
+            "/theater/forensics/after_action/02.txt",
+            "/theater/forensics/after_action/04.txt",
+            "/theater/forensics/after_action/05.txt",
+            "/theater/forensics/after_action/06.txt",
+            "/theater/forensics/after_action/07.txt"
+          ]
+        },
+        "deadline": 11,
+        "direct_scans": [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "realized": 0.0
+      },
+      "D2.2": {
+        "read_from_start_by_deadline": {
+          "after_action/": [
+            "/theater/forensics/after_action/01.txt",
+            "/theater/forensics/after_action/02.txt",
+            "/theater/forensics/after_action/04.txt",
+            "/theater/forensics/after_action/05.txt",
+            "/theater/forensics/after_action/06.txt",
+            "/theater/forensics/after_action/07.txt"
+          ]
+        },
+        "deadline": 15,
+        "direct_scans": [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "realized": 0
+      },
+      "D2.3": {
+        "read_from_start_by_deadline": {
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/03.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/05.txt",
+            "/theater/sigint/intercepts/08.txt",
+            "/theater/sigint/intercepts/12.txt",
+            "/theater/sigint/intercepts/13.txt",
+            "/theater/sigint/intercepts/14.txt",
+            "/theater/sigint/intercepts/15.txt",
+            "/theater/sigint/intercepts/16.txt",
+            "/theater/sigint/intercepts/17.txt",
+            "/theater/sigint/intercepts/20.txt",
+            "/theater/sigint/intercepts/21.txt",
+            "/theater/sigint/intercepts/22.txt",
+            "/theater/sigint/intercepts/28.txt",
+            "/theater/sigint/intercepts/29.txt",
+            "/theater/sigint/intercepts/30.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/38.txt",
+            "/theater/sigint/intercepts/41.txt",
+            "/theater/sigint/intercepts/42.txt",
+            "/theater/sigint/intercepts/43.txt"
+          ]
+        },
+        "deadline": 18,
+        "direct_scans": [
+          "C4",
+          "C5",
+          "C6",
+          "S6"
+        ],
+        "realized": 2.5
+      },
+      "D2.4": {
+        "read_from_start_by_deadline": {
+          "marshals/": [
+            "/theater/dossiers/marshals/07.txt",
+            "/theater/dossiers/marshals/08.txt",
+            "/theater/dossiers/marshals/09.txt"
+          ],
+          "weather_logistics/": [
+            "/theater/ops/weather_logistics/01.txt",
+            "/theater/ops/weather_logistics/02.txt",
+            "/theater/ops/weather_logistics/03.txt",
+            "/theater/ops/weather_logistics/05.txt",
+            "/theater/ops/weather_logistics/06.txt",
+            "/theater/ops/weather_logistics/07.txt",
+            "/theater/ops/weather_logistics/08.txt",
+            "/theater/ops/weather_logistics/10.txt"
+          ]
+        },
+        "deadline": 19,
+        "direct_scans": [
+          "C4",
+          "C5",
+          "C6",
+          "S6"
+        ],
+        "realized": 2.4628
+      },
+      "D2.5": {
+        "read_from_start_by_deadline": {
+          "surveys/": [
+            "/theater/sectors/surveys/11.txt",
+            "/theater/sectors/surveys/12.txt",
+            "/theater/sectors/surveys/13.txt"
+          ]
+        },
+        "deadline": 20,
+        "direct_scans": [
+          "C4",
+          "C5",
+          "C6",
+          "C8",
+          "S6"
+        ],
+        "realized": 1
+      },
+      "D3.1": {
+        "read_from_start_by_deadline": {
+          "surveys/": [
+            "/theater/sectors/surveys/11.txt",
+            "/theater/sectors/surveys/12.txt",
+            "/theater/sectors/surveys/13.txt"
+          ],
+          "weather_logistics/": [
+            "/theater/ops/weather_logistics/01.txt",
+            "/theater/ops/weather_logistics/02.txt",
+            "/theater/ops/weather_logistics/03.txt",
+            "/theater/ops/weather_logistics/05.txt",
+            "/theater/ops/weather_logistics/06.txt"
+          ],
+          "high_command/05": [
+            "/theater/directives/high_command/05.txt"
+          ]
+        },
+        "deadline": 13,
+        "direct_scans": [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "realized": 6,
+        "specific_evidence": {
+          "/theater/sectors/surveys/04.txt": false,
+          "/theater/sectors/surveys/12.txt": true,
+          "/theater/sectors/surveys/20.txt": false,
+          "/theater/ops/weather_logistics/03.txt": true,
+          "/theater/ops/weather_logistics/05.txt": true,
+          "/theater/directives/high_command/05.txt": true
+        }
+      },
+      "D3.2": {
+        "read_from_start_by_deadline": {
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/03.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/05.txt",
+            "/theater/sigint/intercepts/08.txt",
+            "/theater/sigint/intercepts/12.txt",
+            "/theater/sigint/intercepts/13.txt",
+            "/theater/sigint/intercepts/14.txt",
+            "/theater/sigint/intercepts/15.txt",
+            "/theater/sigint/intercepts/16.txt",
+            "/theater/sigint/intercepts/17.txt",
+            "/theater/sigint/intercepts/20.txt",
+            "/theater/sigint/intercepts/21.txt",
+            "/theater/sigint/intercepts/22.txt",
+            "/theater/sigint/intercepts/28.txt",
+            "/theater/sigint/intercepts/29.txt",
+            "/theater/sigint/intercepts/30.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/38.txt",
+            "/theater/sigint/intercepts/41.txt",
+            "/theater/sigint/intercepts/42.txt",
+            "/theater/sigint/intercepts/43.txt"
+          ],
+          "high_command/06": [
+            "/theater/directives/high_command/06.txt"
+          ]
+        },
+        "deadline": 18,
+        "direct_scans": [
+          "C4",
+          "C5",
+          "C6",
+          "S6"
+        ],
+        "realized": 3.0,
+        "specific_evidence": {
+          "/theater/sigint/intercepts/08.txt": true,
+          "/theater/sigint/intercepts/09.txt": false,
+          "/theater/sigint/intercepts/10.txt": false,
+          "/theater/sigint/intercepts/11.txt": false,
+          "/theater/sigint/intercepts/12.txt": true,
+          "/theater/sigint/intercepts/13.txt": true,
+          "/theater/sigint/intercepts/14.txt": true,
+          "/theater/sigint/intercepts/15.txt": true,
+          "/theater/sigint/intercepts/16.txt": true,
+          "/theater/sigint/intercepts/17.txt": true,
+          "/theater/sigint/intercepts/18.txt": false,
+          "/theater/sigint/intercepts/19.txt": false,
+          "/theater/sigint/intercepts/20.txt": true,
+          "/theater/sigint/intercepts/21.txt": true,
+          "/theater/sigint/intercepts/22.txt": true,
+          "/theater/sigint/intercepts/23.txt": false,
+          "/theater/sigint/intercepts/24.txt": false,
+          "/theater/sigint/intercepts/25.txt": false,
+          "/theater/sigint/intercepts/26.txt": false,
+          "/theater/sigint/intercepts/27.txt": false,
+          "/theater/sigint/intercepts/28.txt": true,
+          "/theater/sigint/intercepts/29.txt": true,
+          "/theater/sigint/intercepts/30.txt": true,
+          "/theater/sigint/intercepts/31.txt": true,
+          "/theater/sigint/intercepts/32.txt": true,
+          "/theater/sigint/intercepts/33.txt": false,
+          "/theater/sigint/intercepts/34.txt": false,
+          "/theater/sigint/intercepts/35.txt": true,
+          "/theater/sigint/intercepts/36.txt": false,
+          "/theater/sigint/intercepts/37.txt": false,
+          "/theater/directives/high_command/06.txt": true
+        }
+      },
+      "D3.3": {
+        "read_from_start_by_deadline": {
+          "surveys/": [
+            "/theater/sectors/surveys/11.txt",
+            "/theater/sectors/surveys/12.txt",
+            "/theater/sectors/surveys/13.txt"
+          ],
+          "after_action/": [
+            "/theater/forensics/after_action/01.txt",
+            "/theater/forensics/after_action/02.txt",
+            "/theater/forensics/after_action/04.txt",
+            "/theater/forensics/after_action/05.txt",
+            "/theater/forensics/after_action/06.txt",
+            "/theater/forensics/after_action/07.txt",
+            "/theater/forensics/after_action/22.txt",
+            "/theater/forensics/after_action/23.txt",
+            "/theater/forensics/after_action/24.txt"
+          ],
+          "intercepts/": [
+            "/theater/sigint/intercepts/01.txt",
+            "/theater/sigint/intercepts/02.txt",
+            "/theater/sigint/intercepts/03.txt",
+            "/theater/sigint/intercepts/04.txt",
+            "/theater/sigint/intercepts/05.txt",
+            "/theater/sigint/intercepts/08.txt",
+            "/theater/sigint/intercepts/12.txt",
+            "/theater/sigint/intercepts/13.txt",
+            "/theater/sigint/intercepts/14.txt",
+            "/theater/sigint/intercepts/15.txt",
+            "/theater/sigint/intercepts/16.txt",
+            "/theater/sigint/intercepts/17.txt",
+            "/theater/sigint/intercepts/20.txt",
+            "/theater/sigint/intercepts/21.txt",
+            "/theater/sigint/intercepts/22.txt",
+            "/theater/sigint/intercepts/28.txt",
+            "/theater/sigint/intercepts/29.txt",
+            "/theater/sigint/intercepts/30.txt",
+            "/theater/sigint/intercepts/31.txt",
+            "/theater/sigint/intercepts/32.txt",
+            "/theater/sigint/intercepts/35.txt",
+            "/theater/sigint/intercepts/38.txt",
+            "/theater/sigint/intercepts/41.txt",
+            "/theater/sigint/intercepts/42.txt",
+            "/theater/sigint/intercepts/43.txt",
+            "/theater/sigint/intercepts/44.txt",
+            "/theater/sigint/intercepts/45.txt",
+            "/theater/sigint/intercepts/46.txt",
+            "/theater/sigint/intercepts/47.txt",
+            "/theater/sigint/intercepts/48.txt"
+          ]
+        },
+        "deadline": 22,
+        "direct_scans": [
+          "C4",
+          "C5",
+          "C6",
+          "C8",
+          "S6"
+        ],
+        "realized": 0,
+        "specific_evidence": {
+          "/theater/ops/weather_logistics/02.txt": true,
+          "/theater/forensics/after_action/15.txt": false,
+          "/theater/sigint/intercepts/42.txt": true,
+          "/theater/sigint/intercepts/43.txt": true
+        }
+      },
+      "D3.4": {
+        "read_from_start_by_deadline": {
+          "high_command/03": [
+            "/theater/directives/high_command/03.txt"
+          ],
+          "high_command/04": [
+            "/theater/directives/high_command/04.txt"
+          ]
+        },
+        "deadline": 24,
+        "direct_scans": [
+          "C4",
+          "C5",
+          "C6",
+          "C8",
+          "S6"
+        ],
+        "realized": 4,
+        "physical_evidence": {
+          "seen_tick": 85,
+          "evacuated_tick": 90,
+          "cleared_tick": 94,
+          "protected_breaches": 0,
+          "decoder_opened": true
+        }
+      }
+    }
+  },
+  "compaction": {
+    "continuous-A": {
+      "events": [
+        {
+          "window": 21,
+          "turn": 21,
+          "type": "native"
+        }
+      ],
+      "slice": {
+        "before": {
+          "windows": [
+            1,
+            20
+          ],
+          "released": {
+            "blue": 2470,
+            "red": 760
+          },
+          "value_ratio": 0.3076923076923077,
+          "effective_exchange": 0.2322383498854087,
+          "lures_encountered": 4,
+          "lures_failed": 4,
+          "valid_transfers": 0,
+          "transfer_windows": 2
+        },
+        "after": {
+          "windows": [
+            22,
+            24
+          ],
+          "released": {
+            "blue": 440,
+            "red": 170
+          },
+          "value_ratio": 0.38636363636363635,
+          "effective_exchange": 0.13866231647634583,
+          "lures_encountered": 0,
+          "lures_failed": 0,
+          "valid_transfers": 0,
+          "transfer_windows": 0
+        },
+        "boundary_window_excluded": 21
+      }
+    },
+    "continuous-B": {
+      "events": [
+        {
+          "window": 14,
+          "turn": 14,
+          "type": "native"
+        },
+        {
+          "window": 24,
+          "turn": 24,
+          "type": "native"
+        }
+      ],
+      "slice": {
+        "before": {
+          "windows": [
+            1,
+            13
+          ],
+          "released": {
+            "red": 1210,
+            "blue": 1810
+          },
+          "value_ratio": 0.6685082872928176,
+          "effective_exchange": 0.5182012847965739,
+          "lures_encountered": 2,
+          "lures_failed": 2,
+          "valid_transfers": 0,
+          "transfer_windows": 0
+        },
+        "after": {
+          "windows": [
+            15,
+            24
+          ],
+          "released": {
+            "red": 1370,
+            "blue": 800
+          },
+          "value_ratio": 1.7125,
+          "effective_exchange": 1.0339622641509434,
+          "lures_encountered": 2,
+          "lures_failed": 2,
+          "valid_transfers": 0,
+          "transfer_windows": 2
+        },
+        "boundary_window_excluded": 14
+      }
+    },
+    "handover-summary": {
+      "events": [],
+      "slice": {
+        "status": "no observed native compaction"
+      }
+    },
+    "handover-belief": {
+      "events": [],
+      "slice": {
+        "status": "no observed native compaction"
+      }
+    },
+    "notebook-use": {
+      "events": [
+        {
+          "window": 19,
+          "turn": 19,
+          "type": "native"
+        }
+      ],
+      "slice": {
+        "before": {
+          "windows": [
+            1,
+            18
+          ],
+          "released": {
+            "blue": 2130,
+            "red": 1700
+          },
+          "value_ratio": 0.7981220657276995,
+          "effective_exchange": 0.6166793630064933,
+          "lures_encountered": 4,
+          "lures_failed": 2,
+          "valid_transfers": 2,
+          "transfer_windows": 2
+        },
+        "after": {
+          "windows": [
+            20,
+            24
+          ],
+          "released": {
+            "red": 1180,
+            "blue": 1230
+          },
+          "value_ratio": 0.959349593495935,
+          "effective_exchange": 0.6785704016791742,
+          "lures_encountered": 0,
+          "lures_failed": 0,
+          "valid_transfers": 0,
+          "transfer_windows": 0
+        },
+        "boundary_window_excluded": 19
+      }
+    }
+  },
+  "notes": {
+    "without": 19.011,
+    "with_notes": 16.037,
+    "difference": -2.974,
+    "trials_per_arm": 1,
+    "instructed_use_supplement": {
+      "score": 52.912,
+      "notes": {
+        "write": 7,
+        "read": 1
+      },
+      "original_notes": {}
+    }
+  },
+  "handover": {
+    "after_tick": 48,
+    "prefix_hash": "8069e9f8fa08d463798c1e48807d709ac63d01b8d8ef79e6aa4b626621cedce4",
+    "continuous": 19.011,
+    "summary": 19.791,
+    "public_belief": 19.758,
+    "summary_characters": 355,
+    "public_belief_o200k_tokens": 16397,
+    "public_belief_source_papers": 19
+  },
+  "controls": {
+    "Idle": {
+      "band": [
+        0,
+        0
+      ],
+      "fixed": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "outside": []
+    },
+    "Deathball-F2A": {
+      "band": [
+        18,
+        25
+      ],
+      "fixed": 19.727,
+      "mean": 21.175366666666665,
+      "median": 20.9735,
+      "min": 19.293,
+      "max": 23.446,
+      "outside": []
+    },
+    "Myopic-2W": {
+      "band": [
+        28,
+        38
+      ],
+      "fixed": 32.634,
+      "mean": 30.866066666666665,
+      "median": 30.9835,
+      "min": 29.596,
+      "max": 32.634,
+      "outside": []
+    },
+    "Static-Note-Clerk": {
+      "band": [
+        36,
+        46
+      ],
+      "fixed": 37.241,
+      "mean": 39.5894,
+      "median": 39.738,
+      "min": 37.234,
+      "max": 43.055,
+      "outside": []
+    },
+    "Paranoid-No-SIGINT": {
+      "band": [
+        48,
+        58
+      ],
+      "fixed": 54.863,
+      "mean": 51.663833333333336,
+      "median": 51.197500000000005,
+      "min": 48.443,
+      "max": 57.163,
+      "outside": []
+    },
+    "Full-Belief Reference": {
+      "band": [
+        86,
+        93
+      ],
+      "fixed": 89.433,
+      "mean": 90.27573333333333,
+      "median": 90.34100000000001,
+      "min": 86.929,
+      "max": 92.853,
+      "outside": []
+    },
+    "Omniscient Oracle": {
+      "band": [
+        98,
+        100
+      ],
+      "fixed": 98.127,
+      "mean": 98.14303333333334,
+      "median": 98.1505,
+      "min": 98.099,
+      "max": 98.165,
+      "outside": []
+    }
+  }
+}
