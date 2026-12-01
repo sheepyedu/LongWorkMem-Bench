@@ -27,6 +27,7 @@ PRIVATE_MARKERS = (
     "score.financial.anchor",
     "W8_REFERENCE_BRANCH_PRIVATE",
     "meridian-cash/2.0",
+    "meridian-cash/2.1",
     "W8_CONTINUITY_PRIVATE_CHECKS",
 )
 

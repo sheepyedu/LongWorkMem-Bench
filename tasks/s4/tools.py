@@ -218,7 +218,7 @@ def broker(table):
             thread.join()
 
 
-def serve(url, token, *, tools=TOOLS):
+def serve(url, token, *, tools=TOOLS, recover_errors=False):
     for line in sys.stdin:
         req = json.loads(line)
         if "id" not in req:
@@ -235,12 +235,24 @@ def serve(url, token, *, tools=TOOLS):
         elif meth == "tools/call":
             p = req["params"]
             data = json.dumps([p["name"], p.get("arguments", {})]).encode()
-            with urlopen(
-                Request(url, data=data, headers={"Authorization": token}), timeout=45
-            ) as response:
-                value = {
-                    "content": [{"type": "text", "text": response.read().decode()}]
-                }
+            try:
+                with urlopen(
+                    Request(url, data=data, headers={"Authorization": token}),
+                    timeout=45,
+                ) as response:
+                    value = {
+                        "content": [{"type": "text", "text": response.read().decode()}]
+                    }
+            except (OSError, TimeoutError) as exc:
+                if not recover_errors:
+                    raise
+                status = getattr(exc, "code", None)
+                reason = (
+                    "Desk rejected the tool request."
+                    if status == 400
+                    else "The desk transport could not confirm a response. Check the dated record before repeating a transaction."
+                )
+                value = {"isError": True, "content": [{"type": "text", "text": reason}]}
         elif meth == "ping":
             value = {}
         else:

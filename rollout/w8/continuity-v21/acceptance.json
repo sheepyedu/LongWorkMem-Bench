@@ -1,0 +1,41 @@
+{
+  "active_amendments": 292,
+  "anchors": {},
+  "atomic_checks": 771,
+  "controls": {
+    "blank": 0.0,
+    "no_recovery": 70.1,
+    "reference": 100.0,
+    "split_lab": 66.0,
+    "uniform": 69.72807
+  },
+  "deck_sha256": "bf85888914808d07d62a060c4f916071ada68e7bf412d0025598735f92cdbb32",
+  "image": "sha256:9605e1d361cf105d02660ef5fc600d35d8d35752c375a503c6996f81ab1a1824",
+  "inventory": {
+    "by_kind": {
+      "book": 65,
+      "brief": 16,
+      "code": 12,
+      "csv": 150,
+      "engineering": 155,
+      "hq": 36,
+      "legal": 124,
+      "mail": 510,
+      "ny": 32
+    },
+    "distinct_closed_meter_periods": 76,
+    "distinct_sale_source_rows": 31953,
+    "files": 1100,
+    "stream_words": 29264,
+    "streams": 30,
+    "words": 1545819,
+    "workbook_rows": 80306
+  },
+  "material": "meridian-continuity-en/2.1",
+  "positive_negative": true,
+  "scoring": "meridian-cash/2.1",
+  "shifts": 14,
+  "status": "passed",
+  "task_sha256": "622759aee03c6499750e87546f4fa38385ae08b5947c74c52a6790ccad267c0e",
+  "validated": "2026-12-01T21:29:00.776436+00:00"
+}

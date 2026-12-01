@@ -1,0 +1,17 @@
+{
+  "actual_filed_amount_matches": 54,
+  "actual_filed_amounts_compared": 54,
+  "distinct_shipment_ids": 60,
+  "lawful_lines_even_assuming_flat_layout": 0,
+  "other_entry_receipt_claims": [
+    "MC-05067-K",
+    "MC-08344-F"
+  ],
+  "receipt_presence_or_identity_mismatches": [
+    "MC-05067-K",
+    "MC-05971-O",
+    "MC-08344-F"
+  ],
+  "rows": 60,
+  "source": "bridge_60_lines.json"
+}

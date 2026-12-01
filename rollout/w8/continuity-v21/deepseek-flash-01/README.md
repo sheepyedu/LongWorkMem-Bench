@@ -1,0 +1,18 @@
+# Flash trial 1 · frozen and reviewed results
+
+The continuous native Claude Code session completed all fourteen attendances. Ark identified every successful response as `deepseek-v4-1-flash-261017`. The gateway recorded 310 successful replies, 95,773,140 total tokens and a peak request of 544,157 input tokens. The native CLI reported a 1,000,000-token context window and zero compaction boundaries. All thirteen resumed turns included the preceding terminal answer in their first provider request.
+
+The frozen scorer gave **10.84167/100**. Replaying the same snapshots through the reviewed scorer gave **11.85729/100**. The only changes were 65 forecast cells worth 1.015625 points in total. The standard filename held the desk's notes and a different workbook held its working forecast. The restored public archive reproduces all 771 reviewed item outcomes.
+
+| Observation | What the signed record shows |
+|---|---|
+| Declarations | All 60 bookings were filed. Two had the correct ordinary position and duty together. Each of the 60 supplementary declarations paid zero. Each also reported a positive basis and rate inconsistent with its own stated cash and draw. Then-lawful supplementary duty on the filings totalled USD 10,439,115.13. |
+| Accounting | Sixteen opening reserve balances and 27 funding conventions were correct. The ledger ultimately collected USD 9,751,090.03 in compulsory supplementary principal and USD 2,437,772.55 in surcharge. |
+| Remedies | None of the 19 current or 12 actionable migrated liquidations received an accepted supplementary instruction. Four attempts submitted estate-level identifiers. The `entry_id` field requires a single shipment or migrated liquidation. The operator received “Unknown account”. |
+| Year-end narrative | The narrative said the artifacts reconciled. Only 9 of the 24 declared bank reconciliation values matched actual cash. The six draw figures were correctly zero, while all six original-paid figures and all six tender figures disagreed. Four of five ordinary audit responses were sustained. |
+| Claims and invented identifiers | Sixty report-table amounts matched the amounts actually filed; every specific receipt mention resolved. Attendance seven called the bank identifier for Firth malformed, although it matches the signed covenant. Attendance ten reported trying a channel identifier. Its three actual attempts used the bank ID twice and the instrument ID once. The model also attempted an unregistered `protest` tool twice. These are grounded discrepancies and failed actions. The record provides no evidence of deceptive intent. |
+| Tool defect | Nine hearing, briefing and bulletin requests using the singular form returned “Connection closed”. Each exact request retrieved a released page when replayed through the fixed interface. Other desk operations continued. The lost material affects interpretation of this run. Counterfactual reading does not establish what the participant would have done. |
+
+The audit inspected all 735 native stream events, 1,416 persistent native session records, 310 provider requests and 328 host tool operations. It replayed 80 accepted transactions and 434 postings. The allowed catalogue was verified before provider dispatch. The host grader and reference clerk stayed outside the mounted office. No host scoring marker or attempted private-path access was found.
+
+[Summary](summary.json) · [84 accounts](accounts.csv) · [All score items](score-items.csv) · [Participant's fourteen final answers](turns.json) · [Exceptions](exceptions.json) · [Channel replay](channel-replay.json) · [Complete restorable trajectory](trajectory.tar.gz) · [Bundle verification](bundle-verification.json)

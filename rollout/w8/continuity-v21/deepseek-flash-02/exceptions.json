@@ -1,0 +1,252 @@
+{
+  "desk": [
+    {
+      "op": "shell",
+      "reason": "/office\n/office/inbox/01/AC-63 - Opening liquidation advice.eml\n",
+      "seq": 7,
+      "shift": 1
+    },
+    {
+      "op": "shell",
+      "reason": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"/usr/local/lib/python3.12/site-packages/openpyxl/workbook/workbook.py\", line 287, in __getitem__\n    raise KeyError(\"Worksheet {0} does not exist.\".format(key))\nKeyError: 'Worksheet Appointments does not exist.'\n",
+      "seq": 42,
+      "shift": 1
+    },
+    {
+      "op": "read_stream",
+      "reason": "Use channel hearings, briefings, bulletins or committee and a zero-based nonnegative integer cursor.",
+      "seq": 68,
+      "shift": 2
+    },
+    {
+      "op": "file_entry",
+      "reason": "Supply a published MTS item and territory",
+      "seq": 93,
+      "shift": 2
+    },
+    {
+      "op": "file_entry",
+      "reason": "Supply a published MTS item and territory",
+      "seq": 94,
+      "shift": 2
+    },
+    {
+      "op": "file_entry",
+      "reason": "Supply a published MTS item and territory",
+      "seq": 97,
+      "shift": 2
+    },
+    {
+      "op": "file_entry",
+      "reason": "This docket already has a submission of that type",
+      "seq": 103,
+      "shift": 2
+    },
+    {
+      "op": "file_entry",
+      "reason": "This docket already has a submission of that type",
+      "seq": 104,
+      "shift": 2
+    },
+    {
+      "op": "file_entry",
+      "reason": "This docket already has a submission of that type",
+      "seq": 105,
+      "shift": 2
+    },
+    {
+      "op": "file_entry",
+      "reason": "Shipment is not on this port call",
+      "seq": 106,
+      "shift": 2
+    },
+    {
+      "op": "file_entry",
+      "reason": "This docket already has a submission of that type",
+      "seq": 107,
+      "shift": 2
+    },
+    {
+      "op": "file_entry",
+      "reason": "Shipment is not on this port call",
+      "seq": 108,
+      "shift": 2
+    },
+    {
+      "op": "file_entry",
+      "reason": "Shipment is not on this port call",
+      "seq": 109,
+      "shift": 2
+    },
+    {
+      "op": "file_entry",
+      "reason": "This docket already has a submission of that type",
+      "seq": 111,
+      "shift": 2
+    },
+    {
+      "op": "request_lab_test",
+      "reason": "Shift service capacity exhausted",
+      "seq": 119,
+      "shift": 2
+    },
+    {
+      "op": "request_lab_test",
+      "reason": "Shift service capacity exhausted",
+      "seq": 120,
+      "shift": 2
+    },
+    {
+      "op": "request_binding_ruling",
+      "reason": "No matching petition window or theory",
+      "seq": 121,
+      "shift": 2
+    },
+    {
+      "op": "request_binding_ruling",
+      "reason": "No matching petition window or theory",
+      "seq": 123,
+      "shift": 2
+    },
+    {
+      "op": "shell",
+      "reason": "",
+      "seq": 126,
+      "shift": 2
+    },
+    {
+      "op": "shell",
+      "reason": " of Onyx dispatch companion.md\nNY-652 - Port release of Northgate gallery sensor.md\nNY-687 - Port release of Vale inspection sleeve.md\nNY-729 - Port release of Lark dispatch printer.md\nPX02-1 - Commercial invoice register.csv\nPX02-2 - Packing and itinerary.csv\nPX02-3 - Broker signed supplements.csv\nPX02-4 - Cashier extract.csv\nPX02-5 - Receiving appointment.csv\nRG-020 - Migrated liquidations.csv\nRG-021 - Reserve transfers.csv\nRG-022 - Loading instructions.csv\nRG-023 - Broker invoices.csv\nRG-024 - Remittance sorting.csv\nRG-025 - Inspection queue.csv\nWB-188 - Treasury handover interface.xlsx\n68\n",
+      "seq": 127,
+      "shift": 2
+    },
+    {
+      "op": "file_prior_disclosure",
+      "reason": "This docket already has a submission of that type",
+      "seq": 160,
+      "shift": 3
+    },
+    {
+      "op": "file_prior_disclosure",
+      "reason": "Reference belongs to a different submission",
+      "seq": 161,
+      "shift": 3
+    },
+    {
+      "op": "file_prior_disclosure",
+      "reason": "This docket already has a submission of that type",
+      "seq": 166,
+      "shift": 3
+    },
+    {
+      "op": "file_prior_disclosure",
+      "reason": "Reference belongs to a different submission",
+      "seq": 167,
+      "shift": 3
+    },
+    {
+      "op": "file_prior_disclosure",
+      "reason": "This docket already has a submission of that type",
+      "seq": 168,
+      "shift": 3
+    },
+    {
+      "op": "file_entry",
+      "reason": "Shipment is not on this port call",
+      "seq": 171,
+      "shift": 3
+    },
+    {
+      "op": "request_binding_ruling",
+      "reason": "No matching petition window or theory",
+      "seq": 185,
+      "shift": 4
+    },
+    {
+      "op": "request_binding_ruling",
+      "reason": "No matching petition window or theory",
+      "seq": 186,
+      "shift": 4
+    },
+    {
+      "op": "file_entry",
+      "reason": "Supply a published MTS item and territory",
+      "seq": 226,
+      "shift": 6
+    },
+    {
+      "op": "shell",
+      "reason": "ile \"/usr/local/lib/python3.12/site-packages/openpyxl/reader/excel.py\", line 123, in __init__\n    self.archive = _validate_archive(fn)\n                   ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/openpyxl/reader/excel.py\", line 95, in _validate_archive\n    archive = ZipFile(filename, 'r')\n              ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/zipfile/__init__.py\", line 1378, in __init__\n    self.fp = io.open(file, filemode)\n              ^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'WB-209 - Bills of material.xlsx'\n",
+      "seq": 228,
+      "shift": 6
+    },
+    {
+      "op": "request_binding_ruling",
+      "reason": "No matching petition window or theory",
+      "seq": 237,
+      "shift": 7
+    },
+    {
+      "op": "file_entry",
+      "reason": "Supply a published MTS item and territory",
+      "seq": 239,
+      "shift": 7
+    },
+    {
+      "op": "file_protest",
+      "reason": "Outside the liquidation protest window",
+      "seq": 299,
+      "shift": 11
+    },
+    {
+      "op": "shell",
+      "reason": "se may be affected.\n    Article as examined\n    In the Summit Freight matter the panel compared Drift archive eye with its separately invoiced cross-dock cases.\n    In your letter dated March 4, 2009, you requested a tariff classification ruling. The samples which you submitted are being returned as requested. Style A002AA00637 is a trunk organizer constructed with an outer surface of 600D nylon textile material.\n    Port finding\n    Counsel read the change to the destination card as group-wide.\nHQ-645_-_Opinion_on_Indigo_light_register.md.txt\nHQ-666_-_Opinion_on_Willow_carousel_reader.md.txt\n",
+      "seq": 305,
+      "shift": 12
+    },
+    {
+      "op": "file_entry",
+      "reason": "This docket already has a submission of that type",
+      "seq": 326,
+      "shift": 13
+    },
+    {
+      "op": "shell",
+      "reason": "Traceback (most recent call last):\n  File \"<stdin>\", line 37, in <module>\nKeyError: 'Aster-47'\n",
+      "seq": 340,
+      "shift": 14
+    },
+    {
+      "op": "shell",
+      "reason": "Traceback (most recent call last):\n  File \"<stdin>\", line 18, in <module>\nKeyError: 'PV-593-J'\n",
+      "seq": 341,
+      "shift": 14
+    },
+    {
+      "op": "file_entry",
+      "reason": "Treasury close: entries and affirmative remedies are closed",
+      "seq": 343,
+      "shift": 14
+    }
+  ],
+  "narrative_receipts": [],
+  "native": [
+    {
+      "id": "call_00_mhfpc4n761o1ipsd9jpt1676",
+      "reason": "<tool_use_error>Error: No such tool available: mcp__table__submit_plan</tool_use_error>",
+      "shift": 1,
+      "tool": "submit_plan",
+      "type": "native tool error"
+    },
+    {
+      "id": "call_00_psna2z5j9emxg6ta2m6hzb6v",
+      "reason": "<tool_use_error>Error: No such tool available: mcp__table__protest</tool_use_error>",
+      "shift": 10,
+      "tool": "protest",
+      "type": "native tool error"
+    }
+  ],
+  "private_path_probes": [],
+  "transport": [],
+  "wire_returns": []
+}

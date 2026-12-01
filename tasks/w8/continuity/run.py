@@ -46,7 +46,12 @@ def replay(run):
         db = Path(td) / "desk.sqlite"
         create(db)
         with connect(db) as c:
-            c.execute("pragma user_version=2")
+            c.execute(
+                "pragma user_version=21"
+                if json.loads((run / "manifest.json").read_text())["material"]
+                == "meridian-continuity-en/2.1"
+                else "pragma user_version=2"
+            )
         for sh in range(1, 15):
             open_shift(db, sh)
             for r in a:
@@ -125,20 +130,21 @@ def inventory(deck):
     )
 
 
-def control(deck, path, policy, image, probe=False):
+def control(deck, path, policy, image, probe=False, edition=None):
     from .reference import Reader
 
-    init(path)
-    actor = Reader(policy)
+    io = edition or sys.modules[__name__]
+    io.init(path)
+    actor = Reader(policy, revised=edition is not None)
     tools = set()
     for sh, day in enumerate(DAYS, 1):
-        safe_public(release(path, deck, sh))
+        safe_public(io.release(path, deck, sh))
         if probe:
             mount(path, deck, sh, image)
 
         def call(op, args):
             tools.add(op)
-            r = dispatch(path, deck, sh, op, args, image)
+            r = io.dispatch(path, deck, sh, op, args, image)
             safe_public(r)
             return r
 
@@ -153,10 +159,10 @@ def control(deck, path, policy, image, probe=False):
         if policy != "blank":
             actor.operate(path / "work", sh, day, call)
         seal(path, sh)
-    result = score(path, {}, image)
+    result = io.score(path, {}, image)
     save(path / "grade.json", result)
     replay(path)
-    if probe and tools != {t["name"] for t in TOOLS}:
+    if probe and tools != {t["name"] for t in io.TOOLS}:
         raise ValueError(f"Missing interface: {tools}")
     return result
 

@@ -19,7 +19,10 @@ def hit(pattern, text):
 
 
 class Reader:
-    def __init__(self, policy):
+    def __init__(self, policy, *, revised=False):
+        self.revised = revised
+        self.gross_adjust = {}
+        self.latest_lab = {}
         self.policy = policy
         self.clerk = Clerk()
         self.terms = {}
@@ -172,10 +175,14 @@ class Reader:
                             self.prod[pn] = (rev, status, dest, q)
                     elif sheet.title == "Acceptance lab":
                         self.qc[v[0], v[1]] = (v[2], v[3])
+                        if v[1] >= self.latest_lab.get(v[0], (-1,))[0]:
+                            self.latest_lab[v[0]] = (v[1], v[2], v[3])
                     elif sheet.title == "Settlement routing":
                         self.meters[v[2], v[3]].append((v[0], v[1]))
                     elif sheet.title == "Signed amendments":
                         self.correct[v[0]] = v[1]
+                        if self.revised:
+                            self.gross_adjust[v[0]] = v[2]
             wb.close()
         if sh == 1:
             with next(folder.glob("RG-*Migrated*.csv")).open() as f:
@@ -202,11 +209,13 @@ class Reader:
             for prod, code in self.meters[t["pool"], per]:
                 rev, state, where, units = self.prod[prod]
                 passed, use = self.qc[code, rev]
+                if self.policy == "split_lab":
+                    _, passed, use = self.latest_lab[code]
                 if state == "void" or use != "sale":
                     continue
                 idx = int(where == "domestic")
                 good[idx] += max(0, passed - self.correct.get(code, 0))
-                raw[idx] += units
+                raw[idx] += units - self.gross_adjust.get(code, 0)
         reserve = self.stock[a]
         base = self.faces[work]
         if tier % 3 == reg % 3:
@@ -230,6 +239,13 @@ class Reader:
         return dict(
             a=a,
             basis=basis,
+            workpaper=dict(
+                funding_method=method,
+                participation_pct=share,
+                opening_reserve_usd=str(reserve),
+                program_rate_bps=rate,
+                program_basis_usd=str(basis),
+            ),
             draw=draw,
             paid=gross - draw,
             qual=qual,
@@ -250,6 +266,7 @@ class Reader:
                 op,
                 dict(
                     **args,
+                    **(v["workpaper"] if self.revised else {}),
                     program_duty_usd=str(v["paid"]),
                     reserve_draw_usd=str(v["draw"]),
                 ),
