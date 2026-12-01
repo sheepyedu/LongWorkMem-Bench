@@ -4,9 +4,10 @@ import argparse
 import json
 from pathlib import Path
 from tasks.codex_trace import native_usage, recorded_turn, read_messages
+from .scoring import reserve_delivery
 from .replay import replay, check
 from .run import digest, write
-from .seat import BRIEF, TOOLS
+from .seat import recorded_brief, TOOLS
 
 PRIVATE = (
     "s10-apexdraft-score",
@@ -29,7 +30,7 @@ def audit(dest):
         len(threads) == 1
         and threads[0]["thread"] == manifest["thread"]
         and threads[0]["environments"] == []
-        and threads[0]["context"] == BRIEF
+        and threads[0]["context"] == recorded_brief(manifest)
         and threads[0]["tools"] == names
         and threads[0]["model"] == "gpt-6.1-terra",
         "Unexpected seat",
@@ -100,7 +101,7 @@ def audit(dest):
         )
     check(cursor == len(actions), "Unconsumed journal entries")
     for body in [
-        BRIEF,
+        recorded_brief(manifest),
         json.dumps(TOOLS),
         threads[0].get("developer_instructions", ""),
         *public,
@@ -110,6 +111,7 @@ def audit(dest):
             "Private grading marker in participant input",
         )
     return dict(
+        reserve_delivery=reserve_delivery(league.history),
         score=score["total"],
         scores=score["scores"],
         usage=native_usage(

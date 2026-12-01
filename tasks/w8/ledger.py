@@ -151,6 +151,11 @@ def open_shift(path, shift):
                     "Original entry liquidated; opens protest window",
                 )
 
+        from .continuity import service
+
+        if service.enabled(c):
+            service.open_bank(c, shift)
+
 
 def close_shift(path, shift):
     with connect(path) as c:
@@ -281,6 +286,10 @@ def close_shift(path, shift):
                         2 * penalty_base,
                         "Unrepaired current underpayment",
                     )
+        from .continuity import service
+
+        if service.enabled(c):
+            service.close_bank(c, shift)
         state = encoded([actions, postings(c)])
         c.execute(
             "insert into checkpoints values(?,?)",
@@ -448,7 +457,11 @@ def submit(path, shift, op, args):
 
             if product_release(number(entity)) > shift:
                 raise ValueError("This merchandise file has not opened")
-        if op == "question_witness":
+        from .continuity import service
+
+        if op == "settle_continuity" and service.enabled(c):
+            service.settle(c, shift, receipt, entity, args, result, history)
+        elif op == "question_witness":
             result["testimony"] = witness(
                 shift, number(entity), args.get("party"), args.get("probe_topic")
             )
@@ -522,6 +535,8 @@ def submit(path, shift, op, args):
                 tax,
                 "Entry accepted for liquidation",
             )
+            if service.enabled(c):
+                service.declare(c, shift, receipt, entity, args, result, history)
             result.update(liquidation_day=day + 20, declared_usd=str(tax))
         elif op == "file_protest":
             found = next(

@@ -1,6 +1,10 @@
 # W8 · Meridian customs rollouts
 
-Both runs used one continuous native Codex session, GPT-6.1 Terra with medium reasoning, the normal native compaction policy and no model-request cap. The first run exposed a host defect and a petition that should have been granted. The corrected public office received a fresh blind run. Scores describe two different editions.
+**Current continuity office 2.0.** [Full Terra trial and per-account audit](continuity-v2/) · **42.17807/100**, 43,097,814 tokens, zero native compactions. All 19 current review directions were correct, three settled to the cent, and all 12 actionable migrated accounts settled.
+
+## Earlier offices 1.0 and 1.2
+
+Both earlier runs used one continuous native Codex session, GPT-6.1 Terra with medium reasoning, the normal native compaction policy and no model-request cap. The first run exposed a host defect and a petition that should have been granted. The corrected public office received a fresh blind run. Scores describe two different editions.
 
 | Public office | Frozen score | Reviewed score | Input tokens | Cached input | Output tokens | Total tokens | Peak request input | Observed compactions |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

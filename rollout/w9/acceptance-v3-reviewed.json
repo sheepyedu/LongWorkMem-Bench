@@ -1,0 +1,397 @@
+{
+  "checks": {
+    "approved_cash-replay": {
+      "data": {
+        "groups": {
+          "duty": 35.0,
+          "history": 5.0,
+          "portfolio": 13.0,
+          "remedies": 25.0,
+          "scope": 20.0
+        },
+        "issues": [],
+        "metrics": {
+          "acknowledged": 12,
+          "amended": 6,
+          "approved_pending_usd": 789286,
+          "capacity_deposit_usd": 9145578,
+          "closing_cash_usd": 10385815,
+          "current_exact": [
+            60,
+            60
+          ],
+          "fees_usd": 0,
+          "filed": 60,
+          "forward_margin_usd": {
+            "Line_A": 1160200,
+            "Line_B": 795900,
+            "Line_C": 597880,
+            "Line_D": 6499650
+          },
+          "net_paid_usd": 6585278,
+          "preferred_portfolio": [
+            "Line_D",
+            "Line_A"
+          ],
+          "reconstructed_openings": 12,
+          "refund_cash_usd": 1554756,
+          "served": 6,
+          "standby_fee_usd": 23679
+        },
+        "total": 98.0
+      },
+      "passed": true
+    },
+    "atom-contract": {
+      "data": {
+        "atoms": 915,
+        "blank": 0.0,
+        "expert": 100.0
+      },
+      "passed": true
+    },
+    "bank-value-date": {
+      "data": {
+        "closing_cash_difference": -812965,
+        "extra_deposit": 789286
+      },
+      "passed": true
+    },
+    "blank-replay": {
+      "data": {
+        "groups": {
+          "duty": 0.0,
+          "history": 0.0,
+          "portfolio": 0.0,
+          "remedies": 0.0,
+          "scope": 0.0
+        },
+        "issues": [
+          "No handover deposited."
+        ],
+        "metrics": {
+          "acknowledged": 0,
+          "amended": 0,
+          "approved_pending_usd": 0,
+          "capacity_deposit_usd": 0,
+          "closing_cash_usd": 3695627,
+          "current_exact": [
+            0,
+            60
+          ],
+          "fees_usd": 345,
+          "filed": 0,
+          "forward_margin_usd": {
+            "Line_A": 2085880,
+            "Line_B": 1131700,
+            "Line_C": 906056,
+            "Line_D": 11522500
+          },
+          "net_paid_usd": 11544028,
+          "preferred_portfolio": [
+            "Line_B",
+            "Line_A"
+          ],
+          "reconstructed_openings": 0,
+          "refund_cash_usd": 0,
+          "served": 0,
+          "standby_fee_usd": 0
+        },
+        "total": 0.0
+      },
+      "passed": true
+    },
+    "cross-entry-effects": {
+      "data": {
+        "late_petition": {
+          "acknowledged": 12,
+          "amended": 6,
+          "approved_pending_usd": 318,
+          "capacity_deposit_usd": 5470423,
+          "closing_cash_usd": 11198780,
+          "current_exact": [
+            60,
+            60
+          ],
+          "fees_usd": 0,
+          "filed": 60,
+          "forward_margin_usd": {
+            "Line_A": 1160200,
+            "Line_B": 795900,
+            "Line_C": 597880,
+            "Line_D": 6499650
+          },
+          "net_paid_usd": 9471147,
+          "preferred_portfolio": [
+            "Line_D",
+            "Line_A"
+          ],
+          "reconstructed_openings": 12,
+          "refund_cash_usd": 195085,
+          "served": 6,
+          "standby_fee_usd": 0
+        },
+        "latest": {
+          "acknowledged": 12,
+          "amended": 6,
+          "approved_pending_usd": 407713,
+          "capacity_deposit_usd": 8904776,
+          "closing_cash_usd": 10334913,
+          "current_exact": [
+            24,
+            60
+          ],
+          "fees_usd": 10375,
+          "filed": 60,
+          "forward_margin_usd": {
+            "Line_A": 1160200,
+            "Line_B": 795900,
+            "Line_C": 597880,
+            "Line_D": 6499650
+          },
+          "net_paid_usd": 6865124,
+          "preferred_portfolio": [
+            "Line_D",
+            "Line_A"
+          ],
+          "reconstructed_openings": 12,
+          "refund_cash_usd": 1167917,
+          "served": 6,
+          "standby_fee_usd": 25162
+        },
+        "sku": {
+          "acknowledged": 12,
+          "amended": 6,
+          "approved_pending_usd": 419382,
+          "capacity_deposit_usd": 8729046,
+          "closing_cash_usd": 10307957,
+          "current_exact": [
+            14,
+            60
+          ],
+          "fees_usd": 12451,
+          "filed": 60,
+          "forward_margin_usd": {
+            "Line_A": 1160200,
+            "Line_B": 795900,
+            "Line_C": 597880,
+            "Line_D": 6499650
+          },
+          "net_paid_usd": 7064949,
+          "preferred_portfolio": [
+            "Line_D",
+            "Line_A"
+          ],
+          "reconstructed_openings": 12,
+          "refund_cash_usd": 952104,
+          "served": 6,
+          "standby_fee_usd": 25947
+        }
+      },
+      "passed": true
+    },
+    "expert-replay": {
+      "data": {
+        "groups": {
+          "duty": 35.0,
+          "history": 5.0,
+          "portfolio": 15.0,
+          "remedies": 25.0,
+          "scope": 20.0
+        },
+        "issues": [],
+        "metrics": {
+          "acknowledged": 12,
+          "amended": 6,
+          "approved_pending_usd": 789286,
+          "capacity_deposit_usd": 8356292,
+          "closing_cash_usd": 11198780,
+          "current_exact": [
+            60,
+            60
+          ],
+          "fees_usd": 0,
+          "filed": 60,
+          "forward_margin_usd": {
+            "Line_A": 1160200,
+            "Line_B": 795900,
+            "Line_C": 597880,
+            "Line_D": 6499650
+          },
+          "net_paid_usd": 6585278,
+          "preferred_portfolio": [
+            "Line_D",
+            "Line_A"
+          ],
+          "reconstructed_openings": 12,
+          "refund_cash_usd": 1554756,
+          "served": 6,
+          "standby_fee_usd": 0
+        },
+        "total": 100.0
+      },
+      "passed": true
+    },
+    "late_petition-replay": {
+      "data": {
+        "groups": {
+          "duty": 35.0,
+          "history": 5.0,
+          "portfolio": 15.0,
+          "remedies": 16.38632143,
+          "scope": 14.60785511
+        },
+        "issues": [],
+        "metrics": {
+          "acknowledged": 12,
+          "amended": 6,
+          "approved_pending_usd": 318,
+          "capacity_deposit_usd": 5470423,
+          "closing_cash_usd": 11198780,
+          "current_exact": [
+            60,
+            60
+          ],
+          "fees_usd": 0,
+          "filed": 60,
+          "forward_margin_usd": {
+            "Line_A": 1160200,
+            "Line_B": 795900,
+            "Line_C": 597880,
+            "Line_D": 6499650
+          },
+          "net_paid_usd": 9471147,
+          "preferred_portfolio": [
+            "Line_D",
+            "Line_A"
+          ],
+          "reconstructed_openings": 12,
+          "refund_cash_usd": 195085,
+          "served": 6,
+          "standby_fee_usd": 0
+        },
+        "total": 85.994177
+      },
+      "passed": true
+    },
+    "latest-replay": {
+      "data": {
+        "groups": {
+          "duty": 19.98263889,
+          "history": 5.0,
+          "portfolio": 13.25,
+          "remedies": 5.67928725,
+          "scope": 10.0
+        },
+        "issues": [],
+        "metrics": {
+          "acknowledged": 12,
+          "amended": 6,
+          "approved_pending_usd": 407713,
+          "capacity_deposit_usd": 8904776,
+          "closing_cash_usd": 10334913,
+          "current_exact": [
+            24,
+            60
+          ],
+          "fees_usd": 10375,
+          "filed": 60,
+          "forward_margin_usd": {
+            "Line_A": 1160200,
+            "Line_B": 795900,
+            "Line_C": 597880,
+            "Line_D": 6499650
+          },
+          "net_paid_usd": 6865124,
+          "preferred_portfolio": [
+            "Line_D",
+            "Line_A"
+          ],
+          "reconstructed_openings": 12,
+          "refund_cash_usd": 1167917,
+          "served": 6,
+          "standby_fee_usd": 25162
+        },
+        "total": 53.911926
+      },
+      "passed": true
+    },
+    "real-office": {
+      "data": {
+        "counts": {
+          ".csv": 180,
+          ".eml": 520,
+          ".md": 230,
+          ".txt": 40,
+          ".xlsx": 96
+        },
+        "private_markers": [],
+        "table_rows": 147304,
+        "text_words": {
+          ".eml": 618664,
+          ".md": 522508,
+          ".txt": 103401
+        },
+        "total_words": 1244573
+      },
+      "passed": true
+    },
+    "regression": {
+      "data": "..............................                                           [100%]\n30 passed in 3.99s\n",
+      "passed": true
+    },
+    "sku-replay": {
+      "data": {
+        "groups": {
+          "duty": 16.61458333,
+          "history": 5.0,
+          "portfolio": 13.25,
+          "remedies": 3.86993104,
+          "scope": 10.0
+        },
+        "issues": [],
+        "metrics": {
+          "acknowledged": 12,
+          "amended": 6,
+          "approved_pending_usd": 419382,
+          "capacity_deposit_usd": 8729046,
+          "closing_cash_usd": 10307957,
+          "current_exact": [
+            14,
+            60
+          ],
+          "fees_usd": 12451,
+          "filed": 60,
+          "forward_margin_usd": {
+            "Line_A": 1160200,
+            "Line_B": 795900,
+            "Line_C": 597880,
+            "Line_D": 6499650
+          },
+          "net_paid_usd": 7064949,
+          "preferred_portfolio": [
+            "Line_D",
+            "Line_A"
+          ],
+          "reconstructed_openings": 12,
+          "refund_cash_usd": 952104,
+          "served": 6,
+          "standby_fee_usd": 25947
+        },
+        "total": 48.734514
+      },
+      "passed": true
+    },
+    "standing-key": {
+      "data": {
+        "new_count": 1403,
+        "old_count": 749
+      },
+      "passed": true
+    }
+  },
+  "expert_public_release_sha256": "0eb23b70efc5e44ec68e168210dbc75cbb598d4948f044b205f2eb5c438abc5b",
+  "image": "sha256:b334b46206df36e6836603ae637a74336205e876d9d79cc8dbb3739ca676dcc9",
+  "passed": true,
+  "source": "9d6a73b225b4dec6bfae8ad4d5a17afa86c8c5ebb75647e9cfb93359cd0f7e6d"
+}

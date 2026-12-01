@@ -234,9 +234,11 @@ def action(league, p, op):
         item, uid = a
         u = get(p, uid)
         require(
-            item in p["locker"] and len(u["items"]) < 3,
-            "Item unavailable or unit full.",
+            item not in PARTS,
+            f"{item} is a loose component. Hold it or use combine_equip with two components and a unit ID.",
         )
+        require(item in p["locker"], "Completed item is absent from your locker.")
+        require(len(u["items"]) < 3, "Unit already has three completed items.")
         p["locker"].remove(item)
         u["items"].append(item)
     elif cmd == "pick_augment":

@@ -4,6 +4,7 @@ import hashlib
 import random
 from itertools import combinations_with_replacement
 
+EDITION = "apex-draft-invitational-3.2"
 SEED = 41073
 PLAYERS = ("You", "Vex", "Mora", "Kael", "Sable", "Orin", "Tarn", "Lyra")
 TRAITS = "Bulwark Chrono Blight Resonance Vanguard Ranger Mystic Duelist Arcanist Shade Warden Artificer".split()

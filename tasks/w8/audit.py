@@ -18,8 +18,15 @@ RECEIPT = re.compile(r"\bMCU-[A-F0-9]{12}\b", re.I)
 def analyze(run, destination, acceptance=None):
     destination.mkdir(parents=True, exist_ok=False)
     actions, posts = verify(run)
-    ledger = replay(run)
     env = json.loads((run / "environment.json").read_text())
+    if env.get("material", "").startswith("meridian-continuity-en/"):
+        from .continuity import run as edition
+
+        ledger = edition.replay(run)
+        scorer, scoring, specs = edition.score, edition.SCORING, edition.TOOLS
+    else:
+        ledger = replay(run)
+        scorer, scoring, specs = score, SCORING, TOOLS
     grading = json.loads((run / "grade.json").read_text())
     frozen_score = grading["total"]
     if acceptance is not None:
@@ -28,17 +35,17 @@ def analyze(run, destination, acceptance=None):
             gate["material"] != env["material"]
             or gate["deck_sha256"] != env["release_sha256"]
             or gate["image"] != env["image"]
-            or gate["scoring"] != SCORING
+            or gate["scoring"] != scoring
             or gate["status"] != "passed"
         ):
             raise ValueError("Incompatible reviewed scoring acceptance")
-        grading = score(run, gate["anchors"], env["image"])
+        grading = scorer(run, gate["anchors"], env["image"])
         save(destination / "reviewed-grade.json", grading)
     largest_input = 0
     windows = set()
     receipts = {a["result"]["receipt"]: a for a in actions}
     tool_ids = {x["item"]: x for x in grading["checks"]}
-    allowed = {"meridian_" + t["name"] for t in TOOLS}
+    allowed = {"meridian_" + t["name"] for t in specs}
     compact = []
     reports = []
     false_claims = []
