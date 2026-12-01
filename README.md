@@ -12,7 +12,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Code | [C1 · Ticket-hour settlement](tasks/c1/) | Maintain one settlement program across seven shifts and two handovers. Reconcile late events while preserving earlier signed results. |
 | Code | [C2 · Customer identity migration and delivery recovery](tasks/c2/) | Preserve booking identity through a cutover, apply a partial withdrawal and resume notification delivery across ten shifts. |
 | Code | [C3 · Wind forecast operations desk](tasks/c3/) | Extend a scikit-learn forecasting service while preserving client contracts, dated routing policy and two accepted model releases over ten shifts. |
-| Code | [C4 · Tideport Arcade](tasks/c4/) | Ship a cargo game and a graphical dispatch atlas across nine releases, including responsive data visualization, concurrent publication and historical recovery. |
+| Code | [C4 · Tideport Arcade](tasks/c4/) · [TODO](rollout/c4/README.md#todo) | Ship a cargo game and a graphical dispatch atlas across nine releases, including responsive data visualization, concurrent publication and historical recovery. |
 | Code | [C5 · Nightline timetable desk](tasks/c5/) | Maintain nighttime departures and directional transfers across eight shifts, then serve current and historical versions through the same client. |
 | Code | [C6 · HarborStore](tasks/c6/) · [TODO](rollout/c6/README.md#todo) | Maintain an embedded Rust appliance through ten deadlines, preserve old snapshots and readers, withdraw a scoped storage policy and recover actual earlier disks. |
 | Code | [C7 · RankLab](tasks/c7/) | Optimize a CPU rank filter across five releases and preserve signed camera profiles during historical rework. |

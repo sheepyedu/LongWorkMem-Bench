@@ -1,5 +1,18 @@
 # C4 · Tideport Arcade
 
+## Harbor Watch 4.0
+
+GPT-6.1 Terra completed nine frozen releases with native Codex at medium effort. The official browser score was **96.16/100**. A second replay of the same source receipts scored **94.96/100**. Both awarded all 40 points across the 15 new checks. The reference scored 100 and the prior edition’s reference scored 70. Two interrupted starts froze five and four releases respectively and were excluded from the score.
+
+The two replays agree on six failures across R6 and R7, including the simultaneous publication case (1.92 points). Only the R4 carrier index (0.96) and R6 published chart (0.24) changed from pass to fail. The cause is open. The native audit recorded zero private-marker hits. The scorecard includes all 114 paired checks, nine source receipts, trace hashes and reported usage. Full trajectories stay on the experiment host. [Scorecard](harbor-watch-terra.json) · [Run and replay instructions](../../tasks/c4/v4/README.md)
+
+## TODO
+
+- [ ] Replay R4 `atlas-carrier-index` and R6 `published-chart` repeatedly from the frozen submissions. Capture the UI and storage state at each assertion and determine why the same sources differed by 1.20 points.
+- [ ] Compare the R7 simultaneous-publish failure with the passing three-dispatcher and acknowledgement-recovery cases. Document which operation order each case covers and verify that a deliberately racy implementation loses the intended points.
+- [ ] Measure how many of the 40 new points were already available in the preceding releases. Compare a continuous session with a fresh session starting from the same handover before drawing conclusions about long-term memory difficulty.
+- [ ] If grading changes, version the revision, rerun the reference and legacy controls, and publish paired results for the frozen Terra submissions alongside the original scores.
+
 ## Signal Atlas edition
 
 Material `tideport-3.0` has nine paired releases with 82 customer outcomes. The complete reference scored 100, including a replay with sealed first-release game, practice, kiosk and fifth-release atlas captures. The R5 board had no turnaround field; its 0-minute adjacency rule still worked after the R8 cutover. A game-only reference scored 50. The monochrome signal-bar control scored 98, the global turnaround replacement 98 and an unchecked stale publication 96. Source and case-ledger fingerprints are in `atlas-calibration.json`.
