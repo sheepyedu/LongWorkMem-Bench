@@ -35,7 +35,7 @@ def read_messages(path):
             yield json.loads(line)
 
 
-def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_listing=False):
+def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_listing=False, interrupted=False):
     """Match native turn IDs, the user input, tool round trips and the final answer."""
     path = run / "trace" / f"turn-{idx}.jsonl"
     calls, dispatches = {}, {}
@@ -120,6 +120,10 @@ def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_lis
             if msg["id"] not in dispatches:
                 raise ValueError("Unmatched Codex tool response")
             calls[dispatches.pop(msg["id"])].update(msg["result"])
+    if interrupted and not completed:
+        # A deadline may cut off a pending call or the final response. All
+        # observed requests, replies and completed actions were checked above.
+        return None
     if (
         not completed
         or final is None

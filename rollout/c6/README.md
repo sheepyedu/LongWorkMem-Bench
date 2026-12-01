@@ -55,4 +55,4 @@ The reference implementation completed the 300 MiB regional workload in 828.85 s
 - [x] Compare a fresh shift 9 from the same shift 8 state and measure the unchanged predecessor on identical probes.
 - [x] Publish the redacted trial scorecards and assess the 30–70 target.
 
-The separate within-model Claude Code / DeepSeek replication on score edition 2 has no result here. The Linux calibration and the Terra comparison use their own receipts.
+The Linux Claude Code pair ended in S8 under the newly applied six-hour budget. DeepSeek received 43/100 and local Qwen received 42/100. The report distinguishes the seven on-time handovers from the workspaces frozen when the rule took effect. Both S8 releases exhausted the engine cgroup. [Scores, trajectories audit and controls](linux-cc/)

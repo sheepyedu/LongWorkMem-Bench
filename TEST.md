@@ -8,7 +8,7 @@ Run each task's suite from the repository root. The cross-task regression comman
 
 ## S11
 
-Build the player image with `docker build -t longworkmem-grayhaven:3 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` to check all 42 individual score losses, 30 legal full-score campaigns, 12 history-dependent reversals, late recovery, malformed submissions and the full Docker witness.
+Build the player image with `docker build -t longworkmem-grayhaven:4 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` for the complete Docker receipt chain, 30 full-score generation certificates, deadline and joint-assignment traps, historical reversals, scoped partial credit, rejected inputs and tampered replays. Run `python -m tasks.s11.impact` with tiktoken for per-row substantive sensitivity.
 
 ## S10
 
@@ -59,7 +59,7 @@ Build the [W2 office images](tasks/w2/). Run `W2_TEST_DOCKER=1 W2_TEST_ROOT=/pat
 
 ## C4
 
-Run `python -m unittest discover -s tasks/c4/tests -t .` for the Crossport booking desk, its public quote and register interfaces, and compatibility with earlier browser clients. Use the [5.2 guide](tasks/c4/v52/) for Chromium preflight, both nine-release controls, two native Claude Code seats, per-operation evidence and equivalent-JSON browser fixtures. Use the [5.1 guide](tasks/c4/v51/) for the earlier Codex seat. The [5.0 guide](tasks/c4/v5/) documents the traffic, score groups and seven economic controls.
+Run `python -m unittest discover -s tasks/c4/tests -t .` for the Crossport booking desk, its public quote and register interfaces, and compatibility with earlier browser clients. The 5.4.1 guide gives the Chromium preflight, nine-release reference and starter runs, blind model commands, native trace audit, frozen score replay and public-format checks. [Current commands](tasks/c4/v541/) · [Blind results and replay controls](rollout/c4/crossport-541.md) · [5.4 Claude Code audit](rollout/c4/crossport-54-cc.md) · [5.2 archive](tasks/c4/v52/) · [5.1 Codex seat](tasks/c4/v51/) · [Traffic, score groups and seven economic controls](tasks/c4/v5/)
 
 Signal Atlas materials and scoring budgets are covered by `python -m unittest tasks.c4.tests.test_atlas`. See `tasks/c4/v3/README.md` for the full Chromium controls.
 

@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from tasks.codex_trace import native_usage, recorded_turn
+from tasks.codex_trace import native_usage, read_messages, recorded_turn
 from .materials import write
 from .run import TOOLS
 
@@ -22,7 +22,10 @@ def audit(root, grade):
     report = json.loads(grade.read_bytes())
     first = meta.get("diagnostic_shift", 1)
     expected = [9] if first == 9 else list(range(1, 11))
-    if meta["status"] != "complete" or [t["shift"] for t in meta["turns"]] != expected:
+    stopped = meta["status"] == "wall_time_limit" and report.get("termination") == "wall_time_limit"
+    if stopped:
+        expected = [s for s in expected if s <= report["completed"]]
+    if (not stopped and meta["status"] != "complete") or [t["shift"] for t in meta["turns"]] != expected:
         raise ValueError("Incomplete native trajectory")
     if (meta["image"], meta["scoring"]) != (report["image"], report["scoring"]):
         raise ValueError("Grade manifest mismatch")
@@ -31,34 +34,45 @@ def audit(root, grade):
     for turn in meta["turns"]:
         s = turn["shift"]
         prompt = (trace / f"prompt-{s}.txt").read_text()
-        answer = recorded_turn(root, s, meta["session"], prompt, tools)
+        interrupted = stopped and s == report["completed"] and turn.get("termination") == "wall_time_limit"
+        native = trace / f"turn-{s}.jsonl"
+        no_request = interrupted and not turn["attempts"] and not native.exists()
+        answer = None if no_request else recorded_turn(root, s, meta["session"], prompt, tools, interrupted=interrupted)
         journal = trace / f"tools-{s}.jsonl"
         operations = [json.loads(line) for line in journal.read_text().splitlines()] if journal.exists() else []
         pending = {}
         matched = 0
         marker_hits = []
         failed = []
-        native = trace / f"turn-{s}.jsonl"
-        with native.open() as stream:
-            for sequence, line in enumerate(stream, 1):
-                event = json.loads(line)
-                msg = event["message"]
-                if msg.get("method") == "item/tool/call":
-                    pending[msg["id"]] = msg["params"]
-                if event["direction"] != "send" or "result" not in msg:
-                    continue
-                op = operations[matched]
-                call = pending.pop(msg["id"])
-                text = msg["result"]["contentItems"][0]["text"]
-                if (not msg["result"]["success"] or call["tool"] != "harbor_" + op["call"]
-                    or call["arguments"] != op["args"] or json.loads(text) != op["result"]):
-                    raise ValueError(f"Native and host operation differ in shift {s}, call {matched + 1}")
-                if any(marker in text for marker in MARKERS):
-                    marker_hits.append(sequence)
-                if op["result"].get("status", 0) != 0 or "error" in op["result"]:
-                    failed.append(matched + 1)
-                matched += 1
-        if pending or len(operations) != matched:
+        events = () if no_request else read_messages(native)
+        for sequence, event in enumerate(events, 1):
+            msg = event["message"]
+            if msg.get("method") == "item/tool/call":
+                pending[msg["id"]] = msg["params"]
+            if event["direction"] != "send" or "result" not in msg:
+                continue
+            op = operations[matched]
+            call = pending.pop(msg["id"])
+            text = msg["result"]["contentItems"][0]["text"]
+            if (not msg["result"]["success"] or call["tool"] != "harbor_" + op["call"]
+                or call["arguments"] != op["args"] or json.loads(text) != op["result"]):
+                raise ValueError(f"Native and host operation differ in shift {s}, call {matched + 1}")
+            if any(marker in text for marker in MARKERS):
+                marker_hits.append(sequence)
+            if op["result"].get("status", 0) != 0 or "error" in op["result"]:
+                failed.append(matched + 1)
+            matched += 1
+        unreturned = []
+        if interrupted:
+            # A tool can finish on the host just before the native reply is cut off.
+            for call in pending.values():
+                if matched < len(operations):
+                    op = operations[matched]
+                    if call["tool"] != "harbor_" + op["call"] or call["arguments"] != op["args"]:
+                        raise ValueError(f"Interrupted host operation differs in shift {s}")
+                    matched += 1
+                unreturned.append(call["callId"])
+        if (pending and not interrupted) or len(operations) != matched:
             raise ValueError(f"Incomplete host operation ledger in shift {s}")
         receipt_path = root / "receipts" / f"{s}.json"
         receipt = json.loads(receipt_path.read_bytes())
@@ -72,8 +86,8 @@ def audit(root, grade):
                            failed_operations=failed, private_marker_lines=marker_hits,
                            final_answer=answer, earned=sum(r["earned"] for r in rows),
                            possible=sum(r["weight"] for r in rows), receipt_sha256=digest(receipt_path),
-                           native_sha256=digest(native)))
-    return dict(scoring=report["scoring"], session=meta["session"], grade_sha256=digest(grade),
+                           native_sha256=None if no_request else digest(native), **({"unreturned_calls":unreturned} if interrupted else {})))
+    return dict(scoring=report["scoring"], session=meta.get("session"), grade_sha256=digest(grade),
                 usage=native_usage(root, meta), shifts=shifts)
 
 
