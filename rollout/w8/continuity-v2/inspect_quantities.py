@@ -8,6 +8,7 @@ from collections import Counter
 import argparse, csv
 from tasks.w8.continuity import business as b
 from tasks.w8.adjudication import decimal_value
+from tasks.w8.cases import BY_ID
 from tasks.w8.grade import verify
 from tasks.w8.office import save
 
@@ -61,6 +62,43 @@ def audit(run, output):
             both = due()
     with patch.object(b, "collateral", unpledged):
         plain = due()
+    wide_rate = b.tariff_rate
+
+    def product_only(lot, deed, qual, grants):
+        principal = 19 if lot.case in (0, 2, 4) else 16
+        return wide_rate(
+            lot, deed, qual, grants if BY_ID[lot.entity].number == principal else {}
+        )
+
+    with patch.object(b, "tariff_rate", product_only):
+        narrow = due()
+        with patch.object(b, "tallies", separate_latest):
+            narrow_latest = due()
+    actual_components = b.components
+
+    def original_reserve(lot, deed, available, grants, **kwargs):
+        quote = actual_components(lot, deed, available, grants, **kwargs)
+        if quote["method"] != "residual":
+            return quote
+        opened = actual_components(lot, deed, Decimal(deed.reserve), grants, **kwargs)
+        gross = opened["due"] + opened["draw"]
+        draw = (
+            b.cents(
+                min(available, opened["aid"] * Decimal(".22"), gross * Decimal(".48"))
+            )
+            if opened["qualified"]
+            else b.cents(0)
+        )
+        return dict(opened, draw=draw, due=gross - draw, available=available)
+
+    with patch.object(b, "components", original_reserve):
+        face = due()
+        with patch.object(b, "tariff_rate", product_only):
+            face_narrow = due()
+        with patch.object(b, "tallies", separate_latest):
+            face_latest = due()
+            with patch.object(b, "tariff_rate", product_only):
+                face_latest_narrow = due()
     examples = []
     counts = Counter()
     for lot in b.LOTS:
@@ -71,6 +109,12 @@ def audit(run, output):
             "latest_lab": split[ent],
             "omit_pledge": plain[ent],
             "latest_lab_and_omit_pledge": both[ent],
+            "initial_reserve": face[ent],
+            "initial_reserve_and_issuing_sku_only": face_narrow[ent],
+            "initial_reserve_and_latest_lab": face_latest[ent],
+            "initial_reserve_latest_lab_and_issuing_sku_only": face_latest_narrow[ent],
+            "issuing_sku_only": narrow[ent],
+            "latest_lab_and_issuing_sku_only": narrow_latest[ent],
         }
         variants = values
         values = {k: v[0] for k, v in variants.items()}
