@@ -42,7 +42,7 @@ TOOLS = [
     ),
     spec(
         "prep",
-        "Apply ordered arrays, then inspect the refreshed roster/store. Commands: [buy,slot], [sell,id], [roll], [buy_xp], [place,id,row,col], [swap,id,id], [bench,id], [combine_equip,part,part,id], [equip,item,id], [pick_augment,name], [pick_anvil,part]. Numeric arguments may be decimal strings. Slots and coordinates are zero-based. Buy returns surviving IDs after merges. Read its receipt before placing a new unit. First invalid order stops that batch; previous successes stand.",
+        "Apply ordered arrays, then inspect the refreshed roster/store. Commands: [buy,slot], [sell,id], [roll], [buy_xp], [place,id,row,col], [swap,id,id], [bench,id], [combine_equip,part,part,id], [equip,item,id], [pick_augment,name], [pick_anvil,part]. Numeric arguments may be decimal strings. Slots and coordinates are zero-based. Only completed locker items can be equipped; loose parts must be paired with combine_equip. Buy returns surviving IDs after merges. Read its receipt before placing a new unit. First invalid order stops that batch; previous successes stand.",
         {"actions": {"type": "array", "items": {"type": "array", "items": S}}},
         ["actions"],
     ),

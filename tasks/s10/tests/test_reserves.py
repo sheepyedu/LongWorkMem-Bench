@@ -79,6 +79,18 @@ class ReserveTests(unittest.TestCase):
         self.assertEqual(a.settle()["stopped"][0], 0)
         self.assertEqual(b.settle()["stopped"][0], 2)
 
+    def test_loose_component_rejection_and_settled_account(self):
+        l = League()
+        panel = l.start(1)
+        unit = panel["self"]["units"][0]["id"]
+        receipt = l.tool("prep", {"actions": [["equip", "Bow", unit]]})["receipts"][0]
+        self.assertIn("loose component", receipt["error"])
+        result = l.tool("ready", {})
+        p = l.seats["You"]
+        self.assertEqual(result["captain_settlement"]["after_hp"], p["hp"])
+        self.assertEqual(result["captain_settlement"]["after_gold"], p["gold"])
+        self.assertEqual(result["captain_settlement"]["before_fight_hp"], 58)
+
     def test_no_default_credit_and_order_validation(self):
         l = League()
         for t in range(1, 25):

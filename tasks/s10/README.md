@@ -23,7 +23,7 @@ The shared draft has 42 champions, 12 traits and 28 recipes. Showcased cards res
 From the repository root with Python 3.12+, Docker and a logged-in native Codex CLI:
 
 ```sh
-docker build -t longworkmem-apex:3 tasks/s10
+docker build -t longworkmem-apex:3.1 tasks/s10
 S10_DOCKER_TEST=1 python3 -m unittest discover -v -s tasks/s10/tests -t .
 python3 -m tasks.s10.controls /tmp/apex-calibration.json --seeds 30
 batch=rollout/s10/invitational-v2

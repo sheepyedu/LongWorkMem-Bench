@@ -11,8 +11,8 @@ from tasks.codex_client import Client
 from .catalog import SEED
 from .seat import BRIEF, TOOLS
 
-IMAGE = "longworkmem-apex:3"
-EDITION = "apex-draft-invitational-3"
+IMAGE = "longworkmem-apex:3.1"
+EDITION = "apex-draft-invitational-3.1"
 
 
 def packed(value):

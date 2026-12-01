@@ -536,6 +536,17 @@ class League:
             fixture=actual["seats"] if actual else [],
             winner=actual["fight"]["winner"] if actual else None,
             remaining_hp=actual["fight"]["hp"] if actual else [],
+            hp_unit="remaining_hp is total surviving fighter HP for each fixture side",
+            captain_settlement=dict(
+                before_fight_hp=opening["hp"],
+                after_hp=player["hp"],
+                hp_cap=65,
+                before_income_gold=opening["gold"],
+                after_gold=player["gold"],
+                after_level=player["level"],
+                after_xp=player["xp"],
+                after_streak=player["streak"],
+            ),
             promotions=upgrades,
             eliminated=eliminated,
         )
