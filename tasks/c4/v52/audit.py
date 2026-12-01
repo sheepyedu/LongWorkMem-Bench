@@ -322,7 +322,8 @@ def inspect(run, out):
                     n=n,
                     turn=t,
                     status=e.get("status"),
-                    kind=e.get("failure_kind"),
+                    kind=("host stop before response" if n in process["unanswered_provider_at_host_stop"]
+                          else e.get("failure_kind")),
                     has_usage=bool(u),
                 )
             )
@@ -424,6 +425,7 @@ def inspect(run, out):
         model=meta["model"],
         mode=meta["effort"],
         continuation=meta.get("continuation"),
+        prior_continuations=meta.get("prior_continuations", []),
         native_compact_window=meta.get("native_compact_window"),
         session_sha256=sha(meta["session"]),
         start=meta["start"],
@@ -445,6 +447,7 @@ def inspect(run, out):
         peak_request_input=peak_input,
         native_audit_flags=process["flags"],
         unreturned_at_host_stop=process["unreturned_at_host_stop"],
+        unanswered_provider_at_host_stop=process["unanswered_provider_at_host_stop"],
         trace_sha256=process["trace_hashes"],
         native_transcripts=list(transcripts.values()),
     )

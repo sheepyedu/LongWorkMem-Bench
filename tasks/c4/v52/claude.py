@@ -61,10 +61,10 @@ def native_client(dest, session, prior=None):
 
 
 @contextmanager
-def resumed_trace(trace, turn):
+def resumed_trace(trace, turn, before=None):
     # Preserve the complete pre-interruption prefix along with the resumed invocation.
-    before = trace.parent / "interruption"
-    before.mkdir()
+    before = before or trace.parent / "interruption"
+    before.mkdir(parents=True)
     names = [f"turn-{turn}.jsonl", f"turn-{turn}.stderr"]
     for name in names:
         (trace / name).rename(before / name)
@@ -141,7 +141,7 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind, host_int
         shutil.copytree(prior / "work", work, symlinks=True)
         shutil.copytree(prior / "trace", trace, dirs_exist_ok=True)
         if interrupted:
-            for name in ("receipts", "snapshots", "handover-5"):
+            for name in ("receipts", "snapshots", "handover-5", "interruption"):
                 source = prior / name
                 if source.is_dir():
                     shutil.copytree(source, dest / name, dirs_exist_ok=True, symlinks=True)
@@ -188,6 +188,8 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind, host_int
     if compact_window:
         meta["native_compact_window"] = compact_window
     if interrupted:
+        if parent.get("continuation"):
+            meta["prior_continuations"] = [*parent.get("prior_continuations", []), parent["continuation"]]
         meta["continuation"] = dict(
             time=now(), parent_git=parent["git"], same_session=True,
             trigger=interruption.HOST_STOP, **interrupted,
@@ -279,7 +281,8 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind, host_int
                 if recovering and interrupted:
                     invocation = "Continue the interrupted work on this release from the existing desk."
                     (trace / f"continuation-{turn}.txt").write_text(invocation)
-                with resumed_trace(trace, turn) if recovering else nullcontext():
+                before = interruption.evidence_dir(dest, interrupted) if recovering and interrupted else None
+                with resumed_trace(trace, turn, before) if recovering else nullcontext():
                     calls = run_claude(
                         dest,
                         turn,

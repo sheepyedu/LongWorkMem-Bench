@@ -158,6 +158,38 @@ class HostInterruption(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pending tool list"):
             interruption.unreturned(self.run_dir, self.meta)
 
+    def test_second_host_stop_keeps_both_original_prefixes_and_missing_usage(self):
+        info = self.meta["continuation"]
+        self.meta["prior_continuations"] = [info]
+        later = dict(
+            info, numbered_archive=True, previous_calls=4, partial_release_calls=4
+        )
+        self.meta["continuation"] = later
+        folder = interruption.evidence_dir(self.run_dir, later)
+        folder.mkdir()
+        second = folder / self.first.name
+        lines(second, self.before + self.after[:2])
+        later["original_stream_sha256"] = interruption.digest(second)
+        request = self.trace / "api-0004.json"
+        entry = json.loads(request.read_bytes())
+        del entry["response"], entry["status"]
+        write(request, entry)
+        later["last_unanswered_request_sha256"] = interruption.digest(request)
+        write(self.run_dir / "manifest.json", self.meta)
+        report = audit(self.run_dir)
+        self.assertEqual(report["flags"], [])
+        self.assertEqual(len(report["unreturned_at_host_stop"][1]), 1)
+        self.assertEqual(
+            report["unanswered_provider_at_host_stop"],
+            {4: interruption.digest(request)},
+        )
+        self.assertEqual(
+            (report["totals"]["requests"], report["totals"]["input"]), (4, 3)
+        )
+        write(request, dict(entry, status=200))
+        with self.assertRaisesRegex(ValueError, "Changed unanswered"):
+            audit(self.run_dir)
+
     def test_changed_signed_ancestor_blocks_resumption(self):
         root = self.run_dir
         tree = root / "snapshots/1"

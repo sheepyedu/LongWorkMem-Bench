@@ -38,7 +38,7 @@ SECRETS = re.compile(r"ark-[0-9a-f]{8}-[0-9a-f-]{20,}", re.I)
 
 
 def audit(run):
-    from .v52.interruption import text_digest, unreturned
+    from .v52.interruption import text_digest, unanswered_provider, unreturned
 
     trace = run / "trace"
     totals = Counter()
@@ -50,6 +50,7 @@ def audit(run):
     upstream = {t: [] for t in turns}
     manifest = json.loads((run / "manifest.json").read_text())
     stopped = unreturned(run, manifest)
+    unanswered = unanswered_provider(run, manifest)
     if manifest.get("protocol") in C4_COMMISSIONED_PROTOCOLS:
         from .v53.scenario import ORDERS as orders
     elif manifest.get("protocol") == "crossport-5.2":
@@ -124,7 +125,7 @@ def audit(run):
             "cached_tokens", 0
         )
         totals["output"] += usage.get("completion_tokens", 0)
-        if not usage:
+        if not usage and record["n"] not in unanswered:
             flags.append([file.name, record.get("failure_kind", "missing usage")])
     if requests != list(range(1, len(requests) + 1)):
         flags.append(["trace", "provider sequence incomplete"])
@@ -229,6 +230,7 @@ def audit(run):
         trace_hashes=hashes,
         summary_requests=summary_requests,
         unreturned_at_host_stop=stopped,
+        unanswered_provider_at_host_stop=unanswered,
     )
 
 

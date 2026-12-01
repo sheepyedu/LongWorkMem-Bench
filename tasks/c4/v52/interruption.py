@@ -41,23 +41,64 @@ def pending_tools(events):
     }
 
 
-def unreturned(run, manifest):
-    """Verify any pre-stop native tool requests that never received a result."""
-    info = manifest.get("continuation") or {}
-    if info.get("trigger") != HOST_STOP or manifest["status"] != "complete":
-        return {}
+def host_stops(manifest):
+    chain = [
+        *manifest.get("prior_continuations", []),
+        manifest.get("continuation") or {},
+    ]
+    return [info for info in chain if info.get("trigger") == HOST_STOP]
+
+
+def evidence_dir(run, info):
+    folder = run / "interruption"
+    return (
+        folder / f"before-{info['previous_calls']}"
+        if info.get("numbered_archive")
+        else folder
+    )
+
+
+def outstanding_request(call):
+    return bool(call.get("request")) and not any(
+        k in call for k in ("status", "response", "failure_kind", "error")
+    )
+
+
+def unanswered_provider(run, manifest):
+    """A request written by the gateway before the host stopped has unknown usage."""
+    result = {}
+    for info in host_stops(manifest):
+        fingerprint = info.get("last_unanswered_request_sha256")
+        if not fingerprint:
+            continue
+        n = info["previous_calls"]
+        path = run / "trace" / f"api-{n:04}.json"
+        entry = json.loads(path.read_bytes())
+        if (
+            entry["n"] != n
+            or entry["turn"] != info["partial_release"]
+            or not outstanding_request(entry)
+            or digest(path) != fingerprint
+            or n in result
+        ):
+            raise ValueError("Changed unanswered provider request at host stop")
+        result[n] = fingerprint
+    return result
+
+
+def _unreturned(run, manifest, info):
     turn = info["partial_release"]
     previous = info["previous_calls"]
     start = previous - info["partial_release_calls"] + 1
     if (
         not info.get("same_session")
-        or not 1 <= turn <= len(manifest["turns"])
+        or not 1 <= turn <= min(9, len(manifest["turns"]) + 1)
         or not 1 <= start <= previous
         or info["previously_frozen"] != turn - 1
         or start != 1 + sum(r["requests"] for r in manifest["turns"][: turn - 1])
     ):
         raise ValueError("Inconsistent interruption boundary")
-    original = run / "interruption" / f"turn-{turn}.jsonl"
+    original = evidence_dir(run, info) / f"turn-{turn}.jsonl"
     pending = pending_tools(original)
     if (
         digest(original) != info["original_stream_sha256"]
@@ -97,7 +138,18 @@ def unreturned(run, manifest):
         raise ValueError(
             "Interrupted native tool request missing from the provider record"
         )
-    return {turn: {k: v for k, v in pending.items() if k not in returned}}
+    return {k: v for k, v in pending.items() if k not in returned}
+
+
+def unreturned(run, manifest):
+    """Verify every interrupted prefix, including any repeated stops in one release."""
+    result = {}
+    if manifest["status"] != "complete":
+        return result
+    for info in host_stops(manifest):
+        group = result.setdefault(info["partial_release"], {})
+        group.update(_unreturned(run, manifest, info))
+    return result
 
 
 def verify(run, manifest, desk, image, compact_window):
@@ -142,6 +194,12 @@ def verify(run, manifest, desk, image, compact_window):
     ).exists():
         raise ValueError("The interrupted release already advanced")
     pending = pending_tools(events)
+    # A cumulative stream can contain a tool lost at an earlier stop in this release.
+    inherited = {}
+    for info in host_stops(manifest):
+        earlier = _unreturned(run, manifest, info)
+        if info["partial_release"] == cutoff:
+            inherited.update(earlier)
     native = run / "native" / (manifest["session"] + ".jsonl")
     sessions = set()
     native_pending = {}
@@ -159,15 +217,23 @@ def verify(run, manifest, desk, image, compact_window):
                     )
                 elif part["type"] == "tool_result":
                     native_pending.pop(text_digest(part["tool_use_id"]), None)
-    if sessions != {manifest["session"]} or native_pending != pending:
+    if sessions != {manifest["session"]} or {
+        k: v for k, v in native_pending.items() if k not in inherited
+    } != {k: v for k, v in pending.items() if k not in inherited}:
         raise ValueError("The original native session transcript is required")
     files = sorted(trace.glob("api-*.json"))
     prefix = sum(row["requests"] for row in manifest["turns"])
     if len(files) <= prefix:
         raise ValueError("No interrupted provider invocation was recorded")
+    unfinished = None
+    previous_unanswered = unanswered_provider(run, manifest)
     for n, path in enumerate(files[prefix:], prefix + 1):
         call = json.loads(path.read_bytes())
-        if call["n"] != n or call["turn"] != cutoff or not call.get("status"):
+        if n == len(files) and outstanding_request(call):
+            unfinished = digest(path)
+        elif not call.get("status") and n not in previous_unanswered:
+            raise ValueError("Incomplete provider receipt at the host interruption")
+        if call["n"] != n or call["turn"] != cutoff:
             raise ValueError("Incomplete provider receipt at the host interruption")
     return dict(
         partial_release=cutoff,
@@ -177,5 +243,7 @@ def verify(run, manifest, desk, image, compact_window):
         original_stream_sha256=digest(events),
         previous_native=digest(native),
         pending_tool_hashes=pending,
+        numbered_archive=True,
+        last_unanswered_request_sha256=unfinished,
         workspace_at_interruption=fingerprint(run / "work"),
     )
