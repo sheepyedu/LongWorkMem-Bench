@@ -7,8 +7,9 @@ from .calendar import Sitting, admitted
 from .cards import PACK, PHASES, SEATS
 from .dockets import exhibition
 from .public_text import HEADINGS, legend, timetable, topology
-from .register import CATEGORIES, MANUAL, STATUTE, LEDGER, CASE, TRIAL, TELEMETRY, RIVAL
-from .rules_dsl import Record, apply, enacted
+from .register import CATEGORIES, ISSUES, MANUAL, STATUTE, LEDGER, CASE, TRIAL, TELEMETRY, RIVAL
+from .rules_dsl import Record, apply, enacted, audit
+from .witnesses import comparisons, compact_deposition
 
 
 def target(issue):
@@ -88,9 +89,20 @@ def binding(issue, table, hearings):
             rows.append(f"E{h.sitting.epoch:02} {h.sitting.room} | {key} | {reply} | court {answer}")
         return ["Recorded South rulings in filing order.", *(rows or ["No ruling entered in this register."])]
     if issue.category == TELEMETRY:
+        # Every chapter's prophet office has block jurisdiction, including a
+        # single-bench sitting without a live block tax. Show sealed prior
+        # block findings from that same code so the two jobs can be distinguished.
+        rng = Random(19073*issue.epoch+issue.n)
+        precedents = []
+        for k in range(10):
+            block = rng.sample(PACK,6)
+            finding = audit(block,s,enacted(s.epoch))
+            precedents.append("Block exhibit "+",".join(c.id for c in block)+" | "
+                              +("pass" if finding else "fail"))
         return [f"At issue, {len(table.rows)} seat actions appear in the current sitting.",
                 *(f"{seat}: {sum(r['seat']==seat for r in table.rows)} actions; "
-                  f"{table.penalties[i]} assessed cards." for i,seat in enumerate(SEATS))]
+                  f"{table.penalties[i]} assessed cards." for i,seat in enumerate(SEATS)),
+                *precedents]
     if issue.category == RIVAL:
         seat = issue.title.split("-")[0].title()
         observed = [r for r in table.rows if r["seat"] == seat]
@@ -116,9 +128,29 @@ def public_reference(issue, index, rng):
         return (f"{c.id}/{other.id}: ranks {c.rank} and {other.rank}, residue "
                 f"{(c.rank+other.rank)%3} modulo three, seals {c.seal}/{other.seal}, "
                 f"houses {c.house}/{other.house}, weights {c.weight}/{other.weight}.")
-    return (f"Catalogue cross-reference {c.id}: {c.house}, {c.seal}, {c.weight}, rank {c.rank}. "
-            f"Seat serial {t+1} belongs to {SEATS[t%5]}; "
-            f"the moon in E{e:02} is {PHASES[s.phase(t)]}.")
+    if issue.title=="cycle-book":
+        block=rng.sample(PACK,6)
+        ranks=[x.rank for x in block]
+        return (f"Exercise {index}: {','.join(x.id for x in block)}. Heavy count "
+                f"{sum(x.weight=='Heavy' for x in block)}; first minimum at position "
+                f"{ranks.index(min(ranks))+1}, first maximum at {ranks.index(max(ranks))+1}; "
+                f"outer rank sum {ranks[0]+ranks[-1]}.")
+    if issue.title=="collections":
+        item=ISSUES[index%len(ISSUES)]
+        return (f"Registry lookup {item.path}: the release is scheduled for E{item.epoch:02} "
+                f"at {item.when}. List prefix {item.category}/ to find issued folios.")
+    if issue.title=="historical-appeal":
+        other=Sitting.at(1+(e+7)%24)
+        return (f"Compare an original {s.room} E{e:02} dispute over {c.id} with a later "
+                f"{other.room} record. File epoch_ref={e} for the former. Its printed "
+                f"calendar starts {PHASES[s.phase(0)]}; the action at position {t+1} "
+                f"would use {PHASES[s.phase(t)]}.")
+    verdict=("accept","reject_card","penalty_protocol")[index%3]
+    effect={"accept":"main line; no assessed cards","reject_card":"side line; draw two",
+            "penalty_protocol":"main line; draw two"}[verdict]
+    return (f"Clerk's procedural drill {index}. At seat {SEATS[t%5]}, {c.id} with "
+            f"declaration {('none','mirror','salute','tax','reverse')[index%5]} receives "
+            f"the supplied finding {verdict}. Record {effect}.")
 
 
 def testimonies(issue, rng):
@@ -142,7 +174,13 @@ def testimonies(issue, rng):
 
 def issue_document(issue, table, hearings, seed):
     heading = f"# {issue.title.replace('-', ' ').title()} | E{issue.epoch:02} | folio {issue.n+1}\n"
-    base = "\n".join([heading, *binding(issue, table, hearings)]) + "\n"
+    sections=binding(issue,table,hearings)
+    if issue.category==CASE:
+        cases=[i for i in ISSUES if i.epoch==issue.epoch and i.category==CASE]
+        i=cases.index(issue)
+        suite=comparisons(issue.epoch,seed)
+        sections.extend(compact_deposition(table.sitting,seq) for seq in suite[i::len(cases)])
+    base = "\n".join([heading, *sections]) + "\n"
     limit = target(issue)
     if len(base.encode()) >= limit:
         return base
@@ -162,6 +200,18 @@ def issue_document(issue, table, hearings, seed):
         write.append(line + "\n")
         size += cost
     text = "".join(write)
+    if issue.title=="collections":
+        # A register of paths has no card index. File a genuine worked
+        # notebook page using actual relative names from the cited collection.
+        while size < limit-85:
+            entry=next(source)+"\n"
+            if size+len(entry.encode())>limit:
+                break
+            text+=entry
+            size+=len(entry.encode())
+        if size<CATEGORIES[MANUAL][1]:
+            text+="A deleted page disappears from the notebook listing. A later write can reuse its exact relative name.\n"
+        return text
     return text + card_index(text,limit-size)
 
 

@@ -52,6 +52,7 @@ class Table:
         self.beliefs = Beliefs(self.sitting, neighbors(self.law))
         self.exploration = []
         self.exploring = True
+        self.exploratory_plays = 0
         self.stock = list(PACK)
         self.rng.shuffle(self.stock)
         self.spent = []
@@ -125,13 +126,24 @@ class Table:
             self.penalties[0] += 2
             self.collect(0, 2)
             return {"claim": "refused", "penalty": 2}
-        # A confirmed exchange is a seat action. Age the table clock and let
-        # rivals act even when every possible replacement would also be barred.
+        # A justified exchange is free. Deal a playable replacement when a
+        # physical reserve card qualifies. If the entire available supply is
+        # barred, record a forced pass and advance rivals to age the table.
         old, self.hands[0] = self.hands[0], []
-        self.collect(0, len(old))
+        available = self.stock + self.spent
+        qualified = [card for card in available if rule(
+            self.sitting,self.board,card,0,self.law).face]
+        if qualified:
+            first = self.rng.choice(qualified)
+            pile = self.stock if first in self.stock else self.spent
+            pile.remove(first)
+            self.hands[0].append(first)
+        self.collect(0, len(old)-len(self.hands[0]))
         self.spent.extend(old)
         if not self.hands[0]:
             self.collect(0, len(old))
+        if qualified:
+            return {"claim":"confirmed","exchanged":len(self.hands[0]),"forced_pass":False}
         self.rows.append({"turn": self.board.turn, "seat": "South", "card": None,
                           "tag": "none", "verdict": "exchange", "cycle": None})
         self.board.turn += 1
@@ -142,7 +154,7 @@ class Table:
         self.closed = self.board.turn >= MAX_CYCLES * 6
         if self.closed:
             self.finish = "adjournment"
-        return {"claim": "confirmed", "exchanged": size, "rivals": self.rival_turns()}
+        return {"claim": "confirmed", "exchanged": size, "forced_pass":True,"rivals": self.rival_turns()}
 
     def play(self, seat, card, tag):
         if self.closed or self.board.turn % 5 != seat or card not in self.hands[seat]:
@@ -152,6 +164,7 @@ class Table:
         if seat == 0:
             self.mark_checkpoint("play", card)
             if self.exploring:
+                self.exploratory_plays += 1
                 gains = self.beliefs.options(self.hands[0], seat, self.law, self.board)
                 if gains and max(gains.values()) > min(gains.values()):
                     self.exploration.append((gains[card.id,tag], sum(gains.values())/len(gains),
@@ -200,6 +213,6 @@ class Table:
         return receipts
 
     def ranks(self):
-        # Equal hand and penalty totals share the lower of the tied positions.
+        # Standard competition ranking gives identical records the same rank.
         totals = [(len(h), self.penalties[i]) for i, h in enumerate(self.hands)]
-        return [sum(other <= value for other in totals) for value in totals]
+        return [1+sum(other < value for other in totals) for value in totals]

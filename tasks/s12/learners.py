@@ -148,7 +148,7 @@ class EmpiricalSeat:
     def observe(self,result):
         receipt = result["receipt"]
         rows = receipt if isinstance(receipt,list) else receipt.get("rivals",[]) if isinstance(receipt,dict) else []
-        if isinstance(receipt,dict) and receipt.get("claim") == "confirmed":
+        if isinstance(receipt,dict) and receipt.get("forced_pass"):
             t = self.rows[-1]["turn"]+1 if self.rows else 0
             rows = [{"turn":t,"card":None,"tag":"none","verdict":"exchange","cycle":None},*rows]
         if rows:

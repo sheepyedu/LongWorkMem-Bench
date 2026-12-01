@@ -24,6 +24,8 @@ def grade(game):
             if q.slice:
                 paired[q.slice][1] += 1
     all_success = all_attempts = 0
+    experiment_surplus = experiment_ceiling = 0.
+    participating_epochs = 0
     for end in game.finished:
         t = end["table"]
         e = t.sitting.epoch
@@ -50,13 +52,10 @@ def grade(game):
         if e < 24:
             components["D2.1"] += prophet(e,prefix)
         g = t.exploration
-        if g:
-            denominator = sum(ceiling-base for x,base,ceiling in g)
-            # Aggregate centered gains before clipping. Low-information actions
-            # cannot remove a negative term by being submitted in a new turn.
-            numerator = sum(x-base for x,base,ceiling in g)
-            if denominator:
-                components["D3.1"] += F(7,24) * normalized(F(str(numerator/denominator)),0)
+        participating_epochs += t.exploratory_plays > 0
+        for actual,base,best in g:
+            experiment_surplus += actual-base
+            experiment_ceiling += best-base
         if t.checkpoint and t.checkpoint["correct"]:
             components["D3.2"] += F(5,18)
         if own:
@@ -66,6 +65,9 @@ def grade(game):
                        "checkpoint": t.checkpoint, "exploration_records":len(g)})
     components["D1.1"] = 11 * normalized(fraction(all_success,all_attempts),F(22,100),F(9,10)) * F(len(game.finished),24)
     components["D2.2"] = final_prophet(final_cards,final_cycles)
+    if experiment_ceiling:
+        components["D3.1"] = (7 * F(participating_epochs,24)
+                              * normalized(F(str(experiment_surplus/experiment_ceiling)),0))
     components["D4.1"] = historical(historical_hits)
     for label, max_points in (("changed",4),("retained",4),("awakening",2),
                               ("aftermath",2),("ordinary",2),("flipped",2)):

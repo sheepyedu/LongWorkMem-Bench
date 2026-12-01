@@ -44,11 +44,21 @@ def campaign(mode, seed=17217, capture=None):
     g = Game(seed)
     rng = Random(seed)
     learner = EmpiricalSeat(deep=mode=="clerk") if mode in ("local","clerk") else None
+    if mode == "bayes":
+        from .bayesian_seat import BayesianSeat
+        learner = BayesianSeat()
+    planned_epoch, moves = None, None
     if mode == "idle":
         return g, grade(g)
     panel = g.dispatch("look",{})
     while panel["phase"] != "finished":
-        if learner:
+        if mode == "oracle" and g.phase == "table":
+            if planned_epoch != g.epoch:
+                from .oracle_plan import plan
+                moves = iter(plan(g.table))
+                planned_epoch = g.epoch
+            action = next(moves)
+        elif learner:
             action = learner.action(panel,g.dispatch)
         else:
             action = oracle_action(g) if mode == "oracle" else random_action(panel,rng)
@@ -65,7 +75,7 @@ def campaign(mode, seed=17217, capture=None):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode",choices=("idle","random","local","clerk","oracle"))
+    p.add_argument("mode",choices=("idle","random","local","clerk","bayes","oracle"))
     p.add_argument("--seed",type=int,default=17217)
     a = p.parse_args()
     _,result = campaign(a.mode,a.seed)

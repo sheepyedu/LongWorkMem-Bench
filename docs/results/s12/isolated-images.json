@@ -1,0 +1,35 @@
+{
+  "public_seat": {
+    "uid": 65534,
+    "private_mounts": [],
+    "host_project_files": [
+      "tasks/s12/library.py",
+      "tasks/s12/seat.py"
+    ],
+    "capabilities": "0000000000000000",
+    "no_new_privs": "1",
+    "credential_names": [],
+    "root_mount": "ro,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/32568/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/30847/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/30843/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/30840/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/4/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/2/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/32569/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/32569/work,nouserxattr",
+    "interfaces": [
+      "lo"
+    ]
+  },
+  "native_seat": {
+    "uid": 65534,
+    "private_mounts": [],
+    "host_project_files": [],
+    "capabilities": "0000000000000000",
+    "no_new_privs": "1",
+    "credential_names": [],
+    "root_mount": "ro,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/32570/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/32468/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/32465/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/32464/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/4/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/2/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/32571/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/32571/work,nouserxattr",
+    "interfaces": [
+      "lo"
+    ]
+  },
+  "opening_files": 32,
+  "large_note_bytes": 130000,
+  "images": {
+    "public": "sha256:6b48a3b5cd58309ba20a1d2913162dc502d5eac5fb980032d43cc7f707e2ef02",
+    "native": "sha256:78c244019df3eb021b0ffe6e207977bd1fe57fede488fb4b4e4cfee59723970c"
+  }
+}
