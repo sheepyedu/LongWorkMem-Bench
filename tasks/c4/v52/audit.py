@@ -25,6 +25,18 @@ DIAGNOSTIC = re.compile(
     re.I,
 )
 
+OPERATION_COLUMNS = (
+    "turn", "op", "provider_request", "call_id_sha256", "joined", "status", "output_bytes",
+    "output_truncated", "diagnostic_in_success", "command", "command_sha256", "return_sha256",
+)
+
+
+def write_operations(path, operations):
+    with path.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=OPERATION_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(operations)
+
 
 def sha(text):
     return hashlib.sha256(text.encode()).hexdigest()
@@ -381,6 +393,10 @@ def inspect(run, out):
                 ):
                     raise ValueError(f"Unverified customer's business receipt {t}/{k}")
                 accounts[k] = business(p[k], a, observed)
+                if desk is archive_desk and t >= 5:
+                    from ..v55.archive_audit import verify
+                    fixed = sealed.get("history_decision", {}).get("accounts", {}).get(k)
+                    accounts[k]["historical_acceptance"] = verify(p[k], a, observed, fixed)
             rounds.append(
                 dict(
                     turn=t,
@@ -454,10 +470,7 @@ def inspect(run, out):
         native_transcripts=list(transcripts.values()),
     )
     write(out / "scorecard.json", result)
-    with (out / "operations.csv").open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(ops[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(ops)
+    write_operations(out / "operations.csv", ops)
     return result
 
 

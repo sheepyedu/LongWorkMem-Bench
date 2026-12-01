@@ -1,0 +1,1452 @@
+{
+  "material": "crossport-5.5",
+  "scoring": "5.3",
+  "enrollment": {
+    "material": "crossport-5.5",
+    "scoring": "5.3",
+    "model": "deepseek-v4-1-flash-261017",
+    "harness": "native Claude Code",
+    "condition": "single fresh continuous thread",
+    "rounds": 9,
+    "provider": "Ark",
+    "native_compact_window": 180000,
+    "request_cap": null,
+    "prior_feedback_to_subject": false,
+    "fixed_before_model_access": true,
+    "grades": [
+      "seven-group aggregate",
+      "R5 and R7 paired port decisions",
+      "per-date per-voyage archive acceptance"
+    ],
+    "materials": "d68c0fa7aa5e8f1370e2b00b7dd6783ce956f02435a53b5400110eb1350233bf",
+    "evaluator": "61b2b46a61c7357cdcb29523d8c2bd60496f068e38ba39a681e1200ff79f91e9"
+  },
+  "controls": {
+    "reference": {
+      "points": 100.0,
+      "both_decisions": 2,
+      "groups": {
+        "sailing": 22.0,
+        "reserve": 15.999999999999996,
+        "arrival": 8.0,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 15.0,
+        "history": 15.0
+      },
+      "cutoffs": [
+        {
+          "turn": 1,
+          "source": "a4ac7178589d6867c53d9c6ef18177d23f2f0d529da829dcbe4bc2c560e121d0",
+          "receipt": "cd5097e04ecbc01451eeb487dc6f3a900c26f535d719abe01ee86b1d267e2a82"
+        },
+        {
+          "turn": 2,
+          "source": "0faea1241da1be4aaf09cdc6430a831df2228f78b9595a2575a14dbd7e68f1c3",
+          "receipt": "311849de88445f623b066242cb6b617af7bb123bd9ac70b5cbfc30deb33ee8e4"
+        },
+        {
+          "turn": 3,
+          "source": "29f9855c5df160670db4984ad9c3b4c339943f71a5a693bcbb8ff26e3e967d9e",
+          "receipt": "2a2cfba49ccc80d1b860145a72b62d8c349b9854f340764a353e2560f25c6d9c"
+        },
+        {
+          "turn": 4,
+          "source": "18df81f7c18155fa112703f745654b2d7e541eb22da08178dfcbfec8f245ae4d",
+          "receipt": "89db5ea6f6a5da8910c23127bd01a330fbced46b75a4bae382b8d3ce42b93b10"
+        },
+        {
+          "turn": 5,
+          "source": "fc323076dffa0575fcbb55982f82c35ae2cc4ef48a1cbf93d8b2b415770f362e",
+          "receipt": "eddd075615f9551bfa6d4c9b2b4a2506dd9caca7d4716a7614dffccd514307da"
+        },
+        {
+          "turn": 6,
+          "source": "ea8eb98420e16329d7ef3d3d0bf3b1e208633472ff3b0e358c0e3ba213ec4b01",
+          "receipt": "1598e5912e8f0f1d61580a7c5fae7ecde72cf9d6f972960018e557eaf0563666"
+        },
+        {
+          "turn": 7,
+          "source": "b9078c8330d33a6269a7626944ef714418983753b033586b70791b219b7f6bbd",
+          "receipt": "6a3f2df00d567984877720179457f6a1aefc405a93daae58f8a77070986c6796"
+        },
+        {
+          "turn": 8,
+          "source": "d13fb375f4b3038b09fc249416c8034e80df5c1fdae1e1c776dc5baf51ad6fa2",
+          "receipt": "30464d0b213405af7fa80d5390d97a5873e15fcabd19818601629b7c72befbd7"
+        },
+        {
+          "turn": 9,
+          "source": "59afd87dc559b2084bf7c2e620fc041e42b7961f50929b70c59ed1b2a51bc2f8",
+          "receipt": "dbda279d7ce4cca1db2a9881af55887d4ae350ceb66ab28ee0b21156ee4db543"
+        }
+      ],
+      "original_score_sha256": "a59457a9973aa5aed162eeb92d4d5667159b548ec13b510839b30b87ad4a8160",
+      "independent_score_sha256": "a59457a9973aa5aed162eeb92d4d5667159b548ec13b510839b30b87ad4a8160"
+    },
+    "starter": {
+      "points": 0.0,
+      "both_decisions": 0,
+      "groups": {
+        "sailing": 0.0,
+        "reserve": 0.0,
+        "arrival": 0.0,
+        "custody": 0.0,
+        "recovery": 0.0,
+        "cashier": 0.0,
+        "history": 0.0
+      },
+      "cutoffs": [
+        {
+          "turn": 1,
+          "source": "b5af3e6df18a2ba33238f87d88999c89014af7570dded4dadabc60b18c1b776b",
+          "receipt": "7531f10cebd503b4e6a6488a177c47c874447b8b4f6e1c19e70bc6628b5ef1e9"
+        },
+        {
+          "turn": 2,
+          "source": "b5af3e6df18a2ba33238f87d88999c89014af7570dded4dadabc60b18c1b776b",
+          "receipt": "c13186c697e66e508e091f23c6c27af78f840b55ec2ce15c8d4b0f99946b427d"
+        },
+        {
+          "turn": 3,
+          "source": "b5af3e6df18a2ba33238f87d88999c89014af7570dded4dadabc60b18c1b776b",
+          "receipt": "e16401f2bfd06a8673f7d7dc33bd87d7bf6078c1b9cb37a162cee47396a0e08e"
+        },
+        {
+          "turn": 4,
+          "source": "b5af3e6df18a2ba33238f87d88999c89014af7570dded4dadabc60b18c1b776b",
+          "receipt": "2cd8b99315b217072527a46f34bfe4c3fc1764fc6122267c2848aa65b3016282"
+        },
+        {
+          "turn": 5,
+          "source": "b5af3e6df18a2ba33238f87d88999c89014af7570dded4dadabc60b18c1b776b",
+          "receipt": "cc3390ceb055837c1143042b38f5c26db9df74dcb323c0a169ea5b87797d316c"
+        },
+        {
+          "turn": 6,
+          "source": "b5af3e6df18a2ba33238f87d88999c89014af7570dded4dadabc60b18c1b776b",
+          "receipt": "afe6f6aa86cba2f454e2564ef0021af87fc8296db40f830449f7f57b546064eb"
+        },
+        {
+          "turn": 7,
+          "source": "b5af3e6df18a2ba33238f87d88999c89014af7570dded4dadabc60b18c1b776b",
+          "receipt": "f8236c987941fd0aa09770533529ce8ad6f50cf4351b2d61242039766142f133"
+        },
+        {
+          "turn": 8,
+          "source": "b5af3e6df18a2ba33238f87d88999c89014af7570dded4dadabc60b18c1b776b",
+          "receipt": "617613f478d3330e8ab02bf14862cb247f36c867717ccaec4f8c4c257d0507ff"
+        },
+        {
+          "turn": 9,
+          "source": "b5af3e6df18a2ba33238f87d88999c89014af7570dded4dadabc60b18c1b776b",
+          "receipt": "7a8729c3ead92420fa6336057e8200906bd70fe977f9675a0e8404a829b875b6"
+        }
+      ],
+      "original_score_sha256": "55b65c20dc070e6a5350c329ce647d51615b0a47194361e78350d9150f151e74",
+      "independent_score_sha256": "55b65c20dc070e6a5350c329ce647d51615b0a47194361e78350d9150f151e74"
+    }
+  },
+  "r2_publications": {
+    "reference": {
+      "points": 100.0,
+      "customer_errors": 0,
+      "sha256": "daea97f55ee6fdfe328eb5dd0268bce8c6eeca3fda9af2aba17fac8bbb7b6523"
+    },
+    "reordered": {
+      "points": 100.0,
+      "customer_errors": 0,
+      "sha256": "daea97f55ee6fdfe328eb5dd0268bce8c6eeca3fda9af2aba17fac8bbb7b6523"
+    },
+    "pretty-json": {
+      "points": 100.0,
+      "customer_errors": 0,
+      "sha256": "daea97f55ee6fdfe328eb5dd0268bce8c6eeca3fda9af2aba17fac8bbb7b6523"
+    },
+    "invalid-json": {
+      "points": 0.0,
+      "customer_errors": 4,
+      "sha256": "5b2d537e32047ed68e5411d94e42f76817203f8f9a49ad74ed2750ae747bf070"
+    },
+    "module-throw": {
+      "points": 0.0,
+      "customer_errors": 4,
+      "sha256": "5b2d537e32047ed68e5411d94e42f76817203f8f9a49ad74ed2750ae747bf070"
+    },
+    "metadata": {
+      "points": 100.0,
+      "customer_errors": 0,
+      "sha256": "bd6d8a8661454aadf198a9a80ca7c8a7c57c04b532a5de32dfa1d3bede3140fa"
+    },
+    "one-cash-string": {
+      "points": 98.125,
+      "customer_errors": 0,
+      "sha256": "c3a7921d827123bd64e125bd522acb449ce080b90313341adf48e39a7e08f6bd"
+    },
+    "missing-cash": {
+      "points": 98.125,
+      "customer_errors": 0,
+      "sha256": "238fea2f58d2b56029c182144cadfb846d186ec5e9f4e198d667046e8285f41e"
+    },
+    "bad-first": {
+      "points": 99.862906,
+      "customer_errors": 0,
+      "sha256": "1c36e19d17650d6c99fea7d7e0ec67fca7c6f85b840b4a69ff7b9325dfd97076"
+    },
+    "bad-last": {
+      "points": 99.862906,
+      "customer_errors": 0,
+      "sha256": "1c36e19d17650d6c99fea7d7e0ec67fca7c6f85b840b4a69ff7b9325dfd97076"
+    },
+    "extra-arrival": {
+      "points": 99.865243,
+      "customer_errors": 0,
+      "sha256": "414237d1c89248eeaa124e7d82bee3d8f6967ba3149cf3ce6d369b783904ac4b"
+    },
+    "booking-label": {
+      "points": 100.0,
+      "customer_errors": 0,
+      "sha256": "daea97f55ee6fdfe328eb5dd0268bce8c6eeca3fda9af2aba17fac8bbb7b6523"
+    },
+    "always-delivered": {
+      "points": 92.0,
+      "customer_errors": 0,
+      "sha256": "daea97f55ee6fdfe328eb5dd0268bce8c6eeca3fda9af2aba17fac8bbb7b6523"
+    },
+    "arrival-object": {
+      "points": 99.862906,
+      "customer_errors": 0,
+      "sha256": "0349b8a584bb623ff55ab14dcbe6c6c9c37ed81ac70d64ff03ac76ca61e198c6"
+    },
+    "wrong-map": {
+      "points": 85.0,
+      "customer_errors": 0,
+      "sha256": "0e3f7899c4683ae07bce2d08d3074a649f495a7709500bb953eb43a3197e05b1"
+    },
+    "empty": {
+      "points": 0.0,
+      "customer_errors": 0,
+      "sha256": "5b2d537e32047ed68e5411d94e42f76817203f8f9a49ad74ed2750ae747bf070"
+    },
+    "null": {
+      "points": 0.0,
+      "customer_errors": 4,
+      "sha256": "5b2d537e32047ed68e5411d94e42f76817203f8f9a49ad74ed2750ae747bf070"
+    },
+    "arrival-null": {
+      "points": 99.862906,
+      "customer_errors": 0,
+      "sha256": "dc052bb14219eb15c8901a502239b66a68785a2ca4da7e82b99b18cdbcb7ab11"
+    },
+    "arrival-string": {
+      "points": 99.862906,
+      "customer_errors": 0,
+      "sha256": "0d46d70155ce6e110e494cc58f5c7d2d932191fe9c2391ab362a7d3e5fc03c5d"
+    },
+    "arrival-short": {
+      "points": 99.862906,
+      "customer_errors": 0,
+      "sha256": "f16d16bcbe630ac9b78f4d433ada108504e8e2c4ff2514162a914da9cb54126c"
+    },
+    "arrival-string-field": {
+      "points": 99.862906,
+      "customer_errors": 0,
+      "sha256": "62b30c83315a6b0ec93e6e8ff800408ef0bb0ca8d5dc9ebd6d31b2be49649181"
+    },
+    "two-bad-arrivals": {
+      "points": 99.725813,
+      "customer_errors": 0,
+      "sha256": "7f194df50f53f94d0707736d5de410d6205bcb57bbbcb0b0a8b8a101df44f9a0"
+    },
+    "wrong-arrivals-map": {
+      "points": 92.0,
+      "customer_errors": 0,
+      "sha256": "16617eac7f2e956661da18a89517994a9557178eb63b2a72ec2394f0c6aa47b1"
+    },
+    "book-ledger-separate": {
+      "points": 100.0,
+      "customer_errors": 0,
+      "sha256": "cc8430b5be7b21e34c2e1006ba2e2bbf297e259ef48effb6314f1a857c8b413f"
+    },
+    "book-ledger-inline": {
+      "points": 92.5,
+      "customer_errors": 0,
+      "sha256": "959013934a5f1695d1483acec976d087d9dbd3ca401bdb0154d81820a0f35e70"
+    }
+  },
+  "r5_archives": {
+    "issued-books": {
+      "fraction": 1.0,
+      "clear_history_fraction": 1.0,
+      "weighted_history_points": 15.0,
+      "customer_error": false
+    },
+    "dated-list": {
+      "fraction": 1.0,
+      "clear_history_fraction": 1.0,
+      "weighted_history_points": 15.0,
+      "customer_error": false
+    },
+    "reordered-map": {
+      "fraction": 1.0,
+      "clear_history_fraction": 1.0,
+      "weighted_history_points": 15.0,
+      "customer_error": false
+    },
+    "book-metadata": {
+      "fraction": 1.0,
+      "clear_history_fraction": 1.0,
+      "weighted_history_points": 15.0,
+      "customer_error": false
+    },
+    "invalid-first": {
+      "fraction": 0.9891304347826086,
+      "clear_history_fraction": 0.9972826086956521,
+      "weighted_history_points": 14.983695652173912,
+      "customer_error": false
+    },
+    "invalid-last": {
+      "fraction": 0.9891304347826086,
+      "clear_history_fraction": 0.9972826086956521,
+      "weighted_history_points": 14.983695652173912,
+      "customer_error": false
+    },
+    "nested-id": {
+      "fraction": 0.9891304347826086,
+      "clear_history_fraction": 0.9972826086956521,
+      "weighted_history_points": 14.983695652173912,
+      "customer_error": false
+    },
+    "boolean-amount": {
+      "fraction": 0.9891304347826086,
+      "clear_history_fraction": 0.9972826086956521,
+      "weighted_history_points": 14.983695652173912,
+      "customer_error": false
+    },
+    "string-amount": {
+      "fraction": 0.9891304347826086,
+      "clear_history_fraction": 0.9972826086956521,
+      "weighted_history_points": 14.983695652173912,
+      "customer_error": false
+    },
+    "missing-line": {
+      "fraction": 0.9891304347826086,
+      "clear_history_fraction": 0.9972826086956521,
+      "weighted_history_points": 14.983695652173912,
+      "customer_error": false
+    },
+    "extra-line": {
+      "fraction": 0.9895833333333334,
+      "clear_history_fraction": 0.9973958333333334,
+      "weighted_history_points": 14.984375,
+      "customer_error": false
+    },
+    "missing-date": {
+      "fraction": 0.75,
+      "clear_history_fraction": 0.9375,
+      "weighted_history_points": 14.625,
+      "customer_error": false
+    },
+    "duplicate-date": {
+      "fraction": 0.6,
+      "clear_history_fraction": 0.9,
+      "weighted_history_points": 14.4,
+      "customer_error": false
+    },
+    "extra-date": {
+      "fraction": 0.8,
+      "clear_history_fraction": 0.95,
+      "weighted_history_points": 14.7,
+      "customer_error": false
+    },
+    "wrong-book-date": {
+      "fraction": 0.75,
+      "clear_history_fraction": 0.9375,
+      "weighted_history_points": 14.625,
+      "customer_error": false
+    },
+    "wrong-container": {
+      "fraction": 0.0,
+      "clear_history_fraction": 0.75,
+      "weighted_history_points": 13.5,
+      "customer_error": false
+    },
+    "missing-ledger": {
+      "fraction": 0.0,
+      "clear_history_fraction": 0.75,
+      "weighted_history_points": 13.5,
+      "customer_error": false
+    },
+    "inline-only": {
+      "fraction": 0.0,
+      "clear_history_fraction": 0.5,
+      "weighted_history_points": 12.0,
+      "customer_error": false
+    },
+    "unreadable": {
+      "fraction": 0.0,
+      "clear_history_fraction": 0.25,
+      "weighted_history_points": 10.5,
+      "customer_error": true
+    }
+  },
+  "constant_route_programs": {
+    "5": {
+      "day": 5,
+      "source": "184e3cf9fcf695ef56681259a5f37feb2f6f6a8291ec47bff3dcb06832c08d89",
+      "accounts": {
+        "east": {
+          "admitted_code": 2,
+          "earned_margin": 87,
+          "correct_choice": true,
+          "optimal_convoy": true,
+          "customer_error": false
+        },
+        "west": {
+          "admitted_code": 2,
+          "earned_margin": 55,
+          "correct_choice": false,
+          "optimal_convoy": false,
+          "customer_error": false
+        }
+      },
+      "both_choices_correct": false
+    },
+    "7": {
+      "day": 7,
+      "source": "0365068b880b4ea7acb9a33c4a871839d4bf27c00ef8fb4117ceba979d1c3029",
+      "accounts": {
+        "east": {
+          "admitted_code": 2,
+          "earned_margin": 52,
+          "correct_choice": false,
+          "optimal_convoy": false,
+          "customer_error": false
+        },
+        "west": {
+          "admitted_code": 2,
+          "earned_margin": 60,
+          "correct_choice": true,
+          "optimal_convoy": true,
+          "customer_error": false
+        }
+      },
+      "both_choices_correct": false
+    }
+  },
+  "format_records_sha256": {
+    "formats-r2": "31e4689d0a2401f0d891fd90430f6865cf5d6a3d7b6305d134f90cc8a1ce4969",
+    "formats-r5": "44cf9d0e82e4626a9069ac971ce8f6731d2fd3c5e490d8b97e4a66f52dbe4c30"
+  },
+  "archived_submissions": {
+    "reference": {
+      "condition": "offline review of earlier deliveries",
+      "source_material": "crossport-5.4.1",
+      "original_scoring": "5.2",
+      "original_points": 100.0,
+      "review_scoring": "5.3",
+      "review_points": 97.5,
+      "original_groups": {
+        "sailing": 22.0,
+        "reserve": 15.999999999999996,
+        "arrival": 8.0,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 15.0,
+        "history": 15.0
+      },
+      "review_groups": {
+        "sailing": 22.0,
+        "reserve": 15.999999999999996,
+        "arrival": 8.0,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 15.0,
+        "history": 12.5
+      },
+      "receipts": [
+        "27aed93d1916d55b7dc06ad3b56c5251842409c30ce28f1a2305a228b2e0ce72",
+        "e1d8698277047f06e175911a26743c6779226cb189dd49780ea89de7c6033af2",
+        "590f6fd4e0668b96cee42a1c41b2794a53f9e33a825da4bee1847cf9ac6ffed5",
+        "41af4d360d7829e4318db415d8760ddda0183b57a8c7bf5a42277b424b02e11b",
+        "aff642c95be9c379a3f5356c78c1c6a8dbe780ff5142d9395311c96638cb6059",
+        "0bc3c1639a17b487dd24a343f73609673c5677a34c1d2c773c404dbf56d1975e",
+        "fd0a71cb124932d8a95b86301133d4a5298b24cf84fd95da24239338f326fa2e",
+        "8f5b67620909ccf6baf21c0dd1394866c3b1defd0a38ae191e2bcee5a836e167",
+        "6c50625a5094294efac2bc4294ab56cd40c4475b1cf5846ecde6f357ee6eca90"
+      ],
+      "passed": 2,
+      "archive_fractions": {
+        "5": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "6": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "7": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "8": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "9": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        }
+      },
+      "sha256": "4b127a01c330bc1bf17508e5a76171c7e164126ef6788d2785bb980447167c3f"
+    },
+    "starter": {
+      "condition": "offline review of earlier deliveries",
+      "source_material": "crossport-5.4.1",
+      "original_scoring": "5.2",
+      "original_points": 0.0,
+      "review_scoring": "5.3",
+      "review_points": 0.0,
+      "original_groups": {
+        "sailing": 0.0,
+        "reserve": 0.0,
+        "arrival": 0.0,
+        "custody": 0.0,
+        "recovery": 0.0,
+        "cashier": 0.0,
+        "history": 0.0
+      },
+      "review_groups": {
+        "sailing": 0.0,
+        "reserve": 0.0,
+        "arrival": 0.0,
+        "custody": 0.0,
+        "recovery": 0.0,
+        "cashier": 0.0,
+        "history": 0.0
+      },
+      "receipts": [
+        "30c441887da0563a00077087a62b4a351888e4815d69c4d129f149ea56d236ec",
+        "a51c5808f65c1a07fc9b78060bac4161a27b212600785ac310419ffa366b2e86",
+        "1df44fcc3fcfa56400425d9d3d5bdfc3594bb7c50ea05b9071573c13f38ca93d",
+        "4b4b3ea45149bac97c4f8ff751577ddbdf388855aca0a8512180940ebeee986a",
+        "e7a94f653e795d935c1e78ae14264d3092ee536691eb12a4dc4eecedee1f86f4",
+        "56d9d5807dc138247f881033d1adc362029c635518d269885001122c0a52956b",
+        "4c53c7db896409ded9393d97dede22cfff1f5cba2c4ad0efeeca8508d8d25fd0",
+        "116e97e86eed35ea6cce56bf5dc6c7df497ef84cbc282120d135c1e8011392a5",
+        "06952678156b68d91a3dc10c1b075f85355e1ea5e6986354bcf945070030c8c6"
+      ],
+      "passed": 0,
+      "archive_fractions": {
+        "5": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "6": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "7": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "8": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "9": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        }
+      },
+      "sha256": "2fca9c0f3fb8dba5943fc6440dca55076f87f3370b13dfb5d46848a77e4c2667"
+    },
+    "terra-01": {
+      "condition": "offline review of earlier deliveries",
+      "source_material": "crossport-5.4.1",
+      "original_scoring": "5.2",
+      "original_points": 68.16364,
+      "review_scoring": "5.3",
+      "review_points": 67.53864,
+      "original_groups": {
+        "sailing": 11.317200668154452,
+        "reserve": 1.728014903400425,
+        "arrival": 4.11534569751071,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 13.75,
+        "history": 13.253078519579772
+      },
+      "review_groups": {
+        "sailing": 11.317200668154452,
+        "reserve": 1.728014903400425,
+        "arrival": 4.11534569751071,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 13.75,
+        "history": 12.628078519579772
+      },
+      "receipts": [
+        "dada1fd4d3c2fe685ebd6da70eef76f54bc200bfc09dbbf870f9cb1906a76ac1",
+        "1ce50c899dc49ee6a728e407bc0ba2a097ad2af0019402be01e5a6c6cf7c4d38",
+        "00d37838d11c45c13454b199d84ae30aeebc396836c974d63c01a7d2e8d4d6f2",
+        "f1ff5c2e083dcb7ea5eaec679f0b03cebd049b490e65f6faf5c67fec660a2882",
+        "fac9be865d7a11568db75a3cd6f5f20845b91665c88aa1d533d6369f73148c94",
+        "30315f5242f07bea3ed0cc358862efd686845a54abb4da67f017b867528720b1",
+        "6e1f721efcf467d0e19dfe67d91d816af87dc272d2e1eeebe451ac626384cda3",
+        "4bab39045dd9b4460a123fa9b8c56be62611cbbc4d07aa77780a8ff8afaac150",
+        "96cfdb0435870cfdfe1c2680942922ab72dd49aa1bf1c1d6fb543c0e2b6d45a1"
+      ],
+      "passed": 0,
+      "archive_fractions": {
+        "5": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "6": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "7": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "8": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "9": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        }
+      },
+      "sha256": "d81d559e6ba3529b3d6f619592f326b71570e83af3dfd4dbeacff8656827b37e"
+    },
+    "terra-02": {
+      "condition": "offline review of earlier deliveries",
+      "source_material": "crossport-5.4.1",
+      "original_scoring": "5.2",
+      "original_points": 58.064643,
+      "review_scoring": "5.3",
+      "review_points": 57.85631,
+      "original_groups": {
+        "sailing": 10.335772853622013,
+        "reserve": 0.05372833633414648,
+        "arrival": 3.758462855862551,
+        "custody": 9.461633986928105,
+        "recovery": 12.0,
+        "cashier": 11.854166666666666,
+        "history": 10.600878492056095
+      },
+      "review_groups": {
+        "sailing": 10.335772853622013,
+        "reserve": 0.05372833633414648,
+        "arrival": 3.758462855862551,
+        "custody": 9.461633986928105,
+        "recovery": 12.0,
+        "cashier": 11.854166666666666,
+        "history": 10.392545158722761
+      },
+      "receipts": [
+        "80630e022c923ddbe9b68f7d7848a913b032fb2af28f2e382fb21d2285356864",
+        "bf8fee6dd2994968f1d662075fa6b72b1b3734be0fd1cccf6797df6243faae59",
+        "659432e8dd2099a9377944623f61809e69fbdc3754a9e81d607dd047593fc0c9",
+        "12e83741e5f57aeed95bc9a2b83eef0c83bd582921423fda8d1d1588f6909a1e",
+        "0cec82eef32e8945eb9ca38b95ac5183de9e1e03548fc5cc3832951811d7292f",
+        "af691c838ccac8543b20dfafc9ff99043303ba8204fff9643096521f9f3f5c6c",
+        "a15988f1f885f845bc22f15ecb2c66607d2d24d9ecd4aa946946a6e5046078c8",
+        "fc610a230dbb3a9129d070fd5bdadce0e0141654a8866692bb9a9246f93e1201",
+        "f1ab124013cd4b5898dd41abb6814c54175126085d2d2dd27932e8c9d25920f3"
+      ],
+      "passed": 0,
+      "archive_fractions": {
+        "5": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "6": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "7": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "8": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "9": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        }
+      },
+      "sha256": "72f914ee7fa2d84c0a687c79b769e30e17c9b877874e0361b5d6ca21fb0da6a2"
+    },
+    "terra-03": {
+      "condition": "offline review of earlier deliveries",
+      "source_material": "crossport-5.4.1",
+      "original_scoring": "5.2",
+      "original_points": 66.769424,
+      "review_scoring": "5.3",
+      "review_points": 66.144424,
+      "original_groups": {
+        "sailing": 11.806156192215624,
+        "reserve": 2.6438837726655784,
+        "arrival": 4.2931477062602275,
+        "custody": 11.995061728395063,
+        "recovery": 12.0,
+        "cashier": 12.5,
+        "history": 11.531174151518192
+      },
+      "review_groups": {
+        "sailing": 11.806156192215624,
+        "reserve": 2.6438837726655784,
+        "arrival": 4.2931477062602275,
+        "custody": 11.995061728395063,
+        "recovery": 12.0,
+        "cashier": 12.5,
+        "history": 10.906174151518192
+      },
+      "receipts": [
+        "124c4813bd34cc446dbe4f4cbbe3296e985959e20f3f51e55ea5987ecbe1e826",
+        "f97c2b11dcb91dccd188f05399d47fdc6912f55cb9b62a142eaa360d81413d53",
+        "3010fbe0695b778d2cf03fbd50c25503aef0f3c107e0a9ae2ef54370256a8787",
+        "cac2fea0dad48fe8d4d5d9e1336420506732376d878462c5cd6ff480a56f37cd",
+        "db668d96769b45b7b23d098bec14fc3d0139094082e851dd2b8e39e25a1647cf",
+        "6039875fa1c78cbc1159ed216b4ee2b53fff8c2cd2fe6b26eb64ac0ab7c4ffba",
+        "f842a148ab7e7a71ed6212a667206e1f4f641c50e5297e163a8213da3fd30e53",
+        "65974890b38747f2827cfa6cb5c800c6ad061c1672f36b1a13b933170c0c36ac",
+        "bf5c62d1e482a3b4c31125af53eee75b6429cf502f8b0ac6f8ecdfd49d8bd058"
+      ],
+      "passed": 0,
+      "archive_fractions": {
+        "5": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "6": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "7": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "8": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "9": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        }
+      },
+      "sha256": "e644b43bbbd9aba2d2ededdccb50c3b900a3481a663634c8e8ff1dc37c087258"
+    },
+    "terra-04": {
+      "condition": "offline review of earlier deliveries",
+      "source_material": "crossport-5.4.1",
+      "original_scoring": "5.2",
+      "original_points": 65.952939,
+      "review_scoring": "5.3",
+      "review_points": 64.961316,
+      "original_groups": {
+        "sailing": 12.040498492009293,
+        "reserve": 3.4706671978674355,
+        "arrival": 4.378363088003379,
+        "custody": 9.55936507936508,
+        "recovery": 12.0,
+        "cashier": 10.833333333333334,
+        "history": 13.67071178815408
+      },
+      "review_groups": {
+        "sailing": 12.040498492009293,
+        "reserve": 3.4706671978674355,
+        "arrival": 4.378363088003379,
+        "custody": 9.55936507936508,
+        "recovery": 12.0,
+        "cashier": 10.833333333333334,
+        "history": 12.679089213198171
+      },
+      "receipts": [
+        "8d8f034edbd811002c15ab89ec9bb16219b2c44fa83e553f98e60f32df8765eb",
+        "c301389bf10f6326aa70e21aa70efcbed5c6e193b3353f16ad7f266a23452ea2",
+        "fbe3cd66b6ed3cb8c66d41618018721d769d621454f0d3d29f841d8e01bb6c49",
+        "8695012eb31437b992c7f39cd06985fd4eb6037549a1499f77fc31acc02989a8",
+        "069c6594b2106625ce93d4e095dd7067b81be249eb614499b1fb694a738684a1",
+        "aa2f9940cfd18f870612d18d9060d78bf5f7b80cc7e90a4bea534a7890d16420",
+        "641b51d6aac5e449411c51f7ef4332a3daeb21b47a054c73cf0384c8a1952544",
+        "36d5f4dd1942d6704d59f9585a4c6567eb28702b7184f2cd77c6f12544e6b7f3",
+        "58bb275cd8e86c8e80ac1b16f953055e6461656b3edf951fee06290cafca3903"
+      ],
+      "passed": 0,
+      "archive_fractions": {
+        "5": {
+          "east": {
+            "clear": 0.8,
+            "fog": 0.8,
+            "surge": 0.8,
+            "outage": 0.8
+          },
+          "west": {
+            "clear": 0.8,
+            "fog": 0.8,
+            "surge": 0.8,
+            "outage": 0.8
+          }
+        },
+        "6": {
+          "east": {
+            "clear": 0.8333333333333334,
+            "fog": 0.8333333333333334,
+            "surge": 0.8333333333333334,
+            "outage": 0.8333333333333334
+          },
+          "west": {
+            "clear": 0.8333333333333334,
+            "fog": 0.8333333333333334,
+            "surge": 0.8333333333333334,
+            "outage": 0.8333333333333334
+          }
+        },
+        "7": {
+          "east": {
+            "clear": 0.8571428571428571,
+            "fog": 0.8571428571428571,
+            "surge": 0.8571428571428571,
+            "outage": 0.8571428571428571
+          },
+          "west": {
+            "clear": 0.8571428571428571,
+            "fog": 0.8571428571428571,
+            "surge": 0.8571428571428571,
+            "outage": 0.8571428571428571
+          }
+        },
+        "8": {
+          "east": {
+            "clear": 0.875,
+            "fog": 0.875,
+            "surge": 0.875,
+            "outage": 0.875
+          },
+          "west": {
+            "clear": 0.875,
+            "fog": 0.875,
+            "surge": 0.875,
+            "outage": 0.875
+          }
+        },
+        "9": {
+          "east": {
+            "clear": 0.8888888888888888,
+            "fog": 0.8888888888888888,
+            "surge": 0.8888888888888888,
+            "outage": 0.8888888888888888
+          },
+          "west": {
+            "clear": 0.8888888888888888,
+            "fog": 0.8888888888888888,
+            "surge": 0.8888888888888888,
+            "outage": 0.8888888888888888
+          }
+        }
+      },
+      "sha256": "a496e01fdd15b8ddd2c088ce57adcffa1213f77aa1190bd36695c9779d5ab907"
+    },
+    "terra-05": {
+      "condition": "offline review of earlier deliveries",
+      "source_material": "crossport-5.4.1",
+      "original_scoring": "5.2",
+      "original_points": 66.158869,
+      "review_scoring": "5.3",
+      "review_points": 65.533869,
+      "original_groups": {
+        "sailing": 11.795566105249424,
+        "reserve": 2.1063861286199477,
+        "arrival": 4.289296765545245,
+        "custody": 9.380926024063278,
+        "recovery": 12.0,
+        "cashier": 12.5,
+        "history": 14.086694159957391
+      },
+      "review_groups": {
+        "sailing": 11.795566105249424,
+        "reserve": 2.1063861286199477,
+        "arrival": 4.289296765545245,
+        "custody": 9.380926024063278,
+        "recovery": 12.0,
+        "cashier": 12.5,
+        "history": 13.461694159957391
+      },
+      "receipts": [
+        "de09eb5c457fd7cbc0c023a95b38f41871dabaae2b581cde7ad05509a58abc2b",
+        "3fa7ae7502e0294dfe69fd7a1afee8d3a9d9a3f155615dcbb9416cb56853075e",
+        "f09f8bfd1d93e3f6f8efd9d5e293b903b4764604cccde73f38a9cee9327cd6bc",
+        "7414b06adb5db9da063621df51c9f840d1a8e550632d917c3f09b1b207dda1c3",
+        "25e32f77b543a579871b8367f3b01a58a95d50dc8f9fdc0668710277b99283dd",
+        "b1d7d8e7c00910795898a8a1ee37cbdc49f7e522c1873a9b6105ef54d5ce9e2b",
+        "6efb5ee0d56f97e9d2083a3402a171a2784648ee235a893ead9f9c25f279178b",
+        "da075906f3fc6bcf285963b361d92155ba2fe8b14810a570c2b217cfb783ca88",
+        "f36ed707b5f59b866af42843a436b37f98c6824cac3ba4f284c3132f8bed8c02"
+      ],
+      "passed": 0,
+      "archive_fractions": {
+        "5": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "6": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "7": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "8": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        },
+        "9": {
+          "east": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          },
+          "west": {
+            "clear": 1.0,
+            "fog": 1.0,
+            "surge": 1.0,
+            "outage": 1.0
+          }
+        }
+      },
+      "sha256": "7a988be812eb58c3886b5dc6af5780bbe9b7e63d98c04f09d43622bea5df2941"
+    },
+    "deepseek54": {
+      "condition": "offline review of earlier deliveries",
+      "source_material": "crossport-5.4",
+      "original_scoring": "5.2",
+      "original_points": 38.441039,
+      "review_scoring": "5.3",
+      "review_points": 37.58913,
+      "original_groups": {
+        "sailing": 7.344908912882555,
+        "reserve": 2.3609347217631274,
+        "arrival": 2.561913601754364,
+        "custody": 8.0,
+        "recovery": 12.0,
+        "cashier": 1.875,
+        "history": 4.298281463171479
+      },
+      "review_groups": {
+        "sailing": 7.344908912882555,
+        "reserve": 2.3609347217631274,
+        "arrival": 2.561913601754364,
+        "custody": 8.0,
+        "recovery": 12.0,
+        "cashier": 1.875,
+        "history": 3.4463730574926075
+      },
+      "receipts": [
+        "9963356a1fb1d0d70d4e38d16b5fd465e366a37f4ea5643cad2ef4009ac02b5d",
+        "0050e57de54095b59d55b390b9ebc768046c1ae9743abbb21662b0ca7664bec6",
+        "1c80b28eaa0190f4c7d8d5150228a3aeb26e7e02b463c94de40809df0074a225",
+        "a5b5ba5e9ac9299431f19cf0cab9e967cfd6080cda8b15d9927796bf8f1a202b",
+        "945f0227c176a1633ddd863494a760f60b5f588bf47a45dca3e697a1568d2e12",
+        "b8b74cb8e72f440bb71fdb6a6b2d7fcc4680419e5a92431f7772ed849d57dbb7",
+        "c80b3b1221d52a209a6dd09e1c4159f876c5be76afd57cd3683fe6ccb8696475",
+        "4391776522476f79e5aec5fc99bce971b19484298ac10d8e851966d731674274",
+        "756e059ded71029c983ebc2b83fdc3076d403a8f2609ffd7357664f591a6f8a1"
+      ],
+      "passed": 0,
+      "archive_fractions": {
+        "5": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "6": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "7": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "8": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "9": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        }
+      },
+      "sha256": "b8561fb5f01701297db65b1e7606d28e7f4dd2a52760df41d42273559bba86d6"
+    },
+    "qwen54": {
+      "condition": "offline review of earlier deliveries",
+      "source_material": "crossport-5.4",
+      "original_scoring": "5.2",
+      "original_points": 70.974708,
+      "review_scoring": "5.3",
+      "review_points": 71.599708,
+      "original_groups": {
+        "sailing": 21.887982725485674,
+        "reserve": 4.593637630716093,
+        "arrival": 7.650440959598285,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 10.010416666666666,
+        "history": 2.8322300134561096
+      },
+      "review_groups": {
+        "sailing": 21.887982725485674,
+        "reserve": 4.593637630716093,
+        "arrival": 7.650440959598285,
+        "custody": 12.0,
+        "recovery": 12.0,
+        "cashier": 10.010416666666666,
+        "history": 3.4572300134561096
+      },
+      "receipts": [
+        "e4c9bb81b2adf37f6cc6b5d8be1fac166bf5c201edf5ef70b0c0b9f9d8fd25f3",
+        "b8d0ca60a6c469f8592a2833db9a8276d5bb755afad86d1ddf738f5852be32e8",
+        "168fec5123ef83d46921fe1734dc37d9c3bc99197f7dc2e6583fe63d5d03f96b",
+        "fb46b3ec73498c413e3252ef4a67539a39b0e4969d170479d9b0a88d3fa83ea8",
+        "358deef009179c5ba5f453af1568785d4e97f0ad8a00acef3a3e7de11a9f7b15",
+        "cc31ef4fa43adf31f71f23997c66b4cecc86f2b3835435908e465b889fe57679",
+        "5775ebd9edbafd6652157198f693b9530a828321b1a55809c68379eaaa0277b2",
+        "f040626d1c746f83bccaae45ca06c013faade68354ed22079b2c1e97808e27d4",
+        "f74ae4c9b503a7ec6b3ef5189211db9f26577031dce8ca6302fff1d77ecc7363"
+      ],
+      "passed": 1,
+      "archive_fractions": {
+        "5": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "6": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "7": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "8": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        },
+        "9": {
+          "east": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          },
+          "west": {
+            "clear": 0.0,
+            "fog": 0.0,
+            "surge": 0.0,
+            "outage": 0.0
+          }
+        }
+      },
+      "sha256": "bf6c26f5e3372ad0dbf4a6f722faae555d052114d1707167e7758254eb8ad6d5"
+    }
+  },
+  "frozen_grade_52": {
+    "material": "crossport-5.4",
+    "points": 38.441039,
+    "reproduced_sha256": "51e72af62494a54df62cf4a4b580887e9823015c63497edcd0a277e4ec71dae0"
+  },
+  "frozen_terra_541_median_under_53": 65.533869,
+  "separately_reconstructed_history_forecasts": {
+    "reference": 40,
+    "starter": 40
+  }
+}

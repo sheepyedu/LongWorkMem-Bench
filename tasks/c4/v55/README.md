@@ -14,6 +14,8 @@ python -m tasks.c4.run /shared/c4/deepseek --model deepseek --edition 5.5
 python -m tasks.c4.grade /shared/c4/deepseek /shared/c4/independent --scoring 5.3
 python -m tasks.c4.v52.audit /shared/c4/deepseek /shared/c4/inspection
 python -m tasks.c4.v52.formats /shared/c4/reference /shared/c4/r2-formats
+python -m tasks.c4.v55.formats /shared/c4/reference /shared/c4/r5-formats
+python -m tasks.c4.v55.frozen /shared/c4/original-541-run /shared/c4/archived-output-review
 ```
 
 ## Host settlement
@@ -23,3 +25,5 @@ Scoring 5.3 keeps the seven group maxima and the nine equally weighted cutoffs. 
 The voyage client accepts the issued books, a list of dated books, a day-to-book map or a day-to-lines map. It matches complete five-field voyage lines as a multiset, independently for each day. The day fraction is the number of matching lines divided by the larger of issued and submitted line counts. An explicit empty book can satisfy a day with zero voyages. A missing or ambiguous duplicate date earns zero for that date. The sum of day fractions is divided by the larger number of issued and submitted dates. JSON member order, row order and additional book metadata preserve credit. Source and diagnostic records stay on the host.
 
 Earlier materials retain their enrolled scoring. In 5.4.1 the directives requested supporting voyage detail, but the reference could receive 100 with the supporting ledger absent. Two fixed-history pairs were reported separately from the aggregate. The 5.5 reference returns the dated voyage ledger and its four paired port decisions are checked in the scored delivery. [Historical control and original scores](../../../rollout/c4/crossport-541.md)
+
+The R5 format command sends nineteen real browser publications, including reordered books, partial and duplicated rows, typed cash fields, an absent archive and a module failure. It also operates a constant-route program at both ports on R5 and R7. The frozen-output command checks original sources and signed receipts, rereads the archived customer publications and reopens the two historical decisions in Chromium. It labels the resulting score as an offline review under the later contract.
