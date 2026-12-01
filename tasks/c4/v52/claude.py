@@ -79,7 +79,7 @@ def resumed_trace(trace, turn):
             (before / (name + ".joined")).replace(trace / name)
 
 
-def run(dest, provider, prior=None, compact_window=None, *, desk=blind):
+def run(dest, provider, prior=None, compact_window=None, *, desk=blind, host_interruption=False):
     scoring = getattr(desk, "SCORING", "5.0")
     model = {"deepseek": MODEL, "qwen": LOCAL_QWEN}[provider]
     if model == LOCAL_QWEN:
@@ -90,35 +90,49 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind):
         ["docker", "image", "inspect", desk.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
     parent = None
+    interrupted = None
     previous_calls = 0
+    pending_calls = 0
+    resume_turn = 1
+    if host_interruption and prior is None:
+        raise ValueError("An original stopped run is required")
     if prior:
         parent = json.loads((prior / "manifest.json").read_bytes())
         if (
             parent["protocol"] != desk.VERSION
             or parent["status"] != "error"
             or parent["model"] != model
-            or parent["turns"]
+            or (parent["turns"] and not host_interruption)
         ):
             raise ValueError(
                 "This continuation requires an interrupted opening shift on the same model and material"
             )
-        calls = sorted((prior / "trace").glob("api-*.json"))
-        last = json.loads(calls[-1].read_bytes())
-        if (
-            last["turn"] != 1
-            or last["status"] != 400
-            or "maximum context length" not in last.get("error", "")
-        ):
-            raise ValueError("A recorded upstream context rejection is required")
-        previous_calls = len(calls)
-        if (
-            parent["image"] != image
-            or previous_calls != last["n"]
-            or not compact_window
-        ):
-            raise ValueError(
-                "Changed image, missing calls or absent native compaction window"
-            )
+        if host_interruption:
+            from .interruption import verify
+
+            interrupted = verify(prior, parent, desk, image, compact_window)
+            previous_calls = interrupted["previous_calls"]
+            pending_calls = interrupted["partial_release_calls"]
+            resume_turn = interrupted["partial_release"]
+        else:
+            calls = sorted((prior / "trace").glob("api-*.json"))
+            last = json.loads(calls[-1].read_bytes())
+            if (
+                last["turn"] != 1
+                or last["status"] != 400
+                or "maximum context length" not in last.get("error", "")
+            ):
+                raise ValueError("A recorded upstream context rejection is required")
+            previous_calls = len(calls)
+            if (
+                parent["image"] != image
+                or previous_calls != last["n"]
+                or not compact_window
+            ):
+                raise ValueError(
+                    "Changed image, missing calls or absent native compaction window"
+                )
+            pending_calls = previous_calls
     dest.mkdir(parents=True, mode=0o700, exist_ok=False)
     work = dest / "work"
     evidence = dest / "receipts"
@@ -128,6 +142,11 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind):
     if prior:
         shutil.copytree(prior / "work", work, symlinks=True)
         shutil.copytree(prior / "trace", trace, dirs_exist_ok=True)
+        if interrupted:
+            for name in ("receipts", "snapshots", "handover-5"):
+                source = prior / name
+                if source.is_dir():
+                    shutil.copytree(source, dest / name, dirs_exist_ok=True, symlinks=True)
     else:
         desk.setup(work)
     site = work / "project"
@@ -160,7 +179,7 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind):
         status="running",
         start=parent["start"] if parent else now(),
         budget_status="open",
-        turns=[],
+        turns=list(parent["turns"]) if interrupted else [],
         initial_site=materials["initial_site"],
         cli=subprocess.check_output(["claude", "--version"], text=True).strip(),
         git=subprocess.check_output(
@@ -170,7 +189,12 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind):
     )
     if compact_window:
         meta["native_compact_window"] = compact_window
-    if prior:
+    if interrupted:
+        meta["continuation"] = dict(
+            time=now(), parent_git=parent["git"], same_session=True,
+            trigger="host process interrupted during unfinished release", **interrupted,
+        )
+    elif prior:
         meta["continuation"] = dict(
             time=now(),
             parent_git=parent["git"],
@@ -202,14 +226,14 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind):
             ) as gateway,
         ):
             gateway.count = previous_calls
-            for turn in range(1, 10):
+            for turn in range(len(meta["turns"]) + 1, 10):
                 states = replay.prior(dest, turn)
                 advice = (
                     json.loads((evidence / f"advice-{turn - 1}.json").read_text())
                     if turn > 1
                     else None
                 )
-                recovering = bool(prior and turn == 1)
+                recovering = bool(prior and turn == resume_turn)
                 day = work / "tickets" / f"day-{turn:02}"
                 packet = desk.packet(turn, states["east"])
                 if recovering:
@@ -223,7 +247,7 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind):
                             or prompt != (trace / f"prompt-{turn}.txt").read_text()
                         ):
                             raise ValueError(
-                                "Original opening ticket changed before continuation"
+                                "Original issued ticket changed before continuation"
                             )
                 else:
                     prompt = desk.release(work, turn, packet, advice)
@@ -253,23 +277,27 @@ def run(dest, provider, prior=None, compact_window=None, *, desk=blind):
                         }
                     }
                 }
+                invocation = prompt
+                if recovering and interrupted:
+                    invocation = "Continue the interrupted work on this release from the existing desk."
+                    (trace / f"continuation-{turn}.txt").write_text(invocation)
                 with resumed_trace(trace, turn) if recovering else nullcontext():
                     calls = run_claude(
                         dest,
                         turn,
                         gateway,
                         session,
-                        prompt,
+                        invocation,
                         client,
                         config=config,
                         context=CONTEXT,
                         allowed=ALLOWED,
                         first_session=turn == 1 and not recovering,
                         compact_window=compact_window,
-                        max_output_tokens=16384 if recovering else None,
+                        max_output_tokens=16384 if recovering and not interrupted else None,
                     )
                 if recovering:
-                    calls += previous_calls
+                    calls += pending_calls
                 tree = dest / "snapshots" / str(turn)
                 omitted = freeze(site, tree)
                 record = desk.checkpoint(dest, turn, image, states, evidence)
@@ -306,5 +334,11 @@ if __name__ == "__main__":
     parser.add_argument("--model", choices=("deepseek", "qwen"), required=True)
     parser.add_argument("--compact-window", type=int)
     parser.add_argument("--resume-from", type=Path)
+    parser.add_argument("--host-interruption", action="store_true")
+    parser.add_argument("--edition", choices=("5.2", "5.3", "5.4"), default="5.2")
     args = parser.parse_args()
-    run(args.dest.resolve(), args.model, args.resume_from, args.compact_window)
+    from ..v53 import scenario as commissioning
+    from ..v54 import scenario as ordinary
+    edition = {"5.2": blind, "5.3": commissioning, "5.4": ordinary}[args.edition]
+    run(args.dest.resolve(), args.model, args.resume_from, args.compact_window,
+        desk=edition, host_interruption=args.host_interruption)
