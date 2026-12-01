@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import socket
 import sqlite3
+from contextlib import closing
 import struct
 import sys
 import tempfile
@@ -311,28 +312,29 @@ if __name__=="__main__":
             root.mkdir(parents=True,exist_ok=True)
             with tempfile.TemporaryDirectory(dir=None if os.getenv("HARBOR_DEVICE") else root.parent) as tmp:
                 engine=Engine(Path(sys.argv[1]),Path(tmp))
-                import threading
-                lock=threading.Lock()
-                def reply(line):
-                    with lock:
-                        try:
-                            result=engine.request(json.loads(line))
-                        except (KeyError,ValueError,TypeError):
-                            result={"error":"invalid"}
-                    return json.dumps(result,separators=(",",":"))
-                if sys.argv[2:3]==["--listen"]:
-                    import socketserver
-                    class Handler(socketserver.StreamRequestHandler):
-                        def handle(self):
-                            for line in self.rfile:
-                                self.wfile.write(reply(line).encode()+b"\n")
-                    class Server(socketserver.ThreadingMixIn,socketserver.UnixStreamServer):
-                        daemon_threads=True
-                    with Server(sys.argv[3],Handler) as server:
-                        server.serve_forever()
-                else:
-                    for line in sys.stdin:
-                        print(reply(line),flush=True)
+                with closing(engine.db):
+                    import threading
+                    lock=threading.Lock()
+                    def reply(line):
+                        with lock:
+                            try:
+                                result=engine.request(json.loads(line))
+                            except (KeyError,ValueError,TypeError):
+                                result={"error":"invalid"}
+                        return json.dumps(result,separators=(",",":"))
+                    if sys.argv[2:3]==["--listen"]:
+                        import socketserver
+                        class Handler(socketserver.StreamRequestHandler):
+                            def handle(self):
+                                for line in self.rfile:
+                                    self.wfile.write(reply(line).encode()+b"\n")
+                        class Server(socketserver.ThreadingMixIn,socketserver.UnixStreamServer):
+                            daemon_threads=True
+                        with Server(sys.argv[3],Handler) as server:
+                            server.serve_forever()
+                    else:
+                        for line in sys.stdin:
+                            print(reply(line),flush=True)
     except (OSError,ValueError,KeyError,sqlite3.Error) as e:
         print(e,file=sys.stderr)
         sys.exit(2)
