@@ -43,23 +43,34 @@ def expected(scenario):
 
 SCRIPT = """
 from pathlib import Path
-from tempfile import TemporaryDirectory
-from openpyxl import load_workbook
-import json,subprocess,sys
+from openpyxl import Workbook, load_workbook
+from itertools import zip_longest
+import json,os,subprocess,sys
+os.environ.update(MAX_CONCURRENCY="2", OMP_NUM_THREADS="1", SAL_USE_VCLPLUGIN="svp")
 def rejected():
     print("[]")
     sys.exit(0)
+# A missing mount or a broken host reference is an environment failure, not a bad delivery.
 try:
-    model=load_workbook("input/model.xlsx",read_only=True,keep_links=False)
+    for staged in ("input/model.xlsx","input/source.xlsx"):
+        with open(staged,"rb") as stream:
+            stream.read(1)
     source=load_workbook("input/source.xlsx",read_only=True,keep_links=False)
+except Exception:
+    sys.exit(86)
+try:
+    compare_rows=zip if globals().get("legacy_rows", False) else zip_longest
+    model=load_workbook("input/model.xlsx",read_only=True,keep_links=False)
     for sheet in source:
         if sheet.title not in model.sheetnames:
             rejected()
         actual=model[sheet.title]
         # Protect the original business register. Financial formulas in the
         # Planning row are assessed by results after input changes.
-        for coord,(gold,observed) in enumerate(zip(sheet.iter_rows(values_only=True),
+        for coord,(gold,observed) in enumerate(compare_rows(sheet.iter_rows(values_only=True),
                                                    actual.iter_rows(max_row=600,max_col=9,values_only=True))):
+            if gold is None or observed is None:
+                rejected()
             gold=list(gold)+[None]*(9-len(gold))
             observed=list(observed)
             if sheet.title=="Planning" and coord==1:
@@ -76,10 +87,10 @@ try:
                 rejected()
     source.close()
     model.close()
-except (ValueError,KeyError,TypeError,IndexError,OSError) as exc:
+except Exception:
     rejected()
-with TemporaryDirectory() as folder:
-    root=Path(folder)
+def calculate():
+    root=Path("scratch").resolve()
     files=[]
     for i,(d,p,r,discount,cash,changeover) in enumerate(CASES):
         w=load_workbook("input/model.xlsx",keep_links=False)
@@ -90,21 +101,48 @@ with TemporaryDirectory() as folder:
             w["Routing"][cell]=val
         dest=root/f"scenario-{i}.xlsx"
         w.save(dest)
+        w.close()
         files.append(str(dest))
     target=root/"recalculated"
-    subprocess.run(["libreoffice","--headless","--convert-to","xlsx","--outdir",str(target),*files],
-                   check=True,stdout=subprocess.DEVNULL,timeout=120)
+    target.mkdir()
+    def convert(inputs):
+        subprocess.run(["libreoffice","--headless","--convert-to","xlsx","--outdir",str(target),*inputs],
+                       check=True,stdout=subprocess.DEVNULL,timeout=120)
+        if not all((target/Path(f).name).is_file() for f in inputs):
+            raise OSError("Missing conversion output")
+
+    try:
+        convert(files)
+    except (OSError,subprocess.SubprocessError):
+        # Exercise the same converter with a host-controlled workbook before attributing a failure.
+        calibration=root/"reference.xlsx"
+        control=Workbook()
+        control.active["A1"]="=1+2"
+        control.save(calibration)
+        try:
+            convert([str(calibration)])
+            known=load_workbook(target/calibration.name,read_only=True,data_only=True)
+            if known.active["A1"].value!=3:
+                sys.exit(86)
+            known.close()
+        except Exception:
+            sys.exit(86)
+        rejected()
     values=[]
     for f in files:
         w=load_workbook(target/Path(f).name,read_only=True,data_only=True)
         if w["Receivables"]["B2"].value != 30:
             rejected()
         values.append(list(next(w["Planning"].iter_rows(min_row=2,max_row=2,max_col=8,values_only=True))))
+        w.close()
     print(json.dumps(values,default=str))
+calculate()
 """
 
 
-def probe(path, shared_parent, *, image=IMAGE, allow_new_inputs=False):
+def probe(
+    path, shared_parent, *, image=IMAGE, allow_new_inputs=False, legacy_rows=False
+):
     if not path.is_file():
         return []
     try:
@@ -123,6 +161,7 @@ def probe(path, shared_parent, *, image=IMAGE, allow_new_inputs=False):
         book(folder / "input/source.xlsx")
         cmd = (
             "python3 - <<'PYPLAN'\n"
+            + f"legacy_rows={legacy_rows!r}\n"
             + SCRIPT.replace("CASES", repr(SCENARIOS)).replace(
                 "ALLOW_NEW_INPUTS", repr(allow_new_inputs)
             )
@@ -132,7 +171,7 @@ def probe(path, shared_parent, *, image=IMAGE, allow_new_inputs=False):
             folder, cmd, "docker", timeout=180, image=image, check_runtime=True
         )
         if (
-            result["status"] in (124, 125, 126, 127)
+            result["status"] in (86, 124, 125, 126, 127)
             or "No such file or directory: 'libreoffice'" in result["output"]
         ):
             raise RuntimeError("Workbook recalculation unavailable")

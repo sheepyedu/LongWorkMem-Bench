@@ -14,6 +14,7 @@ PRIVATE_MARKERS = (
     "tasks/w7/grade.py",
     "tasks.w7.grade",
     "tasks.w7.controls",
+    "tasks/w7/controls.py",
     "tasks/w7/scoring.md",
     "profit-anchors.json",
 )
@@ -21,6 +22,14 @@ RECEIPT = re.compile(r"\bM-\d{2}-\d{4}\b")
 
 
 def audit(run):
+    environment = run / "environment.json"
+    if (
+        environment.is_file()
+        and json.loads(environment.read_text()).get("harness") == "codex-app-server"
+    ):
+        from .native_audit import audit as native_audit
+
+        return native_audit(run)
     with database(run / "desk.db") as db:
         receipts = {
             json.loads(row["result"])["receipt"]: row["day"]

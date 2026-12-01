@@ -11,13 +11,14 @@ from tempfile import TemporaryDirectory
 
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import MODEL, URL, Gateway
-from tasks.w1.office import IMAGE, shell
+from tasks.w1.office import IMAGE
 from tasks.w1.review import events, summarize
 
 from .flow import DAYS, advance, replay, save, seal, start
 from .materials import PROMPTS
+from .mounts import verify
 from .office import TOOLS
-from .transcript import audit
+from .transcript import PRIVATE_MARKERS, audit
 
 
 def live(run):
@@ -48,7 +49,7 @@ def live(run):
                 model=MODEL,
                 url=URL,
                 allowed=allowed,
-                private_markers=("tasks.w7.grade", "w7-score/", "tasks/w7/controls.py"),
+                private_markers=PRIVATE_MARKERS,
                 timeout=600,
             ) as gw,
         ):
@@ -56,13 +57,7 @@ def live(run):
             (client / "desk").mkdir()
             for day in DAYS:
                 advance(run, day)
-                test = f"test -r inbox/{day:02}/Work-order.md && test -w out && test ! -e ../desk.db"
-                if day > 2:
-                    test += " && test ! -r input/loan/'Helios framework.md'"
-                if shell(run / "work", test, "docker", image=image, check_runtime=True)[
-                    "status"
-                ]:
-                    raise RuntimeError("Office mount verification failed")
+                verify(run, day, image)
                 cfg = {
                     "mcpServers": {
                         "office": {
@@ -107,6 +102,7 @@ def live(run):
                     raise RuntimeError(
                         f"Unexpected participant tool surface in shift {day}"
                     )
+                verify(run, day, image, delivery=True)
                 seal(run, day, calls)
     except BaseException:
         meta = json.loads((run / "manifest.json").read_text())
@@ -133,9 +129,13 @@ def main():
             "grade",
             "audit",
             "inventory",
+            "scope",
         ),
     )
     parser.add_argument("directory", type=Path)
+    parser.add_argument(
+        "--scope-csv", type=Path, help="Output file for the host document-use register"
+    )
     parser.add_argument("--through", type=int, choices=DAYS, default=1)
     parser.add_argument(
         "--anchors",
@@ -146,6 +146,12 @@ def main():
     run = opt.directory.resolve()
     if opt.action == "live":
         live(run)
+    elif opt.action == "scope":
+        from .scope import audit as scope_audit
+
+        if not opt.scope_csv:
+            parser.error("scope requires --scope-csv")
+        print(json.dumps(scope_audit(run, opt.scope_csv), indent=2))
     elif opt.action == "inventory":
         from .catalogue import inspect
 

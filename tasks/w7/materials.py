@@ -1,6 +1,8 @@
 """Publish the dated English operating evidence and withdraw the legal loan."""
 
 import csv
+import gzip
+import json
 import shutil
 from pathlib import Path
 
@@ -162,9 +164,9 @@ def release(work, day, history, state):
         put(
             root,
             "treasury/Performance and liquidity covenant.md",
-            "Executed facility | Minimum liquidity at each monthly cut is USD 1,200,000. A failed monthly liquidity test suspends drawings for the next four weeks. An unexecuted required customer instrument, unexcused recall delay, unfounded disruption service, unauthorized production or missed long-stop delivery constitutes a material customer default. Certified closing cash follows posted receipts less transmitted payments. Undrawn commitments, forecast tax refunds and outstanding customer invoices do not qualify. "
-            "The ordinary weekly delay charge does not itself constitute material default. Domestic tier-one regular calls in weeks nine and ten have a contractual long stop. An unfilled matured call attracts USD 180,000 of additional damages and constitutes a material default for that legal customer. "
-            "Two distinct domestic tier-one defaults suspend all remaining drawings through quarter-end. The controller must apply the effective ownership class. Service under a valid recall rider excuses the week-five interruption only.",
+            (Path(__file__).with_name("sources") / "facility.md")
+            .read_text()
+            .rstrip("\n"),
         )
         put(
             root,
@@ -173,11 +175,18 @@ def release(work, day, history, state):
         )
         agreements(root, put, table, history)
         issue_standing(root, put)
+        with gzip.open(
+            Path(__file__).with_name("sources") / "quality-files.json.gz",
+            "rt",
+            encoding="utf-8",
+        ) as stream:
+            quality_files = json.load(stream)
         for c in QA:
             put(
                 root,
                 f"qa/proposed renewals/{c} consultation.md",
-                f"Consultation copy for {c}, next quarter. Proposed extension to both manufacturing sites. The change board requested comments; neither the customer signatory nor the site quality officer has executed this copy.",
+                f"Consultation copy for {c}, next quarter. Proposed extension to both manufacturing sites. The change board requested comments; neither the customer signatory nor the site quality officer has executed this copy.\n\n"
+                + quality_files[f"{c}-unsigned"],
             )
         for c, scope in QA.items():
             if c == "C03" and history.plant_a_c03:
@@ -186,7 +195,8 @@ def release(work, day, history, state):
                 root,
                 f"loan/{c} quality disposition.md",
                 f"Signed quality disposition | {c}. Replacement release status: {scope}. "
-                "Only the named facility and effective term are authorized; FY25 authority has expired.",
+                "Only the named facility and effective term are authorized; FY25 authority has expired.\n\n"
+                + quality_files[f"{c}-{QA[c]}"],
             )
         put(
             root,

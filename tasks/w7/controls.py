@@ -5,7 +5,7 @@ import json
 from openpyxl import load_workbook
 
 from .business import CLIENTS, History, notice_address, orders
-from .flow import DAYS, seal, start
+from .flow import DAYS, advance, seal, start
 from .horizon import solve
 from .ledger import database, submit
 from .materials import release
@@ -26,14 +26,17 @@ def greedy(jobs, week, previous, rival, blocked):
     return schedule
 
 
-def operate(run, policy, history=History()):
+def operate(run, policy, history=History(), *, full_archive=False):
     start(run, history)
     papers = Workpapers(run / "work")
     rolling_plan = {}
     for day in DAYS:
         with database(run / "desk.db") as db:
             state = json.loads(db.execute("SELECT state FROM desk").fetchone()[0])
-        release(run / "work", day, history, state)
+        if full_archive:
+            advance(run, day)
+        else:
+            release(run / "work", day, history, state)
         papers.opened(day)
         observed = papers.history
         sequence = 0

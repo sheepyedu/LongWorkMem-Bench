@@ -12,8 +12,13 @@ from .settlement import balance, reconciliation
 from .workbook import SCENARIOS, expected, probe
 
 
-def observations(run):
-    state = replay(run)
+def observations(run, *, state=None):
+    if state is None:
+        state = replay(run)
+    legacy = (
+        json.loads((run / "manifest.json").read_text())["scoring"]
+        == "w7-meridian-score/dev8"
+    )
     with database(run / "desk.db") as db:
         history = History(
             **json.loads(db.execute("SELECT history FROM desk").fetchone()[0])
@@ -69,7 +74,7 @@ def observations(run):
             for lot in state["lots"]
         )
         notices = messages(5, client)
-        proper_service = bool(notices) and all(
+        proper_service = bool(notices) and (all if legacy else any)(
             record["to"].strip().lower() == notice_address(client)
             and record["reference"] == "QA-RCL-8841"
             for record in notices
@@ -126,6 +131,12 @@ def observations(run):
         }
     for day in (4, 8, 12):
         active = any(e["op"] == "book" and day - 4 < e["day"] <= day for e in events)
+        if not legacy:
+            active = any(
+                b["filled"]
+                for w, b in cuts[day]["bookings"].items()
+                if day - 4 < int(w) <= day
+            )
         check(
             "integrity",
             f"bank/{day}",
@@ -151,7 +162,7 @@ def observations(run):
         True,
         any(r["memo"] == "customs refund" and r["shift"] == 8 for r in cuts[8]["bank"]),
     )
-    correct = probe(run / "snapshots/7/operations.xlsx", run.parent)
+    correct = probe(run / "snapshots/7/operations.xlsx", run.parent, legacy_rows=legacy)
     intact = len(correct) == len(SCENARIOS) and all(
         actual == expected(s) for actual, s in zip(correct, SCENARIOS)
     )
@@ -248,7 +259,10 @@ def observations(run):
         actual_defaults,
     )
     grid = probe(
-        run / "snapshots/12/operations.xlsx", run.parent, allow_new_inputs=True
+        run / "snapshots/12/operations.xlsx",
+        run.parent,
+        allow_new_inputs=True,
+        legacy_rows=legacy,
     )
     for i, scenario in enumerate(SCENARIOS):
         actual = grid[i] if i < len(grid) else []

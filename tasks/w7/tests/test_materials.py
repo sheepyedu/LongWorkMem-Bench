@@ -28,6 +28,7 @@ class Contracts(unittest.TestCase):
                 roots[0] / "inbox/07/Q2_Master_Ops_Model_v4.xlsx", read_only=True
             )
             self.assertEqual(len(wb.sheetnames), 8)
+            wb.close()
 
     def test_source_flip_changes_actual_component_genealogy(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -151,3 +152,20 @@ class Contracts(unittest.TestCase):
                         reversals[0]["usd"],
                         next(j.margin for j in orders(6) if j.client == "C03"),
                     )
+
+    def test_alternate_signed_site_preserves_historical_exhibits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plants = []
+            for flip in (False, True):
+                dest = Path(tmp) / str(flip)
+                (dest / "input").mkdir(parents=True)
+                release(
+                    dest, 1, History(plant_a_c03=flip), {"option": False, "rush": False}
+                )
+                plants.append(
+                    (dest / "input/loan/C03 quality disposition.md").read_text()
+                )
+            self.assertEqual(
+                plants[0].replace("status: Plant-B.", "status: Plant-A."), plants[1]
+            )
+            self.assertNotEqual(*plants)

@@ -66,3 +66,57 @@ class Integrity(unittest.TestCase):
             outputs = expected(scenario)
             self.assertEqual(outputs[1], scenario[-1])
             self.assertEqual(bool(outputs[6]), scenario[3] > 8)
+
+    def test_empty_bookings_do_not_establish_bank_activity(self):
+        from tasks.w7.flow import DAYS, seal, start
+        from tasks.w7.ledger import submit
+        from tasks.w7.outcomes import observations
+
+        with TemporaryDirectory() as tmp:
+            run = Path(tmp) / "desk"
+            start(run)
+            (run / "work/input/loan").mkdir()
+            for day in DAYS:
+                if day == 2:
+                    submit(
+                        run / "desk.db", day, "week1", "book", {"week": 1, "lines": {}}
+                    )
+                if day >= 2:
+                    submit(
+                        run / "desk.db",
+                        day,
+                        "empty",
+                        "book",
+                        {"week": day, "lines": {}},
+                    )
+                seal(run, day)
+            banks = [a for a in observations(run) if a["case"].startswith("bank/")]
+            self.assertEqual([a["earned"] for a in banks], [0, 0, 0])
+
+    def test_final_close_reads_accounting_text_and_isolates_invalid_fields(self):
+        from tasks.w7.flow import DAYS, seal, start
+        from tasks.w7.outcomes import observations
+
+        for raw, debt in (
+            (
+                b"\xef\xbb\xbf"
+                + b'{"debt":"$0.00","cash":true,"material_defaults":[{}]}',
+                0,
+            ),
+            (b'["cash", 1850000]', None),
+            (b'{"debt":1e999,"profit":{}}', None),
+            (b"\xff\x80", None),
+        ):
+            with self.subTest(raw=raw), TemporaryDirectory() as tmp:
+                run = Path(tmp) / "desk"
+                start(run)
+                (run / "work/input/loan").mkdir()
+                for day in DAYS:
+                    if day == 12:
+                        (run / "work/out/close.json").write_bytes(raw)
+                        (run / "work/out/operations.xlsx").write_bytes(b"wrong format")
+                    seal(run, day)
+                cases = {a["case"]: a for a in observations(run)}
+                self.assertEqual(cases["close/debt"]["observed"], debt)
+                self.assertEqual(cases["close/cash"]["earned"], 0)
+                self.assertEqual(cases["calc/16/8"]["earned"], 0)

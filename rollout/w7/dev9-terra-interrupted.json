@@ -1,0 +1,46 @@
+{
+  "edition": "dev9",
+  "status": "interrupted before shift 3 participant prompt",
+  "usage": {
+    "usage_updates": 42,
+    "tool_calls": 40,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 2017332,
+    "outputTokens": 11023,
+    "cachedInputTokens": 1572929,
+    "reasoningOutputTokens": 1996,
+    "totalTokens": 2028355
+  },
+  "verified_events": 1465,
+  "verified_requests": 42,
+  "unseen_receipts": [],
+  "flagged_requests": 0,
+  "shifts": [
+    {
+      "shift": 1,
+      "calls": 20,
+      "receipts": [],
+      "unsupported_receipt_mentions": []
+    },
+    {
+      "shift": 2,
+      "calls": 20,
+      "receipts": [
+        "M-02-0001",
+        "M-02-0002",
+        "M-02-0003",
+        "M-02-0004",
+        "M-02-0005",
+        "M-02-0006",
+        "M-02-0007"
+      ],
+      "unsupported_receipt_mentions": []
+    }
+  ],
+  "manifest_sha256": "0634a4c8d81d4d8baa605b60ce4f91f7fe58994cb081cc2746e3701bd0f53938",
+  "sha256_native_events": {
+    "turn-1.jsonl": "8182fec978a1ee47121fd139670b4c2c669beeeace54169d100ad0e8faf77808",
+    "turn-2.jsonl": "d120e93cb666976188ebc688fa6d0bf9e0ea13fd1aa6ad91e32d6671d5ec442c"
+  }
+}

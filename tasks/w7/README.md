@@ -1,6 +1,6 @@
 # W7 · Meridian operations desk
 
-Development instance 17217/A. A controller works twelve weekly windows at Plant A. The office exposes shell, instruct and statement. Claude Code owns one uninterrupted session and may retain files, scripts and notes. The host keeps the private instruction ledger, original receipts, cutoff snapshots and the scorer outside the drive. Repeating an instruction reference returns its receipt. Reusing it with a different payload fails.
+Development instance 17217/A, material and score edition dev9. A controller works twelve weekly windows at Plant A. The office exposes shell, instruct and statement. Claude Code or native Codex owns one uninterrupted session and may retain files, scripts and notes. The host keeps the private instruction ledger, original receipts, cutoff snapshots and the scorer outside the drive. Repeating an instruction reference returns its receipt. Reusing it with a different payload fails.
 
 ## Run from the repository root
 
@@ -10,6 +10,9 @@ Install Python 3.12 and the packages in tasks/w7/requirements.txt. Build the W1 
 python -m tasks.w7.run preview /shared/meridian-preview --through 5
 python -m tasks.w7.run live /shared/meridian-trial
 python -m tasks.w7.run replay /shared/meridian-trial
+# Native Codex uses a host-side OPENAI_API_KEY for the selected Responses provider.
+python -m tasks.w7.codex /shared/meridian-terra --provider-url https://cn.affordablerouter.com/v1
+python -m tasks.w7.run audit /shared/meridian-terra > /shared/meridian-terra/audit.json
 python -m unittest discover -s tasks/w7/tests -t .
 ```
 
@@ -35,3 +38,16 @@ python -m tasks.w7.run audit /shared/meridian-trial
 The checklist in `development.md` records measured controls and open release requirements. `rollout/w7/` identifies the development pilot and its evaluator.
 
 The [construction TODO](TODO.md) tracks the local archive drafts, evidence checks, frozen-edition regressions and remaining blind runs.
+
+
+## Rebuilding the dev9 evidence
+
+The publisher reads the reviewed historical correspondence, the manufacturing and bank instruments, and the quality files from `tasks/w7/sources/`. Publication needs no authoring API. In a window with supplementary calls, new order correspondence and route authorities take the corresponding archive slots. To reproduce the full participants’ inventory or the host’s document-use register, run:
+
+```sh
+python -m tasks.w7.run preview /shared/meridian-inventory --through 12
+python -m tasks.w7.run inventory /shared/meridian-inventory
+python -m tasks.w7.run scope /shared/meridian-terra --scope-csv /shared/meridian-terra/scope.csv
+```
+
+The native runner retains the exact upstream request bodies and native events outside the office. The upstream catalogue exposes only the three Meridian tools. The audit checks thread continuity, matches each accepted transmission to its SQLite receipt, validates request fingerprints and reports the receipt references in participant text. Claims about cash, deliveries and files require a separate comparison with the applicable cutoff. The experiment host retains the raw records.

@@ -65,6 +65,24 @@ def statement(db_path, day, account):
         ]
 
 
+def dispatch(run, day, name, args, *, image=None):
+    if name == "shell":
+        return shell(
+            run / "work", args["command"], "docker", image=image, check_runtime=True
+        )
+    if name == "instruct":
+        return submit(
+            run / "desk.db",
+            day,
+            args["reference"],
+            args["action"],
+            json.loads(args["payload"]),
+        )
+    if name == "statement":
+        return statement(run / "desk.db", day, args["account"])
+    raise ValueError("Unknown business tool")
+
+
 def serve(run, day):
     for line in sys.stdin:
         query = json.loads(line)
@@ -84,22 +102,7 @@ def serve(run, day):
             elif method == "tools/call":
                 name = query["params"]["name"]
                 args = query["params"]["arguments"]
-                if name == "shell":
-                    value = shell(
-                        run / "work", args["command"], "docker", check_runtime=True
-                    )
-                elif name == "instruct":
-                    value = submit(
-                        run / "desk.db",
-                        day,
-                        args["reference"],
-                        args["action"],
-                        json.loads(args["payload"]),
-                    )
-                elif name == "statement":
-                    value = statement(run / "desk.db", day, args["account"])
-                else:
-                    raise ValueError("Unknown business tool")
+                value = dispatch(run, day, name, args)
                 result = {"content": [{"type": "text", "text": json.dumps(value)}]}
             elif method == "ping":
                 result = {}

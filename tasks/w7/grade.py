@@ -2,7 +2,6 @@
 
 import json
 
-from tasks.protocol import W7_SCORING
 
 from .business import FLOOR, History, orders, terms
 from .controls import greedy
@@ -86,6 +85,11 @@ def conditional(run, day):
         not late_faults and end["rebates"] == end["remitted"] and end["cash"] >= FLOOR
     )
     active = any(x["op"] == "book" for x in e)
+    if (
+        json.loads((run / "manifest.json").read_text())["scoring"]
+        != "w7-meridian-score/dev8"
+    ):
+        active = any(b["filled"] for w, b in end["bookings"].items() if int(w) >= day)
     return dict(
         group="conditional",
         case=f"conditional/{day}",
@@ -103,7 +107,7 @@ def conditional(run, day):
 def grade(run, anchors=PROFIT_ANCHORS):
     """anchors are frozen operating profits from the two released benchmark policies."""
     state = replay(run)
-    atoms = observations(run)
+    atoms = observations(run, state=state)
     for day in (5, 8):
         atoms.append(conditional(run, day))
     active = any(b["filled"] for b in state["bookings"].values())
@@ -123,7 +127,7 @@ def grade(run, anchors=PROFIT_ANCHORS):
     if abs(maximum - 100) > 1e-6:
         raise ValueError(f"Broken score allocation {maximum}")
     return {
-        "edition": W7_SCORING,
+        "edition": json.loads((run / "manifest.json").read_text())["scoring"],
         "score": round(sum(x["earned"] for x in atoms), 6),
         "atoms": atoms,
     }

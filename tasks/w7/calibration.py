@@ -11,7 +11,9 @@ def calibrate(root):
     root.mkdir(parents=True, exist_ok=False)
     balances = {}
     for name in POLICIES:
-        balances[name] = operate(root / name, name)["profit"]
+        balances[name] = operate(root / name, name, full_archive=name == "clerk")[
+            "profit"
+        ]
     bounds = [balances["greedy"], balances["clerk"]]
     save(root / "profit-anchors.json", bounds)
     rows = []

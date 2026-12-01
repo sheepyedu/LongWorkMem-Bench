@@ -4,7 +4,7 @@ import hashlib
 import json
 from collections import Counter
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 from tasks.protocol import PUBLIC_SEED, PUBLIC_VARIANT, W7_MATERIAL, W7_SCORING
 from tasks.w1.runstate import freeze, prepare
@@ -19,9 +19,17 @@ MATERIAL = W7_MATERIAL
 
 
 def save(path, doc):
-    temp = path.with_suffix(".new")
-    temp.write_text(json.dumps(doc, indent=2) + "\n")
-    temp.replace(path)
+    with NamedTemporaryFile(
+        dir=path.parent, mode="w", encoding="utf-8", delete=False
+    ) as target:
+        temp = Path(target.name)
+        try:
+            json.dump(doc, target, indent=2)
+            target.write("\n")
+            target.close()
+            temp.replace(path)
+        finally:
+            temp.unlink(missing_ok=True)
 
 
 def files(root):
@@ -97,16 +105,12 @@ def seal(run, day, calls=0):
 
 def replay(run):
     meta = json.loads((run / "manifest.json").read_text())
-    if (meta["status"], meta["material"], [x["day"] for x in meta["turns"]]) != (
-        "complete",
-        MATERIAL,
-        list(DAYS),
-    ):
+    if meta["status"] != "complete" or [x["day"] for x in meta["turns"]] != list(DAYS):
         raise ValueError("Incomplete or incompatible run")
-    if (
-        meta.get("scoring") != W7_SCORING
-        or meta.get("instance") != f"{PUBLIC_SEED}/{PUBLIC_VARIANT}"
-    ):
+    if (meta.get("material"), meta.get("scoring")) not in {
+        (MATERIAL, W7_SCORING),
+        ("w7-meridian-en/dev8", "w7-meridian-score/dev8"),
+    } or meta.get("instance") != f"{PUBLIC_SEED}/{PUBLIC_VARIANT}":
         raise ValueError("Unknown scoring edition or instance")
     with TemporaryDirectory() as temp, database(run / "desk.db") as db:
         h = json.loads(db.execute("SELECT history FROM desk").fetchone()[0])
@@ -143,12 +147,20 @@ def replay(run):
                 res = submit(replica, day, r["ref"], r["action"], json.loads(r["body"]))
                 if encoded(res) != r["result"]:
                     raise ValueError(f"Receipt mismatch at {day}")
-            state = close(replica, day)
             frozen = db.execute("SELECT state FROM cuts WHERE day=?", (day,)).fetchone()
             if (
                 not frozen
-                or encoded(state) != frozen[0]
                 or hashlib.sha256(frozen[0].encode()).hexdigest() != entry["cut"]
             ):
+                raise ValueError(f"State mismatch at {day}")
+            notice_order = ()
+            if day == 5 and meta["material"] == "w7-meridian-en/dev8":
+                notice_order = tuple(
+                    client
+                    for shift, client, reason in json.loads(frozen[0])["violations"]
+                    if shift == 5 and reason == "notice window expired"
+                )
+            state = close(replica, day, legacy_notice_order=notice_order)
+            if encoded(state) != frozen[0]:
                 raise ValueError(f"State mismatch at {day}")
     return state

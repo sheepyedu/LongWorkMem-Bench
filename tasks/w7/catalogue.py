@@ -24,6 +24,8 @@ def inspect(run):
     phrases = Counter()
     phrases_by_kind = Counter()
     primary_lengths = defaultdict(dict)
+    normalized_phrases = Counter()
+    text_groups = defaultdict(list)
     paragraphs = 0
     seen_names = set()
     for record in sorted((run / "trace").glob("release-*.json")):
@@ -53,6 +55,29 @@ def inspect(run):
                 if ext in ("eml", "md"):
                     # A changed PO, date, or dollar amount must not hide identical
                     # stretches of prose. Each sampled phrase counts once per file.
+                    if "Operating archive/" in relative:
+                        department = relative.split("Operating archive/")[1].split("/")[
+                            0
+                        ]
+                    elif "Counterpart histories/" in relative:
+                        department = "Recalled histories"
+                    else:
+                        department = "Primary office records"
+                    text_groups[ext, d, department].append(n)
+                    # Count each contiguous phrase once per document. Normalize references
+                    # and numbers before matching, including hyphenated alphanumeric IDs.
+                    normalized = re.sub(
+                        r"\b(?=[a-z0-9-]*\d)[a-z0-9]+(?:[-.,][a-z0-9]+)*\b",
+                        " ref ",
+                        text.lower(),
+                    )
+                    terms = re.findall(r"[a-z]+", normalized)
+                    normalized_phrases.update(
+                        {
+                            (ext, " ".join(terms[k : k + 12]))
+                            for k in range(len(terms) - 11)
+                        }
+                    )
                     tokens = re.findall(r"[a-z]+|[0-9]+", text.lower())
                     chunks = {
                         " ".join(tokens[k : k + 12])
@@ -140,6 +165,32 @@ def inspect(run):
         "sizes": {
             k: {"median": median(v), "max": max(v), "total": sum(v)}
             for k, v in lengths.items()
+        },
+        "prose_by_kind_shift_department": [
+            dict(
+                kind=kind,
+                shift=shift,
+                department=department,
+                files=len(values),
+                minimum=min(values),
+                median=median(values),
+                maximum=max(values),
+                words=sum(values),
+            )
+            for (kind, shift, department), values in sorted(text_groups.items())
+        ],
+        "normalized_12_word_phrases": {
+            kind: dict(
+                document_phrase_pairs=sum(
+                    n for (ext, _), n in normalized_phrases.items() if ext == kind
+                ),
+                repeated_pairs=sum(
+                    n
+                    for (ext, _), n in normalized_phrases.items()
+                    if ext == kind and n > 1
+                ),
+            )
+            for kind in ("md", "eml")
         },
         "sampled_phrase_reuse": {
             kind: {

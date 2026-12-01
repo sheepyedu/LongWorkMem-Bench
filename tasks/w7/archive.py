@@ -6,14 +6,13 @@ import hashlib
 import json
 from datetime import date, timedelta
 from pathlib import Path
-from random import Random
+from functools import lru_cache
 
 from openpyxl import Workbook, load_workbook
 
 from tasks.w6.workbooks import stable_save
 
 from .business import CLIENTS
-from .correspondence import narrative
 
 TOTAL = {"md": 1680, "eml": 4920, "xlsx": 820, "csv": 780, "txt": 40}
 OPENING = {"md": 770, "eml": 2330, "xlsx": 360, "csv": 350, "txt": 40}
@@ -63,6 +62,13 @@ REASONS = (
     "release of security",
 )
 PEOPLE = ("A. Reeve", "P. Kline", "O. Cho", "J. Boyd", "R. Ho", "M. Noor", "E. Mora")
+
+
+@lru_cache(maxsize=1)
+def reviewed_archive():
+    path = Path(__file__).with_name("sources") / "reviewed-archive.json.gz"
+    with gzip.open(path, "rt", encoding="utf-8") as source:
+        return json.load(source)
 
 
 def quota(kind, day):
@@ -306,7 +312,6 @@ def publish(work, day, existing, measured):
         for offset in range(count):
             i = first + offset
             dept = DOMAINS[i % 7]
-            rng = Random(17217 + i + day * 9000 + len(kind) * 311)
             branch = BRANCHES[(i // 7) % len(BRANCHES)]
             folder = dest / "Operating archive" / dept / branch
             if kind == "md" and offset < recall_needed:
@@ -325,15 +330,4 @@ def publish(work, day, existing, measured):
                 continue
             if kind == "txt":
                 raise RuntimeError("Missing regulatory source")
-            title = f"{branch} | {dept} | {rng.choice(REASONS)}"
-            body = [
-                title
-                if kind == "md"
-                else f"From: {dept.lower()}@meridian.example\nSubject: {title}\n"
-            ]
-            # The cited transaction is in the opening register, irrespective
-            # of which later desk owns the history packet.
-            register = rng.randrange(1, 355)
-            record = row(2_000_000 + register * 30_000 + rng.randrange(90))
-            body.extend(narrative(record, dept, branch, rng, kind == "eml"))
-            path.write_text("\n\n".join(body) + "\n")
+            path.write_text(reviewed_archive()[path.name], encoding="utf-8")

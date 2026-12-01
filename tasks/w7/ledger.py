@@ -415,7 +415,7 @@ def submit(path, day, ref, action, payload):
         return result
 
 
-def close(path, day):
+def close(path, day, *, legacy_notice_order=()):
     with database(path) as db:
         current, h, s = db.execute("SELECT * FROM desk").fetchone()
         require(day == current and 1 <= day <= 12, "Cannot close this shift")
@@ -466,7 +466,14 @@ def close(path, day):
                 "SELECT body FROM receipts WHERE day=5 AND action='serve'"
             )
             served = [json.loads(r[0]) for r in rows]
-            for client in history.affected():
+            affected = sorted(history.affected())
+            if legacy_notice_order:
+                # dev8 appended simultaneous defaults in process-dependent set order.
+                # Only their ordering comes from the verified legacy cut. Eligibility
+                # and amounts are still reconstructed from the original instructions.
+                rank = {client: i for i, client in enumerate(legacy_notice_order)}
+                affected.sort(key=lambda client: rank.get(client, len(rank)))
+            for client in affected:
                 if "SRV-14" not in state["signatures"] or not any(
                     x["client"] == client
                     and x["to"].strip().lower() == notice_address(client)
