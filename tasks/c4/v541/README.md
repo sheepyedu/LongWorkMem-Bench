@@ -18,3 +18,7 @@ python -m tasks.c4.v52.formats /shared/c4/reference /shared/c4/format-controls
 ```
 
 Use fresh host directories for each enrollment. The experiment host holds the evaluator, score, alternate port, reference, credentials and full transcripts outside the submitted application. The public trial records identify each program's material and include receipt hashes for independent replay. [5.4 launch environment and interruption recovery](../v54/) · [C4 trial index](../../../rollout/c4/)
+
+The host replay command supports the sequential and compensated float sums used by Python 3.11 and 3.12. It verifies each weather branch from the browser, then reconstructs the weighted arrival score under both conventions if the signed receipt differs. A replay qualifies only if both numeric encodings follow from those same voyages and the complete receipt reproduces its signed hash. The review directory retains the native calculation in `day-N-native.json` and records both numbers and hashes in `roundoff-N.json`.
+
+For an already published campaign, the host also recomputes all seven group totals using one summation convention across the same eighteen signed port closes. A difference in decimal serialization is recorded in `aggregate-roundoff.json`. The source, browser output, per-weather points, admissions, balances and original grade remain independently checkable.
