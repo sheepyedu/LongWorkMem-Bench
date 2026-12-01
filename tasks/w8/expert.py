@@ -65,7 +65,7 @@ class Clerk:
                 self.refunds[d["entity"]] = usd(d["cents"] / 100)
         from openpyxl import load_workbook
 
-        for path in folder.glob("*.xlsx"):
+        for path in folder.glob("WB-*.xlsx"):
             wb = load_workbook(path, read_only=True, data_only=True)
             for rec in wb["Signed records"].values:
                 if rec[2] == "tool pool warrant":
