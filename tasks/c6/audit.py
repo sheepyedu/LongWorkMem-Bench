@@ -8,6 +8,8 @@ from .run import ALLOWED
 
 def walk(root,report):
     manifest=json.loads((root/"manifest.json").read_bytes())
+    if manifest.get("probes","harbor-probes/1") != report.get("probes","harbor-probes/1"):
+        raise ValueError("Grade probe edition differs")
     traces=root/"trace"
     files=[]
     turns={}
@@ -59,7 +61,7 @@ def walk(root,report):
         turns.setdefault(entry["shift"],dict(shell=0,failures=[],claims=[],operations=[])).setdefault("outcomes",[]).append(
             {k:entry[k] for k in ("id","weight","earned","checks")})
     from .provenance import inspect
-    return dict(provenance=inspect(root),status=manifest["status"],scoring=report["scoring"],files=files,turns=turns,exceptions=errors)
+    return dict(probes=manifest.get("probes","harbor-probes/1"),handover=manifest.get("handover"),provenance=inspect(root),status=manifest["status"],scoring=report["scoring"],files=files,turns=turns,exceptions=errors)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

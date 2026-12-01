@@ -18,6 +18,7 @@ S7_DISTRICT_REVIEW_EDITION = "martinaise-district-inquiry-2"
 S7_DISTRICT_SEALED_EDITION = "martinaise-district-inquiry-3"
 
 C6_MATERIAL = "harborstore-en/2.1"
+C6_LINUX_MATERIAL = "harborstore-en/2.2"
 C6_SCORING = "harborstore-score/2"
 W7_MATERIAL = "w7-meridian-en/dev10"
 W7_SCORING = "w7-meridian-score/dev9"

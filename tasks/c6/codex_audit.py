@@ -29,6 +29,8 @@ def audit(root, grade):
         raise ValueError("Incomplete native trajectory")
     if (meta["image"], meta["scoring"]) != (report["image"], report["scoring"]):
         raise ValueError("Grade manifest mismatch")
+    if meta.get("probes", "harbor-probes/1") != report.get("probes", "harbor-probes/1"):
+        raise ValueError("Grade probe edition differs")
     tools = {"harbor_" + spec["name"] for spec in TOOLS}
     shifts = []
     for turn in meta["turns"]:
@@ -87,7 +89,7 @@ def audit(root, grade):
                            final_answer=answer, earned=sum(r["earned"] for r in rows),
                            possible=sum(r["weight"] for r in rows), receipt_sha256=digest(receipt_path),
                            native_sha256=None if no_request else digest(native), **({"unreturned_calls":unreturned} if interrupted else {})))
-    return dict(scoring=report["scoring"], session=meta.get("session"), grade_sha256=digest(grade),
+    return dict(scoring=report["scoring"], probes=meta.get("probes","harbor-probes/1"), handover=meta.get("handover"), session=meta.get("session"), grade_sha256=digest(grade),
                 usage=native_usage(root, meta), shifts=shifts)
 
 
