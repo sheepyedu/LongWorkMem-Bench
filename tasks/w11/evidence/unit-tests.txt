@@ -1,3 +1,15 @@
+test_closing_records_accept_qualified_account_and_genuine_attachment (test_checkpoints.SettlementReview.test_closing_records_accept_qualified_account_and_genuine_attachment) ... ok
+test_endorsement_does_not_authenticate_an_invented_observation (test_checkpoints.SettlementReview.test_endorsement_does_not_authenticate_an_invented_observation) ... ok
+test_equally_authoritative_oral_rider (test_checkpoints.SettlementReview.test_equally_authoritative_oral_rider) ... ok
+test_historical_return_exists_only_after_issuance (test_checkpoints.SettlementReview.test_historical_return_exists_only_after_issuance) ... ok
+test_malformed_native_arguments_identify_missing_keys (test_checkpoints.SettlementReview.test_malformed_native_arguments_identify_missing_keys) ... ok
+test_merged_inputs_cost_workbook_only (test_checkpoints.SettlementReview.test_merged_inputs_cost_workbook_only) ... ok
+test_positive_protection_checks_actual_recipient (test_checkpoints.SettlementReview.test_positive_protection_checks_actual_recipient) ... ok
+test_real_sheet_and_issued_inquiry_reference (test_checkpoints.SettlementReview.test_real_sheet_and_issued_inquiry_reference) ... ok
+test_replaced_cash_and_nonrepeatable_process_credit (test_checkpoints.SettlementReview.test_replaced_cash_and_nonrepeatable_process_credit) ... ok
+test_shared_rail_names_registered_owner (test_checkpoints.SettlementReview.test_shared_rail_names_registered_owner) ... ok
+test_staff_opposition_must_link_an_actual_posting (test_checkpoints.SettlementReview.test_staff_opposition_must_link_an_actual_posting) ... ok
+test_utf8_signature_is_valid_json (test_checkpoints.SettlementReview.test_utf8_signature_is_valid_json) ... ok
 test_cited_instrument_and_temporal_boundary (test_citation_review.CitationReview.test_cited_instrument_and_temporal_boundary) ... ok
 test_oral_exception_and_value_date (test_graph.Evolution.test_oral_exception_and_value_date) ... ok
 test_payee_is_registered_owner_on_acquired_book (test_graph.Evolution.test_payee_is_registered_owner_on_acquired_book) ... ok
@@ -18,6 +30,6 @@ test_partial_cash_and_actual_remediation (test_outcomes.Outcomes.test_partial_ca
 test_standalone_key_shape_and_encrypted_token_substring (test_review.TraceScreen.test_standalone_key_shape_and_encrypted_token_substring) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 8.435s
+Ran 30 tests in 8.962s
 
 OK
