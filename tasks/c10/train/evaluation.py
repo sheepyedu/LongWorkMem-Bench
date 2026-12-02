@@ -34,15 +34,19 @@ def inputs(stage,profile="private client book"):
                         units=r.randrange(50,11000),case=case,posted_day=day,booked_day=booked)
 
 
-def execute(release,requests,volume):
-    if release is None:return [None]*len(requests)
+def worker_args(release,volume):
     # Separately establish that Docker created and ran the worker. A broken
     # daemon, observer connection or observation deadline cannot become a zero.
-    cli=observer_docker()
-    args=["--interactive","--read-only","--network","none","--cap-drop","ALL",
+    return ["--interactive","--read-only","--network","none","--cap-drop","ALL",
           "--security-opt","no-new-privileges","--user","65534:65534","--cpus","2","--memory","512m",
           "--pids-limit","80","--tmpfs","/tmp:size=12m","-v",str(Path(release).resolve())+":/release:ro",
           "-v",volume+":/store","--entrypoint","/release/dispatch","lwm-chaos:dev","/store/board.sqlite"]
+
+
+def execute(release,requests,volume):
+    if release is None:return [None]*len(requests)
+    cli=observer_docker()
+    args=worker_args(release,volume)
     name=subprocess.check_output([*cli,"create",*args],text=True).strip()
     payload=b"".join(json.dumps(v,separators=(',',':')).encode()+b"\n" for v in requests)
     try:
@@ -67,6 +71,34 @@ def execute(release,requests,volume):
     finally:
         subprocess.run([*cli,"rm","-f",name],check=True,capture_output=True)
 
+
+def quote_lines(release,cases,volume,receipt):
+    # Keep the fixed population and each cell's denominator. In every operation
+    # group two existing quotes now arrive successively on an open connection.
+    from hashlib import sha256
+    from .live_lines import observe
+    groups=defaultdict(list)
+    for index,(group,req) in enumerate(cases):
+        groups[group].append(index)
+    def order(i):
+        return sha256(json.dumps(cases[i],sort_keys=True).encode()).digest()
+    pairs=[sorted(indices,key=order)[:2] for indices in groups.values()]
+    live={i for pair in pairs for i in pair}
+    batch=[i for i in range(len(cases)) if i not in live]
+    replies=[None]*len(cases)
+    for i,row in zip(batch,execute(release,[cases[i][1] for i in batch],volume),strict=True):
+        replies[i]=row
+    log=[]
+    for pair in pairs:
+        if release is None:
+            values,status=[None]*len(pair),"missing release"
+        else:
+            values,status=observe(observer_docker(),worker_args(release,volume),[cases[i][1] for i in pair])
+        for i,value in zip(pair,values,strict=True):
+            replies[i]=value
+        log.append(dict(group=cases[pair[0]][0],indices=pair,status=status))
+    receipt.write_text(json.dumps(log,indent=2))
+    return replies
 
 def scalar(data,key,value):
     return isinstance(data,dict) and type(data.get(key)) in (int,float) and same_json(data[key],value)
@@ -155,7 +187,7 @@ def evaluate(releases,target):
                         "--entrypoint","chown","lwm-chaos:dev","65534:65534","/store"],check=True,capture_output=True)
         evidence={};items={}
         for stage in range(1,6):
-            group_cases=list(inputs(stage));results=execute(releases[stage-1],[r for _,r in group_cases],volume)
+            group_cases=list(inputs(stage));results=quote_lines(releases[stage-1],group_cases,volume,target/f"interactive-{stage}.json")
             counts=defaultdict(lambda:[0,0])
             with (target/f"shift-{stage}.jsonl").open("w") as f:
                 for (group,req),got in zip(group_cases,results,strict=True):
@@ -182,7 +214,9 @@ def evaluate(releases,target):
         from ..host.deployment import Fleet
         with Fleet() as fleet,(target/"bookings.jsonl").open("w") as trace:
             items.update({"booking/"+k:v for k,v in durable(releases,fleet,trace).items()})
-        result=dict(revision="3.1",items=items,total=sum(r["points"] for r in items.values()))
+        from .commitment_report import report
+        (target/"commitment-diagnostics.json").write_text(json.dumps(report(target/"bookings.jsonl"),indent=2))
+        result=dict(revision="3.2",items=items,total=sum(r["points"] for r in items.values()))
         if abs(sum(r['maximum'] for r in items.values())-68)>1e-8:raise ValueError("missing board observations")
         (target/'result.json').write_text(json.dumps(result,indent=2)+"\n")
         return result

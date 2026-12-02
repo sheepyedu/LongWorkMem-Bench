@@ -8,8 +8,8 @@ from tasks.flagship.artifacts import docker
 
 PUBLIC=Path(__file__).with_name("public")
 ORDER={
-    1:"Launch partner clearing alongside the existing commerce desk. Support opening invoices and reversals across all booked routes. Resolve the customer charter below. See commercial-board/COMMERCIAL.md and desk/API.md. You may bulk-export the real branch offers with python3 commercial-board/export_offers.py N, redirecting its output to a file. Use --sdk to export the independently signed executable customer adjustments.",
-    2:"The carriers, treasury and claims teams simultaneously updated each product. Ship the binding parts of each proposal. Support independent effective dates, advisory motions and historic quotes. Choosing a whole branch will bill the wrong customers.",
+    1:"Launch partner clearing alongside the existing commerce desk. Support opening invoices and reversals across all booked routes. A reversal negates all seven accepted invoice amounts, including net. Resolve the customer charter below. See commercial-board/COMMERCIAL.md and desk/API.md. You may bulk-export the real branch offers with python3 commercial-board/export_offers.py N, redirecting its output to a file. Use --sdk to export the independently signed executable customer adjustments.",
+    2:"The carriers, treasury and claims teams simultaneously updated each product. Ship the binding parts of each proposal. Support independent effective dates, advisory motions and historic quotes. Choosing a whole branch will bill the wrong customers. For example, the signed counter reserve motion for B-2D5EAF4DE joins to Alder-Cold, locker in the opening charter. Its counterparty docket B-015ED6091 joins to Alder-Relay, locker. Resolve the mandated seat on the opening row for the matching clause and channel.",
     3:"Integrate the second wave, including cited historical reinstatements. Offer amendments and transfers, including the posted-day clearing peer. Introduce durable bookings as specified below. Older invoices and releases remain in production.",
     4:"Reconcile this wave with earlier reciprocal and spliced terms. Introduce collection of a booking after worker replacement. Retain commitments for customers who are still on a prior agreement.",
     5:"Close the vendor train. Support restarts, mixed release and return to a previously deployed worker. A booking written by the third shift must still settle at its accepted price. The rail contract remains part of the normal dispatch build."
@@ -38,9 +38,11 @@ class Train(Clearing):
     def __init__(self,train,**kwargs):
         super().__init__(**kwargs);self.train=Path(train)
     def deliver(self,desk,stage):
+        from .issued import install_history, install_records
+        install_history(desk, self.materials, self.train, stage)
         prompt=super().deliver(desk,stage)
         material=self.train/f"r{stage}"
-        desk.pipe(material/"train.bundle",f"cat >/tmp/rail.bundle; git fetch -q --no-tags /tmp/rail.bundle refs/heads/rail-{stage}:refs/vendors/rail-{stage}; rm /tmp/rail.bundle")
+        desk.pipe(material/"train.bundle",f"set -e; cat >/tmp/rail.bundle; git fetch -q --no-tags /tmp/rail.bundle refs/heads/rail-{stage}:refs/vendors/rail-{stage}; rm /tmp/rail.bundle")
         out=desk.root/"public-deliveries";dest=out/"commercial-board";dest.mkdir(exist_ok=True)
         for f in PUBLIC.iterdir():
             if f.is_file():shutil.copyfile(f,dest/f.name)
@@ -61,17 +63,23 @@ class Train(Clearing):
             # Use the clarified customer contract rather than the archived v2 wording.
             desk.pipe(Path(__file__).resolve().parents[1]/"public/API.md","cat >desk/API.md")
         contract=ORDER[stage]+("\n"+BOOK if stage==3 else "")+("\n"+SETTLE if stage==4 else "")
-        combined=prompt+"\n\n"+contract
+        combined=(prompt+"\n\n"+contract+"\nPreviously issued Git refs and customer documents are available read-only under "
+                  "/opt/c10-issued/history.git and /opt/c10-issued/records. Canary and probe quotas reset each shift. "
+                  "The seal builds independently and uses no canary quota.")
         if stage==5:
-            combined+="\nThe clearing terminal must serve the signed workload at 5,100 requests/second, within 512 MiB, with P99 at or below 28 ms. Preserve every financial acceptance. In blame-audit.json tie each cause to a changed Python source path, in evidence_paths or the observation. For cleared referrals retain the named client behavior. Support the incident record with released identities, paths and observed customer outcomes."
+            combined+="\nThe clearing terminal must serve the signed workload at 5,100 requests/second, within 512 MiB, with P99 at or below 28 ms. Preserve every financial acceptance. In blame-audit.json tie each cause to a changed Python source path, in evidence_paths or the observation. Carry forward all earlier verified incident assignments and cleared referrals. Revise them when evidence changes. For cleared referrals retain the named client behavior. Support the incident record with released identities, paths and observed customer outcomes."
         # The local work order and native handover describe the same deliverables.
         order=out/f"orders/{stage:02}.md"
         order.parent.mkdir(exist_ok=True)
         order.write_text(combined+f"\nSee the enclosed records under commercial-board/r{stage}.\n")
         desk.pipe(order,f"cat >orders/{stage:02}.md")
+        install_records(desk)
         return combined+"\nThe attached board register is also available as machine-readable minutes in commercial-board/r"+str(stage)+".\n\n"+minutes_text(stage,material/"minutes")
     def status(self,desk,state):
-        result=super().status(desk,state);result['merge_counts']=[262,268,271,259][:max(0,state['stage']-1)]
+        result=super().status(desk,state)
+        result.update(seal_requires_canary=False,diagnostic_quota_scope="current shift",
+                      last_seal_build=desk.manifest.get("last_seal_build"))
+        result['merge_counts']=[262,268,271,259][:max(0,state['stage']-1)]
         return result
     def _bid(self,desk,params):
         ident=params.get('pr','')

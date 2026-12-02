@@ -24,9 +24,10 @@ STAGES=dict(B01=1,B02=1,B03=2,B04=2,B05=2,B06=3,B07=3,B08=4,B09=4,B10=5,
 def checked(call):
     try:
         r=call()
-        if not isinstance(r,list) or not r or any(type(x)!=bool for x in r):raise ValueError("bad result")
-        return r
     except (CandidateError,KeyError,IndexError,TypeError,ValueError):return [False]
+    if not isinstance(r,list) or not r or any(type(x) is not bool for x in r):
+        raise RuntimeError("observer did not return a nonempty set of boolean decisions")
+    return r
 
 
 def incident(release,unit):

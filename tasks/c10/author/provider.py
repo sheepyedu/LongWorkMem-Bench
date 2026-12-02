@@ -4,7 +4,7 @@ from pathlib import Path
 import shlex
 import tempfile
 import subprocess
-from tasks.flagship.artifacts import docker, snapshot,rebuild
+from tasks.flagship.artifacts import docker, snapshot,rebuild, SubmissionError
 from tasks.flagship.ledger import ProtocolError
 from .workshop import open_desk
 from .team.train import git

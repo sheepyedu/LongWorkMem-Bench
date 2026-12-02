@@ -1,5 +1,7 @@
 # C10 · ChaosColleagues
 
+[Final v3.2 release and validation](../../tasks/c10/train/FINAL-NOTES.md). The following entries preserve the editions used for each model run.
+
 [DeepSeek 4.1 Flash with Claude Code on v3.1](commercial-train-31-deepseek/README.md) · **18.3764/100** across five shifts. Includes the full award table, native usage, operator interventions and an independent trace audit.
 
 [Reviewed v3.1 scoring and full-score witness](commercial-train-3/score-audit.md) · 100.00/100 engineering witness; frozen Terra submission replayed at 29.28/100.

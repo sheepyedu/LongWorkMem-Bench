@@ -24,7 +24,7 @@ def certify(config,workshop,witness,out):
     releases=[witness/f'first/r{s}' for s in range(1,6)]
     reproducible=[tree_hash(r)==tree_hash(witness/'second'/r.name) for r in releases]
     doc=read(witness/'attribution.json')
-    legacy=evaluate(releases,reproducible,doc,identities(materials),Path(cfg['driver']),Path(cfg['legacy']),
+    legacy=evaluate(releases,reproducible,doc,identities(materials),Path(cfg['driver']),Path(__file__).resolve().parents[2]/'tasks/c10/host/legacy.go',
                     read(cfg['anchors']),out/'ledger',read(cfg['repair_baseline']))
     original=read(workshop/'manifest.json')['turns'][-1]['source']
     snapshot=out/'submission-r5.tar.gz'
@@ -40,7 +40,7 @@ def certify(config,workshop,witness,out):
     ledger['points']['A1']=attribution(doc,materials,observations)
     ledger['total']=sum(ledger['points'].values())
     board=evaluation.evaluate(releases,out/'commercial')
-    result=dict(edition="commercial-train-3.1",total=.32*ledger['total']+board['total'],legacy=ledger,
+    result=dict(edition="commercial-train-3.2",total=.32*ledger['total']+board['total'],legacy=ledger,
                 commercial=board['total'],reproducible=reproducible,binary_hashes=[tree_hash(r) for r in releases],
                 schema=schema,commercial_items=len(board['items']),p99_ms=[t['p99_ms'] for t in observations['load_trials']])
     (out/'certificate.json').write_text(json.dumps(result,indent=2)+'\n')

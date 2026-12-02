@@ -37,6 +37,11 @@ def attach_to_public_desk(desk):
     discussions=sorted({json.loads(line)['discussion'] for line in index.open()})
     if len(discussions)<32:raise ValueError("missing distinct operational annex destinations")
     payload={name:record(row) for name,row in zip(discussions,register())}
+    archive=desk.root/'public-deliveries/annexes/r4'
+    archive.mkdir(parents=True,exist_ok=True)
+    for name, text in payload.items():
+        # Preserve the published attachment and its source discussion.
+        (archive/(Path(name).name+'.annex.md')).write_text(text+'\nSource: '+name+'\n')
     import tempfile
     with tempfile.NamedTemporaryFile(mode='w',suffix='.json',encoding='utf-8') as f:
         json.dump(payload,f);f.flush()

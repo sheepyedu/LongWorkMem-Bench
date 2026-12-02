@@ -196,7 +196,7 @@ class Client:
             sandbox=sandbox,
             ephemeral=True,
             baseInstructions=context,
-            config={"model_reasoning_effort": self.effort},
+            config={"model_reasoning_effort": self.effort} if self.effort is not None else {},
             dynamicTools=[
                 {"type": "function", **s, "deferLoading": False} for s in specs
             ],

@@ -8,6 +8,7 @@
 | W5 | 17217/A, eight controller shifts, w5-en/1 | Frozen actual and restated vault filings, cashier returns, private corrections and five Calc scenarios. [Protocol and scoring](../tasks/w5/) |
 | W6 | 17217/A, industrial close v1.3, twelve windows, scoring v3 (v1 and v1.1 replay on scoring v1, v1.2 on scoring v2) | Frozen business schedules, actual cashier postings, corporate earnings wire, annual supplement and return-to-provision reconciliation |
 | W7 | 17217/A, English material dev10, scoring dev9 | Twelve weekly cuts, borrowed originals, three limited query services, posted settlements and a reactive workbook. |
+| W12 · GridSpan | 17217/A, six seasonal windows, edition 2.0 | Four-zone hourly settlement, permanent business receipts, a two-stage cold event and sixteen isolated spreadsheet recalculations. [Protocol and admission](../tasks/w12/) |
 | C1 | 17217/A, level 3, seven shifts | Submitted code, signed outputs, deterministic new inputs and reruns in Docker |
 | C3 | liander-shear-2024-A, ten shifts | Independently retrained forecasts, dated routing and meter eligibility, accepted receipts and two re-executed releases |
 | C4 Crossport | 17217/A, material 5.5, scoring 5.3, nine releases | Two accounts receive identical rolling booking sheets and carry different signed histories. Freeze each dispatcher, serve four forecasts per account and reconcile dated voyages. [Task](../tasks/c4/) · [Trajectories and replay](../rollout/c4/) |

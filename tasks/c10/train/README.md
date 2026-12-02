@@ -1,4 +1,4 @@
-# C10 v3.1 · Commercial integration train
+# C10 v3.2 · Commercial integration train
 
 Five English customer shifts share one offline Git workspace and one native model thread. The original Saleor register, its 340 incoming PRs and the 30 legacy scoring items remain in service. Four commercial releases each deliver another 180 authored, executable PRs. In each release three teams branch from the preceding agreement for each of 60 accounts. Each team changes 36 tariff definitions, six executable downstream pricing modules and six boundary-example files. Every team wins some signed clauses and loses others.
 
@@ -18,7 +18,24 @@ The host issues requests to a rebuilt participant release with no network and co
 
 Version 3.1 gives the line protocol and service endpoint equal shares in each invoice cell. Durable operations are observed individually on actual services. The same receipt, a changed receipt, an unknown ticket and a still-live neighboring booking are checked across restart. Financially correct deployments earn the full operating shares at 28 ms P99, 5,100 requests/s and a 512 MiB peak. A1 grounds a quarter of each exact cause assignment in changed source paths and checks exonerated client behavior. The [audit](../../../rollout/c10/commercial-train-3/score-audit.md) records the complete witness and the retrospective assessment of the original Terra submission. Replay the original v3.0 software at commit 85f10336.
 
-## Reproduce
+## Run the frozen edition
+
+Download both archives and SHA256SUMS from the [C10 v3.2 release](https://github.com/sheepyedu/LongWorkMem-Bench/releases/tag/c10-v3.2). Check out that tag. Use Python 3.12+, Git and Docker on a shared filesystem. The measured workers use Linux arm64. The score VM needs four CPU cores. The independent Go partner checker runs inside the pinned image. Each Docker context needs writable build space. The kit contains private host material and remains outside the participant workstation.
+
+```sh
+shasum -a 256 -c SHA256SUMS
+docker load -i c10-3.2-linux-arm64-images.tar.gz
+# If using a separate observer context, load the same archive there too.
+python -m scripts.c10_review.kit install c10-3.2-host.tar.gz "$KIT"
+python -m tasks.c10.train.pilot run "$KIT/freeze.json" "$RUN"
+python -m tasks.c10.train.pilot grade "$KIT/freeze.json" "$RUN"
+```
+
+Set KIT and RUN to fresh absolute paths. The last two commands are for a new Codex trial. Claude Code operators use the [native adapter](../../../scripts/c10_claude/README.md) instead. The installer verifies the kit, checked-out scorer and pinned images. The five orders, reference, workload and weights are fixed across installations. Relocated freeze files carry installation-specific paths.
+
+In each quote group the observer sends two of the existing CLI cases over one open input stream, waiting for the first complete response before sending the second. The batch and persistent cases together cover the original fixed CLI population. HTTP retains its equal share. See the [revision notes and validation](FINAL-NOTES.md) for the distinction between financial correctness and conditional persistence.
+
+## Rebuild from author materials
 
 Start from the installed C10 host materials described in the [workshop guide](../../flagship/README.md). Use its two frozen Linux arm64 Docker images, the C10 development context and a four-core scoring context. Set BASE to the installed C10 freeze configuration, PREVIOUS to the prior archived C10 pilot run with its five releases, LEGACY to the original C10 experiment directory containing final-C10-controls/source-r1.tar.gz through source-r5.tar.gz and accepted-C10-reference/builds and EXP to a new absolute experiment directory. Use Python 3.12+ from the repository root.
 

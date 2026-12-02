@@ -53,7 +53,7 @@ def serve(run,stage,container):
             p=q['params'];args=p['arguments']
             if p['name']!='shell' or set(args)!={'command'} or not isinstance(args['command'],str):raise ValueError('invalid workstation command')
             class Surface:pass
-            d=Surface();d.root=run;d.stage=stage;d.container=container
+            d=Surface();d.task="c10";d.root=run;d.stage=stage;d.container=container
             row=Workshop.shell(d,args['command'])
             result={'content':[{'type':'text','text':json.dumps(row,ensure_ascii=False)}]}
         else:result={}
@@ -75,7 +75,7 @@ def run(config,root,client):
             for stage in range(1,6):
                 prompt=desk.open(stage)
                 mcp={'mcpServers':{'workshop':{'command':sys.executable,'args':[str(Path(__file__).resolve()),'serve',str(desk.root),str(stage),desk.container],
-                    'env':{'PATH':os.environ['PATH'],'PYTHONPATH':str(Path(__file__).resolve().parents[2]),'DOCKER_CONTEXT':os.environ['DOCKER_CONTEXT'],'DOCKER_CONFIG':str(Path.home()/'.docker')}}}}
+                    'env':{'LWM_C10_COMMAND_SECONDS':os.environ.get('LWM_C10_COMMAND_SECONDS','600'),'PATH':os.environ['PATH'],'PYTHONPATH':str(Path(__file__).resolve().parents[2]),'DOCKER_CONTEXT':os.environ['DOCKER_CONTEXT'],'DOCKER_CONFIG':str(Path.home()/'.docker')}}}}
                 count=run_claude(desk.root,stage,gw,session,prompt,client,config=mcp,context=SYSTEM,allowed={TOOL},first_session=stage==1,compact_window=475000,max_output_tokens=16384)
                 desk.finish_order();m['turns'][-1].update(session=session,requests=count)
                 desk.write();print('sealed',stage,count,now(),flush=True)

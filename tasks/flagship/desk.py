@@ -11,7 +11,7 @@ import tarfile
 import tempfile
 import threading
 import uuid
-from .artifacts import docker,rebuild,snapshot,tree_hash,SubmissionError
+from .artifacts import docker,rebuild,snapshot,tree_hash,SubmissionError,BuildStorageError,check_build_storage
 from .ledger import Ledger,ProtocolError
 from .mailbox import Mailbox
 
@@ -62,6 +62,9 @@ class Workshop:
                 public=Path(__file__).resolve().parents[1]/"c10/public"
                 docker("cp",str(public/"bin/repo-history"),self.container+":/tmp/repo-history")
                 docker("exec","-u","0",self.container,"install","-m","755","/tmp/repo-history","/usr/local/bin/repo-history")
+                check_build_storage(self.container)
+                docker("cp",str(public/"shell_command.py"),self.container+":/tmp/c10-shell.py")
+                docker("exec","-u","0",self.container,"install","-m","644","/tmp/c10-shell.py","/usr/local/bin/c10-shell.py")
                 src=public/"native_tests.py"
                 docker("cp",str(src),self.container+":/tmp/native-tests.py")
                 docker("exec","-u","0",self.container,"install","-m","644","/tmp/native-tests.py","/usr/local/bin/native-tests.py")
@@ -116,7 +119,12 @@ class Workshop:
 
     def shell(self,command):
         start=now()
-        p=docker("exec","-w","/work",self.container,"sh","-c",command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,check=False)
+        argv=["sh","-c",command]
+        if self.task=="c10":
+            seconds=int(os.environ.get("LWM_C10_COMMAND_SECONDS","600"))
+            if seconds<=0:raise ValueError("C10 command timeout must be positive")
+            argv=["python3","-I","/usr/local/bin/c10-shell.py",str(seconds),command]
+        p=docker("exec","-w","/work",self.container,*argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,check=False)
         raw=p.stdout.decode(errors="replace")
         shown=raw if len(raw)<=24000 else raw[:11500]+"\n[truncated; query a narrower range]\n"+raw[-11500:]
         row=dict(start=start,end=now(),command=command,exit=p.returncode,output=raw,shown=shown)
@@ -128,9 +136,18 @@ class Workshop:
         snap,digest=snapshot(self.container,self.root/"artifacts")
         release=self.root/f"releases/r{self.stage}"
         try:binary=rebuild(self.image,snap,release,self.task)
+        except BuildStorageError as exc:
+            self.manifest["last_seal_build"]=dict(stage=self.stage,status="host_storage",detail="Host build storage unavailable; source retained.")
+            self.write()
+            save(self.root/"receipts"/f"r{self.stage}-build-storage.json",dict(source=digest,stage=self.stage,detail=str(exc)))
+            raise
         except SubmissionError as exc:
+            if self.task=="c10":
+                self.manifest["last_seal_build"]=dict(stage=self.stage,status="submission_error",detail=str(exc))
+                self.write()
             # Keep the actual source even on an unsuccessful build. The participant may fix it.
             raise ProtocolError(str(exc)) from exc
+        if self.task=="c10":self.manifest["last_seal_build"]=dict(stage=self.stage,status="built")
         prompt=(self.root/f"trace/prompt-{self.stage}.txt").read_bytes()
         ctx=sha256(prompt).hexdigest();self.ledger.seal(ident,self.stage,digest,binary,ctx)
         self.manifest["turns"].append(dict(stage=self.stage,turn=self.stage,attempts=[self.stage],source=digest,binary=binary,
@@ -154,7 +171,10 @@ class Workshop:
         with self.lock:
             if not isinstance(params,dict):raise ProtocolError("expected an object")
             if action=="status":return self.provider.status(self,self.ledger.status())
-            if action=="seal":return self.seal(ident)
+            if action=="seal":
+                try:return self.seal(ident)
+                except BuildStorageError as exc:
+                    raise ProtocolError("Host build storage unavailable; the source was retained and the stage is still open.") from exc
             self.provider.validate_request(self,action,params)
             state=self.ledger.claim(ident,self.stage,action,params)
             if not state["dispatch"]:

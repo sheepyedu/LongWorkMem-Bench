@@ -16,6 +16,20 @@ class SubmissionError(Exception):
     pass
 
 
+class BuildStorageError(RuntimeError):
+    """Host readiness failure. Never convert this to a missing participant binary."""
+
+
+def check_build_storage(container):
+    # This is host scratch-space readiness, outside the participant's budget.
+    raw=docker("exec",container,"python3","-I","-c",
+               "import os; s=os.statvfs('/tmp'); print(s.f_bavail*s.f_frsize,s.f_favail)",
+               stdout=subprocess.PIPE,text=True).stdout
+    free,inodes=map(int,raw.split())
+    if free<512*2**20 or 0<=inodes<4096:
+        raise BuildStorageError(f"Docker scratch storage unavailable: {free} bytes, {inodes} free inodes")
+
+
 def sha(path):
     h=sha256()
     with Path(path).open('rb') as f:
@@ -77,6 +91,7 @@ def rebuild(image,source,destination,task,entry=None):
            "--network","none","--cpus","2","--memory","1536m","--memory-swap","1536m","--pids-limit","96",
            "--entrypoint","sh",image,"-c","sleep 7200",stdout=subprocess.DEVNULL)
     try:
+        if task=="c10":check_build_storage(name)
         with Path(source).open("rb") as f:
             docker("exec","-i",name,"sh","-ec","find /work -mindepth 1 -maxdepth 1 -exec rm -rf {} +; tar xzf - --no-same-owner -C /work",
                    stdin=f,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=180)
@@ -92,7 +107,9 @@ def rebuild(image,source,destination,task,entry=None):
             with log.open('wb') as f:
                 run=docker("exec","-w","/work",name,*command,stdout=f,stderr=subprocess.STDOUT,timeout=600,check=False)
         except subprocess.TimeoutExpired as exc:raise SubmissionError("candidate build exceeded ten minutes") from exc
-        if run.returncode:raise SubmissionError("candidate build failed")
+        if run.returncode:
+            if task=="c10":check_build_storage(name)
+            raise SubmissionError("candidate build failed")
         with tempfile.TemporaryDirectory(dir=dst.parent) as tmp:
             clean=Path(tmp)/"release";clean.mkdir();export(name,clean)
             if not os.access(clean/("dispatch" if task=="c10" else "solve"),os.X_OK):

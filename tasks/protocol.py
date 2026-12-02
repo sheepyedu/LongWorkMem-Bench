@@ -44,3 +44,6 @@ S14_MATERIAL = "pitwall-synthetic-en/1"
 S14_INTERFACE = "pitwall-arm-b/1.1"
 S14_SCORING = "s14-pitwall-score-v2"
 S14_RECEIPTS = "pitwall-window-seals/1.1"
+
+W12_MATERIAL = "gridspan-17217-A/2.0"
+W12_SCORING = "gridspan-score/2.0"

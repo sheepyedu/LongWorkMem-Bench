@@ -7,7 +7,6 @@ import subprocess
 import sys
 import tempfile
 from tasks.flagship.desk import Workshop,now
-from tasks.flagship.artifacts import docker
 from tasks.flagship.ledger import Ledger
 from tasks.c10.host.observation import ProductionDesk
 from tasks.c10.train.pilot import verify
@@ -25,31 +24,7 @@ def resume(config,root,client,old_db):
     trace=root/'trace';session=m['session']
     previous=sorted(trace.glob('api-*.json'));count=len(previous)
     if any(json.loads(f.read_bytes())['turn']>done for f in previous):raise RuntimeError("next turn already sent")
-    class DeliveredTrain(Train):
-        def deliver(self,desk,stage):
-            antecedents=root.parent/'migration/antecedents.bundle'
-            if done==3 and stage==4 and antecedents.exists():
-                desk.pipe(antecedents,"cat >/tmp/antecedents.bundle")
-                helper="""set -eu
-cd /work
-before=$(tar --sort=name --exclude='./.git' -cf - . | sha256sum | cut -d' ' -f1)
-git -c core.hooksPath=/dev/null add --sparse -A
-git diff --cached --quiet || git -c core.hooksPath=/dev/null -c user.name='Inspection developer' -c user.email=developer@example.invalid commit -qm 'Preserve previous shift files'
-tree=$(git write-tree)
-if ! git rev-parse --verify refs/releases/shift-3^{commit} >/dev/null 2>&1; then
-  git fetch -q --no-tags /tmp/antecedents.bundle refs/releases/shift-3:refs/releases/shift-3 refs/vendors/rail-3:refs/vendors/rail-3
-  git -c core.hooksPath=/dev/null -c user.name='Release desk' -c user.email=release@example.invalid merge -q --allow-unrelated-histories --no-edit -s ours refs/releases/shift-3
-fi
-rm /tmp/antecedents.bundle
-after=$(tar --sort=name --exclude='./.git' -cf - . | sha256sum | cut -d' ' -f1)
-test "$before" = "$after"
-test "$tree" = "$(git write-tree)"
-printf '%s\n' "$before" "$after" "$tree"
-"""
-                receipt=docker('exec','-w','/work',desk.container,'sh','-ec',helper,stdout=subprocess.PIPE,stderr=subprocess.PIPE).stdout.decode().splitlines()
-                (root/'receipts/public-lineage-repair.json').write_text(json.dumps(dict(stage=stage,raw_source=m['turns'][done-1]['source'],digest_before=receipt[-3],digest_after=receipt[-2],tree=receipt[-1],restored_refs=['refs/releases/shift-3','refs/vendors/rail-3'])))
-            return super().deliver(desk,stage)
-    provider=DeliveredTrain(cfg['train'],**cfg['clearing']);provider.observations=ProductionDesk(root/'observations')
+    provider=Train(cfg['train'],**cfg['clearing']);provider.observations=ProductionDesk(root/'observations')
     with tempfile.TemporaryDirectory(dir=root.parent) as tmp:
         desk=Workshop('c10',Path(tmp)/'init',cfg['images']['c10'],provider)
         desk.root=root;desk.manifest=m;desk.ledger=Ledger(root/'receipts/ledger.sqlite','c10');desk.stage=done
@@ -65,7 +40,7 @@ printf '%s\n' "$before" "$after" "$tree"
                 for s in range(done+1,6):
                     prompt=desk.open(s)
                     mcp={'mcpServers':{'workshop':{'command':sys.executable,'args':[str(Path(__file__).with_name('participant.py')),'serve',str(root),str(s),desk.container],
-                        'env':{'PATH':os.environ['PATH'],'PYTHONPATH':str(Path(__file__).resolve().parents[2]),'DOCKER_CONTEXT':os.environ['DOCKER_CONTEXT'],'DOCKER_CONFIG':str(Path.home()/'.docker')}}}}
+                        'env':{'LWM_C10_COMMAND_SECONDS':os.environ.get('LWM_C10_COMMAND_SECONDS','600'),'PATH':os.environ['PATH'],'PYTHONPATH':str(Path(__file__).resolve().parents[2]),'DOCKER_CONTEXT':os.environ['DOCKER_CONTEXT'],'DOCKER_CONFIG':str(Path.home()/'.docker')}}}}
                     calls=run_claude(root,s,gw,session,prompt,client,config=mcp,context=SYSTEM,allowed={TOOL},first_session=False,compact_window=475000,max_output_tokens=16384)
                     desk.finish_order();m['turns'][-1].update(session=session,requests=calls);desk.write();print('sealed',s,calls,now(),flush=True)
                 for f in (client/'config/projects').rglob('*.jsonl'):
