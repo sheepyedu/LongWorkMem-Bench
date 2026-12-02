@@ -32,5 +32,6 @@
 | [S11](s11/) | Archived · Seventh Dawn — Vested Liens. DeepSeek 4.1 Flash / Claude Code, 7/100 over 85 windows. [Trajectory and replay](s11/#replay) |
 | [S10](s10/) | [Apex Draft 3.2 scripted calibration and run instructions](s10/). |
 | [S12](s12/) | The Nameless Law, 24 sittings. Two complete campaigns, 404 Terra and 887 DeepSeek tool receipts, with archived observations and v4 offline scores. |
+| [S13](s13/) | Alpha Desk. Two complete 90-window Codex/Terra campaigns, with per-window hashes, receipt counts, usage and independently replayed final scores. |
 
 See each task directory for the evidence bundle and replay instructions.
