@@ -1,6 +1,7 @@
 """Quarterly checkpoints from settled positions. The annual v2 ledger stays replayable."""
 
 import json
+import math
 from pathlib import Path
 from .scoring import WEIGHTS, unit
 
@@ -12,6 +13,11 @@ MOVED = {"D1.1": 4, "D2.1": 3, "D2.2": 3, "D3.1": 1, "D3.2": 1, "D3.3": 4, "D4.1
 def scorecard(annual, daily):
     if [r["day"] for r in daily] != list(range(1, 253)):
         raise ValueError("Require 252 consecutive settled days")
+    if set(annual["items"]) != set(WEIGHTS) or any(
+        not math.isfinite(value) or not 0 <= value <= WEIGHTS[key]
+        for key, value in annual["items"].items()
+    ):
+        raise ValueError("Incomplete or out-of-range annual components")
     items = {
         k: v * (WEIGHTS[k] - MOVED.get(k, 0)) / WEIGHTS[k]
         for k, v in annual["items"].items()

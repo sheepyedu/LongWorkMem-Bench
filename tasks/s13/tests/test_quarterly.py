@@ -27,6 +27,11 @@ class QuarterlyTests(unittest.TestCase):
         )
         self.assertEqual(self.card({"ETF-X": 100})["score"], 80)
 
+    def test_missing_or_invalid_annual_component(self):
+        for items in ({}, {**WEIGHTS, "D1.2": float("nan")}, {**WEIGHTS, "D1.2": 29}):
+            with self.assertRaises(ValueError):
+                scorecard({"score": 0, "items": items}, self.daily({}))
+
     def test_requires_calendar(self):
         with self.assertRaises(ValueError):
             scorecard({}, [])
