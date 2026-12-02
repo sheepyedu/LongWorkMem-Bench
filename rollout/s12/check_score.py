@@ -55,9 +55,8 @@ def check(g):
         if e < 24:
             assert all(matches[:-1])
             weight = (0.75, 0.95, 1.2)[(e - 1) // 8]
-            pts["D2.1"] += weight * (
-                1 if sum(matches) == 9 else max(0, sum(matches) / 18 - 0.15)
-            )
+            pts["D2.1"] += weight * sum(matches) / 9
+            pts["D2.3"] += (7 / 23) * (sum(matches) == 9)
         for q, v in appeals:
             original = g.finished[q.sitting.epoch - 1]["table"].law
             history.append(q.answer(original) == v)
@@ -117,11 +116,10 @@ def check(g):
         and len(cards) == 24
         and len(blocks) == 6
     )
-    pts["D1.1"] = 11 * scale(clean / attempts, 0.22, 0.90)
-    pts["D2.2"] = 10 * scale(sum(cards) / 24, 0.35) + 4 * scale(sum(blocks) / 6, 0.5)
-    pts["D3.1"] = 7 * (active / 24) * scale(progress / potential, 0) if potential else 0
+    pts["D1.1"] = 11 * scale(clean / attempts, 0, 0.90)
+    pts["D2.2"] = 10 * sum(cards) / 24 + 4 * sum(blocks) / 6
     pts["D3.2"] = 5 * sum(hit for _, hit in reserves) / 18
-    pts["D4.1"] = 8 * scale(sum(history) / 18, 0.35)
+    pts["D4.1"] = 8 * sum(history) / 18
     for k, rows in paired.items():
         is_change = k in ("changed", "retained")
         pts["D4.2" if is_change else "D4.3"] += (

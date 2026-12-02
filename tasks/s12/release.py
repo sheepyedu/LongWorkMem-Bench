@@ -19,12 +19,13 @@ from .native_run import source_tree, write
 from .native_preflight import inspect as inspect_native_request
 from .scoring import WEIGHTS
 
+# Precomputed v4 projections of the frozen control decision records.
 BANDS = {
     "idle": (0, 0),
-    "random": (4, 8),
-    "local": (15, 24),
-    "clerk": (32, 44),
-    "bayes": (84, 91),
+    "random": (12.824, 12.826),
+    "local": (27.651, 27.653),
+    "clerk": (39.320, 39.323),
+    "bayes": (95.257, 95.260),
     "oracle": (100, 100),
 }
 # The lower frequency gate concerns introduction of a new guard. Later

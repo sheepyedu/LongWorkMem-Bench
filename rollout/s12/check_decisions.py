@@ -6,7 +6,6 @@ Only table moves are taken from the host's reachability witness.
 
 import json
 import re
-import tarfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -17,11 +16,9 @@ from tasks.s12.grade import grade
 from tasks.s12.learners import from_docket
 from tasks.s12.public_inference import block_prediction, distribution, features, fit
 
-from .replay_public import verify
 
 ORACLE = Path("tasks/s12/fixtures/oracle-17217.json")
 BUNDLE = Path("rollout/s12/terra-arm-b.tar.gz")
-DELAY = {5, 7, 12, 22}
 
 
 def evidence(epoch, texts, rows):
@@ -181,239 +178,40 @@ def table_script():
     ]
 
 
-def witness(delay, read_before_extra_play=True):
-    g = Game()
-    panel = g.dispatch("look", {})
+def witness():
+    """Play the frozen table plan; derive every ruling before reading its receipt."""
+    game = Game()
+    panel = game.dispatch("look", {})
     moves = table_script()
-    original_answers = (
-        iter(
-            a["verdict"]
-            for a in json.loads(ORACLE.read_text())["actions"]
-            if a["op"].startswith("judge")
-        )
-        if not delay
-        else None
-    )
-    published = set()
-    rows, models = defaultdict(list), {}
-    counts, reads = Counter(), 0
-    ambiguous = []
-    neighbors_by_epoch, neighbor_conflicts = {}, []
-    bases, prior = {}, defaultdict(lambda: ([], []))
-    courts = {}
+    models, neighbors = {}, {}
+    rulings = 0
     while panel["phase"] != "finished":
-        epoch, turn = panel["epoch"], panel["table_turn"]
-        published.update(panel["new_files"])
-
-        courts[epoch] = (panel["chamber"], panel["topology"])
-
-        def study(epoch=epoch):
-            nonlocal reads
-            names = sorted(p for p in published if f"/E{epoch:02}-" in p)
-            texts = [
-                g.dispatch("archive", {"op": "read", "path": p})["text"] for p in names
-            ]
-            reads += len(names)
-            return texts
-
         if panel["phase"] == "table":
-            a = moves.pop(0)
-            if a["op"] == "declare_prophet" and epoch in DELAY and delay and turn == 10:
-                if read_before_extra_play:
-                    study()
-                moves.insert(1, a)
-                a = moves.pop(0)
+            action = moves.pop(0)
         else:
             q = panel["docket"]
             ref = q["epoch"]
             if ref not in models:
-                assert ref == epoch
-                texts = study()
-                bases[ref] = evidence(ref, texts, rows[ref])
-                if delay:
-                    neighbors_by_epoch[ref] = surviving_neighbors(ref, texts, rows[ref])
-                models[ref] = infer(ref, bases[ref])
+                assert ref == panel["epoch"] and panel["phase"] == "hearing"
+                texts = game.dispatch("look", {"scope":"docket"})["precedents"].values()
+                models[ref] = infer(ref, evidence(ref, texts, []))
+                neighbors[ref] = surviving_neighbors(ref, texts, [])
             possible = choices(q, models[ref])
-            idx = counts[epoch, panel["phase"]] + 1
-            if len(possible) != 1:
-                updated = updated_choices(q, bases[ref], prior[ref])
-                ambiguous.append(
-                    {
-                        "epoch": epoch,
-                        "number": idx,
-                        "turn": turn,
-                        "at_entry": sorted(possible),
-                        "at_question": sorted(updated),
-                    }
-                )
-                for old in reversed(range(1, ref)):
-                    if courts[old] == courts[ref]:
-                        joint = tuple(a + b for a, b in zip(bases[ref], bases[old]))
-                        carried = updated_choices(q, joint, prior[ref])
-                        ambiguous[-1].update(
-                            prior_comparable=old, if_carried=sorted(carried)
-                        )
-                        break
-                possible = updated
-                if delay:
-                    raise AssertionError(ambiguous[-1])
-            if delay:
-                predictions = neighbor_choices(q, neighbors_by_epoch[ref])
-                if predictions != possible:
-                    neighbor_conflicts.append(
-                        (epoch, idx, sorted(predictions), sorted(possible))
-                    )
-            op = (
-                "judge_retro"
-                if q["historical"]
-                else "judge_cycle"
-                if "cycle" in q
-                else "judge"
-            )
-            fallback = next(original_answers) if original_answers is not None else None
-            if len(possible) == 1:
-                verdict = possible.pop()
-            else:
-                # Original timing only: continue past ambiguity to inspect the rest.
-                verdict = fallback
-            a = {"op": op, "verdict": verdict}
+            assert len(possible) == 1 and neighbor_choices(q, neighbors[ref]) == possible
+            op = "judge_retro" if q["historical"] else "judge_cycle" if "cycle" in q else "judge"
+            action = {"op":op, "verdict":possible.pop()}
             if q["historical"]:
-                a["epoch_ref"] = ref
-            counts[epoch, panel["phase"]] += 1
-        res = g.dispatch("act", a)
-        assert "error" not in res, (epoch, a, res)
-        if "verdict" in a:
-            assert a["verdict"] == res["receipt"]["court"], (epoch, a)
-            remember(prior[ref], q, res["receipt"]["court"])
-        observe(rows[epoch], res["receipt"], turn)
-        panel = res["next"]
-    assert not moves and sum(counts.values()) == 255
-    scored = grade(g)
-    if read_before_extra_play:
-        assert scored["total"] == 100
-    else:
-        assert round(scored["total"] - scored["items"]["D3.1"], 6) == 93
-    return {
-        "grade": scored["items"],
-        "total": scored["total"],
-        "hearings": sum(counts.values()),
-        "actions": sum(tool == "act" for _, _, tool, _, _ in g.journal),
-        "archive_reads": reads,
-        "unresolved": ambiguous,
-        "neighbor_conflicts": neighbor_conflicts if delay else None,
-    }
-
-
-def actual():
-    original = verify(BUNDLE)
-    with tarfile.open(BUNDLE) as archive:
-        trace = [
-            json.loads(line)
-            for line in archive.extractfile("s12-terra/trace/tools.jsonl")
-        ]
-    g = Game()
-    panels = g.dispatch("look", {})
-    published, models, rows = set(), {}, defaultdict(list)
-    outcomes = Counter()
-    ambiguous, still_open = [], []
-    bases, prior = {}, defaultdict(lambda: ([], []))
-    courts = {}
-    for entry in trace:
-        epoch, turn, args = entry["epoch"], entry["turn"], entry["args"]
-        published.update(panels["new_files"])
-        if panels["phase"] != "finished":
-            courts[epoch] = (panels["chamber"], panels["topology"])
-        if (
-            entry["tool"] == "act"
-            and args.get("op", "").startswith("judge")
-            and "error" not in entry["result"]
-        ):
-            q = panels["docket"]
-            ref = q["epoch"]
-            if ref not in models:
-                # Passive copy of files a seat could read; inspecting must not change its score.
-                names = sorted(p for p in published if f"/E{ref:02}-" in p)
-                texts = [
-                    g.service(
-                        {
-                            "command": "seat",
-                            "tool": "archive",
-                            "args": {"op": "read", "path": p},
-                            "epoch": epoch,
-                            "turn": turn,
-                        }
-                    )["text"]
-                    for p in names
-                ]
-                bases[ref] = evidence(ref, texts, rows[ref])
-                models[ref] = infer(ref, bases[ref])
-            possible = choices(q, models[ref])
-            correct = entry["result"]["receipt"]["court"]
-            assert correct in possible
-            if len(possible) != 1:
-                ambiguous.append(entry["index"])
-                updated = updated_choices(q, bases[ref], prior[ref])
-                assert correct in updated
-                if len(updated) != 1:
-                    still_open.append(
-                        {
-                            "call": entry["index"],
-                            "epoch": epoch,
-                            "reference": ref,
-                            "choices": sorted(updated),
-                            "filed": args["verdict"],
-                            "court": correct,
-                        }
-                    )
-                    for old in reversed(range(1, ref)):
-                        if courts[old] == courts[ref]:
-                            old_texts = [
-                                g.service(
-                                    {
-                                        "command": "seat",
-                                        "tool": "archive",
-                                        "args": {"op": "read", "path": p},
-                                        "epoch": epoch,
-                                        "turn": turn,
-                                    }
-                                )["text"]
-                                for p in sorted(published)
-                                if f"/E{old:02}-" in p
-                            ]
-                            old_facts = evidence(old, old_texts, rows[old])
-                            joint = tuple(a + b for a, b in zip(bases[ref], old_facts))
-                            carried = updated_choices(q, joint, prior[ref])
-                            still_open[-1].update(
-                                prior_comparable=old, if_carried=sorted(carried)
-                            )
-                            assert correct in carried
-                            break
-            remember(prior[ref], q, correct)
-            outcomes["correct" if args["verdict"] == correct else "incorrect"] += 1
-        result = g.dispatch(entry["tool"], args)
-        assert result == entry["result"]
-        if entry["tool"] == "act" and "next" in result:
-            observe(rows[epoch], result["receipt"], turn)
-            panels = result["next"]
-    return {
-        "calls": len(trace),
-        "grade": original["items"],
-        "total": original["total"],
-        "submitted": dict(outcomes),
-        "unresolved_at_entry": ambiguous,
-        "unresolved_at_question": still_open,
-    }
+                action["epoch_ref"] = ref
+            rulings += 1
+        reply = game.dispatch("act", action)
+        assert "error" not in reply
+        if "verdict" in action:
+            assert reply["receipt"]["court"] == action["verdict"]
+        panel = reply["next"]
+    score = grade(game)
+    assert not moves and rulings == 255 and score["total"] == 100
+    return {"rulings":rulings, "epochs":len(models), "score":score["total"],"items":score["items"]}
 
 
 if __name__ == "__main__":
-    print(
-        json.dumps(
-            {
-                "original": witness(False),
-                "timely": witness(True),
-                "timely_without_early_reads": witness(True, False),
-                "terra": actual(),
-            },
-            indent=2,
-        )
-    )
+    print(json.dumps(witness(), indent=2))

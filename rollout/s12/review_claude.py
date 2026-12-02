@@ -39,7 +39,9 @@ def audit(root):
         raise ValueError("Incomplete or unexpected campaign")
     trace = root / "trace"
     journal = [json.loads(x) for x in (trace / "tools.jsonl").read_bytes().splitlines()]
-    game = Game(meta["seed"])
+    archived = load(root / "grade.json")
+    historical = archived["version"] == "s12-namelesslaw-v3"
+    game = Game(meta["seed"], replay_v3=historical)
     assignments = (
         {t["first_call"]: t["epoch"] for t in meta["turns"]}
         if meta.get("epoch_boundary")
@@ -56,7 +58,8 @@ def audit(root):
         assert game.dispatch(row["tool"], row["args"]) == row["result"], i
     assert game.phase == "finished" and len(game.finished) == 24
     score = grade(game)
-    assert json.loads(json.dumps(score)) == load(root / "grade.json")
+    if not historical:
+        assert json.loads(json.dumps(score)) == archived
     assert check(game)["components"] == score["items"]
     public = public_content(game)
     assert public["passed"], public
@@ -188,7 +191,7 @@ def audit(root):
     return dict(
         score=score["total"],
         items=score["items"],
-        outcomes_out_of_93=round(score["total"] - score["items"]["D3.1"], 6),
+        regular_certificates=score["regular_certificates"],
         regular_applied=applied,
         regular_skipped=23 - len(applied),
         correct_history=score["historical_hits"],

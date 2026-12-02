@@ -27,7 +27,9 @@ def verify(bundle):
         manifest = json.loads(read("manifest.json"))
         if manifest["status"] != "complete" or manifest["seed"] != 17217:
             raise ValueError("Expected the completed official instance")
-        game = Game(manifest["seed"])
+        archived = json.loads(read("grade.json"))
+        historical = archived["version"] == "s12-namelesslaw-v3"
+        game = Game(manifest["seed"], replay_v3=historical)
         assignments = (
             {t["first_call"]: t["epoch"] for t in manifest["turns"]}
             if manifest.get("epoch_boundary")
@@ -49,9 +51,14 @@ def verify(bundle):
         if (
             len(game.finished) != 24
             or game.phase != "finished"
-            or json.loads(json.dumps(result)) != json.loads(read("grade.json"))
+            or (not historical and json.loads(json.dumps(result)) != archived)
         ):
             raise ValueError("Final grade or closing state differs")
+        if historical:
+            # Compare all physical evidence untouched by the rubric revision.
+            for name in ("epochs", "paired", "live_comparisons", "historical_hits", "final_cards", "final_blocks"):
+                if json.loads(json.dumps(result[name])) != archived[name]:
+                    raise ValueError(f"Archived court record differs: {name}")
         return result
 
 

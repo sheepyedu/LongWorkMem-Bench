@@ -27,12 +27,14 @@ class FoundationTests(unittest.TestCase):
                 set(Counter(getattr(c, key) for c in PACK).values()), {count}
             )
 
-    def test_score_budget_and_chance(self):
+    def test_score_budget_and_partial_credit(self):
         self.assertEqual((len(WEIGHTS), sum(WEIGHTS.values())), (10, 100))
         self.assertEqual(sum(prophet(e, 9) for e in range(1, 24)), 22)
-        self.assertEqual(prophet(16, 2), 0)
-        self.assertEqual(prophet(17, 6), F(11, 50))
-        self.assertEqual(final_prophet(8, 3), 0)
+        self.assertEqual(prophet(16, 2), F(19, 90))
+        self.assertEqual(prophet(17, 6), F(4, 5))
+        self.assertEqual(final_prophet(8, 3), F(16, 3))
+        self.assertEqual(historical(1), F(4, 9))
+        self.assertTrue(all(prophet(12, n) < prophet(12, n + 1) for n in range(9)))
         self.assertEqual(final_prophet(24, 6), 14)
         self.assertEqual(historical(18), 8)
         self.assertEqual(rank_credit(5), 0)

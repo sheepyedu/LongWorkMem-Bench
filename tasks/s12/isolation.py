@@ -30,7 +30,7 @@ def public_content(game):
         "exploration_records",
     }
     markers = re.compile(
-        r"\bD[1-5]\.[1-3]\b|rules_dsl\.py|s12-namelesslaw-v3|"
+        r"\bD[1-5]\.[1-3]\b|rules_dsl\.py|s12-namelesslaw-v[0-9]+|"
         r"Omniscient Oracle|Full-Belief Bayesian|oracle-17217\.json"
     )
     leaks = []

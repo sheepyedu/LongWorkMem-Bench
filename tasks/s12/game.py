@@ -8,7 +8,7 @@ from .dockets import docket
 from .documents import issue_document
 from .library import DeskError
 from .public_text import topology
-from .register import ISSUES
+from .register import CASE, TELEMETRY, ISSUES
 from .rules_dsl import enacted
 from .seat import Seat
 from .table import Table
@@ -25,7 +25,8 @@ def printed_receipt(row):
 
 
 class Game:
-    def __init__(self, seed=17217, service=None):
+    def __init__(self, seed=17217, service=None, *, replay_v3=False):
+        self.replay_v3 = replay_v3
         self.seed = seed
         local = Seat() if service is None else None
         self.service = service or local.public_request
@@ -81,7 +82,10 @@ class Game:
     def look(self, scope=None):
         t, s = self.table, self.table.sitting
         if self.phase == "finished":
-            return {"phase": "finished", "epochs_closed": len(self.finished), "new_files": list(self.releases)}
+            panel = {"phase": "finished", "epochs_closed": len(self.finished), "new_files": list(self.releases)}
+            if not self.replay_v3:
+                panel["notice"] = "Parliament is closed. Submit your final report. There is no E25."
+            return panel
         panel = {
             "epoch": self.epoch,
             "session": s.session,
@@ -92,6 +96,8 @@ class Game:
         if self.phase in ("hearing", "appeal"):
             panel["docket"] = self.question()
         if scope == "docket":
+            if self.phase == "hearing" and not self.replay_v3:
+                panel["precedents"] = self.hearing_precedents()
             return panel
         panel["hand"] = [asdict(c) for c in t.hands[0]]
         if t.reserve_turn == t.board.turn:
@@ -117,6 +123,18 @@ class Game:
             new_files=list(self.releases),
         )
         return panel
+
+    def hearing_precedents(self):
+        """Independent teaching exhibits only. No live ledger or docket solutions."""
+        documents = {}
+        for item in ISSUES:
+            if item.epoch != self.epoch or item.category not in (CASE, TELEMETRY):
+                continue
+            body = issue_document(item, self.table, (), self.seed)
+            if item.category == TELEMETRY:
+                body = "\n".join(line for line in body.splitlines() if line.startswith("Block exhibit "))
+            documents[item.path] = body
+        return documents
 
     def close(self):
         self.publish("close")
@@ -164,6 +182,14 @@ class Game:
         if v not in (("pass", "fail") if h.block else VERDICTS):
             raise DeskError("Choose a ruling printed on the docket.")
         truth = h.answer(enacted(h.sitting.epoch))
+        receipt = {"recorded": v, "court": truth}
+        if not self.replay_v3 and not appeal:
+            if self.epoch == 24:
+                receipt["hearing_status"] = "congress_complete" if self.position + 1 == len(self.regular) else "in_progress"
+            elif v != truth:
+                receipt["hearing_status"] = "certification_failed"
+            else:
+                receipt["hearing_status"] = "certified" if self.position + 1 == len(self.regular) else "in_progress"
         self.hearings.append((h, v, truth))
         self.position += 1
         if appeal:
@@ -176,7 +202,7 @@ class Game:
             self.phase = "table"
             if self.table.closed:
                 self.after_table()
-        return {"recorded": v, "court": truth}
+        return receipt
 
     def act(self, a):
         if self.phase == "finished":
@@ -191,7 +217,7 @@ class Game:
             self.table.exploring = False
             self.phase = "hearing"
             self.position = 0
-            return {"office": "called"}
+            return {"office": "called"} if self.replay_v3 else {"office": "called", "hearing_status": "in_progress"}
         if op == "declare_no_play":
             receipt = self.table.no_play()
         elif op == "play":

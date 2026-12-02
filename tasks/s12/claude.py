@@ -15,6 +15,7 @@ from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
 from .game import Game
 from .grade import grade
+from .scoring import VERSION
 from .native_run import BRIEF, gates, write
 from .public_text import attend
 from .public_tools import TOOLS
@@ -28,6 +29,7 @@ PRIVATE = (
     "oracle-17217",
     "D1.1",
     "D2.1",
+    "D2.3",
     "D3.1",
     "D4.1",
     "D5.1",
@@ -35,7 +37,7 @@ PRIVATE = (
     "exploration_records",
     "historical_hits",
     "experiment_ceiling",
-    "s12-namelesslaw-v3",
+    "s12-namelesslaw-v",
 )
 
 
@@ -93,6 +95,7 @@ def run(dest, provider_cmd):
         seed=17217,
         model=MODEL,
         harness="claude-code",
+        edition=VERSION,
         epoch_boundary=True,
         cli=subprocess.check_output(["claude", "--version"], text=True).strip(),
         session=sid,

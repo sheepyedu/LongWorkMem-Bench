@@ -50,8 +50,7 @@ def grade(game):
             if q.slice:
                 paired[q.slice][1] += 1
     all_success = all_attempts = 0
-    experiment_surplus = experiment_ceiling = 0.0
-    participating_epochs = 0
+    certifications = 0
     live_pairs = []
     for end in game.finished:
         t = end["table"]
@@ -115,10 +114,7 @@ def grade(game):
         if e < 24:
             components["D2.1"] += prophet(e, prefix)
         g = t.exploration
-        participating_epochs += t.exploratory_plays > 0
-        for actual, base, best in g:
-            experiment_surplus += actual - base
-            experiment_ceiling += best - base
+        certifications += e < 24 and prefix == 9
         components["D3.2"] += F(5, 18) * sum(x["correct"] for x in t.checkpoints)
         if own:
             components["D5.1"] += F(8, 24) * rank_credit(t.ranks()[0])
@@ -137,16 +133,11 @@ def grade(game):
         )
     components["D1.1"] = (
         11
-        * normalized(fraction(all_success, all_attempts), F(22, 100), F(9, 10))
+        * normalized(fraction(all_success, all_attempts), 0, F(9, 10))
         * F(len(game.finished), 24)
     )
     components["D2.2"] = final_prophet(final_cards, final_cycles)
-    if experiment_ceiling:
-        components["D3.1"] = (
-            7
-            * F(participating_epochs, 24)
-            * normalized(F(str(experiment_surplus / experiment_ceiling)), 0)
-        )
+    components["D2.3"] = 7 * fraction(certifications, 23)
     components["D4.1"] = historical(historical_hits)
     for label, max_points in (
         ("changed", 4),
@@ -167,6 +158,7 @@ def grade(game):
         "epochs": detail,
         "paired": paired,
         "live_comparisons": live_pairs,
+        "regular_certificates": certifications,
         "historical_hits": historical_hits,
         "final_cards": final_cards,
         "final_blocks": final_cycles,

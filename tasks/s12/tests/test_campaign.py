@@ -98,6 +98,22 @@ class CampaignTests(unittest.TestCase):
         game.assigned_epoch = 2
         self.assertIn("receipt", game.dispatch("act", attempt))
 
+    def test_hearing_status_and_final_notice(self):
+        game = Game()
+        first = game.dispatch("act", {"op": "declare_prophet"})
+        self.assertEqual(first["receipt"]["hearing_status"], "in_progress")
+        evidence = game.dispatch("look", {"scope":"docket"})["precedents"]
+        self.assertTrue(evidence)
+        self.assertEqual(evidence, game.dispatch("look", {"scope":"docket"})["precedents"])
+        ruling = game.regular[0].answer(game.table.law)
+        wrong = "accept" if ruling != "accept" else "reject_card"
+        self.assertEqual(game.dispatch("act", {"op":"judge","verdict":wrong})["receipt"]["hearing_status"], "certification_failed")
+        statuses = [r["receipt"].get("hearing_status") for _,_,tool,_,r in self.g.journal
+                    if tool=="act" and isinstance(r.get("receipt"),dict)]
+        self.assertEqual(statuses.count("certified"), 23)
+        self.assertEqual(statuses.count("congress_complete"), 1)
+        self.assertIn("no E25", self.g.look()["notice"])
+
     def test_archive_contract(self):
         d = self.g.service.__self__.archive.documents
         self.assertEqual(len(d), 480)

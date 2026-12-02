@@ -6,35 +6,34 @@ import json
 import re
 from .bayesian_seat import depositions
 from .cards import BY_ID, VERDICTS
-from .controls import campaign
-from .game import sealed_docket
+from .game import Game, sealed_docket
 from .learners import from_docket
 from .public_inference import features, fit, distribution, block_prediction
 from .rules_dsl import enacted
-from .register import ISSUES
 
 
 def read_evidence(seed):
-    game, _ = campaign("random", seed)
+    game = Game(seed)
     records = defaultdict(list)
     blocks = defaultdict(list)
-    timely = {item.path for item in ISSUES if item.when != "close"}
-    for path, body in game.service.__self__.archive.documents.items():
-        if path not in timely:
-            continue
-        ep = int(path.split("/")[-1][1:3])
-        for group in depositions(body):
-            fs, bs = features(ep, group)
-            if group[-1].get("counterfactual"):
-                fs, bs = fs[-1:], []
-            records[ep] += fs
-            blocks[ep] += bs
-        for ids, verdict in re.findall(
-            r"^Block exhibit (C[0-9,C]+) \| (pass|fail)$", body, re.M
-        ):
-            blocks[ep].append(
-                (tuple(BY_ID[k] for k in ids.split(",")), verdict == "pass")
-            )
+    for ep in range(1, 25):
+        if ep != 1:
+            game.open_epoch(ep)
+        game.dispatch("act", {"op": "declare_prophet"})
+        packet = game.dispatch("look", {"scope": "docket"})["precedents"]
+        for body in packet.values():
+            for group in depositions(body):
+                fs, bs = features(ep, group)
+                if group[-1].get("counterfactual"):
+                    fs, bs = fs[-1:], []
+                records[ep] += fs
+                blocks[ep] += bs
+            for ids, verdict in re.findall(
+                r"^Block exhibit (C[0-9,C]+) \| (pass|fail)$", body, re.M
+            ):
+                blocks[ep].append(
+                    (tuple(BY_ID[k] for k in ids.split(",")), verdict == "pass")
+                )
     return records, blocks
 
 

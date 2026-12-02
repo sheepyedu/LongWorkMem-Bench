@@ -19,7 +19,8 @@ from .check_decisions import (
 
 
 def inspect(root):
-    game = Game()
+    historical = json.loads((root / "grade.json").read_text())["version"] == "s12-namelesslaw-v3"
+    game = Game(replay_v3=historical)
     meta = json.loads((root / "manifest.json").read_text())
     turns = {t["first_call"]: t["epoch"] for t in meta["turns"]}
     shown, models, prior = set(), {}, defaultdict(lambda: ([], []))
@@ -50,6 +51,8 @@ def inspect(root):
                     )["text"]
                     for p in names
                 ]
+                if not historical and ref == epoch and panel["phase"] == "hearing":
+                    texts.extend(game.hearing_precedents().values())
                 ev = evidence(ref, texts, logs[ref])
                 models[cache] = ev, infer(ref, ev)
             return models[cache]
