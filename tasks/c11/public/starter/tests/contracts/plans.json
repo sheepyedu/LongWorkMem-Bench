@@ -1,0 +1,12 @@
+{
+  "cancelled": "PLAN1 2\n0 1\n",
+  "delivery": "PLAN1 2\n0 1\n",
+  "eclipse": "PLAN1 1\n0\n",
+  "expired": "PLAN1 2\n0 1\n",
+  "mandatory": "PLAN1 1\n1\n",
+  "slew": "PLAN1 1\n0\n",
+  "split-relay": "PLAN1 4\n0 1 2 3\n",
+  "station-overlap": "PLAN1 2\n0 1\n",
+  "stereo-edge": "PLAN1 4\n0 1 2 3\n",
+  "thermal": "PLAN1 2\n0 1\n"
+}

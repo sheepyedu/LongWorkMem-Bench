@@ -1,0 +1,3 @@
+# Preserve the upstream crate bytes and the mission grammar's empty final records.
+tasks/c11/sdk/rust/vendor/** -whitespace
+tasks/c11/public/starter/tests/contracts/*.mission -whitespace
