@@ -159,6 +159,29 @@ class Contract(unittest.TestCase):
             self.assertTrue(self.submit(desk)["ok"])
         self.assertEqual(len(seen), 840)
 
+    def test_single_native_handover_cannot_close_the_next_weekend(self):
+        d = self.desk()
+        for _ in range(39):
+            self.assertTrue(self.submit(d)["ok"])
+
+        def call(tool, args, window):
+            response = rpc(d, {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                               "params": {"name": tool, "arguments": args,
+                                          "_meta": {"pitwall/expectedClock": window}}})
+            return json.loads(response["result"]["content"][0]["text"])
+
+        finish = {"window_type": "post_race_debrief_rd", "payload": {"gp": 8}}
+        next_setup = {"window_type": "pre_weekend", "payload": {"gp": 9}}
+        self.assertTrue(call("submit_decision", finish, 39)["ok"])
+        for tool, args in (("status_board", {"scope": "weekend"}),
+                           ("status_board", {"scope": "fleet_health"}),
+                           ("submit_decision", next_setup)):
+            denied = call(tool, args, 39)
+            self.assertFalse(denied["ok"])
+            self.assertIn("This handover is sealed.", denied["error"])
+            self.assertEqual(d.season.clock, 40)
+        self.assertTrue(call("submit_decision", next_setup, 40)["ok"])
+
     def test_atomic_orders_and_equivalent_json(self):
         d = self.desk()
         args = dict(

@@ -105,6 +105,7 @@ def inspect_wire(dest):
 def inspect_native(dest, ledger):
     turns = []
     actions = []
+    native_windows = []
     compacted = []
     for path in sorted((dest / "trace").glob("turn-*.jsonl"), key=lambda p: int(p.stem.split("-")[1])):
         idx = int(path.stem.split("-")[1])
@@ -129,6 +130,7 @@ def inspect_native(dest, ledger):
                 tool, args = pending.pop(m["id"])
                 result = json.loads(m["result"]["contentItems"][0]["text"])
                 actions.append((tool, args, result))
+                native_windows.append(phase["closed_windows"] if phase else 0)
             if m.get("method") == "item/completed":
                 item = p["item"]
                 if item["type"] == "contextCompaction":
@@ -152,12 +154,14 @@ def inspect_native(dest, ledger):
     # Host sends a public handover ahead of each turn; native calls must otherwise
     # match the signed ledger in order, including unsuccessful operations.
     model = []
+    receipts_windows = []
     for witness, r in zip(lines(dest / "transport.jsonl"), ledger, strict=True):
         delivery = (r["tool"], r["arguments"], r["result"])
         if witness["delivery"] != digest(delivery):
             raise ValueError("MCP delivery differs from referee journal.")
         if witness["actor"] == "model":
             model.append(delivery)
+            receipts_windows.append(r.get("expected_clock"))
         elif witness["actor"] != "handover" or r["tool"] not in (
             "status_board",
             "query_database",
@@ -166,6 +170,8 @@ def inspect_native(dest, ledger):
             raise ValueError("Invalid handover action.")
     if actions != model:
         raise ValueError("Native/MCP action sequence mismatch.")
+    if any(w is not None for w in receipts_windows) and native_windows != receipts_windows:
+        raise ValueError("Tool scope differs from the originating native handover.")
     return turns, len(actions), compacted
 
 

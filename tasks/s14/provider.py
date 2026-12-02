@@ -73,6 +73,16 @@ def fixture(index):
             ),
             status="completed",
         )
+    elif index == 2:
+        item = dict(
+            type="function_call",
+            id="fc_next",
+            call_id="call_next",
+            namespace="functions",
+            name="submit_decision",
+            arguments=compact({"window_type": "pre_race", "payload": {"gp": 1}}),
+            status="completed",
+        )
     else:
         item = dict(
             type="message",
@@ -93,7 +103,7 @@ def fixture(index):
         ("response.created", dict(response=dict(response, status="in_progress", output=[]))),
         ("response.output_item.added", dict(output_index=0, item=item)),
     ]
-    if index >= 2:
+    if index >= 3:
         events.append(
             (
                 "response.output_text.delta",

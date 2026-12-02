@@ -389,7 +389,7 @@ def replay(journal, vault, seed):
         with Path(journal).open() as f:
             for idx, line in enumerate(f, 1):
                 row = parse(line)
-                if not isinstance(row, dict) or set(row) != {
+                if not isinstance(row, dict) or set(row) - {"expected_clock"} != {
                     "index",
                     "before",
                     "after",
@@ -400,6 +400,10 @@ def replay(journal, vault, seed):
                     "hash",
                 }:
                     raise ValueError(f"Invalid receipt envelope at {idx}.")
+                if "expected_clock" in row and (
+                    type(row["expected_clock"]) is not int or not 0 <= row["expected_clock"] < 100
+                ):
+                    raise ValueError(f"Invalid handover at receipt {idx}.")
                 check = row.pop("hash")
                 if (
                     row["previous"] != chain
@@ -408,7 +412,9 @@ def replay(journal, vault, seed):
                     or row["before"] != desk.season.clock
                 ):
                     raise ValueError(f"Invalid receipt {idx}.")
-                value = desk.call(row["tool"], row["arguments"])
+                value = desk.call(
+                    row["tool"], row["arguments"], expected_clock=row.get("expected_clock")
+                )
                 if digest(value) != digest(row["result"]) or row["after"] != desk.season.clock:
                     raise ValueError(f"Replay mismatch at receipt {idx}.")
                 chain = check

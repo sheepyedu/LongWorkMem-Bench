@@ -305,8 +305,11 @@ class Arena:
         self.seat.stdin.flush()
         return json.loads(self.seat.stdout.readline())["result"]
 
-    def call(self, tool, args, *, actor="control"):
-        out = self.rpc("tools/call", dict(name=tool, arguments=args))
+    def call(self, tool, args, *, actor="control", expected_clock=None):
+        fields = dict(name=tool, arguments=args)
+        if expected_clock is not None:
+            fields["_meta"] = {"pitwall/expectedClock": expected_clock}
+        out = self.rpc("tools/call", fields)
         value = json.loads(out["content"][0]["text"])
         self.transport.write(
             compact(dict(actor=actor, rpc_id=self.seq, delivery=digest([tool, args, value]))) + "\n"

@@ -24,10 +24,16 @@ class Desk:
         self.chain = "0" * 64
         self.count = 0
 
-    def call(self, name, args):
+    def call(self, name, args, *, expected_clock=None):
         s = self.season
         before = s.clock
         try:
+            if expected_clock is not None and (
+                type(expected_clock) is not int or expected_clock != before
+            ):
+                raise Invalid(
+                    "This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet."
+                )
             tool = next((x for x in TOOLS if x["name"] == name), None)
             if tool is None:
                 raise Invalid("Unknown pit wall tool.")
@@ -88,6 +94,8 @@ class Desk:
                 result=out,
                 previous=self.chain,
             )
+            if expected_clock is not None:
+                row["expected_clock"] = expected_clock
             self.chain = digest(row)
             self.journal.write(compact(dict(row, hash=self.chain)) + "\n")
             self.journal.flush()
@@ -118,7 +126,8 @@ def rpc(desk, req):
         p = req.get("params")
         if not isinstance(p, dict):
             raise Invalid("Invalid tool call.")
-        out = desk.call(p.get("name"), p.get("arguments", {}))
+        scope = p.get("_meta", {}).get("pitwall/expectedClock")
+        out = desk.call(p.get("name"), p.get("arguments", {}), expected_clock=scope)
         result = {"content": [{"type": "text", "text": compact(out)}], "isError": not out["ok"]}
     elif method == "ping":
         result = {}

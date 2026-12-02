@@ -2,10 +2,10 @@
   "seed": 17217,
   "material": "pitwall-synthetic-en/1",
   "scoring": "s14-pitwall-score-v2",
-  "source": "e9f2b7f322d521a01dac4805b9022d6ff31e154152303aaa3c4557d8773aef15",
+  "source": "314ecd34d2f95dadf794e5a0f4b3774023b6c0f7218475799022e44cdb73b6a2",
   "images": {
     "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
-    "referee": "953d9d30d43275b02ab87f15a0ca1795b28d0304999946aebec462db808caed1"
+    "referee": "abbb1ce379f9aade5dfe48dc4d4925407f22e28ff8c220b94f275a4892be0067"
   },
   "vault_sha256": "4b853f5155764913cb0c35263e06263ff7731d5a1d1291663546b2a3c69adf41",
   "controls": {
@@ -125,10 +125,10 @@
     }
   },
   "acceptance": {
-    "source": "e9f2b7f322d521a01dac4805b9022d6ff31e154152303aaa3c4557d8773aef15",
+    "source": "314ecd34d2f95dadf794e5a0f4b3774023b6c0f7218475799022e44cdb73b6a2",
     "images": {
       "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
-      "referee": "953d9d30d43275b02ab87f15a0ca1795b28d0304999946aebec462db808caed1"
+      "referee": "abbb1ce379f9aade5dfe48dc4d4925407f22e28ff8c220b94f275a4892be0067"
     },
     "unit_tests": true,
     "wire_fixture": true,
@@ -149,7 +149,7 @@
       "credential_env_absent": true
     },
     "external_requests": 0,
-    "wire_request_count": 3,
+    "wire_request_count": 4,
     "wire_tool_names": [
       "status_board",
       "query_database",
@@ -159,7 +159,7 @@
       "notes"
     ]
   },
-  "unit_test_count": 14,
+  "unit_test_count": 15,
   "shared_baseline": {
     "tests": 613,
     "failures": 5,
@@ -168,9 +168,9 @@
   },
   "codex_cli": "0.173.0",
   "vault_bytes": 23592960,
-  "unit_log_sha256": "c3ce9200f9320050e502479cd0dbf7c8dc8311e351911f4162168346c205d1d7",
+  "unit_log_sha256": "60e1ef741ac385dcf6dd3695493a5b153774205efddc6c8b9999a929262b5a61",
   "interface": "pitwall-arm-b/1.2",
-  "receipts": "pitwall-window-seals/1.2",
+  "receipts": "pitwall-window-seals/1.3",
   "previous_interface_replay": {
     "Idle": 0.0,
     "Default-1Stop": 0.0,
@@ -181,6 +181,37 @@
   },
   "native_1_2_preflight_source": "b37066dfa3af939e45ab65af6251a6ec786838fd5dfb262f7a640d2920c9c320",
   "previous_operational_source": "e8822977ba5eab0ee81b8cf46e62616848021e46e9948a966d17cb6d6d96826f",
-  "handover": "pitwall-engineering-brief/2",
-  "distinct_handover_records": 840
+  "handover": "pitwall-engineering-brief/2.1",
+  "distinct_handover_records": 840,
+  "previous_brief_source": "e9f2b7f322d521a01dac4805b9022d6ff31e154152303aaa3c4557d8773aef15",
+  "turn40_regression": {
+    "source_turn_sha256": "cf9f260abd38859dcf44d1d0ce1bb0ac49595ae57fe60fd2a7867956ff511cc9",
+    "same_turn": [
+      {
+        "tool": "submit_decision",
+        "argument_digest": "254c57a1acc5591bdf538ded4d40f2bd2bd74d8384acd3e8542e0f7175bc40df",
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "tool": "status_board",
+        "argument_digest": "00db584e4a93190ae14d25a6a3afaa5b757f0e622851e2d7146110771725be3f",
+        "accepted": false,
+        "reason": "This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet."
+      },
+      {
+        "tool": "status_board",
+        "argument_digest": "ebb710bf44b6ef866d747109854624e887ab7eeb8d175853839769f56116c5d6",
+        "accepted": false,
+        "reason": "This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet."
+      },
+      {
+        "tool": "submit_decision",
+        "argument_digest": "4b263b341831a05f16a6cb31a7690226dba7fd8e1003724239c2d5c6b168a747",
+        "accepted": false,
+        "reason": "This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet."
+      }
+    ],
+    "next_handover_closed": 41
+  }
 }

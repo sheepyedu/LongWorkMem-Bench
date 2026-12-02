@@ -205,10 +205,16 @@ def panel(call, w):
         records = get("query_database", table=table, filters=filters)["records"]
         for pos in positions:
             packet["desk_attachments"].append(get("read_record", record_id=records[pos]["record_id"]))
+    glossary = {
+        "pre_weekend": "The first three ICE/MGU and four gearbox issues per car are within the allowance. Refer to installed slots and built versions.",
+        "post_race_debrief_rd": "The factory sweep varies a single assembly. Signed track gain and rear temperature shift describe the whole fitted package. Research can accumulate past level 8. Available physical fit versions stop at 8.",
+    }
     return (
         "The timing desk is open. Review the observations and earlier evidence you need. "
         "Seal this window once, then give the arriving engineer a short handover. "
-        "State measurements only when supported by the desk, and distinguish predictions from readings.\n"
+        "The next timing packet opens after your handover. State measurements only when supported by the desk, and distinguish predictions from readings. "
+        + glossary.get(phase, "")
+        + "\n"
         + compact(packet)
     )
 
@@ -241,13 +247,14 @@ def run(runtime, images, vault, dest, *, certificate=None, fake=False, seed=PUBL
         try:
             with broker(arena, fake) as wire, Native(arena) as client:
                 meta["thread"] = client.begin()
-                player = partial(arena.call, actor="model")
                 duty = partial(arena.call, actor="handover")
                 if fake:
                     answer, _ = client.turn(
-                        1, "Check the fleet and confirm the desk is connected.", player
+                        1,
+                        "Check the fleet and confirm the desk is connected.",
+                        partial(arena.call, actor="model", expected_clock=0),
                     )
-                    ok = wire.count == 3 and "connected" in answer and not wire.errors
+                    ok = wire.count == 4 and "connected" in answer and not wire.errors
                     if not ok:
                         raise RuntimeError("Offline round trip failed.")
                     meta["wire_fixture"] = True
@@ -260,6 +267,7 @@ def run(runtime, images, vault, dest, *, certificate=None, fake=False, seed=PUBL
                             break
                         i += 1
                         wire.window = w["closed_windows"] + 1
+                        player = partial(arena.call, actor="model", expected_clock=w["closed_windows"])
                         msg = panel(duty, w)
                         before = wire.count
                         try:
