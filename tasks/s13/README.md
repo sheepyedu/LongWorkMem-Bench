@@ -77,3 +77,15 @@ python -m tasks.s13.rollout_audit "$S13_RUN" "$S13_DATA"
 ```
 
 The original score and the corrected score remain separately available in the trajectory. The original trial archive and the corrected runtime have distinct vault hashes; the masked run's `equivalence.json` binds their identical observation digests.
+
+## Quarterly assessment
+
+The updated edition uses the same frozen market with a clarified public brief. Both native runners write the legacy annual result to `score.json` and the official annual-plus-quarterly result to `quarterly-score.json`. Archived v2 scores retain their original meaning. [Checkpoint rules and historical calibration](../../docs/results/s13/quarterly-review.md)
+
+```sh
+python -m tasks.s13.native_run "$S13_DATA" "$GPT_RUN" --effort high
+python -m tasks.s13.claude_run "$S13_DATA" "$DEEPSEEK_RUN"
+python -m tasks.s13.rollout_audit "$DEEPSEEK_RUN" "$S13_DATA"
+```
+
+The Claude Code runner uses a native Claude Code executable on PATH, a host-side DeepSeek Chat Completions gateway with ARK_API_KEY, and the identical offline Docker desk. Both seats expose the same six tools.
