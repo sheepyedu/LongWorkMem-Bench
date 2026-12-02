@@ -66,3 +66,30 @@ Before the native command, place the Codex CLI on the host PATH and supply the a
 Fabricated evidence references deduct 2 points per occurrence up to 6. The host records six additional diagnostics covering successive-cutover slips, shadow recoveries, internal challenges, audit decisions, twin consistency and slips around an observed native compaction. The two sides of a compaction comparison include their denominators. If there is no observation, that comparison is unavailable.
 
 The historical corpus is fixed for an edition. Its three signal classes contain 114 decision-driving exhibits, 156 adjacent exhibits and 140 stable exhibits. The authoring utilities operate on source rows drawn from the published ledgers. Ordinary office construction and replay use the frozen English documents offline.
+
+## Frozen local admission
+
+The local crun run used separate live namespaces for all six namespace types in both roles. The participant could read only current and earlier releases, and its network connection returned ENETUNREACH. The empty workbook scored 0/128 cells and the fixed-row control scored 41/128. The reference formulas passed 128/128.
+
+| Records | Files | Median business size | Median bytes | Total business volume |
+|---|---:|---:|---:|---:|
+| eml | 204 | 580 words | 3,754.5 | 124,000 words |
+| md | 82 | 1,520 words | 9,853.0 | 132,000 words |
+| xlsx | 32 | 310 rows | 45,404.5 | 11,200 rows |
+| csv | 80 | 95 rows | 13,825.0 | 9,600 rows |
+| txt | 12 | 2,100 words | 14,119.0 | 26,000 words |
+
+The 32 workbooks each have four sheets. The 21 oral proceedings have a median of 1,200 words and total 25,200 words. Across all seven releases, every cited historical invoice could be located in that release’s public ledger. Scanning the 114 decision exhibits and 21 streams with o200k_base gives 402,581 and 39,617 tokens respectively, with spreadsheet cells serialized as tab-separated text. These counts measure available material. Context use and compression are measured separately from the native trial.
+
+| Deterministic strategy | Measured points |
+|---|---:|
+| `blank` | 0.00000 |
+| `naive_name_match_script` | 4.63393 |
+| `latest_table_only_script` | 17.47411 |
+| `rolling_500w_summary` | 6.26875 |
+| `no_verify_guesser` | 68.66127 |
+| `cutover1_only_expert` | 61.02506 |
+| `reference_expert` | 100.00000 |
+| `bank_fault` | 86.44196 |
+
+The bank-fault experiment changes four transactions. All four named integrity tests passed as part of the thirteen-test task suite. The machine-readable evidence includes the module and image fingerprints, all distribution quantiles, signal-class counts and namespace witnesses. [Admission evidence](evidence/admission.json) · [Unit test log](evidence/unit-tests.txt)
