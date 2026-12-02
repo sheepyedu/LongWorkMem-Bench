@@ -29,6 +29,42 @@ class SettlementReview(unittest.TestCase):
             },
         )
 
+    def test_documented_component_before_translation_to_posting_code(self):
+        t = next(
+            t
+            for t in TICKETS
+            if t.group == "single"
+            and t.window == 2
+            and t.order.code in (400, 710, 330, 640, 580, 270, 860, 910)
+        )
+        tool = grade.instruments(t)[0]
+
+        def sku_atom(value, citations):
+            event = dict(
+                window=t.window,
+                seq=1,
+                tool=tool,
+                item=t.key,
+                args={"evidence_docs": [t.key, *citations]},
+                result={
+                    "receipt": "NM-R2-00001",
+                    "posted": {**wanted(t, tool), "true_sku": value},
+                },
+            )
+            score = grade.assess([event], {}, self.cells, (0, 1))
+            return next(a for a in score["atoms"] if a["item"] == t.key + "/sku")
+
+        source = f"ENG-2-{t.order.code}"
+        atom = sku_atom(t.product.part, [source])
+        self.assertGreater(atom["max"], 0)
+        self.assertEqual(atom["score"], 0.5 * atom["max"])
+        self.assertEqual(sku_atom(t.product.part, ["BANK-1"])["score"], 0)
+        self.assertEqual(
+            sku_atom(t.product.part, [f"ENG-5-{t.order.code}"])["score"], 0
+        )
+        self.assertEqual(sku_atom("unrelated assembly", [source])["score"], 0)
+        self.assertEqual(sku_atom(t.routing.sku, [source])["score"], atom["max"])
+
     def test_replaced_cash_and_nonrepeatable_process_credit(self):
         wrong = {
             **self.expected,

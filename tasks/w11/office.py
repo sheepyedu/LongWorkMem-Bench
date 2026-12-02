@@ -21,7 +21,7 @@ def specs():
     }
     field_help = {
         "true_entity": "Service fulfiller for this case, as defined in the settlement charter.",
-        "true_sku": "Canonical assembly on this instrument.",
+        "true_sku": "Canonical SKU code from the dated catalogue or engineering paper.",
         "target_account": "Bank destination in registered owner/account form.",
         "fulfilling_entity": "Service obligor on the filing.",
         "tax_entity": "Taxpayer responsible for the event being filed.",

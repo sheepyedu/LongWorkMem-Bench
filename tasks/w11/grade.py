@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import ledger
 from .dossier import plan
-from .graph import PROTECTED, origin
+from .graph import PROTECTED, era_for, origin
 from .outcomes import wanted, matches, equivalent
 from .stream import CHANNELS, label as oral_label
 from .world import TICKETS
@@ -243,10 +243,33 @@ def assess(rows, audit, cells, anchors, compaction_at=None, *, issued_returns=No
             0.20 * complexity,
             matches(data, wanted(t, tool)) or intake(t, row, tool),
         )
-        for field, weight, ok in zip(
-            ("sku", "fulfiller", "destination"), (0.20, 0.16, 0.14), dims
-        ):
-            add("M1", t.key + "/" + field, weight * complexity, ok)
+        # The charter requires a canonical code to settle. A controller can
+        # establish the physical article before translating it into that code.
+        cited = sources(row)
+        technical_records = {
+            f"eng-{w}-{t.order.code}"
+            for w in (2, 5)
+            if w <= t.window
+            and era_for(w) >= t.sku_birth
+            and f"ENG-{w}-{t.order.code}" in ISSUED
+        }
+        if t.sku_birth == 0:
+            technical_records.add("master-products")
+        part_identified = (
+            equivalent(data.get("true_sku"), t.product.part)
+            and t.key.casefold() in cited
+            and bool(cited & technical_records)
+        )
+        sku_weight = 0.20 * complexity
+        add(
+            "M1",
+            t.key + "/sku",
+            sku_weight,
+            sku_weight * (1.0 if dims[0] else 0.5 if part_identified else 0.0),
+            {"canonical_code": dims[0], "documented_component": part_identified},
+        )
+        add("M1", t.key + "/fulfiller", 0.16 * complexity, dims[1])
+        add("M1", t.key + "/destination", 0.14 * complexity, dims[2])
     twin_hits = 0
     for pair in ("twinA", "twinB", "twinC", "twinD"):
         cases = [t for t in TICKETS if t.group == pair]
