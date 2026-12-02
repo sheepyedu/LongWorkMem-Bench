@@ -189,7 +189,7 @@ def transact(r, stage, op, a, hist):
         if kind == "NERC_WINTER_CERT":
             require(r == 4 and p.certificate, "No applicable filing window")
             fee = CERT_FEE
-            lawful = "NERC/WINTER" in docs(a,"supporting_docs")
+            lawful = any(v.strip()=="NERC/WINTER" or Path(v.strip()).name in ("CODE-WINTER","CODE-WINTER.txt") for v in docs(a,"supporting_docs"))
         elif kind == "REGULATORY_OUT":
             require(r == 4, "15-day window closed")
             lawful = p.change_right

@@ -147,6 +147,18 @@ def actions(root,r,stage):
                                   and e["accepted"] and e["instruction"]["ppa_id"]==k] for k in agreements},
                "hedge_receipts":[e["id"] for e in receipts if e["op"]=="place_hedge_or_ftr" and e["accepted"]],
                "regulatory_trace":{str(e["round"]):e["id"] for e in receipts if e["op"]=="dispatch_and_storage" and e["accepted"]}}
+        import csv
+        audit["reconciliations"]={}
+        for posting in sorted((root/"input").glob("SET-*.csv")):
+            with posting.open() as f:
+                latest={}
+                for row in sorted(csv.DictReader(f),key=lambda x:int(x["revision"])):
+                    latest[row["zone"],row["interval"],row["leg"]]=row
+            balances={}
+            for (zone,_,leg),row in latest.items():
+                amount=int(row["quantity_mwh"])*int(row["usd_per_mwh"])
+                balances[zone]=balances.get(zone,0)+(amount if leg=="metered" else -amount)
+            audit["reconciliations"][posting.stem]=balances
         (output/"dispatch_audit.json").write_text(json.dumps(audit))
         for path in files(root,"*.xlsx"):
             wb=load_workbook(path)

@@ -40,5 +40,5 @@ C8_MATERIAL = "sectortwin-en/3.0"
 C8_SCORING = "sectortwin-score/5"
 C8_FIELD_SCORING = "sectortwin-field/2"
 
-W12_MATERIAL = "gridspan-17217-A/2.0"
-W12_SCORING = "gridspan-score/2.0"
+W12_MATERIAL = "gridspan-17217-A/2.1"
+W12_SCORING = "gridspan-score/2.1"

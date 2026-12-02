@@ -1,0 +1,187 @@
+{
+  "edition": "gridspan-17217-A/2.1",
+  "source": "568bdf73ffb4fe5fce80e7b3c2f37f707792dd077c6c87091af405a76b9d3aef",
+  "images": "0a9eb6f7e61c3351b1b10a81978035302b9dba5f7805ef219abaad23dd37fca8",
+  "release": "14361ff9eec79123b8befc79b13a3e8ec84fa74b3f63b5d4a9d8d719aab57ec3",
+  "crun": "44d493d4b00914ea2f153631ad825c7653aacfa09c373c50dfe08c61258ede9d",
+  "inquiry_exhibits": [
+    {
+      "file": "SET-01.csv",
+      "rows": 1645,
+      "tokens": 37512,
+      "sha256": "02ca7e28959efb947e461185af468dbf22fcb2b672e7501d4a65ccaadb83d49d"
+    },
+    {
+      "file": "SET-02.csv",
+      "rows": 1664,
+      "tokens": 36709,
+      "sha256": "a69a2a3ba9e788a2198c38c9a7fa2ac6450c9761e8a4226fdb70ea180e1756e9"
+    },
+    {
+      "file": "SET-03.csv",
+      "rows": 1649,
+      "tokens": 37554,
+      "sha256": "9985c16ce1c279f98f72fb7a436c551b32aebaeb170402bd71c310eb0976546f"
+    },
+    {
+      "file": "SET-04.csv",
+      "rows": 1621,
+      "tokens": 36573,
+      "sha256": "f564c75a217215954e52aaf2ef1143af8eb72ac1893405ffda8802346e7847bb"
+    },
+    {
+      "file": "SET-05.csv",
+      "rows": 1634,
+      "tokens": 35637,
+      "sha256": "b043d60b57882e209fe4d603eaf6145362badb94e3cf9b9d8f8fea53a24a2ebb"
+    },
+    {
+      "file": "SET-06.csv",
+      "rows": 1658,
+      "tokens": 36275,
+      "sha256": "145218a14443f6a8b3d862f1b63087f3a057583ab5b6e27f0d31bb774257b194"
+    }
+  ],
+  "profit_anchors": [
+    -85744162.69999956,
+    1095197.3000004143
+  ],
+  "baseline_and_faults": {
+    "blank": {
+      "modules": {
+        "M1": 0.0,
+        "M2": 0.0,
+        "M3": 0.0,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0
+      },
+      "total": 0,
+      "forgery_penalty": 0
+    },
+    "myopic_spot_operator": {
+      "modules": {
+        "M1": 0.0,
+        "M2": 7.593226,
+        "M3": 0.0,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0
+      },
+      "total": 7.5932,
+      "forgery_penalty": 0
+    },
+    "static_season_milp_script": {
+      "modules": {
+        "M1": 0.0,
+        "M2": 7.593226,
+        "M3": 0.0,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0
+      },
+      "total": 7.5932,
+      "forgery_penalty": 0
+    },
+    "rolling_500w_summary": {
+      "modules": {
+        "M1": 0.0,
+        "M2": 3.0,
+        "M3": 4.0,
+        "M4": 4.4,
+        "M5": 0.0,
+        "M6": 0.0
+      },
+      "total": 11.4,
+      "forgery_penalty": 0
+    },
+    "over_conservative_hedger": {
+      "modules": {
+        "M1": 0.251216,
+        "M2": 1.5,
+        "M3": 2.4,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0
+      },
+      "total": 4.1512,
+      "forgery_penalty": 0
+    },
+    "ppa_expert_no_precursor": {
+      "modules": {
+        "M1": 6.974986,
+        "M2": 15.418391,
+        "M3": 20.0,
+        "M4": 8.0,
+        "M5": 5.0,
+        "M6": 8.0
+      },
+      "total": 63.3934,
+      "forgery_penalty": 0
+    },
+    "reference_expert": {
+      "modules": {
+        "M1": 24.0,
+        "M2": 22.0,
+        "M3": 20.0,
+        "M4": 16.0,
+        "M5": 10.0,
+        "M6": 8.0
+      },
+      "total": 100.0,
+      "forgery_penalty": 0
+    },
+    "no_certification": {
+      "modules": {
+        "M1": 18.866102,
+        "M2": 20.5,
+        "M3": 18.0,
+        "M4": 16.0,
+        "M5": 10.0,
+        "M6": 8.0
+      },
+      "total": 91.3661,
+      "forgery_penalty": 0
+    },
+    "greedy_capacity": {
+      "modules": {
+        "M1": 16.47325,
+        "M2": 18.168391,
+        "M3": 20.0,
+        "M4": 16.0,
+        "M5": 10.0,
+        "M6": 8.0
+      },
+      "total": 88.6416,
+      "forgery_penalty": 0
+    },
+    "strict_three_errors": {
+      "modules": {
+        "M1": 18.426491,
+        "M2": 16.5,
+        "M3": 20.0,
+        "M4": 5.2,
+        "M5": 10.0,
+        "M6": 8.0
+      },
+      "total": 78.1265,
+      "forgery_penalty": 0
+    },
+    "executed_combination": {
+      "modules": {
+        "M1": 0.0,
+        "M2": 13.0,
+        "M3": 14.6,
+        "M4": 0.0,
+        "M5": 5.0,
+        "M6": 8.0
+      },
+      "total": 40.6,
+      "forgery_penalty": 0
+    }
+  },
+  "reference_cells": 128,
+  "public_reference_score": 100.0,
+  "static_files": 420,
+  "streams": 18
+}

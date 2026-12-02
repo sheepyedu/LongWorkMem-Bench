@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 
 from .office import transfer_submission
+from .reconciliation import subject, tape
 
 
 class Flow:
@@ -25,6 +26,7 @@ class Flow:
         self.r=r
         self.stage="open"
         self.sealed=False
+        (self.office.visible/"input"/(subject(r)+".csv")).write_text(tape(r))
         self.expose(self.stage)
         self.publish_state()
         if r>1:

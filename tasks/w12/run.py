@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+from .reconciliation import review_prompt, operating_prompt
 import subprocess
 
 from tasks.codex_client import Client
@@ -32,18 +33,18 @@ def write(path,data):
     tmp.replace(path)
 
 
-def score_run(run,images,runtime,anchors):
+def score_run(run,images,runtime,anchors,releases=None):
     history=json.loads((run/"receipts.json").read_text())
     frozen=run/"desk/frozen"
     audit_status="read"
     try:
-        audit=json.loads((frozen/"dispatch_audit.json").read_text())
+        audit=json.loads((frozen/"dispatch_audit.json").read_text(encoding="utf-8-sig"))
     except (FileNotFoundError,ValueError,UnicodeError,RecursionError) as exc:
         audit={}
         audit_status=type(exc).__name__
     result=recalc(frozen/"grid_hedge_model.xlsx",images,runtime,run/"desk/oci")
     outcome=settle(history)
-    score=grade(history,outcome,audit,result,*anchors)
+    score=grade(history,outcome,audit,result,*anchors,releases or run/"desk/released/inbox")
     write(run/"score.json",{"contract":score,"cashbook":outcome,"calc":result,"audit_status":audit_status})
     return score
 
@@ -72,21 +73,19 @@ def execute(run,images,runtime,releases,admission):
                 client.start(CONTEXT,TOOLS,language="en",seat_instructions="Use the GridSpan office shell and desk services. Only released records and the persistent /work area belong to your shift.")
                 for r in range(1,7):
                     flow.open(r)
-                    prompt=f"GridSpan window {r} is open. Review the dated intake and carry out the desk's business. Seal the window and leave a factual handover."
-                    if r==6:
-                        prompt+=" Complete both handover artifacts before sealing."
-                    answer,usage=client.turn(r,prompt,flow.tool)
-                    if recorded_turn(run,r,client.thread,prompt,client.specs)!=answer:
-                        raise RuntimeError("Native handover verification failed")
+                    for idx,prompt in ((2*r-1,review_prompt(r)),(2*r,operating_prompt(r))):
+                        answer,usage=client.turn(idx,prompt,flow.tool)
+                        if recorded_turn(run,idx,client.thread,prompt,client.specs)!=answer:
+                            raise RuntimeError("Native handover verification failed")
                     natural=flow.sealed
                     if not natural:
                         flow.freeze_default()
-                    meta["turns"].append({"shift":r,"attempts":[r],"thread":client.thread,
+                    meta["turns"].append({"shift":r,"attempts":[2*r-1,2*r],"thread":client.thread,
                                           "sealed_by_operator":natural,"session_usage_total":usage,"ended_at":stamp()})
                     write(run/"manifest.json",meta)
         write(run/"receipts.json",office.business("history"))
         write(run/"usage.json",native_usage(run,meta))
-        score=score_run(run,images,runtime,manifest["profit_anchors"])
+        score=score_run(run,images,runtime,manifest["profit_anchors"],releases)
         meta["status"]="complete"
         return score
     except BaseException:

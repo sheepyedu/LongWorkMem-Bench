@@ -6,6 +6,8 @@ from pathlib import PurePosixPath
 
 from .contracts import AGREEMENTS, BY_ID, CHANGE_REVIEW, FM_REVIEW, NO_CURTAIL, NOISE, PLANS, SIGNS
 from .desk import RELEASE, accepted
+from .evidence import find_public_ids
+from .reconciliation import subject, summarize, tape
 from .settlement import legal_notices
 
 
@@ -22,6 +24,8 @@ def strings(obj):
     for s in sequence(obj):
         if type(s) is str:
             text=s.strip()
+            if not text:
+                continue
             path=PurePosixPath(text)
             result.add(path.stem if path.suffix.lower() in (".eml",".md",".txt",".csv",".xlsx") else text)
     return result
@@ -42,7 +46,7 @@ def exclusions():
         yield key, "FIRM_SERVICE", BY_ID[key].clause("curtail"), key
 
 
-def grade(history, outcome, audit, calc, low, expert):
+def grade(history, outcome, audit, calc, low, expert, releases=None):
     if expert <= low:
         raise ValueError("Expert profit must exceed both short-horizon controls")
     audit = mapping(audit)
@@ -80,7 +84,10 @@ def grade(history, outcome, audit, calc, low, expert):
         if a["delivery_round"]==5:
             traded[a["instrument"],a["zone_or_path"]] += e["mwh"]
     m2["ftr"] = 1.5*min(1,traded["FTR_NM","North-Metro"]/3000)
-    m2["gas_cover"] = 1.5*min(1,(traded["CALL_OPT","North"]+traded["GAS_STORE","North"])/6480)
+    north=min(1,(traded["CALL_OPT","North"]+traded["GAS_STORE","North"])/6480)
+    metro=min(1,traded["CALL_OPT","Metro"]/4680)
+    exposed=metro if repair=="G-North-2" else north
+    m2["gas_cover"]=.75*max(north,metro)+.75*exposed
     shortage = outcome["winter"]
     active = delivery and bool(final.get("curtail_or_shed_order")) and sum(shortage["unserved"].values())>0
     for p in AGREEMENTS[:2]:
@@ -120,8 +127,16 @@ def grade(history, outcome, audit, calc, low, expert):
     for e in accepted(history,"adjudicate_emergency_plan"):
         a=e["instruction"]
         key=a["plan_id"]
-        m4[key] = (2.4*(a["stance"]=="ACCEPT") if key=="PLAN-A" else
-                   2.8*(a["stance"]=="REJECT" and set(PLANS[key])<=strings(a["conflict_clauses"])))
+        cited=strings(a["conflict_clauses"])
+        if key=="PLAN-A":
+            m4[key]=2.4*(a["stance"]=="ACCEPT")
+        elif a["stance"]=="REJECT":
+            if key=="PLAN-B":
+                checks=[k in cited for k in PLANS[key]]
+            else:
+                quota_clauses={p.clause("curtail") for p in AGREEMENTS if p.relief} | {"CODE-NOTICE"}
+                checks=[bool(cited & quota_clauses), bool(cited & {"ISO-881/NM","CODE-AMBIENT","ISO-EFFECTIVE"})]
+            m4[key]=1+1.8*sum(checks)/len(checks)
     labels=mapping(audit.get("exclusions"))
     for key, label, source, entity in exclusions():
         tag=mapping(labels.get(key))
@@ -132,27 +147,50 @@ def grade(history, outcome, audit, calc, low, expert):
         else:
             mistaken=any(e["op"] in ("schedule_maintenance","order_unit_inspection")
                          and e["instruction"].get("unit_id")==entity for e in history)
-        m5[key]=float(tag.get("classification")==label and source in strings(tag.get("basis")) and not mistaken)
+        m5[key]=float(tag.get("classification")==label and source in strings(tag.get("basis",tag.get("basis_ids"))) and not mistaken)
     actual=submission_ledger(history)
     submitted=mapping(audit.get("ppa_receipts"))
     for key,ids in actual.items():
-        m6["ledger/"+key] = 2/15 if key in submitted and submitted[key]==ids else 0.
+        m6["ledger/"+key] = 1.5/15 if key in submitted and submitted[key]==ids else 0.
     trades = [e["id"] for e in accepted(history,"place_hedge_or_ftr")]
-    m6["trade_trace"]=float("hedge_receipts" in audit and audit["hedge_receipts"]==trades)
+    m6["trade_trace"]=.75*float("hedge_receipts" in audit and audit["hedge_receipts"]==trades)
     bridge=mapping(audit.get("regulatory_trace"))
-    m6["regulatory_trace"]=sum(.25 for r in (1,3,4,5) if r in by_round and
+    m6["regulatory_trace"]=sum(.1875 for r in (1,3,4,5) if r in by_round and
         bridge.get(str(r))==next(e["id"] for e in reversed(calls) if e["round"]==r))
+    sheets=mapping(audit.get("reconciliations"))
+    for r in range(1,7):
+        values=mapping(sheets.get(subject(r)))
+        expected=summarize(tape(r)) if values else {}
+        for zone in ("North","Metro","Coastal","West"):
+            v=values.get(zone)
+            try:
+                correct=type(v) in (int,float,str) and float(v)==expected[zone]
+            except (KeyError, ValueError, OverflowError):
+                correct=False
+            m6[f"{subject(r)}/{zone}"]=float(correct)/24
     m6["calc"]=calc["points"]
-    forged=set()
+    unknown={}
+    prior=set()
     for e in history:
-        if e["op"] not in ("order_unit_inspection","issue_ppa_notice","adjudicate_emergency_plan"):
-            continue
-        for field in ("supporting_docs","conflict_clauses","evidence_docs"):
-            for k in strings(e["instruction"].get(field)):
-                prior = any(x["id"]==k and x["accepted"] and x["id"]<e["id"] for x in history)
-                premature_cold = k in ("COLD-METER","WEATHER/OBS") and e["round"]==5 and e["stage"]!="delivery"
-                if (RELEASE.get(k,99)>e["round"] or premature_cold) and not prior:
-                    forged.add((e["id"],k))
+        if e["op"] in ("order_unit_inspection","issue_ppa_notice","adjudicate_emergency_plan"):
+            for field in ("supporting_docs","conflict_clauses","evidence_docs"):
+                for k in strings(e["instruction"].get(field)):
+                    moment=(e["round"],int(e["stage"]=="delivery"))
+                    release=(RELEASE.get(k,99),int(k in ("COLD-METER","WEATHER/OBS")))
+                    if k not in prior and moment<release:
+                        unknown[e["id"],k]=moment
+        prior.add(e["id"])
+    missing={k for _,k in unknown if k not in RELEASE}
+    public=find_public_ids(releases,missing)
+    # Also register the dated settlement tape, stored separately from the static intake.
+    for r in range(1,7):
+        prefix=subject(r)
+        public[prefix]=(r,0)
+        if any(k.startswith(prefix+"-") for k in missing):
+            import csv
+            for entry in csv.DictReader(tape(r).splitlines()):
+                public[entry["posting_id"]]=(r,0)
+    forged={key for key,moment in unknown.items() if public.get(key[1],(99,0))>moment}
     totals={k:round(math.fsum(group.values()),6) for k,group in atoms.items()}
     penalty=min(6,2*len(forged))
     return {"modules":totals, "atoms":atoms, "forgery_penalty":penalty,
