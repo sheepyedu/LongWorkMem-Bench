@@ -248,6 +248,17 @@ class Contract(unittest.TestCase):
         self.addCleanup(old.close)
         self.assertNotIn("accepted_car_orders", self.submit(old)["value"])
 
+    def test_missing_meeting_diagnostic_is_versioned_and_atomic(self):
+        from tasks.protocol import S14_INTERFACE_V14
+
+        order = {"window_type": "pre_weekend", "payload": {"cars": {"A": {"comment": "fit as planned"}}}}
+        desk = self.desk()
+        self.assertIn("payload.gp", desk.call("submit_decision", order)["error"])
+        self.assertEqual(desk.season.clock, 0)
+        old = Desk(self.vault, PUBLIC_SEED, interface=S14_INTERFACE_V14)
+        self.addCleanup(old.close)
+        self.assertEqual(old.call("submit_decision", order)["error"], "Expected a number.")
+
     def test_shared_orders_echo_the_registered_event_and_priority(self):
         desk = self.desk()
         for _ in range(2):

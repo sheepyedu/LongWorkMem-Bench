@@ -42,6 +42,7 @@ def protocol_source():
         "S14_INTERFACE_LEGACY",
         "S14_INTERFACE_V12",
         "S14_INTERFACE_V13",
+        "S14_INTERFACE_V14",
         "S14_SCORING",
         "S14_RECEIPTS",
     )

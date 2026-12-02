@@ -134,12 +134,20 @@ def review(root, vault):
                             seen_on_wire.add(ident)
                         else:
                             abbreviated_history[ident] += 1
-            if frame.get("status") == 200:
-                counts = frame["response"]["usage"]
+            counts = frame.get("response", {}).get("usage")
+            if counts is not None:
                 usage.update({k: counts[k] for k in ("prompt_tokens", "completion_tokens")})
                 usage["cached_tokens"] += counts.get("prompt_tokens_details", {}).get("cached_tokens", 0)
-            else:
-                errors.append([i, frame.get("status")])
+            if frame.get("status") != 200:
+                errors.append(
+                    dict(
+                        request=i,
+                        turn=n,
+                        status=frame.get("status"),
+                        upstream=frame.get("upstream_status"),
+                        reason=frame.get("failure_kind"),
+                    )
+                )
         check(witnessed, f"No provider copy of turn {n} handover")
         w = packet["weekend"]
         finish = w.get("classified")

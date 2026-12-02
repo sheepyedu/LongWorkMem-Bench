@@ -9,6 +9,7 @@ from tasks.protocol import (
     S14_INTERFACE_LEGACY,
     S14_INTERFACE_V12,
     S14_INTERFACE_V13,
+    S14_INTERFACE_V14,
 )
 from .orders import normalize
 from .physics import (
@@ -57,7 +58,13 @@ def standings(points):
 
 class Season:
     def __init__(self, seed=PUBLIC_SEED, interface=S14_INTERFACE):
-        if interface not in (S14_INTERFACE, S14_INTERFACE_V13, S14_INTERFACE_V12, S14_INTERFACE_LEGACY):
+        if interface not in (
+            S14_INTERFACE,
+            S14_INTERFACE_V14,
+            S14_INTERFACE_V13,
+            S14_INTERFACE_V12,
+            S14_INTERFACE_LEGACY,
+        ):
             raise ValueError("Unknown desk edition.")
         self.interface = interface
         self.seed = seed
@@ -146,7 +153,7 @@ class Season:
                     "committed_million": round(self.cash, 3),
                     "wind_hours_left": round(self.hours, 3),
                 }
-        if self.interface in (S14_INTERFACE_V13, S14_INTERFACE) and "cars" in order:
+        if self.interface not in (S14_INTERFACE_LEGACY, S14_INTERFACE_V12) and "cars" in order:
             receipt["accepted_car_orders"] = {
                 name: {
                     **car,
@@ -158,7 +165,7 @@ class Season:
                 }
                 for name, car in zip(("A", "B"), order["cars"])
             }
-        if self.interface == S14_INTERFACE:
+        if self.interface in (S14_INTERFACE_V14, S14_INTERFACE):
             if self.phase in PHASES[2:4]:
                 receipt["accepted_team_orders"] = order["team_orders"]
                 receipt["accepted_contingencies"] = order["contingencies"]

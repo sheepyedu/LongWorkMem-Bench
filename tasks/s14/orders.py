@@ -3,6 +3,7 @@
 import math
 from collections.abc import Mapping
 
+from tasks.protocol import S14_INTERFACE
 from .physics import COMPOUNDS, COMPONENTS, ERS, LINES, PACE, PARTS, PHASES, setup_default
 
 
@@ -168,6 +169,8 @@ def normalize(phase, raw, season):
         ("gp", "cars", "rd_allocations", "manufacture", "team_orders", "contingencies"),
         ignored,
     )
+    if season.interface == S14_INTERFACE and "gp" not in d:
+        raise Invalid("Missing payload.gp. Supply the meeting number from status_board(weekend).")
     if numeric(d.get("gp"), 1, 20, True) != season.gp:
         raise Invalid("Weekend mismatch. Check status_board.")
     out = {"gp": season.gp}
