@@ -172,4 +172,22 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("run", "admission_path", "images", "runtime", "out_dir"):
         parser.add_argument(field, type=Path)
-    verify_run(**vars(parser.parse_args()))
+    args = parser.parse_args()
+    spec = json.loads(args.admission_path.read_text())
+    if spec.get("edition") == "gridspan-17217-A/2.0":
+        # This historical replay must keep its settlement semantics, evidence
+        # registry and numerical workbook contract together.
+        import subprocess
+        import sys
+        import tarfile
+        import io
+        pinned = "620e32d646946784fb43c8d8e759784ed14a5e50"
+        repo = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory(prefix="gridspan-historical-") as tmp:
+            source = subprocess.check_output(["git","archive",pinned,"tasks/__init__.py","tasks/w12","tasks/c8/oci.py","tasks/c8/judge/resources.py","tasks/codex_client.py","tasks/codex_provider.py","tasks/codex_trace.py","rollout/w12"],cwd=repo)
+            with tarfile.open(fileobj=io.BytesIO(source)) as archive:
+                archive.extractall(tmp, filter="data")
+            subprocess.run([sys.executable, "-m", "rollout.w12.replay",
+                            *(str(p.resolve()) for p in vars(args).values())], cwd=tmp, check=True)
+    else:
+        raise SystemExit("Use the edition-specific paired-trial audit for this release.")

@@ -33,7 +33,7 @@ def recalculate():
                            "--outdir", str(saved), *[str(folder / n) for n in names]],
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=150)
     if proc.returncode:
-        raise RuntimeError("Calc failed to complete conversion")
+        return {"submission_error":"Calc could not convert submitted workbook"}
     rows = []
     for name in names:
         wb = load_workbook(saved / name, read_only=True, data_only=True, keep_links=False)
@@ -49,5 +49,9 @@ def recalculate():
 
 
 if __name__ == "__main__":
-    print(json.dumps(recalculate(), allow_nan=False))
+    try:
+        result=recalculate()
+    except (ValueError, KeyError, TypeError, AttributeError, IndexError, OSError, subprocess.TimeoutExpired) as exc:
+        result={"submission_error":"Unsupported or incomplete workbook: "+type(exc).__name__}
+    print(json.dumps(result, allow_nan=False))
 

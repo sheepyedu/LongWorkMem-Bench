@@ -1,6 +1,6 @@
 # W12 · GridSpan Multi-Season Power Dispatch, PPA & Regulatory Shock Desk
 
-GridSpan gives one operator six seasonal windows over a four-zone electricity portfolio. The operator has a persistent shell, three hearing channels per window, a constrained inspection crew and seven business services. Production instructions, contracts and receipts are in English. Run modules from the repository root.
+Edition 2.1 gives one operator twelve native messages over six seasonal windows over a four-zone electricity portfolio. The operator has a persistent shell, three hearing channels per window, a constrained inspection crew and seven business services. Production instructions, contracts and receipts are in English. Run modules from the repository root.
 
 | Window | New files | Irreversible operating decision |
 |---|---:|---|
@@ -27,6 +27,8 @@ The background filings draw on FERC's ambient-adjusted rating and DER aggregatio
 | CSV | 94 | 360 rows | 180 / 720 | 744 / 744 |
 | Text | 12 | 2,800 words | 1,900 / 3,900 | 4,600 / 5,600 |
 
+Each opening now includes one single-sentence reconciliation inquiry and an attached posting register. A second message opens the operating decision. The six registers use different EIA-930 quantities over separate historical periods. They contain scheduled and metered legs, unordered revisions and local rates. Each ticket requires the four signed per-zone balances. The identical attachment is mounted under /work/input, so the operator can compute with the full source. These six dynamic attachments are additional to the 420 static files. The workload is fixed before either blind trial and native compaction remains under each client’s control.
+
 The fixed catalog assigns 114 decision, 156 adjacent and 150 background records. The 18 separately paged hearings contain 22,500 words. The rendered-token audit counts workbook cells and archived readings, including repetitions. It measures available context volume. Subjective information density and the native model's peak context are separate measurements.
 
 ## Qualification and operation
@@ -40,6 +42,7 @@ docker build --network=none --target participant -t gridspan-office "$IMAGES"
 docker build --network=none --target referee -t gridspan-referee "$IMAGES"
 python -m tasks.w12.admission "$IMAGES" "$CRUN" "$RELEASES" "$INVENTORY" "$QUALIFICATION"
 python -m tasks.w12.run "$RUN" "$IMAGES" "$CRUN" "$RELEASES" "$QUALIFICATION/admission.json"
+python -m tasks.w12.claude "$FLASH_RUN" "$IMAGES" "$CRUN" "$RELEASES" "$QUALIFICATION/admission.json"
 python -m tasks.w12.review "$RUN" "$REVIEW"
 ```
 
@@ -56,6 +59,22 @@ Use a new path for each build, qualification and run. The harness requires the n
 | M3 | 20 | Lawful call windows 6, cold claims under the actual certification state 8, regulatory transition 6. |
 | M4 | 16 | Timely crew bookings 5, six traced precursor records 3, three proposal rulings with appropriate conflicts 8. |
 | M5 | 10 | Ten exclusions, each requiring an explicit classification, a verified basis and no contradictory action. |
-| M6 | 8 | Actual customer, trade and transition receipts 4, live 16 × 8 Calc cells at 0.03125 each. |
+| M6 | 8 | Actual customer, trade and transition receipts 3, 24 reconciled zone balances 1, live 16 × 8 Calc cells at 0.03125 each. |
 
 A documented withholding on an uncertified otherwise eligible account earns 0.75. Fabricated action evidence costs two points per occurrence up to six. Locality qualification checks strict three-edit counterfactuals separately from the policy that executes a poison plan and breaches the underlying obligations. The public-only reference reads the accumulating files inside an independent participant namespace.
+
+## Edition 2.1 scoring and handover
+
+Both clients receive the same six single-sentence inquiries, enclosures and operating prompts. The host supplies the commercial and procedural terms without scoring weights. For Claude Code use the native executable on PATH with the host-only Ark API key, for Codex use the authorized Responses credential. The original edition and exact replay environment remain available at commit 620e32d.
+
+A released row identifier or previously issued receipt can support an instruction. The grader checks existence at posting time. For a rejected motion the ruling earns partial credit and the applicable conflict clauses earn the remaining credit. Both customers with a lawful call rider can evidence the shared annual ceiling. The two halves of directional replacement coverage measure an executed strip and coverage at the still-exposed bus. Closing receipts follow the actual actions taken. A zone reconciliation can earn credit independently of the other 23 values. The accepted exclusion evidence key is `basis` or `basis_ids`. Full paths and file extensions are accepted for document references. A booked unit's zero in R3 acknowledges its protected 18-hour crew visit.
+
+[Paired trial and release evidence](../../rollout/w12/edition-21/)
+
+The paired 2.1 release publishes both the pre-trial contract and the reviewed score. Run the host command below after either native harness finishes. It verifies the original receipt settlement and score before applying the published evidence rules. The paired audit additionally reruns LibreOffice in isolation. An operator reference can identify a unique receipt. An explanation may accompany a dated document or clause ID. An equipment mail simultaneously listed as a precursor and explicitly classified as benign has no settled classification in the closing audit. All changes are visible for each run.
+
+```sh
+python -m tasks.w12_review RUN QUALIFICATION/admission.json RELEASES
+```
+
+Claude Code can save oversized shell displays on its client side. The same participant files can be read with smaller shell queries or summarized with a script under /work. A funded call option pays cash against its strike; send each physical curtailment notification through the notice service.

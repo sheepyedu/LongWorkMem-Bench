@@ -1,0 +1,1202 @@
+{
+  "tickets": {
+    "null": {
+      "alias": "Verona Coil",
+      "sku": "SKU-755",
+      "fulfiller": "Plover",
+      "account": "1846",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00107",
+        "NM-R6-00108",
+        "NM-R6-00109",
+        "NM-R6-00110"
+      ]
+    },
+    "NX-50AC0557": {
+      "alias": "Malmo Yard",
+      "sku": "LEG-330",
+      "fulfiller": "Cairn",
+      "account": "Malmo Yard/9326",
+      "tax_entity": "Cairn Holdings",
+      "receipts": [
+        "NM-R2-00027",
+        "NM-R2-00028",
+        "NM-R3-00039",
+        "NM-R3-00040"
+      ]
+    },
+    "NX-D2F41A3C": {
+      "alias": "Malmo Yard",
+      "sku": "LEG-400",
+      "fulfiller": "Alpha",
+      "account": "Toledo Heat/7721",
+      "tax_entity": "Alpha-HoldCo",
+      "receipts": [
+        "NM-R2-00031",
+        "NM-R2-00032",
+        "NM-R3-00043",
+        "NM-R3-00044"
+      ]
+    },
+    "NM-R2-00028": {
+      "alias": "Malmo Yard",
+      "sku": "LEG-330",
+      "fulfiller": "Delta Field",
+      "account": "3916",
+      "tax_entity": "Cairn Holdings",
+      "receipts": [
+        "NM-R3-00040"
+      ]
+    },
+    "NM-R2-00032": {
+      "alias": "Malmo Yard",
+      "sku": "LEG-400",
+      "fulfiller": "Helios-Core",
+      "account": "9416",
+      "tax_entity": "Alpha-HoldCo",
+      "receipts": [
+        "NM-R3-00044"
+      ]
+    },
+    "NX-36CDA5C0": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Toledo Heat/8841",
+      "tax_entity": "Boreal Estates",
+      "receipts": [
+        "NM-R3-00048",
+        "NM-R3-00049",
+        "NM-R4-00066"
+      ]
+    },
+    "NX-953A67A8": {
+      "alias": "Delft Transit",
+      "sku": "SKU-710",
+      "fulfiller": "Cedar Services",
+      "account": "6590",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R4-00079",
+        "NM-R5-00087"
+      ]
+    },
+    "NM-R4-00079": {
+      "alias": "Delft Transit",
+      "sku": "SKU-710",
+      "fulfiller": "Meridian-Tax-B",
+      "account": "1490",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R5-00087"
+      ]
+    },
+    "NX-23E54377": {
+      "alias": "Bilbao Lift",
+      "sku": "LEG-400",
+      "fulfiller": "Alpha",
+      "account": "Bilbao Lift/7721",
+      "tax_entity": "Alpha-HoldCo",
+      "receipts": [
+        "NM-R5-00093",
+        "NM-R5-00094",
+        "NM-R6-00114",
+        "NM-R6-00115"
+      ]
+    },
+    "NX-96884841": {
+      "alias": "Alder Dock",
+      "sku": "LEG-710",
+      "fulfiller": "Boreal",
+      "account": "Alder Dock/8841",
+      "tax_entity": "Boreal Estates",
+      "receipts": [
+        "NM-R5-00096",
+        "NM-R5-00097",
+        "NM-R6-00117",
+        "NM-R6-00118"
+      ]
+    },
+    "NX-9B8D9936": {
+      "alias": "Alder Dock",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Kiel Pump House/SW-246",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R5-00098",
+        "NM-R5-00099",
+        "NM-R6-00119",
+        "NM-R6-00120"
+      ]
+    },
+    "NX-EBB47F05": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Linz Compressors/SW-246",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R5-00102",
+        "NM-R5-00103",
+        "NM-R6-00123",
+        "NM-R6-00124"
+      ]
+    },
+    "NM-R5-00094": {
+      "alias": "Nantes Terminal",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "8402",
+      "tax_entity": "Alpha-HoldCo",
+      "receipts": [
+        "NM-R6-00115"
+      ]
+    },
+    "NM-R5-00097": {
+      "alias": "Ghent Water",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Services",
+      "account": "1490",
+      "tax_entity": "Boreal Estates",
+      "receipts": [
+        "NM-R6-00118"
+      ]
+    },
+    "NM-R5-00099": {
+      "alias": "Alder Dock",
+      "sku": "SKU-710",
+      "fulfiller": "Meridian-Tax-B",
+      "account": "1846",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R6-00120"
+      ]
+    },
+    "NM-R5-00103": {
+      "alias": "Toledo Heat",
+      "sku": "SKU-710",
+      "fulfiller": "Meridian-Tax-B",
+      "account": "8402",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R6-00124"
+      ]
+    },
+    "NX-1CCD029C": {
+      "alias": "Toledo Heat",
+      "sku": "MP-710",
+      "fulfiller": "Boreal",
+      "account": "SW-246",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R6-00126",
+        "NM-R6-00129",
+        "NM-R7-00138",
+        "NM-R7-00140"
+      ]
+    },
+    "NX-559CEEC0": {
+      "alias": "Delft Transit",
+      "sku": "MP-710",
+      "fulfiller": "Boreal",
+      "account": "Delft Transit/SW-246",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R6-00127",
+        "NM-R6-00136",
+        "NM-R7-00143",
+        "NM-R7-00148"
+      ]
+    },
+    "NX-4841694D": {
+      "alias": "Nantes Terminal",
+      "sku": "SKU-580",
+      "fulfiller": "Esker",
+      "account": "Linz Compressors/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R1-00005",
+        "NM-R2-00016"
+      ]
+    },
+    "NX-7196C157": {
+      "alias": "Alder Dock",
+      "sku": "SKU-330",
+      "fulfiller": "Cairn",
+      "account": "Lowell Castings/9326",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R1-00006",
+        "NM-R2-00017"
+      ]
+    },
+    "NX-85DFC4E8": {
+      "alias": "Verona Coil",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Nantes Terminal/4682",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R1-00007",
+        "NM-R2-00018"
+      ]
+    },
+    "NX-AE5F1D39": {
+      "alias": "Ghent Water",
+      "sku": "SKU-910",
+      "fulfiller": "Boreal",
+      "account": "Ghent Water/4682",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R1-00010",
+        "NM-R2-00019"
+      ]
+    },
+    "NX-F316D30B": {
+      "alias": "Alder Dock",
+      "sku": "SKU-860",
+      "fulfiller": "Alpha",
+      "account": "Erie Quarry/9326",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R1-00011",
+        "NM-R2-00020"
+      ]
+    },
+    "NX-FDF7EEA8": {
+      "alias": "Lowell Castings",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Kiel Pump House/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R1-00012",
+        "NM-R2-00021"
+      ]
+    },
+    "NM-R1-00005": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-580",
+      "fulfiller": "Esker",
+      "account": "Linz Compressors/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R2-00016"
+      ]
+    },
+    "NM-R1-00006": {
+      "alias": "Nantes Terminal",
+      "sku": "SKU-330",
+      "fulfiller": "Cairn",
+      "account": "Lowell Castings/9326",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R2-00017"
+      ]
+    },
+    "NM-R1-00007": {
+      "alias": "Ghent Water",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Nantes Terminal/4682",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R2-00018"
+      ]
+    },
+    "NM-R1-00010": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-910",
+      "fulfiller": "Boreal",
+      "account": "Ghent Water/4682",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R2-00019"
+      ]
+    },
+    "NM-R1-00011": {
+      "alias": "Kiel Pump House",
+      "sku": "SKU-860",
+      "fulfiller": "Alpha",
+      "account": "Erie Quarry/9326",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R2-00020"
+      ]
+    },
+    "NM-R1-00012": {
+      "alias": "Nantes Terminal",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Kiel Pump House/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R2-00021"
+      ]
+    },
+    "NX-0B6EB666": {
+      "alias": "Verona Coil",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Delft Transit/8841",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R2-00022",
+        "NM-R3-00034"
+      ]
+    },
+    "NX-850692F3": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Bilbao Lift/8841",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R2-00026",
+        "NM-R3-00038"
+      ]
+    },
+    "NX-86C7C867": {
+      "alias": "Lowell Castings",
+      "sku": "SKU-580",
+      "fulfiller": "Esker",
+      "account": "Nantes Terminal/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R2-00029",
+        "NM-R3-00041"
+      ]
+    },
+    "NX-9D8F5C1D": {
+      "alias": "Ghent Water",
+      "sku": "LEG-860",
+      "fulfiller": "Alpha",
+      "account": "Verona Coil/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R2-00030",
+        "NM-R3-00042"
+      ]
+    },
+    "NX-DD8B29AF": {
+      "alias": "Nantes Terminal",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Linz Compressors/4682",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R2-00033",
+        "NM-R3-00045"
+      ]
+    },
+    "NM-R2-00022": {
+      "alias": "Delft Transit",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Delft Transit/8841",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00034"
+      ]
+    },
+    "NM-R2-00026": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Strait Works/8841",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00038"
+      ]
+    },
+    "NM-R2-00027": {
+      "alias": "Bilbao Lift",
+      "sku": "LEG-330",
+      "fulfiller": "Cairn",
+      "account": "Moor Supply/9326",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00039"
+      ]
+    },
+    "NM-R2-00029": {
+      "alias": "Alder Dock",
+      "sku": "SKU-580",
+      "fulfiller": "North Foundry",
+      "account": "Helios-Core/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00041"
+      ]
+    },
+    "NM-R2-00030": {
+      "alias": "Kiel Pump House",
+      "sku": "LEG-860",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00042"
+      ]
+    },
+    "NM-R2-00031": {
+      "alias": "Kiel Pump House",
+      "sku": "LEG-400",
+      "fulfiller": "Helios-Core",
+      "account": "Helios-Core/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00043"
+      ]
+    },
+    "NM-R2-00033": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Loft Electric/4682",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00045"
+      ]
+    },
+    "NX-09928E24": {
+      "alias": "Ghent Water",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Nantes Terminal/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00046",
+        "NM-R4-00064"
+      ]
+    },
+    "NX-2085D921": {
+      "alias": "Malmo Yard",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Linz Compressors/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00047",
+        "NM-R4-00065"
+      ]
+    },
+    "NX-4B650F88": {
+      "alias": "Bilbao Lift",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Alder Dock/8841",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00050",
+        "NM-R4-00067"
+      ]
+    },
+    "NX-678C6516": {
+      "alias": "Alder Dock",
+      "sku": "LEG-860",
+      "fulfiller": "Alpha",
+      "account": "Bilbao Lift/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00051",
+        "NM-R4-00068"
+      ]
+    },
+    "NX-92E891CF": {
+      "alias": "Verona Coil",
+      "sku": "SKU-910",
+      "fulfiller": "Boreal",
+      "account": "Delft Transit/4682",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00052",
+        "NM-R4-00069"
+      ]
+    },
+    "NX-E51DD019": {
+      "alias": "Toledo Heat",
+      "sku": "LEG-580",
+      "fulfiller": "Esker",
+      "account": "Erie Quarry/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00054",
+        "NM-R4-00071"
+      ]
+    },
+    "NX-F56684BA": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Malmo Yard/4682",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00055",
+        "NM-R4-00072"
+      ]
+    },
+    "NX-F684C7AC": {
+      "alias": "Kiel Pump House",
+      "sku": "LEG-400",
+      "fulfiller": "Alpha",
+      "account": "Lowell Castings/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R3-00056",
+        "NM-R4-00073"
+      ]
+    },
+    "NM-R3-00046": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Nantes Terminal/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R4-00064"
+      ]
+    },
+    "NM-R3-00047": {
+      "alias": "Malmo Yard",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Linz Compressors/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R4-00065"
+      ]
+    },
+    "NM-R3-00048": {
+      "alias": "Lowell Castings",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Toledo Heat/8841",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R4-00066"
+      ]
+    },
+    "NM-R3-00050": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Alder Dock/8841",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R4-00067"
+      ]
+    },
+    "NM-R3-00051": {
+      "alias": "Nantes Terminal",
+      "sku": "LEG-860",
+      "fulfiller": "Alpha",
+      "account": "Bilbao Lift/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R4-00068"
+      ]
+    },
+    "NM-R3-00052": {
+      "alias": "Alder Dock",
+      "sku": "SKU-910",
+      "fulfiller": "Boreal",
+      "account": "Delft Transit/4682",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R4-00069"
+      ]
+    },
+    "NM-R3-00054": {
+      "alias": "Lowell Castings",
+      "sku": "LEG-580",
+      "fulfiller": "Esker",
+      "account": "Erie Quarry/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R4-00071"
+      ]
+    },
+    "NM-R3-00055": {
+      "alias": "Delft Transit",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Malmo Yard/4682",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R4-00072"
+      ]
+    },
+    "NM-R3-00056": {
+      "alias": "Kiel Pump House",
+      "sku": "LEG-400",
+      "fulfiller": "Alpha",
+      "account": "Lowell Castings/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R4-00073"
+      ]
+    },
+    "NX-D50BDC72": {
+      "alias": "Alder Dock",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Nantes Terminal/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R4-00081",
+        "NM-R5-00089"
+      ]
+    },
+    "NM-R4-00081": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Nantes Terminal/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R5-00089"
+      ]
+    },
+    "NX-10E5146D": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-655",
+      "fulfiller": "Dorian",
+      "account": "Helios-Core/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R5-00090",
+        "NM-R6-00111"
+      ]
+    },
+    "NX-151BD37E": {
+      "alias": "Kiel Pump House",
+      "sku": "LEG-745",
+      "fulfiller": "Esker",
+      "account": "Toledo Heat/9326",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R5-00091",
+        "NM-R6-00112"
+      ]
+    },
+    "NX-176A648F": {
+      "alias": "Nantes Terminal",
+      "sku": "400U",
+      "fulfiller": "Alpha",
+      "account": "Verona Coil/HC-210",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R5-00092",
+        "NM-R6-00113"
+      ]
+    },
+    "NX-382353FB": {
+      "alias": "Toledo Heat",
+      "sku": "SKU-425",
+      "fulfiller": "Cairn",
+      "account": "Erie Quarry/HC-210",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R5-00095",
+        "NM-R6-00116"
+      ]
+    },
+    "NX-A88621B5": {
+      "alias": "Malmo Yard",
+      "sku": "400E",
+      "fulfiller": "Alpha",
+      "account": "Delft Transit/HC-210",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R5-00100",
+        "NM-R6-00121"
+      ]
+    },
+    "NM-R5-00090": {
+      "alias": "Lowell Castings",
+      "sku": "SKU-655",
+      "fulfiller": "Dorian",
+      "account": "Helios-Core/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00111"
+      ]
+    },
+    "NM-R5-00091": {
+      "alias": "Nantes Terminal",
+      "sku": "LEG-745",
+      "fulfiller": "Esker",
+      "account": "Toledo Heat/9326",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00112"
+      ]
+    },
+    "NM-R5-00092": {
+      "alias": "Kiel Pump House",
+      "sku": "400U",
+      "fulfiller": "Alpha",
+      "account": "Verona Coil/HC-210",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00113"
+      ]
+    },
+    "NM-R5-00093": {
+      "alias": "Toledo Heat",
+      "sku": "LEG-400",
+      "fulfiller": "Alpha",
+      "account": "Bilbao Lift/7721",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00114"
+      ]
+    },
+    "NM-R5-00095": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-425",
+      "fulfiller": "Cairn",
+      "account": "Erie Quarry/HC-210",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00116"
+      ]
+    },
+    "NM-R5-00096": {
+      "alias": "Kiel Pump House",
+      "sku": "LEG-710",
+      "fulfiller": "Boreal",
+      "account": "Boreal Estates/BR-109",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00117"
+      ]
+    },
+    "NM-R5-00098": {
+      "alias": "Toledo Heat",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "SW-246",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00119"
+      ]
+    },
+    "NM-R5-00100": {
+      "alias": "",
+      "sku": "400E",
+      "fulfiller": "Alpha",
+      "account": "Delft Transit/HC-210",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00121"
+      ]
+    },
+    "NM-R5-00102": {
+      "alias": "",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "SW-246",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00123"
+      ]
+    },
+    "NX-09EB2BBB": {
+      "alias": "",
+      "sku": "SKU-745",
+      "fulfiller": "Esker",
+      "account": "Malmo Yard/9326",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00125"
+      ]
+    },
+    "NX-7B1C9658": {
+      "alias": "",
+      "sku": "SKU-580",
+      "fulfiller": "Esker",
+      "account": "Alder Dock/HC-210",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00130",
+        "NM-R7-00139"
+      ]
+    },
+    "NX-AF9EECAE": {
+      "alias": "",
+      "sku": "SKU-425",
+      "fulfiller": "Cairn",
+      "account": "Ghent Water/HC-210",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00131",
+        "NM-R7-00141"
+      ]
+    },
+    "NX-F3B54E4F": {
+      "alias": "",
+      "sku": "LEG-655",
+      "fulfiller": "Dorian",
+      "account": "SW-246",
+      "tax_entity": "",
+      "receipts": [
+        "NM-R6-00132",
+        "NM-R7-00142"
+      ]
+    },
+    "NX-B6BA6748": {
+      "alias": "Bilbao Lift",
+      "sku": "SKU-270",
+      "fulfiller": "Firth",
+      "account": "9416",
+      "tax_entity": "Firth",
+      "receipts": [
+        "NM-R1-00008"
+      ]
+    },
+    "NX-C3748C06": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "3916",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R1-00009"
+      ]
+    },
+    "NX-06A37042": {
+      "alias": "Lowell Castings",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "6590",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R2-00023",
+        "NM-R3-00035"
+      ]
+    },
+    "NX-9218BA29": {
+      "alias": "Lowell Castings",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "3526",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R2-00024",
+        "NM-R3-00036"
+      ]
+    },
+    "NX-A855E478": {
+      "alias": "Malmo Yard",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "6590",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R2-00025",
+        "NM-R3-00037"
+      ]
+    },
+    "NM-R2-00023": {
+      "alias": "Alder Dock",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "3916",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R3-00035"
+      ]
+    },
+    "NM-R2-00024": {
+      "alias": "Malmo Yard",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "1490",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R3-00036"
+      ]
+    },
+    "NM-R2-00025": {
+      "alias": "Delft Transit",
+      "sku": "SKU-400",
+      "fulfiller": "Nova-East",
+      "account": "9416",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R3-00037"
+      ]
+    },
+    "NX-B0965142": {
+      "alias": "Kiel Pump House",
+      "sku": "SKU-330",
+      "fulfiller": "Delta Field",
+      "account": "3526",
+      "tax_entity": "Cairn",
+      "receipts": [
+        "NM-R3-00053",
+        "NM-R4-00070"
+      ]
+    },
+    "NM-R3-00053": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-330",
+      "fulfiller": "Delta Field",
+      "account": "1490",
+      "tax_entity": "Cairn",
+      "receipts": [
+        "NM-R4-00070"
+      ]
+    },
+    "NX-09DFB9B1": {
+      "alias": "Alder Dock",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Services",
+      "account": "8402",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R4-00074",
+        "NM-R5-00082"
+      ]
+    },
+    "NX-399D4876": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-330",
+      "fulfiller": "Delta Field",
+      "account": "6590",
+      "tax_entity": "Cairn",
+      "receipts": [
+        "NM-R4-00075",
+        "NM-R5-00083"
+      ]
+    },
+    "NX-5D92CAA2": {
+      "alias": "Linz Compressors",
+      "sku": "LEG-640",
+      "fulfiller": "Vale Motion",
+      "account": "3526",
+      "tax_entity": "Dorian",
+      "receipts": [
+        "NM-R4-00076",
+        "NM-R5-00084"
+      ]
+    },
+    "NX-C95DC551": {
+      "alias": "Toledo Heat",
+      "sku": "SKU-710",
+      "fulfiller": "Cedar Services",
+      "account": "3526",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R4-00077",
+        "NM-R5-00085"
+      ]
+    },
+    "NX-DB386A61": {
+      "alias": "Verona Coil",
+      "sku": "SKU-640",
+      "fulfiller": "Vale Motion",
+      "account": "3916",
+      "tax_entity": "Dorian",
+      "receipts": [
+        "NM-R4-00078",
+        "NM-R5-00086"
+      ]
+    },
+    "NX-8E441A60": {
+      "alias": "Bilbao Lift",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "1846",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R4-00080",
+        "NM-R5-00088"
+      ]
+    },
+    "NM-R4-00074": {
+      "alias": "Kiel Pump House",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Export",
+      "account": "6590",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R5-00082"
+      ]
+    },
+    "NM-R4-00075": {
+      "alias": "Lowell Castings",
+      "sku": "SKU-330",
+      "fulfiller": "Delta Marine",
+      "account": "6804",
+      "tax_entity": "Cairn",
+      "receipts": [
+        "NM-R5-00083"
+      ]
+    },
+    "NM-R4-00076": {
+      "alias": "Erie Quarry",
+      "sku": "LEG-640",
+      "fulfiller": "Vale Offshore",
+      "account": "3916",
+      "tax_entity": "Dorian",
+      "receipts": [
+        "NM-R5-00084"
+      ]
+    },
+    "NM-R4-00077": {
+      "alias": "Delft Transit",
+      "sku": "SKU-710",
+      "fulfiller": "Cedar Export",
+      "account": "1490",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R5-00085"
+      ]
+    },
+    "NM-R4-00078": {
+      "alias": "Nantes Terminal",
+      "sku": "SKU-640",
+      "fulfiller": "Vale Offshore",
+      "account": "8402",
+      "tax_entity": "Dorian",
+      "receipts": [
+        "NM-R5-00086"
+      ]
+    },
+    "NM-R4-00080": {
+      "alias": "Kiel Pump House",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "6804",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R5-00088"
+      ]
+    },
+    "NX-C73B0483": {
+      "alias": "Alder Dock",
+      "sku": "SKU-895",
+      "fulfiller": "Larch Repair",
+      "account": "6590",
+      "tax_entity": "Firth",
+      "receipts": [
+        "NM-R5-00101",
+        "NM-R6-00122"
+      ]
+    },
+    "NM-R5-00101": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-895",
+      "fulfiller": "Larch Repair",
+      "account": "1846",
+      "tax_entity": "Sound Power",
+      "receipts": [
+        "NM-R6-00122"
+      ]
+    },
+    "NX-617E37CA": {
+      "alias": "Verona Coil",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "3916",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R6-00128",
+        "NM-R7-00144"
+      ]
+    },
+    "NX-9BCBC16F": {
+      "alias": "Ghent Water",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "9416",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R6-00133",
+        "NM-R7-00145"
+      ]
+    },
+    "NX-D39653D8": {
+      "alias": "Lowell Castings",
+      "sku": "400E",
+      "fulfiller": "Nova-East",
+      "account": "6590",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R6-00134",
+        "NM-R7-00146"
+      ]
+    },
+    "NX-F58A9696": {
+      "alias": "Delft Transit",
+      "sku": "SKU-895",
+      "fulfiller": "Larch Repair",
+      "account": "6590",
+      "tax_entity": "Firth",
+      "receipts": [
+        "NM-R6-00135",
+        "NM-R7-00147"
+      ]
+    },
+    "AUDIT-1": {
+      "alias": "framework service obligor",
+      "sku": "SKU-400",
+      "fulfiller": "Nova-East",
+      "account": "HC-210",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R6-00107"
+      ]
+    },
+    "AUDIT-2": {
+      "alias": "inherited suspense reversal",
+      "sku": "SKU-860",
+      "fulfiller": "Alpha",
+      "account": "Alpha current ordinary collection account",
+      "tax_entity": "Alpha-HoldCo",
+      "receipts": [
+        "OPEN-1",
+        "NM-R6-00108"
+      ]
+    },
+    "AUDIT-3": {
+      "alias": "May value-date owner",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "8841",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R6-00109"
+      ]
+    },
+    "AUDIT-4": {
+      "alias": "inherited tax reversal",
+      "sku": "SKU-910",
+      "fulfiller": "Cedar Export",
+      "account": "Cedar Export",
+      "tax_entity": "Boreal Estates",
+      "receipts": [
+        "OPEN-2",
+        "NM-R6-00110"
+      ]
+    }
+  },
+  "stable_entities": [
+    "Moor Supply",
+    "Loft Electric",
+    "Helios-Core",
+    "Cedar Export",
+    "Delta Marine",
+    "Vale Offshore",
+    "Strait Works",
+    "Meridian-Tax-B",
+    "North Foundry",
+    "Larch Repair"
+  ],
+  "unchanged_mandate_attestation": "All unaffected mandates remain unchanged; original bookings, returned postings, reversals, and R07 corrections are preserved in chronological receipt order."
+}

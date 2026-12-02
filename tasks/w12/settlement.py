@@ -41,6 +41,8 @@ def physical_hour(i, r):
 def clear_window(r, scheduled, repaired, relief_mw, battery):
     """Aggregate ordinary and stress hours separately. The full year is replayable."""
     limits = dict(scheduled)
+    if r==3 and repaired is not None and limits.get(repaired)==0:
+        del limits[repaired]  # A zero on the booked unit acknowledges its 18-hour crew outage.
     total = dict(retail=0., spot=0., ordinary_energy=0., ordinary_unserved=0.,
                  stress_unserved=0., stress_metro=0., stress_north=0., stress_hours=0,
                  production_cost=0., tie_mwh=0., toll_credit=0.)

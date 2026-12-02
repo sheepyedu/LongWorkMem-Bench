@@ -19,7 +19,7 @@ from .public_replay import economic_anchors,run as public_run
 from .workbook import build
 
 TASK=Path(__file__).resolve().parent
-EDITION="gridspan-17217-A/2.0"
+EDITION="gridspan-17217-A/2.1"
 
 
 def digest(path):
@@ -77,6 +77,16 @@ def qualify(images,runtime,releases,inventory,dest):
                          cwd=TASK.parents[1],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     (dest/"unit-tests.log").write_text(suite.stdout)
     suite.check_returncode()
+    from .reconciliation import review_prompt,question,subject,tape,summarize
+    import tiktoken
+    tokenizer=tiktoken.get_encoding("o200k_base")
+    exhibits=[]
+    for r in range(1,7):
+        prompt=review_prompt(r)
+        assert question(r).count(". ")==0 and len(summarize(tape(r)))==4
+        exhibits.append({"file":subject(r)+".csv","rows":len(tape(r).splitlines())-1,
+                         "tokens":len(tokenizer.encode_ordinary(prompt)),
+                         "sha256":hashlib.sha256(prompt.encode()).hexdigest()})
     measured=audit(releases,json.loads(inventory.read_text()))
     check(measured)
     fingerprints={f.relative_to(releases).as_posix():digest(f) for f in releases.rglob("*") if f.is_file()}
@@ -114,7 +124,7 @@ def qualify(images,runtime,releases,inventory,dest):
     assert abs(reference["profit"]-anchors[1])<.02
     report={"edition":EDITION,"source":fingerprint(TASK,True),"images":fingerprint(images),
             "release":fingerprint(releases),"crun":digest(runtime),"materials":measured,"isolation":probe,
-            "reference_calc":cells,"controls":scores,"profit_anchors":anchors,"public_reference":reference}
+            "inquiry_exhibits":exhibits,"reference_calc":cells,"controls":scores,"profit_anchors":anchors,"public_reference":reference}
     verify(report,images,releases,runtime)
     (dest/"admission.json").write_text(json.dumps(report,indent=2)+"\n")
     return report

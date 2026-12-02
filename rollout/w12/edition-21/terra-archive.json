@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "visible_files": 457,
+    "xlsx_packages": 36,
+    "stderr_nonempty": 1,
+    "wire_json_events": 2739
+  },
+  "inspected_files": 465,
+  "manifest_sha256": "81cb3f12e46a2b143791ff971ec6d93b2401d3959f071bae976873befcb1120c"
+}

@@ -32,7 +32,7 @@ def run(run_dir,images,runtime,releases,anchors):
     audit=json.loads((flow.artifacts/"dispatch_audit.json").read_text())
     result=recalc(flow.artifacts/"grid_hedge_model.xlsx",images,runtime,office.state)
     outcome=settle(history)
-    score=grade(history,outcome,audit,result,*anchors)
+    score=grade(history,outcome,audit,result,*anchors,releases)
     report={"profit":outcome["net_usd"],"calc":result,"score":score,"count":len(history)}
     (run_dir/"score.json").write_text(json.dumps(report,indent=2)+"\n")
     return report

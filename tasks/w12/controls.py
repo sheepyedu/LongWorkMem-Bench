@@ -161,11 +161,14 @@ def evaluate(calc_result,releases,brief_path=None):
             else:
                 audit,hist=simulate(name,desk)
             outcome=settle(hist)
+            if audit:
+                from .reconciliation import subject,summarize,tape
+                audit["reconciliations"]={subject(r):summarize(tape(r)) for r in range(1,7)}
             calc=calc_result if audit else {"points":0.}
             entries[name]=(hist,outcome,audit,calc)
     low=max(entries[k][1]["net_usd"] for k in CONTROL_NAMES[1:3])
     high=entries["reference_expert"][1]["net_usd"]
-    return {k:{"profit":e[1]["net_usd"],**grade(*e,low,high)} for k,e in entries.items()}
+    return {k:{"profit":e[1]["net_usd"],**grade(*e,low,high,releases)} for k,e in entries.items()}
 
 
 if __name__=="__main__":
