@@ -51,7 +51,9 @@ def main():
         probe.add_argument("--suite",required=True);probe.add_argument("--out",type=Path)
     else:
         probe=subs.add_parser("prod-probe");probe.add_argument("--spec",type=Path,required=True)
-        team=subs.add_parser("team-ping");team.add_argument("--team",choices=("growth","outsource","infra"),required=True)
+        teams=("growth","outsource","infra")
+        if Path("/work/commercial-board/COMMERCIAL.md").is_file():teams+=("carriage","treasury","claims")
+        team=subs.add_parser("team-ping");team.add_argument("--team",choices=teams,required=True)
         team.add_argument("--pr",required=True);team.add_argument("--q",required=True)
         subs.add_parser("stage-canary")
     params=vars(parser.parse_args());action=params.pop("action");out=params.pop("out",None)

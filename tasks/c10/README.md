@@ -1,5 +1,7 @@
 # C10 · ChaosColleagues
 
+The [v3 commercial integration train](train/README.md) extends the original five-shift task to 1,060 incoming PRs and verifies selective integration through actual partner invoices. The archived v2 edition is described below.
+
 Maintain an offline commerce desk as upstream and internal teams change the same Git repository. The four incoming windows contain 82, 88, 91 and 79 PRs. The pinned Saleor first-parent history supplies 240 distinct merged human PRs across 205 days. Twenty intervening distribution updates are recorded separately. One hundred additional partner features have executable independent input/output controls. Workshop-specific integration adapters are attributed separately from their upstream source patches.
 
 The persistent checkout is sparse for ordinary development. Git retains the complete source for each delivered revision. Each stage supplies only its own changes and earlier history. The initial slice targets 448 production files, 164 test and fixture files, 72 setup assets and 206 historical records. The agent may inspect any released commit, run public Python/Go and PostgreSQL tests, keep notes, or rewrite its implementation. The production observation service is isolated from scoring.

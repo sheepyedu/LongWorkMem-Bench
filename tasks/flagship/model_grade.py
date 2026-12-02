@@ -22,7 +22,11 @@ def read_blame(snapshot):
 def run(task,run,cfg):
     run=Path(run).resolve();m=json.loads((run/'manifest.json').read_text())
     from .run_codex import ready,freeze_digest
-    ready(cfg)
+    if task=="c10" and cfg.get("edition")=="commercial-train-3":
+        from ..c10.train.pilot import verify
+        verify(cfg)
+    else:
+        ready(cfg)
     if m.get("freeze_sha256")!=freeze_digest(cfg):raise ValueError("run and grading freeze differ")
     if m["status"]!="complete" or len(m["turns"])!=5:raise ValueError("five completed orders required")
     turns=review(run)

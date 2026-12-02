@@ -1,5 +1,7 @@
 # C10 · ChaosColleagues
 
+[Commercial integration train v3](commercial-train-3/README.md) · GPT-6.1 Terra, 29.1064/100, five native shifts and one observed compaction. The earlier v2 pilot follows.
+
 | Run | Status | Evidence |
 |---|---|---|
 | 01 · Codex / GPT-6.1 Terra | Host handover interrupted after R1. Ungraded. | [Interruption receipt](gpt61terra-codex-01-interrupted/handover-regression.json) |

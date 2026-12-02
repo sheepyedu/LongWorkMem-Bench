@@ -50,6 +50,10 @@ def run(task,out,config,mode="continuous"):
     ready(config)
     if task=="c10":provider=Clearing(**config["clearing"])
     else:provider=Orbit(**config["orbit"])
+    return run_workshop(task,out,config,provider,mode)
+
+
+def run_workshop(task,out,config,provider,mode="continuous"):
     with Workshop(task,out,config["images"][task],provider) as desk:
         with Client(desk.root,MODEL,"low",single_agent=True,allow_empty_resource_listing=True) as client:
             tid=None
