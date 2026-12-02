@@ -4,6 +4,13 @@ from .dossier import Exhibit
 from .materials import prose
 
 CHANNELS = ("war_room", "cs_calls", "audit_desk")
+PUBLIC_LABELS = dict(zip(CHANNELS, ("WAR", "CALL", "HEARING"), strict=True))
+
+
+def label(window, channel):
+    return f"{PUBLIC_LABELS[channel]}-{window:02}"
+
+
 SPOKEN = (
     (
         "The chairman asked each operating desk to apply the original mandate through this cut. "
@@ -87,11 +94,10 @@ SPOKEN = (
 
 def transcript(window, channel):
     column = CHANNELS.index(channel)
-    label = ("WAR", "CALL", "HEARING")[column] + f"-{window:02}"
     e = Exhibit(
         window,
         "md",
-        label,
+        label(window, channel),
         ("Integration hearing", "Service examination", "Bank settlement hearing")[
             column
         ],
@@ -107,7 +113,7 @@ def read(window, channel, cursor):
     words = transcript(window, channel).split()
     chunk = words[cursor : cursor + 400]
     return {
-        "id": ("WAR", "CALL", "HEARING")[CHANNELS.index(channel)] + f"-{window:02}",
+        "id": label(window, channel),
         "text": " ".join(chunk),
         "next_cursor": cursor + len(chunk)
         if cursor + len(chunk) < len(words)

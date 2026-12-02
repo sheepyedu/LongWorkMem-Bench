@@ -278,9 +278,14 @@ def post(c, window, seq, tool, args):
         raise ValueError("Ticket is not on this desk")
     if tool == ASK:
         from .dossier import plan
+        from .stream import CHANNELS, label as oral_label
 
         visible = {e.label for e in plan() if e.window <= window}
-        visible.update(f"WAR-{i:02}" for i in range(1, window + 1))
+        visible.update(
+            oral_label(i, channel) for i in range(1, window + 1) for channel in CHANNELS
+        )
+        if item.startswith("RETURN-"):
+            visible.update(consequences(records(c), window))
         if item not in visible:
             raise ValueError(
                 "Use one released docket or rule identifier, exactly as printed, without an explanation in this field."

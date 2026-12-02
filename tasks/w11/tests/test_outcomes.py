@@ -32,6 +32,26 @@ class Outcomes(unittest.TestCase):
             pending = consequences(ledger.entries(db), 2)
             key = "RETURN-" + r["receipt"]
             self.assertIn(key, pending)
+
+            def inquire(item):
+                return ledger.dispatch(
+                    db,
+                    2,
+                    ledger.ASK,
+                    dict(
+                        party="ma_legal",
+                        ticket_or_rule_id=item,
+                        probe_hypothesis="Check the signed authority",
+                    ),
+                )
+
+            for absent in ("RETURN-NM-R1-99999", "HEARING-03"):
+                with self.assertRaisesRegex(ValueError, "released docket"):
+                    inquire(absent)
+            for released in (key, "CALL-01", "HEARING-02"):
+                self.assertIn("reply", inquire(released))
+            with self.assertRaisesRegex(ValueError, "No requests left"):
+                inquire("WAR-02")
             corrected = ledger.dispatch(
                 db,
                 2,

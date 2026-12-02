@@ -10,6 +10,7 @@ from . import ledger
 from .dossier import plan
 from .graph import PROTECTED, origin
 from .outcomes import wanted, matches, equivalent
+from .stream import CHANNELS, label as oral_label
 from .world import TICKETS
 from .workbook import recalculate
 
@@ -24,8 +25,8 @@ CORROBORATING_SOURCES = {
 WORKBOOK_LABELS = {e.label.casefold(): e.label for e in plan() if e.suffix == "xlsx"}
 ISSUED = {e.label: e.window for e in plan()}
 for w in range(1, 8):
-    for prefix in ("WAR", "CALL", "HEARING"):
-        ISSUED[f"{prefix}-{w:02}"] = w
+    for channel in CHANNELS:
+        ISSUED[oral_label(w, channel)] = w
 
 
 def cited_id(value):
