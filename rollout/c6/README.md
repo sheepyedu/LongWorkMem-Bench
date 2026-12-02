@@ -1,6 +1,8 @@
 # C6 · HarborStore
 
-Each formal run uses ten English tickets in one Claude Code session. Host receipts retain the installed binary, deployed data and the actual work handed over at every deadline. Public scorecards contain the 44 leaf scores, the exact material and source revision, the image and the raw-journal commitments. Full provider records and working trees reside on the experiment host.
+A full HarborStore instance issues ten English tickets in one continuous agent session. Host receipts retain the installed binary, deployed data and the actual work handed over at every deadline. Public scorecards contain the 44 leaf scores, the exact material and source revision, the image and the raw-journal commitments. Full provider records and working trees reside on the experiment host.
+
+The [HarborStore 2.2 exercise archive](exercise/) includes the offline Linux x86-64 starter, all ten work orders and the local handover runner. Its release page records the checksum and server verification.
 
 | Shift | Relationship to the storage work | Frozen observation |
 |---|---|---|

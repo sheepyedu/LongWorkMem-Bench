@@ -5,6 +5,8 @@ from pathlib import Path
 import tempfile
 from tasks.c1.runstate import freeze
 from .grade import review
+from .private_cases import cases_for
+from .probes import PROBE_EDITION
 from .runtime import IMAGE
 
 CASES={
@@ -26,7 +28,11 @@ def run(root,key):
         source.write_text(original.replace(old,new,1))
         area=shadow/"probe"
         area.mkdir()
-        items,events=review(shadow,shift,IMAGE,area)
+        manifest_path = root/"manifest.json"
+        manifest = json.loads(manifest_path.read_bytes()) if manifest_path.exists() else {}
+        edition = manifest.get("probes","harbor-probes/1")
+        items,events=review(shadow,shift,manifest.get("image",IMAGE),area,
+                            revised_probes=False,cases=cases_for(root) if edition == PROBE_EDITION else None)
         if not items.get(leaf) or all(items[leaf]):
             raise AssertionError(f"{key} escaped {leaf}")
         return dict(fault=key,shift=shift,leaf=leaf,passed=sum(items[leaf]),checks=len(items[leaf]))

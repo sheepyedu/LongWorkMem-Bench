@@ -6,8 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .physical import decoded
-from .probes import Trial, get, read_json, same
-from .runtime import container
+from .probes import get, read_json, same
 from .snapshot import checkout
 
 
@@ -65,14 +64,14 @@ def archive_checks(t, image):
         with TemporaryDirectory(dir=t.area.parent) as tmp:
             area = Path(tmp)
             checkout(source, area / "store")
-            with container(checkout_path, image, writable=(), mounts=[(area, "/eval", "rw"), *mounts]) as desk:
-                reader = Trial(desk, area, t.root, t.shift, per_reply=True)
+            with t.peer(checkout_path, area=area, mounts=mounts) as reader:
+                reader.stage("store")
                 rows = reader.stream("/eval/store", *queries, binary=binary)
                 t.events.extend(reader.events)
                 return rows
 
     live = read_copy(snapshot / "data/primary", snapshot, "/build/target/release/harbor-store",
-                     [(t.area, "/build", "ro")])
+                     [(t.area/"target", "/build/target", "ro")])
     usable = (len(live) == len(queries) and all(isinstance(r, dict) and set(r) == {"value"} for r in live)
               and any(isinstance(r["value"], str) for r in live))
     cold = cold_rows(snapshot / "out/cold")

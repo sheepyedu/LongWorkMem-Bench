@@ -33,12 +33,14 @@ fi
     return int(peak), events
 
 
-def reference(path, image):
+def reference(path, image, *, private_volume=False):
     data = json.loads(Path(path).read_bytes())
     if data["edition"] != EDITION or data["hardware"] != hardware(image):
         raise ValueError("Calibration requires this Docker daemon and immutable image")
     if (data.get("shape"),data.get("mib"),data.get("seed")) != ("regional-mixed",300,938471):
         raise ValueError("Reference workload differs")
+    if data.get("storage") != ("daemon-volume" if private_volume else None):
+        raise ValueError("Calibration storage differs from this probe edition")
     if not math.isfinite(data["seconds"]) or data["seconds"] <= 0:
         raise ValueError("Invalid reference duration")
     if any(not math.isfinite(data["raw"][k]) or data["raw"][k] <= 0 for k in METRICS):

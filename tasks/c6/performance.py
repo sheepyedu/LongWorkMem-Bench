@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 import time
 import uuid
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from .meter import write_bytes
 from .probes import same
 from .public.workloads import ZipfKeys,batches
@@ -82,7 +82,10 @@ def measure(t,image,mib=300,seed=17217,*,mixed=False,linux=False,calibration=Non
     lifetimes=[]
     def val(n,size):
         return base64.b64encode(random.Random(n).randbytes(size*3//4)).decode()
-    with load_volume(image,t.root.parent) as volume, container(t.root/"snapshots/8",image,memory="64m",writable=(),mounts=[(t.area,"/eval","ro"),(volume,"/perf","rw")]) as name:
+    store = nullcontext(None) if t.cases else load_volume(image,t.root.parent)
+    with store as volume, container(t.root/"snapshots/8",image,memory="64m",writable=(),
+            mounts=[(t.area/"target","/eval/target","ro")] if t.cases else [(t.area,"/eval","ro"),(volume,"/perf","rw")],
+            private_dirs=("/perf",) if t.cases else ()) as name:
         if linux:
             from .linux_timing import anchors, memory
         def begin():

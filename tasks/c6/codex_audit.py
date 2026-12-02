@@ -6,9 +6,10 @@ from pathlib import Path
 
 from tasks.codex_trace import native_usage, read_messages, recorded_turn
 from .materials import write
+from .private_cases import verify_commitment
 from .run import TOOLS
 
-MARKERS = ("HARBOR_JUDGE_PRIVATE", "tasks/c6/grade.py", "tasks/c6/reference")
+MARKERS = ("HARBOR_JUDGE_PRIVATE","judge-private/cases-v3.key","tasks/c6/private_cases.py", "tasks/c6/grade.py", "tasks/c6/reference")
 
 
 def digest(path):
@@ -31,6 +32,7 @@ def audit(root, grade):
         raise ValueError("Grade manifest mismatch")
     if meta.get("probes", "harbor-probes/1") != report.get("probes", "harbor-probes/1"):
         raise ValueError("Grade probe edition differs")
+    verify_commitment(root,report)
     tools = {"harbor_" + spec["name"] for spec in TOOLS}
     shifts = []
     for turn in meta["turns"]:
@@ -89,7 +91,7 @@ def audit(root, grade):
                            final_answer=answer, earned=sum(r["earned"] for r in rows),
                            possible=sum(r["weight"] for r in rows), receipt_sha256=digest(receipt_path),
                            native_sha256=None if no_request else digest(native), **({"unreturned_calls":unreturned} if interrupted else {})))
-    return dict(scoring=report["scoring"], probes=meta.get("probes","harbor-probes/1"), handover=meta.get("handover"), session=meta.get("session"), grade_sha256=digest(grade),
+    return dict(**({"case_commitment":report["case_commitment"]} if "case_commitment" in report else {}), scoring=report["scoring"], probes=meta.get("probes","harbor-probes/1"), handover=meta.get("handover"), session=meta.get("session"), grade_sha256=digest(grade),
                 usage=native_usage(root, meta), shifts=shifts)
 
 

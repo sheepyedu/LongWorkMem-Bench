@@ -28,6 +28,9 @@ def export(root):
         result=read(path)
         if result.get("probes", "harbor-probes/1") != audit.get("probes", "harbor-probes/1"):
             continue
+        if audit.get("probes") == "harbor-probes/3" and (not audit.get("case_commitment") or
+                result.get("case_commitment") != audit["case_commitment"]):
+            raise ValueError("Score receipt and audit cover different private cases")
         receipts[result["scoring"]]=dict(total=result["total"],observed=result["observed"],sha256=fingerprint(path))
         if result["scoring"]!=audit["scoring"]:
             continue
@@ -48,6 +51,8 @@ def export(root):
                 provenance_flags=len(checked["flags"]),journal_exceptions=len(audit["exceptions"]),
                 evidence_sha256={p.name:fingerprint(p) for p in [root/"manifest.json",review/"audit.json",*sorted(review.glob("*pair.json")),*sorted(review.glob("block-unit.json"))]},
                 leaves=by_shift)
+    if "case_commitment" in audit:
+        card["case_commitment"] = audit["case_commitment"]
     if "probes" in manifest:
         card.update(probes=manifest["probes"], handover=manifest["handover"])
     if manifest["status"] == "wall_time_limit":

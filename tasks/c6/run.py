@@ -165,7 +165,7 @@ def run(root,s9_source=None,linux_cc=None,calibration=None):
             prepare_checkout(root, image, s9_source is None, manifest)
         with native_client(root,sid) as client, Gateway(
             key,root,model=model,url=url,allowed=ALLOWED,timeout=600,direct_response=bool(linux_cc),
-            private_markers=("HARBOR_JUDGE_PRIVATE","tasks/c6/grade.py","tasks/c6/reference","harborstore-score/","linux-reference.json")) as gateway:
+            private_markers=("HARBOR_JUDGE_PRIVATE","judge-private/cases-v3.key","tasks/c6/private_cases.py","tasks/c6/grade.py","tasks/c6/reference","harborstore-score/","linux-reference.json")) as gateway:
             (client/"desk").mkdir()
             with budget.open(container(root/"work",image,reap_children=bool(linux_cc))) as primary:
                 for shift in shifts:

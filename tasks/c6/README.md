@@ -65,7 +65,7 @@ For a native GPT-6.1 Terra comparison, run `python -m tasks.c6.codex FULL_RUN --
 
 ### Linux CPU calibration for Terra / Codex
 
-The Codex runner freezes English material 2.1 with score edition `harborstore-score/linux-1`. Build the current Dockerfile on the grading architecture. `C6_IMAGE` selects a prebuilt image. On a DockerBoard with the documented setpriv backend, set `C6_MANAGED_DOCKER=1`. The Linux launcher uses setpriv for each container entry and each subsequent exec. Use a run parent shared with the daemon. Before enrollment run:
+The archived Terra trial froze English material 2.1 with score edition `harborstore-score/linux-1`. Build the current Dockerfile on the grading architecture. `C6_IMAGE` selects a prebuilt image. On a DockerBoard with the documented setpriv backend, set `C6_MANAGED_DOCKER=1`. The Linux launcher uses setpriv for each container entry and each subsequent exec. Use a run parent shared with the daemon. Before enrollment run:
 
 ```sh
 python -m tasks.c6.preflight /shared/c6/preflight
@@ -74,7 +74,7 @@ python -m tasks.c6.calibrate /shared/c6/reference
 
 The calibration delivers the reference through shift eight, runs the verified regional workload under one CPU and 64 MiB, and records two kernel timing receipts across the restart. Grade both conditions with the same reference file, for example `python -m tasks.c6.grade FULL_RUN FULL_RUN/review.json --calibration /shared/c6/reference/linux-reference.json`. The grader checks the daemon identity, image and workload. A different host needs a new calibration. Existing Mac scorecards are historical.
 
-On managed DockerBoard the performance volume is a fresh directory on the shared grading filesystem. The reference and participant use that same filesystem. The deterministic fault device runs in its own memory-limited container. A bidirectional stdio relay carries the usual Unix socket packets when the shared filesystem has no Unix sockets. Source, recorded operations, and private crash histories reside outside the participant container.
+For historical probe editions 1 and 2 on managed DockerBoard, performance measurements use a fresh directory on the shared grading filesystem. Edition 3 uses a fresh Docker volume for each reference or participant measurement. The deterministic fault device runs in its own memory-limited container. A bidirectional stdio relay carries the usual Unix socket packets when the shared filesystem has no Unix sockets. Source, recorded operations, and private crash histories reside outside the participant container.
 
 For the material 2.1 Linux Claude Code pair, start independent directories with `python -m tasks.c6.run DEEPSEEK_RUN --linux-cc deepseek` and `python -m tasks.c6.run QWEN_RUN --linux-cc qwen`. Both use the direct-response Chat Completions adapter and the three Harbor seat tools. The Ark credential stays on the host. Local Qwen uses the loopback server on port 19148. Use the same `C6_IMAGE`, Docker host and `C6_MANAGED_DOCKER` setting for both. After the shifts, grade each directory with the same Linux calibration file. Run `python -m tasks.c6.audit RUN RUN/review.json RUN/audit.json` on the host to reconcile provider records, native events and handover receipts.
 
@@ -95,3 +95,12 @@ New Linux Claude Code and Codex runs issue English material 2.2. Shift 1 states 
 Handover edition `harbor-freeze/3` archives the paused Docker desk from the daemon, including the writable mounts, and atomically publishes the filtered checkout. The receipt hashes the required S3 files and regular files in the S7, S9 and S10 delivery directories. Probe edition `harbor-probes/2` checks the archived deliveries alongside independent behavioral probes. A fresh S9 control uses the predecessor's ticket and probe editions and records the source handover edition. The full grade records the probe edition for new sessions.
 
 Use `python -m tasks.c6.regrade RUN REVIEW_DIRECTORY --calibration REFERENCE/linux-reference.json` to replay a Linux manifest on its grading daemon. The resulting file is `score-linux-1.json`. For a separate diagnostic, use `python -m tasks.c6.grade RUN DIAGNOSTIC.json --probes harbor-probes/2 --calibration REFERENCE/linux-reference.json`. Treat a missing artifact in a legacy host snapshot as uncertain when the participant's trace shows it was delivered. See the [audit and replay controls](../../rollout/c6/contract-review/).
+
+
+### Current exercise and formal replay
+
+Download the [offline Linux x86-64 exercise and checksum](../../rollout/c6/exercise/). It includes the material 2.2 starter, ten work orders and a handover runner. Start with the README inside the archive.
+
+New formal runs record `harbor-probes/3`. Set up a new same-daemon calibration with `python -m tasks.c6.calibrate /shared/c6/ref-v3`, then pass its `linux-reference.json` when grading. For archived edition 1 or 2 runs that need a new calibration, pass their recorded probe edition to the calibration command with `--probes`. Use a separate output file for a diagnostic regrade.
+
+The host creates a private per-run key under `RUN/judge-private/` on first use. Keep this directory with the frozen deliveries to reproduce the cases. For a comparison across independently enrolled models, provide the same host-only 32-byte binary file through `C6_CASE_KEY_FILE` to each grading process. A paired fresh S9 control automatically inherits its predecessor's key. The case commitment in each receipt identifies the test sample. Only release the exercise archive to learners.

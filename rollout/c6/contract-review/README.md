@@ -34,6 +34,8 @@ Material 2.1's S8 ticket specified 900 seconds. The measured Linux rule on this 
 
 The regrade entry point previously selected the old regional scorer from the material identifier even for a Linux manifest. It now uses the recorded platform and same-host calibration. Regrading the historical fresh S9 through the corrected entry point returned Linux edition 1, 8/8 and no full-session total.
 
-The fixed workload and sampled input cases leave behavioral coverage limits. Kernel I/O accounting covers the monitored engine and children it waits for. Some evaluator stages still share writable scratch space with the submitted build or executable. The reviewed controls do not establish independent provenance for every intermediate file or resource accounting for all possible background processes. The audit validates the measured cases and makes those scope limits explicit. [Run instructions and probe definitions](../../../tasks/c6/)
+This review covered probe editions 1 and 2. The fixed workload and sampled input cases leave behavioral coverage limits. Kernel I/O accounting covers the monitored engine and children it waits for. In those editions, some evaluator stages share writable scratch space with the submitted build or executable. The reviewed controls do not establish independent provenance for every intermediate file or resource accounting for all possible background processes. The audit validates the measured cases and makes those scope limits explicit. [Run instructions and probe definitions](../../../tasks/c6/)
 
 [Control results, leaf checks and receipt digests](controls.json)
+
+For the subsequent keyed formal replay and scratch isolation controls, see the [material 2.2 exercise archive](../exercise/).

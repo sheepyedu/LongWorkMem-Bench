@@ -100,6 +100,6 @@ def grade_expired(root, manifest, calibration=None):
             from .calibrate import calibrate
             with tempfile.TemporaryDirectory(dir=root.parent) as temp:
                 reference = Path(temp) / "reference"
-                calibrate(reference, manifest["image"])
+                calibrate(reference, manifest["image"], probe_edition=manifest.get("probes","harbor-probes/1"))
                 shutil.copy2(reference / "linux-reference.json", calibration)
     write(root / "review.json", grade(root, calibration_path=calibration))

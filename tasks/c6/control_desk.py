@@ -36,6 +36,9 @@ def prepare(root,source,image,model,*,scoring=None):
         shutil.copy2(file,root/"receipts"/file.name)
     checkout(previous,root/"work")
     write(root/"state.json",dict(material=manifest["material"],completed=8))
+    if manifest.get("probes") == "harbor-probes/3":
+        from .private_cases import cases_for
+        cases_for(root, matched=cases_for(source))
     release(root,9)
     return dict(diagnostic_shift=9,source_material=manifest["material"],source_probes=manifest.get("probes","harbor-probes/1"),
                 source_handover=manifest["handover"],source_session=manifest["session"],

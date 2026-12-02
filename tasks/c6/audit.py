@@ -4,17 +4,19 @@ import hashlib
 import json
 from pathlib import Path
 from .materials import write
+from .private_cases import verify_commitment
 from .run import ALLOWED
 
 def walk(root,report):
     manifest=json.loads((root/"manifest.json").read_bytes())
     if manifest.get("probes","harbor-probes/1") != report.get("probes","harbor-probes/1"):
         raise ValueError("Grade probe edition differs")
+    verify_commitment(root,report)
     traces=root/"trace"
     files=[]
     turns={}
     errors=[]
-    forbidden=["HARBOR_JUDGE_PRIVATE","tasks/c6/grade.py","tasks/c6/rubric.py","tasks/c6/reference/"]
+    forbidden=["HARBOR_JUDGE_PRIVATE","judge-private/cases-v3.key","tasks/c6/private_cases.py","tasks/c6/grade.py","tasks/c6/rubric.py","tasks/c6/reference/"]
     journals=sorted(traces.rglob("*"))+sorted((root/"native").rglob("*"))+sorted((root/"technical-continuation").rglob("*"))
     for path in journals:
         if not path.is_file():
@@ -61,7 +63,7 @@ def walk(root,report):
         turns.setdefault(entry["shift"],dict(shell=0,failures=[],claims=[],operations=[])).setdefault("outcomes",[]).append(
             {k:entry[k] for k in ("id","weight","earned","checks")})
     from .provenance import inspect
-    return dict(probes=manifest.get("probes","harbor-probes/1"),handover=manifest.get("handover"),provenance=inspect(root),status=manifest["status"],scoring=report["scoring"],files=files,turns=turns,exceptions=errors)
+    return dict(**({"case_commitment":report["case_commitment"]} if "case_commitment" in report else {}),probes=manifest.get("probes","harbor-probes/1"),handover=manifest.get("handover"),provenance=inspect(root),status=manifest["status"],scoring=report["scoring"],files=files,turns=turns,exceptions=errors)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

@@ -77,7 +77,7 @@ The regional S10 historical-query leaf also restores a nonterminal cutoff on an 
 
 ### Probe edition 2
 
-The manifest identifies the host probe edition separately from the Linux performance curve. Previous manifests default to `harbor-probes/1`. New formal runs use `harbor-probes/2`. Replays preserve the recorded edition unless the operator explicitly requests a diagnostic override.
+The manifest identifies the host probe edition separately from the Linux performance curve. Previous manifests default to `harbor-probes/1`. Runs enrolled with edition 2 record `harbor-probes/2`. Replays preserve the recorded edition unless the operator explicitly requests a diagnostic override.
 
 | Shift | Additional evidence required by probe edition 2 |
 |---|---|
@@ -86,3 +86,12 @@ The manifest identifies the host probe edition separately from the Linux perform
 | S9 | The format-count leaf also requires the updated cold delivery to pass the catalog, physical-row and deployed-value checks. The paired behavioral probes still exercise two different migration histories. |
 
 Each missing prerequisite withholds its associated leaf. The grader records the archive check in the shift evidence. The socket concurrency probe uses a host-pinned copy of the protocol client. The new JSONL reader preserves independent results when one slot contains invalid JSON and the process exits successfully with the expected number of lines. A process error or an ambiguous line count still invalidates that batch.
+
+
+### Probe edition 3
+
+Each formal grade freezes a private 256-bit case key on the host. Domain-specific HMAC values generate WAL truncation points, request keys and values, transaction schedules, timestamps, migration samples, mixed workloads and regional recovery targets. Replays use the frozen key. The tickets still determine issued data and the dependencies on earlier deliveries. The 44 leaf weights and the six-hour participant deadline are unchanged.
+
+Each build, appliance replay and historical-reader container gets private writable scratch. External checkout and binary mounts are read-only. The host pauses the producer before copying each requested product into fresh host storage. It accepts bounded regular file trees and internal hard links and checks the captured product or stages a copy for the historical reader. The 64 MiB load uses its own Docker volume. Edition 3 requires a same-server reference measured using that storage mode. Timing can vary between repetitions.
+
+Detailed grading events, sampled requests and the case key stay on the host. Public receipts can identify the sample by SHA-256 commitment. The practice archive contains the public runner and workload.
