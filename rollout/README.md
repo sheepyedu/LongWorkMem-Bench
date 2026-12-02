@@ -24,5 +24,6 @@
 | [S8](s8/) | [v8 offline rescoring](../docs/results/s8-fulfillment/) of two sealed v7 trajectories. |
 | [S11](s11/) | Seventh Dawn native Codex campaigns, physical replay and memory controls. |
 | [S10](s10/) | [Apex Draft 3.2 scripted calibration and run instructions](s10/). |
+| [S12](s12/) | The Nameless Law, 24 sittings. Frozen controls and an interrupted native Terra startup with six upstream authentication refusals. |
 
 See each task directory for the evidence bundle and replay instructions.

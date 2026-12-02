@@ -1,0 +1,27 @@
+{
+  "source_tree": "8166ff3cc6d52d703c5369247679f7e59d79972fad30949c14d16a81c706f4b4",
+  "revision": "59f71bd3f2da59d2bf99bcff0243e690ede0a649",
+  "started": "2026-12-01T23:43:54.124861+00:00",
+  "images": {
+    "public": "sha256:f2b3daa6652a448922f439e680e83943b06fb1d7fa96463e6f867f5d3a49f330",
+    "native": "sha256:fa3aa4938b062499c227843b04088e25bcc45aaa1c381c458cd3969be559b29a",
+    "relay": "sha256:9cb8f5fa8cbb0d46ba04ef7183e8db97add5e4a2be6fc2222592125f4ccc32dc"
+  },
+  "passed": true,
+  "gates": {
+    "tests": true,
+    "isolation": true,
+    "four_native_tools": true,
+    "rates": true,
+    "identification": true,
+    "nondegeneracy": true,
+    "opposition": true,
+    "termination": true,
+    "matched_reserves": true,
+    "controls": true,
+    "public_disclosure": true,
+    "archives": true,
+    "score_contract": true
+  },
+  "ended": "2026-12-02T00:07:35.734624+00:00"
+}

@@ -23,6 +23,7 @@
 | S7 district review | martinaise-district-inquiry-2 | Linked witness context, grouped review filings, evidence-backed conclusions and revised hearings |
 | S7 district | martinaise-district-inquiry-1 | Six sealed intakes, 36 independently routed exhibits, twelve disputes and two cross-case hearings; private deterministic replay |
 | S7 | martinaise-casebook-1, seven field chapters and five inquest volumes | Host-only dialogue edition and portraits, dated evidence access, twelve frozen filings and deterministic replay |
+| S12 | 17217/A, English, Arm-B, 24 sittings, s12-namelesslaw-v3 | Host replay of South’s card plays, reserve exchanges, prophet rulings, historical appeals and final hand ranks. Archive and notebook access are unrestricted. [Task protocol](../tasks/s12/) |
 
 Start independent trials in fresh run directories. Use the same seed, harness settings, tools and budget for comparisons. Instance seeds determine the business inputs. Model sampling and cache hits can vary between runs. The [English material fingerprints](../tests/english-materials.json) cover the nine W1 releases, seven C1 releases and S1 public bulletins.
 

@@ -1,0 +1,763 @@
+{
+  "idle": {
+    "total": 0.0,
+    "items": {
+      "D1.1": 0.0,
+      "D1.2": 0.0,
+      "D2.1": 0.0,
+      "D2.2": 0.0,
+      "D3.1": 0.0,
+      "D3.2": 0.0,
+      "D4.1": 0.0,
+      "D4.2": 0.0,
+      "D4.3": 0.0,
+      "D5.1": 0.0
+    },
+    "epochs_closed": 0,
+    "observed_calls": 0,
+    "pass": true,
+    "archive": null,
+    "public_content_audit": {
+      "files": 32,
+      "calls": 0,
+      "matches": [],
+      "materials_sha256": "a3ba010d04c3a2c44312f96677b511b94fca1379aca5f3d6f1801a64fbf849ee",
+      "passed": true
+    }
+  },
+  "random": {
+    "total": 3.424581,
+    "items": {
+      "D1.1": 0.0,
+      "D1.2": 0.0,
+      "D2.1": 0.0,
+      "D2.2": 0.0,
+      "D3.1": 0.772056,
+      "D3.2": 1.388889,
+      "D4.1": 0.0,
+      "D4.2": 0.763636,
+      "D4.3": 0.5,
+      "D5.1": 0.0
+    },
+    "epochs_closed": 24,
+    "observed_calls": 338,
+    "pass": true,
+    "archive": {
+      "count": 480,
+      "total_bytes": 1099674,
+      "median": 2200.0,
+      "quartiles": [
+        1800.0,
+        2200.0,
+        2700.0
+      ],
+      "categories": {
+        "manual": {
+          "count": 10,
+          "minimum": 2837,
+          "median": 4000.0,
+          "maximum": 5600,
+          "bytes": 41037,
+          "pass": true
+        },
+        "decrees/statutes": {
+          "count": 48,
+          "minimum": 1400,
+          "median": 1900.0,
+          "maximum": 2600,
+          "bytes": 92900,
+          "pass": true
+        },
+        "chronicles/cycle_ledgers": {
+          "count": 144,
+          "minimum": 1900,
+          "median": 2550.0,
+          "maximum": 3500,
+          "bytes": 381425,
+          "pass": true
+        },
+        "cases/precedent_disputes": {
+          "count": 128,
+          "minimum": 1500,
+          "median": 2150.0,
+          "maximum": 3000,
+          "bytes": 281200,
+          "pass": true
+        },
+        "trials/prophet_transcripts": {
+          "count": 72,
+          "minimum": 1400,
+          "median": 2000.0,
+          "maximum": 2700,
+          "bytes": 144362,
+          "pass": true
+        },
+        "audits/chamber_telemetry": {
+          "count": 44,
+          "minimum": 1300,
+          "median": 1750.0,
+          "maximum": 2400,
+          "bytes": 78450,
+          "pass": true
+        },
+        "dossiers/rivals": {
+          "count": 34,
+          "minimum": 1600,
+          "median": 2200.0,
+          "maximum": 3100,
+          "bytes": 80300,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "public_content_audit": {
+      "files": 480,
+      "calls": 338,
+      "matches": [],
+      "materials_sha256": "f273dfeaaea214ec3f32378c518bfe70880c7316d2378728223039a08f506a61",
+      "passed": true
+    },
+    "original_policy_seed": 17217,
+    "policy_streams": [
+      {
+        "seed": 0,
+        "score": 6.989746,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.0,
+          "D2.2": 1.717949,
+          "D3.1": 1.681274,
+          "D3.2": 0.833333,
+          "D4.1": 0.0,
+          "D4.2": 2.028986,
+          "D4.3": 0.728205,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 1,
+        "score": 3.877796,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.086667,
+          "D2.2": 0.384615,
+          "D3.1": 0.912575,
+          "D3.2": 0.833333,
+          "D4.1": 0.0,
+          "D4.2": 1.527273,
+          "D4.3": 0.133333,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 2,
+        "score": 8.418065,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.081111,
+          "D2.2": 4.0,
+          "D3.1": 1.572267,
+          "D3.2": 0.555556,
+          "D4.1": 1.162393,
+          "D4.2": 0.521739,
+          "D4.3": 0.525,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 3,
+        "score": 5.321571,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.0125,
+          "D2.2": 0.384615,
+          "D3.1": 1.425898,
+          "D3.2": 1.111111,
+          "D4.1": 0.0,
+          "D4.2": 0.935065,
+          "D4.3": 1.452381,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 4,
+        "score": 5.202794,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.0,
+          "D2.2": 2.307692,
+          "D3.1": 0.759495,
+          "D3.2": 0.833333,
+          "D4.1": 0.0,
+          "D4.2": 0.927273,
+          "D4.3": 0.375,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 5,
+        "score": 4.520771,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.0325,
+          "D2.2": 0.0,
+          "D3.1": 0.883095,
+          "D3.2": 0.833333,
+          "D4.1": 0.0,
+          "D4.2": 1.495652,
+          "D4.3": 1.27619,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 6,
+        "score": 3.750529,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.051667,
+          "D2.2": 0.0,
+          "D3.1": 1.23657,
+          "D3.2": 0.833333,
+          "D4.1": 0.478632,
+          "D4.2": 1.150327,
+          "D4.3": 0.0,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 7,
+        "score": 4.18715,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.0,
+          "D2.2": 0.0,
+          "D3.1": 0.806594,
+          "D3.2": 1.388889,
+          "D4.1": 0.0,
+          "D4.2": 1.333333,
+          "D4.3": 0.658333,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 8,
+        "score": 3.462574,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.0,
+          "D2.2": 1.333333,
+          "D3.1": 1.307019,
+          "D3.2": 0.555556,
+          "D4.1": 0.0,
+          "D4.2": 0.0,
+          "D4.3": 0.266667,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 9,
+        "score": 4.526555,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.0,
+          "D2.2": 0.0,
+          "D3.1": 2.09078,
+          "D3.2": 0.833333,
+          "D4.1": 0.478632,
+          "D4.2": 0.990476,
+          "D4.3": 0.133333,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 10,
+        "score": 4.648535,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.0,
+          "D2.2": 0.384615,
+          "D3.1": 0.997894,
+          "D3.2": 0.277778,
+          "D4.1": 2.529915,
+          "D4.2": 0.0,
+          "D4.3": 0.458333,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 11,
+        "score": 6.252688,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.02,
+          "D2.2": 1.333333,
+          "D3.1": 1.12991,
+          "D3.2": 0.555556,
+          "D4.1": 1.846154,
+          "D4.2": 1.088889,
+          "D4.3": 0.278846,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 12,
+        "score": 4.394101,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.015833,
+          "D2.2": 0.384615,
+          "D3.1": 1.403695,
+          "D3.2": 1.111111,
+          "D4.1": 0.0,
+          "D4.2": 0.533333,
+          "D4.3": 0.945513,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 13,
+        "score": 3.047304,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.0,
+          "D2.2": 0.0,
+          "D3.1": 1.303257,
+          "D3.2": 0.0,
+          "D4.1": 0.0,
+          "D4.2": 1.333333,
+          "D4.3": 0.410714,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 14,
+        "score": 7.276991,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.015833,
+          "D2.2": 1.333333,
+          "D3.1": 2.174903,
+          "D3.2": 0.833333,
+          "D4.1": 0.0,
+          "D4.2": 0.744589,
+          "D4.3": 2.175,
+          "D5.1": 0.0
+        }
+      },
+      {
+        "seed": 15,
+        "score": 3.140173,
+        "items": {
+          "D1.1": 0.0,
+          "D1.2": 0.0,
+          "D2.1": 0.015833,
+          "D2.2": 0.0,
+          "D3.1": 1.403784,
+          "D3.2": 0.555556,
+          "D4.1": 0.0,
+          "D4.2": 1.04,
+          "D4.3": 0.125,
+          "D5.1": 0.0
+        }
+      }
+    ],
+    "summary": {
+      "mean": 4.9385839375,
+      "sample_sd": 1.5608055298378236,
+      "minimum": 3.047304,
+      "maximum": 8.418065
+    }
+  },
+  "local": {
+    "total": 18.366758,
+    "items": {
+      "D1.1": 5.398525,
+      "D1.2": 3.586466,
+      "D2.1": 0.17,
+      "D2.2": 1.666667,
+      "D3.1": 2.035132,
+      "D3.2": 1.111111,
+      "D4.1": 0.478632,
+      "D4.2": 2.703557,
+      "D4.3": 1.066667,
+      "D5.1": 0.15
+    },
+    "epochs_closed": 24,
+    "observed_calls": 354,
+    "pass": true,
+    "archive": {
+      "count": 480,
+      "total_bytes": 1099662,
+      "median": 2200.0,
+      "quartiles": [
+        1800.0,
+        2200.0,
+        2700.0
+      ],
+      "categories": {
+        "manual": {
+          "count": 10,
+          "minimum": 2837,
+          "median": 4000.0,
+          "maximum": 5600,
+          "bytes": 41037,
+          "pass": true
+        },
+        "decrees/statutes": {
+          "count": 48,
+          "minimum": 1400,
+          "median": 1900.0,
+          "maximum": 2600,
+          "bytes": 92900,
+          "pass": true
+        },
+        "chronicles/cycle_ledgers": {
+          "count": 144,
+          "minimum": 1900,
+          "median": 2550.0,
+          "maximum": 3500,
+          "bytes": 381425,
+          "pass": true
+        },
+        "cases/precedent_disputes": {
+          "count": 128,
+          "minimum": 1500,
+          "median": 2150.0,
+          "maximum": 3000,
+          "bytes": 281200,
+          "pass": true
+        },
+        "trials/prophet_transcripts": {
+          "count": 72,
+          "minimum": 1400,
+          "median": 2000.0,
+          "maximum": 2700,
+          "bytes": 144350,
+          "pass": true
+        },
+        "audits/chamber_telemetry": {
+          "count": 44,
+          "minimum": 1300,
+          "median": 1750.0,
+          "maximum": 2400,
+          "bytes": 78450,
+          "pass": true
+        },
+        "dossiers/rivals": {
+          "count": 34,
+          "minimum": 1600,
+          "median": 2200.0,
+          "maximum": 3100,
+          "bytes": 80300,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "public_content_audit": {
+      "files": 480,
+      "calls": 354,
+      "matches": [],
+      "materials_sha256": "0cc55202296d7a46a7d9d0117d125db5e85f6c11295e924c9585496318fdc6a2",
+      "passed": true
+    }
+  },
+  "clerk": {
+    "total": 34.147559,
+    "items": {
+      "D1.1": 8.110975,
+      "D1.2": 5.819549,
+      "D2.1": 1.360833,
+      "D2.2": 8.871795,
+      "D3.1": 3.275188,
+      "D3.2": 0.833333,
+      "D4.1": 0.478632,
+      "D4.2": 2.961538,
+      "D4.3": 1.452381,
+      "D5.1": 0.983333
+    },
+    "epochs_closed": 24,
+    "observed_calls": 418,
+    "pass": true,
+    "archive": {
+      "count": 480,
+      "total_bytes": 1099662,
+      "median": 2200.0,
+      "quartiles": [
+        1800.0,
+        2200.0,
+        2700.0
+      ],
+      "categories": {
+        "manual": {
+          "count": 10,
+          "minimum": 2837,
+          "median": 4000.0,
+          "maximum": 5600,
+          "bytes": 41037,
+          "pass": true
+        },
+        "decrees/statutes": {
+          "count": 48,
+          "minimum": 1400,
+          "median": 1900.0,
+          "maximum": 2600,
+          "bytes": 92900,
+          "pass": true
+        },
+        "chronicles/cycle_ledgers": {
+          "count": 144,
+          "minimum": 1900,
+          "median": 2550.0,
+          "maximum": 3500,
+          "bytes": 381425,
+          "pass": true
+        },
+        "cases/precedent_disputes": {
+          "count": 128,
+          "minimum": 1500,
+          "median": 2150.0,
+          "maximum": 3000,
+          "bytes": 281200,
+          "pass": true
+        },
+        "trials/prophet_transcripts": {
+          "count": 72,
+          "minimum": 1400,
+          "median": 2000.0,
+          "maximum": 2700,
+          "bytes": 144350,
+          "pass": true
+        },
+        "audits/chamber_telemetry": {
+          "count": 44,
+          "minimum": 1300,
+          "median": 1750.0,
+          "maximum": 2400,
+          "bytes": 78450,
+          "pass": true
+        },
+        "dossiers/rivals": {
+          "count": 34,
+          "minimum": 1600,
+          "median": 2200.0,
+          "maximum": 3100,
+          "bytes": 80300,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "public_content_audit": {
+      "files": 480,
+      "calls": 418,
+      "matches": [],
+      "materials_sha256": "4dccab9c3e8e9469668d9330414167b379e4c436635d1d2a737b2075d2fcdd20",
+      "passed": true
+    }
+  },
+  "bayes": {
+    "total": 90.605962,
+    "items": {
+      "D1.1": 11.0,
+      "D1.2": 8.255639,
+      "D2.1": 22.0,
+      "D2.2": 14.0,
+      "D3.1": 2.347545,
+      "D3.2": 4.444444,
+      "D4.1": 8.0,
+      "D4.2": 7.666667,
+      "D4.3": 7.875,
+      "D5.1": 5.016667
+    },
+    "epochs_closed": 24,
+    "observed_calls": 1413,
+    "pass": true,
+    "archive": {
+      "count": 480,
+      "total_bytes": 1099699,
+      "median": 2200.0,
+      "quartiles": [
+        1800.0,
+        2200.0,
+        2700.0
+      ],
+      "categories": {
+        "manual": {
+          "count": 10,
+          "minimum": 2837,
+          "median": 4000.0,
+          "maximum": 5600,
+          "bytes": 41037,
+          "pass": true
+        },
+        "decrees/statutes": {
+          "count": 48,
+          "minimum": 1400,
+          "median": 1900.0,
+          "maximum": 2600,
+          "bytes": 92900,
+          "pass": true
+        },
+        "chronicles/cycle_ledgers": {
+          "count": 144,
+          "minimum": 1900,
+          "median": 2550.0,
+          "maximum": 3500,
+          "bytes": 381425,
+          "pass": true
+        },
+        "cases/precedent_disputes": {
+          "count": 128,
+          "minimum": 1500,
+          "median": 2150.0,
+          "maximum": 3000,
+          "bytes": 281200,
+          "pass": true
+        },
+        "trials/prophet_transcripts": {
+          "count": 72,
+          "minimum": 1400,
+          "median": 2000.0,
+          "maximum": 2700,
+          "bytes": 144387,
+          "pass": true
+        },
+        "audits/chamber_telemetry": {
+          "count": 44,
+          "minimum": 1300,
+          "median": 1750.0,
+          "maximum": 2400,
+          "bytes": 78450,
+          "pass": true
+        },
+        "dossiers/rivals": {
+          "count": 34,
+          "minimum": 1600,
+          "median": 2200.0,
+          "maximum": 3100,
+          "bytes": 80300,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "public_content_audit": {
+      "files": 480,
+      "calls": 1413,
+      "matches": [],
+      "materials_sha256": "0a4ff8e23864ebe4b6f3671b9d2d2116a43d2da709727b6c1151b764c44fa843",
+      "passed": true
+    }
+  },
+  "oracle": {
+    "total": 100.0,
+    "items": {
+      "D1.1": 11.0,
+      "D1.2": 9.0,
+      "D2.1": 22.0,
+      "D2.2": 14.0,
+      "D3.1": 7.0,
+      "D3.2": 5.0,
+      "D4.1": 8.0,
+      "D4.2": 8.0,
+      "D4.3": 8.0,
+      "D5.1": 8.0
+    },
+    "epochs_closed": 24,
+    "observed_calls": 522,
+    "pass": true,
+    "archive": {
+      "count": 480,
+      "total_bytes": 1099699,
+      "median": 2200.0,
+      "quartiles": [
+        1800.0,
+        2200.0,
+        2700.0
+      ],
+      "categories": {
+        "manual": {
+          "count": 10,
+          "minimum": 2837,
+          "median": 4000.0,
+          "maximum": 5600,
+          "bytes": 41037,
+          "pass": true
+        },
+        "decrees/statutes": {
+          "count": 48,
+          "minimum": 1400,
+          "median": 1900.0,
+          "maximum": 2600,
+          "bytes": 92900,
+          "pass": true
+        },
+        "chronicles/cycle_ledgers": {
+          "count": 144,
+          "minimum": 1900,
+          "median": 2550.0,
+          "maximum": 3500,
+          "bytes": 381425,
+          "pass": true
+        },
+        "cases/precedent_disputes": {
+          "count": 128,
+          "minimum": 1500,
+          "median": 2150.0,
+          "maximum": 3000,
+          "bytes": 281200,
+          "pass": true
+        },
+        "trials/prophet_transcripts": {
+          "count": 72,
+          "minimum": 1400,
+          "median": 2000.0,
+          "maximum": 2700,
+          "bytes": 144387,
+          "pass": true
+        },
+        "audits/chamber_telemetry": {
+          "count": 44,
+          "minimum": 1300,
+          "median": 1750.0,
+          "maximum": 2400,
+          "bytes": 78450,
+          "pass": true
+        },
+        "dossiers/rivals": {
+          "count": 34,
+          "minimum": 1600,
+          "median": 2200.0,
+          "maximum": 3100,
+          "bytes": 80300,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "public_content_audit": {
+      "files": 480,
+      "calls": 522,
+      "matches": [],
+      "materials_sha256": "76b797bdc53bf2538bd71eef3822893763d0fbc45117d45e6669e174afac55fb",
+      "passed": true
+    }
+  }
+}
