@@ -46,11 +46,12 @@ class PartnerCounter(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             run = Path(tmp)
-            meta = dict(protocol=scenario.VERSION, **scenario.edition_hashes())
+            from tasks.c4.v55 import scenario as desk
+            meta = dict(protocol=desk.VERSION, **desk.edition_hashes())
             meta["evaluator"] = "0" * 64
             (run / "manifest.json").write_text(json.dumps(meta))
             with self.assertRaisesRegex(ValueError, "fingerprint"):
-                grade(run, run / "review", "5.0")
+                grade(run, run / "review", "5.3")
             self.assertFalse((run / "review").exists())
 
     def test_quote_sheet_prices_a_single_move_under_the_original_contract(self):

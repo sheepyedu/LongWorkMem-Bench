@@ -4,7 +4,7 @@ from pathlib import Path
 import shutil
 
 from tasks.protocol import C4_CROSSPORT_MATERIAL as VERSION
-from ..v4 import scenario as harbor
+from .. import scenario as arcade
 from ..scenario import IMAGE, SEED, WRITABLE, write
 from .engine import initial
 from .world import COVERAGE, PORTS, active, articles, packet
@@ -123,7 +123,7 @@ def instruments(turn):
 
 
 def setup(work):
-    harbor.setup(work)
+    arcade.setup(work)
     site = work / "project"
     shutil.copytree(HERE / "public", site, dirs_exist_ok=True)
     home = site / "platform/home.js"
