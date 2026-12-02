@@ -82,6 +82,22 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual(seen, game.paths)
         self.assertEqual(len(set(seen)), 480)
 
+    def test_native_sitting_ends_before_another_binding_action(self):
+        game = Game()
+        game.assigned_epoch = 1
+        for epoch, _, tool, args, _ in self.g.journal:
+            if epoch != 1:
+                break
+            game.dispatch(tool, args)
+        self.assertEqual(game.epoch, 2)
+        panel = game.look()
+        attempt = {"op": "declare_prophet"}
+        self.assertIn("Return your report", game.dispatch("act", attempt)["error"])
+        self.assertEqual(game.look(), panel)
+        self.assertNotIn("error", game.dispatch("notes", {"op": "write", "name": "e01", "text": "closed"}))
+        game.assigned_epoch = 2
+        self.assertIn("receipt", game.dispatch("act", attempt))
+
     def test_archive_contract(self):
         d = self.g.service.__self__.archive.documents
         self.assertEqual(len(d), 480)

@@ -29,6 +29,7 @@ class Game:
         self.seed = seed
         local = Seat() if service is None else None
         self.service = service or local.public_request
+        self.assigned_epoch = None
         self.journal = []
         self.finished = []
         self.paths = []
@@ -243,6 +244,11 @@ class Game:
                         text = text[min(positions) + 1 :] if positions else ""
                     self.table.beliefs.read_evidence(text)
             elif tool == "act":
+                if self.assigned_epoch is not None and self.epoch != self.assigned_epoch:
+                    raise DeskError(
+                        "Your assigned sitting has adjourned. Return your report now. "
+                        "The next sitting opens for your actions in the next user instruction."
+                    )
                 issued_before = len(self.paths)
                 receipt = self.act(args)
                 self.releases = self.paths[issued_before:]

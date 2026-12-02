@@ -93,6 +93,7 @@ def run(dest, provider_cmd):
         seed=17217,
         model=MODEL,
         harness="claude-code",
+        epoch_boundary=True,
         cli=subprocess.check_output(["claude", "--version"], text=True).strip(),
         session=sid,
         revision=revision,
@@ -135,6 +136,7 @@ def run(dest, provider_cmd):
                 while game.phase != "finished":
                     idx = len(meta["turns"]) + 1
                     epoch = game.epoch
+                    game.assigned_epoch = epoch
                     prompt = attend(epoch)
                     (trace / f"prompt-{idx}.txt").write_text(prompt)
                     row = dict(

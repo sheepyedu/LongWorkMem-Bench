@@ -27,6 +27,7 @@ BRIEF = (
     "within its jurisdiction until a new instrument amends it. Plan plays "
     "and decide dated appeals under the law in force at the time. Use the tools to carry out "
     "your work. Play to empty your hand, obey declarations, and make accurate rulings throughout. "
+    "When the receipt shows a new epoch, return your report and await the next instruction. "
     "Preserve the former courts' records. A seat's previous finding is its last personal "
     "card ruling: a rejected face or a declaration violation sets the penalty flag, a clean "
     "card or forced pass clears it. A table-wide block charge or refused exchange affects "
@@ -81,6 +82,7 @@ def run(dest, remote, effort, public, native, relay):
         "task_id": "s12",
         "edition": VERSION,
         "variant": "A",
+        "epoch_boundary": True,
         "language": "en",
         "harness": "codex-app-server",
         "backend": "docker",
@@ -144,8 +146,9 @@ def run(dest, remote, effort, public, native, relay):
                 if g.phase == "finished":
                     break
                 epoch = g.epoch
+                g.assigned_epoch = epoch
                 prompt = attend(epoch)
-                entry = {"epoch": epoch, "attempts": [idx]}
+                entry = {"epoch": epoch, "attempts": [idx], "first_call": len(g.journal)}
                 meta["turns"].append(entry)
                 write(dest / "manifest.json", meta)
                 (trace / f"prompt-{idx}.txt").write_text(prompt)

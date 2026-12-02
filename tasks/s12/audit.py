@@ -152,6 +152,8 @@ def replay(path):
     actions = []
     for entry in m["turns"]:
         for idx in entry["attempts"]:
+            if m.get("epoch_boundary"):
+                g.assigned_epoch = entry["epoch"]
             prompt = (path / "trace" / f"prompt-{idx}.txt").read_text()
             if prompt != attend(g.epoch) or entry["epoch"] != g.epoch:
                 raise ValueError(f"The dated prompt differs at native turn {idx}")
