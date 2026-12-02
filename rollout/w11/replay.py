@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trial", choices=("first", "revised"))
+    parser.add_argument("trial", choices=("terra-high", "deepseek-flash"))
     parser.add_argument(
         "--source", type=Path, required=True, help="Matching benchmark checkout"
     )
@@ -25,8 +25,7 @@ def main():
     from tasks.w11.grade import replay
     from tasks.w11.release import digest, tree
 
-    edition = "2" if args.trial == "first" else "2.2"
-    frozen = here.parents[1] / "tasks/w11/evidence" / f"freeze-{edition}.json.gz"
+    frozen = here.parents[1] / "tasks/w11/evidence" / "freeze-3.json.gz"
     raw = gzip.decompress(frozen.read_bytes())
     freeze = json.loads(raw)
     meta = json.loads((here / f"{args.trial}-summary.json").read_text())
