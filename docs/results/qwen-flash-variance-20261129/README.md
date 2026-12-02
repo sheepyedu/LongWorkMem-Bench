@@ -14,3 +14,7 @@
 
 - [诊断日志节选](diagnostic-excerpts.log)
 - [原始证据路径、字节数、SHA-256 与复评记录](evidence.json)
+
+### 上下文超限与 S5 扩展
+
+[问题 #1（待验收）](https://github.com/sheepyedu/LongWorkMem-Bench/issues/1) · [逐场错误与日志哈希](window-failures.json) · [修复及验证日志](window-repair.md)。恢复队列加入 S5，七题各 16 个编号，共用 8 个会话名额。新旧压缩配置逐场记录。
