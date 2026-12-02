@@ -74,6 +74,7 @@ def execute(run,images,runtime,releases,admission):
                 for r in range(1,7):
                     flow.open(r)
                     for idx,prompt in ((2*r-1,review_prompt(r)),(2*r,operating_prompt(r))):
+                        flow.inquiry=bool(idx%2)
                         answer,usage=client.turn(idx,prompt,flow.tool)
                         if recorded_turn(run,idx,client.thread,prompt,client.specs)!=answer:
                             raise RuntimeError("Native handover verification failed")

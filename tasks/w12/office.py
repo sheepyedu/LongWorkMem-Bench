@@ -23,9 +23,10 @@ def transfer_submission(work, name, target):
         out = os.open("out", os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW, dir_fd=directory)
         try:
             fd = os.open(name, os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK, dir_fd=out)
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                os.close(fd)
+                return False
             with os.fdopen(fd,"rb") as stream:
-                if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
-                    return False
                 with target.open("xb") as archive:
                     shutil.copyfileobj(stream,archive)
         finally:

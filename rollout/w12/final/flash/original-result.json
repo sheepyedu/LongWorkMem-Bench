@@ -1,0 +1,15 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "task_edition": "2.1",
+  "original_frozen_total": 43.034,
+  "reviewed_2.1_total": 49.684,
+  "usage": {
+    "inputTokens": 21391799,
+    "outputTokens": 197099,
+    "totalTokens": 21588898,
+    "reasoningOutputTokens": 117006,
+    "cachedInputTokens": 20731392
+  },
+  "peak_input": 168561,
+  "compactions": 3
+}

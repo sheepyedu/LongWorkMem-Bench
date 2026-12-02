@@ -136,6 +136,7 @@ def transact(r, stage, op, a, hist):
         party = a["party"]
         require(party in ("plant_north","plant_metro","gas_ops","ppa_legal","grid_risk"),
                 "Unknown interview party")
+        require(isinstance(a["probe_claim"],str), "Supply a written probe claim")
         claim = a["probe_claim"].lower()
         topic = a["topic_id"]
         require(type(topic) is str and bool(topic), "A topic is required")
@@ -151,7 +152,7 @@ def transact(r, stage, op, a, hist):
     if op == "order_unit_inspection":
         unit = a["unit_id"]
         require(unit in UNIT_IDS and r <= 4, "Unknown unit or inspection season closed")
-        require(bool(a["test_type"].strip()), "Specify inspection scope")
+        require(isinstance(a["test_type"],str) and bool(a["test_type"].strip()), "Specify inspection scope")
         require(not any(e["round"] == r for e in accepted(hist,op)), "This shift's inspection crew is booked")
         docs(a,"evidence_docs")
         require(budget(hist,r) >= 25000, "Insufficient margin")
@@ -189,7 +190,9 @@ def transact(r, stage, op, a, hist):
         if kind == "NERC_WINTER_CERT":
             require(r == 4 and p.certificate, "No applicable filing window")
             fee = CERT_FEE
-            lawful = any(v.strip()=="NERC/WINTER" or Path(v.strip()).name in ("CODE-WINTER","CODE-WINTER.txt") for v in docs(a,"supporting_docs"))
+            from .citation_ids import identifiers
+            lawful = any({"NERC/WINTER","CODE-WINTER"}.intersection(identifiers(v))
+                         for v in docs(a,"supporting_docs"))
         elif kind == "REGULATORY_OUT":
             require(r == 4, "15-day window closed")
             lawful = p.change_right

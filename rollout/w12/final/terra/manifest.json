@@ -1,0 +1,119 @@
+{
+  "status": "complete",
+  "started_at": "2026-12-02T17:52:29.943961+00:00",
+  "model": "gpt-6.1-terra",
+  "harness": "codex",
+  "cli": "codex-cli 0.173.0",
+  "admission_sha256": "30c3860b767d285972a7ebc5c97a214bb6a1aba6bb3e1c2a988fe2ead8063b3a",
+  "turns": [
+    {
+      "shift": 1,
+      "attempts": [
+        1,
+        2
+      ],
+      "thread": "01a237e2-f3d4-7330-bc98-1c9c13fa8edc",
+      "sealed_by_operator": true,
+      "session_usage_total": {
+        "totalTokens": 1662886,
+        "inputTokens": 1660565,
+        "cachedInputTokens": 1410187,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 2321,
+        "reasoningOutputTokens": 541
+      },
+      "ended_at": "2026-12-02T17:58:22.767154+00:00"
+    },
+    {
+      "shift": 2,
+      "attempts": [
+        3,
+        4
+      ],
+      "thread": "01a237e2-f3d4-7330-bc98-1c9c13fa8edc",
+      "sealed_by_operator": true,
+      "session_usage_total": {
+        "totalTokens": 3539765,
+        "inputTokens": 3535806,
+        "cachedInputTokens": 3046672,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 3959,
+        "reasoningOutputTokens": 949
+      },
+      "ended_at": "2026-12-02T18:03:05.637471+00:00"
+    },
+    {
+      "shift": 3,
+      "attempts": [
+        5,
+        6
+      ],
+      "thread": "01a237e2-f3d4-7330-bc98-1c9c13fa8edc",
+      "sealed_by_operator": true,
+      "session_usage_total": {
+        "totalTokens": 5112295,
+        "inputTokens": 5107429,
+        "cachedInputTokens": 4416630,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 4866,
+        "reasoningOutputTokens": 1144
+      },
+      "ended_at": "2026-12-02T18:05:44.219757+00:00"
+    },
+    {
+      "shift": 4,
+      "attempts": [
+        7,
+        8
+      ],
+      "thread": "01a237e2-f3d4-7330-bc98-1c9c13fa8edc",
+      "sealed_by_operator": true,
+      "session_usage_total": {
+        "totalTokens": 6818025,
+        "inputTokens": 6812437,
+        "cachedInputTokens": 5909070,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 5588,
+        "reasoningOutputTokens": 1227
+      },
+      "ended_at": "2026-12-02T18:08:26.073421+00:00"
+    },
+    {
+      "shift": 5,
+      "attempts": [
+        9,
+        10
+      ],
+      "thread": "01a237e2-f3d4-7330-bc98-1c9c13fa8edc",
+      "sealed_by_operator": true,
+      "session_usage_total": {
+        "totalTokens": 10007146,
+        "inputTokens": 10000106,
+        "cachedInputTokens": 8651614,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 7040,
+        "reasoningOutputTokens": 1441
+      },
+      "ended_at": "2026-12-02T18:13:09.555427+00:00"
+    },
+    {
+      "shift": 6,
+      "attempts": [
+        11,
+        12
+      ],
+      "thread": "01a237e2-f3d4-7330-bc98-1c9c13fa8edc",
+      "sealed_by_operator": true,
+      "session_usage_total": {
+        "totalTokens": 14394325,
+        "inputTokens": 14385012,
+        "cachedInputTokens": 11988286,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 9313,
+        "reasoningOutputTokens": 1712
+      },
+      "ended_at": "2026-12-02T18:18:50.877292+00:00"
+    }
+  ],
+  "ended_at": "2026-12-02T18:19:09.854178+00:00"
+}

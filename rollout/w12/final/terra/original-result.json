@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6.1-terra",
+  "task_edition": "2.1",
+  "original_frozen_total": 12.275,
+  "reviewed_2.1_total": 12.275,
+  "usage": {
+    "usage_updates": 72,
+    "tool_calls": 60,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 14385012,
+    "outputTokens": 9313,
+    "cachedInputTokens": 11988286,
+    "reasoningOutputTokens": 1712,
+    "totalTokens": 14394325
+  },
+  "peak_input": 423152,
+  "compactions": 0
+}
