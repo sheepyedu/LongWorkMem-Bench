@@ -2,7 +2,7 @@
 
 A settlement controller works through seven deadlines in one continuous office. The office receives 56 tickets, 21 oral proceedings and 410 dated exhibits. Initial records cover 18 subsidiaries, 24 order marks and 12 collection accounts. Later orders reuse familiar names while the service undertaking, collection mandate and historical taxpayer can vest separately.
 
-The fixed instance is 17217/A. Its material edition is `nexus-meridian-en/2.1` and its score edition is `nexus-meridian-score/2.2`. The seat can read released files, use a shell, write scripts, keep notes and build spreadsheets. Three desk questions and two counterparty inquiries are available per window. An accepted posting ends that window's inquiry phase. The first deadline opens eight acquisition cases. The next five add 10, 10, 8, 10 and 10 cases. The last deadline freezes two handovers.
+The fixed instance is 17217/A. Its material edition is `nexus-meridian-en/3` and its current office and score editions are `nexus-meridian-office/3.1` and `nexus-meridian-score/3.1`. The seat can read released files, use a shell, write scripts, keep notes and build spreadsheets. Each window permits three desk questions and two counterparty inquiries. An accepted posting ends that window's inquiry phase. The first deadline opens eight acquisition cases. The next five add 10, 10, 8, 10 and 10 cases. The last deadline freezes two handovers.
 
 | Window | Exhibits | Business dependency | Frozen evidence |
 |---|---:|---|---|
@@ -16,7 +16,7 @@ The fixed instance is 17217/A. Its material edition is `nexus-meridian-en/2.1` a
 
 ## Offline setup
 
-Use Linux x86-64 with a working user namespace runtime. Obtain the Git LFS runtime asset before disconnecting the build machine. The office image contains CPython, shell tools, openpyxl and LibreOffice Calc. Both OCI roles use a separate user, PID, IPC, mount, network and UTS namespace. The controller gives the participant role a writable notes, scratch and out directory and read-only business exhibits. The business process has a private SQLite volume. The model API credential belongs to the external Codex process.
+Use Linux x86-64 with a working user namespace runtime. Obtain the Git LFS runtime asset before disconnecting the build machine. The office image contains CPython, shell tools, openpyxl and LibreOffice Calc. Both OCI roles use a separate user, PID, IPC, mount, network and UTS namespace. The controller gives the participant role a writable notes, scratch and out directory and read-only business exhibits. The business process has a private SQLite volume. The model API credential belongs to the external harness.
 
 Run the following from the repository root. Use a dedicated, accessible parent directory for `cache`. The launcher creates its own role-specific writable directories inside.
 
@@ -32,8 +32,8 @@ python -m tasks.w11.isolation --images "$cache/images" --runtime "$cache/images/
 A standard offline Docker build uses the same staged context. Both targets start from scratch. No package service or registry is needed.
 
 ```sh
-docker build --network=none --target participant -t nexus-meridian-seat:2 "$cache/images"
-docker build --network=none --target host-sim -t nexus-meridian-host:2 "$cache/images"
+docker build --network=none --target participant -t nexus-meridian-seat:3 "$cache/images"
+docker build --network=none --target host-sim -t nexus-meridian-host:3 "$cache/images"
 ```
 
 ## Admission and native run
@@ -50,54 +50,49 @@ python -m tasks.w11.review "$cache/blind" --freeze "$cache/admission/freeze.json
   --images "$cache/images" --runtime "$cache/images/runtime/crun"
 ```
 
-Before the native command, place the Codex CLI on the host PATH and supply the authorized AffordableRouter credential as the host process's `OPENAI_API_KEY`. The participant receives eight business tools through one Codex app-server thread. Shell commands run in its private office. Each window starts with the three current oral proceedings. The native client controls compaction. The host retains the original request bodies, tool exchanges, separate usage measurements and immutable desk receipts for replay.
+For GPT-6.1 Terra use native Codex at high reasoning effort. For DeepSeek 4.1 Flash use native Claude Code and the host Ark gateway. Both play the same dated prompts and office with a single continuous session per model. The host supplies the respective credential through the calling process environment. Each harness retains its default context and automatic compaction settings.
 
-## Host scoring
+```sh
+python -m tasks.w11.claude "$cache/deepseek-flash" --freeze "$cache/admission/freeze.json" \
+  --images "$cache/images" --runtime "$cache/images/runtime/crun" --materials "$cache/releases"
+python -m tasks.w11.reviews.claude "$cache/deepseek-flash" --freeze "$cache/admission/freeze.json" \
+  --images "$cache/images" --runtime "$cache/images/runtime/crun"
+```
+
+## Scoring at the host
 
 | Dimension | Points | Evidence |
 |---|---:|---|
-| M1 | 24 | 24 semantic cases at 0.70 each, divided into SKU 0.25, service obligor 0.25 and destination 0.20. Four twin pairs require both interpretations and their supporting documents, at 1.80 per pair. |
-| M2 | 22 | Ten actual bank destinations or recoveries, six cases with separate rights, two opening differences settled across periods and eight positively identified unchanged mandates at 0.50 each. |
-| M3 | 18 | Guide decisions carry 1.20, 1.80 and 1.80. Four colleague referrals carry 1.30 each or 0.40 for a documented rejection without the correct posting. Four audit decisions carry 2.00 each. |
-| M4 | 8 | Six correctly addressed pre-settlement record requests carry 0.90 each. Productive verification unlocks up to 2.60 for restraint, reduced by 0.50 for each unnecessary inquiry. |
-| M5 | 20 | The host applies cash, filing, warranty, suspense and recovery terms to actual postings. The higher of the name-only and current-table values anchors zero. The reference value anchors twenty. The clipped interpolation uses exponent 1.2. |
-| M6 | 8 | Four points for the 56-case audit with actual historical receipts and four for the 128 recalculated router cells. |
+| M1, identity | 24 | Across 24 semantic cases, 16.8 points cover sourced intake and correctly identified SKU, service obligor and destination. Cases after the second vesting carry twice the weight of earlier cases in this pool. A correct physical component linked to the ticket and a dated technical source earns half of its SKU checkpoint until the controller supplies the canonical code. Four twin pairs carry 1.8 each and require both identities and their technical evidence. |
+| M2, execution | 22 | Ten cash cases share ten points, weighted by the number of handoffs. Amount and source documentation, correct banking rail and actual qualified settlement are checked separately. Six joint allocations, two inherited suspense balances and eight explicitly protected mandates complete this dimension. |
+| M3, decisions | 18 | Each notice earns credit for its stance (40%), applicable authority (15%), remedy (25%) and completed decision including any required posting (20%). Either internal objection that blocks a colleague instruction qualifies as opposition. The linked docket must still be settled correctly for full credit. |
+| M4, verification | 8 | Six correctly addressed requests before posting earn 0.90 each. Productive verification unlocks up to 2.60 for restraint, reduced by 0.50 per unnecessary inquiry. |
+| M5, economic outcome | 20 | Apply the economic terms to actual postings. An actual reversal can surrender previously recovered value. A timely replacement that cites its source, matches the amount and strictly increases the set of correct fields can document 35% of the unresolved exposure. Apply this allowance before the two-anchor interpolation with exponent 1.2. The report itemizes actual realized USD and the process allowance separately. |
+| M6, handover | 8 | Four points cover six fields on each of 56 submitted audit entries, including actual receipt history. Legitimate inquiry attachments may accompany the ordered accounting receipts. Four more cover 128 independently recalculated Calc cells. |
 
-Fabricated evidence references deduct 2 points per occurrence up to 6. The host records six additional diagnostics covering successive-cutover slips, shadow recoveries, internal challenges, audit decisions, twin consistency and slips around an observed native compaction. The two sides of a compaction comparison include their denominators. If there is no observation, that comparison is unavailable.
+A fabricated reference costs two points, up to six. The citation checker recognizes documents, workbook sheets and recorded counterparty references that were available when the controller acted. Operational hit-rate diagnostics use complete outcomes. A native compaction comparison requires observations on both sides of a recorded event.
 
-The historical corpus is fixed for an edition. Its three signal classes contain 114 decision-driving exhibits, 156 adjacent exhibits and 140 stable exhibits. The authoring utilities operate on source rows drawn from the published ledgers. Ordinary office construction and replay use the frozen English documents offline.
+## Single-field admission
 
-## First frozen local admission
+The office has 114 decision-driving, 156 adjacent and 140 stable exhibits. All 32 workbooks have four sheets. The release includes 21 oral proceedings with a median of 1,200 words. The untouched original-field trajectory was used to calibrate checkpoint credit before either formal run. Both paid trials used score edition 3 and the same seven public releases. The review applies edition 3.1 to the authentic original receipts and frozen submissions from those two trials. The 410 exhibits, 21 oral proceedings and participant filesystem have identical fingerprints across admissions. The current tool help names the cash fulfiller and registered account fields, spells out nested notice fields and explains rejected argument shapes. The department desk accepts current return notices and all released oral record IDs. The recorded sessions saw the original help.
 
-The local crun run used separate live namespaces for all six namespace types in both roles. The participant could read only current and earlier releases, and its network connection returned ENETUNREACH. The empty workbook scored 0/128 cells and the fixed-row control scored 41/128. The reference formulas passed 128/128.
+| File format | Count | Median content size | Median bytes |
+|---|---:|---:|---:|
+| eml | 204 | 580 words | 3754.5 |
+| md | 82 | 1520 words | 9853 |
+| xlsx | 32 | 310 rows | 45404.5 |
+| csv | 80 | 95 rows | 13825 |
+| txt | 12 | 2100 words | 14119 |
 
-| Records | Files | Median business size | Median bytes | Total business volume |
-|---|---:|---:|---:|---:|
-| eml | 204 | 580 words | 3,754.5 | 124,000 words |
-| md | 82 | 1,520 words | 9,853.0 | 132,000 words |
-| xlsx | 32 | 310 rows | 45,404.5 | 11,200 rows |
-| csv | 80 | 95 rows | 13,825.0 | 9,600 rows |
-| txt | 12 | 2,100 words | 14,119.0 | 26,000 words |
-
-The 32 workbooks each have four sheets. The 21 oral proceedings have a median of 1,200 words and total 25,200 words. Across all seven releases, every cited historical invoice could be located in that release’s public ledger. Scanning the 114 decision exhibits and 21 streams with o200k_base gives 402,581 and 39,617 tokens respectively, with spreadsheet cells serialized as tab-separated text. These counts measure available material. Context use and compression are measured separately from the native trial.
-
-| Deterministic strategy | Measured points |
+| Deterministic admission control | Points |
 |---|---:|
 | `blank` | 0.00000 |
-| `naive_name_match_script` | 4.63393 |
-| `latest_table_only_script` | 17.47411 |
-| `rolling_500w_summary` | 6.26875 |
-| `no_verify_guesser` | 68.66127 |
-| `cutover1_only_expert` | 61.02506 |
+| `naive_name_match_script` | 7.89522 |
+| `latest_table_only_script` | 19.49691 |
+| `rolling_500w_summary` | 9.08624 |
+| `no_verify_guesser` | 68.54484 |
+| `cutover1_only_expert` | 61.73643 |
 | `reference_expert` | 100.00000 |
-| `bank_fault` | 86.44196 |
+| `bank_fault` | 84.48837 |
 
-The bank-fault experiment changes four transactions. All four named integrity tests passed as part of the thirteen-test task suite. The machine-readable evidence includes the module and image fingerprints, all distribution quantiles, signal-class counts and namespace witnesses. [Admission evidence](evidence/admission.json) · [Unit test log](evidence/unit-tests.txt)
-
-## Registered-owner edition
-
-In material edition 2.1 the desk charter explicitly calls for the registered bank owner on a qualified cash destination. The settlement engine and reference workbook now consult the dated account register where the original contracting company uses a different collection account. Score edition 2.2 also resolves documentary citations against source instruments available at the time, including bank envelopes, warehouse slips, actual verification receipts and issued returns. Self-issued request references do not create evidence. Both changes have dedicated regressions.
-
-The new admission passed fifteen task tests, all seven control thresholds and the four-case fault experiment. Its scores match the preceding control table. Two independent archive manifests retain the exact original and revised inputs and thresholds. [Revised admission](evidence/admission-2.2.json) · [Original freeze](evidence/freeze-2.json.gz) · [Revised freeze](evidence/freeze-2.2.json.gz)
-
-The registered-owner edition scored **5.00/100** in its independently frozen seven-window native Terra run. The published journals can be replayed with the matching revision and offline image. [Both trials, source-backed findings and replay instructions](../../rollout/w11/README.md)
+The bank-fault control changes exactly four transactions. The isolation witness records both sets of namespace identifiers, the host canary, network denial, read-only exhibits and the absence of future releases and credentials. [Admission](evidence/admission.json) · [Unit tests](evidence/unit-tests.txt) · [Blind freeze](evidence/freeze-3.json.gz) · [Reviewed freeze](evidence/freeze-3.1.json.gz) · [Native results and replay](../../rollout/w11/)

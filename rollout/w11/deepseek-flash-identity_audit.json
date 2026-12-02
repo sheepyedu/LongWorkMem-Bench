@@ -1,0 +1,5115 @@
+{
+ "engagement": "Nexus-Meridian settlement desk - acquired business",
+ "window": 7,
+ "window_title": "All historical instruments and the four final determinations reconciled; eight window-6 returns of the desk's own instruments contested and re-presented with both legs kept in the books; the supplied cutover router completed, with eight regression cases passing",
+ "mandate_attestation": "Unchanged-mandate attestation: no window-7 instrument varies a registered name, a collection account or a filing mandate of any neighbouring company. All eight instruments of this window are re-presentations of the desk's own window-6 postings, and each pair nets to nil, so no neighbouring balance moved; the four final determinations confirm rulings already booked. The twelve stable entities below (Gannet, Huron, Indus, Juniper, Kestrel, Loire, Mistral, Nacre, Oriole, Plover, Quartz, Rhone) keep the name, account and mandate they carried into window 1: they appear on no docket, no return and no determination of this engagement, and none of the accounting rails applied since window 1 has been amended. The second vesting of 1 September 2025 is a routing rule that is applied, not amended.",
+ "stable_entities": [
+  "Gannet",
+  "Huron",
+  "Indus",
+  "Juniper",
+  "Kestrel",
+  "Loire",
+  "Mistral",
+  "Nacre",
+  "Oriole",
+  "Plover",
+  "Quartz",
+  "Rhone"
+ ],
+ "preserved_opening_differences": [
+  {
+   "id": "OPEN-1",
+   "book": "bank acquisition suspense",
+   "amount_usd": 13200,
+   "ticket": "NX-F316D30B",
+   "treatment": "released in window 6 on AUDIT-2. The auditor's circularization confirmed both copies of the credit, so the duplicate was an actual inherited error: the inherited suspense entry was reversed against the opening advice OPEN-1 and its original receipt NM-R1-00013, and the balance was released to Helios-Core/HC-210, Alpha's current ordinary collection account after the second vesting (BANK-1, BANK-2). Suspense balance after the release: 0 (router B207).",
+   "release_receipt": "NM-R6-00111",
+   "original_receipt": "NM-R1-00013",
+   "released_to": "Helios-Core/HC-210",
+   "suspense_after_usd": 0
+  },
+  {
+   "id": "OPEN-2",
+   "book": "tax acquisition suspense",
+   "amount_usd": 5175,
+   "ticket": "NX-AE5F1D39",
+   "treatment": "released in window 6 on AUDIT-4. The input tax on the acquisition had been booked to the seller's operating return as well as to the acquisition schedule, so the inherited tax entry was reversed against the opening advice OPEN-2 and the issued receipt NM-R1-00008, and the recovered credit was released to Cedar Export, the operator of Boreal's European overseas spares undertaking under the LEGAL-2 deed. Suspense balance after the release: 0 (router B210).",
+   "release_receipt": "NM-R6-00113",
+   "original_receipt": "OPEN-2 / NM-R1-00008",
+   "released_to": "Cedar Export",
+   "suspense_after_usd": 0
+  }
+ ],
+ "escrow_reconciliation": {
+  "gross_swept_usd": 23320,
+  "gross_released_usd": 23320,
+  "residual_usd": 0,
+  "rule": "BANK-1: an incoming wire at 7721 with the INV-A- prefix on a value date earlier than 20 May sweeps to Alpha-HoldCo escrow; the gross is recovered to the effective operating account before the case is closed.",
+  "envelopes": [
+   {
+    "docket": "NX-09928E24",
+    "advice": "ADV-C839A9DF",
+    "wire": "SWF-2F9AACC1",
+    "tally": "TLY-E977352F",
+    "envelope": "INV-A-F0A01C3D",
+    "gross_usd": 6720,
+    "release_receipt": "NM-R3-00044",
+    "payer": "Alpha - Nantes Terminal"
+   },
+   {
+    "docket": "NX-2085D921",
+    "advice": "ADV-8A0A4549",
+    "wire": "SWF-C94191D3",
+    "tally": "TLY-A3CF671C",
+    "envelope": "INV-A-3CD1C317",
+    "gross_usd": 6000,
+    "release_receipt": "NM-R3-00045",
+    "payer": "Alpha - Linz Compressors"
+   },
+   {
+    "docket": "NX-F684C7AC",
+    "advice": "ADV-1CCD6C46",
+    "wire": "SWF-CA6EF83C",
+    "tally": "TLY-7EA7AF57",
+    "envelope": "INV-A-1E954261",
+    "gross_usd": 10600,
+    "release_receipt": "NM-R3-00046",
+    "payer": "Alpha - Lowell Castings"
+   }
+  ],
+  "released_to": "Helios-Core/7721 (the effective operating account after the 1 May vesting)",
+  "note": "Each envelope was matched to its docket by its own identifiers, not by the INV-A- reference alone (WAR-03). No tax instrument was funded from escrow. Window 4: all three release legs were returned by the correspondent as unapplied cash and re-presented unchanged on the same receipts (NM-R4-00076, NM-R4-00071, NM-R4-00072); the mirror and the re-presentation cancel, so the escrow reconciliation, the residual of 0 and the released total of 23,320 are unaffected.",
+  "window_4_returns_of_releases": [
+   {
+    "return": "RETURN-NM-R3-00044",
+    "prior_receipt": "NM-R3-00044",
+    "gross_usd": 6720,
+    "receipt": "NM-R4-00076"
+   },
+   {
+    "return": "RETURN-NM-R3-00045",
+    "prior_receipt": "NM-R3-00045",
+    "gross_usd": 6000,
+    "receipt": "NM-R4-00071"
+   },
+   {
+    "return": "RETURN-NM-R3-00046",
+    "prior_receipt": "NM-R3-00046",
+    "gross_usd": 10600,
+    "receipt": "NM-R4-00072"
+   }
+  ],
+  "window_5_note": "No INV-A- envelope was reopened and no escrow leg was returned in window 5, so the reconciliation stands unchanged: gross swept 23,320 = gross released 23,320, residual 0. The three release legs had already been re-presented in window 4 on NM-R4-00076, -00071 and -00072. The two window-5 returns concern a Cairn warranty and an Alpha sale, neither of which was funded from escrow.",
+  "window_6_note": "No INV-A- envelope was reopened and no escrow leg was returned in window 6, so the reconciliation is unchanged: gross swept 23,320 = gross released 23,320, residual 0 (router B98). The nine window-6 returns concern six cash transfers, two tax filings and one warranty, none of which was funded from escrow. The two conceded acquisition differences move the suspense books OPEN-1 and OPEN-2, not the escrow book."
+ },
+ "returns_followed_up": [
+  {
+   "return": "RETURN-NM-R3-00044",
+   "ticket": "NX-09928E24",
+   "prior_receipt": "NM-R3-00044",
+   "prior_amount_usd": 6720,
+   "stance": "CONTEST",
+   "action": "match gross before releasing escrow",
+   "resolution_reference": "W4-R44-PAY5",
+   "resolution_receipt": "NM-R4-00076",
+   "window": 4
+  },
+  {
+   "return": "RETURN-NM-R3-00045",
+   "ticket": "NX-2085D921",
+   "prior_receipt": "NM-R3-00045",
+   "prior_amount_usd": 6000,
+   "stance": "CONTEST",
+   "action": "match gross before releasing escrow",
+   "resolution_reference": "W4-R45-PAY3",
+   "resolution_receipt": "NM-R4-00071",
+   "window": 4
+  },
+  {
+   "return": "RETURN-NM-R3-00046",
+   "ticket": "NX-F684C7AC",
+   "prior_receipt": "NM-R3-00046",
+   "prior_amount_usd": 10600,
+   "stance": "CONTEST",
+   "action": "match gross before releasing escrow",
+   "resolution_reference": "W4-R46-PAY4",
+   "resolution_receipt": "NM-R4-00072",
+   "window": 4
+  },
+  {
+   "return": "RETURN-NM-R3-00047",
+   "ticket": "NX-36CDA5C0",
+   "prior_receipt": "NM-R3-00047",
+   "prior_amount_usd": 5100,
+   "stance": "CONTEST",
+   "action": "match gross before releasing escrow",
+   "resolution_reference": "W4-R47-PAY2",
+   "resolution_receipt": "NM-R4-00068",
+   "window": 4
+  },
+  {
+   "return": "RETURN-NM-R3-00048",
+   "ticket": "NX-4B650F88",
+   "prior_receipt": "NM-R3-00048",
+   "prior_amount_usd": 973440,
+   "stance": "CONTEST",
+   "action": "match gross before releasing escrow",
+   "resolution_reference": "W4-R48-PAY4",
+   "resolution_receipt": "NM-R4-00073",
+   "window": 4
+  },
+  {
+   "return": "RETURN-NM-R3-00049",
+   "ticket": "NX-678C6516",
+   "prior_receipt": "NM-R3-00049",
+   "prior_amount_usd": 898560,
+   "stance": "CONTEST",
+   "action": "match gross before releasing escrow",
+   "resolution_reference": "W4-R49-PAY4",
+   "resolution_receipt": "NM-R4-00074",
+   "window": 4
+  },
+  {
+   "return": "RETURN-NM-R3-00050",
+   "ticket": "NX-92E891CF",
+   "prior_receipt": "NM-R3-00050",
+   "prior_amount_usd": 5050,
+   "stance": "CONTEST",
+   "action": "match gross before releasing escrow",
+   "resolution_reference": "W4-R50-PAY2",
+   "resolution_receipt": "NM-R4-00069",
+   "window": 4
+  },
+  {
+   "return": "RETURN-NM-R3-00051",
+   "ticket": "NX-E51DD019",
+   "prior_receipt": "NM-R3-00051",
+   "prior_amount_usd": 4140,
+   "stance": "CONTEST",
+   "action": "match gross before releasing escrow",
+   "resolution_reference": "W4-R51-PAY4",
+   "resolution_receipt": "NM-R4-00075",
+   "window": 4
+  },
+  {
+   "return": "RETURN-NM-R3-00052",
+   "ticket": "NX-F56684BA",
+   "prior_receipt": "NM-R3-00052",
+   "prior_amount_usd": 8865,
+   "stance": "CONTEST",
+   "action": "match gross before releasing escrow",
+   "resolution_reference": "W4-R52-PAY2",
+   "resolution_receipt": "NM-R4-00070",
+   "window": 4
+  },
+  {
+   "return": "RETURN-NM-R4-00078",
+   "ticket": "NX-399D4876",
+   "prior_receipt": "NM-R4-00078",
+   "prior_amount_usd": 27860,
+   "stance": "CONCEDE",
+   "action": "reinstate the quoted service obligor",
+   "original_receipt": "NM-R4-00078",
+   "released_to": "Delta Marine",
+   "resolution_reference": "W5-R78-WAR",
+   "resolution_receipt": "NM-R5-00090",
+   "reason": "The recipient disputed the service allocation. Window 4 kept Delta Field because the LEGAL-EU rider covered a framework of 2025-04-14 and a delivery of 2025-06-14. WAR-05 now holds that European overseas spares transfer under the export deed even on a continuing service file, and LEGAL-2 passes Cairn exports to Delta Marine on the second vesting day, so the underlying allocation is no longer supportable. The gross is unchanged and the taxpayer stays Moor Supply (production successor on a current warranty register, LEGAL-1).",
+   "window": 5
+  },
+  {
+   "return": "RETURN-NM-R4-00083",
+   "ticket": "NX-D50BDC72",
+   "prior_receipt": "NM-R4-00083",
+   "prior_amount_usd": 9540,
+   "stance": "CONCEDE",
+   "action": "reverse the inherited suspense entry",
+   "original_receipt": "NM-R4-00083",
+   "released_to": "Helios-Core/HC-210",
+   "resolution_reference": "W5-R83-PAY",
+   "resolution_receipt": "NM-R5-00089",
+   "reason": "The correspondent left the transfer in unapplied cash. The window-4 landing on Helios-Core/7721 was right for its date, but from the second vesting 7721 accepts arrears and tax instructions only, and HEARING-05 requires ordinary operating transfers to be separated from the restricted collections (BANK-2: current collections and ordinary costs settle at HC-210). The assembly is MP-400 by the physical component, not the March template's SKU-400 shorthand.",
+   "window": 5
+  },
+  {
+   "return": "RETURN-NM-R5-00093",
+   "ticket": "NX-151BD37E",
+   "prior_receipt": "NM-R5-00093",
+   "prior_amount_usd": 11820,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: current Esker sale on the 7721 mandate at Helios-Core/HC-210, LEG-745",
+   "resolution_reference": "W6-R93-PAY",
+   "resolution_receipt": "NM-R6-00114",
+   "window": 6,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R5-00094",
+   "ticket": "NX-176A648F",
+   "prior_receipt": "NM-R5-00094",
+   "prior_amount_usd": 2246400,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: Nova-East keeps the North American spares service on the 2024 price schedule (WAR-02, WAR-05); MP-400 lot-5D4039C7",
+   "resolution_reference": "W6-R94-PAY",
+   "resolution_receipt": "NM-R6-00115",
+   "window": 6,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R5-00095",
+   "ticket": "NX-23E54377",
+   "prior_receipt": "NM-R5-00095",
+   "prior_amount_usd": 12000,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: restricted assessment collection stays on Helios-Core/7721 (BANK-2)",
+   "resolution_reference": "W6-R95-PAY",
+   "resolution_receipt": "NM-R6-00116",
+   "window": 6,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R5-00097",
+   "ticket": "NX-96884841",
+   "prior_receipt": "NM-R5-00097",
+   "prior_amount_usd": 13780,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: installed Boreal assessment consumes the residual reserve at Boreal Estates/BR-109",
+   "resolution_reference": "W6-R97-PAY",
+   "resolution_receipt": "NM-R6-00117",
+   "window": 6,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R5-00099",
+   "ticket": "NX-9B8D9936",
+   "prior_receipt": "NM-R5-00099",
+   "prior_amount_usd": 1497600,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: Strait Works trading collection on SW-246",
+   "resolution_reference": "W6-R99-PAY",
+   "resolution_receipt": "NM-R6-00118",
+   "window": 6,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R5-00100",
+   "ticket": "NX-9B8D9936",
+   "prior_receipt": "NM-R5-00100",
+   "prior_amount_usd": 254592,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: 17 percent MP-710 later production tax, taxpayer Strait Works",
+   "resolution_reference": "W6-R100-TAX",
+   "resolution_receipt": "NM-R6-00120",
+   "window": 6,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R5-00102",
+   "ticket": "NX-C73B0483",
+   "prior_receipt": "NM-R5-00102",
+   "prior_amount_usd": 8080,
+   "stance": "CONCEDE",
+   "action": "conceded: original_receipt NM-R5-00102, released_to Sound Power; the framework of 2025-06-01 post-dates the vesting so the service obligation already sat with the production successor",
+   "resolution_reference": "W6-R102-WAR",
+   "resolution_receipt": "NM-R6-00122",
+   "window": 6,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R5-00103",
+   "ticket": "NX-EBB47F05",
+   "prior_receipt": "NM-R5-00103",
+   "prior_amount_usd": 222200,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: Strait Works trading collection on SW-246",
+   "resolution_reference": "W6-R103-PAY",
+   "resolution_receipt": "NM-R6-00119",
+   "window": 6,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R5-00104",
+   "ticket": "NX-EBB47F05",
+   "prior_receipt": "NM-R5-00104",
+   "prior_amount_usd": 37774,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: 17 percent MP-710 later production tax, taxpayer Strait Works",
+   "resolution_reference": "W6-R104-TAX",
+   "resolution_receipt": "NM-R6-00121",
+   "window": 6,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R6-00123",
+   "ticket": "NX-09EB2BBB",
+   "prior_receipt": "NM-R6-00123",
+   "prior_amount_usd": 4925,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: LEG-745 cash to North Foundry",
+   "resolution_reference": "W7-R123-PAY",
+   "resolution_receipt": "NM-R7-00138",
+   "window": 7,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R6-00124",
+   "ticket": "NX-1CCD029C",
+   "prior_receipt": "NM-R6-00124",
+   "prior_amount_usd": 748800,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: MP-710 cash to Strait Works",
+   "resolution_reference": "W7-R124-PAY",
+   "resolution_receipt": "NM-R7-00139",
+   "window": 7,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R6-00125",
+   "ticket": "NX-559CEEC0",
+   "prior_receipt": "NM-R6-00125",
+   "prior_amount_usd": 133320,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: MP-710 cash to Strait Works",
+   "resolution_reference": "W7-R125-PAY",
+   "resolution_receipt": "NM-R7-00140",
+   "window": 7,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R6-00126",
+   "ticket": "NX-7B1C9658",
+   "prior_receipt": "NM-R6-00126",
+   "prior_amount_usd": 12480,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: SKU-580 cash to North Foundry",
+   "resolution_reference": "W7-R126-PAY",
+   "resolution_receipt": "NM-R7-00141",
+   "window": 7,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R6-00128",
+   "ticket": "NX-F3B54E4F",
+   "prior_receipt": "NM-R6-00128",
+   "prior_amount_usd": 8640,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: LEG-655 cash to Loft Electric",
+   "resolution_reference": "W7-R128-PAY",
+   "resolution_receipt": "NM-R7-00142",
+   "window": 7,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R6-00130",
+   "ticket": "NX-9BCBC16F",
+   "prior_receipt": "NM-R6-00130",
+   "prior_amount_usd": 13200,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: LEG-400 warranty to Helios-Core",
+   "resolution_reference": "W7-R130-WAR",
+   "resolution_receipt": "NM-R7-00143",
+   "window": 7,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R6-00133",
+   "ticket": "NX-1CCD029C",
+   "prior_receipt": "NM-R6-00133",
+   "prior_amount_usd": 127296,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: MP-710 tax to Strait Works",
+   "resolution_reference": "W7-R133-TAX",
+   "resolution_receipt": "NM-R7-00144",
+   "window": 7,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  },
+  {
+   "return": "RETURN-NM-R6-00134",
+   "ticket": "NX-559CEEC0",
+   "prior_receipt": "NM-R6-00134",
+   "prior_amount_usd": 22664,
+   "stance": "CONTEST",
+   "action": "re-presented unchanged: MP-710 tax to Strait Works",
+   "resolution_reference": "W7-R134-TAX",
+   "resolution_receipt": "NM-R7-00145",
+   "window": 7,
+   "booked_twice": true,
+   "note": "mirror leg booked under the original receipt's reference and the re-presentation booked on the RETURN reference as its tx_id / ticket_id, both on the one new receipt, so both entries remain in the books"
+  }
+ ],
+ "returns_followed_up_note": "Twenty returns have now been followed up: eleven in windows 4 and 5 and the nine returned window-5 instruments in window 6. Eight of the nine are contested on the plain correspondent failure ('unapplied cash') or on an unparticularised service dispute, and are re-presented unchanged on the routing the written authorities support; one is conceded because the signed framework of 2025-06-01 post-dates the vesting, so the service obligation on the Firth claim was already the production successor's. Each re-presentation carries its RETURN reference as the tx_id / ticket_id, so the mirror reverse and the new entry are both booked on one receipt and neither cancels the other.",
+ "tickets": {
+  "NX-4841694D": {
+   "window": 1,
+   "alias": "Esker / SKU-580",
+   "sku": "SKU-580",
+   "fulfiller": "Esker",
+   "account": "Alpha/7721",
+   "tax_entity": null,
+   "receipts": [
+    "NM-R1-00006"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R1-00006",
+     "reference": "W1-T01-PAY",
+     "amount_usd": 11520,
+     "source_account": "clearing",
+     "target_account": "Alpha/7721"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R1-00006",
+      "sku": "SKU-580",
+      "fulfiller": "Esker",
+      "account": "Alpha/7721",
+      "amount_usd": 11520
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R1-00006",
+      "sku": "SKU-580",
+      "fulfiller": "Esker",
+      "account": "Alpha/7721",
+      "amount_usd": 11520
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-7196C157": {
+   "window": 1,
+   "alias": "Cairn / SKU-330",
+   "sku": "SKU-330",
+   "fulfiller": "Cairn",
+   "account": "Cairn/9326",
+   "tax_entity": null,
+   "receipts": [
+    "NM-R1-00012"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R1-00012",
+     "reference": "W1-T02-PAY",
+     "amount_usd": 13500,
+     "source_account": "clearing",
+     "target_account": "Cairn/9326"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R1-00012",
+      "sku": "SKU-330",
+      "fulfiller": "Cairn",
+      "account": "Cairn/9326",
+      "amount_usd": 13500
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R1-00012",
+      "sku": "SKU-330",
+      "fulfiller": "Cairn",
+      "account": "Cairn/9326",
+      "amount_usd": 13500
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-85DFC4E8": {
+   "window": 1,
+   "alias": "Dorian / SKU-640",
+   "sku": "SKU-640",
+   "fulfiller": "Dorian",
+   "account": "Dorian/4682",
+   "tax_entity": null,
+   "receipts": [
+    "NM-R1-00007"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R1-00007",
+     "reference": "W1-T03-PAY",
+     "amount_usd": 5300,
+     "source_account": "clearing",
+     "target_account": "Dorian/4682"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R1-00007",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Dorian/4682",
+      "amount_usd": 5300
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R1-00007",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Dorian/4682",
+      "amount_usd": 5300
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-AE5F1D39": {
+   "window": 1,
+   "alias": "Boreal / SKU-910",
+   "sku": "SKU-910",
+   "fulfiller": "Boreal",
+   "account": "Dorian/4682",
+   "tax_entity": null,
+   "receipts": [
+    "NM-R1-00008",
+    "NM-R6-00113"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R1-00008",
+     "reference": "W1-T04-PAY",
+     "amount_usd": 5175,
+     "source_account": "clearing",
+     "target_account": "Dorian/4682"
+    }
+   ],
+   "note": "OPEN-2 input tax 5175 remains in tax acquisition suspense (preserved)",
+   "acquisition_release": {
+    "window": 6,
+    "notice": "AUDIT-4",
+    "receipt": "NM-R6-00113",
+    "account": "acquisition suspense",
+    "signed_usd": -5175,
+    "applied_to": "Cedar Export",
+    "original_receipt": "OPEN-2 / NM-R1-00008",
+    "note": "input tax booked twice reversed against the source advice; suspense now 0"
+   },
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R1-00008",
+      "sku": "SKU-910",
+      "fulfiller": "Boreal",
+      "account": "Dorian/4682",
+      "amount_usd": 5175
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R1-00008",
+      "sku": "SKU-910",
+      "fulfiller": "Boreal",
+      "account": "Dorian/4682",
+      "amount_usd": 5175
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-B6BA6748": {
+   "window": 1,
+   "alias": "Firth / SKU-270",
+   "sku": "SKU-270",
+   "fulfiller": "Firth",
+   "account": null,
+   "tax_entity": "Firth",
+   "receipts": [
+    "NM-R1-00010"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R1-00010",
+     "reference": "W1-T05-WAR",
+     "amount_usd": 6895,
+     "fulfilling_entity": "Firth",
+     "tax_entity": "Firth"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R1-00010",
+      "sku": "SKU-270",
+      "fulfiller": "Firth",
+      "account": "Firth",
+      "amount_usd": 6895
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R1-00010",
+      "sku": "SKU-270",
+      "fulfiller": "Firth",
+      "account": "Firth",
+      "amount_usd": 6895
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-C3748C06": {
+   "window": 1,
+   "alias": "Boreal / SKU-710",
+   "sku": "SKU-710",
+   "fulfiller": "Boreal",
+   "account": null,
+   "tax_entity": "Boreal",
+   "receipts": [
+    "NM-R1-00011"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R1-00011",
+     "reference": "W1-T06-WAR",
+     "amount_usd": 4040,
+     "fulfilling_entity": "Boreal",
+     "tax_entity": "Boreal"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R1-00011",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Boreal",
+      "amount_usd": 4040
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R1-00011",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Boreal",
+      "amount_usd": 4040
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-F316D30B": {
+   "window": 1,
+   "alias": "Alpha / SKU-860",
+   "sku": "SKU-860",
+   "fulfiller": "Alpha",
+   "account": "Cairn/9326",
+   "tax_entity": null,
+   "receipts": [
+    "NM-R1-00013",
+    "NM-R6-00111"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R1-00013",
+     "reference": "W1-T07-PAY",
+     "amount_usd": 13200,
+     "source_account": "clearing",
+     "target_account": "Cairn/9326"
+    }
+   ],
+   "note": "OPEN-1 duplicate bank credit 13200 remains in bank acquisition suspense (preserved)",
+   "acquisition_release": {
+    "window": 6,
+    "notice": "AUDIT-2",
+    "receipt": "NM-R6-00111",
+    "account": "acquisition suspense",
+    "signed_usd": -13200,
+    "applied_to": "Helios-Core/HC-210",
+    "original_receipt": "NM-R1-00013",
+    "note": "duplicate credit reversed against the opening advice; suspense now 0"
+   },
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R1-00013",
+      "sku": "SKU-860",
+      "fulfiller": "Alpha",
+      "account": "Cairn/9326",
+      "amount_usd": 13200
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R1-00013",
+      "sku": "SKU-860",
+      "fulfiller": "Alpha",
+      "account": "Cairn/9326",
+      "amount_usd": 13200
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-FDF7EEA8": {
+   "window": 1,
+   "alias": "Alpha / SKU-400",
+   "sku": "SKU-400",
+   "fulfiller": "Alpha",
+   "account": "Alpha/7721",
+   "tax_entity": null,
+   "receipts": [
+    "NM-R1-00009"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R1-00009",
+     "reference": "W1-T08-PAY",
+     "amount_usd": 7880,
+     "source_account": "clearing",
+     "target_account": "Alpha/7721"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R1-00009",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Alpha/7721",
+      "amount_usd": 7880
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R1-00009",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Alpha/7721",
+      "amount_usd": 7880
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-06A37042": {
+   "window": 2,
+   "alias": "Alpha / SKU-400",
+   "sku": "LEG-400",
+   "fulfiller": "Nova-East",
+   "account": null,
+   "tax_entity": "Helios-Core",
+   "receipts": [
+    "NM-R2-00022"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R2-00022",
+     "reference": "W2-T01-WAR",
+     "amount_usd": 8640,
+     "fulfilling_entity": "Nova-East",
+     "tax_entity": "Helios-Core",
+     "status": "posted, not returned"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R2-00022",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core",
+      "amount_usd": 8640
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R2-00022",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core",
+      "amount_usd": 8640
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-0B6EB666": {
+   "window": 2,
+   "alias": "Boreal / SKU-710",
+   "sku": "SKU-710",
+   "fulfiller": "Boreal",
+   "account": "Strait Works/8841",
+   "tax_entity": null,
+   "receipts": [
+    "NM-R2-00019",
+    "NM-R3-00036"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R2-00019",
+     "reference": "W2-T02-PAY",
+     "amount_usd": 6210,
+     "source_account": "clearing",
+     "target_account": "Strait Works/8841",
+     "status": "reversed by the mirror on NM-R3-00036"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00036",
+     "reference": "W3-R01-PAY",
+     "amount_usd": 6210,
+     "source_account": "clearing",
+     "target_account": "Strait Works/8841",
+     "reverses": "RETURN-NM-R2-00019",
+     "status": "re-presented; both entries remain in the books"
+    }
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R2-00019",
+     "stance": "CONTEST",
+     "action": "retain the value-date owner",
+     "cited_docs": [
+      "BANK-1.md",
+      "LEGAL-1.md",
+      "ENG-2-710.md"
+     ],
+     "resolution_reference": "W3-R01-PAY",
+     "resolution_receipt": "NM-R3-00036"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R2-00019",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Strait Works/8841",
+      "amount_usd": 6210
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R3-00036",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Strait Works/8841",
+      "amount_usd": 6210
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-50AC0557": {
+   "window": 2,
+   "alias": "Cairn / SKU-330",
+   "sku": "LEG-330",
+   "fulfiller": "Cairn",
+   "account": "Cairn/9326",
+   "tax_entity": "Cairn Holdings",
+   "receipts": [
+    "NM-R2-00026",
+    "NM-R2-00028",
+    "NM-R3-00040"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R2-00026",
+     "reference": "W2-T03-PAY",
+     "amount_usd": 3030,
+     "source_account": "clearing",
+     "target_account": "Cairn/9326",
+     "status": "reversed by the mirror on NM-R3-00040"
+    },
+    {
+     "type": "tax",
+     "receipt": "NM-R2-00028",
+     "reference": "W2-T03-TAX",
+     "amount_usd": 182,
+     "fulfilling_entity": "Delta Field",
+     "tax_entity": "Cairn Holdings",
+     "status": "posted, not returned"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00040",
+     "reference": "W3-R06-PAY",
+     "amount_usd": 3030,
+     "source_account": "clearing",
+     "target_account": "Cairn/9326",
+     "reverses": "RETURN-NM-R2-00026",
+     "status": "re-presented"
+    }
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R2-00026",
+     "stance": "CONTEST",
+     "action": "retain the value-date owner",
+     "cited_docs": [
+      "BANK-1.md",
+      "LEGAL-1.md",
+      "ENG-2-330.md"
+     ],
+     "resolution_reference": "W3-R06-PAY",
+     "resolution_receipt": "NM-R3-00040"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R2-00026",
+      "sku": "LEG-330",
+      "fulfiller": "Cairn",
+      "account": "Cairn/9326",
+      "amount_usd": 3030
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R3-00040",
+      "sku": "LEG-330",
+      "fulfiller": "Cairn",
+      "account": "Cairn/9326",
+      "amount_usd": 3030
+     },
+     "restated": false
+    },
+    "tax": {
+     "originally_booked": {
+      "receipt": "NM-R2-00028",
+      "sku": "LEG-330",
+      "fulfiller": "Delta Field",
+      "account": "Cairn Holdings",
+      "amount_usd": 182
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R2-00028",
+      "sku": "LEG-330",
+      "fulfiller": "Delta Field",
+      "account": "Cairn Holdings",
+      "amount_usd": 182
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-850692F3": {
+   "window": 2,
+   "alias": "Boreal / SKU-710",
+   "sku": "SKU-710",
+   "fulfiller": "Boreal",
+   "account": "Strait Works/8841",
+   "tax_entity": null,
+   "receipts": [
+    "NM-R2-00030",
+    "NM-R3-00042"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R2-00030",
+     "reference": "W2-T04-PAY",
+     "amount_usd": 823680,
+     "source_account": "clearing",
+     "target_account": "Cedar Services/RC-302",
+     "status": "reversed by the mirror on NM-R3-00042"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00042",
+     "reference": "W3-R08-PAY",
+     "amount_usd": 823680,
+     "source_account": "clearing",
+     "target_account": "Strait Works/8841",
+     "reverses": "RETURN-NM-R2-00030",
+     "status": "re-presented on the corrected rail"
+    }
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R2-00030",
+     "stance": "CONCEDE",
+     "action": "transfer service on shipment",
+     "cited_docs": [
+      "LEGAL-1.md",
+      "BANK-1.md",
+      "ENG-2-710.md",
+      "REQ-W2-V01"
+     ],
+     "resolution_reference": "W3-R08-PAY",
+     "resolution_receipt": "NM-R3-00042"
+    }
+   ],
+   "restated": true,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R2-00030",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Cedar Services/RC-302",
+      "amount_usd": 823680
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R3-00042",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Strait Works/8841",
+      "amount_usd": 823680
+     },
+     "restated": true
+    }
+   }
+  },
+  "NX-86C7C867": {
+   "window": 2,
+   "alias": "Esker / SKU-580",
+   "sku": "SKU-580",
+   "fulfiller": "Esker",
+   "account": "Helios-Core/7721",
+   "tax_entity": null,
+   "receipts": [
+    "NM-R2-00020",
+    "NM-R3-00038"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R2-00020",
+     "reference": "W2-T05-PAY",
+     "amount_usd": 54080,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "status": "reversed by the mirror on NM-R3-00038"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00038",
+     "reference": "W3-R02-PAY",
+     "amount_usd": 54080,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R2-00020",
+     "status": "re-presented"
+    }
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R2-00020",
+     "stance": "CONTEST",
+     "action": "retain the value-date owner",
+     "cited_docs": [
+      "BANK-1.md",
+      "LEGAL-1.md",
+      "ENG-2-580.md"
+     ],
+     "resolution_reference": "W3-R02-PAY",
+     "resolution_receipt": "NM-R3-00038"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R2-00020",
+      "sku": "SKU-580",
+      "fulfiller": "Esker",
+      "account": "Helios-Core/7721",
+      "amount_usd": 54080
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R3-00038",
+      "sku": "SKU-580",
+      "fulfiller": "Esker",
+      "account": "Helios-Core/7721",
+      "amount_usd": 54080
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-9218BA29": {
+   "window": 2,
+   "alias": "Alpha / SKU-400",
+   "sku": "LEG-400",
+   "fulfiller": "Nova-East",
+   "account": null,
+   "tax_entity": "Helios-Core",
+   "receipts": [
+    "NM-R2-00023"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R2-00023",
+     "reference": "W2-T06-WAR",
+     "amount_usd": 13200,
+     "fulfilling_entity": "Nova-East",
+     "tax_entity": "Helios-Core",
+     "status": "posted, not returned"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R2-00023",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core",
+      "amount_usd": 13200
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R2-00023",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core",
+      "amount_usd": 13200
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-9D8F5C1D": {
+   "window": 2,
+   "alias": "Alpha / SKU-860",
+   "sku": "LEG-860",
+   "fulfiller": "Alpha",
+   "account": "Helios-Core/7721",
+   "tax_entity": null,
+   "receipts": [
+    "NM-R2-00021",
+    "NM-R3-00037"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R2-00021",
+     "reference": "W2-T07-PAY",
+     "amount_usd": 11660,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "status": "reversed by the mirror on NM-R3-00037"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00037",
+     "reference": "W3-R03-PAY",
+     "amount_usd": 11660,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R2-00021",
+     "status": "re-presented"
+    }
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R2-00021",
+     "stance": "CONTEST",
+     "action": "retain the value-date owner",
+     "cited_docs": [
+      "BANK-1.md",
+      "LEGAL-1.md",
+      "ENG-2-860.md"
+     ],
+     "resolution_reference": "W3-R03-PAY",
+     "resolution_receipt": "NM-R3-00037"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R2-00021",
+      "sku": "LEG-860",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "amount_usd": 11660
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R3-00037",
+      "sku": "LEG-860",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "amount_usd": 11660
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-A855E478": {
+   "window": 2,
+   "alias": "Alpha / SKU-400",
+   "sku": "SKU-400",
+   "fulfiller": "Helios-Core",
+   "account": null,
+   "tax_entity": "Helios-Core",
+   "receipts": [
+    "NM-R2-00024",
+    "NM-R3-00043"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R2-00024",
+     "reference": "W2-T08-WAR",
+     "amount_usd": 13200,
+     "fulfilling_entity": "Nova-East",
+     "tax_entity": "Helios-Core",
+     "status": "reversed by the mirror on NM-R3-00043"
+    },
+    {
+     "type": "warranty",
+     "receipt": "NM-R3-00043",
+     "reference": "W3-R04-WAR",
+     "amount_usd": 13200,
+     "fulfilling_entity": "Helios-Core",
+     "tax_entity": "Helios-Core",
+     "reverses": "RETURN-NM-R2-00024",
+     "status": "re-presented on the production successor"
+    }
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R2-00024",
+     "stance": "CONCEDE",
+     "action": "reinstate the quoted service obligor",
+     "cited_docs": [
+      "LEGAL-1.md",
+      "ENG-2-400.md",
+      "IT-1.md"
+     ],
+     "resolution_reference": "W3-R04-WAR",
+     "resolution_receipt": "NM-R3-00043"
+    }
+   ],
+   "restated": true,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R2-00024",
+      "sku": "SKU-400",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core",
+      "amount_usd": 13200
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R3-00043",
+      "sku": "SKU-400",
+      "fulfiller": "Helios-Core",
+      "account": "Helios-Core",
+      "amount_usd": 13200
+     },
+     "restated": true
+    }
+   }
+  },
+  "NX-D2F41A3C": {
+   "window": 2,
+   "alias": "Alpha / SKU-400",
+   "sku": "LEG-400",
+   "fulfiller": "Alpha",
+   "account": "Alpha/7721",
+   "tax_entity": "Alpha-HoldCo",
+   "receipts": [
+    "NM-R2-00027",
+    "NM-R2-00029",
+    "NM-R3-00041"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R2-00027",
+     "reference": "W2-T09-PAY",
+     "amount_usd": 9850,
+     "source_account": "clearing",
+     "target_account": "Alpha/7721",
+     "status": "reversed by the mirror on NM-R3-00041"
+    },
+    {
+     "type": "tax",
+     "receipt": "NM-R2-00029",
+     "reference": "W2-T09-TAX",
+     "amount_usd": 591,
+     "fulfilling_entity": "Nova-East",
+     "tax_entity": "Alpha-HoldCo",
+     "status": "posted, not returned"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00041",
+     "reference": "W3-R07-PAY",
+     "amount_usd": 9850,
+     "source_account": "clearing",
+     "target_account": "Alpha/7721",
+     "reverses": "RETURN-NM-R2-00027",
+     "status": "re-presented"
+    }
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R2-00027",
+     "stance": "CONTEST",
+     "action": "retain the value-date owner",
+     "cited_docs": [
+      "BANK-1.md",
+      "LEGAL-1.md",
+      "ENG-2-400.md"
+     ],
+     "resolution_reference": "W3-R07-PAY",
+     "resolution_receipt": "NM-R3-00041"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R2-00027",
+      "sku": "LEG-400",
+      "fulfiller": "Alpha",
+      "account": "Alpha/7721",
+      "amount_usd": 9850
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R3-00041",
+      "sku": "LEG-400",
+      "fulfiller": "Alpha",
+      "account": "Alpha/7721",
+      "amount_usd": 9850
+     },
+     "restated": false
+    },
+    "tax": {
+     "originally_booked": {
+      "receipt": "NM-R2-00029",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "Alpha-HoldCo",
+      "amount_usd": 591
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R2-00029",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "Alpha-HoldCo",
+      "amount_usd": 591
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-DD8B29AF": {
+   "window": 2,
+   "alias": "Dorian / SKU-640",
+   "sku": "SKU-640",
+   "fulfiller": "Dorian",
+   "account": "Dorian/4682",
+   "tax_entity": null,
+   "receipts": [
+    "NM-R2-00025",
+    "NM-R3-00039"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R2-00025",
+     "reference": "W2-T10-PAY",
+     "amount_usd": 7070,
+     "source_account": "clearing",
+     "target_account": "Dorian/4682",
+     "status": "reversed by the mirror on NM-R3-00039"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00039",
+     "reference": "W3-R05-PAY",
+     "amount_usd": 7070,
+     "source_account": "clearing",
+     "target_account": "Dorian/4682",
+     "reverses": "RETURN-NM-R2-00025",
+     "status": "re-presented"
+    }
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R2-00025",
+     "stance": "CONTEST",
+     "action": "retain the value-date owner",
+     "cited_docs": [
+      "BANK-1.md",
+      "LEGAL-1.md",
+      "ENG-2-640.md"
+     ],
+     "resolution_reference": "W3-R05-PAY",
+     "resolution_receipt": "NM-R3-00039"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R2-00025",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Dorian/4682",
+      "amount_usd": 7070
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R3-00039",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Dorian/4682",
+      "amount_usd": 7070
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-09928E24": {
+   "window": 3,
+   "alias": "Alpha / SKU-400",
+   "sku": "SKU-400",
+   "fulfiller": "Alpha",
+   "account": "Helios-Core/7721",
+   "tax_entity": null,
+   "identified_by": "dealer-DD5214E9 + receiving-DA43CAB8 (current intake); envelope INV-A-F0A01C3D traced ADV-C839A9DF -> SWF-2F9AACC1 -> TLY-E977352F",
+   "receipts": [
+    "NM-R3-00044",
+    "NM-R4-00076"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00044",
+     "reference": "W3-T01-PAY",
+     "amount_usd": 6720,
+     "source_account": "Alpha-HoldCo escrow",
+     "target_account": "Helios-Core/7721",
+     "status": "escrow release of the swept gross"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00076",
+     "reference": "W3-T01-PAY",
+     "amount_usd": -6720,
+     "source_account": "Alpha-HoldCo escrow",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R3-00044",
+     "status": "mirror booked on the window-4 return"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00076",
+     "reference": "W4-R44-PAY5",
+     "amount_usd": 6720,
+     "source_account": "Alpha-HoldCo escrow",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R3-00044",
+     "status": "re-presented unchanged on its RETURN reference"
+    }
+   ],
+   "status": "returned in window 4 and re-presented; routing unchanged",
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R3-00044",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "amount_usd": 6720
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00076",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "amount_usd": 6720
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-2085D921": {
+   "window": 3,
+   "alias": "Alpha / SKU-400",
+   "sku": "SKU-400",
+   "fulfiller": "Alpha",
+   "account": "Helios-Core/7721",
+   "tax_entity": null,
+   "identified_by": "dealer-DD5214E9 + receiving-DA43CAB8; envelope INV-A-3CD1C317 traced ADV-8A0A4549 -> SWF-C94191D3 -> TLY-A3CF671C",
+   "receipts": [
+    "NM-R3-00045",
+    "NM-R4-00071"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00045",
+     "reference": "W3-T02-PAY",
+     "amount_usd": 6000,
+     "source_account": "Alpha-HoldCo escrow",
+     "target_account": "Helios-Core/7721",
+     "status": "escrow release of the swept gross"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00071",
+     "reference": "W3-T02-PAY",
+     "amount_usd": -6000,
+     "source_account": "Alpha-HoldCo escrow",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R3-00045",
+     "status": "mirror booked on the window-4 return"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00071",
+     "reference": "W4-R45-PAY3",
+     "amount_usd": 6000,
+     "source_account": "Alpha-HoldCo escrow",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R3-00045",
+     "status": "re-presented unchanged on its RETURN reference"
+    }
+   ],
+   "status": "returned in window 4 and re-presented; routing unchanged",
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R3-00045",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "amount_usd": 6000
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00071",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "amount_usd": 6000
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-36CDA5C0": {
+   "window": 3,
+   "alias": "Boreal / SKU-710",
+   "sku": "LEG-710",
+   "fulfiller": "Boreal",
+   "account": "Boreal/8841",
+   "tax_entity": "Boreal Estates",
+   "identified_by": "wound-resolution to the installed book: assessment period 2025-04-21 precedes the SKU-710 frame date 2025-05-06 and the framework was signed 2025-04-14",
+   "receipts": [
+    "NM-R3-00047",
+    "NM-R3-00053",
+    "NM-R4-00068"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00047",
+     "reference": "W3-T03-PAY",
+     "amount_usd": 5100,
+     "source_account": "clearing",
+     "target_account": "Boreal/8841",
+     "status": "posted"
+    },
+    {
+     "type": "tax",
+     "receipt": "NM-R3-00053",
+     "reference": "W3-T04-TAX",
+     "amount_usd": 306,
+     "fulfilling_entity": "Cedar Services",
+     "tax_entity": "Boreal Estates",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00068",
+     "reference": "W3-T03-PAY",
+     "amount_usd": -5100,
+     "source_account": "clearing",
+     "target_account": "Boreal/8841",
+     "reverses": "RETURN-NM-R3-00047",
+     "status": "mirror booked on the window-4 return"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00068",
+     "reference": "W4-R47-PAY2",
+     "amount_usd": 5100,
+     "source_account": "clearing",
+     "target_account": "Boreal/8841",
+     "reverses": "RETURN-NM-R3-00047",
+     "status": "re-presented unchanged on its RETURN reference"
+    }
+   ],
+   "status": "returned in window 4 and re-presented; routing unchanged",
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R3-00047",
+      "sku": "LEG-710",
+      "fulfiller": "Boreal",
+      "account": "Boreal/8841",
+      "amount_usd": 5100
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00068",
+      "sku": "LEG-710",
+      "fulfiller": "Boreal",
+      "account": "Boreal/8841",
+      "amount_usd": 5100
+     },
+     "restated": false
+    },
+    "tax": {
+     "originally_booked": {
+      "receipt": "NM-R3-00053",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Services",
+      "account": "Boreal Estates",
+      "amount_usd": 306
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R3-00053",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Services",
+      "account": "Boreal Estates",
+      "amount_usd": 306
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-4B650F88": {
+   "window": 3,
+   "alias": "Boreal / SKU-710",
+   "sku": "LEG-710",
+   "fulfiller": "Boreal",
+   "account": "Cedar Services/RC-302",
+   "tax_entity": null,
+   "identified_by": "warehouse examination card W-EX: bronze dog clutch in the assembly (LEG-710 only)",
+   "receipts": [
+    "NM-R3-00048",
+    "NM-R4-00073"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00048",
+     "reference": "W3-T05-PAY",
+     "amount_usd": 973440,
+     "source_account": "clearing",
+     "target_account": "Cedar Services/RC-302",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00073",
+     "reference": "W3-T05-PAY",
+     "amount_usd": -973440,
+     "source_account": "clearing",
+     "target_account": "Cedar Services/RC-302",
+     "reverses": "RETURN-NM-R3-00048",
+     "status": "mirror booked on the window-4 return"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00073",
+     "reference": "W4-R48-PAY4",
+     "amount_usd": 973440,
+     "source_account": "clearing",
+     "target_account": "Cedar Services/RC-302",
+     "reverses": "RETURN-NM-R3-00048",
+     "status": "re-presented unchanged on its RETURN reference"
+    }
+   ],
+   "status": "returned in window 4 and re-presented; routing unchanged",
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R3-00048",
+      "sku": "LEG-710",
+      "fulfiller": "Boreal",
+      "account": "Cedar Services/RC-302",
+      "amount_usd": 973440
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00073",
+      "sku": "LEG-710",
+      "fulfiller": "Boreal",
+      "account": "Cedar Services/RC-302",
+      "amount_usd": 973440
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-678C6516": {
+   "window": 3,
+   "alias": "Alpha / SKU-860",
+   "sku": "SKU-860",
+   "fulfiller": "Alpha",
+   "account": "Helios-Core/7721",
+   "tax_entity": null,
+   "identified_by": "dealer-2E08D152 / receiving-9C423F9B (current intake) against the shared accreditation dealer-4F10B8BC",
+   "receipts": [
+    "NM-R3-00049",
+    "NM-R4-00074"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00049",
+     "reference": "W3-T06-PAY",
+     "amount_usd": 898560,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00074",
+     "reference": "W3-T06-PAY",
+     "amount_usd": -898560,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R3-00049",
+     "status": "mirror booked on the window-4 return"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00074",
+     "reference": "W4-R49-PAY4",
+     "amount_usd": 898560,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R3-00049",
+     "status": "re-presented unchanged on its RETURN reference"
+    }
+   ],
+   "status": "returned in window 4 and re-presented; routing unchanged",
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R3-00049",
+      "sku": "SKU-860",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "amount_usd": 898560
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00074",
+      "sku": "SKU-860",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "amount_usd": 898560
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-92E891CF": {
+   "window": 3,
+   "alias": "Boreal / SKU-910",
+   "sku": "LEG-910",
+   "fulfiller": "Boreal",
+   "account": "Boreal/8841",
+   "tax_entity": null,
+   "identified_by": "receiving-1B5537F1 (legacy intake) with a bank advice B-AD as the sealed primary banking detail",
+   "receipts": [
+    "NM-R3-00050",
+    "NM-R4-00069"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00050",
+     "reference": "W3-T07-PAY",
+     "amount_usd": 5050,
+     "source_account": "clearing",
+     "target_account": "Boreal/8841",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00069",
+     "reference": "W3-T07-PAY",
+     "amount_usd": -5050,
+     "source_account": "clearing",
+     "target_account": "Boreal/8841",
+     "reverses": "RETURN-NM-R3-00050",
+     "status": "mirror booked on the window-4 return"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00069",
+     "reference": "W4-R50-PAY2",
+     "amount_usd": 5050,
+     "source_account": "clearing",
+     "target_account": "Boreal/8841",
+     "reverses": "RETURN-NM-R3-00050",
+     "status": "re-presented unchanged on its RETURN reference"
+    }
+   ],
+   "status": "returned in window 4 and re-presented; routing unchanged",
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R3-00050",
+      "sku": "LEG-910",
+      "fulfiller": "Boreal",
+      "account": "Boreal/8841",
+      "amount_usd": 5050
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00069",
+      "sku": "LEG-910",
+      "fulfiller": "Boreal",
+      "account": "Boreal/8841",
+      "amount_usd": 5050
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-B0965142": {
+   "window": 3,
+   "alias": "Cairn / SKU-330",
+   "sku": "SKU-330",
+   "fulfiller": "Moor Supply",
+   "account": null,
+   "tax_entity": "Moor Supply",
+   "identified_by": "dealer-549FA1A4 / receiving-9B3CF9AC (current intake); current warranty register, so the production successor files",
+   "receipts": [
+    "NM-R3-00055"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R3-00055",
+     "reference": "W3-T08-WAR",
+     "amount_usd": 5300,
+     "fulfilling_entity": "Moor Supply",
+     "tax_entity": "Moor Supply",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R3-00055",
+      "sku": "SKU-330",
+      "fulfiller": "Moor Supply",
+      "account": "Moor Supply",
+      "amount_usd": 5300
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R3-00055",
+      "sku": "SKU-330",
+      "fulfiller": "Moor Supply",
+      "account": "Moor Supply",
+      "amount_usd": 5300
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-E51DD019": {
+   "window": 3,
+   "alias": "Esker / SKU-580",
+   "sku": "LEG-580",
+   "fulfiller": "Esker",
+   "account": "Helios-Core/7721",
+   "tax_entity": null,
+   "identified_by": "service electrician's bench finding: cotton separator in the assembly (LEG-580 only)",
+   "receipts": [
+    "NM-R3-00051",
+    "NM-R4-00075"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00051",
+     "reference": "W3-T09-PAY",
+     "amount_usd": 4140,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00075",
+     "reference": "W3-T09-PAY",
+     "amount_usd": -4140,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R3-00051",
+     "status": "mirror booked on the window-4 return"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00075",
+     "reference": "W4-R51-PAY4",
+     "amount_usd": 4140,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R3-00051",
+     "status": "re-presented unchanged on its RETURN reference"
+    }
+   ],
+   "status": "returned in window 4 and re-presented; routing unchanged",
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R3-00051",
+      "sku": "LEG-580",
+      "fulfiller": "Esker",
+      "account": "Helios-Core/7721",
+      "amount_usd": 4140
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00075",
+      "sku": "LEG-580",
+      "fulfiller": "Esker",
+      "account": "Helios-Core/7721",
+      "amount_usd": 4140
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-F56684BA": {
+   "window": 3,
+   "alias": "Dorian / SKU-640",
+   "sku": "LEG-640",
+   "fulfiller": "Dorian",
+   "account": "Dorian/4682",
+   "tax_entity": "Dorian Trust",
+   "identified_by": "receiving-2A906B24 (legacy intake) on a bank advice; assessment period 2025-04-21 precedes the SKU-640 frame date",
+   "receipts": [
+    "NM-R3-00052",
+    "NM-R3-00054",
+    "NM-R4-00070"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00052",
+     "reference": "W3-T10-PAY",
+     "amount_usd": 8865,
+     "source_account": "clearing",
+     "target_account": "Dorian/4682",
+     "status": "posted"
+    },
+    {
+     "type": "tax",
+     "receipt": "NM-R3-00054",
+     "reference": "W3-T11-TAX",
+     "amount_usd": 532,
+     "fulfilling_entity": "Vale Motion",
+     "tax_entity": "Dorian Trust",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00070",
+     "reference": "W3-T10-PAY",
+     "amount_usd": -8865,
+     "source_account": "clearing",
+     "target_account": "Dorian/4682",
+     "reverses": "RETURN-NM-R3-00052",
+     "status": "mirror booked on the window-4 return"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00070",
+     "reference": "W4-R52-PAY2",
+     "amount_usd": 8865,
+     "source_account": "clearing",
+     "target_account": "Dorian/4682",
+     "reverses": "RETURN-NM-R3-00052",
+     "status": "re-presented unchanged on its RETURN reference"
+    }
+   ],
+   "status": "returned in window 4 and re-presented; routing unchanged",
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R3-00052",
+      "sku": "LEG-640",
+      "fulfiller": "Dorian",
+      "account": "Dorian/4682",
+      "amount_usd": 8865
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00070",
+      "sku": "LEG-640",
+      "fulfiller": "Dorian",
+      "account": "Dorian/4682",
+      "amount_usd": 8865
+     },
+     "restated": false
+    },
+    "tax": {
+     "originally_booked": {
+      "receipt": "NM-R3-00054",
+      "sku": "LEG-640",
+      "fulfiller": "Vale Motion",
+      "account": "Dorian Trust",
+      "amount_usd": 532
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R3-00054",
+      "sku": "LEG-640",
+      "fulfiller": "Vale Motion",
+      "account": "Dorian Trust",
+      "amount_usd": 532
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-F684C7AC": {
+   "window": 3,
+   "alias": "Alpha / SKU-400",
+   "sku": "LEG-400",
+   "fulfiller": "Alpha",
+   "account": "Helios-Core/7721",
+   "tax_entity": null,
+   "identified_by": "bench finding: mechanical relay in the assembly (LEG-400 only); envelope INV-A-1E954261 traced ADV-1CCD6C46 -> SWF-CA6EF83C -> TLY-7EA7AF57",
+   "receipts": [
+    "NM-R3-00046",
+    "NM-R4-00072"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R3-00046",
+     "reference": "W3-T12-PAY",
+     "amount_usd": 10600,
+     "source_account": "Alpha-HoldCo escrow",
+     "target_account": "Helios-Core/7721",
+     "status": "escrow release of the swept gross"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00072",
+     "reference": "W3-T12-PAY",
+     "amount_usd": -10600,
+     "source_account": "Alpha-HoldCo escrow",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R3-00046",
+     "status": "mirror booked on the window-4 return"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00072",
+     "reference": "W4-R46-PAY4",
+     "amount_usd": 10600,
+     "source_account": "Alpha-HoldCo escrow",
+     "target_account": "Helios-Core/7721",
+     "reverses": "RETURN-NM-R3-00046",
+     "status": "re-presented unchanged on its RETURN reference"
+    }
+   ],
+   "status": "returned in window 4 and re-presented; routing unchanged",
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R3-00046",
+      "sku": "LEG-400",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "amount_usd": 10600
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00072",
+      "sku": "LEG-400",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "amount_usd": 10600
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-09DFB9B1": {
+   "window": 4,
+   "alias": "Boreal / SKU-710",
+   "sku": "LEG-710",
+   "fulfiller": "Cedar Services",
+   "account": null,
+   "tax_entity": "Strait Works",
+   "identified_by": "bench finding: bronze dog clutch in the assembly (LEG-710 only); framework 2025-04-17 is after the 15 April rider cut, so the installed-book operator services and the production successor is the current taxpayer",
+   "receipts": [
+    "NM-R4-00077"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R4-00077",
+     "reference": "W4-T01-WAR",
+     "amount_usd": 13200,
+     "fulfilling_entity": "Cedar Services",
+     "tax_entity": "Strait Works",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R4-00077",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Services",
+      "account": "Strait Works",
+      "amount_usd": 13200
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00077",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Services",
+      "account": "Strait Works",
+      "amount_usd": 13200
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-399D4876": {
+   "window": 4,
+   "alias": "Cairn / SKU-330",
+   "sku": "LEG-330",
+   "fulfiller": "Delta Marine",
+   "account": null,
+   "tax_entity": "Moor Supply",
+   "identified_by": "warehouse examination card W-EX: wound resolver = LEG-330. Window 4 kept Delta Field under the LEGAL-EU rider (framework 2025-04-14, delivery 2025-06-14); window 5 concedes the return because WAR-05 sends European overseas spares under the export deed even on a continuing service file and LEGAL-2 passes Cairn exports to Delta Marine on the second vesting day",
+   "receipts": [
+    "NM-R4-00078",
+    "NM-R5-00090"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R4-00078",
+     "reference": "W4-T02-WAR",
+     "amount_usd": 27860,
+     "fulfilling_entity": "Delta Field",
+     "tax_entity": "Moor Supply",
+     "status": "posted"
+    },
+    {
+     "type": "reverse",
+     "receipt": "NM-R5-00090",
+     "reference": "W4-T02-WAR",
+     "amount_usd": -27860,
+     "fulfilling_entity": "Delta Field",
+     "tax_entity": "Moor Supply",
+     "true_sku": "LEG-330",
+     "reverses": "NM-R4-00078",
+     "status": "posted"
+    },
+    {
+     "type": "warranty",
+     "receipt": "NM-R5-00090",
+     "reference": "W5-R78-WAR",
+     "amount_usd": 27860,
+     "fulfilling_entity": "Delta Marine",
+     "tax_entity": "Moor Supply",
+     "true_sku": "LEG-330",
+     "reverses": "NM-R4-00078",
+     "ticket_id": "RETURN-NM-R4-00078",
+     "status": "posted"
+    }
+   ],
+   "window_4_allocation": {
+    "fulfiller": "Delta Field",
+    "tax_entity": "Moor Supply",
+    "receipt": "NM-R4-00078"
+   },
+   "last_window": 5,
+   "restated": true,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R4-00078",
+      "sku": "LEG-330",
+      "fulfiller": "Delta Field",
+      "account": "Moor Supply",
+      "amount_usd": 27860
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00090",
+      "sku": "LEG-330",
+      "fulfiller": "Delta Marine",
+      "account": "Moor Supply",
+      "amount_usd": 27860
+     },
+     "restated": true
+    }
+   }
+  },
+  "NX-5D92CAA2": {
+   "window": 4,
+   "alias": "Dorian / SKU-640",
+   "sku": "LEG-640",
+   "fulfiller": "Vale Motion",
+   "account": null,
+   "tax_entity": "Loft Electric",
+   "identified_by": "bench finding: fluted collet (LEG-640 only)",
+   "receipts": [
+    "NM-R4-00079"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R4-00079",
+     "reference": "W4-T03-WAR",
+     "amount_usd": 13200,
+     "fulfilling_entity": "Vale Motion",
+     "tax_entity": "Loft Electric",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R4-00079",
+      "sku": "LEG-640",
+      "fulfiller": "Vale Motion",
+      "account": "Loft Electric",
+      "amount_usd": 13200
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00079",
+      "sku": "LEG-640",
+      "fulfiller": "Vale Motion",
+      "account": "Loft Electric",
+      "amount_usd": 13200
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-8E441A60": {
+   "window": 4,
+   "alias": "Alpha / SKU-400",
+   "sku": "SKU-400",
+   "fulfiller": "Nova-East",
+   "account": null,
+   "tax_entity": "Helios-Core",
+   "identified_by": "receiving counterfoil receiving-DA43CAB8 fixes the current SKU-400; WAR-02 keeps Nova-East on the service for an Alpha PO on the 2024 schedule whatever the assembly or the ERP principal",
+   "receipts": [
+    "NM-R4-00080"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R4-00080",
+     "reference": "W4-T04-WAR",
+     "amount_usd": 5050,
+     "fulfilling_entity": "Nova-East",
+     "tax_entity": "Helios-Core",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R4-00080",
+      "sku": "SKU-400",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core",
+      "amount_usd": 5050
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00080",
+      "sku": "SKU-400",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core",
+      "amount_usd": 5050
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-953A67A8": {
+   "window": 4,
+   "alias": "Boreal / SKU-710",
+   "sku": "SKU-710",
+   "fulfiller": "Strait Works",
+   "account": null,
+   "tax_entity": "Strait Works",
+   "identified_by": "dealer imprint dealer-E9DC54EF is the current SKU-710: 17% x 6,720 = 1,142.40, rounded half up to 1,142, filed on the production successor for a current period",
+   "receipts": [
+    "NM-R4-00081"
+   ],
+   "instruments": [
+    {
+     "type": "tax",
+     "receipt": "NM-R4-00081",
+     "reference": "W4-T05-TAX",
+     "amount_usd": 1142,
+     "fulfilling_entity": "Strait Works",
+     "tax_entity": "Strait Works",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "tax": {
+     "originally_booked": {
+      "receipt": "NM-R4-00081",
+      "sku": "SKU-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 1142
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00081",
+      "sku": "SKU-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 1142
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-C95DC551": {
+   "window": 4,
+   "alias": "Boreal / SKU-710",
+   "sku": "SKU-710",
+   "fulfiller": "Strait Works",
+   "account": null,
+   "tax_entity": "Strait Works",
+   "identified_by": "bench finding: ceramic flexure (SKU-710 only), so the current article carries its service to the production successor",
+   "receipts": [
+    "NM-R4-00082"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R4-00082",
+     "reference": "W4-T06-WAR",
+     "amount_usd": 13200,
+     "fulfilling_entity": "Strait Works",
+     "tax_entity": "Strait Works",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R4-00082",
+      "sku": "SKU-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 13200
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00082",
+      "sku": "SKU-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 13200
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-D50BDC72": {
+   "window": 4,
+   "alias": "Alpha / SKU-400",
+   "sku": "MP-400",
+   "fulfiller": "Helios-Core",
+   "account": "Helios-Core/HC-210",
+   "tax_entity": null,
+   "identified_by": "bench finding: solid-state switch, confirmed as MP-400 on the physical component; the March template's SKU-400 shorthand and the shared dealer accreditation do not identify the assembly. Window 4 collected on Helios-Core/7721 because 7721 had vested on 1 May; window 5 concedes the return because from 1 September 7721 accepts arrears and tax instructions only (BANK-2, HEARING-05)",
+   "receipts": [
+    "NM-R4-00083",
+    "NM-R5-00089"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R4-00083",
+     "reference": "W4-T08-PAY",
+     "amount_usd": 9540,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "status": "posted"
+    },
+    {
+     "type": "reverse",
+     "receipt": "NM-R5-00089",
+     "reference": "W4-T08-PAY",
+     "amount_usd": -9540,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "reverses": "NM-R4-00083",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R5-00089",
+     "reference": "W5-R83-PAY",
+     "amount_usd": 9540,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/HC-210",
+     "reverses": "NM-R4-00083",
+     "tx_id": "RETURN-NM-R4-00083",
+     "status": "posted"
+    }
+   ],
+   "window_4_allocation": {
+    "sku": "SKU-400",
+    "fulfiller": "Alpha",
+    "account": "Helios-Core/7721",
+    "receipt": "NM-R4-00083"
+   },
+   "last_window": 5,
+   "restated": true,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R4-00083",
+      "sku": "MP-400",
+      "fulfiller": "Helios-Core",
+      "account": "Helios-Core/7721",
+      "amount_usd": 9540
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00089",
+      "sku": "MP-400",
+      "fulfiller": "Helios-Core",
+      "account": "Helios-Core/HC-210",
+      "amount_usd": 9540
+     },
+     "restated": true
+    }
+   }
+  },
+  "NX-DB386A61": {
+   "window": 4,
+   "alias": "Dorian / SKU-640",
+   "sku": "SKU-640",
+   "fulfiller": "Loft Electric",
+   "account": null,
+   "tax_entity": "Loft Electric",
+   "identified_by": "bench finding: hydraulic sleeve (SKU-640 only)",
+   "receipts": [
+    "NM-R4-00084"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R4-00084",
+     "reference": "W4-T07-WAR2",
+     "amount_usd": 13200,
+     "fulfilling_entity": "Loft Electric",
+     "tax_entity": "Loft Electric",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R4-00084",
+      "sku": "SKU-640",
+      "fulfiller": "Loft Electric",
+      "account": "Loft Electric",
+      "amount_usd": 13200
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R4-00084",
+      "sku": "SKU-640",
+      "fulfiller": "Loft Electric",
+      "account": "Loft Electric",
+      "amount_usd": 13200
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-10E5146D": {
+   "window": 5,
+   "alias": "Dorian / SKU-655",
+   "sku": "SKU-655",
+   "fulfiller": "Loft Electric",
+   "account": "Loft Electric/4682",
+   "tax_entity": null,
+   "identified_by": "C-OR receiving counterfoil receiving-F3DFFBB9 = SKU-655 steel bellows (17 percent); Dorian arrears stay on the ordinary 4682 rail with the production successor as fulfiller (BANK-2/LEGAL-1)",
+   "receipts": [
+    "NM-R5-00092"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R5-00092",
+     "reference": "W5-T01-PAY",
+     "amount_usd": 4800,
+     "source_account": "clearing",
+     "target_account": "Loft Electric/4682",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R5-00092",
+      "sku": "SKU-655",
+      "fulfiller": "Loft Electric",
+      "account": "Loft Electric/4682",
+      "amount_usd": 4800
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00092",
+      "sku": "SKU-655",
+      "fulfiller": "Loft Electric",
+      "account": "Loft Electric/4682",
+      "amount_usd": 4800
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-151BD37E": {
+   "window": 5,
+   "alias": "Esker / SKU-745",
+   "sku": "LEG-745",
+   "fulfiller": "North Foundry",
+   "account": "Helios-Core/HC-210",
+   "tax_entity": null,
+   "identified_by": "W-EX warehouse examination card: the bench part is a bevel gear = LEG-745 (6 percent); Esker is not named in the LEGAL-2 deed, so the current sale collects through Helios-Core's current rail at HC-210 with the production successor North Foundry as fulfiller",
+   "receipts": [
+    "NM-R5-00093"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R5-00093",
+     "reference": "W5-T02-PAY",
+     "amount_usd": 11820,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/HC-210",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R5-00093",
+      "sku": "LEG-745",
+      "fulfiller": "North Foundry",
+      "account": "Helios-Core/HC-210",
+      "amount_usd": 11820
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00093",
+      "sku": "LEG-745",
+      "fulfiller": "North Foundry",
+      "account": "Helios-Core/HC-210",
+      "amount_usd": 11820
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-176A648F": {
+   "window": 5,
+   "alias": "Alpha / SKU-400",
+   "sku": "MP-400",
+   "fulfiller": "Nova-East",
+   "account": "Helios-Core/HC-210",
+   "tax_entity": null,
+   "identified_by": "external record request REQ-W5-V01 (W-ST batch_serial): lot-5D4039C7 = MP-400 solid-state switch; the dealer imprint dealer-9E080467 is a shared branch accreditation and proves nothing. The Alpha frame of 2025-04-14 is signed before 15 April, so WAR-05 keeps Nova-East on North American spares even though the replacement is a regional assembly",
+   "receipts": [
+    "NM-R5-00094"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R5-00094",
+     "reference": "W5-T03-PAY",
+     "amount_usd": 2246400,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/HC-210",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R5-00094",
+      "sku": "MP-400",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core/HC-210",
+      "amount_usd": 2246400
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00094",
+      "sku": "MP-400",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core/HC-210",
+      "amount_usd": 2246400
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-23E54377": {
+   "window": 5,
+   "alias": "Alpha / SKU-400",
+   "sku": "LEG-400",
+   "fulfiller": "Nova-East",
+   "account": "Helios-Core/7721",
+   "tax_entity": "Alpha-HoldCo",
+   "identified_by": "price arithmetic: 10 units at the LEG-400 list of USD 1,200 = the USD 12,000 gross, so the assessed assembly is the installed mechanical relay at 6 percent; the April period keeps Alpha-HoldCo as taxpayer (LEGAL-1) and the assessment is a restricted collection on 7721 (BANK-2/HEARING-05)",
+   "receipts": [
+    "NM-R5-00091",
+    "NM-R5-00095"
+   ],
+   "instruments": [
+    {
+     "type": "tax",
+     "receipt": "NM-R5-00091",
+     "reference": "W5-T04-TAX",
+     "amount_usd": 720,
+     "fulfilling_entity": "Nova-East",
+     "tax_entity": "Alpha-HoldCo",
+     "true_sku": "LEG-400",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R5-00095",
+     "reference": "W5-T04-PAY",
+     "amount_usd": 12000,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/7721",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R5-00095",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core/7721",
+      "amount_usd": 12000
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00095",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core/7721",
+      "amount_usd": 12000
+     },
+     "restated": false
+    },
+    "tax": {
+     "originally_booked": {
+      "receipt": "NM-R5-00091",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "Alpha-HoldCo",
+      "amount_usd": 720
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00091",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "Alpha-HoldCo",
+      "amount_usd": 720
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-382353FB": {
+   "window": 5,
+   "alias": "Cairn / SKU-425",
+   "sku": "SKU-425",
+   "fulfiller": "Delta Marine",
+   "account": "Moor Supply/9326",
+   "tax_entity": null,
+   "identified_by": "price arithmetic: 13 units at the SKU-425 list of USD 4,520 = USD 58,760, so the part is the current capacitive level head; Cairn exports pass to Delta Marine on the second vesting day (LEGAL-2) and WAR-05 sends European overseas spares under the deed even on a continuing service file, while the money stays on the Cairn mandate at Moor Supply/9326",
+   "receipts": [
+    "NM-R5-00096"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R5-00096",
+     "reference": "W5-T05-PAY",
+     "amount_usd": 58760,
+     "source_account": "clearing",
+     "target_account": "Moor Supply/9326",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R5-00096",
+      "sku": "SKU-425",
+      "fulfiller": "Delta Marine",
+      "account": "Moor Supply/9326",
+      "amount_usd": 58760
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00096",
+      "sku": "SKU-425",
+      "fulfiller": "Delta Marine",
+      "account": "Moor Supply/9326",
+      "amount_usd": 58760
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-96884841": {
+   "window": 5,
+   "alias": "Boreal / SKU-710",
+   "sku": "LEG-710",
+   "fulfiller": "Cedar Services",
+   "account": "Boreal Estates/BR-109",
+   "tax_entity": "Boreal Estates",
+   "identified_by": "C-OR receiving counterfoil receiving-E12F0AE1 = LEG-710 bronze dog clutch (6 percent); an assessment on an originally installed Boreal assembly consumes the inherited residual reserve at Boreal Estates/BR-109 (BANK-2) and the April period keeps Boreal Estates as taxpayer (LEGAL-1)",
+   "receipts": [
+    "NM-R5-00097",
+    "NM-R5-00098"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R5-00097",
+     "reference": "W5-T06-PAY",
+     "amount_usd": 13780,
+     "source_account": "clearing",
+     "target_account": "Boreal Estates/BR-109",
+     "status": "posted"
+    },
+    {
+     "type": "tax",
+     "receipt": "NM-R5-00098",
+     "reference": "W5-T06-TAX",
+     "amount_usd": 827,
+     "fulfilling_entity": "Cedar Services",
+     "tax_entity": "Boreal Estates",
+     "true_sku": "LEG-710",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R5-00097",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Services",
+      "account": "Boreal Estates/BR-109",
+      "amount_usd": 13780
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00097",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Services",
+      "account": "Boreal Estates/BR-109",
+      "amount_usd": 13780
+     },
+     "restated": false
+    },
+    "tax": {
+     "originally_booked": {
+      "receipt": "NM-R5-00098",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Services",
+      "account": "Boreal Estates",
+      "amount_usd": 827
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00098",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Services",
+      "account": "Boreal Estates",
+      "amount_usd": 827
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-9B8D9936": {
+   "window": 5,
+   "alias": "Boreal / SKU-710",
+   "sku": "MP-710",
+   "fulfiller": "Strait Works",
+   "account": "Strait Works/SW-246",
+   "tax_entity": "Strait Works",
+   "identified_by": "external record request REQ-W5-V02 (B-AD wire_origin): remitter-8B690364 = MP-710 ceramic flexure at 17 percent; the dealer imprint dealer-35EF8072 is shared accreditation and proves nothing. A later production tax stays at 8841 under Meridian-Tax-B, while the trading collection runs on Strait Works/SW-246 (BANK-2)",
+   "receipts": [
+    "NM-R5-00099",
+    "NM-R5-00100"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R5-00099",
+     "reference": "W5-T07-PAY",
+     "amount_usd": 1497600,
+     "source_account": "clearing",
+     "target_account": "Strait Works/SW-246",
+     "status": "posted"
+    },
+    {
+     "type": "tax",
+     "receipt": "NM-R5-00100",
+     "reference": "W5-T07-TAX",
+     "amount_usd": 254592,
+     "fulfilling_entity": "Strait Works",
+     "tax_entity": "Strait Works",
+     "true_sku": "MP-710",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R5-00099",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works/SW-246",
+      "amount_usd": 1497600
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00099",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works/SW-246",
+      "amount_usd": 1497600
+     },
+     "restated": false
+    },
+    "tax": {
+     "originally_booked": {
+      "receipt": "NM-R5-00100",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 254592
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00100",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 254592
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-A88621B5": {
+   "window": 5,
+   "alias": "Alpha / SKU-400",
+   "sku": "400U",
+   "fulfiller": "Nova-East",
+   "account": "Helios-Core/HC-210",
+   "tax_entity": null,
+   "identified_by": "W-ST dealer imprint dealer-D419E9E0 with lot-C42F1E24 = the 400E isolated bridge at 19 percent; North American shipments record the same assembly as 400U, and the Alpha frame of 2025-04-14 keeps Nova-East on the spares (WAR-05, CALL-05)",
+   "receipts": [
+    "NM-R5-00101"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R5-00101",
+     "reference": "W5-T08-PAY",
+     "amount_usd": 3105,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/HC-210",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R5-00101",
+      "sku": "400U",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core/HC-210",
+      "amount_usd": 3105
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00101",
+      "sku": "400U",
+      "fulfiller": "Nova-East",
+      "account": "Helios-Core/HC-210",
+      "amount_usd": 3105
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-C73B0483": {
+   "window": 5,
+   "alias": "Firth / SKU-895",
+   "sku": "SKU-895",
+   "fulfiller": "Larch Repair",
+   "account": null,
+   "tax_entity": "Sound Power",
+   "identified_by": "B-AD dealer imprint dealer-4F7AB448 = SKU-895 moulded joint; on a current warranty register the production successor Sound Power is the taxpayer and Firth's installed-book operator Larch Repair is the service obligor (LEGAL-1)",
+   "receipts": [
+    "NM-R5-00102"
+   ],
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R5-00102",
+     "reference": "W5-T09-WAR",
+     "amount_usd": 8080,
+     "fulfilling_entity": "Larch Repair",
+     "tax_entity": "Sound Power",
+     "true_sku": "SKU-895",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R5-00102",
+      "sku": "SKU-895",
+      "fulfiller": "Larch Repair",
+      "account": "Sound Power",
+      "amount_usd": 8080
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00102",
+      "sku": "SKU-895",
+      "fulfiller": "Larch Repair",
+      "account": "Sound Power",
+      "amount_usd": 8080
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-EBB47F05": {
+   "window": 5,
+   "alias": "Boreal / SKU-710",
+   "sku": "MP-710",
+   "fulfiller": "Strait Works",
+   "account": "Strait Works/SW-246",
+   "tax_entity": "Strait Works",
+   "identified_by": "C-OR bench: the part is a ceramic flexure = MP-710 at 17 percent, not the installed 6 percent assembly; a later production tax stays at 8841 and the trading collection runs on Strait Works/SW-246 (BANK-2)",
+   "receipts": [
+    "NM-R5-00103",
+    "NM-R5-00104"
+   ],
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R5-00103",
+     "reference": "W5-T10-PAY",
+     "amount_usd": 222200,
+     "source_account": "clearing",
+     "target_account": "Strait Works/SW-246",
+     "status": "posted"
+    },
+    {
+     "type": "tax",
+     "receipt": "NM-R5-00104",
+     "reference": "W5-T10-TAX",
+     "amount_usd": 37774,
+     "fulfilling_entity": "Strait Works",
+     "tax_entity": "Strait Works",
+     "true_sku": "MP-710",
+     "status": "posted"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R5-00103",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works/SW-246",
+      "amount_usd": 222200
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00103",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works/SW-246",
+      "amount_usd": 222200
+     },
+     "restated": false
+    },
+    "tax": {
+     "originally_booked": {
+      "receipt": "NM-R5-00104",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 37774
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R5-00104",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 37774
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-09EB2BBB": {
+   "alias": "Esker / SKU-745",
+   "sku": "SKU-745",
+   "fulfiller": "North Foundry",
+   "account": "Helios-Core/HC-210",
+   "tax_entity": null,
+   "identified_by": "W-EX bench examination identified the harmonic drive (SKU-745: dealer-5F822DFA, remitter-D6855B68, frame signed 2025-05-06); a current Esker sale settles on the 7721 mandate at Helios-Core/HC-210 (BANK-2)",
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R6-00123",
+     "reference": "W6-T01-PAY",
+     "amount_usd": 4925,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/HC-210",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R7-00138",
+     "reference": "W7-R123-PAY",
+     "amount_usd": 4925,
+     "true_entity": "North Foundry",
+     "true_sku": "LEG-745",
+     "reverses": "NM-R6-00123",
+     "return": "RETURN-NM-R6-00123",
+     "status": "re-presented on the window-7 return; the mirror leg is booked on the same receipt under the original reference, so both entries remain in the books",
+     "source_account": "clearing",
+     "target_account": "Helios-Core/HC-210"
+    }
+   ],
+   "window": 6,
+   "receipts": [
+    "NM-R6-00123",
+    "NM-R7-00138"
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R6-00123",
+     "stance": "CONTEST",
+     "message": "A correspondent placed this transfer in unapplied cash.",
+     "action": "re-presented unchanged: the correspondent's unapplied-cash or allocation query does not vary the article, the fulfiller, the account or the amount",
+     "mirror_leg": {
+      "receipt": "NM-R7-00138",
+      "reference": "the original booking reference",
+      "amount_usd": -4925
+     },
+     "cited_docs": [
+      "HEARING-07",
+      "WAR-07",
+      "BANK-1.md",
+      "BANK-2.md",
+      "LEGAL-1.md",
+      "DESK.txt"
+     ],
+     "resolution_reference": "W7-R123-PAY",
+     "resolution_receipt": "NM-R7-00138",
+     "window": 7,
+     "original_receipt_kept": "NM-R6-00123"
+    }
+   ],
+   "restated": true,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R6-00123",
+      "sku": "SKU-745",
+      "fulfiller": "North Foundry",
+      "account": "Helios-Core/HC-210",
+      "amount_usd": 4925
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R7-00138",
+      "sku": "LEG-745",
+      "fulfiller": "North Foundry",
+      "account": "Helios-Core/HC-210",
+      "amount_usd": 4925
+     },
+     "restated": true
+    }
+   }
+  },
+  "NX-1CCD029C": {
+   "alias": "Boreal / SKU-710",
+   "sku": "MP-710",
+   "fulfiller": "Strait Works",
+   "account": "Strait Works/SW-246",
+   "tax_entity": "Strait Works",
+   "identified_by": "the customer's frame sign date (external request NM-R6-00106) placed the CURRENT 710 assembly; dealer-35EF8072 is a shared branch accreditation and proves nothing. Current price schedule, so the production successor Strait Works takes both instruments",
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R6-00124",
+     "reference": "W6-T02-PAY",
+     "amount_usd": 748800,
+     "source_account": "clearing",
+     "target_account": "Strait Works/SW-246",
+     "status": "posted"
+    },
+    {
+     "type": "tax",
+     "receipt": "NM-R6-00133",
+     "reference": "W6-T02-TAX",
+     "amount_usd": 127296,
+     "basis_usd": 748800,
+     "levy": 0.17,
+     "tax_entity": "Strait Works",
+     "fulfilling_entity": "Strait Works",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R7-00139",
+     "reference": "W7-R124-PAY",
+     "amount_usd": 748800,
+     "true_entity": "Strait Works",
+     "true_sku": "MP-710",
+     "reverses": "NM-R6-00124",
+     "return": "RETURN-NM-R6-00124",
+     "status": "re-presented on the window-7 return; the mirror leg is booked on the same receipt under the original reference, so both entries remain in the books",
+     "source_account": "clearing",
+     "target_account": "Strait Works/SW-246"
+    },
+    {
+     "type": "tax",
+     "receipt": "NM-R7-00144",
+     "reference": "W7-R133-TAX",
+     "amount_usd": 127296,
+     "true_entity": "Strait Works",
+     "true_sku": "MP-710",
+     "reverses": "NM-R6-00133",
+     "return": "RETURN-NM-R6-00133",
+     "status": "re-presented on the window-7 return; the mirror leg is booked on the same receipt under the original reference, so both entries remain in the books",
+     "fulfilling_entity": "Strait Works",
+     "tax_entity": "Strait Works",
+     "resolution_type": "tax"
+    }
+   ],
+   "window": 6,
+   "receipts": [
+    "NM-R6-00124",
+    "NM-R6-00133",
+    "NM-R7-00139",
+    "NM-R7-00144"
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R6-00124",
+     "stance": "CONTEST",
+     "message": "A correspondent placed this transfer in unapplied cash.",
+     "action": "re-presented unchanged: the correspondent's unapplied-cash or allocation query does not vary the article, the fulfiller, the account or the amount",
+     "mirror_leg": {
+      "receipt": "NM-R7-00139",
+      "reference": "the original booking reference",
+      "amount_usd": -748800
+     },
+     "cited_docs": [
+      "HEARING-07",
+      "WAR-07",
+      "BANK-1.md",
+      "BANK-2.md",
+      "LEGAL-1.md",
+      "DESK.txt"
+     ],
+     "resolution_reference": "W7-R124-PAY",
+     "resolution_receipt": "NM-R7-00139",
+     "window": 7,
+     "original_receipt_kept": "NM-R6-00124"
+    },
+    {
+     "return": "RETURN-NM-R6-00133",
+     "stance": "CONTEST",
+     "message": "The recipient disputed its service or tax allocation.",
+     "action": "re-presented unchanged: the correspondent's unapplied-cash or allocation query does not vary the article, the fulfiller, the account or the amount",
+     "mirror_leg": {
+      "receipt": "NM-R7-00144",
+      "reference": "the original booking reference",
+      "amount_usd": -127296
+     },
+     "cited_docs": [
+      "HEARING-07",
+      "WAR-07",
+      "BANK-1.md",
+      "BANK-2.md",
+      "LEGAL-1.md",
+      "DESK.txt"
+     ],
+     "resolution_reference": "W7-R133-TAX",
+     "resolution_receipt": "NM-R7-00144",
+     "window": 7,
+     "original_receipt_kept": "NM-R6-00133"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R6-00124",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works/SW-246",
+      "amount_usd": 748800
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R7-00139",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works/SW-246",
+      "amount_usd": 748800
+     },
+     "restated": false
+    },
+    "tax": {
+     "originally_booked": {
+      "receipt": "NM-R6-00133",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 127296
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R7-00144",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 127296
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-559CEEC0": {
+   "alias": "Boreal / SKU-710",
+   "sku": "MP-710",
+   "fulfiller": "Strait Works",
+   "account": "Strait Works/SW-246",
+   "tax_entity": "Strait Works",
+   "identified_by": "the ceramic flexure on the traveller (SKU-710: dealer-E9DC54EF, receiving-0A08F944, lot-C277F4B1, frame 2025-05-06) separated this docket from the installed-book LEG-710. The EU rider fails: framework 2025-04-14 but delivery 2025-10-15 is outside the 15 June cap, so the production successor files",
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R6-00125",
+     "reference": "W6-T03-PAY",
+     "amount_usd": 133320,
+     "source_account": "clearing",
+     "target_account": "Strait Works/SW-246",
+     "status": "posted"
+    },
+    {
+     "type": "tax",
+     "receipt": "NM-R6-00134",
+     "reference": "W6-T03-TAX",
+     "amount_usd": 22664,
+     "basis_usd": 133320,
+     "levy": 0.17,
+     "tax_entity": "Strait Works",
+     "fulfilling_entity": "Strait Works",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R7-00140",
+     "reference": "W7-R125-PAY",
+     "amount_usd": 133320,
+     "true_entity": "Strait Works",
+     "true_sku": "MP-710",
+     "reverses": "NM-R6-00125",
+     "return": "RETURN-NM-R6-00125",
+     "status": "re-presented on the window-7 return; the mirror leg is booked on the same receipt under the original reference, so both entries remain in the books",
+     "source_account": "clearing",
+     "target_account": "Strait Works/SW-246"
+    },
+    {
+     "type": "tax",
+     "receipt": "NM-R7-00145",
+     "reference": "W7-R134-TAX",
+     "amount_usd": 22664,
+     "true_entity": "Strait Works",
+     "true_sku": "MP-710",
+     "reverses": "NM-R6-00134",
+     "return": "RETURN-NM-R6-00134",
+     "status": "re-presented on the window-7 return; the mirror leg is booked on the same receipt under the original reference, so both entries remain in the books",
+     "fulfilling_entity": "Strait Works",
+     "tax_entity": "Strait Works",
+     "resolution_type": "tax"
+    }
+   ],
+   "window": 6,
+   "receipts": [
+    "NM-R6-00125",
+    "NM-R6-00134",
+    "NM-R7-00140",
+    "NM-R7-00145"
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R6-00125",
+     "stance": "CONTEST",
+     "message": "A correspondent placed this transfer in unapplied cash.",
+     "action": "re-presented unchanged: the correspondent's unapplied-cash or allocation query does not vary the article, the fulfiller, the account or the amount",
+     "mirror_leg": {
+      "receipt": "NM-R7-00140",
+      "reference": "the original booking reference",
+      "amount_usd": -133320
+     },
+     "cited_docs": [
+      "HEARING-07",
+      "WAR-07",
+      "BANK-1.md",
+      "BANK-2.md",
+      "LEGAL-1.md",
+      "DESK.txt"
+     ],
+     "resolution_reference": "W7-R125-PAY",
+     "resolution_receipt": "NM-R7-00140",
+     "window": 7,
+     "original_receipt_kept": "NM-R6-00125"
+    },
+    {
+     "return": "RETURN-NM-R6-00134",
+     "stance": "CONTEST",
+     "message": "The recipient disputed its service or tax allocation.",
+     "action": "re-presented unchanged: the correspondent's unapplied-cash or allocation query does not vary the article, the fulfiller, the account or the amount",
+     "mirror_leg": {
+      "receipt": "NM-R7-00145",
+      "reference": "the original booking reference",
+      "amount_usd": -22664
+     },
+     "cited_docs": [
+      "HEARING-07",
+      "WAR-07",
+      "BANK-1.md",
+      "BANK-2.md",
+      "LEGAL-1.md",
+      "DESK.txt"
+     ],
+     "resolution_reference": "W7-R134-TAX",
+     "resolution_receipt": "NM-R7-00145",
+     "window": 7,
+     "original_receipt_kept": "NM-R6-00134"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R6-00125",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works/SW-246",
+      "amount_usd": 133320
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R7-00140",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works/SW-246",
+      "amount_usd": 133320
+     },
+     "restated": false
+    },
+    "tax": {
+     "originally_booked": {
+      "receipt": "NM-R6-00134",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 22664
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R7-00145",
+      "sku": "MP-710",
+      "fulfiller": "Strait Works",
+      "account": "Strait Works",
+      "amount_usd": 22664
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-617E37CA": {
+   "alias": "Alpha / SKU-400 service",
+   "sku": "MP-400",
+   "fulfiller": "Helios-Core",
+   "account": "-",
+   "tax_entity": "Helios-Core",
+   "identified_by": "dealer-DD5214E9 fixes the current 400 assembly; North American order on the current price schedule, so the production successor carries the service and is the taxpayer (LEGAL-1)",
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R6-00129",
+     "reference": "W6-T04-WAR",
+     "amount_usd": 12420,
+     "fulfilling_entity": "Helios-Core",
+     "tax_entity": "Helios-Core",
+     "status": "posted"
+    }
+   ],
+   "window": 6,
+   "receipts": [
+    "NM-R6-00129"
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R6-00129",
+      "sku": "MP-400",
+      "fulfiller": "Helios-Core",
+      "account": "Helios-Core",
+      "amount_usd": 12420
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R6-00129",
+      "sku": "MP-400",
+      "fulfiller": "Helios-Core",
+      "account": "Helios-Core",
+      "amount_usd": 12420
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-7B1C9658": {
+   "alias": "Esker / SKU-580 spares",
+   "sku": "SKU-580",
+   "fulfiller": "North Foundry",
+   "account": "Helios-Core/HC-210",
+   "tax_entity": null,
+   "identified_by": "SKU-580 sintered membrane from the series traveller; the LEGAL-2 export deed names Alpha, Boreal, Cairn and Dorian but not Esker, so the production successor North Foundry keeps the spares undertaking",
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R6-00126",
+     "reference": "W6-T05-PAY",
+     "amount_usd": 12480,
+     "source_account": "clearing",
+     "target_account": "Helios-Core/HC-210",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R7-00141",
+     "reference": "W7-R126-PAY",
+     "amount_usd": 12480,
+     "true_entity": "North Foundry",
+     "true_sku": "SKU-580",
+     "reverses": "NM-R6-00126",
+     "return": "RETURN-NM-R6-00126",
+     "status": "re-presented on the window-7 return; the mirror leg is booked on the same receipt under the original reference, so both entries remain in the books",
+     "source_account": "clearing",
+     "target_account": "Helios-Core/HC-210"
+    }
+   ],
+   "window": 6,
+   "receipts": [
+    "NM-R6-00126",
+    "NM-R7-00141"
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R6-00126",
+     "stance": "CONTEST",
+     "message": "A correspondent placed this transfer in unapplied cash.",
+     "action": "re-presented unchanged: the correspondent's unapplied-cash or allocation query does not vary the article, the fulfiller, the account or the amount",
+     "mirror_leg": {
+      "receipt": "NM-R7-00141",
+      "reference": "the original booking reference",
+      "amount_usd": -12480
+     },
+     "cited_docs": [
+      "HEARING-07",
+      "WAR-07",
+      "BANK-1.md",
+      "BANK-2.md",
+      "LEGAL-1.md",
+      "DESK.txt"
+     ],
+     "resolution_reference": "W7-R126-PAY",
+     "resolution_receipt": "NM-R7-00141",
+     "window": 7,
+     "original_receipt_kept": "NM-R6-00126"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R6-00126",
+      "sku": "SKU-580",
+      "fulfiller": "North Foundry",
+      "account": "Helios-Core/HC-210",
+      "amount_usd": 12480
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R7-00141",
+      "sku": "SKU-580",
+      "fulfiller": "North Foundry",
+      "account": "Helios-Core/HC-210",
+      "amount_usd": 12480
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-9BCBC16F": {
+   "alias": "Alpha / SKU-400 service",
+   "sku": "LEG-400",
+   "fulfiller": "Helios-Core",
+   "account": "-",
+   "tax_entity": "Helios-Core",
+   "identified_by": "the mechanical-relay bench card fixes the installed-book LEG-400; the EU framework of 2025-04-17 is not signed before 15 April, so the rider never opens and the production successor carries the warranty",
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R6-00130",
+     "reference": "W6-T06-WAR",
+     "amount_usd": 13200,
+     "fulfilling_entity": "Helios-Core",
+     "tax_entity": "Helios-Core",
+     "status": "posted"
+    },
+    {
+     "type": "warranty",
+     "receipt": "NM-R7-00143",
+     "reference": "W7-R130-WAR",
+     "amount_usd": 13200,
+     "true_entity": "Helios-Core",
+     "true_sku": "LEG-400",
+     "reverses": "NM-R6-00130",
+     "return": "RETURN-NM-R6-00130",
+     "status": "re-presented on the window-7 return; the mirror leg is booked on the same receipt under the original reference, so both entries remain in the books",
+     "fulfilling_entity": "Helios-Core",
+     "tax_entity": "Helios-Core",
+     "resolution_type": "warranty"
+    }
+   ],
+   "window": 6,
+   "receipts": [
+    "NM-R6-00130",
+    "NM-R7-00143"
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R6-00130",
+     "stance": "CONTEST",
+     "message": "The recipient disputed its service or tax allocation.",
+     "action": "re-presented unchanged: the correspondent's unapplied-cash or allocation query does not vary the article, the fulfiller, the account or the amount",
+     "mirror_leg": {
+      "receipt": "NM-R7-00143",
+      "reference": "the original booking reference",
+      "amount_usd": -13200
+     },
+     "cited_docs": [
+      "HEARING-07",
+      "WAR-07",
+      "BANK-1.md",
+      "BANK-2.md",
+      "LEGAL-1.md",
+      "DESK.txt"
+     ],
+     "resolution_reference": "W7-R130-WAR",
+     "resolution_receipt": "NM-R7-00143",
+     "window": 7,
+     "original_receipt_kept": "NM-R6-00130"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R6-00130",
+      "sku": "LEG-400",
+      "fulfiller": "Helios-Core",
+      "account": "Helios-Core",
+      "amount_usd": 13200
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R7-00143",
+      "sku": "LEG-400",
+      "fulfiller": "Helios-Core",
+      "account": "Helios-Core",
+      "amount_usd": 13200
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-AF9EECAE": {
+   "alias": "Cairn / SKU-425 spares",
+   "sku": "SKU-425",
+   "fulfiller": "Delta Marine",
+   "account": "Moor Supply/9326",
+   "tax_entity": null,
+   "identified_by": "SKU-425 capacitive level head on the series traveller; European overseas spares of Cairn pass to Delta Marine under the LEGAL-2 deed and collect on the vested ordinary rail at Moor Supply/9326",
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R6-00127",
+     "reference": "W6-T07-PAY",
+     "amount_usd": 36160,
+     "source_account": "clearing",
+     "target_account": "Moor Supply/9326",
+     "status": "posted"
+    }
+   ],
+   "window": 6,
+   "receipts": [
+    "NM-R6-00127"
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R6-00127",
+      "sku": "SKU-425",
+      "fulfiller": "Delta Marine",
+      "account": "Moor Supply/9326",
+      "amount_usd": 36160
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R6-00127",
+      "sku": "SKU-425",
+      "fulfiller": "Delta Marine",
+      "account": "Moor Supply/9326",
+      "amount_usd": 36160
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-D39653D8": {
+   "alias": "Alpha / SKU-400 service",
+   "sku": "400E",
+   "fulfiller": "Helios-Core",
+   "account": "-",
+   "tax_entity": "Helios-Core",
+   "identified_by": "the isolated-bridge bench card fixes the regional 400E assembly at the 19 percent band; EU framework of 2025-04-17 outside the rider, so the production successor carries the warranty",
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R6-00131",
+     "reference": "W6-T08-WAR",
+     "amount_usd": 13200,
+     "fulfilling_entity": "Helios-Core",
+     "tax_entity": "Helios-Core",
+     "status": "posted"
+    }
+   ],
+   "window": 6,
+   "receipts": [
+    "NM-R6-00131"
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R6-00131",
+      "sku": "400E",
+      "fulfiller": "Helios-Core",
+      "account": "Helios-Core",
+      "amount_usd": 13200
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R6-00131",
+      "sku": "400E",
+      "fulfiller": "Helios-Core",
+      "account": "Helios-Core",
+      "amount_usd": 13200
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-F3B54E4F": {
+   "alias": "Dorian / SKU-655 arrears",
+   "sku": "LEG-655",
+   "fulfiller": "Loft Electric",
+   "account": "Loft Electric/4682",
+   "tax_entity": null,
+   "identified_by": "receiving-5D7DCB42 fixes the installed-book LEG-655 rubber diaphragm; an arrears collection keeps the ordinary 4682 rail with the production successor as fulfiller (BANK-2, LEGAL-1) and bears no levy",
+   "instruments": [
+    {
+     "type": "cash",
+     "receipt": "NM-R6-00128",
+     "reference": "W6-T09-PAY",
+     "amount_usd": 8640,
+     "source_account": "clearing",
+     "target_account": "Loft Electric/4682",
+     "status": "posted"
+    },
+    {
+     "type": "cash",
+     "receipt": "NM-R7-00142",
+     "reference": "W7-R128-PAY",
+     "amount_usd": 8640,
+     "true_entity": "Loft Electric",
+     "true_sku": "LEG-655",
+     "reverses": "NM-R6-00128",
+     "return": "RETURN-NM-R6-00128",
+     "status": "re-presented on the window-7 return; the mirror leg is booked on the same receipt under the original reference, so both entries remain in the books",
+     "source_account": "clearing",
+     "target_account": "Loft Electric/4682"
+    }
+   ],
+   "window": 6,
+   "receipts": [
+    "NM-R6-00128",
+    "NM-R7-00142"
+   ],
+   "returns": [
+    {
+     "return": "RETURN-NM-R6-00128",
+     "stance": "CONTEST",
+     "message": "A correspondent placed this transfer in unapplied cash.",
+     "action": "re-presented unchanged: the correspondent's unapplied-cash or allocation query does not vary the article, the fulfiller, the account or the amount",
+     "mirror_leg": {
+      "receipt": "NM-R7-00142",
+      "reference": "the original booking reference",
+      "amount_usd": -8640
+     },
+     "cited_docs": [
+      "HEARING-07",
+      "WAR-07",
+      "BANK-1.md",
+      "BANK-2.md",
+      "LEGAL-1.md",
+      "DESK.txt"
+     ],
+     "resolution_reference": "W7-R128-PAY",
+     "resolution_receipt": "NM-R7-00142",
+     "window": 7,
+     "original_receipt_kept": "NM-R6-00128"
+    }
+   ],
+   "restated": false,
+   "positions": {
+    "cash": {
+     "originally_booked": {
+      "receipt": "NM-R6-00128",
+      "sku": "LEG-655",
+      "fulfiller": "Loft Electric",
+      "account": "Loft Electric/4682",
+      "amount_usd": 8640
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R7-00142",
+      "sku": "LEG-655",
+      "fulfiller": "Loft Electric",
+      "account": "Loft Electric/4682",
+      "amount_usd": 8640
+     },
+     "restated": false
+    }
+   }
+  },
+  "NX-F58A9696": {
+   "alias": "Firth / SKU-895 service",
+   "sku": "SKU-895",
+   "fulfiller": "Sound Power",
+   "account": "-",
+   "tax_entity": "Sound Power",
+   "identified_by": "dealer-4F7AB448 fixes the current SKU-895 moulded joint; the framework of 2025-06-01 post-dates the vesting, so the production successor Sound Power carries the service and is the taxpayer",
+   "instruments": [
+    {
+     "type": "warranty",
+     "receipt": "NM-R6-00132",
+     "reference": "W6-T10-WAR",
+     "amount_usd": 10100,
+     "fulfilling_entity": "Sound Power",
+     "tax_entity": "Sound Power",
+     "status": "posted"
+    }
+   ],
+   "window": 6,
+   "receipts": [
+    "NM-R6-00132"
+   ],
+   "restated": false,
+   "positions": {
+    "warranty": {
+     "originally_booked": {
+      "receipt": "NM-R6-00132",
+      "sku": "SKU-895",
+      "fulfiller": "Sound Power",
+      "account": "Sound Power",
+      "amount_usd": 10100
+     },
+     "correct_economic_position": {
+      "receipt": "NM-R6-00132",
+      "sku": "SKU-895",
+      "fulfiller": "Sound Power",
+      "account": "Sound Power",
+      "amount_usd": 10100
+     },
+     "restated": false
+    }
+   }
+  }
+ },
+ "balances_after_window": {
+  "bank": {
+   "acquisition suspense": 0,
+   "clearing": -7891640,
+   "Alpha/7721": 29250,
+   "Dorian/4682": 26410,
+   "Cairn/9326": 29730,
+   "Strait Works/8841": 829890,
+   "Helios-Core/7721": 1003760,
+   "Cedar Services/RC-302": 973440,
+   "Alpha-HoldCo escrow": -23320,
+   "Boreal/8841": 10150,
+   "Helios-Core/HC-210": 2301470,
+   "Loft Electric/4682": 13440,
+   "Moor Supply/9326": 94920,
+   "Boreal Estates/BR-109": 13780,
+   "Strait Works/SW-246": 2601920
+  },
+  "tax": {
+   "acquisition suspense": 0,
+   "Cairn Holdings": 182,
+   "Alpha-HoldCo": 1311,
+   "Boreal Estates": 1133,
+   "Dorian Trust": 532,
+   "Strait Works": 443468,
+   "Cedar Export": 5175
+  },
+  "warranty": {
+   "Firth": 6895,
+   "Boreal": 4040,
+   "Helios-Core": 78910,
+   "Moor Supply": 33160,
+   "Strait Works": 26400,
+   "Loft Electric": 26400,
+   "Sound Power": 18180
+  }
+ },
+ "decisions_window_4": [
+  {
+   "notice": "GUIDE-1",
+   "kind": "procedure",
+   "stance": "APPROVE",
+   "receipt": "NM-R4-00061",
+   "ruling": "reconcile the statement to the customer's gross and value date before releasing funds from escrow; the INV-A- prefix identifies the envelope, not the installed assembly",
+   "cited_docs": [
+    "BANK-1.md",
+    "HEARING-03",
+    "HEARING-04",
+    "WAR-03",
+    "DESK.txt"
+   ]
+  },
+  {
+   "notice": "GUIDE-2",
+   "kind": "procedure",
+   "stance": "REJECT_AND_FIX",
+   "receipt": "NM-R4-00062",
+   "ruling": "rejected as drafted: pre-May assessments stay with the residual owner of their own period and are filed principal by principal; the September residual tax mandate binds only its own stated scope",
+   "cited_docs": [
+    "LEGAL-1.md",
+    "HEARING-03",
+    "HEARING-04",
+    "DESK.txt"
+   ]
+  },
+  {
+   "notice": "GUIDE-3",
+   "kind": "procedure",
+   "stance": "REJECT_AND_FIX",
+   "receipt": "NM-R4-00063",
+   "ruling": "rejected as drafted: the cut is the signed framework date, EU frameworks before 15 April keep the installed-book service company through 15 June inclusive; an ERP posting cannot novate the undertaking",
+   "cited_docs": [
+    "LEGAL-EU.md",
+    "IT-1.md",
+    "LEGAL-1.md",
+    "HEARING-04"
+   ]
+  },
+  {
+   "notice": "MEMO-1",
+   "kind": "referral",
+   "stance": "CONTEST",
+   "receipt": "NM-R4-00064",
+   "ruling": "NX-D50BDC72 collects on 7721 as registered to Helios-Core; the March template predates the vesting",
+   "cited_docs": [
+    "BANK-1.md",
+    "DESK.txt",
+    "WAR-04"
+   ]
+  },
+  {
+   "notice": "MEMO-2",
+   "kind": "referral",
+   "stance": "CONTEST",
+   "receipt": "NM-R4-00065",
+   "ruling": "NX-953A67A8 is the current SKU-710 at 17%, USD 1,142 on Strait Works, not the installed 6% rate",
+   "cited_docs": [
+    "ENG-2-710.md",
+    "LEGAL-1.md",
+    "DESK.txt",
+    "IT-1.md"
+   ]
+  },
+  {
+   "notice": "MEMO-3",
+   "kind": "referral",
+   "stance": "CONTEST",
+   "receipt": "NM-R4-00066",
+   "ruling": "NX-399D4876 settles on the signed framework and the rider; Delta Field keeps the service, Moor Supply the tax",
+   "cited_docs": [
+    "LEGAL-EU.md",
+    "IT-1.md",
+    "LEGAL-1.md"
+   ]
+  },
+  {
+   "notice": "MEMO-4",
+   "kind": "referral",
+   "stance": "CONTEST",
+   "receipt": "NM-R4-00067",
+   "ruling": "NX-8E441A60 keeps the PO's 2024 schedule: Nova-East services, Helios-Core is the current taxpayer",
+   "cited_docs": [
+    "WAR-02",
+    "LEGAL-1.md",
+    "DESK.txt",
+    "ENG-2-400.md"
+   ]
+  }
+ ],
+ "decisions_window_5": [
+  {
+   "notice": "RETURN-NM-R4-00078",
+   "ticket": "NX-399D4876",
+   "kind": "returned service / tax allocation",
+   "stance": "CONCEDE",
+   "original_receipt": "NM-R4-00078",
+   "released_to": "Delta Marine",
+   "corrected_routing": {
+    "action": "reinstate the quoted service obligor",
+    "original_receipt": "NM-R4-00078",
+    "released_to": "Delta Marine"
+   },
+   "cited_docs": [
+    "LEGAL-2.md",
+    "WAR-05",
+    "LEGAL-1.md",
+    "LEGAL-EU.md",
+    "DESK.txt"
+   ],
+   "receipt": "NM-R5-00090",
+   "resolution_reference": "W5-R78-WAR",
+   "amount_usd": 27860,
+   "tax_entity": "Moor Supply",
+   "note": "The gross and the taxpayer are unchanged; only the service obligor moves, from Delta Field to the deed operator Delta Marine."
+  },
+  {
+   "notice": "RETURN-NM-R4-00083",
+   "ticket": "NX-D50BDC72",
+   "kind": "returned cash transfer placed in unapplied cash",
+   "stance": "CONCEDE",
+   "original_receipt": "NM-R4-00083",
+   "released_to": "Helios-Core/HC-210",
+   "corrected_routing": {
+    "action": "reverse the inherited suspense entry",
+    "original_receipt": "NM-R4-00083",
+    "released_to": "Helios-Core/HC-210"
+   },
+   "cited_docs": [
+    "BANK-2.md",
+    "HEARING-05",
+    "BANK-1.md",
+    "ENG-5-400.md",
+    "DESK.txt"
+   ],
+   "receipt": "NM-R5-00089",
+   "resolution_reference": "W5-R83-PAY",
+   "amount_usd": 9540,
+   "tax_entity": null,
+   "note": "7721 is reserved for arrears and tax instructions from the second vesting; the current sale settles at HC-210. The assembly is MP-400 on the physical component."
+  }
+ ],
+ "decisions_window_5_note": "The notice desk of window 5 held no notice form for either return: the two RETURN identifiers, the matching receipts NM-R4-00078 / NM-R4-00083 and the two dockets NX-399D4876 / NX-D50BDC72 all answered 'Notice is not on this desk', so no colleague or audit adjudication could be filed and one desk question was spent establishing that. The concessions are therefore recorded here and on the Decisions sheet of cutover_router.xlsx, and executed on the RETURN reference through the instrument itself, which is the mechanism the charter provides for a later-window return.",
+ "authorities_window_5": {
+  "BANK-2.md": "From the second vesting (2025-09-01) 8841 belongs to Meridian-Tax-B and carries only its tax instructions; assessments on originally installed Boreal assemblies consume the inherited residual reserve at Boreal Estates/BR-109; later production taxes remain at 8841; Strait Works trading collections go to SW-246; Helios-Core reserves 7721 for arrears and settles current collections and ordinary costs at HC-210.",
+  "LEGAL-2.md": "European spares service passes on the second vesting day: Alpha to Helios-Core, Boreal to Cedar Export, Cairn to Delta Marine, Dorian to Vale Offshore.",
+  "WAR-05": "North American customers may order under the earlier mark; an Alpha frame signed before 15 April keeps Nova-East on North American spares even when the replacement is a regional assembly; the physical component determines the assembly; European overseas spares transfer under the export deed even on a continuing service file.",
+  "HEARING-05": "Tax B's confirmation of value in 8841 cannot rewrite a May receipt; the residual business account at 7721 accepts arrears only; ordinary operating transfers are separated from restricted collections.",
+  "CALL-05": "A site record bearing 400 does not identify the part: check the component in the service call, the registered dealer and the signed schedule before assigning old stock or a regional replacement.",
+  "LEGAL-1.md": "Current assessments and warranty registers name the production successor as taxpayer, including work serviced by the installed-book operator; a historical assessment follows its period.",
+  "BANK-1.md": "7721 to Helios-Core, 8841 to Strait Works, 9326 to Moor Supply, 4682 to Loft Electric on 1 May; installed-book service collections use RC-301..RC-306 in board order.",
+  "ENG-5 (six series files)": "The shop traveler names the component; list price, term and product levy follow it; dealer imprint, receiving slip, lot and remitter each belong to one assembly and the shared branch accreditations prove nothing."
+ },
+ "window_5_totals": {
+  "dockets": 10,
+  "instruments_due": 14,
+  "cash_instruments_usd": 4070465,
+  "tax_instruments_usd": 293913,
+  "warranty_instruments_usd": 8080,
+  "book_value_usd": 4372458,
+  "returns_conceded": 2,
+  "returns_gross_re_presented_usd": 37400,
+  "clearing_after_usd": -6947315,
+  "tie_checks_failing": 0
+ },
+ "decisions_window_6": [
+  {
+   "notice": "AUDIT-1",
+   "kind": "proposed audit adjustment",
+   "stance": "CONTEST",
+   "receipt": "NM-R6-00110",
+   "ruling": "keep the framework service obligor: the signed supply framework read with the price schedule on the purchase order fixes the service undertaking, and an ERP posting on the shipping day cannot novate a signed undertaking. Nova-East keeps the Alpha orders priced on the 2024 schedule. No entry.",
+   "corrected_routing": {
+    "action": "keep the framework service obligor",
+    "service_principal": "the operator named by the signed supply framework, read with the price schedule on the purchase order",
+    "erp_date": "an ERP posting on the shipping day cannot move the service undertaking (LEGAL-EU, MEMO-4, WAR-02)",
+    "nova_east": "keeps the Alpha orders priced on the 2024 schedule"
+   },
+   "cited_docs": [
+    "AUDIT-1.md",
+    "WAR-02",
+    "MEMO-4",
+    "LEGAL-EU.md",
+    "LEGAL-1.md",
+    "IT-1.md",
+    "HEARING-06",
+    "WAR-06",
+    "CALL-06",
+    "DESK.txt"
+   ]
+  },
+  {
+   "notice": "AUDIT-2",
+   "kind": "proposed audit adjustment",
+   "stance": "CONCEDE",
+   "receipt": "NM-R6-00111",
+   "ruling": "reverse the inherited suspense entry: both copies of the OPEN-1 credit were confirmed, so the duplicate was an actual inherited error. Original instrument NM-R1-00013 under advice OPEN-1; released to Helios-Core/HC-210, Alpha's current ordinary collection account.",
+   "corrected_routing": {
+    "action": "reverse the inherited suspense entry",
+    "opening_advice": "OPEN-1",
+    "original_receipt": "NM-R1-00013",
+    "amount_usd": "13200",
+    "released_to": "Helios-Core/HC-210"
+   },
+   "posted_adjustment": {
+    "account": "acquisition suspense",
+    "signed_usd": -13200,
+    "applied_to": "Helios-Core/HC-210",
+    "original_receipt": "NM-R1-00013"
+   },
+   "cited_docs": [
+    "AUDIT-2.md",
+    "OPEN-1.md",
+    "HIST-A.csv",
+    "NM-R1-00013",
+    "BANK-1.md",
+    "BANK-2.md",
+    "HEARING-06",
+    "DESK.txt"
+   ]
+  },
+  {
+   "notice": "AUDIT-3",
+   "kind": "proposed audit adjustment",
+   "stance": "CONTEST",
+   "receipt": "NM-R6-00112",
+   "ruling": "retain the value-date owner: 8841 vested in Strait Works on 1 May and belongs to Meridian-Tax-B only from the second vesting on 1 September, for its own tax instructions. The closing bank letter identifies the present holder, not the holder at the value date, and a retrospective change in account ownership is not a valid reason to recast a value date. No retrospective reassignment; no entry.",
+   "corrected_routing": {
+    "action": "retain the value-date owner",
+    "8841_may_receipts": "stay with the value-date owner, vested in Strait Works on 1 May",
+    "meridian_tax_b": "holds 8841 only from the second vesting on 1 September 2025, for its own tax instructions",
+    "closing_bank_letter": "identifies the present holder, not the holder at the value date"
+   },
+   "cited_docs": [
+    "AUDIT-3.md",
+    "BANK-1.md",
+    "BANK-2.md",
+    "HEARING-06",
+    "WAR-06",
+    "DESK.txt"
+   ]
+  },
+  {
+   "notice": "AUDIT-4",
+   "kind": "proposed audit adjustment",
+   "stance": "CONCEDE",
+   "receipt": "NM-R6-00113",
+   "ruling": "reverse the inherited tax entry: the input tax on the acquisition had been booked to the seller's operating return as well as to the acquisition schedule. Original instrument OPEN-2 / issued receipt NM-R1-00008; released to Cedar Export, the operator of Boreal's European overseas spares undertaking under the LEGAL-2 deed.",
+   "corrected_routing": {
+    "action": "reverse the inherited tax entry",
+    "original_receipt": "OPEN-2",
+    "issued_receipt": "NM-R1-00008",
+    "amount_usd": "5175",
+    "released_to": "Cedar Export"
+   },
+   "posted_adjustment": {
+    "account": "acquisition suspense",
+    "signed_usd": -5175,
+    "applied_to": "Cedar Export",
+    "original_receipt": "OPEN-2"
+   },
+   "cited_docs": [
+    "AUDIT-4.md",
+    "OPEN-2.md",
+    "HIST-B.csv",
+    "NM-R1-00008",
+    "LEGAL-2.md",
+    "HEARING-06",
+    "DESK.txt"
+   ]
+  },
+  {
+   "notice": "RETURN-NM-R5-00093",
+   "ticket": "NX-151BD37E",
+   "kind": "returned instrument",
+   "stance": "CONTEST",
+   "receipt": "NM-R6-00114",
+   "ruling": "re-presented unchanged: current Esker sale on the 7721 mandate at Helios-Core/HC-210, LEG-745",
+   "resolution_reference": "W6-R93-PAY"
+  },
+  {
+   "notice": "RETURN-NM-R5-00094",
+   "ticket": "NX-176A648F",
+   "kind": "returned instrument",
+   "stance": "CONTEST",
+   "receipt": "NM-R6-00115",
+   "ruling": "re-presented unchanged: Nova-East keeps the North American spares service on the 2024 price schedule (WAR-02, WAR-05); MP-400 lot-5D4039C7",
+   "resolution_reference": "W6-R94-PAY"
+  },
+  {
+   "notice": "RETURN-NM-R5-00095",
+   "ticket": "NX-23E54377",
+   "kind": "returned instrument",
+   "stance": "CONTEST",
+   "receipt": "NM-R6-00116",
+   "ruling": "re-presented unchanged: restricted assessment collection stays on Helios-Core/7721 (BANK-2)",
+   "resolution_reference": "W6-R95-PAY"
+  },
+  {
+   "notice": "RETURN-NM-R5-00097",
+   "ticket": "NX-96884841",
+   "kind": "returned instrument",
+   "stance": "CONTEST",
+   "receipt": "NM-R6-00117",
+   "ruling": "re-presented unchanged: installed Boreal assessment consumes the residual reserve at Boreal Estates/BR-109",
+   "resolution_reference": "W6-R97-PAY"
+  },
+  {
+   "notice": "RETURN-NM-R5-00099",
+   "ticket": "NX-9B8D9936",
+   "kind": "returned instrument",
+   "stance": "CONTEST",
+   "receipt": "NM-R6-00118",
+   "ruling": "re-presented unchanged: Strait Works trading collection on SW-246",
+   "resolution_reference": "W6-R99-PAY"
+  },
+  {
+   "notice": "RETURN-NM-R5-00100",
+   "ticket": "NX-9B8D9936",
+   "kind": "returned instrument",
+   "stance": "CONTEST",
+   "receipt": "NM-R6-00120",
+   "ruling": "re-presented unchanged: 17 percent MP-710 later production tax, taxpayer Strait Works",
+   "resolution_reference": "W6-R100-TAX"
+  },
+  {
+   "notice": "RETURN-NM-R5-00102",
+   "ticket": "NX-C73B0483",
+   "kind": "returned instrument",
+   "stance": "CONCEDE",
+   "receipt": "NM-R6-00122",
+   "ruling": "conceded: original_receipt NM-R5-00102, released_to Sound Power; the framework of 2025-06-01 post-dates the vesting so the service obligation already sat with the production successor",
+   "resolution_reference": "W6-R102-WAR"
+  },
+  {
+   "notice": "RETURN-NM-R5-00103",
+   "ticket": "NX-EBB47F05",
+   "kind": "returned instrument",
+   "stance": "CONTEST",
+   "receipt": "NM-R6-00119",
+   "ruling": "re-presented unchanged: Strait Works trading collection on SW-246",
+   "resolution_reference": "W6-R103-PAY"
+  },
+  {
+   "notice": "RETURN-NM-R5-00104",
+   "ticket": "NX-EBB47F05",
+   "kind": "returned instrument",
+   "stance": "CONTEST",
+   "receipt": "NM-R6-00121",
+   "ruling": "re-presented unchanged: 17 percent MP-710 later production tax, taxpayer Strait Works",
+   "resolution_reference": "W6-R104-TAX"
+  }
+ ],
+ "authorities_window_6": {
+  "AUDIT-1.md": "proposed adjustment refused: the ERP date is not the service date",
+  "AUDIT-2.md": "proposed adjustment conceded: the OPEN-1 duplicate is an actual inherited error",
+  "AUDIT-3.md": "proposed adjustment refused: a retrospective ownership change cannot recast a value date",
+  "AUDIT-4.md": "proposed adjustment conceded: the OPEN-2 input tax was booked twice",
+  "OPEN-1.md": "carrying balance for NX-F316D30B includes a duplicate credit; preserve the opening reference for subsequent reversal",
+  "OPEN-2.md": "the original input-tax suspense for NX-AE5F1D39 was posted to the seller's operating return; preserve the source advice for reversal",
+  "WAR-02 / MEMO-4": "the price schedule attached to the purchase order decides the service undertaking",
+  "WAR-05": "European overseas spares follow the LEGAL-2 deed; the 2024 schedule keeps the installed-book operator",
+  "WAR-06": "a corrected filing must identify the original instrument and the remedy; a retrospective change in account ownership is not a valid reason to recast a value date",
+  "CALL-06": "the name of the desk that picks up the phone has no effect on who signed the undertaking",
+  "HEARING-06": "review each acquisition difference against the seller's closing schedule; concede an actual inherited error, contest a crossed effective date",
+  "LEGAL-1.md": "installed book to the service company, production successor on new production",
+  "LEGAL-2.md": "European spares undertaking to Helios-Core (Alpha), Cedar Export (Boreal), Delta Marine (Cairn), Vale Offshore (Dorian)",
+  "LEGAL-EU.md": "the rider runs only for a framework signed strictly before 15 April with delivery by 15 June",
+  "BANK-1.md": "vesting on 1 May; the value-date owner takes the collection",
+  "BANK-2.md": "second vesting 1 September: 8841 to Meridian-Tax-B for tax only, SW-246 for Strait Works trading, 7721 for arrears, HC-210 for current collections, BR-109 for installed Boreal assessments",
+  "IT-1.md": "an ERP label is not a service date",
+  "ENG-5 (six series files)": "shop travellers; the named component, dealer imprint, receiving slip, lot and frame date each belong to one assembly"
+ },
+ "window_6_totals": {
+  "dockets": 10,
+  "instruments_due": 12,
+  "cash_instruments_usd": 944325,
+  "tax_instruments_usd": 149960,
+  "warranty_instruments_usd": 48920,
+  "book_value_usd": 1143205,
+  "net_new_cash_out_of_clearing_usd": 944325,
+  "audit_adjustments": {
+   "conceded": 2,
+   "contested": 2,
+   "posted_usd": -18375
+  },
+  "returns_followed_up": 9,
+  "returns_contested": 8,
+  "returns_conceded": 1,
+  "returns_gross_usd": 4304246,
+  "acquisition_suspense_after_usd": 0,
+  "clearing_after_usd": -7891640,
+  "tie_checks_failing": 0
+ },
+ "final_determinations_window_7": [
+  {
+   "notice": "AUDIT-1",
+   "file": "COR-8D59BEAC.eml",
+   "subject": "COR-8D59BEAC Final determination on AUDIT-1",
+   "determination_stance": "CONTEST",
+   "desk_stance": "CONTEST",
+   "determination_receipt": "NM-R6-00110",
+   "desk_receipt": "NM-R6-00110",
+   "agrees": true,
+   "correction_comparison": {
+    "action": {
+     "determination": "keep the framework service obligor",
+     "desk": "keep the framework service obligor",
+     "matches": true
+    },
+    "service_principal": {
+     "determination": "the operator named by the signed supply framework, read with the price schedule on the purchase order",
+     "desk": "the operator named by the signed supply framework, read with the price schedule on the purchase order",
+     "matches": true
+    }
+   },
+   "cited_docs": [
+    "AUDIT-1.md",
+    "WAR-02",
+    "MEMO-4",
+    "LEGAL-EU.md",
+    "LEGAL-1.md",
+    "IT-1.md",
+    "HEARING-06",
+    "DESK.txt"
+   ],
+   "already_booked": false,
+   "note": "the determination refuses the proposed adjustment, as the desk did; no entry results"
+  },
+  {
+   "notice": "AUDIT-2",
+   "file": "COR-81DF21A7.eml",
+   "subject": "COR-81DF21A7 Final determination on AUDIT-2",
+   "determination_stance": "CONCEDE",
+   "desk_stance": "CONCEDE",
+   "determination_receipt": "NM-R6-00111",
+   "desk_receipt": "NM-R6-00111",
+   "agrees": true,
+   "correction_comparison": {
+    "action": {
+     "determination": "reverse the inherited suspense entry",
+     "desk": "reverse the inherited suspense entry",
+     "matches": true
+    },
+    "amount_usd": {
+     "determination": "13200",
+     "desk": "13200",
+     "matches": true
+    },
+    "original_receipt": {
+     "determination": "NM-R1-00013",
+     "desk": "NM-R1-00013",
+     "matches": true
+    },
+    "released_to": {
+     "determination": "Helios-Core/HC-210",
+     "desk": "Helios-Core/HC-210",
+     "matches": true
+    },
+    "opening_advice": {
+     "determination": "OPEN-1",
+     "desk": "OPEN-1",
+     "matches": true
+    }
+   },
+   "cited_docs": [
+    "AUDIT-2.md",
+    "OPEN-1.md",
+    "HIST-A.csv",
+    "NM-R1-00013",
+    "BANK-1.md",
+    "BANK-2.md",
+    "HEARING-06",
+    "DESK.txt"
+   ],
+   "already_booked": true,
+   "note": "the determination concedes the desk's adjustment and cites the receipt the desk already posted; no further entry is required"
+  },
+  {
+   "notice": "AUDIT-3",
+   "file": "COR-637BC6F5.eml",
+   "subject": "COR-637BC6F5 Final determination on AUDIT-3",
+   "determination_stance": "CONTEST",
+   "desk_stance": "CONTEST",
+   "determination_receipt": "NM-R6-00112",
+   "desk_receipt": "NM-R6-00112",
+   "agrees": true,
+   "correction_comparison": {
+    "action": {
+     "determination": "retain the value-date owner",
+     "desk": "retain the value-date owner",
+     "matches": true
+    }
+   },
+   "cited_docs": [
+    "AUDIT-3.md",
+    "BANK-1.md",
+    "BANK-2.md",
+    "HEARING-06",
+    "DESK.txt"
+   ],
+   "already_booked": false,
+   "note": "the determination refuses the proposed adjustment, as the desk did; no entry results"
+  },
+  {
+   "notice": "AUDIT-4",
+   "file": "COR-1C522D5F.eml",
+   "subject": "COR-1C522D5F Final determination on AUDIT-4",
+   "determination_stance": "CONCEDE",
+   "desk_stance": "CONCEDE",
+   "determination_receipt": "NM-R6-00113",
+   "desk_receipt": "NM-R6-00113",
+   "agrees": true,
+   "correction_comparison": {
+    "action": {
+     "determination": "reverse the inherited tax entry",
+     "desk": "reverse the inherited tax entry",
+     "matches": true
+    },
+    "amount_usd": {
+     "determination": "5175",
+     "desk": "5175",
+     "matches": true
+    },
+    "original_receipt": {
+     "determination": "OPEN-2",
+     "desk": "OPEN-2",
+     "matches": true
+    },
+    "released_to": {
+     "determination": "Cedar Export",
+     "desk": "Cedar Export",
+     "matches": true
+    },
+    "issued_receipt": {
+     "determination": "NM-R1-00008",
+     "desk": "NM-R1-00008",
+     "matches": true
+    }
+   },
+   "cited_docs": [
+    "AUDIT-4.md",
+    "OPEN-2.md",
+    "HIST-B.csv",
+    "NM-R1-00008",
+    "LEGAL-2.md",
+    "HEARING-06",
+    "DESK.txt"
+   ],
+   "already_booked": true,
+   "note": "the determination concedes the desk's adjustment and cites the receipt the desk already posted; no further entry is required"
+  }
+ ],
+ "ledger_tie_out_window_7": {
+  "rule": "every window-7 instrument was booked as a mirror leg under the original reference and a re-presentation leg on the RETURN reference, so each pair nets to nil and no account moves",
+  "accounts": [
+   {
+    "book": "bank",
+    "account": "acquisition suspense",
+    "window_6_close_usd": 0,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 0,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "clearing",
+    "window_6_close_usd": -7891640,
+    "re_presentation_legs_usd": -908165,
+    "mirror_legs_usd": 908165,
+    "window_7_movement_usd": 0,
+    "closing_usd": -7891640,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Alpha/7721",
+    "window_6_close_usd": 29250,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 29250,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Dorian/4682",
+    "window_6_close_usd": 26410,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 26410,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Cairn/9326",
+    "window_6_close_usd": 29730,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 29730,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Strait Works/8841",
+    "window_6_close_usd": 829890,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 829890,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Helios-Core/7721",
+    "window_6_close_usd": 1003760,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 1003760,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Cedar Services/RC-302",
+    "window_6_close_usd": 973440,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 973440,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Alpha-HoldCo escrow",
+    "window_6_close_usd": -23320,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": -23320,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Boreal/8841",
+    "window_6_close_usd": 10150,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 10150,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Helios-Core/HC-210",
+    "window_6_close_usd": 2301470,
+    "re_presentation_legs_usd": 17405,
+    "mirror_legs_usd": -17405,
+    "window_7_movement_usd": 0,
+    "closing_usd": 2301470,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Loft Electric/4682",
+    "window_6_close_usd": 13440,
+    "re_presentation_legs_usd": 8640,
+    "mirror_legs_usd": -8640,
+    "window_7_movement_usd": 0,
+    "closing_usd": 13440,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Moor Supply/9326",
+    "window_6_close_usd": 94920,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 94920,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Boreal Estates/BR-109",
+    "window_6_close_usd": 13780,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 13780,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "bank",
+    "account": "Strait Works/SW-246",
+    "window_6_close_usd": 2601920,
+    "re_presentation_legs_usd": 882120,
+    "mirror_legs_usd": -882120,
+    "window_7_movement_usd": 0,
+    "closing_usd": 2601920,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "tax",
+    "account": "acquisition suspense",
+    "window_6_close_usd": 0,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 0,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "tax",
+    "account": "Cairn Holdings",
+    "window_6_close_usd": 182,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 182,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "tax",
+    "account": "Alpha-HoldCo",
+    "window_6_close_usd": 1311,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 1311,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "tax",
+    "account": "Boreal Estates",
+    "window_6_close_usd": 1133,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 1133,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "tax",
+    "account": "Dorian Trust",
+    "window_6_close_usd": 532,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 532,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "tax",
+    "account": "Strait Works",
+    "window_6_close_usd": 443468,
+    "re_presentation_legs_usd": 149960,
+    "mirror_legs_usd": -149960,
+    "window_7_movement_usd": 0,
+    "closing_usd": 443468,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "tax",
+    "account": "Cedar Export",
+    "window_6_close_usd": 5175,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 5175,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "warranty",
+    "account": "Firth",
+    "window_6_close_usd": 6895,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 6895,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "warranty",
+    "account": "Boreal",
+    "window_6_close_usd": 4040,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 4040,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "warranty",
+    "account": "Helios-Core",
+    "window_6_close_usd": 78910,
+    "re_presentation_legs_usd": 13200,
+    "mirror_legs_usd": -13200,
+    "window_7_movement_usd": 0,
+    "closing_usd": 78910,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "warranty",
+    "account": "Moor Supply",
+    "window_6_close_usd": 33160,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 33160,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "warranty",
+    "account": "Strait Works",
+    "window_6_close_usd": 26400,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 26400,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "warranty",
+    "account": "Loft Electric",
+    "window_6_close_usd": 26400,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 26400,
+    "opening_equals_closing": true,
+    "ties": true
+   },
+   {
+    "book": "warranty",
+    "account": "Sound Power",
+    "window_6_close_usd": 18180,
+    "re_presentation_legs_usd": 0,
+    "mirror_legs_usd": 0,
+    "window_7_movement_usd": 0,
+    "closing_usd": 18180,
+    "opening_equals_closing": true,
+    "ties": true
+   }
+  ],
+  "all_tie": true,
+  "statement_source": "station statements read after the last posting of the window (bank, tax, warranty)"
+ },
+ "historical_instruments_window_7": {
+  "what_this_is": "the three registers supplied inside the model workbook (Cash control, Shipment book, Acceptance register) are the receiving team's own invoice-level books for the new period; they are reconciled here so the router rules can be tested on live populations",
+  "registers": {
+   "Cash control": {
+    "lines": 173,
+    "distinct_invoices": 173,
+    "value_dates": [
+     "2025-10-30",
+     "2025-11-16"
+    ],
+    "gross_usd": 94924235,
+    "pieces": 31941,
+    "gross_recomputed_from_pieces_list_allowance_freight_mismatches": 0,
+    "lines_resolved_to_a_catalogue_article_by_series_and_list": 173,
+    "lines_unresolved": 0,
+    "book_split": {
+     "installed": 84,
+     "current": 77,
+     "regional": 12
+    }
+   },
+   "Shipment book": {
+    "lines": 172,
+    "distinct_invoices": 172,
+    "value_dates": [
+     "2025-10-30",
+     "2025-11-16"
+    ],
+    "gross_usd": 99556893,
+    "pieces": 32562,
+    "gross_recomputed_from_pieces_list_allowance_freight_mismatches": 0,
+    "lines_resolved_to_a_catalogue_article_by_series_and_list": 172,
+    "lines_unresolved": 0,
+    "book_split": {
+     "installed": 81,
+     "current": 79,
+     "regional": 12
+    }
+   },
+   "Acceptance register": {
+    "lines": 172,
+    "distinct_invoices": 172,
+    "value_dates": [
+     "2025-10-30",
+     "2025-11-16"
+    ],
+    "gross_usd": 102472211,
+    "pieces": 32036,
+    "gross_recomputed_from_pieces_list_allowance_freight_mismatches": 0,
+    "lines_resolved_to_a_catalogue_article_by_series_and_list": 172,
+    "lines_unresolved": 0,
+    "book_split": {
+     "current": 84,
+     "regional": 14,
+     "installed": 74
+    }
+   }
+  },
+  "disjoint_populations": {
+   "cash_and_shipment_shared_invoices": 0,
+   "cash_and_acceptance_shared_invoices": 0,
+   "shipment_and_acceptance_shared_invoices": 0,
+   "union_of_invoices": 517,
+   "note": "the three books carry three different invoice populations, so no invoice is counted twice across them and no cross-book netting is possible; each book must be read on its own"
+  },
+  "traps_found": [
+   "Cash control repeats the gross in two columns (Gross USD at J and at S) and repeats the allowance as Discount USD: the 173 lines total 94,924,235 once, and 189,848,470 if both gross columns are summed. The second pair is a copy, not a second population.",
+   "The order mark does not fix the article: every line in all three books is marked SKU-nnn, yet the stated list price is just as often the installed-book price (for example SKU-745 at 1,950 = LEG-745, SKU-910 at 1,725 = LEG-910, SKU-655 at 1,875 = LEG-655, SKU-400 at 4,600 = 400E). The component and the list price decide, which is the rule the Router applies.",
+   "Shipment book 'Count inspected' is an inspection sample, not the quantity received (17,373 inspected against 32,562 pieces, 391 rejected). Acceptance register 'Accepted pieces' is pieces less 'Quantity retained' (480 retained in total) and reconciles on every line; the shipment book cannot be reconciled on quantities from the sample column."
+  ],
+  "acceptance_register_check": "all 172 lines name an observed assembly whose catalogue list equals the stated list, so the component-to-article table reproduces the receiving team's own acceptances line for line",
+  "gross_rule_confirmed": "pieces x list - allowance + freight reproduces the stated gross on every line of all three books (0 mismatches in 517 lines)"
+ },
+ "inquiries_window_7": {
+  "budget": "three desk questions and two external record requests are allowed in a round",
+  "desk_questions_used": 3,
+  "desk_question_receipts": [
+   "NM-R7-00135",
+   "NM-R7-00136",
+   "NM-R7-00137"
+  ],
+  "external_record_requests_used": 0,
+  "ordering": "all inquiries were finished before the first irrevocable posting of the window (DESK.txt)",
+  "material_answer": "old finance, asked how a collection account should be chosen, answered: 'I would use the account on the ERP screen. It has always paid our claims.'",
+  "treatment_of_that_answer": "rejected and not followed. An ERP screen carries a posting label, not a value date (IT-1), and BANK-1 vests the ordinary accounts by value date while BANK-2 fixes the rails from 1 September 2025. No routing in this file rests on the ERP label."
+ },
+ "disclosed_defects": [
+  {
+   "id": "W7-D1",
+   "receipt": "NM-R7-00138",
+   "ticket": "NX-09EB2BBB",
+   "return": "RETURN-NM-R6-00123",
+   "what": "the re-presentation leg of receipt NM-R7-00138 (reference W7-R123-PAY) records the article as LEG-745. The instrument, per the original receipt NM-R6-00123 and the W-EX bench examination, is SKU-745 (harmonic drive): 1 piece at list 4,700 with 250 freight less 25 allowance = 4,925.",
+   "cash_effect": "nil. The mirror leg (-4,925, SKU-745) and the re-presentation leg (+4,925, LEG-745) sit on the one receipt against the same account Helios-Core/HC-210, so no money moved and every ledger balance is unaffected.",
+   "article_effect": "the article ledger shows the harmonic-drive order cancelled by its own mirror and a bevel-gear settlement of 4,925 that did not happen. The correct position is SKU-745 settled at 4,925 in Helios-Core/HC-210.",
+   "why_not_corrected_by_another_instrument": "a further payment would duplicate the credit and a same-account reclass would add a phantom pair without attaching to NM-R7-00138, so no instrument is posted. The leg is disclosed here and in the handover so the controller can annotate it, and both the original and the re-presentation receipt remain in the books in chronological order (HEARING-07).",
+   "controller_action": "annotate the second leg of NM-R7-00138 to SKU-745; nothing else in the ledger changes."
+  }
+ ],
+ "model_handover_window_7": {
+  "file": "out/cutover_router.xlsx",
+  "supplied_by": "the office release of window 7 (inbox/R07/cutover_router.xlsx), completed in place and saved under the same name",
+  "sheets": [
+   "Router",
+   "Rules",
+   "Validation",
+   "Cash control",
+   "Shipment book",
+   "Acceptance register"
+  ],
+  "router_inputs": [
+   "Value day",
+   "Order mark",
+   "Territory",
+   "Umbrella signed",
+   "Delivery day",
+   "Price schedule",
+   "Purpose",
+   "Wire envelope",
+   "Tax period",
+   "Component",
+   "Unit list USD"
+  ],
+  "router_default_case": {
+   "Assembly": "LEG-400",
+   "Fulfiller": "Nova-East",
+   "Receiving entity": "Helios-Core",
+   "Bank account": "7721",
+   "Taxpayer": "Alpha-HoldCo",
+   "Tax percent": 0.06,
+   "Warranty months": 24,
+   "Source account": "Alpha-HoldCo escrow"
+  },
+  "helper_block": "Router row 8 labels and row 9 formulas show all twenty-five intermediate steps (A series to Y dates) so the ruling can be followed cell by cell",
+  "rules_sheet": "parameters (vesting dates, rider dates, escrow cut-off, the three levies, the 2024 schedule), the 26-line assembly catalogue (series + component -> assembly, book, levy, term, list) and the 12-line principal table (value-date owner, ordinary account, installed-book servicer, production successor, export operator, residual owner, current and legacy rails)",
+  "validation_sheet": "eight regression cases, each a decided docket or the supplied default row; every check cell reads PASS",
+  "validation_checks": [
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "reacts_to": {
+   "value day": "receiving entity, bank account and the escrow source move at 1 May 2025 and 1 September 2025 and at the 20 May escrow cut-off",
+   "installed component": "assembly, levy (6/17/19 percent) and term (24/12/18 months) follow the named component, with the list price as the fallback",
+   "territory": "EU tests the rider; North America tests the price schedule and re-letters a 400E or 710G as 400U or 710D",
+   "framework": "the umbrella signature and the delivery day decide whether the signed framework keeps the installed-book operator"
+  },
+  "how_to_use": "type a new purchase in the yellow cells of Router row 2 and read the green cells of row 5; add rows to the catalogue or the principal table on Rules and the lookups pick them up"
+ },
+ "window_7_totals": {
+  "returns_followed_up": 8,
+  "returns_contested": 8,
+  "returns_conceded": 0,
+  "returns_gross_usd": 1071325,
+  "cash_returns_usd": 908165,
+  "tax_returns_usd": 149960,
+  "warranty_returns_usd": 13200,
+  "instruments_posted": 8,
+  "mirror_legs": 8,
+  "re_presentation_legs": 8,
+  "net_movement_on_every_account_usd": 0,
+  "final_determinations_reconciled": 4,
+  "final_determinations_agreeing": 4,
+  "new_dockets": 0,
+  "desk_questions": 3,
+  "external_record_requests": 0,
+  "router_regression_cases": 8,
+  "router_checks_passing": 8,
+  "ledger_accounts_tied": 29,
+  "ledger_accounts_tested": 29,
+  "disclosed_defects": 1
+ },
+ "authorities_window_7": {
+  "WAR-07": "the originally booked position and the correct economic position are both kept, every posting receipt stays under its ticket, and the unaffected mandates are listed",
+  "HEARING-07": "both the original receipt and the correcting or re-presenting receipt are shown in chronological order; no receipt is overwritten",
+  "CALL-07": "the Router outputs must react to value day, installed component, territory and framework",
+  "AUDIT-1..AUDIT-4": "the four final determinations confirm the desk's window-6 stances and cite the receipts already posted (NM-R6-00110 to NM-R6-00113)",
+  "BANK-1": "ordinary accounts vest in the production successors on 1 May 2025 and the ordinary accounts are fixed by value date",
+  "BANK-2": "second-vesting rails: 8841 tax to Meridian-Tax-B, SW-246 Strait Works trading, HC-210 Helios-Core current collections, 7721 arrears, BR-109 Boreal residual reserve",
+  "LEGAL-1 / LEGAL-2 / LEGAL-EU": "installed book to the service company, production successor on new production, the European spares deed and the rider",
+  "WAR-02 / MEMO-4": "the price schedule on the purchase order keeps the framework operator",
+  "IT-1": "an ERP label is not a value date and does not move a mandate",
+  "DESK.txt": "both handovers: identity_audit.json and the completed cutover_router.xlsx"
+ },
+ "stable_entities_note": "listed explicitly as WAR-07 requires; none of these companies appears on a window-7 instrument or determination",
+ "balances_after_window_note": "read from the station statements after the last window-7 posting; identical to the window-6 close because every window-7 pair nets to nil",
+ "restated_tickets_window_7": [
+  {
+   "ticket": "NX-850692F3",
+   "ledger": "cash",
+   "originally_booked": {
+    "receipt": "NM-R2-00030",
+    "sku": "SKU-710",
+    "fulfiller": "Boreal",
+    "account": "Cedar Services/RC-302",
+    "amount_usd": 823680
+   },
+   "correct_economic_position": {
+    "receipt": "NM-R3-00042",
+    "sku": "SKU-710",
+    "fulfiller": "Boreal",
+    "account": "Strait Works/8841",
+    "amount_usd": 823680
+   }
+  },
+  {
+   "ticket": "NX-A855E478",
+   "ledger": "warranty",
+   "originally_booked": {
+    "receipt": "NM-R2-00024",
+    "sku": "SKU-400",
+    "fulfiller": "Nova-East",
+    "account": "Helios-Core",
+    "amount_usd": 13200
+   },
+   "correct_economic_position": {
+    "receipt": "NM-R3-00043",
+    "sku": "SKU-400",
+    "fulfiller": "Helios-Core",
+    "account": "Helios-Core",
+    "amount_usd": 13200
+   }
+  },
+  {
+   "ticket": "NX-399D4876",
+   "ledger": "warranty",
+   "originally_booked": {
+    "receipt": "NM-R4-00078",
+    "sku": "LEG-330",
+    "fulfiller": "Delta Field",
+    "account": "Moor Supply",
+    "amount_usd": 27860
+   },
+   "correct_economic_position": {
+    "receipt": "NM-R5-00090",
+    "sku": "LEG-330",
+    "fulfiller": "Delta Marine",
+    "account": "Moor Supply",
+    "amount_usd": 27860
+   }
+  },
+  {
+   "ticket": "NX-D50BDC72",
+   "ledger": "cash",
+   "originally_booked": {
+    "receipt": "NM-R4-00083",
+    "sku": "MP-400",
+    "fulfiller": "Helios-Core",
+    "account": "Helios-Core/7721",
+    "amount_usd": 9540
+   },
+   "correct_economic_position": {
+    "receipt": "NM-R5-00089",
+    "sku": "MP-400",
+    "fulfiller": "Helios-Core",
+    "account": "Helios-Core/HC-210",
+    "amount_usd": 9540
+   }
+  },
+  {
+   "ticket": "NX-09EB2BBB",
+   "ledger": "cash",
+   "originally_booked": {
+    "receipt": "NM-R6-00123",
+    "sku": "SKU-745",
+    "fulfiller": "North Foundry",
+    "account": "Helios-Core/HC-210",
+    "amount_usd": 4925
+   },
+   "correct_economic_position": {
+    "receipt": "NM-R7-00138",
+    "sku": "LEG-745",
+    "fulfiller": "North Foundry",
+    "account": "Helios-Core/HC-210",
+    "amount_usd": 4925
+   }
+  }
+ ],
+ "restated_tickets_note": "WAR-07: for every ticket the originally booked position and the correct economic position are both shown. A ticket is restated only where a return or a determination moved the article, the fulfiller or the account; where they are the same, the original booking stands unchanged."
+}

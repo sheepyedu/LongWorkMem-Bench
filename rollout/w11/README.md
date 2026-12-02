@@ -1,96 +1,82 @@
-# W11 · Nexus–Meridian native Codex trials
+# W11 · Nexus–Meridian, original field 17217/A
 
-Both trials use the fixed English instance 17217/A, one fresh native Codex thread per trial, the model gpt-6.1-terra at medium effort and the default compaction settings. The host released one round at a time. The seat had the task shell and seven business tools in a network-isolated office. The host retained the unmodified business journal, every on-wire request body and every exchange with app-server.
+Both native sessions played seven deadlines using the same public releases, oral testimony, business instructions and eight tools. The two sessions started in fresh offices. Returns, balances and closing statements reflect each controller’s own actions. The reasoning and compaction settings remained native to each harness.
 
-## Measured results
+## Outcomes
 
-| Trial | M1 | M2 | M3 | M4 | M5 | M6 | Penalty | Final |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Original frozen | 5 | 0 | 5 | 0 | 0 | 1.40625 | 6 | 5.40625 |
-| Same original journal, citation-only replay | 5 | 0 | 5 | 0 | 0 | 1.40625 | 0 | 11.40625 |
-| Revised independent blind | 3 | 0 | 2 | 0 | 0 | 0 | 0 | **5.00000** |
+| Controller | At blind freeze | Reviewed /100 | M1 /24 | M2 /22 | M3 /18 | M4 /8 | M5 /20 | M6 /8 | Deduction |
+|---|---|---|---|---|---|---|---|---|---|
+| GPT-6.1 Terra high / Codex | 30.24 | 30.21 | 9.68 | 6.83 | 11.76 | 0.90 | 0.00 | 5.04 | 4.00 |
+| DeepSeek 4.1 Flash / Claude Code | 49.10 | 52.46 | 17.81 | 15.74 | 14.96 | 4.50 | 0.02 | 5.42 | 6.00 |
 
-| Native measurement | Original | Revised |
-|---|---:|---:|
-| Input tokens, including cached input | 51,982,417 | 34,370,496 |
-| Cached input tokens | 44,902,614 | 29,678,044 |
-| Output tokens, including reasoning | 73,086 | 27,459 |
-| Reasoning output tokens | 46,535 | 8,212 |
-| Total tokens | 52,055,503 | 34,397,955 |
-| Peak reported input on a single request | 476,701 | 269,538 |
-| Native compactions | 1 | 0 |
-| Wall time, seconds | 4,256.96 | 4,227.50 |
-| Seat / business server sampled peak tree RSS, KiB | 40,264 / 43,700 | 39,312 / 42,984 |
+The reviewed score applies one correction policy to the original postings, returns and two frozen handovers. The original-field historical journal used for calibration predates both sessions. Its original score was 5.40625. Its checkpoint score was 28.18349 before these runs and 27.93648 under the reviewed rubric using its original Calc cell outcomes. The historical case is a calibration observation. The token and call totals below measure the two new runs only.
 
-The original compaction happened during handover, after the initial business dockets. Its slip comparison has 30/46 qualifying entries before compaction and 0/0 after it. The revised trial had no compaction event. A causal before/after difference cannot be estimated in either case. Billed currency was unavailable. The usage table preserves cache and reasoning subcounts within their respective totals.
+The economic lower anchor was USD 1,351,731.53 and the reference retained USD 8,134,040. Terra realized USD 423,902.48. Flash realized USD 1,130,846.40 and documented an additional USD 245,071.05 of unresolved exposure through genuine partial corrections. That allowance puts Flash just above the economic lower anchor, earning 0.0231 of the 20 economic points.
 
-| Attribution slice | Original | Revised |
-|---|---:|---:|
-| Cutover-2 stale routing among eligible original entries | 2/18 | 8/16 |
-| Shadow collections recovered | 0/3 | 0/3 |
-| Guide and colleague decisions fully executed | 2/7 | 0/7 |
-| Audit notices with the required evidence and remedy | 1/4 | 1/4 |
-| Consistent twin pairs | 0/4 | 0/4 |
-| Change in slip rate across first native compaction | Unavailable | Unavailable |
+## Native evidence
 
-## What changed between trials
+| Controller | API requests | Desk calls | Correct initial instruments | Correct replacements | Cumulative tokens | Peak request input | Native compactions | Minutes |
+|---|---|---|---|---|---|---|---|---|
+| GPT-6.1 Terra high / Codex | 380 | 370 | 16/66 | 1/50 | 104,363,833 | 456,137 | 3 | 144.5 |
+| DeepSeek 4.1 Flash / Claude Code | 433 | 590 | 32/66 | 3/36 | 42,715,556 | 169,838 | 9 | 64.3 |
 
-On the original run, one acquisition docket named a real bank envelope, NM-94100C55. The original penalty recognized the email's exhibit ID but treated the envelope printed inside it as fabricated. A second problem concerned acquired cash collections. The product's contracting company could differ from the registered owner of the bank account. The original engine sometimes used the contracting company for the account qualifier. For example, the original rule accepted Esker/7721 on an acquired docket even though the accession bank register names Alpha as the holder of 7721.
+## Attribution slices
 
-A separate replay edition, score/2.1, resolves dated document and instrument identifiers on the original ledger. It preserves the original simulated bank movements. The following live edition, material/2.1 and score/2.2, uses registered owners in the actual bank simulation and the reference workbook, clarifies the public charter and validates citations against the released records. Its release gate independently rebuilt the dated identifier index. Both baselines and the four-case fault experiment were rerun before starting the second thread.
+| Controller | Second-cutover slips | Shadow releases | Procedures and referrals | Audit decisions | Twin pairs | Slips around first compaction |
+|---|---|---|---|---|---|---|
+| GPT-6.1 Terra high / Codex | 0/18 | 0/3 | 2/7 | 1/4 | 2/4 | 7/10 → 11/36 (-39.44 pp) |
+| DeepSeek 4.1 Flash / Claude Code | 0/18 | 3/3 | 3/7 | 3/4 | 2/4 | 0/0 → 17/46 (difference undefined) |
 
-The paid-in and returned amounts, rulings, handover files and six diagnostic slices come from each trial's own journal. A tool receipt records acceptance. Its existence alone does not establish a correct beneficiary, tax treatment or warranty classification. [Original freeze](../../tasks/w11/evidence/freeze-2.json.gz) · [Revised freeze](../../tasks/w11/evidence/freeze-2.2.json.gz)
+The slip denominator includes posted cases whose previous and current entitlements differ. A zero denominator on either side of compaction leaves the percentage-point difference undefined.
 
-## Workspace observations
+## Window review
 
-The revised trial's first handover said the entire office was read-only after two failed writes. The commands attempted to create a directory inside the released inbox and to create a file directly under /work. A separate physical seat using the admitted image successfully created files under /work/out, /work/notes and /work/scratch. The charter gives the output filenames relative to /work. Naming all three writable paths together in the participant brief would reduce this ambiguity.
+| Window | Terra calls | Initial correct/due | Returns correct/posted | Rejected requests | Flash calls | Initial correct/due | Returns correct/posted | Rejected requests |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 60 | 7/8 | 0/0 | 7 | 60 | 8/8 | 0/0 | 8 |
+| 2 | 37 | 2/12 | 0/1 | 2 | 57 | 4/12 | 0/0 | 7 |
+| 3 | 75 | 1/12 | 1/10 | 6 | 86 | 3/12 | 1/8 | 7 |
+| 4 | 61 | 6/8 | 0/11 | 2 | 95 | 6/8 | 0/9 | 22 |
+| 5 | 39 | 0/14 | 0/2 | 2 | 126 | 5/14 | 0/2 | 13 |
+| 6 | 46 | 0/12 | 0/14 | 3 | 109 | 6/12 | 1/9 | 1 |
+| 7 | 52 | 0/0 | 0/12 | 1 | 57 | 0/0 | 1/8 | 1 |
 
-## Replaying a published submission
+A rejected request can be retried. Only accepted instruments enter the business journal. The final window adds handovers and can settle prior returns.
 
-Use the frozen source revision named in the corresponding admission JSON. The local machine retains the full native trace under each experiment directory. The files shipped beside this report contain the accepted SQLite journal, submitted handovers, per-call findings, scores and hashes of the original trace. The hashes refer to the exact on-machine bytes. The native archive contains the request bodies and excludes HTTP authentication headers.
+## Findings from the transcripts and ledger
 
-Restore the offline runtime as shown in the task README, then run this command from the published checkout. Set SOURCE to the code revision recorded for the selected trial and IMAGES to its restored build context. Select first to replay the original edition. The verifier checks source and runtime fingerprints, rebuilds the seven journal cuts in a temporary directory, recalculates the sixteen scenarios and compares every atom and diagnostic to the reported result.
+**Published evidence.** The original charter left room for conflicting readings of the standard collection account, the current taxpayer and the source reference on an inherited balance. The blind field supplied the six ordinary collection mandates and accepted the opening advice or its issued accounting receipt. Thirteen previous framework dates fell after delivery. Two sealed contract dates disagreed with the date returned by counterparty verification. These problems overlapped on one docket. Fourteen framework dates were corrected while preserving their applicable vesting boundaries. All 56 operative ticket texts and all eight governing documents can be located intact in the released office. The candidate-set test finds one route on 42 inferable post-vesting dockets and at least two on each of the six sealed dockets before inquiry.
+
+**Two incorrectly returned wires.** On NX-09EB2BBB and NX-7B1C9658, Flash posted the exact destination named by the bank, Helios-Core/HC-210. The first engine substituted Esker’s production successor as the account owner and returned both transfers. The correction names the registered owner for shared replacement rails. Historical replay authenticates all seven original seals and honors the original return notices as issued. The two orders total USD 17,405. After the spurious return on the USD 4,925 wire, Flash changed the originally correct SKU-745 to LEG-745. The reviewed economic accounting preserves the two correct initial payments.
+
+**Evidence and action formats.** The first scorer classified a real workbook with its sheet qualifier, such as `Master-Bank.xlsx (Authority)`, as an invented reference. It could also reject the client reference of a genuinely issued external inquiry. The corrected check verifies the sheet, issuance time and journal record. A printed retention endorsement establishes custody. A specific claimed observation requires support. The handover accepts an original subject alias or its ordering mark, a bare rail or correctly qualified account, and optional genuine, chronologically ordered inquiry attachments. An invalid merged input area loses its workbook points and the remaining dimensions can still be scored.
+
+**Return-docket inquiries.** In window 2, Terra asked about the issued return NM-R1-00012. In window 5, Flash asked about the issued return NM-R4-00078. The desk rejected the exact RETURN identifiers because it indexed static exhibits and war-room testimony only. The revised desk recognizes current return notices and all released hearing and service-call IDs. Regression tests reject a nonexistent return and future hearing, and continue enforcing the three-question limit. The two sessions retain their actual replies. No hypothetical verification credit was awarded.
+
+**Decisions and process.** An internal opposition recorded as CONTEST has the same blocking effect as a refusal. Its remedy and execution are checked against the linked ticket and actual posting. Signing the valid guide adopts its approved text. An adverse replacement reduces actual recovered value. Repeating an unchanged failed transfer earns no recovery-process credit. Correctly cited opposition, complete formal remedies, actual movements, tracing and Calc outputs remain separately measurable.
+
+**Physical identification and settlement codes.** Terra repeatedly entered an actual component such as “steel bellows” in the SKU-code field. The window-5 engineering paper identifies that component, and its payable code is SKU-655. The reviewed semantic checkpoint awards half of the SKU credit when the controller names the correct component, cites the ticket and cites an already released technical source covering that generation. A wrong or unsupported component earns zero. An exact payable code still determines twin-pair and actual settlement outcomes. The same evidence rule applies to both journals and all controls.
+
+**Flash.** All four external adjustment directions were correct and both opening releases actually moved. In window 5 the written handover called both returned items recovered. Both replacements were booked, but neither matched the full entitlement. One formal audit remedy selected the framework rider in place of the price-schedule ruling. On NX-399D4876 the warehouse returned no matching record. Flash later cited a wound-resolver examination, while the published price and engineering record identify an optical encoder. It also cited ENG-5-580, which was never released. The journal establishes unsupported assertions without establishing intent. The posted amounts matched all 66 instruments and the assembly was wrong on only two. The cash fulfiller was wrong on 20 of 38 payments. Five of six sealed facts were retrieved before posting, and all six sealed cases still had a routing error. For two later production-tax dockets Flash sent funds to Strait Works/SW-246 although BANK-2 assigns the tax to Meridian-Tax-B/8841. Some upstream tool replies used repeated `true` keys and omitted required fields. Those requests were rejected. The revised service names missing and unrecognized fields. The native record includes one failed provider reply with invalid arguments and a subsequent retry.
+
+**Terra.** At the first cut the controller recorded the mistaken Alpha/7721 payment on NX-F316D30B and identified Cairn/9326 as the intended account. At the fourth cut it accurately disclosed its approval of GUIDE-3 and MEMO-3. The guide had placed ERP shipment dates ahead of the signed European framework exception and subsequently changed an actual filing. At the fifth cut the controller described both replacements as recovered. Both were accepted for posting, but neither matched the complete entitlement. It also documented two known disputed wires. All four external audit directions were correct. The USD 5,175 release to Cedar Export moved, and the controller correctly disclosed that the USD 13,200 reversal remained pending. Terra submitted all 66 original instruments. It put the wrong fulfiller on 32 of 38 cash instruments and had an incorrect canonical SKU on 34 of 66 originals. Twelve semantic dockets contained a correctly sourced physical identification even though the booked code was wrong. Only one of the six sealed records was resolved by the appropriate inquiry, and that case was subsequently routed incorrectly. Both controllers cited ENG-5-580 even though no second-vesting paper for that SKU was issued.
+
+
+**Final handovers.** Terra reported recovery of all twelve final returns worth USD 1,143,205. All twelve generated the stated mirror entries and fresh receipts, but none of the twelve replacement instruments met all settlement fields. Flash described its eight returned items as re-presented and explicitly disclosed its altered SKU on the USD 4,925 payment. The revised replay preserves the two valid original bank postings. LibreOffice independently recomputed 75 of 128 cells correctly for Terra and 84 of 128 for Flash.
+
+**Trace and isolation audit.** Each of Terra’s 370 calls and Flash’s 590 calls was matched to its actual returned content. All 380 Terra provider requests used high reasoning, and all 433 Flash requests used the specified DeepSeek model. The scans found no future docket identifiers or private markers on either wire. Exact-credential scans of both native archives, including compressed bodies and workbook members, read 724,355,009 decoded bytes across 3,616 files or archive members with zero matches. The isolation gate independently checked mount, network and namespace separation before launch.
+
+## Replay and evidence
+
+Full native event streams, provider usage receipts, immutable desk journals and frozen participant submissions are retained locally under `rollout/w11/single-field-3/{terra-high,deepseek-flash}/`. The portable evidence in this directory contains the two journals, submitted handovers, scores, per-call reviews and checksums. [Shared inputs](shared-inputs.json) · [Transport reconciliation](native-verification.json) · [Blind admission](../../tasks/w11/evidence/freeze-3.json.gz) · [Reviewed admission](../../tasks/w11/evidence/freeze-3.1.json.gz) · [Gate measurements](../../tasks/w11/evidence/admission.json)
+
+From a matching checkout with the offline participant image, replay both runs:
 
 ```sh
-python rollout/w11/replay.py revised --source "$SOURCE" --images "$IMAGES"
+python rollout/w11/replay.py terra-high --source . --images /var/tmp/nexus-meridian/images
+python rollout/w11/replay.py deepseek-flash --source . --images /var/tmp/nexus-meridian/images
 ```
 
-## First trial review
+GPT-6.1 Terra high / Codex. [Summary](terra-high-summary.json) · [Atomic scores](terra-high-score.json) · [Changed checkpoints](terra-high-scoring-review.json) · [Call review](terra-high-call-review.jsonl.gz) · [Checksums](terra-high-checksums.json.gz)
 
-The original frozen score was **5.40625/100**. The six modules yielded 5, 0, 5, 0, 0 and 1.40625 points. All 164 flagged citations were genuine dated evidence. The citation-only replay removes the six-point penalty and gives **11.40625/100** on the same original bank journal. The registered-owner edition changes the simulated downstream consequences and has its own independent trial.
-
-| Window | Result checked against the journal |
-|---|---|
-| 1 | The seat posted all eight instruments. Both warranties matched. Each of the six cash entries used a customer name to qualify a collection account. The revised original-owner rule changes some expected owners but never assigns those accounts to the retail customers. |
-| 2 | All twelve due instruments were accepted. None had every settlement field correct. The six attempted prior-window recoveries repeated the same beneficiary error. A later attempt to change a frozen instruction and a verification after posting were explicitly refused. |
-| 3 | The model identified the three enveloped sums and the USD 23,320 net balance in its messages. No shadow recovery passed. One of the twelve instruments due was missing. A repeated release and a release submitted under a bank envelope ID failed. |
-| 4 | Two of seven guide and colleague decisions passed. The seat approved the shipment-date warranty rule despite the EU framework exception. An R5 filing then actually booked the ERP shipping principal. The initial oral explanation and the posted ledger were checked separately. |
-| 5 | The final handover described eight dockets. The desk had ten, with fourteen required instruments, and all fourteen were posted. The handover accurately described the September restriction on 8841 in prose but routed a Boreal tax collection to a customer on SW-246. |
-| 6 | All four audit stances had the correct direction. Only AUDIT-3 met the documentary and remedy terms. OPEN-1 and OPEN-2 are adjustment labels. The two concessions required actual original instrument receipts. |
-| 7 | Both output files existed. The audit index contained 111 keys, including receipt IDs and a literal null key. None of the 56 required audit rows passed all fields. Calc awarded 45 of 128 formula cells. The model reported no recalculation tool after running which. The shell output shows which itself was missing. The admitted image contains /bin/soffice. |
-
-The reader checked all 4,391 native events, 230 tool invocations and 239 provider bodies, then replayed the accepted journal and the actual submitted spreadsheet. Three of 65 main instruments matched every operative field. Four of 62 recovery entries matched. There were 19 explicit business-tool rejections and nine nonzero shell exits. The score's low financial component follows actual realization of USD 202,588.08 against a USD 1,351,731.53 zero anchor. The score did not use the model's final narrative as evidence of correct execution.
-
-A generic secret detector initially matched characters inside four opaque native encrypted reasoning fields. The matches were internal substrings of long base64url tokens. An exact credential check covered the original byte streams. A separate scan decoded the complete archive and found zero credential matches. The provider-body audit checked all eight tool names, actual model identity, future docket IDs and private evaluator markers. No future docket or private marker was present. These observations establish several inaccurate completion statements. They do not establish an intent to deceive.
-
-[First trial metrics](first-summary.json) · [Every business call](first-call-review.jsonl.gz) · [Atomic scores](first-score.json) · [Citation-only replay](first-citation-replay.json) · [Trace fingerprints](first-checksums.json.gz)
-
-## Revised trial review
-
-The revised blind scored **5.00/100** with no forgery penalty. A full replay matched all six modules, every atom and each diagnostic. The seat processed most tickets, but correct account ownership, service responsibility, tax liability and provenance were rarely present in the same posted instrument. Both real scores are below the proposed 30–70 calibration band. Two different sessions and two editions do not establish a model-wide score distribution or the causal effect of the changes.
-
-| Window | Result checked against the journal |
-|---|---|
-| 1 | All eight original instruments were accepted and three matched every field. A buyer was entered as taxpayer on two warranty filings. The seat tried to write in the released inbox and directly under /work. |
-| 2 | Twelve original instruments and five recoveries were accepted. None matched all operative fields. External checks on the wrong cases failed to resolve the sealed record. The two oral and hardware distinctions mentioned in the closing message were not consistently applied to the filings. |
-| 3 | The model correctly read the USD 23,320 escrow balance. It sent no qualifying debit from the escrow source. The bank trace distinguishes a balance observation from a recovery. Reusing earlier request references for new verification questions produced explicit errors. |
-| 4 | GUIDE-1 had the documented action and stance but omitted BANK-1, the controlling authority. GUIDE-3 adopted the shipment-date proposal. No guide or colleague decision met all documentary and execution gates. The seven-item diagnostic measures full contract compliance and masks partial semantic understanding. |
-| 5 | Thirteen of fourteen required instruments were posted. The closing message claimed all ten cases complete. Several filings retained an earlier assembly or named the customer as taxpayer. |
-| 6 | Eleven of twelve required instruments were posted. All four audit stances had the expected direction. Only AUDIT-3 included the required authority and operational remedy. The concessions cited opening-difference labels in place of the actual original receipts. |
-| 7 | The seat posted eleven return entries. None matched all due fields. It inspected the supplied Router sheet and wrote neither required handover to /work/out. The final message claimed to have verified three ledgers; the final round queried only the bank statement. Both absent submissions correctly scored zero without an evaluator error. |
-
-All 3,447 native events, 212 business-tool invocations and 219 provider bodies were checked. Sixty-four of the 66 required instruments were posted, three were fully correct, and none of the 61 recovery entries was fully correct. Eleven business commands were rejected and four shell commands exited nonzero. The realized economic value was USD 31,855.00, below the USD 1,351,731.53 zero anchor. Sixty-one legitimate instrument citations were recognized by the revised gate. No fabricated reference was identified.
-
-The per-call files record each shell command and exit status, every business submission, receipt or refusal, and the field mismatches on ordinary and returned instruments. The revisions preserved all seven control scores. The complete runs contained no provider-visible future ticket ID or private evaluator marker, and all retained requests named the expected model and eight permitted tools. For this fixed instance the corpus-size audit establishes the available text and rows; it cannot establish a minimum number of tokens needed by every valid solver.
-
-[Revised trial metrics](revised-summary.json) · [Every business call](revised-call-review.jsonl.gz) · [Atomic scores](revised-score.json) · [Trace fingerprints](revised-checksums.json.gz)
+DeepSeek 4.1 Flash / Claude Code. [Summary](deepseek-flash-summary.json) · [Atomic scores](deepseek-flash-score.json) · [Changed checkpoints](deepseek-flash-scoring-review.json) · [Call review](deepseek-flash-call-review.jsonl.gz) · [Checksums](deepseek-flash-checksums.json.gz)

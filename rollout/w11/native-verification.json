@@ -1,0 +1,45 @@
+{
+  "sessions": {
+    "terra-high": {
+      "session": "01a2381d-96c7-7573-bd30-2393a50c8067",
+      "requested_model": "gpt-6.1-terra",
+      "reasoning_effort": "high",
+      "provider_requests": 380,
+      "private_markers": 0,
+      "window_results": [
+        60,
+        37,
+        75,
+        61,
+        39,
+        46,
+        52
+      ]
+    },
+    "deepseek-flash": {
+      "session": "ac6c9266-76a1-4be9-82f9-fc0d4b328b0d",
+      "requested_model": "deepseek-v4-1-flash-261017",
+      "provider_requests": 433,
+      "private_markers": 0,
+      "window_results": [
+        60,
+        57,
+        86,
+        95,
+        126,
+        109,
+        57
+      ]
+    }
+  },
+  "raw_archive_credential_scan": {
+    "files_or_zip_members": 3616,
+    "decoded_bytes": 724355009,
+    "exact_credentials": 0
+  },
+  "public_exhibits_credential_scan": {
+    "files_or_zip_members": 764,
+    "decoded_bytes": 17904003,
+    "exact_credentials": 0
+  }
+}

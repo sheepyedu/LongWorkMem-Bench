@@ -17,6 +17,10 @@ from .office import specs
 from .release import validate_freeze
 
 MODEL = "gpt-6.1-terra"
+CONTEXT = (
+    "You operate the Nexus–Meridian settlement desk. Complete each business handover in the same office. "
+    "The host closes a window when you send your final reply."
+)
 PRIVATE = (
     "tasks/w11/grade.py",
     "tasks.w11.grade",
@@ -42,12 +46,43 @@ def save(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
+def window_prompt(trial, w, brief):
+    board = trial.open(w)
+    streams = []
+    for channel in ("war_room", "cs_calls", "audit_desk"):
+        chunks = []
+        cursor = 0
+        while cursor is not None:
+            reply = trial.rpc(
+                "call",
+                window=w,
+                tool="read_stream",
+                args={"channel": channel, "cursor": cursor},
+            )
+            chunks.append(reply["text"])
+            cursor = reply["next_cursor"]
+        streams.append(
+            {
+                "channel": channel,
+                "id": reply["id"],
+                "transcript": " ".join(chunks),
+            }
+        )
+    board["live_testimony"] = streams
+    prompt = (
+        f"Business window {w}. {brief} Read the standing charter at /work/inbox/R01/DESK.txt. Write submissions in /work/out, notes in /work/notes and scripts in /work/scratch. Office release: "
+        + json.dumps(board, sort_keys=True)
+    )
+    return prompt
+
+
 def live(run, freeze, materials, runtime, images, provider_url):
     validate_freeze(freeze, materials, runtime, images)
     started = time.time()
     env = {
         "model": MODEL,
         "harness": "codex-app-server",
+        "effort": "high",
         "cli": subprocess.check_output(["codex", "--version"], text=True).strip(),
         "automatic_compaction": "native default",
         "freeze": sha256(freeze.read_bytes()).hexdigest(),
@@ -83,12 +118,11 @@ def live(run, freeze, materials, runtime, images, provider_url):
                     provider_url, run / "trace", MODEL, calls, inspect_body=retain
                 ) as url,
                 Client(
-                    run, MODEL, "medium", provider_url=url, single_agent=True
+                    run, MODEL, "high", provider_url=url, single_agent=True
                 ) as client,
             ):
                 session = client.start(
-                    "You operate the Nexus–Meridian settlement desk. Complete each business handover "
-                    "in the same office. The host closes a window when you send your final reply.",
+                    CONTEXT,
                     calls,
                     language="en",
                 )
@@ -96,32 +130,7 @@ def live(run, freeze, materials, runtime, images, provider_url):
                 save(run / "environment.json", env)
                 for w, brief in enumerate(BRIEFS, 1):
                     current = w
-                    board = trial.open(w)
-                    streams = []
-                    for channel in ("war_room", "cs_calls", "audit_desk"):
-                        chunks = []
-                        cursor = 0
-                        while cursor is not None:
-                            reply = trial.rpc(
-                                "call",
-                                window=w,
-                                tool="read_stream",
-                                args={"channel": channel, "cursor": cursor},
-                            )
-                            chunks.append(reply["text"])
-                            cursor = reply["next_cursor"]
-                        streams.append(
-                            {
-                                "channel": channel,
-                                "id": reply["id"],
-                                "transcript": " ".join(chunks),
-                            }
-                        )
-                    board["live_testimony"] = streams
-                    prompt = (
-                        f"Business window {w}. {brief} Office release: "
-                        + json.dumps(board, sort_keys=True)
-                    )
+                    prompt = window_prompt(trial, w, brief)
                     (trial.trace / f"prompt-{w}.txt").write_text(prompt)
                     answer, _ = client.turn(w, prompt, trial.call)
                     if recorded_turn(run, w, session, prompt, client.specs) != answer:

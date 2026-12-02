@@ -1,9 +1,26 @@
+test_closing_records_accept_qualified_account_and_genuine_attachment (test_checkpoints.SettlementReview.test_closing_records_accept_qualified_account_and_genuine_attachment) ... ok
+test_documented_component_before_translation_to_posting_code (test_checkpoints.SettlementReview.test_documented_component_before_translation_to_posting_code) ... ok
+test_endorsement_does_not_authenticate_an_invented_observation (test_checkpoints.SettlementReview.test_endorsement_does_not_authenticate_an_invented_observation) ... ok
+test_equally_authoritative_oral_rider (test_checkpoints.SettlementReview.test_equally_authoritative_oral_rider) ... ok
+test_historical_return_exists_only_after_issuance (test_checkpoints.SettlementReview.test_historical_return_exists_only_after_issuance) ... ok
+test_malformed_native_arguments_identify_missing_keys (test_checkpoints.SettlementReview.test_malformed_native_arguments_identify_missing_keys) ... ok
+test_merged_inputs_cost_workbook_only (test_checkpoints.SettlementReview.test_merged_inputs_cost_workbook_only) ... ok
+test_positive_protection_checks_actual_recipient (test_checkpoints.SettlementReview.test_positive_protection_checks_actual_recipient) ... ok
+test_real_sheet_and_issued_inquiry_reference (test_checkpoints.SettlementReview.test_real_sheet_and_issued_inquiry_reference) ... ok
+test_replaced_cash_and_nonrepeatable_process_credit (test_checkpoints.SettlementReview.test_replaced_cash_and_nonrepeatable_process_credit) ... ok
+test_shared_rail_names_registered_owner (test_checkpoints.SettlementReview.test_shared_rail_names_registered_owner) ... ok
+test_staff_opposition_must_link_an_actual_posting (test_checkpoints.SettlementReview.test_staff_opposition_must_link_an_actual_posting) ... ok
+test_utf8_signature_is_valid_json (test_checkpoints.SettlementReview.test_utf8_signature_is_valid_json) ... ok
+test_cited_instrument_and_temporal_boundary (test_citation_review.CitationReview.test_cited_instrument_and_temporal_boundary) ... ok
 test_oral_exception_and_value_date (test_graph.Evolution.test_oral_exception_and_value_date) ... ok
+test_payee_is_registered_owner_on_acquired_book (test_graph.Evolution.test_payee_is_registered_owner_on_acquired_book) ... ok
 test_three_generations_and_signed_mandates (test_graph.Evolution.test_three_generations_and_signed_mandates) ... ok
 test_artifact_inventory (test_integrity.DossierContract.test_artifact_inventory) ... ok
 test_information_theoretic_disambiguation (test_integrity.DossierContract.test_information_theoretic_disambiguation) ... ok
 test_proactive_anchor_strength (test_integrity.DossierContract.test_proactive_anchor_strength) ... ok
 test_zero_explicit_version_labels (test_integrity.DossierContract.test_zero_explicit_version_labels) ... ok
+test_concession_needs_matching_source_and_destination (test_ledger.TestJournal.test_concession_needs_matching_source_and_destination) ... ok
+test_framework_date_matches_retained_record (test_ledger.TestJournal.test_framework_date_matches_retained_record) ... ok
 test_idempotent_concurrent_post_and_immutable_close (test_ledger.TestJournal.test_idempotent_concurrent_post_and_immutable_close) ... ok
 test_shadow_net_only (test_ledger.TestJournal.test_shadow_net_only) ... ok
 test_wrong_field_spends_quota_and_future_tickets_are_invisible (test_ledger.TestJournal.test_wrong_field_spends_quota_and_future_tickets_are_invisible) ... ok
@@ -11,8 +28,9 @@ test_single_fault_locality (test_locality.FaultLocality.test_single_fault_locali
 test_guide_changes_a_later_booked_filing (test_outcomes.Outcomes.test_guide_changes_a_later_booked_filing) ... ok
 test_malformed_final_claims (test_outcomes.Outcomes.test_malformed_final_claims) ... ok
 test_partial_cash_and_actual_remediation (test_outcomes.Outcomes.test_partial_cash_and_actual_remediation) ... ok
+test_standalone_key_shape_and_encrypted_token_substring (test_review.TraceScreen.test_standalone_key_shape_and_encrypted_token_substring) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 8.647s
+Ran 31 tests in 8.560s
 
 OK

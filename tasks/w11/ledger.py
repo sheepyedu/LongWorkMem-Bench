@@ -77,12 +77,20 @@ def canonical(obj):
 
 
 def validate(tool, args):
-    if (
-        tool not in FIELDS_BY_TOOL
-        or not isinstance(args, dict)
-        or set(args) != set(FIELDS_BY_TOOL[tool])
-    ):
-        raise ValueError("Request does not match the tool contract")
+    if tool not in FIELDS_BY_TOOL or not isinstance(args, dict):
+        raise ValueError("Expected a registered tool and an argument object")
+    expected = set(FIELDS_BY_TOOL[tool])
+    missing = sorted(expected.difference(args))
+    extra = sorted(set(args).difference(expected))
+    if missing or extra:
+        details = []
+        if missing:
+            details.append("missing fields " + ", ".join(missing))
+        if extra:
+            details.append("unrecognized fields " + ", ".join(extra))
+        raise ValueError(
+            "Request does not match the tool contract (" + " / ".join(details) + ")"
+        )
     for key, value in args.items():
         if key in ("amount_usd", "cursor"):
             if (
@@ -270,11 +278,18 @@ def post(c, window, seq, tool, args):
         raise ValueError("Ticket is not on this desk")
     if tool == ASK:
         from .dossier import plan
+        from .stream import CHANNELS, label as oral_label
 
         visible = {e.label for e in plan() if e.window <= window}
-        visible.update(f"WAR-{i:02}" for i in range(1, window + 1))
+        visible.update(
+            oral_label(i, channel) for i in range(1, window + 1) for channel in CHANNELS
+        )
+        if item.startswith("RETURN-"):
+            visible.update(consequences(records(c), window))
         if item not in visible:
-            raise ValueError("Unknown current ticket or released rule")
+            raise ValueError(
+                "Use one released docket or rule identifier, exactly as printed, without an explanation in this field."
+            )
     if tool in (VERIFY, ASK):
         if c.execute(
             "SELECT 1 FROM journal WHERE window=? AND tool IN (?,?,?)",
@@ -376,8 +391,27 @@ def post(c, window, seq, tool, args):
                         "original_receipt"
                     ),
                 }
-                log_move(c, seq, window, ("bank", "tax")[i], movement)
-                result["posted_adjustment"] = movement
+                # The acquired advice and the receipt for its matched instrument
+                # both identify the source. Acknowledging a claim alone moves no cash.
+                sources = {movement["opening"].casefold()} | {
+                    row["result"]["receipt"].casefold()
+                    for row in records(c)
+                    if row["item"] == opening.key and row["tool"] in (PAY, FILE)
+                }
+                target = ("Helios-Core/HC-210", "Cedar Export")[i]
+                if (
+                    str(movement["original_receipt"]).strip().casefold() in sources
+                    and str(movement["applied_to"]).strip().casefold()
+                    == target.casefold()
+                ):
+                    movement["applied_to"] = target
+                    log_move(c, seq, window, ("bank", "tax")[i], movement)
+                    result["posted_adjustment"] = movement
+                else:
+                    result["pending_adjustment"] = (
+                        "The source receipt or release destination did not match the mandate. Suspense remains open."
+                    )
+
             log_move(c, seq, window, "tax", record)
     return item, result
 

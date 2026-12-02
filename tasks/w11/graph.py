@@ -183,6 +183,9 @@ def origin(code):
 
 
 def account_owner(account, era):
+    collection_owners = {"HC-210": "Helios-Core", "SW-246": "Strait Works"}
+    if account in collection_owners:
+        return collection_owners[account]
     if account in ACCOUNT_MOVES:
         return ACCOUNT_MOVES[account][era]
     return COMPANIES[6 + ACCOUNTS.index(account) - 4]
@@ -276,7 +279,7 @@ def route(order, product, era):
         )
     payee = (
         account_owner(bank, era)
-        if bank in ACCOUNTS
+        if bank in ACCOUNTS or bank in ("SW-246", "HC-210")
         else (split.service if bank.startswith("RC-") else split.treasury)
     )
     source = "clearing"

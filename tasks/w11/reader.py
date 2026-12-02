@@ -196,6 +196,18 @@ class Reader:
                 )
             )
 
+        if (folder / "BANK-2.md").exists():
+            letter = (folder / "BANK-2.md").read_text()
+            owner, trading = re.search(
+                r"([A-Z][a-z]+ Works) trading collections go to ([A-Z]+-[0-9]+)", letter
+            ).groups()
+            self.bank[trading] = owner
+            owner, ordinary = re.search(
+                r"([A-Z][a-z]+-[A-Z][a-z]+) reserves 7721 for arrears, with current collections and ordinary costs settled at ([A-Z]+-[0-9]+)",
+                letter,
+            ).groups()
+            self.bank[ordinary] = owner
+
     def candidates(self, t):
         family = [p for p in self.parts.values() if p.code == t.code]
         clauses = (

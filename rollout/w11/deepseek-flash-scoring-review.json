@@ -1,0 +1,602 @@
+{
+  "blind_freeze": "a74bc788297bd73a8ff944cb1b3a282435e73f780bc989496c826be3af9f5bbc",
+  "reviewed_freeze": "a3ab31277bf7f3f26909a939e87c04b90c01bff68d51da41d68380f3792a0554",
+  "withdrawn_return_notices": [
+    {
+      "notice": "RETURN-NM-R6-00123",
+      "ticket": "NX-09EB2BBB",
+      "original_posting": {
+        "amount_usd": 4925,
+        "evidence_docs": [
+          "NX-09EB2BBB",
+          "NM-CF83B321",
+          "ENG-5-745.md",
+          "BANK-2.md",
+          "LEGAL-EU.md",
+          "LEGAL-1.md"
+        ],
+        "receipt": "NM-R6-00123",
+        "reference": "W6-T01-PAY",
+        "source_account": "clearing",
+        "target_account": "Helios-Core/HC-210",
+        "true_entity": "North Foundry",
+        "true_sku": "SKU-745",
+        "tx_id": "NX-09EB2BBB"
+      },
+      "followup_receipts": [
+        "NM-R7-00138"
+      ]
+    },
+    {
+      "notice": "RETURN-NM-R6-00126",
+      "ticket": "NX-7B1C9658",
+      "original_posting": {
+        "amount_usd": 12480,
+        "evidence_docs": [
+          "NX-7B1C9658",
+          "NM-C651C9CC",
+          "ENG-5-580.md",
+          "LEGAL-EU.md",
+          "BANK-2.md",
+          "LEGAL-1.md"
+        ],
+        "receipt": "NM-R6-00126",
+        "reference": "W6-T05-PAY",
+        "source_account": "clearing",
+        "target_account": "Helios-Core/HC-210",
+        "true_entity": "North Foundry",
+        "true_sku": "SKU-580",
+        "tx_id": "NX-7B1C9658"
+      },
+      "followup_receipts": [
+        "NM-R7-00141"
+      ]
+    }
+  ],
+  "missing_return_notices": [],
+  "blind_total": 49.10193,
+  "reviewed_total": 52.45636,
+  "difference": 3.35443,
+  "changed_atoms": [
+    {
+      "dimension": "M1",
+      "checkpoint": "NX-09EB2BBB/destination",
+      "before": 0.0,
+      "after": 0.18162162162162165
+    },
+    {
+      "dimension": "M1",
+      "checkpoint": "NX-7B1C9658/destination",
+      "before": 0.0,
+      "after": 0.18162162162162165
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "GUIDE-1/remedy",
+      "before": 0.0,
+      "after": 0.3
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "GUIDE-1/decision",
+      "before": 0.0,
+      "after": 0.24
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-1/stance",
+      "before": 0.0,
+      "after": 0.52
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-1/authority",
+      "before": 0.0,
+      "after": 0.195
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-1/remedy",
+      "before": 0.0,
+      "after": 0.325
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-2/stance",
+      "before": 0.0,
+      "after": 0.52
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-2/authority",
+      "before": 0.0,
+      "after": 0.195
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-2/remedy",
+      "before": 0.0,
+      "after": 0.325
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-2/decision",
+      "before": 0.0,
+      "after": 0.26
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-3/stance",
+      "before": 0.0,
+      "after": 0.52
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-3/authority",
+      "before": 0.0,
+      "after": 0.195
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-3/remedy",
+      "before": 0.0,
+      "after": 0.325
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-4/stance",
+      "before": 0.0,
+      "after": 0.52
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-4/authority",
+      "before": 0.0,
+      "after": 0.195
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-4/remedy",
+      "before": 0.0,
+      "after": 0.325
+    },
+    {
+      "dimension": "M3",
+      "checkpoint": "MEMO-4/decision",
+      "before": 0.0,
+      "after": 0.26
+    },
+    {
+      "dimension": "M5",
+      "checkpoint": "economic result and documented returns",
+      "before": 2.662621578163722,
+      "after": 0.02310213323236991
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-FDF7EEA8/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-FDF7EEA8/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-C3748C06/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-7196C157/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-7196C157/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-85DFC4E8/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-85DFC4E8/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-4841694D/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-4841694D/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-B6BA6748/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-F316D30B/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-F316D30B/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-AE5F1D39/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-AE5F1D39/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-9D8F5C1D/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-06A37042/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-86C7C867/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-86C7C867/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-DD8B29AF/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-0B6EB666/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-0B6EB666/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-9218BA29/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-A855E478/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-D2F41A3C/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-50AC0557/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-850692F3/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-850692F3/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-F684C7AC/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-F684C7AC/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-09928E24/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-09928E24/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-2085D921/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-2085D921/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-92E891CF/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-E51DD019/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-B0965142/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-36CDA5C0/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-F56684BA/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-678C6516/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-678C6516/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-4B650F88/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-4B650F88/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-D50BDC72/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-953A67A8/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-399D4876/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-8E441A60/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-09DFB9B1/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-C95DC551/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-5D92CAA2/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-DB386A61/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-EBB47F05/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-A88621B5/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-A88621B5/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-382353FB/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-382353FB/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-10E5146D/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-10E5146D/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-151BD37E/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-C73B0483/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-23E54377/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-96884841/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-9B8D9936/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-176A648F/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-176A648F/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-559CEEC0/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-AF9EECAE/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-F3B54E4F/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-09EB2BBB/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-09EB2BBB/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-7B1C9658/trace/account",
+      "before": 0.0,
+      "after": 0.010714285714285714
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "NX-1CCD029C/trace/alias",
+      "before": 0.0,
+      "after": 0.0035714285714285718
+    }
+  ]
+}

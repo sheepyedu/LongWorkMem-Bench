@@ -114,7 +114,7 @@ def router(reader, last_era=2, stale_bank=False, fixed_era=False):
     second = "FALSE()" if stale_bank else 'AND(B9=2,D5="8841")'
     ws["C5"] = (
         f'=IF(C9,{field("S")},IF(D5="BR-109",{field("N")},IF({second},"Meridian-Tax-B",IF(LEFT(D5,3)="RC-",{field("L")},'
-        f'IF(OR(D5="SW-246",D5="HC-210"),{field("M")},{field("Q")})))))'
+        f'IF(D5="SW-246","Strait Works",IF(D5="HC-210","Helios-Core",{field("Q")}))))))'
     )
     ws["E5"] = (
         f'=IF(C9,{field("J")},IF(D5="BR-109",{field("N")},IF({second},"Meridian-Tax-B",'

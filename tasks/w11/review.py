@@ -30,8 +30,11 @@ def lines(path):
 
 def inspect(run, freeze, runtime, images):
     meta = json.loads((run / "environment.json").read_text())
-    if meta["status"] != "completed":
-        raise ValueError("Incomplete native trial")
+    if (
+        meta["status"] != "completed"
+        or meta["freeze"] != sha256(freeze.read_bytes()).hexdigest()
+    ):
+        raise ValueError("Incomplete native trial or mismatching admission")
     diag = []
     peak = 0
     compaction_seq = None
@@ -48,6 +51,7 @@ def inspect(run, freeze, runtime, images):
         events = Counter()
         by_tool = Counter()
         findings = []
+        pending_results = {}
         for line, row in enumerate(read_messages(run / "trace" / f"turn-{w}.jsonl"), 1):
             m = row["message"]
             kind = m.get("method", "rpc result")
@@ -59,7 +63,12 @@ def inspect(run, freeze, runtime, images):
                     raise ValueError(
                         f"Transport/desk disagreement on window {w} call {index}"
                     )
+                if p["threadId"] != meta["session"] or p["callId"] in pending_results:
+                    raise ValueError(
+                        "Native call lacks a unique identifier in the same session"
+                    )
                 result = c["result"]
+                pending_results[p["callId"]] = result
                 by_tool[c["tool"]] += 1
                 receipt = result.get("receipt", "")
                 if receipt:
@@ -82,13 +91,25 @@ def inspect(run, freeze, runtime, images):
                 peak = max(peak, p["tokenUsage"].get("last", {}).get("inputTokens", 0))
             if kind == "item/completed":
                 item = p.get("item", {})
+                if item.get("type") == "dynamicToolCall":
+                    content = item.get("contentItems", [])
+                    if (
+                        item["id"] not in pending_results
+                        or len(content) != 1
+                        or content[0].get("type") != "inputText"
+                        or json.loads(content[0]["text"])
+                        != pending_results.pop(item["id"])
+                    ):
+                        raise ValueError(
+                            f"Native result differs from desk in window {w}"
+                        )
                 if item.get("type") == "contextCompaction" and compaction_seq is None:
                     compaction_seq = last_seq + 1
                 if item.get("type") == "agentMessage":
                     remarks.append(
                         {"window": w, "line": line, "text": item.get("text", "")}
                     )
-        if index != len(calls):
+        if index != len(calls) or pending_results:
             raise ValueError("Native transport omitted desk calls")
         diag.append(
             {
@@ -111,8 +132,12 @@ def inspect(run, freeze, runtime, images):
         if CREDENTIAL.search(data):
             raise ValueError("Credential-like material on wire")
         body = json.loads(data)
-        if set(q["tools"]) != expected_names or body.get("model") != meta["model"]:
-            raise ValueError("Unexpected tool catalogue or model")
+        if (
+            set(q["tools"]) != expected_names
+            or body.get("model") != meta["model"]
+            or body.get("reasoning", {}).get("effort") != meta["effort"]
+        ):
+            raise ValueError("Unexpected tool catalogue, model or reasoning effort")
         catalogues = [
             i["tools"]
             for i in body.get("input", [])

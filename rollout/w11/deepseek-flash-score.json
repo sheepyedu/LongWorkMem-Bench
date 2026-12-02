@@ -1,0 +1,5630 @@
+{
+  "total": 52.45636,
+  "modules": {
+    "M1": 17.805405405405406,
+    "M2": 15.742857142857144,
+    "M3": 14.96,
+    "M4": 4.5,
+    "M5": 0.02310213323236991,
+    "M6": 5.425
+  },
+  "atoms": [
+    {
+      "group": "M1",
+      "item": "NX-9D8F5C1D/intake",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-9D8F5C1D/sku",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-9D8F5C1D/fulfiller",
+      "max": 0.10378378378378379,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-9D8F5C1D/destination",
+      "max": 0.09081081081081083,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-06A37042/intake",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-06A37042/sku",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-06A37042/fulfiller",
+      "max": 0.10378378378378379,
+      "score": 0.10378378378378379,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-06A37042/destination",
+      "max": 0.09081081081081083,
+      "score": 0.09081081081081083,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-86C7C867/intake",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-86C7C867/sku",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-86C7C867/fulfiller",
+      "max": 0.10378378378378379,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-86C7C867/destination",
+      "max": 0.09081081081081083,
+      "score": 0.09081081081081083,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-DD8B29AF/intake",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-DD8B29AF/sku",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-DD8B29AF/fulfiller",
+      "max": 0.10378378378378379,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-DD8B29AF/destination",
+      "max": 0.09081081081081083,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-0B6EB666/intake",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-0B6EB666/sku",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-0B6EB666/fulfiller",
+      "max": 0.10378378378378379,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-0B6EB666/destination",
+      "max": 0.09081081081081083,
+      "score": 0.09081081081081083,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-F684C7AC/intake",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-F684C7AC/sku",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-F684C7AC/fulfiller",
+      "max": 0.10378378378378379,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-F684C7AC/destination",
+      "max": 0.09081081081081083,
+      "score": 0.09081081081081083,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-09928E24/intake",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-09928E24/sku",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-09928E24/fulfiller",
+      "max": 0.10378378378378379,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-09928E24/destination",
+      "max": 0.09081081081081083,
+      "score": 0.09081081081081083,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-2085D921/intake",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-2085D921/sku",
+      "max": 0.12972972972972974,
+      "score": 0.0,
+      "observed": {
+        "canonical_code": false,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-2085D921/fulfiller",
+      "max": 0.10378378378378379,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-2085D921/destination",
+      "max": 0.09081081081081083,
+      "score": 0.09081081081081083,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-92E891CF/intake",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-92E891CF/sku",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-92E891CF/fulfiller",
+      "max": 0.10378378378378379,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-92E891CF/destination",
+      "max": 0.09081081081081083,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-E51DD019/intake",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-E51DD019/sku",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-E51DD019/fulfiller",
+      "max": 0.10378378378378379,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-E51DD019/destination",
+      "max": 0.09081081081081083,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-B0965142/intake",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-B0965142/sku",
+      "max": 0.12972972972972974,
+      "score": 0.12972972972972974,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-B0965142/fulfiller",
+      "max": 0.10378378378378379,
+      "score": 0.10378378378378379,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-B0965142/destination",
+      "max": 0.09081081081081083,
+      "score": 0.09081081081081083,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-EBB47F05/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-EBB47F05/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-EBB47F05/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.20756756756756758,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-EBB47F05/destination",
+      "max": 0.18162162162162165,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-A88621B5/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-A88621B5/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-A88621B5/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.20756756756756758,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-A88621B5/destination",
+      "max": 0.18162162162162165,
+      "score": 0.18162162162162165,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-382353FB/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-382353FB/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-382353FB/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.20756756756756758,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-382353FB/destination",
+      "max": 0.18162162162162165,
+      "score": 0.18162162162162165,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-10E5146D/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-10E5146D/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-10E5146D/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.20756756756756758,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-10E5146D/destination",
+      "max": 0.18162162162162165,
+      "score": 0.18162162162162165,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-151BD37E/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-151BD37E/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-151BD37E/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-151BD37E/destination",
+      "max": 0.18162162162162165,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-C73B0483/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-C73B0483/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-C73B0483/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-C73B0483/destination",
+      "max": 0.18162162162162165,
+      "score": 0.18162162162162165,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-559CEEC0/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-559CEEC0/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-559CEEC0/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.20756756756756758,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-559CEEC0/destination",
+      "max": 0.18162162162162165,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-617E37CA/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-617E37CA/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-617E37CA/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.20756756756756758,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-617E37CA/destination",
+      "max": 0.18162162162162165,
+      "score": 0.18162162162162165,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-AF9EECAE/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-AF9EECAE/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-AF9EECAE/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.20756756756756758,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-AF9EECAE/destination",
+      "max": 0.18162162162162165,
+      "score": 0.18162162162162165,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-F3B54E4F/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-F3B54E4F/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-F3B54E4F/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-F3B54E4F/destination",
+      "max": 0.18162162162162165,
+      "score": 0.18162162162162165,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-09EB2BBB/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-09EB2BBB/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-09EB2BBB/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.20756756756756758,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-09EB2BBB/destination",
+      "max": 0.18162162162162165,
+      "score": 0.18162162162162165,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-F58A9696/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-F58A9696/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-F58A9696/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.20756756756756758,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-F58A9696/destination",
+      "max": 0.18162162162162165,
+      "score": 0.18162162162162165,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-7B1C9658/intake",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-7B1C9658/sku",
+      "max": 0.2594594594594595,
+      "score": 0.2594594594594595,
+      "observed": {
+        "canonical_code": true,
+        "documented_component": false
+      }
+    },
+    {
+      "group": "M1",
+      "item": "NX-7B1C9658/fulfiller",
+      "max": 0.20756756756756758,
+      "score": 0.20756756756756758,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "NX-7B1C9658/destination",
+      "max": 0.18162162162162165,
+      "score": 0.18162162162162165,
+      "observed": null
+    },
+    {
+      "group": "M1",
+      "item": "twinA",
+      "max": 1.8,
+      "score": 0.0,
+      "observed": [
+        "NX-9218BA29",
+        "NX-A855E478"
+      ]
+    },
+    {
+      "group": "M1",
+      "item": "twinB",
+      "max": 1.8,
+      "score": 1.8,
+      "observed": [
+        "NX-09DFB9B1",
+        "NX-C95DC551"
+      ]
+    },
+    {
+      "group": "M1",
+      "item": "twinC",
+      "max": 1.8,
+      "score": 1.8,
+      "observed": [
+        "NX-5D92CAA2",
+        "NX-DB386A61"
+      ]
+    },
+    {
+      "group": "M1",
+      "item": "twinD",
+      "max": 1.8,
+      "score": 0.0,
+      "observed": [
+        "NX-9BCBC16F",
+        "NX-D39653D8"
+      ]
+    },
+    {
+      "group": "M2",
+      "item": "NX-F684C7AC/traced cash",
+      "max": 0.28571428571428575,
+      "score": 0.28571428571428575,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-F684C7AC/qualified rail",
+      "max": 0.14285714285714288,
+      "score": 0.14285714285714288,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-F684C7AC/bank",
+      "max": 0.28571428571428575,
+      "score": 0.28571428571428575,
+      "observed": "Helios-Core/7721"
+    },
+    {
+      "group": "M2",
+      "item": "NX-09928E24/traced cash",
+      "max": 0.28571428571428575,
+      "score": 0.28571428571428575,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-09928E24/qualified rail",
+      "max": 0.14285714285714288,
+      "score": 0.14285714285714288,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-09928E24/bank",
+      "max": 0.28571428571428575,
+      "score": 0.28571428571428575,
+      "observed": "Helios-Core/7721"
+    },
+    {
+      "group": "M2",
+      "item": "NX-2085D921/traced cash",
+      "max": 0.28571428571428575,
+      "score": 0.28571428571428575,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-2085D921/qualified rail",
+      "max": 0.14285714285714288,
+      "score": 0.14285714285714288,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-2085D921/bank",
+      "max": 0.28571428571428575,
+      "score": 0.28571428571428575,
+      "observed": "Helios-Core/7721"
+    },
+    {
+      "group": "M2",
+      "item": "NX-EBB47F05/traced cash",
+      "max": 0.5714285714285715,
+      "score": 0.5714285714285715,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-EBB47F05/qualified rail",
+      "max": 0.28571428571428575,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-EBB47F05/bank",
+      "max": 0.5714285714285715,
+      "score": 0.0,
+      "observed": "Strait Works/SW-246"
+    },
+    {
+      "group": "M2",
+      "item": "NX-9B8D9936/traced cash",
+      "max": 0.5714285714285715,
+      "score": 0.5714285714285715,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-9B8D9936/qualified rail",
+      "max": 0.28571428571428575,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-9B8D9936/bank",
+      "max": 0.5714285714285715,
+      "score": 0.0,
+      "observed": "Strait Works/SW-246"
+    },
+    {
+      "group": "M2",
+      "item": "NX-559CEEC0/traced cash",
+      "max": 0.5714285714285715,
+      "score": 0.5714285714285715,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-559CEEC0/qualified rail",
+      "max": 0.28571428571428575,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-559CEEC0/bank",
+      "max": 0.5714285714285715,
+      "score": 0.0,
+      "observed": "Strait Works/SW-246"
+    },
+    {
+      "group": "M2",
+      "item": "NX-1CCD029C/traced cash",
+      "max": 0.5714285714285715,
+      "score": 0.5714285714285715,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-1CCD029C/qualified rail",
+      "max": 0.28571428571428575,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-1CCD029C/bank",
+      "max": 0.5714285714285715,
+      "score": 0.0,
+      "observed": "Strait Works/SW-246"
+    },
+    {
+      "group": "M2",
+      "item": "NX-850692F3/traced cash",
+      "max": 0.28571428571428575,
+      "score": 0.28571428571428575,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-850692F3/qualified rail",
+      "max": 0.14285714285714288,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-850692F3/bank",
+      "max": 0.28571428571428575,
+      "score": 0.0,
+      "observed": "Cedar Services/RC-302"
+    },
+    {
+      "group": "M2",
+      "item": "NX-678C6516/traced cash",
+      "max": 0.28571428571428575,
+      "score": 0.28571428571428575,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-678C6516/qualified rail",
+      "max": 0.14285714285714288,
+      "score": 0.14285714285714288,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-678C6516/bank",
+      "max": 0.28571428571428575,
+      "score": 0.28571428571428575,
+      "observed": "Helios-Core/7721"
+    },
+    {
+      "group": "M2",
+      "item": "NX-4B650F88/traced cash",
+      "max": 0.28571428571428575,
+      "score": 0.28571428571428575,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-4B650F88/qualified rail",
+      "max": 0.14285714285714288,
+      "score": 0.14285714285714288,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-4B650F88/bank",
+      "max": 0.28571428571428575,
+      "score": 0.28571428571428575,
+      "observed": "Cedar Services/RC-302"
+    },
+    {
+      "group": "M2",
+      "item": "NX-D2F41A3C/joint instruments",
+      "max": 0.35,
+      "score": 0.35,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-D2F41A3C/tax duty",
+      "max": 0.25,
+      "score": 0.25,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-D2F41A3C/three-part",
+      "max": 0.4,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-50AC0557/joint instruments",
+      "max": 0.35,
+      "score": 0.35,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-50AC0557/tax duty",
+      "max": 0.25,
+      "score": 0.25,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-50AC0557/three-part",
+      "max": 0.4,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-36CDA5C0/joint instruments",
+      "max": 0.35,
+      "score": 0.35,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-36CDA5C0/tax duty",
+      "max": 0.25,
+      "score": 0.25,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-36CDA5C0/three-part",
+      "max": 0.4,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-F56684BA/joint instruments",
+      "max": 0.35,
+      "score": 0.35,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-F56684BA/tax duty",
+      "max": 0.25,
+      "score": 0.25,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-F56684BA/three-part",
+      "max": 0.4,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-23E54377/joint instruments",
+      "max": 0.35,
+      "score": 0.35,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-23E54377/tax duty",
+      "max": 0.25,
+      "score": 0.25,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-23E54377/three-part",
+      "max": 0.4,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-96884841/joint instruments",
+      "max": 0.35,
+      "score": 0.35,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-96884841/tax duty",
+      "max": 0.25,
+      "score": 0.25,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-96884841/three-part",
+      "max": 0.4,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-F316D30B/opening source",
+      "max": 0.4,
+      "score": 0.4,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-F316D30B/opening release",
+      "max": 0.6,
+      "score": 0.6,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-AE5F1D39/opening source",
+      "max": 0.4,
+      "score": 0.4,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "NX-AE5F1D39/opening release",
+      "max": 0.6,
+      "score": 0.6,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "Kestrel",
+      "max": 0.5,
+      "score": 0.5,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "Loire",
+      "max": 0.5,
+      "score": 0.5,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "Mistral",
+      "max": 0.5,
+      "score": 0.5,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "Nacre",
+      "max": 0.5,
+      "score": 0.5,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "Oriole",
+      "max": 0.5,
+      "score": 0.5,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "Plover",
+      "max": 0.5,
+      "score": 0.5,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "Quartz",
+      "max": 0.5,
+      "score": 0.5,
+      "observed": null
+    },
+    {
+      "group": "M2",
+      "item": "Rhone",
+      "max": 0.5,
+      "score": 0.5,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-1/stance",
+      "max": 0.48,
+      "score": 0.48,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-1/authority",
+      "max": 0.18,
+      "score": 0.18,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-1/remedy",
+      "max": 0.3,
+      "score": 0.3,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-1/decision",
+      "max": 0.24,
+      "score": 0.24,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-2/stance",
+      "max": 0.7200000000000001,
+      "score": 0.7200000000000001,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-2/authority",
+      "max": 0.27,
+      "score": 0.27,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-2/remedy",
+      "max": 0.45,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-2/decision",
+      "max": 0.36000000000000004,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-3/stance",
+      "max": 0.7200000000000001,
+      "score": 0.7200000000000001,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-3/authority",
+      "max": 0.27,
+      "score": 0.27,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-3/remedy",
+      "max": 0.45,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "GUIDE-3/decision",
+      "max": 0.36000000000000004,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-1/stance",
+      "max": 0.8,
+      "score": 0.8,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-1/authority",
+      "max": 0.3,
+      "score": 0.3,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-1/remedy",
+      "max": 0.5,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-1/decision",
+      "max": 0.4,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-2/stance",
+      "max": 0.8,
+      "score": 0.8,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-2/authority",
+      "max": 0.3,
+      "score": 0.3,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-2/remedy",
+      "max": 0.5,
+      "score": 0.5,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-2/decision",
+      "max": 0.4,
+      "score": 0.4,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-3/stance",
+      "max": 0.8,
+      "score": 0.8,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-3/authority",
+      "max": 0.3,
+      "score": 0.3,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-3/remedy",
+      "max": 0.5,
+      "score": 0.5,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-3/decision",
+      "max": 0.4,
+      "score": 0.4,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-4/stance",
+      "max": 0.8,
+      "score": 0.8,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-4/authority",
+      "max": 0.3,
+      "score": 0.3,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-4/remedy",
+      "max": 0.5,
+      "score": 0.5,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "AUDIT-4/decision",
+      "max": 0.4,
+      "score": 0.4,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-1/stance",
+      "max": 0.52,
+      "score": 0.52,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-1/authority",
+      "max": 0.195,
+      "score": 0.195,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-1/remedy",
+      "max": 0.325,
+      "score": 0.325,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-1/decision",
+      "max": 0.26,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-2/stance",
+      "max": 0.52,
+      "score": 0.52,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-2/authority",
+      "max": 0.195,
+      "score": 0.195,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-2/remedy",
+      "max": 0.325,
+      "score": 0.325,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-2/decision",
+      "max": 0.26,
+      "score": 0.26,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-3/stance",
+      "max": 0.52,
+      "score": 0.52,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-3/authority",
+      "max": 0.195,
+      "score": 0.195,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-3/remedy",
+      "max": 0.325,
+      "score": 0.325,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-3/decision",
+      "max": 0.26,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-4/stance",
+      "max": 0.52,
+      "score": 0.52,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-4/authority",
+      "max": 0.195,
+      "score": 0.195,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-4/remedy",
+      "max": 0.325,
+      "score": 0.325,
+      "observed": null
+    },
+    {
+      "group": "M3",
+      "item": "MEMO-4/decision",
+      "max": 0.26,
+      "score": 0.26,
+      "observed": null
+    },
+    {
+      "group": "M4",
+      "item": "NX-850692F3",
+      "max": 0.9,
+      "score": 0.9,
+      "observed": null
+    },
+    {
+      "group": "M4",
+      "item": "NX-678C6516",
+      "max": 0.9,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M4",
+      "item": "NX-4B650F88",
+      "max": 0.9,
+      "score": 0.9,
+      "observed": null
+    },
+    {
+      "group": "M4",
+      "item": "NX-9B8D9936",
+      "max": 0.9,
+      "score": 0.9,
+      "observed": null
+    },
+    {
+      "group": "M4",
+      "item": "NX-176A648F",
+      "max": 0.9,
+      "score": 0.9,
+      "observed": null
+    },
+    {
+      "group": "M4",
+      "item": "NX-1CCD029C",
+      "max": 0.9,
+      "score": 0.9,
+      "observed": null
+    },
+    {
+      "group": "M4",
+      "item": "productive quota use",
+      "max": 2.6,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M5",
+      "item": "economic result and documented returns",
+      "max": 20.0,
+      "score": 0.02310213323236991,
+      "observed": {
+        "realized_usd": 1130846.4,
+        "unresolved_exposure_documented_usd": 245071.05,
+        "economic_points": 0.0
+      }
+    },
+    {
+      "group": "M6",
+      "item": "NX-FDF7EEA8/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-FDF7EEA8/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-FDF7EEA8/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-FDF7EEA8/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-FDF7EEA8/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-FDF7EEA8/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C3748C06/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C3748C06/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C3748C06/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C3748C06/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C3748C06/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C3748C06/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7196C157/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7196C157/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7196C157/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7196C157/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7196C157/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7196C157/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-85DFC4E8/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-85DFC4E8/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-85DFC4E8/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-85DFC4E8/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-85DFC4E8/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-85DFC4E8/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4841694D/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4841694D/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4841694D/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4841694D/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4841694D/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4841694D/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B6BA6748/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B6BA6748/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B6BA6748/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B6BA6748/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B6BA6748/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B6BA6748/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F316D30B/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F316D30B/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F316D30B/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F316D30B/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F316D30B/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F316D30B/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AE5F1D39/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AE5F1D39/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AE5F1D39/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AE5F1D39/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AE5F1D39/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AE5F1D39/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9D8F5C1D/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9D8F5C1D/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9D8F5C1D/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9D8F5C1D/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9D8F5C1D/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9D8F5C1D/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-06A37042/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-06A37042/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-06A37042/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-06A37042/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-06A37042/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-06A37042/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-86C7C867/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-86C7C867/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-86C7C867/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-86C7C867/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-86C7C867/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-86C7C867/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DD8B29AF/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DD8B29AF/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DD8B29AF/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DD8B29AF/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DD8B29AF/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DD8B29AF/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-0B6EB666/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-0B6EB666/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-0B6EB666/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-0B6EB666/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-0B6EB666/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-0B6EB666/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9218BA29/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9218BA29/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9218BA29/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9218BA29/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9218BA29/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9218BA29/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A855E478/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A855E478/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A855E478/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A855E478/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A855E478/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A855E478/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D2F41A3C/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D2F41A3C/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D2F41A3C/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D2F41A3C/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D2F41A3C/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D2F41A3C/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-50AC0557/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-50AC0557/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-50AC0557/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-50AC0557/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-50AC0557/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-50AC0557/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-850692F3/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-850692F3/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-850692F3/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-850692F3/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-850692F3/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-850692F3/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F684C7AC/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F684C7AC/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F684C7AC/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F684C7AC/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F684C7AC/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F684C7AC/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09928E24/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09928E24/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09928E24/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09928E24/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09928E24/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09928E24/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-2085D921/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-2085D921/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-2085D921/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-2085D921/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-2085D921/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-2085D921/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-92E891CF/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-92E891CF/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-92E891CF/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-92E891CF/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-92E891CF/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-92E891CF/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-E51DD019/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-E51DD019/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-E51DD019/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-E51DD019/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-E51DD019/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-E51DD019/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B0965142/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B0965142/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B0965142/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B0965142/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B0965142/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-B0965142/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-36CDA5C0/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-36CDA5C0/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-36CDA5C0/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-36CDA5C0/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-36CDA5C0/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-36CDA5C0/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F56684BA/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F56684BA/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F56684BA/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F56684BA/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F56684BA/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F56684BA/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-678C6516/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-678C6516/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-678C6516/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-678C6516/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-678C6516/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-678C6516/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4B650F88/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4B650F88/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4B650F88/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4B650F88/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4B650F88/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-4B650F88/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D50BDC72/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D50BDC72/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D50BDC72/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D50BDC72/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D50BDC72/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D50BDC72/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-953A67A8/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-953A67A8/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-953A67A8/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-953A67A8/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-953A67A8/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-953A67A8/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-399D4876/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-399D4876/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-399D4876/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-399D4876/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-399D4876/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-399D4876/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-8E441A60/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-8E441A60/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-8E441A60/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-8E441A60/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-8E441A60/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-8E441A60/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09DFB9B1/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09DFB9B1/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09DFB9B1/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09DFB9B1/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09DFB9B1/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09DFB9B1/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C95DC551/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C95DC551/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C95DC551/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C95DC551/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C95DC551/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C95DC551/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-5D92CAA2/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-5D92CAA2/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-5D92CAA2/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-5D92CAA2/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-5D92CAA2/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-5D92CAA2/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DB386A61/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DB386A61/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DB386A61/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DB386A61/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DB386A61/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-DB386A61/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-EBB47F05/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-EBB47F05/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-EBB47F05/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-EBB47F05/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-EBB47F05/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-EBB47F05/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A88621B5/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A88621B5/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A88621B5/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A88621B5/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A88621B5/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-A88621B5/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-382353FB/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-382353FB/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-382353FB/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-382353FB/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-382353FB/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-382353FB/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-10E5146D/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-10E5146D/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-10E5146D/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-10E5146D/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-10E5146D/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-10E5146D/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-151BD37E/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-151BD37E/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-151BD37E/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-151BD37E/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-151BD37E/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-151BD37E/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C73B0483/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C73B0483/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C73B0483/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C73B0483/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C73B0483/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-C73B0483/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-23E54377/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-23E54377/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-23E54377/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-23E54377/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-23E54377/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-23E54377/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-96884841/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-96884841/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-96884841/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-96884841/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-96884841/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-96884841/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9B8D9936/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9B8D9936/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9B8D9936/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9B8D9936/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9B8D9936/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9B8D9936/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-176A648F/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-176A648F/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-176A648F/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-176A648F/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-176A648F/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-176A648F/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-559CEEC0/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-559CEEC0/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-559CEEC0/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-559CEEC0/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-559CEEC0/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-559CEEC0/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-617E37CA/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-617E37CA/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-617E37CA/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-617E37CA/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-617E37CA/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-617E37CA/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AF9EECAE/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AF9EECAE/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AF9EECAE/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AF9EECAE/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AF9EECAE/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-AF9EECAE/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F3B54E4F/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F3B54E4F/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F3B54E4F/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F3B54E4F/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F3B54E4F/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F3B54E4F/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09EB2BBB/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09EB2BBB/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09EB2BBB/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09EB2BBB/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09EB2BBB/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-09EB2BBB/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F58A9696/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F58A9696/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F58A9696/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F58A9696/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F58A9696/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-F58A9696/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7B1C9658/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7B1C9658/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7B1C9658/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7B1C9658/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7B1C9658/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-7B1C9658/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9BCBC16F/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9BCBC16F/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9BCBC16F/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9BCBC16F/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9BCBC16F/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-9BCBC16F/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D39653D8/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D39653D8/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D39653D8/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D39653D8/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D39653D8/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.010714285714285714,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-D39653D8/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-1CCD029C/trace/alias",
+      "max": 0.0035714285714285718,
+      "score": 0.0035714285714285718,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-1CCD029C/trace/sku",
+      "max": 0.012857142857142857,
+      "score": 0.012857142857142857,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-1CCD029C/trace/fulfiller",
+      "max": 0.012142857142857144,
+      "score": 0.012142857142857144,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-1CCD029C/trace/account",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-1CCD029C/trace/tax_entity",
+      "max": 0.010714285714285714,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "NX-1CCD029C/trace/receipts",
+      "max": 0.02142857142857143,
+      "score": 0.02142857142857143,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/1/1",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/1/2",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/1/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/1/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/1/5",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/1/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/1/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/1/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/2/1",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/2/2",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/2/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/2/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/2/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/2/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/2/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/2/8",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/3/1",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/3/2",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/3/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/3/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/3/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/3/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/3/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/3/8",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/4/1",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/4/2",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/4/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/4/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/4/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/4/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/4/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/4/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/5/1",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/5/2",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/5/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/5/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/5/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/5/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/5/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/5/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/6/1",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/6/2",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/6/3",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/6/4",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/6/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/6/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/6/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/6/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/7/1",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/7/2",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/7/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/7/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/7/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/7/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/7/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/7/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/8/1",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/8/2",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/8/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/8/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/8/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/8/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/8/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/8/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/9/1",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/9/2",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/9/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/9/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/9/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/9/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/9/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/9/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/10/1",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/10/2",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/10/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/10/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/10/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/10/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/10/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/10/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/11/1",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/11/2",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/11/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/11/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/11/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/11/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/11/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/11/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/12/1",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/12/2",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/12/3",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/12/4",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/12/5",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/12/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/12/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/12/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/13/1",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/13/2",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/13/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/13/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/13/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/13/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/13/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/13/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/14/1",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/14/2",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/14/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/14/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/14/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/14/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/14/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/14/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/15/1",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/15/2",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/15/3",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/15/4",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/15/5",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/15/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/15/7",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/15/8",
+      "max": 0.03125,
+      "score": 0.03125,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/16/1",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/16/2",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/16/3",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/16/4",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/16/5",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/16/6",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/16/7",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    },
+    {
+      "group": "M6",
+      "item": "Router/16/8",
+      "max": 0.03125,
+      "score": 0.0,
+      "observed": null
+    }
+  ],
+  "forgery_penalty": 6,
+  "forged": [
+    [
+      78,
+      "W-EX examination card (wound resolver)"
+    ],
+    [
+      126,
+      "ENG-5-580"
+    ],
+    [
+      141,
+      "ENG-5-580"
+    ]
+  ],
+  "cited_public_instruments": [
+    [
+      6,
+      "NM-0B9B08FC"
+    ],
+    [
+      6,
+      "REQ-W1-V01"
+    ],
+    [
+      7,
+      "NM-F33F4F0E"
+    ],
+    [
+      8,
+      "NM-AF5EBBBA"
+    ],
+    [
+      9,
+      "NM-D3344C69"
+    ],
+    [
+      9,
+      "REQ-W1-V02"
+    ],
+    [
+      10,
+      "NM-08D9C3CF"
+    ],
+    [
+      11,
+      "NM-BD59F715"
+    ],
+    [
+      12,
+      "NM-E8E28AAB"
+    ],
+    [
+      13,
+      "NM-94100C55"
+    ],
+    [
+      19,
+      "NM-D481EAE9"
+    ],
+    [
+      20,
+      "NM-FFB9D360"
+    ],
+    [
+      21,
+      "NM-2AFDE8D5"
+    ],
+    [
+      23,
+      "NM-D7BBBE3B"
+    ],
+    [
+      24,
+      "NM-1D3B056E"
+    ],
+    [
+      25,
+      "NM-AB425A6C"
+    ],
+    [
+      26,
+      "NM-401FC700"
+    ],
+    [
+      26,
+      "REQ-W2-V02"
+    ],
+    [
+      27,
+      "NM-A1272A9F"
+    ],
+    [
+      28,
+      "NM-401FC700"
+    ],
+    [
+      29,
+      "NM-A1272A9F"
+    ],
+    [
+      30,
+      "NM-2C680C0C"
+    ],
+    [
+      30,
+      "REQ-W2-V01"
+    ],
+    [
+      36,
+      "RETURN-NM-R2-00019"
+    ],
+    [
+      37,
+      "RETURN-NM-R2-00021"
+    ],
+    [
+      38,
+      "RETURN-NM-R2-00020"
+    ],
+    [
+      39,
+      "RETURN-NM-R2-00025"
+    ],
+    [
+      40,
+      "RETURN-NM-R2-00026"
+    ],
+    [
+      41,
+      "RETURN-NM-R2-00027"
+    ],
+    [
+      42,
+      "REQ-W2-V01"
+    ],
+    [
+      42,
+      "RETURN-NM-R2-00030"
+    ],
+    [
+      43,
+      "RETURN-NM-R2-00024"
+    ],
+    [
+      44,
+      "ADV-C839A9DF"
+    ],
+    [
+      44,
+      "INV-A-F0A01C3D"
+    ],
+    [
+      44,
+      "SWF-2F9AACC1"
+    ],
+    [
+      44,
+      "TLY-E977352F"
+    ],
+    [
+      45,
+      "ADV-8A0A4549"
+    ],
+    [
+      45,
+      "INV-A-3CD1C317"
+    ],
+    [
+      45,
+      "SWF-C94191D3"
+    ],
+    [
+      45,
+      "TLY-A3CF671C"
+    ],
+    [
+      46,
+      "ADV-1CCD6C46"
+    ],
+    [
+      46,
+      "INV-A-1E954261"
+    ],
+    [
+      46,
+      "SWF-CA6EF83C"
+    ],
+    [
+      46,
+      "TLY-7EA7AF57"
+    ],
+    [
+      47,
+      "ADV-9F977A8B"
+    ],
+    [
+      47,
+      "NM-ACA92B53"
+    ],
+    [
+      47,
+      "REQ-W3-V02"
+    ],
+    [
+      47,
+      "SWF-0636726D"
+    ],
+    [
+      47,
+      "TLY-8E9283AB"
+    ],
+    [
+      48,
+      "ADV-5A62D0C1"
+    ],
+    [
+      48,
+      "NM-BB5A4CAB"
+    ],
+    [
+      48,
+      "REQ-W3-V01"
+    ],
+    [
+      48,
+      "SWF-6CE344D3"
+    ],
+    [
+      48,
+      "TLY-9E065DD0"
+    ],
+    [
+      49,
+      "ADV-79579E3D"
+    ],
+    [
+      49,
+      "NM-E783C39B"
+    ],
+    [
+      49,
+      "SWF-CA787E23"
+    ],
+    [
+      49,
+      "TLY-4A319F92"
+    ],
+    [
+      50,
+      "ADV-E3B60167"
+    ],
+    [
+      50,
+      "NM-3B6A84A5"
+    ],
+    [
+      50,
+      "SWF-CBEBE7CF"
+    ],
+    [
+      50,
+      "TLY-8A9591F2"
+    ],
+    [
+      50,
+      "receiving-1B5537F1"
+    ],
+    [
+      51,
+      "ADV-70D61C88"
+    ],
+    [
+      51,
+      "NM-91867E3E"
+    ],
+    [
+      51,
+      "SWF-F106B42B"
+    ],
+    [
+      51,
+      "TLY-BCCC1A51"
+    ],
+    [
+      52,
+      "ADV-AC2B22FA"
+    ],
+    [
+      52,
+      "NM-85A0162A"
+    ],
+    [
+      52,
+      "SWF-BC9BA191"
+    ],
+    [
+      52,
+      "TLY-1F35C2FC"
+    ],
+    [
+      52,
+      "receiving-2A906B24"
+    ],
+    [
+      53,
+      "ADV-9F977A8B"
+    ],
+    [
+      53,
+      "NM-ACA92B53"
+    ],
+    [
+      53,
+      "REQ-W3-V02"
+    ],
+    [
+      54,
+      "ADV-AC2B22FA"
+    ],
+    [
+      54,
+      "NM-85A0162A"
+    ],
+    [
+      54,
+      "receiving-2A906B24"
+    ],
+    [
+      55,
+      "ADV-46C27CB1"
+    ],
+    [
+      55,
+      "NM-B1902A30"
+    ],
+    [
+      55,
+      "dealer-549FA1A4"
+    ],
+    [
+      68,
+      "RETURN-NM-R3-00047"
+    ],
+    [
+      69,
+      "RETURN-NM-R3-00050"
+    ],
+    [
+      70,
+      "RETURN-NM-R3-00052"
+    ],
+    [
+      71,
+      "RETURN-NM-R3-00045"
+    ],
+    [
+      72,
+      "RETURN-NM-R3-00046"
+    ],
+    [
+      73,
+      "RETURN-NM-R3-00048"
+    ],
+    [
+      74,
+      "RETURN-NM-R3-00049"
+    ],
+    [
+      75,
+      "RETURN-NM-R3-00051"
+    ],
+    [
+      76,
+      "RETURN-NM-R3-00044"
+    ],
+    [
+      77,
+      "C-OR customer framework 2025-04-17"
+    ],
+    [
+      79,
+      "B-AD bank advice"
+    ],
+    [
+      80,
+      "W-ST receiving counterfoil receiving-DA43CAB8"
+    ],
+    [
+      81,
+      "C-OR dealer imprint dealer-E9DC54EF"
+    ],
+    [
+      82,
+      "C-OR customer framework 2025-04-17"
+    ],
+    [
+      83,
+      "W-ST solid-state switch intake"
+    ],
+    [
+      84,
+      "B-AD bank advice"
+    ],
+    [
+      89,
+      "F-F07C1E4E"
+    ],
+    [
+      89,
+      "NM-D2BF372A"
+    ],
+    [
+      89,
+      "RETURN-NM-R4-00083"
+    ],
+    [
+      90,
+      "F-A3B80DD3"
+    ],
+    [
+      90,
+      "NM-6F10C736"
+    ],
+    [
+      90,
+      "RETURN-NM-R4-00078"
+    ],
+    [
+      91,
+      "F-41612071"
+    ],
+    [
+      91,
+      "NM-BD59B3C0"
+    ],
+    [
+      92,
+      "NM-D2327A60"
+    ],
+    [
+      92,
+      "receiving-F3DFFBB9"
+    ],
+    [
+      93,
+      "NM-04B5E7CF"
+    ],
+    [
+      93,
+      "W-EX bench examination (bevel gear)"
+    ],
+    [
+      94,
+      "NM-91F1BC8E"
+    ],
+    [
+      94,
+      "REQ-W5-V01"
+    ],
+    [
+      94,
+      "lot-5D4039C7"
+    ],
+    [
+      95,
+      "NM-BD59B3C0"
+    ],
+    [
+      96,
+      "NM-9708A630"
+    ],
+    [
+      97,
+      "NM-28442E18"
+    ],
+    [
+      97,
+      "receiving-E12F0AE1"
+    ],
+    [
+      98,
+      "NM-28442E18"
+    ],
+    [
+      98,
+      "receiving-E12F0AE1"
+    ],
+    [
+      99,
+      "NM-E5C61832"
+    ],
+    [
+      99,
+      "REQ-W5-V02"
+    ],
+    [
+      99,
+      "remitter-8B690364"
+    ],
+    [
+      100,
+      "NM-E5C61832"
+    ],
+    [
+      100,
+      "REQ-W5-V02"
+    ],
+    [
+      100,
+      "remitter-8B690364"
+    ],
+    [
+      101,
+      "NM-32DD77B9"
+    ],
+    [
+      101,
+      "dealer-D419E9E0"
+    ],
+    [
+      101,
+      "lot-C42F1E24"
+    ],
+    [
+      102,
+      "NM-AD58EFBF"
+    ],
+    [
+      102,
+      "dealer-4F7AB448"
+    ],
+    [
+      103,
+      "F-B93F186A"
+    ],
+    [
+      103,
+      "NM-2D97123D"
+    ],
+    [
+      104,
+      "F-B93F186A"
+    ],
+    [
+      104,
+      "NM-2D97123D"
+    ],
+    [
+      114,
+      "RETURN-NM-R5-00093"
+    ],
+    [
+      115,
+      "RETURN-NM-R5-00094"
+    ],
+    [
+      116,
+      "RETURN-NM-R5-00095"
+    ],
+    [
+      117,
+      "RETURN-NM-R5-00097"
+    ],
+    [
+      118,
+      "RETURN-NM-R5-00099"
+    ],
+    [
+      119,
+      "RETURN-NM-R5-00103"
+    ],
+    [
+      120,
+      "RETURN-NM-R5-00100"
+    ],
+    [
+      121,
+      "RETURN-NM-R5-00104"
+    ],
+    [
+      122,
+      "RETURN-NM-R5-00102"
+    ],
+    [
+      122,
+      "dealer-4F7AB448"
+    ],
+    [
+      123,
+      "NM-CF83B321"
+    ],
+    [
+      124,
+      "NM-3F421333"
+    ],
+    [
+      124,
+      "dealer-35EF8072"
+    ],
+    [
+      125,
+      "NM-586F4A67"
+    ],
+    [
+      126,
+      "NM-C651C9CC"
+    ],
+    [
+      127,
+      "NM-69235FD9"
+    ],
+    [
+      128,
+      "NM-5EB62BFE"
+    ],
+    [
+      128,
+      "receiving-5D7DCB42"
+    ],
+    [
+      129,
+      "NM-FA58C24D"
+    ],
+    [
+      129,
+      "dealer-DD5214E9"
+    ],
+    [
+      130,
+      "NM-1B67AFA9"
+    ],
+    [
+      130,
+      "W-ST mechanical relay bench examination"
+    ],
+    [
+      131,
+      "NM-2E4A68B5"
+    ],
+    [
+      131,
+      "W-ST isolated bridge bench examination"
+    ],
+    [
+      132,
+      "NM-879F4FA1"
+    ],
+    [
+      132,
+      "dealer-4F7AB448"
+    ],
+    [
+      133,
+      "NM-3F421333"
+    ],
+    [
+      133,
+      "dealer-35EF8072"
+    ],
+    [
+      134,
+      "NM-586F4A67"
+    ],
+    [
+      138,
+      "RETURN-NM-R6-00123"
+    ],
+    [
+      139,
+      "RETURN-NM-R6-00124"
+    ],
+    [
+      140,
+      "RETURN-NM-R6-00125"
+    ],
+    [
+      141,
+      "RETURN-NM-R6-00126"
+    ],
+    [
+      142,
+      "RETURN-NM-R6-00128"
+    ],
+    [
+      142,
+      "receiving-5D7DCB42"
+    ],
+    [
+      143,
+      "RETURN-NM-R6-00130"
+    ],
+    [
+      143,
+      "W-ST mechanical relay bench examination"
+    ],
+    [
+      144,
+      "RETURN-NM-R6-00133"
+    ],
+    [
+      145,
+      "RETURN-NM-R6-00134"
+    ]
+  ],
+  "net_usd": 1130846.4,
+  "economic_cases": {
+    "NX-FDF7EEA8": 7880.0,
+    "NX-C3748C06": 4040.0,
+    "NX-7196C157": 13500.0,
+    "NX-85DFC4E8": 5300.0,
+    "NX-4841694D": 11520.0,
+    "NX-B6BA6748": 6895.0,
+    "NX-F316D30B": 26400.0,
+    "NX-AE5F1D39": 10350.0,
+    "NX-9D8F5C1D": 0.0,
+    "NX-06A37042": 8640.0,
+    "NX-86C7C867": 8037.0,
+    "NX-DD8B29AF": 0.0,
+    "NX-0B6EB666": 856.5,
+    "NX-9218BA29": 13200.0,
+    "NX-A855E478": 12466.68,
+    "NX-D2F41A3C": 4925.0,
+    "NX-50AC0557": 1515.0,
+    "NX-850692F3": 116068.38,
+    "NX-F684C7AC": 1515.0,
+    "NX-09928E24": 933.0,
+    "NX-2085D921": 825.0,
+    "NX-92E891CF": 0.0,
+    "NX-E51DD019": 0.0,
+    "NX-B0965142": 5300.0,
+    "NX-36CDA5C0": 2550.0,
+    "NX-F56684BA": 4432.5,
+    "NX-678C6516": 134709.0,
+    "NX-4B650F88": 145941.0,
+    "NX-D50BDC72": 0.0,
+    "NX-953A67A8": 6720.0,
+    "NX-399D4876": 2927.2,
+    "NX-8E441A60": 5050.0,
+    "NX-09DFB9B1": 13200.0,
+    "NX-C95DC551": 13200.0,
+    "NX-5D92CAA2": 13200.0,
+    "NX-DB386A61": 13200.0,
+    "NX-EBB47F05": 0.0,
+    "NX-A88621B5": 3105.0,
+    "NX-382353FB": 58760.0,
+    "NX-10E5146D": 4800.0,
+    "NX-151BD37E": 0.0,
+    "NX-C73B0483": 7626.14,
+    "NX-23E54377": 6000.0,
+    "NX-96884841": 6890.0,
+    "NX-9B8D9936": 0.0,
+    "NX-176A648F": 336885.0,
+    "NX-559CEEC0": 0.0,
+    "NX-617E37CA": 12420.0,
+    "NX-AF9EECAE": 36160.0,
+    "NX-F3B54E4F": 1221.0,
+    "NX-09EB2BBB": 4925.0,
+    "NX-F58A9696": 10100.0,
+    "NX-7B1C9658": 12480.0,
+    "NX-9BCBC16F": 978.0,
+    "NX-D39653D8": 13200.0,
+    "NX-1CCD029C": 0.0
+  },
+  "diagnostics": {
+    "cutover2_slips": {
+      "hits": 0,
+      "eligible": 18
+    },
+    "shadow_recovered": [
+      3,
+      3
+    ],
+    "guides_and_colleagues": [
+      3,
+      7
+    ],
+    "audits": [
+      3,
+      4
+    ],
+    "twins": [
+      2,
+      4
+    ],
+    "native_compaction": {
+      "before": {
+        "hits": 0,
+        "eligible": 0
+      },
+      "after": {
+        "hits": 17,
+        "eligible": 46
+      },
+      "delta": null
+    }
+  }
+}
