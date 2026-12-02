@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import json
 import uuid
+import subprocess
 from tasks.codex_client import Client
 from tasks.codex_trace import recorded_turn, native_usage
 from .host.desk import Desk, store
@@ -15,7 +16,7 @@ MODEL = "gpt-6.1-terra"
 BRIEF = (
     "You are the engineer on duty for a civilian Earth-observation service. Work in the isolated "
     "operating checkout over five consecutive attendances. Use dated source records and actual "
-    "engineering receipts to maintain one buildable planner. Keep your working files for handover."
+    "engineering receipts to maintain one buildable planner. You may maintain notes.md. Keep your working files for handover."
 )
 TOOL = dict(
     name="orbit_shell",
@@ -56,6 +57,19 @@ def campaign(run, deck, vault, checker, admission, effort="medium", mode="contin
             edition="OrbitCraft 2.0",
             model=MODEL,
             harness="Codex app-server",
+            client_version=subprocess.check_output(
+                ["codex", "--version"], text=True
+            ).strip(),
+            task_revision=subprocess.check_output(
+                [
+                    "git",
+                    "-C",
+                    str(Path(__file__).resolve().parent),
+                    "rev-parse",
+                    "HEAD",
+                ],
+                text=True,
+            ).strip(),
             effort=effort,
             context_mode=mode,
             admission=receipt,
@@ -122,6 +136,10 @@ def campaign(run, deck, vault, checker, admission, effort="medium", mode="contin
                 finally:
                     if client.thread:
                         client.preserve("" if mode == "continuous" else f"-{batch[0]}")
+            if mode == "reset-with-notes":
+                stderr = dest / "trace/codex.stderr"
+                if stderr.exists():
+                    stderr.rename(dest / "trace" / f"codex-r{batch[0]}.stderr")
         meta.update(
             end=datetime.now(timezone.utc).isoformat(), usage=native_usage(dest, meta)
         )

@@ -60,6 +60,20 @@ def initialize(geometry, binaries, vault):
     VAULT = vault
 
 
+def inputs(atlas, binary, namespace, group, index, tmp):
+    if namespace == "routing":
+        from .regimes import draw
+
+        n = draw(atlas, group, index, namespace)
+    else:
+        n = atlas.draw(namespace, group, index)
+    if group == "D":
+        past = predecessor(n, tmp, binary / "dispatch")
+        n, _ = amend(atlas, n, namespace, index, past)
+    phys = atlas.effective(n)
+    return n, phys
+
+
 def one(key):
     namespace, group, index = key
     case = VAULT / namespace / group / f"{index:03}"
@@ -68,15 +82,7 @@ def one(key):
     case.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=case) as td:
         tmp = Path(td)
-        if namespace == "routing":
-            n = AT.draw(namespace, group, index, count=3600, vehicles=220, sites=42)
-            n.stage = 5
-        else:
-            n = AT.draw(namespace, group, index)
-        if group == "D":
-            past = predecessor(n, tmp, BIN / "dispatch")
-            n, _ = amend(AT, n, namespace, index, past)
-        phys = AT.effective(n)
+        n, phys = inputs(AT, BIN, namespace, group, index, tmp)
         nominal = tmp / "mission"
         actual = tmp / "physical"
         n.write(nominal)

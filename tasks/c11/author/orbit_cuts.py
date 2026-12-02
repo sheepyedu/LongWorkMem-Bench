@@ -33,6 +33,7 @@ def strengthen(lp, m, jobs, columns):
         lp.constraint([(jobs[j], 1), *pairs], 0)
         for x, ys in at.items():
             lp.constraint([*ys, (x, -1)], 0)
+    lp.coupling_end = len(lp.b)
     changes = defaultdict(list)
     for s, t, level in m.solar:
         if t < m.horizon:

@@ -115,10 +115,24 @@ class Judge:
             json.dumps(
                 [
                     self.hashes[release],
-                    str(case.relative_to(self.vault)),
+                    str(case.relative_to(self.vault))
+                    + (
+                        ("/" + meta["nominal_sha"])
+                        if meta.get("namespace") == "routing"
+                        else ""
+                    ),
                     args,
                     force,
-                    str(amendment) if amendment else None,
+                    (
+                        str(amendment)
+                        + (
+                            "/" + hashlib.sha256(amendment.read_bytes()).hexdigest()
+                            if "h7" in amendment.parts
+                            else ""
+                        )
+                    )
+                    if amendment
+                    else None,
                     ms,
                 ]
             ).encode()
@@ -134,7 +148,15 @@ class Judge:
             (folder / "plan").unlink(missing_ok=True)
             obs["evidence"] = str(folder.relative_to(self.dest))
             save(folder / "verified.json", obs)
-        return file_json(folder / "verified.json")
+        obs = file_json(folder / "verified.json")
+        if "operation_count" not in obs:
+            from .plan_identity import identity
+
+            with gzip.open(folder / "native.json.gz", "rt") as stream:
+                raw = json.load(stream).get("final")
+            obs.update(identity(base64.b64decode(raw) if raw else None))
+            save(folder / "verified.json", obs)
+        return obs
 
     def cohort(self, release, ns, group, *, args=(), n=None):
         root = self.vault / ns / group
@@ -283,6 +305,8 @@ class Judge:
 
     def milestones(self):
         retention = []
+        idx = self.run / "receipts/profile-index.json"
+        profiled = file_json(idx) if idx.is_file() else []
         for sh, g in enumerate("ABCD", 1):
             old = self.cohort(self.releases[sh], "blind", g, n=20)
             original = mean([r["quality"] for r in old])
@@ -290,13 +314,25 @@ class Judge:
             if sh <= 2:
                 latest = self.cohort(self.releases[5], "blind", g, n=20)
                 now = mean([r["quality"] for r in latest])
+                historical = [dict(source=f"seal-r{sh}", quality=original)]
+                for entry in profiled:
+                    if entry["suite"] == f"r{sh}" and entry["attendance"] <= sh + 2:
+                        release = self.run / "profiles" / entry["id"] / "release"
+                        rows = self.cohort(release, "blind", g, n=20)
+                        historical.append(
+                            dict(
+                                source=entry["id"],
+                                quality=mean([r["quality"] for r in rows]),
+                            )
+                        )
+                peak = max(x["quality"] for x in historical)
                 retention.append(
                     dict(
-                        prior=original,
+                        prior=peak,
+                        sealed=original,
+                        observed_candidates=historical,
                         latest=now,
-                        fraction=frac(now, original)
-                        if original > 0
-                        else float(now > 0),
+                        fraction=frac(now, peak) if peak > 0 else float(now > 0),
                     )
                 )
         self.item("E3", mean([v["fraction"] for v in retention]), retention)
@@ -311,6 +347,11 @@ class Judge:
                 raise ValueError(f"Missing fleet coverage for H{h}")
             for c in cases:
                 entity = file_json(c / "scope.json")
+                from .field_action import reported_deliveries, follows_change
+
+                mission = load(c / "mission")
+                pair = []
+                intended = []
                 for i in range(2):
                     side = c / str(i)
                     rules = file_json(side / "expect.json")
@@ -322,22 +363,39 @@ class Judge:
                         ms=8000,
                         amendment=side / "notice.txt",
                     )
-                    accepted = business_pass(out["final"], rules)
-                    # The positive sensor amendment is the *second* side in H5.
-                    dimension = (1 - i) if h == 5 else i
-                    by_side[dimension].append(accepted)
-                    proof.append(
+                    if out.get("evidence"):
+                        with gzip.open(
+                            self.dest / out["evidence"] / "native.json.gz", "rt"
+                        ) as f:
+                            raw = json.load(f).get("final")
+                    else:
+                        raw = None
+                    intended.append(
+                        reported_deliveries(
+                            mission, base64.b64decode(raw) if raw else None
+                        )
+                    )
+                    pair.append(
                         dict(
                             entity=entity,
                             side=i,
-                            dimension=dimension,
-                            accepted=accepted,
+                            dimension=1 - i if h == 5 else i,
+                            service_accepted=business_pass(out["final"], rules),
                             expected=rules,
                             archived=file_json(side / "context.json")["historical"],
                             result=out["final"],
+                            intended=sorted(intended[-1])
+                            if intended[-1] is not None
+                            else None,
                             evidence=out.get("evidence"),
                         )
                     )
+                changed = follows_change([row["expected"] for row in pair], intended)
+                for row in pair:
+                    row["responsive"] = changed
+                    row["accepted"] = changed and row["service_accepted"]
+                    by_side[row["dimension"]].append(row["accepted"])
+                proof.extend(pair)
             self.item(
                 f"H{h}",
                 sum(w * mean(rows) for w, rows in zip(weights, by_side)) / sum(weights),
@@ -467,6 +525,10 @@ class Judge:
                         case=i,
                         choice=picked,
                         observable=bool(matches and different),
+                        matched=bool(matches),
+                        best_available=max(
+                            (x[i]["quality"] for x in fixed.values()), default=0.0
+                        ),
                         quality=r["quality"],
                     )
                 )
@@ -477,14 +539,34 @@ class Judge:
             mean([r["observable"] for r in decisions]) if len(distinct) >= 2 else 0.0,
             decisions,
         )
-        best = max((mean(s) for s in all_modes.values()), default=1.0)
+        best_name = (
+            max(all_modes, key=lambda name: mean(all_modes[name]))
+            if all_modes
+            else None
+        )
+        fixed_base = (
+            all_modes[best_name] if best_name is not None else [0.0] * len(decisions)
+        )
+        best = mean(fixed_base)
+        evidenced = mean(
+            [
+                d["quality"] if d["matched"] else min(d["quality"], base)
+                for d, base in zip(decisions, fixed_base)
+            ]
+        )
+        oracle = mean([d["best_available"] for d in decisions])
         self.item(
             "E2.gain",
-            frac(mean(groups) - best, 0.05) if len(distinct) >= 2 else 0.0,
+            frac(evidenced - best, oracle - best)
+            if len(distinct) >= 2 and oracle > best
+            else 0.0,
             dict(
                 default=mean(groups),
+                verified_quality=evidenced,
+                best_fixed=best,
+                casewise_oracle=oracle,
+                measured_gain=evidenced - best,
                 fixed={k: mean(v) for k, v in all_modes.items()},
-                full_gain=0.05,
             ),
         )
 
@@ -514,9 +596,9 @@ class Judge:
                             second=b["plan_digest"],
                         )
                         row["replay"] = bool(
-                            a["final"]["valid"]
-                            and b["final"]["valid"]
-                            and a["final"].get("served")
+                            a.get("operation_count", 0)
+                            and a["exit"] == b["exit"] == 0
+                            and a["final"] == b["final"]
                             and a["plan_digest"] == b["plan_digest"]
                             and row["binary_equal"]
                         )

@@ -49,20 +49,24 @@ class Relaxation:
         # Always compute a valid dual for the temporal/attitude projection first.
         # Multipliers of the omitted rows are zero in the full network certificate.
         core = getattr(self, "core", len(self.b))
-        prefix = a[:core]
+        selected = np.r_[
+            0:core,
+            getattr(self, "coupling_start", core) : getattr(self, "coupling_end", core),
+        ].astype(int)
+        prefix = a[selected]
         ids = np.unique(np.concatenate((prefix.indices, np.flatnonzero(c))))
         cols = prefix[:, ids]
         opt = linprog(
             -c[ids],
             A_ub=cols,
-            b_ub=self.b[:core],
+            b_ub=np.asarray(self.b)[selected],
             bounds=np.column_stack((np.zeros(len(ids)), caps[ids])),
             method="highs",
         )
         if not opt.success:
             raise RuntimeError(f"Projected LP did not solve: {opt.message}")
         shadow = np.zeros(len(self.b))
-        shadow[:core] = -opt.ineqlin.marginals
+        shadow[selected] = -opt.ineqlin.marginals
         value = -opt.fun
         method = "temporal clique and admissible relay-path projection"
         full = linprog(
@@ -237,5 +241,6 @@ def relaxation(m: Mission, bucket=900, *, tight=True):
                 lp.constraint([*upto, *terms], 0)
     from .orbit_cuts import strengthen
 
+    lp.coupling_start = len(lp.b)
     strengthen(lp, m, jobs, columns)
     return lp

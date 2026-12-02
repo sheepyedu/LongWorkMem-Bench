@@ -6,7 +6,7 @@ import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import coo_matrix
 from .bounds import relaxation
-from .tighten import from_wire
+from .wire_conversion import from_wire
 from .calibrate import jobs
 
 

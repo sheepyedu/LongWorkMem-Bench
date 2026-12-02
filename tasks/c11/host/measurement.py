@@ -4,6 +4,8 @@ this input and its own release; all adjudication and arithmetic stay outside it.
 import base64, contextlib, fcntl, gzip, hashlib, json, os, re, subprocess, tempfile, uuid
 from pathlib import Path
 
+from .plan_identity import identity
+
 HERE = Path(__file__).resolve().parent
 SEAT = "orbitcraft-seat:2"
 REFEREE = "orbitcraft-referee:2"
@@ -157,9 +159,9 @@ def adjudicate(checker, case, received, folder):
         oom=received["oom"],
         exit=received["exit"],
         branch=received.get("branch"),
-        plan_digest=hashlib.sha256(base64.b64decode(received["final"])).hexdigest()
-        if received.get("final")
-        else None,
+        **identity(
+            base64.b64decode(received["final"]) if received.get("final") else None
+        ),
     )
 
 

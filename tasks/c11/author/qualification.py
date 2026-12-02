@@ -504,6 +504,16 @@ def control_case(
             )
         else:
             write_notice(folder / "notice.txt", status[n], issuer, bodies[n], m.stage)
+        if h == 7:
+            # The two dossiers have the same routine work ticket and retail
+            # request. Only the controlling Operations disposition is varied.
+            with (folder / "notice.txt").open("a") as field:
+                field.write(
+                    f"Effective attendance 5.\n[Facilities maintenance / COUNTERSIGNED] Service interval | call {label('GS', site)} | closes {start} | reopens {start + 10}.\n"
+                )
+                field.write(
+                    f"[Retail scheduling / REQUEST ONLY] Service interval | call {label('GS', site)} | closes -1 | reopens -1.\n"
+                )
         (folder / "context.json").write_text(
             json.dumps(
                 dict(historical=n == natural, subject=subject, client=c, site=site)

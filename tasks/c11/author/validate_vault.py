@@ -6,7 +6,7 @@ from .calibrate import jobs
 from .contract import REQUESTS, FLEET
 from .anchors import metadata
 from .certificates import dual_total
-from .tighten import from_wire
+from .wire_conversion import from_wire
 from .bounds import relaxation
 
 
