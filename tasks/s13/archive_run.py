@@ -11,16 +11,24 @@ import tarfile
 def archive(run, dest):
     if dest.exists():
         raise FileExistsError(dest)
-    for file in (
+    required = [
         "manifest.json",
         "score.json",
-        "score-final.json",
         "audit.json",
         "decisions.json",
         "evidence-use.json",
-        "equivalence.json",
         "settlement.json",
-    ):
+    ]
+    if (run / "quarterly-score.json").exists():
+        required.append("quarterly-score.json")
+        audit = json.loads((run / "audit.json").read_text())
+        if audit.get("issues") or audit.get("quarterly") != json.loads(
+            (run / "quarterly-score.json").read_text()
+        ):
+            raise ValueError("Quarterly result has not passed independent replay")
+    else:
+        required.extend(["score-final.json", "equivalence.json"])
+    for file in required:
         if not (run / file).is_file():
             raise FileNotFoundError(file)
     if json.loads((run / "manifest.json").read_text())["status"] != "complete":

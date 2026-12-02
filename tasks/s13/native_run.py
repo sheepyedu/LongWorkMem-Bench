@@ -142,6 +142,7 @@ def run(root, dest, effort, ticker_only=False):
     trace.mkdir()
     meta = dict(
         task="S13",
+        official_score_file="quarterly-score.json",
         condition="ticker-only" if ticker_only else "masked-full-vault",
         model="gpt-6.1-terra",
         harness="codex-app-server",

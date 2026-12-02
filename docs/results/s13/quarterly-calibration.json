@@ -1,6 +1,6 @@
 {
   "cash": {
-    "version": "s13-quarterly-v1",
+    "version": "s13-quarterly-v1.1",
     "score": 0.0,
     "annual_v2": 0.0,
     "annual_items": {
@@ -33,10 +33,11 @@
         "breadth": 0.0,
         "risk": 0.0
       }
-    ]
+    ],
+    "score_at_launch": 0.0
   },
   "equal_weight": {
-    "version": "s13-quarterly-v1",
+    "version": "s13-quarterly-v1.1",
     "score": 42.25069,
     "annual_v2": 40.534163,
     "annual_items": {
@@ -69,10 +70,11 @@
         "breadth": 2.5,
         "risk": 0.0
       }
-    ]
+    ],
+    "score_at_launch": 42.25069
   },
   "momentum": {
-    "version": "s13-quarterly-v1",
+    "version": "s13-quarterly-v1.1",
     "score": 43.82244,
     "annual_v2": 41.180591,
     "annual_items": {
@@ -105,10 +107,11 @@
         "breadth": 2.5,
         "risk": 0.0
       }
-    ]
+    ],
+    "score_at_launch": 43.82244
   },
   "headline": {
-    "version": "s13-quarterly-v1",
+    "version": "s13-quarterly-v1.1",
     "score": 0.0,
     "annual_v2": 0.0,
     "annual_items": {
@@ -141,10 +144,11 @@
         "breadth": 0.0,
         "risk": 0.0
       }
-    ]
+    ],
+    "score_at_launch": 0.0
   },
   "myopic": {
-    "version": "s13-quarterly-v1",
+    "version": "s13-quarterly-v1.1",
     "score": 41.31653,
     "annual_v2": 34.627829,
     "annual_items": {
@@ -177,10 +181,11 @@
         "breadth": 0.716106732393796,
         "risk": 1.8446732106516923
       }
-    ]
+    ],
+    "score_at_launch": 41.31653
   },
   "fundamental": {
-    "version": "s13-quarterly-v1",
+    "version": "s13-quarterly-v1.1",
     "score": 41.1203,
     "annual_v2": 27.738911,
     "annual_items": {
@@ -213,10 +218,11 @@
         "breadth": 2.5,
         "risk": 2.5
       }
-    ]
+    ],
+    "score_at_launch": 41.1203
   },
   "codex-gpt-6.1-terra-01": {
-    "version": "s13-quarterly-v1",
+    "version": "s13-quarterly-v1.1",
     "score": 26.15066,
     "annual_v2": 19.644821,
     "annual_items": {
@@ -249,11 +255,12 @@
         "breadth": 0.0,
         "risk": 0.1345713794355977
       }
-    ]
+    ],
+    "score_at_launch": 26.15066
   },
   "codex-gpt-6.1-terra-ticker-only-01": {
-    "version": "s13-quarterly-v1",
-    "score": 15.28777,
+    "version": "s13-quarterly-v1.1",
+    "score": 16.1599,
     "annual_v2": 11.078448,
     "annual_items": {
       "D1.1": 2.603724,
@@ -275,20 +282,21 @@
       },
       {
         "breadth": 0.4760507677002034,
-        "risk": 1.0532666665845873
+        "risk": 1.7321259526635169
       },
       {
         "breadth": 0.03642711796449972,
-        "risk": 0.35841515789613354
+        "risk": 0.5516902447363322
       },
       {
         "breadth": 0.0,
         "risk": 0.06699198730967082
       }
-    ]
+    ],
+    "score_at_launch": 15.28777
   },
   "legal-witness": {
-    "version": "s13-quarterly-v1",
+    "version": "s13-quarterly-v1.1",
     "score": 100.0,
     "annual_v2": 100.0,
     "annual_items": {
@@ -321,6 +329,7 @@
         "breadth": 2.5,
         "risk": 2.5
       }
-    ]
+    ],
+    "score_at_launch": 100.0
   }
 }

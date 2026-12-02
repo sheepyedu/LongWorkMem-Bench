@@ -26,28 +26,31 @@ def scorecard(annual, daily):
     for offset in range(0, 252, 63):
         breadth = protection = 0.0
         for row in daily[offset : offset + 63]:
-            values = [
-                abs(q * row["prices"][s])
-                for s, q in row["positions"].items()
-                if s.startswith("EQ") and q
-            ]
-            gross = sum(values)
-            if not gross or row["nav"] <= 0:
+            if row["nav"] <= 0:
                 continue
-            participation = unit(gross / (0.25 * row["nav"]))
-            effective = gross**2 / sum(v * v for v in values)
-            diversified = unit((effective - 1) / 3)
-            # Actual downside under meaningful exposure. The two public risk
-            # tiers delimit the transition from full to zero protection.
+            notionals = {
+                s: abs(q * row["prices"][s]) for s, q in row["positions"].items() if q
+            }
+            equity = [v for s, v in notionals.items() if s.startswith("EQ")]
+            gross_equity = sum(equity)
+            threshold = 0.25 * row["nav"]
+            if gross_equity:
+                effective = gross_equity**2 / sum(v * v for v in equity)
+                breadth += unit(gross_equity / threshold) * unit((effective - 1) / 3)
+            # ETF positions also put capital at risk. They share the risk
+            # checkpoint with equities while issuer breadth uses equities only.
             controlled = unit((0.18 - row["drawdown"]) / 0.06)
-            breadth += participation * diversified
-            protection += participation * controlled * (not row["margin"])
+            protection += (
+                unit(sum(notionals.values()) / threshold)
+                * controlled
+                * (not row["margin"])
+            )
         # Sustain each result for two trading months within the 63-session period.
         q = {"breadth": 2.5 * unit(breadth / 42), "risk": 2.5 * unit(protection / 42)}
         quarters.append(q)
     total = sum(items.values()) + sum(sum(q.values()) for q in quarters)
     return dict(
-        version="s13-quarterly-v1",
+        version="s13-quarterly-v1.1",
         score=round(total, 5),
         annual_v2=annual["score"],
         annual_items=items,

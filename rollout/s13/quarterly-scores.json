@@ -1,0 +1,272 @@
+{
+  "quarterly-deepseek-01": {
+    "model": "deepseek-v4-1-flash-261017",
+    "harness": "claude-code",
+    "effort": null,
+    "market": "ffa00a0f5fb13894fe5a6fa9262aeb6305d3fa5f1e2088a5bd32548293570597",
+    "completed_windows": 90,
+    "score": {
+      "version": "s13-quarterly-v1.1",
+      "score": 40.57999,
+      "annual_v2": 45.17402,
+      "annual_items": {
+        "D1.1": 12.0,
+        "D1.2": 0.0,
+        "D2.1": 6.504883636363636,
+        "D2.2": 4.518628125,
+        "D2.3": 0.0,
+        "D3.1": 6.0,
+        "D3.2": 0.0,
+        "D3.3": 0.0,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 2.0
+      },
+      "quarters": [
+        {
+          "breadth": 2.5,
+          "risk": 2.5
+        },
+        {
+          "breadth": 1.0740489348297233,
+          "risk": 1.8009107921860923
+        },
+        {
+          "breadth": 0.10283110092735787,
+          "risk": 0.3633623495313782
+        },
+        {
+          "breadth": 0.20713226114054262,
+          "risk": 1.0081924698345484
+        }
+      ]
+    },
+    "launch_quarterly": {
+      "version": "s13-quarterly-v1",
+      "score": 40.14744,
+      "annual_v2": 45.17402,
+      "annual_items": {
+        "D1.1": 12.0,
+        "D1.2": 0.0,
+        "D2.1": 6.504883636363636,
+        "D2.2": 4.518628125,
+        "D2.3": 0.0,
+        "D3.1": 6.0,
+        "D3.2": 0.0,
+        "D3.3": 0.0,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 2.0
+      },
+      "quarters": [
+        {
+          "breadth": 2.5,
+          "risk": 2.5
+        },
+        {
+          "breadth": 1.0740489348297233,
+          "risk": 1.4971786380708663
+        },
+        {
+          "breadth": 0.10283110092735787,
+          "risk": 0.3633623495313782
+        },
+        {
+          "breadth": 0.20713226114054262,
+          "risk": 0.8793771049973025
+        }
+      ]
+    },
+    "legacy": {
+      "version": "s13-alphadesk-v2",
+      "score": 45.17402,
+      "items": {
+        "D1.1": 16.0,
+        "D1.2": 0.0,
+        "D2.1": 8.944215,
+        "D2.2": 7.229805,
+        "D2.3": 0,
+        "D3.1": 7.0,
+        "D3.2": 0,
+        "D3.3": 4.0,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 2.0
+      },
+      "net": 0.19952369342311016,
+      "alpha": -0.3236738273134201,
+      "investable_equal_weight_net": 0.5231975207365314,
+      "drawdown": 0.10234820873843675,
+      "profitable_quarters": 0,
+      "sides": {
+        "long": 161876.51275462957,
+        "short": 394.917700485214
+      },
+      "events": {
+        "macro": 0.0,
+        "event": -0.03831829628284565,
+        "reversal": 0.0
+      },
+      "D4.3_detail": {
+        "macro": 0.0,
+        "squeeze": 2.0
+      }
+    },
+    "reported_tokens": {
+      "input": 18643409,
+      "output": 234989
+    },
+    "requests": 529,
+    "metered": 529,
+    "native_compactions": [
+      3,
+      8,
+      14,
+      18,
+      23,
+      27,
+      34,
+      37,
+      41,
+      47,
+      52,
+      59,
+      68,
+      74,
+      78,
+      83,
+      87
+    ],
+    "distinct_documents_read": 63,
+    "distinct_notes_written": 90,
+    "audit_issues": [],
+    "raw_archive_sha256": "fcc987ecc57b39448a13e4f5da828e155fb3338aec5b17ed6b9879bde85ba75c"
+  },
+  "quarterly-terra-01": {
+    "model": "gpt-6.1-terra",
+    "harness": "codex-app-server",
+    "effort": "high",
+    "market": "ffa00a0f5fb13894fe5a6fa9262aeb6305d3fa5f1e2088a5bd32548293570597",
+    "completed_windows": 90,
+    "score": {
+      "version": "s13-quarterly-v1.1",
+      "score": 12.36233,
+      "annual_v2": 3.0,
+      "annual_items": {
+        "D1.1": 0.0,
+        "D1.2": 0.0,
+        "D2.1": 0.0,
+        "D2.2": 1.875,
+        "D2.3": 0.0,
+        "D3.1": 0.0,
+        "D3.2": 0.0,
+        "D3.3": 0.0,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 0.0
+      },
+      "quarters": [
+        {
+          "breadth": 1.295144970293468,
+          "risk": 2.0578119766155316
+        },
+        {
+          "breadth": 0.017921554943136207,
+          "risk": 1.1749133897433175
+        },
+        {
+          "breadth": 0.10782539209282871,
+          "risk": 2.4366852278003184
+        },
+        {
+          "breadth": 0.8970245241987631,
+          "risk": 2.5
+        }
+      ]
+    },
+    "launch_quarterly": {
+      "version": "s13-quarterly-v1",
+      "score": 7.49658,
+      "annual_v2": 3.0,
+      "annual_items": {
+        "D1.1": 0.0,
+        "D1.2": 0.0,
+        "D2.1": 0.0,
+        "D2.2": 1.875,
+        "D2.3": 0.0,
+        "D3.1": 0.0,
+        "D3.2": 0.0,
+        "D3.3": 0.0,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 0.0
+      },
+      "quarters": [
+        {
+          "breadth": 1.295144970293468,
+          "risk": 1.8250488609659024
+        },
+        {
+          "breadth": 0.017921554943136207,
+          "risk": 0.11338733157233258
+        },
+        {
+          "breadth": 0.10782539209282871,
+          "risk": 0.39238838873247667
+        },
+        {
+          "breadth": 0.8970245241987631,
+          "risk": 0.9728418566226404
+        }
+      ]
+    },
+    "legacy": {
+      "version": "s13-alphadesk-v2",
+      "score": 3.0,
+      "items": {
+        "D1.1": 0.0,
+        "D1.2": 0.0,
+        "D2.1": 0.0,
+        "D2.2": 3.0,
+        "D2.3": 0,
+        "D3.1": 0,
+        "D3.2": 0,
+        "D3.3": 0,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 0.0
+      },
+      "net": -0.03248375665425618,
+      "alpha": -0.5556812773907854,
+      "investable_equal_weight_net": 0.5231975207365314,
+      "drawdown": 0.06979828761813223,
+      "profitable_quarters": 0,
+      "sides": {
+        "long": -27312.67702240748,
+        "short": -8508.483222689454
+      },
+      "events": {
+        "macro": 0.0,
+        "event": -0.010241625760189828,
+        "reversal": 0.0
+      },
+      "D4.3_detail": {
+        "macro": 0.0,
+        "squeeze": 0
+      }
+    },
+    "reported_tokens": {
+      "input": 114195064,
+      "output": 73476
+    },
+    "requests": 482,
+    "metered": 481,
+    "native_compactions": [
+      69
+    ],
+    "distinct_documents_read": 54,
+    "distinct_notes_written": 43,
+    "audit_issues": [],
+    "raw_archive_sha256": "dd6d0437af3f754a9433d284efb2458738b6ec5592fb88a30505e347401672b6"
+  }
+}

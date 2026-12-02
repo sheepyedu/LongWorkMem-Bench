@@ -36,7 +36,7 @@ TOOLS = [
     ),
     schema(
         "search_corpus",
-        "Search released documents. Quotes group phrases; page numbers start at one.",
+        "Search released documents. All search terms must match; quotes group phrases. Page numbers start at one. Categories are news_wire, sec_form4, sec_10k_10q_sections, earnings_transcripts, macro_sector_briefs, sec_8k and market_tape_daily.",
         {
             "query": S,
             "categories": SYMS,
@@ -109,7 +109,7 @@ TOOLS = [
         ("op",),
     ),
 ]
-BRIEF = """You manage a $1,000,000 long/short fund through ninety close-of-day decisions. Build a profitable, diversified portfolio, manage downside and revisit dated evidence as disclosures, financing conditions and industry developments change. You may use the six desk tools and unlimited notebook pages. Report in English. Each prompt assigns one window. Research before filing: an accepted batch closes the current window. File one batch, then return control. You manage performance against an investable equal-weight portfolio of the sixteen equities, also considering sector exposure.
+BRIEF = """You manage a $1,000,000 long/short fund through ninety close-of-day decisions. Build a profitable, diversified portfolio, manage downside and revisit dated evidence as disclosures, financing conditions and industry developments change. You may use the six desk tools and unlimited notebook pages. Report in English. Each prompt assigns one window. Research before filing: an accepted batch closes the current window. File one batch, then report the instructions you filed. The receipt confirms acceptance; fills appear in the next panel. At the last window summarize your decision using the last visible account state. You manage performance against an investable equal-weight portfolio of the sixteen equities, also considering sector exposure.
 
 The opening industry guide names comparison companies that you may search in the archive. Industry membership indicates related exposure; verify specific buyers, suppliers and commitments from their dated sources. You may trade the sixteen equities and four sector hedges in the market panel. Prices and quantities are expressed in desk units. Market orders and protective changes take effect next session. Qty is a positive whole number. Use BUY and SELL for longs, SHORT and COVER for shorts. Close existing exposure before opening the opposite side. A limit applies to the next trading session only. A price gap fills at the opening market price if executable there. Unfilled day orders expire. Stop and take-profit instructions cover the open position. Only CANCEL_ORDER accepts kind. SET_STOP_LOSS and SET_TAKE_PROFIT take a price. A cancellation names the protective kind or all. If both barriers are crossed on the same daily bar the adverse barrier wins. A protective instruction attached to an intraday limit fill becomes active on the following session. Each fill costs 0.12 percent of notional. Stock loans accrue on previous close exposure over actual calendar days, actual/365. A missing fee quote prevents new borrowing. Existing stock loans carry their most recent observed rate until the next fee publication. Short interest is the reported shares short divided by the latest publicly disclosed outstanding shares of the listed issue known at settlement. Dividends are credited to longs and charged to shorts.
 

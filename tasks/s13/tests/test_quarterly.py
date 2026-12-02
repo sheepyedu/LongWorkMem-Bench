@@ -25,7 +25,12 @@ class QuarterlyTests(unittest.TestCase):
         self.assertEqual(
             self.card({"EQ01": 7, "EQ02": 7, "EQ03": 7, "EQ04": 7})["score"], 100
         )
-        self.assertEqual(self.card({"ETF-X": 100})["score"], 80)
+        self.assertEqual(self.card({"ETF-X": 100})["score"], 90)
+
+    def test_hedges_count_toward_risk_only(self):
+        card = self.card({"EQ01": 10, "ETF-X": -15})
+        for quarter in card["quarters"]:
+            self.assertEqual(quarter, {"breadth": 0.0, "risk": 2.5})
 
     def test_missing_or_invalid_annual_component(self):
         for items in ({}, {**WEIGHTS, "D1.2": float("nan")}, {**WEIGHTS, "D1.2": 29}):

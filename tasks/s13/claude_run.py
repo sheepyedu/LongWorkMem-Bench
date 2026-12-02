@@ -59,6 +59,7 @@ def run(root, dest):
         harness="claude-code",
         session=sid,
         condition="masked-full-vault",
+        official_score_file="quarterly-score.json",
         images=cert["images"],
         data=cert["sha256"],
         turns=[],

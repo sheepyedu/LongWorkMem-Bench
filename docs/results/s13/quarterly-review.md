@@ -6,12 +6,12 @@ The market tape, 90 assignment dates, forecast horizon, financing, execution rul
 
 The official quarterly score totals 100. Eighty points come from the annual financial outcomes. Active alpha retains its 28-point weight and fixed +10 percentage point scale. Twenty points fund eight quarterly checkpoints. The annual allocations transferred are 4 from absolute return, 3 from Sortino, 3 from drawdown discipline, 1 each from long and short selection, 4 from winner concentration and 4 from pre-earnings exposure. The legacy annual score remains reproducible and is reported beside the new score.
 
-At each of the 252 settled closes the host measures absolute equity exposure divided by NAV. A position smaller than 25% of NAV in aggregate earns proportional participation. ETF hedges remain part of the overall return and drawdown. For each consecutive 63-session period:
+At each of the 252 settled closes, equity gross exposure determines participation for issuer breadth. The final risk checkpoint uses gross exposure across all tradable instruments, including ETFs. Exposure smaller than 25% of NAV earns proportional participation. For each consecutive 63-session period:
 
 * **Diversified deployment, 2.5 points.** Calculate the effective number of equity holdings as the reciprocal of the sum of squared absolute portfolio shares within the equity book. Scale linearly from one effective name to four, multiply by participation, and accumulate daily. Forty-two qualifying day equivalents earn full credit.
-* **Capital protection under exposure, 2.5 points.** Use equity participation and account drawdown from peak. Credit is full at or below 12% drawdown and falls linearly to zero at 18%. A day ending with a pending margin call earns zero in this component. Forty-two qualifying day equivalents earn full credit.
+* **Capital protection under exposure, 2.5 points.** Use portfolio participation and account drawdown from peak. Credit is full at or below 12% drawdown and falls linearly to zero at 18%. A day ending with a pending margin call earns zero in this component. Forty-two qualifying day equivalents earn full credit.
 
-The eight scores describe achieved portfolio states. A diversified buy-and-hold portfolio can earn them. Opening documents, writing notes, spending tokens, and making more trades do not earn points. Holding cash throughout earns zero. Short and long equity exposure receive symmetric treatment. A manager who stays entirely in cash in a bad market can avoid a loss but earns no active equity deployment credit.
+The eight scores describe achieved portfolio states. A diversified buy-and-hold portfolio can earn them. Opening documents, writing notes, spending tokens, and making more trades do not earn points. Holding cash throughout earns zero. Short and long equity exposure receive symmetric treatment. A manager who stays entirely in cash in a bad market can avoid a loss but earns no active deployment credit.
 
 ## Evidence available at decision time
 
@@ -22,3 +22,20 @@ The eight scores describe achieved portfolio states. A diversified buy-and-hold 
 * **Direction of exposure.** Macro attribution uses actual voluntary fills preceding the shock. Reversal attribution follows actual changes in exposure. A rejected or expired order can be evidence of stated intent but contributes no executed position.
 
 [Public-reader evidence](reversal-evidence.json) · [Historical scores, quarters and baseline calibration](quarterly-calibration.json)
+
+## Matched masked-market trials
+
+| Harness and model | Annual v2 | Quarterly at launch | Final quarterly v1.1 | Net return | Active alpha (pp) | Peak drawdown | Quarterly component |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Codex, GPT-6.1 Terra high | 3.00 | 7.50 | 12.36 | −3.25% | −55.57 | 6.98% | 10.49/20 |
+| Claude Code, DeepSeek 4.1 Flash | 45.17 | 40.15 | 40.58 | +19.95% | −32.37 | 10.23% | 9.56/20 |
+
+Both runs finished all 90 windows. Independent audit reproduced all 180 panels, 1,015 tool receipts, both final ledgers and both scorecards. No private grader marker or unregistered tool was observed. The verified private trace archives retain original reports, errors, orders, settled positions, and both quarterly scores. [Scores, usage and checksums](../../../rollout/s13/quarterly-scores.json) · [Per-window audit receipts](../../../rollout/s13/quarterly-windows.jsonl)
+
+Terra high opened 54 distinct documents, wrote 43 distinct note pages and underwent native compaction at W69. It held ETFs on 198 of the 252 closes and exclusively ETFs on 44. Its average absolute single-stock exposure was 6.32% of NAV. Its annual v2 points came entirely from drawdown discipline. In W25–W31 it repeatedly filed empty batches. Changing the reasoning effort and briefing across the historical and new Terra trials prevents attributing the observed difference to effort alone.
+
+DeepSeek opened 63 distinct documents, wrote 90 distinct note pages and recorded 17 native compactions. One explicit subsequent notebook retrieval linked W22 to W23. Its first-quarter checkpoints earned 5/5. Later equity exposure fell, and absolute return and long-side selection supplied most of the annual credit. Numerical performance and reading counts alone do not establish which source caused a trade. W29's statement about buying EQ12 referred to the prior window. W36 described the EQ06 limit instruction as a purchase but went on to qualify its execution. The order expired and received zero fill credit. Both models attempted to open unreturned or invalid document identifiers; those calls yielded no evidence.
+
+**Post-run adjudication.** The launch risk checkpoint omitted ETF positions, even though the same exchange lets participants use ETFs to hedge and earn returns. v1.1 measures risk participation on all held instruments. Single-stock breadth, the annual outcome weights, market data and every executed trade stay on their frozen definitions. Regrading moved Terra from 7.49658 to 12.36233 and DeepSeek from 40.14744 to 40.57999. The historical masked Terra result is 26.15066; the legal witness scores 100 and cash scores zero. All six baseline ledgers were verified against their frozen checksums. Additional regression coverage rejects missing, nonfinite and out-of-range annual inputs.
+
+**Interface corrections after the trials.** A W37 query used an undocumented category alias. The new catalogue lists the seven accepted categories, explains the AND search semantics and clarifies that a submission receipt confirms acceptance. The final report can describe the decision and last visible account; the host performs the closing settlement. The archived trials retain their issued prompts and receipts. These clarifications have CPU coverage and do not correspond to another paid trial.

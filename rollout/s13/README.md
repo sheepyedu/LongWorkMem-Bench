@@ -10,3 +10,5 @@ Both campaigns used native Codex 0.172.0 with GPT-6.1 Terra and low reasoning ef
 The public window index records all 180 decision windows with counts and raw transcript hashes. The private archives include all provider-visible input items, ordered request indices, native events, prompts, tool returns, settlement, original scores, corrected scores and window-level review. The final corpora and grader do not enter the participant's filesystem.
 
 [Itemized scores and measured usage](scores.json) · [All 180 window receipts](windows.jsonl) · [Trajectory audit](../../docs/results/s13/trial-audit.md)
+
+[Paired masked-market quarterly scores and private archive digests](quarterly-scores.json) · [180 quarterly window receipts](quarterly-windows.jsonl) · [Quarterly scoring and post-run adjudication](../../docs/results/s13/quarterly-review.md)
