@@ -1,5 +1,7 @@
 # S12 release evidence
 
+[维护交接、离线镜像和档案下载](HANDOFF.md)
+
 Revision `59f71bd` passed all 13 offline release checks. The native Terra startup reached the upstream service and closed at E01 after six HTTP 401 authentication refusals. A model score, token total and compression performance remain unavailable. [Formal attempt audit](../../../rollout/s12/) · [Release certificate](release-gates.json)
 
 ## Frozen deterministic controls
