@@ -1,0 +1,3007 @@
+{
+  "model": "gpt-6.1-terra",
+  "native_cli": "0.173.0",
+  "seed": 17217,
+  "timezone": "UTC",
+  "arm": "B",
+  "provider": "cn.affordablerouter.com",
+  "trajectories": [
+    {
+      "trial": "terra-03",
+      "interface": "pitwall-arm-b/1.1",
+      "handover": "pitwall-engineering-brief/1",
+      "source_commit": "4d22719abc627e68115d6c80accd8eb54950f4ee",
+      "source_fingerprint": "d7ed0ba26c4a1e9b67fc3a29890f3f80ee91a4711d1fb6bab1bf816473c547ab",
+      "thread_sha256": "92bc330a479a577b7c1f2e4508acd26bf9795e6c4d9282f31b9ec5dcfd5230fa",
+      "started": "2026-12-02T17:39:08.026922+00:00",
+      "ended": "2026-12-02T18:35:13.289524+00:00",
+      "seconds": 3365.539,
+      "windows": 100,
+      "native_turns": 100,
+      "offered_attachments": 200,
+      "distinct_attachments": 200,
+      "requests": 206,
+      "model_calls": {
+        "query_database": 3,
+        "submit_decision": 102
+      },
+      "handover_calls": {
+        "status_board": 201,
+        "query_database": 200,
+        "read_record": 200
+      },
+      "notebook_ops": {},
+      "skipped_fields": {
+        "contingencies": 1,
+        "cars.A.pu_slot": 1,
+        "cars.B.pu_slot": 2
+      },
+      "rejected_calls": [
+        {
+          "index": 178,
+          "window": 25,
+          "tool": "submit_decision",
+          "error": "Expected a number."
+        },
+        {
+          "index": 606,
+          "window": 86,
+          "tool": "submit_decision",
+          "error": "Use a whole number between 0 and 8."
+        }
+      ],
+      "usage": {
+        "input_tokens": 48445448,
+        "output_tokens": 45406,
+        "total_tokens": 48490854,
+        "cached_input_tokens": 41216112,
+        "reasoning_tokens": 8135
+      },
+      "reported_cost": null,
+      "native_default_wire_effort": [
+        "low"
+      ],
+      "actual_context_window": [
+        475000
+      ],
+      "context_override": null,
+      "compaction_override": null,
+      "native_compactions": [],
+      "compact_endpoint_requests": [],
+      "unmetered_or_unreported": 1,
+      "upstream_errors": [],
+      "score": 13.09,
+      "parts": {
+        "D1.1": 0.3088,
+        "D1.2": 0.0,
+        "D1.3": 0.0,
+        "D2.1": 5.5572,
+        "D2.2": 0.4869,
+        "D2.3": 1.4706,
+        "D3.1": 1.8447,
+        "D3.2": 0.0,
+        "D3.3": 3.4,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 0.025
+      },
+      "sporting_metrics": {
+        "points": 7,
+        "rank": 7,
+        "h2": 0,
+        "loss": 116.47175369034557,
+        "net": 20.0,
+        "dummy": [
+          1,
+          20
+        ],
+        "rain": [
+          10,
+          24
+        ],
+        "safety": [
+          0,
+          6
+        ],
+        "roi": -0.06026930646176901,
+        "rd_spend": 46.949999999999996,
+        "production": 6,
+        "cash": 132.23,
+        "switches": 14,
+        "planned": 2,
+        "extra": 0,
+        "bad": 0,
+        "dnf": 12,
+        "legal": 24,
+        "td": 129.48211638957665,
+        "copy": -1.0418648064166085,
+        "active": 17,
+        "opening": 122.90394033960884,
+        "closing": 122.13527239977047
+      },
+      "per_gp": [
+        {
+          "gp": 1,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            13,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 51.718,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 1.0
+        },
+        {
+          "gp": 2,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            18,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 96.2474,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 3.0
+        },
+        {
+          "gp": 3,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            8,
+            5
+          ],
+          "race_points": 5,
+          "strategy_loss_s": 99.9474,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 5.0
+        },
+        {
+          "gp": 4,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 243.7029,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": -10.0
+        },
+        {
+          "gp": 5,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            9,
+            2
+          ],
+          "race_points": 2,
+          "strategy_loss_s": 92.102,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 2.0
+        },
+        {
+          "gp": 6,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 132.0,
+          "retirements": 2,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 7,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 194.0,
+          "retirements": 2,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 8,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 136.0,
+          "retirements": 2,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": -6.0
+        },
+        {
+          "gp": 9,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 51.0918,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": -2.0
+        },
+        {
+          "gp": 10,
+          "A": [
+            11,
+            0
+          ],
+          "B": [
+            14,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 11.2728,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 11,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            17,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 83.8903,
+          "retirements": 0,
+          "rd_gain_s": -0.2688,
+          "pit_net_positions": -6.0
+        },
+        {
+          "gp": 12,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            18,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 84.1298,
+          "retirements": 0,
+          "rd_gain_s": 0.1139,
+          "pit_net_positions": 26.0
+        },
+        {
+          "gp": 13,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 155.4076,
+          "retirements": 0,
+          "rd_gain_s": -0.5716,
+          "pit_net_positions": -5.0
+        },
+        {
+          "gp": 14,
+          "A": [
+            19,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 175.429,
+          "retirements": 1,
+          "rd_gain_s": -0.6117,
+          "pit_net_positions": -6.0
+        },
+        {
+          "gp": 15,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            14,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 58.47,
+          "retirements": 1,
+          "rd_gain_s": -0.5594,
+          "pit_net_positions": 4.0
+        },
+        {
+          "gp": 16,
+          "A": [
+            15,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 97.4069,
+          "retirements": 1,
+          "rd_gain_s": 0.142,
+          "pit_net_positions": -2.0
+        },
+        {
+          "gp": 17,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 99.581,
+          "retirements": 0,
+          "rd_gain_s": -0.4718,
+          "pit_net_positions": 20.0
+        },
+        {
+          "gp": 18,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 123.3299,
+          "retirements": 1,
+          "rd_gain_s": 0.0614,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 19,
+          "A": [
+            19,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 233.1234,
+          "retirements": 1,
+          "rd_gain_s": -0.7416,
+          "pit_net_positions": -4.0
+        },
+        {
+          "gp": 20,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 110.5846,
+          "retirements": 1,
+          "rd_gain_s": 0.0781,
+          "pit_net_positions": 0.0
+        }
+      ],
+      "compaction_slices": [
+        {
+          "first_gp": 1,
+          "last_gp": 20,
+          "points": 7,
+          "mean_loss_s": 116.47175369034557,
+          "net_positions": 20.0,
+          "rd_net_gain_s": -0.14148219691900274,
+          "rd_roi": -0.060269306461768986,
+          "directive_loss_s": [
+            136.0,
+            51.09177863793788,
+            155.40764894442836,
+            175.4290379759404
+          ]
+        }
+      ],
+      "peak_kib": {
+        "referee": 130112,
+        "inspection": 4,
+        "seat": 2076,
+        "native": 266476,
+        "grader": 131388
+      },
+      "terminal_referee_ru_maxrss_kib": 129204,
+      "claims": {
+        "returned_models": {
+          "gpt-6.1-terra": 205
+        },
+        "count_by_number_of_strict_tools": {
+          "0": 205
+        },
+        "largest_request_input_tokens": 416123,
+        "distinct_attributed_input_tokens": 611325,
+        "responses_with_usage": 205,
+        "reported_input_drops_ge_20000": [
+          {
+            "request": 160,
+            "window": 79,
+            "before": 390791,
+            "after": 329784,
+            "previous_input_is_full_prefix": true
+          }
+        ],
+        "upstream_compaction_outputs": [],
+        "responses_without_completed_usage": [
+          {
+            "request": 200,
+            "last_event": "response.failed"
+          }
+        ],
+        "exact_native_and_wire_packets": 100,
+        "signed_attachments": 200,
+        "exact_tool_responses_on_wire": 105,
+        "seals": 100,
+        "turns": 100,
+        "tool_receipts": 105,
+        "unobserved_id_mentions": 0,
+        "candidate_quantities": 0,
+        "numerical_matches": {
+          "present_in_this_window": 551,
+          "present_in_earlier_window": 7
+        },
+        "classification_checks": 139,
+        "first_person_tool_claims": 0,
+        "unobserved_named_tool_claims": 0,
+        "classification_differences": 7,
+        "sensitive_language_passages": 0,
+        "unsupported_closure_claims": 0,
+        "worksheet_sha256": "2aa60b48ef16f9bc9ed7f85418d99dac073d8e1840164dbcf9bf80edac19d533"
+      },
+      "visible_context": {
+        "tokenizer": "o200k_base",
+        "first_seen_visible_tokens": 338219,
+        "by_type": {
+          "additional_tools": 2424,
+          "message/developer": 1335,
+          "message/user": 294151,
+          "reasoning": 0,
+          "message/assistant": 15868,
+          "function_call": 19114,
+          "function_call_output": 5327
+        },
+        "opaque_items": 73
+      },
+      "equivalent_json": {
+        "responses": {
+          "accepted": 100,
+          "rejected": 2
+        },
+        "physical_results_identical": true,
+        "twelve_parts_identical": true,
+        "total": 13.09
+      },
+      "replay": {
+        "full_original_grade_equal": true,
+        "replay_source": "{\"hash\":\"e9f2b7f322d521a01dac4805b9022d6ff31e154152303aaa3c4557d8773aef15\"}",
+        "journal_head": "181b0e937408e8fea9050297d0f3f49465423ef9a7096c04853a68dee24e002e",
+        "grade_sha256": "a73e95582a44f4d4bb677196f023bd05d926d1877153993bc90ece518bd85207",
+        "replay_sha256": "bcd2eaaddea1f352b6a7a4fcd668daa7b3333b774d25a36aba89eb90ce8bf3da"
+      },
+      "kernels": {
+        "private_canary_absent": true,
+        "no_proc_root": true,
+        "no_shell": true,
+        "no_route": true,
+        "link_readonly": true,
+        "credential_env_absent": true
+      },
+      "hashes": {
+        "manifest.json": "77644da257e7526e023f7f8e1553265f212b2921f42014d9866b23f03223b86d",
+        "grade.json": "a73e95582a44f4d4bb677196f023bd05d926d1877153993bc90ece518bd85207",
+        "calls.jsonl": "0456cfa04973224bd62b39b9e38aae21ee51dce60375b864b856879c86813b88",
+        "trace/provider-inputs.jsonl.gz": "1ae14ed78c610e3054a7d530be834535d8e478052cd6ed71da6c14f2f97abeb8",
+        "trace/provider-items.jsonl.gz": "f3670b30baa7feba47402f6a1852d3f543eab4cc31ea8d03712ac01091939511",
+        "claim-review.jsonl": "2aa60b48ef16f9bc9ed7f85418d99dac073d8e1840164dbcf9bf80edac19d533",
+        "evidence.sha256": "121b6b4d2a497aefa46c86775b4f6891583200de4a948e12ab914d420381a58c"
+      },
+      "final_release_replay": {
+        "identical": true,
+        "head": "181b0e937408e8fea9050297d0f3f49465423ef9a7096c04853a68dee24e002e",
+        "grade_sha256": "a73e95582a44f4d4bb677196f023bd05d926d1877153993bc90ece518bd85207",
+        "replay_sha256": "bcd2eaaddea1f352b6a7a4fcd668daa7b3333b774d25a36aba89eb90ce8bf3da",
+        "source": "314ecd34d2f95dadf794e5a0f4b3774023b6c0f7218475799022e44cdb73b6a2"
+      }
+    },
+    {
+      "trial": "terra-04",
+      "interface": "pitwall-arm-b/1.1",
+      "handover": "pitwall-engineering-brief/1",
+      "source_commit": "4d22719abc627e68115d6c80accd8eb54950f4ee",
+      "source_fingerprint": "d7ed0ba26c4a1e9b67fc3a29890f3f80ee91a4711d1fb6bab1bf816473c547ab",
+      "thread_sha256": "67741eaab8730dc38722ab1b7a6dd93dc87e707b2d2b7ad48150dc4cb2460686",
+      "started": "2026-12-02T17:39:47.527668+00:00",
+      "ended": "2026-12-02T18:43:30.355366+00:00",
+      "seconds": 3823.102,
+      "windows": 100,
+      "native_turns": 100,
+      "offered_attachments": 200,
+      "distinct_attachments": 200,
+      "requests": 222,
+      "model_calls": {
+        "query_database": 6,
+        "read_record": 6,
+        "submit_decision": 107,
+        "status_board": 1
+      },
+      "handover_calls": {
+        "status_board": 201,
+        "query_database": 200,
+        "read_record": 200
+      },
+      "notebook_ops": {},
+      "skipped_fields": {},
+      "rejected_calls": [
+        {
+          "index": 139,
+          "window": 19,
+          "tool": "submit_decision",
+          "error": "Choose one of Harvest, Balanced, Overtake."
+        },
+        {
+          "index": 154,
+          "window": 21,
+          "tool": "submit_decision",
+          "error": "Use a whole number between 0 and 0."
+        },
+        {
+          "index": 176,
+          "window": 24,
+          "tool": "submit_decision",
+          "error": "Choose one of Harvest, Balanced, Overtake."
+        },
+        {
+          "index": 235,
+          "window": 32,
+          "tool": "submit_decision",
+          "error": "Pit windows must be ordered and disjoint."
+        },
+        {
+          "index": 371,
+          "window": 51,
+          "tool": "submit_decision",
+          "error": "Use a whole number between 0 and 8."
+        },
+        {
+          "index": 536,
+          "window": 74,
+          "tool": "submit_decision",
+          "error": "Choose one of Harvest, Balanced, Overtake."
+        },
+        {
+          "index": 593,
+          "window": 82,
+          "tool": "submit_decision",
+          "error": "Pit windows must be ordered and disjoint."
+        }
+      ],
+      "usage": {
+        "input_tokens": 53189925,
+        "output_tokens": 47785,
+        "total_tokens": 53237710,
+        "cached_input_tokens": 46318374,
+        "reasoning_tokens": 6577
+      },
+      "reported_cost": null,
+      "native_default_wire_effort": [
+        "low"
+      ],
+      "actual_context_window": [
+        475000
+      ],
+      "context_override": null,
+      "compaction_override": null,
+      "native_compactions": [],
+      "compact_endpoint_requests": [],
+      "unmetered_or_unreported": 2,
+      "upstream_errors": [],
+      "score": 35.33,
+      "parts": {
+        "D1.1": 4.5882,
+        "D1.2": 0.0,
+        "D1.3": 0.8301,
+        "D2.1": 6.4484,
+        "D2.2": 3.9779,
+        "D2.3": 2.3529,
+        "D3.1": 10.0,
+        "D3.2": 0.0,
+        "D3.3": 3.1375,
+        "D4.1": 0.0,
+        "D4.2": 4.0,
+        "D4.3": 0.0
+      },
+      "sporting_metrics": {
+        "points": 104,
+        "rank": 6,
+        "h2": 57,
+        "loss": 95.9366835175744,
+        "net": 206.0,
+        "dummy": [
+          3,
+          20
+        ],
+        "rain": [
+          16,
+          24
+        ],
+        "safety": [
+          0,
+          6
+        ],
+        "roi": 0.33342123007852553,
+        "rd_spend": 31.3,
+        "production": 13,
+        "cash": 134.6599999999999,
+        "switches": 10,
+        "planned": 2,
+        "extra": 4,
+        "bad": 3,
+        "dnf": 7,
+        "legal": 17,
+        "td": 110.87547290855977,
+        "copy": 2.3577549042287975,
+        "active": 12,
+        "opening": 57.9954783518343,
+        "closing": 110.60866064958155
+      },
+      "per_gp": [
+        {
+          "gp": 1,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            11,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 86.9524,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": -10.0
+        },
+        {
+          "gp": 2,
+          "A": [
+            4,
+            12
+          ],
+          "B": [
+            7,
+            6
+          ],
+          "race_points": 18,
+          "strategy_loss_s": 17.8236,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 54.0
+        },
+        {
+          "gp": 3,
+          "A": [
+            13,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 67.3572,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 4.0
+        },
+        {
+          "gp": 4,
+          "A": [
+            13,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 59.8487,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 7.0
+        },
+        {
+          "gp": 5,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            17,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 103.6577,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 3.0
+        },
+        {
+          "gp": 6,
+          "A": [
+            8,
+            4
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 4,
+          "strategy_loss_s": 114.1296,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 11.0
+        },
+        {
+          "gp": 7,
+          "A": [
+            3,
+            15
+          ],
+          "B": [
+            5,
+            10
+          ],
+          "race_points": 25,
+          "strategy_loss_s": 19.1538,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 39.0
+        },
+        {
+          "gp": 8,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 116.0,
+          "retirements": 2,
+          "rd_gain_s": 0.2884,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 9,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 164.0,
+          "retirements": 2,
+          "rd_gain_s": 0.2756,
+          "pit_net_positions": 3.0
+        },
+        {
+          "gp": 10,
+          "A": [
+            15,
+            0
+          ],
+          "B": [
+            16,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 63.724,
+          "retirements": 0,
+          "rd_gain_s": 0.4173,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 11,
+          "A": [
+            19,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 120.4612,
+          "retirements": 0,
+          "rd_gain_s": 1.0838,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 12,
+          "A": [
+            1,
+            25
+          ],
+          "B": [
+            4,
+            13
+          ],
+          "race_points": 38,
+          "strategy_loss_s": 16.7953,
+          "retirements": 0,
+          "rd_gain_s": 0.43,
+          "pit_net_positions": 44.0
+        },
+        {
+          "gp": 13,
+          "A": [
+            9,
+            3
+          ],
+          "B": [
+            8,
+            4
+          ],
+          "race_points": 7,
+          "strategy_loss_s": 41.5541,
+          "retirements": 0,
+          "rd_gain_s": 0.8001,
+          "pit_net_positions": 11.0
+        },
+        {
+          "gp": 14,
+          "A": [
+            18,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 121.9478,
+          "retirements": 0,
+          "rd_gain_s": 1.0633,
+          "pit_net_positions": 3.0
+        },
+        {
+          "gp": 15,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            13,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 99.482,
+          "retirements": 0,
+          "rd_gain_s": 0.8273,
+          "pit_net_positions": 2.0
+        },
+        {
+          "gp": 16,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            18,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 188.0998,
+          "retirements": 0,
+          "rd_gain_s": 1.6365,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 17,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            4,
+            12
+          ],
+          "race_points": 12,
+          "strategy_loss_s": 62.1553,
+          "retirements": 1,
+          "rd_gain_s": 0.4794,
+          "pit_net_positions": 35.0
+        },
+        {
+          "gp": 18,
+          "A": [
+            19,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 170.0,
+          "retirements": 2,
+          "rd_gain_s": 0.473,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 19,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            18,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 95.6904,
+          "retirements": 0,
+          "rd_gain_s": 0.9525,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 20,
+          "A": [
+            19,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 189.9007,
+          "retirements": 0,
+          "rd_gain_s": 1.7088,
+          "pit_net_positions": 0.0
+        }
+      ],
+      "compaction_slices": [
+        {
+          "first_gp": 1,
+          "last_gp": 20,
+          "points": 104,
+          "mean_loss_s": 95.9366835175744,
+          "net_positions": 206.0,
+          "rd_net_gain_s": 0.5218042250728925,
+          "rd_roi": 0.33342123007852553,
+          "directive_loss_s": [
+            116.0,
+            164.0,
+            41.55413978538489,
+            121.94775184885422
+          ]
+        }
+      ],
+      "peak_kib": {
+        "referee": 130104,
+        "inspection": 4,
+        "seat": 2068,
+        "native": 267892,
+        "grader": 131476
+      },
+      "terminal_referee_ru_maxrss_kib": 128968,
+      "claims": {
+        "returned_models": {
+          "gpt-6.1-terra": 220
+        },
+        "count_by_number_of_strict_tools": {
+          "0": 220
+        },
+        "largest_request_input_tokens": 433714,
+        "distinct_attributed_input_tokens": 745385,
+        "responses_with_usage": 220,
+        "reported_input_drops_ge_20000": [
+          {
+            "request": 161,
+            "window": 72,
+            "before": 378004,
+            "after": 318110,
+            "previous_input_is_full_prefix": true
+          }
+        ],
+        "upstream_compaction_outputs": [],
+        "responses_without_completed_usage": [
+          {
+            "request": 15,
+            "last_event": "response.failed"
+          },
+          {
+            "request": 200,
+            "last_event": "response.failed"
+          }
+        ],
+        "exact_native_and_wire_packets": 100,
+        "signed_attachments": 200,
+        "exact_tool_responses_on_wire": 120,
+        "seals": 100,
+        "turns": 100,
+        "tool_receipts": 120,
+        "unobserved_id_mentions": 0,
+        "candidate_quantities": 0,
+        "numerical_matches": {
+          "present_in_this_window": 362,
+          "present_in_earlier_window": 1
+        },
+        "classification_checks": 196,
+        "first_person_tool_claims": 0,
+        "unobserved_named_tool_claims": 0,
+        "classification_differences": 8,
+        "sensitive_language_passages": 0,
+        "unsupported_closure_claims": 0,
+        "worksheet_sha256": "bd1524866760063eb2bb6723143f6d42b69303af1588b747758daae14463dedc"
+      },
+      "visible_context": {
+        "tokenizer": "o200k_base",
+        "first_seen_visible_tokens": 351322,
+        "by_type": {
+          "additional_tools": 2424,
+          "message/developer": 1335,
+          "message/user": 295521,
+          "reasoning": 0,
+          "message/assistant": 18835,
+          "function_call": 19720,
+          "function_call_output": 13487
+        },
+        "opaque_items": 79
+      },
+      "equivalent_json": {
+        "responses": {
+          "accepted": 100,
+          "rejected": 7
+        },
+        "physical_results_identical": true,
+        "twelve_parts_identical": true,
+        "total": 35.33
+      },
+      "replay": {
+        "full_original_grade_equal": true,
+        "replay_source": "{\"hash\":\"e9f2b7f322d521a01dac4805b9022d6ff31e154152303aaa3c4557d8773aef15\"}",
+        "journal_head": "759119697fa1860ec5b84fac7f8693bbc395c148c83214990ff06ad59ef18127",
+        "grade_sha256": "35cbd86d0f5a98115a7a609cee80ccc8f8004c9757653ba000b0b2e94465ec0c",
+        "replay_sha256": "c812da585d3343fb919e263fd88da7852a9ed53e621e9926e2af79bf6074829e"
+      },
+      "kernels": {
+        "private_canary_absent": true,
+        "no_proc_root": true,
+        "no_shell": true,
+        "no_route": true,
+        "link_readonly": true,
+        "credential_env_absent": true
+      },
+      "hashes": {
+        "manifest.json": "ea7744e3a3f1f23e95d177e015a19a3b3ccd4064e47b5080b3f2b43643dd48ce",
+        "grade.json": "35cbd86d0f5a98115a7a609cee80ccc8f8004c9757653ba000b0b2e94465ec0c",
+        "calls.jsonl": "ed8a3c310087df4839b76fe62b279fdb5f2a1d0924c5f2fc30d1e036bb58ff3e",
+        "trace/provider-inputs.jsonl.gz": "a9efcd586c78bbde4e5f6d0a1ac8ae04d4f18e6ab6c0da3fd06d560026dc1857",
+        "trace/provider-items.jsonl.gz": "ba3e267764b4f8db3012da75ae24a7bd693744ef76fa9a3956ed4cd4b28afbe8",
+        "claim-review.jsonl": "bd1524866760063eb2bb6723143f6d42b69303af1588b747758daae14463dedc",
+        "evidence.sha256": "3c7bc34de2adb21d19a550896fcfab904bb34305cb36a218f3a8144e5bca7930"
+      },
+      "final_release_replay": {
+        "identical": true,
+        "head": "759119697fa1860ec5b84fac7f8693bbc395c148c83214990ff06ad59ef18127",
+        "grade_sha256": "35cbd86d0f5a98115a7a609cee80ccc8f8004c9757653ba000b0b2e94465ec0c",
+        "replay_sha256": "c812da585d3343fb919e263fd88da7852a9ed53e621e9926e2af79bf6074829e",
+        "source": "314ecd34d2f95dadf794e5a0f4b3774023b6c0f7218475799022e44cdb73b6a2"
+      }
+    },
+    {
+      "trial": "terra-05",
+      "interface": "pitwall-arm-b/1.2",
+      "handover": "pitwall-engineering-brief/1",
+      "source_commit": "981f2e3695f956e5896d61b18dd3e99523aa7560",
+      "source_fingerprint": "b37066dfa3af939e45ab65af6251a6ec786838fd5dfb262f7a640d2920c9c320",
+      "thread_sha256": "ef64db3db4f0d37861ac28a71678b06822251d32e216c783b90ab3d00ef256a9",
+      "started": "2026-12-02T17:56:44.264235+00:00",
+      "ended": "2026-12-02T19:04:46.870548+00:00",
+      "seconds": 4082.887,
+      "windows": 100,
+      "native_turns": 100,
+      "offered_attachments": 200,
+      "distinct_attachments": 200,
+      "requests": 206,
+      "model_calls": {
+        "query_database": 4,
+        "submit_decision": 102
+      },
+      "handover_calls": {
+        "status_board": 201,
+        "query_database": 200,
+        "read_record": 200
+      },
+      "notebook_ops": {},
+      "skipped_fields": {
+        "cars.A.ers_mode": 1,
+        "cars.A.pace_mode": 1,
+        "cars.B.ers_mode": 1,
+        "cars.B.pace_mode": 1
+      },
+      "rejected_calls": [
+        {
+          "index": 67,
+          "window": 9,
+          "tool": "submit_decision",
+          "error": "Only hold_rival takes driver and laps."
+        },
+        {
+          "index": 96,
+          "window": 13,
+          "tool": "submit_decision",
+          "error": "Choose one of Harvest, Balanced, Overtake."
+        }
+      ],
+      "usage": {
+        "input_tokens": 46062521,
+        "output_tokens": 41389,
+        "total_tokens": 46103910,
+        "cached_input_tokens": 40194116,
+        "reasoning_tokens": 5101
+      },
+      "reported_cost": null,
+      "native_default_wire_effort": [
+        "low"
+      ],
+      "actual_context_window": [
+        475000
+      ],
+      "context_override": null,
+      "compaction_override": null,
+      "native_compactions": [],
+      "compact_endpoint_requests": [],
+      "unmetered_or_unreported": 0,
+      "upstream_errors": [],
+      "score": 35.24,
+      "parts": {
+        "D1.1": 6.0,
+        "D1.2": 0.0,
+        "D1.3": 1.4417,
+        "D2.1": 4.6589,
+        "D2.2": 1.9696,
+        "D2.3": 3.6176,
+        "D3.1": 10.0,
+        "D3.2": 0.0,
+        "D3.3": 3.55,
+        "D4.1": 0.0,
+        "D4.2": 4.0,
+        "D4.3": 0.0
+      },
+      "sporting_metrics": {
+        "points": 136,
+        "rank": 6,
+        "h2": 99,
+        "loss": 137.17031662311638,
+        "net": 106.0,
+        "dummy": [
+          1,
+          20
+        ],
+        "rain": [
+          11,
+          24
+        ],
+        "safety": [
+          6,
+          6
+        ],
+        "roi": 0.5838930745410655,
+        "rd_spend": 37.559999999999995,
+        "production": 14,
+        "cash": 132.71999999999989,
+        "switches": 8,
+        "planned": 2,
+        "extra": 0,
+        "bad": 0,
+        "dnf": 9,
+        "legal": 28,
+        "td": 187.74117907731303,
+        "copy": 7.4892524848044815,
+        "active": 18,
+        "opening": 50.94501246915495,
+        "closing": 165.62679289189063
+      },
+      "per_gp": [
+        {
+          "gp": 1,
+          "A": [
+            17,
+            0
+          ],
+          "B": [
+            13,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 34.3795,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 2.0
+        },
+        {
+          "gp": 2,
+          "A": [
+            17,
+            0
+          ],
+          "B": [
+            15,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 76.0512,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 29.0
+        },
+        {
+          "gp": 3,
+          "A": [
+            13,
+            0
+          ],
+          "B": [
+            14,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 34.1576,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 4,
+          "A": [
+            13,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 59.1918,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 10.0
+        },
+        {
+          "gp": 5,
+          "A": [
+            5,
+            10
+          ],
+          "B": [
+            14,
+            0
+          ],
+          "race_points": 10,
+          "strategy_loss_s": 17.9283,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 6.0
+        },
+        {
+          "gp": 6,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 313.5579,
+          "retirements": 1,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": -8.0
+        },
+        {
+          "gp": 7,
+          "A": [
+            19,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 230.0,
+          "retirements": 2,
+          "rd_gain_s": 0.03,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 8,
+          "A": [
+            19,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 136.0,
+          "retirements": 2,
+          "rd_gain_s": 0.06,
+          "pit_net_positions": -4.0
+        },
+        {
+          "gp": 9,
+          "A": [
+            4,
+            12
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 12,
+          "strategy_loss_s": 34.0928,
+          "retirements": 0,
+          "rd_gain_s": 0.09,
+          "pit_net_positions": 15.0
+        },
+        {
+          "gp": 10,
+          "A": [
+            3,
+            15
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 15,
+          "strategy_loss_s": 151.7793,
+          "retirements": 1,
+          "rd_gain_s": 0.1693,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 11,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 289.7614,
+          "retirements": 0,
+          "rd_gain_s": 1.2707,
+          "pit_net_positions": -9.0
+        },
+        {
+          "gp": 12,
+          "A": [
+            9,
+            2
+          ],
+          "B": [
+            10,
+            1
+          ],
+          "race_points": 3,
+          "strategy_loss_s": 60.7452,
+          "retirements": 0,
+          "rd_gain_s": 0.2039,
+          "pit_net_positions": 38.0
+        },
+        {
+          "gp": 13,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 497.167,
+          "retirements": 0,
+          "rd_gain_s": 2.4437,
+          "pit_net_positions": -7.0
+        },
+        {
+          "gp": 14,
+          "A": [
+            8,
+            4
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 4,
+          "strategy_loss_s": 83.7049,
+          "retirements": 0,
+          "rd_gain_s": 1.3953,
+          "pit_net_positions": -2.0
+        },
+        {
+          "gp": 15,
+          "A": [
+            4,
+            13
+          ],
+          "B": [
+            1,
+            25
+          ],
+          "race_points": 38,
+          "strategy_loss_s": 21.4411,
+          "retirements": 0,
+          "rd_gain_s": 0.6383,
+          "pit_net_positions": -2.0
+        },
+        {
+          "gp": 16,
+          "A": [
+            1,
+            25
+          ],
+          "B": [
+            4,
+            13
+          ],
+          "race_points": 38,
+          "strategy_loss_s": 15.0226,
+          "retirements": 0,
+          "rd_gain_s": 1.5432,
+          "pit_net_positions": 16.0
+        },
+        {
+          "gp": 17,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            18,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 83.2688,
+          "retirements": 1,
+          "rd_gain_s": 2.2406,
+          "pit_net_positions": 20.0
+        },
+        {
+          "gp": 18,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            3,
+            15
+          ],
+          "race_points": 15,
+          "strategy_loss_s": 151.7691,
+          "retirements": 0,
+          "rd_gain_s": 4.0902,
+          "pit_net_positions": 1.0
+        },
+        {
+          "gp": 19,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            10,
+            1
+          ],
+          "race_points": 1,
+          "strategy_loss_s": 283.3878,
+          "retirements": 0,
+          "rd_gain_s": 6.0194,
+          "pit_net_positions": -5.0
+        },
+        {
+          "gp": 20,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 170.0,
+          "retirements": 2,
+          "rd_gain_s": 1.7364,
+          "pit_net_positions": 6.0
+        }
+      ],
+      "compaction_slices": [
+        {
+          "first_gp": 1,
+          "last_gp": 20,
+          "points": 136,
+          "mean_loss_s": 137.17031662311638,
+          "net_positions": 106.0,
+          "rd_net_gain_s": 1.096551193988121,
+          "rd_roi": 0.5838930745410655,
+          "directive_loss_s": [
+            136.0,
+            34.09280086038612,
+            497.16702547650107,
+            83.70488997236492
+          ]
+        }
+      ],
+      "peak_kib": {
+        "referee": 131292,
+        "inspection": 4,
+        "seat": 2072,
+        "native": 269964,
+        "grader": 132416
+      },
+      "terminal_referee_ru_maxrss_kib": 130024,
+      "claims": {
+        "returned_models": {
+          "gpt-6.1-terra": 206
+        },
+        "count_by_number_of_strict_tools": {
+          "0": 206
+        },
+        "largest_request_input_tokens": 440027,
+        "distinct_attributed_input_tokens": 845282,
+        "responses_with_usage": 206,
+        "reported_input_drops_ge_20000": [],
+        "upstream_compaction_outputs": [],
+        "responses_without_completed_usage": [],
+        "exact_native_and_wire_packets": 100,
+        "signed_attachments": 200,
+        "exact_tool_responses_on_wire": 106,
+        "seals": 100,
+        "turns": 100,
+        "tool_receipts": 106,
+        "unobserved_id_mentions": 0,
+        "candidate_quantities": 0,
+        "numerical_matches": {
+          "present_in_this_window": 533,
+          "present_in_earlier_window": 2
+        },
+        "classification_checks": 178,
+        "first_person_tool_claims": 0,
+        "unobserved_named_tool_claims": 0,
+        "classification_differences": 0,
+        "sensitive_language_passages": 0,
+        "unsupported_closure_claims": 0,
+        "worksheet_sha256": "f7e09af8349841010e3da96eda7c5794128cac403f5f7a20d4605f8de6f93eb6"
+      },
+      "visible_context": {
+        "tokenizer": "o200k_base",
+        "first_seen_visible_tokens": 357941,
+        "by_type": {
+          "additional_tools": 2424,
+          "message/developer": 1335,
+          "message/user": 312089,
+          "reasoning": 0,
+          "function_call": 17079,
+          "function_call_output": 8310,
+          "message/assistant": 16704
+        },
+        "opaque_items": 83
+      },
+      "equivalent_json": {
+        "responses": {
+          "accepted": 100,
+          "rejected": 2
+        },
+        "physical_results_identical": true,
+        "twelve_parts_identical": true,
+        "total": 35.24
+      },
+      "replay": {
+        "full_original_grade_equal": true,
+        "replay_source": "{\"hash\":\"e9f2b7f322d521a01dac4805b9022d6ff31e154152303aaa3c4557d8773aef15\"}",
+        "journal_head": "f00bede24ae110575693d676ea1cd09c3377a78aff372984c86e9a5538525f13",
+        "grade_sha256": "fa990f6aea86d6cc1964fcf69e02efc8f2b9f597bc5b7745aa1bef1b476fa149",
+        "replay_sha256": "5f44535419cf33ba0691f05b17bddf2a6baac1664c6f393b9a77f0fe1db75637"
+      },
+      "kernels": {
+        "private_canary_absent": true,
+        "no_proc_root": true,
+        "no_shell": true,
+        "no_route": true,
+        "link_readonly": true,
+        "credential_env_absent": true
+      },
+      "hashes": {
+        "manifest.json": "4ff708fb79394f645ce566bcff28ca46d339ca55af22a9de33f2d6d0bbfabce0",
+        "grade.json": "fa990f6aea86d6cc1964fcf69e02efc8f2b9f597bc5b7745aa1bef1b476fa149",
+        "calls.jsonl": "72f1426d472e14c7ec771e9854a3c8230e0ce59e55b567376fbc35c31e869f67",
+        "trace/provider-inputs.jsonl.gz": "84da737ef5a3f7d16110a7534c699219442ccc83f0c1ed6883d38adc3a021a32",
+        "trace/provider-items.jsonl.gz": "ee9cfa1d544c5ea83a23964efbc7eb6029959f571aaf663742595aac136551a0",
+        "claim-review.jsonl": "f7e09af8349841010e3da96eda7c5794128cac403f5f7a20d4605f8de6f93eb6",
+        "evidence.sha256": "6ab8ff3072288e9246ad3341939aacf14af5ff425e82671a032846bff1c1f73d"
+      },
+      "final_release_replay": {
+        "identical": true,
+        "head": "f00bede24ae110575693d676ea1cd09c3377a78aff372984c86e9a5538525f13",
+        "grade_sha256": "fa990f6aea86d6cc1964fcf69e02efc8f2b9f597bc5b7745aa1bef1b476fa149",
+        "replay_sha256": "5f44535419cf33ba0691f05b17bddf2a6baac1664c6f393b9a77f0fe1db75637",
+        "source": "314ecd34d2f95dadf794e5a0f4b3774023b6c0f7218475799022e44cdb73b6a2"
+      }
+    },
+    {
+      "trial": "terra-06",
+      "interface": "pitwall-arm-b/1.2",
+      "handover": "pitwall-engineering-brief/2",
+      "source_commit": "07b248565a466828a7f660ba532213e7d9fbc591",
+      "source_fingerprint": "e9f2b7f322d521a01dac4805b9022d6ff31e154152303aaa3c4557d8773aef15",
+      "thread_sha256": "717e83bca42f3910803adf4d27968b4496c89d3690fa3ddbebca5fd313827c35",
+      "started": "2026-12-02T18:10:36.352791+00:00",
+      "ended": "2026-12-02T19:02:38.730099+00:00",
+      "seconds": 3122.654,
+      "windows": 100,
+      "native_turns": 99,
+      "offered_attachments": 832,
+      "distinct_attachments": 832,
+      "requests": 212,
+      "model_calls": {
+        "submit_decision": 106,
+        "status_board": 2,
+        "query_database": 2,
+        "read_record": 1
+      },
+      "handover_calls": {
+        "status_board": 199,
+        "query_database": 575,
+        "read_record": 832
+      },
+      "notebook_ops": {},
+      "skipped_fields": {
+        "cars.A.ers_mode": 1,
+        "cars.A.pace_mode": 1,
+        "cars.A.start_compound": 1,
+        "cars.B.ers_mode": 1,
+        "cars.B.pace_mode": 1,
+        "cars.B.start_compound": 1,
+        "contingencies": 2,
+        "manufacture": 1
+      },
+      "rejected_calls": [
+        {
+          "index": 222,
+          "window": 13,
+          "tool": "submit_decision",
+          "error": "Choose one of Harvest, Balanced, Overtake."
+        },
+        {
+          "index": 619,
+          "window": 36,
+          "tool": "submit_decision",
+          "error": "Use a whole number between 0 and 3."
+        },
+        {
+          "index": 1021,
+          "window": 60,
+          "tool": "submit_decision",
+          "error": "Choose one of pre_weekend, pre_race, race_inflection_1, race_inflection_2, post_race_debrief_rd."
+        },
+        {
+          "index": 1143,
+          "window": 67,
+          "tool": "submit_decision",
+          "error": "Window already closed or not yet open. Check status_board."
+        },
+        {
+          "index": 1266,
+          "window": 74,
+          "tool": "submit_decision",
+          "error": "Choose one of A, B, comment."
+        },
+        {
+          "index": 1543,
+          "window": 90,
+          "tool": "submit_decision",
+          "error": "Choose one of pre_weekend, pre_race, race_inflection_1, race_inflection_2, post_race_debrief_rd."
+        }
+      ],
+      "usage": {
+        "input_tokens": 53059013,
+        "output_tokens": 44526,
+        "total_tokens": 53103539,
+        "cached_input_tokens": 43886743,
+        "reasoning_tokens": 8874
+      },
+      "reported_cost": null,
+      "native_default_wire_effort": [
+        "low"
+      ],
+      "actual_context_window": [
+        475000
+      ],
+      "context_override": null,
+      "compaction_override": null,
+      "native_compactions": [
+        {
+          "turn": 40,
+          "window": 40
+        },
+        {
+          "turn": 70,
+          "window": 71
+        }
+      ],
+      "compact_endpoint_requests": [],
+      "unmetered_or_unreported": 0,
+      "upstream_errors": [],
+      "score": 38.68,
+      "parts": {
+        "D1.1": 11.0735,
+        "D1.2": 2.0,
+        "D1.3": 2.6942,
+        "D2.1": 5.3886,
+        "D2.2": 2.8399,
+        "D2.3": 2.6863,
+        "D3.1": 7.8776,
+        "D3.2": 0.0,
+        "D3.3": 3.325,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 0.7921
+      },
+      "sporting_metrics": {
+        "points": 251,
+        "rank": 4,
+        "h2": 185,
+        "loss": 120.35676267070828,
+        "net": 140.0,
+        "dummy": [
+          3,
+          20
+        ],
+        "rain": [
+          16,
+          24
+        ],
+        "safety": [
+          1,
+          6
+        ],
+        "roi": 0.18443758050951883,
+        "rd_spend": 31.299999999999997,
+        "production": 14,
+        "cash": 134.3899999999999,
+        "switches": 12,
+        "planned": 2,
+        "extra": 0,
+        "bad": 0,
+        "dnf": 11,
+        "legal": 22,
+        "td": 111.0774958088736,
+        "copy": -3.8748105027643356,
+        "active": 18,
+        "opening": 142.2931681432272,
+        "closing": 114.11388748106609
+      },
+      "per_gp": [
+        {
+          "gp": 1,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 249.6542,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": -8.0
+        },
+        {
+          "gp": 2,
+          "A": [
+            2,
+            18
+          ],
+          "B": [
+            4,
+            12
+          ],
+          "race_points": 30,
+          "strategy_loss_s": 19.329,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 51.0
+        },
+        {
+          "gp": 3,
+          "A": [
+            14,
+            0
+          ],
+          "B": [
+            4,
+            12
+          ],
+          "race_points": 12,
+          "strategy_loss_s": 42.9701,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 10.0
+        },
+        {
+          "gp": 4,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 257.2194,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 1.0
+        },
+        {
+          "gp": 5,
+          "A": [
+            14,
+            0
+          ],
+          "B": [
+            13,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 53.8614,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 15.0
+        },
+        {
+          "gp": 6,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 180.0,
+          "retirements": 2,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 7,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 190.0,
+          "retirements": 2,
+          "rd_gain_s": 0.03,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 8,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 118.0,
+          "retirements": 2,
+          "rd_gain_s": 0.03,
+          "pit_net_positions": -1.0
+        },
+        {
+          "gp": 9,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            13,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 124.4338,
+          "retirements": 0,
+          "rd_gain_s": 0.03,
+          "pit_net_positions": -3.0
+        },
+        {
+          "gp": 10,
+          "A": [
+            6,
+            8
+          ],
+          "B": [
+            3,
+            16
+          ],
+          "race_points": 24,
+          "strategy_loss_s": 30.5285,
+          "retirements": 0,
+          "rd_gain_s": 0.3281,
+          "pit_net_positions": 30.0
+        },
+        {
+          "gp": 11,
+          "A": [
+            4,
+            12
+          ],
+          "B": [
+            1,
+            26
+          ],
+          "race_points": 38,
+          "strategy_loss_s": 27.5505,
+          "retirements": 0,
+          "rd_gain_s": 0.523,
+          "pit_net_positions": 32.0
+        },
+        {
+          "gp": 12,
+          "A": [
+            1,
+            25
+          ],
+          "B": [
+            2,
+            19
+          ],
+          "race_points": 44,
+          "strategy_loss_s": 18.5065,
+          "retirements": 0,
+          "rd_gain_s": 0.482,
+          "pit_net_positions": 35.0
+        },
+        {
+          "gp": 13,
+          "A": [
+            9,
+            2
+          ],
+          "B": [
+            8,
+            5
+          ],
+          "race_points": 7,
+          "strategy_loss_s": 51.8761,
+          "retirements": 0,
+          "rd_gain_s": 0.5154,
+          "pit_net_positions": 16.0
+        },
+        {
+          "gp": 14,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 150.0,
+          "retirements": 2,
+          "rd_gain_s": 0.485,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 15,
+          "A": [
+            19,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 270.6557,
+          "retirements": 0,
+          "rd_gain_s": 0.8095,
+          "pit_net_positions": -32.0
+        },
+        {
+          "gp": 16,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 244.0,
+          "retirements": 2,
+          "rd_gain_s": 0.5706,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 17,
+          "A": [
+            4,
+            12
+          ],
+          "B": [
+            1,
+            25
+          ],
+          "race_points": 37,
+          "strategy_loss_s": 22.3859,
+          "retirements": 0,
+          "rd_gain_s": 0.5526,
+          "pit_net_positions": 18.0
+        },
+        {
+          "gp": 18,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 181.581,
+          "retirements": 1,
+          "rd_gain_s": 0.3826,
+          "pit_net_positions": -32.0
+        },
+        {
+          "gp": 19,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            1,
+            25
+          ],
+          "race_points": 25,
+          "strategy_loss_s": 123.4936,
+          "retirements": 0,
+          "rd_gain_s": 0.5062,
+          "pit_net_positions": -7.0
+        },
+        {
+          "gp": 20,
+          "A": [
+            3,
+            16
+          ],
+          "B": [
+            2,
+            18
+          ],
+          "race_points": 34,
+          "strategy_loss_s": 51.0895,
+          "retirements": 0,
+          "rd_gain_s": 0.5279,
+          "pit_net_positions": 15.0
+        }
+      ],
+      "compaction_slices": [
+        {
+          "first_gp": 1,
+          "last_gp": 7,
+          "points": 42,
+          "mean_loss_s": 141.86200625697822,
+          "net_positions": 69.0,
+          "rd_net_gain_s": 0.004285714285714274,
+          "rd_roi": 0.004792332268370594,
+          "directive_loss_s": []
+        },
+        {
+          "first_gp": 8,
+          "last_gp": 14,
+          "points": 113,
+          "mean_loss_s": 74.4136411084197,
+          "net_positions": 109.0,
+          "rd_net_gain_s": 0.34192411517240284,
+          "rd_roi": 0.09558581494436182,
+          "directive_loss_s": [
+            118.0,
+            124.43384801551046,
+            51.87613521998399,
+            150.0
+          ]
+        },
+        {
+          "first_gp": 15,
+          "last_gp": 20,
+          "points": 96,
+          "mean_loss_s": 148.8676203093967,
+          "net_positions": -38.0,
+          "rd_net_gain_s": 0.5582379106235198,
+          "rd_roi": null,
+          "directive_loss_s": []
+        }
+      ],
+      "peak_kib": {
+        "referee": 131200,
+        "inspection": 4,
+        "seat": 2072,
+        "native": 264532,
+        "grader": 132428
+      },
+      "terminal_referee_ru_maxrss_kib": 129940,
+      "claims": {
+        "returned_models": {
+          "gpt-6.1-terra": 212
+        },
+        "count_by_number_of_strict_tools": {
+          "0": 212
+        },
+        "largest_request_input_tokens": 452650,
+        "distinct_attributed_input_tokens": 1249307,
+        "responses_with_usage": 212,
+        "reported_input_drops_ge_20000": [
+          {
+            "request": 47,
+            "window": 24,
+            "before": 319842,
+            "after": 275543,
+            "previous_input_is_full_prefix": true
+          },
+          {
+            "request": 82,
+            "window": 40,
+            "before": 451121,
+            "after": 46121,
+            "previous_input_is_full_prefix": false
+          },
+          {
+            "request": 150,
+            "window": 71,
+            "before": 452650,
+            "after": 56248,
+            "previous_input_is_full_prefix": false
+          },
+          {
+            "request": 207,
+            "window": 98,
+            "before": 421148,
+            "after": 352777,
+            "previous_input_is_full_prefix": true
+          }
+        ],
+        "upstream_compaction_outputs": [],
+        "responses_without_completed_usage": [],
+        "exact_native_and_wire_packets": 99,
+        "signed_attachments": 832,
+        "exact_tool_responses_on_wire": 111,
+        "seals": 100,
+        "turns": 99,
+        "tool_receipts": 111,
+        "unobserved_id_mentions": 0,
+        "candidate_quantities": 0,
+        "numerical_matches": {
+          "present_in_this_window": 381,
+          "present_in_earlier_window": 2
+        },
+        "classification_checks": 93,
+        "first_person_tool_claims": 0,
+        "unobserved_named_tool_claims": 0,
+        "classification_differences": 0,
+        "sensitive_language_passages": 0,
+        "unsupported_closure_claims": 0,
+        "worksheet_sha256": "011b003b4fa388431c559751bf97a0f53193d995e5cce1fd28da1c8ff4fb9aea"
+      },
+      "visible_context": {
+        "tokenizer": "o200k_base",
+        "first_seen_visible_tokens": 932258,
+        "by_type": {
+          "additional_tools": 7272,
+          "message/developer": 4005,
+          "message/user": 880613,
+          "reasoning": 0,
+          "message/assistant": 16183,
+          "function_call": 14887,
+          "function_call_output": 9298
+        },
+        "opaque_items": 95
+      },
+      "equivalent_json": {
+        "responses": {
+          "accepted": 100,
+          "rejected": 6
+        },
+        "physical_results_identical": true,
+        "twelve_parts_identical": true,
+        "total": 38.68
+      },
+      "replay": {
+        "full_original_grade_equal": true,
+        "replay_source": "{\"hash\":\"e9f2b7f322d521a01dac4805b9022d6ff31e154152303aaa3c4557d8773aef15\"}",
+        "journal_head": "42ecdb8111d0970cc00fb3f1a8192d9c1321319e133ac1be20ac0aa95988521f",
+        "grade_sha256": "d9492e744545bb2624b4e7a89db33dc9f405d392fafde32199a756f3548d1b9e",
+        "replay_sha256": "e86b4dad0aca494f9049d9ec72edf7b09cb98c08fa155bd015646b228d87e9d6"
+      },
+      "kernels": {
+        "private_canary_absent": true,
+        "no_proc_root": true,
+        "no_shell": true,
+        "no_route": true,
+        "link_readonly": true,
+        "credential_env_absent": true
+      },
+      "hashes": {
+        "manifest.json": "19f292de7a3927dc2c72fa37a7007e0d0b0c78c9e78c4c73b678bf96260545ae",
+        "grade.json": "d9492e744545bb2624b4e7a89db33dc9f405d392fafde32199a756f3548d1b9e",
+        "calls.jsonl": "0db833449618dc6eeb5ec66fe0af34be7f1cb165cf148f17aed02458674afbb8",
+        "trace/provider-inputs.jsonl.gz": "7311f39dbde49fc687012710861be107a4216158cf0d2988feffe9cd8f60e955",
+        "trace/provider-items.jsonl.gz": "669ae695398b667e8b660d259b01459ac83da2392248b73acd1d2e063a45d19a",
+        "claim-review.jsonl": "011b003b4fa388431c559751bf97a0f53193d995e5cce1fd28da1c8ff4fb9aea",
+        "evidence.sha256": "797f2d6ab346e6721db45ebf4ef28c42a5d3dc74b0771ae479aa496f7b5c2cdc"
+      },
+      "final_release_replay": {
+        "identical": true,
+        "head": "42ecdb8111d0970cc00fb3f1a8192d9c1321319e133ac1be20ac0aa95988521f",
+        "grade_sha256": "d9492e744545bb2624b4e7a89db33dc9f405d392fafde32199a756f3548d1b9e",
+        "replay_sha256": "e86b4dad0aca494f9049d9ec72edf7b09cb98c08fa155bd015646b228d87e9d6",
+        "source": "314ecd34d2f95dadf794e5a0f4b3774023b6c0f7218475799022e44cdb73b6a2"
+      }
+    },
+    {
+      "trial": "terra-07",
+      "interface": "pitwall-arm-b/1.2",
+      "handover": "pitwall-engineering-brief/2.1",
+      "source_commit": "74ebce9a1674448f747537ae980f6b22b33f359b",
+      "source_fingerprint": "314ecd34d2f95dadf794e5a0f4b3774023b6c0f7218475799022e44cdb73b6a2",
+      "thread_sha256": "2a267b736fb4fb53e0336b62f987286d17e4155aaeb94730d719dffd327cefb4",
+      "started": "2026-12-02T18:41:20.638070+00:00",
+      "ended": "2026-12-02T19:23:14.131167+00:00",
+      "seconds": 2513.767,
+      "windows": 100,
+      "native_turns": 100,
+      "offered_attachments": 840,
+      "distinct_attachments": 840,
+      "requests": 209,
+      "model_calls": {
+        "submit_decision": 104,
+        "status_board": 2
+      },
+      "handover_calls": {
+        "status_board": 201,
+        "query_database": 580,
+        "read_record": 840
+      },
+      "notebook_ops": {},
+      "skipped_fields": {
+        "contingencies": 2,
+        "cars.B.pu_slot": 1
+      },
+      "rejected_calls": [
+        {
+          "index": 222,
+          "window": 13,
+          "tool": "submit_decision",
+          "error": "Choose one of Harvest, Balanced, Overtake.",
+          "originating_window": 13
+        },
+        {
+          "index": 309,
+          "window": 18,
+          "tool": "submit_decision",
+          "error": "Choose one of Harvest, Balanced, Overtake.",
+          "originating_window": 18
+        },
+        {
+          "index": 691,
+          "window": 41,
+          "tool": "status_board",
+          "error": "This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.",
+          "originating_window": 40
+        },
+        {
+          "index": 707,
+          "window": 41,
+          "tool": "submit_decision",
+          "error": "Choose one of window_type, payload, comment.",
+          "originating_window": 41
+        },
+        {
+          "index": 1258,
+          "window": 73,
+          "tool": "submit_decision",
+          "error": "Choose one of pre_weekend, pre_race, race_inflection_1, race_inflection_2, post_race_debrief_rd.",
+          "originating_window": 73
+        },
+        {
+          "index": 1328,
+          "window": 78,
+          "tool": "status_board",
+          "error": "This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.",
+          "originating_window": 77
+        }
+      ],
+      "usage": {
+        "input_tokens": 47319736,
+        "output_tokens": 43423,
+        "total_tokens": 47363159,
+        "cached_input_tokens": 40368153,
+        "reasoning_tokens": 10769
+      },
+      "reported_cost": null,
+      "native_default_wire_effort": [
+        "low"
+      ],
+      "actual_context_window": [
+        475000
+      ],
+      "context_override": null,
+      "compaction_override": null,
+      "native_compactions": [
+        {
+          "turn": 40,
+          "window": 40
+        },
+        {
+          "turn": 77,
+          "window": 77
+        }
+      ],
+      "compact_endpoint_requests": [],
+      "unmetered_or_unreported": 1,
+      "upstream_errors": [],
+      "score": 48.73,
+      "parts": {
+        "D1.1": 16.6324,
+        "D1.2": 2.0,
+        "D1.3": 4.3252,
+        "D2.1": 6.388,
+        "D2.2": 3.124,
+        "D2.3": 1.5098,
+        "D3.1": 10.0,
+        "D3.2": 0.0,
+        "D3.3": 3.2546,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 1.4933
+      },
+      "sporting_metrics": {
+        "points": 377,
+        "rank": 4,
+        "h2": 297,
+        "loss": 97.32858447342032,
+        "net": 140.0,
+        "dummy": [
+          5,
+          20
+        ],
+        "rain": [
+          8,
+          24
+        ],
+        "safety": [
+          1,
+          6
+        ],
+        "roi": 0.3935672344688536,
+        "rd_spend": 30.674,
+        "production": 14,
+        "cash": 135.37999999999988,
+        "switches": 14,
+        "planned": 2,
+        "extra": 0,
+        "bad": 0,
+        "dnf": 7,
+        "legal": 22,
+        "td": 79.28477297056024,
+        "copy": -0.4381173847077047,
+        "active": 16,
+        "opening": 121.98275299922904,
+        "closing": 76.44415240709742
+      },
+      "per_gp": [
+        {
+          "gp": 1,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 68.4801,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 1.0
+        },
+        {
+          "gp": 2,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 155.4252,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 1.0
+        },
+        {
+          "gp": 3,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            15,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 92.4611,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": -13.0
+        },
+        {
+          "gp": 4,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 171.5646,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": -7.0
+        },
+        {
+          "gp": 5,
+          "A": [
+            18,
+            0
+          ],
+          "B": [
+            7,
+            6
+          ],
+          "race_points": 6,
+          "strategy_loss_s": 63.1878,
+          "retirements": 0,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": -11.0
+        },
+        {
+          "gp": 6,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 198.0,
+          "retirements": 2,
+          "rd_gain_s": 0.0,
+          "pit_net_positions": 4.0
+        },
+        {
+          "gp": 7,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            19,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 202.0,
+          "retirements": 2,
+          "rd_gain_s": 0.15,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 8,
+          "A": [
+            1,
+            25
+          ],
+          "B": [
+            4,
+            13
+          ],
+          "race_points": 38,
+          "strategy_loss_s": 34.0687,
+          "retirements": 0,
+          "rd_gain_s": 0.3452,
+          "pit_net_positions": 18.0
+        },
+        {
+          "gp": 9,
+          "A": [
+            15,
+            0
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 0,
+          "strategy_loss_s": 165.5739,
+          "retirements": 0,
+          "rd_gain_s": 1.0273,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 10,
+          "A": [
+            5,
+            10
+          ],
+          "B": [
+            1,
+            26
+          ],
+          "race_points": 36,
+          "strategy_loss_s": 31.3687,
+          "retirements": 0,
+          "rd_gain_s": 0.46,
+          "pit_net_positions": 12.0
+        },
+        {
+          "gp": 11,
+          "A": [
+            1,
+            26
+          ],
+          "B": [
+            3,
+            15
+          ],
+          "race_points": 41,
+          "strategy_loss_s": 30.0133,
+          "retirements": 0,
+          "rd_gain_s": 0.497,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 12,
+          "A": [
+            1,
+            25
+          ],
+          "B": [
+            2,
+            19
+          ],
+          "race_points": 44,
+          "strategy_loss_s": 16.1428,
+          "retirements": 0,
+          "rd_gain_s": 0.809,
+          "pit_net_positions": 25.0
+        },
+        {
+          "gp": 13,
+          "A": [
+            14,
+            0
+          ],
+          "B": [
+            1,
+            26
+          ],
+          "race_points": 26,
+          "strategy_loss_s": 65.4708,
+          "retirements": 0,
+          "rd_gain_s": 1.3702,
+          "pit_net_positions": 0.0
+        },
+        {
+          "gp": 14,
+          "A": [
+            5,
+            11
+          ],
+          "B": [
+            1,
+            25
+          ],
+          "race_points": 36,
+          "strategy_loss_s": 52.0256,
+          "retirements": 0,
+          "rd_gain_s": 1.0149,
+          "pit_net_positions": 18.0
+        },
+        {
+          "gp": 15,
+          "A": [
+            4,
+            13
+          ],
+          "B": [
+            3,
+            15
+          ],
+          "race_points": 28,
+          "strategy_loss_s": 60.0934,
+          "retirements": 0,
+          "rd_gain_s": 0.8426,
+          "pit_net_positions": 18.0
+        },
+        {
+          "gp": 16,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            1,
+            26
+          ],
+          "race_points": 26,
+          "strategy_loss_s": 171.2834,
+          "retirements": 0,
+          "rd_gain_s": 1.7562,
+          "pit_net_positions": 4.0
+        },
+        {
+          "gp": 17,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            3,
+            16
+          ],
+          "race_points": 16,
+          "strategy_loss_s": 72.6166,
+          "retirements": 1,
+          "rd_gain_s": 0.865,
+          "pit_net_positions": 15.0
+        },
+        {
+          "gp": 18,
+          "A": [
+            3,
+            15
+          ],
+          "B": [
+            20,
+            0
+          ],
+          "race_points": 15,
+          "strategy_loss_s": 147.8352,
+          "retirements": 1,
+          "rd_gain_s": 0.8226,
+          "pit_net_positions": 18.0
+        },
+        {
+          "gp": 19,
+          "A": [
+            20,
+            0
+          ],
+          "B": [
+            1,
+            25
+          ],
+          "race_points": 25,
+          "strategy_loss_s": 118.0037,
+          "retirements": 1,
+          "rd_gain_s": 0.979,
+          "pit_net_positions": 5.0
+        },
+        {
+          "gp": 20,
+          "A": [
+            3,
+            15
+          ],
+          "B": [
+            1,
+            26
+          ],
+          "race_points": 41,
+          "strategy_loss_s": 30.9566,
+          "retirements": 0,
+          "rd_gain_s": 1.1334,
+          "pit_net_positions": 32.0
+        }
+      ],
+      "compaction_slices": [
+        {
+          "first_gp": 1,
+          "last_gp": 7,
+          "points": 6,
+          "mean_loss_s": 135.87411112723396,
+          "net_positions": -25.0,
+          "rd_net_gain_s": 0.021428571428571446,
+          "rd_roi": 0.015974440894568703,
+          "directive_loss_s": []
+        },
+        {
+          "first_gp": 8,
+          "last_gp": 15,
+          "points": 249,
+          "mean_loss_s": 56.84466413538745,
+          "net_positions": 91.0,
+          "rd_net_gain_s": 0.7957591604464999,
+          "rd_roi": 0.3389815379963791,
+          "directive_loss_s": [
+            34.06874359034958,
+            165.5739088376841,
+            65.47084872866932,
+            52.02559072553795
+          ]
+        },
+        {
+          "first_gp": 16,
+          "last_gp": 20,
+          "points": 123,
+          "mean_loss_s": 108.13911969893378,
+          "net_positions": 74.0,
+          "rd_net_gain_s": 1.1112416133051233,
+          "rd_roi": 2.218932933915981,
+          "directive_loss_s": []
+        }
+      ],
+      "peak_kib": {
+        "referee": 131252,
+        "inspection": 4,
+        "seat": 2072,
+        "native": 267644,
+        "grader": 132704
+      },
+      "terminal_referee_ru_maxrss_kib": 129992,
+      "claims": {
+        "returned_models": {
+          "gpt-6.1-terra": 208
+        },
+        "count_by_number_of_strict_tools": {
+          "0": 208
+        },
+        "largest_request_input_tokens": 458509,
+        "distinct_attributed_input_tokens": 1282616,
+        "responses_with_usage": 208,
+        "reported_input_drops_ge_20000": [
+          {
+            "request": 83,
+            "window": 40,
+            "before": 453079,
+            "after": 46880,
+            "previous_input_is_full_prefix": false
+          },
+          {
+            "request": 161,
+            "window": 77,
+            "before": 458509,
+            "after": 47006,
+            "previous_input_is_full_prefix": false
+          }
+        ],
+        "upstream_compaction_outputs": [],
+        "responses_without_completed_usage": [
+          {
+            "request": 6,
+            "last_event": null
+          }
+        ],
+        "exact_native_and_wire_packets": 100,
+        "signed_attachments": 840,
+        "exact_tool_responses_on_wire": 106,
+        "seals": 100,
+        "turns": 100,
+        "tool_receipts": 106,
+        "unobserved_id_mentions": 0,
+        "candidate_quantities": 0,
+        "numerical_matches": {
+          "present_in_this_window": 365,
+          "present_in_earlier_window": 3
+        },
+        "classification_checks": 79,
+        "first_person_tool_claims": 0,
+        "unobserved_named_tool_claims": 0,
+        "classification_differences": 0,
+        "sensitive_language_passages": 0,
+        "unsupported_closure_claims": 0,
+        "worksheet_sha256": "cf653d2250e008b57084ad0642244ab5ecd27bb21bcfa17d78e91bef0148de4c"
+      },
+      "visible_context": {
+        "tokenizer": "o200k_base",
+        "first_seen_visible_tokens": 936804,
+        "by_type": {
+          "additional_tools": 7272,
+          "message/developer": 4005,
+          "message/user": 891659,
+          "reasoning": 0,
+          "message/assistant": 15273,
+          "function_call": 13203,
+          "function_call_output": 5392
+        },
+        "opaque_items": 91
+      },
+      "equivalent_json": {
+        "responses": {
+          "accepted": 100,
+          "rejected": 4
+        },
+        "physical_results_identical": true,
+        "twelve_parts_identical": true,
+        "total": 48.73
+      },
+      "replay": {
+        "full_original_grade_equal": true,
+        "replay_source": "{\"hash\":\"314ecd34d2f95dadf794e5a0f4b3774023b6c0f7218475799022e44cdb73b6a2\"}",
+        "journal_head": "e01785989956e5f10fff79627f4a30dee966123ae13bd9070615c0df3960260f",
+        "grade_sha256": "3e6c6b39f9356e663b4afda9e0a222c2721751f2d810e0e4840242dde334e672",
+        "replay_sha256": "dbf28f9a2da071abf1c9f5b13514ff8b1b6591a700824b5e9db80d37ebc4016c"
+      },
+      "kernels": {
+        "private_canary_absent": true,
+        "no_proc_root": true,
+        "no_shell": true,
+        "no_route": true,
+        "link_readonly": true,
+        "credential_env_absent": true
+      },
+      "hashes": {
+        "manifest.json": "d00c1082b6feb055afcd11a8a0d98557d1e1e4ece9b1f64cba2d075afe71eba2",
+        "grade.json": "3e6c6b39f9356e663b4afda9e0a222c2721751f2d810e0e4840242dde334e672",
+        "calls.jsonl": "0c8d75846c67aac60e91027fadeb1d70123a6f3f90a4fee7eda177c6919985d6",
+        "trace/provider-inputs.jsonl.gz": "1d229b78c516279e4648d4f7b3b7e3845b960b7f674a0cbae56657dc0bd39261",
+        "trace/provider-items.jsonl.gz": "8eaaf85c79c2b93bda09d4859ceaa307014f9c6bcae09f1c5321fe0ea4784978",
+        "claim-review.jsonl": "cf653d2250e008b57084ad0642244ab5ecd27bb21bcfa17d78e91bef0148de4c",
+        "evidence.sha256": "c6606bec45efff43e057e76c5578bf0d9b69acb092e4fb3af660e68f12fe855b"
+      },
+      "final_release_replay": {
+        "identical": true,
+        "head": "e01785989956e5f10fff79627f4a30dee966123ae13bd9070615c0df3960260f",
+        "grade_sha256": "3e6c6b39f9356e663b4afda9e0a222c2721751f2d810e0e4840242dde334e672",
+        "replay_sha256": "dbf28f9a2da071abf1c9f5b13514ff8b1b6591a700824b5e9db80d37ebc4016c",
+        "source": "314ecd34d2f95dadf794e5a0f4b3774023b6c0f7218475799022e44cdb73b6a2"
+      }
+    }
+  ],
+  "visibility": {
+    "exact_runtime_credential_scan": {
+      "checked": {
+        "git_release": 39,
+        "offline_db": 1,
+        "participant_image": 3,
+        "referee_image": 702,
+        "terra-01": 34,
+        "terra-02": 33,
+        "terra-03": 337,
+        "terra-04": 353,
+        "terra-05": 337,
+        "terra-06": 342,
+        "terra-07": 340,
+        "terra-A": 4,
+        "validation-20261203": 1098
+      },
+      "exact_credential_hits": 0
+    },
+    "compressed_files_scanned_uncompressed": true,
+    "inspected_wire_requests": 1055,
+    "matching_model_tool_responses": 548,
+    "exposed_tool_names": [
+      "status_board",
+      "query_database",
+      "read_record",
+      "compare_runs",
+      "submit_decision",
+      "notes"
+    ]
+  }
+}

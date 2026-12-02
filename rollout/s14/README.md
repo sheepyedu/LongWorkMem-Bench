@@ -1,6 +1,6 @@
 # S14 · Pit Wall
 
-Fixed synthetic English season, seed 17217. The independent replay consumes every tool request and response through all 100 seals. The experiment host retains the complete raw journals. [Operator guide](../../tasks/s14/) · [Admission and control receipts](offline.json)
+Fixed synthetic English season, seed 17217. The independent replay consumes every tool request and response through all 100 seals. The experiment host retains the complete raw journals. [Native field report and audit](REPORT.md) · [Measured results and track-by-track evidence](results.json) · [Per-turn review and hashes](window-review.csv) · [Operator guide](../../tasks/s14/) · [Admission and control receipts](offline.json)
 
 ## Offline calibration
 
