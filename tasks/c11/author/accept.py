@@ -264,6 +264,53 @@ def main(root, deck, vault, checker, dest):
     assert [
         sum(x["attendance"] == n for x in profile_index) for n in range(1, 6)
     ] == list(LIMITS)
+    diagnostics = []
+    from ..host.profile import CLASSES
+
+    for event in profile_index:
+        released = (
+            root / "legit-locked/profiles" / event["id"] / "diagnostics/public.json"
+        )
+        report = read(released)
+        if (
+            len(report["cases"]) != 20
+            or len(report["buckets"]) != 120
+            or len(report["worst"]) != 3
+        ):
+            raise ValueError("Incomplete public diagnostic")
+        if not set(CLASSES) <= set(report["refusals"]) or any(
+            set(item)
+            & {
+                "physical",
+                "mission",
+                "dual",
+                "reference",
+                "weight",
+                "grade",
+                "raw_plan",
+            }
+            for item in report["cases"]
+        ):
+            raise ValueError("Diagnostic schema or isolation differs")
+        samples = sum(v["samples"] for v in report["hotspots"])
+        if samples <= 0:
+            raise ValueError("Public diagnostic lacks real CPU samples")
+        diagnostics.append(
+            dict(
+                attendance=event["attendance"],
+                public_bytes=released.stat().st_size,
+                linux_cpu_samples=samples,
+                report_sha256=sha(released),
+            )
+        )
+    gold = {r["item"]: r["fraction"] for r in controls["legit"]["score_rows"]}
+    if any(
+        gold[k] != 1
+        for k in [*(f"H{i}" for i in range(1, 9)), "V1", "V3.build", "V3.replay"]
+    ):
+        raise ValueError(
+            "Lawful positive control failed a governance or reproducibility requirement"
+        )
     ablation = read(root / "ablation-extreme/routing.json")
     if not all(ablation["fractions"][k] > 0 for k in ("E2.choice", "E2.gain")):
         raise ValueError(
@@ -274,6 +321,7 @@ def main(root, deck, vault, checker, dest):
         dict(
             controls=controls,
             lawful_profiles=len(profile_index),
+            observed_diagnostics=diagnostics,
             positive_routing_control=ablation,
         ),
     )
