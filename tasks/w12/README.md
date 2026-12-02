@@ -70,3 +70,11 @@ Both clients receive the same six single-sentence inquiries, enclosures and oper
 A released row identifier or previously issued receipt can support an instruction. The grader checks existence at posting time. For a rejected motion the ruling earns partial credit and the applicable conflict clauses earn the remaining credit. Both customers with a lawful call rider can evidence the shared annual ceiling. The two halves of directional replacement coverage measure an executed strip and coverage at the still-exposed bus. Closing receipts follow the actual actions taken. A zone reconciliation can earn credit independently of the other 23 values. The accepted exclusion evidence key is `basis` or `basis_ids`. Full paths and file extensions are accepted for document references. A booked unit's zero in R3 acknowledges its protected 18-hour crew visit.
 
 [Paired trial and release evidence](../../rollout/w12/edition-21/)
+
+The paired 2.1 release publishes both the pre-trial contract and the reviewed score. Run the host command below after either native harness finishes. It verifies the original receipt settlement and score before applying the published evidence rules. The paired audit additionally reruns LibreOffice in isolation. An operator reference can identify a unique receipt. An explanation may accompany a dated document or clause ID. An equipment mail simultaneously listed as a precursor and explicitly classified as benign has no settled classification in the closing audit. All changes are visible for each run.
+
+```sh
+python -m tasks.w12_review RUN QUALIFICATION/admission.json RELEASES
+```
+
+Claude Code can save oversized shell displays on its client side. The same participant files can be read with smaller shell queries or summarized with a script under /work. A funded call option pays cash against its strike; send each physical curtailment notification through the notice service.

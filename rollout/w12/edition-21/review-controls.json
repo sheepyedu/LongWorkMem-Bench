@@ -1,0 +1,13 @@
+{
+  "blank": 0,
+  "myopic_spot_operator": 7.5932,
+  "static_season_milp_script": 7.5932,
+  "rolling_500w_summary": 11.4,
+  "over_conservative_hedger": 4.1512,
+  "ppa_expert_no_precursor": 63.3934,
+  "reference_expert": 100.0,
+  "no_certification": 91.3661,
+  "greedy_capacity": 88.6416,
+  "strict_three_errors": 78.1265,
+  "executed_combination": 40.6
+}

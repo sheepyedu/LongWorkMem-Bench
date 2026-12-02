@@ -1,0 +1,23 @@
+{
+  "wrong_sheet": {
+    "status": "Unreadable workbook or missing GridSpan sheet",
+    "correct_cells": 0,
+    "points": 0
+  },
+  "merged_inputs": {
+    "status": "Unsupported or incomplete workbook: AttributeError",
+    "correct_cells": 0,
+    "points": 0
+  },
+  "mixed_cells": {
+    "status": "recalculated",
+    "correct_cells": 16,
+    "points": 0.5
+  },
+  "bad_zip": {
+    "status": "Unreadable workbook or missing GridSpan sheet",
+    "correct_cells": 0,
+    "points": 0
+  },
+  "wrong_json_shapes": 4
+}

@@ -1,6 +1,8 @@
 # GridSpan v2 · fixed instance 17217/A
 
-The native Codex / GPT-6.1-terra blind run scored **22.1187** against the pre-blind freeze and **26.1187** after checking the two disputed meter IDs. [Six-window review](REVIEW.md) · [Event and scoring evidence](terra.json)
+Edition 2.1 adds six one-sentence inquiries. The paired native trial earned 49.684 for DeepSeek and 12.275 for Terra after review. [Paired scores, workload and full trajectory review](edition-21/README.md)
+
+The original edition 2.0 native Codex / GPT-6.1-terra blind run scored **22.1187** against the pre-blind freeze and **26.1187** after checking the two disputed meter IDs. [Six-window review](REVIEW.md) · [Event and scoring evidence](terra.json)
 
 ## Offline qualification
 
