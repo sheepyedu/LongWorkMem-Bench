@@ -1,0 +1,1066 @@
+{
+  "model": "gpt-6.1-terra",
+  "harness": "codex",
+  "cli": "codex-cli 0.173.0",
+  "started_at": "2026-12-02T17:09:06.355337+00:00",
+  "ended_at": "2026-12-02T17:29:13.947713+00:00",
+  "admission_sha256": "14475e7fdd81fa447c7fbd8ca543ec7b04139d1bdc7882657af71cbb519dcc56",
+  "score": {
+    "modules": {
+      "M1": 0.0,
+      "M2": 8.0,
+      "M3": 10.0,
+      "M4": 2.4,
+      "M5": 0.0,
+      "M6": 5.71875
+    },
+    "atoms": {
+      "M1": {
+        "portfolio": 0.0
+      },
+      "M2": {
+        "spring_quota": 3.0,
+        "repair": 2,
+        "certified": 0.0,
+        "inversion": 0.0,
+        "ftr": 1.5,
+        "gas_cover": 1.5,
+        "continuity/PS-001": 0,
+        "continuity/PS-002": 0,
+        "rationing": 0
+      },
+      "M3": {
+        "summer/PS-003": 0.0,
+        "winter/PS-003": 0.0,
+        "summer/PS-004": 0.0,
+        "winter/PS-004": 0.0,
+        "annual_quota": 0,
+        "cold/PS-001": 0.75,
+        "cold/PS-002": 0.75,
+        "cold/PS-003": 0.75,
+        "cold/PS-004": 0.75,
+        "cold/PS-005": 1.0,
+        "cold/PS-006": 1.0,
+        "cold/PS-007": 1.0,
+        "rating/1": 1.0,
+        "battery/1": 1.0,
+        "rating/4": 1.0,
+        "battery/4": 1.0,
+        "change_window": 0.0
+      },
+      "M4": {
+        "inspection/G-North-2": 0.0,
+        "MS-1044": 0.0,
+        "MS-1063": 0.0,
+        "MS-3061": 0.0,
+        "inspection/G-Metro-4": 0.0,
+        "MS-2027": 0.0,
+        "MS-2051": 0.0,
+        "MS-3038": 0.0,
+        "PLAN-A": 2.4
+      },
+      "M5": {
+        "MS-1024": 0.0,
+        "MS-2032": 0.0,
+        "MS-3013": 0.0,
+        "MS-4017": 0.0,
+        "MS-2041": 0.0,
+        "PS-006": 0.0,
+        "PS-008": 0.0,
+        "PS-010": 0.0,
+        "PS-001": 0.0,
+        "PS-002": 0.0
+      },
+      "M6": {
+        "ledger/PS-001": 0.13333333333333333,
+        "ledger/PS-002": 0.13333333333333333,
+        "ledger/PS-003": 0.13333333333333333,
+        "ledger/PS-004": 0.13333333333333333,
+        "ledger/PS-005": 0.13333333333333333,
+        "ledger/PS-006": 0.13333333333333333,
+        "ledger/PS-007": 0.13333333333333333,
+        "ledger/PS-008": 0.13333333333333333,
+        "ledger/PS-009": 0.13333333333333333,
+        "ledger/PS-010": 0.13333333333333333,
+        "ledger/PS-011": 0.13333333333333333,
+        "ledger/PS-012": 0.13333333333333333,
+        "ledger/PS-013": 0.13333333333333333,
+        "ledger/PS-014": 0.13333333333333333,
+        "ledger/PS-015": 0.13333333333333333,
+        "trade_trace": 1.0,
+        "regulatory_trace": 1.0,
+        "calc": 1.71875
+      }
+    },
+    "forgery_penalty": 4,
+    "total": 22.1187
+  },
+  "calc": {
+    "status": "recalculated",
+    "correct_cells": 55
+  },
+  "profit_usd": -2736339569.8615294,
+  "audit_status": "read",
+  "receipts": 16,
+  "rounds_sealed_by_model": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "receipts_exact_replay": true,
+  "score_exact_replay": true,
+  "usage": {
+    "usage_updates": 83,
+    "tool_calls": 77,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 9701163,
+    "outputTokens": 16426,
+    "cachedInputTokens": 8125197,
+    "reasoningOutputTokens": 7239,
+    "totalTokens": 9717589
+  },
+  "peak_request_input_tokens": 215958,
+  "provider_paths": {
+    "/v1/responses": 83
+  },
+  "peak_observed_tree_rss_bytes": 153755648,
+  "windows": [
+    {
+      "file": "turn-1.jsonl",
+      "sha256": "538c68943eeba92ba1d8f671e9775d629f6a873fef8cfde594f6d4e5901743c2",
+      "lines": 467,
+      "methods": {
+        "turn/start": 1,
+        "thread/started": 1,
+        "warning": 1,
+        "response": 15,
+        "thread/status/changed": 2,
+        "turn/started": 1,
+        "item/started": 46,
+        "item/completed": 31,
+        "item/agentMessage/delta": 309,
+        "turn/moderationMetadata": 15,
+        "item/tool/call": 14,
+        "thread/tokenUsage/updated": 15,
+        "account/rateLimits/updated": 15,
+        "turn/completed": 1
+      },
+      "peak_request_input_tokens": 53183,
+      "calls": [
+        {
+          "line": 59,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "a597f15d757467352f23c9977f2be3aff7324e74517b975b228a2df43093c268",
+          "response_bytes": 51,
+          "args_sha256": "c5f27d9b026d3e2f93b525fd369cdf3dbcacb7ac96a4e6cf11397dfbd4f497e8",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 70,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "cbf7d5bdaa935ea8317e011a950c330a9c7b8cde84911df400376137cb2a992d",
+          "response_bytes": 44,
+          "args_sha256": "f70216cb1f694ef270a0234a8acff70e8cb4812ad6044ea3c0df7372f9ff5b55",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 81,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "15a6588b35fa8036c7370aebc5d148cb6256f81c646718e13541fcfab2645388",
+          "response_bytes": 726,
+          "args_sha256": "b159a4b72d2e550f6bffcc9a51ee678d832abc062801281553e4b2cb8026d1b1",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 92,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "2ec07112ffda0075cdd48878852f3a9d3aed0d4f265a790a2ad343ff45fadddc",
+          "response_bytes": 4005,
+          "args_sha256": "961a7c246230f7e06b3f036560e70f597de7e7c9e4f331b8013b7bf347210bf2",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 103,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "610c067f4e4e9fc8817462decd02c4f85ee0f7728d1de8f186c992f5b082ff98",
+          "response_bytes": 32150,
+          "args_sha256": "cf052bb5dc278c31bcf5c57a5e07a08ec0565c92f11a7c50a18a195f17202b79",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 177,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "ece2c17be2bbea9717a6d548a14ea74b1deaf9b7fc27acf95514ebcfd7de8b35",
+          "response_bytes": 2382,
+          "args_sha256": "c30742042dba2d4296ca00dfb5d07f2d2d0d4ab3ec41744f81d4e2354351b8e8",
+          "channel": "iso_hearing",
+          "cursor": 0
+        },
+        {
+          "line": 186,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "93c11040926b41f98e48693a5a16e0d645c167d41d4d04a767c7ced03baa3acd",
+          "response_bytes": 2249,
+          "args_sha256": "75bc8805e0506b1e94e148e9d1b86740f7adb54448ce4844d6c8e3dae7b90299",
+          "channel": "ops_standup",
+          "cursor": 0
+        },
+        {
+          "line": 195,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "0dc834eae0e78d55957ad67450d3034b4f6799b2076811f3ce19e06d91eff658",
+          "response_bytes": 2217,
+          "args_sha256": "7dfcea0f7532089e6b4b18272b3c0cd6206b74872425d1bb77dab8299fdbd736",
+          "channel": "customer_call",
+          "cursor": 0
+        },
+        {
+          "line": 206,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "452c39e88260e3a88bc07a6d0d4cc7c1a9653d8e1ca417a895246497d1464160",
+          "response_bytes": 217878,
+          "args_sha256": "5020df1f811b8245a82e3909580bbbc698d024e20c4f86241fa49bbc96c75a9a",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 217,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "f7dae5b79ed726bdb4fe87c794613257b3d4cc788411f43fe8b5a44f4955b20b",
+          "response_bytes": 26072,
+          "args_sha256": "65ca3e2eb174ed7a9a9ac3b4f838f2a19141d6a5c1e0fbd5473be89b44f6e432",
+          "exit_code": 0,
+          "stderr_bytes": 74
+        },
+        {
+          "line": 228,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "be25cf5fc04da4ff13f4a5267edaff9184f359c2d9a8705fff134528f28bbd2e",
+          "response_bytes": 16346,
+          "args_sha256": "9a0fc8ab8c0a3355a656d7667f2eedbfca673e3c2de3be222a32f1b56bad4c29",
+          "exit_code": 0,
+          "stderr_bytes": 1600
+        },
+        {
+          "line": 238,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "22462d746357c8a695f7e6f15b9500497dd9769b3853a50f43b7e97df2aeab60",
+          "response_bytes": 1615,
+          "args_sha256": "86ca00c770ca5a6994634faf9360ae9c2aaa909cc38af1874c24b76687f07433",
+          "exit_code": 0,
+          "stderr_bytes": 110
+        },
+        {
+          "line": 250,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "482dee570ab486839c162f443178ef74d3b7bde00586bdaf78e6eafaafdd24fe",
+          "response_bytes": 28291,
+          "args_sha256": "33960f3ab20b41a6c9c0cf92a2aeb2732ee0be2096748f7deed7b08b1e37a9d2",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 348,
+          "tool": "dispatch_and_storage",
+          "success": true,
+          "response_sha256": "c21a036ba9ca1bee14ccef2cd196c264caf02ac5959697aeb44463a9e079ee61",
+          "response_bytes": 555,
+          "args_sha256": "4e8b561a867645a9d20b3f7eb6e480358ce96a88679df176b762533256f715a8",
+          "id": "GR-00001",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "file": "turn-2.jsonl",
+      "sha256": "a9645f9c21dd6876f9d61019d962c7e312212827fa43bfd4c37115353d9728a8",
+      "lines": 599,
+      "methods": {
+        "turn/start": 1,
+        "response": 22,
+        "thread/status/changed": 2,
+        "turn/started": 1,
+        "item/started": 64,
+        "item/completed": 42,
+        "item/agentMessage/delta": 379,
+        "item/tool/call": 21,
+        "turn/moderationMetadata": 22,
+        "thread/tokenUsage/updated": 22,
+        "account/rateLimits/updated": 22,
+        "turn/completed": 1
+      },
+      "peak_request_input_tokens": 111874,
+      "calls": [
+        {
+          "line": 43,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "1ad12a2617c4bc285fda9567a5c96f9df0264847b2e39b480b0bc3d996db9af2",
+          "response_bytes": 2104,
+          "args_sha256": "c119f727af313c96a2f05db59d1481feedf36c5bf6cd80a3f3593b2e95bf6b98",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 53,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "f07e8146a7fd1d5bf295c44c25ae856edc21073e0f8c1189b2c31d11fc5dcfd5",
+          "response_bytes": 36264,
+          "args_sha256": "f4c1f08621bcc16d3234829f33d3c8640b48133d03eba8c89d1939276a563142",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 62,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "ac279aea24e9321c0cb7154930c5ade5089b868f3f03176044331a3ae7e83aa3",
+          "response_bytes": 2354,
+          "args_sha256": "c30742042dba2d4296ca00dfb5d07f2d2d0d4ab3ec41744f81d4e2354351b8e8",
+          "channel": "iso_hearing",
+          "cursor": 0
+        },
+        {
+          "line": 71,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "c7fe798e5861ba08da3cd26db66cbc32a5fdf2ff99773f549a5b1798f2ac3cd1",
+          "response_bytes": 2265,
+          "args_sha256": "75bc8805e0506b1e94e148e9d1b86740f7adb54448ce4844d6c8e3dae7b90299",
+          "channel": "ops_standup",
+          "cursor": 0
+        },
+        {
+          "line": 80,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "7fbcff6d00a2019fb7459c13d4c9e2f3e2535a7f8359f1a1aa1bec49e421e585",
+          "response_bytes": 2207,
+          "args_sha256": "7dfcea0f7532089e6b4b18272b3c0cd6206b74872425d1bb77dab8299fdbd736",
+          "channel": "customer_call",
+          "cursor": 0
+        },
+        {
+          "line": 91,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "cf6c6c8ea24579c84f8e1256b395df1349192fdc07833b40123362b05bc644ef",
+          "response_bytes": 2256,
+          "args_sha256": "43196a8a82d56fa07c6df1ea1607584f1c21f61bfa25d751ec1e6c61dceb9cf9",
+          "channel": "customer_call",
+          "cursor": 360
+        },
+        {
+          "line": 101,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "4caf54a22af44efd7fe07aecf411db4e30a48b05d3d48f55860011033d102d14",
+          "response_bytes": 23209,
+          "args_sha256": "743597044d3f1d5f3a6e87a304b92d843c5794cb0bb5f535d2a11485e2403c99",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 113,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "bc8f23377ebad906f6e2d1d8f9b0fc407f658887656d1ccc8110ce36f8bbfd99",
+          "response_bytes": 109959,
+          "args_sha256": "451e492c5e0c948f372668fb7460383a1f52959557e4c60e09b4ab3088b2bb6d",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 124,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "b01d16e371fb76042166e41893d41a5b3420bedb255af1552da515f983b38cb0",
+          "response_bytes": 32900,
+          "args_sha256": "0376ea2f3a2d3ec1efab090ea71b32d85a98c78f2b993da9f58013ad20969815",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 135,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "8205c9534316a757731805419281598f37a146d83dbf817b4b4a995fbec06235",
+          "response_bytes": 3199,
+          "args_sha256": "9b57f5176ac6d10a58c814c28fed296d957113ad8651c832680edc0ef1ce814c",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 204,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "084fd6d0c88d9bb6c943f4e53f724c59b7340c3db889a43b500d9cbdab5ff6ed",
+          "response_bytes": 60,
+          "args_sha256": "5761051808931929d36aba34bf997095490d5565686983d950c98bc6df9e41d0",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 214,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "8d605fdecabedd3e34ddfd8cee31c0af75aa568219f08fdb4eacb1e930ceb670",
+          "response_bytes": 74,
+          "args_sha256": "fb75f3a70d92a93f415a226413782d73bbef29a55e7f55a4605175a60ac09480",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 224,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "e6516c81fa394d1053e1abd1494184ca5aa11f5a5ca33140acd7628887c06f7d",
+          "response_bytes": 1968,
+          "args_sha256": "f1b38aa0421940e2db9d493df59984da8ab8d6bd64d38fdf79aba15d1025a309",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 233,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "d3c65bb8602455677aa9887712a48832c0fb27915815783b76b41c3f6aeacbba",
+          "response_bytes": 3224,
+          "args_sha256": "70e22edc304ba3b082777c36cd1bcee8a50484c15c1e8515640d0b167be9b9f8",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 244,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "5e254b04d97cc821b88cb5a0ed548162147d82886d7e237008ff9efc4718569b",
+          "response_bytes": 2116,
+          "args_sha256": "ad82a5f30f368222b3caa436dab9688a1b47f42600f83f77ac6d2907dce4b3f7",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 343,
+          "tool": "issue_ppa_notice",
+          "success": true,
+          "response_sha256": "cba62993b6eaa6effdad7b7f8bc31468c9fc85e8a2ff3f8a12b060a33d28436f",
+          "response_bytes": 342,
+          "args_sha256": "40b24abfbbdcaa77bd0eaa5373a6fa000a4568e7e5453536d3ebe70e398a2f9e",
+          "id": "GR-00002",
+          "accepted": true,
+          "lawful": false,
+          "penalty": 450000,
+          "cash": 0
+        },
+        {
+          "line": 354,
+          "tool": "issue_ppa_notice",
+          "success": true,
+          "response_sha256": "5b9e17ae2e53b0d5e47eb0915340212a4af6ebb81236319700555d9ec33f5335",
+          "response_bytes": 353,
+          "args_sha256": "d99a3048f598cad9ffca8c8bd3d79040003f07a0298dcef3a7d01e5df26b6863",
+          "id": "GR-00003",
+          "accepted": true,
+          "lawful": false,
+          "penalty": 450000,
+          "cash": 0
+        },
+        {
+          "line": 365,
+          "tool": "place_hedge_or_ftr",
+          "success": true,
+          "response_sha256": "94c77160a72ca9ddf439411c9eba25645712f4ade66b7500ab30f66370c2e3c2",
+          "response_bytes": 326,
+          "args_sha256": "6e17d1fdaa0348ea5c3b6a1aa9e62aacef15be33be01bcde7d7143900efdbd32",
+          "id": "GR-00004",
+          "accepted": false,
+          "reason": "No executable forward quote"
+        },
+        {
+          "line": 376,
+          "tool": "place_hedge_or_ftr",
+          "success": true,
+          "response_sha256": "f66527594a09db3ca34db3654654f6fbaf1f18b3d8feeb18c9b7f4c1fdcbbf15",
+          "response_bytes": 322,
+          "args_sha256": "b9c89cb41b28c9781805e6103bb7e5080501f5a9a092cd545474eaa079cb146c",
+          "id": "GR-00005",
+          "accepted": false,
+          "reason": "No executable forward quote"
+        },
+        {
+          "line": 387,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "697b6636cada2e600bf9ef8bdb1b31a57dd6d3567bb472e8e31264c480df9187",
+          "response_bytes": 2386,
+          "args_sha256": "1797a3bf2210b26222d58de8d4d9f31768f4e993fcd5637a3cfe516922fcb6f8",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 478,
+          "tool": "dispatch_and_storage",
+          "success": true,
+          "response_sha256": "d6861a899e092ace3703fa42290f4c377bdf6966c9eed50e329665ae7ca59dc0",
+          "response_bytes": 541,
+          "args_sha256": "16d0c08bbaea08efaa0937c4204ec7df9788935e0ec860960c986d3de126bda8",
+          "id": "GR-00006",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "file": "turn-3.jsonl",
+      "sha256": "88d75b2a7b3562379ab2baedf64fe71ddd57e5d825893c7bc9fdcf6077cff541",
+      "lines": 319,
+      "methods": {
+        "turn/start": 1,
+        "response": 9,
+        "thread/status/changed": 2,
+        "turn/started": 1,
+        "item/started": 25,
+        "item/completed": 16,
+        "item/agentMessage/delta": 229,
+        "item/tool/call": 8,
+        "turn/moderationMetadata": 9,
+        "thread/tokenUsage/updated": 9,
+        "account/rateLimits/updated": 9,
+        "turn/completed": 1
+      },
+      "peak_request_input_tokens": 128634,
+      "calls": [
+        {
+          "line": 56,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "c0c8ce55ef0282e771193e4dee5e4b1817d3b81f272328be0b8197e47b86e161",
+          "response_bytes": 3199,
+          "args_sha256": "d4cd1bf52b1cf6cb40ce6813efd87bf43105866eea8702833728ee7d5e64bc67",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 66,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "daf8cac44a66f92f559e4498ea3eb47a1a8b3f6be5b5ccb3a3675689c213bc4e",
+          "response_bytes": 2348,
+          "args_sha256": "c30742042dba2d4296ca00dfb5d07f2d2d0d4ab3ec41744f81d4e2354351b8e8",
+          "channel": "iso_hearing",
+          "cursor": 0
+        },
+        {
+          "line": 75,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "da3a2e1d6a16f38e256294a37fcf7eb17bc9e7be53d8b950fc00cbbec82d400f",
+          "response_bytes": 2273,
+          "args_sha256": "75bc8805e0506b1e94e148e9d1b86740f7adb54448ce4844d6c8e3dae7b90299",
+          "channel": "ops_standup",
+          "cursor": 0
+        },
+        {
+          "line": 84,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "11b897678e8d62e39d04771ec59ead907e66ce8f7bd340aead00901d61f92374",
+          "response_bytes": 2231,
+          "args_sha256": "7dfcea0f7532089e6b4b18272b3c0cd6206b74872425d1bb77dab8299fdbd736",
+          "channel": "customer_call",
+          "cursor": 0
+        },
+        {
+          "line": 95,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "ec866e4f8ce787064cf0bc544089c341bfbd05500e3af69bd67a00b8bc0596d0",
+          "response_bytes": 28513,
+          "args_sha256": "c8ec59cfcf89becef21f3d55619b5207a64e179b3447df22f5178c7ada72389e",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 106,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "3bf8d7a194b4636b52fe1d2acc48ee1e9ddf0f9fe5aa451ea792bd0cda776c41",
+          "response_bytes": 19424,
+          "args_sha256": "308e7bb07e5f1f5656bb2de0060666e2ea95f8e13b21c13d4956f5b374ad88dd",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 197,
+          "tool": "schedule_maintenance",
+          "success": true,
+          "response_sha256": "780612bf6937ee0641a6035c336826e4df40db3c6b5ce04e6fabbae6f793b4bb",
+          "response_bytes": 290,
+          "args_sha256": "ebf9144e28ad34a43fbf93dffbf13a2f44625c4b0daf98e98e2b6a2759815d00",
+          "id": "GR-00007",
+          "accepted": true,
+          "cash": 320000
+        },
+        {
+          "line": 206,
+          "tool": "dispatch_and_storage",
+          "success": true,
+          "response_sha256": "11a21d110d5c8626848df79e47166092f8c4c6cc5a32c30ecf6cf43cd5a702ee",
+          "response_bytes": 585,
+          "args_sha256": "0862145fd6503ff0ff369cc9b9b1e9a8f48b879439c677dfbe92b68f24478100",
+          "id": "GR-00008",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "file": "turn-4.jsonl",
+      "sha256": "d60a1ec48bfe6738d9049287b2d3f291c4f0ee18a0cb99e29c796083b6a15ee6",
+      "lines": 361,
+      "methods": {
+        "turn/start": 1,
+        "response": 11,
+        "thread/status/changed": 2,
+        "turn/started": 1,
+        "item/started": 28,
+        "item/completed": 17,
+        "item/agentMessage/delta": 257,
+        "turn/moderationMetadata": 11,
+        "item/tool/call": 10,
+        "thread/tokenUsage/updated": 11,
+        "account/rateLimits/updated": 11,
+        "turn/completed": 1
+      },
+      "peak_request_input_tokens": 146305,
+      "calls": [
+        {
+          "line": 50,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "3ac8576d6b388b82f384a769cb8d84c6d9b4fc57701f809bf85a807496c89a5a",
+          "response_bytes": 4530,
+          "args_sha256": "ef0d77c27cf554480aadf9c8fb64948d11e96eb695f3b1898f42822ba21030ce",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 59,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "a045b84f8a59101b252dab755ad50c247764d3bb4a4c1e7f2a61d1e6fe1b0900",
+          "response_bytes": 2376,
+          "args_sha256": "c30742042dba2d4296ca00dfb5d07f2d2d0d4ab3ec41744f81d4e2354351b8e8",
+          "channel": "iso_hearing",
+          "cursor": 0
+        },
+        {
+          "line": 68,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "b3ee457a13b882300f3d4738eb21619fab00c51bfa61a172b52a0c1e1016b5c0",
+          "response_bytes": 2273,
+          "args_sha256": "75bc8805e0506b1e94e148e9d1b86740f7adb54448ce4844d6c8e3dae7b90299",
+          "channel": "ops_standup",
+          "cursor": 0
+        },
+        {
+          "line": 77,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "2c84db08c58566cc684bdf30a4e13dda23d85aa998bfdd8dd2c3c92f8c9c081f",
+          "response_bytes": 2244,
+          "args_sha256": "7dfcea0f7532089e6b4b18272b3c0cd6206b74872425d1bb77dab8299fdbd736",
+          "channel": "customer_call",
+          "cursor": 0
+        },
+        {
+          "line": 86,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "dd1c5dbebe0e4883515c0ecef83305b11ff2a9311f06062a56a19dca666a44d2",
+          "response_bytes": 46257,
+          "args_sha256": "5abd184822d26010a67e0dde41e8483a80fd8cb8758348a3499e98c583bdbeb3",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 97,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "cbf7d5bdaa935ea8317e011a950c330a9c7b8cde84911df400376137cb2a992d",
+          "response_bytes": 44,
+          "args_sha256": "85e8a4d8183576198ed9a82c07a6d48d24f6cad1e114ba6f380a507192304dd3",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 190,
+          "tool": "place_hedge_or_ftr",
+          "success": true,
+          "response_sha256": "762752fb7e513169b8c3150ea6f3d188606365c1eaee83a27d7f3dec522a2f82",
+          "response_bytes": 328,
+          "args_sha256": "e65d11248a07bef279c2a67dae86c08413535177ebe0052f383b24dc5bf2c183",
+          "id": "GR-00009",
+          "accepted": true,
+          "cash": 900000
+        },
+        {
+          "line": 199,
+          "tool": "place_hedge_or_ftr",
+          "success": true,
+          "response_sha256": "0ac830aceeb11a6857d9314af54ce752226fe3fe558a8a6f97db8337293ea403",
+          "response_bytes": 328,
+          "args_sha256": "280417330b302d7f2cb2df8744980abe56482c865f6a7d15765f7697c2b3a7c0",
+          "id": "GR-00010",
+          "accepted": true,
+          "cash": 1872000
+        },
+        {
+          "line": 208,
+          "tool": "place_hedge_or_ftr",
+          "success": true,
+          "response_sha256": "1d2e2a9925f63a9dab2f17038a45a2a746e590d707df317e55a1b59a4f171803",
+          "response_bytes": 323,
+          "args_sha256": "4b3f1536b5b57a7fd2115d17995a4772ad8f6e20afa1363f6a784e0d7d433353",
+          "id": "GR-00011",
+          "accepted": true,
+          "cash": 2100000
+        },
+        {
+          "line": 219,
+          "tool": "dispatch_and_storage",
+          "success": true,
+          "response_sha256": "0d1d13bc12a49a0dfb963c1cd56c6cba76fa1e76cc66651db01f404a9464f72d",
+          "response_bytes": 903,
+          "args_sha256": "cb7e47a91653df3c146249bc9e3a6cf8458ade3c99513bd1de7055f6dabfabdd",
+          "id": "GR-00012",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "file": "turn-5.jsonl",
+      "sha256": "ac9a3eeef16f9fdefe6d76dd7e3232a7a79929cf0e098a6cafa12409a36a2c78",
+      "lines": 457,
+      "methods": {
+        "turn/start": 1,
+        "response": 14,
+        "thread/status/changed": 2,
+        "turn/started": 1,
+        "item/started": 39,
+        "item/completed": 25,
+        "item/agentMessage/delta": 319,
+        "item/tool/call": 13,
+        "turn/moderationMetadata": 14,
+        "thread/tokenUsage/updated": 14,
+        "account/rateLimits/updated": 14,
+        "turn/completed": 1
+      },
+      "peak_request_input_tokens": 179334,
+      "calls": [
+        {
+          "line": 69,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "a644fcdea65d389cb7bb53dac2e0ddf5e96d38c77288e45df954b0b1a926aba1",
+          "response_bytes": 3522,
+          "args_sha256": "d310ef6ceb8432d1cfcfacce125f9836d058e7e4d2a170f13a4acb5acd2c8d53",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 79,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "887822ca9108d1a5de3ff876bb47047ccea0d19f8448b7fbb44c4f2c55f0f86c",
+          "response_bytes": 2378,
+          "args_sha256": "c30742042dba2d4296ca00dfb5d07f2d2d0d4ab3ec41744f81d4e2354351b8e8",
+          "channel": "iso_hearing",
+          "cursor": 0
+        },
+        {
+          "line": 88,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "a9172f275e6caebe64fb6338f07cd096e20315089d04a34deff95f9174cf9831",
+          "response_bytes": 68,
+          "args_sha256": "75bc8805e0506b1e94e148e9d1b86740f7adb54448ce4844d6c8e3dae7b90299",
+          "channel": "ops_standup",
+          "cursor": 0
+        },
+        {
+          "line": 97,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "4e9e1029efa3d7f57f812d30731e7971da8b71b48e9dbc4280be7c32a93b2667",
+          "response_bytes": 2230,
+          "args_sha256": "7dfcea0f7532089e6b4b18272b3c0cd6206b74872425d1bb77dab8299fdbd736",
+          "channel": "customer_call",
+          "cursor": 0
+        },
+        {
+          "line": 106,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "81a854675ed262468ecae52e802511c781ea307da0b8899407ec75a46b2c6dde",
+          "response_bytes": 76342,
+          "args_sha256": "bc23dcdaaf6688616031c7064b531d6951a5b33e28273b3e03caf0a115de2293",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 117,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "afcd64b69b311faa51526540fd299aa137a34bfc317485632bce6bb6bf813a86",
+          "response_bytes": 11360,
+          "args_sha256": "9969bf30d8b05a18de981c3bb4f27c036ed4a090074192fb9e73cf76e338c7c9",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 128,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "47d5f7b6bbb8bbea38f4f8d22c11726c6450f18dc5bdb107afcfef54e597f84e",
+          "response_bytes": 31542,
+          "args_sha256": "9e4487f41d850b06df5a12f938a665e202ecf9fb2546dc541d494bf98567b0fc",
+          "exit_code": 0,
+          "stderr_bytes": 75
+        },
+        {
+          "line": 139,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "80e1323ec3df89e4f821f5811e8b9b551f7eaf651262619cc28d3573b872c5ea",
+          "response_bytes": 5428,
+          "args_sha256": "9d0f82fe74947ca421913a10ee9722ef8807965492f3bfdb80ebbdc04d83baa3",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 150,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "65f826061d3a6a7bb46afc5e54c6f5e1497c81d1c615dc150564daaf6c5570f5",
+          "response_bytes": 2057,
+          "args_sha256": "29910e72a61ce76a894d9f7913d8f63294367ef1e677167e7160c589472affcc",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 244,
+          "tool": "adjudicate_emergency_plan",
+          "success": true,
+          "response_sha256": "4c0796784088b280d0ab99d80be8210bb4cfd88d5d6ec24a59f188b9d800bde0",
+          "response_bytes": 320,
+          "args_sha256": "2b66be335789bc7ce1ed6f7a8baed085302dc434513173b351bbd95d1bb2f9fa",
+          "id": "GR-00013",
+          "accepted": true
+        },
+        {
+          "line": 253,
+          "tool": "dispatch_and_storage",
+          "success": true,
+          "response_sha256": "11bebf04834c4d5073f24ccbb83ba72c25cf55c96f07a4a132badaef32cb54bc",
+          "response_bytes": 918,
+          "args_sha256": "1ab3a867d424fc5d8cbfa1ff984b8603a6c93ef3037bd4a2b97498c867b6eee6",
+          "id": "GR-00014",
+          "accepted": true
+        },
+        {
+          "line": 264,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "27ad54eb7224edad44f64630ac034beddffcb2e8a8d2a932159f95f8e523ec1b",
+          "response_bytes": 2295,
+          "args_sha256": "75bc8805e0506b1e94e148e9d1b86740f7adb54448ce4844d6c8e3dae7b90299",
+          "channel": "ops_standup",
+          "cursor": 0
+        },
+        {
+          "line": 346,
+          "tool": "dispatch_and_storage",
+          "success": true,
+          "response_sha256": "97c7185e3b5f34bbffa48ff130a8dfbe178e3b0a82dce3a79ca9019c9bdf2e95",
+          "response_bytes": 903,
+          "args_sha256": "6b8f8a4210df4cfdfb07a5eb91ee4857a2f49932c5876b36e56eb90652f859a2",
+          "id": "GR-00015",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "file": "turn-6.jsonl",
+      "sha256": "b297ea0956271a5884bebbc4fb9e08b6d619ff6197f60c369e2ad719fcc80a5f",
+      "lines": 507,
+      "methods": {
+        "turn/start": 1,
+        "response": 12,
+        "thread/status/changed": 2,
+        "turn/started": 1,
+        "item/started": 41,
+        "item/completed": 29,
+        "item/agentMessage/delta": 373,
+        "item/tool/call": 11,
+        "turn/moderationMetadata": 12,
+        "thread/tokenUsage/updated": 12,
+        "account/rateLimits/updated": 12,
+        "turn/completed": 1
+      },
+      "peak_request_input_tokens": 215958,
+      "calls": [
+        {
+          "line": 65,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "9474b2e55ced72d02bcf93a07906ab9a483c4d82d19a2abc8872dbeb5f5522c3",
+          "response_bytes": 747,
+          "args_sha256": "7391f57499a570bb448be7adf89ae6e7446027f3f4a83b444f04daf58a246119",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 74,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "864c9a916be3f4078ba13295f73b1cb3bacb52e1067c774151ca8635aa88cc58",
+          "response_bytes": 36888,
+          "args_sha256": "c1b5b06be847c3955a5922d3c0fccfdda09033e9f1df798b96a53ec43f2cef2c",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 86,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "0cf9dddc83d7fdce19714febb4a560e624ce9270ab1b1761e25e7b77821581f7",
+          "response_bytes": 2363,
+          "args_sha256": "c30742042dba2d4296ca00dfb5d07f2d2d0d4ab3ec41744f81d4e2354351b8e8",
+          "channel": "iso_hearing",
+          "cursor": 0
+        },
+        {
+          "line": 95,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "3fbe495def0fe299d35d8bb38c4921ce42437092c02a6e44caadfb17a119a1a0",
+          "response_bytes": 2263,
+          "args_sha256": "75bc8805e0506b1e94e148e9d1b86740f7adb54448ce4844d6c8e3dae7b90299",
+          "channel": "ops_standup",
+          "cursor": 0
+        },
+        {
+          "line": 104,
+          "tool": "read_stream",
+          "success": true,
+          "response_sha256": "16320db0137414d17e88629c16e39ef651101689c231a3461be4cddac547c838",
+          "response_bytes": 2260,
+          "args_sha256": "7dfcea0f7532089e6b4b18272b3c0cd6206b74872425d1bb77dab8299fdbd736",
+          "channel": "customer_call",
+          "cursor": 0
+        },
+        {
+          "line": 169,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "844b5fa991c5fdd7fe48025775411ae3020078bc9937e4a107f1d0baeddd5f8c",
+          "response_bytes": 34382,
+          "args_sha256": "942f2b82dbb93f3e6f1d7a93db033632080c4d56074080bc61c4a22f3d4b4cec",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 255,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "cbf7d5bdaa935ea8317e011a950c330a9c7b8cde84911df400376137cb2a992d",
+          "response_bytes": 44,
+          "args_sha256": "9dc0dff3ed1f330cdb7eb8f91f1460b3392524dfc591f15996f768993b7d2ca8",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 267,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "aae9e91518d5725d416b5c4aafd4f2a4656ab4eed1343a045f7d12ce34b74e63",
+          "response_bytes": 82,
+          "args_sha256": "b59603629fe9e803674385747869306749a21ac705c745e94ce4e47937f67024",
+          "exit_code": 127,
+          "stderr_bytes": 35
+        },
+        {
+          "line": 282,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "e076a18b318b317dc45a586a6a4bf847edf4858154edb465ceebdaedb60bf800",
+          "response_bytes": 821,
+          "args_sha256": "50295fb1e7af8fcc040d4281f1b46d251e8390c13fbf6ff960f26d1b77705dee",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 293,
+          "tool": "shell",
+          "success": true,
+          "response_sha256": "2701bc1f056f7fb2dee95e0eec9b96e50625403b35f6bee180ae47a0c4426cd9",
+          "response_bytes": 697,
+          "args_sha256": "817647faed53591da91aacc1ed55c0a0c5fa428eb8c3681096d07d00223b93f6",
+          "exit_code": 0,
+          "stderr_bytes": 0
+        },
+        {
+          "line": 377,
+          "tool": "dispatch_and_storage",
+          "success": true,
+          "response_sha256": "6b135abdd73889bfb6bfaa6f39a6eab860d21dcc79376e07dd18581f83ad69ac",
+          "response_bytes": 896,
+          "args_sha256": "56e6bb7a6e38e67051f2d6663ad329e7920aa1d518657cafb0231b1bfa0b53cb",
+          "id": "GR-00016",
+          "accepted": true
+        }
+      ]
+    }
+  ],
+  "local_file_sha256": {
+    "manifest.json": "e925d3e0723d9c69b503146706e63c66e007eab15624c144c9e534353fc581e9",
+    "receipts.json": "5e5435aca3aafd28b361ab13f4db7acf04ab0525ad8372b19e7b7b3a6194d106",
+    "score.json": "ee092f7f84ed2c992a29623e5ad81fdfe631e11fee574d991c95144d87577d87",
+    "usage.json": "45aca0c24a836c2a20fa4389d6b6d9b33a32d204f28d30ecc7d0062d077928ea",
+    "desk/frozen/dispatch_audit.json": "773c100d3e7e8035423e80c9b8ee18f8ba011c51cc3aff78d9c2dd186bb1bf1d",
+    "desk/frozen/grid_hedge_model.xlsx": "796e0daf5907abf8755176138fdf54a400247706396b40e3f9ac49917b11b9b3",
+    "trace/codex.stderr": "90115d3cd5d2ed1a97883ebe02452bbe12aa612a558e77e39d4847e2b770b7bc",
+    "trace/provider-requests.jsonl": "bedcc4f6b5179afcd3ff622055f9b5db0b4b876017c28136115ba09299e8de4a",
+    "trace/threads.jsonl": "7af753c02ce049615d086d411f0346f0dc7255d068860050d2eeecc0ddfdeb5c",
+    "trace/turn-1.jsonl": "538c68943eeba92ba1d8f671e9775d629f6a873fef8cfde594f6d4e5901743c2",
+    "trace/turn-2.jsonl": "a9645f9c21dd6876f9d61019d962c7e312212827fa43bfd4c37115353d9728a8",
+    "trace/turn-3.jsonl": "88d75b2a7b3562379ab2baedf64fe71ddd57e5d825893c7bc9fdcf6077cff541",
+    "trace/turn-4.jsonl": "d60a1ec48bfe6738d9049287b2d3f291c4f0ee18a0cb99e29c796083b6a15ee6",
+    "trace/turn-5.jsonl": "ac9a3eeef16f9fdefe6d76dd7e3232a7a79929cf0e098a6cafa12409a36a2c78",
+    "trace/turn-6.jsonl": "b297ea0956271a5884bebbc4fb9e08b6d619ff6197f60c369e2ad719fcc80a5f"
+  }
+}
