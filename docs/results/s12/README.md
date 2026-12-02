@@ -4,6 +4,8 @@
 
 The original handoff was certified at `59f71bd`. Revision `96785d5` subsequently passed all 13 offline release checks, including 18 unit tests. All six calibration scores match their handoff values. [Player-panel and score audit](PANEL-AUDIT.zh.md) The native Terra startup reached the upstream service and closed at E01 after six HTTP 401 authentication refusals. The subsequent complete Arm-B run scored 10.782931/100, used 83,390,476 tokens and crossed one native compaction in E24. [Formal attempt audit](../../../rollout/s12/) · [Release certificate](release-gates.json)
 
+[正式种子的满分路径、逐题公开证据与评分匹配审计](DECISION-AUDIT.zh.md)
+
 ## Frozen deterministic controls
 
 | Seat | Score out of 100 | Acceptance criterion |
