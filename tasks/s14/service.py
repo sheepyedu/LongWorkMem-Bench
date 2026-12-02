@@ -108,7 +108,7 @@ def rpc(desk, req):
         asked = req.get("params", {}).get("protocolVersion")
         result = {
             "protocolVersion": asked if asked in versions else versions[-1],
-            "serverInfo": {"name": "pitwall", "version": "1.0"},
+            "serverInfo": {"name": "pitwall", "version": "1.1"},
             "capabilities": {"tools": {}},
         }
     elif method == "tools/list":

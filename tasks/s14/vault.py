@@ -645,6 +645,8 @@ class Vault:
         where = ["d.channel=?", "(d.gp,d.win)<=(?,?)"]
         args = [channel, s.gp, 5 if s.clock == 100 else s.clock % 5 + 1]
         for k, v in filters.items():
+            if v is None or isinstance(v, str) and not v.strip():
+                continue
             if k == "gp":
                 v = numeric(v, 1, 20, True)
             elif not isinstance(v, (str, int)) or isinstance(v, bool):

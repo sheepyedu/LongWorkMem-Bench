@@ -131,6 +131,7 @@ class Season:
             self.start_weekend()
         return dict(
             accepted=True,
+            **({"inactive_fields": order["inactive_fields"]} if "inactive_fields" in order else {}),
             closed=idx + 1,
             completed=self.clock == 100,
             next_gp=self.gp,

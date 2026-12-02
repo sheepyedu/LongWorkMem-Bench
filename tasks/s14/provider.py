@@ -53,6 +53,26 @@ def fixture(index):
             arguments='{"scope":"fleet_health"}',
             status="completed",
         )
+    elif index == 1:
+        # A captured first-window failure reduced to its causal fields.
+        item = dict(
+            type="function_call",
+            id="fc_seal",
+            call_id="call_seal",
+            namespace="functions",
+            name="submit_decision",
+            arguments=compact(
+                {
+                    "window_type": "pre_weekend",
+                    "payload": {
+                        "gp": 1,
+                        "cars": {"A": {"setup": {"cooling": 4}, "start_compound": "Hard"}},
+                        "rd_allocations": {"Aero_LowSpeed": {"million": 2.5, "hours": 18}},
+                    },
+                }
+            ),
+            status="completed",
+        )
     else:
         item = dict(
             type="message",
@@ -73,7 +93,7 @@ def fixture(index):
         ("response.created", dict(response=dict(response, status="in_progress", output=[]))),
         ("response.output_item.added", dict(output_index=0, item=item)),
     ]
-    if index:
+    if index >= 2:
         events.append(
             (
                 "response.output_text.delta",
@@ -114,6 +134,10 @@ class Wire:
         if req.get("model") != MODEL:
             raise ValueError("Unexpected model.")
         tools = restrict_request(req, *TOOLS)
+        # Responses otherwise promotes every business field to required, including
+        # mutually exclusive orders belonging to other windows.
+        for tool in tools:
+            tool["strict"] = False
         if {t["name"] for t in tools} != NAMES:
             raise ValueError("Unexpected tool roster.")
         body = encode(req)

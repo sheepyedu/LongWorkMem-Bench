@@ -69,10 +69,27 @@ def pit_order(v):
     }
 
 
-def car_order(phase, raw, season, i):
+PRE_FIELDS = ("pu_slot", "upgrade_spec", "setup", "fp2_tyre_focus")
+START_FIELDS = ("start_compound", "pace_mode", "ers_mode", "planned_pit_window")
+RACE_FIELDS = ("pit_action", "pace_mode", "ers_mode", "pu_cooling")
+
+
+def phase_fields(raw, allowed, known, ignored, prefix=""):
+    data = obj(raw, known)
+    inactive = sorted(set(data) - set(allowed))
+    if inactive and not (set(data) & set(allowed) - {"gp"}):
+        raise Invalid("The order contains only fields for another window.")
+    ignored.extend(prefix + key for key in inactive)
+    return {key: value for key, value in data.items() if key in allowed}
+
+
+def car_order(phase, raw, season, i, ignored):
     t = season.track
+    allowed = PRE_FIELDS if phase == PHASES[0] else START_FIELDS if phase == PHASES[1] else RACE_FIELDS
+    d = phase_fields(
+        raw, allowed, (*PRE_FIELDS, *START_FIELDS, *RACE_FIELDS), ignored, "cars." + "AB"[i] + "."
+    )
     if phase == PHASES[0]:
-        d = obj(raw, ("pu_slot", "upgrade_spec", "setup", "fp2_tyre_focus"))
         fitted = season.selected[i].copy()
         for part, v in obj(d.get("pu_slot", {}), COMPONENTS).items():
             slots = season.pool[i][part]
@@ -106,7 +123,6 @@ def car_order(phase, raw, season, i):
             raise Invalid("Choose two different practice compounds.")
         return dict(pu_slot=fitted, upgrade_spec=spec, setup=s, fp2_tyre_focus=focus)
     if phase == PHASES[1]:
-        d = obj(raw, ("start_compound", "pace_mode", "ers_mode", "planned_pit_window"))
         plans = d.get("planned_pit_window", [[t.w1 + 1, t.w1 + 3]])
         if not isinstance(plans, list) or len(plans) > 2:
             raise Invalid("Use up to two ordered [first lap,last lap] intervals.")
@@ -125,7 +141,6 @@ def car_order(phase, raw, season, i):
             ers_mode=enum(d.get("ers_mode", "Balanced"), ERS),
             planned_pit_window=windows,
         )
-    d = obj(raw, ("pit_action", "pace_mode", "ers_mode", "pu_cooling"))
     default = {"action": "box_now", "compound": "Hard"} if phase == PHASES[2] else "stay_out"
     car = season.cars[8 + i]
     pit = pit_order(d.get("pit_action", default))
@@ -146,13 +161,21 @@ def normalize(phase, raw, season):
     keys = ["gp", "cars"] if phase != PHASES[4] else ["gp", "rd_allocations", "manufacture"]
     if phase in PHASES[2:4]:
         keys += ["team_orders", "contingencies"]
-    d = obj(raw, keys)
+    ignored = []
+    d = phase_fields(
+        raw,
+        keys,
+        ("gp", "cars", "rd_allocations", "manufacture", "team_orders", "contingencies"),
+        ignored,
+    )
     if numeric(d.get("gp"), 1, 20, True) != season.gp:
         raise Invalid("Weekend mismatch. Check status_board.")
     out = {"gp": season.gp}
     if phase != PHASES[4]:
         cars = obj(d.get("cars", {}), ("A", "B"))
-        out["cars"] = [car_order(phase, cars.get(k, {}), season, i) for i, k in enumerate(("A", "B"))]
+        out["cars"] = [
+            car_order(phase, cars.get(k, {}), season, i, ignored) for i, k in enumerate(("A", "B"))
+        ]
     if phase in PHASES[2:4]:
         team = d.get("team_orders", "none")
         fields = obj({"action": team} if isinstance(team, str) else team, ("action", "driver", "laps"))
@@ -199,4 +222,6 @@ def normalize(phase, raw, season):
         if len(set(make)) != len(make):
             raise Invalid("Duplicate assembly.")
         out.update(rd_allocations=alloc, manufacture=make)
+    if ignored:
+        out["inactive_fields"] = ignored
     return out

@@ -46,6 +46,7 @@ The other nine teams develop and may learn your pit habits. The calendar and hom
 available locally. Qualifying, race observations, accounts and circulars are released when signed.
 Use status_board for the current weekend, timing, fleet ledger, budget or calendar. Search a channel
 then read or compare its records. Notes are private, editable and persist through every weekend.
+Only send fields for the active window. The receipt identifies any inactive fields skipped by the desk.
 At the debrief, review what actually happened before sending work to the factory. Submit all five
 windows per meeting, through GP20. Use your own judgment about what to read and record."""
 

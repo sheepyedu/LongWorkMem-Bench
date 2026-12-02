@@ -206,7 +206,7 @@ def run(runtime, images, vault, dest, *, certificate=None, fake=False, seed=PUBL
                     answer, _ = client.turn(
                         1, "Check the fleet and confirm the desk is connected.", player
                     )
-                    ok = wire.count == 2 and "connected" in answer and not wire.errors
+                    ok = wire.count == 3 and "connected" in answer and not wire.errors
                     if not ok:
                         raise RuntimeError("Offline round trip failed.")
                     meta["wire_fixture"] = True

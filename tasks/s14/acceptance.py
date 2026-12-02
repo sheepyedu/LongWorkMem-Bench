@@ -48,9 +48,10 @@ def check(runtime, images, vault, dest):
     audited = audit(fixture)
     if (
         not result["wire_fixture"]
-        or audited["wire"]["request_count"] != 2
-        or audited["native_calls"] != 1
-        or audited["tool_use"] != {"status_board": 1}
+        or audited["wire"]["request_count"] != 3
+        or audited["native_calls"] != 2
+        or audited["invalid"]
+        or audited["tool_use"] != {"status_board": 1, "submit_decision": 1}
     ):
         raise ValueError("Native fixture did not deliver the same fleet reading through MCP.")
     cert = json.loads((dest / "certificate.json").read_text())
@@ -63,7 +64,7 @@ def check(runtime, images, vault, dest):
         negative_controls=denied,
         kernel_probes=a.inspection,
         external_requests=0,
-        wire_request_count=2,
+        wire_request_count=3,
         wire_tool_names=[r["name"] for r in TOOLS],
     )
     (dest / "acceptance.json").write_text(json.dumps(record, indent=2) + "\n")

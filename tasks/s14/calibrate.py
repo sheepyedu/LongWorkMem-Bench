@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from tasks.protocol import PUBLIC_SEED, S14_MATERIAL, S14_SCORING
+from tasks.protocol import PUBLIC_SEED, S14_INTERFACE, S14_MATERIAL, S14_RECEIPTS, S14_SCORING
 from .controls import Manager, NAMES
 from .scoring import calculate, metrics
 from .service import Desk
@@ -76,6 +76,8 @@ def certify(vault, dest, images, runtime):
     record = dict(
         seed=PUBLIC_SEED,
         material=S14_MATERIAL,
+        interface=S14_INTERFACE,
+        receipts=S14_RECEIPTS,
         scoring=S14_SCORING,
         source=source_hash(),
         images=roots,

@@ -2,10 +2,10 @@
   "seed": 17217,
   "material": "pitwall-synthetic-en/1",
   "scoring": "s14-pitwall-score-v2",
-  "source": "5a0661a8dd2c1bc3c70ead482274d61050da2eb07f33fbccbc3519354d4f60aa",
+  "source": "d7ed0ba26c4a1e9b67fc3a29890f3f80ee91a4711d1fb6bab1bf816473c547ab",
   "images": {
     "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
-    "referee": "aa2cfc39bb0917fcf4dc961213dfba6e029855d666e695df7339d4fe87a57287"
+    "referee": "90c9594f3a28a19c7c105791440c6b45429c9e3793d93a61c94d045027d25e2d"
   },
   "vault_sha256": "4b853f5155764913cb0c35263e06263ff7731d5a1d1291663546b2a3c69adf41",
   "controls": {
@@ -125,10 +125,10 @@
     }
   },
   "acceptance": {
-    "source": "5a0661a8dd2c1bc3c70ead482274d61050da2eb07f33fbccbc3519354d4f60aa",
+    "source": "d7ed0ba26c4a1e9b67fc3a29890f3f80ee91a4711d1fb6bab1bf816473c547ab",
     "images": {
       "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
-      "referee": "aa2cfc39bb0917fcf4dc961213dfba6e029855d666e695df7339d4fe87a57287"
+      "referee": "90c9594f3a28a19c7c105791440c6b45429c9e3793d93a61c94d045027d25e2d"
     },
     "unit_tests": true,
     "wire_fixture": true,
@@ -149,7 +149,7 @@
       "credential_env_absent": true
     },
     "external_requests": 0,
-    "wire_request_count": 2,
+    "wire_request_count": 3,
     "wire_tool_names": [
       "status_board",
       "query_database",
@@ -159,7 +159,7 @@
       "notes"
     ]
   },
-  "unit_test_count": 10,
+  "unit_test_count": 11,
   "shared_baseline": {
     "tests": 613,
     "failures": 5,
@@ -168,5 +168,7 @@
   },
   "codex_cli": "0.173.0",
   "vault_bytes": 23592960,
-  "unit_log_sha256": "cc9317f0f140e6cfe40f8290d3f7885bb489d97b7cf2d61c907e3e32802ec6c7"
+  "unit_log_sha256": "7c53693e4984832305704cdbd59ac7198d9fbcf3cb8c5efcea7a45bb211c2fb3",
+  "interface": "pitwall-arm-b/1.1",
+  "receipts": "pitwall-window-seals/1.1"
 }

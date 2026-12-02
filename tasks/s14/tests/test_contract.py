@@ -157,6 +157,34 @@ class Contract(unittest.TestCase):
                 parse(text)
         self.assertEqual(digest(parse(' { "b": ["x"], "a": 1 } ')), digest({"a": 1, "b": ["x"]}))
 
+    def test_native_phase_padding_preserves_business_intent(self):
+        d = self.desk()
+        blank = d.call(
+            "query_database",
+            dict(table="track_and_weather", filters={"team": "", "gp": 1, "driver": " "}),
+        )
+        self.assertEqual(
+            blank, d.call("query_database", dict(table="track_and_weather", filters={"gp": 1}))
+        )
+        self.assertFalse(
+            self.submit(d, {"rd_allocations": {"Aero_HighSpeed": {"million": 6, "hours": 48}}})["ok"]
+        )
+        out = self.submit(
+            d,
+            {
+                "cars": {"A": {"setup": {"cooling": 4}, "start_compound": "Hard"}},
+                "rd_allocations": {"Aero_HighSpeed": {"million": 6, "hours": 48}},
+                "team_orders": "swap",
+            },
+        )
+        self.assertTrue(out["ok"])
+        self.assertEqual(
+            set(out["value"]["inactive_fields"]),
+            {"rd_allocations", "team_orders", "cars.A.start_compound"},
+        )
+        self.assertEqual(d.season.cars[8]["setup"]["cooling"], 4)
+        self.assertEqual((d.season.cash, d.season.research), (79.0, [0.0] * 4))
+
     def test_rpc_notes_and_nonbusiness_names(self):
         d = self.desk()
         self.assertEqual(
