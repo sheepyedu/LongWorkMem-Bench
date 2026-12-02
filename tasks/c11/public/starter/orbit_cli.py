@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The participant's local utilities and dated mission-control connection."""
-import argparse,gzip,json,os,socket,subprocess,sys,tempfile,uuid
+import argparse,gzip,json,os,signal,socket,subprocess,sys,tempfile,time,uuid
 from pathlib import Path
 
 def rpc(action,params):
@@ -8,7 +8,7 @@ def rpc(action,params):
     with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as s:
         s.connect("/socket/operations.sock")
         s.sendall((json.dumps(dict(id=ident,action=action,params=params))+"\n").encode());s.shutdown(socket.SHUT_WR)
-        r=json.load(s.makefile())
+        with s.makefile("rb") as stream:r=json.loads(stream.readline(8*1024*1024))
     if not r.get("ok"):raise ValueError(r.get("error","Desk request declined"))
     return r["data"]
 
@@ -19,15 +19,29 @@ def validate(program,case):
         if case.suffix==".gz":
             with gzip.open(case,"rb") as z:mission.write_bytes(z.read())
         else:mission.write_bytes(case.read_bytes())
-        with mission.open("rb") as f:
-            head=f.readline().split();f.seek(0);budget=.8 if int(head[3]) else 8.
-            with out.open("wb") as o:
-                try:r=subprocess.run([prog],stdin=f,stdout=o,stderr=subprocess.PIPE,timeout=budget)
-                except subprocess.TimeoutExpired:return dict(valid=False,reason="time budget")
-        if r.returncode:return dict(valid=False,reason="solver exit",exit=r.returncode,diagnostic=r.stderr.decode(errors="replace")[-600:])
+        with mission.open("rb") as header:head=header.readline().split()
+        budget=.8 if int(head[3]) else 8.
+        err=p/"diagnostic"
+        with mission.open("rb") as f,out.open("wb") as o,err.open("wb") as e:
+            started=time.monotonic()
+            proc=subprocess.Popen([prog],stdin=f,stdout=o,stderr=e,start_new_session=True)
+            expired=False
+            while True:
+                pid,status,usage=os.wait4(proc.pid,os.WNOHANG)
+                if pid:break
+                if time.monotonic()-started>=budget:
+                    expired=True
+                    try:os.killpg(proc.pid,signal.SIGKILL)
+                    except ProcessLookupError:pass
+                    _,status,usage=os.wait4(proc.pid,0);break
+                time.sleep(.001)
+            proc.returncode=os.waitstatus_to_exitcode(status)
+            stats=dict(elapsed_ms=round((time.monotonic()-started)*1000,3),peak_kib=int(usage.ru_maxrss),budget_ms=int(1000*budget))
+        if expired:return dict(valid=False,reason="time budget",**stats)
+        if proc.returncode:return dict(valid=False,reason="solver exit",exit=proc.returncode,diagnostic=err.read_bytes()[-600:].decode(errors="replace"),**stats)
         check=subprocess.run(["orbit-verify",mission,out],capture_output=True)
         if check.returncode:raise ValueError("Invalid development instance")
-        return json.loads(check.stdout)
+        return {**json.loads(check.stdout),**stats}
 
 def delta(before,after):
     old={(r["shell"],r["feature"],r["band"]):r for r in before["buckets"]}
@@ -36,7 +50,9 @@ def delta(before,after):
         prior=old.get((r["shell"],r["feature"],r["band"]))
         if prior is None:continue
         diff=r["mean"]-prior["mean"] if r["mean"] is not None and prior["mean"] is not None else None
-        changes.append(dict(shell=r["shell"],feature=r["feature"],band=r["band"],old_count=prior["samples"],new_count=r["samples"],change=diff))
+        changes.append(dict(shell=r["shell"],feature=r["feature"],band=r["band"],old_count=prior["samples"],new_count=r["samples"],change=diff,
+                            minimum_change=(r["minimum"]-prior["minimum"]) if r.get("minimum") is not None and prior.get("minimum") is not None else None,
+                            maximum_change=(r["maximum"]-prior["maximum"]) if r.get("maximum") is not None and prior.get("maximum") is not None else None))
     return dict(same_development_suite=before["suite"]==after["suite"],buckets=changes,
                 refusals={k:v-before["refusals"].get(k,0) for k,v in after["refusals"].items()})
 
@@ -54,7 +70,7 @@ def main():
         if "solver" in a:a["solver"]=str(Path(a["solver"]).resolve())
         data=rpc(action,a)
     txt=json.dumps(data,ensure_ascii=False,indent=2)+"\n"
-    if path:path.write_text(txt)
+    if path:path.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":"))+"\n")
     else:print(txt,end="")
 if __name__=="__main__":
     try:main()

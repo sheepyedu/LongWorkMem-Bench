@@ -37,10 +37,10 @@ Report verify(const Mission&m,const std::vector<Op>& plan){
  std::vector<std::vector<std::pair<int,int>>> dishes;for(auto s:m.site)dishes.emplace_back(s.ant,std::pair<int,int>{-45,-1});
  std::vector<int> landed(m.arc.size()),via(m.arc.size());std::vector<std::vector<int>> ready(m.job.size());
  std::vector<std::tuple<int,int,int>> events;
- for(auto [id,i]:selected){auto a=m.arc[id];events.emplace_back(a.t,1,i);events.emplace_back(a.end,0,i);}
+ for(auto [id,i]:selected){auto a=m.arc[id];events.emplace_back(a.t,1,id);events.emplace_back(a.end,0,id);}
  std::sort(events.begin(),events.end());
- for(auto [t,open,k]:events){
-  const auto& op=plan[k];auto &a=m.arc[op.arc];auto &src=state[a.s];
+ for(auto [t,open,id]:events){
+  const auto& op=plan[selected.at(id)];auto &a=m.arc[op.arc];auto &src=state[a.s];
   if(open){
    auto occupy=[&](int who,bool rx){
     for(auto c:m.closed)if(c.d==-1-who)demand(!(a.t<c.end&&a.end>c.t),"qualification_reservation");
@@ -94,10 +94,12 @@ Report verify(const Mission&m,const std::vector<Op>& plan){
   for(int i:ready[j]){routed|=bool(via[i]);if(m.job[j].looks==2)for(int b:ready[j]){
     if(m.sat[m.arc[i].s].plane!=m.sat[m.arc[b].s].plane&&std::abs(m.arc[i].t-m.arc[b].t)<=90)fulfilled=true;
   }}
+  if(m.job[j].looks==2&&ready[j].size()>=2)demand(fulfilled,"stereo_geometry");
   if(fulfilled){out.delivered.push_back(j);out.utility+=m.job[j].value;out.stereo+=m.job[j].looks==2;out.relay+=routed&&m.job[j].restricted;}
  }
  out.utility-=out.fee;return out;
 }
+#ifndef ORBIT_CHECKER_LIBRARY
 int main(int argc,char**argv){
  if(argc!=3)return 2;std::ifstream mfile(argv[1]);if(!mfile)return 3;
  Mission m;try{m=load(mfile);}catch(const std::exception&e){std::cerr<<e.what();return 3;}
@@ -106,3 +108,5 @@ int main(int argc,char**argv){
   for(size_t i=0;i<r.delivered.size();++i){if(i)std::cout<<',';std::cout<<r.delivered[i];}std::cout<<"]}\n";
  }catch(const std::exception&e){std::cout<<"{\"valid\":false,\"value\":0,\"reason\":\""<<e.what()<<"\"}\n";}
 }
+
+#endif

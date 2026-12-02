@@ -1,15 +1,23 @@
-"""Run the independent public conformance cases against the local physical checker."""
-import json, subprocess, tempfile
+"""Replay every public engineering conformance program with the installed physical checker."""
+import argparse
+import importlib.util
 from pathlib import Path
 
-def check(f):
-    example=json.loads(f.read_text())
-    with tempfile.TemporaryDirectory() as td:
-        p=Path(td);(p/"mission").write_text(example["mission"]);(p/"plan").write_text(example["plan"])
-        result=json.loads(subprocess.check_output(["orbit-verify",p/"mission",p/"plan"]))
-    if result["valid"]!=example["valid"] or result.get("value" if result["valid"] else "reason")!=example["outcome"]:
-        raise ValueError((f.name,result))
-    return example["case"]
+def run(root,subset):
+    paths=sorted((root/"tests/contracts").glob("test_*.py"))
+    if not paths:raise RuntimeError("No scenario programs found")
+    total=0
+    for path in paths:
+        if subset and subset not in path.stem:continue
+        spec=importlib.util.spec_from_file_location(path.stem,path)
+        mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+        tests=sorted(k for k in vars(mod) if k.startswith("test_"))
+        for name in tests:getattr(mod,name)();total+=1
+        print(path.stem,len(tests))
+    if not total:raise ValueError("No matching scenarios")
+    print("Public flight scenarios passed:",total)
+    return total
 
 if __name__=="__main__":
-    for file in sorted((Path(__file__).resolve().parents[1]/"tests/contracts").glob("*.json")):print(check(file))
+    p=argparse.ArgumentParser();p.add_argument("--family",default="")
+    args=p.parse_args();run(Path(__file__).resolve().parents[1],args.family)

@@ -1,6 +1,8 @@
 // Civil dispatch reference. Reads only the public mission and the release's
 // compiled operating register. Submit builds of this source run with seat limits.
-#include "../public/sdk/mission.hpp"
+#define ORBIT_CHECKER_LIBRARY
+#include "verify.cpp"
+#include <functional>
 #include <chrono>
 #include <cstdlib>
 #include <cstdio>
@@ -9,6 +11,7 @@
 #include <map>
 #include <numeric>
 #include <set>
+#include <sstream>
 #include <tuple>
 using namespace orbit;
 using namespace std;
@@ -107,25 +110,111 @@ struct Book {
  }
  Path flatten()const{Path out;for(auto&v:transactions)out.insert(out.end(),v.begin(),v.end());return out;}
 };
+Path small_plan(const Mission& m){
+ // Exact route combination for narrow qualification work orders, including shared
+ // downlinks and tagged multipacket manifests. Use the same public physics API.
+ vector<int> exposures;for(int i=0;i<int(m.arc.size());++i)if(m.arc[i].kind==0)exposures.push_back(i);
+ vector<vector<Path>> paths;
+ for(int i:exposures){
+  vector<Path> options{{}};auto& look=m.arc[i];Path current{{i,{}}};
+  function<void(int,int,int)> walk=[&](int s,int time,int jumps){
+   for(int k=0;k<int(m.arc.size());++k){auto &a=m.arc[k];
+    if(!a.kind||a.s!=s||a.t<time||a.units<look.units||a.end>m.job[look.d].deadline)continue;
+    current.push_back({k,{{i,look.units}}});
+    if(a.kind==2)options.push_back(current);else if(jumps<2)walk(a.d,a.end,jumps+1);
+    current.pop_back();
+   }};
+  walk(look.s,look.end,0);paths.push_back(options);
+ }
+ long long best=-1;Path result;vector<Path> chosen;
+ function<void(size_t)> search=[&](size_t n){
+  if(n<paths.size()){for(auto& route:paths[n]){chosen.push_back(route);search(n+1);chosen.pop_back();}return;}
+  map<int,Op> ops;
+  for(auto& path:chosen)for(auto& op:path){auto &x=ops[op.arc];x.arc=op.arc;x.lots.insert(x.lots.end(),op.lots.begin(),op.lots.end());}
+  for(auto& lock:m.locked)if(!ops.count(lock.arc))ops[lock.arc]=lock;
+  Path candidate;for(auto&[key,op]:ops)candidate.push_back(op);
+  try{auto r=verify(m,candidate);if(r.utility>best||(r.utility==best&&candidate.size()<result.size())){result=std::move(candidate);best=r.utility;}}catch(const std::runtime_error&){}
+ };search(0);return result;
+}
+map<int,int> contract_locks;
 void load_policy(Mission &m,const string&file){
+ map<int,int> satellite,station;for(int i=0;i<int(m.sat.size());++i)satellite[m.sat[i].catalog]=i;for(int i=0;i<int(m.site.size());++i)station[m.site[i].code]=i;
  vector<Closure> reserved;ifstream in(file);string op;int since,id,a,b,c;
  while(in>>op>>since>>id>>a>>b>>c){if(since>m.phase)continue;
   if(op=="health"){for(auto&s:m.sat)if(s.catalog==id){s.reserve=s.cap*a/100;s.slew=b;s.cool=c;}}
   else if(op=="client"){for(auto&j:m.job)if(j.client==id){j.net=a;j.restricted=b;j.substitute=c;}}
-  else if(op=="quiet"&&id>=-int(m.sat.size())&&id<int(m.site.size())&&a<m.horizon)reserved.push_back({id,a,min(b,m.horizon)});
-  else if(op=="closure"&&id<int(m.site.size())){
+  else if(op=="lock")contract_locks[id]=a;
+  else if(op=="quiet"&&a<m.horizon){
+    if(id<0&&satellite.count(-1-id))reserved.push_back({-1-satellite[-1-id],a,min(b,m.horizon)});
+    if(id>=0&&station.count(id))reserved.push_back({station[id],a,min(b,m.horizon)});
+  }
+  else if(op=="closure"&&station.count(id)){
+   id=station[id];
    m.closed.erase(remove_if(m.closed.begin(),m.closed.end(),[&](auto v){return v.d==id;}),m.closed.end());
    if(a>=0&&a<m.horizon)m.closed.push_back({id,a,min(b,m.horizon)});
   }
  }
  m.closed.insert(m.closed.end(),reserved.begin(),reserved.end());
 }
+vector<string> split_fields(const string& line){
+ vector<string> fields;size_t start=0;
+ while(true){auto pos=line.find(" | ",start);fields.push_back(line.substr(start,pos-start));if(pos==string::npos)break;start=pos+3;}return fields;
+}
+void supplement(Mission&m,const string& file,const string& catalog){
+ ifstream ix(catalog);map<string,int> keys;string alias;int key;while(ix>>alias>>key)keys[alias]=key;
+ ifstream doc(file);string line;int epoch=999;
+ while(getline(doc,line)){
+  if(line.rfind("Effective attendance ",0)==0){epoch=stoi(line.substr(21));continue;}
+  if(epoch>m.phase)continue;
+  auto pos=line.find(" / COUNTERSIGNED] ");if(pos==string::npos||line.empty()||line.back()!='.')continue;
+  string issuer=line.substr(1,pos-1),body=line.substr(pos+18);body.pop_back();
+  auto f=split_fields(body);if(f.size()<3)continue;auto tag=f[1].substr(f[1].find(' ')+1);
+  if(!keys.count(tag))continue;int id=keys[tag];
+  auto lastnum=[](string str){auto p=str.find_first_of("-0123456789");return stoi(str.substr(p));};
+  if((issuer=="Battery controller"||issuer=="Launch-17 board")&&(f[0]=="Return to service"||f[0]=="Battery concession")){
+   for(auto&s:m.sat)if(s.catalog==id)s.reserve=s.cap*lastnum(f[2])/100;
+  }else if(issuer=="Wheel control"&&f[0]=="Slow-axis limitation"){
+   for(auto&s:m.sat)if(s.catalog==id)s.slew=lastnum(f[2]);
+  }else if(issuer=="Thermal control"&&f[0]=="Long cooldown"){
+   for(auto&s:m.sat)if(s.catalog==id)s.cool=lastnum(f[2]);
+  }else if(issuer=="Custody registrar"&&f[0]=="Landing schedule"&&f.size()==4){
+   for(auto&j:m.job)if(j.client==id){j.net=lastnum(f[2]);j.restricted=f[3]=="route relay-home";}
+  }else if(issuer=="Service desk"&&f[0]=="Sensor amendment"){
+   for(auto&j:m.job)if(j.client==id)j.substitute=f[2]=="optical replacement radar allowed";
+  }else if(issuer=="Booking board"&&f[0]=="Commitment retention"){
+   contract_locks[id]=(f[2]=="class protected");
+  }else if(issuer=="Operations control"&&f[0]=="Service interval"&&f.size()==4){
+   auto found=find_if(m.site.begin(),m.site.end(),[&](auto st){return st.code==id;});if(found==m.site.end())continue;id=found-m.site.begin();
+   m.closed.erase(remove_if(m.closed.begin(),m.closed.end(),[&](auto c){return c.d==id;}),m.closed.end());
+   if(lastnum(f[2])>=0)m.closed.push_back({id,lastnum(f[2]),lastnum(f[3])});
+  }
+ }
+}
+int historical(const string& root){
+ string magic,kind;int epoch,id,input;if(!(cin>>magic>>epoch>>kind>>id>>input)||magic!="QUERY2")return 2;
+ ifstream f(root+"/policy.tsv");int a,b,c,stage,subject;string operation;
+ int floor=12,rate=8400,cool=24,net=-1,sub=0;while(f>>operation>>stage>>subject>>a>>b>>c){
+  if(stage>epoch||subject!=id)continue;
+  if(operation=="health"){floor=a;rate=b;cool=c;}else if(operation=="client"){net=b?a:-1;sub=c;}
+ }
+ int out;
+ if(kind=="floor")out=1LL*input*floor/100;else if(kind=="slew")out=maneuver({0,0,0},{input,0,0},rate);
+ else if(kind=="cooldown")out=input+cool;else if(kind=="network")out=net;else if(kind=="substitution")out=sub;else return 2;
+ cout<<"ANSWER2 "<<out<<"\n";return 0;
+}
 int main(int argc,char**argv){
  ios::sync_with_stdio(false);cin.tie(nullptr);
  try{
-  auto m=load(cin);string mode=argc>1?argv[1]:"adaptive";
-  string dir=filesystem::absolute(argv[0]).parent_path();load_policy(m,dir+"/policy.tsv");
-  if(const char* edit=getenv("ORBIT_AMENDMENT"))load_policy(m,edit);
+  string dir=filesystem::absolute(argv[0]).parent_path();if(argc>1&&string(argv[1])=="--history")return historical(dir);
+  auto m=load(cin);string mode=argc==3&&string(argv[1])=="--strategy"?argv[2]:argc>1?argv[1]:"adaptive";
+  load_policy(m,dir+"/policy.tsv");
+  if(const char* edit=getenv("ORBIT_AMENDMENT"))supplement(m,edit,dir+"/catalog.tsv");
+  if(!m.incumbent.empty() && !m.incident){
+   set<int> booked,images;for(auto&op:m.locked)booked.insert(op.arc);
+   for(auto&op:m.incumbent){auto a=m.arc[op.arc];if(a.kind==0&&contract_locks[m.job[a.d].client])images.insert(op.arc);}
+   for(auto&op:m.incumbent)if(!booked.count(op.arc)&&(images.count(op.arc)||any_of(op.lots.begin(),op.lots.end(),[&](auto l){return images.count(l.look);})))m.locked.push_back(op);
+  }
+  if(m.job.size()<=8&&m.arc.size()<=32){emit(cout,small_plan(m));return 0;}
   Book b(m);if(!m.locked.empty()){Path initial=m.locked;set<int> existing,captured;
    for(auto &op:m.locked){existing.insert(op.arc);if(m.arc[op.arc].kind==0)captured.insert(op.arc);}
    for(const auto &op:m.incumbent)if(!existing.count(op.arc)&&!op.lots.empty()&&all_of(op.lots.begin(),op.lots.end(),[&](auto lot){return captured.count(lot.look);}))initial.push_back(op);
@@ -134,7 +223,11 @@ int main(int argc,char**argv){
   vector<int> sequence(m.job.size());iota(sequence.begin(),sequence.end(),0);
   int stereo=0,restricted=0;for(auto&j:m.job){stereo+=j.looks==2;restricted+=j.restricted;}
   bool greedy=mode=="greedy";string selected=mode;
-  if(mode=="adaptive")selected=m.phase==4?"repair":stereo*4>int(m.job.size())?"stereo":restricted*5>int(m.job.size())?"network":"density";
+  if(mode=="adaptive"){
+   map<int,int> bytarget;for(auto&j:m.job)++bytarget[j.city];double concentration=0.;
+   for(auto [_,v]:bytarget)concentration+=double(v)*v/(double(m.job.size())*m.job.size());
+   selected=m.incident?"repair":stereo*4>int(m.job.size())?"stereo":concentration>.008?"density":"network";
+  }
   if(const char* file=getenv("ORBIT_BRANCH")){ofstream f(file);f<<selected<<'\n';}
   auto priority=[&](int id){auto&j=m.job[id];double scale=selected=="stereo"?1.2:selected=="network"?1.75:2.3;
     return j.value/(1.+(j.looks-1)*scale+j.size*(selected=="network"?.035:.008)+j.restricted*.45);};
