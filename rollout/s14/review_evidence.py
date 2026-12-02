@@ -54,8 +54,11 @@ def upstream(root):
     final_usage = []
     token_readings = {}
     upstream_compaction_outputs = []
+    incomplete_responses = []
     max_input = 0
     for path in sorted(raw.glob("response-*.gz")):
+        request_no = int(path.name.split("-")[1].split(".")[0])
+        last_event = None
         with gzip.open(path, "rb") as f:
             first = f.peek(1)[:1]
             if first == b"{":
@@ -68,9 +71,11 @@ def upstream(root):
                     data = line[5:].strip()
                     if data and data != b"[DONE]":
                         event = json.loads(data)
+                        last_event = event.get("type")
                         if event.get("type") == "response.completed":
                             reply = event["response"]
         if not reply:
+            incomplete_responses.append(dict(request=request_no, last_event=last_event))
             continue
         reported = reply.get("model")
         if reported:
@@ -83,7 +88,6 @@ def upstream(root):
                 raise ValueError("The serving endpoint reported unexpected tools")
             strict[str(sum(t.get("strict") is True for t in tools))] += 1
         usage = reply.get("usage") or {}
-        request_no = int(path.name.split("-")[1].split(".")[0])
         if usage.get("input_tokens") is not None:
             token_readings[request_no] = usage["input_tokens"]
         if any("compaction" in v.get("type", "") for v in reply.get("output", [])):
@@ -122,6 +126,7 @@ def upstream(root):
         responses_with_usage=sum(bool(v) for v in final_usage),
         reported_input_drops_ge_20000=drops,
         upstream_compaction_outputs=upstream_compaction_outputs,
+        responses_without_completed_usage=incomplete_responses,
     )
 
 
@@ -398,13 +403,25 @@ def compare_order_formats(root, vault):
     original = json.loads((root / "grade.json").read_text())
     desk = Desk(vault, terminal["seed"], interface=terminal.get("interface", S14_INTERFACE_LEGACY))
     responses = Counter()
+    races = []
     try:
         for row in lines(root / "calls.jsonl"):
             if row["tool"] != "submit_decision":
                 continue
             assert desk.season.clock == row["before"]
             args = parse(json.dumps(recase(row["arguments"]), indent=3))
-            result = desk.call(row["tool"], args)
+            if row["result"]["ok"] and desk.season.phase == "post_race_debrief_rd":
+                official = desk.season.result
+                cars = classification(official)
+                races.append(
+                    dict(
+                        gp=desk.season.gp,
+                        A=cars["Meridian-A"],
+                        B=cars["Meridian-B"],
+                        race_points=official["team_points"],
+                    )
+                )
+            result = desk.call(row["tool"], args, expected_clock=row.get("expected_clock"))
             if result["ok"] != row["result"]["ok"] or desk.season.clock != row["after"]:
                 raise ValueError("Equivalent order changed its validation or window progression.")
             responses["accepted" if result["ok"] else "rejected"] += 1
@@ -419,6 +436,7 @@ def compare_order_formats(root, vault):
         physical_results_identical=True,
         twelve_parts_identical=True,
         total=new["total"],
+        races=races,
     )
 
 

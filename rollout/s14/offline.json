@@ -213,5 +213,18 @@
       }
     ],
     "next_handover_closed": 41
+  },
+  "fixed_physics_and_scoring": {
+    "verified_commits": [
+      "2b49541798ec3debb00c2750764d31c234cd1658",
+      "4d22719abc627e68115d6c80accd8eb54950f4ee",
+      "981f2e3695f956e5896d61b18dd3e99523aa7560",
+      "74ebce9a1674448f747537ae980f6b22b33f359b"
+    ],
+    "sha256": {
+      "physics.py": "a7072f68fb29efd357df50104ab7d1e8641b5aa343f59b205a7d6f5368a6c54d",
+      "anchors.json": "68a5baa6a412f4aec8c74d21ffaeaa6af3c972bdc14f1105e567b4fd6a50363e",
+      "weights_metrics_and_sporting_functions_ast": "da145bd8e39bd5b2197035c6043a9ecde565eb7f1e05c8ba72db7c050fa0300d"
+    }
   }
 }

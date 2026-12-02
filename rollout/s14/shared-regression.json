@@ -47,6 +47,30 @@
       "errors": 20,
       "skipped": 62,
       "sha256": "e7f8bc0e3d632f427e318db098b668e6fa19c37a7a97095bff07d3c6b1533dc8"
+    },
+    "scoped-with-s14": {
+      "tests": 639,
+      "seconds": 450.289,
+      "failures": 5,
+      "errors": 20,
+      "skipped": 62,
+      "sha256": "5b90bb4df7116fcf57295a99b3d7f1b0a84f7502261119e1d4178fd0615ca37d"
+    },
+    "tip-upstream": {
+      "tests": 632,
+      "seconds": 418.115,
+      "failures": 5,
+      "errors": 20,
+      "skipped": 62,
+      "sha256": "b687f55e3bc20db61e7d03cfe4dad831f1f3e0b3c3e48f363dd014d7aebf1346"
+    },
+    "tip-with-s14": {
+      "tests": 648,
+      "seconds": 462.881,
+      "failures": 5,
+      "errors": 20,
+      "skipped": 62,
+      "sha256": "e414e8e5fdd0cea36c8a3c5978d34cb312560cb37fad1ae73310d65a39423c0b"
     }
   },
   "same_failing_test_names": [
@@ -75,5 +99,10 @@
     "FAIL: test_reference_and_fingerprint (tasks.w5.tests.test_quarter.QuarterCloseTest.test_reference_and_fingerprint)",
     "FAIL: test_scoped_inventory (tasks.w5.tests.test_group.GroupTest.test_scoped_inventory)",
     "FAIL: test_stdio_session (tasks.s6.tests.test_seat.SeatTests.test_stdio_session)"
-  ]
+  ],
+  "merged_base_commits": {
+    "merged-upstream": "620e32d646946784fb43c8d8e759784ed14a5e50",
+    "tip-upstream": "ae0cf3cf9a8381858d56eaa14b24f6788704d0bd"
+  },
+  "final_tip_has_same_failing_names": true
 }

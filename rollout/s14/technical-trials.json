@@ -1,5 +1,16 @@
 [
   {
+    "trial": "terra-A",
+    "classification": "host startup before model contact",
+    "sealed_windows": 0,
+    "score": null,
+    "requests": 0,
+    "native_calls": 0,
+    "seconds": null,
+    "reason": "OCI device remount under caller umask 077",
+    "stderr_sha256": "fd373667886e3db01372e025638cf0c4044cea0518c26d798e0f950d05ad1fc3"
+  },
+  {
     "trial": "terra-01",
     "interface": "1.0",
     "classification": "technical interruption",
@@ -20,7 +31,15 @@
     "journal_sha256": "dda3b7738baaf392b982b3d91cc1bd5d6c3558f7ac1ce5e1d1bbfa6d3dca46a6",
     "model_returns": {
       "gpt-6.1-terra": 7
-    }
+    },
+    "reported_strict_tools": {
+      "6": 7
+    },
+    "wire_tool_receipts": 7,
+    "unreported_response_count": 1,
+    "worksheet_sha256": "42f18acd791c06ba3c27c87bd1b6bbc7a0b54ee997d0c6617b77c431a8e24036",
+    "evidence_manifest_sha256": "4e6a48ccdeb13b73a04c7f4c4b2a223b5a9073dc3cdd28aac27c83625f65b63a",
+    "unsupported_closure_claims": 0
   },
   {
     "trial": "terra-02",
@@ -43,6 +62,14 @@
     "journal_sha256": "57080cce46f96b9854dc3b689273544c4aca072719700a2abbd6b24c9576fc72",
     "model_returns": {
       "gpt-6.1-terra": 6
-    }
+    },
+    "reported_strict_tools": {
+      "6": 6
+    },
+    "wire_tool_receipts": 6,
+    "unreported_response_count": 1,
+    "worksheet_sha256": "6e3ec31888028c9e5577488fbcf43c01e8424640a878c2e631d6d64ff8d52ba3",
+    "evidence_manifest_sha256": "9067efd1885dc1b853a80fb3bc6e6acfae41b0cb3da1ca38858117b310eb1b04",
+    "unsupported_closure_claims": 0
   }
 ]
