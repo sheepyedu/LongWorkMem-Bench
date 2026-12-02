@@ -376,8 +376,27 @@ def post(c, window, seq, tool, args):
                         "original_receipt"
                     ),
                 }
-                log_move(c, seq, window, ("bank", "tax")[i], movement)
-                result["posted_adjustment"] = movement
+                # The acquired advice and the receipt for its matched instrument
+                # both identify the source. Acknowledging a claim alone moves no cash.
+                sources = {movement["opening"].casefold()} | {
+                    row["result"]["receipt"].casefold()
+                    for row in records(c)
+                    if row["item"] == opening.key and row["tool"] in (PAY, FILE)
+                }
+                target = ("Helios-Core/HC-210", "Cedar Export")[i]
+                if (
+                    str(movement["original_receipt"]).strip().casefold() in sources
+                    and str(movement["applied_to"]).strip().casefold()
+                    == target.casefold()
+                ):
+                    movement["applied_to"] = target
+                    log_move(c, seq, window, ("bank", "tax")[i], movement)
+                    result["posted_adjustment"] = movement
+                else:
+                    result["pending_adjustment"] = (
+                        "The source receipt or release destination did not match the mandate. Suspense remains open."
+                    )
+
             log_move(c, seq, window, "tax", record)
     return item, result
 

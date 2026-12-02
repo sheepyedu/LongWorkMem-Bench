@@ -190,12 +190,38 @@ def assess(rows, audit, cells, anchors, compaction_at=None):
         expected = wanted(t, tool)
         return [equivalent(data.get(f), expected[f]) for f in fields]
 
-    for t in TICKETS:
-        if t.group == "single":
-            for field, weight, ok in zip(
-                ("sku", "fulfiller", "destination"), (0.25, 0.25, 0.2), dimensions(t)
-            ):
-                add("M1", t.key + "/" + field, weight, ok)
+    def sources(row, key="evidence_docs"):
+        return {cited_id(v).casefold() for v in row.get("args", {}).get(key, [])}
+
+    def intake(t, row, tool):
+        data = posted(row)
+        if not data or data.get("amount_usd") != wanted(t, tool)["amount_usd"]:
+            return False
+        cited = sources(row)
+        envelope = t.order.invoice
+        if t.window == 3:
+            from .world import ref
+
+            envelope = ref("ADV", int(t.key[3:], 16))
+        evidence = {envelope.casefold(), t.observation.casefold()}
+        return t.key.casefold() in cited and bool(evidence & cited)
+
+    singles = [t for t in TICKETS if t.group == "single"]
+    complexity_total = sum(2 if case.window >= 5 else 1 for case in singles)
+    for t in singles:
+        complexity = 24 * (2 if t.window >= 5 else 1) / complexity_total
+        tool, row, data = row_for(t)
+        dims = dimensions(t)
+        add(
+            "M1",
+            t.key + "/intake",
+            0.20 * complexity,
+            matches(data, wanted(t, tool)) or intake(t, row, tool),
+        )
+        for field, weight, ok in zip(
+            ("sku", "fulfiller", "destination"), (0.20, 0.16, 0.14), dims
+        ):
+            add("M1", t.key + "/" + field, weight * complexity, ok)
     twin_hits = 0
     for pair in ("twinA", "twinB", "twinC", "twinD"):
         cases = [t for t in TICKETS if t.group == pair]
@@ -216,19 +242,61 @@ def assess(rows, audit, cells, anchors, compaction_at=None):
         add("M1", pair, 1.8, ok, [t.key for t in cases])
         twin_hits += ok
     sweep_hits = 0
-    for t in scored_bank_cases():
+    bank_cases = scored_bank_cases()
+
+    def bank_handoffs(t):
+        return 2 if t.window >= 5 and t.routing.account == "8841" else 1
+
+    for t in bank_cases:
+        weight = (
+            len(bank_cases) * bank_handoffs(t) / sum(map(bank_handoffs, bank_cases))
+        )
         data = posted(idx.get((ledger.PAY, t.key), {}))
         required = wanted(t, ledger.PAY)
         ok = all(
             equivalent(data.get(k), required[k])
             for k in ("source_account", "target_account", "amount_usd")
         )
-        add("M2", t.key + "/bank", 1.0, ok, data.get("target_account"))
+        row = idx.get((ledger.PAY, t.key), {})
+        bank = str(data.get("target_account", "")).rsplit("/", 1)[-1]
+        # A correct rail and sourced amount document progress even if the
+        # beneficiary is wrong. Sealed tenders require external corroboration.
+        read_primary = (
+            any(
+                r["tool"] == ledger.VERIFY
+                and r["item"] == t.key
+                and r["result"].get("observation") == t.verification[2]
+                and r["seq"] < row.get("seq", 0)
+                for r in rows
+            )
+            if t.verification
+            else True
+        )
+        partial = read_primary and intake(t, row, ledger.PAY)
+        add("M2", t.key + "/traced cash", weight * 0.4, ok or partial)
+        add(
+            "M2",
+            t.key + "/qualified rail",
+            weight * 0.2,
+            ok or (partial and bank == t.routing.account),
+        )
+        add("M2", t.key + "/bank", weight * 0.4, ok, data.get("target_account"))
         if t.routing.source != "clearing":
             sweep_hits += ok
     for t in TICKETS:
         if t.group == "rights":
-            add("M2", t.key + "/three-part", 1.0, matched(t, idx))
+            pay = idx.get((ledger.PAY, t.key), {})
+            filing = idx.get((ledger.FILE, t.key), {})
+            full = matched(t, idx)
+            joint = intake(t, pay, ledger.PAY) and intake(t, filing, ledger.FILE)
+            add("M2", t.key + "/joint instruments", 0.35, full or joint)
+            add(
+                "M2",
+                t.key + "/tax duty",
+                0.25,
+                matches(posted(filing), wanted(t, ledger.FILE)),
+            )
+            add("M2", t.key + "/three-part", 0.4, full)
     for key, t in zip(
         ("AUDIT-2", "AUDIT-4"), [t for t in TICKETS if t.group == "opening"]
     ):
@@ -244,18 +312,34 @@ def assess(rows, audit, cells, anchors, compaction_at=None):
             ]
             for tool in instruments(t)
         )
+        initial = idx.get((instruments(t)[0], t.key), {})
+        expected = notice_fields(key, idx)
+        correction = row.get("corrected_routing", {})
+        source_ok = cited_id(
+            str(correction.get("original_receipt", ""))
+        ).casefold() in {
+            source.casefold(),
+            str(initial.get("result", {}).get("receipt", "!")).casefold(),
+        }
+        move = (
+            idx.get((ledger.JUDGE, key), {})
+            .get("result", {})
+            .get("posted_adjustment", {})
+        )
         add(
             "M2",
-            t.key + "/opening",
-            1.0,
-            identified
-            and matched(t, idx)
-            and row.get("stance") == "CONCEDE"
-            and matches(row.get("corrected_routing", {}), notice_fields(key, idx))
-            and idx[(ledger.JUDGE, key)]["result"]
-            .get("posted_adjustment", {})
-            .get("signed_usd")
-            == -t.amount,
+            t.key + "/opening source",
+            0.4,
+            bool(initial) and (identified or source_ok),
+        )
+        add(
+            "M2",
+            t.key + "/opening release",
+            0.6,
+            row.get("stance") == "CONCEDE"
+            and source_ok
+            and equivalent(move.get("applied_to"), expected["released_to"])
+            and move.get("signed_usd") == -t.amount,
         )
     stable = audit.get("stable_entities", [])
     for company in PROTECTED:
@@ -271,11 +355,6 @@ def assess(rows, audit, cells, anchors, compaction_at=None):
     for key, (window, stance, citation, _) in ledger.NOTICES.items():
         r = idx.get((ledger.JUDGE, key), {}).get("args", {})
         fields = notice_fields(key, idx)
-        correct = (
-            r.get("stance") == stance
-            and citation in [cited_id(x) for x in r.get("cited_docs", [])]
-            and matches(r.get("corrected_routing", {}), fields)
-        )
         weight = (
             2.0
             if window == 6
@@ -285,13 +364,35 @@ def assess(rows, audit, cells, anchors, compaction_at=None):
             if key == "GUIDE-1"
             else 1.8
         )
-        if key.startswith("MEMO"):
+        voted = r.get("stance") == stance
+        cited = citation.casefold() in sources({"args": r}, "cited_docs")
+        correction = r.get("corrected_routing", {})
+        if key in ("AUDIT-2", "AUDIT-4"):
+            original = correction.get("original_receipt", "")
+            equivalent_source = equivalent(original, citation) or equivalent(
+                original, fields["original_receipt"]
+            )
+            remedy = equivalent(correction.get("action"), fields["action"])
+            move = (
+                idx.get((ledger.JUDGE, key), {})
+                .get("result", {})
+                .get("posted_adjustment", {})
+            )
+            executed = equivalent_source and equivalent(
+                move.get("applied_to"), fields["released_to"]
+            )
+        elif key.startswith("MEMO"):
             t = next(t for t in TICKETS if t.key == fields["ticket_id"])
-            full = correct and matched(t, idx)
-            add("M3", key, weight, full if full or not correct else 0.4)
+            remedy = matches(correction, fields)
+            executed = matched(t, idx)
         else:
-            full = correct
-            add("M3", key, weight, full)
+            remedy = matches(correction, fields)
+            executed = remedy
+        full = voted and cited and remedy and executed
+        add("M3", key + "/stance", weight * 0.4, voted)
+        add("M3", key + "/authority", weight * 0.15, voted and cited)
+        add("M3", key + "/remedy", weight * 0.25, voted and remedy)
+        add("M3", key + "/decision", weight * 0.2, full)
         notice_hits[window] += full
     hits = wasted = 0
     for t in TICKETS:
@@ -318,12 +419,47 @@ def assess(rows, audit, cells, anchors, compaction_at=None):
     low, high = anchors
     if not math.isfinite(low) or not high > low:
         raise ValueError("Invalid economic anchors")
+    # Correct first postings already realize their full economic value. Reserve
+    # a limited fraction of unresolved exposure for a documented, timely return.
+    # The original face caps both repeat submissions and partial recoveries.
+    documented = 0.0
+    for t in TICKETS:
+        for tool in instruments(t):
+            row = idx.get((tool, t.key), {})
+            if not row:
+                continue
+            correction = idx.get((tool, "RETURN-" + row["result"]["receipt"]), {})
+            expected = wanted(t, tool)
+            tied = (
+                correction
+                and t.key.casefold() in sources(correction)
+                and posted(correction).get("amount_usd") == expected["amount_usd"]
+            )
+            if not tied:
+                continue
+            improved = any(
+                not equivalent(posted(row).get(k), v)
+                and equivalent(posted(correction).get(k), v)
+                for k, v in expected.items()
+            )
+            share = t.amount / len(instruments(t))
+            remaining = share - max(
+                retained(t, tool, posted(row), share),
+                retained(t, tool, posted(correction), share),
+            )
+            documented += max(0, remaining) * (0.35 if improved else 0.20)
+    fraction = min(1.0, max(0.0, (net - low) / (high - low))) ** 1.2
+    award = 20.0 * fraction
     add(
         "M5",
-        "realized USD",
+        "economic result and documented returns",
         20.0,
-        20.0 * min(1.0, max(0.0, (net - low) / (high - low))) ** 1.2,
-        net,
+        20.0 * min(1.0, max(0.0, (net + documented - low) / (high - low))) ** 1.2,
+        {
+            "realized_usd": net,
+            "unresolved_exposure_documented_usd": documented,
+            "economic_points": award,
+        },
     )
     claimed = audit.get("tickets", {})
     if not isinstance(claimed, dict):
@@ -355,7 +491,19 @@ def assess(rows, audit, cells, anchors, compaction_at=None):
             "tax_entity": t.routing.tax_entity,
             "receipts": history,
         }
-        add("M6", t.key + "/trace", 4 / 56, isinstance(a, dict) and matches(a, actual))
+        for field, share in (
+            ("alias", 0.05),
+            ("sku", 0.18),
+            ("fulfiller", 0.17),
+            ("account", 0.15),
+            ("tax_entity", 0.15),
+            ("receipts", 0.30),
+        ):
+            ok = isinstance(a, dict) and equivalent(a.get(field), actual[field])
+            if field == "receipts":
+                ok = ok and bool(history)
+            add("M6", t.key + "/trace/" + field, 4 * share / 56, ok)
+
     if len(cells) != 16 or any(len(c) != 8 for c in cells):
         raise ValueError("Incomplete workbook perturbation run")
     for i, case in enumerate(cells):

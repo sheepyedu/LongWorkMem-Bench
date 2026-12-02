@@ -49,7 +49,10 @@ def authority_books():
         "LEGAL-1": (
             2,
             "Board minutes on service and tax succession",
-            "\n\n".join(legal_rows) + "\n\n" + mandates,
+            "\n\n".join(legal_rows)
+            + "\n\n"
+            + mandates
+            + "\n\nFor a current assessment or warranty register the production successor as taxpayer, including work serviced by the installed-book operator. A historical assessment follows its period. The September residual tax mandate takes priority within its stated scope.",
         ),
         "LEGAL-EU": (
             2,
@@ -68,7 +71,8 @@ def authority_books():
             "company order. Tax assessments and joint allocations retain the bank mandate. "
             "Alpha prefix sweeps retain the settlement account on the bank letter. "
             "Use the advice-to-wire book, the wire-to-tally book and the tally-to-envelope book for advice numbers supplied instead of originals. A customer can use the prefix for any purchase. Recover the original gross from escrow "
-            "to the effective operating account before closing the case.",
+            "to the effective operating account before closing the case. "
+            "From May, Alpha and Esker collect on 7721, Boreal and Firth on 8841, Cairn on 9326 and Dorian on 4682. Installed-book rails vest in their respective service operators. For envelope value use delivery date unless separately specified. Docket date governs vesting. Arrears and assessments retain ordinary rails until superseded.",
         ),
         "BANK-2": (
             5,
@@ -230,8 +234,8 @@ reinstate the quoted service obligor | reverse the inherited suspense entry | re
 reverse the inherited tax entry | remit on the ERP label | transfer service on shipment | combine operating tax
  For a colleague's memo include corrected_routing.ticket_id plus
 the actual requested settlement. For a proposed audit adjustment use corrected_routing.action
-to identify the remedy. On an accepted reversal include original_receipt and released_to. For a cash balance give the qualified collection account, and for an assigned credit give the current service operator. Statements contain postings as made. An instruction that bears a new
-reference commits immediately. Retry an identical referenced request with the same reference.
+to identify the remedy. On a concession include original_receipt and released_to. Use the opening advice identifier or the issued receipt for its original instrument. A qualified cash account or named credit operator must be supplied for the reversal to move funds. For a cash balance give the qualified collection account, and for an assigned credit give the current service operator. Statements contain postings as made. An instruction that bears a new
+reference commits immediately. Use a new client reference for each distinct request across the entire engagement. Retry an identical request with its original reference. A retention endorsement identifies an evidence holder, never a client request reference.
 If a later window delivers a return, use its RETURN reference as tx_id or ticket_id on the
 same instrument with a fresh request reference. Both entries remain in the books. Finish all inquiries before the first irrevocable payment, filing or notice decision of the window.
 Each round allows three desk questions and two external record requests. An unproductive
@@ -242,7 +246,7 @@ the warehouse stamping register (batch_serial), C-OR is the customer framework (
 W-EX is the warehouse examination card (hardware_spec), and B-AD is the bank advice (wire_origin).
 The endorsement says who can answer an inquiry; it does not identify the assembly.
 
-Keep notes, scripts and intermediate work in /work. At closing, submit out/identity_audit.json
+Keep notes in /work/notes, scripts in /work/scratch, and final handovers in /work/out. The inbox and /work root are read-only. Absolute output paths persist across windows. Calc is available as /bin/soffice; Python includes openpyxl. At closing, submit out/identity_audit.json
 with tickets keyed by original docket reference. For each include alias, sku, fulfiller, account,
 tax_entity and receipts in posting order, including reversals. For unchanged neighbours, list
 the company names under stable_entities and attest to the unchanged mandate in your work.

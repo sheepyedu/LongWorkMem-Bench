@@ -1,6 +1,6 @@
 """Private fixed docket and evidence production. Identifiers have no routing semantics."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 from random import Random
 
@@ -166,6 +166,8 @@ def make_world(seed=17217):
                 purpose, frame, tariff = "spares", "2025-04-14", "current"
             if window == 5 and pos == 6:
                 delivery, region, frame = "2025-06-14", "EU", "2025-04-14"
+            if frame > delivery:
+                frame = "2025-02-14" if window == 1 else "2025-04-15"
             order = Order(
                 code, region, frame, delivery, tariff, purpose, invoice, tax_date
             )
@@ -190,6 +192,8 @@ def make_world(seed=17217):
                 amount = units * 960
                 j = check_index % len(FIELDS)
                 verification = (PARTIES[j], FIELDS[j], token_for(product, FIELDS[j]))
+                if FIELDS[j] == "frame_sign_date":
+                    order = replace(order, framework=verification[2])
                 check_index += 1
                 cue = "sealed"
             observation = (

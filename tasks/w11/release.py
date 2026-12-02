@@ -62,12 +62,18 @@ def input_hashes(materials, runtime, images):
         "resources.py",
         "handover.py",
         "codex.py",
+        "claude.py",
         "calibrate.py",
         "release.py",
     )
     shared = TASK.parent
     common = (
         "protocol.py",
+        "w1/claude.py",
+        "w1/gateway.py",
+        "c8/claude.py",
+        "c8/cc_mcp.py",
+        "s4/tools.py",
         "codex_provider.py",
         "codex_client.py",
         "codex_trace.py",

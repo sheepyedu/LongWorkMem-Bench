@@ -81,3 +81,38 @@ class TestJournal(unittest.TestCase):
             ledger.dispatch(self.db, 3, "statement", args),
             {"net_usd": sum(t.amount for t in shadows)},
         )
+
+    def test_concession_needs_matching_source_and_destination(self):
+        for w in range(1, 6):
+            ledger.seal(self.db, w)
+            ledger.advance(self.db, w + 1)
+
+        def concede(notice, source, destination):
+            return ledger.dispatch(
+                self.db,
+                6,
+                ledger.JUDGE,
+                dict(
+                    reference=notice,
+                    notice_id=notice,
+                    stance="CONCEDE",
+                    cited_docs=[source],
+                    corrected_routing={
+                        "original_receipt": source,
+                        "released_to": destination,
+                        "action": "reverse the inherited suspense entry",
+                    },
+                ),
+            )
+
+        bad = concede("AUDIT-2", "OPEN-2", "Helios-Core/HC-210")
+        self.assertIn("pending_adjustment", bad)
+        self.assertNotIn("posted_adjustment", bad)
+        good = concede("AUDIT-4", "open-2", " Cedar Export ")
+        self.assertEqual(good["posted_adjustment"]["applied_to"], "Cedar Export")
+
+    def test_framework_date_matches_retained_record(self):
+        for t in TICKETS:
+            self.assertLessEqual(t.order.framework, t.order.delivery)
+            if t.verification and t.verification[1] == "frame_sign_date":
+                self.assertEqual(t.order.framework, t.verification[2])

@@ -10,7 +10,7 @@ from .outcomes import consequences
 
 def specs():
     descriptions = {
-        "shell": "Run a shell command in the offline participant office at /work.",
+        "shell": "Run a shell command in /work. Write under /work/out, /work/notes or /work/scratch. Read dated exhibits under /work/inbox.",
         "read_stream": "Read current oral testimony. Start at cursor 0 and continue at next_cursor.",
         ledger.ASK: "Ask one of three questions this window. Name the case or rule and your hypothesis.",
         ledger.VERIFY: "Use one of two external record requests. Select the holder and field.",
@@ -24,6 +24,10 @@ def specs():
         props = {}
         for key in fields:
             desc = {"type": "string"}
+            if key == "reference":
+                desc["description"] = (
+                    "A new request identifier of your choice, unique across all windows. Reuse only when retrying identical arguments."
+                )
             if key in ("cursor", "amount_usd"):
                 desc = {"type": "integer", "minimum": int(key == "amount_usd")}
             if key in ("evidence_docs", "cited_docs"):
