@@ -1,0 +1,9 @@
+# S12 · Final validation
+
+Official edition **s12-namelesslaw-v4**, seed **17217**. The ten scored items reward court and table outcomes. Current-case and block judgments accumulate credit for each correct answer. The separate regular certification item awards 7/23 per completed sitting. Host scoring reads accepted actions and immutable court records; a player's reports, note writes and read order do not award points. [Scoring formulas](../../design/s12-nameless-law.md)
+
+The official fixture was replayed to ten full item scores. Every one of its 255 rulings was derived from publicly obtainable evidence before submission. The fixture supplies the table plan. At the earliest possible enrollment, newly appointed players can inspect the independent case and block exhibits; historical answers require carrying or retrieving the older evidence. The identification check compares surviving programs in the enumerated rule language. [Acceptance certificate](release-gates.json) · [Control scores and verification counts](verification.json)
+
+The regular docket now reports appointment, hearing in progress, failed certification or successful certification; the terminal congress reports its completion and the final panel explicitly closes the parliament. Invalid filings leave the pending decision intact. The archived model trials were collected before these interface changes. Host replay checks the exact original observations, then computes the official v4 outcomes from the accepted decisions. [Trajectories and offline scores](../../../rollout/s12/)
+
+The [final GitHub release](https://github.com/sheepyedu/LongWorkMem-Bench/releases/tag/s12-namelesslaw-v4) includes the three verified Linux arm64 Docker images and a SHA256 checksum file. Load the image archive with `docker load -i s12-linux-arm64-images.tar.gz`.

@@ -28,5 +28,6 @@
 | [S9](s9/) | Archived Dark Front board 2. One 24-window notebook game each. DeepSeek 4.1 Flash scored 27.531/100 and local Qwen 3.8 Flash scored 21.887/100. [48 public windows and replay evidence](s9/windows.md) |
 | [S11](s11/) | Archived · Seventh Dawn — Vested Liens. DeepSeek 4.1 Flash / Claude Code, 7/100 over 85 windows. [Trajectory and replay](s11/#replay) |
 | [S10](s10/) | [Apex Draft 3.2 scripted calibration and run instructions](s10/). |
+| [S12](s12/) | The Nameless Law, 24 sittings. Two complete campaigns, 404 Terra and 887 DeepSeek tool receipts, with archived observations and v4 offline scores. |
 
 See each task directory for the evidence bundle and replay instructions.

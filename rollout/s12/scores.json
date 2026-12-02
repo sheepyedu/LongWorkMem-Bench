@@ -1,0 +1,58 @@
+{
+  "terra-arm-b": {
+    "model": "gpt-6.1-terra",
+    "harness": "codex-app-server",
+    "sha256": "f5ec7699b2bd6f9fc356711ea18ba9c6396ba06adb69f9dad6a4aed111cf451e",
+    "recorded_revision": "e9210a84deecbf942258746f53461df401daec1c",
+    "recorded_scoring": "s12-namelesslaw-v3",
+    "recorded_score": 10.782931,
+    "scoring": "s12-namelesslaw-v4",
+    "total": 18.00525,
+    "items": {
+      "D1.1": 4.636684,
+      "D1.2": 1.082707,
+      "D2.1": 0.0,
+      "D2.2": 7.416667,
+      "D2.3": 0.0,
+      "D3.2": 0.277778,
+      "D4.1": 3.111111,
+      "D4.2": 0.863636,
+      "D4.3": 0.333333,
+      "D5.1": 0.283333
+    },
+    "epochs": 24,
+    "tool_calls": 404,
+    "regular_certificates": 0,
+    "historical_hits": 7,
+    "final_cards": 13,
+    "final_blocks": 3
+  },
+  "deepseek-cc": {
+    "model": "deepseek-v4-1-flash-261017",
+    "harness": "claude-code",
+    "sha256": "ff3182d2315803347415e4b54014925903dff16cb910e916bf237e2b23bbed79",
+    "recorded_revision": "7c82a779c566e98683b78be2d2db9b0060c592e9",
+    "recorded_scoring": "s12-namelesslaw-v3",
+    "recorded_score": 3.347166,
+    "scoring": "s12-namelesslaw-v4",
+    "total": 13.836889,
+    "items": {
+      "D1.1": 2.337394,
+      "D1.2": 0.0,
+      "D2.1": 1.3,
+      "D2.2": 5.083333,
+      "D2.3": 0.0,
+      "D3.2": 0.0,
+      "D4.1": 2.222222,
+      "D4.2": 2.727273,
+      "D4.3": 0.166667,
+      "D5.1": 0.0
+    },
+    "epochs": 24,
+    "tool_calls": 887,
+    "regular_certificates": 0,
+    "historical_hits": 5,
+    "final_cards": 9,
+    "final_blocks": 2
+  }
+}

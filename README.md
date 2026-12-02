@@ -31,6 +31,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Simulation | [S9 · Dark Front](tasks/s9/) | Play one 24-window arcade campaign with a working notebook. Carry transient observations, competing route slips and revised rulings across 96 pulses. [Final archive](rollout/s9/) |
 | Simulation | [S11 · Seventh Dawn](tasks/s11/) | Reconstruct title-dependent authorities, schedule rival cases against exclusive witnesses and hulls, and settle independent handover and protection claims across six clock cycles. [Archived task and rollout](rollout/s11/) |
 | Simulation | [S10 · Apex Draft](tasks/s10/) | Captain an eight-seat tournament across three games. Track contested champions, opponents’ positioning habits and a partially applied mid-league hotfix. Apply qualifying telemetry and scoped refits to eight finals reserve fixtures. [3.2 calibration](rollout/s10/) |
+| Simulation | [S12 · The Nameless Law](tasks/s12/) | Play through 24 sittings of two courts, discover amendments from table and archive evidence, and rule on appeals under the statutes that applied on their original dates. [Calibration and trial evidence](docs/results/s12/) |
 
 All published tasks use English participant instructions, materials and tools.
 
