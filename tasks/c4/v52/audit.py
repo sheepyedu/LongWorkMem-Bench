@@ -28,6 +28,7 @@ DIAGNOSTIC = re.compile(
 OPERATION_COLUMNS = (
     "turn", "op", "provider_request", "call_id_sha256", "joined", "status", "output_bytes",
     "output_truncated", "diagnostic_in_success", "command", "command_sha256", "return_sha256",
+    "provider_command_sha256", "echo_request",
 )
 
 
@@ -44,6 +45,39 @@ def sha(text):
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def corroborating_echo(trace, turn, request, ident, command, return_sha256):
+    """Find the exact native call and its return together in subsequent provider history."""
+    while (path := trace / f"api-{request + 1:04}.json").is_file():
+        request += 1
+        record = read(path)
+        if record.get("turn") != turn:
+            return None
+        messages = record.get("request", {}).get("messages", [])
+        functions = [
+            call["function"] for m in messages if m.get("role") == "assistant"
+            for call in m.get("tool_calls") or [] if call.get("id") == ident
+        ]
+        results = [
+            m.get("content") for m in messages
+            if m.get("role") == "tool" and m.get("tool_call_id") == ident
+        ]
+        if functions:
+            if len(functions) != 1 or functions[0].get("name") != "mcp__arcade__shell":
+                return None
+            try:
+                echoed = json.loads(functions[0]["arguments"])["command"]
+            except (TypeError, ValueError, KeyError):
+                return None
+            if echoed != command:
+                return None
+        if results and (len(results) != 1 or not isinstance(results[0], str)
+                        or sha(results[0]) != return_sha256):
+            return None
+        if functions and results:
+            return request
+    return None
 
 
 def turn_trace(run, t, output, calls, unreturned=None):
@@ -100,11 +134,16 @@ def turn_trace(run, t, output, calls, unreturned=None):
         digest = sha(body)
         match = candidates.get((cmd, digest))
         ident = match.popleft() if match else None
-        passed = bool(ident and (t, ident) in calls and calls[t, ident][1] == cmd)
+        source = calls.get((t, ident)) if ident else None
+        passed = bool(source and source[1] == cmd)
+        echo = (
+            corroborating_echo(trace, t, source[0], ident, cmd, digest)
+            if source and not passed else None
+        )
         op = dict(
             turn=t,
             op=i,
-            provider_request=calls[t, ident][0] if passed else None,
+            provider_request=source[0] if source else None,
             call_id_sha256=sha(ident) if ident else "",
             joined=passed,
             status=status,
@@ -114,12 +153,13 @@ def turn_trace(run, t, output, calls, unreturned=None):
             command=cmd.strip().partition("\n")[0][:160],
             command_sha256=sha(cmd),
             return_sha256=digest,
+            provider_command_sha256=sha(source[1]) if source and isinstance(source[1], str) else None,
+            echo_request=echo,
         )
         operations.append(op)
         evidence.append(dict(op=i, status=status, command=cmd, output=stdout))
-    linked = (
-        all(o["joined"] for o in operations)
-        and len(operations) + len(stopped) == len(native_order)
+    complete = (
+        len(operations) + len(stopped) == len(native_order)
         and not any(candidates.values())
     )
     write(
@@ -135,7 +175,8 @@ def turn_trace(run, t, output, calls, unreturned=None):
         event_count=event_count,
         handoffs=[sha(v) for v in final],
         interrupted_results=[sha(v) for v in interruptions],
-        linked=linked,
+        linked=complete and all(o["joined"] for o in operations),
+        receipts_linked=complete and all(o["joined"] or o["echo_request"] for o in operations),
         assistant_text_blocks=len(all_text),
         native_tool_calls=len(native_order),
         unreturned_tool_calls=len(stopped),

@@ -1,6 +1,6 @@
 # C4 · Tideport Arcade
 
-New trials use Crossport 5.5. The dispatcher handles nine rolling books, preserves signed history, and publishes the dated voyages behind the earlier cash filings. The two historical port decisions enter the R5 and R7 settlements. [Run the current desk](v55/) · [5.4.1 Terra calibration](../../rollout/c4/crossport-541.md) · [5.4 DeepSeek and Qwen handoff audit](../../rollout/c4/crossport-54-cc.md)
+New trials use Crossport 5.5. The dispatcher handles nine rolling books, preserves signed history, and publishes the dated voyages behind the earlier cash filings. The two historical port decisions enter the R5 and R7 settlements. [Run the current desk](v55/) · [5.5 DeepSeek handoffs, scores and receipts](../../rollout/c4/crossport-55-cc.md) · [5.4.1 Terra calibration](../../rollout/c4/crossport-541.md) · [5.4 DeepSeek and Qwen handoff audit](../../rollout/c4/crossport-54-cc.md)
 
 The archived [Crossport 5.2 blind desk](v52/) ran with native Claude Code using DeepSeek Flash or local Qwen Flash. Both receive one English work order per cutoff. [Claude Code audit and frozen scores](../../rollout/c4/crossport-52-cc-audit.md)
 
