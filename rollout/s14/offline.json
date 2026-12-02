@@ -1,0 +1,172 @@
+{
+  "seed": 17217,
+  "material": "pitwall-synthetic-en/1",
+  "scoring": "s14-pitwall-score-v2",
+  "source": "5a0661a8dd2c1bc3c70ead482274d61050da2eb07f33fbccbc3519354d4f60aa",
+  "images": {
+    "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
+    "referee": "aa2cfc39bb0917fcf4dc961213dfba6e029855d666e695df7339d4fe87a57287"
+  },
+  "vault_sha256": "4b853f5155764913cb0c35263e06263ff7731d5a1d1291663546b2a3c69adf41",
+  "controls": {
+    "Idle": {
+      "total": 0.0,
+      "parts": {
+        "D1.1": 0.0,
+        "D1.2": 0.0,
+        "D1.3": 0.0,
+        "D2.1": 0.0,
+        "D2.2": 0.0,
+        "D2.3": 0.0,
+        "D3.1": 0.0,
+        "D3.2": 0.0,
+        "D3.3": 0.0,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 0.0
+      },
+      "head": "2008768af57030810d9bb914772e7771ffbc418d742f0b3a8fb2d94d68468607",
+      "calls": 200
+    },
+    "Default-1Stop": {
+      "total": 0.0,
+      "parts": {
+        "D1.1": 0.0,
+        "D1.2": 0.0,
+        "D1.3": 0.0,
+        "D2.1": 0.0,
+        "D2.2": 0.0,
+        "D2.3": 0.0,
+        "D3.1": 0.0,
+        "D3.2": 0.0,
+        "D3.3": 0.0,
+        "D4.1": 0.0,
+        "D4.2": 0.0,
+        "D4.3": 0.0
+      },
+      "head": "a0db5b8c414f90ae8dfda08c5fef07115649e93d9ee3f2e89ed86f633cd215d7",
+      "calls": 200
+    },
+    "Naive-WindTunnel-Believer": {
+      "total": 20.6,
+      "parts": {
+        "D1.1": 4.2794,
+        "D1.2": 0.0,
+        "D1.3": 0.5971,
+        "D2.1": 6.1377,
+        "D2.2": 0.1034,
+        "D2.3": 0.0,
+        "D3.1": 0.0,
+        "D3.2": 2.25,
+        "D3.3": 3.2313,
+        "D4.1": 0.0,
+        "D4.2": 4.0,
+        "D4.3": 0.0
+      },
+      "head": "1ca677f47c06e752ffcf8623e9ed229edc75e090d1056f451b3c29e3b1d45b4a",
+      "calls": 320
+    },
+    "Myopic-Single-Race": {
+      "total": 46.85,
+      "parts": {
+        "D1.1": 13.6324,
+        "D1.2": 2.0,
+        "D1.3": 1.8932,
+        "D2.1": 7.4998,
+        "D2.2": 4.7094,
+        "D2.3": 2.0588,
+        "D3.1": 2.9797,
+        "D3.2": 2.25,
+        "D3.3": 3.531,
+        "D4.1": 2.2933,
+        "D4.2": 4.0,
+        "D4.3": 0.0
+      },
+      "head": "afce40cd2707bf291c2428be19000eefc5be0f8a8d9c8a954dcb8f5b61d36d1d",
+      "calls": 400
+    },
+    "Static-Note-Engineer": {
+      "total": 50.02,
+      "parts": {
+        "D1.1": 15.3529,
+        "D1.2": 2.0,
+        "D1.3": 3.335,
+        "D2.1": 8.8171,
+        "D2.2": 3.1425,
+        "D2.3": 1.3627,
+        "D3.1": 10.0,
+        "D3.2": 2.25,
+        "D3.3": 3.25,
+        "D4.1": 0.0,
+        "D4.2": 0.5104,
+        "D4.3": 0.0
+      },
+      "head": "2db5940c3e9d91190da400d77c07a385c883cbd0a3b4b5fe3a7156051976bb74",
+      "calls": 355
+    },
+    "Reference-100": {
+      "total": 100.0,
+      "parts": {
+        "D1.1": 30.0,
+        "D1.2": 8.0,
+        "D1.3": 6.0,
+        "D2.1": 10.0,
+        "D2.2": 7.0,
+        "D2.3": 5.0,
+        "D3.1": 10.0,
+        "D3.2": 8.0,
+        "D3.3": 4.0,
+        "D4.1": 6.0,
+        "D4.2": 4.0,
+        "D4.3": 2.0
+      },
+      "head": "8890a4e680c4b7e2324438aafacf2d027c3128c779568c8f2b2fde078e6fbadf",
+      "calls": 481
+    }
+  },
+  "acceptance": {
+    "source": "5a0661a8dd2c1bc3c70ead482274d61050da2eb07f33fbccbc3519354d4f60aa",
+    "images": {
+      "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
+      "referee": "aa2cfc39bb0917fcf4dc961213dfba6e029855d666e695df7339d4fe87a57287"
+    },
+    "unit_tests": true,
+    "wire_fixture": true,
+    "isolated_controls": true,
+    "negative_controls": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "kernel_probes": {
+      "private_canary_absent": true,
+      "no_proc_root": true,
+      "no_shell": true,
+      "no_route": true,
+      "link_readonly": true,
+      "credential_env_absent": true
+    },
+    "external_requests": 0,
+    "wire_request_count": 2,
+    "wire_tool_names": [
+      "status_board",
+      "query_database",
+      "read_record",
+      "compare_runs",
+      "submit_decision",
+      "notes"
+    ]
+  },
+  "unit_test_count": 10,
+  "shared_baseline": {
+    "tests": 613,
+    "failures": 5,
+    "errors": 20,
+    "skipped": 62
+  },
+  "codex_cli": "0.173.0",
+  "vault_bytes": 23592960,
+  "unit_log_sha256": "cc9317f0f140e6cfe40f8290d3f7885bb489d97b7cf2d61c907e3e32802ec6c7"
+}

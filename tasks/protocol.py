@@ -39,3 +39,7 @@ C8_INSTANCE = "sectortwin-continuous/2"
 C8_MATERIAL = "sectortwin-en/3.0"
 C8_SCORING = "sectortwin-score/5"
 C8_FIELD_SCORING = "sectortwin-field/2"
+
+S14_MATERIAL = "pitwall-synthetic-en/1"
+S14_SCORING = "s14-pitwall-score-v2"
+S14_RECEIPTS = "pitwall-window-seals/1"
