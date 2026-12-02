@@ -1,0 +1,40 @@
+{
+  "host": {
+    "log_sha256": "9581b42da0283fb6f1ffbf57b41ec58ca1a4862b7c67cbb86b59019bf3e34a4b",
+    "passed": 38
+  },
+  "independent_entry_points": true,
+  "late_response_isolation": true,
+  "native_handover": {
+    "finished": true,
+    "future_files_after_seal": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "granted_documents": [
+      110,
+      32,
+      29,
+      33,
+      38,
+      26
+    ],
+    "production_receipt": {
+      "district": "beta",
+      "steps": 144,
+      "window_id": "sun"
+    },
+    "protocol": "sectortwin-continuous/2",
+    "retained_all_shifts": true,
+    "scratch_per_shift": true,
+    "trace_recoverable_by_receipt": true
+  },
+  "nonfinite_cells_scoped": true,
+  "public": {
+    "log_sha256": "4c36b42d0c0aac9cb059f13f02b307b6ea5e30373f1e16b77ebbe954a54cc573",
+    "passed": 14
+  }
+}

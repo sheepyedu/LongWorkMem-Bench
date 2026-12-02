@@ -6,6 +6,7 @@ __pycache__/
 /rollout/*/*/
 
 !/rollout/c4/trajectories/
+!/rollout/c8/official/
 !/rollout/s9/trajectories/
 !/rollout/c7/deepseek41f-claudecode-01/
 !/rollout/c7/gpt61terra-codex-01/

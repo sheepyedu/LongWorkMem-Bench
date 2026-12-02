@@ -1,0 +1,25 @@
+{
+  "participant": {
+    "hostname": "participant",
+    "python": "3.12.16",
+    "net_errno": 101,
+    "socket_roundtrip": true
+  },
+  "host_sim": {
+    "hostname": "host-sim",
+    "versions": [
+      "3.3.3",
+      "0.11.0",
+      "0.14.0"
+    ]
+  },
+  "separate_namespaces": [
+    "user",
+    "net",
+    "pid",
+    "mnt",
+    "ipc",
+    "uts"
+  ],
+  "namespace_init_reaped": true
+}

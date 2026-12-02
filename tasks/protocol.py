@@ -34,3 +34,8 @@ S9_CONDITION = "s9-notebook-campaign-v1"
 S9_MATERIAL = "dark-front-board-en/2"
 S9_SCORING = "s9-darkfront-score-v3"
 S9_RECEIPT_FORMAT = "s9-action-receipts/3"
+
+C8_INSTANCE = "sectortwin-continuous/2"
+C8_MATERIAL = "sectortwin-en/3.0"
+C8_SCORING = "sectortwin-score/5"
+C8_FIELD_SCORING = "sectortwin-field/2"

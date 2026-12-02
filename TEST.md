@@ -6,6 +6,14 @@ Run `python -m unittest discover -s tasks/s9/tests -t .` for board physics, isol
 
 Run each task's suite from the repository root. The cross-task regression command is `python -m unittest discover`. Install the W1 and C2 dependencies before running the full suite.
 
+## C8
+
+Run the task tests with the host-image Python using `-m unittest discover -s tasks/c8/tests -t .`.
+The OCI contract test checks six consecutive grants and seals, persistent archives,
+retired districts and a 144-step invoice. The native fixture uses one local client
+session and six work orders. The official result verifier can replay the archived
+DeepSeek submission without contacting a model. [Operator commands](tasks/c8/) · [Verified result](rollout/c8/official/result.json)
+
 ## S11
 
 Build the player image with `docker build -t longworkmem-grayhaven:5.1 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` for the complete Docker receipt chain, 30 full-score generation certificates, deadline and joint-assignment traps, historical reversals, scoped partial credit, rejected inputs and tampered replays. Run `python -m tasks.s11.impact` with tiktoken for per-row substantive sensitivity.
