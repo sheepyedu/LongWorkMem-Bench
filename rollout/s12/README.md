@@ -24,3 +24,10 @@ python -m rollout.s12.replay_public rollout/s12/terra-arm-b.tar.gz
 ## Earlier interrupted startup
 
 The first startup stopped at E01 with six HTTP 401 responses before any model output or score. Its original evidence is retained separately. [Attempt ledger](authentication-interruption.json) · [Startup events](startup-events.jsonl)
+
+The revised certification brief is shared by Codex and Claude Code. Run the DeepSeek seat with the same docker context and certified court image. The relay takes a host command that reads a Chat Completions payload on stdin and returns its JSON response.
+
+```sh
+python -m tasks.s12.claude /path/to/new-run --provider-command ssh h20-direct /mount-data/Tools/skill-api request --service deepseek --protocol chat --timeout 220
+python -m rollout.s12.review_claude /path/to/new-run
+```
