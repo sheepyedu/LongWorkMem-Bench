@@ -1,55 +1,10 @@
 import unittest
-from tasks.w9.catalogue import CHAINS
 from tasks.w9.economy import replay
-from tasks.w9.reference_desk import owner_from_files, working_paper
 from tasks.w9.walkthroughs import extract
 from tasks.w9.materials import plan, narrative
 
 
 class SourceEvidence(unittest.TestCase):
-    def test_seller_requires_both_archives_and_changes_the_destination(self):
-        roster, release, _ = [x[3] for x in CHAINS["D3"]]
-        for isolated in (roster, release):
-            self.assertIsNone(owner_from_files(isolated))
-        rows = extract("aftersales_serials", "CORP_SHARED")
-        self.assertFalse(working_paper("repair", rows, None))
-        for old, new, division in (
-            ("CX-17 = Line_A", "CX-17 = Line_A", "Line_A"),
-            ("CX-17 = Line_A", "CX-17 = Line_C", "Line_C"),
-        ):
-            owner = owner_from_files(roster.replace(old, new) + " " + release)
-            self.assertEqual(owner, division)
-            bridge = working_paper("repair", rows, owner)
-            self.assertEqual(sum(bridge.values()), 0)
-            totals = {
-                l: sum(v for (m, line, k), v in bridge.items() if line == l)
-                for l in ("Line_A", "Line_B", "Line_C", "Line_D")
-            }
-            self.assertEqual([l for l, n in totals.items() if n < 0], [division])
-
-    def test_issued_receipt_is_evidence_only_after_issuance(self):
-        from tasks.w9.outcomes import score
-
-        actions = [
-            dict(tool="question_exec", turn=7, receipt="RC-exec", args={}, probe="D6"),
-            dict(
-                tool="adjudicate_rebuttal",
-                turn=7,
-                receipt="RC-panel",
-                args=dict(
-                    rebuttal_id="REBUT-2",
-                    stance="REJECT",
-                    counter_evidence_docs=["RC-exec"],
-                ),
-            ),
-        ]
-        self.assertEqual(score({}, actions, [])["unsupported_receipts"], [])
-        self.assertEqual(
-            score({}, list(reversed(actions)), [])["unsupported_receipts"], ["RC-panel"]
-        )
-        actions[1]["args"]["counter_evidence_docs"] = ["WT-not-yet-delivered"]
-        self.assertEqual(score({}, actions, [])["unsupported_receipts"], ["RC-panel"])
-
     def test_cohort_letter_matches_actual_bundle_rows(self):
         rows = [
             r

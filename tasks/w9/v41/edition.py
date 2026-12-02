@@ -1,20 +1,21 @@
-"""Version 4.1: same compartments, additional restricted-cash instruments."""
+"""Northstar restricted cash, creditor transfer and restructuring."""
 
 from pathlib import Path
 from hashlib import sha256
 from tempfile import NamedTemporaryFile
 import json
 import sqlite3
-from ..v3.ledger import money
+from ..customs.ledger import money
 from ..world import CUT, date
-from ..v4 import bank
-from ..v4.forms import check_order_tree
-from ..v4.score import number
-from ..flow import save, digest
-from ..v4 import office, run as original
+from ..clearing import bank
+from ..clearing.forms import check_order_tree
+from ..clearing.score import number
+from ..flow import digest
+from ..clearing import office
 from .funding import release
 
 TOOLS = office.TOOLS
+init = office.init
 seal = office.seal
 
 
@@ -77,7 +78,7 @@ def explain_receipt(row):
 
 def operate(run, t, name, args, *, capture=None):
     if name == "customs_hearing":
-        from ..v3.trade import BY_NAME
+        from ..customs.trade import BY_NAME
 
         family = args.get("family")
         if not isinstance(family, str) or family not in BY_NAME:
@@ -143,14 +144,6 @@ def operate(run, t, name, args, *, capture=None):
     return response
 
 
-def init(run):
-    office.init(run)
-    p = run / "manifest.json"
-    meta = json.loads(p.read_text())
-    meta["edition"] = "northstar-restricted-en-4.1.2"
-    save(p, meta)
-
-
 def release_restricted(work, t):
     paths = release(work, t)
     if t == 1:
@@ -208,14 +201,37 @@ def advance(run, t):
 
 
 def fingerprint():
-    root = Path(__file__).resolve().parents[2]
-    paths = [
-        "w9/v41/rider.md",
-        "w1/claude.py",
-        "w1/gateway.py",
-        "s10/claude.py",
-        "s4/tools.py",
-    ]
+    task = Path(__file__).resolve().parents[1]
+    paths = {
+        p
+        for p in task.rglob("*")
+        if p.is_file()
+        and (
+            p.suffix in {".py", ".sh"}
+            or p.name
+            in {
+                "desk.md",
+                "delegation.md",
+                "mandate.md",
+                "rider.md",
+                "Dockerfile",
+                "requirements.txt",
+            }
+        )
+    }
+    paths.update(
+        task.parent / name
+        for name in (
+            "w1/office.py",
+            "w1/Office.Dockerfile",
+            "w1/claude.py",
+            "w1/gateway.py",
+            "s10/claude.py",
+            "s4/tools.py",
+        )
+    )
     return sha256(
-        (original.fingerprint() + "".join(digest(root / p) for p in paths)).encode()
+        "".join(
+            p.relative_to(task.parent).as_posix() + digest(p) for p in sorted(paths)
+        ).encode()
     ).hexdigest()

@@ -7,7 +7,7 @@ import sqlite3
 import pytest
 
 from .. import flow
-from ..v4 import bank
+from ..clearing import bank
 from . import edition
 from .accept import validate_acceptance
 from .book import verify_standing_advances
@@ -85,7 +85,7 @@ def test_live_preflight_requires_the_full_reviewed_control_results(
 ):
     from . import claude
 
-    reviewed = Path(__file__).resolve().parents[3] / "rollout/w9/acceptance-v412.json"
+    reviewed = Path(__file__).resolve().parents[3] / "rollout/w9/acceptance.json"
     good = dict(
         json.loads(reviewed.read_text()),
         source="local-sources",

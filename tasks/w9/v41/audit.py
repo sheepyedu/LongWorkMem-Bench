@@ -6,11 +6,12 @@ from pathlib import Path
 from tasks.w9.v41.claude import ALLOWED, PRIVATE, guard, MODEL
 from tasks.w9.v41.score import grade
 from tasks.w9.v41.edition import normalize_order, explain_receipt
-from tasks.w9.v3.ledger import money, public
-from tasks.w9.v3.reader import Evidence
-from tasks.w9.v3.docket import hearing
-from tasks.w9.v3.trade import ENTRY, original_deposits, due
-from tasks.w9.v4.reconcile import primary
+from tasks.w9.customs.ledger import money, public
+from tasks.w9.customs.reader import Evidence
+from tasks.w9.customs.docket import hearing
+from tasks.w9.customs.trade import ENTRY, original_deposits, due
+from tasks.w9.clearing.reconcile import primary
+from tasks.w9.clearing.forms import read_form
 from tasks.w9.flow import save
 
 
@@ -182,12 +183,7 @@ def review(run):
             if tool not in ("clearing_file", "customs_file") or not isinstance(v, list):
                 continue
             packet_file = run / "bank-packets" / f"{a['seq']:05}.json"
-            if meta["edition"] == "northstar-restricted-en-4.1.2":
-                from tasks.w9.v4.forms import read_form
-
-                packet = read_form(packet_file.read_text(encoding="utf-8-sig"))
-            else:
-                packet = read(packet_file)
+            packet = read_form(packet_file.read_text(encoding="utf-8-sig"))
             if not isinstance(packet, list) or len(packet) != len(v):
                 raise ValueError("Incorrect captured packet.")
             rows_seen += len(v)
@@ -205,10 +201,7 @@ def review(run):
                     business[
                         str(row.get("status") or row.get("kind") or row.get("error"))
                     ] += 1
-                if row.get("receipt") and meta["edition"] in (
-                    "northstar-restricted-en-4.1.1",
-                    "northstar-restricted-en-4.1.2",
-                ):
+                if row.get("receipt"):
                     order = normalize_order(order)
                 if tool == "clearing_file" and row.get("receipt"):
                     e = row["receipt"]
@@ -220,12 +213,7 @@ def review(run):
                         raise ValueError("Different order in clearing receipt")
                 if tool == "customs_file" and row.get("receipt"):
                     e = pc[row["receipt"]]
-                    form = public(e)
-                    if meta["edition"] in (
-                        "northstar-restricted-en-4.1.1",
-                        "northstar-restricted-en-4.1.2",
-                    ):
-                        form = explain_receipt(form)
+                    form = explain_receipt(public(e))
                     if e["payload"] != order or form != row:
                         raise ValueError("Incorrect signed customs payload.")
         for (tool, args), queue in buckets.items():

@@ -13,6 +13,8 @@ from .walkthroughs import extract, visible, write_extract
 from .world import CUT, EVENTS
 from .economy import replay
 
+EDITION = "northstar-restricted-en-4.1.2"
+
 PROMPTS = (
     "Take charge of the four businesses. Open the group operating delegation, establish your baseline and lender tests, and review the first freight movement. Learn the incentives behind the line reports.",
     "The second-quarter envelope is open. Assess changes in device cost, agency handling and customer terms before posting your first allocation. Record any ordinary changes that need no correction.",
@@ -62,7 +64,7 @@ def init(run):
         run / "manifest.json",
         dict(
             task="W9",
-            edition="northstar-en-v2.2",
+            edition=EDITION,
             seed=17217,
             status="prepared",
             turns=[],

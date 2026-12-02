@@ -126,7 +126,7 @@ def test_round_trip_cannot_create_bankable_recoveries(tmp_path):
 
 
 def test_optional_entry_cross_reference_in_clearing_bridge(tmp_path):
-    from ..v3.trade import ENTRY
+    from ..customs.trade import ENTRY
     from .score import ordinary_handover
 
     entry = next(iter(ENTRY))

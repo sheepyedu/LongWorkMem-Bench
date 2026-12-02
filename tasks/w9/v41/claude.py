@@ -12,7 +12,7 @@ from tasks.s10.claude import CommandTransport, frozen_mcp
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
 from ..flow import save
-from ..run import image_id, verify_mount
+from ..sandbox import image_id, verify_mount
 from . import edition
 from .accept import validate_acceptance
 from .score import grade
@@ -24,7 +24,7 @@ PRIVATE = (
     "v4-private-verifier",
     "scoring_receipt_private",
     "private_evaluation_canary_41",
-    "tasks.w9.v4.reconcile",
+    "tasks.w9.clearing.reconcile",
 )
 CONTEXT = "Act as Northstar's group operating controller throughout nine consecutive desks. Use the office tools to inspect the current operating, customs, clearing and restricted-trust mandates. Execute the work in the office and retain working papers across desks. Report actual outcomes and unresolved items."
 

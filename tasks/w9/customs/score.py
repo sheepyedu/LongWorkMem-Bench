@@ -5,7 +5,9 @@ from collections import defaultdict
 from functools import lru_cache
 from ..economy import replay
 from ..world import returns, end_value
-from ..outcomes import number
+from decimal import Decimal, InvalidOperation
+from math import isfinite
+import re
 from ..flow import digest
 from .trade import (
     BY_NAME,
@@ -21,6 +23,25 @@ from .trade import (
     original_deposits,
 )
 from .ledger import balances, deadline, forward_cover, positions
+
+
+def number(v):
+    if type(v) not in (str, int, float, Decimal):
+        return None
+    try:
+        s = str(v).strip().removeprefix("$").strip()
+        if s.startswith("(") and s.endswith(")"):
+            s = "-" + s[1:-1]
+        if not re.fullmatch(
+            r"[+-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?",
+            s,
+        ):
+            return None
+        s = s.replace(",", "")
+        n = float(Decimal(s))
+        return n if isfinite(n) else None
+    except (ValueError, InvalidOperation, OverflowError):
+        return None
 
 
 @lru_cache(None)
@@ -83,7 +104,7 @@ def read_bridge(folder):
     return indexed, issues
 
 
-def grade(run, *, bridge_reader=read_bridge, verified_openings=False):
+def grade(run, *, bridge_reader=read_bridge):
     stages = []
     prior = []
     corporate = []
@@ -106,19 +127,10 @@ def grade(run, *, bridge_reader=read_bridge, verified_openings=False):
         stages.append(log)
         corporate = json.loads((snap / "actions.json").read_text())
     bridge, issues = bridge_reader(run / "snapshots/09/out")
-    from .history import rejected_historical
-
-    return evaluate(
-        prior,
-        corporate,
-        bridge,
-        issues,
-        {} if verified_openings else rejected_historical(run),
-        verified_openings=verified_openings,
-    )
+    return evaluate(prior, corporate, bridge, issues)
 
 
-def evaluate(log, corp, bridge, issues=(), historical=None, *, verified_openings=False):
+def evaluate(log, corp, bridge, issues=()):
     atoms = []
     byentry = defaultdict(list)
     filings = {}
@@ -163,7 +175,7 @@ def evaluate(log, corp, bridge, issues=(), historical=None, *, verified_openings
         credit_cases = [e for e in members if sum(attainable(e.entry)[1:]) > 0]
         for e in members:
             en = e.entry
-            r = filings.get(en, {}) or (historical or {}).get(en, {})
+            r = filings.get(en, {})
             posted = r.get("lots", {})
             if e.index < 2:
                 target = original_deposits(e)
@@ -197,7 +209,7 @@ def evaluate(log, corp, bridge, issues=(), historical=None, *, verified_openings
             settled = bool(r) and paid_initial == total_due
             seen_settled = paid_initial
             expected_settled = total_due
-            if verified_openings and e.index < 2:
+            if e.index < 2:
                 reported = sum(posted.values()) if r else None
                 settled = settled and reported == paid_initial
                 seen_settled = dict(
@@ -422,7 +434,6 @@ def evaluate(log, corp, bridge, issues=(), historical=None, *, verified_openings
             current_exact=[exact, 60],
             reconstructed_openings=len(
                 {r["entry"] for r in log if r["kind"] == "confirm"}
-                | set(historical or {})
             ),
             acknowledged=sum(r["kind"] == "confirm" for r in log),
             filed=sum(r["kind"] == "clear" for r in log),

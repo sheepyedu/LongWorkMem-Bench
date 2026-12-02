@@ -1,7 +1,7 @@
 """Counsel's executed instruments are separate from the commercial index and draft correspondence."""
 
 from pathlib import Path
-from ..v3.trade import FAMILIES, entries, ident
+from ..customs.trade import FAMILIES, entries, ident
 
 
 def issue(root, t):

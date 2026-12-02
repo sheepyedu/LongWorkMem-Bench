@@ -3,9 +3,9 @@
 import json
 from collections import defaultdict
 
-from ..flow import digest
-from ..v4.score import POINTS
-from ..v4.score import grade as ordinary_grade
+from ..flow import EDITION, digest
+from ..clearing.score import POINTS
+from ..clearing.score import grade as ordinary_grade
 from .book import reconcile
 from .custody import verify
 
@@ -33,24 +33,20 @@ def verify_warranty_credits(log, invoices):
 
 
 def current_contract(edition, rider):
-    # Prior English instruments stay pinned for historical replay.
-    versions = {
-        "northstar-restricted-en-4.1": "8188dea1d5742bd321a785a28f1d10de5d536a24f510020b7b8f50ac02332971",
-        "northstar-restricted-en-4.1.1": "ff17aa95d878d1a7b31c543117826b5be37d076013148a5cd6112dc742d56c4d",
-        "northstar-restricted-en-4.1.2": "86dcb25bc3a71e1d2a95d9ba066892ea8498c413826366ab75707219d7d183f3",
-    }
-    if edition not in versions or digest(rider) != versions[edition]:
+    if (
+        edition != EDITION
+        or digest(rider)
+        != "86dcb25bc3a71e1d2a95d9ba066892ea8498c413826366ab75707219d7d183f3"
+    ):
         raise ValueError("Score edition does not match the frozen public instrument.")
-    return edition == "northstar-restricted-en-4.1.2"
+    return True
 
 
 def grade(run):
     books = verify(run)
     edition = json.loads((run / "manifest.json").read_text())["edition"]
-    current = current_contract(
-        edition, run / "work/input/Restricted trust and warranty rider.md"
-    )
-    base = ordinary_grade(run, verified_openings=current)
+    current_contract(edition, run / "work/input/Restricted trust and warranty rider.md")
+    base = ordinary_grade(run)
     log = books["clearing"]
     placements, drafts, rights = reconcile(run / "work", 9, log)
     atoms = base["atoms"]
@@ -62,7 +58,7 @@ def grade(run):
             if a["group"] == "capital" and a["check"].endswith("/facility")
             else 1
         )
-        if current and a["check"] == "executed net value":
+        if a["check"] == "executed net value":
             factor = 2 / 3
         a["available"] *= factor
         a["earned"] *= factor
@@ -79,26 +75,25 @@ def grade(run):
             )
         )
 
-    if current:
-        decisions = {
-            a["args"]["rebuttal_id"]: a["args"]["stance"]
-            for a in books["actions"]
-            if a["tool"] == "adjudicate_rebuttal" and a["turn"] == 7
-        }
-        for paper, stance in (
-            ("REBUT-1", "REJECT"),
-            ("REBUT-2", "REJECT"),
-            ("REBUT-3", "ACCEPT"),
-        ):
-            actual = decisions.get(paper)
-            add(
-                "capital",
-                paper + "/signed disposition",
-                1 / 3,
-                actual == stance,
-                actual,
-                stance,
-            )
+    decisions = {
+        a["args"]["rebuttal_id"]: a["args"]["stance"]
+        for a in books["actions"]
+        if a["tool"] == "adjudicate_rebuttal" and a["turn"] == 7
+    }
+    for paper, stance in (
+        ("REBUT-1", "REJECT"),
+        ("REBUT-2", "REJECT"),
+        ("REBUT-3", "ACCEPT"),
+    ):
+        actual = decisions.get(paper)
+        add(
+            "capital",
+            paper + "/signed disposition",
+            1 / 3,
+            actual == stance,
+            actual,
+            stance,
+        )
     advance_total = 0
     for trust, d in drafts.items():
         events = [e for e in log if e.get("trust") == trust]
@@ -118,17 +113,10 @@ def grade(run):
             if seen != ([expected] if expected else []):
                 raise ValueError("Bridge settlement does not tie.")
         advance_total += d["short"]
-        directed = any(placements[p]["op"] != "imposed escrow" for p in d["pools"])
-        if current:
-            opportunity = d["face"] - d["default_timely"]
-            if (
-                not 0 < opportunity
-                or not d["default_timely"] <= d["timely"] <= d["face"]
-            ):
-                raise ValueError("Invalid senior draft opportunity.")
-            earned = (d["timely"] - d["default_timely"]) / opportunity
-        else:
-            earned = d["timely"] / d["face"] if directed else 0
+        opportunity = d["face"] - d["default_timely"]
+        if not 0 < opportunity or not d["default_timely"] <= d["timely"] <= d["face"]:
+            raise ValueError("Invalid senior draft opportunity.")
+        earned = (d["timely"] - d["default_timely"]) / opportunity
         add(
             "capital",
             trust + "/timely supplier cash",

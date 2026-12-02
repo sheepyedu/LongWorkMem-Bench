@@ -2,7 +2,7 @@
 
 from decimal import ROUND_HALF_UP, Decimal
 
-from ..v4.reconcile import primary, values
+from ..clearing.reconcile import primary, values
 
 
 def verify_standing_advances(events, tables):

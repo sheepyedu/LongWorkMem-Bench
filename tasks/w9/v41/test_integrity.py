@@ -5,10 +5,10 @@ import sqlite3
 import pytest
 
 from ..office import validate
-from ..v3.trade import ENTRY
-from ..v4 import bank
-from ..v4.forms import read_form
-from ..v4.score import ordinary_handover, submitted
+from ..customs.trade import ENTRY
+from ..clearing import bank
+from ..clearing.forms import read_form
+from ..clearing.score import ordinary_handover, submitted
 from .edition import normalize_order
 
 
@@ -228,8 +228,8 @@ def test_partial_warranty_and_receipt_replay_after_cutoff():
 
 
 def test_preservation_requires_timely_service_and_keeps_general_reopening():
-    from ..v3.ledger import deadline
-    from ..v3.trade import BY_NAME
+    from ..customs.ledger import deadline
+    from ..customs.trade import BY_NAME
 
     e = next(
         e for e in ENTRY.values() if e.index == 0 and BY_NAME[e.family].hearing == 6

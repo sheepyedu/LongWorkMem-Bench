@@ -2,7 +2,7 @@
 
 import json
 from collections import defaultdict
-from ..v3.trade import ident
+from ..customs.trade import ident
 from ..world import CUT
 from .contract import targets
 

@@ -103,9 +103,6 @@ def init(run):
         c.execute(
             "create table trade(seq integer primary key, receipt text unique, body text not null)"
         )
-    meta = json.loads((run / "manifest.json").read_text())
-    meta["edition"] = "northstar-tax-en-3.0"
-    flow.save(run / "manifest.json", meta)
 
 
 def rows(c):
@@ -324,7 +321,7 @@ def operate(run, t, name, args, *, capture=None, normalize_order=None):
         if normalize_order is None:
             items = json.loads(raw.decode("utf-8-sig"))
         else:
-            from ..v4.forms import read_form
+            from ..clearing.forms import read_form
 
             items = read_form(raw.decode("utf-8-sig"))
         if not isinstance(items, list) or len(items) > 512:

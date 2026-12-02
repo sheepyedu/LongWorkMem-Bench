@@ -9,7 +9,7 @@
 | [W6](w6/) | English industrial close. DeepSeek and Terra frozen trajectories, original grades and v1.3 / score/3 replay. |
 | [W7](w7/) | Dev10 [Claude Code pair](w7/dev10-cc/) · DeepSeek 78.830974, local Qwen 24.402272. [Terra / native Codex](w7/dev10-terra/) 24.001037. Full-archive reference 100. |
 | [W8](w8/) | Meridian customs desk 2.2. [Validation evidence](w8/validation.json) for five control policies and a 14-attendance native interface check. No model score has been recorded for this edition. |
-| [W9](w9/) | Northstar Holdings. [DeepSeek Flash on restricted trusts](w9/v41-flash-audit.md), [Terra on v4](w9/v4-audit.md), prior duty and operating reviews, and public replay bundles. |
+| [W9](w9/) | Northstar Holdings v4.1.2. Six replayable nine-desk reference runs, final acceptance and versioned links to the recorded Flash and Terra sessions. |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
 | [C3](c3/) | [v3.1.1 paired trial](c3/README.md) · Claude Code / DeepSeek 69.65 and Codex / GPT-6.1-terra 87.41 |

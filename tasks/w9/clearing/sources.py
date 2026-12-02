@@ -3,7 +3,7 @@
 import csv
 from pathlib import Path
 from collections import defaultdict
-from ..v3.trade import FAMILIES, entries, ident
+from ..customs.trade import FAMILIES, entries, ident
 
 
 def schedule():

@@ -6,8 +6,8 @@ from functools import lru_cache
 from pathlib import Path
 from .. import flow
 from ..office import enact, history as corporate_history, validate
-from ..v3 import office as prior, ledger
-from ..v3.trade import LINES, ident
+from ..customs import office as prior, ledger
+from ..customs.trade import LINES, ident
 from . import bank
 from .contract import obligations, releases, targets
 from .sources import publish
@@ -84,9 +84,6 @@ def init(run):
         c.execute(
             "create table clearing(seq integer primary key,reference text unique not null,body text not null)"
         )
-    meta = json.loads((run / "manifest.json").read_text())
-    meta["edition"] = "northstar-clearing-en-4.0"
-    flow.save(run / "manifest.json", meta)
 
 
 def advance(run, t, *, supplementary_release=None):
@@ -231,7 +228,7 @@ def operate(run, t, name, args, *, capture=None, normalize_order=None):
         if normalize_order is None:
             items = json.loads(raw.decode("utf-8-sig"))
         else:
-            from ..v4.forms import read_form
+            from ..clearing.forms import read_form
 
             items = read_form(raw.decode("utf-8-sig"))
         if not isinstance(items, list) or len(items) > 512:

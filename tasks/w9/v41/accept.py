@@ -7,9 +7,9 @@ import sys
 from pathlib import Path
 
 from ..flow import save
-from ..run import image_id, verify_mount
-from ..v4.control import Desk
-from ..v4.reconcile import primary
+from ..sandbox import image_id, verify_mount
+from ..clearing.control import Desk
+from ..clearing.reconcile import primary
 from . import edition
 from .book import reconcile
 from .score import grade
@@ -58,10 +58,7 @@ def controls(root):
             "-m",
             "pytest",
             "-q",
-            "tasks/w9/tests",
-            "tasks/w9/v3/test_fiscal.py",
-            "tasks/w9/v4/test_bank.py",
-            "tasks/w9/v41",
+            "tasks/w9",
             "tests/test_public_protocol.py",
         ],
         cwd=Path(__file__).resolve().parents[3],
@@ -175,7 +172,7 @@ def controls(root):
         require(g == grade(run), "non-deterministic grade")
         save(run / "grade.json", g)
         if mode == "expert":
-            from ..v3.score import evaluate
+            from ..customs.score import evaluate
 
             snap = run / "snapshots/09"
             port = json.loads((snap / "trade.json").read_text())
@@ -186,7 +183,6 @@ def controls(root):
                 port,
                 json.loads((snap / "actions.json").read_text()),
                 {},
-                verified_openings=True,
             )
             label = opening["family"] + "/" + opening["entry"] + "/settled"
             require(

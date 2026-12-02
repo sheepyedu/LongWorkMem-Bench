@@ -6,8 +6,8 @@ from pathlib import Path
 import json
 from ..flow import digest
 from ..world import end_value
-from ..v3 import score as previous
-from ..v3.trade import LINES
+from ..customs import score as previous
+from ..customs.trade import LINES
 from .forms import read_form
 from decimal import Decimal
 from .reconcile import account_book, bridge, due, primary, values
@@ -103,7 +103,7 @@ def number(v):
 
 def ordinary_handover(folder):
     """A forward row can include its customs entry as a cross-reference."""
-    from ..v3.trade import ENTRY
+    from ..customs.trade import ENTRY
 
     fields = ("paid_usd", "refunded_usd", "pending_usd", "fee_usd")
     byentry = {}
@@ -128,10 +128,8 @@ def ordinary_handover(folder):
     return byentry, [] if byentry else ["No ordinary duty handover found."]
 
 
-def grade(run, *, verified_openings=False):
-    base = previous.grade(
-        run, bridge_reader=ordinary_handover, verified_openings=verified_openings
-    )
+def grade(run):
+    base = previous.grade(run, bridge_reader=ordinary_handover)
     for release in sorted((run / "releases").glob("*.json")):
         for name, sha in json.loads(release.read_text()).items():
             if (

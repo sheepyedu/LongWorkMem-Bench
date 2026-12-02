@@ -1,5 +1,5 @@
 import json
-from ..v4.score import number, submitted
+from ..clearing.score import number, submitted
 
 
 def test_fc_crossref_and_partial_conflict(tmp_path):
@@ -138,8 +138,8 @@ def test_business_errors_identify_type_without_giving_a_parcel_or_amount():
 
 
 def test_extensionless_report_and_extraneous_binary(tmp_path):
-    from ..v3.trade import ENTRY
-    from ..v4.score import ordinary_handover, submitted
+    from ..customs.trade import ENTRY
+    from ..clearing.score import ordinary_handover, submitted
 
     key = next(iter(ENTRY))
     (tmp_path / "handover").write_text(
@@ -161,7 +161,7 @@ def test_actual_filing_handles_equivalent_amounts_and_reports_only_signed_histor
 ):
     from . import edition
     from .book import primary
-    from ..v3.trade import ENTRY, original_deposits
+    from ..customs.trade import ENTRY, original_deposits
 
     run = tmp_path / "bank"
     edition.init(run)
