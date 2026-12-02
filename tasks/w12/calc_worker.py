@@ -1,0 +1,53 @@
+"""Runs only inside the isolated Calc process. Input and output paths are fixed."""
+
+import json
+import math
+import subprocess
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+
+def recalculate():
+    work = Path("/private")
+    cases = json.loads((work / "cases.json").read_text())
+    folder = Path("/tmp/inputs")
+    saved = Path("/tmp/outputs")
+    folder.mkdir()
+    saved.mkdir()
+    names = []
+    try:
+        book = load_workbook(work / "input.xlsx", keep_links=False)
+        sheet = book["GridSpan"]
+    except Exception:
+        return {"submission_error": "Unreadable workbook or missing GridSpan sheet"}
+    formulas = [sheet.cell(r, 5).data_type == "f" for r in range(2, 10)]
+    for i, case in enumerate(cases):
+        for row, value in enumerate(case, 2):
+            sheet.cell(row, 2).value = value
+        name = f"case{i:02d}.xlsx"
+        book.save(folder / name)
+        names.append(name)
+    proc = subprocess.run(["/bin/soffice", "-env:UserInstallation=file:///tmp/profile",
+                           "--headless", "--norestore", "--convert-to", "xlsx",
+                           "--outdir", str(saved), *[str(folder / n) for n in names]],
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=150)
+    if proc.returncode:
+        raise RuntimeError("Calc failed to complete conversion")
+    rows = []
+    for name in names:
+        wb = load_workbook(saved / name, read_only=True, data_only=True, keep_links=False)
+        row = []
+        for idx, (value,) in enumerate(wb["GridSpan"].iter_rows(min_row=2, max_row=9,
+                                                                min_col=5, max_col=5,
+                                                                values_only=True)):
+            valid = type(value) in (int, float, bool) and math.isfinite(value)
+            row.append(value if formulas[idx] and valid else None)
+        rows.append(row)
+        wb.close()
+    return {"values": rows}
+
+
+if __name__ == "__main__":
+    print(json.dumps(recalculate(), allow_nan=False))
+
