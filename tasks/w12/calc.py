@@ -36,7 +36,7 @@ def grade(path, images, runtime, state_dir):
     values = answer["values"]
     if len(values) != 16 or any(len(row) != 8 for row in values):
         raise RuntimeError("Calc returned an incomplete scenario grid")
-    active=[len({v for v in col if v is not None})>1 for col in zip(*values)]
+    active=[len(set(col))>1 for col in zip(*values)]
     correct = [[active[j] and v is not None and math.isclose(v,target,abs_tol=.01,rel_tol=1e-8)
                 for j,(v,target) in enumerate(zip(row,expected(case)))] for row,case in zip(values,cases)]
     cells = sum(map(sum, correct))

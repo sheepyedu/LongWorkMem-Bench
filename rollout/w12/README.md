@@ -1,4 +1,9 @@
-# GridSpan v2 · fixed instance 17217/A
+# GridSpan archive
+
+The final edition is 2.2. The archive includes both dated model trajectories, their original and final scores, the final-edition public-input reference and independent replay instructions. [Open the final archive](final/README.md)
+
+## Earlier editions
+
 
 Edition 2.1 adds six one-sentence inquiries. The paired native trial earned 49.684 for DeepSeek and 12.275 for Terra after review. [Paired scores, workload and full trajectory review](edition-21/README.md)
 

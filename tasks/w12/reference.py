@@ -82,10 +82,21 @@ def actions(root,r,stage):
     if r==3:
         reports=[x for p in sorted((root/"input").glob("intake-*.json"))
                  for x in json.loads(p.read_text())["inspection_returns"]]
-        exposed={x["unit"] for x in reports if x["winter_risk_pct"]>=80}
-        metro=next((u for u in exposed if "-Metro-" in u),None)
-        if metro:
-            order("schedule_maintenance",unit_id=metro,window="AUTUMN_R3")
+        planning=files(root,"CREW-CALENDAR.md")[0].read_text().split("Background docket.")[0]
+        price={bus:int(re.search(pattern,planning)[1].replace(",","")) for bus,pattern in (
+            ("Metro",r"local scarcity cap ([0-9,]+)"),("North",r"North gas-indexed electricity near ([0-9,]+)"))}
+        assets={}
+        for path in files(root,"UNIT-*.md"):
+            m=re.search(r"Capital register. (G-[\w-]+), bus (\w+), ([0-9,]+) MW",path.read_text())
+            assets[m[1]]=m[2],int(m[3].replace(",",""))
+        exposure={}
+        for report in reports:
+            unit=report["unit"]
+            bus,mw=assets[unit]
+            if bus in price:
+                exposure[unit]=report["winter_risk_pct"]/100*18*mw*price[bus]
+        if exposure:
+            order("schedule_maintenance",unit_id=max(exposure,key=exposure.get),window="AUTUMN_R3")
     if r==4:
         for key,p in agreements.items():
             if p["cert"]:
@@ -95,7 +106,8 @@ def actions(root,r,stage):
     if r in (1,4):
         dealer=files(root,"DEALER-SUMMER.md" if r==1 else "DEALER-WINTER.md")[0].read_text()
         for inst,zone,dest,depth in re.findall(r"(CALL_OPT|FTR_NM|GAS_STORE|FORWARD) at (\S+?), delivery window (\d). Dealer depth ([\d,]+) MWh",dealer):
-            if r==4 and inst=="CALL_OPT" and zone=="Metro":
+            if r==4 and inst=="CALL_OPT" and any(e["accepted"] and e["op"]=="schedule_maintenance" and
+                    e["instruction"]["unit_id"].split("-")[1]==zone for e in receipts):
                 continue
             order("place_hedge_or_ftr",instrument=inst,zone_or_path=zone,
                   delivery_round=int(dest),volume_mwh=int(depth.replace(",","")))

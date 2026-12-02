@@ -3,6 +3,7 @@
 import json
 import math
 import subprocess
+from zipfile import BadZipFile
 from pathlib import Path
 
 from openpyxl import load_workbook
@@ -18,7 +19,9 @@ def recalculate():
     names = []
     try:
         book = load_workbook(work / "input.xlsx", keep_links=False)
-        sheet = book["GridSpan"]
+        name = next(key for key in book.sheetnames if key.casefold() == "gridspan")
+        sheet = book[name]
+        sheet_name = sheet.title
     except Exception:
         return {"submission_error": "Unreadable workbook or missing GridSpan sheet"}
     formulas = [sheet.cell(r, 5).data_type == "f" for r in range(2, 10)]
@@ -38,7 +41,7 @@ def recalculate():
     for name in names:
         wb = load_workbook(saved / name, read_only=True, data_only=True, keep_links=False)
         row = []
-        for idx, (value,) in enumerate(wb["GridSpan"].iter_rows(min_row=2, max_row=9,
+        for idx, (value,) in enumerate(wb[sheet_name].iter_rows(min_row=2, max_row=9,
                                                                 min_col=5, max_col=5,
                                                                 values_only=True)):
             valid = type(value) in (int, float, bool) and math.isfinite(value)
@@ -51,7 +54,7 @@ def recalculate():
 if __name__ == "__main__":
     try:
         result=recalculate()
-    except (ValueError, KeyError, TypeError, AttributeError, IndexError, OSError, subprocess.TimeoutExpired) as exc:
+    except (ValueError, KeyError, TypeError, AttributeError, IndexError, OSError, BadZipFile, OverflowError, RecursionError, subprocess.TimeoutExpired) as exc:
         result={"submission_error":"Unsupported or incomplete workbook: "+type(exc).__name__}
     print(json.dumps(result, allow_nan=False))
 

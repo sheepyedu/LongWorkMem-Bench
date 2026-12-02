@@ -19,7 +19,7 @@ from .public_replay import economic_anchors,run as public_run
 from .workbook import build
 
 TASK=Path(__file__).resolve().parent
-EDITION="gridspan-17217-A/2.1"
+EDITION="gridspan-17217-A/2.2"
 
 
 def digest(path):
@@ -116,6 +116,14 @@ def qualify(images,runtime,releases,inventory,dest):
     invalid=dest/"unreadable.xlsx"
     invalid.write_bytes(b"Not an OOXML file.")
     assert recalc(invalid,images,runtime,dest/"calc-state")["correct_cells"]==0
+    partial=dest/"partial.xlsx"
+    partial_book=Workbook()
+    partial_book.active.title="gridspan"
+    partial_book.active["E3"]="=IF(AND(B2<-15,B3>=6,B9=1),1,NA())"
+    partial_book.save(partial)
+    partial_cells=recalc(partial,images,runtime,dest/"calc-state")
+    from .workbook import expected,scenarios
+    assert partial_cells["correct_cells"]==sum(expected(case)[1] for case in scenarios())>0
     scores=evaluate(cells,releases,dest/"bounded-briefs.json")
     controls_ok(scores)
     anchors=economic_anchors(scores)
@@ -124,7 +132,7 @@ def qualify(images,runtime,releases,inventory,dest):
     assert abs(reference["profit"]-anchors[1])<.02
     report={"edition":EDITION,"source":fingerprint(TASK,True),"images":fingerprint(images),
             "release":fingerprint(releases),"crun":digest(runtime),"materials":measured,"isolation":probe,
-            "inquiry_exhibits":exhibits,"reference_calc":cells,"controls":scores,"profit_anchors":anchors,"public_reference":reference}
+            "inquiry_exhibits":exhibits,"reference_calc":cells,"partial_calc":partial_cells,"controls":scores,"profit_anchors":anchors,"public_reference":reference}
     verify(report,images,releases,runtime)
     (dest/"admission.json").write_text(json.dumps(report,indent=2)+"\n")
     return report

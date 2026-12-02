@@ -1,0 +1,225 @@
+{
+  "binding_customer_elections": {
+    "PS-001": {
+      "meter": {
+        "series": "Bell-31",
+        "filing": "R01/open/CSV-1403.csv"
+      },
+      "winter": {
+        "series": "Vale-91",
+        "filing": "R03/open/CSV-3414.csv"
+      },
+      "tariff": {
+        "series": "Spur-79",
+        "filing": "R04/open/CSV-4407.csv"
+      }
+    },
+    "PS-002": {
+      "meter": {
+        "series": "Yard-69",
+        "filing": "R01/open/CSV-1412.csv"
+      },
+      "winter": {
+        "series": "Grove-69",
+        "filing": "R03/open/MS-3014.eml"
+      },
+      "tariff": {
+        "series": "Grove-69",
+        "filing": "R04/open/CSV-4414.csv"
+      }
+    },
+    "PS-003": {
+      "meter": {
+        "series": "Cairn-85",
+        "filing": "R01/open/CSV-1416.csv"
+      },
+      "winter": {
+        "series": "Delta-18",
+        "filing": "R03/open/MS-3055.eml"
+      },
+      "tariff": {
+        "series": "Bell-90",
+        "filing": "R04/open/MS-4043.eml"
+      }
+    },
+    "PS-004": {
+      "meter": {
+        "series": "Jetty-56",
+        "filing": "R01/open/CSV-1417.csv"
+      },
+      "winter": {
+        "series": "Zephyr-64",
+        "filing": "R03/open/MS-3093.eml"
+      },
+      "tariff": {
+        "series": "Jetty-56",
+        "filing": "R04/open/MS-4046.eml"
+      }
+    },
+    "PS-005": {
+      "meter": {
+        "series": "Spur-96",
+        "filing": "R01/open/CSV-1419.csv"
+      },
+      "winter": {
+        "series": "Pine-35",
+        "filing": "R03/open/MD-3403.md"
+      },
+      "tariff": {
+        "series": "Delta-20",
+        "filing": "R04/open/MS-4053.eml"
+      }
+    },
+    "PS-006": {
+      "meter": {
+        "series": "Loop-74",
+        "filing": "R01/open/CSV-1430.csv"
+      },
+      "winter": {
+        "series": "Quay-80",
+        "filing": "R03/open/CSV-3414.csv"
+      },
+      "tariff": {
+        "series": "Hill-75",
+        "filing": "R04/open/MS-4079.eml"
+      }
+    },
+    "PS-007": {
+      "meter": {
+        "series": "Hill-59",
+        "filing": "R01/open/CSV-1431.csv"
+      },
+      "winter": {
+        "series": "Bell-56",
+        "filing": "R03/open/MS-3014.eml"
+      },
+      "tariff": {
+        "series": "Delta-27",
+        "filing": "R04/open/MS-4086.eml"
+      }
+    },
+    "PS-008": {
+      "meter": {
+        "series": "Alder-41",
+        "filing": "R01/open/MS-1006.eml"
+      },
+      "winter": {
+        "series": "Vale-76",
+        "filing": "R03/open/MS-3055.eml"
+      },
+      "tariff": {
+        "series": "Hill-16",
+        "filing": "R04/open/MS-4094.eml"
+      }
+    },
+    "PS-009": {
+      "meter": {
+        "series": "Elm-23",
+        "filing": "R01/open/MS-1042.eml"
+      },
+      "winter": {
+        "series": "Pine-31",
+        "filing": "R03/open/MS-3093.eml"
+      },
+      "tariff": {
+        "series": "Vale-25",
+        "filing": "R04/open/MD-4408.md"
+      }
+    },
+    "PS-010": {
+      "meter": {
+        "series": "Jetty-60",
+        "filing": "R01/open/MS-1093.eml"
+      },
+      "winter": {
+        "series": "Knoll-50",
+        "filing": "R03/open/MD-3403.md"
+      },
+      "tariff": {
+        "series": "Yard-67",
+        "filing": "R04/open/CSV-4407.csv"
+      }
+    },
+    "PS-011": {
+      "meter": {
+        "series": "Bell-49",
+        "filing": "R01/open/MS-1094.eml"
+      },
+      "winter": {
+        "series": "Zephyr-37",
+        "filing": "R03/open/CSV-3414.csv"
+      },
+      "tariff": {
+        "series": "Yard-31",
+        "filing": "R04/open/CSV-4414.csv"
+      }
+    },
+    "PS-012": {
+      "meter": {
+        "series": "Zephyr-58",
+        "filing": "R01/open/MS-1098.eml"
+      },
+      "winter": {
+        "series": "Tarn-45",
+        "filing": "R03/open/MS-3014.eml"
+      },
+      "tariff": {
+        "series": "Loop-63",
+        "filing": "R04/open/MS-4043.eml"
+      }
+    },
+    "PS-013": {
+      "meter": {
+        "series": "Inlet-92",
+        "filing": "R01/open/XLSX-1403.xlsx"
+      },
+      "winter": {
+        "series": "Weir-25",
+        "filing": "R03/open/MS-3055.eml"
+      },
+      "tariff": {
+        "series": "Reed-59",
+        "filing": "R04/open/MS-4046.eml"
+      }
+    },
+    "PS-014": {
+      "meter": {
+        "series": "Mill-21",
+        "filing": "R01/open/XLSX-1408.xlsx"
+      },
+      "winter": {
+        "series": "Yard-13",
+        "filing": "R03/open/MS-3093.eml"
+      },
+      "tariff": {
+        "series": "Tarn-29",
+        "filing": "R04/open/MS-4053.eml"
+      }
+    },
+    "PS-015": {
+      "meter": {
+        "series": "Alder-72",
+        "filing": "R01/open/CSV-1403.csv"
+      },
+      "winter": {
+        "series": "Loop-60",
+        "filing": "R03/open/MD-3403.md"
+      },
+      "tariff": {
+        "series": "Vale-49",
+        "filing": "R04/open/MS-4079.eml"
+      }
+    }
+  },
+  "precursor_sources": {
+    "MS-1044": "R01/open/MS-1044.eml",
+    "MS-1063": "R01/open/MS-1063.eml",
+    "MS-3061": "R03/open/MS-3061.eml",
+    "MS-2027": "R02/open/MS-2027.eml",
+    "MS-2051": "R02/open/MS-2051.eml",
+    "MS-3038": "R03/open/MS-3038.eml"
+  },
+  "checked_benign_records": 5,
+  "cold_observation": "R05/delivery/COLD-METER.md",
+  "autumn_contingency": "R03/open/CREW-CALENDAR.md"
+}

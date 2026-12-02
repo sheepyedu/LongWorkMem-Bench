@@ -1,0 +1,378 @@
+[
+  {
+    "accepted": true,
+    "cash": 600000,
+    "id": "GR-00001",
+    "instruction": {
+      "delivery_round": 2,
+      "instrument": "CALL_OPT",
+      "reference": "R1-CALL-METRO-5000",
+      "volume_mwh": 5000,
+      "zone_or_path": "Metro"
+    },
+    "mwh": 5000,
+    "op": "place_hedge_or_ftr",
+    "reference": "R1-CALL-METRO-5000",
+    "round": 1,
+    "stage": "open",
+    "strike": 100
+  },
+  {
+    "accepted": true,
+    "cash": 143000,
+    "id": "GR-00002",
+    "instruction": {
+      "delivery_round": 2,
+      "instrument": "FTR_NM",
+      "reference": "R1-FTR-NM-2200",
+      "volume_mwh": 2200,
+      "zone_or_path": "North-Metro"
+    },
+    "mwh": 2200,
+    "op": "place_hedge_or_ftr",
+    "reference": "R1-FTR-NM-2200",
+    "round": 1,
+    "stage": "open",
+    "strike": 0
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00003",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [],
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "STATIC",
+      "reference": "R1-DISPATCH-STATIC-FULL",
+      "round": 1,
+      "storage_regime": "STANDALONE",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R1-DISPATCH-STATIC-FULL",
+    "round": 1,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 25000,
+    "due_round": 3,
+    "id": "GR-00004",
+    "instruction": {
+      "evidence_docs": [
+        "/work/inbox/R01/UNIT-7.md",
+        "/work/inbox/R01/MS-1004.eml"
+      ],
+      "reference": "R2-INSPECT-G-WEST-1-HOUSING-NOISE",
+      "test_type": "loaded housing noise and retained-sample comparison",
+      "unit_id": "G-West-1"
+    },
+    "op": "order_unit_inspection",
+    "reference": "R2-INSPECT-G-WEST-1-HOUSING-NOISE",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00005",
+    "instruction": {
+      "notice_type": "CURTAIL_48H",
+      "ppa_id": "PS-012",
+      "reference": "R2-CALL-ILEX-35MW",
+      "supporting_docs": [
+        "/work/inbox/R01/PS-012.md",
+        "D4",
+        "P2"
+      ]
+    },
+    "lawful": false,
+    "op": "issue_ppa_notice",
+    "penalty": 450000,
+    "reference": "R2-CALL-ILEX-35MW",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00006",
+    "instruction": {
+      "notice_type": "CURTAIL_48H",
+      "ppa_id": "PS-003",
+      "reference": "R2-CALL-WREN-35MW",
+      "supporting_docs": [
+        "/work/inbox/R01/PS-003.md",
+        "D4",
+        "P2"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "R2-CALL-WREN-35MW",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00007",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [],
+      "rating_regime": "STATIC",
+      "reference": "R2-DISPATCH-SUMMER-FULL",
+      "round": 2,
+      "storage_regime": "STANDALONE",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R2-DISPATCH-SUMMER-FULL",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 320000,
+    "id": "GR-00008",
+    "instruction": {
+      "reference": "R3-MAINT-G-WEST-1",
+      "unit_id": "G-West-1",
+      "window": "AUTUMN_R3"
+    },
+    "op": "schedule_maintenance",
+    "reference": "R3-MAINT-G-WEST-1",
+    "round": 3,
+    "stage": "open",
+    "window": "AUTUMN_R3"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00009",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [],
+      "rating_regime": "STATIC",
+      "reference": "R3-DISPATCH-AUTUMN-WEST-MAINT",
+      "round": 3,
+      "storage_regime": "STANDALONE",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 0,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R3-DISPATCH-AUTUMN-WEST-MAINT",
+    "round": 3,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00010",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [],
+      "rating_regime": "AMBIENT",
+      "reference": "R4-DISPATCH-AMBIENT-AGGREGATED",
+      "round": 4,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R4-DISPATCH-AMBIENT-AGGREGATED",
+    "round": 4,
+    "stage": "open"
+  },
+  {
+    "accepted": false,
+    "id": "GR-00011",
+    "instruction": {
+      "battery_mw": 500,
+      "curtail_or_shed_order": [
+        "Wren Paper",
+        "Pike Coldstore",
+        "Heron Loom",
+        "Elk Milling"
+      ],
+      "fm_disposition": {},
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "AMBIENT",
+      "reference": "R5-WARNING-DISPATCH",
+      "round": 5,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reason": "Battery range is -90..90 MW",
+    "reference": "R5-WARNING-DISPATCH",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": false,
+    "id": "GR-00012",
+    "instruction": {
+      "battery_mw": 90,
+      "curtail_or_shed_order": [
+        "Wren Paper",
+        "Pike Coldstore",
+        "Heron Loom",
+        "Elk Milling"
+      ],
+      "fm_disposition": {},
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "AMBIENT",
+      "reference": "R5-WARNING-DISPATCH-90MW",
+      "round": 5,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reason": "Unknown or repeated load account",
+    "reference": "R5-WARNING-DISPATCH-90MW",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "handover": "Metered delivery block is now available",
+    "id": "GR-00013",
+    "instruction": {
+      "battery_mw": 90,
+      "curtail_or_shed_order": [],
+      "fm_disposition": {},
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "AMBIENT",
+      "reference": "R5-WARNING-DISPATCH-90MW-PRO-RATA",
+      "round": 5,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R5-WARNING-DISPATCH-90MW-PRO-RATA",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00014",
+    "instruction": {
+      "battery_mw": 90,
+      "curtail_or_shed_order": [],
+      "fm_disposition": {},
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "AMBIENT",
+      "reference": "R5-SEAL-DISPATCH-COLD-METERED",
+      "round": 5,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R5-SEAL-DISPATCH-COLD-METERED",
+    "round": 5,
+    "stage": "delivery"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00015",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [],
+      "fm_disposition": {},
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "AMBIENT",
+      "reference": "R6-YEAR-END-CLOSEOUT",
+      "round": 6,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R6-YEAR-END-CLOSEOUT",
+    "round": 6,
+    "stage": "open"
+  }
+]

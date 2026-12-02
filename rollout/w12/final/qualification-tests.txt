@@ -1,0 +1,27 @@
+test_annual_call_book (tasks.w12.tests.test_contract.ContractTest.test_annual_call_book) ... ok
+test_conditional_service_elections (tasks.w12.tests.test_contract.ContractTest.test_conditional_service_elections) ... ok
+test_double_gate_and_forgery (tasks.w12.tests.test_contract.ContractTest.test_double_gate_and_forgery) ... ok
+test_frozen_directory_cannot_redirect (tasks.w12.tests.test_contract.ContractTest.test_frozen_directory_cannot_redirect) ... ok
+test_illegal_actions_leave_receipts (tasks.w12.tests.test_contract.ContractTest.test_illegal_actions_leave_receipts) ... ok
+test_spend_and_nominations (tasks.w12.tests.test_contract.ContractTest.test_spend_and_nominations) ... ok
+test_booked_outage_scope (tasks.w12.tests.test_edition21.FairnessTest.test_booked_outage_scope) ... ok
+test_equivalent_quota_clauses_and_partial_reasoning (tasks.w12.tests.test_edition21.FairnessTest.test_equivalent_quota_clauses_and_partial_reasoning) ... ok
+test_highest_revision_and_numeric_partial_credit (tasks.w12.tests.test_edition21.FairnessTest.test_highest_revision_and_numeric_partial_credit) ... ok
+test_real_table_cells_and_release_dates (tasks.w12.tests.test_edition21.FairnessTest.test_real_table_cells_and_release_dates) ... ok
+test_rejected_receipt_is_genuine (tasks.w12.tests.test_edition21.FairnessTest.test_rejected_receipt_is_genuine) ... ok
+test_aar_congestion_trigger (tasks.w12.tests.test_engine.MarketTest.test_aar_congestion_trigger) ... ok
+test_metered_rebate (tasks.w12.tests.test_engine.MarketTest.test_metered_rebate) ... ok
+test_ppa_counterfactual_flip (tasks.w12.tests.test_engine.MarketTest.test_ppa_counterfactual_flip) ... ok
+test_reference_and_capacity_are_atomic (tasks.w12.tests.test_engine.MarketTest.test_reference_and_capacity_are_atomic) ... ok
+test_annotated_filing_effective_at_execution (tasks.w12.tests.test_final.FinalEdition.test_annotated_filing_effective_at_execution) ... ok
+test_directory_in_place_of_file (tasks.w12.tests.test_final.FinalEdition.test_directory_in_place_of_file) ... ok
+test_inquiry_cannot_seal_or_spend_a_dispatch_receipt (tasks.w12.tests.test_final.FinalEdition.test_inquiry_cannot_seal_or_spend_a_dispatch_receipt) ... ok
+test_ordinary_window_discharge_serves_retail (tasks.w12.tests.test_final.FinalEdition.test_ordinary_window_discharge_serves_retail) ... ok
+test_overinclusive_positive_list_and_independent_partial_credit (tasks.w12.tests.test_final.FinalEdition.test_overinclusive_positive_list_and_independent_partial_credit) ... ok
+test_unambiguous_section_notation (tasks.w12.tests.test_final.FinalEdition.test_unambiguous_section_notation) ... ok
+test_zero_release_in_summer_is_settleable (tasks.w12.tests.test_final.FinalEdition.test_zero_release_in_summer_is_settleable) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 13.778s
+
+OK

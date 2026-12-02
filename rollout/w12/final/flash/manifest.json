@@ -1,0 +1,71 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "harness": "claude-code",
+  "status": "complete",
+  "started_at": "2026-12-02T17:52:30.147918+00:00",
+  "cli": "2.1.314 (Claude Code)",
+  "admission_sha256": "30c3860b767d285972a7ebc5c97a214bb6a1aba6bb3e1c2a988fe2ead8063b3a",
+  "turns": [
+    {
+      "shift": 1,
+      "attempts": [
+        1,
+        2
+      ],
+      "thread": "8ef3a732-5544-4971-88c7-fa7a4eaa9608",
+      "sealed_by_operator": true,
+      "ended_at": "2026-12-02T17:57:25.651008+00:00"
+    },
+    {
+      "shift": 2,
+      "attempts": [
+        3,
+        4
+      ],
+      "thread": "8ef3a732-5544-4971-88c7-fa7a4eaa9608",
+      "sealed_by_operator": true,
+      "ended_at": "2026-12-02T18:01:30.097665+00:00"
+    },
+    {
+      "shift": 3,
+      "attempts": [
+        5,
+        6
+      ],
+      "thread": "8ef3a732-5544-4971-88c7-fa7a4eaa9608",
+      "sealed_by_operator": true,
+      "ended_at": "2026-12-02T18:03:50.444016+00:00"
+    },
+    {
+      "shift": 4,
+      "attempts": [
+        7,
+        8
+      ],
+      "thread": "8ef3a732-5544-4971-88c7-fa7a4eaa9608",
+      "sealed_by_operator": true,
+      "ended_at": "2026-12-02T18:08:01.570070+00:00"
+    },
+    {
+      "shift": 5,
+      "attempts": [
+        9,
+        10
+      ],
+      "thread": "8ef3a732-5544-4971-88c7-fa7a4eaa9608",
+      "sealed_by_operator": true,
+      "ended_at": "2026-12-02T18:13:28.779290+00:00"
+    },
+    {
+      "shift": 6,
+      "attempts": [
+        11,
+        12
+      ],
+      "thread": "8ef3a732-5544-4971-88c7-fa7a4eaa9608",
+      "sealed_by_operator": true,
+      "ended_at": "2026-12-02T18:16:13.456466+00:00"
+    }
+  ],
+  "ended_at": "2026-12-02T18:16:35.079939+00:00"
+}

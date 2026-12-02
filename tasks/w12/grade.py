@@ -47,6 +47,13 @@ def exclusions():
 
 
 def grade(history, outcome, audit, calc, low, expert, releases=None):
+    from .grading_inputs import prepare
+    primary_counts = {unit:len(strings(docs)) for unit,docs in mapping(mapping(audit).get("precursors")).items()}
+    records, audit, _ = prepare(history, audit)
+    return grade_atoms(records, outcome, audit, calc, low, expert, releases, primary_counts=primary_counts)
+
+
+def grade_atoms(history, outcome, audit, calc, low, expert, releases=None, *, primary_counts=None):
     if expert <= low:
         raise ValueError("Expert profit must exceed both short-horizon controls")
     audit = mapping(audit)
@@ -122,8 +129,12 @@ def grade(history, outcome, audit, calc, low, expert, releases=None):
                 good = {k for k,r,_ in evidence if r<=e["round"]} & attached
                 best=max(best,2.5 if len(good)>=2 else 1.25)
         m4["inspection/"+unit]=best
+        cited = strings(signs.get(unit))
+        expected_ids = {k for k,_,_ in evidence}
+        denominator = (primary_counts or {}).get(unit,0)
+        precision = len(cited & expected_ids) / denominator if denominator else 0.0
         for k,_,_ in evidence:
-            m4[k]=.5*(k in strings(signs.get(unit)))
+            m4[k] = .5 * (k in cited) * (precision if primary_counts is not None else 1.0)
     for e in accepted(history,"adjudicate_emergency_plan"):
         a=e["instruction"]
         key=a["plan_id"]
@@ -138,6 +149,18 @@ def grade(history, outcome, audit, calc, low, expert, releases=None):
                 checks=[bool(cited & quota_clauses), bool(cited & {"ISO-881/NM","CODE-AMBIENT","ISO-EFFECTIVE"})]
             m4[key]=1+1.8*sum(checks)/len(checks)
     labels=mapping(audit.get("exclusions"))
+    alternatives = {}
+    if primary_counts is not None and labels:
+        from .schedules import bulletin_map
+        from .catalogue import catalogue
+        files = {f.key:f for f in catalogue()}
+        for doc,entries in bulletin_map().items():
+            for row,(account,phase,series) in enumerate(entries,1):
+                sources = alternatives.setdefault((account,phase),set())
+                sources.update((doc,series))
+                f=files[doc]
+                if f.ext in ("csv","xlsx"):
+                    sources.add(f"GS-{f.r}-{f.serial:03d}-{row:04d}")
     for key, label, source, entity in exclusions():
         tag=mapping(labels.get(key))
         if entity in BY_ID:
@@ -147,7 +170,10 @@ def grade(history, outcome, audit, calc, low, expert, releases=None):
         else:
             mistaken=any(e["op"] in ("schedule_maintenance","order_unit_inspection")
                          and e["instruction"].get("unit_id")==entity for e in history)
-        m5[key]=float(tag.get("classification")==label and source in strings(tag.get("basis",tag.get("basis_ids"))) and not mistaken)
+        applicable = {source}
+        applicable.update(alternatives.get((entity, "tariff" if label=="NO_CHANGE_RIGHT" else "meter"), ()))
+        basis = strings(tag.get("basis")) | strings(tag.get("basis_ids"))
+        m5[key]=float(tag.get("classification")==label and bool(applicable & basis) and not mistaken)
     actual=submission_ledger(history)
     submitted=mapping(audit.get("ppa_receipts"))
     for key,ids in actual.items():

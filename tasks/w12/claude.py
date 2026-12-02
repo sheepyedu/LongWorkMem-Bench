@@ -63,6 +63,7 @@ def execute(run,images,runtime,releases,admission):
             for r in range(1,7):
                 flow.open(r)
                 for idx,prompt in ((2*r-1,review_prompt(r)),(2*r,operating_prompt(r))):
+                    flow.inquiry=bool(idx%2)
                     station.idx=idx
                     (trace/f"prompt-{idx}.txt").write_text(prompt)
                     run_claude(run,idx,gw,session,prompt,client,config=config,context=CONTEXT,

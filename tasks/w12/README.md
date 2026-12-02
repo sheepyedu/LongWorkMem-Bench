@@ -1,6 +1,6 @@
 # W12 · GridSpan Multi-Season Power Dispatch, PPA & Regulatory Shock Desk
 
-Edition 2.1 gives one operator twelve native messages over six seasonal windows over a four-zone electricity portfolio. The operator has a persistent shell, three hearing channels per window, a constrained inspection crew and seven business services. Production instructions, contracts and receipts are in English. Run modules from the repository root.
+Edition 2.2 is the archived task. One operator receives twelve messages and runs a four-zone electricity portfolio through six seasonal windows. [Final evidence and replay](../../rollout/w12/final/README.md) The operator has a persistent shell, three hearing channels per window, a constrained inspection crew and seven business services. Production instructions, contracts and receipts are in English. Run modules from the repository root.
 
 | Window | New files | Irreversible operating decision |
 |---|---:|---|
@@ -63,18 +63,14 @@ Use a new path for each build, qualification and run. The harness requires the n
 
 A documented withholding on an uncertified otherwise eligible account earns 0.75. Fabricated action evidence costs two points per occurrence up to six. Locality qualification checks strict three-edit counterfactuals separately from the policy that executes a poison plan and breaches the underlying obligations. The public-only reference reads the accumulating files inside an independent participant namespace.
 
-## Edition 2.1 scoring and handover
+## Final grading and replay
 
-Both clients receive the same six single-sentence inquiries, enclosures and operating prompts. The host supplies the commercial and procedural terms without scoring weights. For Claude Code use the native executable on PATH with the host-only Ark API key, for Codex use the authorized Responses credential. The original edition and exact replay environment remain available at commit 620e32d.
+Both native entry points, the controls and the public-only operator use the same 2.2 scorer. Every scenario modifies the same ten inputs. Each numerically correct dynamic cell earns 1/32 of a point. Calc accepts the worksheet name with Excel's case-insensitive semantics. An error in another scenario leaves valid responses eligible. A static constant column earns zero.
 
-A released row identifier or previously issued receipt can support an instruction. The grader checks existence at posting time. For a rejected motion the ruling earns partial credit and the applicable conflict clauses earn the remaining credit. Both customers with a lawful call rider can evidence the shared annual ceiling. The two halves of directional replacement coverage measure an executed strip and coverage at the still-exposed bus. Closing receipts follow the actual actions taken. A zone reconciliation can earn credit independently of the other 23 values. The accepted exclusion evidence key is `basis` or `basis_ids`. Full paths and file extensions are accepted for document references. A booked unit's zero in R3 acknowledges its protected 18-hour crew visit.
+References can be dated filenames, released posting IDs or prior receipt IDs. The closing ledger can also identify a posting by its unique caller reference. A clause ID within an explanation is accepted. Pair every notice with its own account. Selecting ELECT or putting a customer on an interruption list does not send a notice. Write all fifteen keys in the closing PPA ledger, with empty lists for accounts with no notices.
 
-[Paired trial and release evidence](../../rollout/w12/edition-21/)
+In M4 the six primary crew findings share three points. Within each affected unit, multiply 0.5 per correct distinct finding by the fraction of its submitted positive findings that are correct. Additional background belongs in the notes. Simultaneously declaring a record benign and positive invalidates that classification. M5 accepts the applicable contract clause, or the matching operative registry filing, series or registry-row ID. An unrelated filing for the same customer supplies no evidence. M6 evaluates the actual orders even when they were economically poor.
 
-The paired 2.1 release publishes both the pre-trial contract and the reviewed score. Run the host command below after either native harness finishes. It verifies the original receipt settlement and score before applying the published evidence rules. The paired audit additionally reruns LibreOffice in isolation. An operator reference can identify a unique receipt. An explanation may accompany a dated document or clause ID. An equipment mail simultaneously listed as a precursor and explicitly classified as benign has no settled classification in the closing audit. All changes are visible for each run.
+The office rejects accidental seals during a settlement inquiry. R3 planning exposes indicative winter costs before the irreversible maintenance booking. R4 opens executable winter quotes. SOC, financial hedge payments, bilateral replacement nominations and physical interruptions have separate consequences. Market-close files report ending SOC. Battery delivery serves load and earns retail receipts in the final 18 hours of each operating interval.
 
-```sh
-python -m tasks.w12_review RUN QUALIFICATION/admission.json RELEASES
-```
-
-Claude Code can save oversized shell displays on its client side. The same participant files can be read with smaller shell queries or summarized with a script under /work. A funded call option pays cash against its strike; send each physical curtailment notification through the notice service.
+The full public intake, both previous native trajectories and frozen submissions, the final public reference, and the replay command are in the [final archive](../../rollout/w12/final/README.md). Edition 2.1 results remain available in the [dated trial review](../../rollout/w12/edition-21/README.md).
