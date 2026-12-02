@@ -30,6 +30,6 @@ test_partial_cash_and_actual_remediation (test_outcomes.Outcomes.test_partial_ca
 test_standalone_key_shape_and_encrypted_token_substring (test_review.TraceScreen.test_standalone_key_shape_and_encrypted_token_substring) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 8.962s
+Ran 30 tests in 8.527s
 
 OK
