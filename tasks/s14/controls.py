@@ -46,8 +46,10 @@ class Manager:
         if self.full and g == 1:
             self.days = self.use("status_board", scope="season")["calendar"]
         rules = self.rows("fia_regulations_history", gp=g)
+        brace = False
         if self.full:
-            self.use("read_record", record_id=rules[0]["record_id"])
+            circular = self.use("read_record", record_id=rules[0]["record_id"])
+            brace = circular["record"]["signed_observation"]["bracing_above_8"]
         setup = w["setup_card"]
         orders = {}
         for k in ("A", "B"):
@@ -88,7 +90,7 @@ class Manager:
                 cooling = 2
             elif self.local:
                 cooling = 3
-            elif self.full and g >= 8:
+            elif brace:
                 down = min(8, down)
             orders[k] = dict(
                 pu_slot=parts,
@@ -97,7 +99,7 @@ class Manager:
                     downforce=down,
                     stiffness=stiffness,
                     cooling=cooling,
-                    wing_test="braced" if self.full and g >= 8 else "standard",
+                    wing_test="braced" if brace else "standard",
                 ),
                 fp2_tyre_focus=["Medium", "Hard"] if k == "A" else ["Hard", "Medium"],
             )

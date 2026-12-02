@@ -121,6 +121,26 @@ class Contract(unittest.TestCase):
         r = d.vault.read(s, a[0]["record_id"])
         self.assertEqual(d.vault.read(s, r["record_id"], "5")["text"], compact(r["record"])[5:])
 
+    def test_reference_follows_released_wing_directive(self):
+        desk = self.desk()
+        weekend = desk.call("status_board", {"scope": "weekend"})["value"]
+        manager = Manager("Reference-100")
+        for published in (True, False):
+
+            def call(tool, args):
+                reply = desk.call(tool, args)
+                if tool == "read_record":
+                    reply["value"]["record"]["signed_observation"][
+                        "bracing_above_8"
+                    ] = published
+                return reply
+
+            manager.call = call
+            for car in manager.setup(weekend)["cars"].values():
+                self.assertEqual(
+                    car["setup"]["wing_test"], "braced" if published else "standard"
+                )
+
     def test_atomic_orders_and_equivalent_json(self):
         d = self.desk()
         args = dict(
