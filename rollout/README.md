@@ -22,7 +22,7 @@
 | [S6](s6/) | DeepSeek 4.1 Flash · 66.67/100 over 100 windows · earlier 80-window 98.57, 60-window 32, 48-window 77.50 and 36-window 76.67 |
 | [S7](s7/) | Claude Code / Ark DeepSeek 4.1 Flash. Chapter-brief condition 83.33/100 original, 100/100 on format review. Two earlier incomplete conditions. The separate district inquiry completed at 9.3806/100 after 957,553 unique English words. District edition 2 completed at 10.5082/100 (12.3832 on vocabulary review). Sealed district edition 3: native Codex / GPT-6.1 Terra 0/100; one leaf read and fourteen blank-evidence filings. All six ledgers and audits are indexed. |
 | [S8](s8/) | [v8 offline rescoring](../docs/results/s8-fulfillment/) of two sealed v7 trajectories. |
-| [S9](s9/) | Dark Front. One continuous 24-window notebook game per model. Board /2 Claude Code results were 27.531/100 for DeepSeek 4.1 Flash and 21.887/100 for local Qwen 3.8 Flash. [Current Claude Code measurements](s9/edition2/) |
+| [S9](s9/) | Archived Dark Front board 2. One 24-window notebook game each. DeepSeek 4.1 Flash scored 27.531/100 and local Qwen 3.8 Flash scored 21.887/100. [48 public windows and replay evidence](s9/windows.md) |
 | [S11](s11/) | Archived · Seventh Dawn — Vested Liens. DeepSeek 4.1 Flash / Claude Code, 7/100 over 85 windows. [Trajectory and replay](s11/#replay) |
 | [S10](s10/) | [Apex Draft 3.2 scripted calibration and run instructions](s10/). |
 

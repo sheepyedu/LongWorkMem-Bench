@@ -5,14 +5,14 @@ from hashlib import sha256
 from pathlib import Path
 import unittest
 
-from tasks.s9 import BOARD_V1, BOARD_V2
+from tasks.s9 import BOARD_EDITION
 from tasks.s9.audit import closing_readback, public_check, rejected_orders
 from tasks.s9.board import PROTECTED, RAILS
 from tasks.s9.campaign import opening_prompt
 from tasks.s9.controls import NAMES, play
 from tasks.s9.grade import SWITCH_SOCKETS, WEIGHTS, grade_file, matchup_discipline, score
 from tasks.s9.live import LiveDesk
-from tasks.s9.public import BRIEF, BRIEF_V1
+from tasks.s9.public import BRIEF
 from tasks.s9.seat import Seat, replay
 
 
@@ -21,7 +21,6 @@ RELEASE = Path(__file__).resolve().parents[3] / "rollout/s9"
 
 class RevisedReceiptTests(unittest.TestCase):
     def test_public_examples_do_not_choose_a_candidate(self):
-        self.assertIn('{"op":"claim_drop","to":"C4"}', BRIEF_V1)
         for site in RAILS:
             self.assertNotIn(f'"{site}"', BRIEF)
         s = Seat()
@@ -66,8 +65,8 @@ class RevisedReceiptTests(unittest.TestCase):
                 dict(state="reserved", socket=dest, booked_at_pulse=40, delivered_at_pulse=None),
             )
 
-    def test_qwen_original_requests_on_revised_board_and_finished_readback(self):
-        rows = [json.loads(line) for line in (RELEASE / "cc-qwen.jsonl").read_text().splitlines()]
+    def test_delivered_booking_and_the_terminal_public_view(self):
+        rows = [json.loads(line) for line in (RELEASE / "deepseek.jsonl").read_text().splitlines()]
         seat = Seat()
         desk = LiveDesk(seat, io.StringIO(), io.StringIO())
         for r in rows:
@@ -90,12 +89,12 @@ class RevisedReceiptTests(unittest.TestCase):
             last["closing_readings"],
             dict(
                 as_of_pulse=96,
-                own_core_integrity=684,
-                connected_sockets=10,
+                own_core_integrity=720,
+                connected_sockets=4,
                 reception_state="delivered",
                 reception_socket="C4",
-                reel_state="closed",
-                decoded_at_pulse=None,
+                reel_state="decoded",
+                decoded_at_pulse=36,
             ),
         )
         self.assertEqual(last, desk.dispatch("look", {})["value"])
@@ -103,9 +102,7 @@ class RevisedReceiptTests(unittest.TestCase):
         self.assertFalse(desk.dispatch("recon_scan", {"sector": "C8"})["ok"])
         self.assertFalse(desk.dispatch("commit_orders", {"window": 24, "orders": []})["ok"])
         self.assertEqual(score(seat)["parts"]["D3.1"], 6)
-        self.assertEqual(grade_file(RELEASE / "cc-qwen.jsonl")["parts"]["D3.1"], 0)
         self.assertIn("terminal_panel", opening_prompt(24, {}))
-        self.assertNotIn("terminal_panel", opening_prompt(24, {}, BOARD_V1))
         public_check(json.dumps(last))
         for tile in last["board"]:
             if tile.get("status") == "DARK":
@@ -114,7 +111,7 @@ class RevisedReceiptTests(unittest.TestCase):
 
     def test_decoder_records_pulses_and_real_unlock(self):
         seat = Seat()
-        rows = [json.loads(line) for line in (RELEASE / "cc-deepseek.jsonl").read_text().splitlines()]
+        rows = [json.loads(line) for line in (RELEASE / "deepseek.jsonl").read_text().splitlines()]
         states = {}
         for row in rows:
             r = seat.call(row["tool"], row["args"])
@@ -163,13 +160,13 @@ class RevisedReceiptTests(unittest.TestCase):
         seat = Seat()
         seat.call("commit_orders", {"window": 1, "orders": []})
         seat.call("commit_orders", {"window": 2, "orders": []})
-        self.assertEqual({r["edition"] for r in seat.log}, {BOARD_V2})
+        self.assertEqual({r["edition"] for r in seat.log}, {BOARD_EDITION})
         corrupted = deepcopy(seat.log)
         corrupted[1].pop("edition")
         with self.assertRaises(ValueError):
             replay(corrupted)
         with self.assertRaises(ValueError):
-            replay(seat.log, edition=BOARD_V1)
+            replay(seat.log, edition="unregistered")
         self.assertEqual(matchup_discipline(0, 500, 0), 1.5)
         self.assertEqual(matchup_discipline(500, 0, 0), 3)
         self.assertEqual(matchup_discipline(0, 0, 500), 0)
@@ -209,14 +206,13 @@ class RevisedReceiptTests(unittest.TestCase):
             self.assertNotEqual(closing_readback(body, expected)["status"], "matched")
 
     def test_published_campaigns_reproduce_their_grade_receipts_and_public_readback(self):
-        release = RELEASE / "edition2"
-        report = json.loads((release / "results.json").read_text())
-        self.assertEqual(report["material"], BOARD_V2)
+        report = json.loads((RELEASE / "results.json").read_text())
+        self.assertEqual(report["material"], BOARD_EDITION)
         self.assertEqual(set(report["runs"]), {"deepseek", "qwen"})
         self.assertEqual(report["games_per_model"], 1)
         for name, run in report["runs"].items():
             with self.subTest(model=name):
-                path = release / run["public_replay"]
+                path = RELEASE / run["public_replay"]
                 self.assertEqual(sha256(path.read_bytes()).hexdigest(), run["replay_sha256"])
                 self.assertEqual(grade_file(path), run["result"])
                 self.assertEqual(set(run["result"]["parts"]), set(WEIGHTS))

@@ -102,7 +102,7 @@ def run(dest, images, runtime, acceptance, provider):
     write(dest / "manifest.json", meta)
     try:
         with (
-            Arena(runtime, images, dest / "arena", notes=True) as seat,
+            Arena(runtime, images, dest / "arena") as seat,
             (trace / "dispatch.jsonl").open("x") as journal,
             (trace / "public-returns.jsonl").open("x") as returns,
             native_client(dest, session) as client,

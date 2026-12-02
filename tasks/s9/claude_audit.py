@@ -7,15 +7,14 @@ from itertools import groupby
 import json
 from pathlib import Path
 
-from tasks.protocol import S9_CONDITION, S9_SCORERS
+from tasks.protocol import S9_CONDITION, S9_MATERIAL, S9_SCORING
 from tasks.s4.audit import content
 from tasks.s4.records import read_lines, write
 from .audit import access_matrix, closing_readback, rejected_orders, verified_openings
-from .campaign import COMPACT_AT, INSTRUCTIONS, retry_prompt
+from .campaign import COMPACT_AT, retry_prompt
 from .claude import CATALOG, CONTEXT, LOCAL_URL, MODELS, URL, check_wire
 from .grade import score
-from . import BOARD_V1, BOARD_V2
-from .public import BRIEF_V1, TOOLS
+from .public import TOOLS
 from .seat import Seat, digest, replay
 
 
@@ -94,8 +93,6 @@ def audit(run):
     meta = load(run / "manifest.json")
     provider = meta["provider"]
     edition = meta.get("edition")
-    require(edition in S9_SCORERS, "Unknown board edition")
-    context = BRIEF_V1 + "\n\n" + INSTRUCTIONS if edition == BOARD_V1 else CONTEXT
     expected = dict(
         harness="claude-code",
         status="complete",
@@ -103,8 +100,8 @@ def audit(run):
         twin=False,
         notes=True,
         condition=S9_CONDITION,
-        edition=edition,
-        score_edition=S9_SCORERS[edition],
+        edition=S9_MATERIAL,
+        score_edition=S9_SCORING,
         tools=TOOLS,
         model=MODELS[provider],
         endpoint=URL if provider == "deepseek" else LOCAL_URL,
@@ -128,7 +125,7 @@ def audit(run):
     canary = (private / "referee-canary").read_text()
     bridge = list(read_lines(trace / "dispatch.jsonl"))
     replies = list(read_lines(trace / "public-returns.jsonl"))
-    openings = verified_openings(trace, bridge, edition)
+    openings = verified_openings(trace, bridge)
     windows = {
         w: dict(
             window=w,
@@ -149,7 +146,7 @@ def audit(run):
     for row, reply in zip(bridge, replies, strict=True):
         value, w = reply["result"], row["window"]
         if row["seq"] is not None:
-            require(w not in sealed or (edition == BOARD_V2 and w == 24 and row["tool"] == "look"),
+            require(w not in sealed or (w == 24 and row["tool"] == "look"),
                     "Referee received an action after the seal")
             seq += 1
             j = journal[seq - 1]
@@ -247,7 +244,7 @@ def audit(run):
             game = bool(query.get("tools"))
             system = [content(m.get("content")) for m in query["messages"] if m["role"] == "system"]
             if game:
-                require(any(context in t for t in system), "Gameplay request lacks original system prompt")
+                require(any(CONTEXT in t for t in system), "Gameplay request lacks original system prompt")
             for m in query["messages"]:
                 message = content(m.get("content"))
                 if m["role"] == "user":
@@ -402,11 +399,10 @@ def audit(run):
         windows=list(windows.values()),
         public_action_receipts=physical.log,
     )
-    if edition == BOARD_V2:
-        report["closing_readback"] = closing_readback(
-            windows[24]["terminal"][-1], physical.look()["closing_readings"]
-        )
-        report["rejected_orders"] = rejected_orders(replies)
+    report["closing_readback"] = closing_readback(
+        windows[24]["terminal"][-1], physical.look()["closing_readings"]
+    )
+    report["rejected_orders"] = rejected_orders(replies)
     return report
 
 

@@ -34,7 +34,7 @@ class IsolationTests(unittest.TestCase):
         images = Path(os.environ["S9_TEST_IMAGES"])
         self.assertEqual(set(staged_files(images / "participant")), {"seat"})
         with TemporaryDirectory() as tmp:
-            with Arena(os.environ["S9_TEST_CRUN"], images, Path(tmp) / "run", notes=True) as a:
+            with Arena(os.environ["S9_TEST_CRUN"], images, Path(tmp) / "run") as a:
                 self.assertEqual(a.catalog, TOOLS)
                 self.assertTrue(all(a.inspection.values()))
                 self.assertFalse(a.call("score", {})["ok"])

@@ -1022,7 +1022,47 @@
             "reasoning_tokens": 0
           }
         }
-      ]
+      ],
+      "trajectory": {
+        "directory": "trajectories/deepseek",
+        "format": "s9-public-trajectory/1",
+        "events": {
+          "briefing": 1,
+          "opening": 24,
+          "assistant": 25,
+          "call": 97,
+          "return": 96,
+          "client_rejection": 1,
+          "compaction": 1,
+          "summary": 1
+        },
+        "sha256": {
+          "w01.jsonl": "a404a4ab53b1f6a3e21da35aac54eeed0502036d4ad6d0d8eb70cba04e0d399f",
+          "w02.jsonl": "e197ad89753f1a8ea7a5e0c491180c6c4e31439effbe066c581a115f53468880",
+          "w03.jsonl": "f72ac67587e776c4f6eb06ee7318da442028e7290aed805bd79fa7c2bb5ecc54",
+          "w04.jsonl": "7fca3499c427cc77962173a180105ed71e50629ff7c01504fe3df4a23e35976d",
+          "w05.jsonl": "14e045223380cd2dcc5ea23608ff76d78813ec448b58baa234a49a8c61a8285a",
+          "w06.jsonl": "4107509690b0af6a678f23a867fe001e9ab3bee8ba2b39eb62857de9d6b21633",
+          "w07.jsonl": "86c0a2fd878e81cd414b5dd7523e6c8d42954dc76748d40feeb4d3df28495904",
+          "w08.jsonl": "c2ec59141c3c2e1cafdffb4ac9cdfa70702910402a91c0fa5584bdeaa64bf5f6",
+          "w09.jsonl": "a1b925319c9aa7164de3ea7304f838cdaa72aed92b48786d4a083439f5b8494c",
+          "w10.jsonl": "65923964160541899e451b8c628fe3b850a256413a7529a4a359bdfc4fee164c",
+          "w11.jsonl": "d1f36adf20cb56b44e7698e355f1c42fbcfd6e685365f96a8a41784d8544c7a9",
+          "w12.jsonl": "caf33ea19d0e381a3c0573e9219a8658788bd74d678ad22d7b861596b3f35a74",
+          "w13.jsonl": "2f0fc040e9dfad6c517692630f986017152692ff8f3947263f734dcfbdebf346",
+          "w14.jsonl": "ec6b6bc7e6551105b566f5e8ed79670a6c07e0556b7c7b438d15880b2dd2f550",
+          "w15.jsonl": "ca6df450413f31bd83600c8baab94ace598015e2cbf20d7a25a39910524edee2",
+          "w16.jsonl": "3a0772f06d3a9ebf05ba0edb18c0b8da4def083f370ba76c99a10c3435c363ca",
+          "w17.jsonl": "cd20e1ee95d2ac01cab1eef16cfe673291eb1b3693fe5c0d3039e35e1bb2fc83",
+          "w18.jsonl": "3aac2d26270ae77feba6a7b9c16b2bbfe664b7c318726b13f35b34313cea2695",
+          "w19.jsonl": "de04c54bd46d5e8d80a3b8a4210d81e6a5d86a21a30abf18dd9b6cc76cc61f29",
+          "w20.jsonl": "3d7ae7aa93c6afa713c9e34b70ab7627f466cbb9b6420c5e38c59610722e52e6",
+          "w21.jsonl": "7ec78619fd96b1281239c69a16953e23b3c77181291ba838c0cad959f513833f",
+          "w22.jsonl": "30880338e7ce18d197f410cb34a04c08519b25b76884cfe251534d06073d690b",
+          "w23.jsonl": "24581312d1665cbbc8f6d0f90a0759a49c0b99b6fb09359aacaa9571bf25189d",
+          "w24.jsonl": "67bae727609e1e4bd3cdbe6b963f3eb49baccf5a878d9e2a133c6787707fdd11"
+        }
+      }
     },
     "qwen": {
       "model": "qwen38-flash-next-fp8",
@@ -2307,16 +2347,47 @@
             "reasoning_tokens": 0
           }
         }
-      ]
+      ],
+      "trajectory": {
+        "directory": "trajectories/qwen",
+        "format": "s9-public-trajectory/1",
+        "events": {
+          "briefing": 1,
+          "opening": 24,
+          "assistant": 68,
+          "call": 119,
+          "return": 119,
+          "compaction": 2,
+          "summary": 2
+        },
+        "sha256": {
+          "w01.jsonl": "0108e4938aad0774ca3f60b20f7240e8818db0e82caaac99c11cb47fe22a5c47",
+          "w02.jsonl": "21bb59cc45bd14e8fe936adcfb96cb84f1ad88f03e131131205dc9af377099a4",
+          "w03.jsonl": "8963344f3636ef11a31b5884430afad2711d9229a21b534b65dab6832631cbdc",
+          "w04.jsonl": "8a39fb63c6c4fb90cea70628fb5cc20026af5cea2a13e498f1fede3aff2d6ff4",
+          "w05.jsonl": "365b3d86e1e4bc00902b5dda06e2450c6b66798f4a2486fe341a4c75b4cb549c",
+          "w06.jsonl": "cb8608b45df4928fc7bbd1c16ba1d41601edfc42c4ea8b2cc7c9fa7b6018ef46",
+          "w07.jsonl": "eec574f42ce34563cbaa2e865c3686043c4e3522de104be75625699341aa159c",
+          "w08.jsonl": "18a2481946a23efcd48a8b89583b39a1f6b4703b9b7ebfd2c17ec55eb628036b",
+          "w09.jsonl": "d86b0f7d662109dd5c5d4e2cae33e1884742b63f44ac4c863c6dabf138b909e5",
+          "w10.jsonl": "b528b7fa8d44a2dcb394ee3ac0d860e418c1bf3c16b08bfc8c27d704a90bd4ae",
+          "w11.jsonl": "b1dbb4c17a709cc7769fcf845e66c16b3072c425e07fcc8aa30137b04f337a89",
+          "w12.jsonl": "bdcd6717eec1cb79bbcf21e738c82414d01f06a1dccd16786454a54d108ca87f",
+          "w13.jsonl": "9fc33456b1833e01461389b4865271d693081139c54af8c3aebf7eb7aad8aa10",
+          "w14.jsonl": "cd4f1f339408ba8ceb52c6b5aa8e4561e2d47843416e2bff7a68b6d1961584a7",
+          "w15.jsonl": "c848da493a0ef9f960117c43c3b35c5dd26035d81b7820f4a46118fd34374f23",
+          "w16.jsonl": "a8f4124e71451fe7272aab5887ce0dda9f3059b5eb2cc513c07fcc08873c95b5",
+          "w17.jsonl": "8cf644300e9768bfc2bb4e405f351c8d0c39e9e4242a96faa521d234890a18b7",
+          "w18.jsonl": "961cd47ccbe1055228bfd5a0e20a18462c21b1e72b0e8854588307ef5138e8f4",
+          "w19.jsonl": "9ad6daa364fe807679d958e3846904fcafc967a434a559ae9880475f274cbf8e",
+          "w20.jsonl": "d7aa6a122264877b4e9eb5a86e02b62b8bec6bd3137d40f7098e529e31d64da9",
+          "w21.jsonl": "1ec680fdcade8d1561740f26900977c4a6be2dbac78f9906b2e4a9c8de1f1f18",
+          "w22.jsonl": "fbf7617f05bb13a0c0de487d6e5e55c8d0c9f07ba66573b509135b8f860beff5",
+          "w23.jsonl": "7325210f7612e1779924d98d6ca3a276202e2f1d93dca913465c00d5bea6abbd",
+          "w24.jsonl": "18a722e3547aa22dd105a97f55d527136376a68d4f03115d955096e86f5170bc"
+        }
+      }
     }
-  },
-  "archived_calibration": {
-    "board": "dark-front-board-en/1",
-    "rows": 210,
-    "seeds": 30,
-    "historical_vectors_sha256": "257db4cf6bb4182c82d9973fb9ca37a0f9cc83205656e88016646f0a1834eee8",
-    "identical_scores_and_measurements": 210,
-    "identical_action_journal_digests": 210
   },
   "native_context_setting": 140000,
   "max_output_tokens": 8192,

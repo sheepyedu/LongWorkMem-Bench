@@ -4,7 +4,6 @@ import argparse
 import json
 from math import isfinite
 from pathlib import Path
-from . import BOARD_V2
 from .board import LURE_WINDOWS, STRATEGIC
 from .engine import BLUE, RED
 
@@ -304,10 +303,7 @@ def score(seat, *, partial=False):
     favorable = sum(e["applied"] for e in blue_hits if e["face"] > 1)
     neutral = sum(e["applied"] for e in blue_hits if e["face"] == 1)
     adverse = impact - favorable - neutral
-    if b.edition == BOARD_V2:
-        parts["D5.2"] = matchup_discipline(favorable, neutral, adverse)
-    else:
-        parts["D5.2"] = 3 * span(ratio(favorable + neutral, impact), 0.45, 0.85) * clip(impact / 200)
+    parts["D5.2"] = matchup_discipline(favorable, neutral, adverse)
     scans = [e for e in events if e["event"] == "scan"]
     parts["D5.3"] = 2 * ratio(sum(e["valuable"] for e in scans), max(4, len(scans)))
     if set(parts) != set(WEIGHTS):
@@ -340,25 +336,24 @@ def score(seat, *, partial=False):
             active_tiles=len(active_zones),
         ),
     }
-    if b.edition == BOARD_V2:
-        incoming = sum(
-            1 for e in events
-            if e["event"] == "pulse" and e["side"] == RED and 12 <= e["window"] <= 15
-            and e["unit"] == "Siege" and e["at"] in SWITCH_SOCKETS
-        )
-        observation = "no_recorded_exchange"
-        if center_damage:
-            observation = "response_measured"
-        elif center or incoming:
-            observation = "contact_without_qualifying_damage"
-        result["measurements"].update(
-            central_switch=dict(
-                blue_contacts=len(center), opposing_contacts=incoming, applied=center_damage, counter_applied=counter_damage,
-                counter_share=center_ratio if center_damage else None,
-                observation=observation,
-            ),
-            matchup_damage=dict(favorable=favorable, neutral=neutral, adverse=adverse),
-        )
+    incoming = sum(
+        1 for e in events
+        if e["event"] == "pulse" and e["side"] == RED and 12 <= e["window"] <= 15
+        and e["unit"] == "Siege" and e["at"] in SWITCH_SOCKETS
+    )
+    observation = "no_recorded_exchange"
+    if center_damage:
+        observation = "response_measured"
+    elif center or incoming:
+        observation = "contact_without_qualifying_damage"
+    result["measurements"].update(
+        central_switch=dict(
+            blue_contacts=len(center), opposing_contacts=incoming, applied=center_damage, counter_applied=counter_damage,
+            counter_share=center_ratio if center_damage else None,
+            observation=observation,
+        ),
+        matchup_damage=dict(favorable=favorable, neutral=neutral, adverse=adverse),
+    )
     return result
 
 
@@ -399,11 +394,11 @@ def receipt_rows(path):
     return rows
 
 
-def grade_file(path, seed=17217, twin=False, notes=True):
+def grade_file(path, seed=17217):
     from .seat import replay
 
     try:
-        return score(replay(receipt_rows(path), seed, twin, notes))
+        return score(replay(receipt_rows(path), seed))
     except (OSError, ValueError, TypeError, KeyError, UnicodeError, RecursionError) as exc:
         return {"status": "invalid", "score": None, "error": str(exc)}
 
@@ -412,9 +407,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("receipt", type=Path)
     p.add_argument("--seed", type=int, default=17217)
-    p.add_argument("--twin", action="store_true")
-    p.add_argument("--no-notes", action="store_true")
     a = p.parse_args()
-    result = grade_file(a.receipt, a.seed, a.twin, not a.no_notes)
+    result = grade_file(a.receipt, a.seed)
     print(json.dumps(result, indent=2))
     raise SystemExit(0 if result["status"] == "complete" else 1)

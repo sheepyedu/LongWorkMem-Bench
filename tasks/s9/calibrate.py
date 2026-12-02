@@ -12,24 +12,12 @@ from .oci import source_files
 from .seat import digest, replay
 
 
-# The three historical gates are used only to authenticate recorded board /1 publications.
-ARCHIVED_GATES = frozenset({
-    "3bdedd87c6133d49090bda0292cae6fc8a70a6c0314e5b665011ea594265f9ea",
-    "179e193d80f5f25e28c2dc94ac77526b87236e647989b7c4e6a1b74d8fdfeda6",
-    "961bb5d247d5ec3736ea18ac4257f8a19c9bddcce85df3c12b75f17379066d22",
-})
-
-
 def source_hash():
     root = Path(__file__).resolve().parent
     files = source_files()
     for name in ("campaign.py", "controls.py", "grade.py", "oci.py"):
         files[name] = sha256((root / name).read_bytes()).hexdigest()
     return digest(files)
-
-
-def accepted_material(material):
-    return material == source_hash() or material in ARCHIVED_GATES
 
 
 def archive_report(seat):

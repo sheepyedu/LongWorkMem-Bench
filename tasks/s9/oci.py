@@ -265,13 +265,13 @@ class Peak:
 
 
 class Arena:
-    def __init__(self, runtime, images, dest, seed=17217, twin=False, notes=True):
+    def __init__(self, runtime, images, dest, seed=17217):
         self.runtime, self.images, self.dest = (
             Path(runtime).resolve(),
             Path(images).resolve(),
             Path(dest).resolve(),
         )
-        self.seed, self.twin, self.notes = seed, twin, notes
+        self.seed = seed
         self.seq = 0
         self.meters = {}
 
@@ -333,10 +333,6 @@ class Arena:
                     os.chown(path, UID["referee"], UID["referee"])
             (self.run_private / "referee-canary").write_text(secrets.token_hex(32))
             args = ["/usr/bin/python", "-m", "tasks.s9.host", "--seed", str(self.seed)]
-            if self.twin:
-                args.append("--twin")
-            if not self.notes:
-                args.append("--no-notes")
             self.host = self.launch("referee", args)
             deadline = time.monotonic() + 15
             while not (self.link / "board.sock").is_socket():

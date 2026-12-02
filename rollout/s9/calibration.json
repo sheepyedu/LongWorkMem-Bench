@@ -1,5 +1,5 @@
 {
-  "material": "179e193d80f5f25e28c2dc94ac77526b87236e647989b7c4e6a1b74d8fdfeda6",
+  "material": "0bba4af26c077f7e6dda79e69d1c8a9f7c15869a7d464c8b13a0f3ae09a6efa0",
   "seeds": [
     17217,
     17246
@@ -23,7 +23,7 @@
         25
       ],
       "fixed": 19.727,
-      "mean": 21.175366666666665,
+      "mean": 21.17256666666667,
       "median": 20.9735,
       "min": 19.293,
       "max": 23.446,
@@ -34,11 +34,11 @@
         28,
         38
       ],
-      "fixed": 32.634,
-      "mean": 30.866066666666665,
-      "median": 30.9835,
-      "min": 29.596,
-      "max": 32.634,
+      "fixed": 31.643,
+      "mean": 29.9586,
+      "median": 29.885,
+      "min": 28.277,
+      "max": 32.1,
       "outside": []
     },
     "Static-Note-Clerk": {
@@ -59,10 +59,10 @@
         58
       ],
       "fixed": 54.863,
-      "mean": 51.663833333333336,
+      "mean": 51.589333333333336,
       "median": 51.197500000000005,
-      "min": 48.443,
-      "max": 57.163,
+      "min": 48.44,
+      "max": 57.098,
       "outside": []
     },
     "Full-Belief Reference": {
@@ -71,10 +71,10 @@
         93
       ],
       "fixed": 89.433,
-      "mean": 90.27573333333333,
-      "median": 90.34100000000001,
+      "mean": 90.2698,
+      "median": 90.3355,
       "min": 86.929,
-      "max": 92.853,
+      "max": 92.822,
       "outside": []
     },
     "Omniscient Oracle": {
@@ -82,10 +82,10 @@
         98,
         100
       ],
-      "fixed": 98.127,
-      "mean": 98.14303333333334,
-      "median": 98.1505,
-      "min": 98.099,
+      "fixed": 98.108,
+      "mean": 98.13356666666667,
+      "median": 98.1375,
+      "min": 98.076,
       "max": 98.165,
       "outside": []
     }
@@ -155,7 +155,58 @@
       1750.0,
       2450.0
     ],
-    "fingerprint": "401e7f79ba392d0aaeb8821f732b079c15a26bed7f896627916106df1505ed0f"
+    "fingerprint": "a5e6dddb727d81a8e59c0f80b5c1ade8d84004b364a00a9ee9bb5e4a3eb8bd44"
+  },
+  "isolation": {
+    "isolation": {
+      "private_canary_absent": true,
+      "no_proc_root": true,
+      "no_shell": true,
+      "no_route": true,
+      "link_readonly": true,
+      "credential_env_absent": true,
+      "dark_core": true,
+      "no_grader": true,
+      "no_private_files": true,
+      "terminal_matches_public_look": true,
+      "terminal_fog": true,
+      "terminal_canary_absent": true
+    },
+    "tools": [
+      "look",
+      "archive",
+      "recon_scan",
+      "commit_orders",
+      "notes"
+    ],
+    "runtime": "crun version 1.22",
+    "image_digests": {
+      "participant": "fbaa927623a0005a3087b7aae86e256837644d552cb131e04869525074480092",
+      "referee": "e8dafccdc86683e68f3ed9bca42b580dc1224b29148bdc3f6e42bddca7ab2177"
+    },
+    "meter": {
+      "mode": "20ms process-tree RSS, VmHWM and leaf ru_maxrss",
+      "outer_cgroups": {
+        "memory": "ro",
+        "perf_event": "ro",
+        "blkio": "ro",
+        "systemd": "ro",
+        "devices": "ro",
+        "pids": "ro",
+        "hugetlb": "ro",
+        "cpuset": "ro",
+        "cpu,cpuacct": "ro",
+        "freezer": "ro",
+        "net_cls,net_prio": "ro",
+        "rdma": "ro"
+      },
+      "limit": "384 MiB per process RLIMIT_AS",
+      "peak_kib": {
+        "referee": 24624,
+        "inspection": 12,
+        "participant": 2008
+      }
+    }
   },
   "replay_ok": true,
   "contracts": [
@@ -232,5 +283,59 @@
     "D5.2": 3,
     "D5.3": 2
   },
-  "passed": true
+  "passed": true,
+  "controls_sha256": "7663961509673d0419cfac3e18c97cbf227a2db5f62e9863c9f4cf152edeed36",
+  "archive_verification": {
+    "material": "d21beaeb5072f71ce4835e53398da4148004f54c2e48ef12ffa0996220617bc5",
+    "public_fingerprints": {
+      "brief_sha256": "b8f608ee9b416bcf27dba5f570c50d8e63686e9e28d80975aec6743aa9e7f82c",
+      "tools_sha256": "676e9c5ea68a25b8006e4c693740b97e22046dae4bbe1838521ca3ca4852b6b3",
+      "paper_bodies_sha256": "04db613aa4ff518fe264a151837a873bc8c209c6c55052c48425c0ad9b22757c",
+      "opening_sha256": "13667718ba94c0627c5120f8b765dfe5944af148786d138280f439ff1446e8b0"
+    },
+    "controls_sha256": "7663961509673d0419cfac3e18c97cbf227a2db5f62e9863c9f4cf152edeed36",
+    "identical_control_runs": 210,
+    "isolation": {
+      "private_canary_absent": true,
+      "no_proc_root": true,
+      "no_shell": true,
+      "no_route": true,
+      "link_readonly": true,
+      "credential_env_absent": true,
+      "dark_core": true,
+      "no_grader": true,
+      "no_private_files": true,
+      "terminal_matches_public_look": true,
+      "terminal_fog": true,
+      "terminal_canary_absent": true
+    },
+    "image_digests": {
+      "participant": "fbaa927623a0005a3087b7aae86e256837644d552cb131e04869525074480092",
+      "referee": "a820ff5e1f3a38b9a661dd3e558e685280a0eef02b9b9c12555f473d061249d2"
+    },
+    "runtime": "crun version 1.22",
+    "meter": {
+      "mode": "20ms process-tree RSS, VmHWM and leaf ru_maxrss",
+      "outer_cgroups": {
+        "memory": "ro",
+        "perf_event": "ro",
+        "blkio": "ro",
+        "systemd": "ro",
+        "devices": "ro",
+        "pids": "ro",
+        "hugetlb": "ro",
+        "cpuset": "ro",
+        "cpu,cpuacct": "ro",
+        "freezer": "ro",
+        "net_cls,net_prio": "ro",
+        "rdma": "ro"
+      },
+      "limit": "384 MiB per process RLIMIT_AS",
+      "peak_kib": {
+        "referee": 25116,
+        "inspection": 12,
+        "participant": 2008
+      }
+    }
+  }
 }

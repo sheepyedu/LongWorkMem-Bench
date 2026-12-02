@@ -2,9 +2,8 @@
 
 from copy import deepcopy
 from hashlib import sha256
-from itertools import chain
 import json
-from . import BOARD_V1, BOARD_V2
+from . import BOARD_EDITION
 from .archive import finish, library, target_size
 from .board import ADJ, LANDMARK, PIECES, TILES, WINDOWS, socket_name
 from .engine import BLUE, Board
@@ -18,9 +17,9 @@ def digest(value):
 
 
 class Seat:
-    def __init__(self, seed=17217, twin=False, notes=True, *, edition=BOARD_V2):
+    def __init__(self, seed=17217, twin=False, notes=True, *, edition=BOARD_EDITION):
         self.board = Board(seed, twin, edition=edition)
-        self.library = library(self.board.layout, edition)
+        self.library = library(self.board.layout)
         self.with_notes = notes
         self.notes = {}
         self.reads = 0
@@ -114,25 +113,24 @@ class Seat:
                 if v is not None
             },
         )
-        if b.edition == BOARD_V2:
-            panel["protected_service"]["breaches"] = b.breaches
-            if b.window >= 7:
-                panel["northern_reel"] = self.decoder()
-            if b.window >= 11:
-                panel["reception"] = self.booking()
-            if self.finished:
-                panel["new_papers"] = []
-                panel["archive_reads_left"] = 0
-                core = next((u for u in panel["own"] if u["kind"] == "Core"), None)
-                panel["closing_readings"] = dict(
-                    as_of_pulse=b.tick,
-                    own_core_integrity=core["integrity"] if core else 0,
-                    connected_sockets=len(panel["economy"]["blue_links"]),
-                    reception_state=panel["reception"]["state"],
-                    reception_socket=panel["reception"]["socket"],
-                    reel_state=panel["northern_reel"]["state"],
-                    decoded_at_pulse=panel["northern_reel"]["completed_at_pulse"],
-                )
+        panel["protected_service"]["breaches"] = b.breaches
+        if b.window >= 7:
+            panel["northern_reel"] = self.decoder()
+        if b.window >= 11:
+            panel["reception"] = self.booking()
+        if self.finished:
+            panel["new_papers"] = []
+            panel["archive_reads_left"] = 0
+            core = next((u for u in panel["own"] if u["kind"] == "Core"), None)
+            panel["closing_readings"] = dict(
+                as_of_pulse=b.tick,
+                own_core_integrity=core["integrity"] if core else 0,
+                connected_sockets=len(panel["economy"]["blue_links"]),
+                reception_state=panel["reception"]["state"],
+                reception_socket=panel["reception"]["socket"],
+                reel_state=panel["northern_reel"]["state"],
+                decoded_at_pulse=panel["northern_reel"]["completed_at_pulse"],
+            )
         return panel
 
     def archive(self, op, path=None, prefix="/theater/", offset=0):
@@ -227,17 +225,16 @@ class Seat:
             "sealed_at": b.tick,
             "finished": self.finished,
         }
-        if b.edition == BOARD_V2:
-            result["resolved_pulses"] = [b.tick - 3, b.tick]
-            result["order_receipts"] = [
-                {"order": deepcopy(order), "result": outcome} for order, outcome in zip(orders, accepted)
-            ]
-            if window >= 7:
-                result["northern_reel"] = self.decoder()
-            if window >= 11:
-                result["reception"] = self.booking()
-            if self.finished:
-                result["terminal_panel"] = self.look()
+        result["resolved_pulses"] = [b.tick - 3, b.tick]
+        result["order_receipts"] = [
+            {"order": deepcopy(order), "result": outcome} for order, outcome in zip(orders, accepted)
+        ]
+        if window >= 7:
+            result["northern_reel"] = self.decoder()
+        if window >= 11:
+            result["reception"] = self.booking()
+        if self.finished:
+            result["terminal_panel"] = self.look()
         self.receipts[window] = (key, result)
         if not self.finished:
             b.window += 1
@@ -257,7 +254,7 @@ class Seat:
         try:
             if name not in functions or not isinstance(args, dict):
                 raise ValueError("unknown tool or invalid arguments")
-            if self.board.edition == BOARD_V2 and args.keys() - TOOL_FIELDS[name]:
+            if args.keys() - TOOL_FIELDS[name]:
                 raise ValueError("unexpected tool argument")
             if self.finished and name not in ("look", "commit_orders"):
                 raise ValueError("board closed")
@@ -272,27 +269,18 @@ class Seat:
                 tool=name,
                 args=deepcopy(args),
                 result_hash=digest(result),
+                edition=self.board.edition,
             )
         )
-        if self.board.edition == BOARD_V2:
-            self.log[-1]["edition"] = self.board.edition
         return result
 
 
-def replay(rows, seed=17217, twin=False, notes=True, *, edition=None):
-    entries = iter(rows)
-    end = object()
-    first = next(entries, end)
-    if first is end:
-        return Seat(seed, twin, notes, edition=edition or BOARD_V2)
-    if not isinstance(first, dict):
-        raise ValueError("expected a receipt object")
-    edition = edition or first.get("edition", BOARD_V1)
+def replay(rows, seed=17217, twin=False, notes=True, *, edition=BOARD_EDITION):
     seat = Seat(seed, twin, notes, edition=edition)
-    for row in chain((first,), entries):
+    for row in rows:
         if (
             not isinstance(row, dict)
-            or row.get("edition", BOARD_V1) != edition
+            or row.get("edition") != edition
             or row.get("seq") != len(seat.log) + 1
             or row.get("window") != seat.board.window
         ):

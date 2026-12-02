@@ -46,7 +46,7 @@ def run(dest, images, runtime, acceptance):
     write(dest / "manifest.json", meta)
     try:
         with (
-            Arena(runtime, images, dest / "arena", notes=True) as seat,
+            Arena(runtime, images, dest / "arena") as seat,
             (trace / "dispatch.jsonl").open("x", buffering=1) as tracefile,
             (trace / "public-returns.jsonl").open("x", buffering=1) as returns,
         ):

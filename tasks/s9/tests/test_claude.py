@@ -6,12 +6,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tasks.protocol import S9_CONDITION
-from tasks.s9 import BOARD_V1
+from tasks.protocol import S9_CONDITION, S9_RECEIPT_FORMAT
 from tasks.s9.claude import CATALOG, check_wire
 from tasks.s9.grade import CONTRACTS, WEIGHTS, grade_file, score
 from tasks.s9.live import LiveDesk
 from tasks.s9.seat import Seat
+from tasks.s9.trajectory import verify_release
 
 RELEASE = Path(__file__).resolve().parents[3] / "rollout" / "s9"
 
@@ -48,64 +48,45 @@ class ClaudeCampaignTests(unittest.TestCase):
         self.assertEqual(desk.open(2)["window"], 2)
 
     def test_both_published_scores_and_usage_ledgers_reconcile(self):
-        published = json.loads((RELEASE / "cc-results.json").read_text())
+        published = json.loads((RELEASE / "results.json").read_text())
         self.assertEqual(
-            (published["condition"], published["receipt_format"]), (S9_CONDITION, "s9-action-receipts/2")
+            (published["condition"], published["receipt_format"]), (S9_CONDITION, S9_RECEIPT_FORMAT)
         )
-        self.assertEqual(published["runs_per_model"], 1)
+        self.assertEqual(published["games_per_model"], 1)
         self.assertGreater(published["simultaneous_seconds"], 0)
         for name, official, charge, api_calls in (
-            ("deepseek", 26.695, 5_674_509, 94),
-            ("qwen", 28.586, 5_571_770, 104),
+            ("deepseek", 27.531, 4_603_478, 85),
+            ("qwen", 21.887, 6_229_835, 111),
         ):
-            with self.subTest(name=name):
+            with self.subTest(model=name):
                 run = published["runs"][name]
-                tape = RELEASE / run["public_replay_file"]
-                self.assertEqual(run["public_replay_sha256"], sha256(tape.read_bytes()).hexdigest())
+                tape = RELEASE / run["public_replay"]
+                self.assertEqual(sha256(tape.read_bytes()).hexdigest(), run["replay_sha256"])
                 self.assertEqual(grade_file(tape), run["result"])
                 self.assertEqual(run["result"]["score"], official)
                 self.assertEqual(set(run["result"]["parts"]), {item for group in CONTRACTS for item in group})
-                ws = run["usage_by_window"]
-                self.assertEqual([w["window"] for w in ws], list(range(1, 25)))
-                self.assertEqual(sum(w["requests"] for w in ws), api_calls)
-                for field, upstream in (
-                    ("input", "prompt_tokens"),
-                    ("output", "completion_tokens"),
-                    ("total", "total_tokens"),
-                ):
-                    self.assertEqual(sum(w[field] for w in ws), run["usage"][upstream])
+                windows = run["windows"]
+                self.assertEqual([w["window"] for w in windows], list(range(1, 25)))
+                self.assertEqual(sum(w["provider_requests"] for w in windows), api_calls)
+                for field in ("prompt_tokens", "completion_tokens", "total_tokens"):
+                    self.assertEqual(sum(w["tokens"][field] for w in windows), run["usage"][field])
                 self.assertEqual(run["usage"]["total_tokens"], charge)
-                self.assertTrue(all(w["total"] == w["input"] + w["output"] for w in ws))
-                for entry in run["compactions"]:
+                self.assertTrue(all(w["tokens"]["total_tokens"] == w["tokens"]["prompt_tokens"]
+                                    + w["tokens"]["completion_tokens"] for w in windows))
+                for entry in run["summary_adoptions"]:
                     self.assertGreater(entry["adopted_in"], entry["request"])
+                conversation = verify_release(RELEASE / run["trajectory"]["directory"])
+                self.assertEqual(conversation["events"]["opening"], 24)
+                self.assertEqual(conversation["events"]["assistant"], run["native_assistant_text_blocks"])
+                self.assertEqual(conversation["events"]["return"], run["model_tool_calls"])
+                self.assertEqual(conversation["events"]["call"], run["model_tool_calls"] + run["native_schema_rejections"])
+                self.assertEqual(conversation["events"]["summary"], len(run["summary_adoptions"]))
         self.assertIsNone(published["runs"]["qwen"]["usage"]["cached_tokens"])
-
-    def test_qwen_booking_overwrites_isolated_in_physical_replay(self):
-        rows = [json.loads(line) for line in (RELEASE / "cc-qwen.jsonl").read_text().splitlines()]
-        original = grade_file(RELEASE / "cc-qwen.jsonl")
-        for skip, dest, delivery, points in (
-            (set(), "N3", [], 0),
-            ({(11, "C6")}, "N3", [], 0),
-            ({(11, "C6"), (13, "N3")}, "C4", [64], 6),
-        ):
-            seat = Seat(edition=BOARD_V1)
-            for row in rows:
-                args = deepcopy(row["args"])
-                if row["tool"] == "commit_orders":
-                    args["orders"] = [
-                        o
-                        for o in args["orders"]
-                        if o.get("op") != "claim_drop" or (row["window"], o.get("to")) not in skip
-                    ]
-                seat.call(row["tool"], args)
-            self.assertEqual(seat.board.claim, dest)
-            self.assertEqual([e["tick"] for e in seat.board.events if e["event"] == "drop"], delivery)
-            self.assertEqual(score(seat)["parts"], dict(original["parts"], **{"D3.1": points}))
 
 
 class ReceiptFormatTests(unittest.TestCase):
     def test_ambiguous_timing_objects_and_corrupt_inputs_get_no_score(self):
-        text = (RELEASE / "cc-deepseek.jsonl").read_text()
+        text = (RELEASE / "deepseek.jsonl").read_text()
         rows = text.splitlines()
         invalid = [
             text.replace('"seq":1,', '"seq":777,"seq":1,', 1),

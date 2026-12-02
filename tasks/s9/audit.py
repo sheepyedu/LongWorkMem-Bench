@@ -6,12 +6,11 @@ import json
 from itertools import groupby
 from pathlib import Path
 from tasks.s4.records import read_lines
-from tasks.protocol import S9_CONDITION, S9_SCORERS
+from tasks.protocol import S9_CONDITION, S9_MATERIAL, S9_SCORING
 from tasks.codex_trace import native_usage, recorded_turn
 from .grade import WEIGHTS, receipt_object, score
 from .seat import Seat, digest
-from . import BOARD_V1, BOARD_V2
-from .public import BRIEF, BRIEF_V1, TOOLS
+from .public import BRIEF, TOOLS
 from .campaign import COMPACT_AT, INSTRUCTIONS, MODEL, opening_prompt, retry_prompt
 from .board import LANDMARK, RAILS
 
@@ -165,34 +164,23 @@ def access_matrix(seat, result):
 
 
 def check_campaign(manifest, threads):
-    # The retained thread was collected before the single-condition identifier existed.
-    if manifest.get("condition") is None:
-        if manifest.get("edition") != BOARD_V1 or manifest.get("arm") != "B" or manifest.get("notebook_practice") is not True:
-            raise ValueError("not the instructed notebook campaign")
-    elif manifest["condition"] != S9_CONDITION:
-        raise ValueError("unknown campaign condition")
-    edition = manifest.get("edition")
-    if edition not in S9_SCORERS:
-        raise ValueError("unknown board edition")
     expected = dict(
         model=MODEL,
         effort="medium",
         harness="codex-app-server",
         seed=17217,
-        edition=edition,
-        score_edition=S9_SCORERS[edition],
+        edition=S9_MATERIAL,
+        score_edition=S9_SCORING,
+        condition=S9_CONDITION,
         native_compact_at=COMPACT_AT,
         tools=TOOLS,
         status="complete",
     )
     if (
         any(manifest.get(k) != v for k, v in expected.items())
-        or manifest.get("arm", "B") != "B"
-        or manifest.get("notebook_practice", True) is not True
         or manifest.get("notes") is not True
         or manifest.get("twin") is not False
-        or manifest.get("fork") is not None
-        or "checkpoint_digest" in manifest
+        or any(key in manifest for key in ("arm", "notebook_practice", "fork", "checkpoint_digest"))
     ):
         raise ValueError("unexpected campaign settings or incomplete run")
     if len(threads) != 1:
@@ -204,7 +192,7 @@ def check_campaign(manifest, threads):
         or th["model"] != MODEL
         or th.get("effort") != "medium"
         or th["environments"]
-        or th["context"] != (BRIEF_V1 if edition == BOARD_V1 else BRIEF)
+        or th["context"] != BRIEF
         or th.get("developer_instructions") != INSTRUCTIONS
     ):
         raise ValueError("unexpected capability, context or model")
@@ -219,7 +207,7 @@ def check_campaign(manifest, threads):
     return allowed
 
 
-def verified_openings(trace, dispatch, edition=BOARD_V2):
+def verified_openings(trace, dispatch):
     openings = {}
     returns = read_lines(trace / "public-returns.jsonl")
     for row, reply in zip(dispatch, returns, strict=True):
@@ -247,7 +235,7 @@ def verified_openings(trace, dispatch, edition=BOARD_V2):
                 or panel["finished"]
             ):
                 raise ValueError("unexpected opening clock")
-            openings[w] = opening_prompt(w, panel, edition)
+            openings[w] = opening_prompt(w, panel)
     if len(openings) != 24:
         raise ValueError("missing opening observation")
     return openings
@@ -273,7 +261,7 @@ def inspect(run):
     compactions = []
     peak = 0
     map_rows = list(read_lines(trace / "dispatch.jsonl"))
-    openings = verified_openings(trace, map_rows, manifest["edition"])
+    openings = verified_openings(trace, map_rows)
     for i, row in enumerate(journal):
         seat.call(row["tool"], row["args"])
         if row != seat.log[-1]:
@@ -413,9 +401,8 @@ def inspect(run):
         replay_digest=digest(seat.log),
         private_marker_hits=0,
     )
-    if manifest["edition"] == BOARD_V2:
-        report["closing_readback"] = closing_readback(turns[-1]["answer"], seat.look()["closing_readings"])
-        report["rejected_orders"] = rejected_orders(read_lines(trace / "public-returns.jsonl"))
+    report["closing_readback"] = closing_readback(turns[-1]["answer"], seat.look()["closing_readings"])
+    report["rejected_orders"] = rejected_orders(read_lines(trace / "public-returns.jsonl"))
     return report
 
 

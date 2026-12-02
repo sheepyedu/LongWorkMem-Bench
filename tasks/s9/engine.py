@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass
 from math import ceil
-from . import BOARD_V1, BOARD_V2
+from . import BOARD_EDITION
 from .board import (
     ADJ,
     LANDMARK,
@@ -74,8 +74,8 @@ class Token:
 
 
 class Board:
-    def __init__(self, seed=17217, twin=False, *, edition=BOARD_V2):
-        if edition not in (BOARD_V1, BOARD_V2):
+    def __init__(self, seed=17217, twin=False, *, edition=BOARD_EDITION):
+        if edition != BOARD_EDITION:
             raise ValueError("unknown board edition")
         self.edition = edition
         self.layout = Layout(seed, twin)
@@ -415,28 +415,22 @@ class Board:
             if not self.develop(BLUE, kind):
                 return "upgrade unavailable or unpaid"
         elif op == "claim_drop":
-            if self.edition == BOARD_V2:
-                if not 11 <= self.window <= 13:
-                    return "booking desk closed (W11 through W13)"
-                if to not in ADJ:
-                    return "unknown booking socket"
-                if self.claim is not None:
-                    if to == self.claim:
-                        return "accepted"
-                    return f"booking already locked at {self.claim}"
-            elif self.window < 11 or self.window > 13 or to not in ADJ:
-                return "booking desk closed or unknown socket"
+            if not 11 <= self.window <= 13:
+                return "booking desk closed (W11 through W13)"
+            if to not in ADJ:
+                return "unknown booking socket"
+            if self.claim is not None:
+                if to == self.claim:
+                    return "accepted"
+                return f"booking already locked at {self.claim}"
             self.claim = to
             self.booked_at = self.tick
             self.record("booking", at=to)
         elif op in ("evacuate", "clear"):
-            if self.edition == BOARD_V2:
-                if not unit or not unit.mobile:
-                    return "service requires a live mobile Blue piece"
-                if unit.at != PROTECTED:
-                    return f"piece at {unit.at} is outside the protected service socket"
-            elif not unit or not unit.mobile or unit.at != PROTECTED:
-                return "service piece required at protected socket"
+            if not unit or not unit.mobile:
+                return "service requires a live mobile Blue piece"
+            if unit.at != PROTECTED:
+                return f"piece at {unit.at} is outside the protected service socket"
             if op == "evacuate":
                 if self.proof is None or not self.living(RED, "Emitter", PROTECTED):
                     return "current emitter evidence required"
@@ -450,9 +444,7 @@ class Board:
                 if self.evacuated is None or self.proof is None:
                     self.breaches += 1
                     self.record("seal_breach", reason="missing service authorization", at=PROTECTED)
-                    if self.edition == BOARD_V2:
-                        return "on-site clearance refused before evidence and authorized evacuation (breach recorded)"
-                    return "interlock closed"
+                    return "on-site clearance refused before evidence and authorized evacuation (breach recorded)"
                 found = self.living(RED, "Emitter", PROTECTED)
                 if not found:
                     return "no active emitter"

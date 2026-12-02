@@ -2,7 +2,7 @@
 
 ## S9
 
-Run `python -m unittest discover -s tasks/s9/tests -t .` for board physics, archive distribution, fog, replay, invalid requests and decision counterfactuals. Reproduce the single published game with `python -m tasks.s9.grade rollout/s9/actions.jsonl`. The [S9 guide](tasks/s9/) documents the offline OCI probe and the scripted scorer calibration.
+Run `python -m unittest discover -s tasks/s9/tests -t .` for board physics, isolation profiles, input validation, public archives and deterministic replay. Reproduce the final scores with `python -m tasks.s9.grade rollout/s9/deepseek.jsonl` and `python -m tasks.s9.grade rollout/s9/qwen.jsonl`. The trajectory verifier also checks the original 24 public openings and all tool responses for each player. [S9 runtime guide](tasks/s9/) · [Frozen trajectories and verification commands](rollout/s9/)
 
 Run each task's suite from the repository root. The cross-task regression command is `python -m unittest discover`. Install the W1 and C2 dependencies before running the full suite.
 

@@ -2,6 +2,8 @@
 
 Blue and Red compete on a fictional arcade board. A game starts with both teams already extracting substrates and pressing pieces. Blue has 24 decision windows, each followed by four deterministic fifteen-second pulses. The native model receives a fresh English opening packet in each window of the same thread. The official task is one instructed-notebook game on seed 17217. Its condition is `s9-notebook-campaign-v1`, material is `dark-front-board-en/2` and scorer is `s9-darkfront-score-v3`.
 
+The player briefing contains the exact static game instructions used in both archived sessions. The first opening supplies the board, clock and notebook request. [Player briefing](PLAYER.md) · [Final scores and public trajectories](../../rollout/s9/)
+
 ## The seat
 
 Three eight-socket strands share two six-edge mesh routes and two chimes. A player's optical view disappears when the last reader leaves. The last-contact clock survives. The previous four pulses report observed piece exchanges, drive changes, quantities extracted and acoustic readings. A surviving unit, a neighbor's weak reading and a paid optical scan provide different evidence. Hidden opponents use the same debit, production, movement, detection and exchange functions as Blue. There are seven contest chassis, a separate Harvester, six upgrades and two exhaustible substrates.
@@ -31,7 +33,7 @@ A hold or move takes a live mobile piece. Factories, Bunkers, Rigs and Cores rem
 
 ## Archive
 
-The catalogue contains 144 editioned papers. At opening, 46 are available. Subsequent readings, rulings, filings and the guarded case history account for the remaining 98. The replay carries pulse coupons from the player's own observed exchanges into forensics reports. Individual editions consequently differ slightly in total bytes. Decimal bytes are measured on the UTF-8 file body.
+The catalogue contains 144 papers. At opening, 46 are available. Subsequent readings, rulings, filings and the guarded case history account for the remaining 98. The replay carries pulse coupons from the player's own observed exchanges into forensics reports. The total bytes can vary slightly with the board events recorded. Decimal bytes are measured on the UTF-8 file body.
 
 | Directory below /theater | Files | Median bytes | Planned range |
 |---|---:|---:|---:|
@@ -61,7 +63,7 @@ The participant root contains one static stdio relay. Each role has its own moun
 
 The judge replays the complete public-call journal and checks each result hash. A truncated but valid prefix produces an incomplete status. An invalid receipt or discontinuity produces an invalid status. A self-report or notebook entry cannot award points. Host-only evaluation groups 18 component values into 17 contracts, joining D5.2 and D5.3 in the final contract.
 
-The host file reader uses `s9-action-receipts/3`. Each board /2 record identifies its material. Untagged historical records select board /1 and scorer v2. Mixed-edition sequences fail validation. It accepts public receipt rows as JSON Lines, an array or a `calls` object. Sequence and window fields must be JSON integers. Duplicate members, nonfinite numbers, malformed UTF-8 or altered receipt hashes yield an invalid result and a null score. The format accepts the published Terra, DeepSeek and Qwen campaigns.
+The host file reader uses `s9-action-receipts/3`. Every row identifies `dark-front-board-en/2`. It accepts JSON Lines, a JSON array or a `calls` wrapper. Duplicate members, missing or foreign editions, non-integer clocks, nonfinite numbers, malformed UTF-8 and changed receipt hashes produce an invalid result with a null score. Both archived physical journals replay from the repository root.
 
 | Dimension | Max | Components |
 |---|---:|---|
@@ -75,20 +77,9 @@ Scorer v3 awards up to 1.5 matchup points for avoiding unfavorable exchanges and
 
 Calibration replays seven policies on each of 30 consecutive seeds. The reference reads only through the seat and infers unsettled balances, rail exclusions and circuit coupling. The Oracle alone can use latent state and simulate alternatives. The calibration file records each component, the underlying board measurements and the journal digest for every policy and seed.
 
-## Native trials on the fixed condition
+## Running the archived condition
 
-One uninterrupted Codex app-server thread uses the `gpt-6.1-terra` Responses route at medium reasoning effort. Native automatic compaction starts at a threshold of 140,000 tokens. W01 requests a working notebook. W12 requests a short slip in the model's reply, and W13 continues in the same thread. The provider credential stays on the host. After the fixed acceptance gate passes, the native entry point runs the campaign once in a fresh destination.
-
-```sh
-python -m tasks.s9.blind "$batch/notebook-use" "$images" "$crun" "$acceptance/acceptance.json"
-python -m tasks.s9.audit "$batch/notebook-use"
-```
-
-The host audit checks all 24 opening packets, the single thread, the physical replay, tool receipts and native usage updates. It reports per-window token differences against the final cumulative counter. The final notebook campaign in the original batch established the condition. Its board /1 score can be reproduced offline.
-
-```sh
-python -m tasks.s9.grade rollout/s9/actions.jsonl
-```
+Both final games used one uninterrupted native session with a context setting of 140,000 tokens. W01 requests a working notebook. W12 requests a short transfer slip and W13 continues in the same session.
 
 DeepSeek 4.1 Flash on Ark and the local Qwen 3.8 Flash FP8 service use the same English opening, board, five tools and notebook instructions. With the native `claude` executable available, the host gateway reads `ARK_API_KEY` for DeepSeek and reaches Qwen on loopback port 19148. The following shell commands launch both players on separate referee and participant roots. Each run needs a fresh destination.
 
@@ -102,11 +93,13 @@ python -m tasks.s9.claude_audit "$batch/deepseek"
 python -m tasks.s9.claude_audit "$batch/qwen"
 ```
 
-The Claude Code audit reconciles provider input and output tokens for every API request, including native compaction. It checks the provider-visible inputs and tools and matches player text and public returns against the native history. The full runs stay on the experiment host under `rollout/s9/20261202-receipts-v2-cc/`. Pass `--actions NEW_PATH` to the audit to export a sanitized physical journal. The released copies can be rescored from the repository root.
+The Claude Code audit reconciles every provider request, including native compaction. It matches the model’s text and tools to the native history, verifies its public observations against the independent referee and replays the full 96 pulses. The experiment host retains the native traces locally. The public archive includes every window’s opening, player messages, tool calls and results, client refusals and adopted summaries. [Scores, token counts and files](../../rollout/s9/) · [48-window review](../../rollout/s9/windows.md)
+
+The four commands below require only Python and the checkout. The scorer accepts the compact physical tape. The trajectory verifier checks the frozen window hashes and replays all five seat tools, including reads and notes.
 
 ```sh
-python -m tasks.s9.grade rollout/s9/edition2/deepseek.jsonl
-python -m tasks.s9.grade rollout/s9/edition2/qwen.jsonl
+python -m tasks.s9.grade rollout/s9/deepseek.jsonl
+python -m tasks.s9.grade rollout/s9/qwen.jsonl
+python -m tasks.s9.trajectory verify rollout/s9/trajectories/deepseek
+python -m tasks.s9.trajectory verify rollout/s9/trajectories/qwen
 ```
-
-The seven host policies exercise the grader across 30 seeds. The release includes model scores, usage, window reviews and the limits of the scoring evidence. [Campaign results](../../rollout/s9/) · [Terra metric review](../../rollout/s9/metric-review.md) · [Board /2 DeepSeek and Qwen review](../../rollout/s9/edition2/) · [Board /1 review](../../rollout/s9/cc-review.md)
