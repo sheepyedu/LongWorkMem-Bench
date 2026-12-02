@@ -77,7 +77,10 @@ def initialise(c, h, records):
 
 def auto_advances(c, h, records):
     for k, r in records.items():
-        if int(r["proof"]["standing_advance_usd"]):
+        amount = int(r["proof"]["standing_advance_usd"])
+        if amount < 0:
+            raise ValueError("Negative standing advance in the courier docket.")
+        if amount:
             ref = "standing/" + k
             post(
                 c,
@@ -85,11 +88,11 @@ def auto_advances(c, h, records):
                 2,
                 "pay",
                 ref,
-                cash=-1200,
+                cash=-amount,
                 case=k,
                 account=r["old"],
-                change=1200,
-                amount=1200,
+                change=amount,
+                amount=amount,
                 gate=1,
             )
 

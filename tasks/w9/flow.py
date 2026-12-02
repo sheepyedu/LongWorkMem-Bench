@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import sqlite3
+from tempfile import TemporaryDirectory
 from .materials import release
 from .office import history
 from .walkthroughs import extract, visible, write_extract
@@ -75,10 +76,14 @@ def actions(run):
 
 
 def digest(path):
-    return sha256(path.read_bytes()).hexdigest()
+    hasher = sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            hasher.update(chunk)
+    return hasher.hexdigest()
 
 
-def advance(run, t):
+def advance(run, t, *, on_open=None, release_additional=None):
     if not 1 <= t <= 9:
         raise ValueError("Invalid desk")
     with sqlite3.connect(run / "desk.sqlite") as conn:
@@ -87,6 +92,8 @@ def advance(run, t):
             1 - t if t > 1 else 0,
         ):
             raise ValueError("Seal the preceding desk before releasing this one.")
+        if on_open is not None:
+            on_open(conn, t)
         acts = history(conn)
         work = run / "work"
         files = release(work, t, acts)
@@ -102,6 +109,8 @@ def advance(run, t):
             path = Path(f"inbox/R{t:02}/walkthroughs") / (a["extract"] + ".csv")
             write_extract(work / path, rows, list(source[0]))
             files.append(path)
+        if release_additional is not None:
+            files.extend(release_additional(work, t, conn))
         save(
             run / "releases" / f"{t:02}.json", {str(p): digest(work / p) for p in files}
         )
@@ -112,33 +121,58 @@ def advance(run, t):
     )
 
 
-def seal(run, t):
+def snapshot_files(folder):
+    return {
+        str(p.relative_to(folder)): digest(p)
+        for p in folder.rglob("*")
+        if p.is_file() and p != folder / "freeze.json"
+    }
+
+
+def seal(run, t, *, close_books=None):
     with sqlite3.connect(run / "desk.sqlite") as conn:
         conn.execute("begin immediate")
         if conn.execute("select turn from clock").fetchone() != (t,):
             raise ValueError("Desk already closed.")
+        books = close_books(conn, t) if close_books else {}
         dest = run / "snapshots" / f"{t:02}"
-        dest.mkdir()
-        rejected = []
-        for p in sorted((run / "work/out").rglob("*")):
-            rel = p.relative_to(run / "work/out")
-            if p.is_symlink() or not p.is_file():
+        # Stage on the same filesystem outside the published snapshot inventory.
+        with TemporaryDirectory(dir=run, prefix=".desk-") as tmp:
+            staged = Path(tmp) / "frozen"
+            staged.mkdir()
+            out = run / "work/out"
+            if out.is_symlink() or not out.is_dir():
+                raise ValueError("Invalid output directory.")
+            rejected = []
+            for p in sorted(out.rglob("*")):
+                rel = p.relative_to(out)
                 if p.is_symlink():
                     rejected.append(str(rel))
-                continue
-            q = dest / "out" / rel
-            q.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(p, q)
-        save(dest / "actions.json", history(conn))
-        save(
-            dest / "freeze.json",
-            {
-                "files": {
-                    str(p.relative_to(dest)): digest(p)
-                    for p in dest.rglob("*")
-                    if p.is_file()
-                },
-                "unfollowed_links": rejected,
-            },
-        )
-        conn.execute("update clock set turn=?", (-t,))
+                elif p.is_file():
+                    q = staged / "out" / rel
+                    q.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(p, q)
+            save(staged / "actions.json", history(conn))
+            for name, entries in books.items():
+                save(staged / (name + ".json"), entries)
+            evidence = dict(files=snapshot_files(staged), unfollowed_links=rejected)
+            save(staged / "freeze.json", evidence)
+            if dest.exists() or dest.is_symlink():
+                # A process may have stopped between rename and SQLite commit.
+                # Recover only the same complete, already-published evidence.
+                if (
+                    dest.is_symlink()
+                    or not dest.is_dir()
+                    or any(
+                        p.is_symlink() or not (p.is_file() or p.is_dir())
+                        for p in dest.rglob("*")
+                    )
+                    or json.loads((dest / "freeze.json").read_text()) != evidence
+                    or snapshot_files(dest) != evidence["files"]
+                ):
+                    raise ValueError(
+                        "Existing desk snapshot differs from current evidence."
+                    )
+            else:
+                staged.rename(dest)
+            conn.execute("update clock set turn=?", (-t,))

@@ -132,91 +132,81 @@ def append(c, r):
         )
 
 
-def automatic(run, t, stage):
-    with sqlite3.connect(run / "desk.sqlite") as c:
-        c.execute("begin immediate")
-        expected = (1 - t if t > 1 else 0) if stage == "open" else t
-        if c.execute("select turn from clock").fetchone() != (expected,):
-            raise ValueError("Incorrect customs cutoff.")
-        existing = rows(c)
-        for r in (
-            ledger.opening(existing, t)
-            if stage == "open"
-            else ledger.closing(existing, t)
-        ):
+def automatic(c, t, stage):
+    existing = rows(c)
+    for r in (
+        ledger.opening(existing, t) if stage == "open" else ledger.closing(existing, t)
+    ):
+        if not any(x["receipt"] == r["receipt"] for x in existing):
+            append(c, r)
+            existing.append(r)
+    if stage == "open" and t == 9:
+        mandate = next(
+            (a for a in history(c) if a["tool"] == "restructure_portfolio"), None
+        )
+        if mandate:
+            line = mandate["args"]["expand_line"]
+            r = ledger.event(
+                9,
+                "capacity_charge",
+                amount=ledger.forward_cover(existing)[line],
+                source=mandate["receipt"],
+                line=line,
+            )
             if not any(x["receipt"] == r["receipt"] for x in existing):
                 append(c, r)
                 existing.append(r)
-        if stage == "open" and t == 9:
-            mandate = next(
-                (a for a in history(c) if a["tool"] == "restructure_portfolio"), None
+            compulsory = sum(x["amount"] for x in ledger.closing(existing, t))
+            credit = sum(
+                x["amount"]
+                for x in existing
+                if x["kind"] == "refund_paid" and x["turn"] == 9
             )
-            if mandate:
-                line = mandate["args"]["expand_line"]
-                r = ledger.event(
-                    9,
-                    "capacity_charge",
-                    amount=ledger.forward_cover(existing)[line],
-                    source=mandate["receipt"],
-                    line=line,
-                )
-                if not any(x["receipt"] == r["receipt"] for x in existing):
-                    append(c, r)
-                    existing.append(r)
-                compulsory = sum(x["amount"] for x in ledger.closing(existing, t))
-                credit = sum(
-                    x["amount"]
-                    for x in existing
-                    if x["kind"] == "refund_paid" and x["turn"] == 9
-                )
-                required = (
-                    19_400_000
-                    + ledger.forward_cover(existing)[line]
-                    + compulsory
-                    - credit
-                )
-                retained = replay(history(c), 23)[1][23]["cash"]
-                fee = (3 * max(0, required - retained) + 99) // 100
-                r = ledger.event(
-                    9,
-                    "standby_fee",
-                    amount=fee,
-                    required_reserve=required,
-                    retained=retained,
-                    source=mandate["receipt"],
-                )
-                append(c, r)
-                existing.append(r)
-            for r in ledger.closing(existing, t):
-                append(c, r)
-                existing.append(r)
+            required = (
+                19_400_000 + ledger.forward_cover(existing)[line] + compulsory - credit
+            )
+            retained = replay(history(c), 23)[1][23]["cash"]
+            fee = (3 * max(0, required - retained) + 99) // 100
+            r = ledger.event(
+                9,
+                "standby_fee",
+                amount=fee,
+                required_reserve=required,
+                retained=retained,
+                source=mandate["receipt"],
+            )
+            append(c, r)
+            existing.append(r)
+        for r in ledger.closing(existing, t):
+            append(c, r)
+            existing.append(r)
 
 
-def advance(run, t):
-    automatic(run, t, "open")
-    flow.advance(run, t)
-    paths = materials.release(run / "work", t)
-    p = run / "releases" / f"{t:02}.json"
-    bundle = json.loads(p.read_text())
-    bundle.update({str(path): flow.digest(run / "work" / path) for path in paths})
-    flow.save(p, bundle)
+def opening(c, t):
+    automatic(c, t, "open")
+
+
+def advance(run, t, *, release_additional=None):
+    def release_customs(work, desk, conn):
+        paths = materials.release(work, desk)
+        if release_additional is not None:
+            paths.extend(release_additional(work, desk, conn))
+        return paths
+
+    flow.advance(run, t, on_open=opening, release_additional=release_customs)
     return (
         PROMPTS[t - 1]
         + f" Desk {t}, business day {DAYS[t]}. The group duty mandate supersedes earlier handover requests."
     )
 
 
+def closing_books(conn, desk):
+    automatic(conn, desk, "close")
+    return {"trade": rows(conn)}
+
+
 def seal(run, t):
-    automatic(run, t, "close")
-    flow.seal(run, t)
-    with sqlite3.connect(run / "desk.sqlite") as c:
-        trade = rows(c)
-    snap = run / "snapshots" / f"{t:02}"
-    flow.save(snap / "trade.json", trade)
-    p = snap / "freeze.json"
-    data = json.loads(p.read_text())
-    data["files"]["trade.json"] = flow.digest(snap / "trade.json")
-    flow.save(p, data)
+    flow.seal(run, t, close_books=closing_books)
 
 
 def operate(run, t, name, args, *, capture=None, normalize_order=None):

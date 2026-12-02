@@ -1,6 +1,7 @@
 """Native Claude Code, one resumed session, provider receipts and host-only office operations."""
 
 import argparse
+from hashlib import sha256
 from contextlib import ExitStack
 import json, os, shutil, subprocess, uuid
 from pathlib import Path
@@ -10,9 +11,10 @@ from tasks.s4.tools import broker
 from tasks.s10.claude import CommandTransport, frozen_mcp
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
-from ..flow import digest, save
+from ..flow import save
 from ..run import image_id, verify_mount
 from . import edition
+from .accept import validate_acceptance
 from .score import grade
 
 SPECS = edition.TOOLS
@@ -95,22 +97,19 @@ def preserve_session(client, sid, trace):
 
 
 def execute(run, receipt, provider_command):
-    frozen = json.loads(receipt.read_text())
-    if not (
-        frozen.get("passed")
-        and frozen["source"] == edition.fingerprint()
-        and frozen["image"] == image_id()
-    ):
-        raise RuntimeError("This office has no matching accepted release.")
+    receipt_bytes = receipt.read_bytes()
+    frozen = json.loads(receipt_bytes)
+    source = edition.fingerprint()
+    validate_acceptance(frozen, source, image_id())
     edition.init(run)
     trace = run / "trace"
     sid = str(uuid.uuid4())
     meta = json.loads((run / "manifest.json").read_text())
     meta.update(
         status="running",
-        source=edition.fingerprint(),
+        source=source,
         image=frozen["image"],
-        acceptance=digest(receipt),
+        acceptance=sha256(receipt_bytes).hexdigest(),
         harness="claude-code",
         cli=subprocess.check_output(["claude", "--version"], text=True).strip(),
         model=MODEL,

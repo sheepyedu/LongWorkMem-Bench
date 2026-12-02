@@ -24,4 +24,6 @@ python -m tasks.w9.v41.claude live "$HOME/northstar-v41-flash" --receipt "$HOME/
 python -m tasks.w9.v41.claude grade "$HOME/northstar-v41-flash"
 ```
 
+The live command checks the local source and image, successful regression exit, nine verified Docker desks and the reviewed financial results of all six controls before creating a session. Run acceptance again after changing the implementation. An interrupted desk close can be retried by the host with the same workpapers. The office checks all three ledgers and the output hashes before advancing the clock. A custody mismatch stops grading and should be recorded as a technical failure.
+
 The Flash seat uses the fixed Ark model `deepseek-v4-1-flash-261017` in direct-response mode with thinking disabled and default native compaction. Supply `ARK_API_KEY` to the host or use `--provider-command` followed by a host command that reads the complete Chat Completions request from stdin and returns the provider's JSON response. The office records successful and failed business calls and captures submitted packets before the participant can edit them. [V4.1.2 offline acceptance](../../../rollout/w9/acceptance-v412.json)

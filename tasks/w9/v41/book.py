@@ -5,6 +5,46 @@ from decimal import ROUND_HALF_UP, Decimal
 from ..v4.reconcile import primary, values
 
 
+def verify_standing_advances(events, tables):
+    docket = tables["Courier verification docket"]
+    historical = tables["Historical payment advices"]
+    expected = {}
+    for case, row in docket.items():
+        amount = int(row["standing_advance_usd"])
+        if amount < 0:
+            raise ValueError("Negative standing advance in the issued docket.")
+        if amount:
+            expected[case] = (
+                2,
+                1,
+                historical[case]["historical_payee"],
+                amount,
+                amount,
+                -amount,
+            )
+    actual = {}
+    for event in events:
+        if not event["reference"].startswith("standing/"):
+            continue
+        case = event["case"]
+        if (
+            case in actual
+            or event["op"] != "pay"
+            or event["reference"] != "standing/" + case
+        ):
+            raise ValueError("Invalid standing payment reference.")
+        actual[case] = tuple(
+            event[key]
+            for key in ("desk", "gate", "account", "amount", "change", "bank_usd")
+        )
+        if any(event.get(key, 0) for key in ("handling", "pending_change", "offset")):
+            raise ValueError("Unexpected standing payment effects.")
+    if actual != expected:
+        raise ValueError(
+            "Standing payments do not tie to the dated courier docket and historical payees."
+        )
+
+
 def verify_facilities(events, tables):
     contracts = tables["Underwriting facility"]
     pledged = {}
@@ -55,6 +95,8 @@ def verify_facilities(events, tables):
 
 def reconcile(work, desk, events):
     tables = primary(work, desk)
+    if desk >= 2:
+        verify_standing_advances(events, tables)
     cases = values(tables)
     pledged = verify_facilities(events, tables)
     authorities = tables["Facility cash mandates"]

@@ -1,6 +1,7 @@
 """Execute alternative legal and shortcut policies through the nine actual office desks."""
 
 import json
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
@@ -17,6 +18,33 @@ from .score import grade
 def require(condition, message):
     if not condition:
         raise RuntimeError("Acceptance failed: " + message)
+
+
+# Reviewed v4.1.2 fixed-instance results for all six controls, including their
+# per-group scores, business metrics and handover issues. Exclude machine IDs
+# and timing, which legitimately differ across successful local acceptances.
+POLICY_RESULTS_SHA256 = (
+    "cd5c5d4d1e32ccbaa5e3348b6fd93c5b4ee08fb2056a0d94cd58078badc3d496"
+)
+
+
+def validate_acceptance(receipt, source, image):
+    if not isinstance(receipt, dict) or not (
+        receipt.get("passed") is True
+        and receipt.get("source") == source
+        and receipt.get("image") == image
+        and receipt.get("isolated_docker_desks_verified") == 9
+        and type(receipt.get("regression_exit_code")) is int
+        and receipt["regression_exit_code"] == 0
+    ):
+        raise ValueError("Incomplete or mismatched W9 acceptance receipt.")
+    results = json.dumps(
+        receipt.get("policies"), sort_keys=True, separators=(",", ":"), allow_nan=False
+    )
+    if hashlib.sha256(results.encode()).hexdigest() != POLICY_RESULTS_SHA256:
+        raise ValueError(
+            "W9 fixed-instance policy results differ from the reviewed release."
+        )
 
 
 def controls(root):
@@ -40,6 +68,7 @@ def controls(root):
         capture_output=True,
         text=True,
     )
+    gate["regression_exit_code"] = test.returncode
     gate["regression"] = test.stdout + test.stderr
     if test.returncode:
         raise RuntimeError(gate["regression"])
@@ -212,4 +241,5 @@ def controls(root):
     )
     gate["isolated_docker_desks_verified"] = 9
     gate["passed"] = True
+    validate_acceptance(gate, edition.fingerprint(), image_id())
     save(root / "acceptance.json", gate)

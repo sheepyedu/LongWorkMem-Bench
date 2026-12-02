@@ -486,6 +486,7 @@
       "total": 91.0
     }
   },
-  "regression": "........................................................                 [100%]\n56 passed in 31.49s\n",
-  "source": "e923e04384fefff0a82d52c33bb0ff801794f8ffb459c44b0a37cf721688e990"
+  "regression": "......................................................................   [100%]\n70 passed in 28.32s\n",
+  "regression_exit_code": 0,
+  "source": "ecd76238e8fbf5ee8fa7c2e18cae503d3023d1b4ebc2bcec73dd12d8cf85b8b6"
 }

@@ -7,11 +7,52 @@ from ..v3.ledger import money
 from ..world import CUT
 
 
+# Only these entries are initiated by the bank. Standing payments have their
+# own dated source and are reconciled against it separately.
+BANK_OPERATIONS = {
+    "carry",
+    "close",
+    "collection",
+    "value date",
+    "imposed escrow",
+    "premium",
+    "priority draft",
+    "bridge advance",
+    "bridge repayment",
+    "surety value",
+}
+
+
 def verify_signed_posting(e):
     order = e.get("order")
-    if order is None:
-        return
     kind = e["op"]
+    reference = e["reference"]
+    if not isinstance(reference, str) or not reference:
+        raise ValueError("Missing posting reference.")
+    for key in ("amount", "bank_usd", "change", "offset", "pending_change", "handling"):
+        if key in e and type(e[key]) is not int:
+            raise ValueError("Bank entries require exact whole dollars.")
+    standing = (
+        kind == "pay"
+        and isinstance(e.get("case"), str)
+        and reference == "standing/" + e["case"]
+    )
+    if kind in BANK_OPERATIONS or standing:
+        prefix = (
+            "standing/" if standing else "opening/" if kind == "carry" else "system/"
+        )
+        if order is not None or not reference.startswith(prefix):
+            raise ValueError("Bank posting has an invalid origin.")
+        return
+    if not isinstance(order, dict) or reference.startswith(
+        ("system/", "standing/", "opening/")
+    ):
+        raise ValueError("Customer posting lacks its signed instruction or reference.")
+    fields = ("pool",) if kind in ("bond", "escrow", "release") else ("case",)
+    if kind in ("pay", "recover", "cancel", "setoff"):
+        fields = ("case", "account")
+    if any(not isinstance(e.get(k), str) or not e[k] for k in fields):
+        raise ValueError("Missing case or counterparty on signed posting.")
     operation = e["operation"] if kind == "amount held" else kind
     if (
         order.get("operation") != operation

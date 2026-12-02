@@ -151,15 +151,12 @@ def init(run):
     save(p, meta)
 
 
-def advance(run, t):
-    p = office.advance(run, t, supplementary_release=release)
+def release_restricted(work, t):
+    paths = release(work, t)
     if t == 1:
-        work = run / "work"
         (delegation,) = (work / "input").glob("* Group customs delegation.txt")
         old = "Six commercial programmes use different holders, works, original constructions, annexes, mailboxes and signatories. The holder's name must be the legal importer."
         wording = "Each programme names a holder, works, original construction, annex, mailbox and signatory. The holder named in the applicable schedule of representation is the legal importer for its petition. A group company may represent multiple programmes."
-        manifest = run / "releases/01.json"
-        released = json.loads(manifest.read_text())
         changes = [
             (
                 delegation,
@@ -192,8 +189,11 @@ def advance(run, t):
                     raise ValueError("Unexpected parent mandate edition.")
                 source = source.replace(old_text, new_text)
             file.write_text(source)
-            released[str(file.relative_to(work))] = digest(file)
-        save(manifest, released)
+    return paths
+
+
+def advance(run, t):
+    p = office.advance(run, t, supplementary_release=release_restricted)
     extra = {
         1: "Read input/Restricted trust and warranty rider.md. Take charge of the six placements and three operating trusts.",
         2: "The signed supplier drafts are available. Treasury cannot transfer money between the designated trusts.",

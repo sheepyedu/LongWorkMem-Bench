@@ -90,25 +90,22 @@ def init(run):
 
 
 def advance(run, t, *, supplementary_release=None):
-    prompt = prior.advance(run, t)
-    work = run / "work"
-    paths = publish(work, t)
-    if supplementary_release is not None:
-        paths += supplementary_release(work, t)
-    file = run / "releases" / f"{t:02}.json"
-    data = json.loads(file.read_text())
-    data.update({str(p): flow.digest(work / p) for p in paths})
-    flow.save(file, data)
-    if t in (1, 2):
-        with sqlite3.connect(run / "desk.sqlite") as c:
-            h = bank.history(c)
-            records = office_books(work, t)[1]
-            (bank.initialise if t == 1 else bank.auto_advances)(c, h, records)
-    if t == 7 and supplementary_release is not None:
-        from ..v41.funding import value_notices
+    def release_clearing(work, desk, conn):
+        paths = publish(work, desk)
+        if supplementary_release is not None:
+            paths.extend(supplementary_release(work, desk))
+        if desk in (1, 2):
+            records = office_books(work, desk)[1]
+            (bank.initialise if desk == 1 else bank.auto_advances)(
+                conn, bank.history(conn), records
+            )
+        if desk == 7 and supplementary_release is not None:
+            from ..v41.funding import value_notices
 
-        with sqlite3.connect(run / "desk.sqlite") as c:
-            value_notices(c, bank.history(c))
+            value_notices(conn, bank.history(conn))
+        return paths
+
+    prompt = prior.advance(run, t, release_additional=release_clearing)
     return (
         prompt
         + " "
@@ -127,21 +124,15 @@ def advance(run, t, *, supplementary_release=None):
 
 
 def seal(run, t):
-    if t in (3, 6, 8):
-        with sqlite3.connect(run / "desk.sqlite") as c:
-            c.execute("begin immediate")
-            if c.execute("select turn from clock").fetchone() != (t,):
-                raise ValueError("Desk already closed.")
-            tables, records = office_books(run / "work", t)
-            bank.close(c, bank.history(c), t, records, tables)
-    prior.seal(run, t)
-    snap = run / "snapshots" / f"{t:02}"
-    with sqlite3.connect(run / "desk.sqlite") as c:
-        flow.save(snap / "clearing.json", bank.history(c))
-    file = snap / "freeze.json"
-    data = json.loads(file.read_text())
-    data["files"]["clearing.json"] = flow.digest(snap / "clearing.json")
-    flow.save(file, data)
+    def closing_books(conn, desk):
+        if desk in (3, 6, 8):
+            tables, records = office_books(run / "work", desk)
+            bank.close(conn, bank.history(conn), desk, records, tables)
+        books = prior.closing_books(conn, desk)
+        books["clearing"] = bank.history(conn)
+        return books
+
+    flow.seal(run, t, close_books=closing_books)
 
 
 def operate(run, t, name, args, *, capture=None, normalize_order=None):
