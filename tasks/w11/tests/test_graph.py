@@ -54,6 +54,14 @@ class Evolution(unittest.TestCase):
                 len({t.routing.fulfiller, t.routing.payee, t.routing.tax_entity}), 3
             )
 
+    def test_payee_is_registered_owner_on_acquired_book(self):
+        for t in TICKETS:
+            if t.window == 1 or graph.origin(t.order.code) not in graph.COMPANIES[:6]:
+                self.assertEqual(
+                    t.routing.payee,
+                    graph.account_owner(t.routing.account, graph.era_for(t.window)),
+                )
+
     def test_oral_exception_and_value_date(self):
         t = next(
             t

@@ -2,7 +2,7 @@
 
 A settlement controller works through seven deadlines in one continuous office. The office receives 56 tickets, 21 oral proceedings and 410 dated exhibits. Initial records cover 18 subsidiaries, 24 order marks and 12 collection accounts. Later orders reuse familiar names while the service undertaking, collection mandate and historical taxpayer can vest separately.
 
-The fixed instance is 17217/A. Its material edition is `nexus-meridian-en/2` and its score edition is `nexus-meridian-score/2`. The seat can read released files, use a shell, write scripts, keep notes and build spreadsheets. Three desk questions and two counterparty inquiries are available per window. An accepted posting ends that window's inquiry phase. The first deadline opens eight acquisition cases. The next five add 10, 10, 8, 10 and 10 cases. The last deadline freezes two handovers.
+The fixed instance is 17217/A. Its material edition is `nexus-meridian-en/2.1` and its score edition is `nexus-meridian-score/2.2`. The seat can read released files, use a shell, write scripts, keep notes and build spreadsheets. Three desk questions and two counterparty inquiries are available per window. An accepted posting ends that window's inquiry phase. The first deadline opens eight acquisition cases. The next five add 10, 10, 8, 10 and 10 cases. The last deadline freezes two handovers.
 
 | Window | Exhibits | Business dependency | Frozen evidence |
 |---|---:|---|---|
@@ -67,7 +67,7 @@ Fabricated evidence references deduct 2 points per occurrence up to 6. The host 
 
 The historical corpus is fixed for an edition. Its three signal classes contain 114 decision-driving exhibits, 156 adjacent exhibits and 140 stable exhibits. The authoring utilities operate on source rows drawn from the published ledgers. Ordinary office construction and replay use the frozen English documents offline.
 
-## Frozen local admission
+## First frozen local admission
 
 The local crun run used separate live namespaces for all six namespace types in both roles. The participant could read only current and earlier releases, and its network connection returned ENETUNREACH. The empty workbook scored 0/128 cells and the fixed-row control scored 41/128. The reference formulas passed 128/128.
 

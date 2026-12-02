@@ -221,7 +221,7 @@ def route(order, product, era):
         return Route(
             product.mark(era, order.region),
             company,
-            company,
+            account_owner(account, era),
             account,
             company,
             product.tax_pct,

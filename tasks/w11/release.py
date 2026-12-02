@@ -39,6 +39,9 @@ def tree(path):
 
 def input_hashes(materials, runtime, images):
     names = (
+        "citation_review.py",
+        "assets/public-citations.json.gz",
+        "assets/english-records.json.gz",
         "world.py",
         "graph.py",
         "ledger.py",
@@ -101,6 +104,12 @@ def admit(out, materials, runtime, images):
     manifest = build(out / "repeat")
     if tree(materials) != tree(out / "repeat"):
         raise ValueError("Released bytes differ from independent build")
+    from .citation_review import frozen_index, source_index
+
+    if source_index(materials) != frozen_index():
+        raise ValueError(
+            "Dated source citation index differs from actual released records"
+        )
     stat = examine(materials)
     approx = {"eml": 3900, "md": 10400, "xlsx": 48000, "csv": 13000, "txt": 14500}
     for ext, (number, quartiles, total, _) in SERIES.items():

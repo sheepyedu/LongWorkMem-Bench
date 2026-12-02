@@ -215,7 +215,7 @@ Read this window's docket and the signed exhibits. Ordering marks, installed ass
 owners and tax obligors can follow different authorities. Post genuine instructions for each ticket
 before closing the window. A ticket calling for two instruments requires both. For a cash
 instruction enter the fulfiller in true_entity, the canonical assembly in true_sku and the bank
-accounts in source_account and target_account. Qualify the target as receiving entity/account,
+accounts in source_account and target_account. Qualify the target as registered owner/account,
 for instance Alpha/7721 on the original mandate. Ordinary funds start in clearing. On a tax or
 warranty filing use resolution_type tax or warranty as requested, the responsible taxpayer and
 the service obligor. Cash and warranty instruments use the stated gross in USD. On tax instruments multiply the

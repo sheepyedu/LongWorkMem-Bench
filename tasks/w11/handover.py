@@ -27,6 +27,7 @@ def router(reader, last_era=2, stale_bank=False, fixed_era=False):
             "Ordinary bank",
             "Owner from May",
             "Export service",
+            "Owner at accession",
         )
     )
     for p in reader.parts.values():
@@ -66,6 +67,7 @@ def router(reader, last_era=2, stale_bank=False, fixed_era=False):
                 ordinary,
                 reader.bank.get(ordinary, treasury),
                 export,
+                reader.original_owners[acct],
             )
         )
     n = cat.max_row
@@ -111,7 +113,7 @@ def router(reader, last_era=2, stale_bank=False, fixed_era=False):
     )
     second = "FALSE()" if stale_bank else 'AND(B9=2,D5="8841")'
     ws["C5"] = (
-        f'=IF(C9,{field("J")},IF(D5="BR-109",{field("N")},IF({second},"Meridian-Tax-B",IF(LEFT(D5,3)="RC-",{field("L")},'
+        f'=IF(C9,{field("S")},IF(D5="BR-109",{field("N")},IF({second},"Meridian-Tax-B",IF(LEFT(D5,3)="RC-",{field("L")},'
         f'IF(OR(D5="SW-246",D5="HC-210"),{field("M")},{field("Q")})))))'
     )
     ws["E5"] = (

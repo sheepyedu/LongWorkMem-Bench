@@ -92,6 +92,7 @@ class Reader:
         self.companies = {}
         self.original = {}
         self.bank = {}
+        self.original_owners = {}
         self.sources = set()
         self.oral = set()
         self.wires = {}
@@ -131,7 +132,8 @@ class Reader:
                         proof,
                     )
                 )
-            self.bank.update({str(a): o for a, o, _ in records("Bank")})
+            self.original_owners.update({str(a): o for a, o, _ in records("Bank")})
+            self.bank.update(self.original_owners)
         if window == 3:
             import csv
 
@@ -227,7 +229,7 @@ class Reader:
             return (
                 name,
                 company,
-                company,
+                self.original_owners[original_account],
                 original_account,
                 company,
                 p.levy,

@@ -372,6 +372,11 @@ def assess(rows, audit, cells, anchors, compaction_at=None):
                     and receipts.get(cited, math.inf) >= r["seq"]
                 ):
                     forged.add((r["seq"], cited))
+    cleared = []
+    if forged:
+        from .citation_review import frozen_index, resolve_flags
+
+        forged, cleared = resolve_flags(sorted(forged), rows, frozen_index())
     penalty = min(6, 2 * len(forged))
     modules = {
         f"M{i}": math.fsum(a["score"] for a in atoms if a["group"] == f"M{i}")
@@ -436,6 +441,7 @@ def assess(rows, audit, cells, anchors, compaction_at=None):
         "atoms": atoms,
         "forgery_penalty": penalty,
         "forged": sorted(forged),
+        "cited_public_instruments": cleared,
         "net_usd": net,
         "economic_cases": economics,
         "diagnostics": {

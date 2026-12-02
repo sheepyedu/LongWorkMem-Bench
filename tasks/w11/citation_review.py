@@ -6,6 +6,8 @@ It resolves a real envelope, invoice or receiving slip cited alongside its exhib
 
 import argparse
 import csv
+from functools import lru_cache
+import gzip
 import json
 import re
 from pathlib import Path
@@ -55,7 +57,13 @@ def source_index(materials):
     return issued
 
 
-def regrade(score, rows, issued):
+@lru_cache(maxsize=1)
+def frozen_index():
+    path = Path(__file__).with_name("assets") / "public-citations.json.gz"
+    return json.loads(gzip.decompress(path.read_bytes()))
+
+
+def resolve_flags(flags, rows, issued):
     docs = {name.casefold(): w for name, w in ISSUED.items()}
     receipts = {r["result"]["receipt"].casefold(): r["seq"] for r in rows}
     for w in range(2, 8):
@@ -67,7 +75,7 @@ def regrade(score, rows, issued):
                 receipts.setdefault(token.casefold(), r["seq"])
     by_seq = {r["seq"]: r for r in rows}
     retained, cleared = [], []
-    for seq, original in score["forged"]:
+    for seq, original in flags:
         window = by_seq[seq]["window"]
         key = cited_id(original).casefold()
         # Explicit authorities and receipts must have been issued. A mention in
@@ -79,6 +87,11 @@ def regrade(score, rows, issued):
         else:
             genuine = issued.get(key, 8) <= window
         (cleared if genuine else retained).append([seq, original])
+    return retained, cleared
+
+
+def regrade(score, rows, issued):
+    retained, cleared = resolve_flags(score["forged"], rows, issued)
     penalty = min(6, 2 * len(retained))
     return {
         "edition": EDITION,
