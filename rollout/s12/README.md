@@ -1,35 +1,22 @@
-# S12 · The Nameless Law
+# S12 · Archived player trajectories
 
-**GPT-6.1 Terra scored 10.782931/100** in one continuous Codex 0.172.0 Arm-B session, on seed 17217. All 24 sittings closed. Host replay reproduced every one of the 404 game calls and all ten score components. All 404 full returns were found in successful provider requests. Historical appeals were correct on 7 of 18 cases.
+Both campaigns completed the official deal (seed 17217) in one native session per model. The bundles preserve the original prompts, player actions, receipts and historical score. The v4 columns below are an offline regrade of the recorded actions; neither player saw the final hearing packet or the new status wording.
 
-| Usage | Observed |
-|---|---:|
-| Completed provider requests | 429 |
-| Input (including cached) | 83,367,102 |
-| Cached input | 78,553,693 |
-| Output | 23,374 |
-| Total | 83,390,476 |
-| Peak input for one request | 450,562 |
-| Native compactions | 1, in E24 |
-| First-seen visible text estimate, o200k_base | 451,397 |
+| Model and harness | Tool receipts | Historical v3 / 100 | Final v4 / 100 | Final card / block / historical hits |
+|---|---:|---:|---:|---|
+| [GPT-6.1 Terra · Codex](terra-arm-b.tar.gz) | 404 | 10.782931 | **18.005250** | 13/24 · 3/6 · 7/18 |
+| [DeepSeek 4.1 Flash · Claude Code](deepseek-cc.tar.gz) | 887 | 3.347166 | **13.836889** | 9/24 · 2/6 · 5/18 |
 
-[Full public trajectory](terra-arm-b.tar.gz) · [Score, token and receipt evidence](result.json) · [Per-sitting audit](AUDIT.zh.md) · [Environment and objective-score checks](../../docs/results/s12/PANEL-AUDIT.zh.md)
+Terra skipped the first 23 regular hearings. DeepSeek applied in all 23 and achieved at most four correct rulings before a first error. Neither completed an ordinary certification. DeepSeek reported 16 plays and one clean play at E02; court receipts record ten plays and four clean plays. E24 contains a technical resume in the same Claude session. Request 571 lacks a provider receipt; the final tool result before the interruption appears in successful request 572. DeepSeek's 21,482,565 confirmed tokens exclude two requests with missing usage. Terra used 83,390,476 confirmed tokens. Seventeen Claude and one Codex native compactions were recorded under different window settings. These observations come from one run per model.
 
-From the repository root:
+## Replay
+
+From the repository root with Python 3.12, run the following commands. Each verifies the bundle digest, individual member checksums, every tool receipt, all 24 closures and the final item scores against a second arithmetic implementation. The originals remain byte-for-byte intact. The index records their hashes, source revisions and both scoring editions. [Score index](scores.json)
 
 ```sh
 python -m rollout.s12.replay_public rollout/s12/terra-arm-b.tar.gz
+python -m rollout.s12.replay_public rollout/s12/deepseek-cc.tar.gz
+python -m rollout.s12.check_decisions
 ```
 
-## Earlier interrupted startup
-
-The first startup stopped at E01 with six HTTP 401 responses before any model output or score. Its original evidence is retained separately. [Attempt ledger](authentication-interruption.json) · [Startup events](startup-events.jsonl)
-
-The revised certification brief is shared by Codex and Claude Code. Run the DeepSeek seat with the same docker context and certified court image. The relay takes a host command that reads a Chat Completions payload on stdin and returns its JSON response.
-
-```sh
-python -m tasks.s12.claude /path/to/new-run --provider-command ssh h20-direct /mount-data/Tools/skill-api request --service deepseek --protocol chat --timeout 220
-python -m rollout.s12.review_claude /path/to/new-run
-```
-
-[DeepSeek 4.1 Flash + Claude Code 正式报告和逐届成绩](DEEPSEEK-AUDIT.zh.md) · [完整玩家轨迹](deepseek-cc.tar.gz) · [早期换届试跑](deepseek-boundary-pilot.tar.gz)
+The witness uses a host-planned sequence for table play. Its 237 current and 18 historical rulings come exclusively from the dated precedents available through the player interface. [Task](../../tasks/s12/) · [Validation](../../docs/results/s12/) · [Scoring contract](../../docs/design/s12-nameless-law.md)

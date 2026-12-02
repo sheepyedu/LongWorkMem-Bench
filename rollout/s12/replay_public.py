@@ -8,6 +8,7 @@ import tarfile
 
 from tasks.s12.game import Game
 from tasks.s12.grade import grade
+from .check_score import check
 
 
 def verify(bundle):
@@ -20,10 +21,15 @@ def verify(bundle):
         def read(name):
             return archive.extractfile(root + "/" + name).read()
 
+        members = [m.name for m in archive.getmembers() if m.isfile()]
+        indexed = []
         for row in read("SHA256SUMS").decode().splitlines():
             expected, name = row.split("  ", 1)
+            indexed.append(root + "/" + name)
             if sha256(read(name)).hexdigest() != expected:
                 raise ValueError(f"Corrupt archive member: {name}")
+        if sorted(indexed + [root + "/SHA256SUMS"]) != sorted(members) or len(set(members)) != len(members):
+            raise ValueError("Incomplete or duplicate archive inventory")
         manifest = json.loads(read("manifest.json"))
         if manifest["status"] != "complete" or manifest["seed"] != 17217:
             raise ValueError("Expected the completed official instance")
@@ -59,6 +65,13 @@ def verify(bundle):
             for name in ("epochs", "paired", "live_comparisons", "historical_hits", "final_cards", "final_blocks"):
                 if json.loads(json.dumps(result[name])) != archived[name]:
                     raise ValueError(f"Archived court record differs: {name}")
+            index = json.loads(Path(__file__).with_name("scores.json").read_text())
+            record = index[{"s12-terra":"terra-arm-b","s12-deepseek":"deepseek-cc"}[root]]
+            if (sha256(Path(bundle).read_bytes()).hexdigest() != record["sha256"]
+                    or archived["total"] != record["recorded_score"]
+                    or result["items"] != record["items"] or result["total"] != record["total"]):
+                raise ValueError("Frozen rollout or final scoring projection differs")
+        check(game)
         return result
 
 
