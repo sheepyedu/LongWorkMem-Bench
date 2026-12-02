@@ -241,7 +241,10 @@ def run(
             turns=[],
         )
         manifest = dest / "manifest.json"
-        handover = lambda name, args: arena.call(name, args, actor="handover")
+
+        def handover(name, args):
+            return arena.call(name, args, actor="handover")
+
         try:
             with (
                 socket_service(arena.cc_link / "board.sock", desk_handler(arena)),
@@ -308,8 +311,8 @@ def run(
                     session_arg = "--resume"
                     if fixture and gw.turn == 2:
                         log = [
-                            json.loads(l)
-                            for l in (arena.private / "calls.jsonl").read_text().splitlines()
+                            json.loads(line)
+                            for line in (arena.private / "calls.jsonl").read_text().splitlines()
                         ]
                         scoped = [r for r in log if "expected_clock" in r]
                         if (
@@ -328,6 +331,8 @@ def run(
                 m["total"] = arena.grade()["total"]
             m["status"] = "complete"
         finally:
+            if m["status"] != "complete":
+                m["status"] = "interrupted"
             m.update(seconds=round(time.monotonic() - start, 3), ended=note_time(), requests=gw.count)
             manifest.write_text(compact(m))
     return m
