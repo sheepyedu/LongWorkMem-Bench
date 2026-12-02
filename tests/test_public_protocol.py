@@ -37,6 +37,44 @@ class PublicProtocolTest(unittest.TestCase):
         fixture = Path(__file__).with_name("english-materials.json")
         self.assertEqual(material_hashes(), json.loads(fixture.read_text()))
 
+    def test_creation_materials_and_paired_revisions(self):
+        from tasks.creation.materials import fingerprints
+
+        materials = fingerprints()
+        fixture = Path(__file__).with_name("creation-materials.json")
+        self.assertEqual(materials, json.loads(fixture.read_text()))
+        for task, authorization in (("g1", "W02"), ("d2", "W01")):
+            with self.subTest(task=task):
+                variants = materials[task]["variants"]
+                a, b = variants["A"], variants["B"]
+                self.assertEqual(set(a), set(b))
+                self.assertEqual({window for window in a if a[window] != b[window]}, {authorization})
+
+    def test_creation_budget_stop_keeps_observations(self):
+        from types import SimpleNamespace
+        from tasks.creation import desk
+        from tasks.creation.grading import Check, grade
+        from tasks.protocol import G1_SCORING
+
+        manifest = dict(
+            task="g1", scoring_version=G1_SCORING, status="budget_stopped",
+            windows=["W01", "W02"], blocks=[{"index": 1, "window": "W01"}], targets=[1, 2],
+            image="fixture", config={}, runtime={"harness": "control"},
+        )
+        adapter = SimpleNamespace(evaluate=lambda *_: [
+            Check("W01", "READY", "game", "engineering", True, True, 10, True, "launch"),
+            Check("W02", "LATER", "game", "rule", True, False, 90, False, "state"),
+        ])
+        with TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            desk.write(run / "manifest.json", manifest)
+            with patch.object(desk, "suite", return_value=adapter), patch.object(desk, "verify"):
+                result = grade(run, manifest)
+        self.assertIsNone(result["total"])
+        self.assertFalse(result["valid"])
+        self.assertEqual(result["observed_points"], 10)
+        self.assertEqual(result["unreached_windows"], ["W02"])
+
     def test_c1_default_one_public_instance_no_cap_or_early_dispatch(self):
         with patch("sys.argv", ["calibrate", "dest"]), patch.dict("os.environ", C1_UPSTREAM_KEY="fixture"), patch.object(calibrate, "run_session") as launch:
             calibrate.main()

@@ -14,6 +14,9 @@ import time
 
 TASKS = ("w1", "w4", "c1", "c2", "s1", "s4")
 TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40)))
+CREATION_TASKS = ("g1", "d1", "d2")
+CREATION_TURNS = dict(zip(CREATION_TASKS, (10, 8, 10)))
+SUITES = {"legacy": TASKS, "game-3d": CREATION_TASKS}
 MODEL = "qwen38-flash-next-fp8"
 
 
@@ -35,6 +38,28 @@ def read(path, default=None):
 
 
 def run_task(task, dest):
+    if task in CREATION_TASKS:
+        from tasks.creation.run import run_live
+
+        profile = os.environ.get("LWM_CREATION_PROVIDERS")
+        grade = run_live(
+            dest, task, dict(
+                mode="progressive", variant="A",
+                case="campaign" if task == "g1" else None,
+                image=os.environ.get(f"LWM_{task.upper()}_IMAGE"),
+                game_grader_image=os.environ.get("LWM_G1_GRADER_IMAGE") if task == "g1" else None,
+            ),
+            harness=os.environ.get("LWM_CREATION_HARNESS", "dsh"),
+            model=os.environ["LWM_CREATION_MODEL"],
+            effort=os.environ.get("LWM_CREATION_EFFORT", "low"),
+            provider=os.environ.get("LWM_CREATION_PROVIDER", "deepseek-official"),
+            providers=Path(profile).resolve() if profile else None,
+        )
+        if not grade["valid"]:
+            raise ValueError(f"No valid score: {grade['terminal_status']}")
+        print(f"{task.upper()} score={grade['total']}", flush=True)
+        return
+
     base = os.environ["LWM_QWEN_BASE"].rstrip("/")
     if base != "http://127.0.0.1:19148/v1":
         raise ValueError("This batch uses the verified four-GPU model endpoint")
@@ -77,10 +102,10 @@ def run_task(task, dest):
     print(f"{task.upper()} score={points}", flush=True)
 
 
-def jobs():
+def jobs(tasks=TASKS):
     for repeat in range(1, 17):
-        for i in range(6):
-            task = TASKS[(i + repeat - 1) % 6]
+        for i in range(len(tasks)):
+            task = tasks[(i + repeat - 1) % len(tasks)]
             yield task, repeat
 
 
@@ -98,18 +123,32 @@ def read_job(root, task, repeat):
     turns = len(manifest.get("turns", manifest.get("calls", [])))
     if task == "s4":
         turns = sum("last_request" in row for row in manifest.get("blocks", []))
+    planned = TURNS.get(task)
+    if task in CREATION_TASKS:
+        turns = len(manifest.get("blocks", []))
+        planned = CREATION_TURNS[task]
+        terminal = read(dest / "status.json", {}).get("status")
+        if status == "failed" and terminal in (
+            "budget_stopped", "early_exit", "interrupted", "invalid_evidence"
+        ):
+            status = terminal
+        if status == "scored" and (grade.get("valid") is not True or turns != planned
+                                   or type(score) not in (int, float) or not math.isfinite(score)):
+            status = "invalid_evidence"
     if status == "scored":
-        turns = TURNS[task]
+        turns = planned
     return dict(task=task.upper(), repeat=repeat, status=status,
                 score=score if status == "scored" else None,
-                turns=turns, plannedTurns=TURNS[task],
+                turns=turns, plannedTurns=planned,
                 start=state.get("start"), end=state.get("end"))
 
 
-def report(root):
-    rows = [read_job(root, *job) for job in jobs()]
+def report(root, suite="legacy"):
+    tasks = SUITES[suite]
+    batch = read(root / "batch.json", {})
+    rows = [read_job(root, *job) for job in jobs(tasks)]
     summary = []
-    for task in TASKS:
+    for task in tasks:
         task_rows = [r for r in rows if r["task"].lower() == task]
         scores = [r["score"] for r in task_rows if r["status"] == "scored"]
         mean = statistics.mean(scores) if scores else None
@@ -119,21 +158,51 @@ def report(root):
                             plus=max(scores)-mean if scores else None,
                             variance=statistics.variance(scores) if len(scores)>1 else None,
                             sd=statistics.stdev(scores) if len(scores)>1 else None))
-    return dict(batch=root.name, revision=read(root/"batch.json", {}).get("revision"),
-                model=MODEL, language="en", concurrency=8, repeats=16,
-                updated=stamp(), summary=summary, runs=rows)
+    result = dict(batch=root.name, revision=batch.get("revision"),
+                  model=MODEL if suite == "legacy" else batch.get("model"),
+                  language="en", concurrency=8, repeats=16,
+                  updated=stamp(), summary=summary, runs=rows)
+    if suite != "legacy":
+        result.update(suite=suite, harness=batch.get("harness"))
+    return result
 
 
-def supervise(root, retry_setup=False):
+def creation_settings():
+    from tasks.creation import desk
+
+    images = {}
+    for task in CREATION_TASKS:
+        variable = f"LWM_{task.upper()}_IMAGE"
+        adapter = desk.suite(task)
+        images[variable] = desk.image_id(os.environ.get(variable) or adapter.IMAGE)
+    variable = "LWM_G1_GRADER_IMAGE"
+    images[variable] = desk.image_id(os.environ.get(variable) or desk.suite("g1").GRADER_IMAGE)
+    return dict(
+        suite="game-3d", model=os.environ["LWM_CREATION_MODEL"], images=images,
+        harness=os.environ.get("LWM_CREATION_HARNESS", "dsh"),
+        provider=os.environ.get("LWM_CREATION_PROVIDER", "deepseek-official"),
+        effort=os.environ.get("LWM_CREATION_EFFORT", "low"),
+    )
+
+
+def supervise(root, retry_setup=False, suite="legacy"):
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (root / "batch.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX if retry_setup else fcntl.LOCK_EX | fcntl.LOCK_NB)
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         batch = root / "batch.json"
-        if batch.exists() and read(batch)["revision"] != revision and not retry_setup:
+        previous_batch = read(batch, {})
+        if previous_batch.get("suite", "legacy") != suite and batch.exists():
+            raise ValueError("Existing batch belongs to a different suite")
+        if batch.exists() and previous_batch["revision"] != revision and not retry_setup:
             raise ValueError("Existing batch was started with a different revision")
+        settings = {}
+        if suite == "game-3d":
+            settings = creation_settings()
+            if previous_batch and any(previous_batch.get(k) != v for k, v in settings.items()):
+                raise ValueError("Existing creation batch uses different model, harness or image settings")
         if not batch.exists():
-            save(batch, dict(revision=revision, start=stamp()))
+            save(batch, dict(revision=revision, start=stamp(), **settings))
         if retry_setup:
             save(batch, {**read(batch), "recovery_revision":revision})
         def run(job):
@@ -144,7 +213,10 @@ def supervise(root, retry_setup=False):
             state_path = dest.with_suffix(".json")
             previous = read(state_path, {})
             if retry_setup:
-                if previous.get("status") != "failed" or next(dest.rglob("api-*.json"), None):
+                native_activity = any(path.is_file() and path.stat().st_size for path in (
+                    dest / "dsh/requests.jsonl", dest / "trace/mcp.jsonl",
+                )) if suite != "legacy" else False
+                if previous.get("status") != "failed" or next(dest.rglob("api-*.json"), None) or native_activity:
                     return
                 archive = root / "setup-failures" / task / f"{repeat:02}" / str(time.time_ns())
                 archive.mkdir(parents=True)
@@ -158,34 +230,40 @@ def supervise(root, retry_setup=False):
                 return
             started = stamp()
             save(state_path, dict(status="running", start=started))
+            argv = [sys.executable, "-u", "-m", "scripts.variance_batch",
+                    "one", str(dest), "--task", task]
+            env = None
+            if suite != "legacy":
+                argv.extend(("--suite", suite))
+                env = dict(os.environ) | settings["images"]
             with dest.with_suffix(".log").open("x") as log:
-                run_result = subprocess.run(
-                    [sys.executable, "-u", "-m", "scripts.variance_batch",
-                     "one", str(dest), "--task", task], stdout=log, stderr=subprocess.STDOUT
-                )
+                run_result = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT, env=env)
             save(state_path, dict(status="scored" if run_result.returncode == 0 else "failed",
                                   start=started, end=stamp(), exit=run_result.returncode))
 
         with ThreadPoolExecutor(max_workers=8) as pool:
-            pending = [pool.submit(run, job) for job in jobs()]
+            pending = [pool.submit(run, job) for job in jobs(SUITES[suite])]
             while not all(future.done() for future in pending):
-                save(root / "status.json", report(root))
+                save(root / "status.json", report(root, suite))
                 time.sleep(5)
             for future in pending:
                 future.result()
-        save(root / "status.json", report(root))
+        save(root / "status.json", report(root, suite))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("run", "status", "one"))
     parser.add_argument("path", type=Path)
-    parser.add_argument("--task", choices=TASKS)
+    parser.add_argument("--suite", choices=SUITES, default="legacy")
+    parser.add_argument("--task", choices=(*TASKS, *CREATION_TASKS))
     parser.add_argument("--retry-setup-failures", action="store_true")
     args = parser.parse_args()
     if args.command == "run":
-        supervise(args.path.resolve(), args.retry_setup_failures)
+        supervise(args.path.resolve(), args.retry_setup_failures, args.suite)
     elif args.command == "one":
+        if args.task not in SUITES[args.suite]:
+            parser.error("Select a task from the requested suite")
         run_task(args.task, args.path.resolve())
     else:
-        print(json.dumps(report(args.path.resolve()), ensure_ascii=False))
+        print(json.dumps(report(args.path.resolve(), args.suite), ensure_ascii=False))

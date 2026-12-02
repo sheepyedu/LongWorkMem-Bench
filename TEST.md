@@ -47,3 +47,18 @@ Run the [Nightline tests and offline Docker controls](tasks/c5/#scoring-and-cont
 The district controls run with `S7_DB=.claude-manager/resources/s7/game.db python -m unittest tasks.s7.tests.test_district -v`. They verify the distributed evidence lower bound, full, forged and blank submissions, sealed navigation and a fresh-process replay.
 
 Run the [Martinaise controls](tasks/s7/README.md) with the pinned private corpus. The exhaustive control travels the district, tests chapter seals, reads every released transcript page through the player interface and replays the receipts. The stdio control checks a real PNG portrait through MCP.
+
+## G1、D1、D2 验收
+
+按 [G1 说明](tasks/g1/) 和 [D1 说明](tasks/d1/) 构建镜像。每次对照使用新目录，完整对照项见各题说明。
+
+```sh
+python -m tasks.g1.cases
+python -m tasks.g1.run control ../data/g1/blank --control blank
+python -m tasks.g1.run control ../data/g1/reference-b --control reference --variant B
+python -m tasks.d1.run control ../data/d1/reference --control reference
+python -m tasks.d2.run control ../data/d2/material-leak --control shared-material-leak --variant B
+python -m tasks.g1.run replay ../data/g1/reference-b
+```
+
+比较模型前，先核对参考、空交付与缺陷对照的得分，并确认同一快照多次离线复评的结果一致。用 `--stop-after 2` 验证提前结束时，报告仍保留已得分并列出未到达的轮次。

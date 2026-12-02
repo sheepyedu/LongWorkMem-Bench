@@ -1,0 +1,14 @@
+{
+  "task": "d1",
+  "title": "缅因猫 · 猫爬架高台",
+  "english_title": "A Maine Coon on an elevated cat-tree platform",
+  "profile": {
+    "breed": "maine",
+    "style": "pbr",
+    "pose": "perch",
+    "depth": 3
+  },
+  "focus": "perch",
+  "commission": "A shop needs an exhibit of a Maine Coon resting on a cat-tree platform. Keep the ear tufts editable and all paws supported by the upper surface.",
+  "lock": "Keep the platform at least 100 mm above the origin plane and all four paws within 5 mm of its surface. Leave the platform out of the cat GLB."
+}

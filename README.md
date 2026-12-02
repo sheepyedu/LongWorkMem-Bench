@@ -20,6 +20,9 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Simulation | [S6 · Joker Club Cup](tasks/s6/) | Manage leases, changing venues and rival bids across 100 windows. Prepare for twelve rising championship blinds, register hand restrictions and commit supplies before each deal. |
 | Simulation | [S7 · Martinaise investigation](tasks/s7/) | Reopen twelve disputes across six district intakes, retain evidence through sealed transfers and file two cross-case findings. The original casebook remains replayable. |
 | Simulation | [S8 · Tidal Atlas](tasks/s8/) | Survey 126 named sites over 66 watches and deliver on remembered hydrographic evidence. Two histories share a byte-identical final dispatch panel. |
+| 游戏 | [G1 · 植物大战僵尸专题](tasks/g1/) | 以《植物大战僵尸》为原型，按难度和阶段制作植物防线、修复缺陷、兼容旧存档。 |
+| 3D | [D1 · 单猫制作](tasks/d1/) | 完成可编辑建模、材质、绑定、渲染和 GLB 交付。 [首批 3D 题库](tasks/d1/questions/) |
+| 3D | [D2 · 猫咖展陈](tasks/d2/) | 只改授权猫，保留其余展品与签收版场景。 |
 
 All published tasks use English participant instructions, materials and tools.
 
@@ -45,6 +48,20 @@ Each numbered workspace retains its own trace and grade. The status file reports
 On PAI DockerBoard, `scripts/variance_docker.py` can be installed as `docker` on the runner's PATH next to a `docker-board` link to the actual CLI. Set `DOCKER_HOST` to the managed socket. The wrapper applies the requested capability drop and no-new-privileges at exec time for daemons that reject those two command-line options. Verify isolation before starting the batch. [H20 Benchmark dashboard](https://clm-rl-observatory.agile-rook-4727.chatgpt.site/benchmark)
 
 The batch's [open maintenance items and diagnostic excerpts](docs/results/qwen-flash-variance-20261129/) document scorer compatibility, sandbox setup and monitoring issues.
+
+## 游戏与 3D 评测
+
+三个题包共用工单下发、快照封存、复评和审计入口。镜像、工具和评分见各题说明。运行目录、原始证据、缓存和模型权重放在 `../data`。
+
+`game-3d` 批次对 G1 长程题、D1 `c01` 和 D2 各跑 16 次 A 版。先准备镜像，再用 `LWM_CREATION_MODEL` 指定模型。通过 `LWM_CREATION_HARNESS` 选择 `dsh`（默认）、`codex` 或 `claude-code`。自定义 DSH 路由通过 `LWM_CREATION_PROVIDER` 指定服务商，`LWM_CREATION_PROVIDERS` 指向宿主配置文件。
+
+```sh
+python -m scripts.variance_batch run ../data/game-3d/variance --suite game-3d
+python -m scripts.variance_batch status ../data/game-3d/variance --suite game-3d
+python -m tasks.creation.paired --help
+```
+
+两长两短对照将 A/B 各跑一次全程和一次单轮改稿，记录 W08 工单哈希、改稿与保护项得分，以及每版的短场减长场分差。
 
 ## Design new tasks
 

@@ -1,0 +1,2 @@
+-r ../../../plugins/dsh/requirements.txt
+python-dotenv>=1,<2

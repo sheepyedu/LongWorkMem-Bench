@@ -7,9 +7,9 @@ export const name = 'longworkmem-tools';
 export const inject = ['tools', 'llm', 'systemPrompt', 'attachments'];
 const byName = (left, right) => left.name.localeCompare(right.name);
 
-async function dispatch(path, request, signal) {
+async function dispatch(path, request, signal, timeoutMs = 150_000) {
   const socket = createConnection({ path, allowHalfOpen: true, signal });
-  socket.setTimeout(150_000, () => socket.destroy(new Error('Benchmark tool timed out')));
+  socket.setTimeout(timeoutMs, () => socket.destroy(new Error('Benchmark tool timed out')));
   socket.setEncoding('utf8');
   try {
     socket.write(JSON.stringify(request) + '\n');
@@ -58,7 +58,7 @@ export function apply(ctx, config) {
           const value = await dispatch(config.socket, {
             sessionId: agent.session.id, callId: exec.callId, name: schema.name, args,
             shift: Number(readFileSync(config.shiftFile, 'utf8')),
-          }, exec.signal);
+          }, exec.signal, config.toolTimeoutMs);
           if (value?.type === 'image' && typeof value.data === 'string') {
             await requireImageInput(exec.signal);
             const data = Buffer.from(value.data, 'base64');

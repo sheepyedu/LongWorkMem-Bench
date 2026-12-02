@@ -254,14 +254,18 @@ class Client:
                         raise RuntimeError("Unexpected tool " + name)
                     try:
                         value = tool(name, p["arguments"])
-                        output, success = json.dumps(value, ensure_ascii=False), True
+                        if isinstance(value, dict) and value.get("type") == "image":
+                            content = dict(type="inputImage", imageUrl=f"data:{value['mimeType']};base64,{value['data']}")
+                        else:
+                            content = dict(type="inputText", text=json.dumps(value, ensure_ascii=False))
+                        success = True
                     except (ValueError, KeyError, TypeError, OSError) as exc:
-                        output, success = str(exc), False
+                        content, success = dict(type="inputText", text=str(exc)), False
                     result = dict(
                         id=msg["id"],
                         result=dict(
                             success=success,
-                            contentItems=[dict(type="inputText", text=output)],
+                            contentItems=[content],
                         ),
                     )
                     record("send", result)

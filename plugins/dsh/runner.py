@@ -53,10 +53,12 @@ def request_summary(path, offset=0):
 class DshClient:
     """Own a native DSH session, its allowed tools, and the run evidence."""
 
-    def __init__(self, root, route, effort=None, max_tokens=None, *, evidence=None, metadata=None):
+    def __init__(self, root, route, effort=None, max_tokens=None, *, evidence=None, metadata=None,
+                 tool_timeout_ms=None):
         self.root = Path(root).resolve()
         self.evidence = Path(evidence).resolve() if evidence is not None else self.root / "dsh"
         self.route, self.effort, self.max_tokens = route, effort, max_tokens
+        self.tool_timeout_ms = tool_timeout_ms
         self.record = dict(metadata or {})
         self.runtime = ExitStack()
         self.session = None
@@ -112,7 +114,8 @@ class DshClient:
         endpoint = os.environ.get("DEEPSEEK_BASE_URL") if route.provider == OFFICIAL else None
         settings = json.dumps(dict(route=route.patch, endpoint=endpoint, context=context, tools=specs,
                                    effort=self.effort, maxTokens=self.max_tokens, language=language,
-                                   requiresImages=requires_images),
+                                   requiresImages=requires_images,
+                                   **({"toolTimeoutMs": self.tool_timeout_ms} if self.tool_timeout_ms is not None else {})),
                               ensure_ascii=False, sort_keys=True).encode()
         fingerprint = sha256(BENCHMARK_PATCH.read_bytes() + (HERE / "tools.mjs").read_bytes()
                              + settings).hexdigest()
@@ -133,6 +136,8 @@ class DshClient:
             config = dict(sessionId=session_id, provider=route.provider, model=route.model,
                           specs=specs, socket=str(socket_path), requests=str(self.requests),
                           shiftFile=str(self.shift_file), requiresImages=requires_images)
+            if self.tool_timeout_ms is not None:
+                config["toolTimeoutMs"] = self.tool_timeout_ms
             patch = temp / "run.patch.json"
             write_json(patch, [*route.patch, {"insert": [{
                 "id": "bench-tools", "name": (HERE / "tools.mjs").as_uri(), "config": config,
