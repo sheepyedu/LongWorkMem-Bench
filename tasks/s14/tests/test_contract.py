@@ -248,6 +248,26 @@ class Contract(unittest.TestCase):
         self.addCleanup(old.close)
         self.assertNotIn("accepted_car_orders", self.submit(old)["value"])
 
+    def test_shared_orders_echo_the_registered_event_and_priority(self):
+        desk = self.desk()
+        for _ in range(2):
+            self.submit(desk)
+        order = {
+            "team_orders": {"action": "hold_rival", "driver": "B", "laps": 2},
+            "contingencies": [{"when": "drying", "cars": {"A": "Soft", "B": "Medium"}, "first": "B"}],
+        }
+        receipt = self.submit(desk, order)["value"]
+        self.assertEqual(receipt["accepted_team_orders"], order["team_orders"])
+        self.assertEqual(receipt["accepted_contingencies"], order["contingencies"])
+        self.assertEqual(self.submit(desk)["value"]["accepted_contingencies"], [])
+        research = {
+            "rd_allocations": {"Aero_LowSpeed": {"million": 2.5, "hours": 18}},
+            "manufacture": ["Susp"],
+        }
+        factory = self.submit(desk, research)["value"]
+        self.assertEqual(factory["accepted_rd_allocations"], research["rd_allocations"])
+        self.assertEqual(factory["accepted_manufacture"], research["manufacture"])
+
     def test_native_phase_padding_preserves_business_intent(self):
         d = self.desk()
         blank = d.call(
