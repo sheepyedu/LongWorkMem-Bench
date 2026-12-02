@@ -33,6 +33,7 @@ class Game:
         self.finished = []
         self.paths = []
         self.open_epoch(1)
+        self.releases = self.paths.copy()
 
     def open_epoch(self, epoch):
         rivals = self.table.rivals if self.finished else None
@@ -49,7 +50,6 @@ class Game:
         self.phase = "table"
         self.issued = set()
         self.studied = set()
-        self.releases = []
         self.publish("open")
 
     @property
@@ -72,7 +72,6 @@ class Game:
                 raise RuntimeError("Archive publication failed")
             self.issued.add(item.path)
             self.paths.append(item.path)
-            self.releases.append(item.path)
 
     def question(self):
         group = self.appeals if self.phase == "appeal" else self.regular
@@ -81,7 +80,7 @@ class Game:
     def look(self, scope=None):
         t, s = self.table, self.table.sitting
         if self.phase == "finished":
-            return {"phase": "finished", "epochs_closed": len(self.finished)}
+            return {"phase": "finished", "epochs_closed": len(self.finished), "new_files": list(self.releases)}
         panel = {
             "epoch": self.epoch,
             "session": s.session,
@@ -244,8 +243,9 @@ class Game:
                         text = text[min(positions) + 1 :] if positions else ""
                     self.table.beliefs.read_evidence(text)
             elif tool == "act":
-                self.releases = []
+                issued_before = len(self.paths)
                 receipt = self.act(args)
+                self.releases = self.paths[issued_before:]
                 if isinstance(receipt, list):
                     receipt = [printed_receipt(row) for row in receipt]
                 elif "rivals" in receipt:

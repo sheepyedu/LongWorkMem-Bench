@@ -59,6 +59,29 @@ class CampaignTests(unittest.TestCase):
     def setUpClass(cls):
         cls.g, cls.scored = campaign("oracle")
 
+    def test_each_release_is_announced_and_errors_preserve_panel(self):
+        game = Game()
+        start = game.dispatch("look", {})
+        self.assertTrue(start["hand"] and start["new_files"])
+        self.assertIn("error", game.dispatch("act", {"op": "judge"}))
+        self.assertEqual(game.dispatch("look", {}), start)
+        seen = list(start["new_files"])
+        for _, _, tool, args, _ in self.g.journal:
+            before = len(game.paths)
+            receipt = game.dispatch(tool, args)
+            if tool != "act":
+                continue
+            panel = receipt["next"]
+            self.assertEqual(panel["new_files"], game.paths[before:])
+            self.assertEqual(game.dispatch("look", {}), panel)
+            if panel["phase"] == "table":
+                self.assertTrue(panel["hand"] and panel["seats"])
+            if panel["phase"] in ("hearing", "appeal"):
+                self.assertTrue(panel["docket"])
+            seen.extend(panel["new_files"])
+        self.assertEqual(seen, game.paths)
+        self.assertEqual(len(set(seen)), 480)
+
     def test_archive_contract(self):
         d = self.g.service.__self__.archive.documents
         self.assertEqual(len(d), 480)
