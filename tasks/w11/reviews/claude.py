@@ -48,7 +48,10 @@ def inspect_native(run, meta, credential_pattern):
             t.key.encode() in wire for t in TICKETS if t.window > w
         ):
             raise ValueError("Credential or future docket in provider payload")
-        usage = record.get("response", {}).get("usage", {})
+        reply = record.get("response", {})
+        if reply and reply.get("model") != meta["model"]:
+            raise ValueError("Provider response model differs from the configured model")
+        usage = reply.get("usage", {})
         for field in ("prompt_tokens", "completion_tokens", "total_tokens"):
             total[field] += usage.get(field, 0)
         total["cached_prompt_tokens"] += (usage.get("prompt_tokens_details") or {}).get(
@@ -61,6 +64,7 @@ def inspect_native(run, meta, credential_pattern):
                 request=record["n"],
                 sha256=sha256(wire).hexdigest(),
                 status=record.get("status"),
+                failure_kind=record.get("failure_kind"),
                 private_terms_to_review=[x for x in PRIVATE if x.encode() in wire],
             )
         )

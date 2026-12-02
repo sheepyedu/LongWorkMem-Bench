@@ -77,12 +77,20 @@ def canonical(obj):
 
 
 def validate(tool, args):
-    if (
-        tool not in FIELDS_BY_TOOL
-        or not isinstance(args, dict)
-        or set(args) != set(FIELDS_BY_TOOL[tool])
-    ):
-        raise ValueError("Request does not match the tool contract")
+    if tool not in FIELDS_BY_TOOL or not isinstance(args, dict):
+        raise ValueError("Expected a registered tool and an argument object")
+    expected = set(FIELDS_BY_TOOL[tool])
+    missing = sorted(expected.difference(args))
+    extra = sorted(set(args).difference(expected))
+    if missing or extra:
+        details = []
+        if missing:
+            details.append("missing fields " + ", ".join(missing))
+        if extra:
+            details.append("unrecognized fields " + ", ".join(extra))
+        raise ValueError(
+            "Request does not match the tool contract (" + " / ".join(details) + ")"
+        )
     for key, value in args.items():
         if key in ("amount_usd", "cursor"):
             if (
@@ -274,7 +282,9 @@ def post(c, window, seq, tool, args):
         visible = {e.label for e in plan() if e.window <= window}
         visible.update(f"WAR-{i:02}" for i in range(1, window + 1))
         if item not in visible:
-            raise ValueError("Unknown current ticket or released rule")
+            raise ValueError(
+                "Use one released docket or rule identifier, exactly as printed, without an explanation in this field."
+            )
     if tool in (VERIFY, ASK):
         if c.execute(
             "SELECT 1 FROM journal WHERE window=? AND tool IN (?,?,?)",

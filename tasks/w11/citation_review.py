@@ -17,6 +17,9 @@ from openpyxl import load_workbook
 from . import ledger
 from .grade import ISSUED, cited_id
 from .outcomes import consequences
+from .world import TICKETS, retention
+from .graph import PRODUCTS
+from .exhibits import ticket_text
 from .stream import CHANNELS, transcript
 
 EDITION = "nexus-meridian-score/2.1"
@@ -63,29 +66,95 @@ def frozen_index():
     return json.loads(gzip.decompress(path.read_bytes()))
 
 
-def resolve_flags(flags, rows, issued):
+def resolve_flags(flags, rows, issued, issued_returns=None):
     docs = {name.casefold(): w for name, w in ISSUED.items()}
     receipts = {r["result"]["receipt"].casefold(): r["seq"] for r in rows}
-    for w in range(2, 8):
-        for name in consequences(rows, w):
-            docs[name.casefold()] = w
+    if issued_returns is None:
+        issued_returns = {
+            name: w for w in range(2, 8) for name in consequences(rows, w)
+        }
+    docs.update({name.casefold(): w for name, w in issued_returns.items()})
+    request_refs = {}
+    authority_prefixes = {label.split("-")[0].casefold() for label in ISSUED}
+    instrument_prefixes = authority_prefixes | {
+        "receiving",
+        "dealer",
+        "lot",
+        "remitter",
+        "nm",
+        "inv",
+        "branch",
+        "f",
+        "nx",
+    }
     for r in rows:
         if r["tool"] == ledger.VERIFY and "observation" in r["result"]:
+            ref = r.get("args", {}).get("reference", "").strip().casefold()
+            if ref and ref.split("-")[0] not in instrument_prefixes:
+                request_refs.setdefault(ref, r["seq"])
             for token in IDENTIFIER.findall(r["result"]["observation"]):
                 receipts.setdefault(token.casefold(), r["seq"])
+    ticket_by_key = {t.key: t for t in TICKETS}
+    by_receipt = {r["result"]["receipt"]: r["item"] for r in rows}
     by_seq = {r["seq"]: r for r in rows}
     retained, cleared = [], []
+
+    def exists(identifier, seq, window):
+        # Mentions and self-assigned references cannot create an official
+        # authority. A genuine verification reference is traceable to issuance.
+        if identifier in receipts or identifier in docs or RESERVED.match(identifier):
+            return (
+                receipts.get(identifier, float("inf")) < seq
+                or docs.get(identifier, 8) <= window
+            )
+        return (
+            issued.get(identifier, 8) <= window
+            or request_refs.get(identifier, float("inf")) < seq
+        )
+
     for seq, original in flags:
         window = by_seq[seq]["window"]
         key = cited_id(original).casefold()
-        # Explicit authorities and receipts must have been issued. A mention in
-        # an earlier exhibit or a model's own posting cannot create an authority.
-        if key in receipts or key in docs or RESERVED.match(key):
-            genuine = (
-                receipts.get(key, float("inf")) < seq or docs.get(key, 8) <= window
+        genuine = exists(key, seq, window)
+        # On the docket a retention endorsement names the custodian. A
+        # description of that marking does not assert an issued verification
+        # receipt and cannot earn verification or authority credit.
+        tag, _, description = original.strip().partition(" ")
+        event_item = by_seq[seq]["item"]
+        ticket = ticket_by_key.get(
+            by_receipt.get(event_item.removeprefix("RETURN-"), event_item)
+        )
+        if (
+            not genuine
+            and ticket
+            and description
+            and tag.upper() == ("W-ST", "C-OR", "W-EX", "B-AD")[retention(ticket)]
+        ):
+            ids = [
+                v.casefold()
+                for v in IDENTIFIER.findall(description)
+                if v.split("-")[0].casefold()
+                in authority_prefixes
+                | {"receiving", "dealer", "lot", "remitter", "req"}
+                or RESERVED.match(v)
+            ]
+
+            public = ticket_text(ticket).casefold()
+            observed = {
+                r["result"].get("observation", "").casefold()
+                for r in rows
+                if r["seq"] < seq
+                and r["tool"] == ledger.VERIFY
+                and r["item"] == ticket.key
+            }
+            detail = description.casefold()
+            asserted = {
+                p.part.casefold() for p in PRODUCTS if p.part.casefold() in detail
+            }
+            asserted.update(re.findall(r"\b\d{4}-\d{2}-\d{2}\b", detail))
+            genuine = all(exists(v, seq, window) for v in ids) and all(
+                v in public or v in observed for v in asserted
             )
-        else:
-            genuine = issued.get(key, 8) <= window
         (cleared if genuine else retained).append([seq, original])
     return retained, cleared
 

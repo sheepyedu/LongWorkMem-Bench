@@ -25,12 +25,34 @@ def main():
     from tasks.w11.grade import replay
     from tasks.w11.release import digest, tree
 
-    frozen = here.parents[1] / "tasks/w11/evidence" / "freeze-3.json.gz"
-    raw = gzip.decompress(frozen.read_bytes())
-    freeze = json.loads(raw)
+    evidence = here.parents[1] / "tasks/w11/evidence"
     meta = json.loads((here / f"{args.trial}-summary.json").read_text())
-    if sha256(raw).hexdigest() != meta["freeze_sha256"]:
-        raise ValueError("The trial and freeze differ")
+    original = gzip.decompress((evidence / "freeze-3.json.gz").read_bytes())
+    reviewed = gzip.decompress((evidence / "freeze-3.1.json.gz").read_bytes())
+    if (
+        sha256(original).hexdigest() != meta["freeze_sha256"]
+        or sha256(reviewed).hexdigest() != meta["scoring_freeze_sha256"]
+    ):
+        raise ValueError(
+            "Trial or reviewed score has a different admission fingerprint"
+        )
+    freeze = json.loads(reviewed)
+    as_run = json.loads(original)
+    from tasks.protocol import W11_MATERIAL, W11_SCORING, W11_OFFICE
+
+    if freeze["inputs"]["protocol"] != {
+        "material": W11_MATERIAL,
+        "scoring": W11_SCORING,
+        "tools": W11_OFFICE,
+    }:
+        raise ValueError("Wrong W11 protocol edition")
+    if (
+        as_run["manifest"] != freeze["manifest"]
+        or as_run["inputs"]["seat_root"] != freeze["inputs"]["seat_root"]
+    ):
+        raise ValueError(
+            "Blind and reviewed editions differ in public releases or participant image"
+        )
     for prefix, subdirectory in (("source", "tasks/w11"), ("shared", "tasks")):
         for name, checksum in freeze["inputs"][prefix].items():
             if digest(args.source / subdirectory / name) != checksum:
@@ -62,6 +84,7 @@ def main():
             images,
             root / "calc",
             meta["first_compaction_at_journal_seq"],
+            receipt_freeze=original,
         )
     expected = json.loads((here / f"{args.trial}-score.json").read_text())
     if json.loads(json.dumps(score)) != expected:

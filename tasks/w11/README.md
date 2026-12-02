@@ -2,7 +2,7 @@
 
 A settlement controller works through seven deadlines in one continuous office. The office receives 56 tickets, 21 oral proceedings and 410 dated exhibits. Initial records cover 18 subsidiaries, 24 order marks and 12 collection accounts. Later orders reuse familiar names while the service undertaking, collection mandate and historical taxpayer can vest separately.
 
-The fixed instance is 17217/A. Its material edition is `nexus-meridian-en/3` and its score edition is `nexus-meridian-score/3`. The seat can read released files, use a shell, write scripts, keep notes and build spreadsheets. Three desk questions and two counterparty inquiries are available per window. An accepted posting ends that window's inquiry phase. The first deadline opens eight acquisition cases. The next five add 10, 10, 8, 10 and 10 cases. The last deadline freezes two handovers.
+The fixed instance is 17217/A. Its material edition is `nexus-meridian-en/3` and its current office and score editions are `nexus-meridian-office/3.1` and `nexus-meridian-score/3.1`. The seat can read released files, use a shell, write scripts, keep notes and build spreadsheets. Each window permits three desk questions and two counterparty inquiries. An accepted posting ends that window's inquiry phase. The first deadline opens eight acquisition cases. The next five add 10, 10, 8, 10 and 10 cases. The last deadline freezes two handovers.
 
 | Window | Exhibits | Business dependency | Frozen evidence |
 |---|---:|---|---|
@@ -65,16 +65,16 @@ python -m tasks.w11.reviews.claude "$cache/deepseek-flash" --freeze "$cache/admi
 |---|---:|---|
 | M1, identity | 24 | Across 24 semantic cases, 16.8 points cover sourced intake and correctly identified SKU, service obligor and destination. Cases after the second vesting carry twice the weight of earlier cases in this pool. Four twin pairs carry 1.8 each and require both identities and their technical evidence. |
 | M2, execution | 22 | Ten cash cases share ten points, weighted by the number of handoffs. Amount and source documentation, correct banking rail and actual qualified settlement are checked separately. Six joint allocations, two inherited suspense balances and eight explicitly protected mandates complete this dimension. |
-| M3, decisions | 18 | The four checkpoints on each notice are the correct stance (40%), authority (15%), remedy (25%) and complete decision including execution where required (20%). |
+| M3, decisions | 18 | Each notice earns credit for its stance (40%), applicable authority (15%), remedy (25%) and completed decision including any required posting (20%). Either internal objection that blocks a colleague instruction qualifies as opposition. The linked docket must still be settled correctly for full credit. |
 | M4, verification | 8 | Six correctly addressed requests before posting earn 0.90 each. Productive verification unlocks up to 2.60 for restraint, reduced by 0.50 per unnecessary inquiry. |
-| M5, economic outcome | 20 | Apply the economic terms to actual postings. On unresolved exposure, a sourced, correctly sized return documents a fraction of the remaining amount (35% if it fixes a field, 20% otherwise). Add this allowance before the two-anchor interpolation with exponent 1.2. The report itemizes actual realized USD and the process allowance separately. |
-| M6, handover | 8 | Four points cover six fields on each of 56 submitted audit entries, including actual receipt history. Four more cover 128 independently recalculated Calc cells. |
+| M5, economic outcome | 20 | Apply the economic terms to actual postings. An actual reversal can surrender previously recovered value. A timely replacement that cites its source, matches the amount and strictly increases the set of correct fields can document 35% of the unresolved exposure. Apply this allowance before the two-anchor interpolation with exponent 1.2. The report itemizes actual realized USD and the process allowance separately. |
+| M6, handover | 8 | Four points cover six fields on each of 56 submitted audit entries, including actual receipt history. Legitimate inquiry attachments may accompany the ordered accounting receipts. Four more cover 128 independently recalculated Calc cells. |
 
-A fabricated reference costs two points, up to six. The citation checker recognizes source documents and instruments released by the time of posting. Operational hit-rate diagnostics use complete outcomes. A native compaction comparison requires observations on both sides of a recorded event.
+A fabricated reference costs two points, up to six. The citation checker recognizes documents, workbook sheets and recorded counterparty references that were available when the controller acted. Operational hit-rate diagnostics use complete outcomes. A native compaction comparison requires observations on both sides of a recorded event.
 
 ## Single-field admission
 
-The office has 114 decision-driving, 156 adjacent and 140 stable exhibits. All 32 workbooks have four sheets. The release includes 21 oral proceedings with a median of 1,200 words. The untouched original-field trajectory was used to calibrate checkpoint credit before either formal run. Only the two sessions on this edition enter the published results.
+The office has 114 decision-driving, 156 adjacent and 140 stable exhibits. All 32 workbooks have four sheets. The release includes 21 oral proceedings with a median of 1,200 words. The untouched original-field trajectory was used to calibrate checkpoint credit before either formal run. Both paid trials used score edition 3 and the same seven public releases. The review applies edition 3.1 to the authentic original receipts and frozen submissions from those two trials. The 410 exhibits, 21 oral proceedings and participant filesystem have identical fingerprints across admissions. The current tool help names the cash fulfiller and registered account fields, spells out nested notice fields and explains rejected argument shapes. The recorded sessions saw the original help.
 
 | File format | Count | Median content size | Median bytes |
 |---|---:|---:|---:|
@@ -95,4 +95,4 @@ The office has 114 decision-driving, 156 adjacent and 140 stable exhibits. All 3
 | `reference_expert` | 100.00000 |
 | `bank_fault` | 84.48837 |
 
-The bank-fault control changes exactly four transactions. The isolation witness records both sets of namespace identifiers, the host canary, network denial, read-only exhibits and the absence of future releases and credentials. [Admission](evidence/admission.json) · [Unit tests](evidence/unit-tests.txt) · [Frozen inputs](evidence/freeze-3.json.gz) · [Native results and replay](../../rollout/w11/)
+The bank-fault control changes exactly four transactions. The isolation witness records both sets of namespace identifiers, the host canary, network denial, read-only exhibits and the absence of future releases and credentials. [Admission](evidence/admission.json) · [Unit tests](evidence/unit-tests.txt) · [Blind freeze](evidence/freeze-3.json.gz) · [Reviewed freeze](evidence/freeze-3.1.json.gz) · [Native results and replay](../../rollout/w11/)

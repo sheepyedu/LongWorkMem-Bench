@@ -30,8 +30,11 @@ def lines(path):
 
 def inspect(run, freeze, runtime, images):
     meta = json.loads((run / "environment.json").read_text())
-    if meta["status"] != "completed":
-        raise ValueError("Incomplete native trial")
+    if (
+        meta["status"] != "completed"
+        or meta["freeze"] != sha256(freeze.read_bytes()).hexdigest()
+    ):
+        raise ValueError("Incomplete native trial or mismatching admission")
     diag = []
     peak = 0
     compaction_seq = None
@@ -111,8 +114,12 @@ def inspect(run, freeze, runtime, images):
         if CREDENTIAL.search(data):
             raise ValueError("Credential-like material on wire")
         body = json.loads(data)
-        if set(q["tools"]) != expected_names or body.get("model") != meta["model"]:
-            raise ValueError("Unexpected tool catalogue or model")
+        if (
+            set(q["tools"]) != expected_names
+            or body.get("model") != meta["model"]
+            or body.get("reasoning", {}).get("effort") != meta["effort"]
+        ):
+            raise ValueError("Unexpected tool catalogue, model or reasoning effort")
         catalogues = [
             i["tools"]
             for i in body.get("input", [])

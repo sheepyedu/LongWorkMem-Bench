@@ -224,6 +224,20 @@ def archive_book(book, path):
             target.writestr(member, data)
 
 
+SUPPLEMENT_SHEETS = ("Cash control", "Shipment book", "Acceptance register")
+
+
+def sheet_names(label):
+    first = (
+        "Router"
+        if label == "cutover_router"
+        else "Authority"
+        if label.startswith("Master-")
+        else "Incoming"
+    )
+    return (first, *SUPPLEMENT_SHEETS)
+
+
 def write_table(e, n, signal, path):
     if e.suffix == "csv":
         with path.open("w", newline="") as file:
@@ -235,13 +249,10 @@ def write_table(e, n, signal, path):
     ms = master_rows(e.label)
     first = book.active
     if e.label != "cutover_router":
-        first.title = "Authority" if ms else "Incoming"
+        first.title = sheet_names(e.label)[0]
         for row in ms or [HEADERS]:
             first.append(row)
-    tabs = [
-        book.create_sheet(name)
-        for name in ("Cash control", "Shipment book", "Acceptance register")
-    ]
+    tabs = [book.create_sheet(name) for name in SUPPLEMENT_SHEETS]
     supplements = (
         (
             "Statement line",

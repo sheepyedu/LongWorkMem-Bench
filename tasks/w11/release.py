@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from tasks.protocol import W11_MATERIAL, W11_SCORING
+from tasks.protocol import W11_MATERIAL, W11_SCORING, W11_OFFICE
 from .audit import examine
 from .calibrate import ladder, passes
 from .dossier import SERIES
@@ -40,6 +40,10 @@ def tree(path):
 def input_hashes(materials, runtime, images):
     names = (
         "citation_review.py",
+        "reviews/receipts.py",
+        "evidence/receipt-engine-3.json.gz",
+        "review.py",
+        "reviews/claude.py",
         "assets/public-citations.json.gz",
         "assets/english-records.json.gz",
         "world.py",
@@ -68,7 +72,6 @@ def input_hashes(materials, runtime, images):
     )
     shared = TASK.parent
     common = (
-        "protocol.py",
         "w1/claude.py",
         "w1/gateway.py",
         "c8/claude.py",
@@ -80,6 +83,11 @@ def input_hashes(materials, runtime, images):
         "c8/oci.py",
     )
     return {
+        "protocol": {
+            "material": W11_MATERIAL,
+            "scoring": W11_SCORING,
+            "tools": W11_OFFICE,
+        },
         "source": {s: digest(TASK / s) for s in names},
         "shared": {s: digest(shared / s) for s in common},
         "materials": tree(materials),
@@ -164,6 +172,7 @@ def admit(out, materials, runtime, images):
     freeze = {
         "edition": W11_MATERIAL,
         "scoring": W11_SCORING,
+        "tools": W11_OFFICE,
         "revision": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
         ).strip(),

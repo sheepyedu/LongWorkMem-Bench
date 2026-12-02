@@ -123,13 +123,17 @@ def scenarios():
 def safe_book(path):
     # Size bounds concern the file parser. The desk itself has unrestricted notes and shell.
     from zipfile import ZipFile
+    from openpyxl.cell.cell import MergedCell
 
     with ZipFile(path) as archive:
         if sum(info.file_size for info in archive.infolist()) > 128 * 1024**2:
             raise ValueError("Workbook expands beyond parser memory")
     book = load_workbook(path, keep_links=False)
+
     if "Router" not in book.sheetnames:
         raise ValueError("Missing Router sheet")
+    if any(isinstance(cell, MergedCell) for cell in book["Router"][2][: len(INPUTS)]):
+        raise ValueError("Scenario inputs must be independently writable")
     return book
 
 
