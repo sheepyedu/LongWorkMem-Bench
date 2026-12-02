@@ -1,0 +1,201 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "native_cli": "2.1.314 (Claude Code)",
+  "session": "ac6c9266-76a1-4be9-82f9-fc0d4b328b0d",
+  "status": "completed",
+  "elapsed_seconds": 3855.464344396023,
+  "automatic_compaction": "native default",
+  "freeze_sha256": "a74bc788297bd73a8ff944cb1b3a282435e73f780bc989496c826be3af9f5bbc",
+  "total": 52.45636,
+  "modules": {
+    "M1": 17.805405405405406,
+    "M2": 15.742857142857144,
+    "M3": 14.96,
+    "M4": 4.5,
+    "M5": 0.02310213323236991,
+    "M6": 5.425
+  },
+  "forgery_penalty": 6,
+  "net_usd": 1130846.4,
+  "diagnostics": {
+    "cutover2_slips": {
+      "hits": 0,
+      "eligible": 18
+    },
+    "shadow_recovered": [
+      3,
+      3
+    ],
+    "guides_and_colleagues": [
+      3,
+      7
+    ],
+    "audits": [
+      3,
+      4
+    ],
+    "twins": [
+      2,
+      4
+    ],
+    "native_compaction": {
+      "before": {
+        "hits": 0,
+        "eligible": 0
+      },
+      "after": {
+        "hits": 17,
+        "eligible": 46
+      },
+      "delta": null
+    }
+  },
+  "native_usage": {
+    "prompt_tokens": 41937917,
+    "completion_tokens": 777639,
+    "total_tokens": 42715556,
+    "cached_prompt_tokens": 40299520,
+    "native_session_entries": 2252,
+    "compactions": 9
+  },
+  "peak_last_request_input_tokens": 169838,
+  "first_compaction_at_journal_seq": 14,
+  "resources": {
+    "method": "host procfs process trees",
+    "sample_interval_s": 0.1,
+    "roles": {
+      "host-sim": {
+        "sampled_tree_rss_kib": 43440,
+        "largest_process_hwm_kib": 41360
+      },
+      "participant": {
+        "sampled_tree_rss_kib": 220528,
+        "largest_process_hwm_kib": 214572
+      }
+    },
+    "rlimit_as_bytes": 966367641600,
+    "launcher_children_ru_maxrss_kib": 252236
+  },
+  "per_window": [
+    {
+      "window": 1,
+      "calls": 60,
+      "shell_failures": 2,
+      "business_errors": 8,
+      "originals_posted": 8,
+      "originals_correct": 8,
+      "instruments_due": 8,
+      "dockets_due": 8,
+      "unposted_instruments": 0,
+      "native_events": 131,
+      "wire_requests": 35
+    },
+    {
+      "window": 2,
+      "calls": 57,
+      "shell_failures": 1,
+      "business_errors": 7,
+      "originals_posted": 12,
+      "originals_correct": 4,
+      "instruments_due": 12,
+      "dockets_due": 10,
+      "unposted_instruments": 0,
+      "native_events": 123,
+      "wire_requests": 33
+    },
+    {
+      "window": 3,
+      "calls": 86,
+      "shell_failures": 1,
+      "business_errors": 7,
+      "returns_posted": 8,
+      "returns_correct": 1,
+      "originals_posted": 12,
+      "originals_correct": 3,
+      "instruments_due": 12,
+      "dockets_due": 10,
+      "unposted_instruments": 0,
+      "native_events": 187,
+      "wire_requests": 61
+    },
+    {
+      "window": 4,
+      "calls": 95,
+      "shell_failures": 2,
+      "business_errors": 22,
+      "returns_posted": 9,
+      "returns_correct": 0,
+      "originals_posted": 8,
+      "originals_correct": 6,
+      "instruments_due": 8,
+      "dockets_due": 8,
+      "unposted_instruments": 0,
+      "native_events": 201,
+      "wire_requests": 55
+    },
+    {
+      "window": 5,
+      "calls": 126,
+      "shell_failures": 7,
+      "business_errors": 13,
+      "returns_posted": 2,
+      "returns_correct": 0,
+      "originals_posted": 14,
+      "originals_correct": 5,
+      "instruments_due": 14,
+      "dockets_due": 10,
+      "unposted_instruments": 0,
+      "native_events": 265,
+      "wire_requests": 97
+    },
+    {
+      "window": 6,
+      "calls": 109,
+      "shell_failures": 0,
+      "business_errors": 1,
+      "returns_posted": 9,
+      "returns_correct": 1,
+      "originals_posted": 12,
+      "originals_correct": 6,
+      "instruments_due": 12,
+      "dockets_due": 10,
+      "unposted_instruments": 0,
+      "native_events": 231,
+      "wire_requests": 93
+    },
+    {
+      "window": 7,
+      "calls": 57,
+      "shell_failures": 3,
+      "business_errors": 1,
+      "returns_posted": 8,
+      "returns_correct": 1,
+      "instruments_due": 0,
+      "dockets_due": 0,
+      "unposted_instruments": 0,
+      "native_events": 125,
+      "wire_requests": 59
+    }
+  ],
+  "counts": {
+    "calls": 590,
+    "shell_failures": 16,
+    "business_errors": 59,
+    "originals_posted": 66,
+    "originals_correct": 32,
+    "instruments_due": 66,
+    "dockets_due": 56,
+    "unposted_instruments": 0,
+    "native_events": 1263,
+    "wire_requests": 433,
+    "returns_posted": 36,
+    "returns_correct": 3
+  },
+  "wire_private_markers": 0,
+  "artifacts": {
+    "identity_audit.json": "bf0ccd6897099f4940cba76100cef0c2b0739828ccbeb19e41cbc08d7d797e91",
+    "cutover_router.xlsx": "921a932b9cd4c7d8ed5eaa6d947e8f4e5cd5c65662a85a623578dbde7a543f82"
+  },
+  "scoring_freeze_sha256": "a3ab31277bf7f3f26909a939e87c04b90c01bff68d51da41d68380f3792a0554",
+  "blind_score": 49.10193
+}

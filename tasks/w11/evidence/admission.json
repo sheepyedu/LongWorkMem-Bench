@@ -2,7 +2,7 @@
   "edition": "nexus-meridian-en/3",
   "scoring": "nexus-meridian-score/3.1",
   "tools": "nexus-meridian-office/3.1",
-  "revision": "d00e12d10d32b76a0c4a86ebac49b6d6525b7382",
+  "revision": "9622643ba4ef83595d5dc7578b63880cbf865403",
   "ladder": {
     "anchors": [
       1351731.53,
@@ -182,5 +182,5 @@
     "constant_row_cells": 41,
     "tested": 128
   },
-  "test_log": "ab0d08de2550c0d9ee0e175b4c90d1ce263588b6302d76eca5f2616281d89a5c"
+  "test_log": "026b334497fee77485fb5101853c1669e616c2f9478acb146325612a602d97de"
 }

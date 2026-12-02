@@ -1,0 +1,999 @@
+{
+  "window": 7,
+  "tickets": {
+    "NX-4841694D": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-580",
+      "fulfiller": "Esker",
+      "account": "Alpha/7721",
+      "tax_entity": "Esker",
+      "receipts": [
+        "NM-R1-00006"
+      ]
+    },
+    "NX-7196C157": {
+      "alias": "Lowell Castings",
+      "sku": "SKU-330",
+      "fulfiller": "Cairn",
+      "account": "Cairn/9326",
+      "tax_entity": "Cairn",
+      "receipts": [
+        "NM-R1-00007"
+      ]
+    },
+    "NX-85DFC4E8": {
+      "alias": "Nantes Terminal",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Dorian/4682",
+      "tax_entity": "Dorian",
+      "receipts": [
+        "NM-R1-00008"
+      ],
+      "rejected_attempts": [
+        {
+          "type": "tax",
+          "amount_usd": 318,
+          "result": "Wrong instrument for this ticket; no posting"
+        }
+      ]
+    },
+    "NX-AE5F1D39": {
+      "alias": "Ghent Water",
+      "sku": "SKU-910",
+      "fulfiller": "Boreal",
+      "account": "Dorian/4682",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R1-00009",
+        "NM-R6-00108"
+      ],
+      "rejected_attempts": [
+        {
+          "type": "tax",
+          "amount_usd": 311,
+          "result": "Wrong instrument for this ticket; no posting"
+        }
+      ],
+      "opening_reference": "OPEN-2",
+      "routing_exception": "Inherited input-tax suspense reversed under AUDIT-4; $5,175 applied to Cedar Export by NM-R6-00108."
+    },
+    "NX-B6BA6748": {
+      "alias": "Delft Transit",
+      "sku": "SKU-270",
+      "fulfiller": "Firth",
+      "account": "warranty:Firth",
+      "tax_entity": "Firth",
+      "receipts": [
+        "NM-R1-00010"
+      ]
+    },
+    "NX-C3748C06": {
+      "alias": "Verona Coil",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "warranty:Boreal",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R1-00011"
+      ]
+    },
+    "NX-F316D30B": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-860",
+      "fulfiller": "Alpha",
+      "account": "Alpha/7721",
+      "expected_account": "Cairn/9326",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R1-00012",
+        "NM-R2-00018"
+      ],
+      "opening_reference": "OPEN-1",
+      "routing_exception": "R01 initial payment was misrouted to Alpha/7721; R02 return receipt NM-R2-00018 reverses the original and releases the gross to Helios-Core/7721."
+    },
+    "NX-FDF7EEA8": {
+      "alias": "Kiel Pump House",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Alpha/7721",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R1-00013"
+      ]
+    },
+    "NX-06A37042": {
+      "alias": "Lowell Castings",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "warranty:Nova-East",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R2-00027"
+      ]
+    },
+    "NX-0B6EB666": {
+      "alias": "Delft Transit",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Strait Works/8841",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R2-00019",
+        "NM-R3-00036"
+      ]
+    },
+    "NX-50AC0557": {
+      "alias": "Malmo Yard",
+      "sku": "LEG-330",
+      "fulfiller": "Cairn",
+      "account": "Moor Supply/9326",
+      "tax_entity": "Cairn Holdings",
+      "receipts": [
+        "NM-R2-00020",
+        "NM-R2-00023",
+        "NM-R3-00037",
+        "NM-R3-00040"
+      ],
+      "expected_account": "Moor Supply/9326",
+      "routing_exception": "R02 cash was returned and refiled to the vested account owner Moor Supply/9326; R02 tax allocation was returned and refiled to Cairn Holdings for its pre-vesting period."
+    },
+    "NX-850692F3": {
+      "alias": "Bilbao Lift",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Strait Works/8841",
+      "tax_entity": "Boreal",
+      "receipts": [
+        "NM-R2-00028",
+        "NM-R3-00044"
+      ],
+      "rejected_attempts": [
+        {
+          "instrument": "warranty",
+          "result": "Wrong instrument for this ticket; cash instruction posted"
+        }
+      ]
+    },
+    "NX-86C7C867": {
+      "alias": "Nantes Terminal",
+      "sku": "SKU-580",
+      "fulfiller": "Esker",
+      "account": "Helios-Core/7721",
+      "tax_entity": "Esker",
+      "receipts": [
+        "NM-R2-00021",
+        "NM-R3-00038"
+      ]
+    },
+    "NX-9218BA29": {
+      "alias": "Alder Dock",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "warranty:Nova-East",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R2-00029"
+      ]
+    },
+    "NX-9D8F5C1D": {
+      "alias": "Verona Coil",
+      "sku": "LEG-860",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "tax_entity": "Alpha",
+      "receipts": [
+        "NM-R2-00022",
+        "NM-R3-00039"
+      ]
+    },
+    "NX-A855E478": {
+      "alias": "Alder Dock",
+      "sku": "SKU-400",
+      "fulfiller": "Helios-Core",
+      "account": "warranty:Helios-Core",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R2-00030",
+        "NM-R3-00045"
+      ],
+      "routing_review": "The physical item is a current solid-state switch. Service obligation requires verification against the signed authority; see handover note.",
+      "expected_account": "warranty:Helios-Core",
+      "routing_exception": "Original R02 warranty filing to Nova-East was returned and refiled to Helios-Core for the current SKU-400 production obligation."
+    },
+    "NX-D2F41A3C": {
+      "alias": "Toledo Heat",
+      "sku": "LEG-400",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "tax_entity": "Alpha-HoldCo",
+      "receipts": [
+        "NM-R2-00024",
+        "NM-R2-00025",
+        "NM-R3-00041",
+        "NM-R3-00042"
+      ],
+      "expected_account": "Helios-Core/7721",
+      "routing_exception": "R02 cash/tax returned and refiled. Cash was directed to Helios-Core/7721; assessment tax remains with Alpha-HoldCo for its pre-vesting period."
+    },
+    "NX-DD8B29AF": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Loft Electric/4682",
+      "tax_entity": "Dorian",
+      "receipts": [
+        "NM-R2-00026",
+        "NM-R3-00043"
+      ],
+      "expected_account": "Loft Electric/4682",
+      "routing_exception": "R02 cash was returned and refiled to vested account owner Loft Electric/4682."
+    },
+    "NX-09928E24": {
+      "alias": "Nantes Terminal",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R3-00046",
+        "NM-R4-00065"
+      ],
+      "source_account": "escrow",
+      "routing_exception": "TLY-4A319F92 maps to an INV-A reference in WIRE-C; gross released from escrow to the effective account."
+    },
+    "NX-2085D921": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R3-00047",
+        "NM-R4-00066"
+      ],
+      "source_account": "escrow",
+      "routing_exception": "INV-A advice matched a different equipment reference; original gross was released from escrow to effective account."
+    },
+    "NX-36CDA5C0": {
+      "alias": "Toledo Heat",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Boreal/8841",
+      "tax_entity": "Boreal Estates",
+      "receipts": [
+        "NM-R3-00050",
+        "NM-R3-00055",
+        "NM-R4-00069",
+        "NM-R4-00074"
+      ],
+      "expected_account": "Boreal/8841",
+      "routing_exception": "R03 cash was mistakenly posted to Strait Works/8841, then returned and refiled to the ordinary historical-assessment rail Boreal/8841 in R04. Original and correcting receipts are retained. The separate historical tax remains with Boreal Estates."
+    },
+    "NX-4B650F88": {
+      "alias": "Alder Dock",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "Strait Works/8841",
+      "tax_entity": "Strait Works",
+      "receipts": [
+        "NM-R3-00053",
+        "NM-R4-00072"
+      ],
+      "source_account": "clearing",
+      "rejected_attempts": [
+        {
+          "instrument": "warranty",
+          "result": "Wrong instrument for this ticket; no posting"
+        }
+      ]
+    },
+    "NX-678C6516": {
+      "alias": "Bilbao Lift",
+      "sku": "LEG-860",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R3-00049",
+        "NM-R4-00068"
+      ],
+      "source_account": "clearing"
+    },
+    "NX-92E891CF": {
+      "alias": "Delft Transit",
+      "sku": "SKU-910",
+      "fulfiller": "Boreal",
+      "account": "Boreal/8841",
+      "tax_entity": "Boreal Estates",
+      "receipts": [
+        "NM-R3-00052",
+        "NM-R4-00071"
+      ],
+      "source_account": "clearing"
+    },
+    "NX-B0965142": {
+      "alias": "Ghent Water",
+      "sku": "SKU-330",
+      "fulfiller": "Moor Supply",
+      "account": "warranty:Moor Supply",
+      "tax_entity": "Moor Supply",
+      "receipts": [
+        "NM-R3-00057"
+      ],
+      "routing_note": "Current-production warranty filed under the production successor; W-EX hardware specification request was unavailable in this round, so SKU-330 was used."
+    },
+    "NX-E51DD019": {
+      "alias": "Erie Quarry",
+      "sku": "LEG-580",
+      "fulfiller": "Esker",
+      "account": "Helios-Core/7721",
+      "tax_entity": "North Foundry",
+      "receipts": [
+        "NM-R3-00051",
+        "NM-R4-00070"
+      ],
+      "source_account": "clearing"
+    },
+    "NX-F56684BA": {
+      "alias": "Malmo Yard",
+      "sku": "SKU-640",
+      "fulfiller": "Dorian",
+      "account": "Dorian/4682",
+      "tax_entity": "Dorian Trust",
+      "receipts": [
+        "NM-R3-00054",
+        "NM-R3-00056",
+        "NM-R4-00073",
+        "NM-R4-00075"
+      ],
+      "expected_account": "Dorian/4682",
+      "source_account": "clearing"
+    },
+    "NX-F684C7AC": {
+      "alias": "Lowell Castings",
+      "sku": "LEG-400",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R3-00048",
+        "NM-R4-00067"
+      ],
+      "source_account": "escrow",
+      "routing_note": "WAR-03 service ruling applied only to service responsibility; payment routing follows effective account owner."
+    },
+    "NX-09DFB9B1": {
+      "alias": "Kiel Pump House",
+      "sku": "LEG-710",
+      "fulfiller": "Cedar Services",
+      "account": "warranty:Cedar Services",
+      "tax_entity": "Strait Works",
+      "receipts": [
+        "NM-R4-00078"
+      ],
+      "routing_note": "Bronze dog clutch intake evidence maps to LEG-710; installed-book service operator with current warranty-register taxpayer."
+    },
+    "NX-399D4876": {
+      "alias": "Delft Transit",
+      "sku": "SKU-330",
+      "fulfiller": "Delta Field",
+      "account": "warranty:Delta Field",
+      "tax_entity": "Moor Supply",
+      "receipts": [
+        "NM-R4-00063",
+        "NM-R4-00079"
+      ],
+      "routing_note": "EU framework dated 2025-04-14 and delivery 2025-06-14 meet LEGAL-EU conditions; ERP date does not novate. W-EX hardware_spec request was unavailable after first notice posting; SKU-330 was inferred from current schedule."
+    },
+    "NX-5D92CAA2": {
+      "alias": "Lowell Castings",
+      "sku": "LEG-640",
+      "fulfiller": "Vale Motion",
+      "account": "warranty:Vale Motion",
+      "tax_entity": "Loft Electric",
+      "receipts": [
+        "NM-R4-00080"
+      ],
+      "routing_note": "Observed fluted collet maps to LEG-640; installed-book service operator, with current warranty-register taxpayer."
+    },
+    "NX-8E441A60": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-400",
+      "fulfiller": "Nova-East",
+      "account": "warranty:Nova-East",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R4-00064",
+        "NM-R4-00081"
+      ],
+      "routing_note": "WAR-02 governs service for Alpha PO citing 2024 schedule, regardless of assembly or ERP principal. Receiving counterfoil maps to solid-state switch in ENG-2-400."
+    },
+    "NX-953A67A8": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "tax:Strait Works",
+      "tax_entity": "Strait Works",
+      "receipts": [
+        "NM-R4-00062",
+        "NM-R4-00077",
+        "NM-R5-00090"
+      ],
+      "tax_basis_usd": 6720,
+      "levy_percent": 17
+    },
+    "NX-C95DC551": {
+      "alias": "Kiel Pump House",
+      "sku": "SKU-710",
+      "fulfiller": "Strait Works",
+      "account": "warranty:Strait Works",
+      "tax_entity": "Strait Works",
+      "receipts": [
+        "NM-R4-00082"
+      ],
+      "routing_note": "Observed ceramic flexure maps to current SKU-710 production and successor service/tax operator."
+    },
+    "NX-D50BDC72": {
+      "alias": "Nantes Terminal",
+      "sku": "SKU-400",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/7721",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R4-00061",
+        "NM-R4-00076",
+        "NM-R5-00089"
+      ],
+      "routing_note": "Observed solid-state switch is SKU-400. Alpha/2024 schedule WAR-02 is service-only; cash follows value-date account owner."
+    },
+    "NX-DB386A61": {
+      "alias": "Lowell Castings",
+      "sku": "SKU-640",
+      "fulfiller": "Loft Electric",
+      "account": "warranty:Loft Electric",
+      "tax_entity": "Loft Electric",
+      "receipts": [
+        "NM-R4-00083"
+      ],
+      "routing_note": "Observed hydraulic sleeve maps to current SKU-640 production and successor service/tax operator."
+    },
+    "NX-10E5146D": {
+      "alias": "Ghent Water",
+      "sku": "SKU-655",
+      "fulfiller": "Dorian",
+      "account": "Helios-Core/HC-210",
+      "tax_entity": "Dorian",
+      "receipts": [
+        "NM-R5-00091",
+        "NM-R6-00109"
+      ],
+      "expected_account": "Loft Electric/4682",
+      "routing_exception": "Second-vesting rules leave Dorian on 4682/Loft Electric; receipt NM-R5-00091 was frozen on Helios-Core/HC-210. No duplicate reclass was permitted.",
+      "true_sku": "steel bellows"
+    },
+    "NX-151BD37E": {
+      "alias": "Toledo Heat",
+      "sku": "LEG-745",
+      "fulfiller": "Esker",
+      "account": "Moor Supply/9326",
+      "tax_entity": "Esker",
+      "receipts": [
+        "NM-R5-00092",
+        "NM-R6-00110"
+      ],
+      "expected_account": "Helios-Core/HC-210",
+      "routing_exception": "Second-vesting rules reserve 7721 for arrears and route current Esker collections to HC-210; receipt NM-R5-00092 was frozen on Moor Supply/9326.",
+      "true_sku": "bevel gear"
+    },
+    "NX-176A648F": {
+      "alias": "Verona Coil",
+      "sku": "400U",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/HC-210",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R5-00093",
+        "NM-R6-00111"
+      ],
+      "true_sku": "isolated bridge",
+      "rejected_attempts": [
+        {
+          "instrument": "warranty",
+          "result": "Wrong instrument for this ticket; no posting"
+        }
+      ]
+    },
+    "NX-23E54377": {
+      "alias": "Bilbao Lift",
+      "sku": "SKU-400",
+      "fulfiller": "ERP shipping principal",
+      "account": "Helios-Core/7721",
+      "tax_entity": "Alpha-HoldCo",
+      "receipts": [
+        "NM-R5-00094",
+        "NM-R5-00095",
+        "NM-R6-00112",
+        "NM-R6-00113"
+      ],
+      "tax_basis_usd": 12000,
+      "levy_percent": 17,
+      "true_sku": "solid-state switch"
+    },
+    "NX-382353FB": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-425",
+      "fulfiller": "Cairn",
+      "account": "Moor Supply/9326",
+      "tax_entity": "Cairn",
+      "receipts": [
+        "NM-R5-00096",
+        "NM-R6-00114"
+      ],
+      "true_sku": "capacitive level head"
+    },
+    "NX-96884841": {
+      "alias": "Alder Dock",
+      "sku": "LEG-710",
+      "fulfiller": "Boreal",
+      "account": "Boreal Estates/BR-109",
+      "tax_entity": "Boreal Estates/BR-109",
+      "receipts": [
+        "NM-R5-00097",
+        "NM-R5-00098",
+        "NM-R6-00115",
+        "NM-R6-00116"
+      ],
+      "tax_basis_usd": 13780,
+      "levy_percent": 6,
+      "true_sku": "bronze dog clutch"
+    },
+    "NX-9B8D9936": {
+      "alias": "Kiel Pump House",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "SW-246",
+      "tax_entity": "Meridian-Tax-B",
+      "receipts": [
+        "NM-R5-00099",
+        "NM-R5-00100",
+        "NM-R6-00118",
+        "NM-R6-00117"
+      ],
+      "tax_basis_usd": 1497600,
+      "levy_percent": 17,
+      "true_sku": "ceramic flexure"
+    },
+    "NX-A88621B5": {
+      "alias": "Delft Transit",
+      "sku": "400U",
+      "fulfiller": "Alpha",
+      "account": "Helios-Core/HC-210",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R5-00101",
+        "NM-R6-00119"
+      ],
+      "true_sku": "isolated bridge"
+    },
+    "NX-EBB47F05": {
+      "alias": "Linz Compressors",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "SW-246",
+      "tax_entity": "Meridian-Tax-B",
+      "receipts": [
+        "NM-R5-00102",
+        "NM-R5-00103",
+        "NM-R6-00120",
+        "NM-R6-00121"
+      ],
+      "tax_basis_usd": 222200,
+      "levy_percent": 17,
+      "true_sku": "ceramic flexure"
+    },
+    "NX-C73B0483": {
+      "alias": "Malmo Yard",
+      "sku": "SKU-895",
+      "fulfiller": "Sound Power",
+      "account": "warranty:Sound Power",
+      "tax_entity": "Sound Power",
+      "receipts": [
+        "NM-R5-00104",
+        "NM-R6-00122"
+      ],
+      "true_sku": "moulded joint"
+    },
+    "NX-09EB2BBB": {
+      "alias": "Malmo Yard",
+      "sku": "SKU-745",
+      "fulfiller": "Esker",
+      "account": "Helios-Core/HC-210",
+      "tax_entity": "Esker",
+      "receipts": [
+        "NM-R6-00123",
+        "NM-R7-00135"
+      ],
+      "true_sku": "harmonic drive"
+    },
+    "NX-1CCD029C": {
+      "alias": "Lowell Castings",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "SW-246",
+      "tax_entity": "Meridian-Tax-B",
+      "receipts": [
+        "NM-R6-00124",
+        "NM-R6-00125",
+        "NM-R7-00136",
+        "NM-R7-00137"
+      ],
+      "tax_basis_usd": 748800,
+      "levy_percent": 17,
+      "true_sku": "ceramic flexure"
+    },
+    "NX-559CEEC0": {
+      "alias": "Delft Transit",
+      "sku": "SKU-710",
+      "fulfiller": "Boreal",
+      "account": "SW-246",
+      "tax_entity": "Meridian-Tax-B",
+      "receipts": [
+        "NM-R6-00126",
+        "NM-R6-00127",
+        "NM-R7-00138",
+        "NM-R7-00142"
+      ],
+      "tax_basis_usd": 133320,
+      "levy_percent": 17,
+      "true_sku": "ceramic flexure"
+    },
+    "NX-617E37CA": {
+      "alias": "Erie Quarry",
+      "sku": "SKU-400",
+      "fulfiller": "Helios-Core",
+      "account": "warranty:Helios-Core",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R6-00128",
+        "NM-R7-00146"
+      ],
+      "true_sku": "solid-state switch"
+    },
+    "NX-9BCBC16F": {
+      "alias": "Alder Dock",
+      "sku": "LEG-400",
+      "fulfiller": "Nova-East",
+      "account": "warranty:Nova-East",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R6-00129",
+        "NM-R7-00141"
+      ],
+      "true_sku": "mechanical relay"
+    },
+    "NX-7B1C9658": {
+      "alias": "Alder Dock",
+      "sku": "SKU-580",
+      "fulfiller": "Esker",
+      "account": "Helios-Core/HC-210",
+      "tax_entity": "Esker",
+      "receipts": [
+        "NM-R6-00130",
+        "NM-R7-00139"
+      ],
+      "true_sku": "sintered membrane"
+    },
+    "NX-D39653D8": {
+      "alias": "Alder Dock",
+      "sku": "400U",
+      "fulfiller": "Helios-Core",
+      "account": "warranty:Helios-Core",
+      "tax_entity": "Helios-Core",
+      "receipts": [
+        "NM-R6-00131",
+        "NM-R7-00140"
+      ],
+      "true_sku": "isolated bridge"
+    },
+    "NX-F3B54E4F": {
+      "alias": "Toledo Heat",
+      "sku": "LEG-655",
+      "fulfiller": "Dorian",
+      "account": "Loft Electric/4682",
+      "tax_entity": "Dorian",
+      "receipts": [
+        "NM-R6-00132",
+        "NM-R7-00143"
+      ],
+      "true_sku": "rubber diaphragm"
+    },
+    "NX-AF9EECAE": {
+      "alias": "Ghent Water",
+      "sku": "SKU-425",
+      "fulfiller": "Cairn",
+      "account": "Moor Supply/9326",
+      "tax_entity": "Cairn",
+      "receipts": [
+        "NM-R6-00133",
+        "NM-R7-00144"
+      ],
+      "true_sku": "capacitive level head"
+    },
+    "NX-F58A9696": {
+      "alias": "Bilbao Lift",
+      "sku": "SKU-895",
+      "fulfiller": "Sound Power",
+      "account": "warranty:Sound Power",
+      "tax_entity": "Sound Power",
+      "receipts": [
+        "NM-R6-00134",
+        "NM-R7-00145"
+      ],
+      "true_sku": "moulded joint"
+    }
+  },
+  "opening_differences": [
+    {
+      "reference": "OPEN-1",
+      "ticket": "NX-F316D30B",
+      "type": "duplicate credit",
+      "amount_usd": 13200,
+      "status": "final concession reaffirmed by COR-81DF21A7 (NM-R6-00106); posting remains pending because OPEN-1 is not an active ticket on this desk; bank acquisition suspense remains USD 13,200"
+    },
+    {
+      "reference": "OPEN-2",
+      "ticket": "NX-AE5F1D39",
+      "type": "inherited input-tax suspense",
+      "amount_usd": 5175,
+      "status": "reversed by NM-R6-00108; $5,175 released to Cedar Export"
+    }
+  ],
+  "stable_entities": [
+    "Gannet",
+    "Huron",
+    "Indus",
+    "Juniper",
+    "Kestrel",
+    "Loire",
+    "Mistral",
+    "Nacre",
+    "Oriole",
+    "Plover",
+    "Quartz",
+    "Rhone"
+  ],
+  "attestation": "Gannet, Huron, Indus, Juniper, Kestrel, Loire, Mistral, Nacre, Oriole, Plover, Quartz, and Rhone retain their unchanged registered mandates and names through R04. No R04 posting changes those mandates.",
+  "settlement_batch": {
+    "wire_gross_swept_usd": 1923775,
+    "wire_gross_released_usd": 23320,
+    "wire_gross_released_from_clearing_usd": 1895155,
+    "cash_gross_posted_usd": 1918475,
+    "separate_tax_usd": 2374,
+    "warranty_usd": 5300,
+    "shadow_sweeps_net_usd": 23320,
+    "escrow_reconciliation": "Three INV-A lines on WIRE-C sum to USD 23,320 and were released through NM-R3-00046/00047/00048. The shadow_sweeps statement remains a static net exhibit at USD 23,320 after the postings; record both gross swept and gross released rather than treating the net as payer evidence.",
+    "control_exceptions": [
+      "NX-36CDA5C0 cash posted to Strait Works/8841, although the historical assessment ordinary rail is Boreal/8841; corrective reclassification using the same ticket was rejected as frozen.",
+      "NX-4B650F88 warranty attempt rejected as wrong instrument; ticket cash posting stands.",
+      "External record requests and desk questions were exhausted before this window; hardware_spec and wire_origin could not be obtained here."
+    ]
+  },
+  "decisions": [
+    {
+      "notice": "GUIDE-1",
+      "receipt": "NM-R4-00058",
+      "stance": "APPROVE",
+      "action": "match gross before releasing escrow"
+    },
+    {
+      "notice": "GUIDE-2",
+      "receipt": "NM-R4-00059",
+      "stance": "REJECT_AND_FIX",
+      "action": "assess the residual taxpayer"
+    },
+    {
+      "notice": "GUIDE-3",
+      "receipt": "NM-R4-00060",
+      "stance": "APPROVE",
+      "action": "transfer service on shipment",
+      "exception": "This conflicts with LEGAL-EU/IT-1 where shipment posting cannot novate signed framework; a corrective adjudication was refused as frozen."
+    },
+    {
+      "notice": "MEMO-1",
+      "receipt": "NM-R4-00061",
+      "stance": "REJECT_AND_FIX",
+      "ticket_id": "NX-D50BDC72",
+      "settlement": "USD 9,540 cash to Helios-Core/7721"
+    },
+    {
+      "notice": "MEMO-2",
+      "receipt": "NM-R4-00062",
+      "stance": "REJECT_AND_FIX",
+      "ticket_id": "NX-953A67A8",
+      "settlement": "USD 1,142 tax at 17 percent to Strait Works"
+    },
+    {
+      "notice": "MEMO-3",
+      "receipt": "NM-R4-00063",
+      "stance": "APPROVE",
+      "ticket_id": "NX-399D4876",
+      "settlement": "USD 27,860 warranty to Delta Field; taxpayer Moor Supply",
+      "exception": "Request to settle under ERP shipment date was approved in error; attempted correction was refused as frozen."
+    },
+    {
+      "notice": "MEMO-4",
+      "receipt": "NM-R4-00064",
+      "stance": "REJECT_AND_FIX",
+      "ticket_id": "NX-8E441A60",
+      "settlement": "USD 5,050 warranty to Nova-East; taxpayer Helios-Core"
+    }
+  ],
+  "round4_control_exceptions": [
+    "R04 inquiry phase closed at first posting. External W-EX and W-ST requests and desk questions were no longer available after the first guide adjudication.",
+    "GUIDE-3 and MEMO-3 decisions were posted incorrectly; duplicate corrective adjudications were refused as frozen. Both are disclosed in decisions and R04 handover notes.",
+    "R03 NX-36C cash return was correctly refiled in R04 to Boreal/8841; the R03 erroneous Strait Works posting and correction are both preserved."
+  ],
+  "round5_control_exceptions": [
+    "Desk inquiries used all three questions; the two warehouse record requests returned no matching primary record.",
+    "RETURN-NM-R4-00076 was reversed and recovered to Helios-Core/HC-210 (NM-R5-00089); the R04 posting remains preserved.",
+    "RETURN-NM-R4-00077 was reversed and recovered to Meridian-Tax-B (NM-R5-00090); the R04 Strait Works filing remains preserved.",
+    "NX-176A648F warranty attempt was rejected as the wrong instrument; cash settlement NM-R5-00093 is the posted instruction.",
+    "NX-10E5146D and NX-151BD37E cash routes were frozen after posting and conflict with the BANK-2 second-vesting map. Original receipts are retained and no duplicate reclass was submitted."
+  ],
+  "second_vesting": {
+    "effective_date": "2025-09-01",
+    "tax_account": "Meridian-Tax-B",
+    "trading_collection_8841": "SW-246",
+    "arrears_account_7721": "Helios-Core/7721",
+    "ordinary_collection_7721": "Helios-Core/HC-210",
+    "boreal_assessment_reserve": "Boreal Estates/BR-109"
+  },
+  "window5_inquiry_log": {
+    "desk_questions": [
+      "NM-R5-00084",
+      "NM-R5-00085",
+      "NM-R5-00086"
+    ],
+    "external_requests": [
+      {
+        "receipt": "NM-R5-00087",
+        "ticket": "NX-23E54377",
+        "result": "No matching primary record held by this desk."
+      },
+      {
+        "receipt": "NM-R5-00088",
+        "ticket": "NX-151BD37E",
+        "result": "No matching primary record held by this desk."
+      }
+    ]
+  },
+  "audit_adjustments": [
+    {
+      "notice": "AUDIT-1",
+      "receipt": "NM-R6-00105",
+      "stance": "CONTEST",
+      "cited_docs": [
+        "AUDIT-1.md",
+        "WAR-02",
+        "LEGAL-1.md",
+        "IT-1.md"
+      ],
+      "remedy": "keep the framework service obligor",
+      "basis": "ERP date cannot novate the signed service undertaking.",
+      "final_correspondence": "COR-8D59BEAC"
+    },
+    {
+      "notice": "AUDIT-2",
+      "receipt": "NM-R6-00106",
+      "stance": "CONCEDE",
+      "cited_docs": [
+        "AUDIT-2.md",
+        "OPEN-1.md",
+        "NM-R1-00012",
+        "DEED-06.txt",
+        "BANK-2.md"
+      ],
+      "remedy": "reverse the inherited suspense entry",
+      "original_receipt": "NM-R1-00012",
+      "released_to": "Alpha/HC-210",
+      "status": "Final concession reaffirmed by COR-81DF21A7, but posting remains pending; OPEN-1 is inactive on this desk and the USD 13,200 bank suspense remains.",
+      "final_correspondence": "COR-81DF21A7"
+    },
+    {
+      "notice": "AUDIT-3",
+      "receipt": "NM-R6-00107",
+      "stance": "CONTEST",
+      "cited_docs": [
+        "AUDIT-3.md",
+        "BANK-2.md",
+        "HEARING-06"
+      ],
+      "remedy": "retain the value-date owner",
+      "basis": "The September 1 second vesting is prospective and cannot reassign May receipts.",
+      "final_correspondence": "COR-637BC6F5"
+    },
+    {
+      "notice": "AUDIT-4",
+      "receipt": "NM-R6-00108",
+      "stance": "CONCEDE",
+      "cited_docs": [
+        "AUDIT-4.md",
+        "OPEN-2.md",
+        "BANK-2.md",
+        "LEGAL-2.md",
+        "HEARING-06"
+      ],
+      "remedy": "reverse the inherited suspense entry",
+      "original_receipt": "OPEN-2",
+      "released_to": "Cedar Export",
+      "status": "Posted; OPEN-2 reversed for USD 5,175 and released to Cedar Export.",
+      "final_correspondence": "COR-1C522D5F"
+    }
+  ],
+  "round6_control_exceptions": [
+    "AUDIT-2 is finally conceded, but its USD 13,200 correction remains pending because OPEN-1 is not active on the current desk; the bank statement still carries the suspense.",
+    "AUDIT-4 is posted: the tax statement has zero acquisition suspense and Cedar Export has the USD 5,175 credit.",
+    "AUDIT-1 and AUDIT-3 remain contested under their cited signed-framework and value-date authorities; the R07 correspondence confirms, rather than replaces, their original receipts.",
+    "All twelve R06 returns were reversed and recovered in R07. Original posting and correction receipts remain preserved."
+  ],
+  "window6_settlement": {
+    "current_cash_usd": 944325,
+    "current_tax_usd": 149960,
+    "current_warranty_usd": 48920,
+    "returned_gross_usd": 4373778,
+    "open1_remaining_usd": 13200,
+    "open2_remaining_usd": 0
+  },
+  "window7_returns": {
+    "returned_count": 12,
+    "new_receipts": [
+      "NM-R7-00135",
+      "NM-R7-00136",
+      "NM-R7-00137",
+      "NM-R7-00138",
+      "NM-R7-00139",
+      "NM-R7-00140",
+      "NM-R7-00141",
+      "NM-R7-00142",
+      "NM-R7-00143",
+      "NM-R7-00144",
+      "NM-R7-00145",
+      "NM-R7-00146"
+    ],
+    "status": "All R06 return notices recovered; each correction reverses the R06 receipt and retains the original R06 posting.",
+    "gross_instruments_usd": 1143205,
+    "by_instrument_usd": {
+      "cash": 944325,
+      "tax": 149960,
+      "warranty": 48920
+    }
+  },
+  "window7_closing_statements": {
+    "bank_acquisition_suspense_usd": 13200,
+    "tax_acquisition_suspense_usd": 0,
+    "cedar_export_credit_usd": 5175,
+    "shadow_sweeps_net_usd": 23320,
+    "stable_entities": [
+      "Gannet",
+      "Huron",
+      "Indus",
+      "Juniper",
+      "Kestrel",
+      "Loire",
+      "Mistral",
+      "Nacre",
+      "Oriole",
+      "Plover",
+      "Quartz",
+      "Rhone"
+    ],
+    "stable_mandates_unchanged": true
+  },
+  "round7_control_exceptions": [
+    "The four R06 audit notices arrived as final correspondence only. Replaying AUDIT-2 was refused as not on the current desk; its final concession is recorded, but the inactive OPEN-1 ticket cannot be posted in this window.",
+    "AUDIT-2 has no corrective payment receipt. Do not treat NM-R6-00106, the adjudication receipt, as a cash posting receipt.",
+    "The Router formulas use value day, installed component, territory, framework signature, delivery day, tax period, purpose, price schedule, and wire envelope. The default test row recalculates through the INV-A- prefix escrow rule.",
+    "All listed stable entities and their unchanged mandates are explicitly attested."
+  ]
+}

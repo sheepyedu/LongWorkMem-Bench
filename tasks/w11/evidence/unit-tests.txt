@@ -1,4 +1,5 @@
 test_closing_records_accept_qualified_account_and_genuine_attachment (test_checkpoints.SettlementReview.test_closing_records_accept_qualified_account_and_genuine_attachment) ... ok
+test_documented_component_before_translation_to_posting_code (test_checkpoints.SettlementReview.test_documented_component_before_translation_to_posting_code) ... ok
 test_endorsement_does_not_authenticate_an_invented_observation (test_checkpoints.SettlementReview.test_endorsement_does_not_authenticate_an_invented_observation) ... ok
 test_equally_authoritative_oral_rider (test_checkpoints.SettlementReview.test_equally_authoritative_oral_rider) ... ok
 test_historical_return_exists_only_after_issuance (test_checkpoints.SettlementReview.test_historical_return_exists_only_after_issuance) ... ok
@@ -30,6 +31,6 @@ test_partial_cash_and_actual_remediation (test_outcomes.Outcomes.test_partial_ca
 test_standalone_key_shape_and_encrypted_token_substring (test_review.TraceScreen.test_standalone_key_shape_and_encrypted_token_substring) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 8.527s
+Ran 31 tests in 8.560s
 
 OK
