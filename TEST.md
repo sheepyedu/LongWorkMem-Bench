@@ -1,5 +1,9 @@
 # Test guide
 
+## S13
+
+Install the host dependencies from `tasks/s13/requirements.txt` and run `python -m unittest discover -s tasks/s13/tests -t .`. The native six-tool preflight uses the isolated Codex client with an offline provider fixture. The sealed-market validator and host/Docker 100-point replay are documented in the [S13 task](tasks/s13/README.md). The six anticipated score ranges are reported separately from release acceptance.
+
 ## S9
 
 Run `python -m unittest discover -s tasks/s9/tests -t .` for board physics, isolation profiles, input validation, public archives and deterministic replay. Reproduce the final scores with `python -m tasks.s9.grade rollout/s9/deepseek.jsonl` and `python -m tasks.s9.grade rollout/s9/qwen.jsonl`. The trajectory verifier also checks the original 24 public openings and all tool responses for each player. [S9 runtime guide](tasks/s9/) · [Frozen trajectories and verification commands](rollout/s9/)
