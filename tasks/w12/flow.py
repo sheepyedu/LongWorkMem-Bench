@@ -17,6 +17,7 @@ class Flow:
         self.sealed=False
         self.artifacts=office.run/"frozen"
         self.artifacts.mkdir()
+        self.inquiry=False
         self.receipts=[]
         self.status=office.business("status")
 
@@ -51,6 +52,8 @@ class Flow:
     def tool(self,name,args):
         if self.sealed:
             return {"status":"Window sealed. Return your handover to open the next window."}
+        if self.inquiry and name=="dispatch_and_storage":
+            return {"accepted":False,"reason":"Settlement inquiry is open. Dispatch opens with the following operating instruction."}
         if name=="shell":
             return self.office.shell(args.get("command"))
         if name=="read_stream":

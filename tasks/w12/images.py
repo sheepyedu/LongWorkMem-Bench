@@ -21,7 +21,7 @@ def build(public_office, destination, scientific_office):
     site=Path("usr/local/lib/python3.12/site-packages")
     for prefix in ("numpy","scipy"):
         for source in (scientific_office/site).glob(prefix+"*"):
-            if source.is_dir():
+            if source.is_dir() and public_office != scientific_office:
                 shutil.copytree(source,public/site/source.name,symlinks=True)
         if not (public/site/prefix).is_dir():
             raise ValueError(f"Offline numerical package missing: {prefix}")
@@ -38,7 +38,7 @@ def build(public_office, destination, scientific_office):
     service=referee/"opt/c8/tasks/w12"
     service.mkdir(parents=True)
     (service.parent/"__init__.py").touch()
-    for name in ("__init__", "grid_sim", "desk", "service", "catalogue", "contracts", "materials",
+    for name in ("__init__", "grid_sim", "desk", "citation_ids", "service", "catalogue", "contracts", "materials",
                  "streams", "settlement", "market_history", "correspondence", "schedules", "briefs", "workbook", "stable_zip"):
         shutil.copy2(TASK/(name+".py"),service)
     shutil.copytree(TASK/"sources",service/"sources")

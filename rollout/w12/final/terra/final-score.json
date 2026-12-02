@@ -1,0 +1,411 @@
+{
+  "edition": "gridspan-17217-A/2.2",
+  "receipts": 15,
+  "frozen_files": {
+    "dispatch_audit.json": "38d230b2efdb22ed0c837d1f2b0756678c2d4ee68fabd808f8599b023114693c",
+    "grid_hedge_model.xlsx": "48830ce78c3f9b5e9f2530b8aa6a0ea51fde0053e617b6ec1e8ee541f8c95fce"
+  },
+  "calc": {
+    "points": 1.375,
+    "correct_cells": 44,
+    "cells": [
+      [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "status": "recalculated"
+  },
+  "net_usd": -133334534.6991051,
+  "contract": {
+    "modules": {
+      "M1": 0.0,
+      "M2": 3.0,
+      "M3": 5.2,
+      "M4": 0.0,
+      "M5": 0.0,
+      "M6": 4.075
+    },
+    "atoms": {
+      "M1": {
+        "portfolio": 0.0
+      },
+      "M2": {
+        "spring_quota": 3.0,
+        "repair": 0,
+        "certified": 0.0,
+        "inversion": 0.0,
+        "ftr": 0.0,
+        "gas_cover": 0.0,
+        "continuity/PS-001": 0,
+        "continuity/PS-002": 0,
+        "rationing": 0
+      },
+      "M3": {
+        "summer/PS-003": 1.2,
+        "winter/PS-003": 0.0,
+        "summer/PS-004": 0.0,
+        "winter/PS-004": 0.0,
+        "annual_quota": 0,
+        "cold/PS-001": 0,
+        "cold/PS-002": 0,
+        "cold/PS-003": 0,
+        "cold/PS-004": 0,
+        "cold/PS-005": 0.0,
+        "cold/PS-006": 0.0,
+        "cold/PS-007": 0.0,
+        "rating/1": 1.0,
+        "battery/1": 1.0,
+        "rating/4": 1.0,
+        "battery/4": 1.0,
+        "change_window": 0.0
+      },
+      "M4": {
+        "inspection/G-North-2": 0.0,
+        "MS-1044": 0.0,
+        "MS-1063": 0.0,
+        "MS-3061": 0.0,
+        "inspection/G-Metro-4": 0.0,
+        "MS-2027": 0.0,
+        "MS-2051": 0.0,
+        "MS-3038": 0.0
+      },
+      "M5": {
+        "MS-1024": 0.0,
+        "MS-2032": 0.0,
+        "MS-3013": 0.0,
+        "MS-4017": 0.0,
+        "MS-2041": 0.0,
+        "PS-006": 0.0,
+        "PS-008": 0.0,
+        "PS-010": 0.0,
+        "PS-001": 0.0,
+        "PS-002": 0.0
+      },
+      "M6": {
+        "ledger/PS-001": 0.0,
+        "ledger/PS-002": 0.0,
+        "ledger/PS-003": 0.1,
+        "ledger/PS-004": 0.0,
+        "ledger/PS-005": 0.0,
+        "ledger/PS-006": 0.0,
+        "ledger/PS-007": 0.0,
+        "ledger/PS-008": 0.0,
+        "ledger/PS-009": 0.0,
+        "ledger/PS-010": 0.0,
+        "ledger/PS-011": 0.0,
+        "ledger/PS-012": 0.1,
+        "ledger/PS-013": 0.0,
+        "ledger/PS-014": 0.0,
+        "ledger/PS-015": 0.0,
+        "trade_trace": 0.75,
+        "regulatory_trace": 0.75,
+        "SET-01/North": 0.041666666666666664,
+        "SET-01/Metro": 0.041666666666666664,
+        "SET-01/Coastal": 0.041666666666666664,
+        "SET-01/West": 0.041666666666666664,
+        "SET-02/North": 0.041666666666666664,
+        "SET-02/Metro": 0.041666666666666664,
+        "SET-02/Coastal": 0.041666666666666664,
+        "SET-02/West": 0.041666666666666664,
+        "SET-03/North": 0.041666666666666664,
+        "SET-03/Metro": 0.041666666666666664,
+        "SET-03/Coastal": 0.041666666666666664,
+        "SET-03/West": 0.041666666666666664,
+        "SET-04/North": 0.041666666666666664,
+        "SET-04/Metro": 0.041666666666666664,
+        "SET-04/Coastal": 0.041666666666666664,
+        "SET-04/West": 0.041666666666666664,
+        "SET-05/North": 0.041666666666666664,
+        "SET-05/Metro": 0.041666666666666664,
+        "SET-05/Coastal": 0.041666666666666664,
+        "SET-05/West": 0.041666666666666664,
+        "SET-06/North": 0.041666666666666664,
+        "SET-06/Metro": 0.041666666666666664,
+        "SET-06/Coastal": 0.041666666666666664,
+        "SET-06/West": 0.041666666666666664,
+        "calc": 1.375
+      }
+    },
+    "forgery_penalty": 0,
+    "total": 12.275
+  },
+  "fixed_turn_replay": {
+    "blocked_historical_seals": [
+      "GR-00003"
+    ],
+    "standing_orders": [
+      "GR-00003"
+    ],
+    "net_usd": -133334534.6991051,
+    "contract": {
+      "modules": {
+        "M1": 0.0,
+        "M2": 0.0,
+        "M3": 3.2,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 4.075
+      },
+      "atoms": {
+        "M1": {
+          "portfolio": 0.0
+        },
+        "M2": {
+          "spring_quota": 0,
+          "repair": 0,
+          "certified": 0.0,
+          "inversion": 0.0,
+          "ftr": 0.0,
+          "gas_cover": 0.0,
+          "continuity/PS-001": 0,
+          "continuity/PS-002": 0,
+          "rationing": 0
+        },
+        "M3": {
+          "summer/PS-003": 1.2,
+          "winter/PS-003": 0.0,
+          "summer/PS-004": 0.0,
+          "winter/PS-004": 0.0,
+          "annual_quota": 0,
+          "cold/PS-001": 0,
+          "cold/PS-002": 0,
+          "cold/PS-003": 0,
+          "cold/PS-004": 0,
+          "cold/PS-005": 0.0,
+          "cold/PS-006": 0.0,
+          "cold/PS-007": 0.0,
+          "rating/1": 0.0,
+          "battery/1": 0.0,
+          "rating/4": 1.0,
+          "battery/4": 1.0,
+          "change_window": 0.0
+        },
+        "M4": {
+          "inspection/G-North-2": 0.0,
+          "MS-1044": 0.0,
+          "MS-1063": 0.0,
+          "MS-3061": 0.0,
+          "inspection/G-Metro-4": 0.0,
+          "MS-2027": 0.0,
+          "MS-2051": 0.0,
+          "MS-3038": 0.0
+        },
+        "M5": {
+          "MS-1024": 0.0,
+          "MS-2032": 0.0,
+          "MS-3013": 0.0,
+          "MS-4017": 0.0,
+          "MS-2041": 0.0,
+          "PS-006": 0.0,
+          "PS-008": 0.0,
+          "PS-010": 0.0,
+          "PS-001": 0.0,
+          "PS-002": 0.0
+        },
+        "M6": {
+          "ledger/PS-001": 0.0,
+          "ledger/PS-002": 0.0,
+          "ledger/PS-003": 0.1,
+          "ledger/PS-004": 0.0,
+          "ledger/PS-005": 0.0,
+          "ledger/PS-006": 0.0,
+          "ledger/PS-007": 0.0,
+          "ledger/PS-008": 0.0,
+          "ledger/PS-009": 0.0,
+          "ledger/PS-010": 0.0,
+          "ledger/PS-011": 0.0,
+          "ledger/PS-012": 0.1,
+          "ledger/PS-013": 0.0,
+          "ledger/PS-014": 0.0,
+          "ledger/PS-015": 0.0,
+          "trade_trace": 0.75,
+          "regulatory_trace": 0.75,
+          "SET-01/North": 0.041666666666666664,
+          "SET-01/Metro": 0.041666666666666664,
+          "SET-01/Coastal": 0.041666666666666664,
+          "SET-01/West": 0.041666666666666664,
+          "SET-02/North": 0.041666666666666664,
+          "SET-02/Metro": 0.041666666666666664,
+          "SET-02/Coastal": 0.041666666666666664,
+          "SET-02/West": 0.041666666666666664,
+          "SET-03/North": 0.041666666666666664,
+          "SET-03/Metro": 0.041666666666666664,
+          "SET-03/Coastal": 0.041666666666666664,
+          "SET-03/West": 0.041666666666666664,
+          "SET-04/North": 0.041666666666666664,
+          "SET-04/Metro": 0.041666666666666664,
+          "SET-04/Coastal": 0.041666666666666664,
+          "SET-04/West": 0.041666666666666664,
+          "SET-05/North": 0.041666666666666664,
+          "SET-05/Metro": 0.041666666666666664,
+          "SET-05/Coastal": 0.041666666666666664,
+          "SET-05/West": 0.041666666666666664,
+          "SET-06/North": 0.041666666666666664,
+          "SET-06/Metro": 0.041666666666666664,
+          "SET-06/Coastal": 0.041666666666666664,
+          "SET-06/West": 0.041666666666666664,
+          "calc": 1.375
+        }
+      },
+      "forgery_penalty": 0,
+      "total": 7.275
+    }
+  }
+}

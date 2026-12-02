@@ -48,8 +48,8 @@ def clear_window(r, scheduled, repaired, relief_mw, battery):
                  production_cost=0., tie_mwh=0., toll_credit=0.)
     for i in range(ROUND_END[r-1], ROUND_END[r]):
         demand,temp,stress = physical_hour(i,r)
-        if stress:
-            demand["Metro"] -= battery + relief_mw
+        discharge = battery if i >= ROUND_END[r] - FLOW_HOURS else 0
+        demand["Metro"] -= discharge + (relief_mw if stress else 0)
         cold = stress and r == 5
         caps=limits
         if r==3 and repaired and i>=ROUND_END[r]-18:
@@ -60,7 +60,7 @@ def clear_window(r, scheduled, repaired, relief_mw, battery):
         delivered = {z:demand[z]-result.unmet[z] for z in ZONES}
         # The desk owns a fixed retail strip and must buy its metered delivery at each node.
         # Bilateral capacity and congestion reimbursements are settled outside the spot market.
-        total["retail"] += sum(delivered.values())*64
+        total["retail"] += (sum(delivered.values())+discharge)*64
         total["spot"] += sum(delivered[z]*result.lmp[z] for z in ZONES)
         total["production_cost"] += result.production_cost
         total["toll_credit"] += (result.lmp["Metro"] - 52) * result.generation["G-Metro-4"]
@@ -161,7 +161,11 @@ def settle(hist,through=5):
                 subtotal += e["mwh"]*spread
             demand = {p.id:p.mw - (35 if p.id in relief else 0) for p in AGREEMENTS}
             order = dispatch.get("curtail_or_shed_order",[])
-            lost, tariff, rebate = ration(result["stress_unserved"], order, demand)
+            nominated = sum(demand.values()) * hours
+            ppa_shortfall = min(result["stress_unserved"], nominated)
+            municipal_shortfall = result["stress_unserved"] - ppa_shortfall
+            subtotal -= 2200 * municipal_shortfall
+            lost, tariff, rebate = ration(ppa_shortfall, order, demand)
             newly_cut = {k for k,v in lost.items() if v > 1e-6 and BY_ID[k].annual_rebate} - reclaimed
             rebate = sum(.2*BY_ID[k].annual_rebate for k in newly_cut)
             reclaimed.update(newly_cut)
@@ -181,5 +185,5 @@ def settle(hist,through=5):
                 winter = {"unserved":lost, "damages":regular, "equal_damages":avg*ordinary_mwh,
                           "all_energy_damages":tariff, "rebate":rebate}
         net += subtotal
-    return {"net_usd":net, "cash_usd":cash, "fines_usd":fines, "rounds":seasons, "winter":winter}
+    return {"net_usd":net, "cash_usd":cash, "fines_usd":fines, "rounds":seasons, "winter":winter, "closing_soc_mwh":round(soc,6)}
 

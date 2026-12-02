@@ -43,5 +43,5 @@ C8_FIELD_SCORING = "sectortwin-field/2"
 W11_MATERIAL = "nexus-meridian-en/3"
 W11_SCORING = "nexus-meridian-score/3"
 
-W12_MATERIAL = "gridspan-17217-A/2.1"
-W12_SCORING = "gridspan-score/2.1"
+W12_MATERIAL = "gridspan-17217-A/2.2"
+W12_SCORING = "gridspan-score/2.2"
