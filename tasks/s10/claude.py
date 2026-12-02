@@ -58,7 +58,7 @@ def check_wire_catalogue(body):
         raise ValueError("Seat catalogue changed before provider dispatch")
 
 
-def frozen_mcp(client, url, token, specs=TOOLS, *, recover_errors=False):
+def frozen_mcp(client, url, token, specs=TOOLS, *, recover_errors=False, timeout=45):
     """Pin the participant protocol and schema once across all native CLI restarts."""
     runtime = client / "mcp-runtime"
     runtime.mkdir()
@@ -67,7 +67,7 @@ def frozen_mcp(client, url, token, specs=TOOLS, *, recover_errors=False):
     entry = runtime / "entry.py"
     entry.write_text(
         "import json,sys\nfrom pathlib import Path\nfrom protocol import serve\n"
-        f"serve(*sys.argv[1:],tools=json.loads(Path(__file__).with_name('catalog.json').read_text()),recover_errors={recover_errors!r})\n"
+        f"serve(*sys.argv[1:],tools=json.loads(Path(__file__).with_name('catalog.json').read_text()),recover_errors={recover_errors!r},timeout={timeout!r})\n"
     )
     return {
         "mcpServers": {

@@ -16,8 +16,11 @@ from tasks.c11.orbitcraft.host.judge import Judge, frac
 class Scales(unittest.TestCase):
     def test_anchors_and_monotonicity(self):
         vals = [scale(v, 20, 80, 100) for v in range(101)]
-        self.assertEqual((vals[20], vals[80], vals[100]), (0, 0.85, 1.0))
+        self.assertEqual((vals[20], vals[80], vals[100]), (0.25, 0.85, 1.0))
         self.assertEqual(vals, sorted(vals))
+        self.assertEqual(vals[0], 0)
+        self.assertEqual(vals[10], 0.125)
+        self.assertEqual(scale(0, 0, 80, 100), 0)
         self.assertAlmostEqual(vals[90], 0.85 + 0.15 * math.log10(5.5))
         for args in [(10, 10, 10, 11), (10, 10, 11, 11), (101, 20, 80, 100)]:
             with self.assertRaises(ValueError):

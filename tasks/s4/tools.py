@@ -218,7 +218,7 @@ def broker(table):
             thread.join()
 
 
-def serve(url, token, *, tools=TOOLS, recover_errors=False):
+def serve(url, token, *, tools=TOOLS, recover_errors=False, timeout=45):
     for line in sys.stdin:
         req = json.loads(line)
         if "id" not in req:
@@ -238,7 +238,7 @@ def serve(url, token, *, tools=TOOLS, recover_errors=False):
             try:
                 with urlopen(
                     Request(url, data=data, headers={"Authorization": token}),
-                    timeout=45,
+                    timeout=timeout,
                 ) as response:
                     value = {
                         "content": [{"type": "text", "text": response.read().decode()}]

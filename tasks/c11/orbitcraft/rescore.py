@@ -18,7 +18,7 @@ def replay(run, vault, checker, original, output):
         method()
     fractions = {x["item"]: x["fraction"] for x in report["checks"]}
     for k, v in j.items.items():
-        if k.startswith("E"):
+        if k.startswith(("E", "M")) or k in {"O1", "O2", "O3", "O4"}:
             fractions[k] = v
         elif abs(v - fractions[k]) > 1e-12:
             raise ValueError(("An unaffected score changed", k))

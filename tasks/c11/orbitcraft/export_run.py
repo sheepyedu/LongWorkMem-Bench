@@ -12,7 +12,9 @@ SENSITIVE = re.compile(
 
 def export(run, deck, target):
     meta = json.loads((run / "run.json").read_bytes())
-    audit = json.loads((run / "audit/transport.json").read_bytes())
+    claude = meta["harness"] == "Claude Code"
+    audit_name = "summary.json" if claude else "transport.json"
+    audit = json.loads((run / "audit" / audit_name).read_bytes())
     seen = {}
     manifest = {}
 
@@ -43,7 +45,9 @@ def export(run, deck, target):
         add_json(
             tar,
             "configuration.json",
-            {
+            {k: meta[k] for k in ("model", "harness", "thinking", "admission")}
+            if claude
+            else {
                 k: meta[k]
                 for k in (
                     "task",
@@ -77,7 +81,9 @@ def export(run, deck, target):
                 json.loads((run / "corrected/revision.json").read_bytes()),
             )
         native = []
-        for f in sorted(run.glob("native-session*.jsonl")):
+        for f in sorted(
+            run.glob("native/*.jsonl" if claude else "native-session*.jsonl")
+        ):
             native.append(dict(name=f.name, sha256=sha(f), bytes=f.stat().st_size))
         add_json(tar, "original-native-fingerprints.json", native)
         official = {}
@@ -85,7 +91,12 @@ def export(run, deck, target):
             prefix = f"attendance-{n}"
             for k, suffix in [("prompt", "txt"), ("answer", "md")]:
                 f = run / "trace" / f"{k}-{n}.{suffix}"
-                put(tar, f"{prefix}/{k}.{suffix}", f.read_bytes())
+                data = (
+                    audit["turns"][n - 1]["reply"].encode()
+                    if claude and k == "answer"
+                    else f.read_bytes()
+                )
+                put(tar, f"{prefix}/{k}.{suffix}", data)
             f = run / "trace" / f"tools-{n}.jsonl"
             put(
                 tar,
@@ -96,6 +107,18 @@ def export(run, deck, target):
             for i, row in enumerate(
                 read_messages(run / "trace" / f"turn-{n}.jsonl"), 1
             ):
+                if claude:
+                    blocks = row.get("message", {}).get("content", [])
+                    record = dict(line=i, type=row["type"], subtype=row.get("subtype"))
+                    if row["type"] == "assistant" and isinstance(blocks, list):
+                        record["text"] = [
+                            b["text"] for b in blocks if b["type"] == "text"
+                        ]
+                        record["tool_ids"] = [
+                            b["id"] for b in blocks if b["type"] == "tool_use"
+                        ]
+                    ledger.append(stringify(record))
+                    continue
                 m = row["message"]
                 p = m.get("params", {})
                 item = p.get("item", {})

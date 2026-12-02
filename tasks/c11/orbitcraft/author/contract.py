@@ -61,10 +61,13 @@ def scale(value, base, ref, upper):
         raise ValueError("Nonseparating anchors")
     if value > upper:
         raise ValueError("Feasible solution exceeds certified bound")
-    if value <= base:
+    if value <= 0:
         return 0.0
+    floor_credit = 0.25 if base else 0.0
+    if value <= base:
+        return floor_credit * value / base
     if value <= ref:
-        return 0.85 * (value - base) / (ref - base)
+        return floor_credit + (0.85 - floor_credit) * (value - base) / (ref - base)
     return 0.85 + 0.15 * math.log1p(9 * (value - ref) / (upper - ref)) / math.log(10)
 
 
