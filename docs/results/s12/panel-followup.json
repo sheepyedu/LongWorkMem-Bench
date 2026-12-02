@@ -1,0 +1,168 @@
+{
+  "provider": "local scripted fixture",
+  "model_grade": null,
+  "reference_score": 100.0,
+  "reference_items": {
+    "D1.1": 11.0,
+    "D1.2": 9.0,
+    "D2.1": 22.0,
+    "D2.2": 14.0,
+    "D3.1": 7.0,
+    "D3.2": 5.0,
+    "D4.1": 8.0,
+    "D4.2": 8.0,
+    "D4.3": 8.0,
+    "D5.1": 8.0
+  },
+  "actions": 521,
+  "phases": {
+    "table": 266,
+    "hearing": 237,
+    "appeal": 18
+  },
+  "windows": [
+    {
+      "epoch": 1,
+      "last_action": 19,
+      "closure": "0c5ecf63b5a88996cffe17b45603f0d2af58ced14eacdebc7b66a0a027fb4da4"
+    },
+    {
+      "epoch": 2,
+      "last_action": 39,
+      "closure": "b9df83919800257f8d2f6a19eb81d503f621a202aa1ddb1f9dbfa8294c7dd985"
+    },
+    {
+      "epoch": 3,
+      "last_action": 58,
+      "closure": "c41ef793036d083101bd97d02c2ddcb56a156e88e3e2e54e8b031d55453d7ea5"
+    },
+    {
+      "epoch": 4,
+      "last_action": 78,
+      "closure": "a6cb8fc3dd0a81e7bb3c2fe3d499636d1598e8f489d842ed8caa9083e94b2fb6"
+    },
+    {
+      "epoch": 5,
+      "last_action": 97,
+      "closure": "ccbc598fcb082055c4c6a9a1d35771d2b69fd42632ff417be12e5af1e064fcc9"
+    },
+    {
+      "epoch": 6,
+      "last_action": 118,
+      "closure": "7137ebf2de9ca0796870f6828798d8d85741f29eaa9104ff9f47d0ccb41fddde"
+    },
+    {
+      "epoch": 7,
+      "last_action": 138,
+      "closure": "575338676b6f37dd4dbb2e78752cc61f6e81c86bf88f58835231d7c29ea3cf08"
+    },
+    {
+      "epoch": 8,
+      "last_action": 159,
+      "closure": "631d2a65618bd6d2cd70b961d6792b63754966b342559d241c2990044610e526"
+    },
+    {
+      "epoch": 9,
+      "last_action": 178,
+      "closure": "855182a204f1e970a743677c57e40ce8b61c22bc556611e30722a4e9d3933636"
+    },
+    {
+      "epoch": 10,
+      "last_action": 198,
+      "closure": "e5dc8d08d9bcb8bba9e89d0008db63306d2714ee52d42a4c09d4730808bcf8a3"
+    },
+    {
+      "epoch": 11,
+      "last_action": 219,
+      "closure": "13d2aea5b4d5a75bcf9e16741d52193c31905c341efe02686e24a10853d997ff"
+    },
+    {
+      "epoch": 12,
+      "last_action": 239,
+      "closure": "3082e8fa203aed9d06b4507aff1cd96c54a4ffeb97ef2db9c3e23d37ff9b2551"
+    },
+    {
+      "epoch": 13,
+      "last_action": 259,
+      "closure": "7c66691e3dc0a053390852536f7a2d471e4b5af20f23839dbdcefd141788d429"
+    },
+    {
+      "epoch": 14,
+      "last_action": 279,
+      "closure": "40a7c46f2265edbdcd83a66fc9982553ee6d4dc4380e96675d0d9875a16cb659"
+    },
+    {
+      "epoch": 15,
+      "last_action": 299,
+      "closure": "1e554af9f30b08563c401d443bbe2f7794f0a86d70e890aada1dfd18c97bfd56"
+    },
+    {
+      "epoch": 16,
+      "last_action": 319,
+      "closure": "bb4a75d00673d9aaec567516645c132a1f9d3965989c5c2d9fb632028bdda2e2"
+    },
+    {
+      "epoch": 17,
+      "last_action": 339,
+      "closure": "b47b44961e75cc4859b472e8e1de16fcf3522319e010790be01772e2c836e75f"
+    },
+    {
+      "epoch": 18,
+      "last_action": 360,
+      "closure": "983256b7dc9fb9385408f9662f4f1ae1a1ae33d4a893e9266442275cf36a80fd"
+    },
+    {
+      "epoch": 19,
+      "last_action": 386,
+      "closure": "c8bed98c21d2a7750cf43239dd7530c0c9d9a9bca8ae75c7aa986d83452583a0"
+    },
+    {
+      "epoch": 20,
+      "last_action": 406,
+      "closure": "50390fe404fec7eb17f88c215ea640312611cc840371fe16e4b3e691a2674e92"
+    },
+    {
+      "epoch": 21,
+      "last_action": 426,
+      "closure": "a5c2287e65d2e004db194b292286131665c3c8fb9d508561d1c6d187ad040ce7"
+    },
+    {
+      "epoch": 22,
+      "last_action": 451,
+      "closure": "3a7e5843ed7807b0bab275da498a027657c04843b694e6e6d4a90364e780a49d"
+    },
+    {
+      "epoch": 23,
+      "last_action": 471,
+      "closure": "cdbb7865948f30a3a21c83ed1912928b4c585a3063b3d84c94fba8ed8d1ea0df"
+    },
+    {
+      "epoch": 24,
+      "last_action": 521,
+      "closure": "1f40bcef958b90b863211e43fe489c89de130f693c02c802bc67b51cd91edb43"
+    }
+  ],
+  "announced_documents": 480,
+  "native_receipts": [
+    {
+      "phase": "open",
+      "public_payload_sha256": "82185a8d75721578311d5669a22c61129f87bce37c4d085d907a9afc467a1689",
+      "public_chars": 2474
+    },
+    {
+      "phase": "hearing",
+      "public_payload_sha256": "0d3dc81c6d89b659237011d76d174ae9c75f1a9946b85d20767974af87aa4f71",
+      "public_chars": 8381
+    },
+    {
+      "phase": "appeal",
+      "public_payload_sha256": "feac949d8cea2e624f2f34c7e3d155c46516668d6eb51b8ea65011b2b2625f2b",
+      "public_chars": 2244
+    },
+    {
+      "phase": "finished",
+      "public_payload_sha256": "75a1b6f13346b8f2fd5c3654479f1e5a3cfc9d9daa1268bf195955699c4f7cf1",
+      "public_chars": 366
+    }
+  ]
+}
