@@ -213,6 +213,9 @@ def panel(call, w):
         "The timing desk is open. Review the observations and earlier evidence you need. "
         "Seal this window once, then give the arriving engineer a short handover. "
         "The next timing packet opens after your handover. State measurements only when supported by the desk, and distinguish predictions from readings. "
+        + "Match each sample to its named car, session and compound. Front and rear core temperatures are separate readings. "
+        "On a service lap the sample describes the outgoing tyre. The fitted tyre is sampled on its following lap. "
+        "The accepted_car_orders receipt lists effective instructions separately for A and B. A contingency may subsequently change execution. "
         + glossary.get(phase, "")
         + "\n"
         + compact(packet)

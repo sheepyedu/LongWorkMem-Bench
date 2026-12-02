@@ -3,7 +3,7 @@
 from copy import deepcopy
 import math
 
-from tasks.protocol import PUBLIC_SEED, S14_INTERFACE, S14_INTERFACE_LEGACY
+from tasks.protocol import PUBLIC_SEED, S14_INTERFACE, S14_INTERFACE_LEGACY, S14_INTERFACE_V12
 from .orders import normalize
 from .physics import (
     ALLOCATIONS,
@@ -51,7 +51,7 @@ def standings(points):
 
 class Season:
     def __init__(self, seed=PUBLIC_SEED, interface=S14_INTERFACE):
-        if interface not in (S14_INTERFACE, S14_INTERFACE_LEGACY):
+        if interface not in (S14_INTERFACE, S14_INTERFACE_V12, S14_INTERFACE_LEGACY):
             raise ValueError("Unknown desk edition.")
         self.interface = interface
         self.seed = seed
@@ -130,7 +130,7 @@ class Season:
         else:
             previous_jobs = set(self.jobs)
             self.workshop(order)
-            if self.interface == S14_INTERFACE:
+            if self.interface != S14_INTERFACE_LEGACY:
                 receipt["factory_release"] = {
                     "new_builds": [
                         dict(part=PARTS[i], version=v, due_gp=g)
@@ -140,6 +140,18 @@ class Season:
                     "committed_million": round(self.cash, 3),
                     "wind_hours_left": round(self.hours, 3),
                 }
+        if self.interface == S14_INTERFACE and "cars" in order:
+            receipt["accepted_car_orders"] = {
+                name: {
+                    **car,
+                    **(
+                        {"upgrade_spec": dict(zip(PARTS, car["upgrade_spec"]))}
+                        if "upgrade_spec" in car
+                        else {}
+                    ),
+                }
+                for name, car in zip(("A", "B"), order["cars"])
+            }
         self.seals.append(dict(window=idx + 1, gp=self.gp, phase=self.phase, order=order))
         self.clock += 1
         if self.clock < 100 and self.phase == PHASES[0]:
@@ -414,9 +426,7 @@ class Season:
                     if c["tyres"][comp] > 0:
                         loss = t.pit * (0.52 if weather[2] else 1.0)
                         stack = 3.8 if j ^ 1 in stopped and gap < 3.8 else 0.0
-                        prep = (
-                            0.55 if j in OWN and not any(a <= lap <= b for a, b in c["plans"]) else 0.0
-                        )
+                        prep = 0.55 if j in OWN and not any(a <= lap <= b for a, b in c["plans"]) else 0.0
                         loss += stack + prep
                         c["stops"].append(
                             dict(
@@ -514,7 +524,7 @@ class Season:
             team_points=pts[8] + pts[9],
             dnf=[DRIVERS[j] for j in order if self.cars[j]["dnf"]],
         )
-        if self.interface == S14_INTERFACE:
+        if self.interface != S14_INTERFACE_LEGACY:
             self.result = dict(
                 team_points=pts[8] + pts[9],
                 rows=[
