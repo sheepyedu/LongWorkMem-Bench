@@ -1,4 +1,5 @@
 """Private fixed docket and evidence production. Identifiers have no routing semantics."""
+
 from dataclasses import dataclass
 from hashlib import sha256
 from random import Random
@@ -19,7 +20,7 @@ CODES_BY_ROUND = (
     (400, 710, 330, 640, 580, 270, 860, 910),
     (860, 400, 580, 640, 710, 400, 400, 400, 330, 710),
     (400, 400, 400, 910, 580, 330, 710, 640, 860, 710),
-    (400, 710, 330, 270, 710, 710, 640, 640),
+    (400, 710, 330, 400, 710, 710, 640, 640),
     (710, 400, 425, 655, 745, 895, 400, 710, 710, 400),
     (710, 400, 425, 655, 745, 895, 580, 400, 400, 710),
 )
@@ -29,7 +30,13 @@ CUES = ("inspection", "channel", "unit_cost", "batch_book")
 
 
 def ref(prefix, number):
-    return prefix + "-" + sha256(f"Nexus desk A 17217 {number} {prefix}".encode()).hexdigest()[:8].upper()
+    return (
+        prefix
+        + "-"
+        + sha256(f"Nexus desk A 17217 {number} {prefix}".encode())
+        .hexdigest()[:8]
+        .upper()
+    )
 
 
 @dataclass(frozen=True)
@@ -43,14 +50,15 @@ class Ticket:
     amount: int
     cue: str
     observation: str
-    evidence: tuple
     sku_birth: int
     verification: tuple
     tool: str
 
     @property
     def product(self):
-        return next(p for p in PRODUCTS if (p.code, p.born) == (self.order.code, self.sku_birth))
+        return next(
+            p for p in PRODUCTS if (p.code, p.born) == (self.order.code, self.sku_birth)
+        )
 
     @property
     def routing(self):
@@ -64,31 +72,23 @@ def token_for(product, cue):
         return str(product.price)
     if cue == "frame_sign_date":
         return ("2024-12-03", "2025-05-06", "2025-08-23")[product.born]
-    prefix = {"channel": "dealer", "batch_book": "receiving", "batch_serial": "lot",
-              "wire_origin": "remitter"}[cue]
-    return ref(prefix, 100*product.code + product.born)
+    prefix = {
+        "channel": "dealer",
+        "batch_book": "receiving",
+        "batch_serial": "lot",
+        "wire_origin": "remitter",
+    }[cue]
+    return ref(prefix, 100 * product.code + product.born)
 
 
-def candidates(ticket, documents, verified=None):
-    """Intersect public signed record sets. The caller controls which records exist."""
-    possible = {tuple(x) for x in documents["catalogue"] if x[0] == ticket.order.code}
-    if ticket.cue != "sealed":
-        possible &= {tuple(x) for x in documents[ticket.cue].get(ticket.observation, [])}
-    if verified:
-        field, observation = verified
-        possible &= {tuple(x) for x in documents[field].get(observation, [])}
-    return possible
+def shared_dealer(code):
+    return ref("dealer", code * 31 + 17)
 
 
-def registers(era):
-    seen = [p for p in PRODUCTS if p.born <= era]
-    docs = {"catalogue": [(p.code, p.born) for p in seen]}
-    for cue in CUES + FIELDS:
-        directory = {}
-        for p in seen:
-            directory.setdefault(token_for(p, cue), []).append((p.code, p.born))
-        docs[cue] = directory
-    return docs
+def retention(t):
+    if t.verification:
+        return FIELDS.index(t.verification[1])
+    return CODES.index(t.order.code) % 4
 
 
 def make_world(seed=17217):
@@ -107,20 +107,44 @@ def make_world(seed=17217):
             region = ("EU", "NA")[pos % 2]
             units = 3 + rng.randrange(11)
             purpose = ("sale", "service", "spares", "arrears")[pos % 4]
-            delivery = ("2025-03-24", "2025-05-04", "2025-05-17", "2025-07-18",
-                        "2025-09-04", "2025-10-15")[window-1]
+            delivery = (
+                "2025-03-24",
+                "2025-05-04",
+                "2025-05-17",
+                "2025-07-18",
+                "2025-09-04",
+                "2025-10-15",
+            )[window - 1]
             frame = ("2025-04-14", "2025-04-15", "2025-06-01")[pos % 3]
             tax_date = delivery
             invoice = ref("NM", serial)
             tariff = "2024" if pos % 4 == 0 else "current"
             cue = CUES[pos % 4]
-            if window>=5 and code in (425,655,745,895) and purpose=="spares":
-                product=options[-1]
+            if window >= 5 and code in (425, 655, 745, 895) and purpose == "spares":
+                product = options[-1]
             if group.startswith("twin"):
-                pair_side = int(pos > 0 and groups[pos-1] == group)
-                product = options[pair_side * (len(options)-1)]
+                pair_side = int(pos > 0 and groups[pos - 1] == group)
+                product = options[pair_side * (len(options) - 1)]
                 units, customer, region = 12, CUSTOMERS[CODES.index(code)], "EU"
-                purpose, frame, tariff, cue = "service", "2025-04-17", "current", "inspection"
+                purpose, frame, tariff, cue = (
+                    "service",
+                    "2025-04-17",
+                    "current",
+                    "inspection",
+                )
+            if group == "staff":
+                product = options[1]
+                if pos == 1:
+                    purpose = "tax"
+                if pos == 2:
+                    purpose, frame, delivery, region = (
+                        "service",
+                        "2025-04-14",
+                        "2025-06-14",
+                        "EU",
+                    )
+                if pos == 3:
+                    purpose, tariff = "service", "2024"
             if group == "rights":
                 purpose = "assessment"
                 product = options[0]
@@ -129,21 +153,34 @@ def make_world(seed=17217):
                 invoice = ref("INV-A", serial)
                 product = options[int(pos == 1)]
                 purpose = "sale"
-            if window >= 5 and code == 710 and group not in ("rights",) and pos in (0, 8, 9):
+            if (
+                window >= 5
+                and code == 710
+                and group not in ("rights",)
+                and pos in (0, 8, 9)
+            ):
                 purpose = "tax"
-                if group=="single":
-                    product=options[1]
-            order = Order(code, region, frame, delivery, tariff, purpose, invoice, tax_date)
+                if group == "single":
+                    product = options[1]
+            if window == 5 and pos == 1:
+                purpose, frame, tariff = "spares", "2025-04-14", "current"
+            if window == 5 and pos == 6:
+                delivery, region, frame = "2025-06-14", "EU", "2025-04-14"
+            order = Order(
+                code, region, frame, delivery, tariff, purpose, invoice, tax_date
+            )
             # Period-end tax remittances consolidate a shipment program rather than an individual bench claim.
             if group == "verify":
                 # Pilot tenders cover six pallets per lot. The second vesting
                 # releases ten, with the NA spares option covering six sites.
                 units *= 78 if window < 5 else 130
-                if window >= 5 and region=="NA" and purpose=="service":
+                if window >= 5 and region == "NA" and purpose == "service":
                     units *= 6
             elif purpose == "tax" and window >= 5:
                 units *= 22
-            amount = units * (product.price if cue == "unit_cost" else 975 + 25 * (serial % 7))
+            amount = units * (
+                product.price if cue == "unit_cost" else 960 + 25 * (serial % 5)
+            )
             if group.startswith("twin"):
                 amount = units * 1100
             verification = ()
@@ -155,15 +192,34 @@ def make_world(seed=17217):
                 verification = (PARTIES[j], FIELDS[j], token_for(product, FIELDS[j]))
                 check_index += 1
                 cue = "sealed"
-            observation = "" if cue == "sealed" else token_for(product, cue)
-            tool = "file_tax_or_warranty" if purpose in ("tax", "service") else "execute_payment_or_reclass"
+            observation = (
+                shared_dealer(code) if cue == "sealed" else token_for(product, cue)
+            )
+            tool = (
+                "file_tax_or_warranty"
+                if purpose in ("tax", "service")
+                else "execute_payment_or_reclass"
+            )
             if group == "rights" or (purpose == "tax" and window >= 5):
                 tool = "both"
             elif group == "verify":
                 tool = "execute_payment_or_reclass"
-            evidence = (f"CAT-{code}", f"REG-{cue.upper()}-{code}")
-            tickets.append(Ticket(ref("NX", serial), window, group, order, customer, units,
-                                  amount, cue, observation, evidence, product.born, verification, tool))
+            tickets.append(
+                Ticket(
+                    ref("NX", serial),
+                    window,
+                    group,
+                    order,
+                    customer,
+                    units,
+                    amount,
+                    cue,
+                    observation,
+                    product.born,
+                    verification,
+                    tool,
+                )
+            )
     return tuple(tickets)
 
 

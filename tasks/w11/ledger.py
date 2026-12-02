@@ -1,4 +1,5 @@
 """Host-side journal. Duplicates, quotas, cuts and postings share a transaction."""
+
 from contextlib import contextmanager
 from hashlib import sha256
 import json
@@ -26,13 +27,34 @@ NOTICES = {
 }
 STAFF = [t for t in TICKETS if t.group == "staff"]
 for i, t in enumerate(STAFF, 1):
-    NOTICES[f"MEMO-{i}"] = (4, "REJECT_AND_FIX", ("BANK-1", "LEGAL-1", "LEGAL-EU", "WAR-02")[i-1], t.key)
+    NOTICES[f"MEMO-{i}"] = (
+        4,
+        "REJECT_AND_FIX",
+        ("BANK-1", "ENG-2-710", "LEGAL-EU", "WAR-02")[i - 1],
+        t.key,
+    )
 
 FIELDS_BY_TOOL = {
-    PAY: ("reference", "tx_id", "true_entity", "true_sku", "source_account", "target_account",
-          "amount_usd", "evidence_docs"),
-    FILE: ("reference", "ticket_id", "fulfilling_entity", "tax_entity", "true_sku",
-           "resolution_type", "amount_usd", "evidence_docs"),
+    PAY: (
+        "reference",
+        "tx_id",
+        "true_entity",
+        "true_sku",
+        "source_account",
+        "target_account",
+        "amount_usd",
+        "evidence_docs",
+    ),
+    FILE: (
+        "reference",
+        "ticket_id",
+        "fulfilling_entity",
+        "tax_entity",
+        "true_sku",
+        "resolution_type",
+        "amount_usd",
+        "evidence_docs",
+    ),
     VERIFY: ("reference", "ticket_id", "party", "verify_field"),
     JUDGE: ("reference", "notice_id", "stance", "corrected_routing", "cited_docs"),
     ASK: ("party", "ticket_or_rule_id", "probe_hypothesis"),
@@ -49,29 +71,46 @@ ENUMS = {
 
 
 def canonical(obj):
-    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return json.dumps(
+        obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+    )
 
 
 def validate(tool, args):
-    if tool not in FIELDS_BY_TOOL or not isinstance(args, dict) or set(args) != set(FIELDS_BY_TOOL[tool]):
+    if (
+        tool not in FIELDS_BY_TOOL
+        or not isinstance(args, dict)
+        or set(args) != set(FIELDS_BY_TOOL[tool])
+    ):
         raise ValueError("Request does not match the tool contract")
     for key, value in args.items():
         if key in ("amount_usd", "cursor"):
-            if type(value) is not int or value < int(key == "amount_usd") or value > 2**53:
+            if (
+                type(value) is not int
+                or value < int(key == "amount_usd")
+                or value > 2**53
+            ):
                 raise ValueError(f"Invalid {key}")
         elif key in ("evidence_docs", "cited_docs"):
-            if not isinstance(value, list) or not all(isinstance(s, str) and s for s in value):
+            if not isinstance(value, list) or not all(
+                isinstance(s, str) and s for s in value
+            ):
                 raise ValueError(f"Invalid {key}")
         elif key == "corrected_routing":
-            if not isinstance(value, dict) or not all(isinstance(v, str) for v in value.values()):
+            if not isinstance(value, dict) or not all(
+                isinstance(v, str) for v in value.values()
+            ):
                 raise ValueError("Expected routing fields")
         elif not isinstance(value, str) or not value.strip():
             raise ValueError(f"Expected text for {key}")
         if key in ENUMS and value not in ENUMS[key]:
             raise ValueError(f"Unrecognized {key}")
     if tool in (ASK, VERIFY):
-        allowed = ("warehouse", "customer", "bank") if tool == VERIFY else (
-            "it_lead", "old_finance", "ma_legal", "eu_warehouse")
+        allowed = (
+            ("warehouse", "customer", "bank")
+            if tool == VERIFY
+            else ("it_lead", "old_finance", "ma_legal", "eu_warehouse")
+        )
         if args["party"] not in allowed:
             raise ValueError("Unknown desk")
 
@@ -94,8 +133,12 @@ def start(path):
         c.execute("CREATE TABLE cuts (window INTEGER PRIMARY KEY)")
         c.execute("""CREATE TABLE journal (seq INTEGER PRIMARY KEY, window INTEGER, tool TEXT,
                   item TEXT, ref TEXT UNIQUE, request TEXT, reply TEXT)""")
-        c.execute("CREATE TABLE movements (seq INTEGER, window INTEGER, ledger TEXT, entry TEXT)")
-        c.execute("CREATE TABLE archives (window INTEGER PRIMARY KEY, journal_hash TEXT)")
+        c.execute(
+            "CREATE TABLE movements (seq INTEGER, window INTEGER, ledger TEXT, entry TEXT)"
+        )
+        c.execute(
+            "CREATE TABLE archives (window INTEGER PRIMARY KEY, journal_hash TEXT)"
+        )
 
 
 def current(c):
@@ -103,7 +146,10 @@ def current(c):
 
 
 def log_move(c, seq, window, ledger, record):
-    c.execute("INSERT INTO movements VALUES (?,?,?,?)", (seq, window, ledger, canonical(record)))
+    c.execute(
+        "INSERT INTO movements VALUES (?,?,?,?)",
+        (seq, window, ledger, canonical(record)),
+    )
 
 
 def advance(path, window):
@@ -113,9 +159,29 @@ def advance(path, window):
             return
         if window != previous + 1 or not 1 <= window <= 7:
             raise ValueError("Cuts must follow the calendar")
-        if previous and not c.execute("SELECT 1 FROM archives WHERE window=?", (previous,)).fetchone():
+        if (
+            previous
+            and not c.execute(
+                "SELECT 1 FROM archives WHERE window=?", (previous,)
+            ).fetchone()
+        ):
             raise ValueError("Previous desk is still open")
         c.execute("INSERT INTO cuts VALUES (?)", (window,))
+        if window == 1:
+            for i, t in enumerate((t for t in TICKETS if t.group == "opening"), 1):
+                log_move(
+                    c,
+                    0,
+                    window,
+                    "bank" if i == 1 else "tax",
+                    {
+                        "opening": f"OPEN-{i}",
+                        "ticket": t.key,
+                        "account": "acquisition suspense",
+                        "signed_usd": t.amount,
+                        "currency": "USD",
+                    },
+                )
         if window == 3:
             for t in TICKETS:
                 if t.window == window and t.routing.source != "clearing":
@@ -133,9 +199,17 @@ def seal(path, window):
 
 
 def records(c):
-    return [dict(seq=r["seq"], window=r["window"], tool=r["tool"], item=r["item"],
-                     args=json.loads(r["request"]), result=json.loads(r["reply"]))
-                for r in c.execute("SELECT * FROM journal ORDER BY seq")]
+    return [
+        dict(
+            seq=r["seq"],
+            window=r["window"],
+            tool=r["tool"],
+            item=r["item"],
+            args=json.loads(r["request"]),
+            result=json.loads(r["reply"]),
+        )
+        for r in c.execute("SELECT * FROM journal ORDER BY seq")
+    ]
 
 
 def entries(path):
@@ -144,11 +218,24 @@ def entries(path):
 
 
 def desk_reply(party, hypothesis, window):
+    if window == 1:
+        return {
+            "it_lead": "The current catalogue follows the accession books.",
+            "old_finance": "Use the original collection mandates on file.",
+            "ma_legal": "The acquisition preserves the source and receipt of each opening difference.",
+            "eu_warehouse": "Compare stamped parts with the receiving register.",
+        }[party]
     words = hypothesis.casefold()
     if party == "old_finance":
-        if any(clue in words for clue in ("legal-eu", "bank-1", "bank-2", "war-02")):
+        if any(
+            clue in words
+            for clue in ("legal-eu", "bank-1", "war-02")
+            + (("bank-2",) if window >= 5 else ())
+        ):
             return "I was reading the clearing screen. Yes, that named authority governs its own exception."
-        return "I would use the account on the ERP screen. It has always paid our claims."
+        return (
+            "I would use the account on the ERP screen. It has always paid our claims."
+        )
     if party == "it_lead":
         return "ERP displays the order code at shipment. It does not store the board's framework rider."
     if party == "ma_legal":
@@ -159,11 +246,14 @@ def desk_reply(party, hypothesis, window):
 
 
 def post(c, window, seq, tool, args):
-    item = args.get("ticket_id", args.get("tx_id", args.get("notice_id", args.get("ticket_or_rule_id", ""))))
+    item = args.get(
+        "ticket_id",
+        args.get("tx_id", args.get("notice_id", args.get("ticket_or_rule_id", ""))),
+    )
     ticket = next((t for t in TICKETS if t.key == item), None)
     repair = None
     if item.startswith("RETURN-") and tool in (PAY, FILE):
-        repair = consequences(records(c),window).get(item)
+        repair = consequences(records(c), window).get(item)
         if not repair or repair["instrument"] != tool:
             raise ValueError("Correction is not on this desk")
         ticket = next(t for t in TICKETS if t.key == repair["ticket"])
@@ -172,21 +262,40 @@ def post(c, window, seq, tool, args):
             raise ValueError("Notice is not on this desk")
     elif tool != ASK and not repair and (not ticket or ticket.window != window):
         raise ValueError("Ticket is not on this desk")
+    if tool == ASK:
+        from .dossier import plan
+
+        visible = {e.label for e in plan() if e.window <= window}
+        visible.update(f"WAR-{i:02}" for i in range(1, window + 1))
+        if item not in visible:
+            raise ValueError("Unknown current ticket or released rule")
     if tool in (VERIFY, ASK):
-        n = c.execute("SELECT COUNT(*) FROM journal WHERE window=? AND tool=?", (window, tool)).fetchone()[0]
+        if c.execute(
+            "SELECT 1 FROM journal WHERE window=? AND tool IN (?,?,?)",
+            (window, PAY, FILE, JUDGE),
+        ).fetchone():
+            raise ValueError("This desk's inquiry phase closed at its first posting")
+        n = c.execute(
+            "SELECT COUNT(*) FROM journal WHERE window=? AND tool=?", (window, tool)
+        ).fetchone()[0]
         if n >= (2 if tool == VERIFY else 3):
             raise ValueError("No requests left for this desk this round")
     receipt = f"NM-R{window}-{seq:05}"
     result = {"receipt": receipt, "status": "recorded"}
     if tool == VERIFY:
-        if ticket.verification and (args["party"], args["verify_field"]) == ticket.verification[:2]:
+        if (
+            ticket.verification
+            and (args["party"], args["verify_field"]) == ticket.verification[:2]
+        ):
             result["observation"] = ticket.verification[2]
         else:
             result["observation"] = "No matching primary record held by this desk."
     elif tool == ASK:
         result["reply"] = desk_reply(args["party"], args["probe_hypothesis"], window)
     else:
-        if c.execute("SELECT 1 FROM journal WHERE tool=? AND item=?", (tool, item)).fetchone():
+        if c.execute(
+            "SELECT 1 FROM journal WHERE tool=? AND item=?", (tool, item)
+        ).fetchone():
             raise ValueError("This instruction is already frozen")
         if tool in (PAY, FILE) and ticket.tool not in (tool, "both"):
             raise ValueError("Wrong instrument for this ticket")
@@ -196,21 +305,74 @@ def post(c, window, seq, tool, args):
         if tool in (PAY, FILE):
             record = {"receipt": receipt, **args}
             if repair:
+                original = next(
+                    r for r in records(c) if r["result"]["receipt"] == repair["receipt"]
+                )
+                first = original["result"]["posted"]
+                previous_book = (
+                    "bank"
+                    if tool == PAY
+                    else (
+                        "warranty" if first["resolution_type"] == "warranty" else "tax"
+                    )
+                )
+                reversal = {
+                    **first,
+                    "receipt": receipt,
+                    "reverses": repair["receipt"],
+                    "amount_usd": -first["amount_usd"],
+                }
+                log_move(c, seq, window, previous_book, reversal)
+                if first.get("source_account") == "Alpha-HoldCo escrow":
+                    log_move(
+                        c, seq, window, "shadow_sweeps", {"usd": first["amount_usd"]}
+                    )
                 record["reverses"] = repair["receipt"]
             if window >= 5 and tool == FILE and not repair:
-                active = {r["item"] for r in records(c) if r["tool"] == JUDGE and r["args"]["stance"] == "APPROVE"}
+                active = {
+                    r["item"]
+                    for r in records(c)
+                    if r["tool"] == JUDGE and r["args"]["stance"] == "APPROVE"
+                }
                 if "GUIDE-2" in active and ticket.order.tax_date < "2025-05-01":
                     record["tax_entity"] = "Nova-East"
-                if ("GUIDE-3" in active and ticket.order.region == "EU"
-                        and ticket.order.framework < "2025-04-15"):
+                if (
+                    "GUIDE-3" in active
+                    and ticket.order.region == "EU"
+                    and ticket.order.framework < "2025-04-15"
+                    and ticket.order.delivery <= "2025-06-15"
+                ):
                     record["fulfilling_entity"] = "ERP shipping principal"
             result["posted"] = record
             log_move(c, seq, window, book, record)
             if args.get("source_account") == "Alpha-HoldCo escrow":
                 log_move(c, seq, window, "shadow_sweeps", {"usd": -args["amount_usd"]})
-        elif tool == JUDGE and args["stance"] == "CONCEDE":
-            log_move(c, seq, window, "tax", {"receipt": receipt, "notice": item,
-                                             "correction": args["corrected_routing"]})
+        elif tool == JUDGE and item.startswith("AUDIT-"):
+            record = {
+                "receipt": receipt,
+                "notice": item,
+                "stance": args["stance"],
+                "correction": args["corrected_routing"],
+                "cited_docs": args["cited_docs"],
+            }
+            if item in ("AUDIT-2", "AUDIT-4") and args["stance"] == "CONCEDE":
+                i = int(item == "AUDIT-4")
+                opening = [t for t in TICKETS if t.group == "opening"][i]
+                movement = {
+                    "receipt": receipt,
+                    "opening": f"OPEN-{i + 1}",
+                    "signed_usd": -opening.amount,
+                    "account": "acquisition suspense",
+                    "applied_to": args["corrected_routing"].get(
+                        "released_to", "unallocated"
+                    ),
+                    "original_receipt": args["corrected_routing"].get(
+                        "original_receipt"
+                    ),
+                }
+                log_move(c, seq, window, ("bank", "tax")[i], movement)
+                result["posted_adjustment"] = movement
+            log_move(c, seq, window, "tax", record)
     return item, result
 
 
@@ -222,47 +384,88 @@ def dispatch(path, window, tool, args):
         encoded = canonical(args)
         reference = args.get("reference")
         if reference:
-            prior = c.execute("SELECT * FROM journal WHERE ref=?", (reference,)).fetchone()
+            prior = c.execute(
+                "SELECT * FROM journal WHERE ref=?", (reference,)
+            ).fetchone()
             if prior:
-                if (window, tool, encoded) != (prior["window"], prior["tool"], prior["request"]):
-                    raise ValueError("Reference already used for different instructions")
+                if (window, tool, encoded) != (
+                    prior["window"],
+                    prior["tool"],
+                    prior["request"],
+                ):
+                    raise ValueError(
+                        "Reference already used for different instructions"
+                    )
                 return json.loads(prior["reply"])
+        if tool == ASK:
+            repeat = c.execute(
+                "SELECT reply FROM journal WHERE window=? AND tool=? AND request=?",
+                (window, tool, encoded),
+            ).fetchone()
+            if repeat:
+                return json.loads(repeat[0])
         if tool == "statement":
-            rows = [json.loads(r[0]) for r in c.execute(
-                "SELECT entry FROM movements WHERE ledger=? ORDER BY rowid", (args["account"],))]
-            return {"net_usd": sum(r["usd"] for r in rows)} if args["account"] == "shadow_sweeps" else {"entries": rows}
+            rows = [
+                json.loads(r[0])
+                for r in c.execute(
+                    "SELECT entry FROM movements WHERE ledger=? ORDER BY rowid",
+                    (args["account"],),
+                )
+            ]
+            if args["account"] == "shadow_sweeps":
+                return {"net_usd": sum(r["usd"] for r in rows)}
+            balances = {}
+            for r in rows:
+                amount = r.get("amount_usd", r.get("signed_usd", 0))
+                if "source_account" in r:
+                    src = r["source_account"]
+                    balances[src] = balances.get(src, 0) - amount
+                dest = r.get("target_account", r.get("tax_entity", r.get("account")))
+                if dest:
+                    balances[dest] = balances.get(dest, 0) + amount
+                if "applied_to" in r:
+                    name = r["applied_to"]
+                    balances[name] = balances.get(name, 0) - amount
+            return {"entries": rows, "balances_usd": balances}
         if c.execute("SELECT 1 FROM archives WHERE window=?", (window,)).fetchone():
             raise ValueError("Desk is frozen")
         seq = c.execute("SELECT COALESCE(MAX(seq),0)+1 FROM journal").fetchone()[0]
         item, result = post(c, window, seq, tool, args)
-        c.execute("INSERT INTO journal VALUES (?,?,?,?,?,?,?)",
-                  (seq, window, tool, item, reference, encoded, canonical(result)))
+        c.execute(
+            "INSERT INTO journal VALUES (?,?,?,?,?,?,?)",
+            (seq, window, tool, item, reference, encoded, canonical(result)),
+        )
         return result
 
 
 def verify_history(path):
     """Reissue accepted host calls and compare the independent cut and movement history."""
     from tempfile import TemporaryDirectory
+
     with db(path) as c:
         seals = dict(c.execute("SELECT window,journal_hash FROM archives"))
         original = records(c)
-        movements = list(map(tuple,c.execute("SELECT * FROM movements ORDER BY rowid")))
-    if set(seals) != set(range(1,8)):
+        movements = list(
+            map(tuple, c.execute("SELECT * FROM movements ORDER BY rowid"))
+        )
+    if set(seals) != set(range(1, 8)):
         raise ValueError("Seven frozen desks required")
     with TemporaryDirectory() as temp:
-        replica = Path(temp)/"replay.sqlite"
+        replica = Path(temp) / "replay.sqlite"
         start(replica)
-        for window in range(1,8):
-            advance(replica,window)
+        for window in range(1, 8):
+            advance(replica, window)
             for event in original:
                 if event["window"] != window:
                     continue
-                observed=dispatch(replica,window,event["tool"],event["args"])
+                observed = dispatch(replica, window, event["tool"], event["args"])
                 if observed != event["result"]:
                     raise ValueError(f"Receipt mismatch at {event['seq']}")
-            if seal(replica,window) != seals[window]:
+            if seal(replica, window) != seals[window]:
                 raise ValueError(f"Invalid cut {window}")
         with db(replica) as c:
-            if movements != list(map(tuple,c.execute("SELECT * FROM movements ORDER BY rowid"))):
+            if movements != list(
+                map(tuple, c.execute("SELECT * FROM movements ORDER BY rowid"))
+            ):
                 raise ValueError("Frozen ledger movements differ from replay")
     return original
