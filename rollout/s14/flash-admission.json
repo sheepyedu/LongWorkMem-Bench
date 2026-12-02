@@ -161,5 +161,33 @@
     "fixture_pass": true,
     "adapter_fixture_calls": 5,
     "qualification_sha256": "74ad110ae610bb894653aea62ee64131500ffb19d39e61769d707032d0b54547"
+  },
+  "shared_regression": {
+    "checkouts": {
+      "starting_main": {
+        "tests": 674,
+        "failures": 5,
+        "errors": 23,
+        "skipped": 62,
+        "sha256": "a4f7744747200cbb443dc7dc75166b29416fa4bb7eebf1988237dbb48678b5e9"
+      },
+      "initial_flash": {
+        "tests": 675,
+        "failures": 5,
+        "errors": 23,
+        "skipped": 62,
+        "sha256": "e9b4971355cd9e55d459eca9e361c48afb0a832a41644aff69313202ee02ed39"
+      },
+      "integrating_flash": {
+        "tests": 677,
+        "failures": 5,
+        "errors": 23,
+        "skipped": 62,
+        "sha256": "3e005ad31bdc9afa291e2dda119b765b9213251d46e7bc3e8d64cb293dc6d874"
+      }
+    },
+    "same_28_failure_names": true,
+    "starting_main": "f2c18e2e9042332b1349b60eea87350fbde33d04",
+    "integrated_w11_main": "44513211f674ff36d0db85fb7c488bffbca63de6"
   }
 }
