@@ -14,16 +14,17 @@ def audit(run):
     trace = run / "trace"
     meta = json.loads((run / "run.json").read_bytes())
     assert meta["status"] == "sealed" and len(meta["turns"]) == 5
-    requests = sorted(trace.glob("api-*.json"))
+    requests = sorted(trace.glob("api-*.json"), key=lambda p: int(p.stem[4:]))
     usage = Counter()
     calls = {}
+    rejected = {}
     wire_returns = defaultdict(set)
     previews = set()
     api_errors = []
     summaries = []
     prompts_seen = {}
     prompts = {i: (trace / f"prompt-{i}.txt").read_text() for i in range(1, 6)}
-    per = Counter()
+    per = defaultdict(Counter)
     peak = 0
     missing_cache = []
     missing_usage = []
@@ -33,6 +34,10 @@ def audit(run):
     for index, p in enumerate(requests, 1):
         row = json.loads(p.read_bytes())
         assert row["n"] == index
+        meter = per[row["turn"]]
+        meter["attempts"] += 1
+        if row.get("end") is not None:
+            meter["recorded_request_seconds"] += row["end"] - row["start"]
         payload = row.get("request")
         if payload:
             clean_public(payload)
@@ -51,7 +56,12 @@ def audit(run):
                 if msg["role"] == "tool":
                     wire_returns[msg["tool_call_id"]].add(msg["content"])
         if row.get("status") != 200:
-            api_errors.append([index, row.get("failure_kind")])
+            api_errors.append(
+                [index, row.get("failure_kind") or "no completed receipt"]
+            )
+            meter["failed_or_unconfirmed"] += 1
+            if row.get("end") is not None:
+                meter["failed_request_seconds"] += row["end"] - row["start"]
         if not row.get("response"):
             missing_usage.append(index)
             continue
@@ -60,14 +70,16 @@ def audit(run):
         assert reply["id"] not in response_ids
         response_ids.add(reply["id"])
         stats = reply["usage"]
-        per[row["turn"]] += 1
+        meter["usage_receipts"] += 1
         for k in ("prompt_tokens", "completion_tokens", "total_tokens"):
             usage[k] += stats[k]
+            meter[k] += stats[k]
         cached = (stats.get("prompt_tokens_details") or {}).get("cached_tokens")
         if cached is None:
             missing_cache.append(index)
         else:
             usage["cached_input"] += cached
+            meter["cached_input"] += cached
         if row.get("status") != 200:
             continue
         peak = max(peak, stats["prompt_tokens"])
@@ -84,8 +96,10 @@ def audit(run):
                     dict(request=index, stage=row["turn"], body=summary, adopted=None)
                 )
         for c in message.get("tool_calls") or []:
-            assert c["function"]["name"] == NAME
-            calls[c["id"]] = json.loads(c["function"]["arguments"])["command"]
+            calls[c["id"]] = (
+                c["function"]["name"],
+                json.loads(c["function"]["arguments"]),
+            )
     native_file = run / "native" / (meta["session"] + ".jsonl")
     native_counts = Counter()
     for line in native_file.open("rb"):
@@ -108,13 +122,20 @@ def audit(run):
         db.close()
     assert set(seals) == set(range(1, 6))
     for i in range(1, 6):
-        journal = list(map(json.loads, (trace / f"tools-{i}.jsonl").open("rb")))
+        journal_file = trace / f"tools-{i}.jsonl"
+        journal = (
+            list(map(json.loads, journal_file.open("rb")))
+            if journal_file.exists()
+            else []
+        )
         by_command = defaultdict(list)
         for j, x in enumerate(journal, 1):
             by_command[x["command"]].append((j, x))
         events = list(map(json.loads, (trace / f"turn-{i}.jsonl").open("rb")))
+        before_compaction = compacts
         result = []
         returns = {}
+        error_returns = set()
         for line, e in enumerate(events, 1):
             if e.get("session_id"):
                 assert e["session_id"] == meta["session"]
@@ -126,12 +147,17 @@ def audit(run):
             for b in blocks if isinstance(blocks, list) else []:
                 if b.get("type") == "tool_result":
                     returns[b["tool_use_id"]] = b["content"]
+                    if b.get("is_error"):
+                        error_returns.add(b["tool_use_id"])
                 if b.get("type") != "tool_use":
                     continue
-                c = b["input"]["command"]
                 cid = b["id"]
-                assert b["name"] == NAME and calls.get(cid) == c
+                assert calls.get(cid) == (b["name"], b["input"])
                 visible_calls.add(cid)
+                if b["name"] != NAME or set(b["input"]) != {"command"}:
+                    rejected[cid] = dict(stage=i, line=line, name=b["name"])
+                    continue
+                c = b["input"]["command"]
                 if not by_command[c]:
                     flags.append([i, line, "tool request without desk execution"])
                     continue
@@ -148,7 +174,14 @@ def audit(run):
                         shown=x["shown"],
                     )
                 )
-        assert all(not v for v in by_command.values()) and len(result) == 1
+        for cid, rec in rejected.items():
+            if rec["stage"] == i:
+                assert cid in error_returns
+                rec["message"] = returns[cid]
+        timed_out = meta["turns"][i - 1].get("termination") == "operator_time_budget"
+        assert all(not v for v in by_command.values())
+        if len(result) != 1 and not (timed_out and not result):
+            raise ValueError(f"Attendance {i} has {len(result)} final replies")
         stage = json.loads((run / "stages" / f"{i}.json").read_bytes())
         assert (
             sha(run / "source" / (stage["source_sha256"] + ".tar.gz"))
@@ -162,14 +195,23 @@ def audit(run):
                 stage=i,
                 lines=len(events),
                 calls=len(journal),
-                requests=per[i],
-                reply=result[0],
+                requests=per[i]["attempts"],
+                usage=dict(per[i]),
+                compactions=compacts - before_compaction,
+                nonzero_shell_exits=sum(row["exit"] != 0 for row in journal),
+                reply=result[0] if result else None,
+                termination=meta["turns"][i - 1].get("termination", "returned"),
                 implicit=stage["implicit"],
             )
         )
         for x in (a for a in actions if a["stage"] == i):
             cid = x["call"]
             expected = dict(exit_code=x["exit"], output=x["shown"])
+            if cid not in returns:
+                if not timed_out:
+                    raise ValueError(f"Missing participant tool result at {cid}")
+                flags.append([i, cid, "no recorded result before attendance cutoff"])
+                continue
             block = returns[cid]
             content = block[0]["text"] if isinstance(block, list) else block
             for body in {content} | wire_returns[cid]:
@@ -219,6 +261,7 @@ def audit(run):
         adopted_summaries=[
             {k: v for k, v in rec.items() if k != "body"} for rec in summaries
         ],
+        rejected_tool_calls=rejected,
         persisted_previews=sorted(previews),
         tool_calls=len(actions),
         compactions=compacts,

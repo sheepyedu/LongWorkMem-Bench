@@ -62,3 +62,5 @@ To regrade an existing campaign offline, run `python -m tasks.c11.orbitcraft.gra
 ### Native Claude Code / DeepSeek Flash
 
 Use `python -m tasks.c11.orbitcraft.claude AUTHOR_ROOT NEW_RUN` with the provider credential in the host environment (`ARK_API_KEY`). Alternatively append `--provider-command` and a host-side Chat Completions transport reading JSON from stdin. The client receives a temporary loopback credential and only the isolated desk shell. The signed case corpus, optimisation anchors and hidden evaluation stay on the host. This configuration uses direct-response mode and a continuous five-attendance Claude Code session.
+
+For an evaluation with a per-attendance wall-clock budget, set `--attendance-seconds N` before the provider transport options. This optional run setting controls model working time. On expiry, the host records the cutoff, waits for any in-flight desk operation, freezes the checkout and resumes the same native session for the next order. A clean build can fail at handover. The receipt preserves that outcome and any missing final reply.

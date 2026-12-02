@@ -91,6 +91,9 @@ def export(run, deck, target):
             prefix = f"attendance-{n}"
             for k, suffix in [("prompt", "txt"), ("answer", "md")]:
                 f = run / "trace" / f"{k}-{n}.{suffix}"
+                if claude and k == "answer" and audit["turns"][n - 1]["reply"] is None:
+                    add_json(tar, f"{prefix}/termination.json", meta["turns"][n - 1])
+                    continue
                 data = (
                     audit["turns"][n - 1]["reply"].encode()
                     if claude and k == "answer"

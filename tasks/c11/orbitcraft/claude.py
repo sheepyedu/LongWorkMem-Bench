@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import subprocess
+import time
 from pathlib import Path
 import uuid
 from threading import Lock
@@ -41,7 +42,56 @@ class Shell:
             return self.desk.shell(args["command"])
 
 
-def run(root, run, provider):
+def attendance(desk, shell, run, gw, meta, client, cfg, i, seconds=None):
+    prompt = desk.open(i)
+    if seconds is not None:
+        prompt += f"\nThis experimental attendance has {seconds} seconds of working time. At expiry the host seals the current checkout. The next attendance retains it."
+        (run / "trace" / f"prompt-{i}.txt").write_text(prompt)
+    start = time.monotonic()
+    count = gw.count
+    termination = "returned"
+    try:
+        run_claude(
+            run,
+            i,
+            gw,
+            meta["session"],
+            prompt,
+            client,
+            config=cfg,
+            context=BRIEF,
+            allowed=[NAME],
+            first_session=i == 1,
+            compact_window=100000,
+            compact_percent=65,
+            max_output_tokens=8192,
+            timeout_seconds=seconds,
+        )
+    except subprocess.TimeoutExpired:
+        if seconds is None:
+            raise
+        termination = "operator_time_budget"
+    elapsed = time.monotonic() - start
+    with shell.lock:
+        sealed = desk.seal(uuid.uuid4().hex, implicit=True)
+    meta["turns"].append(
+        dict(
+            attendance=i,
+            requests=gw.count - count,
+            seal=sealed,
+            termination=termination,
+            working_seconds=elapsed,
+            budget_seconds=seconds,
+        )
+    )
+    store(run / "run.json", meta)
+    if desk.error:
+        raise RuntimeError(desk.error)
+
+
+def run(root, run, provider, seconds=None):
+    if seconds is not None and seconds <= 0:
+        raise ValueError("Attendance budget must be positive")
     receipt = verify_admission(
         root / "acceptance/admission.json",
         root / "deck-locked",
@@ -69,8 +119,9 @@ def run(root, run, provider):
             status="running",
         )
         store(run / "run.json", meta)
+        shell = Shell(desk)
         with (
-            broker(Shell(desk)) as (url, token),
+            broker(shell) as (url, token),
             Gateway(
                 "remote" if provider else os.environ["ARK_API_KEY"],
                 run,
@@ -89,27 +140,7 @@ def run(root, run, provider):
                 client, url, token, [TOOL], recover_errors=True, timeout=1810
             )
             for i in range(1, 6):
-                prompt = desk.open(i)
-                calls = run_claude(
-                    run,
-                    i,
-                    gw,
-                    session,
-                    prompt,
-                    client,
-                    config=cfg,
-                    context=BRIEF,
-                    allowed=[NAME],
-                    first_session=i == 1,
-                    compact_window=meta["compact_window"],
-                    compact_percent=meta["compact_percent"],
-                    max_output_tokens=meta["max_output_tokens"],
-                )
-                sealed = desk.seal(uuid.uuid4().hex, implicit=True)
-                meta["turns"].append(dict(attendance=i, requests=calls, seal=sealed))
-                store(run / "run.json", meta)
-                if desk.error:
-                    raise RuntimeError(desk.error)
+                attendance(desk, shell, run, gw, meta, client, cfg, i, seconds)
         meta["status"] = "sealed"
         store(run / "run.json", meta)
     return Judge(run, root / "vault", root / "verify", run / "evaluation").grade()
@@ -119,8 +150,20 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
     p.add_argument("dest", type=Path)
+    p.add_argument(
+        "--attendance-seconds",
+        type=int,
+        help="Optional wall-clock budget for this experiment",
+    )
     p.add_argument("--provider-command", nargs=argparse.REMAINDER)
     args = p.parse_args()
     print(
-        json.dumps(run(args.root.resolve(), args.dest.resolve(), args.provider_command))
+        json.dumps(
+            run(
+                args.root.resolve(),
+                args.dest.resolve(),
+                args.provider_command,
+                args.attendance_seconds,
+            )
+        )
     )
