@@ -1242,7 +1242,7 @@
   "maintenance_acceptance": {
     "frozen": {
       "dependencies": "9dbda9a532f57be37b3d8dcd62db7d9889e00e6e2d8d7264ab7755c741890fca",
-      "implementation": "c3b7e13b1bd819a0521d6a3deb07f3b4c69aec873380575269e8bb764d00850b",
+      "implementation": "0a4015e915c6547b52dbf458daa066a4654a588823ac2c595fec15f3feee70b6",
       "verifier": "cf96b18ccdbd6cb43c8bd19e1b74e39f9b421c330a83e76341e84cda73d7f998",
       "images": {
         "orbitcraft-seat:2": "sha256:456a133fb22afdc0fcba17e00a4f3093ad533549002b4a69e573b2ba2fc53184",
@@ -1255,12 +1255,12 @@
       "physics": {
         "pass": true,
         "file": "physics.json",
-        "sha256": "97fe125f0700fd8e6b7200481c2573e7dd5537aa8d1d32bc0ab56c289e558417"
+        "sha256": "0a5ba08fac8d3b07e41d02cc445959dd6bafa4cdb5b2e6ea5c391914f37c8016"
       },
       "rubric": {
         "pass": true,
         "file": "rubric.json",
-        "sha256": "3e00cc2cdb3e40673b814486ef6cbaf461bfebd04418450685a5015178713849"
+        "sha256": "045b0c1c0727ba4e59393ddfaf5e815223e977d9f0b616b5d4bef7a95b977389"
       },
       "geometry": {
         "pass": true,
