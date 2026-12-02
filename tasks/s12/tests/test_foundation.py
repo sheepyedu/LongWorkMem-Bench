@@ -8,6 +8,18 @@ from tasks.s12.scoring import WEIGHTS, historical, final_prophet, prophet, rank_
 
 
 class FoundationTests(unittest.TestCase):
+    def test_interrupted_campaign_has_no_grade(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from tasks.s12.audit import replay
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "manifest.json").write_text(json.dumps({"status": "interrupted", "seed": 17217, "turns": []}))
+            with self.assertRaisesRegex(ValueError, "no formal grade"):
+                replay(root)
+
     def test_balanced_catalogue(self):
         self.assertEqual(len({(c.house, c.rank, c.seal, c.weight) for c in PACK}), 84)
         for key, count in (("rank", 7), ("house", 21), ("seal", 28), ("weight", 42)):

@@ -138,6 +138,8 @@ def diagnostics(journal, boundaries):
 
 def replay(path):
     m = json.loads((path / "manifest.json").read_text())
+    if m.get("status") != "complete":
+        raise ValueError("Incomplete campaign: no formal grade")
     g = Game(m["seed"])
     expected = {f"turn-{i}.jsonl" for entry in m["turns"] for i in entry["attempts"]}
     actual = {p.name for p in (path / "trace").glob("turn-*.jsonl")}
@@ -255,7 +257,7 @@ def replay(path):
     if next(issued, None) is not None:
         raise ValueError("Unmatched items in the host tool journal")
     issued.close()
-    if m["status"] == "complete" and (g.phase != "finished" or len(g.finished) != 24):
+    if g.phase != "finished" or len(g.finished) != 24:
         raise ValueError("Completed manifest has unsettled sittings")
     upstream = [
         json.loads(line)
