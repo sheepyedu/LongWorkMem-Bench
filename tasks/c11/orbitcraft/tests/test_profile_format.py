@@ -1,7 +1,7 @@
 import unittest
-from tasks.c11.host.profile import family, dispatch_rows, table
-from tasks.c11.author.probes import base
-from tasks.c11.public.starter.wire import Dispatch
+from tasks.c11.orbitcraft.host.profile import family, dispatch_rows, table
+from tasks.c11.orbitcraft.author.probes import base
+from tasks.c11.orbitcraft.public.starter.wire import Dispatch
 
 
 class PublicDiagnostics(unittest.TestCase):

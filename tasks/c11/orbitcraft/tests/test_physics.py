@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from tasks.c11.author.probes import cases, plan_text, base
+from tasks.c11.orbitcraft.author.probes import cases, plan_text, base
 
 
 class Physics(unittest.TestCase):

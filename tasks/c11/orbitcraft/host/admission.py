@@ -62,7 +62,9 @@ def fingerprint(deck, vault, checker):
                 src.append((str(p.relative_to(package)), sha(p)))
     for p in (package / "run.py", package / "Dockerfile"):
         src.append((p.name, sha(p)))
-    for p in (package.parent / "codex_client.py", package.parent / "codex_trace.py"):
+    from tasks import codex_client, codex_trace
+
+    for p in (Path(codex_client.__file__), Path(codex_trace.__file__)):
         src.append((f"tasks/{p.name}", sha(p)))
     imgs = {
         i: subprocess.check_output(

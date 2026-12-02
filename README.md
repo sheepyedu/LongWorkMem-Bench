@@ -19,7 +19,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Code | [C5 · Nightline timetable desk](tasks/c5/) | Maintain nighttime departures and directional transfers across eight shifts, then serve current and historical versions through the same client. |
 | Code | [C6 · HarborStore](tasks/c6/) · [Linux results](rollout/c6/linux-terra/) | Maintain an embedded Rust appliance through ten deadlines, preserve old snapshots and readers, withdraw a scoped storage policy and recover actual earlier disks. |
 | Code | [C7 · RankLab](tasks/c7/) | Optimize a CPU rank filter across five releases and preserve signed camera profiles during historical rework. |
-| Code | [C11 · OrbitCraft 2.0](tasks/c11/) | Maintain an Earth-observation planner over five handovers. Dated hardware clearances and custody rights affect actual deliveries across four orbital shells. [Terra trajectory and scoring audit](rollout/c11/) |
+| Code | [C11 · OrbitCraft 2.0](tasks/c11/orbitcraft/) | Maintain an Earth-observation planner over five handovers. Dated hardware clearances and custody rights affect actual deliveries across four orbital shells. [Terra trajectory and scoring audit](rollout/c11/orbitcraft/) |
 | Simulation | [S1 · District equipment league](tasks/s1/) | Track ten districts over eighty turns. A new session takes over at turn 41 with the agent's written handover. |
 | Simulation | [S4 · Capital project at a Catan table](tasks/s4/) | Honor an amended order, maintain reserves and build during the authorized window across forty turns. |
 | Simulation | [S5 · Guandan partnership league](tasks/s5/) | Play 24 regular deals and 14 independent review endings with a fixed partner and evolving opponents. |

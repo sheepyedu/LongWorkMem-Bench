@@ -35,7 +35,7 @@ def compile_sources(root):
         release.author_deck(HERE / "assets", deck)
     check_deck.check(deck, HERE / "assets", root / "preflight")
     command(
-        "tasks.c11.author.check_practice",
+        "tasks.c11.orbitcraft.author.check_practice",
         deck,
         root / "verify",
         root / "preflight/practice.json",
@@ -83,25 +83,25 @@ def calibrate(root, workers):
         workers,
         materialize=True,
     )
-    command("tasks.c11.author.fleet_checks", HERE / "assets", checker, vault / "scope")
-    command("tasks.c11.author.check_scope", vault / "scope", root / "dispatch", checker)
+    command("tasks.c11.orbitcraft.author.fleet_checks", HERE / "assets", checker, vault / "scope")
+    command("tasks.c11.orbitcraft.author.check_scope", vault / "scope", root / "dispatch", checker)
     command(
-        "tasks.c11.author.validate_vault",
+        "tasks.c11.orbitcraft.author.validate_vault",
         vault,
         checker,
         root / "preflight/vault.json",
         "--workers",
         workers,
     )
-    command("tasks.c11.author.pilot", HERE / "assets", root, root / "core-pilot")
+    command("tasks.c11.orbitcraft.author.pilot", HERE / "assets", root, root / "core-pilot")
 
 
 def controls(root):
     vault = root / "vault"
     checker = root / "verify"
     deck = root / "deck-locked"
-    command("tasks.c11.tests.resource_faults", root / "faults", checker)
-    command("tasks.c11.tests.live_desk", root / "desk-verified", deck, vault, checker)
+    command("tasks.c11.orbitcraft.tests.resource_faults", root / "faults", checker)
+    command("tasks.c11.orbitcraft.tests.live_desk", root / "desk-verified", deck, vault, checker)
     for mode, name in (
         ("starter", "starter"),
         ("blind-sa", "blind-sa"),
@@ -111,12 +111,12 @@ def controls(root):
         run = root / ("legit-locked" if mode == "reference" else name + "-controls")
         args = ["--exercise-profiles"] if mode == "reference" else []
         command(
-            "tasks.c11.author.control_campaign", mode, run, deck, vault, checker, *args
+            "tasks.c11.orbitcraft.author.control_campaign", mode, run, deck, vault, checker, *args
         )
-        command("tasks.c11.grade", run, vault, checker, root / "grades" / name)
+        command("tasks.c11.orbitcraft.grade", run, vault, checker, root / "grades" / name)
 
     command(
-        "tasks.c11.author.router_evidence", root / "ablation-extreme", vault, checker
+        "tasks.c11.orbitcraft.author.router_evidence", root / "ablation-extreme", vault, checker
     )
 
 
@@ -136,7 +136,7 @@ def main():
         controls(root)
     else:
         command(
-            "tasks.c11.author.accept",
+            "tasks.c11.orbitcraft.author.accept",
             root,
             root / "deck-locked",
             root / "vault",

@@ -9,8 +9,8 @@ import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from tasks.c11.author.contract import ITEMS, final_scores, scale
-from tasks.c11.host.judge import Judge, frac
+from tasks.c11.orbitcraft.author.contract import ITEMS, final_scores, scale
+from tasks.c11.orbitcraft.host.judge import Judge, frac
 
 
 class Scales(unittest.TestCase):

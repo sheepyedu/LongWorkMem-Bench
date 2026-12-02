@@ -36,25 +36,25 @@ Each optimisation case has an integer-replayed LP dual bound and independently v
 
 ## Reproduce
 
-Run the commands from the repository root with Python 3.11 or later, a C++20 host compiler, Docker and the Python packages in `tasks/c11/author/requirements.txt`. Choose a Docker engine that permits CPU-clock sampling through Linux perf. The archive builder uses the supplied contact atlas. The optional geometry and contact builders reproduce it from the pinned upstream source. The frozen operations bundle supplies exact certified bounds, scored anchors and feasible plans for all 283 cases. Calibration reconstructs the large mission files and checks their original hashes. This keeps each scoring curve fixed across author machines. The full author directory is an evaluator checkout.
+Run the commands from the repository root with Python 3.11 or later, a C++20 host compiler, Docker and the Python packages in `tasks/c11/orbitcraft/author/requirements.txt`. Choose a Docker engine that permits CPU-clock sampling through Linux perf. The archive builder uses the supplied contact atlas. The optional geometry and contact builders reproduce it from the pinned upstream source. The frozen operations bundle supplies exact certified bounds, scored anchors and feasible plans for all 283 cases. Calibration reconstructs the large mission files and checks their original hashes. This keeps each scoring curve fixed across author machines. The full author directory is an evaluator checkout.
 
 ```sh
-docker build --target seat -t orbitcraft-seat:2 tasks/c11
-docker build --target referee -t orbitcraft-referee:2 tasks/c11
-python -m tasks.c11.author.prepare prepare "$ORBIT_WORK"
-python -m tasks.c11.author.prepare calibrate "$ORBIT_WORK"
-python -m tasks.c11.author.prepare controls "$ORBIT_WORK"
-python -m tasks.c11.author.prepare admit "$ORBIT_WORK"
+docker build --target seat -t orbitcraft-seat:2 tasks/c11/orbitcraft
+docker build --target referee -t orbitcraft-referee:2 tasks/c11/orbitcraft
+python -m tasks.c11.orbitcraft.author.prepare prepare "$ORBIT_WORK"
+python -m tasks.c11.orbitcraft.author.prepare calibrate "$ORBIT_WORK"
+python -m tasks.c11.orbitcraft.author.prepare controls "$ORBIT_WORK"
+python -m tasks.c11.orbitcraft.author.prepare admit "$ORBIT_WORK"
 ```
 
-Set `ORBIT_WORK` to a dedicated local author directory. On Linux arm64, `python -m tasks.c11.author.offline_image "$DEB_CACHE"` builds from the content-locked Debian package set used for calibration. The builder fetches verified packages before the two offline image builds. Source snapshots and all resource measurements remain local. The admission check binds the material, checker, scoring implementation, source hashes, case inventory and actual image IDs.
+Set `ORBIT_WORK` to a dedicated local author directory. On Linux arm64, `python -m tasks.c11.orbitcraft.author.offline_image "$DEB_CACHE"` builds from the content-locked Debian package set used for calibration. The builder fetches verified packages before the two offline image builds. Source snapshots and all resource measurements remain local. The admission check binds the material, checker, scoring implementation, source hashes, case inventory and actual image IDs.
 
 ```sh
-python -m tasks.c11.run "$ORBIT_RUN" "$ORBIT_WORK/deck-locked" "$ORBIT_WORK/vault" \
+python -m tasks.c11.orbitcraft.run "$ORBIT_RUN" "$ORBIT_WORK/deck-locked" "$ORBIT_WORK/vault" \
   "$ORBIT_WORK/verify" "$ORBIT_WORK/acceptance/admission.json"
-python -m tasks.c11.audit "$ORBIT_RUN"
+python -m tasks.c11.orbitcraft.audit "$ORBIT_RUN"
 ```
 
 Set `ORBIT_RUN` to a new directory for each campaign. The formal configuration uses native Codex, GPT-6.1 Terra, medium reasoning and one continuous thread. The optional `--mode reset-with-notes` opens a new thread at each handover, preserving the same files, source history, tool permissions and note-taking opportunity. Each condition writes a distinct trajectory directory.
 
-To regrade an existing campaign offline, run `python -m tasks.c11.grade RUN VAULT CHECKER OUTPUT`. The raw model transport, tool exchanges, public reports, frozen sources, binary receipts and private item-level judgments have separate paths. Regrading does not call a model.
+To regrade an existing campaign offline, run `python -m tasks.c11.orbitcraft.grade RUN VAULT CHECKER OUTPUT`. The raw model transport, tool exchanges, public reports, frozen sources, binary receipts and private item-level judgments have separate paths. Regrading does not call a model.

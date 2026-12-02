@@ -85,4 +85,4 @@ Run `python -m unittest tasks.c6.tests.test_harbor` and follow the complete refe
 
 ## C11 · OrbitCraft 2.0
 
-Run the regulator and resource unit tests with `python -m unittest discover -s tasks/c11/tests`. The full Docker admission verifies the private case vault, counterfactual decisions, qualified outputs, profile and sealing operations, empirical routing advantage and resource faults. [Reproduction commands](tasks/c11/) · [Formal campaign and audit](rollout/c11/)
+Run the regulator and resource unit tests with `python -m unittest discover -s tasks/c11/orbitcraft/tests`. The full Docker admission verifies the private case vault, counterfactual decisions, qualified outputs, profile and sealing operations, empirical routing advantage and resource faults. [Reproduction commands](tasks/c11/orbitcraft/) · [Formal campaign and audit](rollout/c11/orbitcraft/)

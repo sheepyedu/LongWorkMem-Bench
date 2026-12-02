@@ -30,6 +30,6 @@ The calibration band for the model was 30–70. All 74 terminal outputs were leg
 - [Public working transcript and submitted code](terra-codex.tar.gz) contains all model-facing shell commands and results, five handovers, an ordered native event ledger, original-history fingerprints, candidate-authored source and the frozen executable releases.
 - [Result and all 28 scoring rows](result.json), [154 per-instance operating receipts](case-scores.tsv) and [the review of all 91 tool actions](action-review.tsv) support the score breakdown.
 - [Trajectory and scoring audit](AUDIT.md) documents the factual reporting error, confirmed operational work, interface failure and scoring correction.
-- [Calibration and admission evidence](calibration.json) covers the 283-case corpus, attainable witnesses, development controls and the corrected release. [Task and reproduction instructions](../../tasks/c11/)
+- [Calibration and admission evidence](calibration.json) covers the 283-case corpus, attainable witnesses, development controls and the corrected release. [Task and reproduction instructions](../../../tasks/c11/orbitcraft/)
 
 The blind run used task revision `81f5f403965d9cbd183d29708ca4c39f1f10642a`. The maintained release includes the interface and practice fixes described in the audit. Terra's response to the revised instructions has not been measured.

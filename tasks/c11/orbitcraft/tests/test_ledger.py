@@ -2,8 +2,8 @@
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import tempfile,unittest
-from tasks.c11.host.ledger import Ledger,ProtocolError
-from tasks.c11.author.contract import LIMITS
+from tasks.c11.orbitcraft.host.ledger import Ledger,ProtocolError
+from tasks.c11.orbitcraft.author.contract import LIMITS
 class Journal(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
