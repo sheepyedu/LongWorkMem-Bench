@@ -51,7 +51,7 @@ The oracle archive contains 1,099,699 bytes in 480 records, with 32 released on 
 | Revision or experiment | Observed result | Consequence |
 |---|---|---|
 | Literal ledger-only opening | The admissible count is at least 42 of the 84 cards at every reachable balance. | Added the approved public intake rule and retained both denominators. |
-| Intake validation | 30 seeds × 24 sittings × 10,000 physical proposals, with per-cell acceptance rates between 0.2414 and 0.3831. | The raw counts include admitted proposals and observed cuts at the E01 ledger edge. [Card rates](card-rates.json) |
+| Intake validation | 30 seeds × 24 sittings × 10,000 physical proposals, with per-cell acceptance rates between 0.2414 and 0.3838. | The raw counts include admitted proposals and observed cuts at the E01 ledger edge. [Card rates](card-rates.json) |
 | Original public evidence | Ten of 30 deal streams admitted an alternative ruling in at least one sitting. | Added independent dated exhibits and evaluated only material available before adjournment. [First posterior sweep](full-posterior-seeds.jsonl) |
 | 74a1bfd | All gates except the control-score gate passed. The full-belief seat earned 92.646011 against the 84–91 interval. | Retained the trial and its hashes. Tested more competitive public-evidence readers at the table. [Gate summary](calibration-74a1bfd.json) |
 | 6132f90 | All six control scores met their frozen criteria. The seed 12 table in E18 never produced a physically eligible hand for one scheduled reserve order. | Kept the missing appointment in the record. The next revision carries unfilled orders to the next sitting and counts each original order once when served. [Gate summary](calibration-6132f90.json) |
