@@ -24,7 +24,13 @@ def audit_rollout(path, root, *, scorer=grade):
     expected = defaultdict(list)
     for row in rows(trace / "tools.jsonl"):
         expected[row["window"]].append(row)
-    reports, issues = native_events(path, manifest)
+    claude = manifest.get("harness") == "claude-code"
+    if claude:
+        from .claude_audit import review
+
+        reports, issues, provider = review(path, manifest)
+    else:
+        reports, issues = native_events(path, manifest)
     with Seat(manifest["images"]["desk"], seat_vault, root / "catalysts.json") as raw:
         seat = TickerSeat(raw) if control else raw
         for turn in manifest["turns"]:
@@ -73,6 +79,23 @@ def audit_rollout(path, root, *, scorer=grade):
             expected_score = {k: issued[k] for k in score}
         if score != expected_score:
             issues.append({"issue": "Recomputed score differs"})
+    quarterly = None
+    if (path / "quarterly-score.json").exists() and score is not None:
+        from .process_checkpoints import scorecard
+
+        quarterly = scorecard(score, settlement["daily"])
+        if quarterly != json.loads((path / "quarterly-score.json").read_text()):
+            issues.append({"issue": "Recomputed quarterly score differs"})
+    if claude:
+        return dict(
+            status=manifest["status"],
+            condition=manifest["condition"],
+            score=score,
+            issues=issues,
+            quarterly=quarterly,
+            provider=provider,
+            windows=reports,
+        )
     upstream = list(rows(trace / "upstream.jsonl"))
     headers = [v for v in upstream if v["event"] == "headers"]
     ends = [v for v in upstream if v["event"] == "end"]
@@ -148,6 +171,7 @@ def audit_rollout(path, root, *, scorer=grade):
         condition=manifest.get("condition", "masked-full-vault"),
         score=score,
         issues=issues,
+        quarterly=quarterly,
         provider=outbound,
         windows=reports,
     )

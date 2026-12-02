@@ -10,6 +10,7 @@ import secrets
 import subprocess
 from tasks.codex_trace import recorded_turn
 from tasks.s12.transport import ContainerSeat
+from .process_checkpoints import write_scorecard
 from .participant import DeskClient
 from .tools import BRIEF, TOOLS
 from .validate import audit
@@ -224,6 +225,7 @@ def run(root, dest, effort, ticker_only=False):
         if book.ledger != settlement["ledger"] or book.daily != settlement["daily"]:
             raise ValueError("Independent settlement replay mismatch")
         write(dest / "score.json", assess(vault, root, book, calibration["anchors"]))
+        write_scorecard(dest)
         meta["status"] = "complete"
     finally:
         if meta["status"] != "complete":
