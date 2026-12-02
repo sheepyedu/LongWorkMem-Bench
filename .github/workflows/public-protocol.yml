@@ -12,7 +12,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r tasks/w1/requirements.txt -r tasks/c2/requirements.txt -r tasks/w7/requirements.txt
       - run: |
-          python -m unittest tasks.c6.tests.test_harbor tests.test_harbor_release tests.test_ranklab_release tests.test_codex_bench tests.test_public_protocol tests.test_english_contract tasks.w1.tests.test_gateway tasks.c1.tests.test_c1_runner
+          python -m unittest tasks.c6.tests.test_harbor tasks.c6.tests.test_private_review tests.test_harbor_release tests.test_ranklab_release tests.test_codex_bench tests.test_public_protocol tests.test_english_contract tasks.w1.tests.test_gateway tasks.c1.tests.test_c1_runner
       - run: |
           docker build -t longworkmem-harbor:1 -f tasks/c6/Dockerfile tasks/c6
           python -m tasks.c6.preflight "$RUNNER_TEMP/c6-preflight"
@@ -45,7 +45,7 @@ jobs:
           docker build -t longworkmem-s4:40 tasks/s4
           S4_TEST_DOCKER=1 python -m unittest discover -v -s tasks/s4/tests -t .
       - run: |
-          docker build -t longworkmem-grayhaven:2 tasks/s11
+          docker build -t longworkmem-grayhaven:5.1 tasks/s11
           S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v
           docker build -t longworkmem-apex:3.2 tasks/s10
           S10_DOCKER_TEST=1 python -m unittest discover -s tasks/s10/tests -t . -v
@@ -55,6 +55,21 @@ jobs:
       - run: |
           docker build -t "$(python -c 'from tasks.s8.run import IMAGE; print(IMAGE)')" tasks/s8
           S8_DOCKER_TEST=1 python -m unittest discover -q -s tasks/s8/tests -t .
+
+  dark-front:
+    name: S9 referee and offline Docker targets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tasks/s9/tests -t . -v
+      - run: |
+          python -m tasks.s9.oci stage "$RUNNER_TEMP/s9-images"
+          docker build --network=none --target referee -t longworkmem-s9-referee:1 "$RUNNER_TEMP/s9-images"
+          docker build --network=none --target participant -t longworkmem-s9-participant:1 "$RUNNER_TEMP/s9-images"
+          docker run --rm --network=none --entrypoint /usr/bin/python longworkmem-s9-referee:1 -c 'from tasks.s9.seat import Seat; assert Seat().look()["window"] == 1'
 
   meridian-customs:
     name: W8 public office and scoring
@@ -69,7 +84,5 @@ jobs:
         run: |
           docker build -f tasks/w1/Office.Dockerfile -t longworkmem-office:1 tasks/w1
           docker build -t longworkmem-w8-office:1 tasks/w8
-          python -m tasks.w8.run build "$RUNNER_TEMP/w8-deck"
+          python -m tasks.w8.run install "$RUNNER_TEMP/w8-deck"
           python -m tasks.w8.run validate "$RUNNER_TEMP/w8-deck" "$RUNNER_TEMP/w8-acceptance"
-          python -m tasks.w8.continuity.run install "$RUNNER_TEMP/w8-continuity-deck"
-          python -m tasks.w8.continuity.run validate "$RUNNER_TEMP/w8-continuity-deck" "$RUNNER_TEMP/w8-continuity-acceptance"

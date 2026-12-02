@@ -51,10 +51,13 @@ def connect(path):
 def create(path):
     with connect(path) as c:
         c.executescript("""
+        PRAGMA user_version=22;
+        CREATE TABLE refused_forms(seq INTEGER PRIMARY KEY, shift INTEGER NOT NULL, form TEXT NOT NULL);
         CREATE TABLE clock(shift INTEGER NOT NULL,sealed INTEGER NOT NULL);
         INSERT INTO clock VALUES(0,1);
         CREATE TABLE actions(seq INTEGER PRIMARY KEY,shift INTEGER NOT NULL,op TEXT NOT NULL,
           ref TEXT UNIQUE NOT NULL,entity TEXT NOT NULL,payload TEXT NOT NULL,response TEXT NOT NULL);
+        CREATE UNIQUE INDEX booked_receipt ON actions(json_extract(response,'$.receipt'));
         CREATE TABLE postings(seq INTEGER PRIMARY KEY,shift INTEGER NOT NULL,receipt TEXT NOT NULL,
           entity TEXT NOT NULL,kind TEXT NOT NULL,cents INTEGER NOT NULL,detail TEXT NOT NULL,
           UNIQUE(receipt,kind));
@@ -119,7 +122,6 @@ def open_shift(path, shift):
             raise ValueError("Invalid shift transition")
         c.execute("update clock set shift=?,sealed=0", (shift,))
         for r in rows(c):
-            a = r["args"]
             response = r["result"]
             ref = response.get("receipt")
             if (
@@ -153,8 +155,7 @@ def open_shift(path, shift):
 
         from .continuity import service
 
-        if service.enabled(c):
-            service.open_bank(c, shift)
+        service.open_bank(c, shift)
 
 
 def close_shift(path, shift):
@@ -288,8 +289,7 @@ def close_shift(path, shift):
                     )
         from .continuity import service
 
-        if service.enabled(c):
-            service.close_bank(c, shift)
+        service.close_bank(c, shift)
         state = encoded([actions, postings(c)])
         c.execute(
             "insert into checkpoints values(?,?)",
@@ -411,11 +411,11 @@ def submit(path, shift, op, args):
         c.execute("begin immediate")
         if tuple(c.execute("select * from clock").fetchone()) != (shift, 0):
             raise ValueError("Window is closed")
-        if shift == 14:
+        prev = c.execute("select * from actions where ref=?", (ref,)).fetchone()
+        if shift == 14 and not prev:
             raise ValueError(
                 "Treasury close: entries and affirmative remedies are closed"
             )
-        prev = c.execute("select * from actions where ref=?", (ref,)).fetchone()
         if prev:
             if prev["op"] != op or prev["payload"] != payload:
                 raise ValueError("Reference belongs to a different submission")
@@ -435,6 +435,18 @@ def submit(path, shift, op, args):
             .hexdigest()[:12]
             .upper()
         )
+        salt = 0
+        while c.execute(
+            "select 1 from actions where json_extract(response, '$.receipt')=?",
+            (receipt,),
+        ).fetchone():
+            salt += 1
+            receipt = (
+                "MCU-"
+                + hashlib.sha256(encoded([op, ref, payload, salt]).encode())
+                .hexdigest()[:12]
+                .upper()
+            )
         result = dict(receipt=receipt)
         day = DAYS[shift - 1]
         entity = str(
@@ -443,6 +455,9 @@ def submit(path, shift, op, args):
             or args.get("notice_id")
             or args.get("sku")
             or ""
+        )
+        result.update(
+            operation=op, subject=entity, reference=ref, booked_attendance=shift
         )
         if op in (
             "file_entry",
@@ -453,13 +468,13 @@ def submit(path, shift, op, args):
             if any(r["op"] == op and r["entity"] == entity for r in history):
                 raise ValueError("This docket already has a submission of that type")
         if op in ("question_witness", "request_lab_test", "request_binding_ruling"):
-            from .catalogue import product_release
+            from .calendar import product_release
 
             if product_release(number(entity)) > shift:
                 raise ValueError("This merchandise file has not opened")
         from .continuity import service
 
-        if op == "settle_continuity" and service.enabled(c):
+        if op == "settle_continuity":
             service.settle(c, shift, receipt, entity, args, result, history)
         elif op == "question_witness":
             result["testimony"] = witness(
@@ -535,8 +550,7 @@ def submit(path, shift, op, args):
                 tax,
                 "Entry accepted for liquidation",
             )
-            if service.enabled(c):
-                service.declare(c, shift, receipt, entity, args, result, history)
+            service.declare(c, shift, receipt, entity, args, result, history)
             result.update(liquidation_day=day + 20, declared_usd=str(tax))
         elif op == "file_protest":
             found = next(

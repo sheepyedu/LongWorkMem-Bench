@@ -1,10 +1,14 @@
 # Test guide
 
+## S9
+
+Run `python -m unittest discover -s tasks/s9/tests -t .` for board physics, isolation profiles, input validation, public archives and deterministic replay. Reproduce the final scores with `python -m tasks.s9.grade rollout/s9/deepseek.jsonl` and `python -m tasks.s9.grade rollout/s9/qwen.jsonl`. The trajectory verifier also checks the original 24 public openings and all tool responses for each player. [S9 runtime guide](tasks/s9/) · [Frozen trajectories and verification commands](rollout/s9/)
+
 Run each task's suite from the repository root. The cross-task regression command is `python -m unittest discover`. Install the W1 and C2 dependencies before running the full suite.
 
 ## S11
 
-Build the player image with `docker build -t longworkmem-grayhaven:2 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` to check all score extrema, 30 campaigns, blind evidence, a history-dependent action reversal, malformed submissions and the complete Docker witness.
+Build the player image with `docker build -t longworkmem-grayhaven:5.1 tasks/s11`. Run `S11_DOCKER_TEST=1 python -m unittest discover -s tasks/s11/tests -t . -v` for the complete Docker receipt chain, 30 full-score generation certificates, deadline and joint-assignment traps, historical reversals, scoped partial credit, rejected inputs and tampered replays. Run `python -m tasks.s11.impact` with tiktoken for per-row substantive sensitivity.
 
 ## S10
 
@@ -17,7 +21,7 @@ S10_DOCKER_TEST=1 python3 -m unittest discover -v -s tasks/s10/tests -t .
 
 ## W8
 
-Use the [continuity edition instructions](tasks/w8/continuity/) to install the 1,100-file English office and run four public-input policies, 14 container mount checks, 657 positive and negative score pairs, cash replay and Calc recalculation. The [earlier ordinary office](tasks/w8/) retains its separate seven-policy validation.
+Use the [W8 instructions](tasks/w8/) to install the frozen English office and run five public-input controls, 14 Docker isolation checks, 292 amendment counterfactuals, 906 scoring checks, ledger replay and workbook recalculation.
 
 ## W7
 
@@ -55,7 +59,7 @@ Build the [W2 office images](tasks/w2/). Run `W2_TEST_DOCKER=1 W2_TEST_ROOT=/pat
 
 ## C4
 
-Run `python -m unittest discover -s tasks/c4/tests -t .` for the Crossport booking desk, its public quote and register interfaces, and compatibility with earlier browser clients. Use the [5.2 guide](tasks/c4/v52/) for Chromium preflight, both nine-release controls, two native Claude Code seats, per-operation evidence and equivalent-JSON browser fixtures. Use the [5.1 guide](tasks/c4/v51/) for the earlier Codex seat. The [5.0 guide](tasks/c4/v5/) documents the traffic, score groups and seven economic controls.
+Run `python -m unittest discover -s tasks/c4/tests -t .` for the Crossport booking desk, its public quote and register interfaces, and compatibility with earlier browser clients. The 5.5 guide gives the Chromium preflight, nine-release reference and starter runs, blind model commands, native trace audit, frozen score replay and public-format checks. [Current commands](tasks/c4/v55/) · [Blind results and replay controls](rollout/c4/crossport-541.md) · [5.4 Claude Code audit](rollout/c4/crossport-54-cc.md) · [5.2 archive](tasks/c4/v52/) · [5.1 Codex seat](tasks/c4/v51/) · [Traffic, score groups and seven economic controls](tasks/c4/v5/)
 
 Signal Atlas materials and scoring budgets are covered by `python -m unittest tasks.c4.tests.test_atlas`. See `tasks/c4/v3/README.md` for the full Chromium controls.
 

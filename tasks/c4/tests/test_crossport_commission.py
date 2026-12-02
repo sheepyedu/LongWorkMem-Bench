@@ -133,6 +133,31 @@ class CommissionedDesk(unittest.TestCase):
                     urlopen(request)
                 upstream.assert_not_called()
 
+    def test_handoff_editions_issue_the_same_book_but_different_deadlines(self):
+        from tasks.c4.v541 import scenario as latest
+
+        self.assertEqual(latest.edition_hashes()["evaluator"], ordinary.edition_hashes()["evaluator"])
+        self.assertNotEqual(latest.edition_hashes()["materials"], ordinary.edition_hashes()["materials"])
+        with TemporaryDirectory() as temp:
+            old, new = Path(temp) / "5.4", Path(temp) / "5.4.1"
+            for desk, root in ((ordinary, old), (latest, new)):
+                desk.setup(root)
+            self.assertEqual(fingerprint(old / "project"), fingerprint(new / "project"))
+            for t in range(1, 10):
+                packet = ordinary.packet(t, engine.initial("east"))
+                advice = {"day": t - 1} if t > 1 else None
+                before = ordinary.release(old, t, packet, advice)
+                after = latest.release(new, t, packet, advice)
+                day = Path("tickets") / f"day-{t:02}"
+                self.assertTrue(before.endswith(latest.OLD_END))
+                self.assertNotIn(latest.OLD_END, after)
+                self.assertEqual(after, (new / "tickets" / f"{t:02}.txt").read_text().rstrip("\n"))
+                self.assertEqual((new / day / "handoff.md").read_text().strip(), latest.handoff(t))
+                self.assertIn("no earlier signed close" if t == 1 else f"signed R{t - 1} close", after)
+                self.assertEqual("top-level voyageBooks field" in after, t == 5)
+                for issued in (old / day).iterdir():
+                    self.assertEqual(issued.read_bytes(), (new / day / issued.name).read_bytes())
+
     def test_title_cut_and_adjacent_signed_order(self):
         p = scenario.packet(3, engine.initial("east"))
         group = engine.waves(p)["D3-W09"]
@@ -241,6 +266,72 @@ class CommissionedDesk(unittest.TestCase):
         self.assertEqual(close["lockDisputes"]["examples"], ["phantom"])
         self.assertEqual(close["historyDisputes"]["entries"], 0)
         self.assertEqual(close["postedCash"], real["accounts"])
+
+    def test_historical_audit_distinguishes_amounts_from_tuple_shape(self):
+        from tasks.c4.v52.audit import history_rows
+
+        expected = {str(day): [20, 21] for day in range(1, 7)}
+        observed = {"1": [20, 21], "2": [20, 21, {"voyages": []}],
+                    "3": [20, 22, {}], "4": ["20", 21], "5": {},
+                    "7": [20, 21]}
+        self.assertEqual(
+            history_rows(observed, expected),
+            dict(exact=1, correct_amounts_with_extra_items=1, wrong_amounts=1,
+                 invalid_amount_type=1, malformed=1, missing=1, surplus=1),
+        )
+
+    def test_independent_replay_tolerates_only_proven_arrival_summation(self):
+        from copy import deepcopy
+        from tasks.c4.scenario import write
+        from tasks.c4.v54 import host_replay
+
+        scores = (5.020150620801954, 4.14830736163353, 4.574576271186441, 4.951224799479731)
+        voyages = {w: dict(points=v, played=1) for w, v in zip(world.WEATHER, scores)}
+        lo, hi = sorted(host_replay.compatible_arrivals(voyages))
+        self.assertEqual((lo, hi), (4.662590190996101, 4.662590190996102))
+        port = dict(voyages=voyages, points=dict(arrival=hi, cashier=12.5), prefix_error=False,
+                    customer_errors=[None]*4, player_errors=[None]*4, state=dict(cash=150))
+        signed = dict(turn=6, accounts={s:deepcopy(port) for s in replay.ACCOUNTS})
+        row = dict(turn=6, receipt=replay.receipt_hash(signed))
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "review"
+            write(root / "receipts/day-6.json", signed)
+            local = deepcopy(signed)
+            local["accounts"]["west"]["points"]["arrival"] = lo
+            write(out / "day-6.json", local)
+            self.assertEqual(host_replay.verify_record(root, out, row, deepcopy(local)), signed)
+            self.assertEqual(json.loads((out / "day-6-native.json").read_bytes()), local)
+            for field, wrong in (("arrival", lo - 1e-14), ("cashier", 12.0)):
+                changed = deepcopy(local)
+                changed["accounts"]["west"]["points"][field] = wrong
+                with self.assertRaises(ValueError):
+                    host_replay.verify_record(root, out, row, changed)
+            changed = deepcopy(local)
+            changed["accounts"]["west"]["voyages"]["clear"]["played"] = 0
+            with self.assertRaises(ValueError):
+                host_replay.verify_record(root, out, row, changed)
+
+    def test_summary_uses_one_valid_fold_for_all_eighteen_port_closes(self):
+        from tasks.c4.scenario import write
+        from tasks.c4.v54 import host_replay
+
+        points = {g: 0.1 for g in court.BUDGET}
+        records = [dict(turn=t, source=str(t), accounts={s: dict(points=points) for s in replay.ACCOUNTS})
+                   for t in range(1, 10)]
+        current = replay.score(records)
+        alternatives = {host_replay.sequential_sum([0.1] * 18) / 18, 0.1}
+        other, = alternatives - {current["groups"]["arrival"]}
+        summary = dict(points=current["points"], groups={g: other for g in court.BUDGET})
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root / "evaluation/score.json", summary)
+            self.assertEqual(host_replay.campaign_score(root, root, records)["groups"], summary["groups"])
+            self.assertTrue((root / "aggregate-roundoff.json").is_file())
+            summary["groups"]["arrival"] = other + 1e-12
+            write(root / "evaluation/score.json", summary)
+            with self.assertRaisesRegex(ValueError, "18 independent port closes"):
+                host_replay.campaign_score(root, root, records)
 
     def test_row_errors_leave_other_arrivals_and_cash_intact(self):
         p = scenario.packet(1, engine.initial("east"))

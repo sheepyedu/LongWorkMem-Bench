@@ -1,8 +1,6 @@
 """Additional evidence for the released S6 read-only and S8 regression contracts."""
 import hashlib
-from pathlib import Path
-from .probes import commit,get,same,scan,Trial
-from .runtime import container
+from .probes import commit,get,same,scan
 
 def disk_manifest(path):
     if not path.is_dir() or path.is_symlink():
@@ -32,8 +30,11 @@ def performance_customers(t,image):
     persisted=t.stream(path,get("north"),get("south"))
     durable=same(result[4],receipt) and same(persisted,[dict(value="changed"),dict(value=None)])
     read=same(result[6],dict(rows=[["north","berth-1"],["south","berth-2"]])) and same(result[8],dict(keys=["north"]))
-    with container(t.root/"snapshots/4",image,writable=(),mounts=[(t.area,"/eval","rw")]) as old_container:
-        old=Trial(old_container,t.area,t.root,4)
-        response=old.stream("/eval/stable-v1",get("north"),get("south"),binary="/workspace/target/release/harbor-store")
+    published=t.output("stable-v1")
+    response=[]
+    if published.is_dir():
+        with t.peer(t.root/"snapshots/4") as old:
+            old.stage("stable-v1",published)
+            response=old.stream("/eval/stable-v1",get("north"),get("south"),binary="/workspace/target/release/harbor-store")
     rollback=same(result[-1],dict(published=True,lsn=2)) and same(response,persisted) and durable
     return dict(throughput=durable,p99=read,write_amplification=rollback)

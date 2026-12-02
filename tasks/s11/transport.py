@@ -3,7 +3,7 @@
 import json
 import sys
 from .game import Town, Invalid
-from .world import EDITION
+from .registry import EDITION
 
 
 def serve(stream, output):
@@ -17,12 +17,12 @@ def serve(stream, output):
             if (
                 cmd == "init"
                 and town is None
-                and len(args) == 3
+                and len(args) in (3, 4)
                 and args[2] == EDITION
                 and type(args[0]) is int
                 and type(args[1]) is bool
             ):
-                town = Town(args[0], args[1])
+                town = Town(args[0], args[1], args[3] if len(args) == 4 else 1)
                 result = {"initialized": True, "edition": EDITION}
             elif town is None:
                 raise ValueError("Missing valid initialization")

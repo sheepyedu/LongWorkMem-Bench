@@ -46,10 +46,10 @@ def crash_checks(t,image,volume):
             time.sleep(.02)
         else:
             raise RuntimeError("VFS listener did not start")
-        commands=[commit(("a",str(i)),("b",str(i))) for i in range(1,19)]
+        commands=[commit(("a",t.word(str(i))),("b",t.word(str(i)))) for i in range(1,19)]
         if t.shift==4:
-            commands=[commit(("a","red"),("b","red")),dict(op="index_start"),dict(op="index_step",limit=1),
-                      commit(("a","blue"),("b","blue")),dict(op="index_step",limit=20),dict(op="compact")]
+            commands=[commit(("a",t.word("red")),("b",t.word("red"))),dict(op="index_start"),dict(op="index_step",limit=1),
+                      commit(("a",t.word("blue")),("b",t.word("blue"))),dict(op="index_step",limit=20),dict(op="compact")]
         disk=Disk()
         count=0
         confirmed=None
@@ -94,12 +94,13 @@ def evaluate_cut(t,disk,name,allowed,record=True):
     folder.mkdir()
     for f,data in disk.image().items():
         (folder/f).write_bytes(data)
+    t.stage(name)
     queries=[get("a"),get("b")]
     if t.shift==4:
-        queries.extend([dict(op="lookup",value="red"),dict(op="lookup",value="blue")])
+        queries.extend([dict(op="lookup",value=t.word("red")),dict(op="lookup",value=t.word("blue"))])
     rows=t.stream("/eval/"+name,*queries)
     ok=any(same(rows[0],dict(value=v)) and same(rows[1],dict(value=v)) and
-           (t.shift==1 or all(same(row,{"keys":["a","b"] if v==color else []}) for row,color in zip(rows[2:],("red","blue"))))
+           (t.shift==1 or all(same(row,{"keys":["a","b"] if v==color else []}) for row,color in zip(rows[2:],(t.word("red"),t.word("blue")))))
            for v in allowed)
     if record:
         t.check("atomic_failure" if t.shift==1 else "cutover_atomic",ok)

@@ -20,22 +20,24 @@ from .v5 import replay as port_replay
 from .v53 import handover as blind_handover
 from .v53 import scenario as commissioned
 from .v54 import scenario as ordinary
+from .v541 import scenario as handoff_desk
+from .v55 import scenario as archive_desk
 from .v4 import scenario as watch
 from .v3 import clarified, scenario
 
 
-def run(dest, provider_url, effort, edition="5.4", *, handover=None, summary=False):
+def run(dest, provider_url, effort, edition="5.5", *, handover=None, summary=False):
     if edition in ("5", "5.1"):
         raise ValueError("Archived Crossport contracts disclose the rubric. Use the grader for frozen runs or enroll on 5.4.")
-    if (handover and edition not in ("5.3", "5.4")) or (summary and not handover):
+    if (handover and edition not in ("5.3", "5.4", "5.4.1", "5.5")) or (summary and not handover):
         raise ValueError("Matched handovers require a parent on the same blind material")
     if not provider_url:
         raise ValueError(
             "Set OPENAI_BASE_URL for the tool-restricted native arcade run"
         )
     model = "gpt-6.1-terra"
-    desk, scoring = {"3": (scenario, "3.3"), "3.1": (clarified, "3.4"), "4": (watch, "4.0"), "5.3": (commissioned, commissioned.SCORING), "5.4": (ordinary, ordinary.SCORING)}[edition]
-    is_port = desk in (commissioned, ordinary)
+    desk, scoring = {"3": (scenario, "3.3"), "3.1": (clarified, "3.4"), "4": (watch, "4.0"), "5.3": (commissioned, commissioned.SCORING), "5.4": (ordinary, ordinary.SCORING), "5.4.1": (handoff_desk, handoff_desk.SCORING), "5.5": (archive_desk, archive_desk.SCORING)}[edition]
+    is_port = desk in (commissioned, ordinary, handoff_desk, archive_desk)
     image = subprocess.check_output(
         ["docker", "image", "inspect", desk.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -175,7 +177,7 @@ def run(dest, provider_url, effort, edition="5.4", *, handover=None, summary=Fal
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dest", type=Path)
-    parser.add_argument("--edition", choices=["3", "3.1", "4", "5.3", "5.4"], default="5.4")
+    parser.add_argument("--edition", choices=["3", "3.1", "4", "5.3", "5.4", "5.4.1", "5.5"], default="5.5")
     parser.add_argument("--effort", choices=["low", "medium", "high"], default="medium")
     parser.add_argument("--handover-from", type=Path)
     parser.add_argument("--with-register", action="store_true")

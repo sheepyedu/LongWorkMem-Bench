@@ -1,46 +1,40 @@
 # W9 · Northstar Holdings
 
-**Current edition.** [W9 v3 · Duty settlement and portfolio restructuring](v3/) extends the nine-desk office to 72 entries across six product families and 1,066 staged documents. Use the v3 entry point for new runs.
+**Final edition 4.1.2.** Act as the group operating controller across nine consecutive English-language desks. The office joins four businesses, 72 customs entries, 72 forward contracts and three restricted trusts. Earlier filings and financing choices determine which claims survive, how much cash reaches each payee and which restructuring the group can fund.
 
-## Prior edition v2.2
+| Desks | Work | State carried forward |
+|---|---|---|
+| 1–3 | Reconstruct the predecessor’s payments, serve customs decisions and place six facilities against a shared USD 700,000 bond limit. | Each trust pays its own supplier draft. A cash shortfall triggers a bridge loan and reduces future invoice entitlements. |
+| 4–6 | Trace amendments to the correct shipments, allocate pooled adjustments and establish who holds each claim after transfer. | Exercise eligible releases and serve notices under the correct surety arrangements before their deadlines. |
+| 7–9 | Collect vested amounts, settle final obligations and sign the expansion and contraction mandate. Hand over both bank reconciliations. | The office records actual credits, fees, offsets and compulsory collections. Signed decisions and dated balances determine the final outcome. |
 
-An English operating-controller engagement spanning January 2025 to December 2026. Nine consecutive desks share a filesystem, native Codex thread, capital history and evidence register. The participant reconciles reported and comparable performance across four business lines, directs investigations, allocates three capital envelopes and signs a restructuring mandate.
+**Scoring.** Declaration 15, scope 20, clearing 30, preservation 20, capital 10 and handover 5. The host reconciles three dated ledgers with the released instruments and frozen submissions. All six reference policies are graded on 1,628 items apiece. The model receives 15 office tools and the released work materials. Grading code, reference policies and future releases stay outside the participant mount. The benchmark has no request cap.
 
-| Desk | Operating month | Business decision |
-|---|---:|---|
-| 1–3 | 3, 6, 9 | Establish the baseline, allocate the first envelope, investigate competing explanations. |
-| 4–6 | 12, 15, 18 | Reconcile independent extracts, revisit capital allocation, address lender tests. |
-| 7–9 | 21, 23, 24 | Adjudicate three executive submissions, sign the restructuring mandate, settle and hand over. |
+## Run from the repository root
 
-The 440 staged files include 210 emails, 94 memoranda, 48 four-sheet workbooks, 76 transaction registers and 12 manuals. Eighteen oral briefings are accessible by cursor. A custodian request specifies a register, business line, period and supporting correspondence. Requests return at the next desk. A standing request refreshes as further business months close. Twenty-four possible register and line combinations share eight searches across the engagement. The research condition for ordinary runs allows unrestricted working papers. The optional note-cap condition must be identified separately.
-
-## Reproduce
-
-Use Python 3.12 and a Docker-shared directory with adequate free space. Install the host dependencies in a virtual environment. Configure the Docker context once for all commands. The participant image includes Python, pandas, openpyxl and LibreOffice.
+Use Python 3.12, Docker and a Docker-shared directory. Build the base office image and the W9 image. The participant image includes Python, pandas, openpyxl and LibreOffice.
 
 ```sh
 python -m pip install -r tasks/w9/requirements.txt
 docker build -t longworkmem-office:1 -f tasks/w1/Office.Dockerfile .
 sh tasks/w9/build_office.sh
-python -m tasks.w9.run accept "$HOME/northstar-acceptance"
-python -m tasks.w9.run live "$HOME/northstar-terra" --receipt "$HOME/northstar-acceptance/acceptance.json"
-python -m tasks.w9.run grade "$HOME/northstar-terra"
-python -m tasks.w9.run audit "$HOME/northstar-terra"
+python -m tasks.w9 accept "$HOME/northstar-acceptance"
 ```
 
-The acceptance command uses deterministic policies and runs all nine releases in Docker. It checks document leakage, cluster separability, time-series shortcuts, independent dollar reconciliation, single-fault sensitivity, reference replay, malformed files, and all positive and empty scoring atoms. A formal run requires the same package fingerprint and Docker image ID. The default participant is native Codex with GPT-6.1 Terra at low reasoning effort, consistent with the W2 comparison. The office directory is read-only except for out, notes and scratch. Grading, future evidence, source code, credentials, signed action storage and reference policies stay outside the participant mount.
+For a live run, install the native Claude Code CLI. The published seat uses DeepSeek 4.1 Flash, one resumed session, direct responses and native compaction. Provide the model credential on the host via `ARK_API_KEY` or the existing `--provider-command` interface. The live command verifies the locally accepted source and image before creating a run.
 
-## Evaluation
+```sh
+python -m tasks.w9 live "$HOME/northstar-run" --receipt "$HOME/northstar-acceptance/acceptance.json"
+python -m tasks.w9 grade "$HOME/northstar-run"
+python -m tasks.w9.v41.audit "$HOME/northstar-run" --out "$HOME/northstar-run/trace-audit.json"
+```
 
-| Business result | Points | Evidence |
-|---|---:|---|
-| Six changes to the comparable series | 27 | Timing, affected population, source chain, signed amount, effective instruction |
-| Twelve comparison events and three contested positions | 17 | Frozen classifications, documentary support, actual panel decisions |
-| Investigation and executive questioning | 10 | Returned extract, cited cross-desk basis, actual use and capacity |
-| Capital, mandate and lender compliance | 12 | Executed decisions and the three lender dates |
-| Risk-adjusted free cash flow | 24 | Realised portfolio history, search charges, deposits, repurchase and first-breach fee |
-| Historical bridge and sensitivity workbook | 10 | Quarterly records, executed receipts and 128 independently recalculated outputs |
+## Directory guide
 
-The 24-month cash-flow measure recognises the two-year supplier capacity deposit when paid. The deposit remains an asset at par and becomes unavailable for the final cash test. The bridge preserves decisions already taken. Artifact naming accepts an unambiguous equivalent file. A technical Calc failure requires regrading the original snapshot. The runnable checks are in [the test suite](tests/). Native events, frozen releases, submissions and per-atom scores are kept for replay.
-
-The [release audit and replay bundles](../../rollout/w9/) preserve original and reviewed results for both nine-desk runs. The evaluator treats issued interviews as admissible evidence, accepts dormant zero-valued accounts in reconciled sparse ledgers and tests the cash convention across all sixteen scenarios.
+| Path | Contents |
+|---|---|
+| This directory | Docker build, shared corporate office, staged materials and desk snapshots |
+| [customs/](customs/) | Business rules, forms and reconciliation for the ordinary duty ledger |
+| [clearing/](clearing/) | Forward contracts, creditor transfers, bank execution and reconciliation |
+| [v41/](v41/) | Final trust and warranty rules, nine-desk integration, overall grader and Claude Code seat |
+| [rollout/w9/](../../rollout/w9/) | Final acceptance receipt, replayable controls and links to the original model sessions |

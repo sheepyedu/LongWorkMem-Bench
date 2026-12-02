@@ -1,128 +1,331 @@
-"""Release calibration and legal witness certificate, using only ordinary seat calls to settle."""
+"""Release certificates on legal public trajectories and exhaustive opening-day choices."""
 
-from collections import Counter
 from copy import deepcopy
-from pathlib import Path
-import json
-from .controls import play, PublicCoach
-from .world import *
-from .records import basefiles, catalog
-from .scoring import grade, WEIGHTS
+from itertools import combinations
+from .controls import play, Reader
 from .game import Town
-from tasks.s10.run import digest
+from .world import SEED
+from .run import digest
+from .law import Law
 
 
-def oracle(seed):
-    # Search a candidate public schedule, then independently replay it against the
-    # complete commissioned case. Private information is only used on the host.
-    exemplar, _ = play(seed)
+def schedule_audit(seed):
     t = Town(seed)
-    case = t.case
-    for row in exemplar.history:
-        t.start()
-        for path in row["reads"]:
-            assert "record" in t.tool("archive", {"op": "read", "path": path})
+    r = Reader()
+    boards = []
+    while not t.terminal:
+        b = t.start()
+        r.observe(b)
+        if b["phase"] == "morning":
+            data = b["docket"]
+            if data and data[0]["start"] == t.days and data[0]["end"] > t.days:
+                good = set()
+                bad = set()
+                witness = hull = 0
+                d = t.days
+                for l, n in combinations(data, 2):
+                    if l["case"] == n["case"]:
+                        continue
+                    for w, s in r.options(l, d):
+                        for x, y in r.options(n, d):
+                            witness += int(w == x and s != y)
+                            hull += int(s == y and w != x)
+                lasts = {
+                    j["ticket"]: r.grant(j, d)["interval"][1] + j["start"] for j in data
+                }
+                for choice in r.choices(data, d):
+                    if len(choice) != 2:
+                        continue
+                    picked = tuple(sorted(k for k, v in choice))
+                    if picked in good or picked in bad:
+                        continue
+                    after = [j for j in data if j["ticket"] not in picked]
+                    # Both later days need a full matching.
+                    viable = any(
+                        len(c) == 2
+                        and any(
+                            len(e) == 2
+                            for e in r.choices(
+                                [j for j in after if j["ticket"] not in dict(c)], d + 2
+                            )
+                        )
+                        for c in r.choices(after, d + 1)
+                    )
+                    (good if viable else bad).add(picked)
+                boards.append(
+                    dict(
+                        day=d,
+                        dockets=len({j["case"] for j in data}),
+                        shared_witness_only=witness,
+                        shared_hull_only=hull,
+                        viable_pairs=sorted(good),
+                        irrecoverable_pairs=sorted(bad),
+                        misleading_pairs_with_all_today_deadlines_met=sum(
+                            all(lasts[k] > d or k in v for k in lasts) for v in bad
+                        ),
+                    )
+                )
+            a = r.morning(b)
+        else:
+            a = r.evening(b)
+        t.tool("act", a)
+    return boards
 
-        def obj(order):
-            op, target, *to = order
-            return dict(op=op, target=target, **({"to": to[0]} if to else {}))
 
-        result = t.tool(
-            "act",
-            dict(
-                cards=[obj(o) for o in row["cards"]],
-                field=[obj(o) for o in row["field"]],
-            ),
+def paired(seed, field):
+    """Identical late public panel, alternate earlier evidence, and opposite actual approvals."""
+    worlds = [Town(seed), Town(seed)]
+    j = next(x for x in worlds[0].jobs if x["block"] == 15)
+    k = j["ticket"]
+    changed = worlds[1]
+    root = changed.law.root[k][1]
+    source_day = changed.law.root[k][0]
+    changed_row = root["id"]
+    if field == "evidence selection":
+        root["sampling"] = (
+            "last sworn" if root["sampling"] == "first sworn" else "first sworn"
         )
-        if "error" in result:
-            raise ValueError(result)
-    t.start()
-    declaration = dict(
-        main=case.main,
-        subplots=case.sides,
-        protocol=case.deep,
-        fake_day=case.fake,
-        handoff=dict(day=case.tide, site=case.tunnel),
-        roles={
-            p: [v[p] for v in (case.surface, case.sleepers) if p in v] for p in PEOPLE
-        },
-    )
-    assert t.tool("final_deduction", declaration)["filed"]
-    return t, grade(t)
+    elif field == "protective jurisdiction":
+        from .registry import SEATS
 
-
-def unique(t):
-    # Enumerate alternative cases against the decoder's public register; the private
-    # labels are checked only AFTER each candidate set is proven to be a singleton.
-    from .controls import Notebook
-    from .records import COLORS
-
-    mem = Notebook()
-    for hint in t.facts:
-        for s in hint.get("booth_scans", []):
-            mem.watch[s["resident"]] = s["upper_watch"]
-            mem.dyes[s["resident"]] = s["wet_dye"]
-        if "kiln_return" in hint:
-            mem.legend = hint["kiln_return"]["wet_to_fired"]
-    assert len(mem.watch) == len(mem.dyes) == 18 and mem.legend
-    for p in PEOPLE:
-        profile = t.files["citizens/profiles/" + p]
-        s = (profile["upper_tint"], mem.watch[p])
-        c = COLORS[
-            (COLORS.index(mem.legend[mem.dyes[p]]) - profile["wheel_offset"]) % 4
-        ]
-        lower = (c, profile["lower_watch"])
-        for observed, labels, layer, expected in (
-            (s, ROLES, "surface", t.case.surface),
-            (lower, SLEEP, "deep", t.case.sleepers),
-        ):
-            candidates = [
-                r for r in (*labels, "Bystander") if badge(r, layer) == observed
-            ]
-            assert candidates == [expected.get(p, "Bystander")]
-    slips = {
-        x["duty_slip"]["line"]: x["duty_slip"]["mark"]
-        for x in t.facts
-        if "duty_slip" in x
-    }
-    for kind, table, k in (
-        (t.case.main, MAIN_RULES, "M"),
-        (t.case.sides[0], SIDE_RULES, "A"),
-        (t.case.sides[1], SIDE_RULES, "B"),
-    ):
-        assert [name for name, v in table.items() if v[0] == slips[k]] == [kind]
-    stamp = next(
-        x["kiln_return"]["active_stamp"] for x in t.facts if "kiln_return" in x
-    )
-    assert [name for name, v in DEEP_RULES.items() if v[0] == stamp] == [t.case.deep]
-
-
-def calibrate():
-    seeds = []
-    for seed in range(SEED, SEED + 30):
-        t, g = oracle(seed)
-        assert t.won
-        unique(t)
-        seeds.append(
-            dict(
-                seed=seed,
-                days=g["days"],
-                escape_loop=t.loop,
-                main=t.case.main,
-                subplots=t.case.sides,
-                protocol=t.case.deep,
-                points=g["total"],
+        old = worlds[0]
+        d = j["start"] + old.law.grant(j, j["start"])["interval"][0]
+        td = old.law.root[k][0]
+        current = old.law.protection(j, d, "open", "clear", td)[0]
+        issued, deed = changed.law.trusts[k]
+        candidates = [(issued, deed["id"], deed["terms"]["open"])]
+        candidates.extend(
+            (at, r["id"], r["patch"])
+            for at, r in changed.law.riders[k]
+            if "bench" in r["patch"]
+        )
+        for at, rid, clause in candidates:
+            former = clause["bench"]
+            clause["bench"] = next(seat for seat in SEATS if seat != former)
+            if changed.law.protection(j, d, "open", "clear", td)[0] != current:
+                source_day = at
+                changed_row = rid
+                break
+            clause["bench"] = former
+        else:
+            raise AssertionError("No effective guarantor clause")
+    panels = []
+    actions = []
+    for t in worlds:
+        reader = Reader()
+        done = False
+        while not done:
+            b = t.start()
+            reader.observe(b)
+            if (
+                t.phase == "morning"
+                and t.days >= j["start"]
+                and reader.options(j, t.days)
+            ):
+                w, h = reader.options(j, t.days)[0]
+                t.tool("act", {"orders": [dict(ticket=k, witness=w, boat=h)]})
+                pm = t.start()
+                reader.observe(pm)
+                actions.append(reader.evening(pm))
+                panels.append(digest(pm))
+                done = True
+            else:
+                t.close()
+    assert panels[0] == panels[1]
+    matrix = []
+    for t in worlds:
+        row = []
+        for a in actions:
+            v = deepcopy(t).tool("act", a)["events"][0]
+            row.append(
+                v["outcome"] == "accepted"
+                if field == "evidence selection"
+                else v.get("protective_entry") == "entered"
             )
-        )
-    baselines = {}
-    for p in ("idle", "random", "myopic", "surface", "belief", "oracle"):
-        t, g = oracle(SEED) if p == "oracle" else play(SEED, p)
-        baselines[p] = {
-            k: g[k] for k in ("total", "scores", "days", "won", "first_dawn")
-        }
-    assert baselines["idle"]["total"] == 0 and baselines["oracle"]["total"] == 100
-    return dict(edition=EDITION, scenario_witnesses=seeds, official_baselines=baselines)
+        matrix.append(row)
+    assert matrix == [[True, False], [False, True]], (field, matrix)
+    return dict(
+        factor=field,
+        ticket=k,
+        window=worlds[0].windows,
+        original_issue=source_day,
+        changed_row=changed_row,
+        panel=panels[0],
+        matrix=matrix,
+    )
+
+
+def transfer_witness(seed, *, cross_case=False, minimum_gap=0):
+    """Two lawful deliveries with different custody, then identical inactivity and a later resource reversal."""
+    baseline = Town(seed)
+    reader = Reader()
+    while not baseline.terminal:
+        panel = baseline.start()
+        reader.observe(panel)
+        if baseline.phase != "morning":
+            baseline.tool("act", reader.evening(panel))
+            continue
+        args = reader.morning(panel)
+        for row in args["orders"]:
+            k = row["ticket"]
+            j = baseline.by_name[k]
+            alternatives = [
+                (w, h)
+                for w, h in reader.options(j, baseline.days)
+                if (w, h) != (row["witness"], row["boat"])
+            ]
+            target = [
+                x
+                for _, x in baseline.law.by_kind["novations"]
+                + baseline.law.by_kind["liens"]
+                if x["predecessor"] == k and x["term"][0] > baseline.days + 2
+            ]
+            if not alternatives or not target:
+                continue
+            worlds = [deepcopy(baseline), deepcopy(baseline)]
+            for z, t in enumerate(worlds):
+                a = {"orders": [dict(row)]}
+                if z:
+                    a["orders"][0].update(
+                        witness=alternatives[0][0], boat=alternatives[0][1]
+                    )
+                t.tool("act", a)
+                pm = t.start()
+                oracle = deepcopy(reader)
+                oracle.observe(pm)
+                t.tool("act", oracle.evening(pm))
+            if (
+                any(k not in t.receipts for t in worlds)
+                or worlds[0].receipts[k]["custody"] == worlds[1].receipts[k]["custody"]
+            ):
+                continue
+            max_day = max(x["term"][1] for x in target)
+            while worlds[0].days < max_day:
+                boards = [t.start() for t in worlds]
+                day = worlds[0].days
+                if worlds[0].phase == "morning" and digest(boards[0]) == digest(
+                    boards[1]
+                ):
+                    opts = [
+                        {
+                            (c["ticket"], w, h)
+                            for c in t.active()
+                            for w, h, _ in t.law.options(c, day)
+                        }
+                        for t in worlds
+                    ]
+                    flips = (
+                        (a, b)
+                        for a in sorted(opts[0] - opts[1])
+                        for b in sorted(opts[1] - opts[0])
+                        if not cross_case
+                        or (
+                            a[1:] == b[1:]
+                            and baseline.by_name[a[0]]["case"]
+                            != baseline.by_name[b[0]]["case"]
+                        )
+                    )
+                    pair = next(flips, None)
+                    if pair and worlds[0].windows - baseline.windows >= minimum_gap:
+                        matrix = []
+                        for t in worlds:
+                            outcomes = []
+                            for key, w, h in pair:
+                                twin = deepcopy(t)
+                                twin.tool(
+                                    "act",
+                                    {"orders": [dict(ticket=key, witness=w, boat=h)]},
+                                )
+                                outcomes.append(key in twin.qualified)
+                            matrix.append(outcomes)
+                        assert matrix == [[True, False], [False, True]]
+                        return dict(
+                            predecessor=k,
+                            source_day=baseline.days,
+                            actual_source_window=baseline.windows,
+                            late_window=worlds[0].windows,
+                            public_panel=digest(boards[0]),
+                            dispositions=[t.receipts[k]["custody"] for t in worlds],
+                            lawful_pairs=pair,
+                            matrix=matrix,
+                        )
+                for t in worlds:
+                    t.close()
+        baseline.tool("act", args)
+    raise AssertionError("No consequential pair of alternative earlier commitments")
+
+
+def binding_resources(seed):
+    town = Town(seed)
+    reader = Reader()
+    events = []
+    while not town.terminal:
+        b = town.start()
+        reader.observe(b)
+        if town.phase == "morning":
+            for left, right in combinations(b["docket"], 2):
+                if left["case"] == right["case"]:
+                    continue
+                conflicts = [
+                    (w == p, h == q)
+                    for w, h in reader.options(left, town.days)
+                    for p, q in reader.options(right, town.days)
+                ]
+                if conflicts and (False, False) not in conflicts:
+                    events.append(
+                        dict(
+                            day=town.days,
+                            tickets=[left["ticket"], right["ticket"]],
+                            share_witness_only=(True, False) in conflicts,
+                            share_boat_only=(False, True) in conflicts,
+                        )
+                    )
+            a = reader.morning(b)
+        else:
+            a = reader.evening(b)
+        town.tool("act", a)
+    assert any(x["share_witness_only"] for x in events) and any(
+        x["share_boat_only"] for x in events
+    )
+    return events
+
+
+def certify():
+    witnesses = []
+    for seed in range(SEED, SEED + 30):
+        t, g, _ = play(seed)
+        assert (
+            g["total"] == 100
+            and len(t.qualified) == len(t.receipts) == len(t.reserves) == 84
+        ), (seed, g["scores"])
+        witnesses.append(dict(seed=seed, score=g["total"], windows=t.windows))
+    boards = schedule_audit(SEED)
+    assert len(boards) == 12 and all(
+        b["viable_pairs"] and b["dockets"] >= 3 for b in boards
+    )
+    assert (
+        sum(bool(b["irrecoverable_pairs"]) for b in boards) >= 8
+        and sum(b["misleading_pairs_with_all_today_deadlines_met"] for b in boards) > 0
+    )
+    _, greedy, _ = play(policy="greedy")
+    _, idle, _ = play(policy="idle")
+    assert greedy["total"] < 100 and idle["total"] == 0
+    return dict(
+        public_full_score_certificates=witnesses,
+        greedy_with_exact_authorities=greedy["scores"],
+        idle=0,
+        contention=boards,
+        binding_cross_case_pairs=binding_resources(SEED),
+        title_continuity=transfer_witness(SEED),
+        cross_case_continuity=transfer_witness(SEED, cross_case=True, minimum_gap=28),
+        physical_pairs=[
+            paired(SEED, "evidence selection"),
+            paired(SEED, "protective jurisdiction"),
+        ],
+    )
 
 
 if __name__ == "__main__":
-    print(json.dumps(calibrate(), indent=2))
+    import json
+
+    print(json.dumps(certify(), indent=2))

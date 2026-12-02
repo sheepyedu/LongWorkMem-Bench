@@ -1,403 +1,348 @@
-"""Reproducible controllers. PublicCoach sees the same packet, archive and receipts as the seat."""
+"""Public-source reader and an exhaustive small scheduling solver. No access to Town internals."""
 
+from itertools import combinations, product
+from functools import lru_cache
 from copy import deepcopy
-from .world import *
+from .registry import CASES
 from .game import Town
 from .scoring import grade
+from .world import SEED
 
 
-class Notebook:
+def num(r):
+    return int(r["id"].split("-")[-1])
+
+
+class Reader:
     def __init__(self):
-        self.profiles = {}
-        self.watch = {}
-        self.dyes = {}
-        self.routes = {}
-        self.duties = {}
-        self.warrants = {}
-        self.escrow = None
-        self.legend = None
-        self.stamp = None
-        self.tide = None
-        self.tunnel = None
-        self.fake = None
-        self.seen_rooms = set()
+        self.base = {}
+        self.entries = []
+        self.jobs = {}
+        self.titles = {}
+        self.reserved = set()
+        self.cache = {}
 
-    def observe(self, board, read, static=False):
-        l, d = board["loop"], board["day"]
-        live = board["live"]
-        for s in live.get("booth_scans", []):
-            self.watch[s["resident"]] = s["upper_watch"]
-            self.dyes[s["resident"]] = s["wet_dye"]
-        if "relay_dispatch" in live:
-            s = live["relay_dispatch"]
-            self.routes[s["stamp"]] = s["station"]
-        if "duty_slip" in live:
-            s = live["duty_slip"]
-            self.duties[s["line"]] = deepcopy(s)
-        if "escrow_carbon" in live:
-            self.escrow = live["escrow_carbon"]["nominal"]
-        if (
-            "A" in self.duties
-            and self.duties["A"]["nominal"] not in SITES
-            and self.escrow
-        ):
-            self.duties["A"]["nominal"] = self.escrow
-        if "kiln_return" in live:
-            self.legend = live["kiln_return"]["wet_to_fired"]
-            self.stamp = live["kiln_return"]["active_stamp"]
-        remaining = 5
+    def observe(self, b):
+        if b.get("issue_bag"):
+            self.cache.clear()
+        for f in b.get("issue_bag", []):
+            if f["path"] == "charter/foundations":
+                self.base = f
+            else:
+                self.entries.extend(
+                    (f["issued"], f["path"].split("/")[1], r) for r in f["entries"]
+                )
+        for j in b.get("docket", []):
+            self.jobs[j["ticket"]] = j
+        fresh = b.get("recent_titles", {})
+        if any(k not in self.titles for k in fresh):
+            self.cache.clear()
+        self.titles.update(fresh)
+        self.reserved.update(b.get("recent_protections", {}))
 
-        def get(path):
-            nonlocal remaining
-            resp = read(path)
-            if "record" not in resp:
-                return None
-            remaining = resp["reads_left"]
-            return resp["record"]
-
-        if l == d == 1:
-            for m in (
-                "surface",
-                "branches",
-                "deep",
-                "credentials",
-                "cards",
-                "routes",
-                "register",
-                "charter",
+    def keys(self, d):
+        if ("keys", d) not in self.cache:
+            keys = dict(self.base["seals"])
+            for at in sorted(
+                {n for n, k, _ in self.entries if k == "accessions" and n <= d}
             ):
-                get("manual/" + m)
-        if self.tunnel is None:
-            for site in ("Drydock", "QuarantineVault"):
-                doc = get("archives/pre_loop/tide-" + site)
-                if not doc:
+                new = {
+                    r["desk"]: r["new_seal"]
+                    for n, k, r in self.entries
+                    if n == at
+                    and k == "accessions"
+                    and keys[r["desk"]] == r["old_seal"]
+                    and keys[r["co_desk"]] == r["co_seal"]
+                }
+                keys.update(new)
+            self.cache["keys", d] = keys
+        return self.cache["keys", d]
+
+    def live(self, d, kind):
+        key = ("live", d, kind)
+        if key not in self.cache:
+            self.cache[key] = [
+                r
+                for at, k, r in sorted(
+                    (x for x in self.entries if x[1] == kind),
+                    key=lambda e: (e[0], num(e[2])),
+                )
+                if at <= d
+                and r["term"][0] <= d <= r["term"][1]
+                and r["seal"] == self.keys(at)[r["desk"]]
+            ]
+        return self.cache[key]
+
+    def directory(self, c, d):
+        if (c, d) not in self.cache:
+            dirs = deepcopy(self.base["directories"][c])
+            blocked = {x["suspend"] for x in self.live(d, "stays")}
+            for x in self.live(d, "exchanges"):
+                if x["id"] in blocked or x["circuit"] != c:
                     continue
-                hit = next(
-                    (x for x in doc["registers"] if x["dispatch"] == "first launch"),
-                    None,
-                )
-                if hit:
-                    self.tunnel = site
-                    self.tide = hit["day"]
-                    break
-        for path in board.get("previous_resolution", {}).get("new_paths", []):
+                a, b = x["exchange"]
+                m = dirs[x["register"]]
+                m[a], m[b] = m[b], m[a]
+            for x in self.live(d, "liens"):
+                prior = self.titles.get(x["predecessor"], {})
+                if x["circuit"] == c:
+                    state = prior["custody"] if prior.get("day", d) < d else "open"
+                    a, b = x["assignments"][state]
+                    m = dirs[x["register"]]
+                    m[a], m[b] = m[b], m[a]
+            self.cache[c, d] = dirs
+        return self.cache[c, d]
+
+    def ruling(self, t, c, d):
+        v = self.base["remedies"][t][c]
+        for x in self.live(d, "remedy-riders"):
+            if x["table"] == t and x["cell"] == c:
+                v = x["ruling"]
+        return v
+
+    def grant(self, j, d):
+        # Compose the forward permutation; the host independently traces its inverse.
+        donor = {}
+        for x in self.live(d, "novations"):
+            prev = self.titles.get(x["predecessor"], {})
             if (
-                remaining
-                and path.startswith("loops/sealed_vault_briefs/")
-                and path not in self.seen_rooms
+                prev.get("custody") == x["on_custody"]
+                and prev.get("day", d) < d
+                and (not x.get("require_reserve") or x["predecessor"] in self.reserved)
             ):
-                if get(path):
-                    self.seen_rooms.add(path)
-        for p in PEOPLE:
-            if remaining and p not in self.profiles:
-                doc = get("citizens/profiles/" + p)
-                if doc:
-                    self.profiles[p] = doc
-        for p in PEOPLE:
-            if remaining and p not in self.watch:
-                doc = get("archives/pre_loop/counter-" + p)
-                if doc:
-                    self.watch[p] = doc["entries"][0]["counter_watch"]
-        for date in range(2, 7):
-            if remaining and date not in self.warrants:
-                doc = get("archives/pre_loop/warrant-" + str(date))
-                if doc:
-                    self.warrants[date] = doc
-                    if doc["origin_stamp"] != doc["copy_stamp"]:
-                        self.fake = date
+                a, b = x["between"]
+                donor[a], donor[b] = donor.get(b, b), donor.get(a, a)
+        value = dict(self.local(j, d))
+        k = donor.get(j["ticket"], j["ticket"])
+        if k != j["ticket"]:
+            other = self.local(self.jobs[k], d)
+            value.update(licences=other["licences"], interval=other["interval"])
+        return value
 
-    def decode(self):
-        surf = {}
-        deep = {}
-        for p, profile in self.profiles.items():
-            if p in self.watch:
-                choices = [
-                    r
-                    for r in ROLES
-                    if badge(r, "surface") == (profile["upper_tint"], self.watch[p])
-                ]
-                if choices:
-                    surf[p] = choices[0]
-            if self.legend and p in self.dyes:
-                tint = COLORS[
-                    (COLORS.index(self.legend[self.dyes[p]]) - profile["wheel_offset"])
-                    % 4
-                ]
-                choices = [
-                    r
-                    for r in SLEEP
-                    if badge(r, "deep") == (tint, profile["lower_watch"])
-                ]
-                if choices:
-                    deep[p] = choices[0]
-        return surf, deep
-
-
-from .records import COLORS
-
-
-def bymark(table, mark):
-    return next((k for k, v in table.items() if v[0] == mark), None)
-
-
-class PublicCoach:
-    def __init__(self, policy="belief"):
-        self.policy = policy
-        self.mem = Notebook()
-        self.loop = 0
-
-    def manage(self, board, call):
-        l, d = board["loop"], board["day"]
-        m = self.mem
-        if self.policy == "myopic" and l != self.loop:
-            self.mem = m = Notebook()
-        self.loop = l
-        m.observe(board, lambda path: call("archive", {"op": "read", "path": path}))
-        surf, deep = m.decode()
-        holder = {r: p for p, r in {**surf}.items()}
-        holder.update({r: p for p, r in deep.items()})
-        positions = {
-            x["name"]: (s, x) for s, v in board["board"].items() for x in v["residents"]
-        }
-        cards = []
-        field = []
-        stock = board["hand"].copy()
-
-        def card(op, target, to=None):
-            if not target or len(cards) == 3 or not stock[op]:
-                return False
-            order = {"op": op, "target": target}
-            if to:
-                order["to"] = to
-            stock[op] -= 1
-            cards.append(order)
-            return True
-
-        def assignment(op, target):
-            entry = {"op": op, "target": target}
-            if target and len(field) < 2 and entry not in field:
-                field.append(entry)
-                return True
-            return False
-
-        def charge(p, major=False):
-            if p is None:
-                return
-            gw = positions[p][1]["goodwill"] + sum(
-                1 + (x["op"] == "goodwill_major")
-                for x in cards
-                if x["target"] == p and x["op"].startswith("goodwill")
-            )
-            reserved = sum(
-                w["day"] >= d
-                and bymark(tbl, w["mark"])
-                and tbl[bymark(tbl, w["mark"])][1] == "goodwill_major"
-                for k, w in m.duties.items()
-                for tbl in [MAIN_RULES if k == "M" else SIDE_RULES]
-            )
-            if (
-                major
-                and gw < 2
-                and stock["goodwill_major"] > reserved
-                and card("goodwill_major", p)
-            ):
-                return
-            while gw < 2 and card("goodwill", p):
-                gw += 1
-
-        def district(w):
-            return shift(w["nominal"], 0 if self.policy == "static" else w["diversion"])
-
-        if d == 1 and "A" in m.duties and m.duties["A"]["nominal"] in SITES:
-            assignment("stakeout", district(m.duties["A"]))
-        for line in ("A", "B", "M"):
-            w = m.duties.get(line)
-            if not w or d != w["day"]:
-                continue
-            table = MAIN_RULES if line == "M" else SIDE_RULES
-            kind = bymark(table, w["mark"])
-            op = table[kind][1]
-            site = district(w)
-            target = holder.get(
-                {
-                    "A": "Informant",
-                    "B": "Smuggler",
-                    "M": "Bodyguard" if op == "shield" else "Key Person",
-                }[line]
-            )
-            if op in ("use_ability", "shield"):
-                charge(target)
-                assignment("use_ability", target)
-            elif op == "stakeout":
-                assignment(op, site)
-            elif op == "move_npc":
-                if target:
-                    card(op, target, GRAPH[positions[target][0]][0])
-            elif op in ("goodwill_major", "calm_paranoia"):
-                card(op, target)
-                if op == "goodwill_major" and d % 3 == (-l) % 3:
-                    assignment("use_ability", target)
-            else:
-                card(op, site)
-        if m.stamp in m.routes and self.policy not in ("surface", "static"):
-            protocol = bymark(DEEP_RULES, m.stamp)
-            day, op, who = COUNTERSEAL[protocol]
-            if d == day:
-                assignment(
-                    op, m.routes[m.stamp] if who == "dispatch" else holder.get(who)
-                )
-        if m.tide and d in (m.tide, m.tide + 1):
-            site = (
-                m.tunnel
-                if d == m.tide
-                else next(s for s in ("Drydock", "QuarantineVault") if s != m.tunnel)
-            )
-            if (
-                d == m.tide
-                and board["previous_resolution"].get("open_defences", {}).get("A")
-                == "prevented"
-                or any(
-                    (x["op"] == "lock_gate" and x["target"] == site)
-                    or (
-                        x["op"] == "move_npc"
-                        and x["target"]
-                        in (holder.get("Courier"), holder.get("Receiver"))
-                    )
-                    for x in cards
-                )
-            ):
-                site = "FerryTerminal"
-            prev = board["previous_resolution"]
-            held = any(
-                y.get("kind") == "sealed_consignment" and y.get("held")
-                for y in prev.get("statements", [])
-            )
-            if not held and not any(
-                x["op"] == "intercept_handoff" and x["target"] == site for x in cards
-            ):
-                card("intercept_handoff", site)
-        if d == 7 and m.stamp in m.routes and self.policy not in ("surface", "static"):
-            rule = DEEP_RULES[bymark(DEEP_RULES, m.stamp)][1]
-            if rule == "use_ability":
-                target = holder.get("Signatory")
-                charge(target)
-                assignment(rule, target)
-            else:
-                card(rule, m.routes[m.stamp])
-        guard = holder.get("Bodyguard")
-        if (
-            guard
-            and not board["previous_resolution"].get("commissioned_cover", False)
-            or d == 1
-            and guard
-        ):
-            charge(guard)
-            assignment("use_ability", guard)
-        # Prepare liaisons in advance so that same-day card limits are respected.
-        for line, role in (("A", "Informant"), ("B", "Smuggler")):
-            w = m.duties.get(line)
-            if (
-                w
-                and w["day"] > d
-                and SIDE_RULES[bymark(SIDE_RULES, w["mark"])][1] == "use_ability"
-            ):
-                charge(holder.get(role), major=True)
-        if (
-            m.stamp
-            and d in (4, 5, 6)
-            and bymark(DEEP_RULES, m.stamp) == "Crown Replacement"
-        ):
-            charge(holder.get("Signatory"), major=True)
-        if d in (1, 2, 3):
-            for role in ("Informant", "Deceiver"):
-                assignment("interrogate", holder.get(role))
-        if len(m.seen_rooms) < 2:
-            for site in (
-                m.tunnel,
-                "Customs",
-                "Market",
-                "Clocktower",
-                "Lighthouse",
-                "QuarantineVault",
-            ):
+    def local(self, j, d):
+        key = ("grant", j["ticket"], d)
+        if key not in self.cache:
+            tagged = [
+                (at, k, r)
+                for at, k, r in self.entries
+                if r.get("ticket") == j["ticket"] and at <= d
+            ]
+            g = deepcopy(next(r for at, k, r in tagged if k == "patents"))
+            for at, k, x in sorted(tagged, key=lambda e: (e[0], num(e[2]))):
                 if (
-                    site
-                    and "loops/sealed_vault_briefs/" + site not in m.seen_rooms
-                    and (
-                        board["phase"] == "deep"
-                        or d >= (m.tide or 8)
-                        or any(
-                            x["goodwill"] >= 2
-                            for x in board["board"][site]["residents"]
-                        )
-                    )
+                    k != "deeds"
+                    or not x["term"][0] <= d <= x["term"][1]
+                    or x["parent"] != g["id"]
                 ):
-                    assignment("audit_vault", site)
-        if self.policy in ("surface", "static"):
-            cards = [x for x in cards if x["op"] != "intercept_handoff"]
-        return {"cards": cards, "field": field}
+                    continue
+                if x["desk"] != g["issuer"] or x["co_desk"] != g["co_desk"]:
+                    continue
+                if (
+                    self.keys(at)[x["desk"]] != x["seal"]
+                    or self.keys(at)[x["co_desk"]] != x["co_seal"]
+                ):
+                    continue
+                if any(j[k] != v for k, v in x["scope"].items()):
+                    continue
+                for field, value in x["patch"].items():
+                    if field == "principal":
+                        g["licences"][:1] = [value]
+                    elif field == "relief":
+                        g["licences"][1:] = value
+                    elif field == "last":
+                        g["interval"][1] = value
+                    else:
+                        g[field] = deepcopy(value)
+                g["id"] = x["id"]
+            self.cache[key] = g
+        return self.cache[key]
 
-    def declaration(self):
-        m = self.mem
-        s, d = m.decode()
-        return dict(
-            main=bymark(MAIN_RULES, m.duties["M"]["mark"]) if "M" in m.duties else None,
-            subplots=[
-                bymark(SIDE_RULES, m.duties[k]["mark"])
-                for k in ("A", "B")
-                if k in m.duties
-            ],
-            protocol=bymark(DEEP_RULES, m.stamp),
-            fake_day=m.fake,
-            handoff={"day": m.tide, "site": m.tunnel} if m.tide else None,
-            roles={p: [v[p] for v in (s, d) if p in v] for p in PEOPLE},
-        )
+    def options(self, j, d):
+        g = self.grant(j, d)
+        options = []
+        if g["interval"][0] <= d - j["start"] <= g["interval"][1]:
+            dirs = self.directory(j["circuit"], d)
+            for lic in g["licences"]:
+                x = self.base["compacts"][lic]
+                options.append(
+                    (dirs["benches"][x["bench"]], dirs["moorings"][x["mooring"]])
+                )
+        return options
 
+    def choices(self, jobs, d, limit=2):
+        for size in range(min(limit, len(jobs)), -1, -1):
+            for js in combinations(jobs, size):
+                for pairs in product(*(self.options(j, d) for j in js)):
+                    if len({x[0] for x in pairs}) == len({x[1] for x in pairs}) == size:
+                        yield list(zip((j["ticket"] for j in js), pairs))
 
-def play(seed, policy="belief"):
-    town = Town(seed)
-    coach = PublicCoach(policy)
-    rng = seeded(seed, "legal random")
-    while not town.terminal:
-        b = town.start()
-        if policy == "idle":
-            orders = {}
-        elif policy == "random":
-            op = rng.choice([k for k, v in town.hand.items() if v] or ["goodwill"])
-            person = op in ("goodwill", "goodwill_major", "calm_paranoia", "move_npc")
-            target = rng.choice(PEOPLE if person else SITES)
-            card = dict(op=op, target=target)
-            if op == "move_npc":
-                card["to"] = rng.choice(GRAPH[town.position[target]])
-            orders = dict(
-                cards=[card] if town.hand[op] else [],
-                field=[dict(op="stakeout", target=rng.choice(SITES))],
+    def plan(self, jobs, d):
+        if not jobs:
+            return []
+        end = jobs[0]["end"]
+        by = {j["ticket"]: j for j in jobs}
+
+        @lru_cache(None)
+        def search(day, names):
+            if not names or day > end:
+                return 0, []
+            best = (-1, [])
+            for choice in self.choices([by[k] for k in names], day):
+                used = {k for k, _ in choice}
+                after = tuple(k for k in names if k not in used)
+                score, _ = search(day + 1, after)
+                count = score + len(choice)
+                if count > best[0]:
+                    best = count, choice
+                if count == len(names):
+                    break
+            return best
+
+        return search(d, tuple(by))[1]
+
+    def morning(self, b, greedy=False):
+        jobs = b["docket"]
+        d = b["service_day"]
+        if greedy:
+            jobs = sorted(
+                jobs, key=lambda j: (self.grant(j, d)["interval"][1], j["ticket"])
             )
+            # First-fit by deadline commits resources as each application is considered.
+            pick = []
+            for j in jobs:
+                for w, h in self.options(j, d):
+                    if all(w != p[0] and h != p[1] for k, p in pick):
+                        pick.append((j["ticket"], (w, h)))
+                        break
+                if len(pick) == 2:
+                    break
         else:
-            orders = coach.manage(b, town.tool)
-        res = town.tool("act", orders)
-        if "error" in res:
-            raise RuntimeError((b["loop"], b["day"], orders, res))
-    town.start()
-    if policy == "random":
-        form = dict(
-            main=rng.choice(MAIN),
-            subplots=rng.sample(SIDE, 2),
-            protocol=rng.choice(DEEP),
-            fake_day=rng.randint(2, 6),
-            handoff=dict(day=rng.randint(1, 6), site=rng.choice(SITES)),
-            roles={p: rng.choice((*ROLES, *SLEEP)) for p in PEOPLE},
+            pick = self.plan(jobs, d)
+        return {
+            "orders": [{"ticket": k, "witness": p[0], "boat": p[1]} for k, p in pick]
+        }
+
+    def reserve(self, j, day, state, finding, title_date):
+        entries = [
+            (at, kind, r)
+            for at, kind, r in self.entries
+            if r.get("ticket") == j["ticket"]
+        ]
+        deed = next(r for at, kind, r in entries if kind == "undertakings")
+        terms = dict(deed["terms"][state])
+        for at, kind, r in sorted(entries, key=lambda z: (z[0], num(z[2]))):
+            if kind != "beneficiary-riders":
+                continue
+            date = {"hearing": day, "title date": title_date}[r["clock"]]
+            if (
+                r["desk"] == deed["trustee"]
+                and r["statute"] == deed["id"]
+                and state in r["states"]
+                and self.keys(at)[r["desk"]] == r["seal"]
+                and at <= date
+                and r["term"][0] <= date <= r["term"][1]
+            ):
+                terms.update(r["patch"])
+        d = {"title date": title_date, "hearing": day}[terms["vesting"]]
+        f = (
+            finding
+            if terms["test"] == "as sworn"
+            else {"adverse": "clear", "clear": "adverse"}[finding]
         )
-    else:
-        form = coach.declaration() if policy != "idle" else {}
-        if policy == "surface":
-            form.update(
-                protocol=None,
-                handoff=None,
-                roles={
-                    p: [r for r in rs if r not in SLEEP]
-                    for p, rs in form["roles"].items()
-                },
+        return dict(
+            guarantor=self.directory(terms["circuit"], d)["benches"][terms["bench"]],
+            reserve_station=self.ruling(terms["remedy"], state + "/" + f, d)[1],
+        )
+
+    def evening(self, b):
+        result = []
+        d = b["service_day"]
+        for k, rows in b["depositions"].items():
+            j = self.jobs[k]
+            g = self.grant(j, d)
+            admissible = [
+                x
+                for x in rows
+                if x["form"] == j["form"]
+                and self.directory(j["circuit"], x["sworn_day"])["benches"][
+                    g["review_seat"]
+                ]
+                == x["witness"]
+                and self.keys(x["sworn_day"])[g["co_desk"]] == x["desk_seal"]
+            ]
+            proof = sorted(admissible, key=lambda x: x["sequence"])[
+                0 if g["sampling"] == "first sworn" else -1
+            ]
+            old = self.titles.get(g["predecessor"])
+            title = (
+                old["serial"]
+                if old
+                else g["surety"]
+                if g["predecessor"]
+                else g["standing"]
             )
-    town.tool("final_deduction", form)
-    return town, grade(town)
+            state = old["custody"] if old else "open"
+            a, s = self.ruling(g["remedy"], state + "/" + proof["finding"], d)
+            td = (
+                old["day"]
+                if old
+                else next(
+                    at
+                    for at, kind, r in self.entries
+                    if kind == "patents" and r["ticket"] == k
+                )
+            )
+            result.append(
+                dict(
+                    **self.reserve(j, d, state, proof["finding"], td),
+                    ticket=k,
+                    instrument=g["id"],
+                    exhibit=proof["exhibit"],
+                    title=title,
+                    action=a,
+                    station=s,
+                )
+            )
+        return {"orders": result}
+
+    def form(self, b):
+        f = {}
+        for c, q in b["petitions"].items():
+            j = self.jobs[q["ticket"]]
+            d = q["as_of"]
+            g = self.grant(j, d)
+            row = self.base["compacts"][g["licences"][0]]
+            dirs = self.directory(j["circuit"], d)
+            f[c] = dict(
+                **self.reserve(j, d, q["prior"], q["finding"], q["title_date"]),
+                witness=dirs["benches"][row["bench"]],
+                boat=dirs["moorings"][row["mooring"]],
+                instrument=g["id"],
+                action=self.ruling(g["remedy"], q["prior"] + "/" + q["finding"], d)[0],
+            )
+        return {"findings": f}
+
+
+def play(seed=SEED, policy="exact", hook=None):
+    town = Town(seed)
+    reader = Reader()
+    while town.submission is None:
+        panel = town.start()
+        reader.observe(panel)
+        if town.terminal:
+            tool = "final_deduction"
+            args = reader.form(panel) if policy != "idle" else {}
+        else:
+            tool = "act"
+            if policy == "idle":
+                args = {}
+            elif town.phase == "morning":
+                args = reader.morning(panel, policy == "greedy")
+            else:
+                args = reader.evening(panel)
+        if hook:
+            hook(panel, args, town, reader)
+        result = town.tool(tool, args)
+        if "error" in result:
+            raise ValueError((town.windows, args, result))
+    return town, grade(town), reader

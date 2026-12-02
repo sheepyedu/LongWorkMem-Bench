@@ -1,71 +1,70 @@
-"""Player-facing tool contract. No private configuration or host rubric."""
-
 from tasks.s4.tools import spec
 from .records import BRIEF
-from .world import FIELD, HAND
 
-STR = {"type": "string"}
-
-
-def enum(names):
-    return {"type": "string", "enum": list(names)}
-
-
-def orders(names, move):
-    props = {"op": enum(names), "target": STR}
-    if move:
-        props["to"] = STR
-    return {
-        "type": "array",
-        "items": {
-            "type": "object",
-            "properties": props,
-            "required": ["op", "target"],
-            "additionalProperties": False,
-        },
-    }
-
-
+S = {"type": "string"}
+order = {
+    "type": "object",
+    "required": ["ticket"],
+    "additionalProperties": False,
+    "properties": {
+        k: S
+        for k in (
+            "ticket",
+            "witness",
+            "boat",
+            "instrument",
+            "title",
+            "exhibit",
+            "action",
+            "station",
+            "guarantor",
+            "reserve_station",
+        )
+    },
+}
 TOOLS = [
     spec(
-        "look",
-        "Inspect this day's dawn register, optionally one sector.",
-        {"sector": STR},
+        "look", "Inspect the current sitting, new law, or booked deposition trays.", {}
     ),
     spec(
         "archive",
-        "List by optional path prefix, or read one exact public path. Five paid reads per window. Opening manuals are free.",
-        {"op": enum(("list", "read")), "path": STR},
+        "List issued original papers (optional prefix and/or ticket), including indirect ticket references, or read up to four paths.",
+        {
+            "op": {"type": "string", "enum": ["list", "read"]},
+            "prefix": S,
+            "ticket": S,
+            "path": S,
+            "paths": {"type": "array", "items": S},
+        },
         ("op",),
     ),
     spec(
         "act",
-        "Commit one batch of up to three cards and two field assignments. An accepted batch ends the day. Use exact public resident/station names. Only move_npc takes a destination (to).",
-        {"cards": orders(HAND, True), "field": orders(FIELD, False)},
-    ),
-    spec(
-        "notes",
-        "Your private notebook persists across rewinds. List names, or read/write/append using a name.",
-        {"op": enum(("list", "read", "write", "append")), "name": STR, "text": STR},
-        ("op",),
+        "Commit up to two reservations or deliveries for this half-day. Morning: ticket, witness, boat. Evening: ticket plus main (instrument, title, exhibit, action, station), protection (guarantor, reserve_station), or both.",
+        {"orders": {"type": "array", "items": order}},
     ),
     spec(
         "final_deduction",
-        "File once at the closing register. Specify the four plot names, counterfeit day, first nominal transfer, and up to one appointment per layer per person. Omit unknowns. Private notes and archives can be read before filing.",
+        "File four historical opinions in the closing window.",
         {
-            "main": STR,
-            "subplots": {"type": "array", "items": STR},
-            "protocol": STR,
-            "fake_day": {"type": "integer"},
-            "handoff": {
+            "findings": {
                 "type": "object",
-                "properties": {"day": {"type": "integer"}, "site": STR},
-                "required": ["day", "site"],
-            },
-            "roles": {
-                "type": "object",
-                "additionalProperties": {"type": "array", "items": STR},
-            },
+                "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                        k: S
+                        for k in (
+                            "witness",
+                            "boat",
+                            "instrument",
+                            "action",
+                            "guarantor",
+                            "reserve_station",
+                        )
+                    },
+                    "additionalProperties": False,
+                },
+            }
         },
     ),
 ]

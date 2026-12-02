@@ -9,7 +9,6 @@ from .business import (
     OPEN,
     OPENINGS,
     LOTS,
-    assessment,
     cash_open,
     cents,
     old_target,
@@ -17,14 +16,35 @@ from .business import (
 )
 
 
-def enabled(c):
-    return c.execute("pragma user_version").fetchone()[0] == 2
-
-
 def declare(c, sh, receipt, entity, args, result, history):
+    from ..office import validate_declaration
+
+    validate_declaration(args)
     lot = INDEX[entity]
     draw = amount(args, "reserve_draw_usd")
     paid = amount(args, "program_duty_usd")
+    from ..delivery import usd
+
+    fields = (
+        "duty_usd",
+        "program_duty_usd",
+        "reserve_draw_usd",
+        "program_basis_usd",
+        "program_rate_bps",
+        "opening_reserve_usd",
+        "participation_pct",
+    )
+    for field in fields:
+        if usd(args.get(field)) is None:
+            raise ValueError(
+                f"Use a finite number with at most two decimal places and valid thousands grouping for {field}."
+            )
+    basis = amount(args, "program_basis_usd")
+    rate = amount(args, "program_rate_bps")
+    if cents(basis * rate / 10000) != paid + draw:
+        raise ValueError(
+            "The submitted calculation does not balance. Round program_basis_usd × program_rate_bps / 10000 to cents (half up). It must equal program_duty_usd plus reserve_draw_usd. Neither duty has been booked. Correct your form and resubmit."
+        )
     if draw > cash_open(DEEDS[lot.case], lot.case, sh, history):
         raise ValueError("The requested reserve exceeds the cleared bank balance")
     post(
@@ -71,7 +91,9 @@ def account(entity, history, posts):
 
 def settle(c, sh, ref, entity, args, result, history):
     if entity not in OPEN and entity not in INDEX:
-        raise ValueError("Unknown account")
+        raise ValueError(
+            "entry_id must identify one liquidation: use the booked shipment identifier (MC-…) or the legacy_entry (BQ-…) on the Migrated liquidations register. Bank, instrument and channel identifiers do not identify an individual liquidation."
+        )
     if not timed(entity, sh):
         raise ValueError("No open review window on this account")
     if entity in INDEX and not any(
@@ -80,7 +102,11 @@ def settle(c, sh, ref, entity, args, result, history):
         raise ValueError("The original declaration has not posted")
     if any(r["op"] == "settle_continuity" and r["entity"] == entity for r in history):
         raise ValueError("There is already a signed instruction on this account")
-    delta = account(entity, history, postings(c))
+    delta = account(
+        entity,
+        history,
+        postings(c),
+    )
     v = amount(args, "amount_usd")
     direction = args.get("direction")
     if direction not in ("refund", "tender") or v <= 0:
@@ -138,7 +164,11 @@ def open_bank(c, sh):
         ]
         selected = [OPENINGS[ci * 4].entity] + originals[:1]
         for ent in selected:
-            delta = account(ent, history, postings(c))
+            delta = account(
+                ent,
+                history,
+                postings(c),
+            )
             installment = cents(delta * Decimal(".375"))
             if installment:
                 post(
@@ -161,7 +191,11 @@ def close_bank(c, sh):
         eligible = any(timed(x.entity, s) for s in range(1, 14))
         if x.entity in OPEN and not eligible:
             continue
-        r = account(x.entity, history, paid)
+        r = account(
+            x.entity,
+            history,
+            paid,
+        )
         if r <= 0:
             continue
         post(

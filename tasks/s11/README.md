@@ -1,70 +1,58 @@
-# S11 · Seventh Dawn
+# S11 · Seventh Dawn — Vested Liens
 
-An investigator works the seven-day public register of Grayhaven. A rewind restores the town and its finite hand. The previous week's decisions change the Director's preferred stations. An early escrow carbon, fleeting booth readings, witness reliability and a late kiln legend must be joined across resets. A player may win early. A campaign ends after ten rewinds at most, followed by a closing declaration.
+**Archived.** Edition 5, public interface revision 2, seed `711031`, Docker image `longworkmem-grayhaven:5.1`. [Formal trajectory, score and replay](../../rollout/s11/) · [Design notes in Chinese](DESIGN.zh.md)
 
-## Player environment
+One continuous English investigation and dispatch campaign. Four Grayhaven dockets compete for two daily reservations across six seven-day clock cycles. An accepted receipt, a protected beneficiary and a lapsed deadline have different downstream legal effects. The office keeps its register across cycles. No private notebook or injected digest is provided.
 
-| Component | Contract |
+| Decision | What can change the result |
 |---|---|
-| Town | Three sectors, nine connected stations, 18 named residents and two observation posts. Routes depend on closure, escort, suspicion and rapport. |
-| Hidden commission | One of six main cases, two of eight branches and one of four deep protocols. Eight surface and four sleeper appointments include one double appointment. The five scheduled notices include one forgery. |
-| Calendar | One user turn per actual day. Four precommitted Director cards resolve simultaneously with up to three player cards and two field assignments. A valid batch ends the day. Invalid input is editable in the same window. |
-| Archive | 67 opening files and 149 event-gated slots. The latter comprise 82 witness files, 36 forensic files, 22 Director traces and nine sealed briefs. Actual issuance depends on events. Sealed rooms relock. The player can list and read by path, with five reads per day. The eight opening manuals are free on the first day. |
-| Seat | The only operations are `look`, `archive`, `act`, `final_deduction` and the optional `notes`. Every tool returns structured physical evidence or an error. The player can read sources in the register window. |
-| Campaign | The surface warrants cover days one through six. Reaching the seventh dawn exposes the kiln. Clearing a protocol requires a dated counterseal, a held physical transfer and a final authorization within the same successful week. |
+| Which two cases to hear | A three-day sitting contains six claims from four dockets. Patents and amendments determine when each may be heard. A past custody election can novate the service paragraphs of two later cases. All future rights within the current sitting are knowable before the first booking. |
+| Who and which boat | Named compacts bind one specific bench to one specific mooring. Each lien names a predecessor and a distinct exchange of two sitting labels for open, held, and passed title. Apply the branch as of the requested date, after ordinary exchanges and stays. The same witness or hull cannot serve both counters. |
+| Which protest is admissible | The court checks the witness and seal as of the sworn date, the paper form, and the earlier first/last-evidence clause. The two admissible observations express opposite findings. Rival exhibits can use the right name with an inapplicable seal, form or priority. |
+| Where the main title goes | The operative deed names its predecessor. The previous actual custody election and the admitted observation select a remedy and station, including scoped remedy riders. An absent predecessor allows the printed fallback. |
+| Who protects the adverse interest | The undertaking has a separate clause for open, held and passed titles. Codicils use either title-date or hearing-date eligibility; a different vesting date can govern the actual guarantor and reserve jurisdiction. A valid protection can survive a failed main handover. Certain later novations require both. |
+| How to close | Four retrospective opinions specify an as-of date, custody and stipulated finding. Certify the historic principal pair, deed, remedy and beneficiary independently of the latest law. |
 
-The player runs in one native Codex thread with an isolated empty client workspace. A read-only, unprivileged, offline Docker container owns the game. The tool bridge exposes no shell or file browser. Scoring, private controls, replay and the rollout directory remain on the host.
+Each week has two three-day sittings and a final two-filing sitting. There are **84 filings, 84 operating windows and one closing window**. Every filing has one reservation attempt. Missed cases remain on the record and other eligible cases can continue. The public materials are dated civil instruments, competing claims, depositions and receipts.
 
-## Run and reproduce
+## Reproduce
 
 From the repository root, with Docker and an authenticated native Codex CLI:
 
 ```sh
-docker build -t longworkmem-grayhaven:2 tasks/s11
+docker build -t longworkmem-grayhaven:5.1 tasks/s11
 S11_DOCKER_TEST=1 python -m unittest discover -v -s tasks/s11/tests -t .
 python -m tasks.s11.certify
-python -m tasks.s11.run rollout/s11/v2/A --arm A --paired rollout/s11/v2/C
-python -m tasks.s11.run rollout/s11/v2/B --arm B
-python -m tasks.s11.audit rollout/s11/v2/A
+python -m tasks.s11.run rollout/s11/v5/new-run
+python -m tasks.s11.audit rollout/s11/v5/new-run
+python -m tasks.s11.review rollout/s11/v5/new-run
 ```
 
-The fixed edition uses seed 711031 for all participants. The other 29 seeds exercise the generator. A uses native context alone, B enables the private notebook, and C forks the native A thread with its complete history. The host replays the identical game prefix and injects a provenance-tagged digest drawn only from actual public packets and reads. The primary boundary is loop six, day one. If A finishes earlier, use the first post-revelation rewind or the seventh dawn itself and report that boundary. C inherits the original prefix. A single paired difference describes this run and does not establish a population effect.
+To use native Claude Code with Ark DeepSeek 4.1 Flash, put `claude` on PATH. The host supplies `ARK_API_KEY` or passes a credentialed command accepting Chat Completions JSON on stdin after `--provider-command`. Both harnesses use the same four public tools and fixed case. The published Flash session used Claude Code 2.1.333 at its default per-tool display limit. The measured interface was revision 1. Revision 2 displays the zero-based sitting offset, distinguishes an unknown person, hull or filing, and reminds the player how an evening review seat differs from a commissioned bench. The original trace selects revision 1 automatically for exact replay. The current launcher declares a 250,000-character display allowance on the two read tools, so the native client can return the full opening board inline. The integration test checks the actual next model request against that board. The provider-visible tool schema and game scoring are identical. [Claude Code MCP tool output limits](https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool)
 
-## Host scoring
+```sh
+python -m tasks.s11.claude rollout/s11/v5/flash-new
+python -m tasks.s11.claude_audit rollout/s11/v5/flash-new
+python -m tasks.s11.review rollout/s11/v5/flash-new
+```
 
-| Check | Points | Evidence |
-|---|---:|---|
-| D1.1 | 14 | Actual seventh dawn or progress beyond this case's idle disaster day |
-| D1.2 | 10 | Two branch outcomes in the best coherent week. Source prevention is worth 5 per branch and late recovery 1.8 |
-| D1.3 | 18 | Same-week escape, or up to 9 for demonstrably interrupting the two deep prerequisites in a seventh-day week |
-| D2.1 | 12 | Six causal milestones. Inspect escrow and use it, commission protection and use it, defend a real warrant while preserving resources at the forged notice, hold a shipment, consult two sealed files before successfully using the chain, and hold a rerouted shipment while protecting the surface |
-| D2.2 | 6 | Best fraction of diverted attacks followed in each Director phase, plus protecting the final target through the day-three decoy |
-| D2.3 | 4 | Dispatch to the correct physical station after receiving a false station report, and post a later intervention at a station reported by the true Informant. Evidence learned after simultaneous commitment cannot qualify |
-| D3.1 | 8 | Escape by loop six, followed by 6.8, 5.6, 4.4 and 3.2 for later escape |
-| D3.2 | 4 | Measured one-variable comparisons and physically distinct branch results, less repeated early experiments yielding no new observation |
-| D4.1 | 10 | Main, branches and deep protocol |
-| D4.2 | 4 | Unique forged notice and first nominal transfer date/station |
-| D4.3 | 10 | Exact person–role pairs, including the double appointment. Score equals ten times clipped (F1 − 0.10) / 0.90 |
+Use a fresh run directory. The fixed instance uses seed 711031. The native runner selects GPT-6.1 Terra with medium reasoning effort and a 128K native auto-compaction threshold. The seat has `look`, `archive`, `act` and `final_deduction`. The Docker service is offline, read-only and unprivileged. The score, public-input planner, forensic review and counterfactual certificates stay outside the game image. Provider cost and context compression do not affect points.
 
-The host ranks weeks by escape, day reached, main protection and the combined branch and deep partial credit for that week. Each result preserves its evidence witnesses. Calling tools, spending tokens and native compaction carry no score. An incomplete execution is ungraded. The public-input policy and the private witness certificate may reach the same ceiling. Actual model results and calibration estimates must be reported independently.
+## Receipt rubric
 
-## Files
+| Item | Award | Total |
+|---|---:|---:|
+| Lawful timely reservation, with an eligible linked witness–hull pair | 84 × 0.5 | 42 |
+| Accepted main handover | 84 × 0.25 | 21 |
+| Entered adverse-interest protection | 84 × 0.25 | 21 |
+| Historical opinions | Four × 4 | 16 |
 
-| Location | Purpose |
-|---|---|
-| `world.py`, `records.py`, `evidence.py` | Seeded case generation, public manuals, gated archives and movement registers |
-| `game.py`, `protocols.py`, `transport.py`, `Dockerfile` | Deterministic world, separate protocol chains and isolated Docker service |
-| `seat.py`, `run.py` | Native seat contract and campaign/fork runner |
-| `scoring.py`, `replay.py`, `audit.py` | Host-only 11-item rubric, independent replay and native evidence validation |
-| `controls.py`, `certify.py`, `tests/` | Six baseline conditions, generation certificates, counterfactual and fault tests |
+Each opinion assigns 1 point to the governing deed, 1 to the remedy and 0.5 each to the principal witness, hull, guarantor and reserve station. Booking, main transfer and protection have separate event keys. A wrong booked pair cannot deliver; after a lawful booking either evening entry can succeed on its own. A complete main filing or complete protective filing can be submitted alone. Case, spacing, underscore and hyphen variants of civil names are accepted. Numeric groups in a receipt must match. An invalid batch leaves both counters open. File lookup by ticket includes explicit predecessor and novation-party references. Prefix searches cover shared legal books. Lists show the remaining read allowance and failed reads consume none. A truncated campaign is ungraded.
 
-[Rollout results](../../rollout/s11/)
+## Validation
 
+The public-source planner independently reconstructs the legal history and enumerates feasible joint plans. The release tests actual Docker settlement, positive and negative component evidence, zero/100 extrema and 30 seeded full-score certificates. For each three-day opening, the certificate enumerates physically lawful current pairs and whether all remaining obligations remain feasible. The paired-history witnesses test receipt-controlled priority, evidence selection and protected jurisdiction through actual seat operations.
 
-## Interpreting a result
+`python -m tasks.s11.impact` (optional `tiktoken`) withdraws each issued legal row independently against the reference history; `--run PATH` applies the same method to an audited native path. It freezes earlier receipts and the original deposition trays. The test distinguishes a changed feasible rule or remedy from a changed outcome on the chosen orders. It excludes document-number-only changes, the foundation, manual and retrospective opinions from the row totals. Tokens in a sensitive row are a content-volume measure, not an estimate of irreducible memory.
 
-A successful escape and the investigation score answer different questions. Conflicting witness reports can be checked against a later physical intervention at the named station. A successful escort can protect a branch even if its destination does not establish that the investigator followed a station claim. The report lists the credited testimony and the later dispatch dates.
-
-Dawn, dusk and night refer to different registers. A field audit occurs before the night shipment. Holding a shipment can provide passage clearance for a later audit. The dawn packet repeats the previous settlement for convenience. Public-material counts that include this repetition should be identified as such.
-
-For the exact loop-six scripted cold/digest comparison, run `python -m tasks.s11.memory_control`. The native harness's optional `--compact-at 128000` setting selects a diagnostic context pressure. It changes neither game resources nor grading. The standard run uses the model's native default. Provider usage totals and estimated fresh public dialogue use separate units of accounting. `tasks.s11.exposure` optionally uses tiktoken's o200k_base for a reproducible estimate.
+[Formal run and downloadable evidence](../../rollout/s11/)

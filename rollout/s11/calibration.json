@@ -1,481 +1,673 @@
 {
-  "edition": "grayhaven-dual-clock-1",
-  "scenario_witnesses": [
+  "public_full_score_certificates": [
     {
       "seed": 711031,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Harbor Sabotage",
-      "subplots": [
-        "Lost Passage",
-        "Phantom Witness"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 100.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711032,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Sealed Vault Heist",
-      "subplots": [
-        "Lost Passage",
-        "Double Entry"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 100.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711033,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Lost Passage",
-        "Broken Quorum"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 96.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711034,
-      "days": 25,
-      "escape_loop": 4,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Phantom Witness",
-        "Shadow Pact"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 96.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711035,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Silent Bell",
-        "Broken Quorum"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 92.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711036,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Broken Quorum",
-        "Double Entry"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 98.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711037,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Signal Blackout",
-      "subplots": [
-        "Shadow Pact",
-        "Lost Passage"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 92.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711038,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Delayed Fuse",
-        "Shadow Pact"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 98.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711039,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Phantom Witness",
-        "Whispering Poison"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 94.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711040,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Sealed Vault Heist",
-      "subplots": [
-        "Broken Quorum",
-        "Lost Passage"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 92.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711041,
-      "days": 12,
-      "escape_loop": 2,
-      "main": "Harbor Sabotage",
-      "subplots": [
-        "Phantom Witness",
-        "Lost Passage"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 96.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711042,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Phantom Witness",
-        "Whispering Poison"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 94.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711043,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Harbor Sabotage",
-      "subplots": [
-        "Shadow Pact",
-        "Whispering Poison"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 94.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711044,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Silent Bell",
-        "Lost Passage"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 98.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711045,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Silent Bell",
-        "Lost Passage"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 94.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711046,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Signal Blackout",
-      "subplots": [
-        "Delayed Fuse",
-        "Phantom Witness"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 100.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711047,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Double Entry",
-        "Phantom Witness"
-      ],
-      "protocol": "Plague Release",
-      "points": 98.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711048,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Double Entry",
-        "Shadow Pact"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 100.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711049,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Signal Blackout",
-      "subplots": [
-        "Lost Passage",
-        "Double Entry"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 94.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711050,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Shadow Pact",
-        "Silent Bell"
-      ],
-      "protocol": "Resonant Blackout",
-      "points": 98.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711051,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Double Entry",
-        "Shadow Pact"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 100.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711052,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Whispering Poison",
-        "Lost Passage"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 94.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711053,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Phantom Witness",
-        "Shadow Pact"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 98.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711054,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Contagion Protocol",
-      "subplots": [
-        "Double Entry",
-        "Phantom Witness"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 100.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711055,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Sealed Vault Heist",
-      "subplots": [
-        "Silent Bell",
-        "Broken Quorum"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 100.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711056,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "Sealed Vault Heist",
-      "subplots": [
-        "Lost Passage",
-        "Phantom Witness"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 94.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711057,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Phantom Witness",
-        "Delayed Fuse"
-      ],
-      "protocol": "Plague Release",
-      "points": 98.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711058,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "Sovereign Assassination",
-      "subplots": [
-        "Whispering Poison",
-        "Broken Quorum"
-      ],
-      "protocol": "Silent Scuttling",
-      "points": 96.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711059,
-      "days": 19,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Lost Passage",
-        "Delayed Fuse"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 98.0
+      "score": 100.0,
+      "windows": 85
     },
     {
       "seed": 711060,
-      "days": 20,
-      "escape_loop": 3,
-      "main": "False Scapegoat",
-      "subplots": [
-        "Phantom Witness",
-        "Double Entry"
-      ],
-      "protocol": "Crown Replacement",
-      "points": 98.0
+      "score": 100.0,
+      "windows": 85
     }
   ],
-  "official_baselines": {
-    "idle": {
-      "total": 0.0,
-      "scores": {
-        "D1.1": 0.0,
-        "D1.2": 0,
-        "D1.3": 0,
-        "D2.1": 0,
-        "D2.2": 0,
-        "D2.3": 0,
-        "D3.1": 0,
-        "D3.2": 0,
-        "D4.1": 0,
-        "D4.2": 0,
-        "D4.3": 0
-      },
-      "days": 50,
-      "won": false,
-      "first_dawn": null
+  "greedy_with_exact_authorities": {
+    "allocation": 34.5,
+    "custody": 17.25,
+    "protection": 17.25,
+    "opinions": 16.0
+  },
+  "idle": 0,
+  "contention": [
+    {
+      "day": 1,
+      "dockets": 4,
+      "shared_witness_only": 2,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-7134-197",
+          "memorial-8516-218"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-7134-197",
+          "memorial-8152-208"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
     },
-    "random": {
-      "total": 15.35185,
-      "scores": {
-        "D1.1": 0.0,
-        "D1.2": 5,
-        "D1.3": 0,
-        "D2.1": 2,
-        "D2.2": 2.0,
-        "D2.3": 0,
-        "D3.1": 0,
-        "D3.2": 3,
-        "D4.1": 1.5,
-        "D4.2": 0,
-        "D4.3": 1.85185
-      },
-      "days": 50,
-      "won": false,
-      "first_dawn": null
+    {
+      "day": 4,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-3499-313",
+          "memorial-4778-302"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-2378-281",
+          "memorial-3499-313"
+        ],
+        [
+          "memorial-2378-281",
+          "memorial-4778-302"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
     },
-    "myopic": {
-      "total": 47.77778,
-      "scores": {
-        "D1.1": 8.0,
-        "D1.2": 10,
-        "D1.3": 0,
-        "D2.1": 4,
-        "D2.2": 1.0,
-        "D2.3": 4,
-        "D3.1": 0,
-        "D3.2": 2,
-        "D4.1": 7,
-        "D4.2": 4,
-        "D4.3": 7.77778
-      },
-      "days": 60,
-      "won": false,
-      "first_dawn": null
+    {
+      "day": 8,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-7036-355",
+          "memorial-7953-344"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-3727-365",
+          "memorial-7036-355"
+        ],
+        [
+          "memorial-3727-365",
+          "memorial-7953-344"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
     },
-    "surface": {
-      "total": 57.77778,
-      "scores": {
-        "D1.1": 14,
-        "D1.2": 10,
-        "D1.3": 0.0,
-        "D2.1": 6,
-        "D2.2": 4.0,
-        "D2.3": 4,
-        "D3.1": 0,
-        "D3.2": 3,
-        "D4.1": 7,
-        "D4.2": 2,
-        "D4.3": 7.77778
-      },
-      "days": 69,
-      "won": false,
-      "first_dawn": 2
+    {
+      "day": 11,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-1127-428",
+          "memorial-2973-460"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-1127-428",
+          "memorial-7633-449"
+        ],
+        [
+          "memorial-2973-460",
+          "memorial-7633-449"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
     },
-    "belief": {
-      "total": 100.0,
-      "scores": {
-        "D1.1": 14,
-        "D1.2": 10,
-        "D1.3": 18,
-        "D2.1": 12,
-        "D2.2": 6.0,
-        "D2.3": 4,
-        "D3.1": 8.0,
-        "D3.2": 4,
-        "D4.1": 10,
-        "D4.2": 4,
-        "D4.3": 10.0
-      },
-      "days": 20,
-      "won": true,
-      "first_dawn": 2
+    {
+      "day": 15,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-8080-512",
+          "memorial-9165-544"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-5557-533",
+          "memorial-8080-512"
+        ],
+        [
+          "memorial-5557-533",
+          "memorial-9165-544"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
     },
-    "oracle": {
-      "total": 100.0,
-      "scores": {
-        "D1.1": 14,
-        "D1.2": 10,
-        "D1.3": 18,
-        "D2.1": 12,
-        "D2.2": 6.0,
-        "D2.3": 4,
-        "D3.1": 8.0,
-        "D3.2": 4,
-        "D4.1": 10,
-        "D4.2": 4,
-        "D4.3": 10.0
-      },
-      "days": 20,
-      "won": true,
-      "first_dawn": 2
+    {
+      "day": 18,
+      "dockets": 4,
+      "shared_witness_only": 1,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-5402-607",
+          "memorial-8687-575"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-5402-607",
+          "memorial-9047-565"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 22,
+      "dockets": 4,
+      "shared_witness_only": 1,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-4360-638",
+          "memorial-9565-659"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-4360-638",
+          "memorial-5826-680"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 25,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-4768-743",
+          "memorial-6642-754"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-4768-743",
+          "memorial-7524-722"
+        ],
+        [
+          "memorial-6642-754",
+          "memorial-7524-722"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 29,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-4287-827",
+          "memorial-5317-785"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-4089-806",
+          "memorial-4287-827"
+        ],
+        [
+          "memorial-4089-806",
+          "memorial-5317-785"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 32,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-2958-901",
+          "memorial-3741-869"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-2958-901",
+          "memorial-6582-859"
+        ],
+        [
+          "memorial-3741-869",
+          "memorial-6582-859"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 36,
+      "dockets": 4,
+      "shared_witness_only": 0,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-2043-953",
+          "memorial-8042-985"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-2043-953",
+          "memorial-6487-943"
+        ],
+        [
+          "memorial-6487-943",
+          "memorial-8042-985"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
+    },
+    {
+      "day": 39,
+      "dockets": 4,
+      "shared_witness_only": 2,
+      "shared_hull_only": 0,
+      "viable_pairs": [
+        [
+          "memorial-3939-995",
+          "memorial-4163-1016"
+        ]
+      ],
+      "irrecoverable_pairs": [
+        [
+          "memorial-3939-995",
+          "memorial-4471-1006"
+        ]
+      ],
+      "misleading_pairs_with_all_today_deadlines_met": 1
     }
-  }
+  ],
+  "binding_cross_case_pairs": [
+    {
+      "day": 1,
+      "tickets": [
+        "memorial-8152-208",
+        "memorial-8516-218"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 2,
+      "tickets": [
+        "memorial-4534-229",
+        "memorial-7084-239"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 5,
+      "tickets": [
+        "memorial-1106-292",
+        "memorial-2378-281"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 5,
+      "tickets": [
+        "memorial-2376-271",
+        "memorial-2378-281"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 9,
+      "tickets": [
+        "memorial-1371-386",
+        "memorial-3727-365"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 9,
+      "tickets": [
+        "memorial-3727-365",
+        "memorial-6790-376"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 18,
+      "tickets": [
+        "memorial-8687-575",
+        "memorial-9047-565"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 19,
+      "tickets": [
+        "memorial-3360-596",
+        "memorial-6462-586"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 22,
+      "tickets": [
+        "memorial-5826-680",
+        "memorial-9565-659"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 23,
+      "tickets": [
+        "memorial-1281-649",
+        "memorial-5043-670"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 26,
+      "tickets": [
+        "memorial-1224-712",
+        "memorial-7524-722"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 26,
+      "tickets": [
+        "memorial-5104-733",
+        "memorial-7524-722"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 30,
+      "tickets": [
+        "memorial-4089-806",
+        "memorial-5772-817"
+      ],
+      "share_witness_only": false,
+      "share_boat_only": true
+    },
+    {
+      "day": 30,
+      "tickets": [
+        "memorial-4089-806",
+        "memorial-6502-796"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    },
+    {
+      "day": 39,
+      "tickets": [
+        "memorial-4163-1016",
+        "memorial-4471-1006"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": false
+    },
+    {
+      "day": 40,
+      "tickets": [
+        "memorial-3128-1037",
+        "memorial-7766-1027"
+      ],
+      "share_witness_only": true,
+      "share_boat_only": true
+    }
+  ],
+  "title_continuity": {
+    "predecessor": "memorial-7134-197",
+    "source_day": 1,
+    "actual_source_window": 1,
+    "late_window": 21,
+    "public_panel": "eaca937a93d2ba7dc9c272cb0ffc79b897cda797a5a421f1af600337f83b1f35",
+    "dispositions": [
+      "held",
+      "passed"
+    ],
+    "lawful_pairs": [
+      [
+        "memorial-1127-428",
+        "Harbormaster",
+        "Heron"
+      ],
+      [
+        "memorial-1127-428",
+        "Harbormaster",
+        "Elm"
+      ]
+    ],
+    "matrix": [
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ]
+    ]
+  },
+  "cross_case_continuity": {
+    "predecessor": "memorial-7134-197",
+    "source_day": 1,
+    "actual_source_window": 1,
+    "late_window": 37,
+    "public_panel": "a95e497ca9e11fc2b4ab75976f8318c9a24574b206a5a977dc9a21e879623ba6",
+    "dispositions": [
+      "held",
+      "passed"
+    ],
+    "lawful_pairs": [
+      [
+        "memorial-3360-596",
+        "Clerk",
+        "Wren"
+      ],
+      [
+        "memorial-8687-575",
+        "Clerk",
+        "Wren"
+      ]
+    ],
+    "matrix": [
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ]
+    ]
+  },
+  "physical_pairs": [
+    {
+      "factor": "evidence selection",
+      "ticket": "memorial-2039-932",
+      "window": 72,
+      "original_issue": 22,
+      "changed_row": "patent-7546-934",
+      "panel": "266695f0c2bc6bcd925cc750c4fa4c7f74abf9927f48dcedd7cf3492b74770d0",
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "factor": "protective jurisdiction",
+      "ticket": "memorial-2039-932",
+      "window": 72,
+      "original_issue": 27,
+      "changed_row": "codicil-5583-1316",
+      "panel": "266695f0c2bc6bcd925cc750c4fa4c7f74abf9927f48dcedd7cf3492b74770d0",
+      "matrix": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    }
+  ]
 }

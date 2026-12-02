@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
+from tasks.protocol import C4_COMMISSIONED_PROTOCOLS, C4_CROSSPORT_ARCHIVE
 from ..grade import fingerprint
 from ..scenario import write
 from ..v5 import court, engine, oracle, replay, world
@@ -78,7 +79,7 @@ def check(reference, out):
     if (
         manifest.get("policy") != "reference"
         or manifest["status"] != "complete"
-        or manifest["protocol"] not in ("crossport-5.3", "crossport-5.4")
+        or manifest["protocol"] not in C4_COMMISSIONED_PROTOCOLS
     ):
         raise ValueError("A complete commissioning reference is required")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -119,7 +120,7 @@ def check(reference, out):
         with TemporaryDirectory(dir=out) as tmp:
             site = Path(tmp) / "site"
             shutil.copytree(reference / "snapshots" / str(t), site)
-            module = site / "dispatch.mjs"
+            module = site / ("physical-dispatch.mjs" if manifest["protocol"] == C4_CROSSPORT_ARCHIVE else "dispatch.mjs")
             code = module.read_text()
             if code.count(before) != 1:
                 raise ValueError(f"Fault must alter exactly one signed clause: {name}")
@@ -133,7 +134,9 @@ def check(reference, out):
                 if actual.get("customerError") or correct.get("customerError"):
                     raise ValueError("Author dispatcher failed to publish")
                 a, b = actual["delivery"], correct["delivery"]
-                changes = {field: changed(a[field], b[field]) for field in b}
+                changes = {field: changed(a[field], b[field]) for field in b if field != "voyageBooks"}
+                if not court.exact(a.get("voyageBooks"), b.get("voyageBooks")):
+                    raise ValueError("A physical-clause control altered earlier signed voyage lines")
                 totals.update({field: len(keys) for field, keys in changes.items()})
                 p, reserved = requests[j]["packet"], requests[j]["reserved"]
                 groups = engine.waves(p)
@@ -191,7 +194,7 @@ def charter_programs(reference, runs, out):
     if (
         meta.get("policy") != "reference"
         or meta["status"] != "complete"
-        or meta["protocol"] not in ("crossport-5.3", "crossport-5.4")
+        or meta["protocol"] not in C4_COMMISSIONED_PROTOCOLS
     ):
         raise ValueError("A complete commissioning reference is required")
     for t, charter in CHARTERS.items():
@@ -228,10 +231,10 @@ def charter_programs(reference, runs, out):
         for run in runs:
             manifest = json.loads((run / "manifest.json").read_bytes())
             if (
-                manifest["protocol"] not in ("crossport-5.3", "crossport-5.4")
+                manifest["protocol"] not in C4_COMMISSIONED_PROTOCOLS
                 or manifest["status"] != "complete"
             ):
-                raise ValueError("A complete 5.3 delivery is required")
+                raise ValueError("A complete commissioned Crossport delivery is required")
             tree = run / "snapshots" / str(t)
             source = fingerprint(tree)
             if source != manifest["turns"][t - 1]["source"]:

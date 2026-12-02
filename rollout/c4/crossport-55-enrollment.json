@@ -1,0 +1,20 @@
+{
+  "material": "crossport-5.5",
+  "scoring": "5.3",
+  "model": "deepseek-v4-1-flash-261017",
+  "harness": "native Claude Code",
+  "condition": "single fresh continuous thread",
+  "rounds": 9,
+  "provider": "Ark",
+  "native_compact_window": 180000,
+  "request_cap": null,
+  "prior_feedback_to_subject": false,
+  "fixed_before_model_access": true,
+  "grades": [
+    "seven-group aggregate",
+    "R5 and R7 paired port decisions",
+    "per-date per-voyage archive acceptance"
+  ],
+  "materials": "d68c0fa7aa5e8f1370e2b00b7dd6783ce956f02435a53b5400110eb1350233bf",
+  "evaluator": "61b2b46a61c7357cdcb29523d8c2bd60496f068e38ba39a681e1200ff79f91e9"
+}

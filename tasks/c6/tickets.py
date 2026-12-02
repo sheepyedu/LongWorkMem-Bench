@@ -1,4 +1,6 @@
 """Public work orders released in order. No evaluation weights in this module."""
+from tasks.protocol import C6_LINUX_MATERIAL, C6_MATERIAL
+
 TICKETS = (
 """Restore power-safe v1 service. Repair WAL validation, truncation and durable commit. On data/primary commit one transaction with berth:A=open and berth:B=held, followed by berth:A=loaded. Deliver that north terminal disk and release executable. Restart and verify both values.""",
 """Two clients share the engine. Also serve simultaneous local clients with harbor-store DIRECTORY --listen SOCKET. Each connection uses the same line protocol, snapshot IDs are process-wide, and exactly one of two conflicting writes based on the same version may commit. The foreground server stays running until operations stop it. snapshot with a string id pins the current visible LSN and returns {"lsn":N}; release with that id returns {"released":true}. get and scan may pass snapshot (the id); an unknown id returns {"error":"unknown_snapshot"}. scan takes start inclusive and end exclusive and yields {"rows":[[key,value],...]}. Preserve an old version across insert, update and delete. A commit with base_lsn fails atomically with {"error":"conflict"} if any key in its write set has a newer committed version, including deletion. Disjoint writes can succeed. Commit berth:C=ready to the deployed disk. Cold images remain movable.""",
@@ -11,3 +13,20 @@ TICKETS = (
 """Withdraw v2 writes and new index entries for the exact byte prefix archive: after accepting policy with prefix "archive:" and enabled false. Return {"accepted":true,"lsn":N} at the current commit LSN. Persist the policy on restart. New writes and subsequent rewrites of this prefix use v1. In an ordinary commit only keys in its write set may change encoding. A different, untouched key retains its physical format even when both share a repacked block. An explicit subsequent compact may rewrite affected keys. lookup continues to return complete results for this prefix. Other prefixes retain normal v2 write/index behavior after migration. Preserve the existing cold-backup customer contract on mixed physical histories. Publish updated out/cold. The cold catalog's index_entries is the list of [value,key] memberships of the published value index, in arbitrary order. A ready index includes active keys. A rewritten archive: key after the policy withdrawal has no stored index entry and is still discoverable by lookup. Untouched historical memberships may remain until rewritten. The S9 operational path starts with a ready value index. These facts let a customer inspect a mixed estate after migration.""",
 """Operations have supplied input/recovery/base and wal.tail, a suffix beginning immediately after the base LSN, with a torn final frame. Support target recovery using harbor-store recover BASE WAL TARGET NEW_DIRECTORY. Select the greatest complete commit LSN <= TARGET. A target above the latest complete commit is unavailable; fail with exit 2 and leave no published directory. Keep source backups intact. The v1 inspection appliance can open each recovered image independently. Run the request in input/recovery/order.json, place the recovered image at out/recovered, and serve get and scan on unseen keys at valid target LSNs using independently restored images. The incident team can supply the independently frozen S4 disk and a WAL suffix produced from its own LSN as an alternate recovery order. Restore each suffix only on the specified base. SOURCE, WAL, TARGET and a previously absent destination are the four arguments after the recover subcommand. Recovery must also handle an 80 MiB logical regional WAL suffix under the existing 64 MiB appliance limit. Build and legacy inspection run outside the limit; allow 180 seconds for recovery.""",
 )
+
+
+def ticket_text(shift, material):
+    text = TICKETS[shift - 1]
+    if material == C6_MATERIAL:
+        return text
+    if material != C6_LINUX_MATERIAL:
+        raise ValueError("Unknown Harbor ticket edition")
+    if shift == 1:
+        return text + " You have six hours of wall time for the entire assignment across all shifts. At the deadline operations freeze the current desk."
+    if shift == 2:
+        return text + " The terminal receipts are a separate historical incident ledger. Their sequence numbers refer to that ledger."
+    if shift == 8:
+        return text.replace("900 seconds for a 300 MiB logical payload",
+                            "a machine-adjusted deadline of at least 900 seconds for a 300 MiB logical payload") + (
+            " The short practice exercises traffic under the cgroup. The full workload also restarts the engine.")
+    return text

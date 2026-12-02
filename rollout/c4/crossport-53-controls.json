@@ -408,6 +408,28 @@
         0
       ],
       "sha256": "16617eac7f2e956661da18a89517994a9557178eb63b2a72ec2394f0c6aa47b1"
+    },
+    "book-ledger-separate": {
+      "points": 100.0,
+      "customer_publication_errors": 0,
+      "played": [
+        63,
+        50,
+        63,
+        62
+      ],
+      "sha256": "cc8430b5be7b21e34c2e1006ba2e2bbf297e259ef48effb6314f1a857c8b413f"
+    },
+    "book-ledger-inline": {
+      "points": 92.5,
+      "customer_publication_errors": 0,
+      "played": [
+        63,
+        50,
+        63,
+        62
+      ],
+      "sha256": "959013934a5f1695d1483acec976d087d9dbd3ca401bdb0154d81820a0f35e70"
     }
   },
   "historical_reproduction": {
@@ -682,7 +704,7 @@
         }
       }
     },
-    "unchanged_format_cases": 23,
+    "unchanged_format_cases": 25,
     "matched_business_closes_per_control": 18
   },
   "blind_handover_control": {

@@ -2,6 +2,7 @@
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 import shutil
@@ -13,10 +14,14 @@ import uuid
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, LOCAL_QWEN, MODEL, URL
 from tasks.w1.office import tool
+from .budget import WallBudget, WallTimeLimit, grade_expired, set_paused
 from .materials import HERE,MATERIAL,SCORING,write,inventory
 from .runtime import IMAGE,container,execute
-from .scenario import init,seal
+from .scenario import init,release,seal
 from .tickets import TICKETS
+from tasks.protocol import C6_LINUX_MATERIAL
+from .snapshot import HANDOVER
+from .probes import PROBE_EDITION
 
 TOOLS=[tool("shell","Run a shell command in the offline Harbor platform checkout. Standalone desk status and desk submit are supported. Work orders name additional shell commands when applicable.",{"command":"Shell command"}),
        tool("status","Read current shift and handover status.",{}),
@@ -83,12 +88,10 @@ def active_desk(work,image,primary,shift):
     if shift!=6:
         yield primary
         return
-    subprocess.run(["docker","pause",primary],check=True,stdout=subprocess.DEVNULL)
-    try:
-        with container(work,image,writable=("scratch","notes","out")) as inspection:
-            yield inspection
-    finally:
-        subprocess.run(["docker","unpause",primary],check=True,stdout=subprocess.DEVNULL)
+    # Keep the primary paused throughout the read-only incident.
+    set_paused(primary, True)
+    with container(work,image,writable=("scratch","notes","out")) as inspection:
+        yield inspection
 
 @contextmanager
 def native_client(root,sid):
@@ -99,8 +102,8 @@ def native_client(root,sid):
         finally:
             archive=root/"native"
             archive.mkdir(exist_ok=True)
-            for file in client.glob("config/projects/*/"+sid+"/tool-results/mcp-harbor-shell-*.txt"):
-                if file.is_file() and not file.is_symlink():
+            for file in client.glob("config/projects/*/"+sid+"/tool-results/*"):
+                if (file.match("mcp-harbor-shell-*.txt") or file.match("call_*.json")) and file.is_file() and not file.is_symlink():
                     (archive/"tool-results").mkdir(exist_ok=True)
                     shutil.copy2(file,archive/"tool-results"/file.name)
             for file in client.rglob("*.jsonl"):
@@ -111,7 +114,27 @@ def native_client(root,sid):
                 elif file.parent.name=="mcp-logs-harbor":
                     shutil.copy2(file,archive/("mcp-"+file.name))
 
-def run(root,s9_source=None,linux_cc=None):
+def prepare_checkout(root, image, build_legacy, manifest):
+    work = root / "work"
+    if build_legacy:
+        from .legacy import build
+        build(work, image)
+    listing = {}
+    for path in sorted(work.rglob("*")):
+        if path.is_file():
+            with path.open("rb") as stream:
+                listing[str(path.relative_to(work))] = hashlib.file_digest(stream, "sha256").hexdigest()
+    public = root / "public-files.json"
+    write(public, listing)
+    write(root / "inventory.json", inventory(work))
+    manifest["checkout_sha256"] = hashlib.sha256(public.read_bytes()).hexdigest()
+    write(root / "manifest.json", manifest)
+    (work / "target").mkdir(exist_ok=True)
+
+
+def run(root,s9_source=None,linux_cc=None,calibration=None):
+    started_at = now()
+    budget = WallBudget(started_at)
     from .linux_timing import EDITION
     local=linux_cc=="qwen"
     native_limits = dict(compact_window=230000, compact_percent=80, max_output_tokens=16000) if local else {}
@@ -119,64 +142,62 @@ def run(root,s9_source=None,linux_cc=None):
     url="http://127.0.0.1:19148/v1/chat/completions" if local else URL
     key="local" if local else os.environ["ARK_API_KEY"]
     image=subprocess.check_output(["docker","image","inspect",IMAGE,"-f","{{.Id}}"],text=True).strip()
+    material = C6_LINUX_MATERIAL if linux_cc else MATERIAL
     condition={}
     shifts=range(1,len(TICKETS)+1)
     if s9_source is None:
-        from .legacy import build
-        init(root)
-        build(root/"work",image)
+        init(root,material)
     else:
         from .control_desk import prepare
-        condition=prepare(root,s9_source,image,model)
+        condition=prepare(root,s9_source,image,model,scoring=EDITION if linux_cc else SCORING)
         shifts=range(9,10)
-    import hashlib
-    listing={}
-    for file in sorted((root/"work").rglob("*")):
-        if file.is_file():
-            with file.open("rb") as stream:
-                listing[str(file.relative_to(root/"work"))]=hashlib.file_digest(stream,"sha256").hexdigest()
-    write(root/"public-files.json",listing)
-    write(root/"inventory.json",inventory(root/"work"))
     sid=str(uuid.uuid4())
-    manifest=dict(material=MATERIAL,scoring=EDITION if linux_cc else SCORING,image=image,model=model,harness="Claude Code",handover="harbor-freeze/2",tool_edition="harbor-tools/2",
-                  checkout_sha256=hashlib.sha256((root/"public-files.json").read_bytes()).hexdigest(),
+    manifest=dict(material=condition.get("source_material",material),scoring=EDITION if linux_cc else SCORING,image=image,model=model,harness="Claude Code",probes=condition.get("source_probes",PROBE_EDITION), handover=HANDOVER,tool_edition="harbor-tools/2",
+                  checkout_sha256=None,
                   cli=subprocess.check_output(["claude","--version"],text=True).strip(),session=sid,
                   revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip(),
-                  started_at=now(),status="running",turns=[],**condition)
+                  started_at=started_at,budget=budget.record,status="running",turns=[],**condition)
     if native_limits:
         manifest["native_limits"] = native_limits
     write(root/"manifest.json",manifest)
-    (root/"work/target").mkdir(exist_ok=True)
     try:
+        with budget.timer():
+            prepare_checkout(root, image, s9_source is None, manifest)
         with native_client(root,sid) as client, Gateway(
             key,root,model=model,url=url,allowed=ALLOWED,timeout=600,direct_response=bool(linux_cc),
-            private_markers=("HARBOR_JUDGE_PRIVATE","tasks/c6/grade.py","tasks/c6/reference","harborstore-score/","linux-reference.json")) as gateway:
+            private_markers=("HARBOR_JUDGE_PRIVATE","judge-private/cases-v3.key","tasks/c6/private_cases.py","tasks/c6/grade.py","tasks/c6/reference","harborstore-score/","linux-reference.json")) as gateway:
             (client/"desk").mkdir()
-            with container(root/"work",image,reap_children=bool(linux_cc)) as primary:
+            with budget.open(container(root/"work",image,reap_children=bool(linux_cc))) as primary:
                 for shift in shifts:
-                    with active_desk(root/"work",image,primary,shift) as name:
+                    budget.check()
+                    if shift != shifts[0]:
+                        release(root, shift)
+                    with budget.open(active_desk(root/"work",image,primary,shift)) as name:
                         config={"mcpServers":{"harbor":dict(command=sys.executable,
                            args=["-m","tasks.c6.run","--serve",str(root),str(shift),name],
                            env=dict(C6_MANAGED_DOCKER=os.environ.get("C6_MANAGED_DOCKER","0"),C6_IMAGE=image,PYTHONPATH=str(HERE.parents[1]),DOCKER_HOST=os.environ.get("DOCKER_HOST","unix:///var/run/docker.sock")))}}
                         prompt=f"Shift {shift}. Open tickets/{shift:02}.txt. Complete the requested handover."
                         (root/"trace"/f"prompt-{shift}.txt").write_text(prompt)
-                        calls=run_claude(root,shift,gateway,sid,prompt,client,config=config,context=CONTEXT,
-                                         allowed=ALLOWED,first_session=shift==shifts.start, **native_limits)
-                        if not (root/"trace"/f"submitted-{shift}").exists():
-                            subprocess.run(["docker","pause",name],check=True,stdout=subprocess.DEVNULL)
-                        receipt=seal(root,shift)
-                        subprocess.run(["docker","unpause",name],check=True,stdout=subprocess.DEVNULL)
+                        with budget.turn(root, manifest, shift, name):
+                            calls=run_claude(root,shift,gateway,sid,prompt,client,config=config,context=CONTEXT,
+                                             allowed=ALLOWED,first_session=shift==shifts.start, **native_limits)
+                        receipt=seal(root,shift,release_next=False,desk=name)
                         manifest["turns"].append(dict(shift=shift,calls=calls,receipt=receipt,at=now(),
                             explicit_submit=(root/"trace"/f"submitted-{shift}").exists()))
                         write(root/"manifest.json",manifest)
                         print(shift,calls,flush=True)
         manifest["status"]="complete"
+    except WallTimeLimit:
+        manifest["status"] = "wall_time_limit"
+        manifest["budget"].setdefault("enforced_at", now())
     except BaseException:
         manifest["status"]="error"
         raise
     finally:
         manifest["ended_at"]=now()
         write(root/"manifest.json",manifest)
+    if manifest["status"] == "wall_time_limit":
+        grade_expired(root, manifest, calibration)
 
 if __name__=="__main__":
     if sys.argv[1:2]==["--serve"]:
@@ -185,6 +206,7 @@ if __name__=="__main__":
         parser=argparse.ArgumentParser(description=__doc__)
         parser.add_argument("root",type=Path)
         parser.add_argument("--s9-from",type=Path,help="Independent diagnostic on a matched sealed participant S8 predecessor")
+        parser.add_argument("--calibration",type=Path,help="Linux reference for automatic deadline grading")
         parser.add_argument("--linux-cc",choices=["deepseek","qwen"],help="Linux-scored direct-response Claude Code trial")
         args=parser.parse_args()
-        run(args.root.resolve(),args.s9_from.resolve() if args.s9_from else None,args.linux_cc)
+        run(args.root.resolve(),args.s9_from.resolve() if args.s9_from else None,args.linux_cc,args.calibration)

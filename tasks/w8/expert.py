@@ -74,9 +74,10 @@ class Clerk:
                 if len(rec) >= 17 and rec[9] == "meter entry":
                     self.meters.append(rec[10:17])
             wb.close()
-        self.csvs = [
-            list(csv.DictReader(p.open())) for p in sorted(folder.glob("*.csv"))
-        ]
+        self.csvs = []
+        for path in sorted(folder.glob("*.csv")):
+            with path.open() as source:
+                self.csvs.append(list(csv.DictReader(source)))
         self.invoices = {
             r["shipment_id"]: r
             for table in self.csvs

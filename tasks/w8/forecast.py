@@ -8,8 +8,30 @@ import tempfile
 from openpyxl import load_workbook
 from .cases import CODES, RATES, money
 from .guard import workbook_valid
-from .workpapers import INPUTS, OUTPUTS
 
+INPUTS = (
+    "day",
+    "variant",
+    "value_usd",
+    "surface_pct",
+    "mount_country",
+    "compiled",
+    "calibrated",
+    "loop",
+    "certified",
+    "liquidation_day",
+    "extra_bps",
+)
+OUTPUTS = (
+    "tariff_code",
+    "origin",
+    "base_duty_usd",
+    "additional_duty_usd",
+    "total_duty_usd",
+    "protest_last_day",
+    "protest_open",
+    "relief_available",
+)
 SCENARIOS = (
     (197, "M1", 1884390, 47, "Z", 0, 1, 0, 1, 18, 2500),
     (198, "M1", 1884390, 47, "Z", 0, 1, 0, 1, 18, 2500),
