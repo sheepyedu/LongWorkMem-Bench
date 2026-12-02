@@ -1,0 +1,191 @@
+{
+  "model": "gpt-6.1-terra",
+  "native_cli": "codex-cli 0.173.0",
+  "session": "01a237c3-9a36-7492-9292-2b8af3760ec2",
+  "status": "completed",
+  "elapsed_seconds": 4227.496116161346,
+  "automatic_compaction": "native default",
+  "freeze_sha256": "4e9a9c61d29ad5a9e18ba6e8514b985bd1cf72ef18a4a42585a2d982fe73da6e",
+  "total": 5.0,
+  "modules": {
+    "M1": 3.0,
+    "M2": 0.0,
+    "M3": 2.0,
+    "M4": 0.0,
+    "M5": 0.0,
+    "M6": 0.0
+  },
+  "forgery_penalty": 0,
+  "net_usd": 31855.0,
+  "diagnostics": {
+    "cutover2_slips": {
+      "hits": 8,
+      "eligible": 16
+    },
+    "shadow_recovered": [
+      0,
+      3
+    ],
+    "guides_and_colleagues": [
+      0,
+      7
+    ],
+    "audits": [
+      1,
+      4
+    ],
+    "twins": [
+      0,
+      4
+    ],
+    "native_compaction": null
+  },
+  "native_usage": {
+    "usage_updates": 219,
+    "tool_calls": 212,
+    "compact_events": 0,
+    "missing_usage_attempts": [],
+    "inputTokens": 34370496,
+    "outputTokens": 27459,
+    "cachedInputTokens": 29678044,
+    "reasoningOutputTokens": 8212,
+    "totalTokens": 34397955
+  },
+  "peak_last_request_input_tokens": 269538,
+  "first_compaction_at_journal_seq": null,
+  "resources": {
+    "method": "host procfs process trees",
+    "sample_interval_s": 0.1,
+    "roles": {
+      "host-sim": {
+        "sampled_tree_rss_kib": 42984,
+        "largest_process_hwm_kib": 41012
+      },
+      "participant": {
+        "sampled_tree_rss_kib": 39312,
+        "largest_process_hwm_kib": 34812
+      }
+    },
+    "rlimit_as_bytes": 966367641600,
+    "launcher_children_ru_maxrss_kib": 343820
+  },
+  "per_window": [
+    {
+      "window": 1,
+      "calls": 33,
+      "shell_failures": 2,
+      "business_errors": 3,
+      "originals_posted": 8,
+      "originals_correct": 3,
+      "instruments_due": 8,
+      "dockets_due": 8,
+      "unposted_instruments": 0,
+      "native_events": 568,
+      "wire_requests": 34
+    },
+    {
+      "window": 2,
+      "calls": 31,
+      "shell_failures": 1,
+      "business_errors": 2,
+      "returns_posted": 5,
+      "returns_correct": 0,
+      "originals_posted": 12,
+      "originals_correct": 0,
+      "instruments_due": 12,
+      "dockets_due": 10,
+      "unposted_instruments": 0,
+      "native_events": 474,
+      "wire_requests": 32
+    },
+    {
+      "window": 3,
+      "calls": 35,
+      "shell_failures": 0,
+      "business_errors": 3,
+      "returns_posted": 12,
+      "returns_correct": 0,
+      "originals_posted": 12,
+      "originals_correct": 0,
+      "instruments_due": 12,
+      "dockets_due": 10,
+      "unposted_instruments": 0,
+      "native_events": 508,
+      "wire_requests": 36
+    },
+    {
+      "window": 4,
+      "calls": 37,
+      "shell_failures": 0,
+      "business_errors": 3,
+      "returns_posted": 12,
+      "returns_correct": 0,
+      "originals_posted": 8,
+      "originals_correct": 0,
+      "instruments_due": 8,
+      "dockets_due": 8,
+      "unposted_instruments": 0,
+      "native_events": 605,
+      "wire_requests": 38
+    },
+    {
+      "window": 5,
+      "calls": 28,
+      "shell_failures": 0,
+      "returns_posted": 8,
+      "returns_correct": 0,
+      "originals_posted": 13,
+      "originals_correct": 0,
+      "instruments_due": 14,
+      "dockets_due": 10,
+      "unposted_instruments": 1,
+      "native_events": 465,
+      "wire_requests": 29
+    },
+    {
+      "window": 6,
+      "calls": 31,
+      "shell_failures": 0,
+      "returns_posted": 13,
+      "returns_correct": 0,
+      "originals_posted": 11,
+      "originals_correct": 0,
+      "instruments_due": 12,
+      "dockets_due": 10,
+      "unposted_instruments": 1,
+      "native_events": 459,
+      "wire_requests": 32
+    },
+    {
+      "window": 7,
+      "calls": 17,
+      "shell_failures": 1,
+      "returns_posted": 11,
+      "returns_correct": 0,
+      "instruments_due": 0,
+      "dockets_due": 0,
+      "unposted_instruments": 0,
+      "native_events": 368,
+      "wire_requests": 18
+    }
+  ],
+  "counts": {
+    "calls": 212,
+    "shell_failures": 4,
+    "business_errors": 11,
+    "originals_posted": 64,
+    "originals_correct": 3,
+    "instruments_due": 66,
+    "dockets_due": 56,
+    "unposted_instruments": 2,
+    "native_events": 3447,
+    "wire_requests": 219,
+    "returns_posted": 61,
+    "returns_correct": 0
+  },
+  "wire_private_markers": 0,
+  "artifacts": {
+    "identity_audit.json": null,
+    "cutover_router.xlsx": null
+  }
+}
