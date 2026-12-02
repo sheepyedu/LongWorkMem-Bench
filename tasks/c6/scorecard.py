@@ -19,13 +19,18 @@ def fingerprint(path):
 def export(root):
     manifest=read(root/"manifest.json")
     audit=read(root/"review/audit.json")
-    if manifest["status"]!="complete" or audit["status"]!="complete":
+    if manifest["status"] not in ("complete","wall_time_limit") or audit["status"]!=manifest["status"]:
         raise ValueError("Only finished and audited runs have a public scorecard")
     review=root/"review"
     receipts={}
     by_shift={}
     for path in sorted(review.glob("score-*.json")):
         result=read(path)
+        if result.get("probes", "harbor-probes/1") != audit.get("probes", "harbor-probes/1"):
+            continue
+        if audit.get("probes") == "harbor-probes/3" and (not audit.get("case_commitment") or
+                result.get("case_commitment") != audit["case_commitment"]):
+            raise ValueError("Score receipt and audit cover different private cases")
         receipts[result["scoring"]]=dict(total=result["total"],observed=result["observed"],sha256=fingerprint(path))
         if result["scoring"]!=audit["scoring"]:
             continue
@@ -35,7 +40,7 @@ def export(root):
     checked=audit["provenance"]
     trace_digests=[[f["path"],f["sha256"]] for f in audit["files"]]
     commitment=hashlib.sha256(json.dumps(sorted(trace_digests),separators=(",",":")).encode()).hexdigest()
-    return dict(material=manifest["material"],original_scoring=manifest["scoring"],audited_scoring=audit["scoring"],
+    card = dict(material=manifest["material"],original_scoring=manifest["scoring"],audited_scoring=audit["scoring"],
                 revision=manifest["revision"],model=manifest["model"],cli=manifest["cli"],image=manifest["image"],
                 started_at=manifest["started_at"],ended_at=manifest["ended_at"],checkout_sha256=manifest["checkout_sha256"],
                 inventory=read(root/"inventory.json"),receipts=receipts,turns=checked["turns"],usage=checked["usage"],
@@ -46,6 +51,13 @@ def export(root):
                 provenance_flags=len(checked["flags"]),journal_exceptions=len(audit["exceptions"]),
                 evidence_sha256={p.name:fingerprint(p) for p in [root/"manifest.json",review/"audit.json",*sorted(review.glob("*pair.json")),*sorted(review.glob("block-unit.json"))]},
                 leaves=by_shift)
+    if "case_commitment" in audit:
+        card["case_commitment"] = audit["case_commitment"]
+    if "probes" in manifest:
+        card.update(probes=manifest["probes"], handover=manifest["handover"])
+    if manifest["status"] == "wall_time_limit":
+        card.update(budget=manifest["budget"], termination=manifest["status"])
+    return card
 
 
 if __name__=="__main__":

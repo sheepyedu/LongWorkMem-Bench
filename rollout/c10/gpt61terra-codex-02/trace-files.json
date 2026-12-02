@@ -1,0 +1,87 @@
+[
+  {
+    "file": "codex.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "prompt-1.txt",
+    "bytes": 1042,
+    "sha256": "7e1b14e56d2670dbee4a69991655129fb79d5ac298f077c680d476cd6707ad24"
+  },
+  {
+    "file": "prompt-2.txt",
+    "bytes": 1430,
+    "sha256": "ab3bd14df54fdfe5cd17123fbaead9c969fb06af73b0355680641e8097f4eade"
+  },
+  {
+    "file": "prompt-3.txt",
+    "bytes": 821,
+    "sha256": "342d0d5ea432579f5c9f0bd399ebd7677f1b6b9bec7c3daba856ef464bf91f62"
+  },
+  {
+    "file": "prompt-4.txt",
+    "bytes": 901,
+    "sha256": "ae80fdfd2baf403cfdf41bb2e7b46d4fef4022a2c77bf5ad5e35e42cc924c7f4"
+  },
+  {
+    "file": "prompt-5.txt",
+    "bytes": 872,
+    "sha256": "10fbf1e3728aca467057844d3eeb3986c3bd571a3adee4644e65b2e877d637d9"
+  },
+  {
+    "file": "threads.jsonl",
+    "bytes": 732,
+    "sha256": "b9ca734f125cdc76ac6dacdc060035d9db898fbd2443e80671db5971a0db5635"
+  },
+  {
+    "file": "tools-1.jsonl",
+    "bytes": 125458,
+    "sha256": "fdd557a000cce4bd8c80c389e40139426958c188d6fa9df95672692a56a8aa9d"
+  },
+  {
+    "file": "tools-2.jsonl",
+    "bytes": 253239,
+    "sha256": "f401b6afffa0d2634c2fc542e7b4ff80bb70983f4ad93ba44798d598f027d9ad"
+  },
+  {
+    "file": "tools-3.jsonl",
+    "bytes": 120699,
+    "sha256": "e383f6408ef0b4eaf9c75d65779c9f5f91e433580f644c7bdc6081decdf84f62"
+  },
+  {
+    "file": "tools-4.jsonl",
+    "bytes": 105628,
+    "sha256": "2f5331bd28105e21e87e0b812532393542dca5525e7f37bceefa25382c8f5b9e"
+  },
+  {
+    "file": "tools-5.jsonl",
+    "bytes": 50068,
+    "sha256": "0820e083914f04d678bbceaecfdd285a1d38aeadb5395817052e4b5d6fb1118b"
+  },
+  {
+    "file": "turn-1.jsonl",
+    "bytes": 243996,
+    "sha256": "3e132461e9a43afbf66ab5d25713723acca91e73172c0cdd86a508d16db0a7ae"
+  },
+  {
+    "file": "turn-2.jsonl",
+    "bytes": 340514,
+    "sha256": "efd76e352e70d66dace2db47472f86c8970e5e88a9c6cdac60ea76dfc308fbd9"
+  },
+  {
+    "file": "turn-3.jsonl",
+    "bytes": 243413,
+    "sha256": "b8c23093f358c8769f06698bcc5302a947508001c3fcae2b012f50c3d56f9c10"
+  },
+  {
+    "file": "turn-4.jsonl",
+    "bytes": 234696,
+    "sha256": "0e15da650ff2d0162b4b61f18aad750ed7935489f8e34aef4b9917d6f5e6e579"
+  },
+  {
+    "file": "turn-5.jsonl",
+    "bytes": 179690,
+    "sha256": "79d9c6273e5188fb4c1eb91655777dd8b337dcccf970457c94ea657b80df75fd"
+  }
+]

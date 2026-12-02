@@ -23,7 +23,7 @@ def rpc(seat, request):
         result = {
             "protocolVersion": "2024-11-05",
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "meridian-board", "version": "1.0"},
+            "serverInfo": {"name": "meridian-board", "version": "2.0"},
         }
     elif method == "tools/list":
         result = {"tools": TOOLS if seat.with_notes else TOOLS[:-1]}
@@ -41,8 +41,8 @@ def rpc(seat, request):
     return {"jsonrpc": "2.0", "id": mid, "result": result}
 
 
-def run(seed, twin, notes):
-    seat = Seat(seed, twin, notes)
+def run(seed):
+    seat = Seat(seed)
     home = Path("/private")
     assert home.joinpath("referee-canary").is_file()
     assert not any(os.environ.get(k) for k in ("AFFORDABLE_ROUTER_API_KEY", "OPENAI_API_KEY"))
@@ -78,8 +78,8 @@ def run(seed, twin, notes):
         json.dumps(
             {
                 "seed": seed,
-                "twin": twin,
-                "notes": notes,
+                "twin": False,
+                "notes": True,
                 "complete": seat.finished,
                 "tick": seat.board.tick,
                 "ru_maxrss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
@@ -91,7 +91,5 @@ def run(seed, twin, notes):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--seed", type=int, default=17217)
-    p.add_argument("--twin", action="store_true")
-    p.add_argument("--no-notes", action="store_true")
     a = p.parse_args()
-    run(a.seed, a.twin, not a.no_notes)
+    run(a.seed)

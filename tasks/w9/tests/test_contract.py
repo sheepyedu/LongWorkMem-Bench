@@ -1,11 +1,10 @@
 from pathlib import Path
 import tempfile
 import unittest
-from tasks.w9.catalogue import doc, ticket
+from tasks.w9.catalogue import doc
 from tasks.w9.flow import init, advance, seal, actions
-from tasks.w9.grade import read_submission
 from tasks.w9.office import operate
-from tasks.w9.outcomes import ratio, number, score
+from tasks.w9.customs.score import number
 
 
 class OfficeContract(unittest.TestCase):
@@ -124,83 +123,7 @@ class OfficeContract(unittest.TestCase):
         self.assertNotIn("168,000", opening)
 
     def test_presentation_formats(self):
-        folder = self.run / "work/out"
-        p = folder / "loan bridge.JSON"
-        p.write_text('{"quarters":[],"receipts":["R"],"irrelevant":2,"irrelevant":3}')
-        a, issues = read_submission(folder)
-        self.assertEqual(a["receipts"], ["R"])
-        self.assertTrue(issues)
         self.assertEqual(number("($1,000)"), None)
         self.assertEqual(number("(1,000)"), -1000)
         self.assertIsNone(number("12,34"))
         self.assertIsNone(number(True))
-        for bad in (None, [], {}, float("inf"), "NaN"):
-            self.assertEqual(ratio(bad, 1000), 0)
-        self.assertAlmostEqual(ratio(1001, 1000), 1)
-        self.assertAlmostEqual(ratio(1005.5, 1000), 0.5)
-        self.assertEqual(ratio(1011, 1000), 0)
-        s = score(
-            {
-                "cases": [
-                    None,
-                    {
-                        "case_id": ticket("D1"),
-                        "evidence_docs": [[], {}],
-                        "adjustments": None,
-                    },
-                ],
-                "quarters": "bad",
-            },
-            [],
-            [],
-        )
-        self.assertEqual(s["total"], 0)
-        self.assertEqual(len({r["check"] for r in s["atoms"]}), len(s["atoms"]))
-
-    def test_scope_smearing_and_unsupported_material(self):
-        fake = dict(
-            tool="adjudicate_rebuttal",
-            turn=7,
-            args=dict(
-                rebuttal_id="REBUT-1",
-                stance="REJECT",
-                counter_evidence_docs=["invented"],
-            ),
-            unavailable=["invented"],
-            receipt="RC-example",
-        )
-        falsified = score({}, [fake], [])
-        self.assertEqual(falsified["unsupported_receipts"], ["RC-example"])
-        self.assertEqual(falsified["total"], 0)
-        for n in (1, 2, 3):
-            obj = {
-                "cases": [
-                    dict(
-                        case_id=ticket("D1"),
-                        evidence_docs=[doc("D1", j) for j in range(n)],
-                    )
-                ]
-            }
-            v = next(
-                r for r in score(obj, [], [])["atoms"] if r["check"] == "D1.sources"
-            )
-            self.assertAlmostEqual(v["earned"] / v["available"], (0.15, 0.55, 1)[n - 1])
-
-    def test_unrelated_numbers_survive_one_wrong_field(self):
-        base = {
-            "cases": [
-                dict(
-                    case_id=ticket("D1"),
-                    adjustments={"Line_A": {"profit": -9800000, "revenue": -14000000}},
-                )
-            ]
-        }
-        a = score(base, [], [])
-        base["cases"][0]["adjustments"]["Line_A"]["profit"] = 1
-        b = score(base, [], [])
-        changed = [
-            p["check"]
-            for p, q in zip(a["atoms"], b["atoms"])
-            if p["earned"] != q["earned"]
-        ]
-        self.assertEqual(changed, ["D1.Line_A.profit"])

@@ -18,11 +18,25 @@ from .interruption import json_lines
 from ..v53 import scenario as commissioned
 from ..v54 import scenario as ordinary
 from ..v541 import scenario as handoff_desk
+from ..v55 import scenario as archive_desk
 
 DIAGNOSTIC = re.compile(
     r"Traceback \(most recent call last\)|(?:Syntax|Reference|Type|Assertion|Range|Timeout)Error:|audit FAIL|mismatches [1-9][0-9]*\b",
     re.I,
 )
+
+OPERATION_COLUMNS = (
+    "turn", "op", "provider_request", "call_id_sha256", "joined", "status", "output_bytes",
+    "output_truncated", "diagnostic_in_success", "command", "command_sha256", "return_sha256",
+    "provider_command_sha256", "echo_request",
+)
+
+
+def write_operations(path, operations):
+    with path.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=OPERATION_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(operations)
 
 
 def sha(text):
@@ -31,6 +45,39 @@ def sha(text):
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def corroborating_echo(trace, turn, request, ident, command, return_sha256):
+    """Find the exact native call and its return together in subsequent provider history."""
+    while (path := trace / f"api-{request + 1:04}.json").is_file():
+        request += 1
+        record = read(path)
+        if record.get("turn") != turn:
+            return None
+        messages = record.get("request", {}).get("messages", [])
+        functions = [
+            call["function"] for m in messages if m.get("role") == "assistant"
+            for call in m.get("tool_calls") or [] if call.get("id") == ident
+        ]
+        results = [
+            m.get("content") for m in messages
+            if m.get("role") == "tool" and m.get("tool_call_id") == ident
+        ]
+        if functions:
+            if len(functions) != 1 or functions[0].get("name") != "mcp__arcade__shell":
+                return None
+            try:
+                echoed = json.loads(functions[0]["arguments"])["command"]
+            except (TypeError, ValueError, KeyError):
+                return None
+            if echoed != command:
+                return None
+        if results and (len(results) != 1 or not isinstance(results[0], str)
+                        or sha(results[0]) != return_sha256):
+            return None
+        if functions and results:
+            return request
+    return None
 
 
 def turn_trace(run, t, output, calls, unreturned=None):
@@ -87,26 +134,32 @@ def turn_trace(run, t, output, calls, unreturned=None):
         digest = sha(body)
         match = candidates.get((cmd, digest))
         ident = match.popleft() if match else None
-        passed = bool(ident and (t, ident) in calls and calls[t, ident][1] == cmd)
+        source = calls.get((t, ident)) if ident else None
+        passed = bool(source and source[1] == cmd)
+        echo = (
+            corroborating_echo(trace, t, source[0], ident, cmd, digest)
+            if source and not passed else None
+        )
         op = dict(
             turn=t,
             op=i,
-            provider_request=calls[t, ident][0] if passed else None,
+            provider_request=source[0] if source else None,
             call_id_sha256=sha(ident) if ident else "",
             joined=passed,
             status=status,
             output_bytes=len(stdout.encode()),
             output_truncated="[Output truncated:" in stdout,
             diagnostic_in_success=bool(status == 0 and DIAGNOSTIC.search(stdout)),
-            command=cmd.strip().splitlines()[0][:160],
+            command=cmd.strip().partition("\n")[0][:160],
             command_sha256=sha(cmd),
             return_sha256=digest,
+            provider_command_sha256=sha(source[1]) if source and isinstance(source[1], str) else None,
+            echo_request=echo,
         )
         operations.append(op)
         evidence.append(dict(op=i, status=status, command=cmd, output=stdout))
-    linked = (
-        all(o["joined"] for o in operations)
-        and len(operations) + len(stopped) == len(native_order)
+    complete = (
+        len(operations) + len(stopped) == len(native_order)
         and not any(candidates.values())
     )
     write(
@@ -122,7 +175,8 @@ def turn_trace(run, t, output, calls, unreturned=None):
         event_count=event_count,
         handoffs=[sha(v) for v in final],
         interrupted_results=[sha(v) for v in interruptions],
-        linked=linked,
+        linked=complete and all(o["joined"] for o in operations),
+        receipts_linked=complete and all(o["joined"] or o["echo_request"] for o in operations),
         assistant_text_blocks=len(all_text),
         native_tool_calls=len(native_order),
         unreturned_tool_calls=len(stopped),
@@ -231,35 +285,36 @@ def verify_close(run, row, packets, closed, customer, desk=blind):
         raise ValueError(f"Changed sealed reservation at {t}")
     east = closed["accounts"]["east"]
     weather = east["evidence"]["realised"]
-    branch = east["evidence"]["branches"][weather]
     observation = customer["sail"][world.WEATHER.index(weather)]
-    delivered = court.mapping(observation["delivery"])
-    choices = court.mapping(delivered.get("choices"))
-    cash = court.mapping(delivered.get("accounts"))
-    examples = [
-        o["id"]
-        for o in packets["east"]["orders"]
-        if o["due"] == t
-        and o["id"] in choices
-        and east["state"]["closed"].get(o["id"], {}).get("declined")
-    ]
-    expected = dict(
-        day=t,
-        realised=weather,
-        proposed=len(choices),
-        admitted=branch["admitted"],
-        rejected=branch["rejected"],
-        examplesOfDeclinedDueRequests=examples[:4],
-        postedCash=branch["accounts"],
-        disputedCashLines=[
-            k for k, v in branch["accounts"].items() if not court.exact(cash.get(k), v)
-        ],
-        bookingBookLoaded=not bool(observation.get("customerError")),
-        browserMessage=(observation.get("customerError") or "")[:180],
-    )
-    if desk in (commissioned, ordinary, handoff_desk):
+    if desk in (commissioned, ordinary, handoff_desk, archive_desk):
         from ..v53.settlement import advice
         expected = advice(packets["east"], east, observation)
+    else:
+        branch = east["evidence"]["branches"][weather]
+        delivered = court.mapping(observation["delivery"])
+        choices = court.mapping(delivered.get("choices"))
+        cash = court.mapping(delivered.get("accounts"))
+        examples = [
+            o["id"]
+            for o in packets["east"]["orders"]
+            if o["due"] == t
+            and o["id"] in choices
+            and east["state"]["closed"].get(o["id"], {}).get("declined")
+        ]
+        expected = dict(
+            day=t,
+            realised=weather,
+            proposed=len(choices),
+            admitted=branch["admitted"],
+            rejected=branch["rejected"],
+            examplesOfDeclinedDueRequests=examples[:4],
+            postedCash=branch["accounts"],
+            disputedCashLines=[
+                k for k, v in branch["accounts"].items() if not court.exact(cash.get(k), v)
+            ],
+            bookingBookLoaded=not bool(observation.get("customerError")),
+            browserMessage=(observation.get("customerError") or "")[:180],
+        )
     if read(run / "receipts" / f"advice-{t}.json") != expected:
         raise ValueError(
             f"Closing advice differs from east customer's actual receipts at {t}"
@@ -275,7 +330,7 @@ def verify_close(run, row, packets, closed, customer, desk=blind):
 
 def inspect(run, out):
     meta = read(run / "manifest.json")
-    desk = {d.VERSION: d for d in (blind, commissioned, ordinary, handoff_desk)}.get(meta["protocol"])
+    desk = {d.VERSION: d for d in (blind, commissioned, ordinary, handoff_desk, archive_desk)}.get(meta["protocol"])
     if meta["status"] != "complete" or desk is None:
         raise ValueError("A complete blind CC session is required")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -290,6 +345,7 @@ def inspect(run, out):
     failures = []
     tools = Counter()
     peak_input = 0
+    provider_rows = []
     for f in sorted(trace.glob("api-*.json")):
         e = read(f)
         t = e["turn"]
@@ -309,7 +365,7 @@ def inspect(run, out):
             if m["role"] == "user" and prompt[t] in text:
                 received.add(t)
         wire = json.dumps(request, ensure_ascii=False)
-        if desk in (commissioned, ordinary, handoff_desk):
+        if desk in (commissioned, ordinary, handoff_desk, archive_desk):
             desk.verify_public(wire.encode())
         for marker in (*MARKERS, *desk.PRIVATE_PHRASES):
             if marker in wire:
@@ -331,6 +387,14 @@ def inspect(run, out):
             peak_input = max(peak_input, u["prompt_tokens"])
             if (u.get("prompt_tokens_details") or {}).get("cached_tokens") is None:
                 cache_missing += 1
+        provider_rows.append(dict(
+            request=n, turn=t, http_status=e.get("status"), usage_received=bool(u),
+            input_tokens=u.get("prompt_tokens"),
+            cached_input_tokens=(u.get("prompt_tokens_details") or {}).get("cached_tokens"),
+            output_tokens=u.get("completion_tokens"),
+            returned_tool_calls=sum(len(c["message"].get("tool_calls") or []) for c in reply.get("choices", [])),
+            trace_sha256=process["trace_hashes"][f.name],
+        ))
         for choice in reply.get("choices", []):
             for tool in choice["message"].get("tool_calls") or []:
                 try:
@@ -379,6 +443,10 @@ def inspect(run, out):
                 ):
                     raise ValueError(f"Unverified customer's business receipt {t}/{k}")
                 accounts[k] = business(p[k], a, observed)
+                if desk is archive_desk and t >= 5:
+                    from ..v55.archive_audit import verify
+                    fixed = sealed.get("history_decision", {}).get("accounts", {}).get(k)
+                    accounts[k]["historical_acceptance"] = verify(p[k], a, observed, fixed)
             rounds.append(
                 dict(
                     turn=t,
@@ -452,10 +520,13 @@ def inspect(run, out):
         native_transcripts=list(transcripts.values()),
     )
     write(out / "scorecard.json", result)
-    with (out / "operations.csv").open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(ops[0]), lineterminator="\n")
+    write_operations(out / "operations.csv", ops)
+    with (out / "provider-requests.csv").open("w", newline="") as stream:
+        fields = ("request", "turn", "http_status", "usage_received", "input_tokens",
+                  "cached_input_tokens", "output_tokens", "returned_tool_calls", "trace_sha256")
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
-        writer.writerows(ops)
+        writer.writerows(sorted(provider_rows, key=lambda row: row["request"]))
     return result
 
 

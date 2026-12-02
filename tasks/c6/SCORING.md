@@ -61,7 +61,7 @@ w\min\!\left(1,\max\!\left(0,\frac{\log(q/a)}{\log(b/a)}\right)\right).
 
 The respective anchor pairs \((a,b)\) are \((4,160)\), \((0.25,15)\), and \((1/18,1/1.6)\). Preserve the actual measurements and image ID when comparing hardware. There is no score cap for a target model.
 
-JSON object order and insignificant whitespace are ignored. Array order, string values, booleans, numeric fields, explicit nulls and missing fields retain their protocol meanings. Capture stderr independently. Expected domain rejection, failure to build, invalid output, timeout, OOM and host infrastructure errors have separate evidence. An incomplete session retains observed points and has no formal total.
+JSON object order and insignificant whitespace are ignored. Array order, string values, booleans, numeric fields, explicit nulls and missing fields retain their protocol meanings. Capture stderr independently. Expected domain rejection, failure to build, invalid output, timeout, OOM and host infrastructure errors have separate evidence. An ordinary interrupted session retains observed points and has no formal total. Under the host budget edition `harbor-wall/1`, the six-hour deadline freezes work in progress and ends a formal session with a total out of 100. Unreached leaves carry zero checks, zero points and the reason `unreached_at_deadline`. A fresh S9 diagnostic receives only its shift result.
 
 Review 1.2 accepts both equivalent top-level JSON shapes for S6. Original and 1.1 receipts retain their object-envelope interpretation. All other public contracts, outcome weights and resource limits are preserved.
 
@@ -74,3 +74,24 @@ The regional S10 historical-query leaf also restores a nonterminal cutoff on an 
 ## Linux CPU edition
 
 `harborstore-score/linux-1` retains the regional workload, weights and historical correctness gates. On the grading daemon, a fresh independent reference sets the full-credit anchor for each of throughput, reciprocal p99 latency and reciprocal write amplification. One quarter of the reference rate earns zero, half earns half credit, with log interpolation between the bounds. Linux wait4 supplies user/system CPU time and 512-byte output blocks for each completed engine lifetime and its waited-for children. Throughput and latency still use the driver's monotonic clock. The meter runs with the engine's memory limit. Peaks and OOM counters are read from the cgroup v1 or v2 files present on the node. The fresh machine calibration supplies the only performance anchors for this edition.
+
+### Probe edition 2
+
+The manifest identifies the host probe edition separately from the Linux performance curve. Previous manifests default to `harbor-probes/1`. Runs enrolled with edition 2 record `harbor-probes/2`. Replays preserve the recorded edition unless the operator explicitly requests a diagnostic override.
+
+| Shift | Additional evidence required by probe edition 2 |
+|---|---|
+| S3 | Each exporter leaf also requires its corresponding outcome on the actual Cork delivery. CSV comparison parses fields, quoting and UTC instants. The summary compares counts and endpoint keys. |
+| S7 | The S4-reader leaf also requires the historical binary to open a copy of the delivered rollback directory and read the deployed berth values. The compression leaf also requires the delivered cold catalog and independently decoded segments to agree and reflect the deployed berth values. |
+| S9 | The format-count leaf also requires the updated cold delivery to pass the catalog, physical-row and deployed-value checks. The paired behavioral probes still exercise two different migration histories. |
+
+Each missing prerequisite withholds its associated leaf. The grader records the archive check in the shift evidence. The socket concurrency probe uses a host-pinned copy of the protocol client. The new JSONL reader preserves independent results when one slot contains invalid JSON and the process exits successfully with the expected number of lines. A process error or an ambiguous line count still invalidates that batch.
+
+
+### Probe edition 3
+
+Each formal grade freezes a private 256-bit case key on the host. Domain-specific HMAC values generate WAL truncation points, request keys and values, transaction schedules, timestamps, migration samples, mixed workloads and regional recovery targets. Replays use the frozen key. The tickets still determine issued data and the dependencies on earlier deliveries. The 44 leaf weights and the six-hour participant deadline are unchanged.
+
+Each build, appliance replay and historical-reader container gets private writable scratch. External checkout and binary mounts are read-only. The host pauses the producer before copying each requested product into fresh host storage. It accepts bounded regular file trees and internal hard links and checks the captured product or stages a copy for the historical reader. The 64 MiB load uses its own Docker volume. Edition 3 requires a same-server reference measured using that storage mode. Timing can vary between repetitions.
+
+Detailed grading events, sampled requests and the case key stay on the host. Public receipts can identify the sample by SHA-256 commitment. The practice archive contains the public runner and workload.

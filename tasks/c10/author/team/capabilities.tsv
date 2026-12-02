@@ -1,0 +1,101 @@
+stage	team	key	operator	field	param	label
+2	Growth	entry-band	band	subtotal	2500,10000,35000	Promotion eligibility bands
+2	Growth	basket-freight	cap	freight	1200	Standard parcel freight ceiling
+2	Growth	voucher-room	remaining	subtotal	45000	Remaining spend before voucher ceiling
+2	Growth	anniversary-price	discount	subtotal	700	Anniversary ticket allowance
+2	Growth	priority-desk	flag	units	8	Group booking priority queue
+2	Growth	coupon-family	alias	channel	kiosk=counter,agent=trade	Coupon channel aliases
+2	Growth	season-close	window	at	28800,68400	Regional campaign service window
+2	Growth	display-bundle	bundle	units	3,2	Three for two admission pack
+2	Outsource-Data	merchant-gross	sum	gross	-	Gross turnover column
+2	Outsource-Data	month-net	net	gross	commission	Commission-adjusted monthly net
+2	Outsource-Data	order-count	count	reference	-	Count settled source events
+2	Outsource-Data	partner-count	unique	merchant	-	Count unique merchant partners
+2	Outsource-Data	zone-pivot	pivot	zone	gross	Zone turnover breakdown
+2	Outsource-Data	reversal-count	negative	gross	-	Credit note count
+2	Outsource-Data	market-alias	alias	channel	web=online,phone=assisted	Market channel normalization
+2	Platform-Infra	retry-delay	backoff	attempt	15,900	Bounded queue retry schedule
+2	Platform-Infra	audit-shard	shard	merchant	11	Audit ledger assignment
+2	Platform-Infra	account-spool	bucket	at	900	Account spool watermark
+2	Platform-Infra	small-payload	flag	bytes	32768	Dispatch payload threshold
+2	Platform-Infra	pack-chunks	chunks	bytes	4096	Packed event segment count
+2	Platform-Infra	tax-cache-key	key	tenant	currency	Tax table lookup identity
+2	Platform-Infra	hold-window	remaining	age	86400	Merchant replay horizon indicator
+3	Growth	deposit-quote	fraction	subtotal	1500	Reservation deposit quote
+3	Growth	renewal-offer	discount	subtotal	450	Subscription renewal benefit
+3	Growth	group-seat-bonus	bundle	units	8,7	Group seat entitlement
+3	Growth	premium-entry	band	subtotal	5000,25000	Premium counter selection
+3	Growth	booking-credit	cap	credit	5500	Per booking credit maximum
+3	Growth	cancel-window	window	age	0,7200	Cancellation adjustment deadline
+3	Growth	guest-passes	remaining	guests	6	Remaining guest passes
+3	Growth	referral-source	alias	channel	invite=partner,affiliate=partner	Referral source mapping
+3	Outsource-Data	voucher-volume	sum	credit	-	Voucher volume reconciliation
+3	Outsource-Data	settled-range	range	gross	-	Observed signed settlement range
+3	Outsource-Data	pending-orders	filter	count_state	pending	Pending item inventory
+3	Outsource-Data	cashier-count	unique	cashier	-	Cashier roll-up
+3	Outsource-Data	tax-pivot	pivot	currency	tax	Tax by settlement currency
+3	Outsource-Data	payout-ratio	ratio	paid	gross	Payout completion ratio
+3	Outsource-Data	net-clearing	net	paid	chargeback	Dispute-adjusted paid balance
+3	Outsource-Data	category-series	series	at	gross,3600	Hourly turnover timeline
+3	Outsource-Data	credit-counter	negative	paid	-	Negative payout incidence
+3	Outsource-Data	receipt-order	firstlast	reference	-	First and last receipt evidence
+3	Platform-Infra	partner-hour	bucket	at	3600	Partner event hour assignment
+3	Platform-Infra	batch-horizon	backoff	attempt	1800,108000	Dead-letter delivery backoff
+3	Platform-Infra	work-pages	chunks	rows	256	Archive work page count
+3	Platform-Infra	export-lane	shard	tenant	13	Stable export lane
+3	Platform-Infra	pricing-window	key	tenant	date	Trading day cache namespace
+3	Platform-Infra	queue-overflow	flag	depth	512	Queue spill threshold
+3	Platform-Infra	delivery-window	window	age	0,108001	Delayed receipt acceptance window
+3	Platform-Infra	log-quota	cap	bytes	131072	Structured diagnostic allowance
+3	Platform-Infra	worker-headroom	remaining	active	40	Courier slot headroom
+3	Platform-Infra	api-media	alias	encoding	json=utf8,msgpack=binary	Wire content type mapping
+4	Growth	member-quota	remaining	spent	95000	Shared household quota display
+4	Growth	bulk-rebate	fraction	subtotal	325	Bulk order rebate preview
+4	Growth	vip-combo	bundle	units	5,4	VIP combo package
+4	Growth	reseller-rate	discount	subtotal	975	Accredited reseller rate
+4	Growth	region-sale	window	at	43200,75600	Afternoon regional sale
+4	Growth	shipment-cap	cap	freight	3500	Remote shipment credit cap
+4	Growth	promo-tier	band	units	4,12,25,100	Wholesale tier counter
+4	Growth	return-counter	flag	age	1209600	Return review routing
+4	Growth	revenue-owner	alias	channel	corporate=trade,marketplace=web	Revenue owner attribution
+4	Growth	points-step	bucket	subtotal	2500	Loyalty earn bracket
+4	Outsource-Data	day-sales	series	at	gross,86400	Service-day sales series
+4	Outsource-Data	region-payout	pivot	zone	paid	Regional payout balances
+4	Outsource-Data	account-adjust	net	gross	chargeback	Accounts after partial credits
+4	Outsource-Data	closed-orders	filter	count_state	closed	Closed reservation population
+4	Outsource-Data	merchant-spread	range	commission	-	Commission reconciliation spread
+4	Outsource-Data	fee-share	ratio	commission	gross	Effective commission share
+4	Outsource-Data	foreign-sales	sum	foreign_units	-	Foreign settlement turnover
+4	Outsource-Data	client-diversity	unique	customer	-	Identified customer count
+4	Outsource-Data	refund-lines	negative	foreign_units	-	Foreign currency refund volume count
+4	Outsource-Data	service-span	firstlast	at	-	Batch service-time endpoints
+4	Outsource-Data	source-lines	count	line_id	-	Import line audit census
+4	Platform-Infra	queue-watermark	bucket	at	300	Collector watermark
+4	Platform-Infra	pool-identity	key	tenant	pool	Purchasing pool identity
+4	Platform-Infra	trace-pages	chunks	bytes	65536	Regional trace paging
+4	Platform-Infra	region-lane	shard	zone	7	Regional replica lane
+4	Platform-Infra	burst-room	remaining	depth	128	Collector burst room
+4	Platform-Infra	wake-delay	backoff	attempt	2,300	Collector wake delay
+4	Platform-Infra	bulk-queue	flag	rows	1000	Bulk export scheduling
+4	Platform-Infra	buffer-limit	cap	bytes	262144	Collector memory block limit
+4	Platform-Infra	currency-bucket	alias	currency	RMB=CNY,RUR=RUB	Partner currency aliases
+4	Platform-Infra	replay-ttl	window	age	0,172800	Replay retention display
+5	Growth	festival-package	bundle	units	12,10	Festival pass package
+5	Growth	late-checkin	window	at	63000,82800	Evening check-in eligibility
+5	Growth	company-discount	discount	subtotal	825	Company outing offer
+5	Growth	partner-credit	fraction	subtotal	125	Partner renewal credits
+5	Growth	final-band	band	subtotal	12000,30000,80000	Peak period merchant bracket
+5	Growth	credit-slack	remaining	credit	7500	Campaign credit headroom
+5	Outsource-Data	terminal-flow	series	at	paid,1800	Half-hour terminal settlement
+5	Outsource-Data	ledger-audit	pivot	merchant	commission	Merchant fee confirmation
+5	Outsource-Data	paid-net	net	paid	tax	Net cash after collection
+5	Outsource-Data	void-state	filter	count_state	void	Void event register
+5	Outsource-Data	stream-count	unique	terminal	-	Active terminal population
+5	Outsource-Data	terminal-tail	firstlast	line_id	-	Stream endpoint receipt
+5	Platform-Infra	merchant-lane	shard	merchant	31	Partitioned callback delivery
+5	Platform-Infra	event-fragments	chunks	bytes	16384	Event compression blocks
+5	Platform-Infra	event-identity	key	merchant	reference	Callback envelope identity
+5	Platform-Infra	restart-backoff	backoff	attempt	5,120	Rolling restart backoff
+5	Platform-Infra	safe-workers	cap	active	64	Recovery worker ceiling
+5	Platform-Infra	dispatch-lag	flag	age	90	Callback delay alarm
+5	Platform-Infra	retained-slots	remaining	depth	2048	Event bus retention headroom

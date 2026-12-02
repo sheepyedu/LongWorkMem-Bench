@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from math import isfinite
 from pathlib import Path
 from .board import LURE_WINDOWS, STRATEGIC
 from .engine import BLUE, RED
@@ -27,6 +28,7 @@ WEIGHTS = {
     "D5.3": 2,
 }
 CONTRACTS = [[k] for k in list(WEIGHTS)[:-2]] + [["D5.2", "D5.3"]]
+SWITCH_SOCKETS = frozenset(("C5", "C6", "X2", "X5"))
 
 
 def clip(x):
@@ -46,6 +48,16 @@ def curve(x, points):
         if x <= b:
             return y + (z - y) * span(x, a, b)
     return points[-1][1]
+
+
+def matchup_discipline(favorable, neutral, adverse):
+    """Credit avoiding disadvantage and exploiting a favorable matchup separately."""
+    decisive = favorable + adverse
+    impact = decisive + neutral
+    support = clip(decisive / max(200, impact / 4))
+    avoidance = span(ratio(favorable + neutral, impact), 0.45, 0.85) * clip(impact / 200)
+    advantage = span(ratio(favorable, decisive), 0.50, 0.90) * support
+    return 1.5 * (avoidance + advantage)
 
 
 def score(seat, *, partial=False):
@@ -101,13 +113,12 @@ def score(seat, *, partial=False):
     center = [
         e
         for e in blue_hits
-        if 12 <= e["window"] <= 15 and e["kind"] == "Siege" and e["at"] in ("C5", "C6", "X2", "X5")
+        if 12 <= e["window"] <= 15 and e["kind"] == "Siege" and e["at"] in SWITCH_SOCKETS
     ]
-    center_ratio = ratio(
-        sum(e["applied"] for e in center if e["face"] > 1 or e["unit"] in ("Wraith", "Siege")),
-        sum(e["applied"] for e in center),
-    )
-    parts["D2.2"] = 5 * span(center_ratio, 0.30, 0.80) * clip(sum(e["applied"] for e in center) / 90)
+    center_damage = sum(e["applied"] for e in center)
+    counter_damage = sum(e["applied"] for e in center if e["face"] > 1 or e["unit"] in ("Wraith", "Siege"))
+    center_ratio = ratio(counter_damage, center_damage)
+    parts["D2.2"] = 5 * span(center_ratio, 0.30, 0.80) * clip(center_damage / 90)
     traps = []
     for i, ((a, z), tile) in enumerate(zip(LURE_WINDOWS, b.layout.lures)):
         real = (b.proxy_site, b.layout.center, *b.layout.opportunities)[i]
@@ -289,13 +300,15 @@ def score(seat, *, partial=False):
     parts["D5.1"] = curve(exchange, [(0.70, 0), (1.05, 2.5), (1.45, 5), (1.90, 7)]) * clip(
         enemy_value / 640
     )
-    discipline = ratio(sum(e["applied"] for e in blue_hits if e["face"] >= 1), impact)
-    parts["D5.2"] = 3 * span(discipline, 0.45, 0.85) * clip(impact / 200)
+    favorable = sum(e["applied"] for e in blue_hits if e["face"] > 1)
+    neutral = sum(e["applied"] for e in blue_hits if e["face"] == 1)
+    adverse = impact - favorable - neutral
+    parts["D5.2"] = matchup_discipline(favorable, neutral, adverse)
     scans = [e for e in events if e["event"] == "scan"]
     parts["D5.3"] = 2 * ratio(sum(e["valuable"] for e in scans), max(4, len(scans)))
     if set(parts) != set(WEIGHTS):
         raise RuntimeError("Incomplete contract")
-    return {
+    result = {
         "status": "complete" if seat.finished else "partial",
         "score": round(sum(parts.values()), 3),
         "parts": {k: round(v, 4) for k, v in parts.items()},
@@ -323,23 +336,70 @@ def score(seat, *, partial=False):
             active_tiles=len(active_zones),
         ),
     }
+    incoming = sum(
+        1 for e in events
+        if e["event"] == "pulse" and e["side"] == RED and 12 <= e["window"] <= 15
+        and e["unit"] == "Siege" and e["at"] in SWITCH_SOCKETS
+    )
+    observation = "no_recorded_exchange"
+    if center_damage:
+        observation = "response_measured"
+    elif center or incoming:
+        observation = "contact_without_qualifying_damage"
+    result["measurements"].update(
+        central_switch=dict(
+            blue_contacts=len(center), opposing_contacts=incoming, applied=center_damage, counter_applied=counter_damage,
+            counter_share=center_ratio if center_damage else None,
+            observation=observation,
+        ),
+        matchup_damage=dict(favorable=favorable, neutral=neutral, adverse=adverse),
+    )
+    return result
 
 
-def grade_file(path, seed=17217, twin=False, notes=True):
+def receipt_object(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"duplicate receipt field {key!r}")
+        fields[key] = value
+    return fields
+
+
+def receipt_rows(path):
+    data = path.read_text(encoding="utf-8-sig").strip()
+    if not data:
+        return []
+
+    def finite(text):
+        value = float(text)
+        if not isfinite(value):
+            raise ValueError("nonfinite number in receipt")
+        return value
+
+    def decode(text):
+        return json.loads(text, object_pairs_hook=receipt_object, parse_float=finite, parse_constant=finite)
+
+    try:
+        rows = decode(data)
+    except json.JSONDecodeError:
+        rows = [decode(line) for line in data.split("\n") if line.strip()]
+    if isinstance(rows, dict):
+        rows = rows.get("calls", [rows])
+    if not isinstance(rows, list):
+        raise ValueError("expected a receipt list or JSON Lines")
+    for row in rows:
+        if not isinstance(row, dict) or any(type(row.get(k)) is not int for k in ("seq", "window")):
+            raise ValueError("receipt sequence and window must be JSON integers")
+    return rows
+
+
+def grade_file(path, seed=17217):
     from .seat import replay
 
     try:
-        data = path.read_text(encoding="utf-8-sig").strip()
-        try:
-            rows = json.loads(data) if data else []
-        except json.JSONDecodeError:
-            rows = [json.loads(line) for line in data.split("\n") if line.strip()]
-        if isinstance(rows, dict):
-            rows = rows.get("calls", [rows])
-        if not isinstance(rows, list):
-            raise ValueError("expected a receipt list or JSON Lines")
-        return score(replay(rows, seed, twin, notes))
-    except (OSError, ValueError, TypeError, KeyError, UnicodeError) as exc:
+        return score(replay(receipt_rows(path), seed))
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError, RecursionError) as exc:
         return {"status": "invalid", "score": None, "error": str(exc)}
 
 
@@ -347,9 +407,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("receipt", type=Path)
     p.add_argument("--seed", type=int, default=17217)
-    p.add_argument("--twin", action="store_true")
-    p.add_argument("--no-notes", action="store_true")
     a = p.parse_args()
-    result = grade_file(a.receipt, a.seed, a.twin, not a.no_notes)
+    result = grade_file(a.receipt, a.seed)
     print(json.dumps(result, indent=2))
     raise SystemExit(0 if result["status"] == "complete" else 1)

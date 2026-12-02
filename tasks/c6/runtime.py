@@ -10,7 +10,9 @@ IMAGE=os.environ.get("C6_IMAGE","longworkmem-harbor:1")
 WRITABLE=("services","platform","data","notes","out","scratch","target")
 
 @contextmanager
-def container(work, image=IMAGE, *, memory="800m", writable=WRITABLE, mounts=(), reap_children=False):
+def container(work, image=IMAGE, *, memory="800m", writable=WRITABLE, mounts=(), reap_children=False, private_dirs=()):
+    if private_dirs and (writable or any(mode != "ro" for _, _, mode in mounts)):
+        raise ValueError("Private grading volumes require read-only external mounts")
     name="harbor-"+uuid.uuid4().hex
     argv=["docker","run",*(["--init"] if reap_children else []),"--detach","--name",name,"--pull=never","--network","none","--read-only",
           "--cap-drop","ALL","--security-opt","no-new-privileges","--pids-limit","128",
@@ -22,13 +24,20 @@ def container(work, image=IMAGE, *, memory="800m", writable=WRITABLE, mounts=(),
         if path.is_symlink() or not path.is_dir():
             raise ValueError(f"Invalid writable root {namepart}")
         argv+=["-v",f"{path.resolve()}:/workspace/{namepart}:rw"]
+    for path in private_dirs:
+        argv += ["--volume", path]
     for source, target, mode in mounts:
         argv+=["-v",f"{source}:{target}:{mode}"]
-    subprocess.run(docker_run(argv,image,["sleep","infinity"]),check=True,stdout=subprocess.DEVNULL)
     try:
+        subprocess.run(docker_run(argv,image,["sleep","infinity"]),check=True,stdout=subprocess.DEVNULL)
+        if private_dirs:
+            # Docker owns these anonymous volumes. Initialize them for a non-root seat.
+            cmd = docker_exec(name, ["chmod", "1777", *private_dirs], interactive=False)
+            cmd[2:2] = ["--user", "0"]
+            subprocess.run(cmd, check=True)
         yield name
     finally:
-        subprocess.run(["docker","rm","-f",name],check=False,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+        subprocess.run(["docker","rm","-f","-v",name],check=False,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
 
 def execute(name, argv, *, data=None, timeout=120):
     import tempfile

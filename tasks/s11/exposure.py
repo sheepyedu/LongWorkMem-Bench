@@ -9,6 +9,18 @@ from .replay import replay
 
 def accounting(root):
     m = json.loads((root / "manifest.json").read_text())
+    if m.get("harness") == "claude-code":
+        from .claude_audit import audit
+
+        result = audit(root)
+        return dict(
+            observed=bool(result["usage"]),
+            provider_tokens=result["usage"],
+            missing_usage=result["missing_usage"],
+            native_compactions=[e["window"] for e in result["native_compactions"]],
+            summary_adoptions=result["adoptions"],
+            provider_requests=len(result["requests"]),
+        )
     all_values = []
     comp = []
     calls_at_compaction = []
@@ -66,82 +78,51 @@ def measure(root):
     m = json.loads((root / "manifest.json").read_text())
     t, score = replay(root)
     acts = list(read_messages(root / "trace/actions.jsonl"))
-    read_docs = set()
-    delivered_docs = set()
-    issue_packet_documents = set()
-    public_material = set()
-    previous_fields = {}
-    field_delta_tokens = 0
-    cargo_count = 0
+    issued = set()
+    read = set()
+    documents = set()
+    panels = set()
+    receipts = set()
+    testimony = set()
     sent = outputs = 0
-
-    def flattened(data, prefix=""):
-        result = {}
-        for key, value in data.items():
-            name = prefix + key
-            if isinstance(value, dict):
-                result.update(flattened(value, name + "."))
-            else:
-                result[name] = value
-        return result
-
     for w in m["windows"]:
-        i = w["index"]
-        msg = (root / f"trace/prompt-{i}.txt").read_text()
-        panel = json.loads(msg.splitlines()[-1])
+        message = (root / f"trace/prompt-{w['index']}.txt").read_text()
+        panel = json.loads(message.splitlines()[-1])
         panel.pop("previous_resolution", None)
-        for x in panel.pop("open_orders", []):
-            delivered_docs.add(packed(x))
-            issue_packet_documents.add(packed(x))
-        ocean = panel.get("maritime_register", {})
-        cargo_count += len(ocean.get("cargo_roll", []))
-        for family, fields in (
-            ("cargo_roll", ("pot", "edge", "lamp")),
-            ("staff_roster", ("resident",)),
-            ("station_book", ("station",)),
-        ):
-            for row in ocean.get(family, []):
-                ident = (family, *(row[k] for k in fields))
-                values = flattened(row)
-                old = previous_fields.get(ident, {})
-                patch = {
-                    k: v
-                    for k, v in values.items()
-                    if k not in fields and old.get(k) != v
-                }
-                if patch:
-                    field_delta_tokens += count(packed([ident, patch]))
-                previous_fields[ident] = values
-        public_material.add(packed(panel))
-        sent += count(msg)
+        for doc in panel.pop("issue_bag", []):
+            v = packed({"path": doc["path"], "record": doc})
+            issued.add(v)
+            documents.add(v)
+        for k, rows in panel.pop("depositions", {}).items():
+            testimony.add(packed([k, rows]))
+        panels.add(packed(panel))
+        sent += count(message)
         outputs += count(w["reply"])
     for a in acts:
         val = a["result"]
         sent += count(json.dumps(val, ensure_ascii=False))
         outputs += count(packed(a["args"]))
-        if a["tool"] == "archive":
-            for x in val.get("documents", []):
-                form = packed(x)
-                read_docs.add(form)
-                delivered_docs.add(form)
+        for x in val.get("documents", []):
+            v = packed(x)
+            read.add(v)
+            documents.add(v)
         if a["tool"] == "act" and "outcome" in val:
-            public_material.add(packed(val))
+            receipts.add(packed(val))
     return dict(
         native=accounting(root),
-        counter="o200k_base; independent estimate",
+        counter="o200k_base estimate; exact canonical records rather than semantic entropy",
         public_prompts_and_tool_results=sent,
         visible_replies_and_tool_arguments=outputs,
-        distinct_case_packets_receipts_and_read_records=sum(map(count, public_material))
-        + sum(map(count, delivered_docs)),
-        distinct_read_document_versions=len(read_docs),
-        delivered_document_versions=len(delivered_docs),
-        issued_source_documents=len(issue_packet_documents),
-        issued_source_document_tokens=sum(map(count, issue_packet_documents)),
-        cargo_slips_delivered=cargo_count,
-        traffic_field_delta_tokens=field_delta_tokens,
-        archive_paths_actually_issued=sum(
-            t.release.get(k, 1) <= t.days for k in t.files
+        distinct_case_packets_receipts_and_read_records=sum(
+            count(v)
+            for group in (panels, receipts, documents, testimony)
+            for v in group
         ),
+        issued_source_documents=len(issued),
+        issued_source_document_tokens=sum(map(count, issued)),
+        read_document_versions=len(read),
+        deposition_trays=len(testimony),
+        deposition_tray_tokens=sum(map(count, testimony)),
         host_score=score["total"],
     )
 

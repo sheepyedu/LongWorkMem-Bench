@@ -34,6 +34,9 @@ def build(dest, image, kind, desk=scenario):
         site = work / "project"
         if kind == "reference":
             shutil.copyfile(scenario.HERE / "reference.mjs", site / "dispatch.mjs")
+            if hasattr(desk, "paired_report"):
+                (site / "dispatch.mjs").rename(site / "physical-dispatch.mjs")
+                shutil.copyfile(desk.HERE / "reference.mjs", site / "dispatch.mjs")
             (site / "register.mjs").write_text(
                 "export default " + json.dumps([articles(d) for d in range(1, day + 1)])
             )
@@ -64,7 +67,7 @@ def build(dest, image, kind, desk=scenario):
         from ..v53 import pairs
         out = dest / "evaluation"
         out.mkdir()
-        result.update(scoring=desk.SCORING, paired=pairs.assess(dest, out), **desk.edition_hashes())
+        result.update(scoring=desk.SCORING, paired=desk.paired_report(records) if hasattr(desk, "paired_report") else pairs.assess(dest, out), **desk.edition_hashes())
     scenario.write(dest / "evaluation/score.json", result)
     return result
 
@@ -73,7 +76,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("dest", type=Path)
     ap.add_argument("kind", choices=["reference", "starter"])
-    ap.add_argument("--edition", choices=["5", "5.1", "5.2", "5.3", "5.4", "5.4.1"], default="5")
+    ap.add_argument("--edition", choices=["5", "5.1", "5.2", "5.3", "5.4", "5.4.1", "5.5"], default="5")
     a = ap.parse_args()
     image = subprocess.check_output(
         ["docker", "image", "inspect", scenario.IMAGE, "-f", "{{.Id}}"], text=True
@@ -84,7 +87,8 @@ if __name__ == "__main__":
     from ..v53 import scenario as commissioned
     from ..v54 import scenario as ordinary
     from ..v541 import scenario as handoff_desk
-    editions = {"5": scenario, "5.1": partner, "5.2": blind, "5.3": commissioned, "5.4": ordinary, "5.4.1": handoff_desk}
+    from ..v55 import scenario as archive_desk
+    editions = {"5": scenario, "5.1": partner, "5.2": blind, "5.3": commissioned, "5.4": ordinary, "5.4.1": handoff_desk, "5.5": archive_desk}
 
     print(
         build(

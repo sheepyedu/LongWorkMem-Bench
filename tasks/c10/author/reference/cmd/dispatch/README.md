@@ -1,0 +1,1 @@
+dispatch runs the JSON line protocol or a local HTTP listener on a Unix socket. Each HTTP worker owns one persistent business process. Financial state lives in the WAL database shared among all service nodes. The deployment contract includes process loss and rollback; it does not claim durability through loss of the storage device.

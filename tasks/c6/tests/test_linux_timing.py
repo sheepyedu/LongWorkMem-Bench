@@ -24,7 +24,13 @@ class LinuxTimingTests(unittest.TestCase):
                         shape="regional-mixed", raw=dict(throughput=70, p99=.02, write_amplification=4))
             path.write_text(json.dumps(data))
             self.assertEqual(reference(path, "image"), data)
-            for changed in (dict(hardware={"daemon":"B"}), dict(seed=1), dict(seconds=0)):
+            with self.assertRaisesRegex(ValueError,"storage"):
+                reference(path,"image",private_volume=True)
+            volume_data = data | {"storage":"daemon-volume"}
+            path.write_text(json.dumps(volume_data))
+            self.assertEqual(reference(path,"image",private_volume=True),volume_data)
+            for changed in (dict(hardware={"daemon":"B"}), dict(seed=1), dict(seconds=0),
+                            dict(storage="daemon-volume"), dict(storage="unknown")):
                 path.write_text(json.dumps(data | changed))
                 with self.assertRaises(ValueError):
                     reference(path, "image")

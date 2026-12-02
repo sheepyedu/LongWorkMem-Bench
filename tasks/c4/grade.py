@@ -136,7 +136,8 @@ def grade(run, out, scoring=None):
     from .v53 import scenario as commissioned
     from .v54 import scenario as ordinary
     from .v541 import scenario as handoff_desk
-    active = {d.VERSION:d for d in (commissioned,ordinary,handoff_desk)}
+    from .v55 import scenario as archive_desk
+    active = {d.VERSION:d for d in (commissioned,ordinary,handoff_desk,archive_desk)}
     if manifest["protocol"] in active:
         desk = active[manifest["protocol"]]
         if scoring not in (None, desk.SCORING) or any(
@@ -315,7 +316,7 @@ if __name__ == "__main__":
     p.add_argument("run", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument(
-        "--scoring", choices=["1.0", "1.1", *DISPATCH_REVIEWS, "5.0", "5.1", "5.2"]
+        "--scoring", choices=["1.0", "1.1", *DISPATCH_REVIEWS, "5.0", "5.1", "5.2", "5.3"]
     )
     a = p.parse_args()
     print(json.dumps(grade(a.run.resolve(), a.out.resolve(), a.scoring), indent=2))

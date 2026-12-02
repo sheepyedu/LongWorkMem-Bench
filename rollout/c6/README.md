@@ -1,6 +1,8 @@
 # C6 · HarborStore
 
-Each formal run uses ten English tickets in one Claude Code session. Host receipts retain the installed binary, deployed data and the actual work handed over at every deadline. Public scorecards contain the 44 leaf scores, the exact material and source revision, the image and the raw-journal commitments. Full provider records and working trees reside on the experiment host.
+A full HarborStore instance issues ten English tickets in one continuous agent session. Host receipts retain the installed binary, deployed data and the actual work handed over at every deadline. Public scorecards contain the 44 leaf scores, the exact material and source revision, the image and the raw-journal commitments. Full provider records and working trees reside on the experiment host.
+
+The [HarborStore 2.2 exercise archive](exercise/) includes the offline Linux x86-64 starter, all ten work orders and the local handover runner. Its release page records the checksum and server verification.
 
 | Shift | Relationship to the storage work | Frozen observation |
 |---|---|---|
@@ -55,4 +57,6 @@ The reference implementation completed the 300 MiB regional workload in 828.85 s
 - [x] Compare a fresh shift 9 from the same shift 8 state and measure the unchanged predecessor on identical probes.
 - [x] Publish the redacted trial scorecards and assess the 30–70 target.
 
-The separate within-model Claude Code / DeepSeek replication on score edition 2 has no result here. The Linux calibration and the Terra comparison use their own receipts.
+The Linux Claude Code pair ended in S8 under the newly applied six-hour budget. DeepSeek received 43/100 and local Qwen received 42/100. The report distinguishes the seven on-time handovers from the workspaces frozen when the rule took effect. Both S8 releases exhausted the engine cgroup. [Scores, trajectories audit and controls](linux-cc/)
+
+[Contract audit and corrected delivery probes](contract-review/) compares missing-output controls, legacy snapshots and daemon-side freeze receipts.

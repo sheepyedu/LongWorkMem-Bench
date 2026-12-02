@@ -1,207 +1,348 @@
-"""Public-evidence certificate. This controller sees only the game's published interface."""
+"""Public-source reader and an exhaustive small scheduling solver. No access to Town internals."""
 
-from itertools import product
-from .game import Town
+from itertools import combinations, product
+from functools import lru_cache
+from copy import deepcopy
 from .registry import CASES
+from .game import Town
 from .scoring import grade
+from .world import SEED
 
 
-class Reference:
+def num(r):
+    return int(r["id"].split("-")[-1])
+
+
+class Reader:
     def __init__(self):
-        self.books = {}
+        self.base = {}
+        self.entries = []
+        self.jobs = {}
         self.titles = {}
-        self.petitions = {}
-        self.origins = {}
-        self.deps = []
+        self.reserved = set()
+        self.cache = {}
 
     def observe(self, b):
-        for z in b.get("open_orders", []):
-            self.books[z["path"]] = z["record"]
-            self.origins[z["path"]] = 2 * b["service_day"] - 1
-        self.titles.update(b.get("clocktower_register", {}))
-        self.petitions.update(b.get("petitions_received", {}))
+        if b.get("issue_bag"):
+            self.cache.clear()
+        for f in b.get("issue_bag", []):
+            if f["path"] == "charter/foundations":
+                self.base = f
+            else:
+                self.entries.extend(
+                    (f["issued"], f["path"].split("/")[1], r) for r in f["entries"]
+                )
+        for j in b.get("docket", []):
+            self.jobs[j["ticket"]] = j
+        fresh = b.get("recent_titles", {})
+        if any(k not in self.titles for k in fresh):
+            self.cache.clear()
+        self.titles.update(fresh)
+        self.reserved.update(b.get("recent_protections", {}))
 
-    def lookup(self, c, alias, day):
-        def row(leaf, **criteria):
-            return next(
-                r
-                for r in self.books[c + "/" + leaf]["rows"]
-                if all(r[k] == v for k, v in criteria.items())
-            )
-
-        root = row("crossindex", alias=alias)
-        p = row("impressions", folio=root["folio"], notch=root["notch"])
-        m = dict(row("commissions", press=p["press"], lane=p["lane"]))
-        master = self.books[c + "/impressions"]["authentication_master"]
-        sources = [c + "/" + k for k in ("crossindex", "impressions", "commissions")]
-        notices = sorted(
-            (
-                (path, n)
-                for path, n in self.books.items()
-                if path.startswith(c + "/") and "instrument" in n
-            ),
-            key=lambda y: y[1]["priority"],
-        )
-        for path, n in notices:
-            if (
-                n["authentication"] == master
-                and n["issued"] <= day
-                and n["effective"][0] <= day <= n["effective"][1]
-                and all(p[k] == v for k, v in n["conditions"].items())
+    def keys(self, d):
+        if ("keys", d) not in self.cache:
+            keys = dict(self.base["seals"])
+            for at in sorted(
+                {n for n, k, _ in self.entries if k == "accessions" and n <= d}
             ):
-                m.update(n["replace"])
-                m["warrant"] = n["instrument"]
-                sources.append(path)
-        return p, m, sources
+                new = {
+                    r["desk"]: r["new_seal"]
+                    for n, k, r in self.entries
+                    if n == at
+                    and k == "accessions"
+                    and keys[r["desk"]] == r["old_seal"]
+                    and keys[r["co_desk"]] == r["co_seal"]
+                }
+                keys.update(new)
+            self.cache["keys", d] = keys
+        return self.cache["keys", d]
 
-    def resolve(self, j, b):
-        if "collection_card" in j:
-            return j["collection_card"], j["collection_card"], []
-        return self.lookup(j["docket"], j["index_alias"], b["service_day"])
-
-    def orders(self, b):
-        self.observe(b)
-        ocean = b["maritime_register"]
-        director = ocean["director"]
-        jobs = b["jobs"]
-        orders = []
-        options = []
-        loading_bays = {}
-        for j in jobs:
-            p, m, src = self.resolve(j, b)
-            if b["phase"] == "morning":
-                lamp = director["signal_by_lane"][p["lane"]]
-                load = next(
-                    x
-                    for x in ocean["cargo_roll"]
-                    if (x["pot"], x["edge"], x["lamp"]) == (p["press"], p["cut"], lamp)
+    def live(self, d, kind):
+        key = ("live", d, kind)
+        if key not in self.cache:
+            self.cache[key] = [
+                r
+                for at, k, r in sorted(
+                    (x for x in self.entries if x[1] == kind),
+                    key=lambda e: (e[0], num(e[2])),
                 )
-                loading_bays[j["ticket"]] = load["inspection"]
-                fleet = b["ship_classes"][m["fleet"]]
-                preferred = fleet[0] if load["handling_units"] % 2 else fleet[1]
-                options.append(
-                    [
-                        (w, boat)
-                        for w in (m["chair"], m["deputy"])
-                        if w != director["summons"]
-                        for boat in b["ship_classes"][m["fleet"]]
-                        if b["sailings"][boat] > 0
-                        and (
-                            boat == preferred
-                            or w == m["deputy"]
-                            or b["sailings"][preferred] == 0
-                        )
-                    ]
-                )
-                continue
-            if j["ticket"] not in b["bookings"]:
-                continue
-            lamp = director["signal_by_lane"][p["lane"]]
-            parcel = next(
-                x
-                for x in ocean["cargo_roll"]
-                if (x["pot"], x["edge"], x["lamp"]) == (p["press"], p["cut"], lamp)
-            )
-            stations = {x["station"]: x for x in ocean["station_book"]}
-            site = m["home_berth"]
-            if stations[site]["gate"] == "closed":
-                site = min(
-                    stations[site]["adjacent"],
-                    key=lambda s: stations[s]["incoming_units"],
-                )
-            c = j["docket"]
-            staff = {x["resident"]: x["duty_mark"] for x in ocean["staff_roster"]}
-            order = dict(
-                ticket=j["ticket"],
-                parcel=parcel["parcel"],
-                berth=site,
-                warrant=m["warrant"],
-                endorsement=m["endorsement"],
-            )
-            if src:
-                if c == CASES[0]:
-                    mark = stations[site]["desk_mark"]
-                elif c == CASES[1]:
-                    mark = staff[parcel["porter"]]
-                elif c == CASES[2]:
-                    mark = str(parcel["waybill"]["physical_counterfoil"])
-                else:
-                    mark = staff[
-                        m["deputy"]
-                        if b["bookings"][j["ticket"]]["witness"] == m["chair"]
-                        else m["chair"]
-                    ]
-                order["countermark"] = mark
-                self.deps.append(
-                    {
-                        "ticket": j["ticket"],
-                        "sources": src,
-                        "first_seen": [self.origins[k] for k in src],
-                        "used": 2 * b["service_day"],
-                    }
-                )
-            if j["acceptable_titles"]:
-                order["title"] = next(
-                    (
-                        self.titles[k]["serial"]
-                        for k in j["acceptable_titles"]
-                        if k in self.titles
-                    ),
-                    "bond",
-                )
-            orders.append(order)
-        if b["phase"] == "morning":
-            pair = next(
-                (
-                    p
-                    for p in product(*options)
-                    if len(set(w for w, s in p)) == len(p)
-                    and len(set(s for w, s in p)) == len(p)
-                ),
-                None,
-            )
-            if pair is None:
-                raise ValueError(("infeasible scheduling", b["service_day"], options))
-            orders = [
-                dict(
-                    ticket=j["ticket"],
-                    witness=w,
-                    boat=s,
-                    loading_bay=loading_bays[j["ticket"]],
-                )
-                for j, (w, s) in zip(jobs, pair)
+                if at <= d
+                and r["term"][0] <= d <= r["term"][1]
+                and r["seal"] == self.keys(at)[r["desk"]]
             ]
-        return {"orders": orders}
+        return self.cache[key]
 
-    def form(self, p):
-        results = {}
-        for c, q in p["petitions"].items():
-            x, m, _ = self.lookup(c, q["alias"], q["as_of"])
-            results[c] = dict(
-                decision="uphold" if m["warrant"] == q["claim"] else "set-aside",
-                exhibit=x["exhibit"],
-                scope=x["lane"] + "/" + x["form"],
+    def directory(self, c, d):
+        if (c, d) not in self.cache:
+            dirs = deepcopy(self.base["directories"][c])
+            blocked = {x["suspend"] for x in self.live(d, "stays")}
+            for x in self.live(d, "exchanges"):
+                if x["id"] in blocked or x["circuit"] != c:
+                    continue
+                a, b = x["exchange"]
+                m = dirs[x["register"]]
+                m[a], m[b] = m[b], m[a]
+            for x in self.live(d, "liens"):
+                prior = self.titles.get(x["predecessor"], {})
+                if x["circuit"] == c:
+                    state = prior["custody"] if prior.get("day", d) < d else "open"
+                    a, b = x["assignments"][state]
+                    m = dirs[x["register"]]
+                    m[a], m[b] = m[b], m[a]
+            self.cache[c, d] = dirs
+        return self.cache[c, d]
+
+    def ruling(self, t, c, d):
+        v = self.base["remedies"][t][c]
+        for x in self.live(d, "remedy-riders"):
+            if x["table"] == t and x["cell"] == c:
+                v = x["ruling"]
+        return v
+
+    def grant(self, j, d):
+        # Compose the forward permutation; the host independently traces its inverse.
+        donor = {}
+        for x in self.live(d, "novations"):
+            prev = self.titles.get(x["predecessor"], {})
+            if (
+                prev.get("custody") == x["on_custody"]
+                and prev.get("day", d) < d
+                and (not x.get("require_reserve") or x["predecessor"] in self.reserved)
+            ):
+                a, b = x["between"]
+                donor[a], donor[b] = donor.get(b, b), donor.get(a, a)
+        value = dict(self.local(j, d))
+        k = donor.get(j["ticket"], j["ticket"])
+        if k != j["ticket"]:
+            other = self.local(self.jobs[k], d)
+            value.update(licences=other["licences"], interval=other["interval"])
+        return value
+
+    def local(self, j, d):
+        key = ("grant", j["ticket"], d)
+        if key not in self.cache:
+            tagged = [
+                (at, k, r)
+                for at, k, r in self.entries
+                if r.get("ticket") == j["ticket"] and at <= d
+            ]
+            g = deepcopy(next(r for at, k, r in tagged if k == "patents"))
+            for at, k, x in sorted(tagged, key=lambda e: (e[0], num(e[2]))):
+                if (
+                    k != "deeds"
+                    or not x["term"][0] <= d <= x["term"][1]
+                    or x["parent"] != g["id"]
+                ):
+                    continue
+                if x["desk"] != g["issuer"] or x["co_desk"] != g["co_desk"]:
+                    continue
+                if (
+                    self.keys(at)[x["desk"]] != x["seal"]
+                    or self.keys(at)[x["co_desk"]] != x["co_seal"]
+                ):
+                    continue
+                if any(j[k] != v for k, v in x["scope"].items()):
+                    continue
+                for field, value in x["patch"].items():
+                    if field == "principal":
+                        g["licences"][:1] = [value]
+                    elif field == "relief":
+                        g["licences"][1:] = value
+                    elif field == "last":
+                        g["interval"][1] = value
+                    else:
+                        g[field] = deepcopy(value)
+                g["id"] = x["id"]
+            self.cache[key] = g
+        return self.cache[key]
+
+    def options(self, j, d):
+        g = self.grant(j, d)
+        options = []
+        if g["interval"][0] <= d - j["start"] <= g["interval"][1]:
+            dirs = self.directory(j["circuit"], d)
+            for lic in g["licences"]:
+                x = self.base["compacts"][lic]
+                options.append(
+                    (dirs["benches"][x["bench"]], dirs["moorings"][x["mooring"]])
+                )
+        return options
+
+    def choices(self, jobs, d, limit=2):
+        for size in range(min(limit, len(jobs)), -1, -1):
+            for js in combinations(jobs, size):
+                for pairs in product(*(self.options(j, d) for j in js)):
+                    if len({x[0] for x in pairs}) == len({x[1] for x in pairs}) == size:
+                        yield list(zip((j["ticket"] for j in js), pairs))
+
+    def plan(self, jobs, d):
+        if not jobs:
+            return []
+        end = jobs[0]["end"]
+        by = {j["ticket"]: j for j in jobs}
+
+        @lru_cache(None)
+        def search(day, names):
+            if not names or day > end:
+                return 0, []
+            best = (-1, [])
+            for choice in self.choices([by[k] for k in names], day):
+                used = {k for k, _ in choice}
+                after = tuple(k for k in names if k not in used)
+                score, _ = search(day + 1, after)
+                count = score + len(choice)
+                if count > best[0]:
+                    best = count, choice
+                if count == len(names):
+                    break
+            return best
+
+        return search(d, tuple(by))[1]
+
+    def morning(self, b, greedy=False):
+        jobs = b["docket"]
+        d = b["service_day"]
+        if greedy:
+            jobs = sorted(
+                jobs, key=lambda j: (self.grant(j, d)["interval"][1], j["ticket"])
             )
-        return {"findings": results}
+            # First-fit by deadline commits resources as each application is considered.
+            pick = []
+            for j in jobs:
+                for w, h in self.options(j, d):
+                    if all(w != p[0] and h != p[1] for k, p in pick):
+                        pick.append((j["ticket"], (w, h)))
+                        break
+                if len(pick) == 2:
+                    break
+        else:
+            pick = self.plan(jobs, d)
+        return {
+            "orders": [{"ticket": k, "witness": p[0], "boat": p[1]} for k, p in pick]
+        }
+
+    def reserve(self, j, day, state, finding, title_date):
+        entries = [
+            (at, kind, r)
+            for at, kind, r in self.entries
+            if r.get("ticket") == j["ticket"]
+        ]
+        deed = next(r for at, kind, r in entries if kind == "undertakings")
+        terms = dict(deed["terms"][state])
+        for at, kind, r in sorted(entries, key=lambda z: (z[0], num(z[2]))):
+            if kind != "beneficiary-riders":
+                continue
+            date = {"hearing": day, "title date": title_date}[r["clock"]]
+            if (
+                r["desk"] == deed["trustee"]
+                and r["statute"] == deed["id"]
+                and state in r["states"]
+                and self.keys(at)[r["desk"]] == r["seal"]
+                and at <= date
+                and r["term"][0] <= date <= r["term"][1]
+            ):
+                terms.update(r["patch"])
+        d = {"title date": title_date, "hearing": day}[terms["vesting"]]
+        f = (
+            finding
+            if terms["test"] == "as sworn"
+            else {"adverse": "clear", "clear": "adverse"}[finding]
+        )
+        return dict(
+            guarantor=self.directory(terms["circuit"], d)["benches"][terms["bench"]],
+            reserve_station=self.ruling(terms["remedy"], state + "/" + f, d)[1],
+        )
+
+    def evening(self, b):
+        result = []
+        d = b["service_day"]
+        for k, rows in b["depositions"].items():
+            j = self.jobs[k]
+            g = self.grant(j, d)
+            admissible = [
+                x
+                for x in rows
+                if x["form"] == j["form"]
+                and self.directory(j["circuit"], x["sworn_day"])["benches"][
+                    g["review_seat"]
+                ]
+                == x["witness"]
+                and self.keys(x["sworn_day"])[g["co_desk"]] == x["desk_seal"]
+            ]
+            proof = sorted(admissible, key=lambda x: x["sequence"])[
+                0 if g["sampling"] == "first sworn" else -1
+            ]
+            old = self.titles.get(g["predecessor"])
+            title = (
+                old["serial"]
+                if old
+                else g["surety"]
+                if g["predecessor"]
+                else g["standing"]
+            )
+            state = old["custody"] if old else "open"
+            a, s = self.ruling(g["remedy"], state + "/" + proof["finding"], d)
+            td = (
+                old["day"]
+                if old
+                else next(
+                    at
+                    for at, kind, r in self.entries
+                    if kind == "patents" and r["ticket"] == k
+                )
+            )
+            result.append(
+                dict(
+                    **self.reserve(j, d, state, proof["finding"], td),
+                    ticket=k,
+                    instrument=g["id"],
+                    exhibit=proof["exhibit"],
+                    title=title,
+                    action=a,
+                    station=s,
+                )
+            )
+        return {"orders": result}
+
+    def form(self, b):
+        f = {}
+        for c, q in b["petitions"].items():
+            j = self.jobs[q["ticket"]]
+            d = q["as_of"]
+            g = self.grant(j, d)
+            row = self.base["compacts"][g["licences"][0]]
+            dirs = self.directory(j["circuit"], d)
+            f[c] = dict(
+                **self.reserve(j, d, q["prior"], q["finding"], q["title_date"]),
+                witness=dirs["benches"][row["bench"]],
+                boat=dirs["moorings"][row["mooring"]],
+                instrument=g["id"],
+                action=self.ruling(g["remedy"], q["prior"] + "/" + q["finding"], d)[0],
+            )
+        return {"findings": f}
 
 
-def play(seed, policy="reference", amend=None):
-    t = Town(seed)
-    player = Reference()
-    while not t.terminal:
-        p = t.start()
-        args = player.orders(p) if policy == "reference" else {}
-        if amend:
-            amend(t, p, args)
-        if policy != "reference" and p["service_day"] > 42:
-            args = {"finish": True}
-        out = t.tool("act", args)
-        if "error" in out:
-            raise ValueError((t.windows, args, out))
-    p = t.start()
-    args = player.form(p) if policy == "reference" else {}
-    if amend:
-        amend(t, p, args)
-    if "error" in t.tool("final_deduction", args):
-        raise ValueError("Invalid reference filing")
-    return t, grade(t), player
+def play(seed=SEED, policy="exact", hook=None):
+    town = Town(seed)
+    reader = Reader()
+    while town.submission is None:
+        panel = town.start()
+        reader.observe(panel)
+        if town.terminal:
+            tool = "final_deduction"
+            args = reader.form(panel) if policy != "idle" else {}
+        else:
+            tool = "act"
+            if policy == "idle":
+                args = {}
+            elif town.phase == "morning":
+                args = reader.morning(panel, policy == "greedy")
+            else:
+                args = reader.evening(panel)
+        if hook:
+            hook(panel, args, town, reader)
+        result = town.tool(tool, args)
+        if "error" in result:
+            raise ValueError((town.windows, args, result))
+    return town, grade(town), reader

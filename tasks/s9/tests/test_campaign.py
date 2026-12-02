@@ -1,3 +1,4 @@
+import csv
 import json
 import unittest
 from hashlib import sha256
@@ -5,12 +6,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from tasks.protocol import S9_CONDITION, S9_MATERIAL, S9_SCORING
-from tasks.s9.audit import TOKEN_FIELDS, check_campaign, verified_openings
-from tasks.s9.calibrate import accepted_material, source_hash
+from tasks.s9.audit import check_campaign, verified_openings
+from tasks.s9.calibrate import source_hash
 from tasks.s9.campaign import COMPACT_AT, INSTRUCTIONS, MODEL, NOTE_INSTRUCTION, opening_prompt
-from tasks.s9.grade import grade_file
 from tasks.s9.public import BRIEF, TOOLS
-from tasks.s9.seat import digest
+from tasks.s9.seat import Seat, digest
 
 RELEASE = Path(__file__).resolve().parents[3] / "rollout" / "s9"
 
@@ -42,13 +42,12 @@ class OfficialCampaignTests(unittest.TestCase):
             twin=False,
             turns=turns,
         )
-        frozen = dict(settings, arm="B", notebook_practice=True, fork=None)
         current = dict(settings, condition=S9_CONDITION)
-        for good in (frozen, current):
-            self.assertEqual(check_campaign(good, [th]), catalogue)
+        self.assertEqual(check_campaign(current, [th]), catalogue)
         for bad in (
             settings,
-            dict(frozen, notebook_practice=False),
+            dict(settings, arm="B", notebook_practice=True),
+            dict(current, edition="unregistered"),
             dict(current, arm="A"),
             dict(current, notes=False),
             dict(current, fork="summary"),
@@ -87,32 +86,25 @@ class OfficialCampaignTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unmatched"):
                 verified_openings(root, dispatch)
 
-    def test_frozen_score_and_window_usage_reconcile(self):
-        record = json.loads((RELEASE / "result.json").read_text())
-        self.assertEqual(record["condition"], S9_CONDITION)
-        self.assertEqual(record["completed_campaigns"], 1)
-        journal = RELEASE / record["public_replay_file"]
-        self.assertEqual(sha256(journal.read_bytes()).hexdigest(), record["public_replay_sha256"])
-        self.assertEqual(
-            grade_file(journal),
-            dict(
-                status="complete",
-                score=record["score"],
-                parts=record["components"],
-                measurements=record["measurements"],
-            ),
-        )
-        self.assertEqual(record["score"], 52.912)
-        windows, native = record["usage_by_window"], record["native"]
-        self.assertEqual([r["window"] for r in windows], list(range(1, 25)))
-        for field in TOKEN_FIELDS:
-            self.assertEqual(sum(row[field] for row in windows), native[field])
-        for row in windows + [native]:
-            self.assertEqual(row["totalTokens"], row["inputTokens"] + row["outputTokens"])
-            self.assertLessEqual(row["cachedInputTokens"], row["inputTokens"])
-            self.assertLessEqual(row["reasoningOutputTokens"], row["outputTokens"])
-        self.assertEqual(native["totalTokens"], 10567753)
-        self.assertEqual(native["missing_usage_attempts"], [])
-        self.assertTrue(accepted_material(record["material"]))
-        self.assertTrue(accepted_material(source_hash()))
-        self.assertFalse(accepted_material("0" * 64))
+    def test_archive_matches_the_measured_material_and_all_control_vectors(self):
+        release = json.loads((RELEASE / "calibration.json").read_text())
+        archived = release["archive_verification"]
+        self.assertEqual(archived["material"], source_hash())
+        self.assertEqual(archived["controls_sha256"], release["controls_sha256"])
+        self.assertTrue(all(archived["isolation"].values()))
+        self.assertTrue(release["passed"] and release["replay_ok"])
+        seat = Seat()
+        self.assertEqual(archived["public_fingerprints"], dict(
+            brief_sha256=sha256(BRIEF.encode()).hexdigest(),
+            tools_sha256=digest(TOOLS),
+            paper_bodies_sha256=digest({p: digest(doc.body) for p, doc in seat.library.docs.items()}),
+            opening_sha256=digest(opening_prompt(1, seat.look())),
+        ))
+        with (RELEASE / "controls.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 210)
+        self.assertEqual(len({(r["seed"], r["policy"]) for r in rows}), 210)
+        for row in rows:
+            low, high = release["scores"][row["policy"]]["band"]
+            self.assertLessEqual(low, float(row["score"]))
+            self.assertLessEqual(float(row["score"]), high)

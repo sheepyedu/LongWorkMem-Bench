@@ -1,0 +1,10 @@
+# C10 · ChaosColleagues
+
+| Run | Status | Evidence |
+|---|---|---|
+| 01 · Codex / GPT-6.1 Terra | Host handover interrupted after R1. Ungraded. | [Interruption receipt](gpt61terra-codex-01-interrupted/handover-regression.json) |
+| 02 · Codex / GPT-6.1 Terra | Five releases, **86.5000/100** | [All 30 items](gpt61terra-codex-02/checkpoints.md) · [44 operations](gpt61terra-codex-02/activity.md) · [usage](gpt61terra-codex-02/usage.json) |
+
+The operator archive includes complete native exchanges, shell outputs, sealed sources and original score evidence for each attempt. The [pilot audit](../../docs/results/c10-c11/pilot-audit.md) explains the administrative repair, scoring sensitivities and final-stage ablation.
+
+The [qualification record](gpt61terra-codex-02/qualification.json) lists all pass/loss evidence hashes, per-release identities and the local archive checksums.

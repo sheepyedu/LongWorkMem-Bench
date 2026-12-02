@@ -265,13 +265,13 @@ class Peak:
 
 
 class Arena:
-    def __init__(self, runtime, images, dest, seed=17217, twin=False, notes=True):
+    def __init__(self, runtime, images, dest, seed=17217):
         self.runtime, self.images, self.dest = (
             Path(runtime).resolve(),
             Path(images).resolve(),
             Path(dest).resolve(),
         )
-        self.seed, self.twin, self.notes = seed, twin, notes
+        self.seed = seed
         self.seq = 0
         self.meters = {}
 
@@ -333,10 +333,6 @@ class Arena:
                     os.chown(path, UID["referee"], UID["referee"])
             (self.run_private / "referee-canary").write_text(secrets.token_hex(32))
             args = ["/usr/bin/python", "-m", "tasks.s9.host", "--seed", str(self.seed)]
-            if self.twin:
-                args.append("--twin")
-            if not self.notes:
-                args.append("--no-notes")
             self.host = self.launch("referee", args)
             deadline = time.monotonic() + 15
             while not (self.link / "board.sock").is_socket():
@@ -437,7 +433,15 @@ def main():
                 )["ok"],
             }
             for w in range(1, 25):
-                assert arena.call("commit_orders", dict(window=w, orders=[]))["ok"]
+                seal = arena.call("commit_orders", dict(window=w, orders=[]))
+                assert seal["ok"]
+            terminal = seal["value"]["terminal_panel"]
+            challenges["terminal_matches_public_look"] = terminal == arena.call("look", {})["value"]
+            dark = [tile for tile in terminal["board"] if tile.get("status") == "DARK"]
+            challenges["terminal_fog"] = bool(dark) and all(set(tile) == {"at", "status", "last"} for tile in dark)
+            from .audit import public_check
+            public_check(json.dumps(terminal))
+            challenges["terminal_canary_absent"] = (arena.run_private / "referee-canary").read_text() not in json.dumps(terminal)
             result = {
                 "isolation": dict(arena.inspection, **challenges),
                 "tools": [t["name"] for t in arena.catalog],

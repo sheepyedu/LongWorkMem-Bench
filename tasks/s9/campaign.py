@@ -23,6 +23,9 @@ def opening_prompt(window, panel):
         prompt += "\n" + NOTE_INSTRUCTION
     if window == 12:
         prompt += "\nAfter sealing, leave a transfer slip of at most 1,200 characters in your reply."
+    if window == 24:
+        prompt += ("\nAfter sealing, copy terminal_panel.closing_readings into a JSON object under the key "
+                   "closing_readback in your final reply. Use witnessed outcomes for additional comments.")
     return prompt
 
 

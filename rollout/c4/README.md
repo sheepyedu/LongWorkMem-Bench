@@ -1,8 +1,18 @@
-# C4 · Tideport Arcade
+# C4 · Crossport and earlier Tideport trials
+
+## Crossport 5.5
+
+DeepSeek 4.1 Flash completed the nine signed cutoffs in one native Claude Code session and earned **84.35/100**. It chose the optimal routes in both ports at R5. At R7 it sent route 1 to both ports, missing the west account's route 2. The independent replay agreed with all nine original closures. [Round-by-round handoff audit](crossport-55-cc.md) · [Score and evidence](crossport-55-deepseek.json) · [Controls and frozen reviews](crossport-55-controls.json) · [Run the current desk](../../tasks/c4/v55/)
+
+## Crossport 5.4.1
+
+Five fresh Terra/Codex programs completed all nine dated handoffs. Their median of **66.16/100** was within the registered 65–75 window, with scores from **58.06 to 68.16**. All five published the four historical balance pairs correctly at R5. On the fixed same-order test, every program kept route 2 at both ports at R5 and declined the booking at both ports at R7. The reference passed both pairs and scored 100. [Scores, handoff checks and independent replay](crossport-541.md) · [Run the 5.4.1 desk](../../tasks/c4/v541/)
 
 ## Crossport 5.3 and 5.4
 
 Five rubric-blind Terra/Codex programs on material 5.4 scored **45.90–93.59**, median **65.04**, within the registered 65–75 window. Three solved both fixed port-history decisions. Five programs on 5.3 scored a median of **38.73** and all skipped ordinary waves. The 5.4 agreements and browser check make the standing home tug explicit. [Controls and blind calibration](crossport-53.md) · [Run and reproduce](../../tasks/c4/v54/)
+
+DeepSeek 4.1 Flash on Ark and local Qwen 3.8 Flash also completed the nine shifts in native Claude Code. The trial report checks each handoff against the customer's signed settlement and includes scores, token receipts and operation indexes for both models. [Material 5.4 Claude Code trajectories](crossport-54-cc.md)
 
 ## Crossport 5.2
 
