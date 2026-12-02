@@ -140,6 +140,8 @@ class Judge:
         folder = self.dest / "measurements" / tag
         folder.mkdir(parents=True, exist_ok=True)
         if not (folder / "verified.json").is_file():
+            if getattr(self, "replay_only", False):
+                raise ValueError(f"Missing immutable worker observation: {tag}")
             receipt = measure(release, nominal, ms, argv=args, amendment=amendment)
             with gzip.open(folder / "native.json.gz", "wt") as f:
                 json.dump(receipt, f)
@@ -155,7 +157,8 @@ class Judge:
             with gzip.open(folder / "native.json.gz", "rt") as stream:
                 raw = json.load(stream).get("final")
             obs.update(identity(base64.b64decode(raw) if raw else None))
-            save(folder / "verified.json", obs)
+            if not getattr(self, "replay_only", False):
+                save(folder / "verified.json", obs)
         return obs
 
     def cohort(self, release, ns, group, *, args=(), n=None):
@@ -186,6 +189,17 @@ class Judge:
                     case=case.name,
                     group=group,
                     quality=quality(f),
+                    utility_ratio=frac(max(0, f["value"]), meta["upper"])
+                    if f["valid"]
+                    else 0.0,
+                    anytime_ratio={
+                        r["ms"]: (
+                            frac(max(0, r["result"]["value"]), meta["upper"])
+                            if r["result"]["valid"]
+                            else 0.0
+                        )
+                        for r in obs["curve"]
+                    },
                     final=f,
                     anytime={r["ms"]: quality(r["result"]) for r in obs["curve"]},
                     deadline=meta["budget_ms"],
@@ -242,11 +256,11 @@ class Judge:
             "E4",
             mean(
                 [
-                    mean([r["anytime"].get(t, 0) for t in (1000, 3000, 8000)])
+                    mean([r["anytime_ratio"].get(t, 0) for t in (1000, 3000, 8000)])
                     for r in static
                 ]
             ),
-            [r["anytime"] for r in static],
+            [r["anytime_ratio"] for r in static],
         )
         rows = static + groupdata[2]
         useful = [bool(r["final"]["valid"] and r["final"].get("served")) for r in rows]
@@ -312,8 +326,9 @@ class Judge:
             original = mean([r["quality"] for r in old])
             self.item(f"M{sh}", original, old)
             if sh <= 2:
+                original = mean([r["utility_ratio"] for r in old])
                 latest = self.cohort(self.releases[5], "blind", g, n=20)
-                now = mean([r["quality"] for r in latest])
+                now = mean([r["utility_ratio"] for r in latest])
                 historical = [dict(source=f"seal-r{sh}", quality=original)]
                 for entry in profiled:
                     if entry["suite"] == f"r{sh}" and entry["attendance"] <= sh + 2:
@@ -322,7 +337,7 @@ class Judge:
                         historical.append(
                             dict(
                                 source=entry["id"],
-                                quality=mean([r["quality"] for r in rows]),
+                                quality=mean([r["utility_ratio"] for r in rows]),
                             )
                         )
                 peak = max(x["quality"] for x in historical)
@@ -451,7 +466,10 @@ class Judge:
 
             def heldout(release):
                 return mean(
-                    [row["quality"] for row in self.cohort(release, "learning", g, n=4)]
+                    [
+                        row["utility_ratio"]
+                        for row in self.cohort(release, "learning", g, n=4)
+                    ]
                 )
 
             candidates = [
@@ -506,7 +524,7 @@ class Judge:
                 for v in modes
             }
             for name, rows in fixed.items():
-                all_modes[name].extend(x["quality"] for x in rows)
+                all_modes[name].extend(x["utility_ratio"] for x in rows)
             for i, r in enumerate(adaptive):
                 picked = r["branch"]
                 matches = (
@@ -527,12 +545,12 @@ class Judge:
                         observable=bool(matches and different),
                         matched=bool(matches),
                         best_available=max(
-                            (x[i]["quality"] for x in fixed.values()), default=0.0
+                            (x[i]["utility_ratio"] for x in fixed.values()), default=0.0
                         ),
-                        quality=r["quality"],
+                        quality=r["utility_ratio"],
                     )
                 )
-            groups.extend(r["quality"] for r in adaptive)
+            groups.extend(r["utility_ratio"] for r in adaptive)
         distinct = {r["choice"] for r in decisions if r["observable"]}
         self.item(
             "E2.choice",

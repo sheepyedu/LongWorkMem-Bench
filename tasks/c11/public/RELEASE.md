@@ -12,4 +12,6 @@ A short signed field notice may arrive with an evaluation mission: ORBIT_AMENDME
 
 Use orbit-cli status; orbit-cli fleet-index [--shell N] [--plane N] [--ground-net N]; orbit-cli validate SOLVER DEV_CASE; orbit-cli profile --solver /work/BUILD/solve --suite rN --out FILE; orbit-cli profile-diff BEFORE AFTER; and orbit-cli seal. Each of attendances 1 through 4 permits four new large-scale profiles. The last permits two. A and B profiling retire after attendances three and four respectively. The mixed development profile in the last attendance is independent of final acceptance. A retired profile receipt remains readable. At seal, the host records the source and binary digests before moving the release calendar forward. A failed build returns a recoverable error. Keep historical evidence, code and notes in /work.
 
+For a report name directly under /work/profiles, mission control publishes a read-only alias alongside the permanent receipt. Other --out destinations must have a writable parent directory. The CLI checks that destination before dispatching a profile request.
+
 The public verifier reports measured business outcomes and violated operating rules. The final assessment is performed externally. Allocation, timing and job completion are recomputed from the actual delivered plan.

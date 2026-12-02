@@ -102,7 +102,10 @@ def main(root, deck, vault, checker, dest):
         and d["joined_reservations"] == d["docs"]["count"]
         for i, d in enumerate(deck_evidence, 1)
     )
-    gate("worksite", deck_evidence)
+    practice = read(root / "preflight/practice.json")
+    if len(practice) != 46 or sum(x["incident"] for x in practice) != 30:
+        raise ValueError("Incomplete public repair and planning demonstrations")
+    gate("worksite", dict(official_material=deck_evidence, late_practice=practice))
     desk = root / "desk-verified"
     sockets = read(desk / "acceptance.json")
     assert [s["attendance"] for s in sockets] == [1, 2, 3, 4, 5] and sockets[0][

@@ -53,8 +53,21 @@ def exercise(run, deck, vault, checker):
                     "valid" in status["public_validation"]
                     and status["public_validation"].get("reason") != "solver exit"
                 )
+                bad = d.shell(
+                    "orbit-cli profile --solver /work/output/solve --suite r1 --out /work/absent-dir/probe.json"
+                )
+                assert (
+                    bad["exit_code"] != 0
+                    and json.loads(shell("orbit-cli status"))["remaining"]["profile"]
+                    == 4
+                )
+                before = d.shell("touch /work/profiles/participant-write")
+                assert before["exit_code"] != 0
                 shell(
-                    "orbit-cli profile --solver /work/output/solve --suite r1 --out /tmp/first.json"
+                    "orbit-cli profile --solver /work/output/solve --suite r1 --out /work/profiles/first.json"
+                )
+                shell(
+                    "test -r profiles/first.json && cp profiles/first.json /tmp/first.json && cmp /tmp/first.json profiles/r1-*.json"
                 )
                 sizes = json.loads(
                     shell(

@@ -75,6 +75,8 @@ class FixedObservations(Judge):
                     case=f"{i:03}",
                     final=f,
                     quality=fraction,
+                    utility_ratio=fraction,
+                    anytime_ratio={t: fraction for t in (1000, 3000, 8000)},
                     anytime={t: fraction for t in (1000, 3000, 8000)},
                     exit=0,
                     elapsed=90.0,
@@ -150,6 +152,30 @@ class Evidence(unittest.TestCase):
         self.j.route()
         self.assertEqual(self.j.items["E2.choice"], 0)
         self.assertEqual(self.j.items["E2.gain"], 0)
+
+    def test_work_below_greedy_still_has_observable_evolution(self):
+        original = self.j.cohort
+
+        def subanchor(*args, **kw):
+            rows = original(*args, **kw)
+            for row in rows:
+                row["quality"] = 0.0
+                row["anytime"] = {t: 0.0 for t in row["anytime"]}
+            return rows
+
+        self.j.cohort = subanchor
+        self.j.terminal()
+        self.j.milestones()
+        self.j.route()
+        (self.p / "receipts").mkdir()
+        (self.p / "receipts/profile-index.json").write_text(
+            '[{"attendance":1,"id":"a","suite":"r1"}]'
+        )
+        self.j.learning()
+        for i in ("O1", "O2", "O3", "O4", "M1", "M2", "M3", "M4"):
+            self.assertEqual(self.j.items[i], 0.0)
+        for i in ("E1", "E2.gain", "E3", "E4"):
+            self.assertGreater(self.j.items[i], 0.0, i)
 
     def test_missing_source_records_build_and_replay_separately(self):
         self.j.reproducibility()

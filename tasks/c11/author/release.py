@@ -58,15 +58,10 @@ def training_case(astro, stage, k):
         )
         for r in m.job
     ]
-    if stage >= 4:
-        # A public repair drill uses published executed work and a feasible vacant
-        # schedule. Formal incidents always carry a real predecessor dispatch.
-        m.incident = m.horizon // 3
-        m.cloudy = [
-            (i,)
-            for i, a in enumerate(m.arcs)
-            if a[0] == 0 and a[3] >= m.incident and i % 7 < 2 and m.sat[a[1]][1] != 2
-        ]
+    if stage == 4 or (stage == 5 and k % 4 == 0):
+        from .practice import handover
+
+        handover(m, k)
     return m
 
 

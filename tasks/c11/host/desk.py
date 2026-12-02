@@ -433,6 +433,16 @@ class Desk:
         path = Path(args.get("solver", ""))
         if not path.is_relative_to("/work") or ".." in path.parts:
             raise ProtocolError("Use your built executable under /work.")
+        alias = args.get("publish_as")
+        if alias is not None:
+            if (
+                not isinstance(alias, str)
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,110}\.json", alias)
+                or re.fullmatch(r"r[1-5]-[0-9a-f]{32}\.json", alias)
+            ):
+                raise ProtocolError(
+                    "Choose an ordinary .json report name in /work/profiles; canonical receipt names are reserved."
+                )
         query = self.ledger.claim(ident, self.stage, action, args)
         if not query["dispatch"]:
             if query["response"] is not None:
@@ -466,22 +476,32 @@ class Desk:
             )
             raise
         clean_public(data)
-        self.ledger.finish(ident, data)
+        name = f"r{self.stage}-{ident}.json"
+        publish = 'set -eu; p="/published/$1"; cat > "$p.tmp"; chmod 0444 "$p.tmp"; mv "$p.tmp" "$p"; if test -n "$2"; then ln "$p" "/published/.$1.alias"; mv -f "/published/.$1.alias" "/published/$2"; fi'
+        try:
+            docker(
+                "exec",
+                "-i",
+                self.host,
+                "sh",
+                "-c",
+                publish,
+                "publish",
+                name,
+                alias or "",
+                input=(json.dumps(data, separators=(",", ":")) + "\n").encode(),
+            )
+        except subprocess.CalledProcessError:
+            self.ledger.finish(
+                ident,
+                dict(profile_status="infrastructure failure"),
+                infrastructure=True,
+            )
+            raise
         rec = dict(attendance=self.stage, suite=args["suite"], id=ident)
         self.history.append(rec)
         store(self.root / "receipts/profile-index.json", self.history)
-        name = f"r{self.stage}-{ident}.json"
-        docker(
-            "exec",
-            "-i",
-            self.host,
-            "sh",
-            "-c",
-            'cat > "/published/$1" && chmod 0444 "/published/$1"',
-            "store",
-            name,
-            input=json.dumps(data, separators=(",", ":")).encode(),
-        )
+        self.ledger.finish(ident, data)
         return data
 
     def available(self):

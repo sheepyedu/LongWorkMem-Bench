@@ -34,6 +34,12 @@ def compile_sources(root):
     if not deck.exists():
         release.author_deck(HERE / "assets", deck)
     check_deck.check(deck, HERE / "assets", root / "preflight")
+    command(
+        "tasks.c11.author.check_practice",
+        deck,
+        root / "verify",
+        root / "preflight/practice.json",
+    )
     for old, new in (("r5-policy.tsv", "policy.tsv"), ("catalog.tsv", "catalog.tsv")):
         shutil.copy2(root / "preflight" / old, root / new)
     linux = root / "linux-reference"

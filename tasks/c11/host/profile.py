@@ -32,6 +32,10 @@ CLASSES = (
 
 
 def family(reason):
+    if reason == "qualification_reservation":
+        return "vehicle_availability"
+    if reason == "station_maintenance":
+        return "site_availability"
     for tag, keys in (
         ("attitude", ("slew", "overlap", "instrument")),
         ("energy", ("soc",)),
@@ -47,17 +51,26 @@ def family(reason):
     return "format"
 
 
+def dispatch_rows(plan):
+    """The physical protocol is whitespace-delimited, including the header."""
+    if not plan:
+        return []
+    tokens = iter(plan.split())
+    if next(tokens, None) != b"PLAN2":
+        raise ValueError("Expected a verified plan")
+    n = int(next(tokens))
+    rows = []
+    for _ in range(n):
+        arc = int(next(tokens))
+        lots = int(next(tokens))
+        rows.append((arc, lots, *(int(next(tokens)) for _ in range(2 * lots))))
+    if next(tokens, None) is not None:
+        raise ValueError("Extra plan fields")
+    return rows
+
+
 def table(m, plan_bytes):
-    issued = set()
-    if plan_bytes:
-        lines = plan_bytes.decode(errors="replace").splitlines()
-        for l in lines[1:]:
-            try:
-                i = int(l.split()[0])
-            except (ValueError, IndexError):
-                continue
-            if 0 <= i < len(m.arcs):
-                issued.add(i)
+    issued = {op[0] for op in dispatch_rows(plan_bytes)}
     rows = [[[0] * 11 for _ in range(12)] for _ in range(4)]
     for i, a in enumerate(m.arcs):
         v = rows[m.fleet[a[1]][1] - 1][min(11, a[3] * 12 // m.horizon)]
@@ -86,7 +99,7 @@ def alternative_checks(checker, actual, plan, bucket):
         r = Path(td)
         mission = r / "mission"
         mission.write_bytes(p)
-        lines = plan.decode(errors="replace").splitlines()[1:]
+        lines = [" ".join(map(str, row)) for row in dispatch_rows(plan)]
         for n in range(8):
             alt = list(lines)
             if alt and n < 4:
@@ -130,6 +143,7 @@ def build(release, vault, suite, checker, destination, *, evaluate=measure):
     group = "ABCDE"[suite - 1]
     featurebins = defaultdict(list)
     rejected = Counter()
+    primary = Counter()
     rows = []
     stacks = Counter()
     for i in range(20):
@@ -177,6 +191,7 @@ def build(release, vault, suite, checker, destination, *, evaluate=measure):
                 )
             )
         if not out["valid"]:
+            primary[family(out.get("reason", "format"))] += 1
             rejected[family(out.get("reason", "format"))] += 1
         probe, mutations = alternative_checks(checker, case / "physical.gz", data, i)
         rejected.update(probe)
@@ -235,7 +250,17 @@ def build(release, vault, suite, checker, destination, *, evaluate=measure):
         ],
         cases=rows,
         buckets=buckets,
-        refusals={k: rejected[k] for k in (*CLASSES, "format", "accepted")},
+        refusals={
+            k: rejected[k]
+            for k in (
+                *CLASSES,
+                "vehicle_availability",
+                "site_availability",
+                "format",
+                "accepted",
+            )
+        },
+        primary_refusals=dict(primary),
         hotspots=[
             dict(symbol=";".join(s), samples=n) for s, n in stacks.most_common(45)
         ],
