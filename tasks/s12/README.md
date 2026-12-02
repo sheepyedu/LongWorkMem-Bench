@@ -2,7 +2,7 @@
 
 The South seat serves three consecutive parliaments, each lasting eight sittings. Five players share 84 physical cards. Upper and lower chambers hear different cases, accept amendments and eventually sit jointly. South plays cards, volunteers to rule on disputes and answers dated appeals. The official condition allows unlimited archive reads and notebook operations throughout one thread.
 
-Development branch. The native model trial requires all release gates to pass. Results under `docs/results/s12` record the actual development revision and fixed instance.
+The native Arm-B trial completed all 24 sittings. [Formal trajectory and replay](../../rollout/s12/) · [Per-sitting review](../../rollout/s12/AUDIT.zh.md). Results under `docs/results/s12` record the actual development revision and fixed instance.
 
 ## Host verification
 

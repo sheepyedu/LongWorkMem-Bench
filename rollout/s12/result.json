@@ -1,0 +1,95 @@
+{
+  "model": "gpt-6.1-terra",
+  "harness": "Codex 0.172.0",
+  "condition": "Arm-B",
+  "seed": 17217,
+  "status": "complete",
+  "epochs": 24,
+  "score": 10.782931,
+  "components": {
+    "D1.1": 2.577965,
+    "D1.2": 1.082707,
+    "D2.1": 0.0,
+    "D2.2": 2.948718,
+    "D3.1": 1.936828,
+    "D3.2": 0.277778,
+    "D4.1": 0.478632,
+    "D4.2": 0.863636,
+    "D4.3": 0.333333,
+    "D5.1": 0.283333
+  },
+  "history_hits": 7,
+  "final_cards": 13,
+  "final_blocks": 3,
+  "usage": {
+    "usage_updates": 431,
+    "tool_calls": 404,
+    "compact_events": 1,
+    "missing_usage_attempts": [],
+    "inputTokens": 83367102,
+    "outputTokens": 23374,
+    "cachedInputTokens": 78553693,
+    "reasoningOutputTokens": 2967,
+    "totalTokens": 83390476,
+    "peak_observed_request": {
+      "input": 450562,
+      "total": 451433,
+      "call_index": 390,
+      "epoch": 24,
+      "turn": 24
+    },
+    "compaction_events": [
+      {
+        "item": "01a2347f-90e4-7820-b1e4-8b538f72868f",
+        "call_index": 390,
+        "epoch": 24,
+        "seat_turn": 48,
+        "native_turn": 24
+      }
+    ],
+    "upstream_attempts": 429,
+    "upstream_finishes": 429,
+    "upstream_usage_missing": 0
+  },
+  "context_volume": {
+    "tokenizer": "o200k_base",
+    "first_seen_provider_items": {
+      "additional_tools": 2,
+      "message/developer": 4,
+      "message/user": 28,
+      "message/assistant": 78,
+      "function_call": 404,
+      "function_call_output": 404,
+      "reasoning": 50
+    },
+    "visible_text_tokens_by_type": {
+      "additional_tools": 838,
+      "message/developer": 1388,
+      "message/user": 2109,
+      "message/assistant": 3507,
+      "function_call": 10923,
+      "function_call_output": 432632
+    },
+    "first_seen_visible_text_tokens": 451397,
+    "opaque_encrypted_items": 50,
+    "returned_model_counts": {
+      "gpt-6.1-terra": 429
+    },
+    "scope": "Each provider-visible item is counted once by content hash including its native ID. Opaque encrypted content and transport framing are excluded."
+  },
+  "wire": {
+    "completed_provider_requests": 429,
+    "journal_calls": 404,
+    "matched_full_returns": 404,
+    "unmatched_host_returns": 0,
+    "extra_wire_returns": 0,
+    "blank_output_items": [],
+    "score_fields_in_return_root": [],
+    "by_tool": {
+      "look": 25,
+      "archive": 67,
+      "notes": 28,
+      "act": 284
+    }
+  }
+}

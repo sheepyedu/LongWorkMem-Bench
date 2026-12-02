@@ -1,9 +1,26 @@
-# S12 native Arm-B rollout
+# S12 · The Nameless Law
 
-The first formal startup used Codex CLI 0.172.0, the gpt-6.1-terra model, the default 500,000-token window and the native compaction setting. The upstream returned HTTP 401 with API_KEY_DISABLED at E01. Each of the six requests has its own request ID. The last records close the one native turn with failed status. The designated H20 GPT service also returned this error on its model catalogue endpoint.
+**GPT-6.1 Terra scored 10.782931/100** in one continuous Codex 0.172.0 Arm-B session, on seed 17217. All 24 sittings closed. Host replay reproduced every one of the 404 game calls and all ten score components. All 404 full returns were found in successful provider requests. Historical appeals were correct on 7 of 18 cases.
 
-The review covered all 16 native turn records, the thread registration, all 18 upstream attempt/header/end records, all six provider-request descriptions, all five distinct provider input items and the empty host tool journal. The four declared functions were look, archive, notes and act. Codex also reported using its bundled bubblewrap. The native client ran in its certified container.
+| Usage | Observed |
+|---|---:|
+| Completed provider requests | 429 |
+| Input (including cached) | 83,367,102 |
+| Cached input | 78,553,693 |
+| Output | 23,374 |
+| Total | 83,390,476 |
+| Peak input for one request | 450,562 |
+| Native compactions | 1, in E24 |
+| First-seen visible text estimate, o200k_base | 451,397 |
 
-No model response, scoring event or note write occurred. No native compaction event was observed. Provider usage and peak context were unavailable. There is no model grade or basis for a behavioural, hallucination or note-overwrite finding. The expected score range and context-volume targets remain unmeasured. The interrupted run and every request ID are preserved.
+[Full public trajectory](terra-arm-b.tar.gz) · [Score, token and receipt evidence](result.json) · [Per-sitting audit](AUDIT.zh.md) · [Environment and objective-score checks](../../docs/results/s12/PANEL-AUDIT.zh.md)
 
-[Attempt ledger and raw trace checksums](authentication-interruption.json) · [Release gates and control scores](../../docs/results/s12/)
+From the repository root:
+
+```sh
+python -m rollout.s12.replay_public rollout/s12/terra-arm-b.tar.gz
+```
+
+## Earlier interrupted startup
+
+The first startup stopped at E01 with six HTTP 401 responses before any model output or score. Its original evidence is retained separately. [Attempt ledger](authentication-interruption.json) · [Startup events](startup-events.jsonl)

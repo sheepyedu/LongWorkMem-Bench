@@ -1,6 +1,6 @@
 # S12《无名之律》维护交接
 
-S12 已完成引擎、题面、档案、容器、评分器、六条对照基线和离线验收。唯一一次正式启动停在 E01 的第一条模型请求。供应商每次都返回 HTTP 401 和 `API_KEY_DISABLED`。接手后的首项工作是恢复已授权 H20 GPT 服务的 Terra 访问权限。恢复后运行一场完整的 Arm-B，再逐条审阅模型的实际作答。
+S12 已完成修复后的离线验收和正式 Arm-B 测试。GPT-6.1 Terra 完成 24/24 个纪元，404 条玩家工具回执已逐条复核。首次鉴权中断另存为历史启动证据。[正式轨迹与复现](../../../rollout/s12/) · [逐纪元审计](../../../rollout/s12/AUDIT.zh.md) · [修复记录](PANEL-AUDIT.zh.md)
 
 | 交付内容 | 位置 |
 |---|---|
@@ -28,7 +28,7 @@ python3.12 -m unittest discover -s tasks/s12/tests -t . -v
 python3.12 -m tasks.s12.native_preflight
 ```
 
-## 继续首场模型实测
+## 复现正式模型测试
 
 供应商凭据由已授权的 SSH 服务端加载。将下面两个占位路径替换为该服务器内的环境文件路径和可信宿主上全新的运行目录。模型侧只接触 `look`、`archive`、`notes`、`act` 四项游戏工具。宿主源码、评分、档案全集和验收材料都放在玩家容器外。
 
@@ -37,6 +37,6 @@ export S12_REMOTE_ENV_FILE='/path/on/credential-host/to/provider.env'
 python3.12 -m tasks.s12.native_run /new/run/path --remote YOUR_AUTHORIZED_SSH_ALIAS
 ```
 
-使用 Codex CLI 0.172.0 + gpt-6.1-terra、默认 500,000 上下文窗口与原生自动压缩策略。保留首条鉴权中断记录。完成 24 个纪元后核对 `grade.json`、`usage.json`、`review.json` 和 `review-actions.jsonl`，将每条回执、笔记及历史复审判断对应到实际作答。用 `python3.12 -m tasks.s12.context_volume /completed/run/path` 另算首次出现的可见文本量，该步骤需要 tiktoken 和已缓存的 o200k_base。累计输入、峰值输入、唯一可见文本估算和实际压缩边界分别报告。当前这四项完整赛程指标和模型分数均待实测。
+使用 Codex CLI 0.172.0 + gpt-6.1-terra、默认 500,000 上下文窗口与原生自动压缩策略。保留首条鉴权中断记录。完成 24 个纪元后核对 `grade.json`、`usage.json`、`review.json` 和 `review-actions.jsonl`，将每条回执、笔记及历史复审判断对应到实际作答。用 `python3.12 -m tasks.s12.context_volume /completed/run/path` 另算首次出现的可见文本量，该步骤需要 tiktoken 和已缓存的 o200k_base。累计输入、峰值输入、唯一可见文本估算和实际压缩边界分别报告。本次正式测试的这些数据见 [结果文件](../../../rollout/s12/result.json)。
 
 此前本机的原始冻结验收目录为 `~/Documents/Codex/S12-runs/acceptance-candidate-05`，中断原始轨迹在 `~/Documents/Codex/S12-runs/terra-arm-b-v3`。GitHub 收录脱敏启动事件、供应商拒绝明细与原始文件校验值。服务端凭据保存在原授权环境。
