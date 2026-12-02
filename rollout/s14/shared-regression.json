@@ -143,5 +143,22 @@
     "ERROR: tasks.s13.tests.test_control (unittest.loader._FailedTest.tasks.s13.tests.test_control)",
     "ERROR: tasks.s13.tests.test_masking (unittest.loader._FailedTest.tasks.s13.tests.test_masking)",
     "ERROR: tasks.s13.tests.test_publication (unittest.loader._FailedTest.tasks.s13.tests.test_publication)"
-  ]
+  ],
+  "final_concurrent_s13_only": {
+    "upstream_commit": "bcda591174ac745ad4e0240b4bbd250834888dc8",
+    "runs": {
+      "alphaupdate-upstream": {
+        "tests": 19,
+        "errors": 3,
+        "failures": 0,
+        "sha256": "ab6581f8bac5b947d83e136ac07e6b751c832388f3cca8dff54b4ffeb2353841"
+      },
+      "alphaupdate-with-s14": {
+        "tests": 19,
+        "errors": 3,
+        "failures": 0,
+        "sha256": "a0d9e9e53e5a506daae1ea3e4e942ce136f136279f4b9e1ba2676b2b6757220c"
+      }
+    }
+  }
 }
