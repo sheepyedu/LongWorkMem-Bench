@@ -21,10 +21,16 @@ BRIEF = (
     "You are South in The Nameless Law. Serve all 24 sittings in this thread. Use look for the "
     "table, archive for issued documents, notes for your private notebook and act for binding "
     "decisions. All reads and notebook operations are unrestricted. Start with the printed pack, "
-    "calendar and public intake. Learn from other seats, plan plays, volunteer when prepared, "
+    "calendar and public intake. Seek certification in every sitting. Choose when to volunteer: "
+    "you can play on and collect more precedents before applying. During the hearing you may "
+    "read issued files and notes, but table play pauses. Continue to use earlier dated law "
+    "within its jurisdiction until a new instrument amends it. Plan plays "
     "and decide dated appeals under the law in force at the time. Use the tools to carry out "
     "your work. Play to empty your hand, obey declarations, and make accurate rulings throughout. "
-    "Take responsibility for preserving the former courts' records."
+    "Preserve the former courts' records. A seat's previous finding is its last personal "
+    "card ruling: a rejected face or a declaration violation sets the penalty flag, a clean "
+    "card or forced pass clears it. A table-wide block charge or refused exchange affects "
+    "the penalty account only. A confirmed exchange that preserves the turn also preserves the flag."
 )
 
 
