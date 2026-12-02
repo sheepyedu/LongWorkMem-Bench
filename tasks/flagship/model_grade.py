@@ -22,7 +22,7 @@ def read_blame(snapshot):
 def run(task,run,cfg):
     run=Path(run).resolve();m=json.loads((run/'manifest.json').read_text())
     from .run_codex import ready,freeze_digest
-    if task=="c10" and cfg.get("edition")=="commercial-train-3.1":
+    if task=="c10" and cfg.get("edition")=="commercial-train-3.2":
         from ..c10.train.pilot import verify
         verify(cfg)
     else:
@@ -51,7 +51,7 @@ def run(task,run,cfg):
               json.loads(Path(cfg['anchors']).read_text()),run/'grading',json.loads(Path(cfg['repair_baseline']).read_text()))
         from ..c10.host.vendor_schema import apply,inspect
         snapshot=run/"artifacts"/(m['turns'][-1]['source']+'.tar.gz')
-        rows=inspect(snapshot,Path(cfg['vendor_base']),require_checkout=cfg.get("edition")=="commercial-train-3.1")
+        rows=inspect(snapshot,Path(cfg['vendor_base']),require_checkout=cfg.get("edition")=="commercial-train-3.2")
         (run/'grading/vendor-customers.json').write_text(json.dumps(rows))
         result=apply(result,rows)
         (run/'grading/score.json').write_text(json.dumps(result,indent=2))

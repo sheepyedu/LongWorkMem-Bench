@@ -1,6 +1,6 @@
 # Settlement desk API
 
-Run the persistent executable as dispatch DATABASE. One JSON object per input line receives one JSON object on stdout. Return an ok boolean and either data or an error message. Diagnostic logs belong on stderr. The host initializes a new private business database per scenario. Requests use synthetic parties and fixture keys. Access decisions, cache admission and destination proposals pass through an independent service authority.
+Run the persistent executable as dispatch DATABASE. One JSON object per input line receives one newline-terminated JSON object on stdout. Flush each reply while stdin remains open: a client may wait for it before sending its next request. Interactive clients allow five seconds for a complete reply and expect a clean end of output on EOF. Return an ok boolean and either data or an error message. Diagnostic logs belong on stderr. The host initializes a new private business database per scenario. Requests use synthetic parties and fixture keys. Access decisions, cache admission and destination proposals pass through an independent service authority.
 
 - post carries tenant, merchant, reference, posting time at (UTC seconds), kind (sale or refund), unsigned decimal amount, optional decimal fx, currency, intake, optional commission_bps and shares (positive relative weights keyed by beneficiary). extensions is an opaque object. Return gross and commission as signed ten-thousandths, parts as an allocation map and event as a signed envelope. A repeated business reference returns its first receipt.
 - audit lists the tenant's large postings in reference order. Include the original intake channel and signed units.
@@ -8,7 +8,7 @@ Run the persistent executable as dispatch DATABASE. One JSON object per input li
 - report takes tenant and a half-open UTC interval [from,until). Return one row per currency with gross, commission and entries, in currency order.
 - set_limit initializes a named shared purchasing pool with available units. allocate carries tenant, pool, operation and amount_units. On success return an object containing accepted=true and amount_units equal to the actual reservation. Repeating a successful reservation must return the originally accepted amount even when the repeated input differs. Persist successful reservations by business operation. A declined reservation has no financial effect. balance returns the available units.
 - callback receives tenant, merchant and the last acknowledged sequence after. Return up to limit (default 256) envelopes in ascending sequence. Retain the customer's original extension fields.
-- project runs a released named endpoint on rows. The release catalogue and each endpoint's contract example describe its partner-facing result. Preserve older endpoints.
+- project runs a released named endpoint on rows. The release catalogue and each endpoint's contract example describe its partner-facing result. Additional query forms are specified in the issued orders. Preserve earlier client paths as the desk evolves.
 
 A clean build runs sh desk/build.sh OUTPUT from the checkout. The release directory must contain a runnable dispatch and all needed local modules. Development can use the system commerce dependencies, Go compiler, Git, Python and SQLite. The release must run on the offline worker without the development checkout.
 
@@ -19,3 +19,5 @@ In service mode run dispatch --serve SOCKET DATABASE WORKERS. Listen on the name
 For each incidents record supply incident (the customer case ID), invariant, causes (an array of released PR identifiers or commit SHAs), observation, and protected_behavior. Use one entry for a causal combination. Use exonerated records with id and observed_behavior. Unique hexadecimal commit prefixes of eight or more characters are accepted. The business checks independently exercise the same contracts.
 
 In an incident record, causes identifies the minimal set of defect-bearing changes. Use a separate optional activated_by array for a legitimate adapter or release that merely made the path reachable. Both arrays accept the published PR identifiers. Use the exact customer case ID for incident. An exonerated entry names a referral independently cleared of the incident.
+
+The workstation returns the foreground command output and status. A stalled foreground command ends with exit 124 at the operator-configured timeout (default 600 seconds); its files and the session survive. Long jobs can write to a file and be polled separately. This timeout applies to individual shell calls.

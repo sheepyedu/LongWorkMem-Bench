@@ -1,4 +1,4 @@
-"""Apply the frozen C10 v3.1 business observers to verified native Claude handovers."""
+"""Apply the frozen C10 v3.2 business observers to verified native Claude handovers."""
 import json
 from pathlib import Path
 import os
@@ -20,27 +20,15 @@ def grade(config,run):
     audit(run)
     if (run/'grading').exists():raise FileExistsError('grade already published')
     out=run/'observer-work';out.mkdir(exist_ok=True)
-    rel=[];det=[];corrections=[]
+    rel=[];det=[]
     for t in m['turns']:
         s=t['stage'];source=run/'artifacts'/(t['source']+'.tar.gz')
         if not t['binary']:
-            log=run/f"releases/r{s}.build.log"
-            if log.exists() and 'no space left on device' in log.read_text(errors='replace'):
-                try:
-                    first=run/'restored-releases'/f'r{s}'
-                    digest=rebuild(m['image'],source,first,'c10')
-                    other=rebuild(m['image'],source,run/'rebuild'/f'r{s}','c10')
-                except SubmissionError as exc:
-                    raise RuntimeError("technical build recovery requires investigation") from exc
-                if digest!=other:raise RuntimeError("technical recovery was not reproducible")
-                rel.append(first);det.append(digest==other)
-                corrections.append(dict(stage=s,source=t['source'],original_binary=None,binary=digest,rebuilt=other,reason='ENOSPC on original Docker host'))
-            else:rel.append(None);det.append(False)
+            rel.append(None);det.append(False)
             continue
         rel.append(run/f'releases/r{s}')
         try:det.append(rebuild(m['image'],source,run/f'rebuild/r{s}','c10')==t['binary'])
         except SubmissionError:det.append(False)
-    (out/'technical-recovery.json').write_text(json.dumps(corrections,indent=2))
     material=Path(c['clearing']['materials']);doc=read_blame(source)
     legacy=evaluate(rel,det,doc,identities(material),Path(c['driver']),Path(c['legacy']),read(c['anchors']),out,read(c['repair_baseline']))
     schema=inspect(source,Path(c['vendor_base']),require_checkout=True)

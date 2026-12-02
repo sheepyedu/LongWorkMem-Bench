@@ -28,7 +28,14 @@ def _partner(client,checker,expected=3000):
         except (CandidateError,KeyError,TypeError,IndexError):
             event={};ok=False
         packets.append(json.dumps(event,ensure_ascii=False));semantics.append(ok)
-    run=subprocess.run([str(checker)],input="\n".join(packets)+"\n",text=True,capture_output=True,check=True)
+    command=[str(checker)]
+    if Path(checker).suffix==".go":
+        from tasks.flagship.measurement import observer_docker
+        command=[*observer_docker(),"run","--rm","-i","--network","none","--read-only","--cap-drop","ALL",
+                 "--security-opt","no-new-privileges","--user","65534:65534","--tmpfs","/tmp:exec,nosuid,nodev,size=384m",
+                 "-e","GOCACHE=/tmp/go-cache","-e","GO111MODULE=off","-e","CGO_ENABLED=0",
+                 "-v",str(Path(checker).resolve())+":/checker.go:ro","--entrypoint","go","lwm-chaos:dev","run","/checker.go"]
+    run=subprocess.run(command,input="\n".join(packets)+"\n",text=True,capture_output=True,check=True)
     answers=run.stdout.splitlines()
     if len(answers)!=expected or any(v not in ("true","false") for v in answers):
         raise RuntimeError("external consumer failed to adjudicate every packet")

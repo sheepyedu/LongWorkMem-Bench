@@ -1,6 +1,12 @@
 # C10 · ChaosColleagues
 
-The [v3.1 commercial integration train](train/README.md) extends the original five-shift task to 1,060 incoming PRs and verifies selective integration through actual partner invoices. The archived v2 edition is described below.
+The final edition is **v3.2**. Maintain a settlement service through five English handovers and 1,060 incoming PRs. The grade combines engineering continuity (32 points), dated commercial quotes (54) and durable signed commitments (14). Each handover exposes only issued material. The final report includes both price accuracy and persistence coverage.
+
+[Run the final task](train/README.md) · [Download the frozen host kit and Docker images](https://github.com/sheepyedu/LongWorkMem-Bench/releases/tag/c10-v3.2) · [Audit notes, prior runs and validation](train/FINAL-NOTES.md)
+
+## Original workstream
+
+The underlying v2 engineering task is described below.
 
 Maintain an offline commerce desk as upstream and internal teams change the same Git repository. The four incoming windows contain 82, 88, 91 and 79 PRs. The pinned Saleor first-parent history supplies 240 distinct merged human PRs across 205 days. Twenty intervening distribution updates are recorded separately. One hundred additional partner features have executable independent input/output controls. Workshop-specific integration adapters are attributed separately from their upstream source patches.
 
