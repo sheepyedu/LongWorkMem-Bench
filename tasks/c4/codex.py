@@ -12,32 +12,24 @@ from tasks.c1.runstate import freeze
 from tasks.codex_client import Client
 from tasks.codex_trace import native_usage, recorded_turn
 from tasks.w1.office import shell
-from .checkpoint import retain
 from .codex_provider import restricted_endpoint
 from .grade import fingerprint, grade
 from .run import CONTEXT, TOOLS
 from .v5 import replay as port_replay
 from .v53 import handover as blind_handover
-from .v53 import scenario as commissioned
-from .v54 import scenario as ordinary
-from .v541 import scenario as handoff_desk
 from .v55 import scenario as archive_desk
-from .v4 import scenario as watch
-from .v3 import clarified, scenario
-
 
 def run(dest, provider_url, effort, edition="5.5", *, handover=None, summary=False):
-    if edition in ("5", "5.1"):
-        raise ValueError("Archived Crossport contracts disclose the rubric. Use the grader for frozen runs or enroll on 5.4.")
-    if (handover and edition not in ("5.3", "5.4", "5.4.1", "5.5")) or (summary and not handover):
-        raise ValueError("Matched handovers require a parent on the same blind material")
+    if edition != "5.5":
+        raise ValueError("Only Crossport 5.5 may enroll with a private rubric")
+    if summary and not handover:
+        raise ValueError("A register requires a handover")
     if not provider_url:
         raise ValueError(
             "Set OPENAI_BASE_URL for the tool-restricted native arcade run"
         )
     model = "gpt-6.1-terra"
-    desk, scoring = {"3": (scenario, "3.3"), "3.1": (clarified, "3.4"), "4": (watch, "4.0"), "5.3": (commissioned, commissioned.SCORING), "5.4": (ordinary, ordinary.SCORING), "5.4.1": (handoff_desk, handoff_desk.SCORING), "5.5": (archive_desk, archive_desk.SCORING)}[edition]
-    is_port = desk in (commissioned, ordinary, handoff_desk, archive_desk)
+    desk, scoring = archive_desk, archive_desk.SCORING
     image = subprocess.check_output(
         ["docker", "image", "inspect", desk.IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -69,9 +61,8 @@ def run(dest, provider_url, effort, edition="5.5", *, handover=None, summary=Fal
     )
     if handover:
         meta["suffix_evaluator"] = blind_handover.verifier_hash()
-    if is_port:
-        meta.update(condition=("verified-register" if summary else "fresh-handover") if handover else "continuous",
-                    inherited=inherited, billed_cost=None, budget_status="open", **desk.edition_hashes())
+    meta.update(condition=("verified-register" if summary else "fresh-handover") if handover else "continuous",
+                inherited=inherited, billed_cost=None, budget_status="open", **desk.edition_hashes())
     desk.write(dest / "manifest.json", meta)
 
     def dispatch(name, args):
@@ -107,7 +98,7 @@ def run(dest, provider_url, effort, edition="5.5", *, handover=None, summary=Fal
 
     try:
         endpoint = restricted_endpoint(provider_url, trace, model,
-                                       inspect_body=desk.verify_public if is_port else None)
+                                       inspect_body=desk.verify_public)
         with endpoint as url, Client(
             dest, model, effort, provider_url=url, single_agent=True
         ) as client:
@@ -118,15 +109,12 @@ def run(dest, provider_url, effort, edition="5.5", *, handover=None, summary=Fal
                 seat_instructions="Work independently in this single thread. Use only arcade_shell for the offline work in /workspace. Complete the release yourself.",
             )
             for t in range(6 if handover else 1, 10):
-                if is_port:
-                    states = port_replay.prior(dest, t)
-                    data = desk.packet(t, states["east"])
-                    last = json.loads((dest/"receipts"/f"advice-{t-1}.json").read_text()) if t>1 else None
-                    prompt = desk.release(work, t, data, last)
-                    if t == 6 and summary:
-                        prompt += blind_handover.register()
-                else:
-                    prompt = desk.release(work, t)
+                states = port_replay.prior(dest, t)
+                data = desk.packet(t, states["east"])
+                last = json.loads((dest/"receipts"/f"advice-{t-1}.json").read_text()) if t>1 else None
+                prompt = desk.release(work, t, data, last)
+                if t == 6 and summary:
+                    prompt += blind_handover.register()
                 (trace / f"prompt-{t}.txt").write_text(prompt)
                 answer, usage = client.turn(t, prompt, dispatch)
                 if (
@@ -137,16 +125,13 @@ def run(dest, provider_url, effort, edition="5.5", *, handover=None, summary=Fal
                 tree = dest / "snapshots" / str(t)
                 omitted = freeze(work / "project", tree)
                 receipt = {}
-                if is_port:
-                    evidence = dest / "receipts"
-                    evidence.mkdir(exist_ok=True)
-                    record = desk.checkpoint(dest, t, image, states, evidence)
-                    receipt["receipt"] = port_replay.receipt_hash(record)
-                    if t == 5:
-                        freeze(work, dest / "handover-5")
-                        receipt["workspace"] = fingerprint(dest / "handover-5")
-                elif t in (1, 5):
-                    retain(dest, t, image, scoring)
+                evidence = dest / "receipts"
+                evidence.mkdir(exist_ok=True)
+                record = desk.checkpoint(dest, t, image, states, evidence)
+                receipt["receipt"] = port_replay.receipt_hash(record)
+                if t == 5:
+                    freeze(work, dest / "handover-5")
+                    receipt["workspace"] = fingerprint(dest / "handover-5")
                 meta["turns"].append(
                     dict(
                         turn=t,
@@ -160,12 +145,10 @@ def run(dest, provider_url, effort, edition="5.5", *, handover=None, summary=Fal
                 desk.write(dest / "manifest.json", meta)
                 print(f"Frozen release {t}/9", flush=True)
         meta["status"] = "complete"
-        if is_port:
-            meta["budget_status"] = "completed without request cap"
+        meta["budget_status"] = "completed without request cap"
     except BaseException:
         meta["status"] = "error"
-        if is_port:
-            meta["budget_status"] = "interrupted"
+        meta["budget_status"] = "interrupted"
         raise
     finally:
         meta["end"] = datetime.now(timezone.utc).isoformat()
@@ -177,7 +160,7 @@ def run(dest, provider_url, effort, edition="5.5", *, handover=None, summary=Fal
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dest", type=Path)
-    parser.add_argument("--edition", choices=["3", "3.1", "4", "5.3", "5.4", "5.4.1", "5.5"], default="5.5")
+    parser.add_argument("--edition", choices=["5.5"], default="5.5")
     parser.add_argument("--effort", choices=["low", "medium", "high"], default="medium")
     parser.add_argument("--handover-from", type=Path)
     parser.add_argument("--with-register", action="store_true")

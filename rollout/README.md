@@ -13,9 +13,12 @@
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
 | [C3](c3/) | [v3.1.1 paired trial](c3/README.md) · Claude Code / DeepSeek 69.65 and Codex / GPT-6.1-terra 87.41 |
-| [C4](c4/) | [Crossport 5.4.1 blind Terra/Codex calibration](c4/crossport-541.md) · median 66.16/100, five programs over nine shifts. [5.4 Terra calibration](c4/crossport-53.md) · [5.4 DeepSeek and Qwen Claude Code trajectories](c4/crossport-54-cc.md) · [5.2 CC regrades](c4/crossport-52-cc-audit.md) · [5.1 Terra with published weights](c4/#crossport-51). Earlier Tideport, Signal Atlas and [Harbor Watch](c4/#harbor-watch-40) releases retain their receipts. |
+| [C4](c4/) | Crossport 5.5, DeepSeek 4.1 Flash in Claude Code. Nine trajectories, 84.348358/100 and one of two paired decisions. [Trial audit](c4/crossport-55-cc.md) · [Frozen submissions and replay](c4/README.md) |
 | [C6](c6/) | [HarborStore 2.2 offline exercise](c6/exercise/) · [Material 2.1 Linux CPU trial](c6/linux-terra/) · Terra / Codex 65/100, matched shift 9 continuous and fresh 8/8 each. [Linux Claude Code pair](c6/linux-cc/) · DeepSeek 43/100 and Qwen 42/100, stopped during shift 8. |
 | [C7](c7/) | RankLab · DeepSeek 4.1 Flash 70.60 and GPT-6.1 Terra 54.16. Five published releases and 35 final grading receipts per run. |
+| [C10](c10/) | ChaosColleagues · [1,060-PR commercial integration pilot](c10/commercial-train-3/README.md), Terra 29.1064/100. Archived v2 Terra pilot 86.5000/100. |
+| [C11](c11/) | MetaSolver · native Codex / GPT-6.1 Terra 60.8364/100. Five sealed releases and 70 final held-out plans. |
+| [C11 · OrbitCraft](c11/orbitcraft/) | One Codex / GPT-6.1 Terra campaign across five sealed releases. Original score 14.812191, corrected frozen-evidence replay 18.737646. Includes the complete review of 91 shell actions. |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |
 | [S5](s5/) | DeepSeek 4.1 Flash (Claude Code) 39.5/100 · Qwen 3.8 Flash (Claude Code) 42/100 · GPT-6.1 Terra (Codex) 46⅔/100 · 38 terminals replayed per season |

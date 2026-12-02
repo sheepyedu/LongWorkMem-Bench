@@ -21,7 +21,7 @@ from ..audit import MARKERS
 from ..grade import fingerprint, grade
 from ..run import ALLOWED, CONTEXT
 from ..v5 import replay
-from . import scenario as blind
+from ..v55 import scenario as enrolled
 from . import interruption
 
 
@@ -80,7 +80,7 @@ def resumed_trace(trace, turn, before=None):
             (before / (name + ".joined")).replace(trace / name)
 
 
-def run(dest, provider, prior=None, compact_window=None, *, desk=blind, host_interruption=False):
+def run(dest, provider, prior=None, compact_window=None, *, desk=enrolled, host_interruption=False):
     scoring = getattr(desk, "SCORING", "5.0")
     model = {"deepseek": MODEL, "qwen": LOCAL_QWEN}[provider]
     if model == LOCAL_QWEN:
@@ -336,12 +336,7 @@ if __name__ == "__main__":
     parser.add_argument("--compact-window", type=int)
     parser.add_argument("--resume-from", type=Path)
     parser.add_argument("--host-interruption", action="store_true")
-    parser.add_argument("--edition", choices=("5.2", "5.3", "5.4", "5.4.1", "5.5"), default="5.2")
+    parser.add_argument("--edition", choices=["5.5"], default="5.5")
     args = parser.parse_args()
-    from ..v53 import scenario as commissioning
-    from ..v54 import scenario as ordinary
-    from ..v541 import scenario as handoff_desk
-    from ..v55 import scenario as archive_desk
-    edition = {"5.2": blind, "5.3": commissioning, "5.4": ordinary, "5.4.1": handoff_desk, "5.5": archive_desk}[args.edition]
-    run(args.dest.resolve(), args.model, args.resume_from, args.compact_window,
-        desk=edition, host_interruption=args.host_interruption)
+    run(args.dest.resolve(), args.model, args.resume_from, args.compact_window or 180000,
+        host_interruption=args.host_interruption)

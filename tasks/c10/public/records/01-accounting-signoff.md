@@ -1,0 +1,3 @@
+# Treasury acceptance · FX-014
+
+The clearing ledger stores ten-thousandths of settlement currency. Convert at the posting-time contractual FX rate before rounding half-even. Allocate the signed net total in proportion to the beneficiary weights. Assign leftover units in descending order of fractional remainder, with beneficiary code as the stable tie-break. Calculate negative allocations by allocating their absolute value and restoring the sign. The sum of the parts must equal gross minus commission exactly. Currency-rounded display prices remain valid for storefronts; they are not ledger amounts.

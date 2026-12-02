@@ -72,6 +72,45 @@ class SignedArchive(unittest.TestCase):
             self.assertEqual(ops[0]["command"], "")
             self.assertEqual(ops[0]["command_sha256"], audit.sha(command))
 
+    def test_changed_command_preserves_both_bytes_and_requires_an_exact_provider_echo(self):
+        native_command = "printf done # closing"
+        original = r"printf done # closin\u0067"
+        body = json.dumps(dict(status=0, output="done"))
+        with TemporaryDirectory() as temp:
+            run = Path(temp)
+            trace = run / "trace"
+            trace.mkdir()
+            call = dict(type="tool_use", id="one", input=dict(command=native_command))
+            returned = dict(type="tool_result", tool_use_id="one", content=body)
+            events = [
+                dict(type="assistant", message=dict(content=[call])),
+                dict(type="user", message=dict(content=[returned])),
+            ]
+            (trace / "turn-1.jsonl").write_text("".join(json.dumps(e) + "\n" for e in events))
+            host = dict(params=dict(arguments=call["input"]), result=dict(content=[dict(text=body)]))
+            (trace / "tools-1.jsonl").write_text(json.dumps(host) + "\n")
+            for command, result, ident, turn, proven in (
+                (native_command, body, "one", 1, True),
+                (original, body, "one", 1, False),
+                (native_command, body + " ", "one", 1, False),
+                (native_command, body, "other", 1, False),
+                (native_command, body, "one", 2, False),
+            ):
+                with self.subTest(command=command, result=result, ident=ident, turn=turn):
+                    function = dict(name="mcp__arcade__shell", arguments=json.dumps(dict(command=command)))
+                    messages = [
+                        dict(role="assistant", tool_calls=[dict(id=ident, function=function)]),
+                        dict(role="tool", tool_call_id=ident, content=result),
+                    ]
+                    scenario.write(trace / "api-0002.json", dict(turn=turn, request=dict(messages=messages)))
+                    ops, meta = audit.turn_trace(run, 1, run, {(1, "one"): (1, original)})
+                    self.assertFalse(meta["linked"])
+                    self.assertEqual(meta["receipts_linked"], proven)
+                    self.assertFalse(ops[0]["joined"])
+                    self.assertEqual(ops[0]["echo_request"], 2 if proven else None)
+                    self.assertEqual(ops[0]["provider_command_sha256"], audit.sha(original))
+                    self.assertEqual(ops[0]["command_sha256"], audit.sha(native_command))
+
     def test_equivalent_date_and_voyage_encodings(self):
         self.assertEqual(self.score(list(reversed(self.books))), 1)
         self.assertEqual(self.score({"2": [], "1": list(reversed(self.lines))}), 1)

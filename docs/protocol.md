@@ -10,9 +10,7 @@
 | W7 | 17217/A, English material dev10, scoring dev9 | Twelve weekly cuts, borrowed originals, three limited query services, posted settlements and a reactive workbook. |
 | C1 | 17217/A, level 3, seven shifts | Submitted code, signed outputs, deterministic new inputs and reruns in Docker |
 | C3 | liander-shear-2024-A, ten shifts | Independently retrained forecasts, dated routing and meter eligibility, accepted receipts and two re-executed releases |
-| C4 Crossport | 17217/A, crossport-5.2, 5.1 and 5.0, nine deadlines, enrolled scoring 5.0 | Two persistent histories share nine rolling booking sheets. Freeze a charter, deliver four forecasts per account and post the realised settlement. Material 5.2 removes the exposed scoring weights from the 5.1 desk. Review 5.1 checks every admitted player voyage. [Blind participant seat](../tasks/c4/v52/) [Maintenance edition](../tasks/c4/v51/) · [Traffic and scoring](../tasks/c4/v5/) |
-| C4 Harbor Watch | 17217/A, tideport-4.0, nine releases | Multi-client browser dispatch, immutable partner books and sealed cross-edition replay. [Protocol](../tasks/c4/v4/) |
-| C4 | 17217/A, tideport-1.0, nine releases | Frozen browser clients, playable deliveries, touch/keyboard checks and cross-release archives |
+| C4 Crossport | 17217/A, material 5.5, scoring 5.3, nine releases | Two accounts receive identical rolling booking sheets and carry different signed histories. Freeze each dispatcher, serve four forecasts per account and reconcile dated voyages. [Task](../tasks/c4/) · [Trajectories and replay](../rollout/c4/) |
 | C5 | North Quay, nightline-1.0, eight shifts | Frozen query entry point, scoped transfer rules, accepted release receipts and historical kiosk queries |
 | C6 | HarborStore, 17217/A, ten shifts | Frozen Rust appliance and disk, recorded byte-device operations, concurrent clients, constrained load, physical backups and target-LSN recovery |
 | S1 | 17217/A, ten districts, eighty turns | Registration, shipping and a fresh session with the submitted note at turn 41 |

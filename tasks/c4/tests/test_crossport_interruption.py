@@ -9,7 +9,7 @@ from tasks.c4.scenario import write
 from tasks.c4.v5.replay import receipt_hash
 from tasks.c4.v52 import interruption
 from tasks.c4.v52.audit import turn_trace
-from tasks.c4.v54 import scenario
+from tasks.c4.v55 import scenario
 
 
 def lines(path, events):

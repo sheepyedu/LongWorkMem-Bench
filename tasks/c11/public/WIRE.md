@@ -1,0 +1,22 @@
+# Mission and plan exchange
+
+Each mission is one UTF-8 whitespace-delimited file. Identifiers are zero-based row indices. Time is integer seconds in a 12-hour shift. An operation reserves its half-open interval [start,end). Completion precedes any operation starting at the same second. Inputs contain civil Earth-observation opportunities for which orbit and visibility have already been computed.
+
+1. Header: ORBIT1 horizon ground_station_count spacecraft_count request_count opportunity_count locked_count cancelled_count.
+2. One row per spacecraft: energy_capacity initial_energy reserve storage_capacity sun_charge idle_draw eclipse_phase orbit_period eclipse_duration slew_rate cooldown_seconds. During second t, eclipse applies when (t+phase) modulo period is below eclipse_duration. Charge, idle draw and the active operation's draw accrue each second; clip to capacity, and keep energy at or above reserve through shift end.
+3. One row per request: value data_units delivery_deadline required_looks. A request earns value once, after all fragments of a look have arrived by its inclusive deadline. Stereo needs two complete looks from distinct spacecraft starting at most 90 seconds apart.
+4. One row per opportunity: kind source target start end roll pitch active_draw transfer_units. I produces a look for the target request, X sends data to the target spacecraft, and G sends to the target ground station. Only one operation per spacecraft or station at a time. Both X endpoints point at the supplied attitude. Receiver draw is ceil(active_draw/2). Roll and pitch are in millidegrees. The initial attitude is (0,0). The exact slew formula is supplied in sdk/mission.hpp and counts against free time between operations. Energy during free time accrues at the idle rate. After X or G a sender must wait its full cooldown before its next transmission.
+5. The final two sequences give the locked and cancelled opportunity IDs. Every lock must be retained. Cancelled opportunities are unavailable. The lists refer to the current mission's opportunity table.
+
+At completion, an image appends its request's full data size to the local FIFO. A transfer removes up to transfer_units from the FIFO head, preserving order and fragment identity. An empty contact is legal. A relay appends fragments to its destination FIFO. Storage must stay within capacity throughout. Single-look requests and stereo pairs earn no extra value for duplicate deliveries.
+
+Output PLAN1, the number of chosen opportunities, and those distinct integer IDs in any order. The independent checker reconstructs the schedule. Empty schedules are valid when there are no locks and the idle fleet can survive the shift. Any trailing non-whitespace data invalidates the plan. Submit diagnostic messages on stderr.
+
+## Executable contract
+
+Ship an executable named solve. It reads one mission from stdin per process and writes one final PLAN1 record to stdout. ORBIT_BUDGET_MS gives the time available, including input decoding. If interrupted, only an already-published complete incumbent can be considered. Optionally write a complete plan to a sibling temporary file and atomically rename it to ORBIT_INCUMBENT. This lets the dispatcher pick up completed schedules before the process exits. An early normal exit makes the final schedule available for the rest of the time allowance.
+
+Development profiling uses a separate cohort from release acceptance. Profiling reports contain structural buckets, incumbent quality over time, rejection counts for externally sampled alternative moves, and sampled user-space CPU stacks. An opaque solver's private search decisions cannot be inferred from those counts. A profiler receipt does not reveal release grades.
+To inspect your own search proposals, optionally append JSON lines to ORBIT_PROPOSALS. Each object contains kind (insert, remove, swap, relay, stereo, or repair) and plan (a complete proposed list of unique opportunity IDs). The host checks up to 64 proposals per instance using the independent physical validator. Reports distinguish your submitted proposals from the profiler's external alternatives. Diagnostic labels and self-reported counters earn no score.
+
+For a development profile, build into a directory under /work and pass its solve executable. Its sibling runtime files travel with that release. A standalone executable under a different name travels as a single file. Profiles are optional and consume their stated quota. Local builds and public validation are unlimited.

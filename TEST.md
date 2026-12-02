@@ -59,11 +59,7 @@ Build the [W2 office images](tasks/w2/). Run `W2_TEST_DOCKER=1 W2_TEST_ROOT=/pat
 
 ## C4
 
-Run `python -m unittest discover -s tasks/c4/tests -t .` for the Crossport booking desk, its public quote and register interfaces, and compatibility with earlier browser clients. The 5.5 guide gives the Chromium preflight, nine-release reference and starter runs, blind model commands, native trace audit, frozen score replay and public-format checks. [Current commands](tasks/c4/v55/) · [Blind results and replay controls](rollout/c4/crossport-541.md) · [5.4 Claude Code audit](rollout/c4/crossport-54-cc.md) · [5.2 archive](tasks/c4/v52/) · [5.1 Codex seat](tasks/c4/v51/) · [Traffic, score groups and seven economic controls](tasks/c4/v5/)
-
-Signal Atlas materials and scoring budgets are covered by `python -m unittest tasks.c4.tests.test_atlas`. See `tasks/c4/v3/README.md` for the full Chromium controls.
-
-Run the [dispatch edition controls](tasks/c4/v2/) and the desk tests. Regrade all nine snapshots into a fresh evidence directory. The [first-edition guide](tasks/c4/) retains its six original controls.
+Run `python -m unittest discover -s tasks/c4/tests -t .` for Crossport. The browser preflight checks the offline desk and release boundary. Regrade the nine frozen submissions with the enrolled image and scorer, then compare the signed receipts and aggregate. [Browser controls](tasks/c4/v55/) · [Published replay](rollout/c4/)
 
 ## C5
 
@@ -82,3 +78,7 @@ S7 sealed review controls run with the pinned S7_DB via `python -m unittest task
 ## C6
 
 Run `python -m unittest tasks.c6.tests.test_harbor` and follow the complete reference, unchanged and Claude Code workflows in `tasks/c6/README.md`. C6 requires a Docker-shared run parent and memory cgroups for the 64 MiB appliance measurement.
+
+## C11 · OrbitCraft 2.0
+
+Run the regulator and resource unit tests with `python -m unittest discover -s tasks/c11/orbitcraft/tests`. The full Docker admission verifies the private case vault, counterfactual decisions, qualified outputs, profile and sealing operations, empirical routing advantage and resource faults. [Reproduction commands](tasks/c11/orbitcraft/) · [Formal campaign and audit](rollout/c11/orbitcraft/)
