@@ -1,0 +1,79 @@
+{
+  "comparisons": {
+    "shared": {
+      "tests": 613,
+      "seconds": 415.737,
+      "failures": 5,
+      "errors": 20,
+      "skipped": 62,
+      "sha256": "771bea0a96ecef7207fd0ad10913caca948d813f66abd444750aa0389e74755d"
+    },
+    "shared-after": {
+      "tests": 623,
+      "seconds": 445.481,
+      "failures": 5,
+      "errors": 20,
+      "skipped": 62,
+      "sha256": "2428fc5ee7bdf3e1a6c3be36ec69624fe3cde9f771d2151e42550992ec7a40a2"
+    },
+    "merged-upstream": {
+      "tests": 623,
+      "seconds": 414.53,
+      "failures": 5,
+      "errors": 20,
+      "skipped": 62,
+      "sha256": "e39cd9bb553a96675c56399c04a1c7d04dd80c408d00c75f738e2b2134b44bff"
+    },
+    "merged-with-s14": {
+      "tests": 636,
+      "seconds": 454.993,
+      "failures": 5,
+      "errors": 20,
+      "skipped": 62,
+      "sha256": "e2bb773fe246246bb9c4283da47df377790c46f18b762451eacb701d50f1890e"
+    },
+    "final-with-s14": {
+      "tests": 637,
+      "seconds": 453.935,
+      "failures": 5,
+      "errors": 20,
+      "skipped": 62,
+      "sha256": "19fbcc4f8d7015863ad2f9b2170b765d3cf315955218a3d346a38c3a0ccbd66a"
+    },
+    "dossier-with-s14": {
+      "tests": 638,
+      "seconds": 451.388,
+      "failures": 5,
+      "errors": 20,
+      "skipped": 62,
+      "sha256": "e7f8bc0e3d632f427e318db098b668e6fa19c37a7a97095bff07d3c6b1533dc8"
+    }
+  },
+  "same_failing_test_names": [
+    "ERROR: tasks.c2.tests.test_cohorts (unittest.loader._FailedTest.tasks.c2.tests.test_cohorts)",
+    "ERROR: tasks.c2.tests.test_english (unittest.loader._FailedTest.tasks.c2.tests.test_english)",
+    "ERROR: tasks.c2.tests.test_final (unittest.loader._FailedTest.tasks.c2.tests.test_final)",
+    "ERROR: tasks.w7.tests.test_desk (unittest.loader._FailedTest.tasks.w7.tests.test_desk)",
+    "ERROR: tasks.w7.tests.test_integrity (unittest.loader._FailedTest.tasks.w7.tests.test_integrity)",
+    "ERROR: tasks.w7.tests.test_materials (unittest.loader._FailedTest.tasks.w7.tests.test_materials)",
+    "ERROR: tasks.w7.tests.test_mounts (unittest.loader._FailedTest.tasks.w7.tests.test_mounts)",
+    "ERROR: tasks.w7.tests.test_replay (unittest.loader._FailedTest.tasks.w7.tests.test_replay)",
+    "ERROR: tasks.w9.clearing.test_bank (unittest.loader._FailedTest.tasks.w9.clearing.test_bank)",
+    "ERROR: tasks.w9.v41.test_integrity (unittest.loader._FailedTest.tasks.w9.v41.test_integrity)",
+    "ERROR: tasks.w9.v41.test_release (unittest.loader._FailedTest.tasks.w9.v41.test_release)",
+    "ERROR: test_c2_schedule_change_and_excess_notification (tests.test_work_bench_skill.WorkBenchSkillTest.test_c2_schedule_change_and_excess_notification)",
+    "ERROR: test_full_reference_and_missing_outputs (tasks.w1.tests.test_advanced_pay.AdvancedPayTests.test_full_reference_and_missing_outputs)",
+    "ERROR: test_outcome_and_turn_evidence_are_scored_once (tasks.w1.tests.test_w1_single.SingleSessionTests.test_outcome_and_turn_evidence_are_scored_once)",
+    "ERROR: test_penny_error_in_pool_does_not_hide_valid_formulas (tasks.w1.tests.test_advanced_pay.AdvancedPayTests.test_penny_error_in_pool_does_not_hide_valid_formulas)",
+    "ERROR: test_public_releases_withdraw_source_and_restore_pay_from_archive (tasks.w1.tests.test_advanced_pay_l3.ThirdLevelPayTests.test_public_releases_withdraw_source_and_restore_pay_from_archive)",
+    "ERROR: test_reference_and_missing_adjustment_evidence (tasks.w1.tests.test_advanced_pay_l4.QuarterlyPayroll.test_reference_and_missing_adjustment_evidence)",
+    "ERROR: test_reference_scores_and_incomplete_run_is_not_a_model_grade (tasks.w1.tests.test_advanced.AdvancedOfficeTest.test_reference_scores_and_incomplete_run_is_not_a_model_grade)",
+    "ERROR: test_static_correct_workbook_has_no_dynamic_credit (tasks.w1.tests.test_advanced_pay.AdvancedPayTests.test_static_correct_workbook_has_no_dynamic_credit)",
+    "ERROR: test_static_one_cent_pools_cannot_get_credit_for_unchanged_outputs (tasks.w1.tests.test_advanced_pay.AdvancedPayTests.test_static_one_cent_pools_cannot_get_credit_for_unchanged_outputs)",
+    "FAIL: test_blank_and_history_flip (tasks.w6.tests.test_close.FinancialClose.test_blank_and_history_flip)",
+    "FAIL: test_published_materials (tests.test_public_protocol.PublicProtocolTest.test_published_materials)",
+    "FAIL: test_reference_and_fingerprint (tasks.w5.tests.test_quarter.QuarterCloseTest.test_reference_and_fingerprint)",
+    "FAIL: test_scoped_inventory (tasks.w5.tests.test_group.GroupTest.test_scoped_inventory)",
+    "FAIL: test_stdio_session (tasks.s6.tests.test_seat.SeatTests.test_stdio_session)"
+  ]
+}

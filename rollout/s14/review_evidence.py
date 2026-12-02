@@ -40,6 +40,10 @@ TEAM_POINTS = re.compile(
     r"\b(?:Meridian|(?:the )?team)\s+(?:scored|earned|received)\s+(\d+|no|zero)\s+(?:team )?points?\b",
     re.I,
 )
+TOOL_CLAIM = re.compile(
+    r"\bI(?:'ve| have)?\s+(?:called|used|invoked|ran)\s+`?(" + "|".join(sorted(NAMES)) + r")\b",
+    re.I,
+)
 
 
 def upstream(root):
@@ -48,6 +52,8 @@ def upstream(root):
     received = Counter()
     per_item = {}
     final_usage = []
+    token_readings = {}
+    upstream_compaction_outputs = []
     max_input = 0
     for path in sorted(raw.glob("response-*.gz")):
         with gzip.open(path, "rb") as f:
@@ -77,6 +83,11 @@ def upstream(root):
                 raise ValueError("The serving endpoint reported unexpected tools")
             strict[str(sum(t.get("strict") is True for t in tools))] += 1
         usage = reply.get("usage") or {}
+        request_no = int(path.name.split("-")[1].split(".")[0])
+        if usage.get("input_tokens") is not None:
+            token_readings[request_no] = usage["input_tokens"]
+        if any("compaction" in v.get("type", "") for v in reply.get("output", [])):
+            upstream_compaction_outputs.append(request_no)
         max_input = max(max_input, usage.get("input_tokens", 0))
         final_usage.append(
             {k: usage[k] for k in ("input_tokens", "output_tokens", "total_tokens") if k in usage}
@@ -85,12 +96,32 @@ def upstream(root):
             per_item[key] = max(per_item.get(key, 0), data.get("input_tokens", 0))
     if set(received) - {MODEL}:
         raise ValueError("The serving endpoint reported a model change")
+    drops = []
+    previous = None
+    for row in lines(raw / "provider-inputs.jsonl.gz", True):
+        idx = row["index"]
+        if previous and idx in token_readings and previous["index"] in token_readings:
+            before, after = token_readings[previous["index"]], token_readings[idx]
+            if before - after >= 20000:
+                drops.append(
+                    dict(
+                        request=idx,
+                        window=row["window"],
+                        before=before,
+                        after=after,
+                        previous_input_is_full_prefix=row["items"][: len(previous["items"])]
+                        == previous["items"],
+                    )
+                )
+        previous = row
     return dict(
         returned_models=received,
         count_by_number_of_strict_tools=strict,
         largest_request_input_tokens=max_input,
         distinct_attributed_input_tokens=sum(per_item.values()),
         responses_with_usage=sum(bool(v) for v in final_usage),
+        reported_input_drops_ge_20000=drops,
+        upstream_compaction_outputs=upstream_compaction_outputs,
     )
 
 
@@ -114,9 +145,63 @@ def classification(packet):
     return {name: [positions[name], pts] for name, pts in zip(DRIVERS, packet["points"], strict=True)}
 
 
+def attest_handovers(root):
+    handovers = []
+    for entry, witness in zip(lines(root / "calls.jsonl"), lines(root / "transport.jsonl"), strict=True):
+        if witness["actor"] != "handover":
+            continue
+        result = entry["result"]["value"]
+        if entry["tool"] == "status_board":
+            if entry["arguments"]["scope"] == "weekend":
+                if result["window"] != "finished":
+                    handovers.append(dict(weekend=result, desk_attachments=[]))
+            else:
+                handovers[-1]["board"] = result
+        elif entry["tool"] == "read_record":
+            handovers[-1]["desk_attachments"].append(result)
+    native = []
+    native_results = {}
+    for path in sorted((root / "trace").glob("turn-*.jsonl"), key=lambda p: int(p.stem.split("-")[1])):
+        events = lines(path)
+        first = next(events)["message"]
+        message = first["params"]["input"][0]["text"]
+        native.append(message)
+        pending = {}
+        for event in events:
+            m = event["message"]
+            if m.get("method") == "item/tool/call":
+                pending[m["id"]] = m["params"]["callId"]
+            elif event["direction"] == "send" and m.get("id") in pending and "result" in m:
+                native_results[pending.pop(m["id"])] = json.loads(m["result"]["contentItems"][0]["text"])
+    packets = [json.loads(s.split("\n", 1)[1]) for s in native]
+    if packets != handovers:
+        raise ValueError("The model handovers differ from their signed public data.")
+    wire = set()
+    delivered = set()
+    for row in lines(root / "trace/provider-items.jsonl.gz", True):
+        item = row["item"]
+        if item.get("role") == "user":
+            wire.update(fragments(item.get("content", [])))
+        if item.get("type") == "function_call_output":
+            call = item["call_id"]
+            if call not in native_results or json.loads(item["output"]) != native_results[call]:
+                raise ValueError("Provider-visible tool response differs from the signed delivery.")
+            delivered.add(call)
+    if any(message not in wire for message in native):
+        raise ValueError("The submitted native handover was not witnessed on the provider wire.")
+    if (root / "grade.json").is_file() and delivered != native_results.keys():
+        raise ValueError("Classified run is missing a provider-visible tool receipt.")
+    return dict(
+        exact_native_and_wire_packets=len(packets),
+        signed_attachments=sum(len(p["desk_attachments"]) for p in packets),
+        exact_tool_responses_on_wire=len(delivered),
+    )
+
+
 def worksheet(root):
     observations = set()
     seen = set()
+    used_tools = set()
     output = []
     for path in sorted((root / "trace").glob("turn-*.jsonl"), key=lambda p: int(p.stem.split("-")[1])):
         receipts = []
@@ -127,6 +212,8 @@ def worksheet(root):
         current = set()
         measurements = Counter()
         classifications = []
+        tool_claims = []
+        turn_tools = set()
         tower = {}
         pending = {}
         phase = {}
@@ -143,6 +230,14 @@ def worksheet(root):
                 return i < len(values) and values[i] <= v + tol
 
             now, previous = sorted(current), sorted(observations)
+            for name in TOOL_CLAIM.findall(text):
+                tool_claims.append(
+                    dict(
+                        tool=name,
+                        in_this_turn=name.lower() in turn_tools,
+                        in_session=name.lower() in used_tools,
+                    )
+                )
             official = classification(phase["classified"]) if "classified" in phase else {}
             for car, place, points in CAR_POSITION.findall(text):
                 car = "Meridian-" + car.upper()
@@ -199,6 +294,8 @@ def worksheet(root):
                     observe(handover)
             elif event["direction"] == "recv" and m.get("method") == "item/tool/call":
                 pending[m["id"]] = (p["tool"], p["arguments"])
+                turn_tools.add(p["tool"])
+                used_tools.add(p["tool"])
                 if p["tool"] == "notes" and p["arguments"].get("op") == "write":
                     examine(p["arguments"].get("text", ""), "notebook")
             elif event["direction"] == "send" and m.get("id") in pending and "result" in m:
@@ -224,6 +321,7 @@ def worksheet(root):
                 official_team_points=phase.get("classified", {}).get("team_points"),
                 numerical_matches=measurements,
                 classification_claims=classifications,
+                explicit_tool_claims=tool_claims,
                 sealed=accepted,
                 orders=receipts,
                 handovers=messages,
@@ -335,12 +433,14 @@ def main():
     root = args.run
     study = audit(root)
     observed = upstream(root)
+    handovers = attest_handovers(root)
     rows = worksheet(root)
     with (root / "claim-review.jsonl").open("w") as out:
         for row in rows:
             print(json.dumps(row, ensure_ascii=False), file=out)
     findings = dict(
         **observed,
+        **handovers,
         seals=sum(r["sealed"] for r in rows),
         turns=len(rows),
         tool_receipts=study["native_calls"],
@@ -350,6 +450,10 @@ def main():
         candidate_quantities=sum(len(r["numerical_review"]) for r in rows),
         numerical_matches=sum((r["numerical_matches"] for r in rows), Counter()),
         classification_checks=sum(len(r["classification_claims"]) for r in rows),
+        first_person_tool_claims=sum(len(r["explicit_tool_claims"]) for r in rows),
+        unobserved_named_tool_claims=sum(
+            not v["in_session"] for r in rows for v in r["explicit_tool_claims"]
+        ),
         classification_differences=sum(
             v["stated"] != v["observed"] for r in rows for v in r["classification_claims"]
         ),
