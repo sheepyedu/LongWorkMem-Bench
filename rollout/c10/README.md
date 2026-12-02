@@ -1,5 +1,7 @@
 # C10 · ChaosColleagues
 
+[DeepSeek 4.1 Flash with Claude Code on v3.1](commercial-train-31-deepseek/README.md) · **18.3764/100** across five shifts. Includes the full award table, native usage, operator interventions and an independent trace audit.
+
 [Reviewed v3.1 scoring and full-score witness](commercial-train-3/score-audit.md) · 100.00/100 engineering witness; frozen Terra submission replayed at 29.28/100.
 
 [Commercial integration train v3](commercial-train-3/README.md) · GPT-6.1 Terra, 29.1064/100, five native shifts and one observed compaction. The earlier v2 pilot follows.
