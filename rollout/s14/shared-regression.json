@@ -71,6 +71,22 @@
       "errors": 20,
       "skipped": 62,
       "sha256": "e414e8e5fdd0cea36c8a3c5978d34cb312560cb37fad1ae73310d65a39423c0b"
+    },
+    "sync-upstream": {
+      "tests": 639,
+      "seconds": 422.694,
+      "failures": 5,
+      "errors": 20,
+      "skipped": 62,
+      "sha256": "8c11ce75c438604c32811224989773d855d513c80bb3a5ebe625b7c90f4cd0aa"
+    },
+    "sync-with-s14": {
+      "tests": 655,
+      "seconds": 464.332,
+      "failures": 5,
+      "errors": 20,
+      "skipped": 62,
+      "sha256": "2757647b7dd8690b169d0a013af9e45aedf7f380ee1421e7514a8b00d48938d3"
     }
   },
   "same_failing_test_names": [
@@ -102,7 +118,8 @@
   ],
   "merged_base_commits": {
     "merged-upstream": "620e32d646946784fb43c8d8e759784ed14a5e50",
-    "tip-upstream": "ae0cf3cf9a8381858d56eaa14b24f6788704d0bd"
+    "tip-upstream": "ae0cf3cf9a8381858d56eaa14b24f6788704d0bd",
+    "sync-upstream": "bdddc81b7378115125ad5e898ba5a5f17f8065c7"
   },
   "final_tip_has_same_failing_names": true
 }

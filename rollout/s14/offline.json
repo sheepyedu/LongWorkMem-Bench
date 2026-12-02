@@ -226,5 +226,9 @@
       "anchors.json": "68a5baa6a412f4aec8c74d21ffaeaa6af3c972bdc14f1105e567b4fd6a50363e",
       "weights_metrics_and_sporting_functions_ast": "da145bd8e39bd5b2197035c6043a9ecde565eb7f1e05c8ba72db7c050fa0300d"
     }
+  },
+  "final_oci_admission_reproduced": {
+    "certificate.json": "6b01f8a1dd67d3c98764cb22c35d9570233095d602f7de8638b70afee6a51fdf",
+    "acceptance.json": "3b89f1139ff4ce31eeb3f45dcff72794dd70263f940c2e3f21c041dd2096279f"
   }
 }

@@ -21,6 +21,17 @@ The physics includes fuel mass, compound/driver/load-dependent linear tyre wear 
 
 The distribution contains the complete master as [a compressed SQLite file](material/pitwall_vault.sqlite.gz). It has 6,400 timing records, 1,800 factory records, 2,200 rival reports, 2,200 radio/debrief records, 2,200 circuit/weather records and 1,400 regulations/history records. It uses fictional drivers, teams, venues, communications and numerical measurements. Permission is granted to use, copy, modify and redistribute these synthetic S14 records for any purpose. The generator uses synthetic coefficients. The externally documented analogue is the availability of timing and telemetry channels in [FastF1](https://github.com/theOehrly/Fast-F1).
 
+| Public channel | Evidence available for decisions |
+| --- | --- |
+| `telemetry_stints` | Each signed stint identifies car, fitted package, compound and tyre age. Samples give lap and three sector times, core and surface temperatures at both axles, fuel, speed, gap, DRS, water and service loss. Parallel Friday fits support split-car comparisons. |
+| `factory_rd_and_wear` | Per-line version sweeps, wind-tunnel predictions, post-race correlation, whole-package measurements and component teardown. Compare the same circuit and fitted versions before attributing a gain to one part. |
+| `rival_intelligence` | Nine teams’ declarations, hardware, service histories and apron signals. A crew appearing at the wall precedes either a stop or a feint. |
+| `radio_and_debriefs` | Driver-specific balance, surface grip and thermal feedback, rival radio and the signed weekend debrief. |
+| `track_and_weather` | Circuit geometry, abrasion, passing threshold, pit losses, sector mix, temperature, weather radar and surface water. Forecast intervals are distinguished from current instrument readings. |
+| `fia_regulations_history` | Season handbook, winter running, accounts, allocation limits and dated technical circulars alongside the season calendar. |
+
+Each database query returns up to fifteen matching summaries. The desk supports `newest`, `oldest` or ID order, FTS5 search and filters for meeting, team, driver, track class, compound, session, temperature band and assembly. `read_record` provides the full record or the text from the requested offset. `compare_runs` displays two to four released records side by side. `notes` supports listing, reading, writing and deleting entries throughout the season.
+
 A controlled archive run and the signed observation from this season occupy distinct fields. The private master stores the former and the observation binding. When its meeting and window open, the referee reads the dated row through a bound SQL predicate, attaches actual measurements from this play, and seals the result into the released FTS5 index. Subsequent reads of that ID remain identical. Search, pagination, side-by-side comparison and direct ID lookup share this release boundary. The participant filesystem contains neither database.
 
 ```sh
