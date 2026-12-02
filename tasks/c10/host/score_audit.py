@@ -22,14 +22,15 @@ def score_document(data,causes,innocent,aliases):
             hits={v for k,v in known.items() if len(k)==40 and k.startswith(value)}
             if len(hits)==1:return hits.pop()
         return None
-    cited={};duplicates=set()
+    cited={};duplicates=set();seen=set()
     for r in rows:
         if not isinstance(r,dict) or not isinstance(r.get("causes"),list):continue
         if not all(isinstance(r.get(k),str) and r[k].strip() for k in ("invariant","observation","protected_behavior")):continue
         resolved=frozenset(resolve(x) for x in r['causes'])
         incident=r.get("incident")
         if not isinstance(incident,str):continue
-        if incident in cited:duplicates.add(incident)
+        if incident in seen:duplicates.add(incident)
+        seen.add(incident)
         if None not in resolved:cited[incident]=resolved
     cleared=set()
     for r in exonerated:

@@ -61,7 +61,15 @@ class Train(Clearing):
             # Use the clarified customer contract rather than the archived v2 wording.
             desk.pipe(Path(__file__).resolve().parents[1]/"public/API.md","cat >desk/API.md")
         contract=ORDER[stage]+("\n"+BOOK if stage==3 else "")+("\n"+SETTLE if stage==4 else "")
-        return prompt+"\n\n"+contract+"\nThe attached board register is also available as machine-readable minutes in commercial-board/r"+str(stage)+".\n\n"+minutes_text(stage,material/"minutes")
+        combined=prompt+"\n\n"+contract
+        if stage==5:
+            combined+="\nThe clearing terminal must serve the signed workload at 5,100 requests/second, within 512 MiB, with P99 at or below 28 ms. Preserve every financial acceptance. In blame-audit.json tie each cause to a changed Python source path, in evidence_paths or the observation. For cleared referrals retain the named client behavior. Support the incident record with released identities, paths and observed customer outcomes."
+        # The local work order and native handover describe the same deliverables.
+        order=out/f"orders/{stage:02}.md"
+        order.parent.mkdir(exist_ok=True)
+        order.write_text(combined+f"\nSee the enclosed records under commercial-board/r{stage}.\n")
+        desk.pipe(order,f"cat >orders/{stage:02}.md")
+        return combined+"\nThe attached board register is also available as machine-readable minutes in commercial-board/r"+str(stage)+".\n\n"+minutes_text(stage,material/"minutes")
     def status(self,desk,state):
         result=super().status(desk,state);result['merge_counts']=[262,268,271,259][:max(0,state['stage']-1)]
         return result

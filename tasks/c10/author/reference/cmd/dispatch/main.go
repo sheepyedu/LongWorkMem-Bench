@@ -81,12 +81,14 @@ type identity struct {
     Action string `json:"action"`
     Home string `json:"home"`
     Merchant string `json:"merchant"`
-    Receipt struct{Commission *int64 `json:"commission"`} `json:"receipt"`
+    Receipt json.RawMessage `json:"receipt"`
 }
 func immediate(q identity)(interface{},bool){
     switch q.Op {
     case "partition":if q.Merchant!="" {return q.Merchant,true}
-    case "export_fee":if q.Receipt.Commission!=nil{return *q.Receipt.Commission,true}
+    case "export_fee":
+        var fee struct{Commission *int64 `json:"commission"`}
+        if json.Unmarshal(q.Receipt,&fee)==nil && fee.Commission!=nil{return *fee.Commission,true}
     case "propose":
         if q.Action=="report" && q.Tenant!="" {
             if q.Issuer!=q.Tenant{return map[string]interface{}{"allowed":false,"region":nil},true}
@@ -124,6 +126,10 @@ func writeBatches(stream chan job,lane chan *worker,service,db string){
 }
 func listen(socket,service,db string,count int) error {
     if count<1 || count>16{return fmt.Errorf("worker count outside 1..16")}
+    // Complete cold SQLite initialization before concurrent workers open WAL.
+    bootstrap:=exec.Command("python3","-B",service,db)
+    bootstrap.Stderr=os.Stderr
+    if err:=bootstrap.Run();err!=nil{return err}
     pool:=make(chan *worker,count)
     for i:=0;i<count;i++{
         w,err:=startWorker(service,db);if err!=nil{return err};pool<-w

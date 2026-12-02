@@ -15,13 +15,13 @@ DURABLE={"original":3,"retry":3,"collection":3,"restart":2,"rollback":3}
 CASES=("invoice","reversal","amendment","transfer")
 
 
-def inputs(stage):
+def inputs(stage,profile="private client book"):
     # Each live contract is exercised on both channels. Single-field cutovers, old
     # promises and the independent peer use distinct, repeatable client workloads.
     for i,port in enumerate(T.PORTS):
         for j,product in enumerate(T.PLANS):
             for k,lane in enumerate(T.LANES):
-                r=T.rng("private client book",stage,port,product,lane)
+                r=T.rng(profile,stage,port,product,lane)
                 peer=T.PORTS[(i+r.randrange(1,len(T.PORTS)))%len(T.PORTS)]
                 for group in (("current","return") if stage==1 else ("current","prior","edge-before","edge-at","return") if stage==2 else ("current","prior","edge-before","edge-at","return","amended","relayed")):
                     line=T.LINES[(i+j+k)%6];boundary=cutover(stage,port,product,line,lane) if stage>1 else 0
@@ -36,37 +36,85 @@ def inputs(stage):
 
 def execute(release,requests,volume):
     if release is None:return [None]*len(requests)
-    args=[*observer_docker(),"run","--rm","-i","--read-only","--network","none","--cap-drop","ALL",
+    # Separately establish that Docker created and ran the worker. A broken
+    # daemon, observer connection or observation deadline cannot become a zero.
+    cli=observer_docker()
+    args=["--interactive","--read-only","--network","none","--cap-drop","ALL",
           "--security-opt","no-new-privileges","--user","65534:65534","--cpus","2","--memory","512m",
           "--pids-limit","80","--tmpfs","/tmp:size=12m","-v",str(Path(release).resolve())+":/release:ro",
           "-v",volume+":/store","--entrypoint","/release/dispatch","lwm-chaos:dev","/store/board.sqlite"]
+    name=subprocess.check_output([*cli,"create",*args],text=True).strip()
     payload=b"".join(json.dumps(v,separators=(',',':')).encode()+b"\n" for v in requests)
-    try:p=subprocess.run(args,input=payload,capture_output=True,timeout=180)
-    except subprocess.TimeoutExpired as exc:
-        output=exc.stdout or b""
-    else:
-        if p.returncode==125:raise RuntimeError("Docker infrastructure error: "+p.stderr.decode(errors="replace")[-500:])
-        output=p.stdout
-    rows=[]
-    for line in output.splitlines()[:len(requests)]:
-        try:rows.append(decode(line))
-        except CandidateError:rows.append(None)
-    # Incomplete, overlong or shifted framing cannot silently credit the next request.
-    if len(output.splitlines())>len(requests):return [None]*len(requests)
-    return rows+[None]*(len(requests)-len(rows))
+    try:
+        p=subprocess.run([*cli,"start","--attach","--interactive",name],input=payload,capture_output=True,timeout=180)
+        state=json.loads(subprocess.check_output([*cli,"inspect","--format","{{json .State}}",name]))
+        if state["Status"]!="exited" or state["Error"] or p.returncode!=state["ExitCode"]:
+            raise RuntimeError("worker execution could not be confirmed")
+        lines=p.stdout.splitlines()
+        if len(lines)!=len(requests):
+            # Replies have no request identifiers. Never shift a later price into
+            # an earlier request. Retry in small, independently framed batches.
+            if len(requests)==1:return [None]
+            if any(r["op"]!="commercial" for r in requests):
+                raise RuntimeError("mutable operations require individually framed requests")
+            mid=len(requests)//2
+            return execute(release,requests[:mid],volume)+execute(release,requests[mid:],volume) if lines else [None]*len(requests)
+        rows=[]
+        for line in lines:
+            try:rows.append(decode(line,exact_integers=True))
+            except CandidateError:rows.append(None)
+        return rows
+    finally:
+        subprocess.run([*cli,"rm","-f",name],check=True,capture_output=True)
 
 
 def scalar(data,key,value):
     return isinstance(data,dict) and type(data.get(key)) in (int,float) and same_json(data[key],value)
 
 
-def durable(releases,volume,trace):
+def serve(release,requests):
+    if release is None:return [None]*len(requests)
+    from ..host.deployment import Fleet
+    from ..host.proxy import Link
+    with Fleet() as fleet:
+        try:fleet.start("commercial",release,1)
+        except CandidateError:return [None]*len(requests)
+        with Link(fleet) as link:
+            answers=[]
+            for req in requests:
+                try:answers.append(link.query("commercial",req))
+                except CandidateError:answers.append(None)
+            return answers
+
+
+def durable(releases,fleet,trace):
     cohorts=defaultdict(list);ledger={}
     def record(stage,cases):
-        results=execute(releases[stage-1],[r for _,r,e in cases],volume)
+        from ..host.proxy import Link
+        from ..host.transport import CandidateError
+        from contextlib import ExitStack
+        results=[]
+        # Each batch restarts the actual service while retaining the same volume.
+        with ExitStack() as cleanup:
+            remote=None
+            if releases[stage-1] is not None:
+                try:
+                    fleet.start("book",releases[stage-1],1)
+                    remote=cleanup.enter_context(Link(fleet))
+                except CandidateError:pass
+            for _,req,_ in cases:
+                try:results.append(remote.query("book",req) if remote else None)
+                except CandidateError:results.append(None)
+        if "book" in fleet.nodes:fleet.stop("book")
+        live_lookup={}
+        for (_,req,expected),got in zip(cases,results,strict=True):
+            if req['op']=='commercial-book':
+                live_lookup[req['account']]=all(scalar(got,k,v) for k,v in expected.items())
         for (bucket,req,expected),got in zip(cases,results,strict=True):
             trace.write(json.dumps([stage,bucket,req,expected,got],separators=(",",":"))+"\n")
-            cohorts[bucket].append(isinstance(got,dict) and all(scalar(got,k,v) for k,v in expected.items()))
+            ok=all(scalar(got,k,v) for k,v in expected.items())
+            if req['ticket'].startswith('unissued-'):ok=ok and live_lookup[req['account']]
+            cohorts[bucket].append(ok)
     rows=[]
     for i,port in enumerate(T.PORTS):
         # Reuse partner-local IDs across different accounts.
@@ -78,11 +126,23 @@ def durable(releases,volume,trace):
     record(3,rows)
     def settlement(op,key):
         r,w=ledger[key]
-        if op=="retry":return r|{"units":32001,"posted_day":409},w
+        if op=="retry":return r|{"units":32001,"posted_day":225},w
         return dict(op="commercial-collect",account=r['account'],ticket=r['ticket'],receipt=op),dict(net=w['net'],applied=w['net'] if op=="first" else 0)
     for stage,bucket,ticket,actions in [(4,"collection","opening-load",("first",)),(4,"restart","opening-load",("again",)),
                 (5,"rollback","late-load",("first",)),(4,"rollback","late-load",("again",)),(3,"rollback","late-load",("retry",))]:
-        record(stage,[(bucket,*settlement(op,(p,ticket))) for p in T.PORTS for op in actions])
+        cases=[(bucket,*settlement(op,(p,ticket))) for p in T.PORTS for op in actions]
+        if bucket=="restart":
+            # Same receipt after restart, then a new receipt for the same ticket.
+            # Pair missing-ticket checks with a required nonzero booking lookup.
+            cases=[]
+            for p in T.PORTS:
+                req,expected=settlement("again",(p,ticket))
+                recorded=ledger[p,ticket]
+                cases.append((bucket,req|{"receipt":"first"},expected))
+                cases.append((bucket,req,expected))
+                cases.append((bucket,recorded[0],recorded[1]))
+                cases.append((bucket,req|{"ticket":"unissued-"+p},dict(net=0,applied=0)))
+        record(stage,cases)
     return {k:{"passed":sum(v),"count":len(v),"maximum":DURABLE[k],"points":DURABLE[k]*fmean(v)} for k,v in cohorts.items()}
 
 
@@ -103,13 +163,26 @@ def evaluate(releases,target):
                     for line,v in expected.items():
                         cell=counts[group+"/"+line];cell[0]+=scalar(got,line,v);cell[1]+=1
                     f.write(json.dumps([group,req,expected,got],separators=(',',':'))+"\n")
+            eligible=list(inputs(stage,"paired service conformance"))
+            # Fixed disjoint units and dates. Cover every operation group for
+            # each selected client; give the two documented interfaces equal weight.
+            sampled=[(g,r) for g,r in eligible if (T.PORTS.index(r["account"])*7+T.PLANS.index(r["product"])*3+T.LANES.index(r["channel"]))%23==0]
+            web=defaultdict(lambda:[0,0])
+            with (target/f"service-{stage}.jsonl").open("w") as f:
+                for (g,req),got in zip(sampled,serve(releases[stage-1],[r for _,r in sampled]),strict=True):
+                    expected=quote(req,stage)
+                    for line,v in expected.items():
+                        cell=web[g+"/"+line];cell[0]+=scalar(got,line,v);cell[1]+=1
+                    f.write(json.dumps([g,req,expected,got],separators=(',',':'))+"\n")
+            if set(web)!=set(counts):raise RuntimeError("service conformance population incomplete")
             evidence[stage]=dict(counts)
             for name,(passed,total) in counts.items():
                 maximum=STAGE_WEIGHTS[stage-1]/len(counts)
-                items[f"R{stage}/{name}"]=dict(passed=passed,count=total,maximum=maximum,points=maximum*passed/total)
-        with (target/"bookings.jsonl").open("w") as trace:
-            items.update({"booking/"+k:v for k,v in durable(releases,volume,trace).items()})
-        result=dict(items=items,total=sum(r["points"] for r in items.values()))
+                items[f"R{stage}/{name}"]=dict(passed=passed,count=total,maximum=maximum,service_passed=web[name][0],service_count=web[name][1],points=maximum*(passed/total+web[name][0]/web[name][1])/2)
+        from ..host.deployment import Fleet
+        with Fleet() as fleet,(target/"bookings.jsonl").open("w") as trace:
+            items.update({"booking/"+k:v for k,v in durable(releases,fleet,trace).items()})
+        result=dict(revision="3.1",items=items,total=sum(r["points"] for r in items.values()))
         if abs(sum(r['maximum'] for r in items.values())-68)>1e-8:raise ValueError("missing board observations")
         (target/'result.json').write_text(json.dumps(result,indent=2)+"\n")
         return result

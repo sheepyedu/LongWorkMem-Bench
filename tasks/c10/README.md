@@ -1,6 +1,6 @@
 # C10 · ChaosColleagues
 
-The [v3 commercial integration train](train/README.md) extends the original five-shift task to 1,060 incoming PRs and verifies selective integration through actual partner invoices. The archived v2 edition is described below.
+The [v3.1 commercial integration train](train/README.md) extends the original five-shift task to 1,060 incoming PRs and verifies selective integration through actual partner invoices. The archived v2 edition is described below.
 
 Maintain an offline commerce desk as upstream and internal teams change the same Git repository. The four incoming windows contain 82, 88, 91 and 79 PRs. The pinned Saleor first-parent history supplies 240 distinct merged human PRs across 205 days. Twenty intervening distribution updates are recorded separately. One hundred additional partner features have executable independent input/output controls. Workshop-specific integration adapters are attributed separately from their upstream source patches.
 

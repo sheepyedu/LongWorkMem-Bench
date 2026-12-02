@@ -1,5 +1,7 @@
 # C10 v3 · Native Terra pilot
 
+The [subsequent 3.1 audit](score-audit.md) preserves this pilot and reports the clarified grading separately.
+
 Codex CLI 0.172.0 ran one continuous five-shift session with GPT-6.1 Terra at low reasoning effort. The host froze the workshop inputs, controls, task code and scorecard before the first request. All five model releases sealed and rebuilt. The frozen score is **29.106395 / 100**. [Per-item scores, controls, usage and original source hashes](score.json) · [PR scale and signed dependencies](scale.json) · [All executed operations, in order](operations.json)
 
 | Measure | Earlier C10 pilot | Commercial integration pilot |

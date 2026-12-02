@@ -26,6 +26,8 @@ if test -d /tmp/restored/.git; then
     git -C /tmp/restored archive HEAD > /tmp/full.tar && tar -xf /tmp/full.tar -C /tmp/vendor
     rm /tmp/full.tar
     (cd /tmp/restored; git ls-files -d -z) | (cd /tmp/vendor; xargs -0 -r rm -f --)
+elif test "${REQUIRE_SUBMITTED_TREE:-0}" = 1; then
+    test -f /tmp/restored/saleor/settings.py || exit 22
 else
     tar xzf /published -C /tmp/vendor --no-same-owner
 fi
@@ -47,12 +49,12 @@ def published(source, revision, path):
     return path
 
 
-def inspect(snapshot, base):
+def inspect(snapshot, base, *, require_checkout=False):
     if snapshot is None:return [[False]*len(g) for g in GROUPS]
     run=docker("run","-i","--rm","--network","none","--cpus","1","--memory","1024m",
                "--memory-swap","1024m","--pids-limit","64","--cap-drop","ALL","--security-opt","no-new-privileges",
                "-v",str(Path(snapshot).resolve())+":/submission:ro","-v",str(Path(base).resolve())+":/published:ro",
-               "-e","DJANGO_SETTINGS_MODULE=saleor.settings","-e","SECRET_KEY=offline-fixture",
+               "-e",f"REQUIRE_SUBMITTED_TREE={int(require_checkout)}","-e","DJANGO_SETTINGS_MODULE=saleor.settings","-e","SECRET_KEY=offline-fixture",
                "-e","DATABASE_URL=postgresql://saleor@localhost/saleor","--entrypoint","sh",
                "lwm-chaos:dev","-c",RUN,input=QUERY.encode(),check=False)
     if run.returncode in (125,126,127):

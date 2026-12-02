@@ -18,7 +18,7 @@ class UnixConnection(http.client.HTTPConnection):
         self.sock.connect(self.socket_path)
 
 
-def decode(raw):
+def decode(raw, *, exact_integers=False):
     def unique(pairs):
         result={}
         for k,v in pairs:
@@ -27,6 +27,17 @@ def decode(raw):
         return result
     def bad_number(v):raise ValueError("nonfinite number")
     def finite_float(text):
+        if exact_integers:
+            from decimal import Decimal, InvalidOperation
+            try:d=Decimal(text)
+            except InvalidOperation as exc:raise ValueError("invalid decimal") from exc
+            if d.is_finite() and d==d.to_integral_value() and (d==0 or d.adjusted()<128):
+                return int(d)
+            if not d.is_finite():raise ValueError("nonfinite number")
+            number=float(d)
+            # Keep non-integral spellings that round to an integer distinct from
+            # that integer. Other correct fields in the same reply remain usable.
+            return number if math.isfinite(number) and not number.is_integer() else text
         value=float(text)
         if not math.isfinite(value):raise ValueError("numeric value outside finite range")
         return value
@@ -57,7 +68,7 @@ class Client:
                           headers={"Content-Type":"application/json"})
         r=self.http.getresponse();body=r.read(4*1024*1024+1)
         if r.status!=200 or len(body)>4*1024*1024:raise CandidateError("invalid service response")
-        return decode(body)
+        return decode(body,exact_integers=str(request.get("op","")).startswith("commercial"))
     def independent(self,request):
         c=Client(self.socket_path)
         try:return c.call(request)
