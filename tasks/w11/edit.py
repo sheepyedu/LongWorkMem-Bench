@@ -94,6 +94,30 @@ def options(r, source, text):
             s = " ".join(sentences[:end])
             if r.invoice in s and len(s.split()) >= 10:
                 opts.append((s, len(s.split())))
+                # Add a signed source field only when the narrative has omitted it.
+                if str(r.account) not in s:
+                    opts.append(
+                        (
+                            s
+                            + f" The advice designates collection account {r.account}.",
+                            len(s.split()),
+                        )
+                    )
+                if r.batch not in s:
+                    opts.append(
+                        (
+                            s + f" The supporting package is stamped {r.batch}.",
+                            len(s.split()),
+                        )
+                    )
+                if r.station not in s and r.destination not in s:
+                    opts.append(
+                        (
+                            s
+                            + f" The signed movement connects {r.station} with {r.destination}.",
+                            len(s.split()),
+                        )
+                    )
     return opts
 
 

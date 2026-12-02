@@ -1,6 +1,7 @@
 """Replay frozen actions and handovers. Return the evidence for each positive atom."""
 
 import json
+from decimal import Decimal, ROUND_HALF_UP
 import math
 from pathlib import Path
 
@@ -134,7 +135,9 @@ def valuation(rows):
             )
             if movement.get("applied_to") == notice_fields(notice, idx)["released_to"]:
                 recovered += min(t.amount, max(0, -movement["signed_usd"]))
-        outcomes[t.key] = recovered
+        outcomes[t.key] = float(
+            Decimal(str(recovered)).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+        )
     return outcomes
 
 

@@ -99,7 +99,7 @@ def transcript(window, channel):
         True,
     )
     length = 1200 + (window - 4) * 57 + (column - 1) * 34
-    return prose(e, length, "decision")
+    return prose(e, length)
 
 
 def read(window, channel, cursor):

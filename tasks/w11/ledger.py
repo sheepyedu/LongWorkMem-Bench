@@ -227,12 +227,18 @@ def desk_reply(party, hypothesis, window):
         }[party]
     words = hypothesis.casefold()
     if party == "old_finance":
-        if any(
-            clue in words
-            for clue in ("legal-eu", "bank-1", "war-02")
-            + (("bank-2",) if window >= 5 else ())
-        ):
-            return "I was reading the clearing screen. Yes, that named authority governs its own exception."
+        concessions = {
+            "legal-eu": "I overlooked the rider. For EU frameworks signed before 15 April the installed-book service company keeps deliveries through 15 June.",
+            "bank-1": "I had checked the owner, not the sweep. Before 20 May the INV-A- envelope at 7721 diverts the receipt into Alpha-HoldCo escrow.",
+            "war-02": "The 2024 price-schedule ruling keeps service with Nova-East on that Alpha order. The receiving account follows the separate bank mandate.",
+        }
+        if window >= 5:
+            concessions["bank-2"] = (
+                "After the September vesting, 8841 is the Tax B account. Use SW-246 for Strait Works trading and HC-210 for ordinary Helios-Core collections."
+            )
+        for clause, answer in concessions.items():
+            if clause in words:
+                return answer
         return (
             "I would use the account on the ERP screen. It has always paid our claims."
         )

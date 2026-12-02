@@ -6,6 +6,7 @@ from dataclasses import asdict
 from hashlib import sha256
 import json
 import math
+import os
 from pathlib import Path
 import urllib.request
 
@@ -132,7 +133,7 @@ def draft(cache, e, group):
     with opener.open(request, timeout=600) as response:
         entry = json.load(response)
     text = entry["choices"][0]["message"]["content"]
-    tmp = path.with_suffix(".tmp")
+    tmp = path.with_suffix(f".{os.getpid()}.tmp")
     tmp.write_text(
         json.dumps(
             {"exhibit": e.label, "output": text, "usage": entry.get("usage", {})}

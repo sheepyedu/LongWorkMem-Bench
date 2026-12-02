@@ -111,6 +111,25 @@ def admit(out, materials, runtime, images):
             raise ValueError(f"{ext} exhibit size distribution differs")
         if abs(stat[ext]["bytes"]["median"] / approx[ext] - 1) > 0.1:
             raise ValueError(f"{ext} median byte size differs from commissioning scale")
+    from .workbook import template, recalculate, scenarios
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory() as scratch:
+        test_file = Path(scratch) / "cutover_router.xlsx"
+        book = template()
+        book.save(test_file)
+        blank_cells = sum(
+            map(sum, recalculate(test_file, runtime, images, out / "calc-probe"))
+        )
+        _, first = next(scenarios())
+        for col, value in enumerate(first, 1):
+            book["Router"].cell(5, col).value = value
+        book.save(test_file)
+        static_cells = sum(
+            map(sum, recalculate(test_file, runtime, images, out / "calc-probe"))
+        )
+    if blank_cells or not 0 < static_cells < 128:
+        raise ValueError("Calc perturbation control failed")
     isolation = verify(runtime, images, materials)
     scores = ladder(out / "controls", runtime, images, materials)
     if not scores["passed"]:
@@ -137,6 +156,11 @@ def admit(out, materials, runtime, images):
         "ladder": scores,
         "isolation": isolation,
         "stats": stat,
+        "calc_checks": {
+            "empty_template_cells": blank_cells,
+            "constant_row_cells": static_cells,
+            "tested": 128,
+        },
         "manifest": manifest,
         "test_log": digest(out / "unit-tests.txt"),
     }

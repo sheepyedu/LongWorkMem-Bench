@@ -107,6 +107,20 @@ def inspect(run, freeze, runtime, images):
         body = json.loads(data)
         if set(q["tools"]) != expected_names or body.get("model") != meta["model"]:
             raise ValueError("Unexpected tool catalogue or model")
+        catalogues = [
+            i["tools"]
+            for i in body.get("input", [])
+            if isinstance(i, dict) and i.get("type") == "additional_tools"
+        ]
+        if "tools" in body:
+            catalogues.append(body["tools"])
+        if not catalogues or any(
+            len(catalogue) != len(expected_names)
+            or {t.get("name") for t in catalogue} != expected_names
+            or any(t.get("type") != "function" for t in catalogue)
+            for catalogue in catalogues
+        ):
+            raise ValueError("Unexpected tools in retained provider body")
         markers = [s for s in PRIVATE if s.encode() in data]
         checked.append(
             {"window": side["window"], **q, "private_terms_to_review": markers}

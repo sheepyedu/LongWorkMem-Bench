@@ -11,7 +11,8 @@ import json
 
 from openpyxl import Workbook
 
-from .archive import HEADERS, genre_for, history, passages
+from .archive import HEADERS, history
+from .narratives import load
 from .dossier import plan, sizes_by_exhibit
 from .graph import ACCOUNTS, CODES, COMPANIES, PRODUCTS, PROTECTED, origin
 from .world import TICKETS, token_for, ref, shared_dealer
@@ -44,58 +45,11 @@ def statute(e):
     return mandate.get(e.label[-2:], "") if e.label.startswith("DEED-") else ""
 
 
-def prose(e, count, signal):
-    if e.suffix == "eml" and not e.text.startswith("From:"):
-        header = f"From: {genre_for(e)}.desk@nexus.example\nTo: records@meridian.example\nSubject: {e.label} {e.subject}\n"
-    else:
-        header = "" if e.text.startswith("From:") else f"{e.label} | {e.subject}\n"
-    sections = [header + e.text]
-    if e.suffix == "txt":
-        sections.append(statute(e))
-    records = history(e, signal)
-    genre = genre_for(e)
-    remaining = count - sum(len(s.split()) for s in sections)
-    if remaining < 0:
-        raise ValueError(f"Exhibit {e.label} exceeds allocated size")
-    # Keep attached advices whole. Tail fields identify the same consignment and
-    # are selected in complete business units, so no sentence is cut at a quota.
-    r = next(records)
-    while remaining >= 35:
-        variants = passages(r, genre)
-        valid = [v for v in variants if len(v.split()) <= remaining]
-        if not valid:
-            break
-        text = " ".join(valid)
-        if len(text.split()) > remaining:
-            text = valid[0]
-        sections.append(text)
-        remaining -= len(text.split())
-        r = next(records)
-    tail = (
-        f"Receiving advice {r.batch} signed by {r.technician}.",
-        f"Delivery station {r.station}.",
-        f"Inspected {r.examined} pieces.",
-        f"Invoice {r.invoice}.",
-        f"Gross USD {r.gross}.",
-        f"Destination {r.destination}.",
-        f"Carrier {r.carrier}.",
-        f"Value date {r.day}.",
-        f"Remitter {r.buyer}.",
-        f"Originator {r.principal}.",
-        f"Manifest {r.batch}.",
-    )
-    for phrase in tail:
-        n = len(phrase.split())
-        if remaining >= n:
-            sections.append(phrase)
-            remaining -= n
-    if remaining:
-        fields = (r.invoice, r.day, r.mark, r.batch, r.account, r.destination)
-        sections.append(" ".join(fields[:remaining]))
-    result = "\n\n".join(s for s in sections if s) + "\n"
-    if len(result.split()) != count:
-        raise ValueError((e.label, count, len(result.split())))
-    return result
+def prose(e, count):
+    text = load()[e.label]
+    if len(text.split()) != count:
+        raise ValueError(f"English record size mismatch for {e.label}")
+    return text
 
 
 def master_rows(label):
@@ -356,7 +310,7 @@ def build(root):
         if e.suffix in ("xlsx", "csv"):
             write_table(e, sizes[e.label], signals[e.label], path)
         else:
-            path.write_text(prose(e, sizes[e.label], signals[e.label]))
+            path.write_text(prose(e, sizes[e.label]))
         manifest.append(
             dict(
                 path=str(path.relative_to(root)),
