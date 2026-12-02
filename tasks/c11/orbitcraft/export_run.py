@@ -86,6 +86,28 @@ def export(run, deck, target):
         ):
             native.append(dict(name=f.name, sha256=sha(f), bytes=f.stat().st_size))
         add_json(tar, "original-native-fingerprints.json", native)
+        if claude:
+            add_json(tar, "attendance-terminations.json", meta["turns"])
+            fingerprints = ["request\tbytes\tsha256"]
+            for path in sorted(
+                (run / "trace").glob("api-*.json"), key=lambda f: int(f.stem[4:])
+            ):
+                fingerprints.append(
+                    f"{int(path.stem[4:])}\t{path.stat().st_size}\t{sha(path)}"
+                )
+            put(
+                tar,
+                "provider-evidence-index.tsv",
+                ("\n".join(fingerprints) + "\n").encode(),
+            )
+            for name in (
+                "action-index.tsv",
+                "physical-replay.json",
+                "radar-contract.json",
+            ):
+                path = run / "audit" / name
+                if path.exists():
+                    put(tar, "audit/" + name, path.read_bytes())
         official = {}
         for n in range(1, 6):
             prefix = f"attendance-{n}"

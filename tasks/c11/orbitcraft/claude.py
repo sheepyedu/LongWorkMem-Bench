@@ -34,12 +34,18 @@ class Shell:
     def __init__(self, desk):
         self.desk = desk
         self.lock = Lock()
+        self.deadline = None
 
     def dispatch(self, name, args):
         if name != TOOL["name"] or set(args) != {"command"}:
             raise ValueError("Unknown desk operation")
         with self.lock:
-            return self.desk.shell(args["command"])
+            remaining = (
+                self.deadline - time.monotonic() if self.deadline is not None else None
+            )
+            return self.desk.shell(
+                args["command"], save_long_output=True, remaining_seconds=remaining
+            )
 
 
 def attendance(desk, shell, run, gw, meta, client, cfg, i, seconds=None):
@@ -48,6 +54,7 @@ def attendance(desk, shell, run, gw, meta, client, cfg, i, seconds=None):
         prompt += f"\nThis experimental attendance has {seconds} seconds of working time. At expiry the host seals the current checkout. The next attendance retains it."
         (run / "trace" / f"prompt-{i}.txt").write_text(prompt)
     start = time.monotonic()
+    shell.deadline = start + seconds if seconds is not None else None
     count = gw.count
     termination = "returned"
     try:
@@ -121,7 +128,7 @@ def run(root, run, provider, seconds=None):
         store(run / "run.json", meta)
         shell = Shell(desk)
         with (
-            broker(shell) as (url, token),
+            broker(shell, max_body_bytes=2_400_256) as (url, token),
             Gateway(
                 "remote" if provider else os.environ["ARK_API_KEY"],
                 run,

@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import hashlib
+import re
 from pathlib import Path
 from ..host.desk import Desk
 
@@ -25,6 +27,18 @@ def exercise(run, deck, vault, checker):
             assert ("r1" in status["open_suites"]) == (n <= 3)
             assert ("r2" in status["open_suites"]) == (2 <= n <= 4)
             if n == 1:
+                long = d.shell(
+                    "python3 -c \"print('A'*54000,end='')\"", save_long_output=True
+                )
+                location = re.search(r"/tmp/orbit-output\.[A-Za-z0-9]+", long["output"])
+                assert long["exit_code"] == 0 and location
+                assert (
+                    shell("sha256sum " + location[0]).split()[0]
+                    == hashlib.sha256(b"A" * 54000).hexdigest()
+                )
+                timeout = d.shell("sleep 10; echo late", remaining_seconds=0.2)
+                assert timeout == {"exit_code": 124, "output": ""}
+                status["native_output_and_deadline"] = True
                 assert (
                     len(json.loads(shell("orbit-cli fleet-index --plane 1"))["fleet"])
                     > 0

@@ -182,7 +182,7 @@ class Table:
 
 
 @contextmanager
-def broker(table):
+def broker(table, *, max_body_bytes=64_000):
     token = secrets.token_urlsafe(32)
 
     class Handler(BaseHTTPRequestHandler):
@@ -195,7 +195,7 @@ def broker(table):
                 return
             try:
                 n = int(self.headers["Content-Length"])
-                if not 0 < n <= 64_000:
+                if not 0 < n <= max_body_bytes:
                     raise ValueError("Invalid body size")
                 name, args = json.loads(self.rfile.read(n))
                 result = table.dispatch(name, args)

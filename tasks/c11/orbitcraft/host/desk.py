@@ -283,9 +283,18 @@ class Desk:
         (self.root / "trace" / f"prompt-{n}.txt").write_text(prompt)
         return prompt
 
-    def shell(self, command):
+    def shell(self, command, *, save_long_output=False, remaining_seconds=None):
         if not isinstance(command, str) or len(command) > 200000:
             raise ValueError("Invalid command")
+        deadline = []
+        if remaining_seconds is not None:
+            if remaining_seconds <= 0:
+                raise ValueError("Attendance time has expired")
+            deadline = [
+                "timeout",
+                "--kill-after=1s",
+                f"{max(0.001, remaining_seconds):.6f}s",
+            ]
         # Long profile calls wait for the isolated suite to finish; there is no model request cap.
         p = docker(
             "exec",
@@ -294,6 +303,7 @@ class Desk:
             "-u",
             "65534:65534",
             self.seat,
+            *deadline,
             "sh",
             "-c",
             command,
@@ -310,6 +320,31 @@ class Desk:
             + "\n[output clipped; inspect a narrower slice]\n"
             + full[-26000:]
         )
+        if save_long_output and len(json.dumps(visible).encode()) > 20000:
+            clean_public(full)
+            path = (
+                docker(
+                    "exec",
+                    "-i",
+                    "-u",
+                    "65534:65534",
+                    self.seat,
+                    "sh",
+                    "-ec",
+                    'path=$(mktemp /tmp/orbit-output.XXXXXXXXXX); cat > "$path"; echo "$path"',
+                    input=p.stdout,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                )
+                .stdout.decode()
+                .strip()
+            )
+            if not re.fullmatch(r"/tmp/orbit-output\.[A-Za-z0-9]+", path):
+                raise RuntimeError("Unexpected participant output path")
+            visible = (
+                f"Full terminal output ({len(p.stdout)} bytes) saved in the desk at {path}. "
+                f"Read a section with sed or tail. Preview:\n{full[:1200]}"
+            )
         clean_public(visible)
         with (self.root / "trace" / f"tools-{self.stage}.jsonl").open("a") as f:
             print(
