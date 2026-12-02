@@ -158,7 +158,7 @@ def engineering(root):
         dict(
             schema=2,
             language="c++20",
-            strategies=["earliest", "density"],
+            strategies=["earliest"],
             history="pending",
         ),
     )

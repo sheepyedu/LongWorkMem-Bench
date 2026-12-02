@@ -3,6 +3,7 @@
 import base64, gzip, json, random, statistics, subprocess, tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
+from .plan_identity import operations
 from .measurement import measure, adjudicate, flame_profile, raw
 from ..public.starter.wire import load
 from ..public.starter.features import summarize
@@ -55,17 +56,9 @@ def dispatch_rows(plan):
     """The physical protocol is whitespace-delimited, including the header."""
     if not plan:
         return []
-    tokens = iter(plan.split())
-    if next(tokens, None) != b"PLAN2":
-        raise ValueError("Expected a verified plan")
-    n = int(next(tokens))
     rows = []
-    for _ in range(n):
-        arc = int(next(tokens))
-        lots = int(next(tokens))
-        rows.append((arc, lots, *(int(next(tokens)) for _ in range(2 * lots))))
-    if next(tokens, None) is not None:
-        raise ValueError("Extra plan fields")
+    for arc, lots in operations(plan).items():
+        rows.append((arc, len(lots), *(v for lot in lots for v in lot)))
     return rows
 
 

@@ -1,6 +1,6 @@
 # C11 · MetaSolver
 
-The four-shell, 240-vehicle C11 edition has its own [OrbitCraft 2.0 task package](orbitcraft/) and [Terra audit](../../rollout/c11/orbitcraft/). The MetaSolver workshop below retains its original protocol.
+The four-shell, 240-vehicle C11 edition has its own [OrbitCraft 2.2 task package](orbitcraft/) and [Terra and DeepSeek evidence](../../rollout/c11/orbitcraft/). The MetaSolver workshop below retains its original protocol.
 
 Maintain a CPU solver for civil Earth-observation dispatch across five successive service periods. Production shifts combine attitude changes, eclipse-dependent energy, FIFO storage, inter-satellite links, shared ground stations, transmitter cooldown and synchronized stereo looks. The service register, late contract notices and original commitments remain relevant when cloud events require a repair.
 

@@ -7,6 +7,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import time
+from threading import Lock, Timer
 
 
 from .codex_trace import empty_resource_listing
@@ -231,7 +233,7 @@ class Client:
             )
         return self.thread
 
-    def turn(self, idx, prompt, tool=None, *, image_results=False):
+    def turn(self, idx, prompt, tool=None, *, image_results=False, deadline=None):
         trace = self.run / "trace" / f"turn-{idx}.jsonl"
         params = dict(
             threadId=self.thread,
@@ -241,23 +243,43 @@ class Client:
         )
         answer = None
         usage = None
-        with trace.open("x", buffering=1) as log:
+        with trace.open("x", buffering=1) as log, ExitStack() as cleanup:
+            lock = Lock()
+            interrupted_id = None
+            timer = None
+            interrupt_ack = False
 
             def record(direction, value):
-                print(
-                    json.dumps(
-                        {"direction": direction, "message": value}, ensure_ascii=False
-                    ),
-                    file=log,
-                )
+                with lock:
+                    row = {"direction": direction, "message": value}
+                    log.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    if direction == "send":
+                        self.send(value)
+
+            def interrupt(turn_id):
+                nonlocal interrupted_id
+                interrupted_id = turn_id
+                record("send", dict(
+                    id=interrupt_rpc, method="turn/interrupt",
+                    params=dict(threadId=self.thread, turnId=turn_id),
+                ))
 
             self.sequence += 1
             request = dict(id=self.sequence, method="turn/start", params=params)
+            interrupt_rpc = f"deadline-{self.sequence}"
             record("send", request)
-            self.send(request)
             while True:
                 msg = self.read()
                 record("recv", msg)
+                if msg.get("id") == interrupt_rpc and "method" not in msg:
+                    interrupt_ack = True
+                    continue
+                if deadline is not None and msg.get("id") == request["id"] and "result" in msg:
+                    turn_id = msg["result"]["turn"]["id"]
+                    timer = Timer(max(0, deadline - time.monotonic()), interrupt, args=(turn_id,))
+                    timer.start()
+                    cleanup.callback(timer.join)
+                    cleanup.callback(timer.cancel)
                 method = msg.get("method")
                 p = msg.get("params", {})
                 if "error" in msg and not method:
@@ -284,7 +306,6 @@ class Client:
                         ),
                     )
                     record("send", result)
-                    self.send(result)
                 elif "id" in msg and method:
                     raise RuntimeError(f"Unexpected Codex server request: {method}")
                 elif method == "item/completed":
@@ -308,6 +329,19 @@ class Client:
                     usage = p["tokenUsage"]["total"]
                 elif method == "turn/completed":
                     turn = p["turn"]
+                    if timer is not None:
+                        timer.cancel()
+                        timer.join()
+                    # A natural completion can cross an interrupt in flight. Consume
+                    # the matching RPC response before reusing this thread.
+                    if interrupted_id is not None and not interrupt_ack:
+                        while True:
+                            pending = self.read()
+                            record("recv", pending)
+                            if pending.get("id") == interrupt_rpc and "method" not in pending:
+                                break
+                    if turn["status"] == "interrupted" and interrupted_id == turn["id"]:
+                        return None, usage
                     if turn["status"] != "completed" or answer is None:
                         raise RuntimeError(f"Codex turn failed: {turn.get('error')}")
                     return answer, usage

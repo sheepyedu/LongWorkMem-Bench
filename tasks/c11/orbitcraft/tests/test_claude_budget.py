@@ -30,6 +30,7 @@ class AttendanceDeadline(unittest.TestCase):
             patch("tasks.c11.orbitcraft.claude.run_claude", side_effect=expire),
         ):
             root = Path(folder)
+            desk.root = root
             (root / "trace").mkdir()
             attendance(
                 desk, SimpleNamespace(lock=Lock()), root, gw, meta, root, {}, 2, 3

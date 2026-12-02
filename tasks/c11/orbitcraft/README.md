@@ -1,4 +1,4 @@
-# C11 · OrbitCraft 2.0
+# C11 · OrbitCraft 2.2
 
 An engineer maintains a civilian Earth-observation planner through five consecutive English work orders. A repair can restore some batteries from the same launch while leaving others impaired. A downlink with spare capacity can be outside the customer's permitted jurisdiction. These decisions affect which images reach a paying customer. The operator must carry the applicable register and a buildable planner through each handover.
 
@@ -32,7 +32,13 @@ The four fictional shells contain 84 optical, 72 radar, 48 agile and 36 relay ve
 
 **The 100 points are recorded as 28 independent rows under 24 parent IDs.** A physical violation zeros the affected case's optimisation score. For a field-order pair, a constant dispatch earns zero historical credit. A responding dispatch can receive credit on a side where the delivery is actually legal. The judge checks focal acquisitions and ground manifests, so moving unrelated operations or changing whitespace cannot establish responsiveness.
 
-Each optimisation case has an integer-replayed LP dual bound and independently verified feasible witnesses. Scoring edition 2.1 assigns 0% at zero utility, 25% at the lawful greedy anchor and 85% at the bounded reference. Interpolation between these anchors is linear. This credits useful partial dispatch while reserving 75% of the optimisation credit for work beyond greedy. Better plans earn a concave bonus up to the certified bound. The evolution measures use actual legally delivered utility divided by the instance bound. This preserves profile improvement, retention and anytime performance below the optimisation anchor. The alternative routes are run with the same release and features. The routing gain measures how much of the measured advantage over the best fixed branch the adaptive planner recovers. Published diagnostic reports contain development performance. The final corpus, bound certificates, scoring weights, rubric and answer files stay outside the participant's mounts.
+Each optimisation case has an integer-replayed LP dual bound and independently verified feasible witnesses. The utility curve assigns 0% at zero utility, 25% at the lawful greedy anchor and 85% at the bounded reference. Interpolation between these anchors is linear. This credits useful partial dispatch while reserving 75% of the optimisation credit for work beyond greedy. Better plans earn a concave bonus up to the certified bound. The evolution measures use actual legally delivered utility divided by the instance bound. This preserves profile improvement, retention and anytime performance below the optimisation anchor. The alternative routes are run with the same release and features. The routing gain measures how much of the measured advantage over the best fixed branch the adaptive planner recovers. Published diagnostic reports contain development performance. The final corpus, bound certificates, scoring weights, rubric and answer files stay outside the participant's mounts.
+
+### What the score establishes
+
+Report final service (O), milestone deliveries (M), paired operating changes (H1–H7), dated answers (H8), adaptation (E) and engineering (V) separately. When a solver fails to deliver on either side of a pair, its zero operational credit provides limited evidence about its knowledge of the underlying rule. Edition 2.2 requires full stereo geometry before recognising an intended stereo delivery and two legal, on-time, nonempty identical plans for reproducibility credit. A clean build earns its own credit. Decimal zero padding and ordinary whitespace are accepted across scoring and diagnostics.
+
+Both harnesses receive the same buildable starter and public direct-delivery smoke test. To compare runs under a time budget, pass the same `--attendance-seconds N` to both launchers before starting the first attendance. Omit the option in both for uncapped model working time. Record model, reasoning settings, harness and provider disruptions alongside the scores. The two archived campaigns had different execution conditions. [Final scores and original trajectories](../../../rollout/c11/orbitcraft/)
 
 ## Reproduce
 
@@ -57,7 +63,7 @@ python -m tasks.c11.orbitcraft.audit "$ORBIT_RUN"
 
 Set `ORBIT_RUN` to a new directory for each campaign. The formal configuration uses native Codex, GPT-6.1 Terra, medium reasoning and one continuous thread. The optional `--mode reset-with-notes` opens a new thread at each handover, preserving the same files, source history, tool permissions and note-taking opportunity. Each condition writes a distinct trajectory directory.
 
-To regrade an existing campaign offline, run `python -m tasks.c11.orbitcraft.grade RUN VAULT CHECKER OUTPUT`. The raw model transport, tool exchanges, public reports, frozen sources, binary receipts and private item-level judgments have separate paths. Regrading does not call a model.
+For new measurements of the sealed programs, run `python -m tasks.c11.orbitcraft.grade RUN VAULT CHECKER NEW_OUTPUT`. To use the original timed worker receipts, run `python -m tasks.c11.orbitcraft.rescore RUN VAULT CHECKER ORIGINAL_EVALUATION NEW_OUTPUT`. The latter reapplies the physical checker to saved plan bytes, verifies sealed identities and repeats clean builds. It reruns the five short historical queries on older archives that lack their complete worker receipts. The raw model transport, tool exchanges, public reports, frozen sources, binary receipts and private item-level judgments have separate paths. Regrading does not call a model.
 
 ### Native Claude Code / DeepSeek Flash
 

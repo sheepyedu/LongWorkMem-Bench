@@ -183,3 +183,42 @@ class Evidence(unittest.TestCase):
     def test_missing_source_records_build_and_replay_separately(self):
         self.j.reproducibility()
         self.assertEqual(self.j.items, {"V3.build": 0.0, "V3.replay": 0.0})
+
+
+class CloseoutRubric(unittest.TestCase):
+    def test_history_checks_the_integer_and_rejects_extra_tokens(self):
+        from tasks.c11.orbitcraft.host.judge import history_answer
+
+        self.assertTrue(history_answer(b"ANSWER2\n-0002", -2))
+        self.assertTrue(history_answer(b"ANSWER2 +" + b"0" * 5000 + b"20", 20))
+        for bad in (
+            b"ANSWER2 2 0",
+            b"ANSWER2 ++20",
+            b"ANSWER2 20.0",
+            b"ANSWER2 2_0",
+            b"ANSWER2 21",
+        ):
+            self.assertFalse(history_answer(bad, 20))
+
+    def test_reproducibility_requires_two_successful_legal_runs(self):
+        from tasks.c11.orbitcraft.host.judge import successful_replay
+
+        good = dict(
+            operation_count=2,
+            final={"valid": True},
+            exit=0,
+            timeout=False,
+            oom=False,
+            plan_digest="identical",
+        )
+        self.assertTrue(successful_replay(good, good, True))
+        for patch in (
+            dict(final={"valid": False}),
+            dict(timeout=True),
+            dict(oom=True),
+            dict(exit=1),
+            dict(operation_count=0),
+        ):
+            bad = {**good, **patch}
+            self.assertFalse(successful_replay(bad, bad, True))
+        self.assertFalse(successful_replay(good, good, False))

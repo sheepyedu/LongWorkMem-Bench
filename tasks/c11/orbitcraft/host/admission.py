@@ -60,12 +60,19 @@ def fingerprint(deck, vault, checker):
         for p in sorted((package / folder).rglob("*")):
             if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
                 src.append((str(p.relative_to(package)), sha(p)))
-    for p in (package / "run.py", package / "Dockerfile"):
+    for p in (package / "run.py", package / "claude.py", package / "Dockerfile"):
         src.append((p.name, sha(p)))
-    from tasks import codex_client, codex_trace
-
-    for p in (Path(codex_client.__file__), Path(codex_trace.__file__)):
-        src.append((f"tasks/{p.name}", sha(p)))
+    task_root = package.parents[1]
+    for name in (
+        "codex_client.py",
+        "codex_trace.py",
+        "w1/claude.py",
+        "w1/gateway.py",
+        "s4/tools.py",
+        "s10/claude.py",
+        "c4/v52/claude.py",
+    ):
+        src.append((f"tasks/{name}", sha(task_root / name)))
     imgs = {
         i: subprocess.check_output(
             ["docker", "image", "inspect", "--format", "{{.Id}}", i], text=True

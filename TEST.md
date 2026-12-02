@@ -87,6 +87,6 @@ S7 sealed review controls run with the pinned S7_DB via `python -m unittest task
 
 Run `python -m unittest tasks.c6.tests.test_harbor` and follow the complete reference, unchanged and Claude Code workflows in `tasks/c6/README.md`. C6 requires a Docker-shared run parent and memory cgroups for the 64 MiB appliance measurement.
 
-## C11 · OrbitCraft 2.0
+## C11 · OrbitCraft 2.2
 
-Run the regulator and resource unit tests with `python -m unittest discover -s tasks/c11/orbitcraft/tests`. The full Docker admission verifies the private case vault, counterfactual decisions, qualified outputs, profile and sealing operations, empirical routing advantage and resource faults. [Reproduction commands](tasks/c11/orbitcraft/) · [Formal campaign and audit](rollout/c11/orbitcraft/)
+Run the regulator and resource unit tests with `python -m unittest discover -s tasks/c11/orbitcraft/tests`. The full Docker admission verifies the private case vault, counterfactual decisions, qualified outputs, profile and sealing operations, empirical routing advantage and resource faults. [Reproduction commands](tasks/c11/orbitcraft/) · [Formal campaign and audit](rollout/c11/orbitcraft/) The suite includes an offline native deadline test and a positive starter delivery. The final scoring record links both original rollouts. [Final archive](rollout/c11/orbitcraft/)

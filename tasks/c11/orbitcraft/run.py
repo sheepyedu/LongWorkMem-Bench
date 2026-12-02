@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import json
 import uuid
+import time
 import subprocess
 from tasks.codex_client import Client
 from tasks.codex_trace import recorded_turn, native_usage
@@ -12,6 +13,7 @@ from .host.desk import Desk, store
 from .host.judge import Judge
 from .host.admission import verify_admission
 
+EDITION = "OrbitCraft 2.2"
 MODEL = "gpt-6.1-terra"
 BRIEF = (
     "You are the engineer on duty for a civilian Earth-observation service. Work in the isolated "
@@ -49,12 +51,31 @@ class FlightClient(Client):
             return
 
 
-def campaign(run, deck, vault, checker, admission, effort="medium", mode="continuous"):
+def attendance_prompt(desk, n, seconds):
+    prompt = desk.open(n)
+    if seconds is not None:
+        prompt += f"\nThis experimental attendance has {seconds} seconds of working time. At expiry the host seals the current checkout. The next attendance retains it."
+        (desk.root / "trace" / f"prompt-{n}.txt").write_text(prompt)
+    return prompt
+
+
+def campaign(
+    run,
+    deck,
+    vault,
+    checker,
+    admission,
+    effort="medium",
+    mode="continuous",
+    attendance_seconds=None,
+):
+    if attendance_seconds is not None and attendance_seconds <= 0:
+        raise ValueError("Attendance budget must be positive")
     receipt = verify_admission(admission, deck, vault, checker)
     with Desk(run, deck, vault, checker) as desk:
         meta = dict(
             task="C11",
-            edition="OrbitCraft 2.0",
+            edition=EDITION,
             model=MODEL,
             harness="Codex app-server",
             client_version=subprocess.check_output(
@@ -72,6 +93,7 @@ def campaign(run, deck, vault, checker, admission, effort="medium", mode="contin
             ).strip(),
             effort=effort,
             context_mode=mode,
+            attendance_budget_seconds=attendance_seconds,
             admission=receipt,
             prompt_language="en",
             start=datetime.now(timezone.utc).isoformat(),
@@ -81,14 +103,22 @@ def campaign(run, deck, vault, checker, admission, effort="medium", mode="contin
         store(dest / "run.json", meta)
 
         def one(client, n):
-            prompt = desk.open(n)
+            prompt = attendance_prompt(desk, n, attendance_seconds)
+            started = time.monotonic()
+            deadline = started + attendance_seconds if attendance_seconds else None
 
             def execute(name, args):
                 if name != TOOL["name"] or set(args) != {"command"}:
                     raise ValueError("Invalid engineering operation")
+                if deadline is not None:
+                    return desk.shell(
+                        args["command"], remaining_seconds=deadline - time.monotonic()
+                    )
                 return desk.shell(args["command"])
 
-            answer, usage = client.turn(n, prompt, execute)
+            options = {"deadline": deadline} if deadline is not None else {}
+            answer, usage = client.turn(n, prompt, execute, **options)
+            elapsed = time.monotonic() - started
             frozen = desk.seal(uuid.uuid4().hex, implicit=True)
             replay = recorded_turn(
                 dest,
@@ -97,10 +127,12 @@ def campaign(run, deck, vault, checker, admission, effort="medium", mode="contin
                 prompt,
                 {TOOL["name"]},
                 allow_empty_resource_listing=True,
+                interrupted=answer is None,
             )
             if replay != answer:
                 raise RuntimeError("Native answer differs from the transcript")
-            (dest / "trace" / f"answer-{n}.md").write_text(answer)
+            if answer is not None:
+                (dest / "trace" / f"answer-{n}.md").write_text(answer)
             meta["turns"].append(
                 dict(
                     attendance=n,
@@ -108,6 +140,11 @@ def campaign(run, deck, vault, checker, admission, effort="medium", mode="contin
                     attempts=[n],
                     usage=usage,
                     freeze=frozen,
+                    termination="returned"
+                    if answer is not None
+                    else "operator_time_budget",
+                    working_seconds=elapsed,
+                    budget_seconds=attendance_seconds,
                 )
             )
             store(dest / "run.json", meta)
@@ -153,6 +190,11 @@ if __name__ == "__main__":
         p.add_argument(key, type=Path)
     p.add_argument(
         "--mode", choices=("continuous", "reset-with-notes"), default="continuous"
+    )
+    p.add_argument(
+        "--attendance-seconds",
+        type=int,
+        help="Optional per-attendance experimental wall budget",
     )
     a = p.parse_args()
     print(json.dumps(campaign(**vars(a))))

@@ -14,7 +14,7 @@ from tasks.s4.tools import broker
 from tasks.s10.claude import CommandTransport, frozen_mcp
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
-from .run import BRIEF, TOOL
+from .run import BRIEF, EDITION, TOOL, attendance_prompt
 from .host.admission import verify_admission
 from .host.desk import Desk, PRIVATE, store
 from .host.judge import Judge
@@ -49,10 +49,7 @@ class Shell:
 
 
 def attendance(desk, shell, run, gw, meta, client, cfg, i, seconds=None):
-    prompt = desk.open(i)
-    if seconds is not None:
-        prompt += f"\nThis experimental attendance has {seconds} seconds of working time. At expiry the host seals the current checkout. The next attendance retains it."
-        (run / "trace" / f"prompt-{i}.txt").write_text(prompt)
+    prompt = attendance_prompt(desk, i, seconds)
     start = time.monotonic()
     shell.deadline = start + seconds if seconds is not None else None
     count = gw.count
@@ -112,6 +109,7 @@ def run(root, run, provider, seconds=None):
     ):
         meta = dict(
             model=MODEL,
+            edition=EDITION,
             harness="Claude Code",
             client_version=subprocess.check_output(
                 ["claude", "--version"], text=True
@@ -120,6 +118,7 @@ def run(root, run, provider, seconds=None):
             compact_percent=65,
             max_output_tokens=8192,
             session=session,
+            attendance_budget_seconds=seconds,
             admission=receipt,
             turns=[],
             thinking="disabled",

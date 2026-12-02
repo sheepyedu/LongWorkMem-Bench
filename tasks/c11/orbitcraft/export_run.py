@@ -86,8 +86,9 @@ def export(run, deck, target):
         ):
             native.append(dict(name=f.name, sha256=sha(f), bytes=f.stat().st_size))
         add_json(tar, "original-native-fingerprints.json", native)
-        if claude:
+        if claude or meta.get("attendance_budget_seconds") is not None:
             add_json(tar, "attendance-terminations.json", meta["turns"])
+        if claude:
             fingerprints = ["request\tbytes\tsha256"]
             for path in sorted(
                 (run / "trace").glob("api-*.json"), key=lambda f: int(f.stem[4:])
@@ -113,7 +114,13 @@ def export(run, deck, target):
             prefix = f"attendance-{n}"
             for k, suffix in [("prompt", "txt"), ("answer", "md")]:
                 f = run / "trace" / f"{k}-{n}.{suffix}"
-                if claude and k == "answer" and audit["turns"][n - 1]["reply"] is None:
+                if (
+                    k == "answer"
+                    and meta["turns"][n - 1].get("termination")
+                    == "operator_time_budget"
+                    and not f.exists()
+                    and (not claude or audit["turns"][n - 1]["reply"] is None)
+                ):
                     add_json(tar, f"{prefix}/termination.json", meta["turns"][n - 1])
                     continue
                 data = (

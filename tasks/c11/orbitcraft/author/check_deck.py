@@ -3,6 +3,7 @@
 import argparse, gzip, hashlib, json, re, statistics, tarfile, tempfile
 from collections import Counter
 from pathlib import Path
+from .release import engineering as build_engineering_checkout
 from .missions import Atlas
 from .history import client_rules, closure
 from .read_archive import compile_public
@@ -75,6 +76,25 @@ def check(deck, assets, dest):
                 64 if n == 1 else 0,
             ):
                 raise ValueError("Asset inventory differs")
+            if n == 1:
+                reference = Path(tmp) / "engineering"
+                reference.mkdir()
+                build_engineering_checkout(reference)
+                expected = {
+                    p.relative_to(reference).as_posix(): sha(p)
+                    for p in reference.rglob("*")
+                    if p.is_file()
+                }
+                got = {p.relative_to(work).as_posix(): sha(p) for p in engineering}
+                if got != expected:
+                    raise ValueError(
+                        "Opening engineering checkout differs from this task edition"
+                    )
+            prefix = "archive/" if n == 1 else f"inbox/r{n}/"
+            if any(not p.relative_to(work).as_posix().startswith(prefix) for p in docs):
+                raise ValueError(
+                    f"Attendance {n} records are outside the documented delivery directory"
+                )
             by_docket = {}
             formal = {}
             for d in docs:

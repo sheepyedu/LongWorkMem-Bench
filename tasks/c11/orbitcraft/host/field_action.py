@@ -5,26 +5,19 @@ directive. This prevents an unchanged illegal dispatch from appearing responsive
 merely because it is rejected by one of its referees.
 """
 
-from collections import Counter
-from .plan_identity import identity
+from collections import Counter, defaultdict
+from .plan_identity import operations
 
 
 def reported_deliveries(m, data):
-    if not data or identity(data)["operation_count"] is None:
+    try:
+        planned = operations(data or b"")
+    except ValueError:
         return None
-    tokens = iter(data.split())
-    next(tokens)
-    count = int(next(tokens))
-    planned = {}
     landed = Counter()
-    for _ in range(count):
-        idx = int(next(tokens))
-        n = int(next(tokens))
-        cargo = [(int(next(tokens)), int(next(tokens))) for _ in range(n)]
+    for idx, cargo in planned.items():
         if idx >= len(m.arcs) or any(k >= len(m.arcs) for k, _ in cargo):
             return None
-        planned[idx] = cargo
-    for idx, cargo in planned.items():
         down = m.arcs[idx]
         if down[0] != 2:
             continue
@@ -37,7 +30,25 @@ def reported_deliveries(m, data):
                 and down[4] <= m.jobs[look[2]][4]
             ):
                 landed[lot] += q
-    return {m.arcs[i][2] for i, q in landed.items() if q >= m.arcs[i][12]}
+    delivered = set()
+    stereo = defaultdict(list)
+    for lot, units in landed.items():
+        arc = m.arcs[lot]
+        if units != arc[12]:
+            continue
+        job = arc[2]
+        if m.jobs[job][5] == 1:
+            delivered.add(job)
+        else:
+            stereo[job].append((arc[3], m.fleet[arc[1]][2]))
+    for job, looks in stereo.items():
+        looks.sort()
+        if any(
+            b - a <= 90 and plane != other
+            for (a, plane), (b, other) in zip(looks, looks[1:])
+        ):
+            delivered.add(job)
+    return delivered
 
 
 def follows_change(rules, delivery):

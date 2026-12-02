@@ -1,6 +1,6 @@
 # C11 · MetaSolver
 
-The separate [OrbitCraft 2.0 Terra campaign](orbitcraft/) contains five sealed releases and a corrected frozen-evidence score of 18.737646/100. The following results use the MetaSolver protocol.
+The separate [OrbitCraft 2.2 archive](orbitcraft/) contains the original Terra and DeepSeek trajectories and their final frozen-submission scores of 22.555860 and 3.313514. The following results use the MetaSolver protocol.
 
 | Run | Status | Evidence |
 |---|---|---|

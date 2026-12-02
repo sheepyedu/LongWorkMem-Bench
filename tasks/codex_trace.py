@@ -42,6 +42,9 @@ def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_lis
     final = None
     start_id = turn_id = None
     completed = False
+    cancellable = set()
+    native_cancellations = set()
+    interrupted_terminal = False
     for row in read_messages(path):
         direction, msg = row["direction"], row["message"]
         params = msg.get("params", {})
@@ -66,6 +69,10 @@ def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_lis
             and "result" in msg
         ):
             turn_id = msg["result"]["turn"]["id"]
+        elif direction == "send" and method == "turn/interrupt":
+            if not turn_id or params.get("threadId") != thread or params.get("turnId") != turn_id:
+                raise ValueError("Interrupt addressed a different native turn")
+            cancellable.update(dispatches.values())
         elif method in ("item/completed", "item/tool/call", "turn/completed"):
             event_turn = (
                 params["turn"]["id"] if method == "turn/completed" else params["turnId"]
@@ -91,19 +98,24 @@ def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_lis
                 }
             elif method == "turn/completed":
                 completed = params["turn"]["status"] == "completed"
+                interrupted_terminal = params["turn"]["status"] == "interrupted"
             else:
                 item = params["item"]
                 if item["type"] == "agentMessage":
                     final = item["text"]
                 elif item["type"] == "dynamicToolCall":
                     call = calls.get(item["id"], {})
-                    if any(
-                        call.get(k) != item[k]
-                        for k in ("tool", "arguments", "success", "contentItems")
-                    ):
-                        raise ValueError(
-                            "Codex tool request or result differs from native completion"
-                        )
+                    if not call or any(call[k] != item[k] for k in ("tool", "arguments")):
+                        raise ValueError("Codex tool identity differs")
+                    if any(call.get(k) != item[k] for k in ("success", "contentItems")):
+                        # A host reply can cross the native cancellation of an in-flight
+                        # call. Keep the actual reply in the journal; no model receipt
+                        # exists for it once the matching turn interruption is confirmed.
+                        if not (interrupted and item["id"] in cancellable
+                                and item.get("status") == "failed" and item["success"] is False
+                                and item["contentItems"] == []):
+                            raise ValueError("Codex tool request or result differs from native completion")
+                        native_cancellations.add(item["id"])
                     if call.get("done"):
                         raise ValueError("Duplicate tool completion")
                     call["done"] = True
@@ -120,6 +132,8 @@ def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_lis
             if msg["id"] not in dispatches:
                 raise ValueError("Unmatched Codex tool response")
             calls[dispatches.pop(msg["id"])].update(msg["result"])
+    if native_cancellations and not interrupted_terminal:
+        raise ValueError("Tool cancellation lacks an interrupted terminal receipt")
     if interrupted and not completed:
         # A deadline may cut off a pending call or the final response. All
         # observed requests, replies and completed actions were checked above.

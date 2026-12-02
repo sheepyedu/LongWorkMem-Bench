@@ -30,10 +30,21 @@ def audit(root):
         stream = root / "trace" / f"turn-{n}.jsonl"
         prompt = (root / "trace" / f"prompt-{n}.txt").read_text()
         thread = turn.get("thread", meta["thread"])
+        cutoff = turn.get("termination") == "operator_time_budget"
+        answer_file = root / "trace" / f"answer-{n}.md"
         final = recorded_turn(
-            root, n, thread, prompt, {"orbit_shell"}, allow_empty_resource_listing=True
+            root,
+            n,
+            thread,
+            prompt,
+            {"orbit_shell"},
+            allow_empty_resource_listing=True,
+            interrupted=cutoff,
         )
-        if final != (root / "trace" / f"answer-{n}.md").read_text():
+        if (
+            final != (answer_file.read_text() if answer_file.exists() else None)
+            or (final is None) != cutoff
+        ):
             raise ValueError("Answer differs")
         f = root / "trace" / f"tools-{n}.jsonl"
         journal = list(read_messages(f)) if f.exists() else []
@@ -44,17 +55,38 @@ def audit(root):
         notes = []
         fail = []
         profile = 0
+        interrupt_requests = []
+        interrupted_turns = []
         for count, row in enumerate(read_messages(stream), 1):
             msg = row["message"]
             m = msg.get("method")
             p = msg.get("params", {})
             methods[m or row["direction"] + "/result"] += 1
+            if (
+                m == "turn/interrupt"
+                and row["direction"] == "send"
+                and p["threadId"] == thread
+            ):
+                interrupt_requests.append(p["turnId"])
+            if m == "turn/completed" and p["turn"]["status"] == "interrupted":
+                interrupted_turns.append(p["turn"]["id"])
             if m == "item/tool/call":
                 if p["tool"] != "orbit_shell":
                     raise ValueError("Unapproved channel")
-                calls[msg["id"]] = (p["arguments"]["command"], count)
+                args = p["arguments"]
+                command = args.get("command") if isinstance(args, dict) else None
+                calls[msg["id"]] = (command, count)
             if row["direction"] == "send" and "result" in msg:
                 command, line = calls.pop(msg["id"])
+                if not msg["result"]["success"]:
+                    fail.append(
+                        dict(
+                            line=line,
+                            command=str(command)[:160],
+                            error=msg["result"]["contentItems"][0]["text"],
+                        )
+                    )
+                    continue
                 if paired >= len(journal):
                     raise ValueError(("Missing host tool result", n, count))
                 h = journal[paired]
@@ -75,6 +107,10 @@ def audit(root):
                 text = p["item"]["text"]
                 claims.append(dict(attendance=n, line=count, text=text))
                 notes.append(count)
+        if cutoff and (
+            len(interrupt_requests) != 1 or interrupted_turns != interrupt_requests
+        ):
+            raise ValueError("Missing native deadline confirmation")
         if calls or paired != len(journal):
             raise ValueError(("Unmatched tool exchange", n))
         stage = json.loads((root / "stages" / f"{n}.json").read_bytes())
@@ -102,10 +138,10 @@ def audit(root):
                 implicit=stage["implicit"],
                 build=stage["build"],
                 transcript_sha256=sha(stream),
-                answer_sha256=sha(root / "trace" / f"answer-{n}.md"),
+                answer_sha256=sha(answer_file) if answer_file.is_file() else None,
             )
         )
-        all_tools += paired
+        all_tools += methods.get("item/tool/call", 0)
     usage = native_usage(root, meta)
     if all_tools != usage["tool_calls"] or usage != meta["usage"]:
         raise ValueError("Usage or command totals differ")

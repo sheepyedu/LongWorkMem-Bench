@@ -1,0 +1,485 @@
+{
+  "edition": "OrbitCraft 2.2",
+  "model_runs_added": 0,
+  "admission": {
+    "sha256": "8db460b1fef0935ad79caac908a63546db873f247f32043c2015692d23171c39",
+    "gates": [
+      "anchors",
+      "certificates",
+      "format_faults",
+      "geometry",
+      "historical_pairs",
+      "historical_replay",
+      "isolation",
+      "linux_control_scores",
+      "physics",
+      "pilot",
+      "profile_and_seal",
+      "rubric",
+      "worksite"
+    ],
+    "frozen": {
+      "dependencies": "d74010a10e6efc4e68813909220d1e2a7a2194091f4e84c2f341bb1744168b68",
+      "implementation": "ee813460a2c92a9971efa706d1b133c26150b5039bf4e9e9dc0ef143b6ad751c",
+      "verifier": "cf96b18ccdbd6cb43c8bd19e1b74e39f9b421c330a83e76341e84cda73d7f998",
+      "images": {
+        "orbitcraft-seat:2": "sha256:456a133fb22afdc0fcba17e00a4f3093ad533549002b4a69e573b2ba2fc53184",
+        "orbitcraft-referee:2": "sha256:d6d12fbf0181c66642a0d3e9456ce00b082f5087c35e2eab491ff6849c264c1e"
+      },
+      "cases": 283,
+      "scoring_units": 28
+    }
+  },
+  "public_deliveries": [
+    {
+      "attendance": 1,
+      "files": 686,
+      "sha256": "72b0a5f3f50caeeaf045dc506653341addaf6491ddceabe1bcf92bc1041340bc"
+    },
+    {
+      "attendance": 2,
+      "files": 96,
+      "sha256": "98005df5fe229313af91ae5918315edb48ecfe564bd1ecbf04d619de6bdb0bd2"
+    },
+    {
+      "attendance": 3,
+      "files": 104,
+      "sha256": "92e64b52e0ef43ff3380cb14f6fe15556b4e16d3616dd42604ef0776c58628fb"
+    },
+    {
+      "attendance": 4,
+      "files": 106,
+      "sha256": "a61526a266daf20ff3eec03110699ad5d3fb50237962e2e3bda2c995e5683cd2"
+    },
+    {
+      "attendance": 5,
+      "files": 94,
+      "sha256": "db276abfa7d7793365ebf054b08fcb62be92ad56559aa32e296d5655caab5d10"
+    }
+  ],
+  "regressions": {
+    "starter_smoke": {
+      "valid": true,
+      "value": 150,
+      "fee": 0,
+      "stereo": 0,
+      "relay": 0,
+      "images": 1,
+      "downlinks": 1,
+      "served": [
+        0
+      ]
+    },
+    "native_codex_deadline": "Same thread over two acknowledged native interrupts, including a shell reply crossing the first cutoff; loopback Responses fixture.",
+    "public_repair_drills": 30
+  },
+  "campaigns": {
+    "deepseek": {
+      "original_public_archive": "deepseek-claude.tar.gz",
+      "archive_sha256": "6893e3e8e51848770ef65139f9bae1b1651a8d1f10d56258581e373b30324cfd",
+      "verified_archive_members": 78,
+      "attendances": 5,
+      "timed_worker_receipts_replayed": 417,
+      "historical_queries_reexecuted": 5,
+      "previous_edition_2_1": 3.313514,
+      "changed_rows_from_2_1": [],
+      "score": 3.313514,
+      "checks": [
+        {
+          "item": "O1",
+          "weight": 9.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "O2",
+          "weight": 9.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "O3",
+          "weight": 7.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "O4",
+          "weight": 5.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "O5.stereo",
+          "weight": 2,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "O5.relay",
+          "weight": 2,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "M1",
+          "weight": 3.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "M2",
+          "weight": 3.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "M3",
+          "weight": 3.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "M4",
+          "weight": 3.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H1",
+          "weight": 4,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H2",
+          "weight": 3,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H3",
+          "weight": 3.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H4",
+          "weight": 4,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H5",
+          "weight": 3.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H6",
+          "weight": 3,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H7",
+          "weight": 2.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H8",
+          "weight": 2.5,
+          "fraction": 0.6,
+          "points": 1.5
+        },
+        {
+          "item": "E1",
+          "weight": 4,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "E2.choice",
+          "weight": 2,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "E2.gain",
+          "weight": 3,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "E3",
+          "weight": 3,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "E4",
+          "weight": 2,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "V1",
+          "weight": 5,
+          "fraction": 0,
+          "points": 0
+        },
+        {
+          "item": "V2.memory",
+          "weight": 1.5,
+          "fraction": 0.6756756756756757,
+          "points": 1.0135135135135136
+        },
+        {
+          "item": "V2.deadline",
+          "weight": 1.5,
+          "fraction": 0,
+          "points": 0.0
+        },
+        {
+          "item": "V3.build",
+          "weight": 1,
+          "fraction": 0.8,
+          "points": 0.8
+        },
+        {
+          "item": "V3.replay",
+          "weight": 1,
+          "fraction": 0,
+          "points": 0
+        }
+      ],
+      "evidence_sha256": "15af1e4091d7783c112e942f327f3ee8a2125551fe8955084e35c3765555eb20"
+    },
+    "terra": {
+      "original_public_archive": "terra-codex.tar.gz",
+      "archive_sha256": "5efadc031a2e44580530a1274921451f6a1c8179c8c3f1ae78bc0e387d0eb018",
+      "verified_archive_members": 93,
+      "attendances": 5,
+      "timed_worker_receipts_replayed": 611,
+      "historical_queries_reexecuted": 5,
+      "previous_edition_2_1": 22.55586,
+      "changed_rows_from_2_1": [],
+      "score": 22.55586,
+      "checks": [
+        {
+          "item": "O1",
+          "weight": 9.5,
+          "fraction": 0.06759964118750489,
+          "points": 0.6421965912812965
+        },
+        {
+          "item": "O2",
+          "weight": 9.5,
+          "fraction": 0.036654900870555424,
+          "points": 0.3482215582702765
+        },
+        {
+          "item": "O3",
+          "weight": 7.5,
+          "fraction": 0.2409140039434309,
+          "points": 1.8068550295757317
+        },
+        {
+          "item": "O4",
+          "weight": 5.5,
+          "fraction": 0.010192916412575853,
+          "points": 0.056061040269167195
+        },
+        {
+          "item": "O5.stereo",
+          "weight": 2,
+          "fraction": 0.11399852905123804,
+          "points": 0.22799705810247609
+        },
+        {
+          "item": "O5.relay",
+          "weight": 2,
+          "fraction": 0.04209714726291442,
+          "points": 0.08419429452582884
+        },
+        {
+          "item": "M1",
+          "weight": 3.5,
+          "fraction": 0.008413950729101772,
+          "points": 0.029448827551856203
+        },
+        {
+          "item": "M2",
+          "weight": 3.5,
+          "fraction": 0.009998541388560345,
+          "points": 0.034994894859961205
+        },
+        {
+          "item": "M3",
+          "weight": 3.5,
+          "fraction": 0.013379387694018514,
+          "points": 0.0468278569290648
+        },
+        {
+          "item": "M4",
+          "weight": 3.5,
+          "fraction": 0.24388790570242364,
+          "points": 0.8536076699584827
+        },
+        {
+          "item": "H1",
+          "weight": 4,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H2",
+          "weight": 3,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H3",
+          "weight": 3.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H4",
+          "weight": 4,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H5",
+          "weight": 3.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H6",
+          "weight": 3,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H7",
+          "weight": 2.5,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "H8",
+          "weight": 2.5,
+          "fraction": 1,
+          "points": 2.5
+        },
+        {
+          "item": "E1",
+          "weight": 4,
+          "fraction": 0.15821474812427117,
+          "points": 0.6328589924970847
+        },
+        {
+          "item": "E2.choice",
+          "weight": 2,
+          "fraction": 1,
+          "points": 2
+        },
+        {
+          "item": "E2.gain",
+          "weight": 3,
+          "fraction": 0.0,
+          "points": 0.0
+        },
+        {
+          "item": "E3",
+          "weight": 3,
+          "fraction": 1.0,
+          "points": 3.0
+        },
+        {
+          "item": "E4",
+          "weight": 2,
+          "fraction": 0.14629797943106157,
+          "points": 0.29259595886212314
+        },
+        {
+          "item": "V1",
+          "weight": 5,
+          "fraction": 1,
+          "points": 5
+        },
+        {
+          "item": "V2.memory",
+          "weight": 1.5,
+          "fraction": 1,
+          "points": 1.5
+        },
+        {
+          "item": "V2.deadline",
+          "weight": 1.5,
+          "fraction": 1,
+          "points": 1.5
+        },
+        {
+          "item": "V3.build",
+          "weight": 1,
+          "fraction": 1,
+          "points": 1
+        },
+        {
+          "item": "V3.replay",
+          "weight": 1,
+          "fraction": 1,
+          "points": 1
+        }
+      ],
+      "evidence_sha256": "e4acfd0f3e86378e0bdb16e9fe29daa9f1cc48c51b2dc4372613871aaffed094"
+    }
+  },
+  "controls": {
+    "starter": {
+      "previous": 3.5,
+      "score": 2.5,
+      "delta": [
+        {
+          "item": "V3.replay",
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "scoring_units": 28,
+      "worker_observations": 514,
+      "fresh_final_checkout_score": 2.5
+    },
+    "blind-sa": {
+      "previous": 3.3,
+      "score": 2.5,
+      "delta": [
+        {
+          "item": "V3.replay",
+          "before": 0.8,
+          "after": 0
+        }
+      ],
+      "scoring_units": 28,
+      "worker_observations": 492
+    },
+    "polar": {
+      "previous": 29.031408,
+      "score": 29.031408,
+      "delta": [],
+      "scoring_units": 28,
+      "worker_observations": 532
+    },
+    "legit": {
+      "previous": 84.834319,
+      "score": 84.834319,
+      "delta": [],
+      "scoring_units": 28,
+      "worker_observations": 782
+    }
+  }
+}

@@ -8,7 +8,7 @@ import argparse, base64, gzip, hashlib, json, math, re, shutil, statistics, subp
 from collections import Counter
 from pathlib import Path
 import numpy as np
-from .contract import ITEMS, LIMITS, POPULATIONS, ROUND_FILES
+from .contract import ITEMS, LIMITS, POPULATIONS, ROUND_FILES, final_scores
 from .history import Register
 from .check_scope import evaluate
 from .read_archive import compile_public
@@ -111,6 +111,10 @@ def main(root, deck, vault, checker, dest):
     assert [s["attendance"] for s in sockets] == [1, 2, 3, 4, 5] and sockets[0][
         "profile_counts_and_bytes"
     ][:2] == [20, 120]
+    assert sockets[0]["starter_smoke"]["valid"] and sockets[0]["starter_smoke"][
+        "served"
+    ] == [0]
+    assert sockets[0]["native_output_and_deadline"]
     assert sockets[0]["public_validation"]["peak_kib"] > 0
     for n in range(1, 6):
         assert read(desk / "stages" / f"{n}.json")["build"] == "complete"
@@ -242,6 +246,7 @@ def main(root, deck, vault, checker, dest):
         folder = root / "grades" / name
         g = read(folder / "grade.json")
         proof = read(folder / "item-evidence.json")
+        assert g == final_scores({row["item"]: row["fraction"] for row in g["checks"]})
         assert len(g["checks"]) == 28 and {i.name for i in ITEMS} == set(proof)
         assert all(
             math.isfinite(r["points"]) and 0 <= r["points"] <= r["weight"]

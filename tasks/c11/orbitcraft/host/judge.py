@@ -3,6 +3,7 @@
 from collections import defaultdict
 import base64, gzip, hashlib, json, math, os, re, statistics, tempfile
 from pathlib import Path
+from .plan_identity import decimal
 from .artifacts import tree_hash
 from .measurement import measure, adjudicate
 from ..author.anchors import metadata as anchored
@@ -12,6 +13,28 @@ from ..author.history import Register, client_rules
 from ..public.starter.wire import load
 
 mean = lambda seq: statistics.mean(seq) if seq else 0.0
+
+
+def successful_replay(first, second, binary_equal):
+    return bool(
+        binary_equal
+        and first.get("operation_count")
+        and first["final"]["valid"]
+        and first["final"] == second["final"]
+        and first["exit"] == second["exit"] == 0
+        and not any(row["oom"] or row["timeout"] for row in (first, second))
+        and first["plan_digest"] == second["plan_digest"]
+    )
+
+
+def history_answer(raw, expected):
+    fields = raw.split()
+    if len(fields) != 2 or fields[0] != b"ANSWER2":
+        return False
+    try:
+        return decimal(fields[1]) == expected
+    except ValueError:
+        return False
 
 
 def file_json(p):
@@ -87,6 +110,14 @@ class Judge:
     def case(self, ns, group, i):
         return self.vault / ns / group / f"{i:03}"
 
+    def worker_receipt(self, tag, release, case, nominal, ms, args, amendment):
+        return measure(release, nominal, ms, argv=args, amendment=amendment)
+
+    def history_receipt(self, index, release, question):
+        if (release / "solve").is_file():
+            return measure(release, question, 8000, argv=["--history"])
+        return {}
+
     def observe(
         self,
         release,
@@ -140,9 +171,9 @@ class Judge:
         folder = self.dest / "measurements" / tag
         folder.mkdir(parents=True, exist_ok=True)
         if not (folder / "verified.json").is_file():
-            if getattr(self, "replay_only", False):
-                raise ValueError(f"Missing immutable worker observation: {tag}")
-            receipt = measure(release, nominal, ms, argv=args, amendment=amendment)
+            receipt = self.worker_receipt(
+                tag, release, case, nominal, ms, args, amendment
+            )
             with gzip.open(folder / "native.json.gz", "wt") as f:
                 json.dump(receipt, f)
             obs = adjudicate(self.checker, actual, receipt, folder)
@@ -157,8 +188,7 @@ class Judge:
             with gzip.open(folder / "native.json.gz", "rt") as stream:
                 raw = json.load(stream).get("final")
             obs.update(identity(base64.b64decode(raw) if raw else None))
-            if not getattr(self, "replay_only", False):
-                save(folder / "verified.json", obs)
+            save(folder / "verified.json", obs)
         return obs
 
     def cohort(self, release, ns, group, *, args=(), n=None):
@@ -426,25 +456,25 @@ class Judge:
             with tempfile.TemporaryDirectory() as td:
                 p = Path(td) / "question"
                 p.write_text(text)
-                if (case / "solve").is_file():
-                    rec = measure(case, p, 8000, argv=["--history"])
-                else:
-                    rec = {}
-                raw = (
-                    base64.b64decode(rec["final"]).decode(errors="replace").strip()
-                    if rec.get("final")
-                    else ""
+                rec = self.history_receipt(len(history) + 1, case, p)
+                raw = base64.b64decode(rec["final"]) if rec.get("final") else b""
+                timely = (
+                    rec.get("exit") == 0
+                    and not rec.get("timeout")
+                    and not rec.get("oom")
                 )
-                match = re.fullmatch(r"ANSWER2\s+([+-]?\d{1,14})", raw)
+                receipt_path = self.dest / "history" / f"{len(history) + 1}.json.gz"
+                receipt_path.parent.mkdir(exist_ok=True)
+                with gzip.open(receipt_path, "wt") as stream:
+                    json.dump(rec, stream)
                 history.append(
                     dict(
                         snapshot_sha256=snap,
                         question=text.strip(),
                         expected=value,
-                        reported=raw[:140],
-                        passed=bool(
-                            match and int(match[1]) == value and rec.get("exit") == 0
-                        ),
+                        reported=raw.decode(errors="replace").strip()[:140],
+                        worker_receipt=str(receipt_path.relative_to(self.dest)),
+                        passed=timely and history_answer(raw, value),
                     )
                 )
         self.item("H8", mean([h["passed"] for h in history]), history)
@@ -613,13 +643,7 @@ class Judge:
                             first=a["plan_digest"],
                             second=b["plan_digest"],
                         )
-                        row["replay"] = bool(
-                            a.get("operation_count", 0)
-                            and a["exit"] == b["exit"] == 0
-                            and a["final"] == b["final"]
-                            and a["plan_digest"] == b["plan_digest"]
-                            and row["binary_equal"]
-                        )
+                        row["replay"] = successful_replay(a, b, row["binary_equal"])
                 except SubmissionError as exc:
                     row["error"] = str(exc)
             rows.append(row)

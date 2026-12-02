@@ -47,6 +47,8 @@ def exercise(run, deck, vault, checker):
                     "stations"
                 ]
                 shell("sh build.sh output")
+                status["starter_smoke"] = json.loads(shell("python3 tools/contract_test.py --smoke-solver output/solve"))
+                assert status["starter_smoke"]["served"] == [0]
                 shell("python3 tools/contract_test.py")
                 shell(
                     "rustc --edition=2021 sdk/dispatch.rs -o /tmp/read-flight && gzip -dc instances/dev/dispatch-1-000.mission.gz | /tmp/read-flight"
