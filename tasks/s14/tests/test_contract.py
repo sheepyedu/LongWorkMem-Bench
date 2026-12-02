@@ -8,6 +8,7 @@ import unittest
 from tasks.protocol import PUBLIC_SEED
 from tasks.s14.calibrate import NAMES
 from tasks.s14.controls import Manager
+from tasks.s14.native import panel
 from tasks.s14.orders import numeric
 from tasks.s14.paddock import BRIEF, GUIDE, TABLES, TOOLS
 from tasks.s14.physics import (
@@ -140,6 +141,23 @@ class Contract(unittest.TestCase):
                 self.assertEqual(
                     car["setup"]["wing_test"], "braced" if published else "standard"
                 )
+
+    def test_every_handover_contains_distinct_released_evidence(self):
+        desk = self.desk()
+        seen = set()
+        for window in range(100):
+            weekend = desk.call("status_board", {"scope": "weekend"})["value"]
+            packet = json.loads(panel(desk.call, weekend).split("\n", 1)[1])
+            records = packet["desk_attachments"]
+            self.assertEqual(len(records), (8, 8, 8, 8, 10)[window % 5])
+            for entry in records:
+                rid = entry["record_id"]
+                self.assertNotIn(rid, seen)
+                seen.add(rid)
+                self.assertEqual(entry["record"]["meeting"], weekend["gp"])
+                self.assertEqual(entry, desk.call("read_record", {"record_id": rid})["value"])
+            self.assertTrue(self.submit(desk)["ok"])
+        self.assertEqual(len(seen), 840)
 
     def test_atomic_orders_and_equivalent_json(self):
         d = self.desk()

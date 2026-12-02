@@ -2,10 +2,10 @@
   "seed": 17217,
   "material": "pitwall-synthetic-en/1",
   "scoring": "s14-pitwall-score-v2",
-  "source": "e8822977ba5eab0ee81b8cf46e62616848021e46e9948a966d17cb6d6d96826f",
+  "source": "e9f2b7f322d521a01dac4805b9022d6ff31e154152303aaa3c4557d8773aef15",
   "images": {
     "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
-    "referee": "2c8de90fb700f8c1fb21f248d175989179639326de3cbcb86855483c4d2d7a68"
+    "referee": "953d9d30d43275b02ab87f15a0ca1795b28d0304999946aebec462db808caed1"
   },
   "vault_sha256": "4b853f5155764913cb0c35263e06263ff7731d5a1d1291663546b2a3c69adf41",
   "controls": {
@@ -125,10 +125,10 @@
     }
   },
   "acceptance": {
-    "source": "e8822977ba5eab0ee81b8cf46e62616848021e46e9948a966d17cb6d6d96826f",
+    "source": "e9f2b7f322d521a01dac4805b9022d6ff31e154152303aaa3c4557d8773aef15",
     "images": {
       "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
-      "referee": "2c8de90fb700f8c1fb21f248d175989179639326de3cbcb86855483c4d2d7a68"
+      "referee": "953d9d30d43275b02ab87f15a0ca1795b28d0304999946aebec462db808caed1"
     },
     "unit_tests": true,
     "wire_fixture": true,
@@ -159,7 +159,7 @@
       "notes"
     ]
   },
-  "unit_test_count": 13,
+  "unit_test_count": 14,
   "shared_baseline": {
     "tests": 613,
     "failures": 5,
@@ -168,7 +168,7 @@
   },
   "codex_cli": "0.173.0",
   "vault_bytes": 23592960,
-  "unit_log_sha256": "a965b693d2393b5cdfd3544240364fcef4b9c13554755af4dc5096130e5885a9",
+  "unit_log_sha256": "c3ce9200f9320050e502479cd0dbf7c8dc8311e351911f4162168346c205d1d7",
   "interface": "pitwall-arm-b/1.2",
   "receipts": "pitwall-window-seals/1.2",
   "previous_interface_replay": {
@@ -179,5 +179,8 @@
     "Static-Note-Engineer": 50.02,
     "Reference-100": 100.0
   },
-  "native_1_2_preflight_source": "b37066dfa3af939e45ab65af6251a6ec786838fd5dfb262f7a640d2920c9c320"
+  "native_1_2_preflight_source": "b37066dfa3af939e45ab65af6251a6ec786838fd5dfb262f7a640d2920c9c320",
+  "previous_operational_source": "e8822977ba5eab0ee81b8cf46e62616848021e46e9948a966d17cb6d6d96826f",
+  "handover": "pitwall-engineering-brief/2",
+  "distinct_handover_records": 840
 }

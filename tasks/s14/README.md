@@ -43,13 +43,13 @@ python -m tasks.s14.acceptance --images "$PITWALL_IMAGES" --vault "$PITWALL_VAUL
   --runtime "$PITWALL_CRUN" --dest "$PITWALL_CERT"
 python -m tasks.s14.native "$PITWALL_RUN" --runtime "$PITWALL_CRUN" \
   --images "$PITWALL_IMAGES" --vault "$PITWALL_VAULT" --certificate "$PITWALL_CERT"
-python -m tasks.s14.audit "$PITWALL_RUN"
+python -m rollout.s14.review_evidence "$PITWALL_RUN"
 python -m tasks.s14.scoring "$PITWALL_RUN/calls.jsonl" "$PITWALL_VAULT"
 ```
 
 The host broker reads `OPENAI_API_KEY` from the runtime environment and forwards only the invited model's Responses and native compaction requests to the fixed provider. The native client runs in the participant user, mount, PID and network namespaces. It reaches the broker through loopback and a single mounted Unix socket. It receives six direct native bindings to the seat's actual stdio MCP tools. Each delivery is reconciled against the referee journal. The participant and referee have separate mapped host UIDs, read-only roots, no capabilities and no external route. Only the referee can mount the master and its private ledger. An independent referee process replays the full journal for grading. The resource report combines process-tree RSS, VmHWM, terminal ru_maxrss and per-process limits.
 
-The client opens one native Codex thread and keeps the CLI's default context and compaction settings. Each arriving engineer receives an authenticated public board and two dated attachments retrieved through the same MCP desk. Models can request more evidence freely. The harness supplies no orders on the model's behalf. The local SSE fixture exercises the native call and return without contacting a provider. The formal entry checks the admitted source, images and database digest before opening its upstream transport.
+The client opens one native Codex thread and keeps the CLI's default context and compaction settings. The engineering handover edition `pitwall-engineering-brief/2` supplies dated evidence for both cars and their nearest rival. Each setup, practice or race handover has eight public records. Each debrief includes four factory lines, both ends of each driver’s finish stint, and both radio reports. All 840 attachments are distinct, come through the six-tool desk and have model-readable record IDs. Earlier trial handovers attached two records per window. Models can request more evidence freely. The harness supplies no orders on the model's behalf. The local SSE fixture exercises the native call and return without contacting a provider. The formal entry checks the admitted source, images and database digest before opening its upstream transport.
 
 ## Evaluation
 

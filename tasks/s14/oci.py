@@ -37,6 +37,7 @@ def protocol_source():
     names = (
         "PUBLIC_SEED",
         "S14_MATERIAL",
+        "S14_HANDOVER",
         "S14_INTERFACE",
         "S14_INTERFACE_LEGACY",
         "S14_SCORING",

@@ -10,7 +10,7 @@ import subprocess
 import time
 
 from tasks.codex_client import Client
-from tasks.protocol import PUBLIC_SEED
+from tasks.protocol import PUBLIC_SEED, S14_HANDOVER
 from .oci import Arena, source_hash, verify_images
 from .paddock import BRIEF, TOOLS
 from .provider import MODEL, broker
@@ -143,28 +143,68 @@ def panel(call, w):
         else "live_race"
     )
     packet = dict(weekend=w, board=get("status_board", scope=scope))
-    # The duty engineer attaches the two relevant signed records on each handover.
-    # Their identifiers and every payload also appear in the external MCP journal.
-    tables = {
-        "pre_weekend": ("fia_regulations_history", "track_and_weather"),
-        "pre_race": ("telemetry_stints", "telemetry_stints"),
-        "race_inflection_1": ("radio_and_debriefs", "rival_intelligence"),
-        "race_inflection_2": ("track_and_weather", "radio_and_debriefs"),
-        "post_race_debrief_rd": ("factory_rd_and_wear", "telemetry_stints"),
-    }
+    # Both cars receive their signed A/B measurements. At a race break, include
+    # the closest other constructor to Meridian's leading car for a pit comparison.
+    tower = packet["board"].get("timing", [])
+    own_positions = [r["position"] for r in tower if r["car"].startswith("Meridian-")]
+    neighbour = "Ember-A"
+    if own_positions:
+        leader = min(own_positions)
+        rivals = (r for r in tower if not r["car"].startswith("Meridian-"))
+        neighbour = min(rivals, key=lambda r: abs(r["position"] - leader))["car"]
+
+    a, b = "Meridian-A", "Meridian-B"
+    timing = "telemetry_stints"
+    factory = "factory_rd_and_wear"
+    radio = "radio_and_debriefs"
+    intel = "rival_intelligence"
+    weather = "track_and_weather"
+    rules = "fia_regulations_history"
+    if phase == "pre_weekend":
+        selections = (
+            (rules, None, "survey", (0,)),
+            (weather, None, "survey", (0,)),
+            (factory, None, "survey", (0, 1, 2, 3)),
+            (intel, "Ember-A", "survey", (0,)),
+            (intel, "Tamarisk-A", "survey", (0,)),
+        )
+    elif phase == "pre_race":
+        selections = (
+            (timing, a, "FP2", (0, 2)),
+            (timing, b, "FP2", (0, 2)),
+            (timing, a, "FP3", (0,)),
+            (timing, b, "FP3", (0,)),
+            (timing, neighbour, "FP2", (0, 2)),
+        )
+    elif phase.startswith("race_inflection"):
+        early = phase == "race_inflection_1"
+        stint = "race_1" if early else "race_2"
+        split = "first_split" if early else "second_split"
+        selections = (
+            (timing, a, stint, (-1,)),
+            (timing, b, stint, (-1,)),
+            (timing, neighbour, stint, (-1,)),
+            (weather, None, split, (0,)),
+            (radio, a, split, (0,)),
+            (radio, b, split, (0,)),
+            (intel, None, split, (0, 1)),
+        )
+    else:
+        selections = (
+            (factory, None, "classified", (0, 1, 2, 3)),
+            (timing, a, "finish", (0, -1)),
+            (timing, b, "finish", (0, -1)),
+            (radio, a, "classified", (0,)),
+            (radio, b, "classified", (0,)),
+        )
     packet["desk_attachments"] = []
-    for i, table in enumerate(tables[phase]):
-        filters = {"gp": w["gp"]}
-        if table == "telemetry_stints":
-            filters.update(
-                driver="Meridian-" + ("A" if i == 0 else "B"),
-                session="FP2" if phase == "pre_race" else "finish",
-            )
-        elif table in ("radio_and_debriefs", "factory_rd_and_wear"):
-            filters["driver"] = "Meridian-A"
-        results = get("query_database", table=table, filters=filters)["records"]
-        if results:
-            packet["desk_attachments"].append(get("read_record", record_id=results[0]["record_id"]))
+    for table, driver, session, positions in selections:
+        filters = {"gp": w["gp"], "session": session}
+        if driver:
+            filters["driver"] = driver
+        records = get("query_database", table=table, filters=filters)["records"]
+        for pos in positions:
+            packet["desk_attachments"].append(get("read_record", record_id=records[pos]["record_id"]))
     return (
         "The timing desk is open. Review the observations and earlier evidence you need. "
         "Seal this window once, then give the arriving engineer a short handover. "
@@ -189,6 +229,7 @@ def run(runtime, images, vault, dest, *, certificate=None, fake=False, seed=PUBL
             arm="B",
             started=note_time(),
             source=source_hash(),
+            handover=S14_HANDOVER,
             mode="offline fixture" if fake else "native Codex",
             context_override=None,
             compaction_override=None,
