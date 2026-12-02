@@ -94,3 +94,7 @@ Run `python -m unittest tasks.c6.tests.test_harbor` and follow the complete refe
 ## C11 · OrbitCraft 2.2
 
 Run the regulator and resource unit tests with `python -m unittest discover -s tasks/c11/orbitcraft/tests`. The full Docker admission verifies the private case vault, counterfactual decisions, qualified outputs, profile and sealing operations, empirical routing advantage and resource faults. [Reproduction commands](tasks/c11/orbitcraft/) · [Formal campaign and audit](rollout/c11/orbitcraft/) The suite includes an offline native deadline test and a positive starter delivery. The final scoring record links both original rollouts. [Final archive](rollout/c11/orbitcraft/)
+
+## S14 · Pit Wall
+
+Run `python -m unittest discover -v -s tasks/s14/tests -t .` for material regeneration, all 100 time gates, simultaneous race orders, zero-passive controls, malformed receipts and the public full-score season. The [task guide](tasks/s14/) includes the crun acceptance command, isolated native wire fixture and independent replay.

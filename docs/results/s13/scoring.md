@@ -1,4 +1,6 @@
-# S13 scoring contract
+# S13 annual scoring contract
+
+The quarterly edition retains this annual score for comparison. Its official result uses 80 annual points and 20 quarterly points. [Quarterly scoring rules](quarterly-review.md)
 
 The host scores 252 settled daily account states after final liquidation. Costs include 12 basis points per fill and accrued stock-loan interest. Each linear term is clipped to its published range. An account that never opens a position scores zero. Tool calls, answer length, note-taking and compression have no point value.
 
