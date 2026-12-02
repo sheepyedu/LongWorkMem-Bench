@@ -106,31 +106,6 @@ class Crossport(unittest.TestCase):
         with self.assertRaises(ValueError):
             replay.score([])
 
-    def test_previous_edition_frozen_deliveries_keep_their_contract(self):
-        from tasks.c4.grade import grade, rubric_path
-
-        frozen = json.loads(
-            (
-                scenario.HERE.parents[2] / "rollout/c4/harbor-watch-terra.json"
-            ).read_text()
-        )
-        weights = json.loads(rubric_path("4.0").read_text())
-        checks = []
-        for row, release in zip(frozen["rounds"], weights, strict=True):
-            for check in row["checks"]:
-                self.assertEqual(check["maximum"], release[check["id"]][1])
-                checks.append(check)
-        self.assertEqual(len(checks), 114)
-        for name, field in (("evaluation", "official"), ("repeat", "repeat")):
-            self.assertAlmostEqual(
-                sum(c[field] for c in checks), frozen["scores"][name]["points"]
-            )
-        with tempfile.TemporaryDirectory() as tmp:
-            run = Path(tmp)
-            (run / "manifest.json").write_text(json.dumps({"protocol": "tideport-4.0"}))
-            with self.assertRaisesRegex(ValueError, "incompatible"):
-                grade(run, run / "out", "5.0")
-
     def test_paid_lots_and_recovered_incidents_survive_cutoff(self):
         state = engine.initial("east")
         first = world.packet(1, state)

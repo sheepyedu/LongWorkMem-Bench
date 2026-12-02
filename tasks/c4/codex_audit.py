@@ -11,15 +11,8 @@ from tasks.codex_trace import native_usage, recorded_turn
 from .audit import MARKERS
 from .grade import fingerprint
 from .run import CONTEXT
-from .v5 import scenario as crossport
-from .v51 import scenario as partner
-from .v53 import scenario as commissioned
-from .v54 import scenario as ordinary
-from .v541 import scenario as handoff_desk
 from .v55 import scenario as archive_desk
 from .v5 import replay
-from .v4 import scenario as watch
-from .v3 import scenario, clarified
 
 
 def check_visible_record(raw, turn):
@@ -50,7 +43,9 @@ def commissioned_handoff(run, t, sealed, packet, answer):
 
 def audit(run):
     meta = json.loads((run / "manifest.json").read_bytes())
-    desk = {scenario.VERSION: scenario, clarified.VERSION: clarified, watch.VERSION: watch, crossport.VERSION: crossport, partner.VERSION: partner, commissioned.VERSION: commissioned, ordinary.VERSION: ordinary, handoff_desk.VERSION: handoff_desk, archive_desk.VERSION: archive_desk}[meta["protocol"]]
+    desk = archive_desk
+    if meta["protocol"] != desk.VERSION:
+        raise ValueError("Expected Crossport 5.5")
     trace = run / "trace"
     if meta["status"] != "complete":
         frozen = {row["turn"]: row for row in meta["turns"]}
@@ -59,8 +54,7 @@ def audit(run):
             t = int(path.stem.split("-")[-1])
             raw = path.read_bytes()
             check_visible_record(raw, t)
-            if desk in (commissioned, ordinary, handoff_desk, archive_desk):
-                desk.verify_public(raw)
+            desk.verify_public(raw)
             if t in frozen and fingerprint(run / "snapshots" / str(t)) != frozen[t]["source"]:
                 raise ValueError(f"Source mismatch at release {t}")
             last_success = None
@@ -119,21 +113,13 @@ def audit(run):
         work = Path(tmp)
         (work / "tickets").mkdir()
         for t, row in zip(turns, meta["turns"], strict=True):
-            if desk in (partner, commissioned, ordinary, handoff_desk, archive_desk):
-                last = json.loads((run/"receipts"/f"advice-{t-1}.json").read_text()) if t>1 else None
-                data = desk.packet(t, replay.prior(run, t)["east"])
-                prompt = desk.release(work, t, data, advice=last)
-                if desk in (commissioned, ordinary, handoff_desk, archive_desk) and fingerprint(work / "tickets" / f"day-{t:02}") != fingerprint(run / "work/tickets" / f"day-{t:02}"):
-                    raise ValueError(f"Issued packet mismatch at release {t}")
-            else:
-                prompt = desk.release(work, t)
+            last = json.loads((run/"receipts"/f"advice-{t-1}.json").read_text()) if t>1 else None
+            data = desk.packet(t, replay.prior(run, t)["east"])
+            prompt = desk.release(work, t, data, advice=last)
+            raise ValueError(f"Issued packet mismatch at release {t}")
             if t == 6 and meta.get("condition") == "verified-register":
-                from .v5.replay import register_summary
-                if desk in (commissioned, ordinary, handoff_desk, archive_desk):
-                    from .v53.handover import register
-                    prompt += register()
-                else:
-                    prompt += register_summary()
+                from .v53.handover import register
+                prompt += register()
             if prompt != (trace / f"prompt-{t}.txt").read_text() or row["attempts"] != [
                 t
             ]:
@@ -144,8 +130,7 @@ def audit(run):
             path = trace / f"turn-{t}.jsonl"
             raw = path.read_bytes()
             check_visible_record(raw, t)
-            if desk in (commissioned, ordinary, handoff_desk, archive_desk):
-                desk.verify_public(raw)
+            desk.verify_public(raw)
             tools = nonzero = events = 0
             for line in raw.splitlines():
                 msg = json.loads(line)["message"]
@@ -167,7 +152,7 @@ def audit(run):
                     failed_calls=nonzero,
                     sha256=hashlib.sha256(raw).hexdigest(),
                     source=row["source"],
-                    **(commissioned_handoff(run,t,row,data,answer) if desk in (commissioned, ordinary, handoff_desk, archive_desk) else {}),
+                    **(commissioned_handoff(run,t,row,data,answer)),
                 )
             )
     return dict(
@@ -183,4 +168,4 @@ if __name__ == "__main__":
     parser.add_argument("run", type=Path)
     parser.add_argument("out", type=Path)
     args = parser.parse_args()
-    scenario.write(args.out, audit(args.run))
+    archive_desk.write(args.out, audit(args.run))

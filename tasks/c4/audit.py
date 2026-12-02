@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 
-from tasks.protocol import C4_COMMISSIONED_PROTOCOLS
+from tasks.protocol import C4_CROSSPORT_ARCHIVE
 from . import scenario as s
 
 MARKERS = (
@@ -51,24 +51,10 @@ def audit(run):
     manifest = json.loads((run / "manifest.json").read_text())
     stopped = unreturned(run, manifest)
     unanswered = unanswered_provider(run, manifest)
-    if manifest.get("protocol") == "crossport-5.5":
-        from .v55.scenario import ORDERS as orders
-    elif manifest.get("protocol") in C4_COMMISSIONED_PROTOCOLS:
-        from .v53.scenario import ORDERS as orders
-    elif manifest.get("protocol") == "crossport-5.2":
-        from .v5.scenario import ORDERS as orders
-    elif manifest.get("protocol") == "tideport-4.0":
-        from .v4.scenario import ORDERS as orders
-    elif manifest.get("protocol") == "tideport-3.1":
-        from .v3.clarified import ORDERS as orders
-    elif manifest.get("protocol") == "tideport-3.0":
-        from .v3.scenario import ORDERS as orders
-    elif manifest.get("protocol") == "tideport-2.1":
-        from .v2.multiport import ORDERS as orders
-    elif manifest.get("protocol") == "tideport-2.0":
-        from .v2.tickets import ORDERS as orders
-    else:
-        orders = s.ORDERS
+    from .v55.scenario import ORDERS as orders
+
+    if manifest.get("protocol") != C4_CROSSPORT_ARCHIVE:
+        raise ValueError("Unsupported Crossport protocol")
     expected = {entry["turn"]: entry for entry in manifest["turns"]}
     if manifest.get("condition") == "canonical-predecessor":
         turns = {t: turns[t] for t in expected}
