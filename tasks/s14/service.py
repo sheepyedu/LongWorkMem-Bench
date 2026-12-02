@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import resource
 import socket
+from tasks.protocol import S14_INTERFACE
 from .orders import Invalid, enum, obj
 from .paddock import TOOLS, board
 from .season import Season
@@ -14,8 +15,8 @@ from .vault import Vault, compact, digest
 
 
 class Desk:
-    def __init__(self, path, seed, journal=None):
-        self.season = Season(seed)
+    def __init__(self, path, seed, journal=None, *, interface=S14_INTERFACE):
+        self.season = Season(seed, interface)
         self.vault = Vault(path, seed)
         self.vault.release(self.season)
         self.book = {}
@@ -108,7 +109,7 @@ def rpc(desk, req):
         asked = req.get("params", {}).get("protocolVersion")
         result = {
             "protocolVersion": asked if asked in versions else versions[-1],
-            "serverInfo": {"name": "pitwall", "version": "1.1"},
+            "serverInfo": {"name": "pitwall", "version": desk.season.interface.split("/")[-1]},
             "capabilities": {"tools": {}},
         }
     elif method == "tools/list":
@@ -177,6 +178,7 @@ def serve(seed):
                             compact(
                                 dict(
                                     seed=seed,
+                                    interface=desk.season.interface,
                                     calls=desk.count,
                                     windows=100,
                                     last_hash=desk.chain,

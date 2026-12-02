@@ -2,10 +2,10 @@
   "seed": 17217,
   "material": "pitwall-synthetic-en/1",
   "scoring": "s14-pitwall-score-v2",
-  "source": "d7ed0ba26c4a1e9b67fc3a29890f3f80ee91a4711d1fb6bab1bf816473c547ab",
+  "source": "b37066dfa3af939e45ab65af6251a6ec786838fd5dfb262f7a640d2920c9c320",
   "images": {
     "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
-    "referee": "90c9594f3a28a19c7c105791440c6b45429c9e3793d93a61c94d045027d25e2d"
+    "referee": "2c8de90fb700f8c1fb21f248d175989179639326de3cbcb86855483c4d2d7a68"
   },
   "vault_sha256": "4b853f5155764913cb0c35263e06263ff7731d5a1d1291663546b2a3c69adf41",
   "controls": {
@@ -25,7 +25,7 @@
         "D4.2": 0.0,
         "D4.3": 0.0
       },
-      "head": "2008768af57030810d9bb914772e7771ffbc418d742f0b3a8fb2d94d68468607",
+      "head": "302229a2ffc7ad31e8dc5043dcf10b964b452ce2944e0d487c4194b7b4f10cf7",
       "calls": 200
     },
     "Default-1Stop": {
@@ -44,7 +44,7 @@
         "D4.2": 0.0,
         "D4.3": 0.0
       },
-      "head": "a0db5b8c414f90ae8dfda08c5fef07115649e93d9ee3f2e89ed86f633cd215d7",
+      "head": "7b50109e57a24916ea873fff04e3678a675140f6ed62805516fc56aba5049144",
       "calls": 200
     },
     "Naive-WindTunnel-Believer": {
@@ -63,7 +63,7 @@
         "D4.2": 4.0,
         "D4.3": 0.0
       },
-      "head": "1ca677f47c06e752ffcf8623e9ed229edc75e090d1056f451b3c29e3b1d45b4a",
+      "head": "63dd0f0801bbbfb0878abc4ee219917a384e6f0706903bead66bd7cee94588d0",
       "calls": 320
     },
     "Myopic-Single-Race": {
@@ -82,7 +82,7 @@
         "D4.2": 4.0,
         "D4.3": 0.0
       },
-      "head": "afce40cd2707bf291c2428be19000eefc5be0f8a8d9c8a954dcb8f5b61d36d1d",
+      "head": "67a39930e5f850ef7a048afc2c2491e9cb40cf86f2ca3febcf366568eeb25170",
       "calls": 400
     },
     "Static-Note-Engineer": {
@@ -101,7 +101,7 @@
         "D4.2": 0.5104,
         "D4.3": 0.0
       },
-      "head": "2db5940c3e9d91190da400d77c07a385c883cbd0a3b4b5fe3a7156051976bb74",
+      "head": "10ad891385df655808261e129757fd583b5cb6379feb2fdedcd3a537b7d8b2fb",
       "calls": 355
     },
     "Reference-100": {
@@ -120,15 +120,15 @@
         "D4.2": 4.0,
         "D4.3": 2.0
       },
-      "head": "8890a4e680c4b7e2324438aafacf2d027c3128c779568c8f2b2fde078e6fbadf",
+      "head": "06a73a9a430cfb39c5e258f461f4dfee3906def5744514975984c32164d9fa36",
       "calls": 481
     }
   },
   "acceptance": {
-    "source": "d7ed0ba26c4a1e9b67fc3a29890f3f80ee91a4711d1fb6bab1bf816473c547ab",
+    "source": "b37066dfa3af939e45ab65af6251a6ec786838fd5dfb262f7a640d2920c9c320",
     "images": {
       "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
-      "referee": "90c9594f3a28a19c7c105791440c6b45429c9e3793d93a61c94d045027d25e2d"
+      "referee": "2c8de90fb700f8c1fb21f248d175989179639326de3cbcb86855483c4d2d7a68"
     },
     "unit_tests": true,
     "wire_fixture": true,
@@ -159,7 +159,7 @@
       "notes"
     ]
   },
-  "unit_test_count": 11,
+  "unit_test_count": 12,
   "shared_baseline": {
     "tests": 613,
     "failures": 5,
@@ -168,7 +168,15 @@
   },
   "codex_cli": "0.173.0",
   "vault_bytes": 23592960,
-  "unit_log_sha256": "7c53693e4984832305704cdbd59ac7198d9fbcf3cb8c5efcea7a45bb211c2fb3",
-  "interface": "pitwall-arm-b/1.1",
-  "receipts": "pitwall-window-seals/1.1"
+  "unit_log_sha256": "c4763dd2d9227360a6191840eb492bb7c6b4a073dacb2992b74dce545081046a",
+  "interface": "pitwall-arm-b/1.2",
+  "receipts": "pitwall-window-seals/1.2",
+  "previous_interface_replay": {
+    "Idle": 0.0,
+    "Default-1Stop": 0.0,
+    "Naive-WindTunnel-Believer": 20.6,
+    "Myopic-Single-Race": 46.85,
+    "Static-Note-Engineer": 50.02,
+    "Reference-100": 100.0
+  }
 }

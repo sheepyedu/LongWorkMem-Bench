@@ -274,6 +274,47 @@ class Contract(unittest.TestCase):
         self.assertEqual(d.season.cars[8]["stops"][0]["compound"], "Soft")
         self.assertEqual(rec, d.vault.read(d.season, "TM-01-049")["record"]["signed_observation"])
 
+    def test_named_classification_and_both_wet_service_options(self):
+        d = self.desk()
+        self.submit(d)
+        self.submit(d)
+        for compound in ("Inter", "Wet"):
+            w = d.call("status_board", {"scope": "weekend"})["value"]
+            for k in ("A", "B"):
+                self.assertEqual(
+                    set(w["available_box_compounds"][k]), {"Soft", "Medium", "Hard", "Inter", "Wet"}
+                )
+            self.assertTrue(
+                self.submit(
+                    d,
+                    {
+                        "cars": {
+                            k: {"pit_action": {"action": "box_now", "compound": compound}}
+                            for k in ("A", "B")
+                        }
+                    },
+                )["ok"]
+            )
+        result = d.call("status_board", {"scope": "weekend"})["value"]["classified"]
+        self.assertEqual(len(result["rows"]), 20)
+        for row in result["rows"]:
+            if row["position"] > 10:
+                self.assertEqual(row["race_points"], 0)
+        self.assertEqual(
+            sum(r["race_points"] for r in result["rows"] if r["car"].startswith("Meridian-")),
+            result["team_points"],
+        )
+        reg = d.vault.read(d.season, "RG-01-060")["record"]["signed_observation"]
+        self.assertEqual(reg["classification"], result)
+        release = self.submit(
+            d,
+            {"rd_allocations": {"PU_Durability": {"million": 5, "hours": 36}}, "manufacture": ["RWing"]},
+        )
+        self.assertEqual(
+            release["value"]["factory_release"]["new_builds"],
+            [{"part": "RWing", "version": 2, "due_gp": 2}],
+        )
+
     def test_controls_full_reachability_and_zero_passive(self):
         values = []
         for name in NAMES:

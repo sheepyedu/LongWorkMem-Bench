@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from tasks.protocol import S14_SCORING
+from tasks.protocol import S14_INTERFACE, S14_INTERFACE_LEGACY, S14_SCORING
 from .physics import COMPOUNDS, DRY, OWN, bench, circuit, compound_delta, tyre_profile, tyre_time
 from .season import standings
 from .vault import digest
@@ -378,7 +378,12 @@ def calculate(m, a):
 def replay(journal, vault, seed):
     from .service import Desk, parse
 
-    desk = Desk(vault, seed)
+    terminal = Path(journal).with_name("terminal.json")
+    sealed = parse(terminal.read_text()) if terminal.exists() else None
+    if sealed is not None and not isinstance(sealed, dict):
+        raise ValueError("Invalid terminal receipt.")
+    interface = S14_INTERFACE if sealed is None else sealed.get("interface", S14_INTERFACE_LEGACY)
+    desk = Desk(vault, seed, interface=interface)
     chain = "0" * 64
     try:
         with Path(journal).open() as f:
@@ -407,10 +412,8 @@ def replay(journal, vault, seed):
                 if digest(value) != digest(row["result"]) or row["after"] != desk.season.clock:
                     raise ValueError(f"Replay mismatch at receipt {idx}.")
                 chain = check
-        terminal = Path(journal).with_name("terminal.json")
-        if terminal.exists():
-            sealed = parse(terminal.read_text())
-            if not isinstance(sealed, dict) or (
+        if sealed is not None:
+            if (
                 sealed.get("windows"),
                 sealed.get("seed"),
                 sealed.get("calls"),

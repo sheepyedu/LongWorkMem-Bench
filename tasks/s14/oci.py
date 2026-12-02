@@ -13,6 +13,7 @@ import tempfile
 import time
 from uuid import uuid4
 
+from tasks import protocol
 from tasks.s9.oci import Peak, digest_files, mount_modes, spec, stage as stage_python_roots, staged_files
 from .vault import compact, digest
 
@@ -32,6 +33,18 @@ ENGINE = (
 NATIVE = frozenset(("seat", "codex", "bridge"))
 
 
+def protocol_source():
+    names = (
+        "PUBLIC_SEED",
+        "S14_MATERIAL",
+        "S14_INTERFACE",
+        "S14_INTERFACE_LEGACY",
+        "S14_SCORING",
+        "S14_RECEIPTS",
+    )
+    return "".join(f"{name} = {getattr(protocol, name)!r}\n" for name in names)
+
+
 def source_hash():
     files = [
         p
@@ -40,13 +53,18 @@ def source_hash():
     ]
     files += [
         TASK / "Dockerfile",
-        TASK.parent / "protocol.py",
+        TASK.parent / "codex_client.py",
+        TASK.parent / "codex_provider.py",
+        TASK.parent / "codex_trace.py",
+        TASK.parent / "s12" / "provider_trace.py",
         TASK.parent / "s9" / "relay.c",
         TASK.parent / "s9" / "oci.py",
     ]
-    return digest_files(
-        {str(p.relative_to(TASK.parent)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
-    )
+    digests = {
+        str(p.relative_to(TASK.parent)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files
+    }
+    digests["protocol.py"] = hashlib.sha256(protocol_source().encode()).hexdigest()
+    return digest_files(digests)
 
 
 def stage(dest, codex):
@@ -62,7 +80,7 @@ def stage(dest, codex):
         (ref / "s14").mkdir()
         for name in ENGINE:
             shutil.copy2(TASK / name, ref / "s14" / name)
-        shutil.copy2(TASK.parent / "protocol.py", ref / "protocol.py")
+        (ref / "protocol.py").write_text(protocol_source())
         seat = images / "participant"
         for name in ("desk", "model", "client"):
             (seat / name).mkdir()
@@ -159,6 +177,7 @@ class Arena:
                     limit.update(soft=n, hard=n)
         bundle = self.tmp / label
         bundle.mkdir()
+        bundle.chmod(0o711)
         (bundle / "config.json").write_text(compact(cfg))
         public_config = {k: cfg[k] for k in ("process", "linux")}
         public_config["mounts"] = [(v["destination"], v["options"]) for v in cfg["mounts"]]
@@ -172,6 +191,7 @@ class Arena:
             stdout=subprocess.PIPE,
             stderr=err,
             env={"PATH": os.defpath, "LANG": "C", "TZ": "UTC"},
+            umask=0o022,
         )
         self.meters[label] = Peak(p.pid)
 

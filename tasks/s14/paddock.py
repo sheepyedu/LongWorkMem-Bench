@@ -1,5 +1,7 @@
 """Participant-facing handbook, observation panels and six MCP descriptions."""
 
+from tasks.protocol import S14_INTERFACE
+
 from .physics import (
     COMPOUNDS,
     COMPONENTS,
@@ -307,12 +309,30 @@ def board(s, scope="weekend"):
         if s.signals and s.phase in PHASES[2:4]:
             q = s.signals[-1]
             out["pit_lane_camera"] = {"team": TEAMS[q["team"]], "observation": q["notice"]}
+        if s.interface == S14_INTERFACE and s.phase in PHASES[2:4]:
+            out["available_box_compounds"] = {
+                key: [tyre for tyre, amount in s.cars[j]["tyres"].items() if amount > 0]
+                for key, j in zip(("A", "B"), OWN)
+            }
         if scope == "live_race":
             out.update(timing=tower(s), fleet=fleet(s))
         else:
             out["order_form"] = GUIDE.get(
                 "race_inflection" if s.phase in PHASES[2:4] else s.phase, "Season closed."
             )
+            if s.interface == S14_INTERFACE and s.phase in PHASES[2:4]:
+                out["order_form"] += (
+                    " Either box action accepts any tyre in that car's available_box_compounds, "
+                    "including Inter or Wet. Hard and Medium above are examples. The rain trigger fires at "
+                    "water >= 0.30 mm, heavy_rain at >= 0.80 mm, and drying when water returns to <= 0.22 mm."
+                )
+            if s.interface == S14_INTERFACE and s.phase == PHASES[4]:
+                out["order_form"] += (
+                    " Each allocation adds the smaller of million/2.5 and hours/18 to that "
+                    "line's accumulated research. Research is credited before manufacture. An order fabricates "
+                    "the highest complete version, including work funded now. The receipt identifies its version "
+                    "and due meeting. Classification rows pair each car with its race points."
+                )
             example = (
                 {"cars": {"A": {"setup": {"cooling": 3}}}},
                 {"cars": {"A": {"start_compound": "Medium"}}},

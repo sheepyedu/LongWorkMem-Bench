@@ -3,7 +3,7 @@
 from copy import deepcopy
 import math
 
-from tasks.protocol import PUBLIC_SEED
+from tasks.protocol import PUBLIC_SEED, S14_INTERFACE, S14_INTERFACE_LEGACY
 from .orders import normalize
 from .physics import (
     ALLOCATIONS,
@@ -50,7 +50,10 @@ def standings(points):
 
 
 class Season:
-    def __init__(self, seed=PUBLIC_SEED):
+    def __init__(self, seed=PUBLIC_SEED, interface=S14_INTERFACE):
+        if interface not in (S14_INTERFACE, S14_INTERFACE_LEGACY):
+            raise ValueError("Unknown desk edition.")
+        self.interface = interface
         self.seed = seed
         self.clock = 0
         self.pool = [initial_pool(), initial_pool()]
@@ -110,6 +113,7 @@ class Season:
     def apply(self, phase, raw):
         order = normalize(phase, raw, self)
         idx = self.clock
+        receipt = {}
         if self.phase == PHASES[0]:
             self.fit(order)
         elif self.phase == PHASES[1]:
@@ -124,7 +128,18 @@ class Season:
             else:
                 self.finish()
         else:
+            previous_jobs = set(self.jobs)
             self.workshop(order)
+            if self.interface == S14_INTERFACE:
+                receipt["factory_release"] = {
+                    "new_builds": [
+                        dict(part=PARTS[i], version=v, due_gp=g)
+                        for g, i, v in self.jobs
+                        if (g, i, v) not in previous_jobs
+                    ],
+                    "committed_million": round(self.cash, 3),
+                    "wind_hours_left": round(self.hours, 3),
+                }
         self.seals.append(dict(window=idx + 1, gp=self.gp, phase=self.phase, order=order))
         self.clock += 1
         if self.clock < 100 and self.phase == PHASES[0]:
@@ -136,6 +151,7 @@ class Season:
             completed=self.clock == 100,
             next_gp=self.gp,
             next_window=self.phase,
+            **receipt,
         )
 
     def fit(self, order):
@@ -498,6 +514,21 @@ class Season:
             team_points=pts[8] + pts[9],
             dnf=[DRIVERS[j] for j in order if self.cars[j]["dnf"]],
         )
+        if self.interface == S14_INTERFACE:
+            self.result = dict(
+                team_points=pts[8] + pts[9],
+                rows=[
+                    dict(
+                        position=pos,
+                        car=DRIVERS[j],
+                        race_points=pts[j],
+                        elapsed_s=round(self.cars[j]["elapsed"], 3),
+                        classification_penalty_s=self.cars[j]["penalty_s"],
+                        status=self.cars[j]["dnf"] or "finished",
+                    )
+                    for pos, j in enumerate(order, 1)
+                ],
+            )
 
     def workshop(self, d):
         for line, q in d["rd_allocations"].items():

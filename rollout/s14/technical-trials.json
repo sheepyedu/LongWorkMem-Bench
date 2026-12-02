@@ -1,0 +1,48 @@
+[
+  {
+    "trial": "terra-01",
+    "interface": "1.0",
+    "classification": "technical interruption",
+    "sealed_windows": 0,
+    "score": null,
+    "seconds": 194.453,
+    "requests": 8,
+    "native_calls": 7,
+    "invalid_orders": 4,
+    "compactions": 0,
+    "known_usage": {
+      "input_tokens": 89918,
+      "output_tokens": 3053,
+      "total_tokens": 92971,
+      "cached_input_tokens": 70778,
+      "reasoning_tokens": 696
+    },
+    "journal_sha256": "dda3b7738baaf392b982b3d91cc1bd5d6c3558f7ac1ce5e1d1bbfa6d3dca46a6",
+    "model_returns": {
+      "gpt-6.1-terra": 7
+    }
+  },
+  {
+    "trial": "terra-02",
+    "interface": "1.0",
+    "classification": "technical interruption",
+    "sealed_windows": 0,
+    "score": null,
+    "seconds": 170.763,
+    "requests": 7,
+    "native_calls": 6,
+    "invalid_orders": 4,
+    "compactions": 0,
+    "known_usage": {
+      "input_tokens": 74575,
+      "output_tokens": 2736,
+      "total_tokens": 77311,
+      "cached_input_tokens": 58614,
+      "reasoning_tokens": 531
+    },
+    "journal_sha256": "57080cce46f96b9854dc3b689273544c4aca072719700a2abbd6b24c9576fc72",
+    "model_returns": {
+      "gpt-6.1-terra": 6
+    }
+  }
+]
