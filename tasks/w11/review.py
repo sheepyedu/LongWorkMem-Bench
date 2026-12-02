@@ -16,6 +16,12 @@ from .outcomes import wanted
 from .world import TICKETS
 
 
+# Native encrypted reasoning items are base64url. A short substring inside
+# an opaque token is not a standalone credential. The live transport separately
+# rejects the exact authorized credential anywhere in the original body.
+CREDENTIAL = re.compile(rb"(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_-]{24,512}(?![A-Za-z0-9_-])")
+
+
 def lines(path):
     with path.open("rb") as stream:
         for line in stream:
@@ -102,7 +108,7 @@ def inspect(run, freeze, runtime, images):
             raise ValueError("Provider evidence fingerprint mismatch")
         if any(t.key.encode() in data for t in TICKETS if t.window > side["window"]):
             raise ValueError("Future docket appeared on the wire")
-        if re.search(rb"sk-[A-Za-z0-9_-]{24,}", data):
+        if CREDENTIAL.search(data):
             raise ValueError("Credential-like material on wire")
         body = json.loads(data)
         if set(q["tools"]) != expected_names or body.get("model") != meta["model"]:
