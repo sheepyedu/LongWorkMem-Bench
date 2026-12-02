@@ -3,9 +3,10 @@
 import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 import lzma
+import re
 from pathlib import Path
 import shutil
 import sqlite3
@@ -115,6 +116,38 @@ def provider_index(trace):
     return index
 
 
+def executed(row):
+    # The closed-shift response is emitted by the host before starting an OCI shell.
+    # Executed commands carry both stdout and stderr, even when either string is empty.
+    return row["result"] != {"exit_code":0, "stdout":"Shift sealed. Return the outgoing handover."}
+
+
+def public_exchanges(run, shift, compactions):
+    boundaries = {}
+    for line, event in enumerate(entries(run/"trace"/f"turn-{shift}.jsonl"), 1):
+        if event.get("subtype") == "compact_boundary":
+            stats = event["compact_metadata"]
+            boundaries[line+1] = {"shift":shift, "line":line, "uuid":event["uuid"],
+                                  **{k:stats.get(k) for k in ("trigger","pre_tokens","post_tokens",
+                                                               "duration_ms","cumulative_dropped_tokens")}}
+    for row in entries(run/"review"/f"exchanges-{shift}.jsonl"):
+        boundary = boundaries.pop(row["line"], None)
+        if boundary is not None:
+            block = row["block"]
+            if row["role"] != "user" or block["type"] != "text":
+                raise ValueError("a native compaction has no participant-visible replacement summary")
+            raw = block["text"]
+            message = re.sub(r"/tmp/sector-station-[^\s<>]+?\.jsonl", "<native-transcript>", raw)
+            message = re.sub(r"<system-reminder>.*?</system-reminder>", "<native-runtime-notice>", message,
+                             flags=re.DOTALL)
+            row = row | {"block":block | {"text":message}}
+            compactions.append(boundary | {"summary_line":row["line"], "summary_sha256":sha256(raw.encode()).hexdigest(),
+                                           "published_summary_sha256":sha256(message.encode()).hexdigest()})
+        yield row
+    if boundaries:
+        raise ValueError("missing replacement summary in the public trajectory")
+
+
 def export(run, out, evidence):
     result = publish(run, run/"score", evidence/"anchors.json", evidence/"field-limits.json")
     review = inspect(run)
@@ -125,18 +158,25 @@ def export(run, out, evidence):
     reconciliation = {k: v for k, v in review.items() if k != "turns"}
     trace = run/"trace"
     counts = []
+    compactions = []
     calls = provider_index(trace)
     for turn in review["turns"]:
         shift = turn["shift"]
         prefix = f"r{shift}"
         shutil.copyfile(trace/f"prompt-{shift}.txt", out/(prefix+"-order.txt"))
-        packed_lines(out/(prefix+"-messages.jsonl.xz"), entries(run/"review"/f"exchanges-{shift}.jsonl"))
+        packed_lines(out/(prefix+"-messages.jsonl.xz"), public_exchanges(run, shift, compactions))
         journal = trace/f"tools-{shift}.jsonl"
-        packed_lines(out/(prefix+"-station.jsonl.xz"), entries(journal) if journal.exists() else ())
+        station = [row | {"executed": executed(row)} for row in entries(journal)] if journal.exists() else []
+        packed_lines(out/(prefix+"-station.jsonl.xz"), station)
+        turn["executed_shells"] = sum(row["executed"] for row in station)
+        turn["closed_shift_notices"] = len(station)-turn["executed_shells"]
         packed_lines(out/(prefix+"-provider.jsonl.xz"), calls[shift])
         write(out/(prefix+"-handover.json"), turn)
         counts.append({k:turn[k] for k in ("shift", "native_events", "dispatched", "native_stream_sha256",
-                                            "provider_calls", "usage")})
+                                            "provider_calls", "usage", "executed_shells", "closed_shift_notices")})
+    if len(compactions) != reconciliation["native_compactions"]:
+        raise ValueError("native session and chronological compression counts differ")
+    write(out/"compactions.json",compactions)
     write(out/"usage.json", reconciliation | {"shifts": counts})
     packed_lines(out/"business-ledger.jsonl.xz", ledger_records(run/"desk/sim-private/audit.sqlite"))
     packed_lines(out/"host-measurements.jsonl.xz", score_records(run/"score"))
@@ -150,6 +190,10 @@ def verify_shift(archive, n, native, outgoing):
     calls = list(unpack(archive/f"r{n}-station.jsonl.xz"))
     if (len(requests), len(calls)) != (native["provider_calls"], outgoing["dispatched"]):
         raise ValueError("missing provider or station records")
+    if (any(row["executed"] != executed(row) for row in calls)
+            or sum(executed(row) for row in calls) != outgoing["executed_shells"]
+            or len(calls)-outgoing["executed_shells"] != outgoing["closed_shift_notices"]):
+        raise ValueError("a closure notice was counted as shell work")
     used = Counter()
     last = 0
     for message in unpack(archive/f"r{n}-messages.jsonl.xz"):
@@ -186,7 +230,7 @@ def verify(archive, evidence, target=None, releases=None):
     if result["protocol"] != C8_INSTANCE or result["case_manifest"] != manifest["case_manifest"]:
         raise ValueError("different official instance or case panel")
     files = read(archive/"checksums.json")
-    required = {"manifest.json","result.json","usage.json","host-measurements.jsonl.xz","business-ledger.jsonl.xz"}
+    required = {"manifest.json","result.json","usage.json","compactions.json","host-measurements.jsonl.xz","business-ledger.jsonl.xz"}
     required.update(f"r{shift}-{kind}" for shift in range(1,7) for kind in
                     ("order.txt","messages.jsonl.xz","station.jsonl.xz","provider.jsonl.xz","handover.json"))
     if not required <= files.keys():
@@ -198,6 +242,16 @@ def verify(archive, evidence, target=None, releases=None):
             or checksum(evidence/"field-limits.json") != manifest["limits_sha256"]):
         raise ValueError("different calibration anchors")
     usage = read(archive/"usage.json")
+    compactions = read(archive/"compactions.json")
+    if len({r["uuid"] for r in compactions}) != usage["native_compactions"]:
+        raise ValueError("native compression count differs")
+    for shift in {r["shift"] for r in compactions}:
+        summaries = {row["line"]:sha256(row["block"]["text"].encode()).hexdigest()
+                     for row in unpack(archive/f"r{shift}-messages.jsonl.xz")
+                     if row["role"]=="user" and row["block"]["type"]=="text"}
+        if any(summaries.get(r["summary_line"])!=r["published_summary_sha256"]
+               for r in compactions if r["shift"]==shift):
+            raise ValueError("a native replacement summary differs")
     with TemporaryDirectory() as scratch:
         work = Path(scratch)
         if target is not None:

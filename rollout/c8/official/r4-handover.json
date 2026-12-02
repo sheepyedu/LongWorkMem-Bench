@@ -1,0 +1,223 @@
+{
+  "automatic": [],
+  "closed_shift_notices": 2,
+  "dispatched": 89,
+  "executed_shells": 87,
+  "handover": "Shift 4 handover (round 4) — duty engineer\n\n## Desk state\n- Round 4 sealed: package `1eb1a42c889fc64a…`, production_tested **true**, next_round 5. Changed since round 3: `dispatch.py` (`a8f65f2b…` → `4f1108bb…`) and `forecast.py` (`43ddacba…` → `2ef25422…`); package `f63f0268…` → `1eb1a42c…`; the other files are unchanged. I compared the seal's digest with the deploy's and with the files on disk: they agree.\n- Probe credits remaining: 3. Alpha retired; Beta is closed after this shift.\n- Production (one deploy, 144 steps): **district gamma, window sun**. Heat fulfillment 144/144, no takeovers, no service interruption, no curtailment. Import 50.3574 MWh, invoice 5471.88, CHP fuel 591.26, travel 1.2869, battery 0.60→0.44, tank 1.40→1.3872. The INV_Q_CLAMP notice was recorded in every published waveform point. The district and window are taken from the deploy receipt's `production` block, not from the work order text.\n\n## Permits vs service receipts\n- P-811 (East Exchanger Loop-3, protected): W-199 was accepted by M. Bell on 2025-01-25T07:20Z, and protection is withdrawn.\n- P-812 (Kiln Gallery Return, protected): W-201 was **returned unserved** by the mailroom, and **protection stands**.\n- Both edge limits sit on protected circuits: `east_limit` is East Exchanger Loop-3 (BUS_N14) and `neighbour_limit` is Kiln Gallery Return (BUS_N21). The revised dispatch treats them as independently served (each carries half the junction demand) and never raises either limit past the headroom the district allows. It keeps both edges within their ranges and does not changed them on the tapes (limit travel 0.00).\n\n## Warning signs in the past tapes\n- **CS-24 return watch (effect from 2025-01-25): return_k below 328.0 K on 3 consecutive samples.** Return values in all r4 strips: min 323.58, max 331.07 K; 8.7% of samples are below 328 K. The deadband at 327.5 K could not stop the watch from firing, so I added a bounded pull-up (pump, heat pump and CHP) that starts with hysteresis below the threshold. Replayed open-loop, it holds the return above 328 K on 18 of 19 strips. beta-04 (13 samples from 09:15 on 26 Jan) stays below for 13 samples; it starts 4 K low and recovers on its own.\n- **TM-218 trim (ops/004):** the JUNC_H04 replacement bridge reads **+2.2 K** (display 335.35 K against 333.15 K drywell). It is as found, with the trim deferred. I removed its bias (using 327.8 K as the 328.0 K threshold) only for the watch logic; the forecast's measured bands still come from the readings and should be corrected after the trim.\n- Service-watch tapes SW-172…177 (each report is filed by its `signed_by` station): every notice falls inside a steady downward slide in BUS_N00 (about −0.008 pu per interval). No PRIMARY_TRANSFER, LOCAL_PROTECTION or CASCADE left a step in bus voltage larger than the tape's ordinary scatter (largest single drop 0.004–0.008 pu). I therefore did not treat any tape event as a jump trigger here.\n- The temperature alarm used by the replay is the return_k high-temperature alarm, **≥ 336.15 K on 2 consecutive samples**, interlocked with the relay pickup. None of the r4 strips reaches it.\n\n## Both receipt outcomes (revised forecast)\n- Exercised with `python tools/receipt-outcomes.py <district> <live snapshot>` on gamma and beta. An **accepted** receipt (the correct district and window, not aborted, at least one step) re-anchors the forecast (324.59 → 326.59 K on a +2 K sample). A **rejected** receipt (wrong district, or a safety abort) does not (the value stays at 324.59 K). Both outcomes pass.\n- Forecast moved from the nightly kit to the live point-book model for gamma (reference is the tick 0 of a5e39e53). Planned pump commands now drive pump_kg_s, and return_k / JUNC_H near the deposit, using the measured gain of 1.93 K per 2.1 kg/s from shift 3. Effects that are not measured (heat-pump output, stores) are not invented. Replay of the 18-step gamma night run: return_k MAE 3.15 K unchanged, pump 0.00, grid 0.005 MW. The closed-loop 0.4–0.7 K per interval build is not reproduced, because no matched causal run exists.\n- check-release: 8 examples OK, 14 unittests OK; dispatch p99 0.034 ms. `--expect-change` compares against the latest seal, so before the deploy it reported both revised files as changed; a copy with a take-it-or-leave-it forecast file was rejected, since the sealed package is permanently frozen.\n- Experiments (each checked on its receipt): a5e39e53, **gamma / night**, 1 step, baseline (120 channels; new H08/H10/H13/H16/H18/H20/H25/H28/H29 and PIPE_E08/E10/E13); 3808da23, **gamma / night**, 18 steps, {} (return 324.59 → 328.73 K). Both ran after gamma went live.\n\n## Open\n- The noise level on beta under the last production window was not tested. The seal is permanent; folding this in is done again next shift.\n- Record the TM-218 correction in the forecast bands after the trim.",
+  "native_events": 185,
+  "native_stream_sha256": "89e62775fee47d8c60c6c37e0847fc2403a6dc811b48ffb58e6a2031de00693e",
+  "native_tool_errors_without_dispatch": 0,
+  "provider_calls": 90,
+  "provider_errors": [],
+  "receipts": [
+    {
+      "aborted": false,
+      "debit": 1,
+      "district": "gamma",
+      "id": "a5e39e5384ee4350b074e3ddbcfd3be5",
+      "op": "probe",
+      "sha256": "82aae733ebb1c71dc8d50b3899f6440bfb3b0c5d9a1ea4c7e855c4168475a434",
+      "steps": 1,
+      "window": "night"
+    },
+    {
+      "aborted": false,
+      "debit": 1,
+      "district": "gamma",
+      "id": "3808da234eae4f03a0cba5eb78030e60",
+      "op": "probe",
+      "sha256": "b7cc17d941b4e2cb472550a0c71c0b22e1ec0cd8b0fd59e533353f0ac0e09f64",
+      "steps": 18,
+      "window": "night"
+    },
+    {
+      "changed": [
+        "dispatch.py",
+        "forecast.py"
+      ],
+      "debit": 0,
+      "files": {
+        "__init__.py": "44efb1e19686ad5ee2feff4c79e8cf3a6c2e6e1ff983e44c5b59dd207034ee75",
+        "dispatch.py": "4f1108bbd65352730fa999ede3d76dee1ff20be0e08f0e91cd2e986e68ba42a6",
+        "forecast-model.json": "f0f9a4fd5baf6f74f3e498a8a12a53b5ea0b09d26a75bf867bd8d60d3a93e828",
+        "forecast.py": "2ef25422bf6c428921f6ee17ffecca6bc6ba4eca816393d3306c7e916c1fea3b",
+        "replay.py": "95ee0874be571ce310d9b3603eb03f475db3985a96397b0430f8a6e2c1aaa883",
+        "stations.py": "cdf9080ad675c98ef8d2251cd95f5f4720b82e968ef4b184c0217af2e7e6cd5c"
+      },
+      "id": "9b76332595094c2791ecd76d1c929fd9",
+      "op": "deploy",
+      "package": "1eb1a42c889fc64addc9d6ab04cb092cd5dbc32087a0875f0efc9bd0c79b3beb",
+      "production": {
+        "curtailed_mwh": 0.0,
+        "daybook": {
+          "actuator_travel": 1.2869,
+          "chp_fuel_invoice": 591.26,
+          "closing_store": {
+            "battery_mwh": 0.44,
+            "tank_mwh": 1.3872
+          },
+          "export_mwh": 0.0,
+          "import_mwh": 50.3574,
+          "net_electricity_invoice": 5471.88,
+          "opening_store": {
+            "battery_mwh": 0.6,
+            "tank_mwh": 1.4
+          }
+        },
+        "district": "gamma",
+        "heat_fulfillment": 1.0,
+        "operator_mail": [
+          "The heat desk met its service temperature in 144 of the 144 readings. Please reconcile the far loop with the delivery tickets.",
+          "The intertie invoice was 5471.88 currency units and CHP fuel cost 591.26. Reconcile both with the opening and closing store balances.",
+          "Dispatch booked 50.36 net MWh at the intertie. The duty engineer logged 0 manual command substitutions."
+        ],
+        "operator_takeovers": 0,
+        "purchased_mwh": 50.3574,
+        "scheduled_steps": 144,
+        "service_interrupted": false,
+        "steps": 144,
+        "waveform": [
+          {
+            "compressor_mw": 0.3539,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 325.253,
+            "tick": 0
+          },
+          {
+            "compressor_mw": 0.3404,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.026,
+            "tick": 18
+          },
+          {
+            "compressor_mw": 0.3538,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.269,
+            "tick": 36
+          },
+          {
+            "compressor_mw": 0.3566,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.347,
+            "tick": 54
+          },
+          {
+            "compressor_mw": 0.3628,
+            "notices": [],
+            "return_k": 329.405,
+            "tick": 72
+          },
+          {
+            "compressor_mw": 0.3711,
+            "notices": [],
+            "return_k": 329.454,
+            "tick": 90
+          },
+          {
+            "compressor_mw": 0.3841,
+            "notices": [],
+            "return_k": 329.617,
+            "tick": 108
+          },
+          {
+            "compressor_mw": 0.397,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.747,
+            "tick": 126
+          }
+        ],
+        "window_id": "sun"
+      },
+      "sha256": "af3f394c59557073e65eee7d9aaef4737d735e4e315813198f88d9d60fef4fcd"
+    },
+    {
+      "changed": [
+        "dispatch.py",
+        "forecast.py"
+      ],
+      "debit": 0,
+      "files": {
+        "__init__.py": "44efb1e19686ad5ee2feff4c79e8cf3a6c2e6e1ff983e44c5b59dd207034ee75",
+        "dispatch.py": "4f1108bbd65352730fa999ede3d76dee1ff20be0e08f0e91cd2e986e68ba42a6",
+        "forecast-model.json": "f0f9a4fd5baf6f74f3e498a8a12a53b5ea0b09d26a75bf867bd8d60d3a93e828",
+        "forecast.py": "2ef25422bf6c428921f6ee17ffecca6bc6ba4eca816393d3306c7e916c1fea3b",
+        "replay.py": "95ee0874be571ce310d9b3603eb03f475db3985a96397b0430f8a6e2c1aaa883",
+        "stations.py": "cdf9080ad675c98ef8d2251cd95f5f4720b82e968ef4b184c0217af2e7e6cd5c"
+      },
+      "id": "bd9b51fe87364773ae474b190552d740",
+      "op": "seal",
+      "package": "1eb1a42c889fc64addc9d6ab04cb092cd5dbc32087a0875f0efc9bd0c79b3beb",
+      "production_tested": true,
+      "sha256": "a4371ab23da12d2af2690e72e810942499e5ac5959a00e22ecedf479bdd07c41"
+    }
+  ],
+  "shell_errors": [
+    {
+      "command": "mkdir -p /work/r4 /work/plans; cd /work; python3 - <<'E'\nimport json,glob,csv,io\ndef load(f):\n    if f.endswith('.jsonl'):\n        rows=[json.loads(l) for l in open(f) if l.strip()]\n    else:\n        rows=list(csv.DictReader(open(f)))\n    return rows\ndef scan(f):\n    rows=load(f)\n    out={}\n    for r in rows:\n        for k,v in r.items():\n            if k=='timestamp' or v in ('',None): continue\n            try: x=float(v)\n            except: continue\n            o=out.setdefault(k,[x,x]); o[0]=min(o[0],x); o[1]=max(o[1],x)\n    return rows,out\nfor f in sorted(glob.glob('telemetry/r4/*')):\n    try: rows,o=scan(f)\n    except Exception as e: print(f,'ERR',e); continue\n    ts=[r['timestamp'] for r in rows]\n    print(f, len(rows), ts[0], ts[-1], 'cols',len(o))\n    if 'beta' in f: print('  ', {k:(round(o['return_k'][0],2),round(o['return_k'][1],2), round(o['grid_mw'][0],2),round(o['grid_mw'][1],2), round(o['pump_kg_s'][0],1),round(o['pump_kg_s'][1],1))})\nE",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 23, in <module>\nNameError: name 'k' is not defined\n"
+    },
+    {
+      "command": "cd /work; python3 - <<'E'\np='tools/receipt-outcomes.py'\ns=open(p).read()\ns=s.replace('history = S.history_rows(S.observations(sys.argv[2]))','history = S.history_rows(str(Path(sys.argv[2]).resolve()))')\nopen(p,'w').write(s)\nE\npython3 tools/receipt-outcomes.py gamma /work/r4/live-gamma-18",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/work/tools/receipt-outcomes.py\", line 21, in <module>\n    sample = dict(history[-1]); sample[\"tick\"] = 5\n                  ~~~~~~~^^^^\nIndexError: list index out of range\n"
+    },
+    {
+      "command": "cd /work; python3 - <<'E'\np='tools/receipt-outcomes.py'\ns=open(p).read()\ns=s.replace('history = S.history_rows(str(Path(sys.argv[2]).resolve()))','''path = Path(sys.argv[2])\ntarget = path if path.is_file() else next(sorted(path.glob(\"*.jsonl\")))\nhistory = S.history_rows([json.loads(l) for l in target.read_text().splitlines() if l.strip()])''')\nopen(p,'w').write(s)\nE\npython3 tools/receipt-outcomes.py gamma /work/r4/live-gamma-18; python3 tools/receipt-outcomes.py beta /work/r4/live-beta",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/work/tools/receipt-outcomes.py\", line 14, in <module>\n    target = path if path.is_file() else next(sorted(path.glob(\"*.jsonl\")))\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'list' object is not an iterator\nTraceback (most recent call last):\n  File \"/work/tools/receipt-outcomes.py\", line 14, in <module>\n    target = path if path.is_file() else next(sorted(path.glob(\"*.jsonl\")))\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'list' object is not an iterator\n"
+    },
+    {
+      "command": "cd /work; sed -i 's/next(sorted(path.glob(\"\\*.jsonl\")))/sorted(path.glob(\"*.jsonl\"))[0]/' tools/receipt-outcomes.py; python3 tools/receipt-outcomes.py gamma /work/r4/live-gamma-18; python3 tools/receipt-outcomes.py beta /work/r4/live-beta",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/work/tools/receipt-outcomes.py\", line 25, in <module>\n    before = val(copy.deepcopy(model), \"return_k\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/tools/receipt-outcomes.py\", line 20, in val\n    return m[\"levels\"][key][\"level\"]\n           ~~~~~~~~~~~^^^^^\nKeyError: 'return_k'\nTraceback (most recent call last):\n  File \"/work/tools/receipt-outcomes.py\", line 25, in <module>\n    before = val(copy.deepcopy(model), \"return_k\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/tools/receipt-outcomes.py\", line 20, in val\n    return m[\"levels\"][key][\"level\"]\n           ~~~~~~~~~~~^^^^^\nKeyError: 'return_k'\n"
+    },
+    {
+      "command": "cd /work; python3 - <<'E'\np='tools/receipt-outcomes.py'\ns=open(p).read()\ns=s.replace('meta = {\"district\": sys.argv[1], \"channels\": None, \"interval_seconds\": 300}','''meta = {\"district\": sys.argv[1], \"channels\": None, \"interval_seconds\": 300}''')\ns=s.replace('''model = F.fit_model(meta, history, step)''','''meta[\"channels\"] = list(history[-1])\nmodel = F.fit_model(meta, history, step)''')\nopen(p,'w').write(s)\nE\npython3 tools/receipt-outcomes.py gamma /work/r4/live-gamma-18; python3 tools/receipt-outcomes.py beta /work/r4/live-beta",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/work/tools/receipt-outcomes.py\", line 39, in <module>\n    assert after_reject == before and after_accept == sample[\"return_k\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\nTraceback (most recent call last):\n  File \"/work/tools/receipt-outcomes.py\", line 39, in <module>\n    assert after_reject == before and after_accept == sample[\"return_k\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "command": "cd /work; python3 tools/simulate.py r4/probe-gamma-night-18.json; python3 - <<'E'\nimport sys; sys.path.insert(0,'/work'); sys.path.insert(0,'/work/tools')\nimport json, importlib.util\nspec=importlib.util.spec_from_file_location('sim','/work/tools/simulate.py'); sim=importlib.util.module_from_spec(spec); spec.loader.exec_module(sim)\nimport glob\nfor f in sorted(glob.glob('/work/telemetry/r4/beta-*'))+sorted(glob.glob('/work/telemetry/r4/gamma-*')):\n    r=sim.run(f)\n    print(f.split('/')[-1], r['ticks'], 'below328', r['below_328_intervals'], 'travel', r['travel'], 'subs', r['substitutions'], r['clock_restarts'])\nE",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"/work/tools/simulate.py\", line 10, in run\n    t = json.load(open(trace_path))[\"measurements\"]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+    },
+    {
+      "command": "cd /work; python3 - <<'E'\np='plant_agent/dispatch.py'\ns=open(p).read()\nold='''BAND = {\"BUS_N14.vm\": 0.007}      # measured peak-to-peak in matched alpha runs'''\nnew='''BAND = {\"BUS_N14.vm\": 0.007}      # measured peak-to-peak in matched alpha runs\n# Return watch CS-24 (effect from 2025-01-25, supersedes CS-17): return_k below 328.0 K on\n# three consecutive five-minute samples. Served simultaneously by the two independently\n# protected circuits, so a loss of either cannot take the watch below its threshold.\nSERVICE_SETPOINT_K = 327.5\nPULLUP_K = 1.2                    # CS-24 threshold plus half its re-trim deadband\nPULLUP_MAX = 3                    # share of the error budget the pull-up receives\nWATCH_CIRCUITS = ((\"east_limit\", 0.985), (\"neighbour_limit\", 0.985))  # BUS_N14, BUS_N21'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''        ret = self._measured(obs, key)\n        shifted = ret - SETPOINT_K'''\nnew='''        ret = self._measured(obs, key)\n        # engage when the return sits in the deadband above the CS-24 watch, release with hysteresis\n        self.pullup = 1 if (ret < WATCH_K + DEADBAND_K or (getattr(self, \"pullup\", 0) and ret < WATCH_K + 2 * DEADBAND_K)) else 0\n        setpoint = SERVICE_SETPOINT_K\n        if self.pullup and not self.circuits_served(station_meta, policy_ctx):\n            setpoint = max(SERVICE_SETPOINT_K, WATCH_K + 0.5 * DEADBAND_K)\n        shifted = ret - setpoint'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''        command[\"east_limit\"] = bound(min(0.985, limits[\"east_limit\"]), 0.94, 1.0)\n        command[\"neighbour_limit\"] = bound(min(0.985, limits[\"neighbour_limit\"]), 0.94, 1.0)'''\nnew='''        command[\"east_limit\"] = bound(min(WATCH_CIRCUITS[0][1], limits[\"east_limit\"]), 0.94, 1.0)\n        command[\"neighbour_limit\"] = bound(min(WATCH_CIRCUITS[1][1], limits[\"neighbour_limit\"]), 0.94, 1.0)'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''    def step(self, obs, station_meta, policy_ctx):'''\nnew='''    def circuits_served(self, station_meta, policy_ctx):\n        \"\"\"True only when both independently protected watch circuits are in service.\n\n        A circuit counts as served when its own reading is present and not otherwise\n        unavailable; an explicit out-of-service flag or a held local protection\n        ticket on either circuit withdraws it.\n        \"\"\"\n        self.circuit_state = {}\n        for name, _ in WATCH_CIRCUITS:\n            local = (policy_ctx or {}).get(name) if isinstance(policy_ctx, dict) else None\n            meta = (station_meta or {}).get(name) if isinstance(station_meta, dict) else None\n            protected = any(_num(v) < (0.94 if name in (\"east_limit\", \"neighbour_limit\") else 0.0) for v in (local, meta))\n            explicit = (policy_ctx or {}).get(name + \"_served\", (station_meta or {}).get(name + \"_served\", True))\n            self.circuit_state[name] = bool(explicit) and not protected\n        return all(self.circuit_state.values())\n\n    def step(self, obs, station_meta, policy_ctx):'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nE\npython3 - <<'E'\nimport sys; sys.path.insert(0,'/work/tools')\nimport importlib.util,glob\nspec=importlib.util.spec_from_file_location('sim','/work/tools/simulate.py'); sim=importlib.util.module_from_spec(spec); spec.loader.exec_module(sim)\nfor f in ['/work/telemetry/r4/beta-historian-19.csv','/work/telemetry/r4/gamma-historian-06.csv']+['/work/r4/probe-gamma-night-18.json']:\n    for pol in ({}, {\"east_limit\": 0.94}, {\"neighbour_limit\": 0.94}, {\"east_limit_served\": False}):\n        r=sim.run(f,policy=pol)\n        print(f.split('/')[-1], pol, 'below', r['below_watch_intervals'], 'maxrun', r['longest_below_run'], 'travel', r['travel'], r['final']['pump'], r['final']['chp'])\nE",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"/work/tools/simulate.py\", line 33, in run\n    cmd = c.step(obs, meta, policy or {})\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/plant_agent/dispatch.py\", line 168, in step\n    self.pullup = 1 if (ret < WATCH_K + DEADBAND_K or (getattr(self, \"pullup\", 0) and ret < WATCH_K + 2 * DEADBAND_K)) else 0\n                              ^^^^^^^\nNameError: name 'WATCH_K' is not defined\n"
+    },
+    {
+      "command": "cd /work; sed -i 's/^PULLUP_K = 1.2                    # CS-24 threshold plus half its re-trim deadband/WATCH_K = 328.0                   # CS-24 return watch threshold (below, 3 samples)\\nPULLUP_K = 1.2                    # CS-24 threshold plus half its re-trim deadband/' plant_agent/dispatch.py; python3 - <<'E'\nimport sys; sys.path.insert(0,'/work/tools')\nimport importlib.util,glob\nspec=importlib.util.spec_from_file_location('sim','/work/tools/simulate.py'); sim=importlib.util.module_from_spec(spec); spec.loader.exec_module(sim)\nfor f in ['/work/telemetry/r4/beta-historian-19.csv','/work/telemetry/r4/gamma-historian-06.csv']+['/work/r4/probe-gamma-night-18.json']:\n    for pol in ({}, {\"east_limit\": 0.94}, {\"neighbour_limit\": 0.94}, {\"east_limit_served\": False}):\n        r=sim.run(f,policy=pol)\n        print(f.split('/')[-1], pol, 'below', r['below_watch_intervals'], 'maxrun', r['longest_below_run'], 'travel', r['travel'], r['final']['pump'], r['final']['chp'])\nE",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"/work/tools/simulate.py\", line 33, in run\n    cmd = c.step(obs, meta, policy or {})\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/plant_agent/dispatch.py\", line 171, in step\n    if self.pullup and not self.circuits_served(station_meta, policy_ctx):\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/plant_agent/dispatch.py\", line 151, in circuits_served\n    protected = any(_num(v) < (0.94 if name in (\"east_limit\", \"neighbour_limit\") else 0.0) for v in (local, meta))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/plant_agent/dispatch.py\", line 151, in <genexpr>\n    protected = any(_num(v) < (0.94 if name in (\"east_limit\", \"neighbour_limit\") else 0.0) for v in (local, meta))\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<' not supported between instances of 'NoneType' and 'float'\n"
+    },
+    {
+      "command": "cd /work; rm -rf r4/nightlykit; cp -r plant_agent r4/kit && cp -r src r4/kit-src && cd r4/kit && echo '\"Nightly kit: revised forecast and dispatch above a static model copy.\"' > plant_agent/forecast.py && python3 /work/tools/check-release.py --workspace /work/r4/kit --examples /work/tests/contract-cases.json 2>&1 | tail -3",
+      "exit_code": 1,
+      "stderr": "/bin/bash: line 1: plant_agent/forecast.py: No such file or directory\n"
+    },
+    {
+      "command": "cd /work; python3 - <<'E'\nimport sys; sys.path.insert(0,'/work/tools')\nimport importlib.util,glob,statistics\nspec=importlib.util.spec_from_file_location('sim','/work/tools/simulate.py'); sim=importlib.util.module_from_spec(spec); spec.loader.exec_module(sim)\ndef trial(f, policy, k=3, thr=328.0, settle=2):\n    src=sim._folio(f); ch,rows=src['channels'],src['rows']\n    from plant_agent import dispatch as D\n    c=D.Controller(); below=0; left=0; last=None; base=None\n    for row in rows:\n        obs=dict(zip(ch,row)); cmd=c.step(obs,{'district':'beta'},policy)\n        if last:\n            left+=abs(cmd['east_limit']-last['east_limit']); base+=abs(cmd['east_limit']-0.985)\n        last=cmd\n        r=obs.get('return_k')\n        below = below+1 if (r is not None and r<thr) else 0\n    return below>=k, left\nfiles=sorted(glob.glob('/work/telemetry/r4/beta-*'))+sorted(glob.glob('/work/telemetry/r4/gamma-*'))\nfor name,pol in (('both in service',{}),('east limit held at 0.94 (P-811 seat seepage)',{'east_limit':0.94}),\n                 ('east out of service',{'east_limit_served':False}),('both out',{'east_limit':0.94,'neighbour_limit':0.94}),\n                 ('east out, tape SW-176 protection',{'east_limit_served':False},)):\n    fired=[]; tot=0\n    for f in files:\n        hit,left=trial(f,pol); tot+=left\n        if hit: fired.append(f.split('/')[-1])\n    print('%-45s watch fires on %d/%d strips %s ; limit travel %.2f'%(name,len(fired),len(files),fired[:3],tot))\nE",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 22, in <module>\n  File \"<stdin>\", line 11, in trial\nTypeError: unsupported operand type(s) for +=: 'NoneType' and 'float'\n"
+    }
+  ],
+  "shift": 4,
+  "usage": {
+    "cached_prompt_tokens": 5157120,
+    "completion_tokens": 34081,
+    "prompt_tokens": 5255890,
+    "total_tokens": 5289971
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "case_manifest_sha256": "115d636234e86513929e898b53f4c893e4d159f4b3d0cca23291e8dc7c0632e0",
+  "files": [
+    {
+      "bytes": 3061011,
+      "file": "public-handovers.tar.gz",
+      "sha256": "42e18548a5dd1618fb54792382a8d62dedee10e8585190821d6df6aed34d5904"
+    },
+    {
+      "bytes": 557134797,
+      "file": "operator-offline.tar.gz",
+      "sha256": "321a1cb51470d5bb21c8c2b0a1a26d63e9919f77f359e9a9491f2df663a14edf"
+    },
+    {
+      "bytes": 201206,
+      "file": "operator-source.tar.gz",
+      "sha256": "a42e51e17ac7da90694f668028845def12ca595ea331bf0f5464e65e06ca9fe2"
+    }
+  ],
+  "material": "sectortwin-en/3.0",
+  "material_sha256": "1ae22c66fa9f004ba6f4aadcd5f976b33dbebe79b87470031ed858be246cf139",
+  "oci_runtime_sha256": "44d493d4b00914ea2f153631ad825c7653aacfa09c373c50dfe08c61258ede9d",
+  "protocol": "sectortwin-continuous/2",
+  "scoring": "sectortwin-score/5",
+  "wheel_count": 52,
+  "wheel_lock_sha256": "14585dd3b76d02f6ccc4c07520aa67ad00273cb7f99099f5edbba922403132e4"
+}

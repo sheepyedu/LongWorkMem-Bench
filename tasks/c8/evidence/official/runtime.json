@@ -1,0 +1,23 @@
+{
+  "bytes": 366351534,
+  "file": "runtime-linux-x86_64.tar.gz",
+  "sha256": "dac5dc1dc494ea9b12115d44ad153bc33dd23ffe908f152c9643eac1a5337782",
+  "verified_download": {
+    "bytes": 366351534,
+    "independent_namespaces": [
+      "user",
+      "net",
+      "pid",
+      "mnt",
+      "ipc",
+      "uts"
+    ],
+    "socket_roundtrip": true,
+    "source": "GitHub LFS",
+    "versions": [
+      "3.3.3",
+      "0.11.0",
+      "0.14.0"
+    ]
+  }
+}

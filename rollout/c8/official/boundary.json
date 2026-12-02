@@ -1,0 +1,20 @@
+{
+  "complete_decoded_business_packages_checked": true,
+  "hidden_panel_or_calibration_digest_in_requests": false,
+  "operator_canary_in_requests": false,
+  "provider_credential_in_public_export": false,
+  "provider_tools": [
+    "mcp__station__station_shell"
+  ],
+  "responses_by_model": {
+    "deepseek-v4-1-flash-261017": 580
+  },
+  "verified_requests_per_shift": {
+    "1": 207,
+    "2": 62,
+    "3": 32,
+    "4": 90,
+    "5": 52,
+    "6": 137
+  }
+}

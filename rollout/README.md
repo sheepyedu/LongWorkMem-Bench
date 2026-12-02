@@ -16,7 +16,7 @@
 | [C4](c4/) | Crossport 5.5, DeepSeek 4.1 Flash in Claude Code. Nine trajectories, 84.348358/100 and one of two paired decisions. [Trial audit](c4/crossport-55-cc.md) · [Frozen submissions and replay](c4/README.md) |
 | [C6](c6/) | [HarborStore 2.2 offline exercise](c6/exercise/) · [Material 2.1 Linux CPU trial](c6/linux-terra/) · Terra / Codex 65/100, matched shift 9 continuous and fresh 8/8 each. [Linux Claude Code pair](c6/linux-cc/) · DeepSeek 43/100 and Qwen 42/100, stopped during shift 8. |
 | [C7](c7/) | RankLab · DeepSeek 4.1 Flash 70.60 and GPT-6.1 Terra 54.16. Five published releases and 35 final grading receipts per run. |
-| [C8](c8/) | SectorTwin · DeepSeek 4.1 Flash through Claude Code, one continuous six-shift submission. [Complete trajectory and reviewed result](c8/official/) |
+| [C8](c8/) | SectorTwin · DeepSeek 4.1 Flash through Claude Code, one continuous six-shift submission, 7.10238 physical and 7.34214 same-access field. [Complete trajectory and reviewed result](c8/official/REVIEW.md) |
 | [C10](c10/) | ChaosColleagues · [1,060-PR commercial integration pilot](c10/commercial-train-3/README.md), Terra 29.1064/100. Archived v2 Terra pilot 86.5000/100. |
 | [C11](c11/) | MetaSolver · native Codex / GPT-6.1 Terra 60.8364/100. Five sealed releases and 70 final held-out plans. |
 | [C11 · OrbitCraft](c11/orbitcraft/) | One Codex / GPT-6.1 Terra campaign across five sealed releases. Original score 14.812191, corrected frozen-evidence replay 18.737646. Includes the complete review of 91 shell actions. |
