@@ -31,3 +31,5 @@ The revised certification brief is shared by Codex and Claude Code. Run the Deep
 python -m tasks.s12.claude /path/to/new-run --provider-command ssh h20-direct /mount-data/Tools/skill-api request --service deepseek --protocol chat --timeout 220
 python -m rollout.s12.review_claude /path/to/new-run
 ```
+
+[DeepSeek 4.1 Flash + Claude Code 正式报告和逐届成绩](DEEPSEEK-AUDIT.zh.md) · [完整玩家轨迹](deepseek-cc.tar.gz) · [早期换届试跑](deepseek-boundary-pilot.tar.gz)

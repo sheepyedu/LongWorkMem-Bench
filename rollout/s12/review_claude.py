@@ -63,6 +63,7 @@ def audit(root):
     rows = []
     usage, missing = Counter(), Counter()
     failures, client_errors, render_problems, bounds = [], [], [], []
+    awaiting, later_delivered = {}, []
     prior = cursor = 0
     for turn in meta["turns"]:
         i = turn["index"]
@@ -116,6 +117,15 @@ def audit(root):
             for msg in req["messages"]:
                 if msg["role"] == "user" and prompt in content(msg.get("content")):
                     seen_prompt = True
+                if msg["role"] == "tool" and msg["tool_call_id"] in awaiting:
+                    cid = msg["tool_call_id"]
+                    origin, expected = awaiting[cid]
+                    if (
+                        rec.get("status") == 200
+                        and content(msg.get("content")).strip() == expected
+                    ):
+                        later_delivered.append([origin, cid, n])
+                        del awaiting[cid]
                 if msg["role"] == "tool" and msg["tool_call_id"] in results:
                     cid = msg["tool_call_id"]
                     if content(msg.get("content")).strip() == results[cid][0].strip():
@@ -151,9 +161,7 @@ def audit(root):
             assert host[label] > 0, (i, cid)
             host[label] -= 1
             if cid not in seen_results:
-                render_problems.append(
-                    [i, cid, "no identical provider input within turn"]
-                )
+                awaiting[cid] = (i, val.strip())
         leftover = +host
         if leftover:
             render_problems.append(
@@ -172,6 +180,10 @@ def audit(root):
             )
         )
     assert cursor == len(journal) and prior == len(list(trace.glob("api-*.json")))
+    render_problems.extend(
+        [i, cid, "no identical successful later input"]
+        for cid, (i, _) in awaiting.items()
+    )
     applied = [e["table"].sitting.epoch for e in game.finished[:-1] if e["volunteered"]]
     return dict(
         score=score["total"],
@@ -189,6 +201,7 @@ def audit(root):
         provider_failures=failures,
         client_errors=client_errors,
         receipt_issues=render_problems,
+        cross_turn_receipts=later_delivered,
         compactions=bounds,
         public=public,
         turns=rows,
