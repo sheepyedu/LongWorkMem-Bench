@@ -1,5 +1,7 @@
 # S14 · Pit Wall
 
+[Final task, complete last trajectory and scoring fairness review](archive/)
+
 Two DeepSeek 4.1 Flash seasons used native Claude Code and isolated MCP. [Results and per-window audit](FLASH.md) · [Machine-readable outcomes](flash-results.json) · [Admission and archived replay](flash-admission.json)
 
 Fixed synthetic English season, seed 17217. The independent replay consumes every tool request and response through all 100 seals. The experiment host retains the complete raw journals. [Native field report and audit](REPORT.md) · [Measured results and track-by-track evidence](results.json) · [Per-turn review and hashes](window-review.csv) · [Operator guide](../../tasks/s14/) · [Admission and control receipts](offline.json)
