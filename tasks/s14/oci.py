@@ -40,6 +40,9 @@ def protocol_source():
         "S14_HANDOVER",
         "S14_INTERFACE",
         "S14_INTERFACE_LEGACY",
+        "S14_INTERFACE_V12",
+        "S14_INTERFACE_V13",
+        "S14_INTERFACE_V14",
         "S14_SCORING",
         "S14_RECEIPTS",
     )
@@ -57,6 +60,7 @@ def source_hash():
         TASK.parent / "codex_client.py",
         TASK.parent / "codex_provider.py",
         TASK.parent / "codex_trace.py",
+        TASK.parent / "w1" / "gateway.py",
         TASK.parent / "s12" / "provider_trace.py",
         TASK.parent / "s9" / "relay.c",
         TASK.parent / "s9" / "oci.py",
@@ -136,6 +140,9 @@ class Arena:
         self.meters = {}
         self.seq = 0
 
+    def configure_client(self, cfg, label):
+        """Allow native clients to supply their admitted executable and bound MCP socket."""
+
     def launch(self, role, args, label, *, native=False):
         cfg = spec(role, self.images, self.link, self.private, args, 768 * 1024**2)
         # NPROC counts all threads of the mapped host UID across simultaneous
@@ -176,6 +183,7 @@ class Arena:
                 )
                 if n:
                     limit.update(soft=n, hard=n)
+        self.configure_client(cfg, label)
         bundle = self.tmp / label
         bundle.mkdir()
         bundle.chmod(0o711)

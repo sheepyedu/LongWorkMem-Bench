@@ -42,8 +42,11 @@ C8_FIELD_SCORING = "sectortwin-field/2"
 
 S14_MATERIAL = "pitwall-synthetic-en/1"
 S14_INTERFACE_LEGACY = "pitwall-arm-b/1.1"
-S14_INTERFACE = "pitwall-arm-b/1.2"
-S14_HANDOVER = "pitwall-engineering-brief/2.1"
+S14_INTERFACE_V12 = "pitwall-arm-b/1.2"
+S14_INTERFACE_V13 = "pitwall-arm-b/1.3"
+S14_INTERFACE_V14 = "pitwall-arm-b/1.4"
+S14_INTERFACE = "pitwall-arm-b/1.5"
+S14_HANDOVER = "pitwall-engineering-brief/2.3"
 S14_SCORING = "s14-pitwall-score-v2"
 S14_RECEIPTS = "pitwall-window-seals/1.3"
 

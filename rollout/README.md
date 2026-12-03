@@ -33,6 +33,6 @@
 | [S10](s10/) | [Apex Draft 3.2 scripted calibration and run instructions](s10/). |
 | [S12](s12/) | The Nameless Law, 24 sittings. Two complete campaigns, 404 Terra and 887 DeepSeek tool receipts, with archived observations and v4 offline scores. |
 | [S13](s13/) | Alpha Desk. Two complete 90-window Codex/Terra campaigns, with per-window hashes, receipt counts, usage and independently replayed final scores. |
-| [S14](s14/) | Pit Wall. Offline OCI controls, native single-thread Terra trials and replay audit. |
+| [S14](s14/) | Pit Wall. Offline OCI controls, native Codex/Terra and Claude Code/DeepSeek Flash seasons with replay audits. |
 
 See each task directory for the evidence bundle and replay instructions.

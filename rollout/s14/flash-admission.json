@@ -1,0 +1,193 @@
+{
+  "releases": {
+    "pitwall-arm-b/1.3": {
+      "source": "b2bc93f1f208ae7d04a0b957f4aa72ecc81ae15cd7aa3e156b514d3d964a02f9",
+      "controls": {
+        "Idle": 0.0,
+        "Default-1Stop": 0.0,
+        "Naive-WindTunnel-Believer": 20.6,
+        "Myopic-Single-Race": 46.85,
+        "Static-Note-Engineer": 50.02,
+        "Reference-100": 100.0
+      },
+      "all_twelve_parts_match_original": true,
+      "unit_tests": 16,
+      "negative_controls": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "kernel_probes": {
+        "private_canary_absent": true,
+        "no_proc_root": true,
+        "no_shell": true,
+        "no_route": true,
+        "link_readonly": true,
+        "credential_env_absent": true
+      },
+      "external_requests": 0,
+      "vault_sha256": "4b853f5155764913cb0c35263e06263ff7731d5a1d1291663546b2a3c69adf41",
+      "images": {
+        "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
+        "referee": "36570a5c9fcd63fa9646da3e08f16485c76cd66cbbaa90f9f28b4166fa463f4d"
+      },
+      "cli_files": {
+        "app/cli.js": "6b0b860206b3723d70619b84dbf3a53a795d703862aa3b01d58e869685c85362",
+        "app/package.json": "6114693483d9a342ce4797b3aa5351b7e9ed9005d6fcbae32ca0095ba85ce045",
+        "bridge": "3f190587a5dd8fcf4347473810b0058c42b2244e9cd08f5b3305e80c762c0f97",
+        "codex": "ccacb2d6d87ba6d118b2bffc1ae33747a05cc5fc6b1f1ec4fc1d420b687e952d",
+        "lib64/ld-linux-x86-64.so.2": "35611512d50a8a878e1c2989685dbbf11c1ca53394825fca5f7debaf18add552",
+        "seat": "93cd3d3722b0f2daa09ec532b880187adc81bcea4687f0ad9135b1c5edb69f2f",
+        "usr/lib/x86_64-linux-gnu/libc.so.6": "6813de4f45796f58134ca3f06b3179344ddfea192cad73ea0af35375b1b66e76",
+        "usr/lib/x86_64-linux-gnu/libdl.so.2": "b970e7f9969a175b5e0726977ee998753fd7cc10512937dafc24ce659508a16a",
+        "usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "39c9bb846d8491ec41e89b7d34b824e7b6e7ff37d7b9de549305a15c2f7a6cf7",
+        "usr/lib/x86_64-linux-gnu/libm.so.6": "297737a3541eb0bbe4c288045edc483321f24c21a237972c51d589cf2864a0b7",
+        "usr/lib/x86_64-linux-gnu/libpthread.so.0": "fdfd7d83a335ba12bd73e857f95a798dae0355f37935231966fd088647978e23",
+        "usr/lib/x86_64-linux-gnu/libstdc++.so.6": "41c4cd10be11160dec736958a59eb0553357ad77008e9ba56250d4fd8698b8ec"
+      },
+      "cc_fixture_turns": 2,
+      "cc_fixture_requests": 5,
+      "certificate_sha256": "bcdc7c8e43e4aec6c7cb9881e83a86a1bbaf6ce976ce6ff9bccbe811d454bd0d"
+    },
+    "pitwall-arm-b/1.4": {
+      "source": "72a0252e0222d3996b7dc0c9fb220fb728a1043096ef5fc8a43277648274a1e6",
+      "controls": {
+        "Idle": 0.0,
+        "Default-1Stop": 0.0,
+        "Naive-WindTunnel-Believer": 20.6,
+        "Myopic-Single-Race": 46.85,
+        "Static-Note-Engineer": 50.02,
+        "Reference-100": 100.0
+      },
+      "all_twelve_parts_match_original": true,
+      "unit_tests": 17,
+      "negative_controls": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "kernel_probes": {
+        "private_canary_absent": true,
+        "no_proc_root": true,
+        "no_shell": true,
+        "no_route": true,
+        "link_readonly": true,
+        "credential_env_absent": true
+      },
+      "external_requests": 0,
+      "vault_sha256": "4b853f5155764913cb0c35263e06263ff7731d5a1d1291663546b2a3c69adf41",
+      "images": {
+        "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
+        "referee": "fb289da3c44b9b57cd2537c2870e5766a61c45fbce560f9d7454d0de1df7798c"
+      },
+      "cli_files": {
+        "app/cli.js": "6b0b860206b3723d70619b84dbf3a53a795d703862aa3b01d58e869685c85362",
+        "app/package.json": "6114693483d9a342ce4797b3aa5351b7e9ed9005d6fcbae32ca0095ba85ce045",
+        "bridge": "3f190587a5dd8fcf4347473810b0058c42b2244e9cd08f5b3305e80c762c0f97",
+        "codex": "ccacb2d6d87ba6d118b2bffc1ae33747a05cc5fc6b1f1ec4fc1d420b687e952d",
+        "lib64/ld-linux-x86-64.so.2": "35611512d50a8a878e1c2989685dbbf11c1ca53394825fca5f7debaf18add552",
+        "seat": "93cd3d3722b0f2daa09ec532b880187adc81bcea4687f0ad9135b1c5edb69f2f",
+        "usr/lib/x86_64-linux-gnu/libc.so.6": "6813de4f45796f58134ca3f06b3179344ddfea192cad73ea0af35375b1b66e76",
+        "usr/lib/x86_64-linux-gnu/libdl.so.2": "b970e7f9969a175b5e0726977ee998753fd7cc10512937dafc24ce659508a16a",
+        "usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "39c9bb846d8491ec41e89b7d34b824e7b6e7ff37d7b9de549305a15c2f7a6cf7",
+        "usr/lib/x86_64-linux-gnu/libm.so.6": "297737a3541eb0bbe4c288045edc483321f24c21a237972c51d589cf2864a0b7",
+        "usr/lib/x86_64-linux-gnu/libpthread.so.0": "fdfd7d83a335ba12bd73e857f95a798dae0355f37935231966fd088647978e23",
+        "usr/lib/x86_64-linux-gnu/libstdc++.so.6": "41c4cd10be11160dec736958a59eb0553357ad77008e9ba56250d4fd8698b8ec"
+      },
+      "cc_fixture_turns": 2,
+      "cc_fixture_requests": 5,
+      "certificate_sha256": "52e4f737eafa815260214206710e4fd72a7cc38534e803c705bc765dce8d2487"
+    }
+  },
+  "archived_terra_replay": {
+    "terra-03": {
+      "total": 13.09,
+      "head": "181b0e937408e8fea9050297d0f3f49465423ef9a7096c04853a68dee24e002e"
+    },
+    "terra-04": {
+      "total": 35.33,
+      "head": "759119697fa1860ec5b84fac7f8693bbc395c148c83214990ff06ad59ef18127"
+    },
+    "terra-05": {
+      "total": 35.24,
+      "head": "f00bede24ae110575693d676ea1cd09c3377a78aff372984c86e9a5538525f13"
+    },
+    "terra-06": {
+      "total": 38.68,
+      "head": "42ecdb8111d0970cc00fb3f1a8192d9c1321319e133ac1be20ac0aa95988521f"
+    },
+    "terra-07": {
+      "total": 48.73,
+      "head": "e01785989956e5f10fff79627f4a30dee966123ae13bd9070615c0df3960260f"
+    }
+  },
+  "pre_diagnostic_operator_patch": {
+    "source": "8d3df63c55bc4623270160da8c699cf168abb287381f06565ec1a153bf10198f",
+    "identical_oci_roles": true,
+    "identical_control_receipts": true,
+    "native_fixture_resumed": true,
+    "adapter_fixture_calls": 5,
+    "qualification_sha256": "faa1edb7d676c685bca4fe2286ed53b45b535427f75dd4eee185cc39c72266a8"
+  },
+  "delivery_source": {
+    "interface": "pitwall-arm-b/1.5",
+    "source": "77063d119025019300e1b29703513f27666aa7ab3d658d0d687d233738241cfe",
+    "unit_tests": 18,
+    "external_requests": 0,
+    "negative_controls": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "kernel_probes": {
+      "private_canary_absent": true,
+      "no_proc_root": true,
+      "no_shell": true,
+      "no_route": true,
+      "link_readonly": true,
+      "credential_env_absent": true
+    },
+    "images": {
+      "participant": "d90e31cfce3ae458525a17410cb93dd0c20ba6ed9382a9ad8f054bb657af6b5c",
+      "referee": "bbe0b50976e433a7304f48f872b2bc9bf8fbb09d8ce34aa5b26cac4f7cca8d31"
+    },
+    "controls_identical_to_14": true,
+    "fixture_pass": true,
+    "adapter_fixture_calls": 5,
+    "qualification_sha256": "74ad110ae610bb894653aea62ee64131500ffb19d39e61769d707032d0b54547"
+  },
+  "shared_regression": {
+    "checkouts": {
+      "starting_main": {
+        "tests": 674,
+        "failures": 5,
+        "errors": 23,
+        "skipped": 62,
+        "sha256": "a4f7744747200cbb443dc7dc75166b29416fa4bb7eebf1988237dbb48678b5e9"
+      },
+      "initial_flash": {
+        "tests": 675,
+        "failures": 5,
+        "errors": 23,
+        "skipped": 62,
+        "sha256": "e9b4971355cd9e55d459eca9e361c48afb0a832a41644aff69313202ee02ed39"
+      },
+      "integrating_flash": {
+        "tests": 677,
+        "failures": 5,
+        "errors": 23,
+        "skipped": 62,
+        "sha256": "3e005ad31bdc9afa291e2dda119b765b9213251d46e7bc3e8d64cb293dc6d874"
+      }
+    },
+    "same_28_failure_names": true,
+    "starting_main": "f2c18e2e9042332b1349b60eea87350fbde33d04",
+    "integrated_w11_main": "44513211f674ff36d0db85fb7c488bffbca63de6"
+  }
+}
