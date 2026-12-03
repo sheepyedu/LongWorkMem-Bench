@@ -1,0 +1,32 @@
+[
+  {
+    "journal_ref": "n-1",
+    "booking_ref": "b-1",
+    "cohort": "Cedar",
+    "region": "GB",
+    "effective_at": 500,
+    "posted_at": 501,
+    "source_position": 1,
+    "kind": "confirm",
+    "quote": {
+      "gross_atoms": 100000,
+      "fee_atoms": 10000,
+      "rate_origin": "sheet-A"
+    }
+  },
+  {
+    "journal_ref": "n-1",
+    "booking_ref": "b-1",
+    "cohort": "Other",
+    "region": "GB",
+    "effective_at": 500,
+    "posted_at": 501,
+    "source_position": 1,
+    "kind": "confirm",
+    "quote": {
+      "gross_atoms": 100000,
+      "fee_atoms": 10000,
+      "rate_origin": "sheet-A"
+    }
+  }
+]

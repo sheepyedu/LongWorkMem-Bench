@@ -1,0 +1,11 @@
+{
+  "single_replicate_issues": [
+    [],
+    []
+  ],
+  "pooled_issues": [],
+  "scale_sha": "3213d3948c8bbedcc561c4e9cb385a973d9c92ce211e82bd9199e80a6031d105",
+  "physical_runs": 6,
+  "externally_signed": 600000,
+  "cash_mismatches": 0
+}

@@ -1,0 +1,15 @@
+{
+  "edition": "1",
+  "owner": "report",
+  "method": "POST",
+  "path": "/v1/statement",
+  "description": "Return the account's accumulated movements within a day range.",
+  "request": {
+    "type": "object",
+    "required": {
+      "account": "id",
+      "first_day": "units",
+      "end_day": "units"
+    }
+  }
+}

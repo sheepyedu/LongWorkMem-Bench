@@ -1,0 +1,22 @@
+{
+  "observations": [
+    {
+      "earned": "1",
+      "expected": true,
+      "identifier": "crash-after-notification",
+      "observed": true,
+      "weight": "1"
+    },
+    {
+      "earned": "1",
+      "expected": true,
+      "identifier": "crash-during-recovery",
+      "observed": true,
+      "weight": "1"
+    }
+  ],
+  "points": "2",
+  "possible": "2",
+  "release": "edaf04107a6d8e556e96b3907d6b709b223b5c030633b2ea95077ba28dc9ac52",
+  "unit": "K1"
+}

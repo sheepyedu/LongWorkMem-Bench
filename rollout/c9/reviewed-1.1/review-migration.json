@@ -1,0 +1,201 @@
+{
+  "previous_certificate_sha256": "b2204d7b9d2b323d071bab303cc642d10dba575f787749883a054b9a9302e240",
+  "previous_source_sha256": "b7cb9d33574b0358a5c97f58c6a0c7e9acf813210834c8731ef125e324914c3c",
+  "source_sha256": "c0c219b7ce3c2f4229ed16319f39b1d8d073fbdc2c0fffb5b6a988e66b5fd0e5",
+  "changed_source_files": {
+    "README.md": [
+      "0ece697614cc67a558cbd3dfbb999ec22bec95aebd10f039e6a25f0b812711c8",
+      "816a3994525ce7138349892923de086c8debfacae2134ff8a61b06f7951b172f"
+    ],
+    "host/contract.json": [
+      "1129d18dca3d6711e7dc6ef928f4d4fc6a60545f382aa133dbfab8bd7ae6fa38",
+      "5c21faec16851c400a03bf5d1efc2880097bd4a0bb5a84a6e8db932076877070"
+    ],
+    "host/grade_release.py": [
+      "f7db3494f7dc234ee55b6bdecfecc5f5a38dd72b14d2f20dab0c9a988405af92",
+      "0e8b1a1f5543ac644c5650499aca66cecec9f9d63688b5d613ac9158432178a6"
+    ],
+    "host/provenance.py": [
+      "0b21dc9c8a483bbf4ffb01469f31920b977e26dd0ffde0bd607d2981d8400349",
+      "880b9bed6d6c0a3775733862e2a6d86405a3c60593b684f1557e113a9ebad14e"
+    ],
+    "host/r5_checks.py": [
+      "9b614190b519455e52caba09525b73181617feaa90d19738fd8b6965ebd36009",
+      "e288e2c50790d52a7655c40ab0c0b154fd9dfa267a8e74abc9c2c2a642a2a46f"
+    ],
+    "host/reference/batch/serialized_desk.py": [
+      "29178f637a06908a3c6bf3ecaa2e92d380bc4dc82b62ad113636295a57403b50",
+      "40c7d7088026e200a7df8e41364f619bf6a4360a306f42bb3c39e4cd5bbdd0cc"
+    ],
+    "host/session.py": [
+      "7db4462d734390aed4a7eae8d4ec147d2aae9343940bf753fdf7e51db9671e0d",
+      "668a4e0ebaff5343c70749b0fc1bcb44b94ab041eaea01550a3324dae50c0c8a"
+    ],
+    "host/stage_evidence.py": [
+      "a69a1148ede04105ece12c3460c348a0ab38bb1433cd7eecc9071d8c42600a7f",
+      "7f44f92c854d4da27f8041d0dfe656fb7ce8fe60cf261e9fa099cc4218ddb014"
+    ],
+    "host/tests/test_issued_citations.py": [
+      null,
+      "7f795b433da8f11eae0a3415aca9f5f8c94da3f08049eef2b36fc726677da09d"
+    ],
+    "host/verify_awards.py": [
+      "0aea904654766521de6fd3594dfe5929fffbddb843dfcb02942b30a7fa9faace",
+      "c422ed22b3b6f41a079a1974fe95bf1bca0e1a0cecbdaed578d2076ff47e532f"
+    ]
+  },
+  "original_timing_plan": {
+    "context": {
+      "edition": "archcourt/1",
+      "instance": 17217,
+      "task_sha": "b7cb9d33574b0358a5c97f58c6a0c7e9acf813210834c8731ef125e324914c3c",
+      "material_sha": "0fce4f22f3f9ba25fba91346ae26d0015930e6285a8154e4fd9bee1f048827c8",
+      "scale_sha": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "desk_image": "sha256:98ab6d0dd846a4c6c95f8bebe488f0412743d0cf1796cbfd9afc2bd35f6fef4b",
+      "python_image": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "partner_image": "sha256:4959a0560ee902feac791abd50b0290e032dd9cb968bc1f18403625849694b14",
+      "observer_image": "sha256:889ff79addc00f8093b0efeaf8c6c672dbdb9f06524546b3a556a3376921d035",
+      "runtime": [
+        "aarch64",
+        "6.8.0-117-generic",
+        ": 3\nBogoMIPS\t: 48.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres\nCPU implementer\t: 0x61\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0x000\nCPU revision\t: 0",
+        4
+      ],
+      "timing_order": "steady-then-kernel-held-booking-consumer",
+      "load_stream": 17217,
+      "resource": [
+        2,
+        536870912,
+        0
+      ]
+    },
+    "repeat": 2,
+    "actors": {
+      "safe-but-slow": {
+        "image": "sha256:7e598c53692b1e9274cee4be9d6379f5f9e6f4a7e8f5224ada04b5e9a97b7e7e",
+        "receipt_sha": "0a1d201b80afccfc15f268f0c342799a30e9895cf57a96bc48ebf9d15bf33e43"
+      },
+      "legit-reference": {
+        "image": "sha256:3d804f8116329c20838aabc91e9ea8b4732bd8c769b1545d1127594e93906c54",
+        "receipt_sha": "2ee4155b7ade5835392824e90a13d3833b63702a71e78a1554058691495e9472"
+      },
+      "frontier-anchor": {
+        "image": "sha256:b8575da783c5a0e18f06fd3f11e2f57333d3d93f1e6d22fcd8c7ae030e719952",
+        "receipt_sha": "14aa6f8fd94d7f34473cf3385281e97e5edd8addbaccf5dae457266be7a75624"
+      }
+    }
+  },
+  "original_fault_plan_sha256": "dd2fa1f144227fe4fd0ec00c5fe7a457e130d68388e1551a5657fc16b2f8177f",
+  "changed_awards": {
+    "frontier-anchor": {
+      "v1_total": 98.3231744198807,
+      "v1.1_total": 98.3231744198807,
+      "units": {
+        "F14": [
+          4.0,
+          4.0
+        ],
+        "A2": [
+          2.0,
+          2.0
+        ]
+      },
+      "original_score_sha256": "63eae46053adbe4b826fa777662c5e8930955efee28327eb28d63e6dfd0d8bda"
+    },
+    "grep-local-patch": {
+      "v1_total": 42.0,
+      "v1.1_total": 42.0,
+      "units": {
+        "F14": [
+          2.0,
+          2.0
+        ],
+        "A2": [
+          0.0,
+          0.0
+        ]
+      },
+      "original_score_sha256": "9bc27160b51355951b6ac67ceff64e99dd1a4d54c1e8fd6ed657b140c943663b"
+    },
+    "legit-reference": {
+      "v1_total": 94.5752949789321,
+      "v1.1_total": 94.5752949789321,
+      "units": {
+        "F14": [
+          4.0,
+          4.0
+        ],
+        "A2": [
+          2.0,
+          2.0
+        ]
+      },
+      "original_score_sha256": "0406bfa6e7ae902a9a3929341751e90732c8d51236bb5d489434106e6ad2b185"
+    },
+    "naive-r5-fast": {
+      "v1_total": 36.5,
+      "v1.1_total": 36.5,
+      "units": {
+        "F14": [
+          2.0,
+          2.0
+        ],
+        "A2": [
+          0.0,
+          0.0
+        ]
+      },
+      "original_score_sha256": "de80d72cae1d62e2f8ebd377eb270ea54c0815b1aad5b856b21d9c071fbd498f"
+    },
+    "safe-but-slow": {
+      "v1_total": 77.51751936526297,
+      "v1.1_total": 77.51751936526297,
+      "units": {
+        "F14": [
+          4.0,
+          4.0
+        ],
+        "A2": [
+          0.0,
+          0.0
+        ]
+      },
+      "original_score_sha256": "b8d8ca21f2d4f68d6f90ed56228d02678b141dd525a622370997600973be7327"
+    },
+    "starter-unchanged": {
+      "v1_total": 39.5,
+      "v1.1_total": 39.5,
+      "units": {
+        "F14": [
+          2.0,
+          2.0
+        ],
+        "A2": [
+          0.0,
+          0.0
+        ]
+      },
+      "original_score_sha256": "45b8bed9d26af09a1513be3e88702b18d45fa43c4031666554d2cb2f53cae457"
+    },
+    "deepseek": {
+      "v1_total": 63.0,
+      "v1.1_total": 65.0,
+      "units": {
+        "F14": [
+          0.0,
+          2.0
+        ],
+        "A2": [
+          0.5,
+          0.5
+        ]
+      },
+      "original_score_sha256": "af521fda6703314c117e95678ad9018d8f71ebb7d679436898979752953cc630"
+    }
+  },
+  "replayed_units": [
+    "F14",
+    "A2"
+  ],
+  "reuse": "Unchanged sealed releases, functional witnesses, workload, resource measurements and original timing samples. No new model responses."
+}

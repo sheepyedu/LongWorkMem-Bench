@@ -1,0 +1,14 @@
+{
+  "now": 40099,
+  "payload": {
+    "trace_ref": "ref-A",
+    "segment_code": "Fox",
+    "booking_uuid": "book-1",
+    "transition": "confirm",
+    "committed_at": 40000,
+    "base_units": 100,
+    "unit_code": "EUR",
+    "jurisdiction": "GB",
+    "source_position": 1
+  }
+}

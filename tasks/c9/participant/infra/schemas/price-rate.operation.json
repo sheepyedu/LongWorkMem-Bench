@@ -1,0 +1,15 @@
+{
+  "edition": "1",
+  "owner": "price",
+  "method": "POST",
+  "path": "/v1/rate",
+  "description": "Read the tariff edition effective at a business instant.",
+  "request": {
+    "type": "object",
+    "required": {
+      "band": "band",
+      "currency": "currency",
+      "at": "epoch"
+    }
+  }
+}

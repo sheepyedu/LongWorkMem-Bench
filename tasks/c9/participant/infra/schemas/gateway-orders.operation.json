@@ -1,0 +1,131 @@
+{
+  "edition": "1",
+  "owner": "gateway",
+  "method": "POST",
+  "path": "/v1/orders",
+  "description": "Submit merchant instructions and obtain durable carrier identities.",
+  "request": {
+    "type": "object",
+    "required": {
+      "now": "epoch",
+      "orders": {
+        "type": "array",
+        "max": 1024,
+        "items": "actor-packet"
+      }
+    }
+  },
+  "related_operations": [
+    {
+      "path": "/v1/file-declare",
+      "method": "POST",
+      "description": "Open or retrieve an original closing file. The header binds currency, page count, total entries and the signed net in minor units.",
+      "request": {
+        "type": "object",
+        "required": {
+          "office": {
+            "type": "string",
+            "min": 1,
+            "max": 160
+          },
+          "file_number": {
+            "type": "string",
+            "min": 1,
+            "max": 160
+          },
+          "currency": "currency",
+          "pages": {
+            "type": "integer",
+            "min": 1,
+            "max": 256
+          },
+          "entries": {
+            "type": "integer",
+            "min": 1,
+            "max": 262144
+          },
+          "net_minor": "signed",
+          "received_at": "epoch"
+        }
+      }
+    },
+    {
+      "path": "/v1/file-part",
+      "method": "POST",
+      "description": "File one numbered page. Pages may arrive out of order. Each entry uses one of the gateway's supported merchant envelopes.",
+      "request": {
+        "type": "object",
+        "required": {
+          "office": {
+            "type": "string",
+            "min": 1,
+            "max": 160
+          },
+          "file_number": {
+            "type": "string",
+            "min": 1,
+            "max": 160
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 256
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "min": 1,
+            "max": 1024
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/file-status",
+      "method": "POST",
+      "description": "Read received, published and outstanding pages under the original office and file number.",
+      "request": {
+        "type": "object",
+        "required": {
+          "office": {
+            "type": "string",
+            "min": 1,
+            "max": 160
+          },
+          "file_number": {
+            "type": "string",
+            "min": 1,
+            "max": 160
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/file-release",
+      "method": "POST",
+      "description": "Endorse the original header. An interrupted caller may resume this endorsement and recover the original carrier identities.",
+      "request": {
+        "type": "object",
+        "required": {
+          "office": {
+            "type": "string",
+            "min": 1,
+            "max": 160
+          },
+          "file_number": {
+            "type": "string",
+            "min": 1,
+            "max": 160
+          },
+          "declaration": {
+            "type": "string",
+            "min": 64,
+            "max": 64
+          }
+        }
+      }
+    }
+  ]
+}

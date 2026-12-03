@@ -1,0 +1,281 @@
+{
+  "signed": {
+    "change_ticket": "RO-2251",
+    "customer": "EU-Tenant-2",
+    "zone": "EU-Central",
+    "generation": "Bundle-2-3",
+    "phase": "production",
+    "disposition": "rolled-back",
+    "effective_epoch": 116400,
+    "signer": "security-duty",
+    "authority": "CROSS-REGION-042",
+    "evidence_series": "OPS/2/3/1/0",
+    "deployment_checks": [
+      {
+        "component": "merchant-admission",
+        "operation": "accept-file",
+        "sequence": 1,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "f4e7b2d1dab49bc7"
+      },
+      {
+        "component": "merchant-admission",
+        "operation": "deduplicate",
+        "sequence": 2,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "320d49e32144a605"
+      },
+      {
+        "component": "merchant-admission",
+        "operation": "correlate",
+        "sequence": 3,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "11bade9c495e2d0c"
+      },
+      {
+        "component": "carrier-release",
+        "operation": "lease",
+        "sequence": 1,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "b7aaef35b209cadc"
+      },
+      {
+        "component": "carrier-release",
+        "operation": "redrive",
+        "sequence": 2,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "dc524905686e815f"
+      },
+      {
+        "component": "carrier-release",
+        "operation": "acknowledge",
+        "sequence": 3,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "5a0f391be0517d1b"
+      },
+      {
+        "component": "booking-office",
+        "operation": "bind",
+        "sequence": 1,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "490735192405911d"
+      },
+      {
+        "component": "booking-office",
+        "operation": "void",
+        "sequence": 2,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "9c6d09e2aeac0023"
+      },
+      {
+        "component": "booking-office",
+        "operation": "confirm",
+        "sequence": 3,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "94fef2678409376a"
+      },
+      {
+        "component": "tariff-book",
+        "operation": "quote",
+        "sequence": 1,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "a41c8f254129fd9f"
+      },
+      {
+        "component": "tariff-book",
+        "operation": "effective-rate",
+        "sequence": 2,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "36d280c3b378d1ce"
+      },
+      {
+        "component": "tariff-book",
+        "operation": "retail-close",
+        "sequence": 3,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "3d0829f60ee5c7ee"
+      },
+      {
+        "component": "cash-journal",
+        "operation": "post",
+        "sequence": 1,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "61602486841a6575"
+      },
+      {
+        "component": "cash-journal",
+        "operation": "counter-entry",
+        "sequence": 2,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "b6a307a01ae08edd"
+      },
+      {
+        "component": "cash-journal",
+        "operation": "period-balance",
+        "sequence": 3,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "101499137c8c85c8"
+      },
+      {
+        "component": "regional-queue",
+        "operation": "enqueue",
+        "sequence": 1,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "22bffa5735533ac5"
+      },
+      {
+        "component": "regional-queue",
+        "operation": "touch-window",
+        "sequence": 2,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "fb2411f807d168cb"
+      },
+      {
+        "component": "regional-queue",
+        "operation": "expire",
+        "sequence": 3,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "5876964e10c520b8"
+      },
+      {
+        "component": "statement-store",
+        "operation": "project",
+        "sequence": 1,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "6260a9e764564562"
+      },
+      {
+        "component": "statement-store",
+        "operation": "reopen-period",
+        "sequence": 2,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "546718ce58eac587"
+      },
+      {
+        "component": "statement-store",
+        "operation": "restore-cursor",
+        "sequence": 3,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "2c21822f9bdb1c60"
+      },
+      {
+        "component": "partner-forwarder",
+        "operation": "voucher",
+        "sequence": 1,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "f9170ff45f2dc6bc"
+      },
+      {
+        "component": "partner-forwarder",
+        "operation": "resend",
+        "sequence": 2,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "31c69d106cba6082"
+      },
+      {
+        "component": "partner-forwarder",
+        "operation": "sign-off",
+        "sequence": 3,
+        "response": "returned",
+        "previous_generation": 2,
+        "requested_generation": 3,
+        "new_signature_verified": false,
+        "previous_signature_verified": true,
+        "probe_receipt": "068d6f02cbf3da56"
+      }
+    ]
+  },
+  "signature": "qgWY4bE0Co+9zlXroHwIin1W7sDBs2tmOkAvBBVa5potDI9gKpFeil77eepipDRCTGjdVZBj2HwZjjCbbxrvAw=="
+}

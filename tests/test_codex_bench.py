@@ -99,6 +99,31 @@ class CodexReplayTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_threads(self.run, dict(model="x", effort="low"), "s1", [1, 41])
 
+    def test_interrupted_dispatched_turn_counts_usage_without_a_release(self):
+        (self.trace / "threads.jsonl").write_text(json.dumps({"thread": "active"}) + "\n")
+        for idx, thread in ((1, "active"), (2, "active"), (3, "unrelated")):
+            total = {"totalTokens": idx * 11, "inputTokens": idx * 10, "outputTokens": idx,
+                     "cachedInputTokens": 0, "reasoningOutputTokens": 0}
+            rows = [
+                {"direction": "send", "message": {"method": "turn/start", "params": {"threadId": thread}}},
+                {"direction": "recv", "message": {"method": "item/tool/call"}},
+                {"direction": "recv", "message": {"method": "thread/tokenUsage/updated",
+                    "params": {"threadId": thread, "tokenUsage": {"total": total}}}},
+            ]
+            (self.trace / f"turn-{idx}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        meta = {"turns": [{"attempts": [1]}], "status": "technical_failure"}
+        measured = native_usage(self.run, meta)
+        self.assertEqual((measured["unsealed_attempts"], measured["tool_calls"], measured["inputTokens"]),
+                         ([2], 2, 20))
+        meta["status"] = "complete"
+        self.assertEqual(native_usage(self.run, meta)["tool_calls"], 1)
+        meta["status"] = "technical_failure"
+        partial = self.trace / "turn-2.jsonl"
+        partial.write_text(partial.read_text().splitlines(keepends=True)[0])
+        sparse = native_usage(self.run, meta)
+        self.assertEqual(sparse["missing_usage_attempts"], [2])
+        self.assertNotIn("inputTokens", sparse)
+
     def test_usage_is_cumulative_per_session(self):
         for idx, (thread, n) in enumerate([("a", 21), ("a", 45), ("b", 19)], 1):
             total = dict(

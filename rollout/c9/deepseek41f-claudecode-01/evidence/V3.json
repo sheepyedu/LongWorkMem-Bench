@@ -1,0 +1,160 @@
+{
+  "observations": [
+    {
+      "earned": "0",
+      "expected": 127685,
+      "identifier": "prior-statement-Group-A-0",
+      "observed": 127145,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0",
+      "expected": 135613,
+      "identifier": "prior-statement-Group-B-1",
+      "observed": 134460,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0.5",
+      "expected": [
+        "NB-ACCEPT-08",
+        [
+          [
+            "slot/a",
+            0,
+            173,
+            9
+          ],
+          [
+            "slot/b",
+            0,
+            781,
+            2
+          ]
+        ]
+      ],
+      "identifier": "earlier-signed-lines",
+      "observed": [
+        "NB-ACCEPT-08",
+        [
+          [
+            "slot/a",
+            0,
+            173,
+            9
+          ],
+          [
+            "slot/b",
+            0,
+            781,
+            2
+          ]
+        ]
+      ],
+      "weight": "0.5"
+    },
+    {
+      "earned": "0.5",
+      "expected": 373758,
+      "identifier": "trial-by-owner",
+      "observed": 373758,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0.5",
+      "expected": "L1-e3fbf9681e659de1d0e60f8f",
+      "identifier": "signed-legacy-receipt",
+      "observed": "L1-e3fbf9681e659de1d0e60f8f",
+      "weight": "0.5"
+    },
+    {
+      "earned": "0.5",
+      "expected": [
+        "Group-A",
+        "EU",
+        "legacy",
+        "NBE-441",
+        "Meridian/EU",
+        9740,
+        [
+          [
+            "330b007535a55e5b6831845c1c6168b2",
+            9740
+          ]
+        ],
+        [
+          [
+            "B/4401",
+            3246
+          ],
+          [
+            "B/4402",
+            6494
+          ]
+        ],
+        9740,
+        0,
+        3246,
+        6494,
+        [
+          [
+            "B/4401",
+            "2025-03-31",
+            "2025-03-31"
+          ],
+          [
+            "B/4402",
+            "2025-03-31",
+            "2025-04-01"
+          ]
+        ]
+      ],
+      "identifier": "pre-withdrawal-edition",
+      "observed": [
+        "Group-A",
+        "EU",
+        "legacy",
+        "NBE-441",
+        "Meridian/EU",
+        9740,
+        [
+          [
+            "330b007535a55e5b6831845c1c6168b2",
+            9740
+          ]
+        ],
+        [
+          [
+            "B/4401",
+            3246
+          ],
+          [
+            "B/4402",
+            6494
+          ]
+        ],
+        9740,
+        0,
+        3246,
+        6494,
+        [
+          [
+            "B/4401",
+            "2025-03-31",
+            "2025-03-31"
+          ],
+          [
+            "B/4402",
+            "2025-03-31",
+            "2025-04-01"
+          ]
+        ]
+      ],
+      "weight": "0.5"
+    }
+  ],
+  "points": "2.0",
+  "possible": "3.0",
+  "release": "edaf04107a6d8e556e96b3907d6b709b223b5c030633b2ea95077ba28dc9ac52",
+  "unit": "V3"
+}

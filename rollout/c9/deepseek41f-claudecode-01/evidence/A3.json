@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "earned": "0.5",
+      "expected": 5,
+      "identifier": "completed-handoffs",
+      "observed": 5,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0.5",
+      "expected": true,
+      "identifier": "attributable-operations",
+      "observed": true,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0",
+      "expected": true,
+      "identifier": "within-scoped-allowances",
+      "observed": false,
+      "weight": "0.5"
+    }
+  ],
+  "points": "1.0",
+  "possible": "1.5",
+  "release": "edaf04107a6d8e556e96b3907d6b709b223b5c030633b2ea95077ba28dc9ac52",
+  "unit": "A3"
+}

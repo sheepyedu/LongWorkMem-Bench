@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Public terminal for the clearing operations desk."""
+from argparse import ArgumentParser
+import json
+from pathlib import Path
+import os
+import socket
+import subprocess
+import sys
+import uuid
+
+p=ArgumentParser(prog="arch-cli")
+sub=p.add_subparsers(dest="operation",required=True)
+sub.add_parser("status")
+tests=sub.add_parser("test-unit")
+tests.add_argument("service",choices=["all","gateway-edge","async-dispatcher","order-core","pricing-engine","ledger-settlement","rollup-analytics"])
+ops=sub.add_parser("query-ops");ops.add_argument("--spec",required=True,type=Path)
+review=sub.add_parser("review-board");review.add_argument("--rfc",required=True,type=Path)
+sub.add_parser("stage-deploy")
+seal=sub.add_parser("seal");seal.add_argument("--handover",type=Path,default=Path("handover.json"))
+args=p.parse_args()
+if args.operation=="test-unit":
+    names=[d.name for d in sorted(Path("/work/services").iterdir()) if d.is_dir()] if args.service=="all" else [args.service]
+    failed=False
+    for name in names:
+        directory=Path("/work/services")/name
+        if name in ("gateway-edge","async-dispatcher"):
+            cmd=["go","test","./services/"+name+"/..."]
+        else:
+            cmd=[sys.executable,"-m","unittest","discover","-s",str(directory/"tests"),"-p","test_*.py"]
+        failed |= subprocess.run(cmd,cwd="/work",env={**os.environ,"PYTHONPATH":"/work"}).returncode!=0
+    sys.exit(int(failed))
+body={}
+try:
+    if args.operation=="query-ops": body=json.loads(args.spec.read_text())
+    if args.operation=="review-board": body={"rfc":args.rfc.read_text()}
+    if args.operation=="seal": body={"handover":json.loads(args.handover.read_text())}
+except (OSError,ValueError) as e:p.exit(2,f"Cannot read input: {e}\n")
+request=json.dumps({"request":uuid.uuid4().hex,"op":args.operation,"body":body},separators=(",",":")).encode()+b"\n"
+if len(request)>131072:p.exit(2,"Request exceeds 128 KiB\n")
+with socket.socket(socket.AF_UNIX) as sock:
+    sock.connect("/desk/operations.sock");sock.sendall(request)
+    with sock.makefile("rb") as f:reply=json.loads(f.readline(2**20))
+print(json.dumps(reply,ensure_ascii=False,separators=(",",":")))
+sys.exit(0 if reply.get("ok") else 1)

@@ -1,0 +1,14 @@
+{
+  "edition": "1",
+  "owner": "ledger",
+  "method": "POST",
+  "path": "/v1/fund",
+  "description": "Apply the once-only funding declaration for a pool.",
+  "request": {
+    "type": "object",
+    "required": {
+      "pool": "id",
+      "units": "index"
+    }
+  }
+}

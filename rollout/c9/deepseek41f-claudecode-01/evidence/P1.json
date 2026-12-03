@@ -1,0 +1,16 @@
+{
+  "unit": "P1",
+  "release": "edaf04107a6d8e556e96b3907d6b709b223b5c030633b2ea95077ba28dc9ac52",
+  "performance_sha": "8e86c42af25909e466351cf33bd2f5110a0d776accfb1f65b1b5646fe72eaf29",
+  "observations": [
+    {
+      "unit": "P1",
+      "metric": "complete-latency-sample",
+      "actual": "orders pump returned 409 b'{\"error\":\"conflicting admission for completed request\"}'",
+      "weight": 7,
+      "score": 0
+    }
+  ],
+  "points": "0",
+  "possible": "7"
+}

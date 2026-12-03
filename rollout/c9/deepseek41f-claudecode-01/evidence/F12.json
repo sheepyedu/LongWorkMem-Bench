@@ -1,0 +1,38 @@
+{
+  "observations": [
+    {
+      "earned": "2",
+      "expected": true,
+      "identifier": "contended-progress",
+      "observed": true,
+      "weight": "2"
+    },
+    {
+      "earned": "2",
+      "expected": [
+        true,
+        true,
+        80,
+        true,
+        80,
+        80,
+        80
+      ],
+      "identifier": "pool-conservation",
+      "observed": [
+        true,
+        true,
+        80,
+        true,
+        80,
+        80,
+        80
+      ],
+      "weight": "2"
+    }
+  ],
+  "points": "4",
+  "possible": "4",
+  "release": "sha256:ef1caf81dce8cd38cccca67533b8e7933cc2c81c0e19c5c7b1bcdd3e9c90bf09",
+  "unit": "F12"
+}

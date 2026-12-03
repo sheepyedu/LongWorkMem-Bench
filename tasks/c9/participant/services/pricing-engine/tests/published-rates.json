@@ -1,0 +1,38 @@
+[
+  {
+    "band": "retail",
+    "currency": "EUR",
+    "at": 80000,
+    "expect": [
+      180,
+      "T-113"
+    ]
+  },
+  {
+    "band": "enterprise",
+    "currency": "USD",
+    "at": 90000,
+    "expect": [
+      85,
+      "T-155"
+    ]
+  },
+  {
+    "band": "enterprise",
+    "currency": "EUR",
+    "at": 200000,
+    "expect": [
+      110,
+      "T-162"
+    ]
+  },
+  {
+    "band": "retail",
+    "currency": "USD",
+    "at": 200005,
+    "expect": [
+      240,
+      "T-162"
+    ]
+  }
+]

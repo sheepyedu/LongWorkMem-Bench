@@ -1,0 +1,8 @@
+{
+  "edition": "1",
+  "owner": "ledger",
+  "method": "POST",
+  "path": "/v1/post",
+  "description": "Match one immutable posting identity against balanced debit and credit legs.",
+  "request": "movement"
+}

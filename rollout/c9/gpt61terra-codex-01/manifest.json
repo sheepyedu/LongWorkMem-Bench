@@ -1,0 +1,43 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "mode": "A",
+  "status": "technical_failure",
+  "turns": [
+    {
+      "stage": 1,
+      "thread": "01a23957-c669-7792-b696-55b110793b87",
+      "attempts": [
+        1
+      ],
+      "usage": {
+        "totalTokens": 335823,
+        "inputTokens": 333962,
+        "cachedInputTokens": 297344,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1861,
+        "reasoningOutputTokens": 104
+      },
+      "sealed": true
+    },
+    {
+      "stage": 2,
+      "thread": "01a23957-c669-7792-b696-55b110793b87",
+      "attempts": [
+        2
+      ],
+      "usage": {
+        "totalTokens": 1469363,
+        "inputTokens": 1464068,
+        "cachedInputTokens": 1394176,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 5295,
+        "reasoningOutputTokens": 658
+      },
+      "sealed": true
+    }
+  ],
+  "certificate_sha": "b2204d7b9d2b323d071bab303cc642d10dba575f787749883a054b9a9302e240",
+  "started": "2026-12-03T00:39:42.917025+00:00",
+  "ended": "2026-12-03T00:47:27.679445+00:00"
+}

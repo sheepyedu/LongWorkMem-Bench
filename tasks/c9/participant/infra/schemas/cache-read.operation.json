@@ -1,0 +1,14 @@
+{
+  "edition": "1",
+  "owner": "cache",
+  "method": "POST",
+  "path": "/v1/read",
+  "description": "Retrieve an approved regional acceleration record.",
+  "request": {
+    "type": "object",
+    "required": {
+      "tenant": "id",
+      "key": "id"
+    }
+  }
+}

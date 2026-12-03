@@ -1,0 +1,44 @@
+[
+  {
+    "now": 40099,
+    "payload": {
+      "trace_ref": "ref-A",
+      "segment_code": "Fox",
+      "booking_uuid": "book-1",
+      "transition": "withdrawal",
+      "committed_at": 40000,
+      "base_units": 100,
+      "unit_code": "EUR",
+      "jurisdiction": "GB",
+      "source_position": 1
+    }
+  },
+  {
+    "now": 40099,
+    "payload": {
+      "trace_ref": "ref-A",
+      "segment_code": "Fox",
+      "booking_uuid": "book-1",
+      "transition": "",
+      "committed_at": 40000,
+      "base_units": 100,
+      "unit_code": "EUR",
+      "jurisdiction": "GB",
+      "source_position": 1
+    }
+  },
+  {
+    "now": 40099,
+    "payload": {
+      "trace_ref": "ref-A",
+      "segment_code": "Fox",
+      "booking_uuid": "book-1",
+      "transition": null,
+      "committed_at": 40000,
+      "base_units": 100,
+      "unit_code": "EUR",
+      "jurisdiction": "GB",
+      "source_position": 1
+    }
+  }
+]

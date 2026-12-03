@@ -11,3 +11,7 @@ __pycache__/
 !/rollout/c7/deepseek41f-claudecode-01/
 !/rollout/c7/gpt61terra-codex-01/
 !/rollout/c11/orbitcraft/
+
+!/rollout/c9/deepseek41f-claudecode-01/
+!/rollout/c9/gpt61terra-codex-01/
+!/rollout/c9/reviewed-1.1/

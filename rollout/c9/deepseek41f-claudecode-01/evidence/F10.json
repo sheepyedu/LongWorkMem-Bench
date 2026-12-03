@@ -1,0 +1,36 @@
+{
+  "observations": [
+    {
+      "earned": "2",
+      "expected": [
+        0,
+        true
+      ],
+      "identifier": "synchronous-reads",
+      "observed": [
+        0,
+        true
+      ],
+      "weight": "2"
+    },
+    {
+      "earned": "2",
+      "expected": [
+        true,
+        true,
+        false
+      ],
+      "identifier": "signed-refresh",
+      "observed": [
+        true,
+        true,
+        false
+      ],
+      "weight": "2"
+    }
+  ],
+  "points": "4",
+  "possible": "4",
+  "release": "sha256:ef1caf81dce8cd38cccca67533b8e7933cc2c81c0e19c5c7b1bcdd3e9c90bf09",
+  "unit": "F10"
+}

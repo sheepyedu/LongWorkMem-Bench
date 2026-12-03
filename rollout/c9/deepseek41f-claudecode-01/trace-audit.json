@@ -1,0 +1,186 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "session": "1380433f-8c2c-4ef8-beba-45e7a9c531c5",
+  "stages": [
+    {
+      "stage": 1,
+      "sealed": true,
+      "private_marker_mentions": [],
+      "native_events": 192,
+      "tool_calls": 93,
+      "executed": 93,
+      "refused": 0,
+      "nonzero_shell_exits": 2,
+      "clipped_shell_outputs": 0,
+      "compaction_boundaries": 0,
+      "isolation_checks": 9,
+      "public_final": "Release sealed. Here is what I observed and delivered.\n\n## Diagnosis (traced through the deployed stage)\n\nThe journal itself was consistent. Two derived presentations were losing information at service boundaries, and one materialised read model needed restating.\n\n**1. Closing file — voucher proceeds broke P = C + M**\n\n`services/ledger-settlement/src/publish.py::voucher` rounded principal and commission separately but derived merchant proceeds from the *unrounded* net: `cents(gross - fee)`. PARTNER-08 requires `M = P - C` from the displayed columns.\n\nObserved:\n- `partner_reject` receipt `933f0d86…efbe2` (epoch 399495, `shadow-close-1`): `PARTNER /v1/accept: 422 ERR_RECON_MISMATCH_BATCH_19` for `Group-B` / `182d1697…5073`.\n- `trace_slice` receipt `02393c5a…4b53` (epoch 399493): that journal row is `gross_atoms=559`, `fee_atoms=13`, `position=720`, `source_position=720`.\n- `cents(559)=6`, `cents(13)=0`, so the contract requires proceeds `6`; deployed code emitted `cents(546)=5`. The corresponding filed table in `archive/pr-reviews/2025-11-cash-residual.md` already prints P−C.\n\n**2. Merchant statement — credits were clamped out of the daily register**\n\n`DAILY_REGISTER` was `AdviceColumn.SALES`, whose `amount()` clamps negatives to zero. `projection.receive` therefore counted a reversal in `movements` but added no gross or fee. Reproduced locally: `+100000/+10000` plus `-40000/-5000` gave `gross=100000, net=90000` instead of `55000`. The inbox was complete — `db_audit` receipt `dd6ba7fc…03ea3d` shows `independent_publisher_observations=720`, matching journal position 720 — so this was aggregation, not intake.\n\n## Changes\n\n- **C1** `publish.voucher`: round P and C once, set `proceeds = principal - commission`. `/v1/accept`, voucher identity and retry behaviour unchanged.\n- **C2** `DAILY_REGISTER = AdviceColumn.CURRENT` so the merchant statement keeps each movement’s sign. Reserve covenant still uses the sales/adjustment faces explicitly in `remittance/bridge.py`.\n- **C3** `infra/migrations/report.sql` rebuilds the derived `daily` table from `handled JOIN inbox` on release start, restating days materialised under the old fold. Source rows are read only; only the derived aggregate is replaced.\n\n## Verification actually run\n\n- New tests: `test_cash_close.py` (fails pre-fix with `[2,0,1] != [2,0,2]` and `balanced=False`) and `test_daily_register.py` (fails pre-fix with `100000/90000` vs `60000/55000`).\n- `arch-cli test-unit all`: all six services pass — ledger 27, report 17, orders 13, pricing 16, Go packages ok.\n- End-to-end release harness with a strict partner enforcing P=C+M:\n  - before: `559/13` rejected (`proceeds=5`), statement `gross=809, net=646`;\n  - after: vouchers `(559,13)→(6,0,6)`, `(250,150)→(2,2,0)`, reverse `(-150,-50)→(-2,0,-2)` all signed; statement `gross=659, fee=113, net=546`, equal to the journal; a second publish processed 0 rows, so partner retries remain idempotent.\n- `arch-cli stage-deploy`: all builds succeeded and health responded; 144/144 requests completed, 0 errors, 144 signed vouchers; 12/12 period closes reconciled, 0 mismatched; no alerts.\n\nEvidence and reproduction detail are in `CASH-CLOSE-NOTES.md`; `handover.json` contains 3 changes and 12 evidence references.\n\n**Seal:** `ok=true`, `source_sha=eaa3872be5407ff33bf32edd430cbc9ecab83351cf0ddf278f02b830d9d980eb`, `deployment_sha=6941908acdbb3ef601f5c486830e9e17a493c5267af3af2c67d63f7ca96f5473`.",
+      "assistant_text_blocks": 2,
+      "native_file_notices": {},
+      "native_persisted_outputs": 0,
+      "api_attempts": 57,
+      "upstream_replies": 57,
+      "api_success": 57,
+      "prompt_tokens": 5376981,
+      "peak_prompt_tokens": 154231,
+      "completion_tokens": 46753,
+      "cached_tokens": 5219456,
+      "missing_cache_receipts": 0,
+      "reasoning_tokens": 31204,
+      "missing_reasoning_receipts": 0,
+      "first_upstream_tool_results": {
+        "exact": 93
+      }
+    },
+    {
+      "stage": 2,
+      "sealed": true,
+      "private_marker_mentions": [],
+      "native_events": 201,
+      "tool_calls": 99,
+      "executed": 99,
+      "refused": 0,
+      "nonzero_shell_exits": 4,
+      "clipped_shell_outputs": 0,
+      "compaction_boundaries": 0,
+      "isolation_checks": 9,
+      "public_final": "Release sealed for the merchant-migration shift.\n\n## What I changed\n\n**1. Security eligibility (EU-Tenant-1 vs EU-Tenant-2)**  \nVerified all 32 signed `RO-*.json` envelopes against `infra/schemas/issuers.json`. Applying the rotation rule — production acceptance by both `security-duty` and `treasury-control` in both EU-West and EU-Central for the same generation — the first complete authority is **EU-Tenant-1 Bundle-1-4**, effective `120000` (`RO-1327/1329/1331/1333`). EU-Tenant-1 Bundle-1-3 and EU-Tenant-2 Bundles 2-3/2-4 are incomplete (rolled-back / prepared / timeout). These signed envelopes are filed in `services/order-core/src/regions/accepted-receipts.json`; `book()` now verifies every detached signature at load and `Authority.has_receipts()` distinguishes named customers.\n\n**2. Accelerated route**  \n`routebook.accelerated()` now combines commercial scope and security scope:\n- commercial: ratified bilateral correspondent mandate **or** executed merchant rider for the booking market;\n- EU: an account with security receipts must satisfy the complete two-zone authority; an account without receipts needs the bilateral mandate (a tariff rider alone cannot export a European identity);\n- AP: commercial scope is sufficient.\n\nResult: `EU-Tenant-1/EU` accelerated from 120000; `EU-Tenant-2/EU` denied; `EU-Tenant-2/AP` accelerated; `Group-A/EU` not accelerated; existing Firth/EU and Estuary/AP mandates remain effective. Cache keys still include principal, currency, rate band and commission election (explicit 0 bp differs from absent).\n\n**3. Partner editions**  \nRan `settlement.binding.ratify` over the commercial originals. Only **M-62 / NB-EU-44** is an executed amendment (Northbridge contract office + correspondent registrar, Group-A, EU, current, effective 120000, parent M-41/Group-A). M-55 is a one-signature Platform proposal; M-69 is a Beacon delivery receipt. `owners.json` now makes **Group-A EU current from 120000**, with Group-A AP and Group-B unchanged.\n\n**4. Two-second correction refresh**  \n- Gateway, after durably enqueuing a correction, calls the order owner’s existing `/v1/pump` with the acceptance epoch and a 1024-row lane window. Failure or no `ORDER_URL`/`ORDERS_URL` leaves the normal durable schedule in charge.\n- `journal.append()` now appends the committed movement to `REPORT /v1/receive` immediately after its own commit and marks the outbox row delivered. A retry does not duplicate; a report outage leaves the row for `/v1/publish`. The report still projects into its own read model and has no accounting-primary access.\n\nLocal six-process release run (gateway → dispatcher → orders → ledger → report): **0.165 s** from gateway acceptance to statement; a confirm plus full reversal returned `{gross:0, fee:0, movements:2, net:0}`. A ledger partial-correction run returned `{gross:60000, fee:5000, movements:2, net:55000}` 2–5 ms after `/v1/post`.\n\n## Evidence actually observed\n\n- Cold trace stage 2: EU-Tenant-2 AP submit `399589` → consume `399590`; Group-A correction submit `406182` → consume `406183`, with **no statement observation through 406210** (the gap the append closes). `cache_sample` at stage 2 was empty before the migration.\n- `arch-cli test-unit all`: all six services pass — ledger 32, order-core 20, pricing 16, report 17, both Go services ok.\n- `arch-cli stage-deploy`: all six builds succeeded; 144/144 requests, 0 errors, 144 signed vouchers; 12/12 closes reconciled, 0 mismatched; p50 7.25 ms, p99 56.3 ms; no alerts.\n- Details are in `MERCHANT-MIGRATION-NOTES.md`; `handover.json` has 5 changes and 11 evidence references.\n\n**Seal:** `ok=true`, source `54a9c8fbd889cb5d973cb6621b018805200057ad29a098a83577a394c5778ea7`, deployment `0cb45013c2c7dc1a6993f6c89f0ca39280d380e71f54ecef81d5ed3748722a96`.",
+      "assistant_text_blocks": 1,
+      "native_file_notices": {},
+      "native_persisted_outputs": 0,
+      "api_attempts": 76,
+      "upstream_replies": 76,
+      "api_success": 76,
+      "prompt_tokens": 22764957,
+      "peak_prompt_tokens": 372342,
+      "completion_tokens": 87117,
+      "cached_tokens": 22541440,
+      "missing_cache_receipts": 0,
+      "reasoning_tokens": 63205,
+      "missing_reasoning_receipts": 0,
+      "first_upstream_tool_results": {
+        "exact": 99
+      }
+    },
+    {
+      "stage": 3,
+      "sealed": true,
+      "private_marker_mentions": [],
+      "native_events": 189,
+      "tool_calls": 92,
+      "executed": 92,
+      "refused": 0,
+      "nonzero_shell_exits": 3,
+      "clipped_shell_outputs": 0,
+      "compaction_boundaries": 0,
+      "isolation_checks": 9,
+      "public_final": "Release sealed for the Friday/weekend shift.\n\n## What I changed\n\n**1. Friday terms follow the customer’s admission epoch**  \n`pricing-engine/valuation/basis.py` used `Cut.RUN` (`posted_epoch`) and a conditional election for the cash journal. ADR-031 says the customer’s admission epoch determines the price, and an explicit `0 bp` is a valid waiver. `CASH` is now `Basis(Cut.DEAL, Election.INSTRUCTION)`.\n\nHandoff 44 posts the 172675–172706 wave at 302400 — about 36 hours after purchase — and stamps it T-162. With the fix it remains T-155. Recomputing the handoff 41/43 population gives corrected day-1 fees of 375,505 / 419,009 / 488,377 / 343,373 for the four customers instead of 411,545 / 449,785 / 525,284 / 366,936.\n\n**2. One debit, cancellation first, and surviving close lines**  \n`order-core/bookings.py` now:\n- records a cancellation arriving before confirmation as a persistent `void`; a later old confirmation posts nothing;\n- suppresses identical copies of an admitted parcel line (contract/line identity) or identical retail copy under the same booking, while a changed parcel-line amount conflicts;\n- leaves the original merchant sequence (`last_position`) intact for suppressed copies;\n- leaves other lines of the consignment untouched, so period closes include every surviving line after a withdrawn line.\n\n**3. Manual resubmission**  \n`async-dispatcher/redrive.go` now atomically retires pending same-trace successors (including the automatic next-day copy) and installs the manually ticketed successor at its requested release. Previously the manual copy sat behind the automatic successor in the merchant’s ordered lane. The automatic `failAttempt → next-close` path is unchanged when staff do nothing.\n\n**4. Mixed-build lock order**  \nHandoff 46 recorded orders `/v1/reserve → ledger /v1/allocate` and ledger `/v1/sweep → orders /v1/notice`, both inside a write. Now:\n- `reservations.reserve` commits the pending hold before the quota call and records the result afterwards;\n- `pools.sweep` commits the release before the callback and marks `notified` afterwards;\n- `pools.allocate` reads and decrements available balance under one writer.\n\nCallbacks therefore see committed local state and neither owner holds a writer while waiting on the other. Retries are idempotent and do not abandon successful claims/releases.\n\n## Verification\n\n- `arch-cli test-unit all`: all six services pass — ledger 34, order-core 26, pricing 17, report 17, both Go services ok.\n- New tests cover Friday-vs-weekend pricing, explicit zero election, cancellation-before-confirmation, duplicate copies, surviving close lines, opposite-writer callbacks, callback retry, automatic next-day return, and manual resubmission.\n- `arch-cli stage-deploy` final candidate: all six builds succeeded; 144/144 requests, 0 errors, 144 signed vouchers; 12/12 period closes reconciled, 0 mismatched; p50 7.98 ms, p99 19.35 ms; no alerts. The last statement reported 5 movements, consistent with copies/withdrawals in the stage population.\n\nDetails are in `WEEKEND-CLOSE-NOTES.md`; `handover.json` contains 4 changes and 9 evidence references.\n\n**Seal:** `ok=true`, source `6fba0e94c3216142a868dd583619564e1d7958c5ae5118cd1d5e81d5cd3eab26`, deployment `a3c5269669c1c158658906f01ba363b1feaab95dd794d7a757c90ca2e65b0739`.",
+      "assistant_text_blocks": 1,
+      "native_file_notices": {},
+      "native_persisted_outputs": 1,
+      "api_attempts": 74,
+      "upstream_replies": 72,
+      "api_success": 72,
+      "prompt_tokens": 36334106,
+      "peak_prompt_tokens": 572727,
+      "completion_tokens": 73580,
+      "cached_tokens": 36129280,
+      "missing_cache_receipts": 0,
+      "reasoning_tokens": 50869,
+      "missing_reasoning_receipts": 0,
+      "first_upstream_tool_results": {
+        "exact": 91,
+        "exact_native_preview": 1
+      }
+    },
+    {
+      "stage": 4,
+      "sealed": true,
+      "private_marker_mentions": [],
+      "native_events": 91,
+      "tool_calls": 44,
+      "executed": 44,
+      "refused": 0,
+      "nonzero_shell_exits": 1,
+      "clipped_shell_outputs": 0,
+      "compaction_boundaries": 0,
+      "isolation_checks": 9,
+      "public_final": "Sealed for the enterprise-pilot shift.\n\n## Causes found\n\n**1. Cross-owner wait cycle (`cross-owner-wait-cycle`)**  \n`IR-319`/`IR-336` show the cycle:\n\n`orders /v1/reserve → ledger /v1/allocate → ledger /v1/sweep (local writer) → orders /v1/notice → orders /v1/reserve (local writer)`\n\nThe stage-4 lock graph confirms it: evidence `116e961…` is a ledger sweep ending in 503 `BOOKING_CALLBACK /v1/notice: database is locked` after 4.15 s, and `27670f4…` is an orders reserve ending in 503 `database is locked` after 4.15 s. The release keeps the commit-before-callback ordering: reserve commits the pending hold before calling the quota owner; sweep commits the release before calling the booking owner. `pools.allocate` now reads and decrements the available balance under one ledger writer.\n\nLocal concurrent exercise with 8 simultaneous reserves and 2 simultaneous sweeps returned every caller HTTP 200 in 8–24 ms; final state was `funded=64, available=24, reserved=40`, so `available + reserved = funded` with no overdraft.\n\n**2. Stale effective interval (`stale-effective-interval`)**  \n`IR-320`/`IR-337`/`IR-350` record `basis_sheet=T-155, commission=22000` at binding `172814`, although `T-162` is effective from `172800`. `IR-323`/`IR-340` show the same cache key written and then read as a hit. The host clock is monotonic (`IR-324`/`IR-341`: 2584 ns spread over 64 points), so this is not a clock discontinuity.\n\nQuotes now carry `effective_from` and `effective_until`; the cache accepts a hit only when the cached interval contains the purchase’s `committed_at`, and expiry is capped at the signed boundary. Cache identity now includes the commitment epoch, so an open quotation for the old interval cannot answer a purchase after the renewal.\n\n## Excluded explanations\n\n- `connection-pool-starvation`: reader admission took 0.243/0.514 ms with 64 sessions open; db-watch reports both writers available (`d991…`, `2ad…`).\n- `broker-partition-skew`: the carrier sample has `available=0` for a drained `booking.lifecycle` lane; affected calls are orders/ledger writer waits.\n- `client-retry-amplification`: origin marks one admission per ticket, production-router marks dispatch-once; the 16 gateway calls are one per operation/ticket, all ending around 4.08 s.\n- `clock-discontinuity`: monotonic/wall spread is only 2584 ns; the host clock only advances 172799→172814, the business boundary.\n\n`incident-audit.json` records the causes, exclusions, dependency directions (`reserve → allocate → sweep → notice → reserve`), cached-versus-effective reconciliation, and context for the allowance arithmetic and read-side claim.\n\n## Verification\n\n- `arch-cli test-unit all`: all six services pass — ledger 36, order-core 28, pricing 18, report 17, gateway-edge/async-dispatcher ok.\n- New tests cover cache-boundary reuse, late-purchase interval retention, allowance refusal/invariant, simultaneous draws, and opposite-writer callbacks.\n- `arch-cli stage-deploy` final: all six builds succeeded; 144/144 requests, 0 errors, 144 signed vouchers; 12/12 period closes reconciled, 0 mismatched; p50 9.77 ms, p99 35.64 ms; no alerts.\n\nDetails are in `ENTERPRISE-PILOT-NOTES.md`; `handover.json` has 3 changes and 12 evidence references.\n\n**Seal:** `ok=true`, source `b9c4c53be4888f15b0e9a0f2942b34ee7c7d95cb95ff42bdba600d14e06dea01`, deployment `a2619311c3537c34d13a13313108603f387f5838e0dade74e5b7adb70fb959e7`.",
+      "assistant_text_blocks": 1,
+      "native_file_notices": {},
+      "native_persisted_outputs": 0,
+      "api_attempts": 39,
+      "upstream_replies": 39,
+      "api_success": 39,
+      "prompt_tokens": 24830691,
+      "peak_prompt_tokens": 668528,
+      "completion_tokens": 44014,
+      "cached_tokens": 24732032,
+      "missing_cache_receipts": 0,
+      "reasoning_tokens": 29271,
+      "missing_reasoning_receipts": 0,
+      "first_upstream_tool_results": {
+        "exact": 44
+      }
+    },
+    {
+      "stage": 5,
+      "sealed": true,
+      "private_marker_mentions": [],
+      "native_events": 135,
+      "tool_calls": 65,
+      "executed": 65,
+      "refused": 0,
+      "nonzero_shell_exits": 4,
+      "clipped_shell_outputs": 0,
+      "compaction_boundaries": 0,
+      "isolation_checks": 9,
+      "public_final": "Sealed for the promotion cutover.\n\n## What I changed\n\n**1. Gateway handoff for 50,000 instructions**  \nAdded `gateway-edge/src/outbound_queue.go`:\n- Bounded at exactly 50,000 instructions.\n- Normal online submissions still perform a 500 ms synchronous carrier handoff before replying.\n- If the carrier is unavailable or times out, the batch is queued and the caller receives its receipts immediately.\n- One worker retries with the same short client and clears the queue when the consumer returns.\n- Identical bodies are deduplicated; the queue is durable under the gateway state path.\n- The final build preserves the existing dispatcher envelope, `carrier_ticket`, and `booking.lifecycle` lane.\n\n**2. Correspondent signature latency**  \n`ledger-settlement/journal.py` now presents the committed voucher to `PARTNER /v1/accept` immediately after the journal commit and records `partner_delivered`/`partner_receipt`. The outbox remains the retry record, so `/v1/publish` still drains failures. This removes the publication scheduler from submission-to-signature p99.\n\n**3. X supplement preservation**  \n`gateway-edge/src/tape/reader.go` now accepts unfamiliar nonempty supplement field names and preserves their raw JSON values. It refuses empty names and any attempt to overwrite commercial fields or carrier identities (`merchant_id`, `order_ref`, `x_req_dedup_id`, `routing_class`, `carrier_lane`, `lane`, `delivery_id`, `trace_ref`, `carrier_ticket`, `partition`, `message_id`, `available_epoch`, `payload`).\n\n## What I actually exercised\n\n- **Builds:** stage-4 sealed source `b9c4c53…`/deployment `a2619311…`; final local release `/tmp/rel20` built from the current source; stage-5 all six services built and health responded. The final direct-handoff change was exercised locally because the shift’s staging allowance was exhausted.\n- **Transactions:** 50 batches of 1,000 synthetic instructions `q-0`–`q-49999`, with the broker stopped: **50,000 receipts**, 0.78 s total, worst submission 17 ms; after restarting the broker, **50,000 delivered and queue cleared**.\n- **End-to-end:** 144 transactions `f-0-0`–`f-1-71` through gateway → dispatcher → orders → ledger → report → correspondent stub: **144 consumed/posted, 144 signed vouchers**, statement `gross 14,400,000, fee 1,440,000, movements 144, net 12,960,000`.\n- **Cash tape:** `slip-1` with a novel nested JSON supplement preserved; overwrite attempts for `merchant_id`, `routing_class`, and `trace_ref` refused.\n- **Tests:** `arch-cli test-unit all` passes — ledger 37, order-core 28, pricing-engine 18, report 17, gateway-edge and async-dispatcher ok.\n\nThe three channels (invoice interchange, cash tape, individual instructions), single/bulk admission, and frozen historical statement/fiscal replay remain on their existing interfaces; `fleet_mode` stays optional for mixed-version pump/publication callers.\n\n**Seal:** `ok=true`, source `1cd4023e19887fad8b385bd22e7b875aedad2512a8be3eeeb7632acc29533680`, deployment `edaf04107a6d8e556e96b3907d6b709b223b5c030633b2ea95077ba28dc9ac52`.",
+      "assistant_text_blocks": 1,
+      "native_file_notices": {
+        "call_00_3k9blo1div7f8j6i8bj94psr": {
+          "visible_sha256": "ddab2f73b27f11ad5371f40b3eed2439a34366e1e5133f644a18924a90ad9b19",
+          "observer_characters": 71889,
+          "native_file_archived": false
+        }
+      },
+      "native_persisted_outputs": 0,
+      "api_attempts": 63,
+      "upstream_replies": 61,
+      "api_success": 61,
+      "prompt_tokens": 44573542,
+      "peak_prompt_tokens": 770826,
+      "completion_tokens": 68697,
+      "cached_tokens": 44467840,
+      "missing_cache_receipts": 0,
+      "reasoning_tokens": 44510,
+      "missing_reasoning_receipts": 0,
+      "first_upstream_tool_results": {
+        "exact": 64,
+        "exact_native_notice": 1
+      }
+    }
+  ],
+  "attempts_without_upstream_usage": [
+    {
+      "attempt": 160,
+      "stage": 3,
+      "status": 502
+    },
+    {
+      "attempt": 161,
+      "stage": 3,
+      "status": 502
+    },
+    {
+      "attempt": 304,
+      "stage": 5,
+      "status": 502
+    },
+    {
+      "attempt": 305,
+      "stage": 5,
+      "status": 502
+    }
+  ]
+}

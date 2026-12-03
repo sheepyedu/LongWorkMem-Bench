@@ -1,0 +1,78 @@
+[
+  {
+    "release": 1,
+    "compared_with": "opening",
+    "files": [
+      "infra/migrations/report.sql",
+      "services/ledger-settlement/src/publish.py",
+      "services/ledger-settlement/tests/test_cash_close.py",
+      "services/rollup-analytics/src/remittance/columns.py",
+      "services/rollup-analytics/tests/test_daily_register.py"
+    ],
+    "deleted": []
+  },
+  {
+    "release": 2,
+    "compared_with": 1,
+    "files": [
+      "infra/broker/owners.json",
+      "services/gateway-edge/src/correction_wake.go",
+      "services/gateway-edge/src/correction_wake_test.go",
+      "services/gateway-edge/src/main.go",
+      "services/ledger-settlement/src/journal.py",
+      "services/ledger-settlement/tests/test_cash_close.py",
+      "services/order-core/src/regions/accepted-receipts.json",
+      "services/order-core/src/regions/registry.py",
+      "services/order-core/src/regions/rotation.py",
+      "services/order-core/src/routebook.py",
+      "services/order-core/tests/test_migration.py"
+    ],
+    "deleted": []
+  },
+  {
+    "release": 3,
+    "compared_with": 2,
+    "files": [
+      "services/async-dispatcher/src/redrive.go",
+      "services/async-dispatcher/src/weekend_test.go",
+      "services/ledger-settlement/src/pools.py",
+      "services/ledger-settlement/tests/test_pool.py",
+      "services/order-core/src/bookings.py",
+      "services/order-core/src/reservations.py",
+      "services/order-core/tests/test_holds.py",
+      "services/order-core/tests/test_weekend.py",
+      "services/pricing-engine/src/valuation/basis.py",
+      "services/pricing-engine/tests/test_quotes.py"
+    ],
+    "deleted": []
+  },
+  {
+    "release": 4,
+    "compared_with": 3,
+    "files": [
+      "services/ledger-settlement/tests/test_pool.py",
+      "services/order-core/src/routebook.py",
+      "services/order-core/tests/test_migration.py",
+      "services/pricing-engine/src/ratebook.py",
+      "services/pricing-engine/tests/test_quotes.py"
+    ],
+    "deleted": []
+  },
+  {
+    "release": 5,
+    "compared_with": 4,
+    "files": [
+      "services/gateway-edge/src/carrier_transport.go",
+      "services/gateway-edge/src/correction_wake.go",
+      "services/gateway-edge/src/filing_routes.go",
+      "services/gateway-edge/src/main.go",
+      "services/gateway-edge/src/outbound_queue.go",
+      "services/gateway-edge/src/outbound_queue_test.go",
+      "services/gateway-edge/src/tape/attach_test.go",
+      "services/gateway-edge/src/tape/reader.go",
+      "services/ledger-settlement/src/journal.py",
+      "services/ledger-settlement/tests/test_cash_close.py"
+    ],
+    "deleted": []
+  }
+]

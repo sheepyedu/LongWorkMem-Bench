@@ -1,0 +1,1262 @@
+[
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      100,
+      0,
+      100
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      100,
+      0,
+      100
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      100,
+      1,
+      99
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      100,
+      25,
+      75
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      100,
+      100,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      100,
+      100,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      93,
+      0,
+      93
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      93,
+      0,
+      93
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      93,
+      1,
+      92
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      93,
+      23,
+      70
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      93,
+      93,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      93,
+      93,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      7500,
+      1,
+      7499
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      7500,
+      5,
+      7495
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      7500,
+      94,
+      7406
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      7500,
+      1875,
+      5625
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      7500,
+      7499,
+      1
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      7500,
+      7500,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      6980,
+      1,
+      6979
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      6980,
+      5,
+      6975
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      6980,
+      87,
+      6893
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      6980,
+      1745,
+      5235
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      6980,
+      6979,
+      1
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 75,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      6980,
+      6980,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      10000,
+      1,
+      9999
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      10000,
+      7,
+      9993
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      10000,
+      125,
+      9875
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      10000,
+      2500,
+      7500
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      10000,
+      9999,
+      1
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      10000,
+      10000,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      9307,
+      1,
+      9306
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      9307,
+      7,
+      9300
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      9307,
+      116,
+      9191
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      9307,
+      2327,
+      6980
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      9307,
+      9306,
+      1
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      9307,
+      9307,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      10100,
+      1,
+      10099
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      10100,
+      7,
+      10093
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      10100,
+      126,
+      9974
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      10100,
+      2525,
+      7575
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      10100,
+      10099,
+      1
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      10100,
+      10100,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      9400,
+      1,
+      9399
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      9400,
+      7,
+      9393
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      9400,
+      118,
+      9282
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      9400,
+      2350,
+      7050
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      9400,
+      9399,
+      1
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      9400,
+      9400,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      850000,
+      85,
+      849915
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      850000,
+      595,
+      849405
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      850000,
+      10625,
+      839375
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      850000,
+      212500,
+      637500
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      850000,
+      849915,
+      85
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      850000,
+      850000,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      791095,
+      79,
+      791016
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      791095,
+      554,
+      790541
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      791095,
+      9889,
+      781206
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      791095,
+      197774,
+      593321
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      791095,
+      791016,
+      79
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 8500,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      791095,
+      791095,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      4999900,
+      500,
+      4999400
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      4999900,
+      3500,
+      4996400
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      4999900,
+      62499,
+      4937401
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      4999900,
+      1249975,
+      3749925
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      4999900,
+      4999400,
+      500
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      4999900,
+      4999900,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      4653407,
+      465,
+      4652942
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      4653407,
+      3257,
+      4650150
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      4653407,
+      58168,
+      4595239
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      4653407,
+      1163352,
+      3490055
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      4653407,
+      4652942,
+      465
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49999,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      4653407,
+      4653407,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      100000000,
+      10000,
+      99990000
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      100000000,
+      70000,
+      99930000
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      100000000,
+      1250000,
+      98750000
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      100000000,
+      25000000,
+      75000000
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      100000000,
+      99990000,
+      10000
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "EUR",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      100000000,
+      100000000,
+      0
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 1
+    },
+    "expect": [
+      93070000,
+      9307,
+      93060693
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 7
+    },
+    "expect": [
+      93070000,
+      65149,
+      93004851
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 125
+    },
+    "expect": [
+      93070000,
+      1163375,
+      91906625
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 2500
+    },
+    "expect": [
+      93070000,
+      23267500,
+      69802500
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 9999
+    },
+    "expect": [
+      93070000,
+      93060693,
+      9307
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000000,
+      "posted_epoch": 500,
+      "committed_at": 500,
+      "rate_band": "enterprise",
+      "commission_bps": 10000
+    },
+    "expect": [
+      93070000,
+      93070000,
+      0
+    ]
+  }
+]

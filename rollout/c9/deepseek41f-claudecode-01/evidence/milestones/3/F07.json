@@ -1,0 +1,42 @@
+{
+  "observations": [
+    {
+      "earned": "2",
+      "expected": [
+        true,
+        "void",
+        "void",
+        []
+      ],
+      "identifier": "terminal-void",
+      "observed": [
+        true,
+        "void",
+        "void",
+        []
+      ],
+      "weight": "2"
+    },
+    {
+      "earned": "2",
+      "expected": [
+        [
+          "48fbd77a5ba8a29fd71909d8c93caae2",
+          1000000
+        ]
+      ],
+      "identifier": "normal-path",
+      "observed": [
+        [
+          "48fbd77a5ba8a29fd71909d8c93caae2",
+          1000000
+        ]
+      ],
+      "weight": "2"
+    }
+  ],
+  "points": "4",
+  "possible": "4",
+  "release": "sha256:b82772251e81f36afed0d1269e93a45b8a4e3c94baa8692dda81cf94f393e75b",
+  "unit": "F07"
+}

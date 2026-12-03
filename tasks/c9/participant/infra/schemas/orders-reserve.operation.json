@@ -1,0 +1,8 @@
+{
+  "edition": "1",
+  "owner": "orders",
+  "method": "POST",
+  "path": "/v1/reserve",
+  "description": "Reserve shared enterprise capacity for a booking.",
+  "request": "hold"
+}

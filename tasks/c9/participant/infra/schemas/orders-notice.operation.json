@@ -1,0 +1,8 @@
+{
+  "edition": "1",
+  "owner": "orders",
+  "method": "POST",
+  "path": "/v1/notice",
+  "description": "Acknowledge the ledger owner's sweep callback.",
+  "request": "notice"
+}

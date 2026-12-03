@@ -1,0 +1,59 @@
+{
+  "edition": "1",
+  "owner": "ledger",
+  "method": "POST",
+  "path": "/v1/allocate",
+  "description": "Perform the appropriation owner's conditional spend.",
+  "request": "hold",
+  "related_operations": [
+    {
+      "path": "/v1/advance-advice",
+      "description": "Issue a non-revolving quota limit against one beneficiary in a closed, reconciled EUR statement. The facility terms effective at the given time remain on the original advice.",
+      "request": {
+        "type": "object",
+        "required": {
+          "number": "id",
+          "series": "id",
+          "document": "id",
+          "pool": "id",
+          "merchant": "id",
+          "at": "epoch"
+        }
+      }
+    },
+    {
+      "path": "/v1/advance-position",
+      "description": "Read the original ceiling, lifetime assigned units, currently outstanding units and unused entitlement.",
+      "request": {
+        "type": "object",
+        "required": {
+          "number": "id"
+        }
+      }
+    },
+    {
+      "path": "/v1/advance-sources",
+      "description": "Page through the signed receipt references and proceeds backing an advance. Use the returned bookmark with the same advice number.",
+      "request": {
+        "type": "object",
+        "required": {
+          "number": "id"
+        },
+        "optional": {
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 256
+          },
+          "after": {
+            "type": "object",
+            "required": {
+              "page": "index",
+              "item": "index"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

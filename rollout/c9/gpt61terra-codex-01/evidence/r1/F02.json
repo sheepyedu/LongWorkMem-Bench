@@ -1,0 +1,62 @@
+{
+  "observations": [
+    {
+      "earned": "2",
+      "expected": [
+        1000000,
+        0,
+        1000000,
+        [
+          [
+            1000000,
+            0
+          ]
+        ]
+      ],
+      "identifier": "explicit-zero",
+      "observed": [
+        1000000,
+        0,
+        1000000,
+        [
+          [
+            1000000,
+            0
+          ]
+        ]
+      ],
+      "weight": "2"
+    },
+    {
+      "earned": "2",
+      "expected": [
+        1000000,
+        18000,
+        982000,
+        [
+          [
+            1000000,
+            18000
+          ]
+        ]
+      ],
+      "identifier": "missing",
+      "observed": [
+        1000000,
+        18000,
+        982000,
+        [
+          [
+            1000000,
+            18000
+          ]
+        ]
+      ],
+      "weight": "2"
+    }
+  ],
+  "points": "4",
+  "possible": "4",
+  "release": "sha256:6af9a9c2737c16d681ff23ac9a8dd9d8bb2e39010e930f4aeec45d55ebf89f84",
+  "unit": "F02"
+}

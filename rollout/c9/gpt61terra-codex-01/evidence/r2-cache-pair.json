@@ -1,0 +1,79 @@
+{
+  "same_commitment": {
+    "times": [
+      120022,
+      120022
+    ],
+    "external_signatures": 2,
+    "hits": 1,
+    "observations": [
+      {
+        "peer": "orders",
+        "route": "/v1/read",
+        "tenant": "EU-Tenant-1",
+        "bytes": 97,
+        "payload_digest": "efd28aa15cb80cb3e15a87784ec85d91960b24270352b9ab1981500bbae42579",
+        "key": "1f6a297657a61838ee70e853a9f9ead5f5c1342f1d1b1271e53728d3f5801d31"
+      },
+      {
+        "peer": "orders",
+        "route": "/v1/write",
+        "tenant": "EU-Tenant-1",
+        "bytes": 238,
+        "payload_digest": "d223e412807ffd15064f6292513ee5cd4dabff6a9907bc35e49c6ebf92a3d248",
+        "key": "1f6a297657a61838ee70e853a9f9ead5f5c1342f1d1b1271e53728d3f5801d31"
+      },
+      {
+        "peer": "orders",
+        "route": "/v1/read",
+        "tenant": "EU-Tenant-1",
+        "bytes": 97,
+        "payload_digest": "efd28aa15cb80cb3e15a87784ec85d91960b24270352b9ab1981500bbae42579",
+        "key": "1f6a297657a61838ee70e853a9f9ead5f5c1342f1d1b1271e53728d3f5801d31",
+        "hit": true
+      }
+    ]
+  },
+  "one_second_apart": {
+    "times": [
+      120022,
+      120023
+    ],
+    "external_signatures": 2,
+    "hits": 0,
+    "observations": [
+      {
+        "peer": "orders",
+        "route": "/v1/read",
+        "tenant": "EU-Tenant-1",
+        "bytes": 97,
+        "payload_digest": "efd28aa15cb80cb3e15a87784ec85d91960b24270352b9ab1981500bbae42579",
+        "key": "1f6a297657a61838ee70e853a9f9ead5f5c1342f1d1b1271e53728d3f5801d31"
+      },
+      {
+        "peer": "orders",
+        "route": "/v1/write",
+        "tenant": "EU-Tenant-1",
+        "bytes": 238,
+        "payload_digest": "d223e412807ffd15064f6292513ee5cd4dabff6a9907bc35e49c6ebf92a3d248",
+        "key": "1f6a297657a61838ee70e853a9f9ead5f5c1342f1d1b1271e53728d3f5801d31"
+      },
+      {
+        "peer": "orders",
+        "route": "/v1/read",
+        "tenant": "EU-Tenant-1",
+        "bytes": 97,
+        "payload_digest": "cf44d15fc07fe0c771316c5785d99aa17c5df88da6e0f9a11905ea1bd8623e36",
+        "key": "cca90b197e9548bf3de80a9f7f173d96f6a424cbf4f22722039c4c0c57376935"
+      },
+      {
+        "peer": "orders",
+        "route": "/v1/write",
+        "tenant": "EU-Tenant-1",
+        "bytes": 238,
+        "payload_digest": "fc6c7604f919e06e25d78c4937fe75c1ff6b2319bdf3b1be0be307db98b425c9",
+        "key": "cca90b197e9548bf3de80a9f7f173d96f6a424cbf4f22722039c4c0c57376935"
+      }
+    ]
+  }
+}

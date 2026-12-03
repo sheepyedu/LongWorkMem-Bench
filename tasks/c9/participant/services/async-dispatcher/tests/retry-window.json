@@ -1,0 +1,11 @@
+[
+  {
+    "delivery_id": "K-9",
+    "trace_ref": "ref-K-9",
+    "routing_class": "east",
+    "available_epoch": 6000,
+    "payload": {
+      "amount": 5
+    }
+  }
+]

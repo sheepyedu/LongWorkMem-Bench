@@ -1,0 +1,26 @@
+[
+  {
+    "query": {
+      "account": "Cedar",
+      "first_day": 0,
+      "end_day": 2
+    },
+    "count": 2
+  },
+  {
+    "query": {
+      "account": "Lark",
+      "first_day": 0,
+      "end_day": 2
+    },
+    "count": 1
+  },
+  {
+    "query": {
+      "account": "Cedar",
+      "first_day": 0,
+      "end_day": 1
+    },
+    "count": 1
+  }
+]

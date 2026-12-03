@@ -1,0 +1,10 @@
+{
+  "position": 1,
+  "journal_ref": "n-1",
+  "region": "GB",
+  "cohort": "Cedar",
+  "gross_atoms": 100000,
+  "fee_atoms": 10000,
+  "effective_at": 500,
+  "source_position": 1
+}

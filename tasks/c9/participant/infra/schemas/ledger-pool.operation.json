@@ -1,0 +1,44 @@
+{
+  "edition": "1",
+  "owner": "ledger",
+  "method": "POST",
+  "path": "/v1/pool",
+  "description": "Read both sides of the appropriation and its outstanding warrants.",
+  "request": {
+    "type": "object",
+    "required": {
+      "pool": "id"
+    }
+  },
+  "related_operations": [
+    {
+      "path": "/v1/float-entries",
+      "description": "Numbered source filings. Preserve through when following a next bookmark.",
+      "request": {
+        "type": "object",
+        "required": {
+          "pool": "id"
+        },
+        "optional": {
+          "after": "units",
+          "through": "units",
+          "limit": "limit"
+        }
+      }
+    },
+    {
+      "path": "/v1/float-statement",
+      "description": "Reconstruct funds, open claims and cashier differences in the interval (after, through]. Bookmark zero is the installation balance for a converted float. Amounts are quota units.",
+      "request": {
+        "type": "object",
+        "required": {
+          "pool": "id"
+        },
+        "optional": {
+          "after": "units",
+          "through": "units"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "edition": "1",
+  "owner": "ledger",
+  "method": "POST",
+  "path": "/v1/receipt",
+  "description": "Retrieve the counterpart's persisted signature for one movement.",
+  "request": {
+    "type": "object",
+    "required": {
+      "journal_ref": "id"
+    }
+  },
+  "related_operations": [
+    {
+      "path": "/v1/bank-page-status",
+      "method": "POST",
+      "description": "Read the received-page count, inclusive missing ranges, final-page number and booked statement for a correspondent file.",
+      "request": {
+        "type": "object",
+        "required": {
+          "number": "id"
+        }
+      }
+    },
+    {
+      "path": "/v1/finish-bank-pages",
+      "method": "POST",
+      "description": "Close a fully received account statement after its predecessor has arrived. A repeated close returns the earlier receipt.",
+      "request": {
+        "type": "object",
+        "required": {
+          "number": "id"
+        }
+      }
+    },
+    {
+      "path": "/v1/setoff-schedule",
+      "method": "POST",
+      "description": "Sign a dated edition of directed bilateral permissions. A route's customer, market and cash protocol identify each party.",
+      "request": {
+        "type": "object",
+        "required": {
+          "book": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 192
+          },
+          "authority": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 192
+          },
+          "from": "text",
+          "revision": {
+            "type": "integer",
+            "min": 1,
+            "max": 65535
+          },
+          "routes": {
+            "type": "array",
+            "items": "offset-authority",
+            "min": 0,
+            "max": 1024
+          }
+        },
+        "optional": {
+          "predecessor": {
+            "type": "string",
+            "min": 64,
+            "max": 64,
+            "nullable": true
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/setoff-election",
+      "method": "POST",
+      "description": "Endorse a signed cash close for a value date. An optional tender lists eligible individual vouchers.",
+      "request": {
+        "type": "object",
+        "required": {
+          "election": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 192
+          },
+          "document": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 192
+          },
+          "book": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 192
+          },
+          "value_date": "text"
+        },
+        "optional": {
+          "tender": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "min_chars": 1,
+              "max_chars": 192
+            },
+            "min": 0,
+            "max": 10000,
+            "nullable": true
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/setoff-details",
+      "method": "POST",
+      "description": "Enumerate applied offsets and remaining cash legs in their filed order.",
+      "request": {
+        "type": "object",
+        "required": {
+          "election": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 192
+          }
+        },
+        "optional": {
+          "after": "units",
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 256
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/setoff-voucher",
+      "method": "POST",
+      "description": "Trace one voucher to all of its applied offsets and the portion still payable or receivable.",
+      "request": {
+        "type": "object",
+        "required": {
+          "election": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 192
+          },
+          "voucher": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 192
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/setoff-reproduce",
+      "method": "POST",
+      "description": "Recalculate an original election from the recorded statement, treaty edition and endorsed vouchers.",
+      "request": {
+        "type": "object",
+        "required": {
+          "election": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 192
+          }
+        }
+      }
+    }
+  ]
+}

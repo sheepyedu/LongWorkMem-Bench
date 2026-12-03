@@ -148,6 +148,26 @@ def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_lis
     return final
 
 
+def interrupted_attempts(trace, listed):
+    """Find dispatched attempts that terminated before the runner recorded a completed turn."""
+    registry = trace / "threads.jsonl"
+    if not registry.is_file():
+        return []
+    threads = {row["thread"] for row in read_messages(registry)}
+    found = []
+    for path in trace.glob("turn-*.jsonl"):
+        number = path.stem.removeprefix("turn-")
+        if not number.isdecimal() or int(number) in listed:
+            continue
+        for row in read_messages(path):
+            msg = row["message"]
+            if row.get("direction") == "send" and msg.get("method") == "turn/start":
+                if msg.get("params", {}).get("threadId") in threads:
+                    found.append(int(number))
+                break
+    return sorted(found)
+
+
 def native_usage(run, meta):
     """Totals are cumulative per thread. Keep its last observation across user turns."""
     sessions = {}
@@ -155,32 +175,39 @@ def native_usage(run, meta):
     tools = 0
     compact = 0
     missing = []
-    for entry in meta["turns"]:
-        for idx in entry["attempts"]:
-            observed = False
-            for row in read_messages(run / "trace" / f"turn-{idx}.jsonl"):
-                msg = row["message"]
-                method = msg.get("method")
-                if method == "thread/tokenUsage/updated":
-                    params = msg["params"]
-                    sessions[params["threadId"]] = params["tokenUsage"]["total"]
-                    updates += 1
-                    observed = True
-                elif method == "item/tool/call":
-                    tools += 1
-                elif (
-                    method == "item/completed"
-                    and msg["params"]["item"]["type"] == "contextCompaction"
-                ):
-                    compact += 1
-            if not observed:
-                missing.append(idx)
+    attempts = [idx for entry in meta["turns"] for idx in entry["attempts"]]
+    extra = interrupted_attempts(run / "trace", set(attempts)) if meta.get("status") == "technical_failure" else []
+    for idx in [*attempts, *extra]:
+        observed = False
+        for row in read_messages(run / "trace" / f"turn-{idx}.jsonl"):
+            msg = row["message"]
+            method = msg.get("method")
+            if method == "thread/tokenUsage/updated":
+                params = msg["params"]
+                thread = params["threadId"]
+                total = params["tokenUsage"]["total"]
+                previous = sessions.get(thread)
+                if idx not in extra or previous is None or total["totalTokens"] >= previous["totalTokens"]:
+                    sessions[thread] = total
+                updates += 1
+                observed = True
+            elif method == "item/tool/call":
+                tools += 1
+            elif (
+                method == "item/completed"
+                and msg["params"]["item"]["type"] == "contextCompaction"
+            ):
+                compact += 1
+        if not observed:
+            missing.append(idx)
     result = {
         "usage_updates": updates,
         "tool_calls": tools,
         "compact_events": compact,
         "missing_usage_attempts": missing,
     }
+    if extra:
+        result["unsealed_attempts"] = extra
     if sessions and not missing:
         for field in (
             "inputTokens",

@@ -1,0 +1,4314 @@
+[
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93,
+      2,
+      91
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93,
+      1,
+      92
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93,
+      2,
+      91
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93,
+      1,
+      92
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93,
+      2,
+      91
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93,
+      1,
+      92
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93,
+      2,
+      91
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93,
+      1,
+      92
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93,
+      2,
+      91
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93,
+      1,
+      92
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93,
+      2,
+      91
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93,
+      1,
+      92
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93,
+      2,
+      91
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93,
+      1,
+      92
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      186,
+      3,
+      183
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      186,
+      1,
+      185
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      186,
+      3,
+      183
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      186,
+      1,
+      185
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      186,
+      4,
+      182
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      186,
+      2,
+      184
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      186,
+      4,
+      182
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      186,
+      2,
+      184
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      186,
+      4,
+      182
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      186,
+      2,
+      184
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      186,
+      4,
+      182
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      186,
+      2,
+      184
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      186,
+      4,
+      182
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 2,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      186,
+      2,
+      184
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      465,
+      8,
+      457
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      465,
+      3,
+      462
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      465,
+      8,
+      457
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      465,
+      3,
+      462
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      466,
+      10,
+      456
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      466,
+      4,
+      462
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      466,
+      10,
+      456
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      466,
+      4,
+      462
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      466,
+      10,
+      456
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      466,
+      4,
+      462
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      466,
+      11,
+      455
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      466,
+      5,
+      461
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      466,
+      11,
+      455
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 5,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      466,
+      5,
+      461
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      558,
+      9,
+      549
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      558,
+      4,
+      554
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      558,
+      9,
+      549
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      558,
+      4,
+      554
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      559,
+      11,
+      548
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      559,
+      5,
+      554
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      559,
+      11,
+      548
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      559,
+      5,
+      554
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      559,
+      11,
+      548
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      559,
+      5,
+      554
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      559,
+      13,
+      546
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      559,
+      6,
+      553
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      559,
+      13,
+      546
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 6,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      559,
+      6,
+      553
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1117,
+      18,
+      1099
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1117,
+      7,
+      1110
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1117,
+      18,
+      1099
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1117,
+      7,
+      1110
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1117,
+      23,
+      1094
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1117,
+      9,
+      1108
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1117,
+      23,
+      1094
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1117,
+      9,
+      1108
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1117,
+      23,
+      1094
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1117,
+      9,
+      1108
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1117,
+      27,
+      1090
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1117,
+      11,
+      1106
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1117,
+      27,
+      1090
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 12,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1117,
+      11,
+      1106
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1582,
+      26,
+      1556
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1582,
+      10,
+      1572
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1582,
+      26,
+      1556
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1582,
+      10,
+      1572
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1583,
+      32,
+      1551
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1583,
+      13,
+      1570
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1583,
+      32,
+      1551
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1583,
+      13,
+      1570
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1583,
+      32,
+      1551
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1583,
+      13,
+      1570
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1583,
+      38,
+      1545
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1583,
+      16,
+      1567
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      1583,
+      38,
+      1545
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 17,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      1583,
+      16,
+      1567
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      2327,
+      38,
+      2289
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      2327,
+      15,
+      2312
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      2327,
+      38,
+      2289
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      2327,
+      15,
+      2312
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      2328,
+      48,
+      2280
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      2328,
+      20,
+      2308
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      2328,
+      48,
+      2280
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      2328,
+      20,
+      2308
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      2328,
+      48,
+      2280
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      2328,
+      20,
+      2308
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      2328,
+      56,
+      2272
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      2328,
+      23,
+      2305
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      2328,
+      56,
+      2272
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 25,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      2328,
+      23,
+      2305
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4560,
+      75,
+      4485
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4560,
+      30,
+      4530
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4560,
+      75,
+      4485
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4560,
+      30,
+      4530
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4562,
+      94,
+      4468
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4562,
+      39,
+      4523
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4562,
+      94,
+      4468
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4562,
+      39,
+      4523
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4562,
+      94,
+      4468
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4562,
+      39,
+      4523
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4562,
+      109,
+      4453
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4562,
+      46,
+      4516
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4562,
+      109,
+      4453
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 49,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4562,
+      46,
+      4516
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4654,
+      77,
+      4577
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4654,
+      30,
+      4624
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4654,
+      77,
+      4577
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4654,
+      30,
+      4624
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4656,
+      95,
+      4561
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4656,
+      40,
+      4616
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4656,
+      95,
+      4561
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4656,
+      40,
+      4616
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4656,
+      95,
+      4561
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4656,
+      40,
+      4616
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4656,
+      112,
+      4544
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4656,
+      47,
+      4609
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4656,
+      112,
+      4544
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 50,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4656,
+      47,
+      4609
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4747,
+      78,
+      4669
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4747,
+      31,
+      4716
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4747,
+      78,
+      4669
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4747,
+      31,
+      4716
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4749,
+      97,
+      4652
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4749,
+      40,
+      4709
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4749,
+      97,
+      4652
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4749,
+      40,
+      4709
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4749,
+      97,
+      4652
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4749,
+      40,
+      4709
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4749,
+      114,
+      4635
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4749,
+      47,
+      4702
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      4749,
+      114,
+      4635
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 51,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      4749,
+      47,
+      4702
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6887,
+      114,
+      6773
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6887,
+      45,
+      6842
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6887,
+      114,
+      6773
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6887,
+      45,
+      6842
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6890,
+      141,
+      6749
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6890,
+      59,
+      6831
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6890,
+      141,
+      6749
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6890,
+      59,
+      6831
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6890,
+      141,
+      6749
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6890,
+      59,
+      6831
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6890,
+      165,
+      6725
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6890,
+      69,
+      6821
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6890,
+      165,
+      6725
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 74,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6890,
+      69,
+      6821
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9214,
+      152,
+      9062
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9214,
+      60,
+      9154
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9214,
+      152,
+      9062
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9214,
+      60,
+      9154
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9218,
+      189,
+      9029
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9218,
+      78,
+      9140
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9218,
+      189,
+      9029
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9218,
+      78,
+      9140
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9218,
+      189,
+      9029
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9218,
+      78,
+      9140
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9218,
+      221,
+      8997
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9218,
+      92,
+      9126
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9218,
+      221,
+      8997
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 99,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9218,
+      92,
+      9126
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9307,
+      154,
+      9153
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9307,
+      60,
+      9247
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9307,
+      154,
+      9153
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9307,
+      60,
+      9247
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9311,
+      191,
+      9120
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9311,
+      79,
+      9232
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9311,
+      191,
+      9120
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9311,
+      79,
+      9232
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9311,
+      191,
+      9120
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9311,
+      79,
+      9232
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9311,
+      223,
+      9088
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9311,
+      93,
+      9218
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9311,
+      223,
+      9088
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 100,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9311,
+      93,
+      9218
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9400,
+      155,
+      9245
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9400,
+      61,
+      9339
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9400,
+      155,
+      9245
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9400,
+      61,
+      9339
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9404,
+      193,
+      9211
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9404,
+      80,
+      9324
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9404,
+      193,
+      9211
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9404,
+      80,
+      9324
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9404,
+      193,
+      9211
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9404,
+      80,
+      9324
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9404,
+      226,
+      9178
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9404,
+      94,
+      9310
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      9404,
+      226,
+      9178
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 101,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      9404,
+      94,
+      9310
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      11634,
+      192,
+      11442
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      11634,
+      76,
+      11558
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      11634,
+      192,
+      11442
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      11634,
+      76,
+      11558
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      11639,
+      239,
+      11400
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      11639,
+      99,
+      11540
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      11639,
+      239,
+      11400
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      11639,
+      99,
+      11540
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      11639,
+      239,
+      11400
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      11639,
+      99,
+      11540
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      11639,
+      279,
+      11360
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      11639,
+      116,
+      11523
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      11639,
+      279,
+      11360
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 125,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      11639,
+      116,
+      11523
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      18521,
+      306,
+      18215
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      18521,
+      120,
+      18401
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      18521,
+      306,
+      18215
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      18521,
+      120,
+      18401
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      18529,
+      380,
+      18149
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      18529,
+      157,
+      18372
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      18529,
+      380,
+      18149
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      18529,
+      157,
+      18372
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      18529,
+      380,
+      18149
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      18529,
+      157,
+      18372
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      18529,
+      445,
+      18084
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      18529,
+      185,
+      18344
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      18529,
+      445,
+      18084
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 199,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      18529,
+      185,
+      18344
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      23268,
+      384,
+      22884
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      23268,
+      151,
+      23117
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      23268,
+      384,
+      22884
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      23268,
+      151,
+      23117
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      23278,
+      477,
+      22801
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      23278,
+      198,
+      23080
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      23278,
+      477,
+      22801
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      23278,
+      198,
+      23080
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      23278,
+      477,
+      22801
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      23278,
+      198,
+      23080
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      23278,
+      559,
+      22719
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      23278,
+      233,
+      23045
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      23278,
+      559,
+      22719
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 250,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      23278,
+      233,
+      23045
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      46442,
+      766,
+      45676
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      46442,
+      302,
+      46140
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      46442,
+      766,
+      45676
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      46442,
+      302,
+      46140
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      46462,
+      952,
+      45510
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      46462,
+      395,
+      46067
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      46462,
+      952,
+      45510
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      46462,
+      395,
+      46067
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      46462,
+      952,
+      45510
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      46462,
+      395,
+      46067
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      46462,
+      1115,
+      45347
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      46462,
+      465,
+      45997
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      46462,
+      1115,
+      45347
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 499,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      46462,
+      465,
+      45997
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      92977,
+      1534,
+      91443
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      92977,
+      604,
+      92373
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      92977,
+      1534,
+      91443
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      92977,
+      604,
+      92373
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93017,
+      1907,
+      91110
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93017,
+      791,
+      92226
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93017,
+      1907,
+      91110
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93017,
+      791,
+      92226
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93017,
+      1907,
+      91110
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93017,
+      791,
+      92226
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93017,
+      2232,
+      90785
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93017,
+      930,
+      92087
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93017,
+      2232,
+      90785
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 999,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93017,
+      930,
+      92087
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93070,
+      1536,
+      91534
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93070,
+      605,
+      92465
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93070,
+      1536,
+      91534
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93070,
+      605,
+      92465
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93110,
+      1909,
+      91201
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93110,
+      791,
+      92319
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93110,
+      1909,
+      91201
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93110,
+      791,
+      92319
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93110,
+      1909,
+      91201
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93110,
+      791,
+      92319
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93110,
+      2235,
+      90875
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93110,
+      931,
+      92179
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      93110,
+      2235,
+      90875
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 1000,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      93110,
+      931,
+      92179
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      930793,
+      15358,
+      915435
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      930793,
+      6050,
+      924743
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      930793,
+      15358,
+      915435
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      930793,
+      6050,
+      924743
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      931193,
+      19089,
+      912104
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      931193,
+      7915,
+      923278
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      931193,
+      19089,
+      912104
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      931193,
+      7915,
+      923278
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      931193,
+      19089,
+      912104
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      931193,
+      7915,
+      923278
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      931193,
+      22349,
+      908844
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      931193,
+      9312,
+      921881
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      931193,
+      22349,
+      908844
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 10001,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      931193,
+      9312,
+      921881
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6099342,
+      100639,
+      5998703
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 100,
+      "committed_at": 100,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6099342,
+      39646,
+      6059696
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6099342,
+      100639,
+      5998703
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 86399,
+      "committed_at": 86399,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6099342,
+      39646,
+      6059696
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6101964,
+      125090,
+      5976874
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 86400,
+      "committed_at": 86400,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6101964,
+      51867,
+      6050097
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6101964,
+      125090,
+      5976874
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 86401,
+      "committed_at": 86401,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6101964,
+      51867,
+      6050097
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6101964,
+      125090,
+      5976874
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 172799,
+      "committed_at": 172799,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6101964,
+      51867,
+      6050097
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6101964,
+      146447,
+      5955517
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 172800,
+      "committed_at": 172800,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6101964,
+      61020,
+      6040944
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "retail"
+    },
+    "expect": [
+      6101964,
+      146447,
+      5955517
+    ]
+  },
+  {
+    "input": {
+      "unit_code": "USD",
+      "base_units": 65535,
+      "posted_epoch": 172801,
+      "committed_at": 172801,
+      "rate_band": "enterprise"
+    },
+    "expect": [
+      6101964,
+      61020,
+      6040944
+    ]
+  }
+]

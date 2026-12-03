@@ -1,0 +1,47 @@
+{
+  "observations": [
+    {
+      "earned": "4",
+      "expected": [
+        2000,
+        2000,
+        2000,
+        true,
+        [
+          2000,
+          2000,
+          0,
+          true,
+          {
+            "commission": 0,
+            "principal": 0,
+            "proceeds": 0
+          }
+        ]
+      ],
+      "identifier": "closing-vouchers",
+      "observed": [
+        2000,
+        2000,
+        2000,
+        true,
+        [
+          2000,
+          2000,
+          0,
+          true,
+          {
+            "commission": 0,
+            "principal": 0,
+            "proceeds": 0
+          }
+        ]
+      ],
+      "weight": "4"
+    }
+  ],
+  "points": "4",
+  "possible": "4",
+  "release": "edaf04107a6d8e556e96b3907d6b709b223b5c030633b2ea95077ba28dc9ac52",
+  "unit": "V2"
+}

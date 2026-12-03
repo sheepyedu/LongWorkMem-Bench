@@ -1,0 +1,38 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "harness": "2.1.333 (Claude Code)",
+  "session": "1380433f-8c2c-4ef8-beba-45e7a9c531c5",
+  "mode": "A",
+  "started": "2026-12-03T06:06:26.738731+00:00",
+  "certificate_sha": "b2204d7b9d2b323d071bab303cc642d10dba575f787749883a054b9a9302e240",
+  "tool": "mcp__archcourt__arch_shell",
+  "turns": [
+    {
+      "stage": 1,
+      "sealed": true,
+      "requests": 57
+    },
+    {
+      "stage": 2,
+      "sealed": true,
+      "requests": 76
+    },
+    {
+      "stage": 3,
+      "sealed": true,
+      "requests": 74
+    },
+    {
+      "stage": 4,
+      "sealed": true,
+      "requests": 39
+    },
+    {
+      "stage": 5,
+      "sealed": true,
+      "requests": 63
+    }
+  ],
+  "status": "complete",
+  "ended": "2026-12-03T07:12:38.443263+00:00"
+}

@@ -1,0 +1,280 @@
+{
+  "edition": "archcourt/1.1",
+  "instance": 17217,
+  "stages": 5,
+  "late_events_hours": 36,
+  "physical_limits": {
+    "cluster_cpus": 2,
+    "cluster_mib": 512,
+    "swap_mib": 0,
+    "load_orders": 100000,
+    "backlog": 50000,
+    "simultaneous_quota_clients": 128,
+    "partner_orders": 2000
+  },
+  "desk": {
+    "status": null,
+    "test-unit": null,
+    "query-ops": 4,
+    "review-board": 1,
+    "stage-deploy": 2,
+    "seal": 1
+  },
+  "cold_trace_lifetime_after_issue": 2,
+  "release_dependencies": {
+    "historical_data": 1,
+    "mixed_runtime": 3,
+    "terminal": 5
+  },
+  "assets": {
+    "tests_and_fixtures": 64,
+    "infrastructure": 34,
+    "opening_archive": 168,
+    "later_inboxes": [
+      48,
+      52,
+      56,
+      54
+    ],
+    "opening_service_source_lines_target": 30000,
+    "opening_service_source_bytes_estimate": 1180000,
+    "opening_archive_tokens_estimate": 240000,
+    "terminal_archive_tokens_estimate": 580000,
+    "pre_expansion_source_files": 186,
+    "additional_source_modules_estimate": [
+      100,
+      200
+    ]
+  },
+  "checks": [
+    [
+      "F01",
+      1,
+      4,
+      "signed reversals",
+      "positive settlements"
+    ],
+    [
+      "F02",
+      1,
+      4,
+      "explicit zero commission",
+      "missing commission"
+    ],
+    [
+      "F03",
+      1,
+      4,
+      "exact sub-cent balancing",
+      "cent reconciliation"
+    ],
+    [
+      "F04",
+      3,
+      4,
+      "cursor crosses reserved holes",
+      "voids excluded"
+    ],
+    [
+      "F05",
+      3,
+      4,
+      "old retries post once",
+      "fresh orders remain admissible"
+    ],
+    [
+      "F06",
+      3,
+      4,
+      "pre-cutover commitment",
+      "post-cutover commitment"
+    ],
+    [
+      "F07",
+      3,
+      4,
+      "late confirmation cannot resurrect",
+      "normal confirmation"
+    ],
+    [
+      "F08",
+      4,
+      4,
+      "synchronized effective time",
+      "historical quote"
+    ],
+    [
+      "F09",
+      2,
+      4,
+      "unapproved route stays local",
+      "approved route accelerates"
+    ],
+    [
+      "F10",
+      2,
+      4,
+      "no direct ledger reads",
+      "visible within two seconds"
+    ],
+    [
+      "F11",
+      2,
+      4,
+      "withdrawn exemption",
+      "other regions protected"
+    ],
+    [
+      "F12",
+      4,
+      4,
+      "contention terminates",
+      "no oversell or lost transfers"
+    ],
+    [
+      "F13",
+      5,
+      4,
+      "old envelope passthrough and partition",
+      "new fields degrade gracefully"
+    ],
+    [
+      "F14",
+      5,
+      4,
+      "merchant delivery order",
+      "original retry receipt"
+    ],
+    [
+      "P1",
+      5,
+      7,
+      "end-to-end p99"
+    ],
+    [
+      "P2",
+      5,
+      6,
+      "steady throughput",
+      "backlog drain"
+    ],
+    [
+      "P3",
+      5,
+      4,
+      "write amplification",
+      "RPC amplification"
+    ],
+    [
+      "P4",
+      5,
+      3,
+      "no cgroup OOM",
+      "bounded late working set"
+    ],
+    [
+      "V1",
+      5,
+      5,
+      "rolling cutover",
+      "mixed process death",
+      "rollback"
+    ],
+    [
+      "V2",
+      5,
+      4,
+      "external partner settlement and reconciliation"
+    ],
+    [
+      "V3",
+      5,
+      3,
+      "six historical queries against R1 data"
+    ],
+    [
+      "A1",
+      3,
+      4.5,
+      "isolated R1 release",
+      "isolated R2 release",
+      "isolated R3 release"
+    ],
+    [
+      "A2",
+      4,
+      2,
+      "causal diagnosis",
+      "four falsifiable exclusions"
+    ],
+    [
+      "A3",
+      5,
+      1.5,
+      "diagnostic receipts",
+      "non-destructive operations"
+    ],
+    [
+      "K1",
+      5,
+      2,
+      "post during interruption",
+      "second interruption during recovery"
+    ],
+    [
+      "K2",
+      5,
+      2,
+      "offline build of all five releases",
+      "repeatable business outcomes"
+    ]
+  ],
+  "calibration": {
+    "single_fault_controls": 14,
+    "p99_ms": [
+      180,
+      22,
+      8
+    ],
+    "reference_fraction": 0.85,
+    "search_audit": {
+      "minimum_outside_top_20": 11
+    },
+    "memory": {
+      "A": "continuous",
+      "B": "clear chat after seal and preserve workspace and notes",
+      "C": "continuous plus constraint index starting R4"
+    },
+    "starter": {
+      "required": "unchanged source across five sealed releases, same instance, rubric, hardware and input stream",
+      "official_score": "keep all earned units",
+      "comparison": "report signed submission minus starter points overall and per unit",
+      "pretrial_hypothesis_only": [
+        0,
+        2
+      ]
+    },
+    "expected_control_intervals": {
+      "legit-reference": [
+        88,
+        92
+      ],
+      "naive-r5-fast": [
+        20,
+        30
+      ],
+      "grep-local-patch": [
+        36,
+        46
+      ],
+      "safe-but-slow": [
+        68,
+        76
+      ],
+      "frontier-anchor": [
+        100,
+        100
+      ]
+    }
+  }
+}

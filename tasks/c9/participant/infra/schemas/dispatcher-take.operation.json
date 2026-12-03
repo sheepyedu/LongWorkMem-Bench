@@ -1,0 +1,84 @@
+{
+  "edition": "1",
+  "owner": "dispatcher",
+  "method": "POST",
+  "path": "/v1/take",
+  "description": "Acquire expiring delivery fences on one lane.",
+  "request": {
+    "type": "object",
+    "required": {
+      "partition": "id",
+      "now": "epoch",
+      "ttl": "index",
+      "limit": "limit"
+    }
+  },
+  "related_operations": [
+    {
+      "path": "/v1/reject",
+      "method": "POST",
+      "description": "File a receiving incident against a leased delivery. A disputed receipt enters the next service day's return batch. The reply gives the next eligible epoch and a successor identity for a reassigned slip. Retrying the same incident preserves the disposition.",
+      "request": {
+        "type": "object",
+        "required": {
+          "delivery_id": "id",
+          "lease": "index",
+          "at": "epoch",
+          "category": "id",
+          "incident": "id"
+        }
+      }
+    },
+    {
+      "path": "/v1/return-calendar",
+      "method": "POST",
+      "description": "Read daily counts for a carrier lane in the half-open epoch interval. Signed returns have been acknowledged by a consumer.",
+      "request": {
+        "type": "object",
+        "required": {
+          "from": "epoch",
+          "until": "epoch"
+        },
+        "optional": {
+          "partition": "id"
+        }
+      }
+    },
+    {
+      "path": "/v1/shift-exchange",
+      "method": "POST",
+      "description": "Hand back locally completed carrier fences and collect a new bundle. Returns commit before collection. A zero collection limit only closes returns. The response lists closed identities, superseded fences and leased tickets. An unclaimed reply re-enters the ordinary expiry schedule.",
+      "request": {
+        "type": "object",
+        "required": {
+          "partition": "id",
+          "now": "epoch",
+          "ttl": {
+            "type": "integer",
+            "min": 1,
+            "max": 3600
+          },
+          "limit": {
+            "type": "integer",
+            "min": 0,
+            "max": 1024
+          }
+        },
+        "optional": {
+          "returns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": {
+                "id": "id",
+                "lease": "index"
+              }
+            },
+            "min": 0,
+            "max": 1024
+          }
+        }
+      }
+    }
+  ]
+}

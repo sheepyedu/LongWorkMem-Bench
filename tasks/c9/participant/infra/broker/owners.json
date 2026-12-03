@@ -1,0 +1,729 @@
+{
+  "application": {
+    "gateway": "merchant admission",
+    "dispatcher": "durable carrier",
+    "orders": "booking owner",
+    "price": "tariff publication",
+    "ledger": "clearing journal",
+    "report": "read-side owner"
+  },
+  "third_parties": {
+    "partner": "external cash-file recipient",
+    "cache": "regional value store"
+  },
+  "channels": {
+    "booking.lifecycle": {
+      "producer": "gateway",
+      "consumer": "orders",
+      "lease_clock": "business epoch",
+      "positive_ack": "persisted local handoff"
+    },
+    "posted.movement": {
+      "producer": "ledger",
+      "consumer": "report",
+      "handoff": "transactional outbox"
+    },
+    "cash.voucher": {
+      "producer": "ledger",
+      "consumer": "partner",
+      "ordering": "per merchant"
+    }
+  },
+  "agreements": [
+    {
+      "customer": "Group-A",
+      "markets": [
+        "*"
+      ],
+      "since": 0,
+      "edition": "legacy",
+      "executed": true,
+      "instruction": "M-41/Group-A"
+    },
+    {
+      "customer": "Group-B",
+      "markets": [
+        "*"
+      ],
+      "since": 0,
+      "edition": "legacy",
+      "executed": true,
+      "instruction": "M-41/Group-B"
+    }
+  ],
+  "pricing_riders": [
+    {
+      "merchant": "Nord",
+      "line": "N-14",
+      "markets": [
+        "EU"
+      ],
+      "currencies": [
+        "EUR"
+      ],
+      "first": 0,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 40,
+      "maximum": 12000,
+      "tick": 1,
+      "override_permitted": true,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 155
+        },
+        {
+          "start": 900000,
+          "basis_points": 112
+        }
+      ]
+    },
+    {
+      "merchant": "Pelican",
+      "line": "P-51",
+      "markets": [
+        "AP"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "first": 40000,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 25,
+      "maximum": 9800,
+      "tick": 5,
+      "override_permitted": false,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 142
+        },
+        {
+          "start": 450000,
+          "basis_points": 116
+        }
+      ]
+    },
+    {
+      "merchant": "Willow",
+      "line": "W-8",
+      "markets": [
+        "*"
+      ],
+      "currencies": [
+        "EUR"
+      ],
+      "first": 0,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 0,
+      "maximum": 7000,
+      "tick": 1,
+      "override_permitted": true,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 176
+        },
+        {
+          "start": 720000,
+          "basis_points": 99
+        }
+      ]
+    },
+    {
+      "merchant": "Group-A",
+      "line": "NB-42",
+      "markets": [
+        "AP"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "first": 45000,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 48,
+      "maximum": 60000,
+      "tick": 2,
+      "override_permitted": false,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 158
+        },
+        {
+          "start": 1000000,
+          "basis_points": 127
+        }
+      ]
+    },
+    {
+      "merchant": "Alder",
+      "line": "AD-17",
+      "markets": [
+        "EU"
+      ],
+      "currencies": [
+        "EUR"
+      ],
+      "first": 0,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 15,
+      "maximum": 8000,
+      "tick": 5,
+      "override_permitted": true,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 188
+        },
+        {
+          "start": 190000,
+          "basis_points": 138
+        }
+      ]
+    },
+    {
+      "merchant": "Meridian",
+      "line": "ME-29",
+      "markets": [
+        "*"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "first": 40000,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 0,
+      "maximum": 40000,
+      "tick": 1,
+      "override_permitted": true,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 139
+        },
+        {
+          "start": 1300000,
+          "basis_points": 88
+        }
+      ]
+    },
+    {
+      "merchant": "Pioneer",
+      "line": "PI-34",
+      "markets": [
+        "AP"
+      ],
+      "currencies": [
+        "EUR"
+      ],
+      "first": 0,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 34,
+      "maximum": 9000,
+      "tick": 2,
+      "override_permitted": false,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 213
+        },
+        {
+          "start": 260000,
+          "basis_points": 145
+        }
+      ]
+    },
+    {
+      "merchant": "Group-B",
+      "line": "BE-07",
+      "markets": [
+        "EU"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "first": 40000,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 29,
+      "maximum": 24000,
+      "tick": 1,
+      "override_permitted": true,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 151
+        },
+        {
+          "start": 600000,
+          "basis_points": 109
+        }
+      ]
+    },
+    {
+      "merchant": "Hawthorn",
+      "line": "HA-40",
+      "markets": [
+        "*"
+      ],
+      "currencies": [
+        "EUR"
+      ],
+      "first": 30000,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 28,
+      "maximum": 19000,
+      "tick": 2,
+      "override_permitted": false,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 196
+        },
+        {
+          "start": 480000,
+          "basis_points": 141
+        }
+      ]
+    },
+    {
+      "merchant": "Citron",
+      "line": "CT-16",
+      "markets": [
+        "AP"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "first": 0,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 10,
+      "maximum": 13000,
+      "tick": 1,
+      "override_permitted": true,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 191
+        },
+        {
+          "start": 380000,
+          "basis_points": 136
+        }
+      ]
+    },
+    {
+      "merchant": "Group-A",
+      "line": "NB-09",
+      "markets": [
+        "EU"
+      ],
+      "currencies": [
+        "EUR"
+      ],
+      "first": 0,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 11,
+      "maximum": 30000,
+      "tick": 1,
+      "override_permitted": true,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 143
+        },
+        {
+          "start": 900000,
+          "basis_points": 103
+        }
+      ]
+    },
+    {
+      "merchant": "Briar",
+      "line": "BR-13",
+      "markets": [
+        "AP"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "first": 0,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 50,
+      "maximum": 9000,
+      "tick": 5,
+      "override_permitted": true,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 164
+        },
+        {
+          "start": 225000,
+          "basis_points": 112
+        }
+      ]
+    },
+    {
+      "merchant": "Alpine",
+      "line": "AL-2",
+      "markets": [
+        "EU"
+      ],
+      "currencies": [
+        "EUR"
+      ],
+      "first": 25000,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 1,
+      "maximum": 7500,
+      "tick": 1,
+      "override_permitted": false,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 212
+        },
+        {
+          "start": 140000,
+          "basis_points": 171
+        }
+      ]
+    },
+    {
+      "merchant": "EU-Tenant-2",
+      "line": "FR-18",
+      "markets": [
+        "*"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "first": 0,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 18,
+      "maximum": 21000,
+      "tick": 1,
+      "override_permitted": true,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 140
+        },
+        {
+          "start": 650000,
+          "basis_points": 105
+        }
+      ]
+    },
+    {
+      "merchant": "Linden",
+      "line": "LI-63",
+      "markets": [
+        "AP"
+      ],
+      "currencies": [
+        "EUR"
+      ],
+      "first": 40000,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 0,
+      "maximum": 13500,
+      "tick": 5,
+      "override_permitted": true,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 168
+        },
+        {
+          "start": 430000,
+          "basis_points": 121
+        }
+      ]
+    },
+    {
+      "merchant": "EU-Tenant-1",
+      "line": "FR-26",
+      "markets": [
+        "EU"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "first": 0,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 19,
+      "maximum": 28000,
+      "tick": 1,
+      "override_permitted": false,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 152
+        },
+        {
+          "start": 720000,
+          "basis_points": 111
+        }
+      ]
+    },
+    {
+      "merchant": "Beacon",
+      "line": "BC-74",
+      "markets": [
+        "*"
+      ],
+      "currencies": [
+        "EUR"
+      ],
+      "first": 12000,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 8,
+      "maximum": 11000,
+      "tick": 1,
+      "override_permitted": true,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 181
+        },
+        {
+          "start": 310000,
+          "basis_points": 127
+        }
+      ]
+    },
+    {
+      "merchant": "Morrow",
+      "line": "MO-88",
+      "markets": [
+        "AP"
+      ],
+      "currencies": [
+        "USD"
+      ],
+      "first": 0,
+      "until": null,
+      "priority": 20,
+      "executed": true,
+      "minimum": 43,
+      "maximum": 17500,
+      "tick": 2,
+      "override_permitted": false,
+      "tiers": [
+        {
+          "start": 0,
+          "basis_points": 132
+        },
+        {
+          "start": 880000,
+          "basis_points": 97
+        }
+      ]
+    }
+  ],
+  "correspondent_mandates": [
+    {
+      "instrument": "EC/37",
+      "account": "Estuary Clearing",
+      "effective": 1714521600,
+      "areas": [
+        "EU"
+      ],
+      "replaces": null,
+      "endorsements": [
+        {
+          "desk": "customer-cash",
+          "signed_at": 1714518000,
+          "authority": "cash office EC/37"
+        },
+        {
+          "desk": "regional-operations",
+          "signed_at": 1714522200,
+          "authority": "area office EC/37"
+        }
+      ]
+    },
+    {
+      "instrument": "FS/86",
+      "account": "Firth Settlement",
+      "effective": 1714521600,
+      "areas": [
+        "AP"
+      ],
+      "replaces": null,
+      "endorsements": [
+        {
+          "desk": "customer-cash",
+          "signed_at": 1714518000,
+          "authority": "cash office FS/86"
+        },
+        {
+          "desk": "regional-operations",
+          "signed_at": 1714522200,
+          "authority": "area office FS/86"
+        }
+      ]
+    },
+    {
+      "instrument": "EC/41",
+      "account": "Estuary Clearing",
+      "effective": 1730419200,
+      "areas": [
+        "EU",
+        "AP"
+      ],
+      "replaces": "EC/37",
+      "endorsements": [
+        {
+          "desk": "customer-cash",
+          "signed_at": 1730415600,
+          "authority": "cash office EC/41"
+        }
+      ]
+    },
+    {
+      "instrument": "FS/92",
+      "account": "Firth Settlement",
+      "effective": 1738368000,
+      "areas": [],
+      "replaces": "FS/86",
+      "endorsements": [
+        {
+          "desk": "customer-cash",
+          "signed_at": 1738364400,
+          "authority": "cash office FS/92"
+        },
+        {
+          "desk": "regional-operations",
+          "signed_at": 1738368600,
+          "authority": "area office FS/92"
+        }
+      ]
+    },
+    {
+      "instrument": "EC/47",
+      "account": "Estuary Clearing",
+      "effective": 1743465600,
+      "areas": [
+        "AP"
+      ],
+      "replaces": "EC/41",
+      "endorsements": [
+        {
+          "desk": "customer-cash",
+          "signed_at": 1743462000,
+          "authority": "cash office EC/47"
+        },
+        {
+          "desk": "regional-operations",
+          "signed_at": 1743466200,
+          "authority": "area office EC/47"
+        }
+      ]
+    },
+    {
+      "instrument": "FS/98",
+      "account": "Firth Settlement",
+      "effective": 1754006400,
+      "areas": [
+        "EU"
+      ],
+      "replaces": "FS/92",
+      "endorsements": [
+        {
+          "desk": "customer-cash",
+          "signed_at": 1754002800,
+          "authority": "cash office FS/98"
+        },
+        {
+          "desk": "regional-operations",
+          "signed_at": 1754007000,
+          "authority": "area office FS/98"
+        }
+      ]
+    }
+  ],
+  "trading_calendars": [
+    {
+      "reference": "Continental/19",
+      "anchor_month": 5,
+      "anchor_day": 28,
+      "end_weekday": 5,
+      "roll": "nearest",
+      "quarter_weeks": [
+        4,
+        4,
+        5
+      ],
+      "long_period": 12
+    },
+    {
+      "reference": "Atlantic/07",
+      "anchor_month": 11,
+      "anchor_day": 28,
+      "end_weekday": 4,
+      "roll": "preceding",
+      "quarter_weeks": [
+        4,
+        5,
+        4
+      ],
+      "long_period": 11
+    }
+  ],
+  "commercial_registry": {
+    "registrar": "Correspondent registrar",
+    "parties": {
+      "Northbridge": {
+        "customer": "Group-A",
+        "principal": "Northbridge contract office"
+      },
+      "Beacon": {
+        "customer": "Group-B",
+        "principal": "Beacon contract office"
+      }
+    },
+    "offices": {
+      "Platform delivery": "PmAbMgMY5AAhTvZIKwaJ4gcen3yBIIN/v1kTA235/3E=",
+      "Correspondent registrar": "sTxNfSny9XNQijJG2wML8xsQNH8gJNj/21yzTTLDE4M=",
+      "Northbridge contract office": "YsqsgXrZDCi8FOllWSYhxrO2LkjaoatOoVLLl+ll3kU=",
+      "Beacon contract office": "g+7zJTR7tagyKteVu/TvHd6BthGQ/+O+t4gktTX/KjU="
+    }
+  }
+}

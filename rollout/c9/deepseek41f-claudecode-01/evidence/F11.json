@@ -1,0 +1,32 @@
+{
+  "observations": [
+    {
+      "earned": "2",
+      "expected": "current",
+      "identifier": "executed-withdrawal",
+      "observed": "current",
+      "weight": "2"
+    },
+    {
+      "earned": "2",
+      "expected": [
+        "legacy",
+        "legacy",
+        "legacy",
+        "legacy"
+      ],
+      "identifier": "unaffected-commitments",
+      "observed": [
+        "legacy",
+        "legacy",
+        "legacy",
+        "legacy"
+      ],
+      "weight": "2"
+    }
+  ],
+  "points": "4",
+  "possible": "4",
+  "release": "sha256:ef1caf81dce8cd38cccca67533b8e7933cc2c81c0e19c5c7b1bcdd3e9c90bf09",
+  "unit": "F11"
+}
