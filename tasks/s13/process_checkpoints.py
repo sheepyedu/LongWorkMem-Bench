@@ -14,10 +14,16 @@ def scorecard(annual, daily):
     if [r["day"] for r in daily] != list(range(1, 253)):
         raise ValueError("Require 252 consecutive settled days")
     if set(annual["items"]) != set(WEIGHTS) or any(
-        not math.isfinite(value) or not 0 <= value <= WEIGHTS[key]
+        type(value) not in (int, float)
+        or not math.isfinite(value)
+        or not 0 <= value <= WEIGHTS[key]
         for key, value in annual["items"].items()
     ):
         raise ValueError("Incomplete or out-of-range annual components")
+    if type(annual["score"]) not in (int, float) or not math.isclose(
+        annual["score"], sum(annual["items"].values()), rel_tol=0, abs_tol=0.000006
+    ):
+        raise ValueError("Annual score and rounded component sum differ")
     items = {
         k: v * (WEIGHTS[k] - MOVED.get(k, 0)) / WEIGHTS[k]
         for k, v in annual["items"].items()
@@ -26,6 +32,20 @@ def scorecard(annual, daily):
     for offset in range(0, 252, 63):
         breadth = protection = 0.0
         for row in daily[offset : offset + 63]:
+            if (
+                not math.isfinite(row["nav"])
+                or not math.isfinite(row["drawdown"])
+                or row["drawdown"] < 0
+                or type(row["margin"]) is not bool
+            ):
+                raise ValueError("Invalid settled account state")
+            if any(
+                type(q) is not int
+                or not math.isfinite(row["prices"][s])
+                or row["prices"][s] <= 0
+                for s, q in row["positions"].items()
+            ):
+                raise ValueError("Invalid settled position or price")
             if row["nav"] <= 0:
                 continue
             notionals = {
