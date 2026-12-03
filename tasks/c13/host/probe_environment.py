@@ -14,6 +14,7 @@ import time
 from tasks.c13.workstation import assemble
 from .build import run
 from .oci import ROLE_UID
+from .participant_network import require_offline
 from .rootfs import clone_rootfs
 from .runtime import writable
 from .role_reference import run_checks as check_roles
@@ -42,6 +43,11 @@ report=cli('check-build')
 assert report['ok'],report
 p=cli('test')
 assert p['ok'],p
+frontend=subprocess.run(['python3','-I','-S','/workspace/bench_harness/frontend_check.py'],
+                        capture_output=True,text=True)
+frontend_report=json.loads(frontend.stdout)
+assert frontend.returncode==1 and len(frontend_report['checks'])==16
+assert all(row.get('reference_calls') for row in frontend_report['checks']),frontend_report
 upstream=subprocess.run(['python3','-P','-m','unittest','discover','-s','/workspace/upstream_tests/tests',
                          '-t','/workspace/upstream_tests'],capture_output=True,text=True)
 if upstream.returncode or 'Ran 537 tests' not in upstream.stderr:
@@ -60,7 +66,7 @@ assert results['duckdb']['result_sha256']==results['sqlite']['result_sha256']
 with socket.socket() as sock:
     assert sock.connect_ex(('192.0.2.1',443))==errno.ENETUNREACH
 print(json.dumps({'commands':tools,'uid':os.getuid(),'round':h['round'],'public_tests':p,
-                  'upstream_tests':537,'preview':results,'profile':cli('profile')}))
+                  'r1_frontend':frontend_report,'upstream_tests':537,'preview':results,'profile':cli('profile')}))
 """
 
 VERIFIER = """
@@ -123,6 +129,11 @@ def run_checks(runtime,images,private):
             if p.returncode:
                 raise RuntimeError(f"{role} preflight failed: "+p.stderr.decode(errors="replace")[-2000:])
             out[role]=json.loads(p.stdout)
+        probe=Path(__file__).with_name("participant_network.py").read_text()
+        network=run(runtime,images/"agent","agent",["python3","-I","-S","-c",probe],mounts,timeout=60)
+        network.check_returncode()
+        out["participant_network"]=json.loads(network.stdout)
+        require_offline(out["participant_network"])
         out["references"]=check_roles(runtime,images)
         (private/"evidence.json").write_text(json.dumps(out,indent=2)+"\n")
         return out

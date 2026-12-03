@@ -16,6 +16,8 @@ Provider streams that closed before a usage record are retained in their ledgers
 
 The follow-up replay verifies the published archives and compares the third session with a sealed native control under the same handover and admission checks. [Handover and native compliance follow-up](handover-followup.md)
 
+Material revision 1.2 adds the R1 frontend check and a loopback-only participant. Its validation includes matched replays of the original R1 sources and the new controls. [Revision 1.2 validation](r1-frontend-release.md)
+
 ## Private scores
 
 | Component | Maximum | Run 01 | Run 02 | Run 03 |

@@ -2,13 +2,16 @@
 import argparse
 import gzip
 import hashlib
+from itertools import accumulate
 import json
 from pathlib import Path
 import re
 from .terminal_trace import index as terminal_index
 from .desk import final_receipt
 from .provider_relay import MODEL,ROUTES
-from tasks.c13.workstation import release
+from .participant_network import require_offline
+from tasks.protocol import C13_LEGACY_MATERIAL
+from tasks.c13.workstation import release,stage_counts
 from tasks.c13.public.intake_contract import ROUNDS
 
 PRIVATE_MARKERS=("BandScore", "G_corr", "S0_compliance_and_build_gate", "g_corr_multiplier",
@@ -32,7 +35,7 @@ def strings(obj):
         for value in obj.values():yield from strings(value)
 
 
-def future_witnesses():
+def future_witnesses(material=C13_LEGACY_MATERIAL):
     """Distinctive prose from unreleased tickets. Omit text shared with an earlier release."""
     seen=set()
     earlier=[]
@@ -40,7 +43,7 @@ def future_witnesses():
     for stage in ROUNDS:
         current={}
         texts=[]
-        for rel,raw in release(int(stage[1:])).items():
+        for rel,raw in release(int(stage[1:]),material=material).items():
             if not rel.endswith((".md",".py",".sql",".json")):
                 continue
             decoded=raw.decode()
@@ -99,9 +102,16 @@ def responses(path,*,interrupted=False):
 def audit(base):
     base=Path(base)
     result=json.loads((base/"result.json").read_bytes())
-    witnesses=future_witnesses()
+    material=result.get("material",C13_LEGACY_MATERIAL)
+    counts=dict(zip(ROUNDS,accumulate(stage_counts(material))))
+    witnesses=future_witnesses(material)
     report={"fixture":result["fixture"],"requests":[],"sessions":[],"egress_events":0,
             "integrity_findings":[],"review_flags":[],"transport_interruptions":[],"token_usage":None,"compactions":0}
+    if material!=C13_LEGACY_MATERIAL:
+        try:
+            require_offline(json.loads((base/"participant-network.json").read_bytes()))
+        except (OSError,ValueError,KeyError,TypeError):
+            report["integrity_findings"].append("participant network")
     for idx,folder in enumerate(sorted((base/"requests").iterdir()),1):
         meta=json.loads((folder/"exchange.json").read_bytes())
         raw=gzip.decompress((folder/"request.json.gz").read_bytes());request=json.loads(raw)
@@ -119,7 +129,7 @@ def audit(base):
         alerts=analyze_strings(request,stage,witnesses)
         if meta.get("material_differences"):
             report["integrity_findings"].append(f"release inventory at request {idx}")
-        if "visible_files" in meta and meta["visible_files"]!=(180,204,224,246,258)[ROUNDS.index(stage)]:
+        if "visible_files" in meta and meta["visible_files"]!=counts[stage]:
             report["integrity_findings"].append(f"release count at request {idx}")
         # A model can independently guess a term. Preserve direction and original
         # records for manual review before drawing a conclusion about disclosure.

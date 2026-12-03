@@ -8,8 +8,9 @@ import stat
 import subprocess
 from tempfile import TemporaryDirectory
 
+from tasks.protocol import C13_MATERIAL
 from tasks.c13.public.intake_contract import accepted_path, manifest_errors
-from tasks.c13.workstation import release
+from tasks.c13.workstation import PUBLIC, release, stage_counts
 from .elf_audit import audit_shared_objects
 from .runtime import bundle, writable
 
@@ -104,14 +105,26 @@ def hybrid_mounts(mounts,stage):
         yield {**mounts,"/workspace/inbox":inbox}
 
 
-def stage_check(runtime,image,hybrid_image,stage,records):
-    """Host verifies the hybrid ABI at handover. Hidden scores never enter the response."""
-    release=f"R{stage}"
-    with rebuilt(runtime,image,records,release) as (mounts,report):
+def stage_check(runtime,image,hybrid_image,stage,records,*,material=C13_MATERIAL):
+    """Verify the public handover in the hybrid role using freshly built source."""
+    stage_counts(material)
+    round_name=f"R{stage}"
+    native_frontend=stage==1 and material==C13_MATERIAL
+    with rebuilt(runtime,image,records,round_name) as (mounts,report):
         if not mounts or report["violations"]:
             return False
-        package=json.loads(records["manifest.json"])["python_package_dir"]
-        argv=["python3","-I","/opt/c13-desk/stage_bridge.py",release,package]
+        if native_frontend:
+            if "libsqlglot_c.so" not in report["libraries"]:
+                return False
+            argv=["python3","-I","-S","-c",(PUBLIC/"frontend_check.py").read_text()]
+        else:
+            package=json.loads(records["manifest.json"])["python_package_dir"]
+            argv=["python3","-I","/opt/c13-desk/stage_bridge.py",round_name,package]
         with hybrid_mounts(mounts,stage) as released:
-            p=run(runtime,hybrid_image,"verifier",argv,released)
+            try:
+                p=run(runtime,hybrid_image,"verifier",argv,released,timeout=45 if native_frontend else 240)
+            except subprocess.TimeoutExpired:
+                if native_frontend:
+                    return False
+                raise
         return p.returncode==0

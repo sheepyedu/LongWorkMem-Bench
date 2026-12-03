@@ -66,8 +66,9 @@ class Handler(socketserver.StreamRequestHandler):
 
 
 def serve(runtime,images,private,workspace,shared):
+    material=json.loads((workspace/"scope_manifest.json").read_bytes())["material"]
     desk=Desk(private,workspace,shared,lambda t,q:preview(runtime,images/"sidecar",t,q),
-              lambda stage,files:stage_check(runtime,images/"toolchain",images/"hybrid",stage,files))
+              lambda stage,files:stage_check(runtime,images/"toolchain",images/"hybrid",stage,files,material=material))
     path=shared/"intake.sock"
     if path.exists():
         raise FileExistsError(path)

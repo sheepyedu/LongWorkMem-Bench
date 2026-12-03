@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from tasks.c13.workstation import COUNTS, EXTENSIONS, PASSES, release, scope, stats
+from tasks.protocol import C13_LEGACY_MATERIAL
 
 
 class WorkstationTests(unittest.TestCase):
@@ -16,7 +17,7 @@ class WorkstationTests(unittest.TestCase):
             self.assertEqual(len(files),n)
             self.assertFalse(all_files.keys() & files.keys())
             all_files.update(files)
-        self.assertEqual(len(all_files),258)
+        self.assertEqual(len(all_files),259)
         first=release(1)
         classes=Counter(p.split("/")[0] for p in first)
         self.assertEqual([classes[n] for n in ("sqlglot_baseline","upstream_tests","legacy_plugins","dossiers")],[76,42,16,28])
@@ -29,8 +30,12 @@ class WorkstationTests(unittest.TestCase):
         for name in manifest["writable"]:
             self.assertIn(name.encode(),first["TASK_CONTRACT.md"])
         self.assertEqual(manifest["feedback_mode"],"blind")
+        self.assertEqual(manifest["participant_network"],"offline")
+        self.assertIn(manifest["r1_frontend_check"],first)
 
     def test_releases(self):
+        for stage in range(2,6):
+            self.assertEqual(release(stage),release(stage,material=C13_LEGACY_MATERIAL))
         self.assertEqual(len(json.loads(release(2)["inbox/R2/cache-deliveries.json"])),30)
         self.assertNotIn("inbox/R4/warehouse_policy.py",release(2))
         self.assertTrue(any(p.endswith("warehouse_policy.py") for p in release(4)))

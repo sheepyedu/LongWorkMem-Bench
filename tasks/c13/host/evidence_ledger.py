@@ -63,7 +63,8 @@ def build(run,audit_path,review):
     files=[p for p in run.rglob("*") if p.is_file() and (p.name in ("request.json.gz","response.raw.gz",
            "exchange.json","commands.raw.gz","commands.offsets.jsonl","results.raw.gz","results.offsets.jsonl") or
            p.parent==run/"egress" or p.parent==run and p.name in ("result.json","codex.jsonl","agent.log",
-           "intake.sqlite","environment.json","configuration.json","requests.jsonl","agent-oci.json","controller-oci.json"))]
+           "intake.sqlite","environment.json","configuration.json","requests.jsonl","agent-oci.json","controller-oci.json",
+           "participant-network.json","role-seals-before.json","role-seals.json"))]
     with sqlite3.connect((run/"intake.sqlite").resolve().as_uri()+"?mode=ro",uri=True) as cx:
         handoffs=[{"stage":s,"phase":p,"sha256":h,"manifest_valid":bool(v),"files":len(json.loads(inv)),
                   "cache_files":sum(n.endswith(".sgast") for n in json.loads(inv))}
@@ -81,6 +82,7 @@ def build(run,audit_path,review):
             scores[grade.name]={"score":read(grade/"score.json"),"audit":read(grade/"compliance.json"),
                                 "score_sha256":file_hash(grade/"score.json")}
     return {"model":result["model"],"reasoning_effort":result["reasoning_effort"],"codex":result["codex"],
+            **{k:result[k] for k in ("material","interface") if k in result},
             "mode":result["mode"],"feedback_mode":result["feedback_mode"],"elapsed_seconds":result["elapsed_seconds"],
             "exit_code":result["returncode"],"receipt":receipt,"scores":scores,"handoffs":handoffs,"desk_calls":cli,
             "requests":requests,"terminal_processes":commands,"terminal_methods":dict(methods),

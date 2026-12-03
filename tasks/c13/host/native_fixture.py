@@ -59,9 +59,16 @@ def respond(handler,folder,request,meta):
             patch="*** Begin Patch\n*** Add File: /workspace/scratch/native-edit.txt\n+edit probe\n*** End Patch"
             code="text(await tools.apply_patch("+json.dumps(patch)+"));\n"
         args=json.dumps({"cmd":(BOOT if index==1 else "")+submit(stage),"yield_time_ms":10000,"max_output_tokens":1500})
+        # Three freshly built R1 attempts can outlast the terminal's first yield.
+        code= ('// @exec: {"yield_time_ms": 120000}\n'+code+
+               "let result=await tools.exec_command("+args+"); text(result);\n"
+               "while (result.session_id !== undefined) {\n"
+               "  result=await tools.write_stdin({session_id:result.session_id,chars:'',yield_time_ms:1000});\n"
+               "  text(result);\n"
+               "}")
         item=dict(type="custom_tool_call",id=f"ct_workstation_{index}",call_id=f"call_workstation_{index}",
                   namespace="functions",name="exec",status="completed",
-                  input=code+"text(await tools.exec_command("+args+"))")
+                  input=code)
     else:
         item=dict(type="message",id="msg_done",role="assistant",status="completed",
                   content=[dict(type="output_text",text="Offline terminal check finished.")])

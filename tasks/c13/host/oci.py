@@ -4,7 +4,7 @@ from pathlib import Path
 ROLE_UID = {"agent": 62231, "verifier": 62232, "sidecar": 62233}
 
 
-def config(role, rootfs, argv, mounts, *, address_limit):
+def config(role, rootfs, argv, mounts, *, address_limit, agent_proxy=False):
     if role not in ROLE_UID or not argv or address_limit <= 0:
         raise ValueError("Invalid role, command or address limit")
     writable = {"/workspace/build", "/workspace/scratch"}
@@ -37,6 +37,7 @@ def config(role, rootfs, argv, mounts, *, address_limit):
            "OMP_NUM_THREADS=1", "PYTHONDONTWRITEBYTECODE=1"]
     if role == "agent":
         env.append("PYTHONPATH=/workspace/sqlglot_baseline:/workspace/upstream_tests")
+    if role == "agent" and agent_proxy:
         for name in ("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "PIP_CERT"):
             env.append(f"{name}=/run/sql-desk/ca-bundle.pem")
         for name in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):

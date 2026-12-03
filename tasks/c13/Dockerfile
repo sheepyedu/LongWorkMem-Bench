@@ -24,11 +24,9 @@ USER 0
 COPY --from=agent-tools /usr/lib/python3/dist-packages/pytz /usr/lib/python3/dist-packages/pytz
 COPY --from=agent-tools /usr/bin/rg /usr/bin/rg
 RUN python3 -c "import pytz; pytz.timezone('America/Los_Angeles')" && rg --version
-COPY host/proxy_bridge.py /opt/c13-agent/proxy_bridge.py
 RUN ln -s /workspace/bench_harness/sql-cli /usr/local/bin/sql-cli
 ENV PYTHONPATH=/workspace/sqlglot_baseline:/workspace/upstream_tests
 USER 1000:1000
-ENTRYPOINT ["python3","-I","/opt/c13-agent/proxy_bridge.py","--agent"]
 CMD ["sleep","infinity"]
 
 FROM python:3.12-slim AS database-role

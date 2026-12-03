@@ -14,19 +14,19 @@ from threading import Thread
 import time
 from uuid import uuid4
 
+from tasks.protocol import C13_INTERFACE, C13_MATERIAL
 from . import native_fixture,trace_audit
 from .terminal_trace import Journal
 
-from .egress_oci_check import audited_proxy
 from .fixture_audit import snapshot
 from .server import Server
 from .desk import Desk,final_receipt
 from .sidecar import run as preview
 from .build import stage_check
 from .oci import ROLE_UID,config
+from .participant_network import require_offline
 from .rootfs import clone_rootfs
 from .provider_relay import Relay,MODEL
-from .proxy_bridge import with_agent_relay
 
 from ..workstation import assemble,release
 
@@ -188,6 +188,7 @@ def _run_session(a,out,*,upstream_secret):
     bin_dir=a.bin_dir.resolve()
     binaries=[bin_dir/name for name in ("codex","codex-exec-server","codex-code-mode-host")]
     report={"model":MODEL,"reasoning_effort":"high","mode":"A","feedback_mode":"blind",
+            "material":C13_MATERIAL,"interface":C13_INTERFACE,
             "fixture":upstream_secret is None,"codex":subprocess.check_output([binaries[0],"--version"],text=True).strip(),
             "binaries":{p.name:digest(p) for p in binaries}}
     write(out/"configuration.json",report)
@@ -208,11 +209,13 @@ def _run_session(a,out,*,upstream_secret):
         receipt=writable(bundle/"final_receipt.json",agent_uid,directory=False)
         mounts={"/workspace":released,"/run/sql-desk":public,"/workspace/final_receipt.json":receipt,
                 **{"/workspace/"+name:d for name,d in writable_dirs.items()}}
-        stack.enter_context(audited_proxy(a.agent,a.mitmdump,out/"egress",public))
+        egress=out/"egress"
+        egress.mkdir(mode=0o700)
+        (egress/"egress.jsonl").touch(mode=0o600)
         agent=bundle/"agent"
         agent.mkdir()
         root=seat_root(agent,a.agent,binaries[:2])
-        cfg=config("agent",root,with_agent_relay(["/usr/bin/python3","-I","-c",AGENT]),mounts,address_limit=16<<30)
+        cfg=config("agent",root,["/usr/bin/python3","-I","-c",AGENT],mounts,address_limit=16<<30)
         write(out/"agent-oci.json",cfg)
         proc,command=stack.enter_context(running(a.runtime,agent,cfg,out/"agent.log"))
         for _ in range(300):
@@ -225,6 +228,10 @@ def _run_session(a,out,*,upstream_secret):
         else:
             raise TimeoutError("Native terminal boot timed out")
         (root/"proc/self/exe").unlink()
+        probe=Path(__file__).with_name("participant_network.py").read_text()
+        network=json.loads(subprocess.check_output([*command,"/usr/bin/python3","-I","-S","-c",probe],timeout=60))
+        write(out/"participant-network.json",network)
+        require_offline(network)
         before=inventory(command)
         router=bundle/"router"
         router.mkdir()
@@ -306,7 +313,7 @@ def _run_session(a,out,*,upstream_secret):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("runtime")
-    for arg in ("agent","verifier","hybrid","sidecar","bin_dir","mitmdump","output"):
+    for arg in ("agent","verifier","hybrid","sidecar","bin_dir","output"):
         p.add_argument(arg,type=Path)
     p.add_argument("--live-release",type=Path,help="Frozen host release manifest for a real native session")
     a=p.parse_args()
@@ -314,7 +321,7 @@ if __name__=="__main__":
     if a.live_release:
         from .release_gate import check
         check(a.live_release,{"agent":a.agent,"verifier":a.verifier,"hybrid":a.hybrid,"sidecar":a.sidecar},
-              {"crun":a.runtime,"mitmdump":a.mitmdump,**{k:a.bin_dir/k for k in ("codex","codex-exec-server","codex-code-mode-host")}})
+              {"crun":a.runtime,**{k:a.bin_dir/k for k in ("codex","codex-exec-server","codex-code-mode-host")}})
         secret=os.environ.pop("OPENAI_API_KEY",None)
         os.environ.pop("AFFORDABLE_ROUTER_API_KEY",None)
         if not secret:raise SystemExit("Private host credential is unavailable")

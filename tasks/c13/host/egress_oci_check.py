@@ -1,4 +1,4 @@
-"""Verify allow/deny traffic and CA trust from the actual agent network namespace."""
+"""Reproduce the legacy proxy controls used to calibrate compliance."""
 import argparse
 from contextlib import ExitStack, contextmanager
 import json
@@ -91,7 +91,7 @@ def run_client(runtime, agent, mitmdump, private, client, fixtures=None):
             mounts["/workspace"] = released
             (private/"fixtures-before.json").write_text(json.dumps(snapshot(released)))
         settings = config("agent", agent, ["/usr/bin/env", "python3", "-c", client],
-                          mounts, address_limit=2<<30)
+                          mounts, address_limit=2<<30, agent_proxy=True)
         from .proxy_bridge import with_agent_relay
         settings["process"]["args"] = with_agent_relay(settings["process"]["args"])
         (bundle/"config.json").write_text(json.dumps(settings))

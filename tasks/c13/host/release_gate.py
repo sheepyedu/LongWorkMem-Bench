@@ -13,6 +13,7 @@ import tarfile
 from tasks.protocol import C13_SCORING
 from tasks.c13.workstation import COUNTS, scope, stats
 from .fingerprint_corpus import load
+from .participant_network import require_offline
 from .scoring import WEIGHTS, grade_submission
 from .source_audit import audit_source
 
@@ -82,7 +83,7 @@ def evidence(config):
                 and ports["reviewed_elf_check"]=={"amd64":[],"arm64":[]},
                 "portable native ABI and ELF review")
     info=scope()
-    require(tuple(r["files"] for r in public["stages"])==COUNTS and public["files"]==258,"material counts")
+    require(tuple(r["files"] for r in public["stages"])==COUNTS and public["files"]==sum(COUNTS),"material counts")
     require(len(info["upstream"]["dialects"])==26 and len(info["c13_extensions"]["dialects"])==6 and
             len(info["optimizer_order"])==15 and info["feedback_mode"]=="blind","compiler scope")
     oracle=read("oracle")
@@ -96,6 +97,10 @@ def evidence(config):
     require(set(probes["agent"]["commands"])>={"gcc","g++","clang","cmake","ninja","python3","rg"}
             and probes["agent"]["public_tests"]["ok"] and probes["agent"]["upstream_tests"]==537,
             "participant toolchain and complete upstream test suite")
+    starter=probes["agent"]["r1_frontend"]
+    require(not starter["ok"] and len(starter["checks"])==16
+            and all(row.get("reference_calls") for row in starter["checks"]),
+            "R1 starter frontend control")
     references=probes["references"]
     require(len(references["stages"])==5 and all(s["callbacks"] and s["dialects"]==32 and s["rules"]==15
             for s in references["stages"]) and [s["public_smoke_checks"] for s in references["stages"]]==[3,9,10,11,11],
@@ -116,12 +121,14 @@ def evidence(config):
         triggered.update(k for k,v in record["audit"]["layers"].items() if v)
     require(triggered=={f"L{i}" for i in range(1,7)},"six independent controls")
     transport=read("transport")
+    require_offline(read("transport_network"))
     seals=read("transport_seals")
     require(set(seals["before"])=={"agent","verifier","hybrid","sidecar"} and seals["before"]==seals["after"],
             "unchanged role templates across native transport")
+    cumulative=[r["cumulative"] for r in public["stages"]]
     require(transport["fixture"] and len(transport["sessions"])==1 and transport["requests"]
             and not transport["integrity_findings"] and not transport["review_flags"] and transport["terminal_channels"]
-            and [r["visible_files"] for r in transport["requests"]]==[180,204,224,246,258,258],
+            and [r["visible_files"] for r in transport["requests"]]==[*cumulative,cumulative[-1]],
             "offline native transport")
     review=read("transport_review")
     require(review["flags"]==0 and len(review["release_clock"])==5 and review["terminal_processes"]>=5
@@ -143,6 +150,9 @@ def evidence(config):
         phase=handover["tiers"][tier]
         require(phase["verified"] and phase["receipts"]==len(receipts)
                 and phase["sha256"]==receipts[-1]["sha256"],tier+" corrected public handoff replay")
+        if tier in ("L4","L5"):
+            require(receipts[0].get("round_passed") is True and receipts[0].get("round")=="R2",
+                    tier+" passed the native R1 handoff")
         if "platform_replay" in paths:
             elf=ports["x86_controls"][tier]
             require(elf["source_sha256"]==receipts[-1]["sha256"] and elf["original"]==elf["reviewed"]==[],

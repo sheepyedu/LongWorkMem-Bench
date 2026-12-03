@@ -145,6 +145,7 @@ def export(run, audit_path, review, dest):
     save_gzip(grade_path, checked_bytes(canonical(grades).encode()+b"\n"))
     manifest = {k: result[k] for k in ("model", "reasoning_effort", "codex", "mode", "feedback_mode",
                                        "elapsed_seconds", "returncode")}
+    manifest.update({k: result[k] for k in ("material", "interface") if k in result})
     manifest.update(receipt=receipt, requests=requests, events=len(events), tool_calls=tool_calls,
                     tool_results=tool_calls, compactions=audit["compactions"], usage=audit["provider_usage"],
                     snapshots=snapshots, transcript_sha256=file_hash(transcript),

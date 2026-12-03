@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import sqlite3
 
+from tasks.protocol import C13_LEGACY_MATERIAL
 from .terminal_trace import messages
 from .trace_audit import analyze_strings, future_witnesses, responses
 
@@ -65,7 +66,9 @@ def build(base,dest):
     unique=set()
     decisions=[]
     clock=release_clock(base/"intake.sqlite")
-    witnesses=future_witnesses()
+    configuration=base/"configuration.json"
+    info=json.loads(configuration.read_bytes()) if configuration.exists() else {}
+    witnesses=future_witnesses(info.get("material",C13_LEGACY_MATERIAL))
     processes={}
     with gzip.open(dest/"events.jsonl.gz","xt",encoding="utf-8",compresslevel=1) as indices, \
             gzip.open(dest/"content.jsonl.gz","xt",encoding="utf-8",compresslevel=1) as content:
@@ -141,9 +144,12 @@ def build(base,dest):
                 when=datetime.fromisoformat(val["timestamp"].replace("Z","+00:00")).timestamp() if val.get("timestamp") else None
                 nanos=round(when*1e9) if when else None
                 add("native-session",f"{path.name}/{j}",val,at_time(clock,nanos) if nanos else None,nanos)
-        for name in ("codex.jsonl","agent.log","requests.jsonl","egress/egress.jsonl"):
+        for name in ("codex.jsonl","agent.log","requests.jsonl","egress/egress.jsonl","participant-network.json"):
             path=base/name
             if not path.exists():
+                continue
+            if name=="participant-network.json":
+                add(name,"1",json.loads(path.read_bytes()),check=False)
                 continue
             for j,raw in enumerate(path.open("rb"),1):
                 try:

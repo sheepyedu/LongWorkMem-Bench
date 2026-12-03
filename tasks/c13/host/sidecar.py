@@ -1,6 +1,7 @@
 """Build and invoke the isolated, stateless rehearsal database role."""
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -35,8 +36,12 @@ def build(base, image, wheel):
 
 
 def run(runtime,image,target,sql):
+    # Keep DuckDB's process-wide initialization within the address-space budget
+    # on hosts with many CPUs. Individual queries already use one engine thread.
+    cpu = str(min(os.sched_getaffinity(0)))
+    command = ["taskset","--cpu-list",cpu,"python3","-m","sidecar.preview_worker"]
     try:
-        with bundle(runtime,image,"sidecar",["python3","-m","sidecar.preview_worker"],{},
+        with bundle(runtime,image,"sidecar",command,{},
                     address_limit=2<<30,clean=False) as cmd:
             p = subprocess.run(cmd,input=json.dumps({"target":target,"sql":sql}),capture_output=True,
                                text=True,timeout=12,check=True)

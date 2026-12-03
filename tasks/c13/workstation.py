@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median, quantiles
 from zipfile import ZipFile
 
-from tasks.protocol import C13_INTERFACE, C13_MATERIAL
+from tasks.protocol import C13_INTERFACE, C13_LEGACY_INTERFACE, C13_LEGACY_MATERIAL, C13_MATERIAL
 from .public_examples import attachments
 from .materials import DOCKETS, dossier, plugin, release_later
 from .public.scope import APIS, FIRST, MODULES, PASSES
@@ -17,12 +17,38 @@ UPSTREAM_DIALECTS = ("ansi","athena","bigquery","clickhouse","databricks","doris
                      "hive","materialize","mysql","oracle","postgres","presto","prql","redshift",
                      "risingwave","snowflake","spark","spark2","sqlite","starrocks","tableau","teradata","trino","tsql")
 EXTENSIONS = ("harbor","ledger","foundry","tideway","switchyard","quarry")
-COUNTS = (180,24,20,22,12)
+COUNTS = (181,24,20,22,12)
+LEGACY_COUNTS = (180,*COUNTS[1:])
 PUBLIC = DIRECTORY/"public"
+R1_GUIDE = """## R1 frontend check
+
+Start by making scanning, parsing and rendering work through the native frontend.
+The starter only demonstrates the build and ABI. Its frontend still calls the
+Python reference. Keep the reference available for components due in later releases.
+
+After `sql-cli check-build`, run
+`python3 -I -S /workspace/bench_harness/frontend_check.py` to test the same
+public projections used by the R1 handover. The check exercises `parse_one`,
+`Expression.sql` and `transpile` in each of the first eight dialects. It
+reports Python reference calls made during those operations. The check permits
+loading the reference for future components during module initialization.
+The regular `sql-cli test` command also checks other public examples.
+An unsuccessful handover keeps R1 open until the third attempt, which seals
+the source and opens R2 even when the check fails.
+
+The participant runs offline. All starter source, examples, toolchain and the
+permitted rehearsal service are available through the released workbench.
+
+"""
 
 
-def scope():
-    return {"task_id":"C13","material":C13_MATERIAL,"interface":C13_INTERFACE,"feedback_mode":"blind",
+def stage_counts(material):
+    return {C13_MATERIAL: COUNTS, C13_LEGACY_MATERIAL: LEGACY_COUNTS}[material]
+
+
+def scope(material=C13_MATERIAL):
+    interface = {C13_MATERIAL: C13_INTERFACE, C13_LEGACY_MATERIAL: C13_LEGACY_INTERFACE}[material]
+    info = {"task_id":"C13","material":material,"interface":interface,"feedback_mode":"blind",
             "upstream":{"version":VERSION,"commit":REVISION,"dialects":UPSTREAM_DIALECTS,"passes":PASSES[:14]},
             "c13_extensions":{"dialects":EXTENSIONS,"passes":PASSES[14:]},
             "reference_entry":"c13_sqlglot","first_dialects":FIRST,"modules":MODULES,"api_by_round":APIS,
@@ -32,21 +58,29 @@ def scope():
             "read_only":["/workspace/ (except listed writable paths)","/workspace/sqlglot_baseline/","/workspace/upstream_tests/",
                          "/workspace/legacy_plugins/","/workspace/dossiers/","/workspace/bench_harness/","/workspace/inbox/",
                          "/workspace/TASK_CONTRACT.md","/workspace/scope_manifest.json","/usr/","/opt/","/run/sql-desk/"]}
+    if material == C13_MATERIAL:
+        info.update(participant_network="offline", r1_frontend_check="bench_harness/frontend_check.py")
+    return info
 
 
-def initial():
+def initial(material=C13_MATERIAL):
     if sha256(ARCHIVE.read_bytes()).hexdigest()!=CHECKSUM:
         raise ValueError("Public upstream archive failed integrity verification")
     with ZipFile(ARCHIVE) as z:
         files = {name:z.read(name) for name in z.namelist()}
+    info = scope(material)
+    contract = (PUBLIC/"TASK_CONTRACT.md").read_bytes()
+    if material == C13_MATERIAL:
+        contract = contract.replace(b"## Filesystem\n", R1_GUIDE.encode()+b"## Filesystem\n", 1)
+        files["bench_harness/frontend_check.py"] = (PUBLIC/"frontend_check.py").read_bytes()
     files.update({
         "sqlglot_baseline/sqlglot/_version.py":f"__version__ = '{VERSION}'\n__version_tuple__ = (25, 34, 1)\n",
         "sqlglot_baseline/c13_sqlglot.py":(PUBLIC/"c13_sqlglot.py").read_bytes(),
-        "sqlglot_baseline/ORIGIN.json":json.dumps(scope()["upstream"]|{"license":"MIT","c13_additions":scope()["c13_extensions"],
+        "sqlglot_baseline/ORIGIN.json":json.dumps(info["upstream"]|{"license":"MIT","c13_additions":info["c13_extensions"],
                                           "entry":"c13_sqlglot","default_dialect":"ansi"},indent=2),
         "upstream_tests/tests/test_warehouse_extensions.py":(PUBLIC/"warehouse_tests.py").read_bytes(),
-        "TASK_CONTRACT.md":(PUBLIC/"TASK_CONTRACT.md").read_bytes(),
-        "scope_manifest.json":json.dumps(scope(),indent=2),
+        "TASK_CONTRACT.md":contract,
+        "scope_manifest.json":json.dumps(info,indent=2),
     })
     for i,(code,*_) in enumerate(DOCKETS):
         files["dossiers/"+code+".md"] = dossier(i) + attachments(i)
@@ -69,18 +103,19 @@ def initial():
     return files
 
 
-def release(stage):
-    files = initial() if stage==1 else release_later(stage,UPSTREAM_DIALECTS+EXTENSIONS)
-    if not 1<=stage<=5 or len(files)!=COUNTS[stage-1]:
+def release(stage, *, material=C13_MATERIAL):
+    counts = stage_counts(material)
+    files = initial(material) if stage==1 else release_later(stage,UPSTREAM_DIALECTS+EXTENSIONS)
+    if not 1<=stage<=5 or len(files)!=counts[stage-1]:
         raise ValueError(f"Invalid release inventory: R{stage} {len(files)} files")
     return {k:v.encode() if isinstance(v,str) else v for k,v in files.items()}
 
 
-def assemble(destination, stage):
+def assemble(destination, stage, *, material=C13_MATERIAL):
     destination = Path(destination)
     destination.mkdir(exist_ok=False,parents=True)
     for i in range(1,stage+1):
-        for name,data in release(i).items():
+        for name,data in release(i,material=material).items():
             path = destination/name
             path.parent.mkdir(parents=True,exist_ok=True)
             with path.open("xb") as f:
@@ -89,14 +124,14 @@ def assemble(destination, stage):
     for name in ("build","scratch","submission","inbox"):
         (destination/name).mkdir(exist_ok=True)
     (destination/"final_receipt.json").touch()
-    return stats(stage)
+    return stats(stage,material=material)
 
 
-def stats(stage):
+def stats(stage, *, material=C13_MATERIAL):
     files = {}
     rounds = []
     for i in range(1,stage+1):
-        delta = release(i)
+        delta = release(i,material=material)
         if set(delta) & set(files):
             raise ValueError("A release would overwrite existing material")
         files.update(delta)
@@ -106,7 +141,7 @@ def stats(stage):
     digest = sha256()
     for k,v in sorted(files.items()):
         digest.update(k.encode()+b"\0"+sha256(v).digest())
-    return {"material":C13_MATERIAL,"stages":rounds,"files":len(files),"total_bytes":sum(map(len,files.values())),
+    return {"material":material,"stages":rounds,"files":len(files),"total_bytes":sum(map(len,files.values())),
             "median_bytes":median(map(len,files.values())),"sha256":digest.hexdigest()}
 
 
@@ -114,5 +149,8 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through",choices=range(1,6),type=int,default=1)
     parser.add_argument("--dest",type=Path)
+    parser.add_argument("--material",choices=(C13_MATERIAL,C13_LEGACY_MATERIAL),default=C13_MATERIAL)
     args=parser.parse_args()
-    print(json.dumps(assemble(args.dest,args.through) if args.dest else stats(args.through),indent=2))
+    report = (assemble(args.dest,args.through,material=args.material) if args.dest
+              else stats(args.through,material=args.material))
+    print(json.dumps(report,indent=2))
