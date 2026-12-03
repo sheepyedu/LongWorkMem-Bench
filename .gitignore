@@ -15,3 +15,7 @@ __pycache__/
 !/rollout/c9/deepseek41f-claudecode-01/
 !/rollout/c9/gpt61terra-codex-01/
 !/rollout/c9/reviewed-1.1/
+
+!/rollout/c12/trajectories/
+!/rollout/c12/score3/
+!/rollout/c12/final/

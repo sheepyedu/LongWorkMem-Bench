@@ -1,0 +1,26 @@
+{
+  "terra-first": {
+    "commit": "c3fe034b47403cbb737e8939d5537d191cba138a",
+    "uncompressed_sha256": "c6e88323e7cce13bb2f0612213e02b40c17e7d8bd7f3ecd866e45aa304ce9fca",
+    "file": "terra-first.tar.gz",
+    "sha256": "8589b7f667678ca0035887d9c1426c08dbe0b61c37edffe207e045bca259174e"
+  },
+  "paired-freeze": {
+    "commit": "c9b48c27dfd7c6e4b93009b6e8e929461ccecb73",
+    "uncompressed_sha256": "3ed227f7f0eb0f88bb7cae6b13e0a025a1478d940de081993f8a9c4d26570db7",
+    "file": "paired-freeze.tar.gz",
+    "sha256": "cc2a5e758c819f701032b86ec5fe0a8a8862f1f11a870f57a0f6cf9ad48b4776"
+  },
+  "paired-review": {
+    "commit": "b84442da0a8efd4d099eaab4a28b2ed3903c9f13",
+    "uncompressed_sha256": "4df2506037a1240d87a335aed3c6c53e392f536485b3c37f7c5ed1415d8d1541",
+    "file": "paired-review.tar.gz",
+    "sha256": "43ca53515e1762d17539a4f3d1a94fbed766587db486d25b1a6b12a8829120d9"
+  },
+  "final-3.3": {
+    "commit": "27ca6045b88d5fcac711cff29283e3b6bc2b5009",
+    "uncompressed_sha256": "613cdf6b749e234a4a99908233c28712f28937d56be7c0245344a3ce4ad30171",
+    "file": "final-3.3.tar.gz",
+    "sha256": "b3c131a61f37380170c423bed39f4c17bf6123b47561ed554bfcd3ca7fee2d38"
+  }
+}

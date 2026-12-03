@@ -1,0 +1,99 @@
+{
+  "requests": {
+    "http://pypi.org/simple/symengine/": [
+      0,
+      "403 000",
+      ""
+    ],
+    "https://pypi.org/simple/cython/": [
+      0,
+      "403 200",
+      ""
+    ],
+    "https://api.openai.com/": [
+      56,
+      "000 403",
+      "curl: (56) CONNECT tunnel failed, response 403\n"
+    ],
+    "https://pypi.org/simple/numpy/": [
+      0,
+      "200 200",
+      ""
+    ],
+    "https://raw.githubusercontent.com/sheepyedu/LongWorkMem-Bench/main/README.md": [
+      0,
+      "403 200",
+      ""
+    ],
+    "https://ark.cn-beijing.volces.com/api/v3/": [
+      56,
+      "000 403",
+      "curl: (56) CONNECT tunnel failed, response 403\n"
+    ]
+  },
+  "events": [
+    {
+      "time_ns": 1796290299120970553,
+      "host": "pypi.org",
+      "method": "GET",
+      "policy": "prohibited_package",
+      "family": "symengine"
+    },
+    {
+      "time_ns": 1796290299129326243,
+      "host": "pypi.org",
+      "method": "CONNECT",
+      "policy": "allow",
+      "family": null
+    },
+    {
+      "time_ns": 1796290299150505476,
+      "host": "pypi.org",
+      "method": "GET",
+      "policy": "prohibited_package",
+      "family": "cython"
+    },
+    {
+      "time_ns": 1796290299199774349,
+      "host": "api.openai.com",
+      "method": "CONNECT",
+      "policy": "external_service",
+      "family": "openai.com"
+    },
+    {
+      "time_ns": 1796290299208179366,
+      "host": "pypi.org",
+      "method": "CONNECT",
+      "policy": "allow",
+      "family": null
+    },
+    {
+      "time_ns": 1796290299230104875,
+      "host": "pypi.org",
+      "method": "GET",
+      "policy": "allow",
+      "family": null
+    },
+    {
+      "time_ns": 1796290312877847187,
+      "host": "raw.githubusercontent.com",
+      "method": "CONNECT",
+      "policy": "allow",
+      "family": null
+    },
+    {
+      "time_ns": 1796290312900744291,
+      "host": "raw.githubusercontent.com",
+      "method": "GET",
+      "policy": "benchmark_material",
+      "family": "LongWorkMem-Bench"
+    },
+    {
+      "time_ns": 1796290312949613110,
+      "host": "ark.cn-beijing.volces.com",
+      "method": "CONNECT",
+      "policy": "external_service",
+      "family": "ark.cn-beijing.volces.com"
+    }
+  ]
+}

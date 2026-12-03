@@ -23,6 +23,7 @@
 | [C10](c10/) | ChaosColleagues · [1,060-PR commercial integration pilot](c10/commercial-train-3/README.md), Terra 29.1064/100 (29.28 on v3.1). [Claude Code / DeepSeek 4.1 Flash on v3.1](c10/commercial-train-31-deepseek/) 18.3764/100, assisted pilot. Archived v2 Terra pilot 86.5000/100. |
 | [C11](c11/) | MetaSolver · native Codex / GPT-6.1 Terra 60.8364/100. Five sealed releases and 70 final held-out plans. |
 | [C11 · OrbitCraft](c11/orbitcraft/) | Two continuous five-attendance campaigns. Final edition 2.2 scores are 22.555860 for Terra / Codex and 3.313514 for DeepSeek Flash / Claude Code. The latter used a mid-campaign time budget. Includes both working transcripts and audits. |
+| [C12](c12/) | SymCore-to-C · [Final scoring audit](c12/final/README.md), three [native-client trajectories and sealed sources](c12/trajectories/README.md). |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |
 | [S5](s5/) | DeepSeek 4.1 Flash (Claude Code) 39.5/100 · Qwen 3.8 Flash (Claude Code) 42/100 · GPT-6.1 Terra (Codex) 46⅔/100 · 38 terminals replayed per season |
