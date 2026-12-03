@@ -43,9 +43,10 @@ def seat_output(work, name, destination):
             os.close(fd)
     except OSError:
         return False
+    if not stat.S_ISREG(os.fstat(source).st_mode):
+        os.close(source)
+        return False
     with os.fdopen(source, "rb") as f:
-        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
-            return False
         with destination.open("xb") as out:
             shutil.copyfileobj(f, out)
     return True

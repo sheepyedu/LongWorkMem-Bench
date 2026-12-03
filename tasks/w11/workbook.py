@@ -3,6 +3,9 @@
 from dataclasses import astuple
 from pathlib import Path
 import subprocess
+import re
+from decimal import Decimal, InvalidOperation
+from .outcomes import equivalent
 from tempfile import TemporaryDirectory
 
 from openpyxl import Workbook, load_workbook
@@ -138,6 +141,34 @@ def safe_book(path):
     return book
 
 
+def correct_cell(cell, column, expected):
+    """Compare a recalculated output in its business unit."""
+    value = cell.value if cell is not None else None
+    target = expected[column]
+    if column == 3:
+        return equivalent(value, target) or equivalent(value, f"{expected[2]}/{target}")
+    if column not in (5, 6):
+        return equivalent(value, target)
+    if isinstance(value, bool) or value is None:
+        return False
+    text = str(value).strip()
+    if column == 5 and isinstance(value, str) and text.endswith("%"):
+        text = text[:-1].strip()
+    try:
+        numeric = Decimal(text)
+    except InvalidOperation:
+        return False
+    if not numeric.is_finite():
+        return False
+    if column == 5 and not isinstance(value, str):
+        # An Excel percentage is a fraction with a scaling format. Ignore
+        # literal percent characters displayed by quotes or an escape.
+        fmt = re.sub(r'"[^"]*"|\\.', "", cell.number_format or "")
+        if "%" in fmt.split(";")[0]:
+            return numeric == Decimal(target).scaleb(-2)
+    return numeric == target
+
+
 def recalculate(path, runtime, images, state):
     """Invalid submissions lose the affected cells. OCI or Calc failures stay technical."""
     from zipfile import BadZipFile
@@ -210,15 +241,13 @@ def recalculate(path, runtime, images, state):
                 out / name, read_only=True, data_only=True, keep_links=False
             )
             cells = next(
-                readback["Router"].iter_rows(
-                    min_row=5, max_row=5, max_col=8, values_only=True
-                ),
+                readback["Router"].iter_rows(min_row=5, max_row=5, max_col=8),
                 (None,) * 8,
             )
             results.append(
                 [
-                    str(a).strip().casefold() == str(b).casefold()
-                    for a, b in zip(cells, expected)
+                    correct_cell(cell, column, expected)
+                    for column, cell in enumerate(cells)
                 ]
             )
             readback.close()

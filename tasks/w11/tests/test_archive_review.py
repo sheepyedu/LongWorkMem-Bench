@@ -84,6 +84,31 @@ class ArchiveReview(unittest.TestCase):
                 workbook.recalculate(path, None, None, None), [[False] * 8] * 16
             )
 
+    def test_percentage_units_and_qualified_bank_account(self):
+        cell = Workbook().active["A1"]
+        expected = next(workbook.scenarios())[1]
+        cell.value = expected[5] / 100
+        cell.number_format = "0.0%"
+        self.assertTrue(workbook.correct_cell(cell, 5, expected))
+        cell.number_format = '0.0"%"'
+        self.assertFalse(workbook.correct_cell(cell, 5, expected))
+        cell.value = str(expected[5]) + "%"
+        self.assertTrue(workbook.correct_cell(cell, 5, expected))
+        cell.value = expected[2] + "/" + expected[3]
+        self.assertTrue(workbook.correct_cell(cell, 3, expected))
+        cell.value = "unrelated/" + expected[3]
+        self.assertFalse(workbook.correct_cell(cell, 3, expected))
+
+    def test_non_file_handover_leaves_sibling_artifact_readable(self):
+        from tasks.w11.flow import seat_output
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "out/cutover_router.xlsx").mkdir(parents=True)
+            (root / "out/identity_audit.json").write_text("{}")
+            self.assertFalse(seat_output(root, "cutover_router.xlsx", root / "book"))
+            self.assertTrue(seat_output(root, "identity_audit.json", root / "audit"))
+
     def test_slip_on_second_instrument_only_and_no_imaginary_prior(self):
         t = next(
             t

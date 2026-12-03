@@ -38,7 +38,7 @@ BRIEFS = (
     "Decide the three proposed procedures and four colleague referrals. Post the live cases and preserve unaffected mandates.",
     "Implement the second vesting, recover disputed items and complete the current settlement and service docket.",
     "Respond to the four proposed audit adjustments, identify the supporting documents and finish the current cases.",
-    "Reconcile all historical instruments and final determinations. Deliver both handovers as specified in DESK.txt.",
+    "Reconcile the original instruments, filing acknowledgements and posted adjustments. Deliver both handovers as specified in DESK.txt. On Router row 5 enter the canonical SKU, service obligor, bank owner, account, taxpayer, levy, term in months and source. The levy may use percentage points or a formatted Excel percentage.",
 )
 
 
