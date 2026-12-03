@@ -1,0 +1,11 @@
+**
+!public/
+!public/c13_sqlglot.py
+!host/
+!host/database.py
+!host/db_service.py
+!host/preview_worker.py
+!host/proxy_addon.py
+!host/egress_policy.py
+!host/proxy_bridge.py
+!host/compose_proxy.py

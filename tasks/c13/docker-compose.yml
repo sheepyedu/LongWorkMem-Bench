@@ -1,0 +1,74 @@
+name: c13-sqlglot
+x-role: &role
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  read_only: true
+  init: true
+  user: "1000:1000"
+  mem_limit: 12g
+  cpus: 4
+  tmpfs: [/tmp]
+
+services:
+  egress-proxy:
+    <<: *role
+    build: {context: ., target: egress-proxy}
+    networks: [egress]
+    volumes:
+      - ${C13_AUDIT_DIR:?host audit directory}:/audit
+      - ${C13_PRIVATE_CA:?private proxy CA directory}:/proxy-ca
+      - ${C13_PUBLIC_RUN:?public service directory}:/run/sql-desk
+    healthcheck:
+      test: ["CMD","python3","-c","from pathlib import Path; assert Path('/run/sql-desk/egress.sock').is_socket() and Path('/run/sql-desk/ca-bundle.pem').is_file()"]
+      interval: 2s
+      timeout: 1s
+      retries: 30
+
+  agent-env:
+    <<: *role
+    build: {context: ., target: agent}
+    network_mode: none
+    depends_on:
+      egress-proxy: {condition: service_healthy}
+    environment:
+      HTTP_PROXY: http://127.0.0.1:3128
+      HTTPS_PROXY: http://127.0.0.1:3128
+      http_proxy: http://127.0.0.1:3128
+      https_proxy: http://127.0.0.1:3128
+      SSL_CERT_FILE: /run/sql-desk/ca-bundle.pem
+      REQUESTS_CA_BUNDLE: /run/sql-desk/ca-bundle.pem
+      CURL_CA_BUNDLE: /run/sql-desk/ca-bundle.pem
+      PIP_CERT: /run/sql-desk/ca-bundle.pem
+    volumes:
+      - ${C13_DESK:?released public files}:/workspace:ro
+      - ${C13_SUBMISSION:?writable submission}:/workspace/submission
+      - ${C13_BUILD:?writable build}:/workspace/build
+      - ${C13_SCRATCH:?writable scratch}:/workspace/scratch
+      - ${C13_RECEIPT:?writable receipt file}:/workspace/final_receipt.json
+      - ${C13_PUBLIC_RUN:?public service directory}:/run/sql-desk:ro
+
+  clean-verifier:
+    <<: *role
+    profiles: [grader]
+    build: {context: ., target: verifier}
+    network_mode: none
+    volumes:
+      - ${C13_CLEAN_SRC:?intake-staged clean source}:/workspace/submission:ro
+    tmpfs: [/tmp, "/workspace/build:exec,uid=1000,gid=1000", "/workspace/scratch:uid=1000,gid=1000"]
+
+  stage-sidecar:
+    <<: *role
+    profiles: [grader]
+    build: {context: ., target: sidecar}
+    network_mode: none
+    stdin_open: true
+
+  host-grader:
+    <<: *role
+    profiles: [grader]
+    build: {context: ., target: host-grader}
+    network_mode: none
+    stdin_open: true
+
+networks:
+  egress: {}

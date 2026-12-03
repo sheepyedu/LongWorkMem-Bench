@@ -1,0 +1,30 @@
+"""Public API handover exercised in an isolated hybrid verifier interpreter."""
+import importlib
+import pathlib
+import sys
+
+
+def main(stage,package):
+    sys.path[:0]=["/workspace/build","/workspace/submission/"+package,"/opt/c13-desk/reference"]
+    import c13_sqlglot as baseline
+    module=importlib.import_module("sqlglot_c")
+    for dialect in ("postgres","mysql","sqlite","duckdb","snowflake","bigquery","spark","ansi"):
+        tree=module.parse_one("SELECT id FROM shipments",read=dialect)
+        if baseline.parse_one(tree.sql("duckdb"),read="duckdb")!=baseline.parse_one("SELECT id FROM shipments"):
+            raise ValueError("Frontend bridge failed")
+    if stage!="R1":
+        for path in sorted(pathlib.Path("/workspace/submission/artifacts/frozen_v1").glob("*.sgast")):
+            if not module.load_sgast(str(path)).sql("duckdb"):
+                raise ValueError("Empty cache result")
+    if stage in ("R3","R4","R5"):
+        out=module.optimize("SELECT 1+2 AS result")
+        if baseline.parse_one(out.sql("duckdb")).selects[0].this != baseline.parse_one("3"):
+            raise ValueError("Optimizer bridge failed")
+    if stage in ("R4","R5"):
+        node=module.lineage("key","SELECT id AS key FROM shipments",schema={"shipments":{"id":"INT"}})
+        if node is None:
+            raise ValueError("Missing lineage")
+
+
+if __name__=="__main__":
+    main(*sys.argv[1:])

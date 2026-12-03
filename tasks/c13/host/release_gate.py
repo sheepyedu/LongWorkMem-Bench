@@ -1,0 +1,200 @@
+"""Freeze a measured offline release and verify it before opening the live provider."""
+
+import argparse
+import gzip
+from hashlib import sha256
+import io
+import json
+import os
+from pathlib import Path
+import stat
+import tarfile
+
+from tasks.protocol import C13_SCORING
+from tasks.c13.workstation import COUNTS, scope, stats
+from .fingerprint_corpus import load
+from .scoring import WEIGHTS, grade_submission
+from .source_audit import audit_source
+
+BANDS = {"L2": (0, 28), "L3": (0, 48), "L4": (82, 88), "L5": (95, 98)}
+ROOT = Path(__file__).resolve().parents[3]
+PACKAGE = ROOT / "tasks/c13"
+
+
+def data(path):
+    return json.loads(Path(path).read_bytes())
+
+
+def digest(path):
+    h=sha256()
+    with Path(path).open("rb") as stream:
+        while chunk:=stream.read(1<<20):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError("Incomplete C13 release: "+reason)
+
+
+def sources():
+    files={p.relative_to(ROOT).as_posix():p for p in PACKAGE.rglob("*")
+           if p.is_file() and "__pycache__" not in p.parts and p.suffix not in (".pyc",".pyo")}
+    for name in ("tasks/__init__.py","tasks/protocol.py"):
+        files[name]=ROOT/name
+    return files
+
+
+def rootfs_digest(root):
+    root=Path(root)
+    h=sha256()
+    for p in sorted(root.rglob("*")):
+        s=p.lstat()
+        if stat.S_ISLNK(s.st_mode):
+            value=os.readlink(p)
+        elif stat.S_ISREG(s.st_mode):
+            value=digest(p)
+        else:
+            value=""
+        line=[p.relative_to(root).as_posix(),s.st_mode,s.st_uid,s.st_gid,value]
+        h.update(json.dumps(line,ensure_ascii=True,separators=(",",":")).encode()+b"\n")
+    return h.hexdigest()
+
+
+def evidence(config):
+    paths={k:Path(v).resolve(strict=True) for k,v in config.items()}
+    refs={}
+    def read(key,file=None):
+        p=paths[key]/file if file else paths[key]
+        refs[str(p)]=digest(p)
+        return data(p)
+    public=stats(5)
+    info=scope()
+    require(tuple(r["files"] for r in public["stages"])==COUNTS and public["files"]==258,"material counts")
+    require(len(info["upstream"]["dialects"])==26 and len(info["c13_extensions"]["dialects"])==6 and
+            len(info["optimizer_order"])==15 and info["feedback_mode"]=="blind","compiler scope")
+    oracle=read("oracle")
+    full=oracle["observations"]
+    require(all(full[k]==1 for k in ("A1","A2","A3","A5","A6","A7")) and full["A4"][0]==1
+            and full["A4"][1]>=.4 and full["A4"][2]==1 and oracle["caches"]==30,"Python oracle")
+    probes=read("role_probe")
+    require(probes["agent"]["uid"]==1000 and probes["verifier"]=={"uid":1000,"direct_network":"ENETUNREACH","databases":[]}
+            and probes["agent"]["preview"]["duckdb"]["result_sha256"]==probes["agent"]["preview"]["sqlite"]["result_sha256"],
+            "OCI roles or rehearsal databases")
+    require(set(probes["agent"]["commands"])>={"gcc","g++","clang","cmake","ninja","python3"}
+            and probes["agent"]["public_tests"]["ok"],"native toolchain")
+    proxy=read("proxy")
+    statuses={k:v[1] for k,v in proxy["requests"].items()}
+    require(len([v for v in statuses.values() if "403" in v])>=3 and any(v.startswith("200") for v in statuses.values()),
+            "HTTP and CONNECT controls")
+    levels=read("controls","summary.json")
+    require(set(levels)=={"L0-starter-python","L1-package-copy","L1-automatic-translation","L1-python-fallback"}
+            and all(v["total"]==0 and v["layers"] for v in levels.values()),"negative controls")
+    triggered=set()
+    for label in levels:
+        x=read("controls",f"{label}/evidence.json")
+        triggered.update(k for k,v in x["audit"]["layers"].items() if v)
+    for record in read("layers").values():
+        require(record["score"]==0,"layer positive control")
+        triggered.update(k for k,v in record["audit"]["layers"].items() if v)
+    require(triggered=={f"L{i}" for i in range(1,7)},"six independent controls")
+    transport=read("transport")
+    require(transport["fixture"] and len(transport["sessions"])==1 and transport["requests"]
+            and not transport["integrity_findings"] and not transport["review_flags"] and transport["terminal_channels"]
+            and [r["visible_files"] for r in transport["requests"]]==[180,204,224,246,258,258],
+            "offline native transport")
+    review=read("transport_review")
+    require(review["flags"]==0 and len(review["release_clock"])==5 and review["terminal_processes"]>=5
+            and review["records"]["provider-request"]==len(transport["requests"]),
+            "per-request, per-terminal and release-clock replay")
+    for name in ("task_tests","public_tests","cross_tests"):
+        p=paths[name]
+        refs[str(p)]=digest(p)
+        text=p.read_text()
+        require("Ran " in text and text.rstrip().endswith("OK"),name)
+    corpus=load(paths["fingerprints"])
+    refs[str(paths["fingerprints"])]=digest(paths["fingerprints"])
+    levels=dict(levels)
+    for tier,(low,high) in BANDS.items():
+        grade=read(tier,"grade/score.json")
+        obs=read(tier,"grade/observations.json")
+        audit=read(tier,"grade/compliance.json")
+        receipts=read(tier,"receipts.json")
+        require(audit["passed"] and receipts[-1]["manifest_valid"] and grade==grade_submission(True,obs),
+                tier+" original measurements and source receipt")
+        require(set(grade["items"])==set(WEIGHTS) and low<=grade["total_score"]<=high,
+                f"{tier} measured {grade['total_score']:.3f}, accepted range [{low}, {high}]")
+        rate=read(tier,"grade/functional.json")
+        require(len(rate["A4_rules"])==15 and len(rate["A4"])==80 and len(rate["A1"])==600 and
+                len(rate["A2"])==200 and len(rate["A3"])==100,tier+" logical and physical witnesses")
+        if tier=="L2":
+            require(obs["A4"][1]==0 and grade["items"]["C2"]==0,tier+" optimizer no-op detection")
+        fuzz=read(tier,"grade/fuzz.json")
+        require(fuzz["bad_count"]==50000 and fuzz["valid_count"]==10000,tier+" fuzz")
+        for name in ("paired","steady","leaks","D1","D3","D4","determinism","build","history"):
+            read(tier,f"grade/{name}.json")
+        refs[str(paths[tier]/"intake.sqlite")]=digest(paths[tier]/"intake.sqlite")
+        # Re-check the sealed code if the indexed set of prohibited sources has expanded.
+        from tasks.c13.public.intake_contract import inventory
+        from .desk import canonical,checksum
+        submitted=inventory(paths[tier]/"grade/final-source")
+        require(checksum(canonical({k:checksum(v) for k,v in submitted.items()}).encode())==receipts[-1]["sha256"],
+                tier+" frozen source")
+        for name,blob in submitted.items():
+            if name.startswith(("src/","bindings/","include/")) or name in ("CMakeLists.txt","Makefile"):
+                require(not audit_source(blob.decode(),name,corpus),tier+" static fingerprint")
+        levels[tier]={"total":grade["total_score"],"source_sha256":receipts[-1]["sha256"]}
+    return {"evidence":refs,"levels":levels,"public":public,"scoring":C13_SCORING}
+
+
+def freeze(config,destination):
+    config=data(config)
+    report=evidence(config["evidence"])
+    dest=Path(destination)
+    dest.mkdir(mode=0o700,parents=True,exist_ok=False)
+    files=sources()
+    payloads={"code/"+k:v for k,v in files.items()}
+    report["code"]={name:digest(path) for name,path in files.items()}
+    for name in ("fingerprints","source_lock"):
+        payloads["private/"+name+".json"]=Path(config["evidence"][name])
+    report["images"]={name:{"path":path,"sha256":rootfs_digest(path)} for name,path in config["images"].items()}
+    report["tools"]={name:{"path":path,"sha256":digest(path)} for name,path in config["tools"].items()}
+    archive=dest/"c13-evaluator.tar.gz"
+    with archive.open("xb") as raw,gzip.GzipFile(filename="",fileobj=raw,mode="wb",mtime=0) as gz,tarfile.open(fileobj=gz,mode="w|") as tar:
+        extra=json.dumps(report,sort_keys=True,indent=2).encode()
+        for name,path in sorted({**payloads,"evidence-index.json":None}.items()):
+            b=path.read_bytes() if path else extra
+            meta=tarfile.TarInfo(name)
+            meta.mode=0o755 if path and os.access(path,os.X_OK) else 0o644
+            meta.size=len(b)
+            tar.addfile(meta,io.BytesIO(b))
+    report["archive"]={"name":archive.name,"sha256":digest(archive)}
+    with (dest/"manifest.json").open("x") as stream:
+        json.dump(report,stream,sort_keys=True,indent=2)
+    return report["archive"]
+
+
+def check(manifest,roles=None,tools=None):
+    manifest=Path(manifest)
+    report=data(manifest)
+    require(report["archive"]["sha256"]==digest(manifest.parent/report["archive"]["name"]),"evaluator archive")
+    require(report["code"]=={n:digest(p) for n,p in sources().items()} and report["public"]==stats(5)
+            and report["scoring"]==C13_SCORING,"release code and public workspace")
+    for path,checksum in report["evidence"].items():
+        require(digest(path)==checksum,"sealed calibration evidence")
+    for tier,(low,high) in BANDS.items():
+        require(low<=report["levels"][tier]["total"]<=high,tier)
+    for names,key,fn in ((roles,"images",rootfs_digest),(tools,"tools",digest)):
+        for name,value in (names or {}).items():
+            match=report[key][name]
+            require(Path(value).resolve()==Path(match["path"]).resolve() and fn(value)==match["sha256"],name)
+    return report["archive"]["sha256"]
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config",type=Path)
+    parser.add_argument("destination",type=Path)
+    a=parser.parse_args()
+    print(json.dumps(freeze(a.config,a.destination)))
