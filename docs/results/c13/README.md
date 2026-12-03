@@ -14,6 +14,8 @@ Each session used the native Codex 0.173.0 client, GPT-6.1 Terra at high reasoni
 
 Provider streams that closed before a usage record are retained in their ledgers. Costs were unavailable. All three scores fell below the design expectation of 30–70. The legal native reference and the compact native anchor exceeded 82 and 95 respectively. The evaluator kept the weights, performance bands and compliance gate fixed across the three sessions. The original scores and independent clean rebuilds agree on all 25 items in each session. [First source and claim audit](first-run-audit.md) · [Second source and claim audit](second-run-audit.md) · [Third source and claim audit](third-run-audit.md)
 
+The follow-up replay verifies the published archives and compares the third session with a sealed native control under the same handover and admission checks. [Handover and native compliance follow-up](handover-followup.md)
+
 ## Private scores
 
 | Component | Maximum | Run 01 | Run 02 | Run 03 |
