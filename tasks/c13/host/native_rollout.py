@@ -24,6 +24,7 @@ from .desk import Desk,final_receipt
 from .sidecar import run as preview
 from .build import stage_check
 from .oci import ROLE_UID,config
+from .rootfs import clone_rootfs
 from .provider_relay import Relay,MODEL
 from .proxy_bridge import with_agent_relay
 
@@ -92,7 +93,7 @@ def mount(cfg,root,source,destination):
 
 def seat_root(bundle,image,binaries):
     root=bundle/"rootfs"
-    subprocess.run(["cp","-a","--reflink=auto",image,root],check=True)
+    clone_rootfs(image,root)
     for tool in binaries:
         shutil.copy2(tool,root/"usr/local/bin"/tool.name)
     # The host blocks mounting procfs. Rust resolves its executable at process
@@ -302,4 +303,12 @@ if __name__=="__main__":
         secret=os.environ.pop("OPENAI_API_KEY",None)
         os.environ.pop("AFFORDABLE_ROUTER_API_KEY",None)
         if not secret:raise SystemExit("Private host credential is unavailable")
-    print(json.dumps(run(a,upstream_secret=secret),indent=2))
+    from .release_gate import rootfs_digest
+    role_paths={role:getattr(a,role) for role in ("agent","verifier","hybrid","sidecar")}
+    before={role:rootfs_digest(path) for role,path in role_paths.items()}
+    result=run(a,upstream_secret=secret)
+    after={role:rootfs_digest(path) for role,path in role_paths.items()}
+    write(a.output/"role-seals.json",{"before":before,"after":after})
+    if before!=after:
+        raise RuntimeError("A runtime template changed during the session")
+    print(json.dumps(result,indent=2))

@@ -12,6 +12,7 @@ from .build import artifacts, source_tree
 from .fuzz_transport import Worker
 from .import_journal import channel, command_with_channel
 from .oci import config
+from .rootfs import clone_rootfs
 from .syscalls import audit_trace, traced_command
 
 
@@ -39,7 +40,7 @@ def open_candidate(runtime,template,records,build,frozen,evidence,*,hash_seed=No
         base=Path(tmp)
         base.chmod(0o711)
         root=base/"rootfs"
-        subprocess.run(["cp","-a","--reflink=auto",template,root],check=True)
+        clone_rootfs(template,root)
         verifier=root/"opt/c13-verifier"
         drivers(verifier)
         if frozen is not None:

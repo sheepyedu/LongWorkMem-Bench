@@ -4,11 +4,11 @@ import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from .oci import ROLE_UID, config
+from .rootfs import clone_rootfs
 
 
 @contextmanager
@@ -19,7 +19,7 @@ def bundle(runtime, image, role, argv, mounts, *, address_limit=12<<30, clean=Tr
         root = Path(image).resolve(strict=True)
         if clean:
             # The template is trusted and mounted read-only. Reflinks share storage, never writable files.
-            subprocess.run(["cp","-a","--reflink=auto",root,base/"rootfs"],check=True)
+            clone_rootfs(root,base/"rootfs")
             root = base/"rootfs"
         settings = config(role, root, list(map(str,argv)), mounts, address_limit=address_limit)
         (base/"config.json").write_text(json.dumps(settings))

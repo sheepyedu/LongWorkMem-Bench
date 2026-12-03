@@ -14,6 +14,7 @@ import time
 from tasks.c13.workstation import assemble
 from .build import run
 from .oci import ROLE_UID
+from .rootfs import clone_rootfs
 from .runtime import writable
 from .role_reference import run_checks as check_roles
 
@@ -78,7 +79,7 @@ def prepare_hybrid(images):
     target=images/"hybrid"
     if target.exists():
         raise FileExistsError(target)
-    subprocess.run(["cp","-a","--reflink=auto",images/"toolchain",target],check=True)
+    clone_rootfs(images/"toolchain",target)
     d=target/"opt/c13-desk"
     d.mkdir()
     shutil.copy(Path(__file__).with_name("stage_bridge.py"),d)

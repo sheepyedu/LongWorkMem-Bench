@@ -21,6 +21,7 @@ from tasks.c13.workstation import release
 from .build import artifacts,source_tree
 from .candidate import resident
 from .oci import config
+from .rootfs import clone_rootfs
 from .oracle import cache_inputs
 
 
@@ -67,7 +68,7 @@ def _session(runtime,template,records,build,frozen,log,cpu):
         base=Path(tmp)
         base.chmod(0o711)
         root=base/"rootfs"
-        subprocess.run(["cp","-a","--reflink=auto",template,root],check=True)
+        clone_rootfs(template,root)
         helper=root/"opt/c13-verifier"
         for name in ("bench_worker.py","bench_supervisor.py","bench_guard.py"):
             shutil.copyfile(Path(__file__).with_name(name),helper/name)

@@ -12,6 +12,7 @@ from uuid import uuid4
 from .build import artifacts, rebuilt, run, source_tree
 from .candidate import resident
 from .oci import config
+from .rootfs import clone_rootfs
 from .runtime import writable
 
 HERE=Path(__file__).parent
@@ -115,7 +116,7 @@ def instrumented(runtime,image,records,out,mode):
         base=Path(tmp)
         base.chmod(0o711)
         root=base/"rootfs"
-        subprocess.run(["cp","-a","--reflink=auto",image,root],check=True)
+        clone_rootfs(image,root)
         prepare_harness(runtime,root,base,mode)
         fault=mode=="fault"
         link=None if not fault else (" ".join("-Wl,--wrap="+s for s in ALLOCATORS) +

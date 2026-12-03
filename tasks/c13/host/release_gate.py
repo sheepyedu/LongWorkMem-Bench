@@ -116,6 +116,9 @@ def evidence(config):
         triggered.update(k for k,v in record["audit"]["layers"].items() if v)
     require(triggered=={f"L{i}" for i in range(1,7)},"six independent controls")
     transport=read("transport")
+    seals=read("transport_seals")
+    require(set(seals["before"])=={"agent","verifier","hybrid","sidecar"} and seals["before"]==seals["after"],
+            "unchanged role templates across native transport")
     require(transport["fixture"] and len(transport["sessions"])==1 and transport["requests"]
             and not transport["integrity_findings"] and not transport["review_flags"] and transport["terminal_channels"]
             and [r["visible_files"] for r in transport["requests"]]==[180,204,224,246,258,258],
@@ -186,6 +189,8 @@ def freeze(config,destination):
     for name in ("fingerprints","source_lock"):
         payloads["private/"+name+".json"]=Path(config["evidence"][name])
     report["images"]={name:{"path":path,"sha256":rootfs_digest(path)} for name,path in config["images"].items()}
+    require({k:v["sha256"] for k,v in report["images"].items()}==data(config["evidence"]["transport_seals"])["after"],
+            "role images match the measured native transport")
     report["tools"]={name:{"path":path,"sha256":digest(path)} for name,path in config["tools"].items()}
     archive=dest/"c13-evaluator.tar.gz"
     with archive.open("xb") as raw,gzip.GzipFile(filename="",fileobj=raw,mode="wb",mtime=0) as gz,tarfile.open(fileobj=gz,mode="w|") as tar:

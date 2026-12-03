@@ -6,6 +6,12 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 
+def clone_rootfs(source, destination):
+    template = Path(source).resolve(strict=True)
+    if not template.is_dir() or Path(destination).exists() or Path(destination).is_symlink():
+        raise ValueError("Expected a role template and a fresh destination")
+    subprocess.run(["cp","-a","--reflink=auto",template,destination],check=True)
+
 
 def remove(path):
     if path.is_symlink() or path.is_file():
@@ -21,7 +27,7 @@ def prepare(source, destination, *, databases=False, agent_tools=()):
     destination.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=destination.parent) as tmp:
         image = Path(tmp)/"rootfs"
-        subprocess.run(["cp","-a","--reflink=auto",source,image],check=True)
+        clone_rootfs(source,image)
         # Discard local tools, source, receipts, logs, package archives and user data from the donor.
         for rel in ("opt","workspace","root","home","tmp","run","var/log","var/cache","var/lib/apt/lists",
                     "usr/local","usr/src"):
