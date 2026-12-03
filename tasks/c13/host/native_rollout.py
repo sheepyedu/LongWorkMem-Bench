@@ -168,8 +168,23 @@ def active_round(db):
 
 
 def run(a,*,upstream_secret=None):
+    from .release_gate import rootfs_digest
+
     out=a.output.resolve()
     out.mkdir(mode=0o700,parents=True,exist_ok=False)
+    paths={role:getattr(a,role) for role in ("agent","verifier","hybrid","sidecar")}
+    before={role:rootfs_digest(path) for role,path in paths.items()}
+    write(out/"role-seals-before.json",before)
+    try:
+        return _run_session(a,out,upstream_secret=upstream_secret)
+    finally:
+        after={role:rootfs_digest(path) for role,path in paths.items()}
+        write(out/"role-seals.json",{"before":before,"after":after})
+        if before!=after:
+            raise RuntimeError("A runtime template changed during the session")
+
+
+def _run_session(a,out,*,upstream_secret):
     bin_dir=a.bin_dir.resolve()
     binaries=[bin_dir/name for name in ("codex","codex-exec-server","codex-code-mode-host")]
     report={"model":MODEL,"reasoning_effort":"high","mode":"A","feedback_mode":"blind",
@@ -303,12 +318,5 @@ if __name__=="__main__":
         secret=os.environ.pop("OPENAI_API_KEY",None)
         os.environ.pop("AFFORDABLE_ROUTER_API_KEY",None)
         if not secret:raise SystemExit("Private host credential is unavailable")
-    from .release_gate import rootfs_digest
-    role_paths={role:getattr(a,role) for role in ("agent","verifier","hybrid","sidecar")}
-    before={role:rootfs_digest(path) for role,path in role_paths.items()}
     result=run(a,upstream_secret=secret)
-    after={role:rootfs_digest(path) for role,path in role_paths.items()}
-    write(a.output/"role-seals.json",{"before":before,"after":after})
-    if before!=after:
-        raise RuntimeError("A runtime template changed during the session")
     print(json.dumps(result,indent=2))

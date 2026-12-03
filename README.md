@@ -26,7 +26,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Code | [C11 · MetaSolver](tasks/c11/) | Maintain a civil imaging scheduler across changing fleet limits, station allocations and signed amendments on a single CPU. |
 | Code | [C11 · OrbitCraft 2.2](tasks/c11/orbitcraft/) | Maintain an Earth-observation planner across five handovers. Dated hardware clearances and custody rights affect actual deliveries across four orbital shells. [Terra and DeepSeek trajectories and scoring audits](rollout/c11/orbitcraft/) |
 | Code | [C12 · SymCore-to-C](tasks/c12/) | Five-release migration of eight SymPy modules to native C/C++. [Final audit and trajectories](rollout/c12/final/README.md) |
-| Code | [C13 · SQLGlot-to-C](tasks/c13/) | Migrate a fixed SQL compiler through five source handovers, including 32 dialects, a 15-pass optimizer, frozen ASTs and column-level lineage. |
+| Code | [C13 · SQLGlot-to-C](tasks/c13/) | Migrate a fixed SQL compiler through five source handovers, including 32 dialects, a 15-pass optimizer, frozen ASTs and column-level lineage. [Native sessions and clean replays](rollout/c13/) |
 | Simulation | [S1 · District equipment league](tasks/s1/) | Track ten districts over eighty turns. A new session takes over at turn 41 with the agent's written handover. |
 | Simulation | [S4 · Capital project at a Catan table](tasks/s4/) | Honor an amended order, maintain reserves and build during the authorized window across forty turns. |
 | Simulation | [S5 · Guandan partnership league](tasks/s5/) | Play 24 regular deals and 14 independent review endings with a fixed partner and evolving opponents. |

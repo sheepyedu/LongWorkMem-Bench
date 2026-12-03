@@ -64,3 +64,7 @@ Scoring revision 2.1 handles nested numeric values and unordered NaNs in host da
 Scoring revision 2.2 recognizes the system glibc loader in the runtime dependencies of an AArch64 ELF. The verifier obtains that loader from the read-only platform root and rejects a submitted copy. This revision leaves the x86-64 checks and all scoring bands intact.
 
 Use the Ubuntu 24.04 packages for the participant architecture. The BigQuery upstream tests and the expression conversion test use the pure Python timezone package. The participant preflight runs all 537 tests inside that role and checks `rg` alongside the compiler tools. Point the live harness's agent argument at `/var/tmp/c13-images/agent` and its verifier argument at `/var/tmp/c13-images/toolchain`.
+
+The host records the four role digests before the native session and again on exit, including when a post-session audit raises an error. The terminal replay reads the native WebSocket transport and verifies frame offsets in the original journal. These audit records remain on the host.
+
+The [published sessions](../../rollout/c13/README.md) link all three native trajectories, sealed submissions and independent scores. The [workstation and evaluator archives](../../rollout/c13/evaluators/README.md) identify the exact materials and grader used in each live run. The [handoff](../../docs/results/c13/HANDOFF.md) records the next verification steps.

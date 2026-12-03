@@ -74,7 +74,7 @@ def messages(path,*,offsets=False):
         while octet:=stream.read(1):
             head=octet[0];b=take(stream,1)[0];length=b&127
             if length==126:length=struct.unpack(">H",take(stream,2))[0]
-            if length==127:length=struct.unpack(">Q",take(stream,8))[0]
+            elif length==127:length=struct.unpack(">Q",take(stream,8))[0]
             if length>256<<20:raise ValueError("Oversized terminal message")
             mask=take(stream,4) if b&128 else None
             data=take(stream,length)

@@ -19,3 +19,6 @@ __pycache__/
 !/rollout/c12/trajectories/
 !/rollout/c12/score3/
 !/rollout/c12/final/
+
+!/rollout/c13/trajectories/
+!/rollout/c13/evaluators/
