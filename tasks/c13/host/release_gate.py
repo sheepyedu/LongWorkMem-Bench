@@ -73,6 +73,14 @@ def evidence(config):
     handover=read("handover_replay")
     require(handover["public"]==public and set(handover["tiers"])==set(BANDS),
             "release material used for the control handoff replay")
+    if "platform_replay" in paths:
+        ports=read("platform_replay")
+        require(ports["crun"]["exit"]==0 and ports["arm64"]["machine"]=="AArch64"
+                and ports["amd64"]["sgast_sha256"]==ports["arm64"]["sgast_sha256"]==ports["crun"]["sgast_sha256"]
+                and ports["arm_cpython"]["cache_sha256"]==ports["crun"]["sgast_sha256"]
+                and ports["arm_cpython"]["elf_violations"]==[] and ports["arm_cpython"]["uid"]==1000
+                and ports["reviewed_elf_check"]=={"amd64":[],"arm64":[]},
+                "portable native ABI and ELF review")
     info=scope()
     require(tuple(r["files"] for r in public["stages"])==COUNTS and public["files"]==258,"material counts")
     require(len(info["upstream"]["dialects"])==26 and len(info["c13_extensions"]["dialects"])==6 and
@@ -131,6 +139,10 @@ def evidence(config):
         phase=handover["tiers"][tier]
         require(phase["verified"] and phase["receipts"]==len(receipts)
                 and phase["sha256"]==receipts[-1]["sha256"],tier+" corrected public handoff replay")
+        if "platform_replay" in paths:
+            elf=ports["x86_controls"][tier]
+            require(elf["source_sha256"]==receipts[-1]["sha256"] and elf["original"]==elf["reviewed"]==[],
+                    tier+" clean native dependency replay")
         require(audit["passed"] and receipts[-1]["manifest_valid"] and grade==grade_submission(True,obs),
                 tier+" original measurements and source receipt")
         require(set(grade["items"])==set(WEIGHTS) and low<=grade["total_score"]<=high,

@@ -8,6 +8,9 @@ SYSTEM_LIBRARY = re.compile(
     r"lib(?:c|m|stdc\+\+|gcc_s|pthread)\.so(?:\.\d+)*"
 )
 NEEDED = re.compile(r"\(NEEDED\).*?\[([^\]]+)\]")
+SONAME = re.compile(r"\(SONAME\).*?\[([^\]]+)\]")
+AARCH64 = re.compile(r"^\s*Machine:\s+AArch64\s*$", re.MULTILINE)
+AARCH64_GLIBC_LOADER = "ld-linux-aarch64.so.1"
 # Match API identifiers, independent of C++ demangling and ELF symbol versions.
 FORBIDDEN_API = re.compile(
     r"\b(?:sqlite3_|duckdb_|pg_query_|__pyx_|__Pyx_|CPyDef_|Nuitka_|"
@@ -38,7 +41,13 @@ def audit_shared_objects(artifacts):
             if not re.search(r"^\s*Type:\s+DYN\b", header, re.MULTILINE):
                 raise ValueError("Expected ELF shared object")
             dynamic = inspect("readelf", ["-dW"], path)
+            arm64 = bool(AARCH64.search(header))
+            if arm64 and AARCH64_GLIBC_LOADER in [path.name, *SONAME.findall(dynamic)]:
+                findings.append({"layer": "L3", "artifact": path.name,
+                                 "kind": "submitted_platform_loader"})
             for lib in NEEDED.findall(dynamic):
+                if arm64 and lib == AARCH64_GLIBC_LOADER:
+                    continue
                 if not SYSTEM_LIBRARY.fullmatch(lib) and lib != "libsqlglot_c.so":
                     findings.append({"layer": "L3", "artifact": path.name,
                                      "kind": "illegal_dependency", "library": lib})

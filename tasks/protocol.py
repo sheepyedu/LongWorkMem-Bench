@@ -61,5 +61,5 @@ C12_MATERIAL = "symcore-en/2.2"
 C12_SCORING = "symcore-score/3.3"
 
 C13_MATERIAL = "sqlglot-warehouse-25.34.1/1.1"
-C13_SCORING = "sqlglot-native-score/2.1"
+C13_SCORING = "sqlglot-native-score/2.2"
 C13_INTERFACE = "sql-desk-blind/1"
