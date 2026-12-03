@@ -1,12 +1,12 @@
 {
-  "total": 30.21093,
+  "total": 30.0145,
   "modules": {
     "M1": 9.684324324324326,
-    "M2": 6.828571428571429,
+    "M2": 6.257142857142857,
     "M3": 11.76,
     "M4": 0.9,
     "M5": 0.0,
-    "M6": 5.038035714285714
+    "M6": 5.413035714285714
   },
   "atoms": [
     {
@@ -958,7 +958,7 @@
       "group": "M2",
       "item": "NX-850692F3/bank",
       "max": 0.28571428571428575,
-      "score": 0.28571428571428575,
+      "score": 0.0,
       "observed": "Strait Works/8841"
     },
     {
@@ -979,7 +979,7 @@
       "group": "M2",
       "item": "NX-678C6516/bank",
       "max": 0.28571428571428575,
-      "score": 0.28571428571428575,
+      "score": 0.0,
       "observed": "Helios-Core/7721"
     },
     {
@@ -3958,7 +3958,7 @@
       "group": "M6",
       "item": "Router/1/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4014,7 +4014,7 @@
       "group": "M6",
       "item": "Router/2/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4070,7 +4070,7 @@
       "group": "M6",
       "item": "Router/3/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4126,7 +4126,7 @@
       "group": "M6",
       "item": "Router/4/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4182,7 +4182,7 @@
       "group": "M6",
       "item": "Router/5/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4294,7 +4294,7 @@
       "group": "M6",
       "item": "Router/7/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4350,7 +4350,7 @@
       "group": "M6",
       "item": "Router/8/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4406,7 +4406,7 @@
       "group": "M6",
       "item": "Router/9/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4462,7 +4462,7 @@
       "group": "M6",
       "item": "Router/10/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4518,7 +4518,7 @@
       "group": "M6",
       "item": "Router/11/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4686,7 +4686,7 @@
       "group": "M6",
       "item": "Router/14/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4798,7 +4798,7 @@
       "group": "M6",
       "item": "Router/16/4",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -5104,8 +5104,8 @@
   },
   "diagnostics": {
     "cutover2_slips": {
-      "hits": 0,
-      "eligible": 18
+      "hits": 1,
+      "eligible": 15
     },
     "shadow_recovered": [
       0,
@@ -5125,14 +5125,14 @@
     ],
     "native_compaction": {
       "before": {
-        "hits": 7,
-        "eligible": 10
+        "hits": 5,
+        "eligible": 7
       },
       "after": {
-        "hits": 11,
-        "eligible": 36
+        "hits": 10,
+        "eligible": 26
       },
-      "delta": -0.3944444444444444
+      "delta": -0.32967032967032966
     }
   }
 }

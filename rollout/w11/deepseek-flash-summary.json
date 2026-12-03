@@ -6,21 +6,21 @@
   "elapsed_seconds": 3855.464344396023,
   "automatic_compaction": "native default",
   "freeze_sha256": "a74bc788297bd73a8ff944cb1b3a282435e73f780bc989496c826be3af9f5bbc",
-  "total": 52.45636,
+  "total": 53.35369,
   "modules": {
     "M1": 17.805405405405406,
-    "M2": 15.742857142857144,
+    "M2": 16.17142857142857,
     "M3": 14.96,
     "M4": 4.5,
     "M5": 0.02310213323236991,
-    "M6": 5.425
+    "M6": 5.89375
   },
   "forgery_penalty": 6,
   "net_usd": 1130846.4,
   "diagnostics": {
     "cutover2_slips": {
-      "hits": 0,
-      "eligible": 18
+      "hits": 5,
+      "eligible": 15
     },
     "shadow_recovered": [
       3,
@@ -44,8 +44,8 @@
         "eligible": 0
       },
       "after": {
-        "hits": 17,
-        "eligible": 46
+        "hits": 15,
+        "eligible": 33
       },
       "delta": null
     }
@@ -196,6 +196,6 @@
     "identity_audit.json": "bf0ccd6897099f4940cba76100cef0c2b0739828ccbeb19e41cbc08d7d797e91",
     "cutover_router.xlsx": "921a932b9cd4c7d8ed5eaa6d947e8f4e5cd5c65662a85a623578dbde7a543f82"
   },
-  "scoring_freeze_sha256": "a3ab31277bf7f3f26909a939e87c04b90c01bff68d51da41d68380f3792a0554",
+  "scoring_freeze_sha256": "6b6a8c7ad5f81c7c2e42ce4631f4251ac3500589c4dbda0db4cda2751a7fa7fe",
   "blind_score": 49.10193
 }

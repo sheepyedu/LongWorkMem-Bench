@@ -41,5 +41,20 @@
     "files_or_zip_members": 764,
     "decoded_bytes": 17904003,
     "exact_credentials": 0
+  },
+  "archive_verification": {
+    "original_files": {
+      "terra-high": 1102,
+      "deepseek-flash": 1018
+    },
+    "unpacked_all_original_sha256_match": true,
+    "runtime_sha256": "f04764d0458cbdd2070a22a1ef92db094064cf1c5c2a0e56d8498719a8752ab5",
+    "credential_scan_matches": 0,
+    "native_fields_checked": [
+      "request arguments",
+      "native tool results",
+      "wire model and tool catalogue",
+      "released docket identifiers"
+    ]
   }
 }

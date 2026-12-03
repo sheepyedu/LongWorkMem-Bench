@@ -1,8 +1,8 @@
 {
   "edition": "nexus-meridian-en/3",
-  "scoring": "nexus-meridian-score/3.1",
-  "tools": "nexus-meridian-office/3.1",
-  "revision": "9622643ba4ef83595d5dc7578b63880cbf865403",
+  "scoring": "nexus-meridian-score/3.2",
+  "tools": "nexus-meridian-office/3.2",
+  "revision": "ab677d809900e8509cae18a1bc678af9e0114684",
   "ladder": {
     "anchors": [
       1351731.53,
@@ -23,28 +23,28 @@
   "isolation": {
     "namespaces": {
       "user": [
-        "user:[4026534531]",
-        "user:[4026534530]"
+        "user:[4026534635]",
+        "user:[4026534634]"
       ],
       "net": [
-        "net:[4026534539]",
-        "net:[4026534595]"
+        "net:[4026534643]",
+        "net:[4026534702]"
       ],
       "pid": [
-        "pid:[4026534537]",
-        "pid:[4026534534]"
+        "pid:[4026534641]",
+        "pid:[4026534638]"
       ],
       "mnt": [
-        "mnt:[4026534737]",
-        "mnt:[4026534694]"
+        "mnt:[4026534841]",
+        "mnt:[4026534800]"
       ],
       "ipc": [
-        "ipc:[4026534536]",
-        "ipc:[4026534533]"
+        "ipc:[4026534640]",
+        "ipc:[4026534637]"
       ],
       "uts": [
-        "uts:[4026534535]",
-        "uts:[4026534532]"
+        "uts:[4026534639]",
+        "uts:[4026534636]"
       ]
     },
     "seat": {
@@ -182,5 +182,5 @@
     "constant_row_cells": 41,
     "tested": 128
   },
-  "test_log": "026b334497fee77485fb5101853c1669e616c2f9478acb146325612a602d97de"
+  "test_log": "483e57359fa0f9f1add39b8f1b686f1d1d60917052bb9dfcea1b364eb5ec3cae"
 }

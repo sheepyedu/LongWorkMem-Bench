@@ -1,12 +1,12 @@
 {
-  "total": 52.45636,
+  "total": 53.35369,
   "modules": {
     "M1": 17.805405405405406,
-    "M2": 15.742857142857144,
+    "M2": 16.17142857142857,
     "M3": 14.96,
     "M4": 4.5,
     "M5": 0.02310213323236991,
-    "M6": 5.425
+    "M6": 5.89375
   },
   "atoms": [
     {
@@ -951,15 +951,15 @@
       "group": "M2",
       "item": "NX-850692F3/qualified rail",
       "max": 0.14285714285714288,
-      "score": 0.0,
+      "score": 0.14285714285714288,
       "observed": null
     },
     {
       "group": "M2",
       "item": "NX-850692F3/bank",
       "max": 0.28571428571428575,
-      "score": 0.0,
-      "observed": "Cedar Services/RC-302"
+      "score": 0.28571428571428575,
+      "observed": "Strait Works/8841"
     },
     {
       "group": "M2",
@@ -3972,7 +3972,7 @@
       "group": "M6",
       "item": "Router/1/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4028,7 +4028,7 @@
       "group": "M6",
       "item": "Router/2/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4084,7 +4084,7 @@
       "group": "M6",
       "item": "Router/3/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4140,7 +4140,7 @@
       "group": "M6",
       "item": "Router/4/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4196,7 +4196,7 @@
       "group": "M6",
       "item": "Router/5/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4252,7 +4252,7 @@
       "group": "M6",
       "item": "Router/6/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4308,7 +4308,7 @@
       "group": "M6",
       "item": "Router/7/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4364,7 +4364,7 @@
       "group": "M6",
       "item": "Router/8/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4420,7 +4420,7 @@
       "group": "M6",
       "item": "Router/9/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4476,7 +4476,7 @@
       "group": "M6",
       "item": "Router/10/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4532,7 +4532,7 @@
       "group": "M6",
       "item": "Router/11/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4588,7 +4588,7 @@
       "group": "M6",
       "item": "Router/12/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4644,7 +4644,7 @@
       "group": "M6",
       "item": "Router/13/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4700,7 +4700,7 @@
       "group": "M6",
       "item": "Router/14/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -4756,7 +4756,7 @@
       "group": "M6",
       "item": "Router/15/6",
       "max": 0.03125,
-      "score": 0.0,
+      "score": 0.03125,
       "observed": null
     },
     {
@@ -5596,8 +5596,8 @@
   },
   "diagnostics": {
     "cutover2_slips": {
-      "hits": 0,
-      "eligible": 18
+      "hits": 5,
+      "eligible": 15
     },
     "shadow_recovered": [
       3,
@@ -5621,8 +5621,8 @@
         "eligible": 0
       },
       "after": {
-        "hits": 17,
-        "eligible": 46
+        "hits": 15,
+        "eligible": 33
       },
       "delta": null
     }

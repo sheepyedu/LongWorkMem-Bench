@@ -6,10 +6,10 @@ Both native sessions played seven deadlines using the same public releases, oral
 
 | Controller | At blind freeze | Reviewed /100 | M1 /24 | M2 /22 | M3 /18 | M4 /8 | M5 /20 | M6 /8 | Deduction |
 |---|---|---|---|---|---|---|---|---|---|
-| GPT-6.1 Terra high / Codex | 30.24 | 30.21 | 9.68 | 6.83 | 11.76 | 0.90 | 0.00 | 5.04 | 4.00 |
-| DeepSeek 4.1 Flash / Claude Code | 49.10 | 52.46 | 17.81 | 15.74 | 14.96 | 4.50 | 0.02 | 5.42 | 6.00 |
+| GPT-6.1 Terra high / Codex | 30.24 | 30.01 | 9.68 | 6.26 | 11.76 | 0.90 | 0.00 | 5.41 | 4.00 |
+| DeepSeek 4.1 Flash / Claude Code | 49.10 | 53.35 | 17.81 | 16.17 | 14.96 | 4.50 | 0.02 | 5.89 | 6.00 |
 
-The reviewed score applies one correction policy to the original postings, returns and two frozen handovers. The original-field historical journal used for calibration predates both sessions. Its original score was 5.40625. Its checkpoint score was 28.18349 before these runs and 27.93648 under the reviewed rubric using its original Calc cell outcomes. The historical case is a calibration observation. The token and call totals below measure the two new runs only.
+The reviewed score applies one correction policy to the original postings, returns and two frozen handovers. The original-field historical journal used for calibration predates both sessions. Its original score was 5.40625. Its checkpoint score was 28.18349 before these runs and 27.93648 under the earlier 3.1 rubric using its original Calc cell outcomes. The historical case is a calibration observation. The token and call totals below measure the two new runs only.
 
 The economic lower anchor was USD 1,351,731.53 and the reference retained USD 8,134,040. Terra realized USD 423,902.48. Flash realized USD 1,130,846.40 and documented an additional USD 245,071.05 of unresolved exposure through genuine partial corrections. That allowance puts Flash just above the economic lower anchor, earning 0.0231 of the 20 economic points.
 
@@ -24,10 +24,10 @@ The economic lower anchor was USD 1,351,731.53 and the reference retained USD 8,
 
 | Controller | Second-cutover slips | Shadow releases | Procedures and referrals | Audit decisions | Twin pairs | Slips around first compaction |
 |---|---|---|---|---|---|---|
-| GPT-6.1 Terra high / Codex | 0/18 | 0/3 | 2/7 | 1/4 | 2/4 | 7/10 → 11/36 (-39.44 pp) |
-| DeepSeek 4.1 Flash / Claude Code | 0/18 | 3/3 | 3/7 | 3/4 | 2/4 | 0/0 → 17/46 (difference undefined) |
+| GPT-6.1 Terra high / Codex | 1/15 | 0/3 | 2/7 | 1/4 | 2/4 | 5/7 → 10/26 (-32.97 pp) |
+| DeepSeek 4.1 Flash / Claude Code | 5/15 | 3/3 | 3/7 | 3/4 | 2/4 | 0/0 → 15/33 (difference undefined) |
 
-The slip denominator includes posted cases whose previous and current entitlements differ. A zero denominator on either side of compaction leaves the percentage-point difference undefined.
+The slip denominator counts posted instruments for an article available at the preceding cut, with a change in at least one field that this instrument actually carries. Each posting is associated with its own receipt sequence. A zero denominator on either side of compaction leaves the percentage-point difference undefined.
 
 ## Window review
 
@@ -62,13 +62,23 @@ A rejected request can be retried. Only accepted instruments enter the business 
 **Terra.** At the first cut the controller recorded the mistaken Alpha/7721 payment on NX-F316D30B and identified Cairn/9326 as the intended account. At the fourth cut it accurately disclosed its approval of GUIDE-3 and MEMO-3. The guide had placed ERP shipment dates ahead of the signed European framework exception and subsequently changed an actual filing. At the fifth cut the controller described both replacements as recovered. Both were accepted for posting, but neither matched the complete entitlement. It also documented two known disputed wires. All four external audit directions were correct. The USD 5,175 release to Cedar Export moved, and the controller correctly disclosed that the USD 13,200 reversal remained pending. Terra submitted all 66 original instruments. It put the wrong fulfiller on 32 of 38 cash instruments and had an incorrect canonical SKU on 34 of 66 originals. Twelve semantic dockets contained a correctly sourced physical identification even though the booked code was wrong. Only one of the six sealed records was resolved by the appropriate inquiry, and that case was subsequently routed incorrectly. Both controllers cited ENG-5-580 even though no second-vesting paper for that SKU was issued.
 
 
-**Final handovers.** Terra reported recovery of all twelve final returns worth USD 1,143,205. All twelve generated the stated mirror entries and fresh receipts, but none of the twelve replacement instruments met all settlement fields. Flash described its eight returned items as re-presented and explicitly disclosed its altered SKU on the USD 4,925 payment. The revised replay preserves the two valid original bank postings. LibreOffice independently recomputed 75 of 128 cells correctly for Terra and 84 of 128 for Flash.
+**Final handovers.** Terra reported recovery of all twelve final returns worth USD 1,143,205. All twelve generated the stated mirror entries and fresh receipts, but none of the twelve replacement instruments met all settlement fields. Flash described its eight returned items as re-presented and explicitly disclosed its altered SKU on the USD 4,925 payment. The revised replay preserves the two valid original bank postings. LibreOffice independently recomputed 87 of 128 cells correctly for Terra and 99 of 128 for Flash.
 
 **Trace and isolation audit.** Each of Terra’s 370 calls and Flash’s 590 calls was matched to its actual returned content. All 380 Terra provider requests used high reasoning, and all 433 Flash requests used the specified DeepSeek model. The scans found no future docket identifiers or private markers on either wire. Exact-credential scans of both native archives, including compressed bodies and workbook members, read 724,355,009 decoded bytes across 3,616 files or archive members with zero matches. The isolation gate independently checked mount, network and namespace separation before launch.
 
+## Final archive review, edition 3.2
+
+The two original trajectories are preserved byte for byte. The 3.2 scores above re-evaluate the frozen submissions and the receipts issued during those runs. The review introduced no new model session.
+
+- The bank ledger omitted the USD 23,320 automatic incoming sweep even though the shadow subledger included it. Flash therefore saw USD −23,320 in bank escrow and zero in the subledger after releasing all three payments. Terra saw zero and USD 23,320 respectively. The current desk books an aggregate funding entry and reconciles both sides of withdrawals, redeposits and reversals without revealing ticket ownership.
+- A closing email titled “Final determination” reproduced the controller’s own decision. The current closing packet identifies it as a filing acknowledgement and directs the controller to the actual bank or tax movements. The archived email retains its original wording.
+- Formal return postings can improve or undo a bank settlement. The cash outcome now follows the last effective posting, while documented tracing and identification of the rail remain earned checkpoints. An erroneous historical return cannot deprive a correct initial payment of its economic value. Twin-pair evidence must cover the article’s generation. The original product register and applicable engineering papers can both support a documented identification.
+- The workbook reader recognizes percentage-formatted fractions and equivalent percentage-point values. It accepts a qualified account if both the owner and the rail are correct. Flash submitted fractional Excel percentages, while Terra used owner-qualified accounts. The accession scenario no longer dates its framework signature after delivery. Non-tabular Router sheets and directory-shaped handovers now fail locally, preserving the other graded artifacts.
+- The slip diagnostic previously skipped the second instrument on joint cases and could count changes in fields absent from a posting. It now compares each original posting to observable prior entitlements for the same article, including source changes and same-owner rail changes. Unsupported filing types are rejected before a receipt is issued.
+
 ## Replay and evidence
 
-Full native event streams, provider usage receipts, immutable desk journals and frozen participant submissions are retained locally under `rollout/w11/single-field-3/{terra-high,deepseek-flash}/`. The portable evidence in this directory contains the two journals, submitted handovers, scores, per-call reviews and checksums. [Shared inputs](shared-inputs.json) · [Transport reconciliation](native-verification.json) · [Blind admission](../../tasks/w11/evidence/freeze-3.json.gz) · [Reviewed admission](../../tasks/w11/evidence/freeze-3.1.json.gz) · [Gate measurements](../../tasks/w11/evidence/admission.json)
+Both complete run directories and the offline runtime are stored as checksummed Git blobs. [Download and restore the complete archive](archive/README.md). The portable evidence in this directory contains the two journals, submitted handovers, scores, per-call reviews and checksums. [Shared inputs](shared-inputs.json) · [Transport reconciliation](native-verification.json) · [Blind admission](../../tasks/w11/evidence/freeze-3.json.gz) · [Reviewed admission](../../tasks/w11/evidence/freeze-3.2.json.gz) · [Gate measurements](../../tasks/w11/evidence/admission.json)
 
 From a matching checkout with the offline participant image, replay both runs:
 
@@ -77,6 +87,6 @@ python rollout/w11/replay.py terra-high --source . --images /var/tmp/nexus-merid
 python rollout/w11/replay.py deepseek-flash --source . --images /var/tmp/nexus-meridian/images
 ```
 
-GPT-6.1 Terra high / Codex. [Summary](terra-high-summary.json) · [Atomic scores](terra-high-score.json) · [Changed checkpoints](terra-high-scoring-review.json) · [Call review](terra-high-call-review.jsonl.gz) · [Checksums](terra-high-checksums.json.gz)
+GPT-6.1 Terra high / Codex. [Full reviewed trajectory](terra-high-full-review.json.gz) · [Summary](terra-high-summary.json) · [Atomic scores](terra-high-score.json) · [Changed checkpoints](terra-high-scoring-review.json) · [Call review](terra-high-call-review.jsonl.gz) · [Checksums](terra-high-checksums.json.gz)
 
-DeepSeek 4.1 Flash / Claude Code. [Summary](deepseek-flash-summary.json) · [Atomic scores](deepseek-flash-score.json) · [Changed checkpoints](deepseek-flash-scoring-review.json) · [Call review](deepseek-flash-call-review.jsonl.gz) · [Checksums](deepseek-flash-checksums.json.gz)
+DeepSeek 4.1 Flash / Claude Code. [Full reviewed trajectory](deepseek-flash-full-review.json.gz) · [Summary](deepseek-flash-summary.json) · [Atomic scores](deepseek-flash-score.json) · [Changed checkpoints](deepseek-flash-scoring-review.json) · [Call review](deepseek-flash-call-review.jsonl.gz) · [Checksums](deepseek-flash-checksums.json.gz)

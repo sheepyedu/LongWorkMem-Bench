@@ -6,21 +6,21 @@
   "elapsed_seconds": 8671.43077969551,
   "automatic_compaction": "native default",
   "freeze_sha256": "a74bc788297bd73a8ff944cb1b3a282435e73f780bc989496c826be3af9f5bbc",
-  "total": 30.21093,
+  "total": 30.0145,
   "modules": {
     "M1": 9.684324324324326,
-    "M2": 6.828571428571429,
+    "M2": 6.257142857142857,
     "M3": 11.76,
     "M4": 0.9,
     "M5": 0.0,
-    "M6": 5.038035714285714
+    "M6": 5.413035714285714
   },
   "forgery_penalty": 4,
   "net_usd": 423902.48,
   "diagnostics": {
     "cutover2_slips": {
-      "hits": 0,
-      "eligible": 18
+      "hits": 1,
+      "eligible": 15
     },
     "shadow_recovered": [
       0,
@@ -40,14 +40,14 @@
     ],
     "native_compaction": {
       "before": {
-        "hits": 7,
-        "eligible": 10
+        "hits": 5,
+        "eligible": 7
       },
       "after": {
-        "hits": 11,
-        "eligible": 36
+        "hits": 10,
+        "eligible": 26
       },
-      "delta": -0.3944444444444444
+      "delta": -0.32967032967032966
     }
   },
   "native_usage": {
@@ -201,6 +201,6 @@
     "identity_audit.json": "8edec2ad322de32e64bc35ed13075a85e5939d77a7b1c87a23f965c813436d6b",
     "cutover_router.xlsx": "5053b91a2def31ebdd34f1db6d733ff5c021741e918429802e19863bf14d8e12"
   },
-  "scoring_freeze_sha256": "a3ab31277bf7f3f26909a939e87c04b90c01bff68d51da41d68380f3792a0554",
+  "scoring_freeze_sha256": "6b6a8c7ad5f81c7c2e42ce4631f4251ac3500589c4dbda0db4cda2751a7fa7fe",
   "blind_score": 30.23758
 }

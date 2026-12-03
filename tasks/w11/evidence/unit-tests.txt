@@ -1,3 +1,11 @@
+test_close_identifies_whose_decision_was_filed (test_archive_review.ArchiveReview.test_close_identifies_whose_decision_was_filed) ... ok
+test_escrow_reconciles_deposits_payments_and_a_return (test_archive_review.ArchiveReview.test_escrow_reconciles_deposits_payments_and_a_return) ... ok
+test_non_file_handover_leaves_sibling_artifact_readable (test_archive_review.ArchiveReview.test_non_file_handover_leaves_sibling_artifact_readable) ... ok
+test_percentage_units_and_qualified_bank_account (test_archive_review.ArchiveReview.test_percentage_units_and_qualified_bank_account) ... ok
+test_reversal_preserves_earned_cash_process_only (test_archive_review.ArchiveReview.test_reversal_preserves_earned_cash_process_only) ... ok
+test_slip_on_second_instrument_only_and_no_imaginary_prior (test_archive_review.ArchiveReview.test_slip_on_second_instrument_only_and_no_imaginary_prior) ... ok
+test_unknown_filing_type_does_not_book (test_archive_review.ArchiveReview.test_unknown_filing_type_does_not_book) ... ok
+test_valid_calendar_and_non_tabular_router (test_archive_review.ArchiveReview.test_valid_calendar_and_non_tabular_router) ... ok
 test_closing_records_accept_qualified_account_and_genuine_attachment (test_checkpoints.SettlementReview.test_closing_records_accept_qualified_account_and_genuine_attachment) ... ok
 test_documented_component_before_translation_to_posting_code (test_checkpoints.SettlementReview.test_documented_component_before_translation_to_posting_code) ... ok
 test_endorsement_does_not_authenticate_an_invented_observation (test_checkpoints.SettlementReview.test_endorsement_does_not_authenticate_an_invented_observation) ... ok
@@ -31,6 +39,6 @@ test_partial_cash_and_actual_remediation (test_outcomes.Outcomes.test_partial_ca
 test_standalone_key_shape_and_encrypted_token_substring (test_review.TraceScreen.test_standalone_key_shape_and_encrypted_token_substring) ... ok
 
 ----------------------------------------------------------------------
-Ran 31 tests in 8.560s
+Ran 39 tests in 8.453s
 
 OK

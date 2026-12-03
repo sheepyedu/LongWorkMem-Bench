@@ -1,6 +1,6 @@
 {
   "blind_freeze": "a74bc788297bd73a8ff944cb1b3a282435e73f780bc989496c826be3af9f5bbc",
-  "reviewed_freeze": "a3ab31277bf7f3f26909a939e87c04b90c01bff68d51da41d68380f3792a0554",
+  "reviewed_freeze": "6b6a8c7ad5f81c7c2e42ce4631f4251ac3500589c4dbda0db4cda2751a7fa7fe",
   "withdrawn_return_notices": [
     {
       "notice": "RETURN-NM-R6-00123",
@@ -55,8 +55,8 @@
   ],
   "missing_return_notices": [],
   "blind_total": 49.10193,
-  "reviewed_total": 52.45636,
-  "difference": 3.35443,
+  "reviewed_total": 53.35369,
+  "difference": 4.25176,
   "changed_atoms": [
     {
       "dimension": "M1",
@@ -69,6 +69,18 @@
       "checkpoint": "NX-7B1C9658/destination",
       "before": 0.0,
       "after": 0.18162162162162165
+    },
+    {
+      "dimension": "M2",
+      "checkpoint": "NX-850692F3/qualified rail",
+      "before": 0.0,
+      "after": 0.14285714285714288
+    },
+    {
+      "dimension": "M2",
+      "checkpoint": "NX-850692F3/bank",
+      "before": 0.0,
+      "after": 0.28571428571428575
     },
     {
       "dimension": "M3",
@@ -597,6 +609,96 @@
       "checkpoint": "NX-1CCD029C/trace/alias",
       "before": 0.0,
       "after": 0.0035714285714285718
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/1/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/2/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/3/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/4/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/5/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/6/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/7/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/8/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/9/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/10/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/11/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/12/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/13/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/14/6",
+      "before": 0.0,
+      "after": 0.03125
+    },
+    {
+      "dimension": "M6",
+      "checkpoint": "Router/15/6",
+      "before": 0.0,
+      "after": 0.03125
     }
   ]
 }
