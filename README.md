@@ -13,6 +13,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Work | [W11 · Nexus–Meridian](tasks/w11/) | Seven merger cutoffs, recycled identities, escrow recovery, signed audit decisions and a recalculated handover. |
 | Work | [W8 · Meridian Global Trade & Customs](tasks/w8/) | Six estates, 60 shipments and 24 migrated liquidations. Carry rulings and bank sweeps across 14 attendances, then reconcile the signed receipts. [Release validation](rollout/w8/) |
 | Work | [W9 · Northstar Holdings](tasks/w9/) | Reconcile 72 customs entries and 72 forward contracts, fund restricted trusts and recover vested claims before restructuring. [Final acceptance and rollouts](rollout/w9/) |
+| Work | [W15 · MedTrace](tasks/w15/) | Reconstruct medical-device lot lineage, reconcile custody and supply across 11 decision windows, and review signed corrective actions. [Native trajectories](tasks/w15/trajectories/) |
 | Code | [C1 · Ticket-hour settlement](tasks/c1/) | Maintain one settlement program across seven shifts and two handovers. Reconcile late events while preserving earlier signed results. |
 | Code | [C2 · Customer identity migration and delivery recovery](tasks/c2/) | Preserve booking identity through a cutover, apply a partial withdrawal and resume notification delivery across ten shifts. |
 | Code | [C3 · Wind forecast operations desk](tasks/c3/) | Extend a scikit-learn forecasting service while preserving client contracts, dated routing policy and two accepted model releases over ten shifts. |

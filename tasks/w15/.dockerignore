@@ -1,0 +1,7 @@
+.git
+build/*
+!build/runtime/
+build/runtime/*
+!build/runtime/rg
+**/__pycache__
+.env*
