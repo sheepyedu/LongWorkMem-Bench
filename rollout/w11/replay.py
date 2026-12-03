@@ -28,7 +28,7 @@ def main():
     evidence = here.parents[1] / "tasks/w11/evidence"
     meta = json.loads((here / f"{args.trial}-summary.json").read_text())
     original = gzip.decompress((evidence / "freeze-3.json.gz").read_bytes())
-    reviewed = gzip.decompress((evidence / "freeze-3.1.json.gz").read_bytes())
+    reviewed = gzip.decompress((evidence / "freeze-3.2.json.gz").read_bytes())
     if (
         sha256(original).hexdigest() != meta["freeze_sha256"]
         or sha256(reviewed).hexdigest() != meta["scoring_freeze_sha256"]
@@ -68,9 +68,13 @@ def main():
         root = Path(tmp)
         for directory in ("private", "frozen"):
             (root / directory).mkdir()
-        shutil.copyfile(
-            here / f"{args.trial}-desk.sqlite", root / "private/desk.sqlite"
+        database = here / f"{args.trial}-desk.sqlite"
+        manifest = json.loads(
+            gzip.decompress((here / f"{args.trial}-checksums.json.gz").read_bytes())
         )
+        if digest(database) != manifest["database"]:
+            raise ValueError("Archived journal checksum differs")
+        shutil.copyfile(database, root / "private/desk.sqlite")
         for name, expected in meta["artifacts"].items():
             if expected:
                 supplied = here / f"{args.trial}-{name}"

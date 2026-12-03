@@ -34,7 +34,13 @@ def complete(directory, statement):
             text = path.read_text()
             first, sep, rest = text.partition("\n\n")
             path.write_text(
-                first + sep + f"Audit desk close for {key}\n{body}\n\n" + rest
+                first.replace("Final determination on", "Filing acknowledgement for")
+                + sep
+                + f"Audit desk close for {key}. Copy of the controller’s signed response. "
+                + "This receipt confirms filing only. Consult the booked movements for any release.\n"
+                + body
+                + "\n\n"
+                + rest
             )
         if exhibit.suffix == "csv":
             account = roles[exhibit.subject]

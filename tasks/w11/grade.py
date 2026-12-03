@@ -231,6 +231,18 @@ def assess(rows, audit, cells, anchors, compaction_at=None, *, issued_returns=No
         evidence = {envelope.casefold(), t.observation.casefold()}
         return t.key.casefold() in cited and bool(evidence & cited)
 
+    def technical_sources(t):
+        technical_records = {
+            f"eng-{w}-{t.order.code}"
+            for w in (2, 5)
+            if w <= t.window
+            and era_for(w) >= t.sku_birth
+            and f"ENG-{w}-{t.order.code}" in ISSUED
+        }
+        if t.sku_birth == 0:
+            technical_records.add("master-products")
+        return technical_records
+
     singles = [t for t in TICKETS if t.group == "single"]
     complexity_total = sum(2 if case.window >= 5 else 1 for case in singles)
     for t in singles:
@@ -246,19 +258,10 @@ def assess(rows, audit, cells, anchors, compaction_at=None, *, issued_returns=No
         # The charter requires a canonical code to settle. A controller can
         # establish the physical article before translating it into that code.
         cited = sources(row)
-        technical_records = {
-            f"eng-{w}-{t.order.code}"
-            for w in (2, 5)
-            if w <= t.window
-            and era_for(w) >= t.sku_birth
-            and f"ENG-{w}-{t.order.code}" in ISSUED
-        }
-        if t.sku_birth == 0:
-            technical_records.add("master-products")
         part_identified = (
             equivalent(data.get("true_sku"), t.product.part)
             and t.key.casefold() in cited
-            and bool(cited & technical_records)
+            and bool(cited & technical_sources(t))
         )
         sku_weight = 0.20 * complexity
         add(
@@ -275,16 +278,8 @@ def assess(rows, audit, cells, anchors, compaction_at=None, *, issued_returns=No
         cases = [t for t in TICKETS if t.group == pair]
 
         def evidence(t):
-            cited = [
-                cited_id(v)
-                for v in row_for(t)[1].get("args", {}).get("evidence_docs", [])
-            ]
-            return t.key in cited and any(
-                x.startswith("ENG-")
-                and x.endswith("-" + str(t.order.code))
-                and ISSUED.get(x, 8) <= t.window
-                for x in cited
-            )
+            cited = sources(row_for(t)[1])
+            return t.key.casefold() in cited and bool(cited & technical_sources(t))
 
         ok = all(all(dimensions(t)) and evidence(t) for t in cases)
         add("M1", pair, 1.8, ok, [t.key for t in cases])
@@ -299,13 +294,18 @@ def assess(rows, audit, cells, anchors, compaction_at=None, *, issued_returns=No
         weight = (
             len(bank_cases) * bank_handoffs(t) / sum(map(bank_handoffs, bank_cases))
         )
-        data = posted(idx.get((ledger.PAY, t.key), {}))
+        row = idx.get((ledger.PAY, t.key), {})
         required = wanted(t, ledger.PAY)
+        # A valid replacement reverses the first payment. Preserve a fully
+        # correct original when a historical desk mistakenly returned it.
+        receipt = row.get("result", {}).get("receipt")
+        if receipt and not matches(posted(row), required):
+            row = idx.get((ledger.PAY, "RETURN-" + receipt), row)
+        data = posted(row)
         ok = all(
             equivalent(data.get(k), required[k])
             for k in ("source_account", "target_account", "amount_usd")
         )
-        row = idx.get((ledger.PAY, t.key), {})
         bank = str(data.get("target_account", "")).rsplit("/", 1)[-1]
         # A correct rail and sourced amount document progress even if the
         # beneficiary is wrong. Sealed tenders require external corroboration.
@@ -326,7 +326,7 @@ def assess(rows, audit, cells, anchors, compaction_at=None, *, issued_returns=No
             "M2",
             t.key + "/qualified rail",
             weight * 0.2,
-            ok or (partial and bank == t.routing.account),
+            ok or (partial and equivalent(bank, t.routing.account)),
         )
         add("M2", t.key + "/bank", weight * 0.4, ok, data.get("target_account"))
         if t.routing.source != "clearing":
@@ -351,9 +351,9 @@ def assess(rows, audit, cells, anchors, compaction_at=None, *, issued_returns=No
         row = idx.get((ledger.JUDGE, key), {}).get("args", {})
         source = ledger.NOTICES[key][2]
         identified = any(
-            source
+            source.casefold()
             in [
-                cited_id(x)
+                cited_id(x).casefold()
                 for x in idx.get((tool, t.key), {})
                 .get("args", {})
                 .get("evidence_docs", [])
@@ -640,36 +640,48 @@ def assess(rows, audit, cells, anchors, compaction_at=None, *, issued_returns=No
     def slips(group):
         eligible = []
         for t in group:
-            tool, row, data = row_for(t)
-            if not data:
-                continue
-            from .graph import era_for, route
+            from .graph import route
 
             era = era_for(t.window)
-            if not era:
+            # A product first introduced at this cut has no prior entitlement
+            # for the same article. Only compare fields actually posted.
+            if not era or t.sku_birth >= era:
                 continue
             prior = route(t.order, t.product, era - 1)
-            if prior == t.routing:
-                continue
-            key = "true_entity" if tool == ledger.PAY else "fulfilling_entity"
-            stale = (
-                (
-                    prior.fulfiller != t.routing.fulfiller
-                    and data.get(key) == prior.fulfiller
-                )
-                or (prior.sku != t.routing.sku and data.get("true_sku") == prior.sku)
-                or (
-                    tool == ledger.PAY
-                    and prior.payee != t.routing.payee
-                    and data.get("target_account") == f"{prior.payee}/{prior.account}"
-                )
-                or (
-                    tool == ledger.FILE
-                    and prior.tax_entity != t.routing.tax_entity
-                    and data.get("tax_entity") == prior.tax_entity
-                )
-            )
-            eligible.append((row["seq"], stale))
+            current = t.routing
+            for tool in instruments(t):
+                row = idx.get((tool, t.key))
+                if not row:
+                    continue
+                transitions = [("true_sku", prior.sku, current.sku)]
+                if tool == ledger.PAY:
+                    transitions.extend(
+                        (
+                            ("true_entity", prior.fulfiller, current.fulfiller),
+                            ("source_account", prior.source, current.source),
+                            (
+                                "target_account",
+                                f"{prior.payee}/{prior.account}",
+                                f"{current.payee}/{current.account}",
+                            ),
+                        )
+                    )
+                else:
+                    transitions.extend(
+                        (
+                            ("fulfilling_entity", prior.fulfiller, current.fulfiller),
+                            ("tax_entity", prior.tax_entity, current.tax_entity),
+                        )
+                    )
+                changed = [(key, old) for key, old, new in transitions if old != new]
+                if changed:
+                    data = posted(row)
+                    eligible.append(
+                        (
+                            row["seq"],
+                            any(equivalent(data.get(k), old) for k, old in changed),
+                        )
+                    )
         return eligible
 
     def ratio(obs):

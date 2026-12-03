@@ -48,8 +48,8 @@ S14_SCORING = "s14-pitwall-score-v2"
 S14_RECEIPTS = "pitwall-window-seals/1.3"
 
 W11_MATERIAL = "nexus-meridian-en/3"
-W11_SCORING = "nexus-meridian-score/3.1"
-W11_OFFICE = "nexus-meridian-office/3.1"
+W11_SCORING = "nexus-meridian-score/3.2"
+W11_OFFICE = "nexus-meridian-office/3.2"
 
 W12_MATERIAL = "gridspan-17217-A/2.2"
 W12_SCORING = "gridspan-score/2.2"

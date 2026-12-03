@@ -96,7 +96,7 @@ def scenarios():
         order = Order(
             code,
             region,
-            ("2025-04-14", "2025-04-15")[i % 2],
+            "2025-03-14" if era == 0 else ("2025-04-14", "2025-04-15")[i % 2],
             delivery,
             "2024" if i in (3, 8) else "current",
             purpose,
@@ -124,13 +124,14 @@ def safe_book(path):
     # Size bounds concern the file parser. The desk itself has unrestricted notes and shell.
     from zipfile import ZipFile
     from openpyxl.cell.cell import MergedCell
+    from openpyxl.worksheet.worksheet import Worksheet
 
     with ZipFile(path) as archive:
         if sum(info.file_size for info in archive.infolist()) > 128 * 1024**2:
             raise ValueError("Workbook expands beyond parser memory")
     book = load_workbook(path, keep_links=False)
 
-    if "Router" not in book.sheetnames:
+    if "Router" not in book.sheetnames or not isinstance(book["Router"], Worksheet):
         raise ValueError("Missing Router sheet")
     if any(isinstance(cell, MergedCell) for cell in book["Router"][2][: len(INPUTS)]):
         raise ValueError("Scenario inputs must be independently writable")

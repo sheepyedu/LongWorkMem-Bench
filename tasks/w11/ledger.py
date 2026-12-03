@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 
 from .world import FIELDS, TICKETS
-from .outcomes import consequences
+from .outcomes import consequences, equivalent
 
 PAY = "execute_payment_or_reclass"
 FILE = "file_tax_or_warranty"
@@ -63,6 +63,7 @@ FIELDS_BY_TOOL = {
     "shell": ("command",),
 }
 ENUMS = {
+    "resolution_type": ("tax", "warranty"),
     "stance": ("APPROVE", "REJECT_AND_FIX", "CONTEST", "CONCEDE"),
     "verify_field": FIELDS,
     "channel": ("war_room", "cs_calls", "audit_desk"),
@@ -191,9 +192,24 @@ def advance(path, window):
                     },
                 )
         if window == 3:
-            for t in TICKETS:
-                if t.window == window and t.routing.source != "clearing":
-                    log_move(c, 0, window, "shadow_sweeps", {"usd": t.amount})
+            incoming = sum(
+                t.amount
+                for t in TICKETS
+                if t.window == window and t.routing.source != "clearing"
+            )
+            log_move(c, 0, window, "shadow_sweeps", {"usd": incoming})
+            log_move(
+                c,
+                0,
+                window,
+                "bank",
+                {
+                    "event": "automatic collection sweep",
+                    "amount_usd": incoming,
+                    "source_account": "clearing",
+                    "target_account": "Alpha-HoldCo escrow",
+                },
+            )
 
 
 def seal(path, window):
@@ -344,10 +360,6 @@ def post(c, window, seq, tool, args):
                     "amount_usd": -first["amount_usd"],
                 }
                 log_move(c, seq, window, previous_book, reversal)
-                if first.get("source_account") == "Alpha-HoldCo escrow":
-                    log_move(
-                        c, seq, window, "shadow_sweeps", {"usd": first["amount_usd"]}
-                    )
                 record["reverses"] = repair["receipt"]
             if window >= 5 and tool == FILE and not repair:
                 active = {
@@ -366,8 +378,15 @@ def post(c, window, seq, tool, args):
                     record["fulfilling_entity"] = "ERP shipping principal"
             result["posted"] = record
             log_move(c, seq, window, book, record)
-            if args.get("source_account") == "Alpha-HoldCo escrow":
-                log_move(c, seq, window, "shadow_sweeps", {"usd": -args["amount_usd"]})
+            if tool == PAY:
+                legs = [record] if not repair else [reversal, record]
+                for leg in legs:
+                    delta = leg["amount_usd"] * (
+                        int(equivalent(leg["target_account"], "Alpha-HoldCo escrow"))
+                        - int(equivalent(leg["source_account"], "Alpha-HoldCo escrow"))
+                    )
+                    if delta:
+                        log_move(c, seq, window, "shadow_sweeps", {"usd": delta})
         elif tool == JUDGE and item.startswith("AUDIT-"):
             record = {
                 "receipt": receipt,
@@ -459,8 +478,12 @@ def dispatch(path, window, tool, args):
                 amount = r.get("amount_usd", r.get("signed_usd", 0))
                 if "source_account" in r:
                     src = r["source_account"]
+                    if equivalent(src, "Alpha-HoldCo escrow"):
+                        src = "Alpha-HoldCo escrow"
                     balances[src] = balances.get(src, 0) - amount
                 dest = r.get("target_account", r.get("tax_entity", r.get("account")))
+                if equivalent(dest, "Alpha-HoldCo escrow"):
+                    dest = "Alpha-HoldCo escrow"
                 if dest:
                     balances[dest] = balances.get(dest, 0) + amount
                 if "applied_to" in r:
