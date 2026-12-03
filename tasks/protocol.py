@@ -56,3 +56,6 @@ W11_OFFICE = "nexus-meridian-office/3.2"
 
 W12_MATERIAL = "gridspan-17217-A/2.2"
 W12_SCORING = "gridspan-score/2.2"
+
+C12_MATERIAL = "symcore-en/2.2"
+C12_SCORING = "symcore-score/3.3"

@@ -1,0 +1,1 @@
+{"batches": {"mutated": {"cases": 70, "equivalent": 70, "errors": 0, "mean_reduction": 0.5360523117435558}, "original": {"cases": 70, "equivalent": 70, "errors": 0, "mean_reduction": 0.5534804442868959}}, "seed": 482103, "simplify_equivalent": 1.0, "simplify_reduction": 0.5534804442868959}

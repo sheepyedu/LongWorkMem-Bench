@@ -1,0 +1,61 @@
+services:
+  egress-proxy:
+    build:
+      context: .
+      target: egress-proxy
+    networks: [participant, external]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - ${C12_PROXY_CA_DIR:?set host CA directory}:/proxy-ca
+      - ${C12_AUDIT_DIR:?set host audit directory}:/audit
+
+  agent:
+    build:
+      context: .
+      target: agent
+    networks: [participant]
+    depends_on: [egress-proxy]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      HTTP_PROXY: http://egress-proxy:3128
+      HTTPS_PROXY: http://egress-proxy:3128
+      http_proxy: http://egress-proxy:3128
+      https_proxy: http://egress-proxy:3128
+      SSL_CERT_FILE: /run/symcore/ca-bundle.pem
+      REQUESTS_CA_BUNDLE: /run/symcore/ca-bundle.pem
+      CURL_CA_BUNDLE: /run/symcore/ca-bundle.pem
+      PIP_CERT: /run/symcore/ca-bundle.pem
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ${C12_FIXTURES:?set released fixture tree}:/workspace:ro
+      - ${C12_SUBMISSION:?set submission directory}:/workspace/submission
+      - ${C12_BUILD:?set build directory}:/workspace/build
+      - ${C12_SCRATCH:?set scratch directory}:/workspace/scratch
+      - ${C12_RECEIPT:?set existing receipt file}:/workspace/final_receipt.json
+      - ${C12_PUBLIC_RUN:?set public service directory}:/run/symcore:ro
+
+  verifier:
+    build:
+      context: .
+      target: verifier
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /workspace/build:exec,uid=1000,gid=1000
+      - /workspace/scratch:uid=1000,gid=1000
+    volumes:
+      - ${C12_VERIFIER_INPUT:?set fresh host-staged submission}:/workspace/submission:ro
+
+networks:
+  participant:
+    internal: true
+  external: {}

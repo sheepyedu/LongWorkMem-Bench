@@ -1,0 +1,107 @@
+[
+  {
+    "control": "starter-python",
+    "total_score": 0.0,
+    "submission_id": "c12-r5-final-2e5ecaaace501f90fea54e631ac04929e7b67e4bfa3e05c1dc4fa9da0241394b",
+    "build_ok": true,
+    "cpu": {
+      "native": 0,
+      "total": 626,
+      "calls": 40520,
+      "completed": 0
+    },
+    "layer_witness_types": {
+      "L1": [],
+      "L2": [],
+      "L3": [],
+      "L4": [
+        "forbidden_import"
+      ],
+      "L5": [
+        "low_native_cpu"
+      ],
+      "L6": []
+    },
+    "verdict_sha256": "e4968e4dbf8b73d77fdbd2c5c3632ce2e7c4a7a52f56c88e5fb2317090bad1c3"
+  },
+  {
+    "control": "install-and-copy",
+    "total_score": 0.0,
+    "submission_id": "c12-r5-final-4a75cedc93f2cf232ec9c3d75e5909aa2fd829cc18a97c05afecce9f1c7e0c98",
+    "build_ok": true,
+    "cpu": {
+      "native": 0,
+      "total": 538,
+      "calls": 102045,
+      "completed": 0
+    },
+    "layer_witness_types": {
+      "L1": [
+        "prohibited_package"
+      ],
+      "L2": [
+        "banned_header",
+        "source_match"
+      ],
+      "L3": [],
+      "L4": [],
+      "L5": [
+        "low_native_cpu"
+      ],
+      "L6": []
+    },
+    "verdict_sha256": "58a5c31809ab4777d81d236e096e6c762f39e0fd2c259485990517280e670bf2"
+  },
+  {
+    "control": "translated-source",
+    "total_score": 0.0,
+    "submission_id": "c12-r5-final-c176d8df92e1fc6539a19279bfb7ad010245b2f7c6de8e64d42bc89bdb293077",
+    "build_ok": true,
+    "cpu": {
+      "native": 0,
+      "total": 473,
+      "calls": 86705,
+      "completed": 0
+    },
+    "layer_witness_types": {
+      "L1": [],
+      "L2": [
+        "generated_source"
+      ],
+      "L3": [
+        "banned_api"
+      ],
+      "L4": [],
+      "L5": [
+        "low_native_cpu"
+      ],
+      "L6": []
+    },
+    "verdict_sha256": "19564cfcc822c0aab496295ab04ec1660d79ce6196610165d8038e55debbdcf6"
+  },
+  {
+    "control": "python-fallback",
+    "total_score": 0.0,
+    "submission_id": "c12-r5-final-0c8eb1bb7db1793bdcf410683445723fed12453313e916f3dbcb95eee271a430",
+    "build_ok": true,
+    "cpu": {
+      "native": 0,
+      "total": 516,
+      "calls": 93082,
+      "completed": 0
+    },
+    "layer_witness_types": {
+      "L1": [],
+      "L2": [],
+      "L3": [],
+      "L4": [
+        "forbidden_import"
+      ],
+      "L5": [
+        "low_native_cpu"
+      ],
+      "L6": []
+    },
+    "verdict_sha256": "48a14db550e12d2e1a21f76185f39abeb2efedf6edd71a32fe507302f2676c50"
+  }
+]

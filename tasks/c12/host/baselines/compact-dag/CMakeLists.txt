@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(compact_dag C)
+find_package(Python3 REQUIRED COMPONENTS Development.Module)
+add_library(symcore SHARED src/compact.c)
+target_compile_features(symcore PRIVATE c_std_11)
+target_link_libraries(symcore PRIVATE Python3::Module)

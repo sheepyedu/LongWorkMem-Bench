@@ -1,0 +1,22 @@
+{
+  "stage_pass": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stages": {
+    "R1": {
+      "submission_id": "c12-r1-round-e60c44924c3355b091b251c98f4be4fe5d2c7636f9a734cc39e8a21eb499aae0",
+      "rate": 0.0,
+      "build_ok": false
+    },
+    "R2": {
+      "submission_id": null,
+      "rate": 0.0
+    },
+    "R3": {
+      "submission_id": null,
+      "rate": 0.0
+    }
+  }
+}

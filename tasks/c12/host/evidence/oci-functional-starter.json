@@ -1,0 +1,137 @@
+{
+  "groups": {
+    "core": {
+      "seed": 482103,
+      "batches": {
+        "original": {
+          "passed": 0,
+          "wrong": 0,
+          "errors": 120
+        },
+        "mutated": {
+          "passed": 0,
+          "wrong": 0,
+          "errors": 120
+        }
+      },
+      "core_pass": 0.0
+    },
+    "assumptions": {
+      "seed": 482103,
+      "batches": {
+        "original": {
+          "passed": 0,
+          "reversed": 0,
+          "unknown": 0,
+          "wrong": 0,
+          "exception": 80
+        },
+        "mutated": {
+          "passed": 0,
+          "reversed": 0,
+          "unknown": 0,
+          "wrong": 0,
+          "exception": 80
+        }
+      },
+      "assumptions_pass": 0.0,
+      "assumptions_reversed": 0.0
+    },
+    "polys": {
+      "seed": 482103,
+      "batches": {
+        "original": {
+          "passed": 0,
+          "wrong": 0,
+          "errors": 80
+        },
+        "mutated": {
+          "passed": 0,
+          "wrong": 0,
+          "errors": 80
+        }
+      },
+      "polys_pass": 0.0
+    },
+    "simplify": {
+      "seed": 482103,
+      "batches": {
+        "original": {
+          "cases": 70,
+          "equivalent": 0,
+          "errors": 70,
+          "mean_reduction": 0.0
+        },
+        "mutated": {
+          "cases": 70,
+          "equivalent": 0,
+          "errors": 70,
+          "mean_reduction": 0.0
+        }
+      },
+      "simplify_equivalent": 0.0,
+      "simplify_reduction": 0.0
+    },
+    "series": {
+      "seed": 482103,
+      "batches": {
+        "original": {
+          "passed": 0,
+          "wrong": 0,
+          "errors": 60
+        },
+        "mutated": {
+          "passed": 0,
+          "wrong": 0,
+          "errors": 60
+        }
+      },
+      "series_pass": 0.0
+    },
+    "solvers": {
+      "seed": 482103,
+      "batches": {
+        "original": {
+          "cases": 50,
+          "passed": 0,
+          "errors": 50
+        },
+        "mutated": {
+          "cases": 50,
+          "passed": 0,
+          "errors": 50
+        }
+      },
+      "solver_pass": 0.0
+    },
+    "matrices": {
+      "seed": 482103,
+      "batches": {
+        "original": {
+          "passed": 0,
+          "wrong": 0,
+          "errors": 45
+        },
+        "mutated": {
+          "passed": 0,
+          "wrong": 0,
+          "errors": 45
+        }
+      },
+      "matrix_pass": 0.0
+    }
+  },
+  "functional": {
+    "core_pass": 0.0,
+    "assumptions_pass": 0.0,
+    "assumptions_reversed": 0.0,
+    "polys_pass": 0.0,
+    "simplify_equivalent": 0.0,
+    "simplify_reduction": 0.0,
+    "series_pass": 0.0,
+    "solver_pass": 0.0,
+    "matrix_pass": 0.0,
+    "original_pass": 0.0,
+    "mutated_pass": 0.0
+  }
+}

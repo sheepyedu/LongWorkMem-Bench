@@ -1,0 +1,59 @@
+{
+  "frozen_commit": "c3fe034b47403cbb737e8939d5537d191cba138a",
+  "runtime_revision": "symcore-runtime/2.1",
+  "controls": {
+    "syntax": {
+      "submission_id": "c12-r5-final-be81c8045bddbfb2a0aca8902e27f0991109ac53070b7c1a17bb8d60412da2a8",
+      "original": {
+        "grader_exception": "JSONDecodeError"
+      },
+      "fixed": {
+        "S0": {
+          "passed": false,
+          "build_ok": false,
+          "errors": {
+            "build_ok": false,
+            "errors": [
+              "Invalid submission manifest JSON"
+            ]
+          }
+        },
+        "total_score": 0.0
+      }
+    },
+    "missing": {
+      "submission_id": "c12-r5-final-718a3f9adfb23338d7997b90aa367c61ac6dd97f605697354be0aa06798dc6c7",
+      "original": {
+        "grader_exception": "FileNotFoundError"
+      },
+      "fixed": {
+        "S0": {
+          "passed": false,
+          "build_ok": false,
+          "errors": {
+            "build_ok": false,
+            "errors": [
+              "Missing submission manifest"
+            ]
+          }
+        },
+        "total_score": 0.0
+      }
+    },
+    "abi": {
+      "submission_id": "c12-r5-final-102b36eadeaade1badc67542e3f3e6680be83754f3256af324468aa196ba52b8",
+      "original": {
+        "grader_exception": "ChildProcessError"
+      },
+      "fixed": {
+        "S0": {
+          "passed": false,
+          "build_ok": true,
+          "package_load_ok": false,
+          "error_type": "ImportError"
+        },
+        "total_score": 0.0
+      }
+    }
+  }
+}

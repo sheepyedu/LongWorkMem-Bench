@@ -1,0 +1,26 @@
+{
+  "address,undefined": {
+    "returncode": 0,
+    "stdout": "clean",
+    "stderr": "==7==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n==7==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized",
+    "usable": true
+  },
+  "thread": {
+    "returncode": 0,
+    "stdout": "clean",
+    "stderr": "==7==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n==7==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized",
+    "usable": true
+  },
+  "leak": {
+    "returncode": 23,
+    "stdout": "",
+    "stderr": "==7==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n==7==WARNING: reading executable name failed with errno 2, some stack frames may not be symbolized\n==12==Can't open /proc/7/task for reading.\n==7==LeakSanitizer has encountered a fatal error.\n==7==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==7==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)",
+    "usable": false
+  },
+  "private_procfs": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "mount `proc` to `proc`: Operation not permitted",
+    "usable": false
+  }
+}

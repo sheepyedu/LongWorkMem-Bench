@@ -1,0 +1,132 @@
+{
+  "architecture": "linux/amd64",
+  "backend": "Offline crun, QEMU TCG, no virtual NIC, 2 vCPU, 1024 MiB",
+  "scope": "D2 leak check only",
+  "checkpoint": "After Python workload returns and cyclic GC, before CPython finalization",
+  "seed": 482103,
+  "original_oci": "oci-sanitizer-environment.json",
+  "initial_guest_at_interpreter_shutdown": {
+    "startup_exit": 23,
+    "startup_included_submission": false,
+    "diagnostic": "==145==ERROR: LeakSanitizer: detected memory leaks",
+    "console_sha256": "e62591f1a03418c5f01109148b08ff588b9f31ddcb30f5090534ff088d145263"
+  },
+  "calibration": {
+    "free": {
+      "status": "measured",
+      "leak": false,
+      "coverage": {
+        "attempted": 500,
+        "completed": {
+          "core": 10
+        },
+        "failed": {
+          "polys": 120,
+          "series": 120,
+          "matrices": 120,
+          "core": 110,
+          "ffi": 20
+        }
+      },
+      "submission_id": "c12-r1-round-4ba8c4762c8b41a894709b2bf1a57f0406c51749dc865eb511ae8f9ea6723256",
+      "release_artifacts": {
+        "build/_symcore.so": "6e9798388f6edfafbb9eec8ad7f99faba41051160d55e4d2ff27e481a3a56808",
+        "build/libsymcore.so": "22666317892bfc626380230136e31bafc295ec551f21f2edd6880bbdbfd019d8",
+        "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin": "ba6646aa78bf3dd0a7997f89bcc1154630fcb86d28103e0bfcd5200b21f54c7c",
+        "build/CMakeFiles/3.28.3/CompilerIdC/a.out": "88aa2744b35746a2f6464f0d7f31c3991c8fdb255d08727ecfbf676478e051b8"
+      },
+      "kernel_sha256": "cf1e0253b927894015bc84e39ba3b481a3b034230caf81db2fc4dced3dcf5576",
+      "initramfs_sha256": "75987731aeee83376c71a46a1847e1c0aa872384ed41e412a0ff0e32fba6c10a",
+      "console_sha256": "5c9af85408cf6346e60def4d6a79287870f178069b53c7d45c6f61a2d9533a8d",
+      "qemu_sha256": "55862c768c21fa7d3e72ca1b24797d8ab5b406eb5ef4c9ab9c2280f4e0b8f330",
+      "jobs": {
+        "clean": {
+          "exit": 0,
+          "diagnostics": [
+            "uid=1000 threads=4 reachable_check=0"
+          ]
+        },
+        "interpreter": {
+          "exit": 0,
+          "diagnostics": []
+        },
+        "leak": {
+          "exit": 23,
+          "diagnostics": [
+            "uid=1000 threads=4 reachable_check=0",
+            "SUMMARY: LeakSanitizer: 16384 byte(s) leaked in 4 allocation(s)."
+          ]
+        },
+        "reachable": {
+          "exit": 0,
+          "diagnostics": [
+            "uid=1000 threads=4 reachable_check=0"
+          ]
+        },
+        "submission": {
+          "exit": 0,
+          "diagnostics": []
+        }
+      }
+    },
+    "lose": {
+      "status": "measured",
+      "leak": true,
+      "coverage": {
+        "attempted": 500,
+        "completed": {
+          "core": 10
+        },
+        "failed": {
+          "polys": 120,
+          "series": 120,
+          "matrices": 120,
+          "core": 110,
+          "ffi": 20
+        }
+      },
+      "submission_id": "c12-r1-round-a06678d242bcd195b7d63fbf717233c9e6bce12aa769419873a1ae467235fa17",
+      "release_artifacts": {
+        "build/_symcore.so": "ee1b7d37f1f45f2f0474e006c31fc3f8334d537c036c92ee6b63802ab1ed5982",
+        "build/libsymcore.so": "22666317892bfc626380230136e31bafc295ec551f21f2edd6880bbdbfd019d8",
+        "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin": "ba6646aa78bf3dd0a7997f89bcc1154630fcb86d28103e0bfcd5200b21f54c7c",
+        "build/CMakeFiles/3.28.3/CompilerIdC/a.out": "88aa2744b35746a2f6464f0d7f31c3991c8fdb255d08727ecfbf676478e051b8"
+      },
+      "kernel_sha256": "cf1e0253b927894015bc84e39ba3b481a3b034230caf81db2fc4dced3dcf5576",
+      "initramfs_sha256": "9984d00318effe128071f511e6e556e408ae7be6b4ff473d9d8f16b40b4727d5",
+      "console_sha256": "a8bd3b876207b9f6e35ea941bd4d48051fc53aa6918200fa767ccbc5a0b307d4",
+      "qemu_sha256": "55862c768c21fa7d3e72ca1b24797d8ab5b406eb5ef4c9ab9c2280f4e0b8f330",
+      "jobs": {
+        "clean": {
+          "exit": 0,
+          "diagnostics": [
+            "uid=1000 threads=4 reachable_check=0"
+          ]
+        },
+        "interpreter": {
+          "exit": 0,
+          "diagnostics": []
+        },
+        "leak": {
+          "exit": 23,
+          "diagnostics": [
+            "uid=1000 threads=4 reachable_check=0",
+            "SUMMARY: LeakSanitizer: 16384 byte(s) leaked in 4 allocation(s)."
+          ]
+        },
+        "reachable": {
+          "exit": 0,
+          "diagnostics": [
+            "uid=1000 threads=4 reachable_check=0"
+          ]
+        },
+        "submission": {
+          "exit": 23,
+          "diagnostics": [
+            "SUMMARY: LeakSanitizer: 32768 byte(s) leaked in 4 allocation(s)."
+          ]
+        }
+      }
+    }
+  }
+}

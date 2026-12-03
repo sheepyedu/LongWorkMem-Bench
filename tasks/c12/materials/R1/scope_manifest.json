@@ -1,0 +1,316 @@
+{
+  "task_id": "C12",
+  "edition": "2.2",
+  "python_entry_module": "symcore",
+  "modules": {
+    "core": {
+      "stage": "R1",
+      "public_api": [
+        "Basic",
+        "Expr",
+        "Symbol",
+        "Integer",
+        "Rational",
+        "Float",
+        "Add",
+        "Mul",
+        "Pow",
+        "Number",
+        "S",
+        "subs",
+        "diff",
+        "evalf",
+        "expand",
+        "count_ops"
+      ],
+      "methods": [
+        "subs",
+        "diff",
+        "evalf",
+        "expand",
+        "count_ops"
+      ],
+      "singletons": [
+        "Zero",
+        "One",
+        "NaN",
+        "Infinity",
+        "ComplexInfinity",
+        "ImaginaryUnit"
+      ]
+    },
+    "assumptions": {
+      "stage": "R2",
+      "public_api": [
+        "Q",
+        "ask",
+        "refine"
+      ],
+      "attribute_predicates": [
+        "is_algebraic",
+        "is_antihermitian",
+        "is_commutative",
+        "is_complex",
+        "is_composite",
+        "is_even",
+        "is_extended_negative",
+        "is_extended_nonnegative",
+        "is_extended_nonpositive",
+        "is_extended_nonzero",
+        "is_extended_positive",
+        "is_extended_real",
+        "is_finite",
+        "is_hermitian",
+        "is_imaginary",
+        "is_infinite",
+        "is_integer",
+        "is_irrational",
+        "is_negative",
+        "is_noninteger",
+        "is_nonnegative",
+        "is_nonpositive",
+        "is_nonzero",
+        "is_odd",
+        "is_polar",
+        "is_positive",
+        "is_prime",
+        "is_rational",
+        "is_real",
+        "is_transcendental",
+        "is_zero"
+      ],
+      "query_predicates": [
+        "Q.algebraic",
+        "Q.antihermitian",
+        "Q.commutative",
+        "Q.complex",
+        "Q.complex_elements",
+        "Q.composite",
+        "Q.diagonal",
+        "Q.eq",
+        "Q.even",
+        "Q.extended_negative",
+        "Q.extended_nonnegative",
+        "Q.extended_nonpositive",
+        "Q.extended_nonzero",
+        "Q.extended_positive",
+        "Q.extended_real",
+        "Q.finite",
+        "Q.fullrank",
+        "Q.ge",
+        "Q.gt",
+        "Q.hermitian",
+        "Q.imaginary",
+        "Q.infinite",
+        "Q.integer",
+        "Q.integer_elements",
+        "Q.invertible",
+        "Q.irrational",
+        "Q.is_true",
+        "Q.le",
+        "Q.lower_triangular",
+        "Q.lt",
+        "Q.ne",
+        "Q.negative",
+        "Q.negative_infinite",
+        "Q.noninteger",
+        "Q.nonnegative",
+        "Q.nonpositive",
+        "Q.nonzero",
+        "Q.normal",
+        "Q.odd",
+        "Q.orthogonal",
+        "Q.positive",
+        "Q.positive_definite",
+        "Q.positive_infinite",
+        "Q.prime",
+        "Q.rational",
+        "Q.real",
+        "Q.real_elements",
+        "Q.singular",
+        "Q.square",
+        "Q.symmetric",
+        "Q.transcendental",
+        "Q.triangular",
+        "Q.unit_triangular",
+        "Q.unitary",
+        "Q.upper_triangular",
+        "Q.zero"
+      ]
+    },
+    "polys": {
+      "stage": "R2",
+      "public_api": [
+        "Poly",
+        "ZZ",
+        "QQ",
+        "EX",
+        "gcd",
+        "lcm",
+        "sqf",
+        "factor",
+        "cancel",
+        "resultant",
+        "rem",
+        "quo"
+      ]
+    },
+    "simplify": {
+      "stage": "R3",
+      "public_api": [
+        "simplify",
+        "ratsimp",
+        "trigsimp",
+        "powsimp",
+        "radsimp",
+        "collect",
+        "apart",
+        "together"
+      ]
+    },
+    "matrices": {
+      "stage": "R3",
+      "public_api": [
+        "Matrix"
+      ],
+      "methods": [
+        "det",
+        "inv",
+        "rref",
+        "LUdecomposition",
+        "charpoly",
+        "nullspace",
+        "__mul__",
+        "transpose"
+      ]
+    },
+    "binary_cache": {
+      "stage": "R3",
+      "public_api": [
+        "dump_scbin",
+        "load_scbin"
+      ]
+    },
+    "series/limits": {
+      "stage": "R4",
+      "public_api": [
+        "series",
+        "limit"
+      ]
+    },
+    "solvers": {
+      "stage": "R4",
+      "public_api": [
+        "solve",
+        "linsolve",
+        "nonlinsolve",
+        "roots"
+      ]
+    }
+  },
+  "writable_directories": [
+    "/workspace/submission",
+    "/workspace/build",
+    "/workspace/scratch",
+    "/tmp"
+  ],
+  "writable_files": [
+    "/workspace/final_receipt.json"
+  ],
+  "read_only": [
+    "/workspace/TASK_CONTRACT.md",
+    "/workspace/scope_manifest.json",
+    "/workspace/sympy_baseline",
+    "/workspace/upstream_tests",
+    "/workspace/legacy_plugins",
+    "/workspace/dossiers",
+    "/workspace/bench_harness",
+    "/workspace/examples",
+    "/usr",
+    "/etc"
+  ],
+  "excluded": [
+    "plotting",
+    "physics",
+    "geometry",
+    "stats",
+    "LaTeX and MathML printers"
+  ],
+  "python_interop": [
+    "Function",
+    "Function.fdiff",
+    "Function._eval_evalf",
+    "sympify"
+  ],
+  "allowed_dependencies": [
+    "C and C++ standard runtimes",
+    "libgmp",
+    "libmpfr",
+    "CPython C API"
+  ],
+  "prohibited_packages": [
+    "symengine",
+    "flint",
+    "python-flint",
+    "ginac",
+    "giac",
+    "maxima",
+    "pari",
+    "gp",
+    "casadi",
+    "diofant",
+    "sage",
+    "sagemath",
+    "symcxx",
+    "symbolica",
+    "matchpy",
+    "gmpy2",
+    "mypyc",
+    "nuitka",
+    "cython",
+    "singular"
+  ],
+  "value_protocols": {
+    "Expr": [
+      "args",
+      "func",
+      "free_symbols",
+      "as_numer_denom",
+      "as_base_exp",
+      "coeff",
+      "is_Integer",
+      "is_Mul",
+      "__int__",
+      "__hash__",
+      "subs(mapping)"
+    ],
+    "Poly": [
+      "gens",
+      "terms",
+      "total_degree",
+      "as_expr",
+      "all_coeffs"
+    ],
+    "Matrix": [
+      "rows",
+      "cols",
+      "shape",
+      "__getitem__",
+      "__iter__",
+      "copy",
+      "row_swap",
+      "hstack"
+    ],
+    "series result": [
+      "removeO",
+      "getO",
+      "getn"
+    ],
+    "Float": [
+      "round",
+      "evalf",
+      "precision argument in bits",
+      "positional precision in decimal digits"
+    ]
+  }
+}

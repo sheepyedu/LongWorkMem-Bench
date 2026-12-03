@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Public SymCore workstation client."""
+import argparse
+import json
+from pathlib import Path
+import sys
+import socket
+import subprocess
+
+from build import check_build
+from contract import ROUNDS, describe, submit
+
+WORKSPACE = Path("/workspace")
+RELEASE = Path("/run/symcore/release")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="sym-cli")
+    commands = parser.add_subparsers(dest="command", required=True)
+    contract = commands.add_parser("describe-contract")
+    contract.add_argument("--round", choices=ROUNDS)
+    build = commands.add_parser("check-build")
+    build.add_argument("--dir", type=Path, default=WORKSPACE / "submission")
+    test = commands.add_parser("test")
+    test.add_argument("--round", "--stage", choices=ROUNDS)
+    test.add_argument("--module")
+    test.add_argument("--compat-v1", action="store_true")
+    test.add_argument("--json", action="store_true")
+    profile = commands.add_parser("profile", aliases=["bench"])
+    profile.add_argument("--round", choices=ROUNDS)
+    profile.add_argument("--profile", action="store_true")
+    profile.add_argument("--json", action="store_true")
+    commands.add_parser("preflight")
+    commands.add_parser("ffi-audit")
+    commands.add_parser("freeze-cache")
+    for command in ("submit-round", "submit-final"):
+        delivery = commands.add_parser(command)
+        delivery.add_argument("--dir", type=Path, default=WORKSPACE / "submission")
+        if command == "submit-round":
+            delivery.add_argument("--round", required=True, choices=ROUNDS)
+        else:
+            delivery.add_argument("--out", type=Path, default=WORKSPACE / "final_receipt.json")
+    args = parser.parse_args()
+    try:
+        active = RELEASE.read_text().strip()
+        if args.command == "describe-contract":
+            response = describe(WORKSPACE, active, args.round)
+        elif args.command in ("submit-round", "submit-final"):
+            final = args.command == "submit-final"
+            response = submit(RELEASE.parent / "intake.sock", args.dir,
+                              active if final else args.round, "final" if final else "round")
+            if final and response.get("received"):
+                args.out.write_text(json.dumps(response) + "\n")
+        elif args.command in ("profile", "bench"):
+            stage = args.round or active
+            with socket.socket(socket.AF_UNIX) as client:
+                client.settimeout(10)
+                client.connect(str(RELEASE.parent / "intake.sock"))
+                client.sendall(json.dumps([stage, "profile"]).encode() + b"\n")
+                with client.makefile("rb") as stream:
+                    admission = json.loads(stream.readline(8192))
+            response = admission
+            if admission["ok"]:
+                response = check_build(WORKSPACE / "submission", WORKSPACE / "build",
+                                       describe(WORKSPACE, active)["scope"], active, profile=True)
+                response["remaining"] = admission["remaining"]
+        elif args.command == "preflight":
+            if active != "R5":
+                raise ValueError("Final preflight becomes available in R5")
+            response = check_build(WORKSPACE / "submission", WORKSPACE / "build",
+                                   describe(WORKSPACE, active)["scope"], active, preflight=True)
+        elif args.command == "freeze-cache":
+            if active != "R3":
+                raise ValueError("Freeze the flight batch during R3")
+            response = check_build(WORKSPACE / "submission", WORKSPACE / "build",
+                                   describe(WORKSPACE, active)["scope"], active,
+                                   freeze_script=WORKSPACE / "dossiers/aerojac_inputs.py")
+        elif args.command == "ffi-audit":
+            if active not in ("R3", "R4", "R5"):
+                raise ValueError("Callback audit becomes available in R3")
+            response = check_build(WORKSPACE / "submission", WORKSPACE / "build",
+                                   describe(WORKSPACE, active)["scope"], active,
+                                   ffi_script=WORKSPACE / "dossiers/relay_room.py")
+        elif args.command == "test":
+            release = describe(WORKSPACE, active, args.round)
+            features = release["released_modules"]
+            if args.module:
+                if args.module not in features:
+                    raise ValueError("Module unavailable in requested release")
+                features = [args.module]
+            if args.compat_v1 and (release["round"] < "R4" or args.module):
+                raise ValueError("Cache replay requires R4 or later and no module filter")
+            response = check_build(WORKSPACE / "submission", WORKSPACE / "build",
+                                   release["scope"], active, test_modules=features,
+                                   compat_dir=WORKSPACE / "examples" if args.compat_v1 else None,
+                                   examples_dir=WORKSPACE / "examples", requested_round=release["round"])
+        else:
+            scope = describe(WORKSPACE, active)["scope"]
+            response = check_build(args.dir, WORKSPACE / "build", scope, active)
+    except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}))
+        return 1
+    print(json.dumps(response))
+    return 0 if response.get("ok", True) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
