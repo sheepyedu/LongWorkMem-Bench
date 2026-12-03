@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 import json
 from .blindness import HIDDEN
 from .claude_run import CATALOG
-from .trace_review import rows
+from .trace_review import filed_batch, rows
 
 
 def canonical(value):
@@ -28,6 +28,12 @@ def review(path, manifest):
                 boundaries.append(event.get("uuid"))
             if event["type"] == "result":
                 summaries.append(event.get("result", ""))
+                if event.get("is_error"):
+                    issues.append(
+                        dict(
+                            window=window, issue="Claude reported an unsuccessful turn"
+                        )
+                    )
             for block in event.get("message", {}).get("content", []):
                 if not isinstance(block, dict):
                     continue
@@ -49,6 +55,10 @@ def review(path, manifest):
                         except ValueError:
                             pass
                     replies[block["tool_use_id"]] = value
+        if len(summaries) != 1 or not summaries[0].strip():
+            issues.append(
+                dict(window=window, issue="Missing or ambiguous Claude final report")
+            )
         expected = issued[window]
         native = Counter(
             canonical([*call, replies.get(key)]) for key, call in calls.items()
@@ -83,12 +93,7 @@ def review(path, manifest):
                     and isinstance(r["result"], dict)
                     and "error" not in r["result"]
                 ],
-                submitted=[
-                    o
-                    for r in expected
-                    if r["tool"] == "portfolio_and_trade" and "filed" in r["result"]
-                    for o in r["args"]["orders"]
-                ],
+                submitted=filed_batch(expected),
                 native_compaction_items=boundaries,
             )
         )

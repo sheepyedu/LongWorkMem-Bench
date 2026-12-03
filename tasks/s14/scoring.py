@@ -380,7 +380,7 @@ def replay(journal, vault, seed):
 
     terminal = Path(journal).with_name("terminal.json")
     sealed = parse(terminal.read_text()) if terminal.exists() else None
-    if sealed is not None and not isinstance(sealed, dict):
+    if terminal.exists() and not isinstance(sealed, dict):
         raise ValueError("Invalid terminal receipt.")
     interface = S14_INTERFACE if sealed is None else sealed.get("interface", S14_INTERFACE_LEGACY)
     desk = Desk(vault, seed, interface=interface)
@@ -438,6 +438,8 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=17217)
     a = p.parse_args()
     try:
+        if not a.journal.with_name("terminal.json").is_file():
+            raise ValueError("Missing terminal receipt.")
         m, chain = replay(a.journal, a.vault, a.seed)
         print(
             json.dumps(

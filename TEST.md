@@ -97,4 +97,4 @@ Run the regulator and resource unit tests with `python -m unittest discover -s t
 
 ## S14 · Pit Wall
 
-Run `python -m unittest discover -v -s tasks/s14/tests -t .` for material regeneration, all 100 time gates, simultaneous race orders, zero-passive controls, malformed receipts and the public full-score season. The [task guide](tasks/s14/) includes the crun acceptance command, isolated native wire fixture and independent replay.
+Run `python -m unittest discover -v -s tasks/s14/tests -t .` for material regeneration, all 100 time gates, simultaneous race orders, zero-passive controls, malformed receipts and the public full-score season. The [task guide](tasks/s14/) includes crun acceptance, separate Codex and Claude Code offline wire fixtures, and independent replay. The official CLI scorer also has repository-level tests for missing and malformed terminal receipts.

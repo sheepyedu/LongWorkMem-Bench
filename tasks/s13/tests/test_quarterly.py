@@ -37,6 +37,21 @@ class QuarterlyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scorecard({"score": 0, "items": items}, self.daily({}))
 
+    def test_disagreeing_totals_and_invalid_settlement(self):
+        for value in (99, float("nan"), True):
+            with self.assertRaises(ValueError):
+                scorecard({"score": value, "items": WEIGHTS}, self.daily({}))
+        for key, value in (
+            ("margin", "false"),
+            ("drawdown", -0.1),
+            ("nav", float("nan")),
+            ("prices", {"EQ01": -5}),
+        ):
+            daily = self.daily({"EQ01": 1})
+            daily[62][key] = value
+            with self.assertRaises(ValueError):
+                scorecard({"score": 100, "items": WEIGHTS}, daily)
+
     def test_requires_calendar(self):
         with self.assertRaises(ValueError):
             scorecard({}, [])

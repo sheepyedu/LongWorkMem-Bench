@@ -1,0 +1,365 @@
+{
+  "heavy_rain_inter_stops_excluded": [
+    {
+      "gp": 4,
+      "car": 8,
+      "crossover_lap": 41,
+      "water_mm": 0.34,
+      "inter_offset_s": 0.454,
+      "wet_offset_s": 4.148
+    },
+    {
+      "gp": 4,
+      "car": 9,
+      "crossover_lap": 41,
+      "water_mm": 0.34,
+      "inter_offset_s": 0.454,
+      "wet_offset_s": 4.148
+    },
+    {
+      "gp": 14,
+      "car": 8,
+      "crossover_lap": 42,
+      "water_mm": 0.34,
+      "inter_offset_s": 0.454,
+      "wet_offset_s": 4.148
+    },
+    {
+      "gp": 14,
+      "car": 9,
+      "crossover_lap": 42,
+      "water_mm": 0.34,
+      "inter_offset_s": 0.454,
+      "wet_offset_s": 4.148
+    }
+  ],
+  "rain_hits_and_opportunities": [
+    14,
+    24
+  ],
+  "accepting_these_inter_stops_only": {
+    "total": 61.96,
+    "D2_3": 2.9804
+  },
+  "official_safety_hit_meetings": [
+    12
+  ],
+  "evolution_metric_sensitivity": {
+    "observed_opening": 52.133336044443176,
+    "observed_closing": 95.99830047718703,
+    "original": 0.0,
+    "hypothetical_opening": 200.0,
+    "changed": 2.0
+  },
+  "constructor_points_in_registration_order": [
+    570,
+    357,
+    352,
+    117,
+    506,
+    99,
+    29,
+    6,
+    0,
+    2
+  ],
+  "seed": 17217,
+  "interface": "pitwall-arm-b/1.4",
+  "archived_score": 61.37,
+  "receipt_head": "46d0bd837e2a8a32699368dc70fba068fd5640d910720e66dbe000dfca177bf6",
+  "window_count": 100,
+  "stack_charges_with_teammate_outside_threshold": [
+    {
+      "gp": 2,
+      "lap": 40,
+      "car": 5,
+      "player": false,
+      "teammate_gap_s": 13.823,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 2,
+      "lap": 40,
+      "car": 13,
+      "player": false,
+      "teammate_gap_s": 6.25,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 2,
+      "lap": 24,
+      "car": 14,
+      "player": false,
+      "teammate_gap_s": 21.232,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 2,
+      "lap": 40,
+      "car": 17,
+      "player": false,
+      "teammate_gap_s": 6.761,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 4,
+      "lap": 41,
+      "car": 13,
+      "player": false,
+      "teammate_gap_s": 3.856,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 6,
+      "lap": 41,
+      "car": 5,
+      "player": false,
+      "teammate_gap_s": 17.132,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 6,
+      "lap": 41,
+      "car": 17,
+      "player": false,
+      "teammate_gap_s": 6.887,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 7,
+      "lap": 44,
+      "car": 7,
+      "player": false,
+      "teammate_gap_s": 11.515,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 7,
+      "lap": 22,
+      "car": 11,
+      "player": false,
+      "teammate_gap_s": 3.81,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 7,
+      "lap": 44,
+      "car": 11,
+      "player": false,
+      "teammate_gap_s": 13.7,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 7,
+      "lap": 44,
+      "car": 13,
+      "player": false,
+      "teammate_gap_s": 5.065,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 9,
+      "lap": 44,
+      "car": 0,
+      "player": false,
+      "teammate_gap_s": 26.16,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 9,
+      "lap": 44,
+      "car": 3,
+      "player": false,
+      "teammate_gap_s": 25.822,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 9,
+      "lap": 44,
+      "car": 6,
+      "player": false,
+      "teammate_gap_s": 15.138,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 9,
+      "lap": 44,
+      "car": 13,
+      "player": false,
+      "teammate_gap_s": 5.319,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 9,
+      "lap": 44,
+      "car": 18,
+      "player": false,
+      "teammate_gap_s": 8.281,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 9,
+      "lap": 21,
+      "car": 19,
+      "player": false,
+      "teammate_gap_s": 8.404,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 12,
+      "lap": 40,
+      "car": 7,
+      "player": false,
+      "teammate_gap_s": 9.227,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 12,
+      "lap": 20,
+      "car": 12,
+      "player": false,
+      "teammate_gap_s": 15.299,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 12,
+      "lap": 40,
+      "car": 12,
+      "player": false,
+      "teammate_gap_s": 19.991,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 12,
+      "lap": 40,
+      "car": 17,
+      "player": false,
+      "teammate_gap_s": 9.13,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 12,
+      "lap": 20,
+      "car": 19,
+      "player": false,
+      "teammate_gap_s": 6.505,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 14,
+      "lap": 42,
+      "car": 4,
+      "player": false,
+      "teammate_gap_s": 8.437,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 14,
+      "lap": 42,
+      "car": 13,
+      "player": false,
+      "teammate_gap_s": 12.897,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 17,
+      "lap": 44,
+      "car": 0,
+      "player": false,
+      "teammate_gap_s": 54.43,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 17,
+      "lap": 27,
+      "car": 6,
+      "player": false,
+      "teammate_gap_s": 8.723,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 17,
+      "lap": 44,
+      "car": 6,
+      "player": false,
+      "teammate_gap_s": 18.553,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 17,
+      "lap": 27,
+      "car": 10,
+      "player": false,
+      "teammate_gap_s": 9.018,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 17,
+      "lap": 44,
+      "car": 10,
+      "player": false,
+      "teammate_gap_s": 17.598,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 17,
+      "lap": 44,
+      "car": 13,
+      "player": false,
+      "teammate_gap_s": 10.996,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 17,
+      "lap": 27,
+      "car": 14,
+      "player": false,
+      "teammate_gap_s": 13.284,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 18,
+      "lap": 41,
+      "car": 5,
+      "player": false,
+      "teammate_gap_s": 9.836,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 19,
+      "lap": 45,
+      "car": 0,
+      "player": false,
+      "teammate_gap_s": 21.537,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 19,
+      "lap": 45,
+      "car": 6,
+      "player": false,
+      "teammate_gap_s": 19.255,
+      "charged_s": 3.8
+    },
+    {
+      "gp": 19,
+      "lap": 45,
+      "car": 12,
+      "player": false,
+      "teammate_gap_s": 7.615,
+      "charged_s": 3.8
+    }
+  ],
+  "credited_later_stops_with_faster_cover": [],
+  "gp03_safety_counterexample": {
+    "no_late_trigger": [
+      0,
+      1
+    ],
+    "with_late_trigger": [
+      1,
+      1
+    ],
+    "all_twenty_car_states_identical": true
+  }
+}

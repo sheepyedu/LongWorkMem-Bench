@@ -57,7 +57,11 @@ def create(root, dest):
                 path = root / name
                 info = tarfile.TarInfo(name)
                 info.size = path.stat().st_size
-                info.mode = 0o600
+                info.mode = (
+                    0o444
+                    if name in ("market_vault.sqlite", "catalysts.json")
+                    else 0o600
+                )
                 info.mtime = 0
                 with path.open("rb") as raw:
                     tar.addfile(info, raw)

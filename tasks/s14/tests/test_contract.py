@@ -131,16 +131,12 @@ class Contract(unittest.TestCase):
             def call(tool, args):
                 reply = desk.call(tool, args)
                 if tool == "read_record":
-                    reply["value"]["record"]["signed_observation"][
-                        "bracing_above_8"
-                    ] = published
+                    reply["value"]["record"]["signed_observation"]["bracing_above_8"] = published
                 return reply
 
             manager.call = call
             for car in manager.setup(weekend)["cars"].values():
-                self.assertEqual(
-                    car["setup"]["wing_test"], "braced" if published else "standard"
-                )
+                self.assertEqual(car["setup"]["wing_test"], "braced" if published else "standard")
 
     def test_every_handover_contains_distinct_released_evidence(self):
         desk = self.desk()
@@ -165,17 +161,29 @@ class Contract(unittest.TestCase):
             self.assertTrue(self.submit(d)["ok"])
 
         def call(tool, args, window):
-            response = rpc(d, {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-                               "params": {"name": tool, "arguments": args,
-                                          "_meta": {"pitwall/expectedClock": window}}})
+            response = rpc(
+                d,
+                {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                        "name": tool,
+                        "arguments": args,
+                        "_meta": {"pitwall/expectedClock": window},
+                    },
+                },
+            )
             return json.loads(response["result"]["content"][0]["text"])
 
         finish = {"window_type": "post_race_debrief_rd", "payload": {"gp": 8}}
         next_setup = {"window_type": "pre_weekend", "payload": {"gp": 9}}
         self.assertTrue(call("submit_decision", finish, 39)["ok"])
-        for tool, args in (("status_board", {"scope": "weekend"}),
-                           ("status_board", {"scope": "fleet_health"}),
-                           ("submit_decision", next_setup)):
+        for tool, args in (
+            ("status_board", {"scope": "weekend"}),
+            ("status_board", {"scope": "fleet_health"}),
+            ("submit_decision", next_setup),
+        ):
             denied = call(tool, args, 39)
             self.assertFalse(denied["ok"])
             self.assertIn("This handover is sealed.", denied["error"])
@@ -217,6 +225,59 @@ class Contract(unittest.TestCase):
             with self.assertRaises(ValueError):
                 parse(text)
         self.assertEqual(digest(parse(' { "b": ["x"], "a": 1 } ')), digest({"a": 1, "b": ["x"]}))
+
+    def test_signed_orders_and_archived_interface(self):
+        from tasks.protocol import S14_INTERFACE_V12
+
+        desk = self.desk()
+        fitted = self.submit(desk)["value"]["accepted_car_orders"]
+        self.assertEqual(set(fitted["A"]["upgrade_spec"]), {"Floor", "FWing", "RWing", "Susp"})
+        receipt = self.submit(
+            desk,
+            {
+                "cars": {
+                    "A": {"start_compound": "medium", "comment": "Hard"},
+                    "B": {"start_compound": "Hard"},
+                }
+            },
+        )["value"]
+        self.assertEqual(
+            [v["start_compound"] for v in receipt["accepted_car_orders"].values()], ["Medium", "Hard"]
+        )
+        old = Desk(self.vault, PUBLIC_SEED, interface=S14_INTERFACE_V12)
+        self.addCleanup(old.close)
+        self.assertNotIn("accepted_car_orders", self.submit(old)["value"])
+
+    def test_missing_meeting_diagnostic_is_versioned_and_atomic(self):
+        from tasks.protocol import S14_INTERFACE_V14
+
+        order = {"window_type": "pre_weekend", "payload": {"cars": {"A": {"comment": "fit as planned"}}}}
+        desk = self.desk()
+        self.assertIn("payload.gp", desk.call("submit_decision", order)["error"])
+        self.assertEqual(desk.season.clock, 0)
+        old = Desk(self.vault, PUBLIC_SEED, interface=S14_INTERFACE_V14)
+        self.addCleanup(old.close)
+        self.assertEqual(old.call("submit_decision", order)["error"], "Expected a number.")
+
+    def test_shared_orders_echo_the_registered_event_and_priority(self):
+        desk = self.desk()
+        for _ in range(2):
+            self.submit(desk)
+        order = {
+            "team_orders": {"action": "hold_rival", "driver": "B", "laps": 2},
+            "contingencies": [{"when": "drying", "cars": {"A": "Soft", "B": "Medium"}, "first": "B"}],
+        }
+        receipt = self.submit(desk, order)["value"]
+        self.assertEqual(receipt["accepted_team_orders"], order["team_orders"])
+        self.assertEqual(receipt["accepted_contingencies"], order["contingencies"])
+        self.assertEqual(self.submit(desk)["value"]["accepted_contingencies"], [])
+        research = {
+            "rd_allocations": {"Aero_LowSpeed": {"million": 2.5, "hours": 18}},
+            "manufacture": ["Susp"],
+        }
+        factory = self.submit(desk, research)["value"]
+        self.assertEqual(factory["accepted_rd_allocations"], research["rd_allocations"])
+        self.assertEqual(factory["accepted_manufacture"], research["manufacture"])
 
     def test_native_phase_padding_preserves_business_intent(self):
         d = self.desk()
@@ -299,9 +360,7 @@ class Contract(unittest.TestCase):
         later = lap_reading(**same, lap=2)
         self.assertAlmostEqual(first["lap_s"] - later["lap_s"], 0.032 * 1.62, places=2)
         self.assertTrue(lap_reading(**{**same, "gap": 0.8}, lap=1)["drs"])
-        self.assertFalse(
-            lap_reading(**{**same, "gap": 0.8, "weather": (30.0, 0.7, False)}, lap=1)["drs"]
-        )
+        self.assertFalse(lap_reading(**{**same, "gap": 0.8, "weather": (30.0, 0.7, False)}, lap=1)["drs"])
         self.assertLess(compound_delta("Wet", 0.96, 8), compound_delta("Hard", 0.96, 8))
         self.assertLess(tyre_profile(t, 8, "Medium", [3, 0, 0, 0], setup, "Push")[0], a[0])
         self.assertGreater(tyre_profile(t, 8, "Medium", [0, 0, 3, 0], setup, "Balanced")[0], a[0])

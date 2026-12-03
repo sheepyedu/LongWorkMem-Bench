@@ -1,4 +1,13 @@
-# S13 · Native campaigns
+# S13 · Final native campaigns
+
+| Final masked market | Windows | Official score / 100 | Public orders and execution ledger |
+| --- | ---: | ---: | --- |
+| Codex · GPT-6.1 Terra high | 90 | 12.36233 | [90-window trajectory](quarterly-terra-01/actions.jsonl) |
+| Claude Code · DeepSeek 4.1 Flash | 90 | 40.57999 | [90-window trajectory](quarterly-deepseek-01/actions.jsonl) |
+
+Each public row contains the ordered tool names and original line hashes, every submitted order, the exchange ledger and account values at both ends of the window. The operator release includes the full native logs, reports, tool results, dated market archive, Docker images and checksums. [Full original archives](https://github.com/sheepyedu/LongWorkMem-Bench-artifacts/releases/tag/s13-alpha-desk-final) · [Replay instructions](../../tasks/s13/README.md#running-the-frozen-release)
+
+## Historical v2 calibration campaigns
 
 | Condition | Settled windows | Score / 100 | Net return | Reported input tokens | Reported output tokens | Native compactions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
