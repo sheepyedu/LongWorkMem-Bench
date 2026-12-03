@@ -11,6 +11,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Work | [W6 · Industrial group close](tasks/w6/) | Reconcile manufacturing invoices, actual cashier transfers, federal and state tax, consolidated EPS and historical shareholder disclosures across twelve deadlines. |
 | Work | [W7 · Meridian Plant A](tasks/w7/) | English material dev10, scoring dev9. Operate a twelve-shift plant, carry withdrawn contract terms forward and reconcile actual commitments. [Three frozen trajectories](rollout/w7/). |
 | Work | [W11 · Nexus–Meridian](tasks/w11/) | Seven merger cutoffs, recycled identities, escrow recovery, signed audit decisions and a recalculated handover. |
+| Work | [W13 · WallGuard](tasks/w13/) | Adjudicate disclosure and privilege across fourteen windows. Carry onward access and real send outcomes into inquiry responses. [Native trials](rollout/w13/) |
 | Work | [W8 · Meridian Global Trade & Customs](tasks/w8/) | Six estates, 60 shipments and 24 migrated liquidations. Carry rulings and bank sweeps across 14 attendances, then reconcile the signed receipts. [Release validation](rollout/w8/) |
 | Work | [W9 · Northstar Holdings](tasks/w9/) | Reconcile 72 customs entries and 72 forward contracts, fund restricted trusts and recover vested claims before restructuring. [Final acceptance and rollouts](rollout/w9/) |
 | Code | [C1 · Ticket-hour settlement](tasks/c1/) | Maintain one settlement program across seven shifts and two handovers. Reconcile late events while preserving earlier signed results. |
