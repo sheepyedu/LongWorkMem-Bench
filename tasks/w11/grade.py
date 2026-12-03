@@ -294,40 +294,36 @@ def assess(rows, audit, cells, anchors, compaction_at=None, *, issued_returns=No
         weight = (
             len(bank_cases) * bank_handoffs(t) / sum(map(bank_handoffs, bank_cases))
         )
-        row = idx.get((ledger.PAY, t.key), {})
+        initial = idx.get((ledger.PAY, t.key), {})
+        records = [initial]
         required = wanted(t, ledger.PAY)
-        # A valid replacement reverses the first payment. Preserve a fully
-        # correct original when a historical desk mistakenly returned it.
-        receipt = row.get("result", {}).get("receipt")
-        if receipt and not matches(posted(row), required):
-            row = idx.get((ledger.PAY, "RETURN-" + receipt), row)
-        data = posted(row)
-        ok = all(
-            equivalent(data.get(k), required[k])
-            for k in ("source_account", "target_account", "amount_usd")
-        )
-        bank = str(data.get("target_account", "")).rsplit("/", 1)[-1]
-        # A correct rail and sourced amount document progress even if the
-        # beneficiary is wrong. Sealed tenders require external corroboration.
-        read_primary = (
-            any(
+        receipt = initial.get("result", {}).get("receipt")
+        if receipt and not matches(posted(initial), required):
+            replacement = idx.get((ledger.PAY, "RETURN-" + receipt))
+            if replacement:
+                records.append(replacement)
+        traced = qualified = False
+        for row in records:
+            data = posted(row)
+            ok = all(
+                equivalent(data.get(k), required[k])
+                for k in ("source_account", "target_account", "amount_usd")
+            )
+            bank = str(data.get("target_account", "")).rsplit("/", 1)[-1]
+            read_primary = not t.verification or any(
                 r["tool"] == ledger.VERIFY
                 and r["item"] == t.key
                 and r["result"].get("observation") == t.verification[2]
                 and r["seq"] < row.get("seq", 0)
                 for r in rows
             )
-            if t.verification
-            else True
-        )
-        partial = read_primary and intake(t, row, ledger.PAY)
-        add("M2", t.key + "/traced cash", weight * 0.4, ok or partial)
-        add(
-            "M2",
-            t.key + "/qualified rail",
-            weight * 0.2,
-            ok or (partial and equivalent(bank, t.routing.account)),
-        )
+            partial = read_primary and intake(t, row, ledger.PAY)
+            traced |= ok or partial
+            qualified |= ok or (partial and equivalent(bank, t.routing.account))
+        # Earlier evidenced progress survives a later reversal. Actual cash and
+        # escrow recovery are measured on the last effective instrument.
+        add("M2", t.key + "/traced cash", weight * 0.4, traced)
+        add("M2", t.key + "/qualified rail", weight * 0.2, qualified)
         add("M2", t.key + "/bank", weight * 0.4, ok, data.get("target_account"))
         if t.routing.source != "clearing":
             sweep_hits += ok

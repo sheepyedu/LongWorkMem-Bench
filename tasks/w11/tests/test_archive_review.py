@@ -71,6 +71,34 @@ class ArchiveReview(unittest.TestCase):
             s = grade.assess(ledger.entries(db), {}, [[False] * 8] * 16, (0, 10**7))
             self.assertEqual(s["diagnostics"]["shadow_recovered"], [1, 3])
 
+    def test_reversal_preserves_earned_cash_process_only(self):
+        t = next(t for t in TICKETS if t.window == 3 and t.routing.source != "clearing")
+        fields = wanted(t, ledger.PAY)
+
+        def event(seq, item, **changes):
+            return dict(
+                seq=seq,
+                window=t.window + seq - 1,
+                item=item,
+                tool=ledger.PAY,
+                args={},
+                result={
+                    "receipt": f"NM-R{t.window + seq - 1}-{seq:05}",
+                    "posted": dict(fields, **changes),
+                },
+            )
+
+        first = event(1, t.key, true_sku="unallocated lot")
+        second = event(
+            2, "RETURN-" + first["result"]["receipt"], target_account="unallocated"
+        )
+        s = grade.assess([first, second], {}, [[False] * 8] * 16, (0, 10**7))
+        atoms = {a["item"]: a["score"] for a in s["atoms"]}
+        self.assertGreater(atoms[t.key + "/traced cash"], 0)
+        self.assertGreater(atoms[t.key + "/qualified rail"], 0)
+        self.assertEqual(atoms[t.key + "/bank"], 0)
+        self.assertEqual(s["diagnostics"]["shadow_recovered"], [0, 3])
+
     def test_valid_calendar_and_non_tabular_router(self):
         for inputs, _ in workbook.scenarios():
             self.assertLessEqual(inputs[3], inputs[4])
