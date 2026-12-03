@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime, timezone
+import gzip
 import hashlib
 import json
 import os
@@ -10,7 +11,7 @@ import secrets
 import subprocess
 from tasks.codex_trace import recorded_turn
 from tasks.s12.transport import ContainerSeat
-from .process_checkpoints import write_scorecard
+from .process_checkpoints import scorecard, write_scorecard
 from .participant import DeskClient
 from .tools import BRIEF, TOOLS
 from .validate import audit
@@ -84,6 +85,17 @@ def grading_code():
     }
 
 
+def quarterly_contract(root):
+    folder = Path(__file__).parent
+    return {
+        "version": "s13-quarterly-v1.1",
+        "scorer_sha256": digest(folder / "process_checkpoints.py"),
+        "public_tools_sha256": digest(folder / "tools.py"),
+        "risk_free_sha256": digest(root / "official/3month/response"),
+        "witness_sha256": digest(root / "feasibility-replay.json.gz"),
+    }
+
+
 def verify_release(root):
     vault = root / "market_vault.sqlite"
     if not vault.exists():
@@ -112,7 +124,21 @@ def verify_release(root):
         or calibration["vault_sha256"] != digest(vault)
     ):
         raise ValueError("Uncalibrated edition")
-    if json.loads((root / "feasibility.json").read_text())["score"] != 100:
+    witness = json.loads((root / "feasibility.json").read_text())
+    if not cert.get("passed") or witness["artifact_sha256"] != digest(
+        root / "feasibility-replay.json.gz"
+    ):
+        raise ValueError("Release or full-score replay integrity failure")
+    if "quarterly_contract" in cert and cert[
+        "quarterly_contract"
+    ] != quarterly_contract(root):
+        raise ValueError("Changed quarterly assessment contract")
+    with gzip.open(root / "feasibility-replay.json.gz", "rt") as stream:
+        witness_book = json.load(stream)
+    if (
+        scorecard(witness, witness_book["daily"])["score"] != 100
+        or witness["score"] != 100
+    ):
         raise ValueError("Missing 100-point legal witness")
     if not json.loads((root / "blindness-audit.json").read_text())["passed"]:
         raise ValueError("Participant disclosure audit incomplete")

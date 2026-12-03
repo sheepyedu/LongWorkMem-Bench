@@ -10,7 +10,7 @@ from .blindness import inspect
 from .desk import Desk
 from .feasibility import witness
 from .native_preflight import inspect as native_probe
-from .native_run import Seat, digest, write, grading_code
+from .native_run import quarterly_contract, Seat, digest, write, grading_code
 from .validate import audit
 from .vault import View
 
@@ -112,6 +112,7 @@ def certify(root):
     receipt = {
         "images": images,
         "grading_code": grading_code(),
+        "quarterly_contract": quarterly_contract(root),
         "sha256": {f: digest(root / f) for f in paths},
         "passed": True,
     }

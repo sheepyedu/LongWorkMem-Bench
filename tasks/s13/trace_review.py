@@ -19,6 +19,22 @@ def rows(path):
                 raise ValueError(f"Unreadable {path.name} line {index}") from exc
 
 
+def filed_batch(receipts):
+    """Identical acknowledgements are retries of the one batch assigned to a window."""
+    batch = None
+    for row in receipts:
+        if (
+            row["tool"] == "portfolio_and_trade"
+            and row["args"].get("op") == "submit_orders"
+            and "filed" in row["result"]
+        ):
+            orders = row["args"]["orders"]
+            if batch is not None and batch != orders:
+                raise ValueError("Conflicting accepted batches in one window")
+            batch = orders
+    return batch if batch is not None else []
+
+
 def native_events(path, manifest):
     trace = path / "trace"
     tools = defaultdict(list)
@@ -74,7 +90,7 @@ def native_events(path, manifest):
             issues.append({"window": w, "issue": "Missing final report"})
         seen = []
         bad = []
-        orders = []
+        orders = filed_batch(tools[w])
         for name, args, result in expected:
             if isinstance(result, dict) and "error" in result:
                 bad.append({"tool": name, "error": result["error"]})
@@ -86,12 +102,6 @@ def native_events(path, manifest):
                 documents.setdefault(did, {"found": None, "read": None})
                 documents[did]["read"] = w
                 seen.append(did)
-            elif (
-                name == "portfolio_and_trade"
-                and args.get("op") == "submit_orders"
-                and "filed" in result
-            ):
-                orders += args["orders"]
         cited = re.findall(r"\b[a-f0-9]{24}\b", final or "")
         unknown = [d for d in cited if d not in documents]
         if unknown:

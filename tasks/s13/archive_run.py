@@ -22,11 +22,25 @@ def archive(run, dest):
     if (run / "quarterly-score.json").exists():
         required.append("quarterly-score.json")
         audit = json.loads((run / "audit.json").read_text())
-        if audit.get("issues") or audit.get("quarterly") != json.loads(
-            (run / "quarterly-score.json").read_text()
+        if (
+            audit.get("status") != "complete"
+            or audit.get("issues") != []
+            or [w["window"] for w in audit.get("windows", [])] != list(range(1, 91))
+            or audit.get("quarterly")
+            != json.loads((run / "quarterly-score.json").read_text())
         ):
             raise ValueError("Quarterly result has not passed independent replay")
+        from .rollout_audit import evidence_hashes
+
+        if audit.get("evidence_sha256") != evidence_hashes(run):
+            raise ValueError(
+                "Run changed since audit; replay the exact evidence before archiving"
+            )
     else:
+        if (run / "quarterly-score-at-launch.json").exists() or json.loads(
+            (run / "manifest.json").read_text()
+        ).get("official_score_file") == "quarterly-score.json":
+            raise ValueError("Missing official quarterly score")
         required.extend(["score-final.json", "equivalence.json"])
     for file in required:
         if not (run / file).is_file():

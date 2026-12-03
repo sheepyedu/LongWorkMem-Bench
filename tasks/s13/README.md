@@ -48,13 +48,26 @@ The validator reports source, price and publication-date coverage. The runner ve
 
 ## Running the frozen release
 
-Extract the private S13 runtime archive to a dedicated host directory. Its SHA-256 is `657f0d8344f61a09dd4dc5ca313a53b627f87791d43405a62cb710471cc0251d`. The private database SHA-256 is `ffa00a0f5fb13894fe5a6fa9262aeb6305d3fa5f1e2088a5bd32548293570597`. The host reads prices, evidence and scoring metadata. The offline player service only accepts typed desk commands and the model client runs in a separate container.
-
-Install the host dependencies with `python -m pip install -r tasks/s13/requirements.txt`. The certified native client is Codex 0.172.0 on Linux arm64. Build the S12 native client and relay using their repository instructions, then build the S13 images from the repository root. The release certificate records the three image IDs. The verified private image archive reproduces those IDs on a Linux arm64 Docker engine.
+Download the frozen market, Linux arm64 images, both original traces and SHA256SUMS from the [operator release](https://github.com/sheepyedu/LongWorkMem-Bench-artifacts/releases/tag/s13-alpha-desk-final). Access requires a GitHub account authorized for the private artifact repository. Run from the repository root with an arm64 Docker engine and a directory under a Docker-shared host path.
 
 ```sh
-docker load -i s13-images-linux-arm64.tar.gz
+python -m pip install -r tasks/s13/requirements.txt
+S13_HOME="$HOME/s13-operator"
+S13_DATA="$S13_HOME/market"
+install -d -m 700 "$S13_HOME" "$S13_DATA"
+gh release download s13-alpha-desk-final --repo sheepyedu/LongWorkMem-Bench-artifacts --dir "$S13_HOME"
+(cd "$S13_HOME" && shasum -a 256 -c SHA256SUMS)
+tar -xzf "$S13_HOME/s13-market-final.tar.gz" -C "$S13_DATA"
+docker load -i "$S13_HOME/s13-images-linux-arm64.tar.gz"
+for run in quarterly-terra-01 quarterly-deepseek-01; do
+    tar -xzf "$S13_HOME/$run-v11.tar.gz" -C "$S13_HOME"
+    python -m tasks.s13.rollout_audit "$S13_HOME/$run" "$S13_DATA" || exit 1
+done
 ```
+
+The private runtime bundle includes a quarterly scoring fingerprint and a hash of the Treasury input used for risk-adjusted returns. The runtime archive SHA-256 is `f34ab0da9c46ea54fa7791f258b7409c5f358f4b633a09028d794e596ac85257`. The private database SHA-256 is `ffa00a0f5fb13894fe5a6fa9262aeb6305d3fa5f1e2088a5bd32548293570597`. The host reads prices, evidence and scoring metadata. The offline player service only accepts typed desk commands and the model client runs in a separate container.
+
+Install the host dependencies with `python -m pip install -r tasks/s13/requirements.txt`. The certified native client is Codex 0.172.0 on Linux arm64. Build the S12 native client and relay using their repository instructions, then build the S13 images from the repository root. The release certificate records the three image IDs. The verified image archive reproduces those IDs on a Linux arm64 Docker engine using the command above.
 
 The image archive SHA-256 is `2232e63f1abc328d17f7e7b5b5215f266d38a85e28241d11c8229806c9a5afaa`. Source builds use the following commands.
 
@@ -80,7 +93,7 @@ The original score and the corrected score remain separately available in the tr
 
 ## Quarterly assessment
 
-The updated edition uses the same frozen market with a clarified public brief. Both native runners write the legacy annual result to `score.json` and the official annual-plus-quarterly result to `quarterly-score.json`. Archived v2 scores retain their original meaning. [Checkpoint rules and historical calibration](../../docs/results/s13/quarterly-review.md)
+The updated edition uses the same frozen market with a clarified public brief. The audit returns the verified participant result under `official_score` and reports a nonzero exit on a discrepancy. Both native runners write the legacy annual result to `score.json` and the official annual-plus-quarterly result to `quarterly-score.json`. Archived v2 scores retain their original meaning. [Checkpoint rules and historical calibration](../../docs/results/s13/quarterly-review.md)
 
 ```sh
 python -m tasks.s13.native_run "$S13_DATA" "$GPT_RUN" --effort high

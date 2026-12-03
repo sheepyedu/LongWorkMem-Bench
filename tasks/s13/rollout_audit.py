@@ -13,9 +13,29 @@ from .ticker_control import TickerSeat, verify_control
 from .trace_review import native_events, rows
 
 
+def evidence_hashes(path):
+    files = [
+        path / name
+        for name in (
+            "manifest.json",
+            "settlement.json",
+            "score.json",
+            "quarterly-score.json",
+        )
+    ]
+    for folder in ("trace", "native"):
+        files.extend(p for p in (path / folder).rglob("*") if p.is_file())
+    return {str(f.relative_to(path)): digest(f) for f in files}
+
+
 def audit_rollout(path, root, *, scorer=grade):
     trace = path / "trace"
     manifest = json.loads((path / "manifest.json").read_text())
+    if manifest["status"] == "complete":
+        if [t["window"] for t in manifest["turns"]] != list(range(1, 91)) or not all(
+            t.get("filed") is True for t in manifest["turns"]
+        ):
+            raise ValueError("Completed run must contain all 90 filed windows in order")
     control = manifest.get("condition") == "ticker-only"
     vault = root / "market_vault.sqlite"
     seat_vault = root / "ticker-only-market.sqlite" if control else vault
@@ -23,6 +43,8 @@ def audit_rollout(path, root, *, scorer=grade):
         verify_control(vault, seat_vault)
     expected = defaultdict(list)
     for row in rows(trace / "tools.jsonl"):
+        if type(row["window"]) is not int or not 1 <= row["window"] <= 90:
+            raise ValueError("Tool journal contains an unassigned window")
         expected[row["window"]].append(row)
     claude = manifest.get("harness") == "claude-code"
     if claude:
@@ -80,18 +102,33 @@ def audit_rollout(path, root, *, scorer=grade):
         if score != expected_score:
             issues.append({"issue": "Recomputed score differs"})
     quarterly = None
-    if (path / "quarterly-score.json").exists() and score is not None:
+    quarterly_file = path / "quarterly-score.json"
+    if (
+        score is not None
+        and (
+            manifest.get("official_score_file") == quarterly_file.name
+            or (path / "quarterly-score-at-launch.json").exists()
+        )
+        and not quarterly_file.is_file()
+    ):
+        issues.append({"issue": "Missing official quarterly score"})
+    if quarterly_file.exists() and score is not None:
         from .process_checkpoints import scorecard
 
         quarterly = scorecard(score, settlement["daily"])
         if quarterly != json.loads((path / "quarterly-score.json").read_text()):
             issues.append({"issue": "Recomputed quarterly score differs"})
+    snapshot = evidence_hashes(path) if quarterly is not None else None
     if claude:
         return dict(
+            evidence_sha256=snapshot,
             status=manifest["status"],
             condition=manifest["condition"],
             score=score,
             issues=issues,
+            official_score=None
+            if issues
+            else (quarterly if quarterly is not None else score),
             quarterly=quarterly,
             provider=provider,
             windows=reports,
@@ -172,6 +209,10 @@ def audit_rollout(path, root, *, scorer=grade):
         score=score,
         issues=issues,
         quarterly=quarterly,
+        official_score=None
+        if issues
+        else (quarterly if quarterly is not None else score),
+        evidence_sha256=snapshot,
         provider=outbound,
         windows=reports,
     )
@@ -185,3 +226,4 @@ if __name__ == "__main__":
     audit = audit_rollout(a.run, a.release)
     (a.run / "audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2))
     print(len(audit["windows"]), len(audit["issues"]))
+    raise SystemExit(1 if audit["issues"] else 0)
