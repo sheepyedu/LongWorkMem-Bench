@@ -68,7 +68,7 @@ class Worker:
         except (BrokenPipeError, ChildProcessError) as exc:
             self.close()
             raise ChildProcessError("Verifier failed during case") from exc
-        except (ValueError, UnicodeError):
+        except (ValueError, RecursionError):
             self.close()
             return None
         return result

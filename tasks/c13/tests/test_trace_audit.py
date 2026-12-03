@@ -8,11 +8,23 @@ import unittest
 from unittest.mock import patch
 
 from tasks.c13.host import native_rollout
+from tasks.c13.host.provider_relay import MODEL, ROUTES, Relay
 from tasks.c13.host.terminal_trace import messages
 from tasks.c13.host.trace_audit import responses
 
 
 class StreamAuditTests(unittest.TestCase):
+    def test_relay_checks_the_configured_reasoning_effort(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            with Relay(root/"provider.sock",root/"requests",fixture=lambda *args: None,effort="xhigh") as relay:
+                request={"model":MODEL,"reasoning":{"effort":"xhigh"}}
+                relay.check(request,ROUTES[0])
+                with self.assertRaisesRegex(ValueError,"Unexpected reasoning effort"):
+                    relay.check({**request,"reasoning":{"effort":"high"}},ROUTES[0])
+                with self.assertRaisesRegex(ValueError,"Unexpected reasoning effort"):
+                    relay.check({**request,"reasoning":None},ROUTES[0])
+
     def test_websocket_payload_lengths_and_offsets(self):
         header=b"HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n\r\n"
         wire=bytearray(header)

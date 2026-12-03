@@ -9,6 +9,7 @@ import time
 from .oracle import cache_inputs
 from .workloads import DIALECTS, SEED
 from .functional import tree_equal
+from .sgast import inspect
 
 FAMILIES = ("quoted", "nested_comment", "numeric", "parenthesis", "invalid_utf8",
             "nul", "unicode", "cte", "frame", "truncation", "large_literal", "operator")
@@ -178,6 +179,8 @@ def determinism(open_seed):
                     value=call(op,c)
                     if not value:
                         raise ValueError("Empty artifact")
+                    if op=="serialization":
+                        inspect(bytes.fromhex(value))
                     data=json.dumps(value,sort_keys=True,separators=(",",":")).encode()
                     current[op]=sha256(data).hexdigest()
                 except (ValueError,TypeError,ChildProcessError,TimeoutError):

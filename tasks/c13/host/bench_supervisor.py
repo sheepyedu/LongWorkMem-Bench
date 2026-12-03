@@ -3,6 +3,7 @@ import ctypes
 import base64
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -10,12 +11,31 @@ import sys
 from zipfile import ZipFile
 
 
+def child_result(stream):
+    try:
+        line = stream.readline(4096)
+        if not line:
+            return {"failed":"process_exit"}
+        result = json.loads(line)
+    except (ValueError, RecursionError):
+        return {"failed":"invalid_result"}
+    if isinstance(result,dict):
+        if isinstance(result.get("failed"),str):
+            return result
+        if all(type(result.get(key)) is int and result[key]>0
+               for key in ("elapsed_ns","p99_ns","operations","ru_maxrss")):
+            return result
+    return {"failed":"invalid_result"}
+
+
 def main():
+    cpu=int(sys.argv[1])
+    os.sched_setaffinity(0,{cpu})
     if ctypes.CDLL(None).prctl(4,0,0,0,0):
         raise RuntimeError("Cannot protect benchmark supervisor")
     base=Path("/tmp/reference")
     worker=Path(__file__).with_name("bench_worker.py")
-    print('{"ready":true}',flush=True)
+    print(json.dumps({"ready":True,"affinity":sorted(os.sched_getaffinity(0))}),flush=True)
     for line in sys.stdin:
         request=json.loads(line)
         baseline=request.pop("baseline",None)
@@ -30,8 +50,7 @@ def main():
             with subprocess.Popen([sys.executable,"-I","-S",worker],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as child:
                 child.stdin.write(json.dumps(request)+"\n")
                 child.stdin.flush()
-                line=child.stdout.readline(4096)
-                result=json.loads(line) if line else {"failed":"process_exit"}
+                result=child_result(child.stdout)
                 print(json.dumps(result),flush=True)
                 if sys.stdin.readline()!="release\n":
                     raise ValueError("Missing measurement handoff")

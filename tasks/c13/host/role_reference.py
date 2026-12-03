@@ -24,8 +24,7 @@ def fingerprints(hybrid,sidecar):
             files[rel]=sha256(data).hexdigest()
         checked[name]=files
     host=Path(__file__).resolve().parent
-    for src,dest in ((host/"stage_bridge.py",hybrid/"opt/c13-desk/stage_bridge.py"),
-                     (host/"database.py",sidecar/"opt/c13-sidecar/sidecar/database.py"),
+    for src,dest in ((host/"database.py",sidecar/"opt/c13-sidecar/sidecar/database.py"),
                      (host/"preview_worker.py",sidecar/"opt/c13-sidecar/sidecar/preview_worker.py")):
         if src.read_bytes()!=dest.read_bytes():
             raise ValueError("Role driver differs from the host at "+src.name)

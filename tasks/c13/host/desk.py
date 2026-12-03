@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from tasks.c13.public.intake_contract import (MAX_FILE, MAX_FILES, MAX_TOTAL, ROUNDS, accepted_path,
                                               manifest_errors)
 from tasks.c13.workstation import release
-from .sgast import inspect
+from .sgast import inspect_report
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS state (unique_row INTEGER PRIMARY KEY CHECK(unique_row=1), stage INTEGER NOT NULL, final TEXT);
@@ -64,7 +64,7 @@ def record(cx,stage,phase,files):
         try:
             for n,b in files.items():
                 if n.endswith(".sgast"):
-                    inspect(b)
+                    inspect_report(b,Path(n).name)
         except (ValueError,UnicodeError):
             errors.append("Invalid SGAST_V1 cache")
     for name,blob in files.items():

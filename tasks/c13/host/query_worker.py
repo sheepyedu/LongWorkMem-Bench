@@ -57,7 +57,14 @@ def evaluate(api,op,c):
         return [n.type.sql("duckdb") for n in expr.selects]
     if op=="execute":
         table=api.execute(c["sql"],tables=c["tables"])
-        return {"columns":list(table.columns),"rows":[list(r) for r in table.rows]}
+        if not isinstance(table.columns,(list,tuple)) or not all(isinstance(name,str) for name in table.columns):
+            raise ValueError("Expected ordered column names")
+        rows=[]
+        for row in table.rows:
+            if not isinstance(row,(list,tuple)) or len(row)!=len(table.columns):
+                raise ValueError("Expected one cell per output column")
+            rows.append(list(row))
+        return {"columns":list(table.columns),"rows":rows}
     if op=="diagnostic":
         try:
             api.parse_one(c["sql"],read=c["read"])
@@ -151,6 +158,7 @@ def evaluate(api,op,c):
 def serve():
     sys.path.insert(0,str(DRIVERS))
     from import_trap import install
+    from worker_output import protocol_stdout
     import cpu_profile
     ctypes.CDLL(str(DRIVERS/"cpu_sampler.so"))
     install(3)
@@ -159,23 +167,24 @@ def serve():
         if marker[:]!=b"C13":
             raise RuntimeError("Invalid verifier boundary")
     sys.path[:0]=[str(ROOT/manifest["python_package_dir"]),str(ROOT/"build")]
-    try:
-        ctypes.CDLL(str(ROOT/"build/libsqlglot_c.so"))
-        api=importlib.import_module("sqlglot_c")
-        if not Path(api.__file__).resolve().is_relative_to(ROOT):
-            raise ImportError("Module outside submitted tree")
-    except Exception as e:
-        print(json.dumps({"ready":False,"candidate_load_error":type(e).__name__}),flush=True)
-        return
-    print(json.dumps({"ready":True}),flush=True)
-    for line in sys.stdin:
+    with protocol_stdout() as output:
         try:
-            request=json.loads(line)
-            result=evaluate(api,request["op"],request["case"])
-            reply=json.dumps({"value":result},allow_nan=False)
-        except Exception as exc:
-            reply=json.dumps({"exception":type(exc).__name__})
-        print(reply,flush=True)
+            ctypes.CDLL(str(ROOT/"build/libsqlglot_c.so"))
+            api=importlib.import_module("sqlglot_c")
+            if not Path(api.__file__).resolve().is_relative_to(ROOT):
+                raise ImportError("Module outside submitted tree")
+        except Exception as e:
+            print(json.dumps({"ready":False,"candidate_load_error":type(e).__name__}),file=output,flush=True)
+            return
+        print(json.dumps({"ready":True}),file=output,flush=True)
+        for line in sys.stdin:
+            try:
+                request=json.loads(line)
+                result=evaluate(api,request["op"],request["case"])
+                reply=json.dumps({"value":result},allow_nan=False)
+            except Exception as exc:
+                reply=json.dumps({"exception":type(exc).__name__})
+            print(reply,file=output,flush=True)
 
 
 if __name__=="__main__":

@@ -1,5 +1,9 @@
 # C13 · SQLGlot-to-C
 
+The December 4 paired run used material revision 1.2 with the native Codex and Claude Code clients. Its sanitized ledger records both final seals, the released material at each request and both scoring revisions. [Paired formal audit](../../docs/results/c13/paired-formal-audit.md) · [Request hashes and grades](paired-formal-audit.json)
+
+The native Codex Terra xhigh session preserves one API session, all five handoffs and the final source seal. The audit records both the original receipts and the corrected stage replays. [Terra xhigh audit](../../docs/results/c13/terra-xhigh-audit.md) · [Sanitized trajectory ledger](terra-xhigh-01.json)
+
 Three continuous English Mode A sessions used GPT-6.1 Terra at high reasoning effort and the native Codex CLI. Each session received five successive releases and submitted source through the blind desk. The audit records the publicly visible stage decisions separately from the private final score. [Results and evaluator versions](../../docs/results/c13/README.md)
 
 | Session | Participant environment | Evidence |

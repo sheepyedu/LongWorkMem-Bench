@@ -12,6 +12,23 @@ EXTENSIONS={"_ctypes","_decimal","_json","_random","_bisect","_opcode","_struct"
             "_queue","_contextvars","array","unicodedata","mmap","resource","_typing"}
 
 
+def workload_report(log):
+    prefix = "C13-WORKLOAD "
+    rows = [line.removeprefix(prefix) for line in log.splitlines() if line.startswith(prefix)]
+    if len(rows)!=1:
+        return None
+    try:
+        report=json.loads(rows[0])
+    except (ValueError,RecursionError):
+        return None
+    if not isinstance(report,dict):
+        return None
+    completed,expected=report.get("completed"),report.get("expected")
+    if type(completed) is int and type(expected) is int and 0<=completed<=expected and expected>0:
+        return report
+    return None
+
+
 def measure(runtime,image,toolroot,kernel,records,build,output):
     image=Path(image)
     def stage(tree):
@@ -59,7 +76,7 @@ def measure(runtime,image,toolroot,kernel,records,build,output):
         return False,{"detected":True,"exit":23}
     if sample["exit"]!=0:
         return False,{"detected":None,"exit":sample["exit"]}
-    report=json.loads(log)
-    if not isinstance(report,dict) or not isinstance(report.get("expected"),int):
-        raise RuntimeError("Missing workload result")
+    report=workload_report(log)
+    if report is None:
+        return False,{"detected":None,"exit":sample["exit"],"error":"invalid_workload_result"}
     return report.get("completed",0)>0,{"detected":False,"coverage":report}

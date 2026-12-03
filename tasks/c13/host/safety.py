@@ -44,7 +44,7 @@ def inputs():
 
 
 def put_workers(directory):
-    for name in ("sanitize_worker.py","query_worker.py","fault_worker.py"):
+    for name in ("sanitize_worker.py","query_worker.py","fault_worker.py","worker_output.py"):
         shutil.copyfile(HERE/name,directory/name)
     (directory/"inputs.json").write_text(json.dumps(inputs()))
 
@@ -102,12 +102,13 @@ def instrumented_call(runtime,root,source,argv,base,out,*,shadow=False):
     stderr=out.with_suffix(".err").read_text(errors="replace")
     try:
         data=json.loads(out.with_suffix(".out").read_bytes())
-    except (ValueError,UnicodeError):
+    except (ValueError,RecursionError):
         data={}
     if any(s in stderr for s in ("ReserveShadowMemoryRange failed","unexpected memory mapping","Shadow memory range interleaves",
                                 "LeakSanitizer has encountered a fatal error","ThreadSanitizer: CHECK failed")):
         raise RuntimeError("Instrumentation environment failed: "+str(out.with_suffix(".err")))
-    return {"status":"executed","returncode":p.returncode,"peak":peak,"result":data}
+    return {"status":"executed","returncode":p.returncode,"peak":peak,
+            "result":data if isinstance(data,dict) else {}}
 
 
 def instrumented(runtime,image,records,out,mode):
@@ -143,7 +144,7 @@ def instrumented(runtime,image,records,out,mode):
                 return 0.,observation
             if mode=="thread":
                 # A race is classified benign only after a host review of its complete report.
-                ok="WARNING: ThreadSanitizer" not in log and not observation["returncode"] and report["threads"]==[1500]*4
+                ok="WARNING: ThreadSanitizer" not in log and not observation["returncode"] and report.get("threads")==[1500]*4
                 return float(ok),observation
             minor=set()
             for line in log.splitlines():
@@ -151,7 +152,10 @@ def instrumented(runtime,image,records,out,mode):
                     if not re.search(r"signed integer overflow|left shift of negative value",line):
                         return 0.,observation
                     minor.add(line.partition("runtime error:")[0])
-            coverage=report["completed"]/report["expected"]
+            completed,expected=report.get("completed"),report.get("expected")
+            if type(completed) is not int or type(expected) is not int or not 0<completed<=expected:
+                return 0.,observation
+            coverage=completed/expected
             quality=(1,.75,.625,.5)[len(minor)] if len(minor)<=3 else 0.
             return quality*coverage if observation["returncode"]==0 else 0.,observation
 
@@ -165,6 +169,8 @@ def fault_cases(runtime,root,src,base,out):
     for op in ("parse","optimize","emit"):
         control=trial(op,0)
         count=control.get("calls",0)
+        if type(count) is not int or count<0:
+            count=0
         for n in (1,1+count//2,max(1,count)):
             result=trial(op,n) if count>0 and control.get("recovered") else {}
             ok=result.get("fired") and result.get("status") in ("MemoryError","ParseError") and result.get("recovered")
@@ -183,6 +189,8 @@ def steady(call,memory):
         samples=[memory()]
         for _ in range(20):
             r=call("steady",{**c,"iterations":5000},90)
+            if not isinstance(r,dict) or type(r.get("ru_maxrss")) is not int or r["ru_maxrss"]<0:
+                return 1.,{"completed":0,"failed":True}
             samples.append({**memory(),"ru_maxrss":r["ru_maxrss"]})
         drift=max(abs(row["VmRSS"]/samples[0]["VmRSS"]-1) for row in samples[1:])
         return drift,{"completed":100000,"warmup":2000,"samples":samples}

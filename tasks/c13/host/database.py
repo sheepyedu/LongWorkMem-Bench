@@ -125,6 +125,8 @@ def digest(rows):
 def equivalent(left, right, *, ordered):
     if len(left)!=len(right):
         return False
+    if any(not isinstance(row,(tuple,list)) for rows in (left,right) for row in rows):
+        return False
     def comparable(v):
         if isinstance(v, (float, Decimal, int)) and not isinstance(v,bool):
             number=Decimal(str(v))

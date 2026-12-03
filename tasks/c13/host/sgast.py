@@ -1,6 +1,7 @@
 """Independent SGAST_V1 oracle and structural validator used by the host."""
 from collections import deque
 from enum import Enum
+from functools import cache
 import struct
 
 HEADER = struct.Struct("<8s8I")
@@ -8,6 +9,7 @@ NODE = struct.Struct("<6I")
 EDGE = struct.Struct("<3I")
 MAGIC = b"SGAST_V1"
 SCALARS = {"#str", "#int", "#float", "#bool", "#none", "#enum"}
+REPORT_ROLES = {"expressions", "from", "where", "with"}
 
 
 def parts(value):
@@ -61,7 +63,7 @@ def encode(root, dialect="ansi"):
                        len(pool), *dialect_span, 0, 0, 0) + nodes + edges + pool
 
 
-def inspect(data):
+def inspect(data, *, warehouse_report=False):
     if len(data) < HEADER.size:
         raise ValueError("Incomplete SGAST header")
     magic, n, e, size, doff, dlen, root, r1, r2 = HEADER.unpack_from(data)
@@ -87,6 +89,11 @@ def inspect(data):
             raise ValueError("Invalid SGAST kind")
         if (kind in SCALARS and count) or (kind not in SCALARS and value):
             raise ValueError("Invalid SGAST scalar")
+        if index == 0 and warehouse_report:
+            root_roles = {string(off, length) for off, length, _ in
+                          (EDGE.unpack_from(data, edge_start+edge*EDGE.size) for edge in range(count))}
+            if kind != "Select" or not REPORT_ROLES <= root_roles:
+                raise ValueError("Missing SGAST report expression")
         previous = None
         for edge in range(first, first + count):
             off, length, child = EDGE.unpack_from(data, edge_start + edge*EDGE.size)
@@ -103,3 +110,16 @@ def inspect(data):
     if cursor != e:
         raise ValueError("Unclaimed SGAST edge")
     return {"dialect": dialect, "nodes": n, "edges": e, "pool_bytes": size}
+
+
+@cache
+def report_dialects():
+    from .oracle import cache_inputs
+    return {name:read for name,read,_ in cache_inputs()}
+
+
+def inspect_report(data,name):
+    info=inspect(data,warehouse_report=True)
+    if info["dialect"]!=report_dialects().get(name):
+        raise ValueError("SGAST report source dialect differs from the delivery list")
+    return info

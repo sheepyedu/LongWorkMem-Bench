@@ -24,6 +24,8 @@ from .oci import config
 from .rootfs import clone_rootfs
 from .oracle import cache_inputs
 
+ARCHIVE_ITERATIONS=600
+
 
 def baseline_zip():
     data=io.BytesIO()
@@ -70,7 +72,8 @@ def _session(runtime,template,records,build,frozen,log,cpu):
         root=base/"rootfs"
         clone_rootfs(template,root)
         helper=root/"opt/c13-verifier"
-        for name in ("bench_worker.py","bench_supervisor.py","bench_guard.py"):
+        helper.mkdir(parents=True,exist_ok=True)
+        for name in ("bench_worker.py","bench_supervisor.py","bench_guard.py","worker_output.py"):
             shutil.copyfile(Path(__file__).with_name(name),helper/name)
         if frozen:
             shutil.copytree(frozen,helper/"frozen_v1")
@@ -80,19 +83,21 @@ def _session(runtime,template,records,build,frozen,log,cpu):
             dest=src/"build"/p.relative_to(build)
             dest.parent.mkdir(exist_ok=True,parents=True)
             shutil.copyfile(p,dest)
-        spec=config("verifier",root,["python3","-I","-S","/opt/c13-verifier/bench_supervisor.py"],
+        spec=config("verifier",root,["python3","-I","-S","/opt/c13-verifier/bench_supervisor.py",str(cpu)],
                     {"/workspace/submission":src},address_limit=12<<30)
         (base/"config.json").write_text(json.dumps(spec))
         ident="c13-pairs-"+uuid4().hex
         runner=[str(runtime),"--cgroup-manager=disabled","--root",str(base/"state")]
         pidfile=base/"pid"
-        cmd=["taskset","-c",str(cpu),*runner,"run","--bundle",str(base),"--pid-file",str(pidfile),ident]
+        cmd=[*runner,"run","--bundle",str(base),"--pid-file",str(pidfile),ident]
         with open(log,"wb") as errors:
             proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=errors,start_new_session=True)
             try:
-                if read_reply(proc,30)!={"ready":True}:
+                if read_reply(proc,30)!={"ready":True,"affinity":[cpu]}:
                     raise RuntimeError("Invalid pair supervisor")
                 pid=int(pidfile.read_text())
+                if os.sched_getaffinity(pid)!={cpu}:
+                    raise RuntimeError("Benchmark supervisor CPU affinity mismatch")
                 refs=baseline_zip()
                 def measure(mode,case):
                     data={"implementation":mode,**case}
@@ -105,7 +110,10 @@ def _session(runtime,template,records,build,frozen,log,cpu):
                     if "failed" not in result and len(children)!=1:
                         raise RuntimeError("Unexpected benchmark child count")
                     if "failed" not in result:
-                        result.update(resident(int(children[0])))
+                        worker=int(children[0])
+                        if os.sched_getaffinity(worker)!={cpu}:
+                            raise RuntimeError("Benchmark worker CPU affinity mismatch")
+                        result.update(resident(worker),affinity_cpu=cpu)
                     proc.stdin.write(b"release\n");proc.stdin.flush()
                     if read_reply(proc,30)!={"released":True}:
                         raise RuntimeError("Benchmark phase did not release")
@@ -143,6 +151,14 @@ def fit_alpha(sizes,times):
     return sum((a-xm)*(b-ym) for a,b in zip(x,y))/sum((a-xm)**2 for a in x)
 
 
+def measure_archives(measure):
+    archives=[{"file":name,"read":read,"sql":sql} for name,read,sql in cache_inputs()]
+    # Twenty passes through the fixed archive inventory keep p99 from being
+    # determined by a single scheduling delay.
+    case={"queries":archives,"repetitions":ARCHIVE_ITERATIONS,"mode":"reparse"}
+    return pair(measure,case,first="native",second_case={**case,"mode":"cache"},metric="p99_ns")
+
+
 def measure_all(measure,api,optimizer_admitted):
     from .workloads import SCHEMA,TABLE
     evidence={}
@@ -174,7 +190,5 @@ def measure_all(measure,api,optimizer_admitted):
     values["C4"],samples=pair(measure,{"queries":[{"sql":memory_sql,"read":"duckdb"}],
                                        "repetitions":repeats,"mode":"memory"},metric="VmHWM")
     evidence["C4"]={"nodes_per_tree":nodes,"trees":repeats,"live_nodes":nodes*repeats,"pairs":samples}
-    archives=[{"file":name,"read":r,"sql":s} for name,r,s in cache_inputs()]
-    case={"queries":archives,"repetitions":90,"mode":"reparse"}
-    values["C5"],evidence["C5"]=pair(measure,case,first="native",second_case={**case,"mode":"cache"},metric="p99_ns")
+    values["C5"],evidence["C5"]=measure_archives(measure)
     return values,evidence

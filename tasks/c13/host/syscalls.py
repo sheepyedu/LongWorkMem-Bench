@@ -6,14 +6,16 @@ import re
 from .elf_audit import SYSTEM_LIBRARY
 
 MARKER = "/opt/c13-verifier/measurement-start"
+FRONTEND_MARKER = "/opt/c13-desk/stage_bridge.py"
 RECORD = re.compile(r"^(\d+)\s+(.*)$")
 MAPPING = re.compile(r"^mmap(?:2)?\([^,]*,[^,]*,\s*([^,]*),[^,]*,\s*(-?\d+)(?:<([^>]*)>)?,")
 SYSTEM_PATH = re.compile(r"/(?:usr/)?lib(?:64)?(?:/[\w.-]+-linux-gnu(?:eabihf)?)?")
+PLATFORM_DECIMAL = re.compile(r"/usr/lib/python3\.12/lib-dynload/_decimal\.cpython-312-(?:x86_64|aarch64)-linux-gnu\.so")
 THREAD_RESUME = re.compile(r"^<\.\.\. (\w+) resumed>(.*)")
 
 
 def traced_command(runtime_command, trace_path):
-    return ["/usr/bin/strace","-f","-qq","-yy","-s","256","-e","trace=%memory,execve,execveat",
+    return ["/usr/bin/strace","-f","-qq","-yy","-s","256","-e","trace=%memory,%process",
             "-o",str(trace_path),*runtime_command]
 
 
@@ -23,12 +25,8 @@ def audit_trace(trace_path, artifacts):
         return _scan(stream,admitted)
 
 
-def _scan(stream,admitted):
-    active = False
+def completed_calls(stream):
     pending = {}
-    findings = []
-    mappings = set()
-    archives = set()
     for line in stream:
         match = RECORD.match(line.rstrip())
         if not match:
@@ -42,6 +40,32 @@ def _scan(stream,admitted):
             if pid not in pending:
                 raise ValueError("Trace resumed without corresponding syscall")
             call = pending.pop(pid) + resume[2]
+        yield call
+
+
+def frontend_process_boundary(stream):
+    """Require one frontend process after the trusted OCI interpreter starts."""
+    calls = completed_calls(stream)
+    for call in calls:
+        mapping = MAPPING.match(call)
+        if mapping and mapping[3]==FRONTEND_MARKER and re.search(r"\)\s+=\s+0x[0-9a-f]+$",call):
+            break
+    else:
+        raise ValueError("Missing trusted frontend start in syscall trace")
+    for call in calls:
+        if call.startswith(("execve(", "execveat(", "fork(", "vfork(")):
+            return False
+        if call.startswith(("clone(", "clone3(")) and "CLONE_THREAD" not in call:
+            return False
+    return True
+
+
+def _scan(stream,admitted):
+    active = False
+    findings = []
+    mappings = set()
+    archives = set()
+    for call in completed_calls(stream):
         mapped = MAPPING.match(call)
         success = bool(re.search(r"\)\s+=\s+0x[0-9a-f]+$",call))
         if mapped and success and mapped[3] == MARKER:
@@ -64,6 +88,9 @@ def _scan(stream,admitted):
         mappings.add(path)
         parsed = PurePosixPath(path)
         if path in admitted:
+            continue
+        # The image's CPython decimal extension is part of the interpreter boundary.
+        if PLATFORM_DECIMAL.fullmatch(path):
             continue
         if SYSTEM_PATH.fullmatch(str(parsed.parent)) and SYSTEM_LIBRARY.fullmatch(parsed.name):
             continue

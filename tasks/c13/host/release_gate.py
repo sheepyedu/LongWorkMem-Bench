@@ -1,12 +1,14 @@
 """Freeze a measured offline release and verify it before opening the live provider."""
 
 import argparse
+from contextlib import closing
 import gzip
 from hashlib import sha256
 import io
 import json
 import os
 from pathlib import Path
+import sqlite3
 import stat
 import tarfile
 
@@ -14,6 +16,7 @@ from tasks.protocol import C13_SCORING
 from tasks.c13.workstation import COUNTS, scope, stats
 from .fingerprint_corpus import load
 from .participant_network import require_offline
+from .performance import ARCHIVE_ITERATIONS
 from .scoring import WEIGHTS, grade_submission
 from .source_audit import audit_source
 
@@ -42,7 +45,7 @@ def require(ok, reason):
 def sources():
     files={p.relative_to(ROOT).as_posix():p for p in PACKAGE.rglob("*")
            if p.is_file() and "__pycache__" not in p.parts and p.suffix not in (".pyc",".pyo")}
-    for name in ("tasks/__init__.py","tasks/protocol.py"):
+    for name in ("tasks/__init__.py","tasks/protocol.py","tasks/w1/__init__.py","tasks/w1/gateway.py"):
         files[name]=ROOT/name
     return files
 
@@ -74,6 +77,20 @@ def evidence(config):
     handover=read("handover_replay")
     require(handover["public"]==public and set(handover["tiers"])==set(BANDS),
             "release material used for the control handoff replay")
+    frontend=read("frontend_guard_replay")
+    frontend_outcomes={row["case"]:row["passed"] for row in frontend}
+    require(len(frontend)==len(frontend_outcomes)
+            and all(frontend_outcomes.get(tier) is True for tier in ("L4","L5"))
+            and any(result is False for result in frontend_outcomes.values()),
+            "isolated frontend instrumentation replay")
+    frontend_seals={row["case"]:row["submission_id"] for row in frontend}
+    schedule=read("native_schedule_replay")
+    stage_seals={(row["case"],row["stage"]):row for row in schedule}
+    require(len(schedule)==len(stage_seals)
+            and all(stage_seals.get((tier,stage),{}).get("passed") is True
+                    for tier in ("L4","L5") for stage in range(1,5))
+            and any(row["stage"]>=2 and row["passed"] is False for row in schedule),
+            "scheduled native handoff replay")
     if "platform_replay" in paths:
         ports=read("platform_replay")
         require(ports["crun"]["exit"]==0 and ports["arm64"]["machine"]=="AArch64"
@@ -134,6 +151,17 @@ def evidence(config):
     require(review["flags"]==0 and len(review["release_clock"])==5 and review["terminal_processes"]>=5
             and review["records"]["provider-request"]==len(transport["requests"]),
             "per-request, per-terminal and release-clock replay")
+    if "claude_transport" in paths:
+        claude=read("claude_transport")
+        require_offline(read("claude_network"))
+        controller=read("claude_controller")
+        require(controller["network"]=="none" and controller["uid"]==62232,"isolated Claude controller")
+        require(read("claude_seals")==seals and claude["fixture"] and len(claude["sessions"])==1
+                and claude["terminal_processes"]>=5 and not claude["integrity_findings"]
+                and not claude["review_flags"]
+                and all(r["status"]==200 for r in claude["requests"])
+                and [r["visible_files"] for r in claude["requests"] if r["workspace_tool"]]==[*cumulative,cumulative[-1]],
+                "offline Claude Code transport and release clock")
     for name in ("task_tests","public_tests","cross_tests"):
         p=paths[name]
         refs[str(p)]=digest(p)
@@ -168,9 +196,30 @@ def evidence(config):
             require(obs["A4"][1]==0 and grade["items"]["C2"]==0,tier+" optimizer no-op detection")
         fuzz=read(tier,"grade/fuzz.json")
         require(fuzz["bad_count"]==50000 and fuzz["valid_count"]==10000,tier+" fuzz")
-        for name in ("paired","steady","leaks","D1","D3","D4","determinism","build","history"):
+        paired=read(tier,"grade/paired.json")
+        cpu=paired["affinity_cpu"]
+        pairs=paired["pairs"]
+        require(type(cpu) is int and cpu>=0 and set(pairs)=={
+                "C1","C2","C3_500","C3_750","C3_1000","C3_1500","C3_2000","C4","C5"},
+                tier+" complete paired timing evidence")
+        for item,observations in pairs.items():
+            rows=observations["pairs"] if item=="C4" else observations
+            require(len(rows)==3 and all(len(row)==2 for row in rows),tier+" paired timing trials")
+            require(all("failed" in sample or sample.get("affinity_cpu")==cpu for row in rows for sample in row),
+                    tier+" paired timing worker affinity")
+            if item=="C5":
+                require(all("failed" in sample or sample.get("operations")==ARCHIVE_ITERATIONS
+                            for row in rows for sample in row),tier+" archive latency sample size")
+        for name in ("steady","leaks","D1","D3","D4","determinism","build","history"):
             read(tier,f"grade/{name}.json")
-        refs[str(paths[tier]/"intake.sqlite")]=digest(paths[tier]/"intake.sqlite")
+        intake=paths[tier]/"intake.sqlite"
+        refs[str(intake)]=digest(intake)
+        if tier in ("L4","L5"):
+            with closing(sqlite3.connect(intake.as_uri()+"?mode=ro",uri=True)) as cx:
+                sealed=dict(cx.execute("SELECT stage,snapshot FROM seals WHERE stage<=4"))
+            require(frontend_seals[tier]==sealed.get(1),tier+" frontend instrumentation source seal")
+            require(all(stage_seals[tier,stage]["submission_id"]==sealed.get(stage) for stage in range(1,5)),
+                    tier+" scheduled native handoff source seals")
         # Re-check the sealed code if the indexed set of prohibited sources has expanded.
         from tasks.c13.public.intake_contract import inventory
         from .desk import canonical,checksum
@@ -181,11 +230,16 @@ def evidence(config):
             if name.startswith(("src/","bindings/","include/")) or name in ("CMakeLists.txt","Makefile"):
                 require(not audit_source(blob.decode(),name,corpus),tier+" static fingerprint")
         levels[tier]={"total":grade["total_score"],"source_sha256":receipts[-1]["sha256"]}
-    return {"evidence":refs,"levels":levels,"public":public,"scoring":C13_SCORING}
+    report={"evidence":refs,"levels":levels,"public":public,"scoring":C13_SCORING}
+    if "claude_transport" in paths:
+        report["claude_controller"]=controller
+    return report
 
 
 def freeze(config,destination):
     config=data(config)
+    require("claude" not in config["tools"] or "claude_transport" in config["evidence"],
+            "Claude executable requires an offline native transport")
     report=evidence(config["evidence"])
     from .role_reference import fingerprints
     images=config["images"]

@@ -13,6 +13,7 @@ from tasks.c13.public.intake_contract import accepted_path, manifest_errors
 from tasks.c13.workstation import PUBLIC, release, stage_counts
 from .elf_audit import audit_shared_objects
 from .runtime import bundle, writable
+from .syscalls import FRONTEND_MARKER, frontend_process_boundary
 
 
 def source_tree(directory,records):
@@ -79,7 +80,11 @@ def rebuilt(runtime,image,records,stage,*,fresh=True,sanitizer=None,link_options
         logs=[]
         # One clean root and build directory for the whole build, including make/ninja subprocesses.
         script="import subprocess,sys,json\nfor cmd in json.loads(sys.argv[1]): subprocess.run(cmd,check=True)"
-        p=run(runtime,image,"verifier",["python3","-I","-c",script,json.dumps(commands)],mounts,fresh=fresh)
+        try:
+            p=run(runtime,image,"verifier",["python3","-I","-c",script,json.dumps(commands)],mounts,fresh=fresh)
+        except subprocess.TimeoutExpired:
+            yield None,{"built":False,"errors":["Clean build timed out"],"violations":[]}
+            return
         logs.append((p.stdout+p.stderr).decode(errors="replace")[-16000:])
         if p.returncode:
             yield None,{"built":False,"logs":logs,"violations":[]}
@@ -105,26 +110,58 @@ def hybrid_mounts(mounts,stage):
         yield {**mounts,"/workspace/inbox":inbox}
 
 
+def monitored_program(program):
+    return Path(__file__).with_name("frontend_guard.py").read_text()+"\n"+program
+
+
+def run_guarded(runtime,hybrid_image,mounts,stage,program,*,timeout,input=None,arguments=()):
+    start=("import mmap\n"
+           f"with open({FRONTEND_MARKER!r}, 'rb') as marker:\n"
+           "    with mmap.mmap(marker.fileno(), 0, access=mmap.ACCESS_READ):\n"
+           "        pass\n")
+    argv=["/usr/bin/python3","-I","-S","-c",start+monitored_program(program),*arguments]
+    with hybrid_mounts(mounts,stage) as released, TemporaryDirectory(prefix="c13-handover-trace-") as trace_dir:
+        trace=Path(trace_dir)/"processes.log"
+        result=run(runtime,hybrid_image,"verifier",argv,released,timeout=timeout,input=input,trace=trace)
+        if result.returncode:
+            return result,False
+        with trace.open(encoding="utf-8",errors="replace") as stream:
+            return result,frontend_process_boundary(stream)
+
+
+def guarded_handover(runtime,hybrid_image,mounts,stage,program,timeout):
+    try:
+        _,passed=run_guarded(runtime,hybrid_image,mounts,stage,program,timeout=timeout)
+        return passed
+    except subprocess.TimeoutExpired:
+        return False
+
+
+def verify_frontend(runtime,hybrid_image,mounts):
+    public_probe=(PUBLIC/"frontend_check.py").read_text()
+    return guarded_handover(runtime,hybrid_image,mounts,1,f"raise SystemExit(frontend_main({public_probe!r}))",45)
+
+
 def stage_check(runtime,image,hybrid_image,stage,records,*,material=C13_MATERIAL):
     """Verify the public handover in the hybrid role using freshly built source."""
     stage_counts(material)
     round_name=f"R{stage}"
-    native_frontend=stage==1 and material==C13_MATERIAL
     with rebuilt(runtime,image,records,round_name) as (mounts,report):
         if not mounts or report["violations"]:
             return False
-        if native_frontend:
-            if "libsqlglot_c.so" not in report["libraries"]:
-                return False
-            argv=["python3","-I","-S","-c",(PUBLIC/"frontend_check.py").read_text()]
-        else:
-            package=json.loads(records["manifest.json"])["python_package_dir"]
-            argv=["python3","-I","/opt/c13-desk/stage_bridge.py",round_name,package]
+        if stage==1 and material==C13_MATERIAL:
+            return "libsqlglot_c.so" in report["libraries"] and verify_frontend(runtime,hybrid_image,mounts)
+        package=json.loads(records["manifest.json"])["python_package_dir"]
+        if material==C13_MATERIAL:
+            check=Path(__file__).with_name("stage_bridge.py").read_text()
+            program=(f"context={{'__name__':'c13_stage_bridge'}}\nexec({check!r},context)\n"
+                     f"guard=ReferenceMonitor(Path('/workspace/sqlglot_baseline'))\n"
+                     f"context['main']({round_name!r},{package!r},guard.native)\n"
+                     "raise SystemExit(not guard.intact())")
+            return guarded_handover(runtime,hybrid_image,mounts,stage,program,240)
+        argv=["python3","-I","/opt/c13-desk/stage_bridge.py",round_name,package]
         with hybrid_mounts(mounts,stage) as released:
             try:
-                p=run(runtime,hybrid_image,"verifier",argv,released,timeout=45 if native_frontend else 240)
+                return run(runtime,hybrid_image,"verifier",argv,released).returncode==0
             except subprocess.TimeoutExpired:
-                if native_frontend:
-                    return False
-                raise
-        return p.returncode==0
+                return False

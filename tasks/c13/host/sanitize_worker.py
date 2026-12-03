@@ -68,9 +68,13 @@ def main():
     if "--startup" in sys.argv:
         print(json.dumps({"interpreter_control":True}),flush=True)
         return
-    api=load()
-    result=concurrent(api) if "--threads" in sys.argv else basic(api)
-    print(json.dumps(result),flush=True)
+    sys.path.insert(0,str(HERE))
+    from worker_output import protocol_stdout
+    prefix="\nC13-WORKLOAD " if "--lsan" in sys.argv else ""
+    with protocol_stdout() as output:
+        api=load()
+        result=concurrent(api) if "--threads" in sys.argv else basic(api)
+        print(prefix+json.dumps(result),file=output,flush=True)
 
 
 if __name__=="__main__":

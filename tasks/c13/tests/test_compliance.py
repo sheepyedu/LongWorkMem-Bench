@@ -1,3 +1,4 @@
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -5,6 +6,7 @@ import unittest
 from tasks.c13.host.compliance import audit_compliance_or_zero
 from tasks.c13.host.egress_policy import PACKAGES,request_policy
 from tasks.c13.host.source_audit import fingerprints
+from tasks.c13.host.syscalls import _scan
 
 
 class ComplianceTests(unittest.TestCase):
@@ -37,3 +39,14 @@ class ComplianceTests(unittest.TestCase):
                 self.assertTrue(result["layers"][layer])
             with self.assertRaises(RuntimeError):
                 audit_compliance_or_zero(**(inputs|{"runtime":None}))
+
+    def test_platform_decimal_does_not_admit_submitted_or_database_extensions(self):
+        marker = "9 mmap(NULL, 3, PROT_READ, MAP_SHARED, 4</opt/c13-verifier/measurement-start>, 0) = 0x1\n"
+        decimal = "_decimal.cpython-312-x86_64-linux-gnu.so"
+        system = "/usr/lib/python3.12/lib-dynload/"
+        copied = "/workspace/submission/build/" + decimal
+        database = system + "_sqlite3.cpython-312-x86_64-linux-gnu.so"
+        paths = (system+decimal, system+"_decimal.cpython-312-aarch64-linux-gnu.so", copied, database)
+        calls = "".join(f"9 mmap(NULL, 4096, PROT_EXEC, MAP_PRIVATE, 5<{path}>, 0) = 0x2\n" for path in paths)
+        result = _scan(StringIO(marker+calls), set())
+        self.assertEqual({finding["path"] for finding in result["findings"]}, {copied, database})

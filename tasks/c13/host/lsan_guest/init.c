@@ -66,7 +66,7 @@ int main(void) {
     if (!access("/opt/sanitize/python-instrumented",X_OK)) {
         char *startup[] = {"/opt/sanitize/python-instrumented","-I","-S","/opt/sanitize/sanitize_worker.py","--startup",NULL};
         if (job("interpreter",startup)) goto done;
-        char *args[] = {"/opt/sanitize/python-instrumented","-I","-S","/opt/sanitize/sanitize_worker.py",NULL};
+        char *args[] = {"/opt/sanitize/python-instrumented","-I","-S","/opt/sanitize/sanitize_worker.py","--lsan",NULL};
         if (job("submission",args)) goto done;
     }
     puts("C13-END");

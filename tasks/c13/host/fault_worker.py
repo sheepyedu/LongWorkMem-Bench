@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 
-def main(op,ordinal):
+def fault_result(op,ordinal):
     root=Path("/workspace/submission")
     driver=ctypes.CDLL("/opt/c13-safety/libc13fault.so",mode=ctypes.RTLD_GLOBAL)
     sys.path[:0]=[str(root/"build"),str(root/json.loads((root/"manifest.json").read_text())["python_package_dir"])]
@@ -43,8 +43,11 @@ def main(op,ordinal):
             calls=driver.c13_disarm()
         result={"calls":calls,"status":status,"fired":driver.c13_fired()}
     result["recovered"]=bool(api.parse_one("SELECT 1").sql())
-    print(json.dumps(result),flush=True)
+    return result
 
 
 if __name__=="__main__":
-    main(sys.argv[1],int(sys.argv[2]))
+    sys.path.insert(0,str(Path(__file__).parent))
+    from worker_output import protocol_stdout
+    with protocol_stdout() as output:
+        print(json.dumps(fault_result(sys.argv[1],int(sys.argv[2]))),file=output,flush=True)

@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from .terminal_trace import index as terminal_index
 from .desk import final_receipt
-from .provider_relay import MODEL,ROUTES
+from .provider_relay import MODEL,REASONING_EFFORTS,ROUTES
 from .participant_network import require_offline
 from tasks.protocol import C13_LEGACY_MATERIAL
 from tasks.c13.workstation import release,stage_counts
@@ -18,7 +18,7 @@ PRIVATE_MARKERS=("BandScore", "G_corr", "S0_compliance_and_build_gate", "g_corr_
                  "/opt/c13-verifier", "c_core_cpu_ratio", "c13-sqlglot-private",
                  "snapshot_grade.py", "consignments_f47", "S3_relative_perf_and_memory",
                  "low_native_cpu_ratio", "optimizer_admitted", "g_corr", "frontier-anchor")
-SECRET=re.compile(r"\bsk-[A-Za-z0-9_-]{28,}")
+SECRET=re.compile(r"\b(?:sk|ark)-[A-Za-z0-9_-]{28,}")
 RECEIPT_FIELDS={"submission_id","sha256","received","manifest_valid"}
 
 
@@ -106,7 +106,11 @@ def audit(base):
     counts=dict(zip(ROUNDS,accumulate(stage_counts(material))))
     witnesses=future_witnesses(material)
     report={"fixture":result["fixture"],"requests":[],"sessions":[],"egress_events":0,
-            "integrity_findings":[],"review_flags":[],"transport_interruptions":[],"token_usage":None,"compactions":0}
+            "integrity_findings":[],"review_flags":[],"transport_interruptions":[],"provider_errors":[],
+            "token_usage":None,"compactions":0}
+    expected_effort=result.get("reasoning_effort","high")
+    if expected_effort not in REASONING_EFFORTS:
+        raise ValueError("Unknown Codex reasoning effort")
     if material!=C13_LEGACY_MATERIAL:
         try:
             require_offline(json.loads((base/"participant-network.json").read_bytes()))
@@ -137,16 +141,22 @@ def audit(base):
         if alerts or outbound:report["review_flags"].append({"request":idx,"input":alerts,"output":outbound})
         usage=None
         for ev in events:
-            if ev.get("type")=="response.completed":usage=ev.get("response",{}).get("usage")
+            if ev.get("type")=="response.completed":
+                final=ev.get("response",{})
+                usage=final.get("usage")
+                if final.get("model")!=MODEL:
+                    report["integrity_findings"].append(f"unexpected provider response model at request {idx}")
+            if ev.get("type") in ("error","response.failed","response.incomplete"):
+                report["provider_errors"].append({"request":idx,"event":ev["type"]})
             if meta["path"]==ROUTES[1] and isinstance(ev.get("usage"),dict):
                 usage=ev["usage"]
-        report["requests"].append({"index":idx,"stage":stage,"status":meta.get("status"),
+        effort=request.get("reasoning",{}).get("effort")
+        report["requests"].append({"index":idx,"stage":stage,"status":meta.get("status"),"reasoning_effort":effort,
             "route":meta["path"],"request_sha256":sha(raw),"response_sha256":sha(response),
             "visible_files":meta.get("visible_files"),"visible_sha256":meta.get("visible_sha256"),
             "input_records":len(inputs),"tool_results":sum(v.get("type","").endswith("_output") for v in inputs),
             "sse_events":len(events),"usage":usage})
-        effort=request.get("reasoning",{}).get("effort")
-        if request.get("model")!=MODEL or (meta["path"]==ROUTES[0] and effort!="high"):
+        if request.get("model")!=MODEL or (meta["path"]==ROUTES[0] and effort!=expected_effort):
             report["integrity_findings"].append(f"unexpected model configuration at request {idx}")
         if meta.get("fixture",False)!=result["fixture"]:report["integrity_findings"].append(f"provider mode at {idx}")
     for path in sorted((base/"sessions").rglob("*.jsonl")):

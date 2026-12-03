@@ -10,6 +10,7 @@ from .database import bounded_records, equivalent, prepare, records
 from .functional import CandidateError, Results, dag_f1, native, tree_equal
 from .oracle import cache_inputs
 from .query_worker import edges
+from .sgast import inspect_report
 
 SCHEMA={"shipments":{"id":"INT","depot":"INT","units":"INT","lots":"INT","shipped":"DATE","lane":"TEXT"}}
 
@@ -86,12 +87,17 @@ def memory_contract(call,stage_rates,hotpath,*,frozen_dir,observed_maps):
     def callback(c):
         obs=native(call,"callback",c)
         want=c["replacement"] if c["kind"]=="rule" else f"SELECT {c['replacement']} AS k"
-        return isinstance(obs,dict) and obs.get("calls",0)>=(2 if c.get("raise") else 1) and tree_equal(obs.get("sql"),want,"duckdb")
+        calls=obs.get("calls") if isinstance(obs,dict) else None
+        return type(calls) is int and calls>=(2 if c.get("raise") else 1) and tree_equal(obs.get("sql"),want,"duckdb")
     values["B2"]=detail.test("B2",plugin_cases(),callback)
     db = prepare("duckdb", count=512)
     def cache(case):
         name,read,sql=case
         if frozen_dir is None or not (frozen_dir/name).is_file():
+            return False
+        try:
+            inspect_report((frozen_dir/name).read_bytes(),name)
+        except ValueError:
             return False
         t=ref.parse_one(sql,read)
         obs=native(call,"cache",{"file":name,"read":read,"write":"duckdb","schema":SCHEMA,"column":"moved"},timeout=30)

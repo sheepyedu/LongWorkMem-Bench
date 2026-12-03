@@ -26,7 +26,7 @@ def drivers(directory):
     source=Path(__file__).parent
     directory.mkdir(exist_ok=True,parents=True)
     (directory/"measurement-start").write_bytes(b"C13")
-    for file in ("query_worker.py","cpu_profile.py","import_trap.py"):
+    for file in ("query_worker.py","worker_output.py","cpu_profile.py","import_trap.py"):
         shutil.copyfile(source/file,directory/file)
     subprocess.run(["cc","-std=c11","-O2","-shared","-fPIC",source/"cpu_sampler.c",
                     "-Wl,-Bstatic","-lunwind","-Wl,-Bdynamic","-llzma","-ldl","-o",directory/"cpu_sampler.so"],check=True)

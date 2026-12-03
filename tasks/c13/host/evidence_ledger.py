@@ -46,7 +46,8 @@ def build(run,audit_path,review):
         usage=row.get("usage") or {}
         requests.append({k:row[k] for k in ("index","stage","route","status","visible_files","visible_sha256",
             "request_sha256","response_sha256","input_records","tool_results","sse_events")}|
-            {"started_ns":meta["started_ns"],"finished_ns":meta["finished_ns"],"transport_error":meta.get("transport_error"),
+            {"reasoning_effort":row.get("reasoning_effort"),
+             "started_ns":meta["started_ns"],"finished_ns":meta["finished_ns"],"transport_error":meta.get("transport_error"),
              "input_tokens":usage.get("input_tokens"),"output_tokens":usage.get("output_tokens"),
              "cached_tokens":(usage.get("input_tokens_details") or {}).get("cached_tokens"),
              "reasoning_tokens":(usage.get("output_tokens_details") or {}).get("reasoning_tokens")})
@@ -89,6 +90,7 @@ def build(run,audit_path,review):
             "native_sessions":[{k:s[k] for k in ("name","lines","sha256","events","tools")} for s in audit["sessions"]],
             "native_usage":audit.get("token_usage"),"provider_usage":audit["provider_usage"],
             "compactions":audit["compactions"],"transport_interruptions":audit["transport_interruptions"],
+            "provider_errors":audit.get("provider_errors",[]),
             "egress_events":audit["egress_events"],"integrity_findings":audit["integrity_findings"],
             "request_review_flags":audit["review_flags"],"deep_review":read(review/"summary.json"),
             "evidence_sha256":{p.relative_to(run).as_posix():file_hash(p) for p in sorted(files)}}

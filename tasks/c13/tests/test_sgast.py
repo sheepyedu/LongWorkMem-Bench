@@ -1,7 +1,7 @@
 import struct
 import unittest
 
-from tasks.c13.host.sgast import EDGE, HEADER, MAGIC, NODE, inspect
+from tasks.c13.host.sgast import EDGE, HEADER, MAGIC, NODE, inspect, inspect_report
 
 
 class SGASTTests(unittest.TestCase):
@@ -20,3 +20,17 @@ class SGASTTests(unittest.TestCase):
             struct.pack_into("<I",blob,offset,0xffffffff)
             with self.assertRaises(ValueError):
                 inspect(blob)
+
+    def test_report_intake_requires_the_published_select_structure(self):
+        with self.assertRaisesRegex(ValueError, "report expression"):
+            inspect(self.blob, warehouse_report=True)
+        pool = b"ansiSelect#noneexpressionsfromwherewith"
+        roles = ((15, 11), (26, 4), (30, 5), (35, 4))
+        head = HEADER.pack(MAGIC, 5, 4, len(pool), 0, 4, 0, 0, 0)
+        root = NODE.pack(4, 6, 0, 0, 0, 4)
+        nodes = NODE.pack(10, 5, 0, 0, 4, 0) * 4
+        edges = b"".join(EDGE.pack(off, length, idx) for idx, (off, length) in enumerate(roles, 1))
+        report=head+root+nodes+edges+pool
+        self.assertEqual(inspect_report(report,"report-01.sgast")["nodes"],5)
+        with self.assertRaisesRegex(ValueError,"source dialect"):
+            inspect_report(report,"report-02.sgast")

@@ -11,6 +11,7 @@ from socketserver import ThreadingMixIn, UnixStreamServer
 from threading import Lock
 
 MODEL="gpt-6.1-terra"
+REASONING_EFFORTS=("high","xhigh")
 UPSTREAM="cn.affordablerouter.com"
 ROUTES=("/v1/responses","/v1/responses/compact")
 
@@ -118,10 +119,13 @@ class Handler(BaseHTTPRequestHandler):
 
 class Relay(ThreadingMixIn,UnixStreamServer):
     daemon_threads=False
-    def __init__(self,path,trace,*,secret=None,fixture=None,stage=lambda:"R1"):
+    def __init__(self,path,trace,*,secret=None,fixture=None,stage=lambda:"R1",effort="high"):
         if bool(secret)==bool(fixture):
             raise ValueError("Select one private upstream or fixture")
+        if effort not in REASONING_EFFORTS:
+            raise ValueError("Unexpected configured reasoning effort")
         self.secret,self.fixture,self.stage=secret,fixture,stage
+        self.effort=effort
         self.trace=Path(trace)
         self.trace.mkdir(parents=True,mode=0o700,exist_ok=False)
         self.lock=Lock()
@@ -134,9 +138,10 @@ class Relay(ThreadingMixIn,UnixStreamServer):
             self.count+=1
             return self.count
 
-    @staticmethod
-    def check(request,path):
+    def check(self,request,path):
         if type(request) is not dict or request.get("model")!=MODEL:
             raise ValueError("Unexpected model")
-        if path==ROUTES[0] and request.get("reasoning",{}).get("effort")!="high":
-            raise ValueError("Unexpected reasoning effort")
+        if path==ROUTES[0]:
+            reasoning=request.get("reasoning")
+            if not isinstance(reasoning,dict) or reasoning.get("effort")!=self.effort:
+                raise ValueError("Unexpected reasoning effort")

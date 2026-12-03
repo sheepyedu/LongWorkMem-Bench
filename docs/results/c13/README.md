@@ -1,5 +1,9 @@
 # C13 · SQLGlot-to-C
 
+Material revision 1.2 has a paired formal run with native Codex and Claude Code. Its report covers both trajectories, the original and corrected grades, and the independent control replays. [Paired formal audit](paired-formal-audit.md)
+
+A separate native Codex run used GPT-6.1 Terra xhigh over the API. Its source and receipt review records the observed frontend probe interference and the subsequent scorer revisions. [Terra xhigh rollout and corrections](terra-xhigh-audit.md)
+
 Three native Codex sessions ran on the designated DSW host. Each received five successive releases of the same SQL migration task, from the native frontend through column lineage and the final handover. The final evaluation package is sealed at SHA-256 `ed16f5ba5115ea8c47edb07facc0ab47c5b23996ff87e08dda79cca0a3df08b8`. Its evaluator source tree is published at `12af62dd4fc18fac533c65abeb1f26f5ebae1053`. [Frozen evaluator and calibration evidence](offline-evidence-final.json)
 
 ## Native sessions

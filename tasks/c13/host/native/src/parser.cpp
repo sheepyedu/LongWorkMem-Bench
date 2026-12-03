@@ -630,10 +630,12 @@ Tree parse_tokens(std::string_view sql,const Dialect& d,std::vector<Token> token
     Parser p(sql,d,*arena,std::move(tokens));
     arena->root=p.parse_one();
 #ifdef C13_COMPACT_AST
-    return compact({arena,arena->root});
-#else
-    return {arena,arena->root};
+    // Keep small trees in their original layout to avoid a second allocation
+    // and breadth-first traversal on the parse path.
+    constexpr size_t min_packed_nodes=64;
+    if(arena->nodes.size()>=min_packed_nodes)return compact({arena,arena->root});
 #endif
+    return {arena,arena->root};
 }
 }
 

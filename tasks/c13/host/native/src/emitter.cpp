@@ -19,8 +19,12 @@ class Emitter {
     std::string field(Id n,std::string_view role){return sql(a_.get(n,role));}
     bool flag(Id n,std::string_view r) const {Id v=a_.get(n,r);return v!=missing && a_.value(v)=="true";}
     std::string joined(Id list,std::string_view sep=", ") {
-        std::string out;bool first=true;
-        for(Id child:a_.children(list)) {if(!first)out+=sep;out+=sql(child);first=false;}
+        std::string out;
+        const Id count=a_.count(list);
+        for(Id index=0;index<count;++index) {
+            if(index)out+=sep;
+            out+=sql(a_.member(list,index).second);
+        }
         return out;
     }
     void append(std::string& out,Id n,std::string_view role,std::string_view prefix) {

@@ -1,3 +1,4 @@
+from io import StringIO
 import json
 from pathlib import Path
 import shutil
@@ -9,6 +10,7 @@ import unittest
 
 from tasks.c13.public.frontend_check import PROJECTIONS
 from tasks.c13.public.scope import FIRST
+from tasks.c13.host.syscalls import frontend_process_boundary
 from tasks.c13.workstation import assemble
 
 
@@ -91,3 +93,20 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(code, 1, report)
         self.assertEqual(sum(row["ok"] for row in report["checks"]), 8)
         self.assertTrue(all("reference_calls" not in row for row in report["checks"]))
+
+
+class FrontendProcessTests(unittest.TestCase):
+    def test_scope_begins_at_trusted_interpreter_and_permits_threads(self):
+        trace = (
+            '10 clone(child_stack=NULL, flags=SIGCHLD) = 11\n'
+            '11 execve(0x12, 0x13, 0x14) = 0\n'
+            '11 mmap(NULL, 1402, PROT_READ, MAP_SHARED, 3</opt/c13-desk/stage_bridge.py>, 0) = 0x1\n'
+            '11 clone3({flags=CLONE_VM|CLONE_THREAD}, 88) = 12\n'
+        )
+        self.assertTrue(frontend_process_boundary(StringIO(trace)))
+        child = '11 clone(child_stack=NULL, flags=SIGCHLD) = 13\n'
+        self.assertFalse(frontend_process_boundary(StringIO(trace + child)))
+        subprocess_call = '11 vfork( <unfinished ...>\n11 <... vfork resumed>) = 13\n'
+        self.assertFalse(frontend_process_boundary(StringIO(trace + subprocess_call)))
+        with self.assertRaises(ValueError):
+            frontend_process_boundary(StringIO(""))

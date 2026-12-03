@@ -25,7 +25,7 @@ def write(path,value):
         stream.write("\n")
 
 
-def stage_rates(runtime,images,db,out):
+def stage_rates(runtime,images,db,out,*,native_frontend):
     from .handover import check
     values=[]
     with closing(sqlite3.connect(f"{db.resolve().as_uri()}?mode=ro",uri=True)) as cx:
@@ -37,7 +37,7 @@ def stage_rates(runtime,images,db,out):
             dest=out/f"snapshot-R{stage}"
             restore(db,row[0],dest)
             tree=inventory(dest)
-            result=check(runtime,images,tree,stage)
+            result=check(runtime,images,tree,stage,native_frontend=native_frontend)
             write(out/f"handover-R{stage}.json",result)
             values.append(result["rate"])
     return values
@@ -107,7 +107,7 @@ def grade(*,runtime,images,desk,submission_id,environment,corpus,reference,out,v
         if not admission["passed"]:
             return finish(admission,{})
         values={}
-        rates=stage_rates(runtime,images,desk,out)
+        rates=stage_rates(runtime,images,desk,out,native_frontend="bench_harness/frontend_check.py" in state["immutable_expected"])
         primary=out/"functional-runtime"
         with open_candidate(runtime,image,tree,compiled,frozen,primary) as (call,memory,libs):
             def maps():

@@ -1,5 +1,7 @@
 # C13 交接
 
+最新的成对复评、Terra xhigh 场次和 2.5 修订见两份审计。原始产物位于服务器系统盘 `/var/tmp/c13-formal.dkJ1koeW/`。 [双客户端复评](paired-formal-audit.md) · [xhigh 正式轨迹](terra-xhigh-audit.md)
+
 材料 1.2 的 R1 前端检查、参评席断网与冻结提交复评见新版验收。下文记载材料 1.1 第三场的原始实验环境。 [新版验收](r1-frontend-release.md)
 
 ## 目标

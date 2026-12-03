@@ -62,15 +62,17 @@ def main():
     mode=request["implementation"]
     sys.path.insert(0,str(Path(__file__).parent))
     from bench_guard import isolate_process
+    from worker_output import protocol_stdout
     isolate_process()
-    try:
-        api,lineage=load_api(mode)
-        gc.collect()
-        measured,retained=timed(api,lineage,request)
-    except Exception as exc:
-        measured={"failed":type(exc).__name__}
-    print(json.dumps(measured),flush=True)
-    sys.stdin.readline()
+    with protocol_stdout() as output:
+        try:
+            api,lineage=load_api(mode)
+            gc.collect()
+            measured,retained=timed(api,lineage,request)
+        except Exception as exc:
+            measured={"failed":type(exc).__name__}
+        print(json.dumps(measured),file=output,flush=True)
+        sys.stdin.readline()
 
 
 if __name__=="__main__":

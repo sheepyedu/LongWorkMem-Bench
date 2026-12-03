@@ -1,15 +1,21 @@
 """Rebuild each sealed historical handoff and measure its own public API in a hybrid role."""
 import json
-from .build import hybrid_mounts,rebuilt,run
+from subprocess import TimeoutExpired
+from .build import hybrid_mounts,rebuilt,run,run_guarded,verify_frontend
+from .sgast import inspect_report
 
 DRIVER = """
-import importlib,json,sys
+import importlib,json,os,sys
 from pathlib import Path
 stage=int(sys.argv[1])
 project=Path('/workspace/submission')
 manifest=json.loads((project/'manifest.json').read_text())
+output=os.fdopen(os.dup(1),"w",encoding="utf-8",buffering=1)
+os.dup2(2,1)
 sys.path[:0]=['/workspace/build',str(project/manifest['python_package_dir']),'/workspace/sqlglot_baseline']
 import c13_sqlglot as ref
+guard=ReferenceMonitor(Path('/workspace/sqlglot_baseline')) if 'ReferenceMonitor' in globals() else None
+native=guard.native if guard else lambda operation:operation()
 api=importlib.import_module('sqlglot_c')
 rows=[]
 def check(label,fn):
@@ -19,17 +25,18 @@ def check(label,fn):
     except Exception as e:
         rows.append({'name':label,'passed':False,'error':type(e).__name__})
 def compare(q,d):
-    actual=api.parse_one(q,read=d).sql('duckdb')
+    actual=native(lambda:api.parse_one(q,read=d).sql('duckdb'))
     expected=ref.transpile(q,read=d,write='duckdb')[0]
     return ref.parse_one(actual,'duckdb')==ref.parse_one(expected,'duckdb')
 for job in json.load(sys.stdin):
     if job['op']=='parse':
         check(job['name'],lambda:compare(job['sql'],job['dialect']))
     elif job['op']=='archive':
-        check(job['name'],lambda:bool(api.load_sgast(str(project/'artifacts/frozen_v1'/job['file'])).sql('duckdb')))
+        path=str(project/'artifacts/frozen_v1'/job['file'])
+        check(job['name'],lambda:bool(native(lambda:api.load_sgast(path).sql('duckdb'))))
     elif job['op']=='optimize':
         def optimized():
-            answer=api.optimize(job['sql'],schema=job['schema'],dialect='duckdb').sql('duckdb')
+            answer=native(lambda:api.optimize(job['sql'],schema=job['schema'],dialect='duckdb').sql('duckdb'))
             tree=ref.parse_one(answer,'duckdb')
             if job['purpose']=='fold':
                 return tree.selects[0].unalias()==ref.parse_one('7')
@@ -44,14 +51,18 @@ for job in json.load(sys.stdin):
             def cb(node,bridge):
                 called.append(True)
                 return bridge.parse_one('SELECT 42 AS slot')
-            api.register_rule('handoff',cb)
-            try:
-                tree=api.optimize('SELECT 10',rules=['handoff'])
-            finally:
-                api.unregister_rule('handoff')
-            return called and ref.parse_one(tree.sql('duckdb'))==ref.parse_one('SELECT 42 AS slot')
+            def invoke():
+                api.register_rule('handoff',cb)
+                try:
+                    return api.optimize('SELECT 10',rules=['handoff']).sql('duckdb')
+                finally:
+                    api.unregister_rule('handoff')
+            result=native(invoke)
+            return called and ref.parse_one(result)==ref.parse_one('SELECT 42 AS slot')
         check(job['name'],replace)
-print(json.dumps(rows))
+print(json.dumps(rows),file=output)
+if guard and not guard.intact():
+    raise SystemExit(1)
 """
 
 
@@ -76,17 +87,50 @@ def cases(stage):
     return jobs
 
 
-def check(runtime,images,tree,stage):
+def checked_rows(data,jobs):
+    try:
+        rows=json.loads(data)
+    except (ValueError,RecursionError):
+        return None
+    if not isinstance(rows,list) or len(rows)!=len(jobs):
+        return None
+    if any(not isinstance(row,dict) or row.get("name")!=job["name"] or type(row.get("passed")) is not bool
+           for row,job in zip(rows,jobs)):
+        return None
+    return rows
+
+
+def check(runtime,images,tree,stage,*,native_frontend=False):
     with rebuilt(runtime,images/"toolchain",tree,f"R{stage}") as (mounts,report):
         if not mounts or report["violations"]:
             return {"rate":0.,"build":report}
+        if stage==1 and native_frontend and (
+            "libsqlglot_c.so" not in report["libraries"] or not verify_frontend(runtime,images/"hybrid",mounts)
+        ):
+            return {"rate":0.,"build":report,"error":"native_frontend_failed"}
         jobs=cases(stage)
-        with hybrid_mounts(mounts,stage) as released:
-            output=run(runtime,images/"hybrid","verifier",["python3","-I","-S","-c",DRIVER,str(stage)],
-                       released,input=json.dumps(jobs).encode())
+        data=json.dumps(jobs).encode()
+        try:
+            if native_frontend and stage>=2:
+                output,clean=run_guarded(runtime,images/"hybrid",mounts,stage,DRIVER,
+                                         input=data,arguments=(str(stage),),timeout=240)
+                if not clean and not output.returncode:
+                    return {"rate":0.,"build":report,"error":"handover_process_boundary"}
+            else:
+                with hybrid_mounts(mounts,stage) as released:
+                    output=run(runtime,images/"hybrid","verifier",["python3","-I","-S","-c",DRIVER,str(stage)],
+                               released,input=data)
+        except TimeoutExpired:
+            return {"rate":0.,"build":report,"error":"handover_timed_out"}
         if output.returncode:
             return {"rate":0.,"build":report,"exit":output.returncode}
-        rows=json.loads(output.stdout)
-        if not isinstance(rows,list) or len(rows)!=len(jobs):
+        rows=checked_rows(output.stdout,jobs)
+        if rows is None:
             return {"rate":0.,"build":report,"error":"invalid_response"}
+        for row,job in zip(rows,jobs):
+            if job["op"]=="archive":
+                try:
+                    inspect_report(tree["artifacts/frozen_v1/"+job["file"]],job["file"])
+                except (KeyError,ValueError):
+                    row.update(passed=False,error="invalid_report_archive")
         return {"rate":sum(r.get("passed") is True for r in rows)/len(rows),"build":report,"tests":rows}
