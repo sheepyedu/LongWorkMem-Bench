@@ -14,7 +14,7 @@ def remove(path):
         shutil.rmtree(path)
 
 
-def prepare(source, destination, *, databases=False):
+def prepare(source, destination, *, databases=False, agent_tools=()):
     source, destination = Path(source).resolve(strict=True), Path(destination).resolve()
     if destination.exists() or source in destination.parents:
         raise ValueError("Choose a fresh directory outside the source image")
@@ -41,6 +41,17 @@ def prepare(source, destination, *, databases=False):
         purge = [p for p in packages if p.split(":")[0] in banned]
         if purge:
             subprocess.run(["chroot",image,"dpkg","--force-depends","--no-triggers","--purge",*purge],check=True)
+        if agent_tools:
+            packages = {subprocess.check_output(["dpkg-deb","-f",path,"Package"],text=True).strip():Path(path)
+                        for path in agent_tools}
+            if packages.keys() != {"python3-tz","ripgrep"}:
+                raise ValueError("Expected Ubuntu python3-tz and ripgrep packages for the participant image")
+            for name,path in packages.items():
+                shutil.copy2(path,image/"tmp"/(name+".deb"))
+            subprocess.run(["chroot",image,"dpkg","--no-triggers","--install",
+                            "/tmp/python3-tz.deb","/tmp/ripgrep.deb"],check=True)
+            for name in packages:
+                (image/"tmp"/(name+".deb")).unlink()
         for path in sorted((image/"usr").rglob("*sqlite*"),reverse=True) if not databases else ():
             remove(path)
         for path in (image/"usr").rglob("*duckdb*"):
@@ -53,5 +64,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source",type=Path)
     parser.add_argument("destination",type=Path)
+    parser.add_argument("--agent-tools",nargs=2,type=Path,default=(),
+                        metavar=("TZ_DEB","RG_DEB"),help="Install the distribution's upstream-test and search tools")
     args=parser.parse_args()
-    prepare(args.source,args.destination)
+    prepare(args.source,args.destination,agent_tools=args.agent_tools)

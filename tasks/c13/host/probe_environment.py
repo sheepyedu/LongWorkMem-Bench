@@ -33,7 +33,7 @@ def cli(*args):
     if p.returncode:
         raise ValueError(p.stdout+p.stderr)
     return json.loads(p.stdout)
-tools={p:subprocess.check_output([p,'--version'],text=True).splitlines()[0] for p in ('gcc','g++','clang','clang++','cmake','ninja','python3')}
+tools={p:subprocess.check_output([p,'--version'],text=True).splitlines()[0] for p in ('gcc','g++','clang','clang++','cmake','ninja','python3','rg')}
 h=cli('describe-contract')
 assert h['round']=='R1' and h['feedback_mode']=='blind' and not (base/'inbox/R2').exists()
 shutil.copytree(base/'bench_harness/starter',base/'submission',dirs_exist_ok=True)
@@ -41,6 +41,10 @@ report=cli('check-build')
 assert report['ok'],report
 p=cli('test')
 assert p['ok'],p
+upstream=subprocess.run(['python3','-P','-m','unittest','discover','-s','/workspace/upstream_tests/tests',
+                         '-t','/workspace/upstream_tests'],capture_output=True,text=True)
+if upstream.returncode or 'Ran 537 tests' not in upstream.stderr:
+    raise RuntimeError(upstream.stderr[-1800:])
 src=base/'scratch/sample.cpp'
 src.write_text('#include <concepts>\\nstatic_assert(std::integral<int>); int main(){}')
 for cc in ('g++','clang++'):
@@ -54,7 +58,8 @@ for t in ('duckdb','sqlite'):
 assert results['duckdb']['result_sha256']==results['sqlite']['result_sha256']
 with socket.socket() as sock:
     assert sock.connect_ex(('192.0.2.1',443))==errno.ENETUNREACH
-print(json.dumps({'commands':tools,'uid':os.getuid(),'round':h['round'],'public_tests':p,'preview':results,'profile':cli('profile')}))
+print(json.dumps({'commands':tools,'uid':os.getuid(),'round':h['round'],'public_tests':p,
+                  'upstream_tests':537,'preview':results,'profile':cli('profile')}))
 """
 
 VERIFIER = """
@@ -111,7 +116,8 @@ def run_checks(runtime,images,private):
             time.sleep(.05)
         out={}
         for role,code,volumes in (("agent",AGENT,mounts),("verifier",VERIFIER,{})):
-            p=run(runtime,images/"toolchain",role,["python3","-c",code],volumes,timeout=180,fresh=role=="verifier")
+            image=images/("agent" if role=="agent" else "toolchain")
+            p=run(runtime,image,role,["python3","-c",code],volumes,timeout=180,fresh=role=="verifier")
             (private/f"{role}.stderr").write_bytes(p.stderr)
             if p.returncode:
                 raise RuntimeError(f"{role} preflight failed: "+p.stderr.decode(errors="replace")[-2000:])

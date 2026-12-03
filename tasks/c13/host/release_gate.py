@@ -93,8 +93,9 @@ def evidence(config):
     require(probes["agent"]["uid"]==1000 and probes["verifier"]=={"uid":1000,"direct_network":"ENETUNREACH","databases":[]}
             and probes["agent"]["preview"]["duckdb"]["result_sha256"]==probes["agent"]["preview"]["sqlite"]["result_sha256"],
             "OCI roles or rehearsal databases")
-    require(set(probes["agent"]["commands"])>={"gcc","g++","clang","cmake","ninja","python3"}
-            and probes["agent"]["public_tests"]["ok"],"native toolchain")
+    require(set(probes["agent"]["commands"])>={"gcc","g++","clang","cmake","ninja","python3","rg"}
+            and probes["agent"]["public_tests"]["ok"] and probes["agent"]["upstream_tests"]==537,
+            "participant toolchain and complete upstream test suite")
     references=probes["references"]
     require(len(references["stages"])==5 and all(s["callbacks"] and s["dialects"]==32 and s["rules"]==15
             for s in references["stages"]) and [s["public_smoke_checks"] for s in references["stages"]]==[3,9,10,11,11],

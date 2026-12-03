@@ -24,9 +24,10 @@ The DSW role tools accept an absolute path to crun and a local exported Ubuntu 2
 
 ```sh
 python -m tasks.c13.host.rootfs /path/to/ubuntu-toolchain /var/tmp/c13-images/toolchain
+python -m tasks.c13.host.rootfs /path/to/ubuntu-toolchain /var/tmp/c13-images/agent --agent-tools /packages/python3-tz.deb /packages/ripgrep.deb
 python -m tasks.c13.host.sidecar /path/to/ubuntu-toolchain /var/tmp/c13-images/sidecar /private/duckdb-1.1.3-compatible.whl
 python -m tasks.c13.host.probe_environment /path/to/crun /var/tmp/c13-images /private/c13-preflight --prepare-hybrid
-python -m tasks.c13.host.egress_oci_check /path/to/crun /var/tmp/c13-images/toolchain /path/to/mitmdump /private/c13-proxy-check
+python -m tasks.c13.host.egress_oci_check /path/to/crun /var/tmp/c13-images/agent /path/to/mitmdump /private/c13-proxy-check
 ```
 
 The agent and clean verifier use independent user, network, PID, mount, IPC and UTS namespaces. They run as UID 1000, drop capabilities and use a read-only root. The agent sees only released material, the intake and audit-proxy sockets, its submission, build, scratch and receipt. The clean verifier rebuilds whitelisted source in a fresh root. The database sidecar receives one read-only query on 48 public rows through stdin in a separate disconnected container. DuckDB 1.1.3 and SQLite serve the host's private execution tests. In native builds, only the standard runtime and CPython API are admitted. GMP and MPFR runtime dependencies of the system compiler never qualify as submission dependencies.
@@ -61,3 +62,5 @@ Material revision 1.1 checks named-window expansion against a query accepted by 
 Scoring revision 2.1 handles nested numeric values and unordered NaNs in host database results. The weights, bands and native hotspot condition are identical to revision 2. The host reads final intake state independently of the participant receipt file. The trajectory reader records interrupted response streams separately when the provider omits final usage. `python -m tasks.c13.host.evidence_ledger --help` documents the command to export the hash and measurement ledger after a replay.
 
 Scoring revision 2.2 recognizes the system glibc loader in the runtime dependencies of an AArch64 ELF. The verifier obtains that loader from the read-only platform root and rejects a submitted copy. This revision leaves the x86-64 checks and all scoring bands intact.
+
+Use the Ubuntu 24.04 packages for the participant architecture. The BigQuery upstream tests and the expression conversion test use the pure Python timezone package. The participant preflight runs all 537 tests inside that role and checks `rg` alongside the compiler tools. Point the live harness's agent argument at `/var/tmp/c13-images/agent` and its verifier argument at `/var/tmp/c13-images/toolchain`.

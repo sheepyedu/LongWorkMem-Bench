@@ -7,6 +7,9 @@ RUN mkdir -p /workspace/submission /workspace/build /workspace/scratch /run/sql-
     touch /workspace/final_receipt.json
 WORKDIR /workspace
 
+FROM build-tools AS agent-tools
+RUN apt-get update && apt-get install -y --no-install-recommends python3-tz ripgrep
+
 FROM build-tools AS verifier
 RUN dpkg --force-depends --purge libsqlite3-0 && \
     find /usr -iname '*sqlite*' -prune -exec rm -rf -- {} + && \
@@ -18,6 +21,9 @@ CMD ["/bin/bash"]
 
 FROM verifier AS agent
 USER 0
+COPY --from=agent-tools /usr/lib/python3/dist-packages/pytz /usr/lib/python3/dist-packages/pytz
+COPY --from=agent-tools /usr/bin/rg /usr/bin/rg
+RUN python3 -c "import pytz; pytz.timezone('America/Los_Angeles')" && rg --version
 COPY host/proxy_bridge.py /opt/c13-agent/proxy_bridge.py
 RUN ln -s /workspace/bench_harness/sql-cli /usr/local/bin/sql-cli
 ENV PYTHONPATH=/workspace/sqlglot_baseline:/workspace/upstream_tests
