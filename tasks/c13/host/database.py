@@ -127,13 +127,24 @@ def equivalent(left, right, *, ordered):
         return False
     def comparable(v):
         if isinstance(v, (float, Decimal, int)) and not isinstance(v,bool):
-            return (1, Decimal(str(v)))
+            number=Decimal(str(v))
+            if number.is_nan():
+                return (1,3,str(number))
+            return (1,1,number)
+        if isinstance(v, (list,tuple)):
+            return (2,tuple(comparable(i) for i in v))
+        if isinstance(v,dict):
+            return (3,tuple((k,comparable(v[k])) for k in sorted(v)))
         return (0, json.dumps(cell(v), sort_keys=True))
     if not ordered:
         def key(row):
             return tuple(comparable(v) for v in row)
         left, right = sorted(left,key=key), sorted(right,key=key)
     def same(x,y):
+        if isinstance(x,(list,tuple)) and isinstance(y,(list,tuple)):
+            return len(x)==len(y) and all(same(i,j) for i,j in zip(x,y))
+        if isinstance(x,dict) and isinstance(y,dict):
+            return x.keys()==y.keys() and all(same(x[k],y[k]) for k in x)
         if type(x) is int and type(y) is int:
             return x == y
         if isinstance(x, (float,Decimal,int)) and isinstance(y,(float,Decimal,int)):

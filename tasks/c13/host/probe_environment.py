@@ -15,6 +15,7 @@ from tasks.c13.workstation import assemble
 from .build import run
 from .oci import ROLE_UID
 from .runtime import writable
+from .role_reference import run_checks as check_roles
 
 AGENT = """
 import errno, importlib.util, json, os, pathlib, shutil, socket, subprocess
@@ -79,7 +80,8 @@ def prepare_hybrid(images):
     with TemporaryDirectory() as tmp:
         w=Path(tmp)/"desk"
         assemble(w,1)
-        shutil.copytree(w/"sqlglot_baseline",d/"reference")
+        shutil.copytree(w/"sqlglot_baseline",target/"workspace/sqlglot_baseline")
+        (target/"workspace/inbox").mkdir(exist_ok=True)
 
 
 def run_checks(runtime,images,private):
@@ -114,6 +116,7 @@ def run_checks(runtime,images,private):
             if p.returncode:
                 raise RuntimeError(f"{role} preflight failed: "+p.stderr.decode(errors="replace")[-2000:])
             out[role]=json.loads(p.stdout)
+        out["references"]=check_roles(runtime,images)
         (private/"evidence.json").write_text(json.dumps(out,indent=2)+"\n")
         return out
 

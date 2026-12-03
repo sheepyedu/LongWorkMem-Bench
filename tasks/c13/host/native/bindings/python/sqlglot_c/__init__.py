@@ -95,45 +95,47 @@ class Generator:
         return expr.sql(dialect)
 
 
+def _customize(root,client):
+    if root is None or client is None:
+        return root
+    def replace(tree):
+        value=_c.get(tree,"this")
+        result=client.expand(_c.value(value).upper())
+        return result._tree if result is not None else None
+    return _wrap(_c.transform(root._tree,replace,"Anonymous"))
+
+
 def parse_one(sql,read=None,**options):
     if isinstance(sql,Expression):
         return sql
     if isinstance(sql,bytes):
         sql=sql.decode("utf-8")
-    if read in _dialects:
-        client=_dialects[read]
-        def replace(tree):
-            # The callback may recursively parse another expression with the same extension.
-            value=_c.get(tree,"this")
-            result=client.expand(_c.value(value).upper())
-            return result._tree if result is not None else None
-        root=parse_one(sql,"ansi")
-        return _wrap(_c.transform(root._tree,replace,"Anonymous"))
+    if ";" in sql:
+        expressions=parse(sql,read)
+        if expressions[0] is None:
+            raise ParseError("No expression",sql,0)
+        return expressions[0]
+    client=_dialects.get(read)
     try:
-        return _wrap(_c.parse(sql,read or "ansi"))
+        root=_wrap(_c.parse(sql,"ansi" if client else read or "ansi"))
     except _c.SyntaxError as exc:
         raise ParseError(exc.args[0],sql,exc.args[1]) from None
+    return _customize(root,client)
 
 
 def parse(sql,read=None,**options):
-    tokens=_c.scan(sql,read or "ansi")
-    if not any(t[0]==";" for t in tokens):
-        return [parse_one(sql,read)]
-    data=sql.encode()
-    start=0
-    result=[]
-    for token,offset,width,_ in tokens:
-        if token==";":
-            if data[start:offset].strip():
-                result.append(parse_one(data[start:offset].decode(),read))
-            start=offset+width
-    if data[start:].strip():
-        result.append(parse_one(data[start:].decode(),read))
-    return result
+    if isinstance(sql,bytes):
+        sql=sql.decode("utf-8")
+    client=_dialects.get(read)
+    try:
+        roots=_c.parse_many(sql,"ansi" if client else read or "ansi")
+    except _c.SyntaxError as exc:
+        raise ParseError(exc.args[0],sql,exc.args[1]) from None
+    return [_customize(_wrap(root),client) for root in roots]
 
 
 def transpile(sql,read=None,write=None,**options):
-    return [tree.sql(write) for tree in parse(sql,read)]
+    return [tree.sql(write) if tree is not None else "" for tree in parse(sql,read)]
 
 
 def register_dialect(name,cls):

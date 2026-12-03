@@ -61,7 +61,13 @@ def test(root, stage, module=None, compat=False):
         for dialect,(_,sql,_) in baseline.EXTENSIONS.items():
             check("dialects", lambda: api.parse_one(sql,read=dialect).sql(dialect)==sql)
     if stage in ("R3","R4","R5"):
-        check("optimizer",lambda: "WINDOW w AS" not in api.optimize("SELECT SUM(1) OVER w WINDOW w AS ()").sql())
+        def expanded_window():
+            from sqlglot import exp
+            sql="SELECT SUM(v) OVER w FROM (SELECT 1 AS v) AS q WINDOW w AS (ORDER BY v)"
+            output=baseline.parse_one(api.optimize(sql).sql())
+            windows=list(output.find_all(exp.Window))
+            return len(windows)==1 and not windows[0].args.get("alias") and bool(windows[0].args.get("order"))
+        check("optimizer",expanded_window)
     if stage in ("R4","R5"):
         check("lineage",lambda: bool(api.lineage("k","SELECT id AS k FROM shipments",schema={"shipments":{"id":"INT"}})))
     if compat:

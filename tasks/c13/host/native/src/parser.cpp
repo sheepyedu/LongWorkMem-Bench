@@ -1,6 +1,7 @@
 #include "arena.hpp"
 #include <algorithm>
 #include <array>
+#include <iterator>
 #include <unordered_set>
 
 namespace warehouse {
@@ -610,7 +611,7 @@ class Parser {
         return x;
     }
 public:
-    Parser(std::string_view sql,Dialect d,Arena& arena):sql_(sql),dialect_(std::move(d)),tokens_(scan(sql_,dialect_)),a_(arena){
+    Parser(std::string_view sql,Dialect d,Arena& arena,std::vector<Token> tokens):sql_(sql),dialect_(std::move(d)),tokens_(std::move(tokens)),a_(arena){
         const size_t expected=std::min<size_t>(tokens_.size()*2+8,1<<18);
         a_.nodes.reserve(expected);
         a_.parents.reserve(expected);
@@ -624,17 +625,45 @@ public:
         return root;
     }
 };
-}
-
-Tree parse(std::string_view sql,std::string_view dialect) {
-    auto d=Dialect::get(dialect);
+Tree parse_tokens(std::string_view sql,const Dialect& d,std::vector<Token> tokens) {
     auto arena=std::make_shared<Arena>(d.name);
-    Parser p(sql,d,*arena);
+    Parser p(sql,d,*arena,std::move(tokens));
     arena->root=p.parse_one();
 #ifdef C13_COMPACT_AST
     return compact({arena,arena->root});
 #else
     return {arena,arena->root};
 #endif
+}
+}
+
+Tree parse(std::string_view sql,std::string_view dialect) {
+    auto d=Dialect::get(dialect);
+    return parse_tokens(sql,d,scan(sql,d));
+}
+
+std::vector<Tree> parse_statements(std::string_view sql,std::string_view dialect) {
+    auto d=Dialect::get(dialect);
+    auto tokens=scan(sql,d);
+    std::vector<Tree> result;
+    auto append=[&](std::vector<Token> batch) {
+        if(std::none_of(batch.begin(),batch.end(),[](Token t){return t.kind!=Kind::comment;}))
+            result.push_back({nullptr,missing});
+        else
+            result.push_back(parse_tokens(sql,d,std::move(batch)));
+    };
+    if(sql.find(';')==sql.npos) {
+        append(std::move(tokens));
+        return result;
+    }
+    auto first=tokens.begin();
+    for(auto it=first;it!=tokens.end();++it) {
+        if(it->kind==Kind::punctuation && sql[it->start]==';') {
+            append(std::vector<Token>(first,it));
+            first=std::next(it);
+        }
+    }
+    if(first!=tokens.end() || result.empty())append(std::vector<Token>(first,tokens.end()));
+    return result;
 }
 }

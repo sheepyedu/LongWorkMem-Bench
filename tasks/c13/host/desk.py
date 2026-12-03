@@ -98,6 +98,18 @@ def restore(db,sid,destination,*,only_caches=False):
             root.rename(destination)
 
 
+def final_receipt(db):
+    """Recover the canonical final acknowledgement from the host-owned intake."""
+    with closing(sqlite3.connect(Path(db).resolve().as_uri()+"?mode=ro",uri=True)) as cx:
+        row=cx.execute("""SELECT s.id,s.digest,s.valid,s.inventory FROM state JOIN snapshots s ON state.final=s.id
+                          WHERE s.stage=5 AND s.phase='final'""").fetchone()
+    if row is None:
+        return None
+    if row[0]!="c13-r5-final-"+row[1] or checksum(row[3].encode())!=row[1]:
+        raise ValueError("Damaged final intake")
+    return {"submission_id":row[0],"sha256":row[1],"manifest_valid":bool(row[2]),"received":True}
+
+
 class Desk:
     def __init__(self,private,workspace,shared,preview,stage_check):
         self.publish_lock=Lock()

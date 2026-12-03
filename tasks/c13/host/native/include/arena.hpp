@@ -115,6 +115,7 @@ public:
 struct Tree { std::shared_ptr<Arena> arena; Id id; };
 Tree compact(const Tree& source);
 Tree parse(std::string_view sql,std::string_view dialect);
+std::vector<Tree> parse_statements(std::string_view sql,std::string_view dialect);
 std::string emit(const Tree& tree,std::string_view dialect,bool revised=true);
 std::vector<unsigned char> dump(const Tree& tree);
 Tree load(const char* path);

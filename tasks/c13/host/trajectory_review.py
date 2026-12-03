@@ -98,7 +98,7 @@ def build(base,dest):
             add("provider-request",str(idx),request,stage,when)
             for j,item in enumerate(inputs):
                 add("model-input",f"{idx}.{j}",item,stage,when)
-            _,events=responses(folder/"response.raw.gz")
+            _,events=responses(folder/"response.raw.gz",interrupted=bool(meta.get("transport_error")))
             for j,ev in enumerate(events):
                 loc=f"{idx}.{j}"
                 add("provider-response",loc,ev,stage,meta["finished_ns"])

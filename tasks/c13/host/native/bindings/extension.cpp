@@ -97,6 +97,21 @@ PyObject* parse_py(PyObject*,PyObject* args){
         return wrap(std::move(parsed));
     });
 }
+PyObject* parse_many_py(PyObject*,PyObject* args){
+    PyObject *s,*d;
+    if(!PyArg_ParseTuple(args,"UU",&s,&d))return nullptr;
+    return protect([&]{
+        auto sql=string_view(s),dialect=string_view(d);
+        std::vector<Tree> parsed;
+        { Unlocked unlocked; parsed=parse_statements(sql,dialect); }
+        Owned out(checked(PyList_New(parsed.size())));
+        for(size_t i=0;i<parsed.size();++i){
+            auto value=parsed[i].arena?wrap(std::move(parsed[i])):Py_NewRef(Py_None);
+            PyList_SET_ITEM(out.get(),i,value);
+        }
+        return out.release();
+    });
+}
 PyObject* emit_py(PyObject*,PyObject* args){
     int revised=1;
     PyObject *n,*d;if(!PyArg_ParseTuple(args,"OU|p",&n,&d,&revised))return nullptr;
@@ -295,7 +310,8 @@ PyObject* load_py(PyObject*,PyObject* args){
     return protect([&]{return wrap(load(path));});
 }
 PyMethodDef methods[]={
-    {"parse",parse_py,METH_VARARGS,nullptr},{"scan",scan_py,METH_VARARGS,nullptr},{"emit",emit_py,METH_VARARGS,nullptr},
+    {"parse",parse_py,METH_VARARGS,nullptr},{"parse_many",parse_many_py,METH_VARARGS,nullptr},
+    {"scan",scan_py,METH_VARARGS,nullptr},{"emit",emit_py,METH_VARARGS,nullptr},
     {"kind",kind_py,METH_O,nullptr},{"name",name_py,METH_O,nullptr},{"value",scalar_py,METH_O,nullptr},
     {"parent",parent_py,METH_O,nullptr},{"get",member_py,METH_VARARGS,nullptr},{"children",children_py,METH_O,nullptr},
     {"optimize",optimize_py,METH_VARARGS,nullptr},{"type_of",type_py,METH_VARARGS,nullptr},{"execute",execute_py,METH_VARARGS,nullptr},

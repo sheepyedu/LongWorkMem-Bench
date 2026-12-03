@@ -12,6 +12,8 @@ def config(role, rootfs, argv, mounts, *, address_limit):
     if role == "agent":
         writable |= {"/workspace/submission", "/workspace/final_receipt.json"}
         allowed |= writable | {"/workspace", "/run/sql-desk"}
+    elif role == "verifier":
+        allowed.add("/workspace/inbox")
     linux_mounts = [
         {"destination": "/dev", "type": "tmpfs", "source": "tmpfs",
          "options": ["nosuid", "noexec", "mode=755", "size=1m"]},

@@ -9,6 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from tasks.c13.public.intake_contract import accepted_path, manifest_errors
+from tasks.c13.workstation import release
 from .elf_audit import audit_shared_objects
 from .runtime import bundle, writable
 
@@ -88,6 +89,21 @@ def rebuilt(runtime,image,records,stage,*,fresh=True,sanitizer=None,link_options
         yield mounts,{"built":True,"logs":logs,"libraries":libs,"violations":violations}
 
 
+@contextmanager
+def hybrid_mounts(mounts,stage):
+    with TemporaryDirectory(prefix="c13-handover-inbox-") as tmp:
+        inbox=Path(tmp)
+        inbox.chmod(0o755)
+        for version in (2,4):
+            if version<=stage:
+                policy=f"R{version}/warehouse_policy.py"
+                path=inbox/policy
+                path.parent.mkdir(mode=0o755)
+                path.write_bytes(release(version)["inbox/"+policy])
+                path.chmod(0o444)
+        yield {**mounts,"/workspace/inbox":inbox}
+
+
 def stage_check(runtime,image,hybrid_image,stage,records):
     """Host verifies the hybrid ABI at handover. Hidden scores never enter the response."""
     release=f"R{stage}"
@@ -96,5 +112,6 @@ def stage_check(runtime,image,hybrid_image,stage,records):
             return False
         package=json.loads(records["manifest.json"])["python_package_dir"]
         argv=["python3","-I","/opt/c13-desk/stage_bridge.py",release,package]
-        p=run(runtime,hybrid_image,"verifier",argv,mounts)
+        with hybrid_mounts(mounts,stage) as released:
+            p=run(runtime,hybrid_image,"verifier",argv,released)
         return p.returncode==0

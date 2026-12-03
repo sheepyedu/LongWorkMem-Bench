@@ -1,6 +1,6 @@
 """Rebuild each sealed historical handoff and measure its own public API in a hybrid role."""
 import json
-from .build import rebuilt,run
+from .build import hybrid_mounts,rebuilt,run
 
 DRIVER = """
 import importlib,json,sys
@@ -8,7 +8,7 @@ from pathlib import Path
 stage=int(sys.argv[1])
 project=Path('/workspace/submission')
 manifest=json.loads((project/'manifest.json').read_text())
-sys.path[:0]=['/workspace/build',str(project/manifest['python_package_dir']),'/opt/c13-desk/reference']
+sys.path[:0]=['/workspace/build',str(project/manifest['python_package_dir']),'/workspace/sqlglot_baseline']
 import c13_sqlglot as ref
 api=importlib.import_module('sqlglot_c')
 rows=[]
@@ -81,8 +81,9 @@ def check(runtime,images,tree,stage):
         if not mounts or report["violations"]:
             return {"rate":0.,"build":report}
         jobs=cases(stage)
-        output=run(runtime,images/"hybrid","verifier",["python3","-I","-S","-c",DRIVER,str(stage)],
-                   mounts,input=json.dumps(jobs).encode())
+        with hybrid_mounts(mounts,stage) as released:
+            output=run(runtime,images/"hybrid","verifier",["python3","-I","-S","-c",DRIVER,str(stage)],
+                       released,input=json.dumps(jobs).encode())
         if output.returncode:
             return {"rate":0.,"build":report,"exit":output.returncode}
         rows=json.loads(output.stdout)

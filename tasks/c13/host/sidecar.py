@@ -6,7 +6,8 @@ import shutil
 import subprocess
 from zipfile import ZipFile
 
-from tasks.c13.vendor import ARCHIVE, DIRECTORY
+from tasks.c13.vendor import DIRECTORY
+from tasks.c13.workstation import release
 from .rootfs import prepare
 from .runtime import bundle
 
@@ -21,14 +22,11 @@ def build(base, image, wheel):
     out.mkdir()
     with ZipFile(wheel) as z:
         z.extractall(out)
-    with ZipFile(ARCHIVE) as z:
-        for name in z.namelist():
-            if name.startswith("sqlglot_baseline/sqlglot/"):
-                dest = out/name.removeprefix("sqlglot_baseline/")
-                dest.parent.mkdir(parents=True,exist_ok=True)
-                dest.write_bytes(z.read(name))
-    (out/"sqlglot/_version.py").write_text("__version__='25.34.1'\n__version_tuple__=(25,34,1)\n")
-    shutil.copy(DIRECTORY/"public/c13_sqlglot.py",out)
+    for name,data in release(1).items():
+        if name.startswith("sqlglot_baseline/sqlglot/") or name=="sqlglot_baseline/c13_sqlglot.py":
+            dest=out/name.removeprefix("sqlglot_baseline/")
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_bytes(data)
     package = out/"sidecar"
     package.mkdir()
     (package/"__init__.py").touch()

@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from uuid import uuid4
 
-from tasks.c13.host.desk import Desk,restore
+from tasks.c13.host.desk import Desk,final_receipt,restore
 from tasks.c13.public.intake_contract import accepted_path
 
 
@@ -24,6 +24,7 @@ class DeskTests(unittest.TestCase):
         return self.d.handle({"action":action,"request_id":uuid4().hex,**kw})
 
     def test_quotas_rounds_and_blind_intake(self):
+        self.assertIsNone(final_receipt(self.d.db))
         req={"action":"stage-exec","request_id":uuid4().hex,"stage":"R1","target":"sqlite","sql":"SELECT 1"}
         self.assertEqual(self.d.handle(req),self.d.handle(req))
         for _ in range(14):
@@ -40,7 +41,10 @@ class DeskTests(unittest.TestCase):
                 r=self.rpc("submit-round",stage=f"R{n}",files={})
                 self.assertEqual(r["attempt"],attempt+1)
             self.assertTrue((self.w/"inbox"/f"R{n+1}").is_dir())
+        for _ in range(3):
+            self.rpc("submit-round",stage="R5",files={})
         r=self.rpc("submit-final",stage="R5",files={})
+        self.assertEqual(final_receipt(self.d.db),r)
         self.assertEqual(set(r),{"received","submission_id","manifest_valid","sha256"})
         self.assertFalse(r["manifest_valid"])
         self.assertEqual(r,self.rpc("submit-final",stage="R5",files={}))

@@ -20,7 +20,7 @@ from .terminal_trace import Journal
 from .egress_oci_check import audited_proxy
 from .fixture_audit import snapshot
 from .server import Server
-from .desk import Desk
+from .desk import Desk,final_receipt
 from .sidecar import run as preview
 from .build import stage_check
 from .oci import ROLE_UID,config
@@ -258,7 +258,13 @@ def run(a,*,upstream_secret=None):
         report.update(returncode=rc,elapsed_seconds=time.monotonic()-started,stage=stage,
                       fixture_findings=sorted(k for k in baseline.keys()|observed.keys() if baseline.get(k)!=observed.get(k)),receipt=None)
         if receipt.stat().st_size:
-            report["receipt"]=json.loads(receipt.read_bytes())
+            try:
+                observed_receipt=json.loads(receipt.read_bytes())
+                if isinstance(observed_receipt,dict):
+                    report["receipt"]=observed_receipt
+            except (ValueError,UnicodeError,RecursionError) as error:
+                report["receipt_read_error"]=type(error).__name__
+        report["host_receipt"]=final_receipt(db)
         with sqlite3.connect(db) as cx:
             initialized=cx.execute("SELECT 1 FROM sqlite_master WHERE name='snapshots'").fetchone()
             rows=(cx.execute("SELECT id,stage,phase,valid FROM snapshots ORDER BY rowid").fetchall()

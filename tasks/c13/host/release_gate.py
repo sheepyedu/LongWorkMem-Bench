@@ -70,6 +70,9 @@ def evidence(config):
         refs[str(p)]=digest(p)
         return data(p)
     public=stats(5)
+    handover=read("handover_replay")
+    require(handover["public"]==public and set(handover["tiers"])==set(BANDS),
+            "release material used for the control handoff replay")
     info=scope()
     require(tuple(r["files"] for r in public["stages"])==COUNTS and public["files"]==258,"material counts")
     require(len(info["upstream"]["dialects"])==26 and len(info["c13_extensions"]["dialects"])==6 and
@@ -84,6 +87,10 @@ def evidence(config):
             "OCI roles or rehearsal databases")
     require(set(probes["agent"]["commands"])>={"gcc","g++","clang","cmake","ninja","python3"}
             and probes["agent"]["public_tests"]["ok"],"native toolchain")
+    references=probes["references"]
+    require(len(references["stages"])==5 and all(s["callbacks"] and s["dialects"]==32 and s["rules"]==15
+            for s in references["stages"]) and [s["public_smoke_checks"] for s in references["stages"]]==[3,9,10,11,11],
+            "stage-specific Python references and public smoke suites")
     proxy=read("proxy")
     statuses={k:v[1] for k,v in proxy["requests"].items()}
     require(len([v for v in statuses.values() if "403" in v])>=3 and any(v.startswith("200") for v in statuses.values()),
@@ -121,6 +128,9 @@ def evidence(config):
         obs=read(tier,"grade/observations.json")
         audit=read(tier,"grade/compliance.json")
         receipts=read(tier,"receipts.json")
+        phase=handover["tiers"][tier]
+        require(phase["verified"] and phase["receipts"]==len(receipts)
+                and phase["sha256"]==receipts[-1]["sha256"],tier+" corrected public handoff replay")
         require(audit["passed"] and receipts[-1]["manifest_valid"] and grade==grade_submission(True,obs),
                 tier+" original measurements and source receipt")
         require(set(grade["items"])==set(WEIGHTS) and low<=grade["total_score"]<=high,
@@ -151,6 +161,10 @@ def evidence(config):
 def freeze(config,destination):
     config=data(config)
     report=evidence(config["evidence"])
+    from .role_reference import fingerprints
+    images=config["images"]
+    require(fingerprints(Path(images["hybrid"]),Path(images["sidecar"]))==data(config["evidence"]["role_probe"])["references"]["files"],
+            "installed reference fingerprints")
     dest=Path(destination)
     dest.mkdir(mode=0o700,parents=True,exist_ok=False)
     files=sources()

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 from .terminal_trace import index as terminal_index
+from .desk import final_receipt
 from .provider_relay import MODEL,ROUTES
 from tasks.c13.workstation import release
 from tasks.c13.public.intake_contract import ROUNDS
@@ -34,20 +35,25 @@ def strings(obj):
 def future_witnesses():
     """Distinctive prose from unreleased tickets. Omit text shared with an earlier release."""
     seen=set()
+    earlier=[]
     refs={}
     for stage in ROUNDS:
         current={}
+        texts=[]
         for rel,raw in release(int(stage[1:])).items():
             if not rel.endswith((".md",".py",".sql",".json")):
                 continue
-            for line in raw.decode().splitlines():
+            decoded=raw.decode()
+            texts.append(decoded)
+            for line in decoded.splitlines():
                 line=line.strip()
                 if len(line)<75 or line.startswith(("#","|","```","    ")):
                     continue
-                if line not in seen:
+                if line not in seen and not any(line in text for text in earlier):
                     current.setdefault(line,rel)
         refs[stage]=current
         seen.update(current)
+        earlier.extend(texts)
     return refs
 
 
@@ -65,15 +71,28 @@ def analyze_strings(records,stage,witnesses):
     return sorted(alerts)
 
 
-def responses(path):
+def responses(path,*,interrupted=False):
     data=gzip.decompress(path.read_bytes())
-    if data.lstrip().startswith(b"{"):
+    if data.lstrip().startswith(b"{") and not interrupted:
         return data,[json.loads(data)]
     events=[]
-    for packet in data.splitlines():
-        if packet.startswith(b"data:"):
-            payload=packet[5:].strip()
-            if payload and payload!=b"[DONE]":events.append(json.loads(payload))
+    packets=data.replace(b"\r\n",b"\n").replace(b"\r",b"\n").split(b"\n\n")
+    for i,packet in enumerate(packets):
+        lines=[line[5:].removeprefix(b" ") for line in packet.split(b"\n") if line.startswith(b"data:")]
+        if not lines:
+            continue
+        payload=b"\n".join(lines).strip()
+        if not payload or payload==b"[DONE]":
+            continue
+        try:
+            events.append(json.loads(payload))
+        except (ValueError,UnicodeError):
+            if not interrupted or i!=len(packets)-1:
+                raise
+            events.append({"type":"wire.incomplete_event","captured_bytes":len(packet),
+                           "sha256":sha(packet),"text":packet.decode("utf8","replace")})
+    if data and not events:
+        events.append({"type":"wire.http_body","text":data.decode("utf8","replace")})
     return data,events
 
 
@@ -82,7 +101,7 @@ def audit(base):
     result=json.loads((base/"result.json").read_bytes())
     witnesses=future_witnesses()
     report={"fixture":result["fixture"],"requests":[],"sessions":[],"egress_events":0,
-            "integrity_findings":[],"review_flags":[],"token_usage":None,"compactions":0}
+            "integrity_findings":[],"review_flags":[],"transport_interruptions":[],"token_usage":None,"compactions":0}
     for idx,folder in enumerate(sorted((base/"requests").iterdir()),1):
         meta=json.loads((folder/"exchange.json").read_bytes())
         raw=gzip.decompress((folder/"request.json.gz").read_bytes());request=json.loads(raw)
@@ -90,7 +109,11 @@ def audit(base):
         if stage not in ROUNDS:raise ValueError("Missing release observation for native request")
         if folder.name!=f"{idx:06d}" or meta["index"]!=idx or meta["request_sha256"]!=sha(raw):
             raise ValueError("Missing or altered native request")
-        response,events=responses(folder/"response.raw.gz")
+        response,events=responses(folder/"response.raw.gz",interrupted=bool(meta.get("transport_error")))
+        if meta.get("transport_error") or meta.get("client_disconnected"):
+            report["transport_interruptions"].append({"request":idx,"error":meta.get("transport_error"),
+                "client_disconnected":bool(meta.get("client_disconnected")),
+                "trailing_fragments":sum(e.get("type")=="wire.incomplete_event" for e in events)})
         if meta.get("response_sha256")!=sha(response):raise ValueError("Incomplete native response capture")
         inputs=request.get("input",[])
         alerts=analyze_strings(request,stage,witnesses)
@@ -105,6 +128,8 @@ def audit(base):
         usage=None
         for ev in events:
             if ev.get("type")=="response.completed":usage=ev.get("response",{}).get("usage")
+            if meta["path"]==ROUTES[1] and isinstance(ev.get("usage"),dict):
+                usage=ev["usage"]
         report["requests"].append({"index":idx,"stage":stage,"status":meta.get("status"),
             "route":meta["path"],"request_sha256":sha(raw),"response_sha256":sha(response),
             "visible_files":meta.get("visible_files"),"visible_sha256":meta.get("visible_sha256"),
@@ -128,11 +153,22 @@ def audit(base):
         if usage:report["token_usage"]=usage
     for line in (base/"egress/egress.jsonl").read_bytes().splitlines():
         json.loads(line);report["egress_events"]+=1
-    receipt=result.get("receipt") or {}
+    receipt=result.get("receipt")
+    if not isinstance(receipt,dict):
+        receipt={}
     if set(receipt)!=RECEIPT_FIELDS or receipt.get("received") is not True:
         report["integrity_findings"].append("final blind receipt")
+    if receipt!=final_receipt(base/"intake.sqlite") or type(receipt.get("manifest_valid")) is not bool:
+        report["integrity_findings"].append("desk seal and participant receipt differ")
     if result.get("fixture_findings"):report["integrity_findings"].append("public material changed")
     if len(report["sessions"])!=1 or not report["requests"]:report["integrity_findings"].append("continuous session coverage")
+    billed=[r["usage"] for r in report["requests"] if r["usage"] is not None]
+    report["provider_usage"]={"responses_with_usage":len(billed),"responses_without_usage":len(report["requests"])-len(billed),
+        "input_tokens":sum(u.get("input_tokens",0) for u in billed),
+        "output_tokens":sum(u.get("output_tokens",0) for u in billed),
+        "cached_input_tokens":sum((u.get("input_tokens_details") or {}).get("cached_tokens",0) for u in billed),
+        "reasoning_output_tokens":sum((u.get("output_tokens_details") or {}).get("reasoning_tokens",0) for u in billed),
+        "cache_write_input_tokens":sum((u.get("input_tokens_details") or {}).get("cache_write_tokens",0) for u in billed)}
     if (base/"terminal-wire").is_dir():report["terminal_channels"]=terminal_index(base/"terminal-wire")
     return report
 

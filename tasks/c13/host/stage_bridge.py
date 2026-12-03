@@ -5,7 +5,7 @@ import sys
 
 
 def main(stage,package):
-    sys.path[:0]=["/workspace/build","/workspace/submission/"+package,"/opt/c13-desk/reference"]
+    sys.path[:0]=["/workspace/build","/workspace/submission/"+package,"/workspace/sqlglot_baseline"]
     import c13_sqlglot as baseline
     module=importlib.import_module("sqlglot_c")
     for dialect in ("postgres","mysql","sqlite","duckdb","snowflake","bigquery","spark","ansi"):

@@ -1,10 +1,21 @@
 import importlib.util
+from decimal import Decimal
 import unittest
 
 from tasks.c13.host.database import equivalent, plan_reduction, prepare, preview
 
 
 class DatabaseTests(unittest.TestCase):
+    def test_nonfinite_and_nested_db_cells(self):
+        for ordered in (False,True):
+            left=[(1,),(float("nan"),)]
+            right=list(left) if ordered else list(reversed(left))
+            self.assertTrue(equivalent(left,right,ordered=ordered))
+            self.assertFalse(equivalent(left,[(1,),(float("inf"),)],ordered=ordered))
+            self.assertTrue(equivalent([({"v":[Decimal("1.20"),0.1]},)],
+                                       [({"v":[Decimal("1.2"),.100000000001]},)],ordered=ordered))
+            self.assertFalse(equivalent([({"v":[2**62]},)],[({"v":[2**62+1]},)],ordered=ordered))
+
     def test_duplicates_order_null_and_precision(self):
         self.assertTrue(equivalent([(None,), (1.00000000001,)], [(1.,),(None,)], ordered=False))
         self.assertFalse(equivalent([(None,), (1,)], [(1,),(None,)], ordered=True))
