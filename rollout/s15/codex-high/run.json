@@ -1,0 +1,1 @@
+{"context_window":180000,"endpoint":"https://cn.affordablerouter.com/v1","family":"codex","fixture":false,"freeze":"4ff4254af0a9008219683829c9c34dbabcff0a9621062d471a97ecb580ffbaed","model":"gpt-6.1-terra","native_compact_target":158000,"native_version":"codex-cli 0.134.0","protocol":"Responses","reasoning":"high","requested_windows":60,"started":"2026-12-03T17:09:29.445+00:00"}

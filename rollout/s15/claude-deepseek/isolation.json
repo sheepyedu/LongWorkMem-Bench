@@ -1,0 +1,1 @@
+{"mode":"Docker run as an unprivileged user with no network and a private filesystem","network_interfaces":["lo"],"only_capabilities":["tool socket","model socket"],"verified":true}
