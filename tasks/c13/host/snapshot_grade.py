@@ -10,7 +10,7 @@ from tasks.c13.public.intake_contract import inventory
 from .build import rebuilt
 from .candidate import open_candidate
 from .compliance import audit_compliance_or_zero
-from .desk import restore
+from .desk import final_receipt,restore
 from .fingerprint_corpus import load as load_corpus
 from .fuzz_transport import CandidateLoadError
 from .oracle import activate
@@ -44,6 +44,9 @@ def stage_rates(runtime,images,db,out,*,native_frontend):
 
 
 def grade(*,runtime,images,desk,submission_id,environment,corpus,reference,out,vm_tools,kernel):
+    receipt=final_receipt(desk)
+    if not receipt or receipt["submission_id"]!=submission_id:
+        raise ValueError("The requested snapshot is not the acknowledged final delivery")
     out.mkdir(mode=0o700,parents=True,exist_ok=False)
     api=activate(reference)
     from .functional import functional
@@ -93,6 +96,8 @@ def grade(*,runtime,images,desk,submission_id,environment,corpus,reference,out,v
                 cpu=call("cpu",{"libraries":libs,"statements":["SELECT COALESCE(4,1)+2 AS x",
                     "SELECT b.id,b.depot FROM shipments b INNER JOIN shipments t ON b.id=t.id WHERE b.depot>2",
                     large_query(180,5)]})
+                if cpu is None:
+                    build["violations"].append({"kind":"native_workload_unavailable"})
         except CandidateLoadError:
             build["violations"].append({"kind":"cannot_import_submitted_native_entry"})
         except (ValueError,TimeoutError,ChildProcessError) as error:

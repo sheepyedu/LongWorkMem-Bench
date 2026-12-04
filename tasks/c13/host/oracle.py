@@ -29,6 +29,11 @@ def cache_inputs():
             for c in specs]
 
 
+def archive_jobs():
+    return [{"op":"archive","name":name,"file":name,"dialect":read,"sql":sql}
+            for name,read,sql in cache_inputs()]
+
+
 def canonical_caches(ref):
     caches={}
     for name,read,sql in cache_inputs():

@@ -1,6 +1,10 @@
 import math
+import sys
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
+from tasks.c13.host.query_worker import evaluate
 from tasks.c13.host.scoring import WEIGHTS, band_score, correctness_gate, grade_submission
 
 
@@ -33,3 +37,24 @@ class ScoringTests(unittest.TestCase):
                 grade_submission(True, perfect()|{key:value})
         self.assertEqual(grade_submission(True, perfect()|{"A4":(.99,1)})["items"]["A4"], 0)
         self.assertEqual(grade_submission(True, perfect()|{"D2":(0,False)})["items"]["D2"], 0)
+
+    def test_partial_native_workload_keeps_admission_and_limits_cpu_credit(self):
+        calls=[]
+        def parse(sql,read):
+            calls.append(sql)
+            if sql=="unsupported":
+                raise NotImplementedError()
+            return SimpleNamespace(sql=lambda dialect:sql)
+        def measure(sampler,libraries,workload,details):
+            workload()
+            return 180,200,0
+        with patch.dict(sys.modules,{"cpu_profile":SimpleNamespace(measure=measure)}):
+            api=SimpleNamespace(parse_one=parse)
+            case={"statements":["SELECT 1","unsupported"],"libraries":[]}
+            with patch("tasks.c13.host.query_worker.time.process_time",side_effect=[0.,0.,2.]):
+                result=evaluate(api,"cpu",case)
+            self.assertEqual(calls,["SELECT 1","unsupported","SELECT 1"])
+            self.assertIsNone(evaluate(api,"cpu",case|{"statements":["unsupported"]}))
+        values=perfect()|{"B6":result["hits"]/result["samples"],"B6_coverage":result["workload_coverage"]}
+        self.assertGreater(grade_submission(True,values)["items"]["B6"],0.)
+        self.assertLess(grade_submission(True,values)["items"]["B6"],1.)

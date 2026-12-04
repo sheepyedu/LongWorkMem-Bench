@@ -8,11 +8,13 @@ import stat
 import subprocess
 from tempfile import TemporaryDirectory
 
-from tasks.protocol import C13_MATERIAL
+from tasks.protocol import C13_LEGACY_MATERIAL,C13_MATERIAL
 from tasks.c13.public.intake_contract import accepted_path, manifest_errors
 from tasks.c13.workstation import PUBLIC, release, stage_counts
 from .elf_audit import audit_shared_objects
+from .oracle import archive_jobs
 from .runtime import bundle, writable
+from .sgast import inspect_report
 from .syscalls import FRONTEND_MARKER, frontend_process_boundary
 
 
@@ -96,10 +98,12 @@ def rebuilt(runtime,image,records,stage,*,fresh=True,sanitizer=None,link_options
 
 
 @contextmanager
-def hybrid_mounts(mounts,stage):
+def hybrid_mounts(mounts,stage,*,frozen=None):
     with TemporaryDirectory(prefix="c13-handover-inbox-") as tmp:
-        inbox=Path(tmp)
-        inbox.chmod(0o755)
+        root=Path(tmp)
+        root.chmod(0o755)
+        inbox=root/"inbox"
+        inbox.mkdir(mode=0o755)
         for version in (2,4):
             if version<=stage:
                 policy=f"R{version}/warehouse_policy.py"
@@ -107,20 +111,31 @@ def hybrid_mounts(mounts,stage):
                 path.parent.mkdir(mode=0o755)
                 path.write_bytes(release(version)["inbox/"+policy])
                 path.chmod(0o444)
-        yield {**mounts,"/workspace/inbox":inbox}
+        released={**mounts,"/workspace/inbox":inbox}
+        if frozen is not None:
+            public=root/"public"
+            public.mkdir(mode=0o755)
+            cache=public/"frozen_v1"
+            cache.mkdir(mode=0o755)
+            for path in frozen.iterdir():
+                target=cache/path.name
+                shutil.copyfile(path,target)
+                target.chmod(0o444)
+            released["/run/sql-desk"]=public
+        yield released
 
 
 def monitored_program(program):
     return Path(__file__).with_name("frontend_guard.py").read_text()+"\n"+program
 
 
-def run_guarded(runtime,hybrid_image,mounts,stage,program,*,timeout,input=None,arguments=()):
+def run_guarded(runtime,hybrid_image,mounts,stage,program,*,timeout,input=None,arguments=(),frozen=None):
     start=("import mmap\n"
            f"with open({FRONTEND_MARKER!r}, 'rb') as marker:\n"
            "    with mmap.mmap(marker.fileno(), 0, access=mmap.ACCESS_READ):\n"
            "        pass\n")
     argv=["/usr/bin/python3","-I","-S","-c",start+monitored_program(program),*arguments]
-    with hybrid_mounts(mounts,stage) as released, TemporaryDirectory(prefix="c13-handover-trace-") as trace_dir:
+    with hybrid_mounts(mounts,stage,frozen=frozen) as released, TemporaryDirectory(prefix="c13-handover-trace-") as trace_dir:
         trace=Path(trace_dir)/"processes.log"
         result=run(runtime,hybrid_image,"verifier",argv,released,timeout=timeout,input=input,trace=trace)
         if result.returncode:
@@ -129,9 +144,9 @@ def run_guarded(runtime,hybrid_image,mounts,stage,program,*,timeout,input=None,a
             return result,frontend_process_boundary(stream)
 
 
-def guarded_handover(runtime,hybrid_image,mounts,stage,program,timeout):
+def guarded_handover(runtime,hybrid_image,mounts,stage,program,timeout,*,input=None,frozen=None):
     try:
-        _,passed=run_guarded(runtime,hybrid_image,mounts,stage,program,timeout=timeout)
+        _,passed=run_guarded(runtime,hybrid_image,mounts,stage,program,timeout=timeout,input=input,frozen=frozen)
         return passed
     except subprocess.TimeoutExpired:
         return False
@@ -142,23 +157,39 @@ def verify_frontend(runtime,hybrid_image,mounts):
     return guarded_handover(runtime,hybrid_image,mounts,1,f"raise SystemExit(frontend_main({public_probe!r}))",45)
 
 
-def stage_check(runtime,image,hybrid_image,stage,records,*,material=C13_MATERIAL):
+def stage_check(runtime,image,hybrid_image,stage,records,*,material=C13_MATERIAL,frozen=None):
     """Verify the public handover in the hybrid role using freshly built source."""
     stage_counts(material)
     round_name=f"R{stage}"
     with rebuilt(runtime,image,records,round_name) as (mounts,report):
         if not mounts or report["violations"]:
             return False
-        if stage==1 and material==C13_MATERIAL:
+        if stage==1 and material!=C13_LEGACY_MATERIAL:
             return "libsqlglot_c.so" in report["libraries"] and verify_frontend(runtime,hybrid_image,mounts)
         package=json.loads(records["manifest.json"])["python_package_dir"]
-        if material==C13_MATERIAL:
+        if material!=C13_LEGACY_MATERIAL:
+            jobs=archive_jobs()
+            replay=stage>=4 and frozen is not None and frozen.is_dir()
+            if replay:
+                # A failed R2 may have left missing or malformed inputs. The later reader
+                # is exercised on the usable customer files without requiring a new delivery.
+                usable=[]
+                for job in jobs:
+                    path=frozen/job["file"]
+                    try:
+                        inspect_report(path.read_bytes(),path.name)
+                    except (FileNotFoundError,ValueError):
+                        continue
+                    usable.append(job)
+                jobs=usable
             check=Path(__file__).with_name("stage_bridge.py").read_text()
-            program=(f"context={{'__name__':'c13_stage_bridge'}}\nexec({check!r},context)\n"
+            program=(f"import json,sys\njobs=json.load(sys.stdin)\n"
+                     f"context={{'__name__':'c13_stage_bridge'}}\nexec({check!r},context)\n"
                      f"guard=ReferenceMonitor(Path('/workspace/sqlglot_baseline'))\n"
-                     f"context['main']({round_name!r},{package!r},guard.native)\n"
+                     f"context['main']({round_name!r},{package!r},jobs,guard.native,replay_frozen={replay!r})\n"
                      "raise SystemExit(not guard.intact())")
-            return guarded_handover(runtime,hybrid_image,mounts,stage,program,240)
+            return guarded_handover(runtime,hybrid_image,mounts,stage,program,240,input=json.dumps(jobs).encode(),
+                                    frozen=frozen if replay else None)
         argv=["python3","-I","/opt/c13-desk/stage_bridge.py",round_name,package]
         with hybrid_mounts(mounts,stage) as released:
             try:

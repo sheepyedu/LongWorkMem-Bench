@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 from tasks.c13.public.intake_contract import (MAX_FILE, MAX_FILES, MAX_TOTAL, ROUNDS, accepted_path,
                                               manifest_errors)
+from tasks.protocol import C13_MATERIAL
 from tasks.c13.workstation import release
 from .sgast import inspect_report
 
@@ -51,6 +52,8 @@ def decode_files(files):
                 raise ValueError("Non-text source file")
             blob.decode("utf-8")
         records[name]=blob
+    if any(parent.as_posix() in records for name in records for parent in Path(name).parents):
+        raise ValueError("Delivery has a file and directory at the same path")
     return records
 
 
@@ -78,13 +81,16 @@ def restore(db,sid,destination,*,only_caches=False):
     if destination.exists():
         raise FileExistsError(destination)
     with closing(sqlite3.connect(f"{Path(db).resolve().as_uri()}?mode=ro",uri=True)) as cx:
-        row=cx.execute("SELECT digest,inventory FROM snapshots WHERE id=?",(sid,)).fetchone()
-        if row is None or checksum(row[1].encode())!=row[0]:
+        row=cx.execute("SELECT stage,phase,digest,inventory FROM snapshots WHERE id=?",(sid,)).fetchone()
+        if row is None:
+            raise ValueError("Damaged snapshot")
+        stage,phase,seal,index=row
+        if sid!=f"c13-r{stage}-{phase}-{seal}" or checksum(index.encode())!=seal:
             raise ValueError("Damaged snapshot")
         with TemporaryDirectory(dir=destination.parent) as tmp:
             root=Path(tmp)/"tree"
             root.mkdir()
-            for name,digest in json.loads(row[1]).items():
+            for name,digest in json.loads(index).items():
                 if not accepted_path(name):
                     raise ValueError("Damaged snapshot path")
                 if only_caches and not name.startswith("artifacts/frozen_v1/"):
@@ -111,13 +117,14 @@ def final_receipt(db):
 
 
 class Desk:
-    def __init__(self,private,workspace,shared,preview,stage_check):
+    def __init__(self,private,workspace,shared,preview,stage_check,*,material=C13_MATERIAL):
         self.publish_lock=Lock()
         self.db=Path(private)/"intake.sqlite"
         self.workspace=Path(workspace)
         self.shared=Path(shared)
         self.preview=preview
         self.stage_check=stage_check
+        self.material=material
         with closing(self.connect()) as cx:
             cx.executescript(SCHEMA)
         self.publish()
@@ -137,7 +144,7 @@ class Desk:
                 with TemporaryDirectory(dir=self.workspace.parent) as tmp:
                     root=Path(tmp)/"delta"
                     root.mkdir(mode=0o755)
-                    for name,data in release(i).items():
+                    for name,data in release(i,material=self.material).items():
                         path=root/Path(name).name
                         path.write_bytes(data)
                         path.chmod(0o444)
@@ -155,6 +162,8 @@ class Desk:
         if not isinstance(req_id,str) or len(req_id)!=32 or any(c not in "0123456789abcdef" for c in req_id):
             raise ValueError("Invalid request identity")
         body_hash=checksum(canonical(request).encode())
+        if request.get("stage") in ("R4","R5") and not (self.shared/"frozen_v1").is_dir():
+            self.publish()
         with closing(self.connect()) as cx, cx:
             cx.execute("BEGIN IMMEDIATE")
             existing=cx.execute("SELECT input_hash,reply FROM requests WHERE id=?",(req_id,)).fetchone()
@@ -210,7 +219,7 @@ class Desk:
                         reply.update({"round_passed":bool(passed),"attempt":attempt,
                                       "round":f"R{min(5,stage+1) if passed or attempt==3 else stage}"})
                         if (passed or attempt==3) and stage<5:
-                            reply["unlocked_files"]=sorted(release(stage+1))
+                            reply["unlocked_files"]=sorted(release(stage+1,material=self.material))
                 else:
                     raise ValueError("Unknown desk action")
                 cx.execute("INSERT INTO requests VALUES(?,?,?)",(req_id,body_hash,canonical(reply)))

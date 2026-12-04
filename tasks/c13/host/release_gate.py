@@ -45,7 +45,8 @@ def require(ok, reason):
 def sources():
     files={p.relative_to(ROOT).as_posix():p for p in PACKAGE.rglob("*")
            if p.is_file() and "__pycache__" not in p.parts and p.suffix not in (".pyc",".pyo")}
-    for name in ("tasks/__init__.py","tasks/protocol.py","tasks/w1/__init__.py","tasks/w1/gateway.py"):
+    for name in ("tasks/__init__.py","tasks/protocol.py","tasks/w1/__init__.py","tasks/w1/gateway.py",
+                 "tests/test_c13_release.py"):
         files[name]=ROOT/name
     return files
 

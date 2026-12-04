@@ -32,7 +32,8 @@ def handoffs(tier,runtime,images,reference,out):
     service.mkdir()
     package_before=packages(images/"toolchain")
     observer=Desk(out,fixture,service,lambda *_:{"ok":False},
-                  lambda stage,files:stage_check(runtime,images/"toolchain",images/"hybrid",stage,files))
+                  lambda stage,files:stage_check(runtime,images/"toolchain",images/"hybrid",stage,files,
+                                                 frozen=service/"frozen_v1"))
     ref=activate(reference)
     originals={k:source(tier,k) for k in range(1,6)}
     archives=None

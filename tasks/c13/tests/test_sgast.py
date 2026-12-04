@@ -24,13 +24,27 @@ class SGASTTests(unittest.TestCase):
     def test_report_intake_requires_the_published_select_structure(self):
         with self.assertRaisesRegex(ValueError, "report expression"):
             inspect(self.blob, warehouse_report=True)
-        pool = b"ansiSelect#noneexpressionsfromwherewith"
-        roles = ((15, 11), (26, 4), (30, 5), (35, 4))
-        head = HEADER.pack(MAGIC, 5, 4, len(pool), 0, 4, 0, 0, 0)
-        root = NODE.pack(4, 6, 0, 0, 0, 4)
-        nodes = NODE.pack(10, 5, 0, 0, 4, 0) * 4
-        edges = b"".join(EDGE.pack(off, length, idx) for idx, (off, length) in enumerate(roles, 1))
-        report=head+root+nodes+edges+pool
-        self.assertEqual(inspect_report(report,"report-01.sgast")["nodes"],5)
+        pool=b"ansiSelect#listFromWhereWith#noneexpressionsfromwherewiththis"
+        def span(text):
+            return (pool.index(text),len(text)) if text else (0,0)
+        kinds=(b"#list",b"From",b"Where",b"With")
+        roles=(b"expressions",b"from",b"where",b"with",b"",b"this",b"this",b"this")
+        report=(HEADER.pack(MAGIC,9,8,len(pool),0,4,0,0,0)+NODE.pack(*span(b"Select"),0,0,0,4)
+                +b"".join(NODE.pack(*span(kind),0,0,i,1) for i,kind in enumerate(kinds,4))
+                +NODE.pack(*span(b"#none"),0,0,8,0)*4
+                +b"".join(EDGE.pack(*span(role),i) for i,role in enumerate(roles,1))+pool)
+        self.assertEqual(inspect_report(report,"report-01.sgast")["dialect"],"ansi")
         with self.assertRaisesRegex(ValueError,"source dialect"):
             inspect_report(report,"report-02.sgast")
+        incomplete=bytearray(report)
+        struct.pack_into("<2I",incomplete,HEADER.size+2*NODE.size,*span(b"Where"))
+        with self.assertRaisesRegex(ValueError,"expression arguments"):
+            inspect_report(incomplete,"report-01.sgast")
+
+    def test_invalid_scalar_rejected(self):
+        for kind in (b"#none",b"#bool"):
+            pool=b"ansiVar"+kind+b"xvalue"
+            blob=(HEADER.pack(MAGIC,2,1,len(pool),0,4,0,0,0)+NODE.pack(4,3,0,0,0,1)
+                  +NODE.pack(7,len(kind),7+len(kind),1,1,0)+EDGE.pack(8+len(kind),5,1)+pool)
+            with self.assertRaisesRegex(ValueError,"Invalid SGAST scalar"):
+                inspect(blob)

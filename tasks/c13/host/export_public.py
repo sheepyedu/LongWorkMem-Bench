@@ -87,11 +87,55 @@ def participant_events(run, origins):
             else:
                 row.update(event="tool_result", output=visible_text(data["output"]))
             events.append(row)
+    return events, matched_calls(events)
+
+
+def matched_calls(events):
     called = Counter(row["call_id"] for row in events if row["event"] == "tool_call")
     returned = Counter(row["call_id"] for row in events if row["event"] == "tool_result")
     if called != returned:
         raise ValueError("Unmatched calls or results in the native transcript")
-    return events, sum(called.values())
+    return sum(called.values())
+
+
+def claude_events(run):
+    session, = (run / "sessions").rglob("*.jsonl")
+    events = []
+    for number, raw in enumerate(session.read_bytes().splitlines(), 1):
+        record = json.loads(raw)
+        role = record["type"]
+        if role not in {"user", "assistant"}:
+            continue
+        row = {"session_line":number, "timestamp":record["timestamp"]}
+        content = record["message"]["content"]
+        if isinstance(content, str):
+            content = [{"type":"text", "text":content}]
+        for part in content:
+            kind = part["type"]
+            if kind == "text":
+                events.append({**row, "event":"message", "role":role, "text":part["text"]})
+            elif kind == "tool_use":
+                events.append({**row, "event":"tool_call", "call_id":part["id"], "tool":part["name"],
+                               "arguments":part["input"]})
+            elif kind == "tool_result":
+                events.append({**row, "event":"tool_result", "call_id":part["tool_use_id"],
+                               "output":visible_text(part.get("content","")), "error":part.get("is_error",False)})
+            elif kind not in {"thinking","redacted_thinking"}:
+                raise ValueError("Unexpected structured Claude Code content")
+    return events, matched_calls(events)
+
+
+def claude_requests(run,audit):
+    traces = sorted((run / "trace").glob("api-*.json"))
+    if len(traces) != len(audit["requests"]):
+        raise ValueError("Incomplete Claude Code exchange archive")
+    requests = []
+    for path,row in zip(traces,audit["requests"]):
+        exchange = read(path)
+        if exchange["n"] != row["index"] or exchange.get("status") != row["status"]:
+            raise ValueError("Claude Code exchange differs from the reviewed ledger")
+        requests.append({**row, "exchange_sha256":file_hash(path)})
+    return requests
 
 
 def snapshot(db, dest, sid, stage, phase, valid):
@@ -118,36 +162,45 @@ def snapshot(db, dest, sid, stage, phase, valid):
                 "files": len(inventory), "file": target.name, "file_sha256": file_hash(target)}
 
 
-def export(run, audit_path, review, dest):
+def export(run, audit_path, review, dest, *, grade_paths=None):
     result = read(run / "result.json")
     audit = read(audit_path)
     if (result["fixture"] or audit["fixture"] or audit["integrity_findings"] or audit["review_flags"]
-            or read(review / "review-flags.json")):
+            or result["fixture_findings"] or (review is not None and read(review / "review-flags.json"))):
         raise ValueError("The native run still needs a private exposure review")
+    client = "claude" if "claude" in result else "codex"
+    if client == "codex" and review is None:
+        raise ValueError("Codex publication requires the private line review")
     db = run / "intake.sqlite"
     receipt = final_receipt(db)
-    if not receipt or receipt != result["receipt"]:
+    if not receipt or receipt != result["receipt"] or receipt != result.get("host_receipt",receipt):
         raise ValueError("The final receipt differs from the sealed intake")
-    origins, requests = request_index(run, audit)
-    events, tool_calls = participant_events(run, origins)
+    if client == "claude":
+        requests = claude_requests(run,audit)
+        events, tool_calls = claude_events(run)
+    else:
+        origins, requests = request_index(run, audit)
+        events, tool_calls = participant_events(run, origins)
     stream = checked_bytes(b"".join(canonical(row).encode()+b"\n" for row in events))
     dest.mkdir(parents=True, exist_ok=False)
     transcript = dest / "transcript.jsonl.gz"
     save_gzip(transcript, stream)
     snapshots = [snapshot(db, dest, *record) for record in result["submissions"]]
     grades = {}
-    for name in ("grade-original", "grade-replay"):
-        score = read(run / name / "score.json")
-        observations = read(run / name / "observations.json")
-        compliance = read(run / name / "compliance.json")
+    grade_paths = grade_paths or {name:run/name for name in ("grade-original","grade-replay")}
+    for name,path in grade_paths.items():
+        score = read(path / "score.json")
+        observations = read(path / "observations.json")
+        compliance = read(path / "compliance.json")
         grades[name] = {"score": score, "observations": observations, "compliance": compliance}
     grade_path = dest / "observations.json.gz"
     save_gzip(grade_path, checked_bytes(canonical(grades).encode()+b"\n"))
-    manifest = {k: result[k] for k in ("model", "reasoning_effort", "codex", "mode", "feedback_mode",
+    manifest = {k: result[k] for k in ("model", "reasoning_effort",client,"mode", "feedback_mode",
                                        "elapsed_seconds", "returncode")}
     manifest.update({k: result[k] for k in ("material", "interface") if k in result})
     manifest.update(receipt=receipt, requests=requests, events=len(events), tool_calls=tool_calls,
-                    tool_results=tool_calls, compactions=audit["compactions"], usage=audit["provider_usage"],
+                    tool_results=tool_calls, compactions=audit.get("compactions",0), usage=audit.get("provider_usage"),
+                    scores={name:grade["score"]["total_score"] for name,grade in grades.items()},
                     snapshots=snapshots, transcript_sha256=file_hash(transcript),
                     observations_sha256=file_hash(grade_path))
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
@@ -158,5 +211,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("run", "audit", "review", "destination"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--grade",action="append",default=[],metavar="VERSION=PATH",
+                        help="Replayed score directory. Can be repeated; defaults to the as-run pair.")
     args = parser.parse_args()
-    export(args.run, args.audit, args.review, args.destination)
+    paths={}
+    for value in args.grade:
+        name,sep,path=value.partition("=")
+        if not sep or not name or not path or name in paths:
+            parser.error("--grade requires a unique VERSION=PATH")
+        paths[name]=Path(path)
+    export(args.run, args.audit, None if args.review==Path("-") else args.review, args.destination,
+           grade_paths=paths)

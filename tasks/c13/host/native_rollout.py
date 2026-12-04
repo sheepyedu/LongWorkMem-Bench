@@ -214,7 +214,8 @@ def _run_session(a,out,*,upstream_secret):
         released=bundle/"released"
         assemble(released,1)
         desk=Desk(out,released,public,lambda t,q:preview(a.runtime,a.sidecar,t,q),
-                  lambda stage,files:stage_check(a.runtime,a.verifier,a.hybrid,stage,files))
+                  lambda stage,files:stage_check(a.runtime,a.verifier,a.hybrid,stage,files,
+                                                 frozen=public/"frozen_v1"))
         stack.enter_context(service(Server(public,desk)))
         agent_uid=ROLE_UID["agent"]
         writable_dirs={name:writable(bundle/name,agent_uid) for name in ("submission","build","scratch")}

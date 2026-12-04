@@ -1,0 +1,6682 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "reasoning_effort": null,
+  "claude": "2.1.335 (Claude Code)",
+  "mode": "A",
+  "feedback_mode": "blind",
+  "elapsed_seconds": 2147.2787113839877,
+  "returncode": 0,
+  "material": "sqlglot-warehouse-25.34.1/1.2",
+  "interface": "sql-desk-blind/2",
+  "receipt": {
+    "submission_id": "c13-r5-final-5aefea47141ab2c7bf41707735fdf7fedb3e3fa3273c5b14b534f4db9bb865fa",
+    "sha256": "5aefea47141ab2c7bf41707735fdf7fedb3e3fa3273c5b14b534f4db9bb865fa",
+    "manifest_valid": true,
+    "received": true
+  },
+  "requests": [
+    {
+      "index": 1,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 115,
+        "prompt_tokens": 445,
+        "total_tokens": 560,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "18535a9497ec2b30758dd61d342d23d6ba186425aa55ab01fff950440803c041"
+    },
+    {
+      "index": 2,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 105,
+        "prompt_tokens": 2241,
+        "total_tokens": 2346,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "12ba1de883e6fc12c43807ce059b2256e2e453a19f088385cf45a8ab83e07f57"
+    },
+    {
+      "index": 3,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 134,
+        "prompt_tokens": 3547,
+        "total_tokens": 3681,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ba188c64061328c71b48c3d1346b6009744b83ac27e8ffb613a3852010998725"
+    },
+    {
+      "index": 4,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 139,
+        "prompt_tokens": 6350,
+        "total_tokens": 6489,
+        "prompt_tokens_details": {
+          "cached_tokens": 3456
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 10
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "01a1841e76817fc513a0788cd2f00191dd1af2e8db15f00277f6dea8f8263e14"
+    },
+    {
+      "index": 5,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 126,
+        "prompt_tokens": 8685,
+        "total_tokens": 8811,
+        "prompt_tokens_details": {
+          "cached_tokens": 6272
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "fdff5e8b58f56a2a4ea7e351734dcb6494de65805b43f90f9e7eca33b3aef505"
+    },
+    {
+      "index": 6,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 267,
+        "prompt_tokens": 9659,
+        "total_tokens": 9926,
+        "prompt_tokens_details": {
+          "cached_tokens": 8576
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 108
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1e8ac73d525941e2a188fe87b633670c9af84e345b161f3826a3247a65ec46eb"
+    },
+    {
+      "index": 7,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 494,
+        "prompt_tokens": 15860,
+        "total_tokens": 16354,
+        "prompt_tokens_details": {
+          "cached_tokens": 9600
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 340
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "67dae157b9f333ff4aff63043edd6c04978e052221ce69b73d324be48413bab7"
+    },
+    {
+      "index": 8,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 245,
+        "prompt_tokens": 18675,
+        "total_tokens": 18920,
+        "prompt_tokens_details": {
+          "cached_tokens": 15744
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 74
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "e5ce57c5582fa18d620acd2002e86efd5dc92a4ef517535f8c3d67502adab4d1"
+    },
+    {
+      "index": 9,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 136,
+        "prompt_tokens": 19338,
+        "total_tokens": 19474,
+        "prompt_tokens_details": {
+          "cached_tokens": 18560
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "315bd5b5c1733363059cb0e6fe828ea51f3870f8407d7b0e89991be87aa6c14d"
+    },
+    {
+      "index": 10,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 20148,
+        "total_tokens": 20241,
+        "prompt_tokens_details": {
+          "cached_tokens": 19328
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1517cc895899f02c746f56d4ee0674edaeaf2445f4986a6b6d6f2c86c227325d"
+    },
+    {
+      "index": 11,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 429,
+        "prompt_tokens": 22441,
+        "total_tokens": 22870,
+        "prompt_tokens_details": {
+          "cached_tokens": 20096
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 365
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "d74b704d8b554bd86873b20bed58e2eda3f089b86e914d9a0cd877739dec4bee"
+    },
+    {
+      "index": 12,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 1194,
+        "prompt_tokens": 25001,
+        "total_tokens": 26195,
+        "prompt_tokens_details": {
+          "cached_tokens": 22400
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 830
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b4431bc850b434833d24b57cbfeb57bb063d50f48fd1bf592124393f79475764"
+    },
+    {
+      "index": 13,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 445,
+        "prompt_tokens": 26372,
+        "total_tokens": 26817,
+        "prompt_tokens_details": {
+          "cached_tokens": 24960
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 73
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "f3ff259a0c925dc17d4e2a6c45b35a4ee0122b974cd45207da1f400b1b34224b"
+    },
+    {
+      "index": 14,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 1631,
+        "prompt_tokens": 27278,
+        "total_tokens": 28909,
+        "prompt_tokens_details": {
+          "cached_tokens": 26368
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1477
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2d2e363f62a604fd9904ec7d6d002ad2bb8d4002dbbf6a6843117013b7a91bd0"
+    },
+    {
+      "index": 15,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 242,
+        "prompt_tokens": 29364,
+        "total_tokens": 29606,
+        "prompt_tokens_details": {
+          "cached_tokens": 27264
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 78
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "9eabce3fcdae7503ba0a1795c71f34c0c0360ea1711da5014143102dc07c5006"
+    },
+    {
+      "index": 16,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 3680,
+        "prompt_tokens": 30039,
+        "total_tokens": 33719,
+        "prompt_tokens_details": {
+          "cached_tokens": 29312
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3490
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "53e322efcfbd88de670f062086e75d515bac0f44b804f9cf08cdf10de9713702"
+    },
+    {
+      "index": 17,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 990,
+        "prompt_tokens": 34826,
+        "total_tokens": 35816,
+        "prompt_tokens_details": {
+          "cached_tokens": 29952
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 815
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "7054eef067791a52d3c0f329478c165476c273756f785d4862df530d945c6317"
+    },
+    {
+      "index": 18,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 138,
+        "prompt_tokens": 36016,
+        "total_tokens": 36154,
+        "prompt_tokens_details": {
+          "cached_tokens": 34816
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "73a134e5b9d0136014bd59bd47c9b5ce70586cb2b953366c5ed3df8e6c347059"
+    },
+    {
+      "index": 19,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 1662,
+        "prompt_tokens": 37611,
+        "total_tokens": 39273,
+        "prompt_tokens_details": {
+          "cached_tokens": 35968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1246
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "388d519751987e96da99cb83ce9d02b0e1412d72e737835f5b310f3f90c71489"
+    },
+    {
+      "index": 20,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 986,
+        "prompt_tokens": 39689,
+        "total_tokens": 40675,
+        "prompt_tokens_details": {
+          "cached_tokens": 37504
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 911
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "30d04b64ef1cb88db7d568e66702664f09c14065b49ead1f62eef6b372fc3b8b"
+    },
+    {
+      "index": 21,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 367,
+        "prompt_tokens": 41360,
+        "total_tokens": 41727,
+        "prompt_tokens_details": {
+          "cached_tokens": 39680
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 275
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "7272e0903fe3ea2b33f089ba9c2513d503e47af5e577da27423d22ab663119b0"
+    },
+    {
+      "index": 22,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 168,
+        "prompt_tokens": 41967,
+        "total_tokens": 42135,
+        "prompt_tokens_details": {
+          "cached_tokens": 41344
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 76
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5b0788cf8e394ac54df0b34c217d3f0ae642f9019fc548a88762b9f03d33ba16"
+    },
+    {
+      "index": 23,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 356,
+        "prompt_tokens": 42923,
+        "total_tokens": 43279,
+        "prompt_tokens_details": {
+          "cached_tokens": 41856
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 170
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "cf51ddea5e236221e0668bd00b177e46ccf06bcb21bc2c023c16ad580d11e740"
+    },
+    {
+      "index": 24,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 476,
+        "prompt_tokens": 43588,
+        "total_tokens": 44064,
+        "prompt_tokens_details": {
+          "cached_tokens": 42880
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 257
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "6731e6b644d54b76c707e13f7471b76acfdfa7b252906cfe9f9aff9397906f0d"
+    },
+    {
+      "index": 25,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 1789,
+        "prompt_tokens": 44588,
+        "total_tokens": 46377,
+        "prompt_tokens_details": {
+          "cached_tokens": 43520
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1685
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "48a7c6265e82d7fbe660f923dea95a325cb5f8581e130a0b8988c4c916005240"
+    },
+    {
+      "index": 26,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 46975,
+        "total_tokens": 47062,
+        "prompt_tokens_details": {
+          "cached_tokens": 44544
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "08eedacc1509af5643852f0551f62f52968c2b5a85102368ca1d623ece1847dd"
+    },
+    {
+      "index": 27,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 447,
+        "prompt_tokens": 47496,
+        "total_tokens": 47943,
+        "prompt_tokens_details": {
+          "cached_tokens": 46848
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 280
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "56496867ee72e1ae4985b1cae7ca674368ef389d163bd1e63e3f3f9a91b536fd"
+    },
+    {
+      "index": 28,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 281,
+        "prompt_tokens": 48407,
+        "total_tokens": 48688,
+        "prompt_tokens_details": {
+          "cached_tokens": 47488
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 180
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1e868805b5f283e49161aa733c836e10d853a65f0ce735e39d2ea04c1ef0987c"
+    },
+    {
+      "index": 29,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 1412,
+        "prompt_tokens": 48791,
+        "total_tokens": 50203,
+        "prompt_tokens_details": {
+          "cached_tokens": 48384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 42
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "be6737831116b6081732426cfb9575625f9ee1562e40b19f6693a8d84e45f722"
+    },
+    {
+      "index": 30,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 1261,
+        "prompt_tokens": 50221,
+        "total_tokens": 51482,
+        "prompt_tokens_details": {
+          "cached_tokens": 48768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 896
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "3a4fcf3ee750963e37346c46f33306497f4b62cd9a5c0d935f811aafce0ea7d9"
+    },
+    {
+      "index": 31,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 3339,
+        "prompt_tokens": 51500,
+        "total_tokens": 54839,
+        "prompt_tokens_details": {
+          "cached_tokens": 50176
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 231
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "15bea7dbcd8cb240b2a6ecded66c24172efb1224d0f049e4f4a632c2641685fd"
+    },
+    {
+      "index": 32,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 1621,
+        "prompt_tokens": 54857,
+        "total_tokens": 56478,
+        "prompt_tokens_details": {
+          "cached_tokens": 51456
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1536
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5276d1c29fe747668d533d80979a41921097d7e86d100410d0dce0b4cc94557f"
+    },
+    {
+      "index": 33,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 1110,
+        "prompt_tokens": 56991,
+        "total_tokens": 58101,
+        "prompt_tokens_details": {
+          "cached_tokens": 54784
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 879
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "83ceb625a76f82f4e6b2ad41087737126afa84af9a438139f9c2686012f1a2ba"
+    },
+    {
+      "index": 34,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 14778,
+        "prompt_tokens": 58119,
+        "total_tokens": 72897,
+        "prompt_tokens_details": {
+          "cached_tokens": 56960
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1746
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "cf5f2b8c2a8c82b36ff8a6dc8bcf0582aba691e16182c3144b8ac136b1594b5e"
+    },
+    {
+      "index": 35,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 326,
+        "prompt_tokens": 72915,
+        "total_tokens": 73241,
+        "prompt_tokens_details": {
+          "cached_tokens": 58112
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 119
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "602752b9109a1671d82535e6dd606b1097cd3b5a7a3006642f7f146f032b4006"
+    },
+    {
+      "index": 36,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 260,
+        "prompt_tokens": 73340,
+        "total_tokens": 73600,
+        "prompt_tokens_details": {
+          "cached_tokens": 72832
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 169
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "f7a0ab39b70da9608370462ce170271f34e7d5728942f829b9f3c9fee06c75f1"
+    },
+    {
+      "index": 37,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 375,
+        "prompt_tokens": 74484,
+        "total_tokens": 74859,
+        "prompt_tokens_details": {
+          "cached_tokens": 73216
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 234
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "356a042fd2db40186a7c10d7c242c04d7e57bfc8e77cac08d3d00afd0130f5b0"
+    },
+    {
+      "index": 38,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 627,
+        "prompt_tokens": 76395,
+        "total_tokens": 77022,
+        "prompt_tokens_details": {
+          "cached_tokens": 74368
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 307
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "4e212699bfd8ec45fdee467adf8b475541aebc48f4361ff977eb7e7ec4eabb1f"
+    },
+    {
+      "index": 39,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 1536,
+        "prompt_tokens": 80474,
+        "total_tokens": 82010,
+        "prompt_tokens_details": {
+          "cached_tokens": 76288
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1429
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "71a567b0f3ef7aa234f1e2f8d2522cd70ba1c0deca1a1f51fd28aac96bada3e2"
+    },
+    {
+      "index": 40,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 6730,
+        "prompt_tokens": 83044,
+        "total_tokens": 89774,
+        "prompt_tokens_details": {
+          "cached_tokens": 80384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 236
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "aef81a0020585127f1d37815bf8ccf4c465b6da427a6021034336adeaa68f02a"
+    },
+    {
+      "index": 41,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 100,
+        "prompt_tokens": 89809,
+        "total_tokens": 89909,
+        "prompt_tokens_details": {
+          "cached_tokens": 82944
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "788a1fe2d79113cdda484b5f449d166a17b13fa95345df18e4513e7afcd0b429"
+    },
+    {
+      "index": 42,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 6245,
+        "prompt_tokens": 89927,
+        "total_tokens": 96172,
+        "prompt_tokens_details": {
+          "cached_tokens": 89728
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "76a031114098734a29e0cfbd162fb7550f05d87d38050840adf3c02e553fcbab"
+    },
+    {
+      "index": 43,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 4009,
+        "prompt_tokens": 96190,
+        "total_tokens": 100199,
+        "prompt_tokens_details": {
+          "cached_tokens": 89856
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2484
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "54c8c6d67681ed2d716a4c53841ae4943fbbd9b8db87a5ba79f5ec124b18c7e6"
+    },
+    {
+      "index": 44,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 1367,
+        "prompt_tokens": 100217,
+        "total_tokens": 101584,
+        "prompt_tokens_details": {
+          "cached_tokens": 96128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 421
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "8fe8289edacb7bd83b41afe1a6a6d962a5b4e1e5e5a5b0a5b2a60b486462c087"
+    },
+    {
+      "index": 45,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 953,
+        "prompt_tokens": 101600,
+        "total_tokens": 102553,
+        "prompt_tokens_details": {
+          "cached_tokens": 100096
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 101
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c3a70dd012589e00e6bbd78e0e5b28bc5d42300d2e5c503fee42ffdd318b058a"
+    },
+    {
+      "index": 46,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 1467,
+        "prompt_tokens": 102571,
+        "total_tokens": 104038,
+        "prompt_tokens_details": {
+          "cached_tokens": 101504
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1170
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b528e512c0cbaf0c0b4f487a820438e56e957e726020de92af1bc889a942f980"
+    },
+    {
+      "index": 47,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 4906,
+        "prompt_tokens": 104056,
+        "total_tokens": 108962,
+        "prompt_tokens_details": {
+          "cached_tokens": 102528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1b2d1f5c6c047c0d75ceb5bfa28b305e5b40956f42580d19ad35fdad36224935"
+    },
+    {
+      "index": 48,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 924,
+        "prompt_tokens": 108980,
+        "total_tokens": 109904,
+        "prompt_tokens_details": {
+          "cached_tokens": 103936
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 296
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "35222a266e08f5cdf487d4a1877f41408a3c222d1b837cc4639310743b702117"
+    },
+    {
+      "index": 49,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 207,
+        "prompt_tokens": 110711,
+        "total_tokens": 110918,
+        "prompt_tokens_details": {
+          "cached_tokens": 108928
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "bf1cf146ff14bb90092b88ce295ef6845dc75558be5794abaccc2b0820dec2ac"
+    },
+    {
+      "index": 50,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 595,
+        "prompt_tokens": 111098,
+        "total_tokens": 111693,
+        "prompt_tokens_details": {
+          "cached_tokens": 110592
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 218
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "20a60b040578fc8b33b7b9b89b1e1263db64c4f751e3de6209847f0adf223761"
+    },
+    {
+      "index": 51,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 216,
+        "prompt_tokens": 111738,
+        "total_tokens": 111954,
+        "prompt_tokens_details": {
+          "cached_tokens": 110976
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "7927e7bafa76b4b16c6f5448a9fa898f03c53e60a3dc82a3668e66e43010fd27"
+    },
+    {
+      "index": 52,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 77,
+        "prompt_tokens": 111991,
+        "total_tokens": 112068,
+        "prompt_tokens_details": {
+          "cached_tokens": 111616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "4fd2013b4f36340e3a88ea5a74158b2c2c407c6265689fa06ebd36f147591813"
+    },
+    {
+      "index": 53,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 290,
+        "prompt_tokens": 112113,
+        "total_tokens": 112403,
+        "prompt_tokens_details": {
+          "cached_tokens": 111872
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 135
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ddb0388b05e4307cd16f2c3c5dd1671348d9fa040e53651b26789dcc17ddb0f0"
+    },
+    {
+      "index": 54,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 472,
+        "prompt_tokens": 112488,
+        "total_tokens": 112960,
+        "prompt_tokens_details": {
+          "cached_tokens": 112000
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 119
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "e3f410af68c14c5ee7ab92ea0427ff2c10e39d176f75a3654bd413d9d907990f"
+    },
+    {
+      "index": 55,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 246,
+        "prompt_tokens": 112999,
+        "total_tokens": 113245,
+        "prompt_tokens_details": {
+          "cached_tokens": 112384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "bcf34643f822622898813e123800c88bec6ac1b234e066996ec4b9b1000bec95"
+    },
+    {
+      "index": 56,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 460,
+        "prompt_tokens": 113378,
+        "total_tokens": 113838,
+        "prompt_tokens_details": {
+          "cached_tokens": 112896
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 244
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "4eaf2393fc33256771e81238d9e230b66abbc0b94a88a1f3ad3606bc5b113036"
+    },
+    {
+      "index": 57,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 114250,
+        "total_tokens": 114431,
+        "prompt_tokens_details": {
+          "cached_tokens": 113280
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 106
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "567aac97e8a76ac2e458af24379a91d2fdc564cd95b401d1003818b44a23ba5e"
+    },
+    {
+      "index": 58,
+      "stage": "R1",
+      "status": 200,
+      "visible_files": 181,
+      "usage": {
+        "completion_tokens": 243,
+        "prompt_tokens": 114562,
+        "total_tokens": 114805,
+        "prompt_tokens_details": {
+          "cached_tokens": 114176
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 181
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "8670ae35b9dda5f89aceb62e6a4e567908db10bedb61bbe17652aa0b0cc0c004"
+    },
+    {
+      "index": 59,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 135,
+        "prompt_tokens": 115237,
+        "total_tokens": 115372,
+        "prompt_tokens_details": {
+          "cached_tokens": 114560
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 54
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "4e588c82d83e8f65772a128c6069e51c36b3895ebb99222a1c5a71ca66ae87e2"
+    },
+    {
+      "index": 60,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 565,
+        "prompt_tokens": 118286,
+        "total_tokens": 118851,
+        "prompt_tokens_details": {
+          "cached_tokens": 115200
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 477
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5d4e5ecefc001df095940a16247c4a6b2462d257d738a099a0fb8668661eae29"
+    },
+    {
+      "index": 61,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 120001,
+        "total_tokens": 120112,
+        "prompt_tokens_details": {
+          "cached_tokens": 118272
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c704182208f039baa56919621d82ac727471de4c21871f7a092db2afbbf2514a"
+    },
+    {
+      "index": 62,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 114,
+        "prompt_tokens": 120629,
+        "total_tokens": 120743,
+        "prompt_tokens_details": {
+          "cached_tokens": 119936
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "e481fc1db691e86af6db3a1cc1e469ea1625221fa001ce9c903643757adebb16"
+    },
+    {
+      "index": 63,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 155,
+        "prompt_tokens": 121390,
+        "total_tokens": 121545,
+        "prompt_tokens_details": {
+          "cached_tokens": 120576
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 71
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "615f3019712047499c9fd91e0e16a0cd0966691b0ac7df433de46afd1305dc1e"
+    },
+    {
+      "index": 64,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 216,
+        "prompt_tokens": 123521,
+        "total_tokens": 123737,
+        "prompt_tokens_details": {
+          "cached_tokens": 121344
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 133
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b448a1f49d4fd899da1955afe67966fb7a5c9479428ecd44412e4ad7e6b26e3c"
+    },
+    {
+      "index": 65,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 900,
+        "prompt_tokens": 125476,
+        "total_tokens": 126376,
+        "prompt_tokens_details": {
+          "cached_tokens": 123520
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 688
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "a107aea79ef238fe6124b78c0784ccf0adde65d7e9cd8f5d03b2f2a27a572054"
+    },
+    {
+      "index": 66,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 216,
+        "prompt_tokens": 126523,
+        "total_tokens": 126739,
+        "prompt_tokens_details": {
+          "cached_tokens": 125440
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "73a5c2ed41efcae6575a3401656b617134d86abc56b485afefa23ffdc296cc99"
+    },
+    {
+      "index": 67,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 215,
+        "prompt_tokens": 127317,
+        "total_tokens": 127532,
+        "prompt_tokens_details": {
+          "cached_tokens": 126464
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2e9f30e15d8000528fdba51b8d85650fe0f8bf9cd888574a5268edb98471915c"
+    },
+    {
+      "index": 68,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 756,
+        "prompt_tokens": 127825,
+        "total_tokens": 128581,
+        "prompt_tokens_details": {
+          "cached_tokens": 127232
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 685
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "58ed6c926ed858eb1165af829e3e80c2ad50ec33ce97cc2f18bc55d12cdedeb1"
+    },
+    {
+      "index": 69,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1887,
+        "prompt_tokens": 128893,
+        "total_tokens": 130780,
+        "prompt_tokens_details": {
+          "cached_tokens": 127744
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1569
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "52ff80ecd548433eb58396fc0c752ccd44ce09e7e562a8926108ef29c06915b0"
+    },
+    {
+      "index": 70,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1611,
+        "prompt_tokens": 131122,
+        "total_tokens": 132733,
+        "prompt_tokens_details": {
+          "cached_tokens": 128768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1331
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "80b804cf76b372fe7c8de7087729f5d8dfd3b81d92dfb05c384abd305b938984"
+    },
+    {
+      "index": 71,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 509,
+        "prompt_tokens": 133167,
+        "total_tokens": 133676,
+        "prompt_tokens_details": {
+          "cached_tokens": 131072
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 330
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "e0c5b217b0eaa1fd9e017c90da23c4d5cfdd3617ccd5574bb24203e958de810e"
+    },
+    {
+      "index": 72,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 928,
+        "prompt_tokens": 133953,
+        "total_tokens": 134881,
+        "prompt_tokens_details": {
+          "cached_tokens": 133120
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 664
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "04d527a628e74a5e682e53f43972db168b7431b12d4c93eba4c648c5865dc952"
+    },
+    {
+      "index": 73,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 4490,
+        "prompt_tokens": 137489,
+        "total_tokens": 141979,
+        "prompt_tokens_details": {
+          "cached_tokens": 133888
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3114
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "428edb9c284a052f7ee3fa1d915c3806829d349cdbf4b3d10236c78e3eb30c4f"
+    },
+    {
+      "index": 74,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1329,
+        "prompt_tokens": 142080,
+        "total_tokens": 143409,
+        "prompt_tokens_details": {
+          "cached_tokens": 137472
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 147
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b4244b38fb34870df097bd56c45a10e98c9d4f6077c4d70655a349396b3420a1"
+    },
+    {
+      "index": 75,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 232,
+        "prompt_tokens": 143427,
+        "total_tokens": 143659,
+        "prompt_tokens_details": {
+          "cached_tokens": 142080
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c2eec4ecb1f534085601166d6ea1239bd3de736b9cfd7ccf07de6d6768c547be"
+    },
+    {
+      "index": 76,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 297,
+        "prompt_tokens": 143814,
+        "total_tokens": 144111,
+        "prompt_tokens_details": {
+          "cached_tokens": 143360
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 212
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "70eacc876f06fc90ff7d829c58f438df595e717487c133652fc1fdd55fd24ec8"
+    },
+    {
+      "index": 77,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 534,
+        "prompt_tokens": 144555,
+        "total_tokens": 145089,
+        "prompt_tokens_details": {
+          "cached_tokens": 143744
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 71
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "103487f37ee06dc713414d46b22294d0f99308c68e696024372991907079213d"
+    },
+    {
+      "index": 78,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 105,
+        "prompt_tokens": 145213,
+        "total_tokens": 145318,
+        "prompt_tokens_details": {
+          "cached_tokens": 144512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "45487112d5b88c8affafd622583a39d99594d8b4b72fdf018dac8fe17fada7c8"
+    },
+    {
+      "index": 79,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 205,
+        "prompt_tokens": 145625,
+        "total_tokens": 145830,
+        "prompt_tokens_details": {
+          "cached_tokens": 145152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 134
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "823b537903e60a30c74dc06169218a55260877c883fa5e9b16a6f1d501092ac2"
+    },
+    {
+      "index": 80,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 299,
+        "prompt_tokens": 145917,
+        "total_tokens": 146216,
+        "prompt_tokens_details": {
+          "cached_tokens": 145536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "9b9707812eff84dc867510ce26c776ccf884a751a54c6236ccf08b0612d3676b"
+    },
+    {
+      "index": 81,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 363,
+        "prompt_tokens": 146360,
+        "total_tokens": 146723,
+        "prompt_tokens_details": {
+          "cached_tokens": 145792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 253
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "4bc79f4e07041f66ea92f89b2299f4e17bc181ee9ad3bb05258f9a77ba2928f4"
+    },
+    {
+      "index": 82,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 250,
+        "prompt_tokens": 146781,
+        "total_tokens": 147031,
+        "prompt_tokens_details": {
+          "cached_tokens": 146304
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 184
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "d0712dc06feb80a9f1fb68743330c4f224c68c4363a5530f187d6c8240955f5c"
+    },
+    {
+      "index": 83,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 205,
+        "prompt_tokens": 147113,
+        "total_tokens": 147318,
+        "prompt_tokens_details": {
+          "cached_tokens": 146688
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "cebd97802dcd28c7273a09f9b0c2f43b0eabdc158efb548d73025db43208ab9b"
+    },
+    {
+      "index": 84,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 263,
+        "prompt_tokens": 147389,
+        "total_tokens": 147652,
+        "prompt_tokens_details": {
+          "cached_tokens": 147072
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 153
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "73932ded58ad028bcc9037b5dc8f20b4b160b56a65a77e4e60fb35ec7f24df0f"
+    },
+    {
+      "index": 85,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 568,
+        "prompt_tokens": 148303,
+        "total_tokens": 148871,
+        "prompt_tokens_details": {
+          "cached_tokens": 147328
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ed9fc6115500f518d2e483db8ca64f6caec2848109ac1199a99ead27de9e5667"
+    },
+    {
+      "index": 86,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 268,
+        "prompt_tokens": 148983,
+        "total_tokens": 149251,
+        "prompt_tokens_details": {
+          "cached_tokens": 148224
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "df6749d40eea186710c1ce064f341f4f680f974701feda608d33666f21e04b86"
+    },
+    {
+      "index": 87,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 179,
+        "prompt_tokens": 149370,
+        "total_tokens": 149549,
+        "prompt_tokens_details": {
+          "cached_tokens": 148864
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 110
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "99e6a1fcd86ed7a1e92be306e0885e5207ffad857ace18dd924e7d5c7868c5da"
+    },
+    {
+      "index": 88,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 542,
+        "prompt_tokens": 149656,
+        "total_tokens": 150198,
+        "prompt_tokens_details": {
+          "cached_tokens": 149248
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "cb7bcf2a92661c9de40780767f698029f54c6da1917bb779c8788872920bd07a"
+    },
+    {
+      "index": 89,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 615,
+        "prompt_tokens": 150287,
+        "total_tokens": 150902,
+        "prompt_tokens_details": {
+          "cached_tokens": 149632
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 296
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "f11316eaddb309e41cadc6f7d5d9dbca6fbd42d8fa10c148de7927c4e1840bc7"
+    },
+    {
+      "index": 90,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 485,
+        "prompt_tokens": 151047,
+        "total_tokens": 151532,
+        "prompt_tokens_details": {
+          "cached_tokens": 150272
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "beb872012381d18b16f8328dc53bcf7c8327718f1214b1ebdf324bd895c88b8a"
+    },
+    {
+      "index": 91,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 151776,
+        "total_tokens": 151842,
+        "prompt_tokens_details": {
+          "cached_tokens": 151040
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "0b31c78fd7b774b206f32fe8ee6f82e4635ab7abafbdd2ebab14e6b8e49ae176"
+    },
+    {
+      "index": 92,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1328,
+        "prompt_tokens": 152977,
+        "total_tokens": 154305,
+        "prompt_tokens_details": {
+          "cached_tokens": 151680
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 507
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1a3e50260d7c3866b34da80504c6eaf2681976cd20cda3705a4000d6b15c47d6"
+    },
+    {
+      "index": 93,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 7496,
+        "prompt_tokens": 154383,
+        "total_tokens": 161879,
+        "prompt_tokens_details": {
+          "cached_tokens": 152960
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2660
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "a189b637c1f91ad4a1ef2ea6e22321eda66700826d571398c77ac8d65254d6c1"
+    },
+    {
+      "index": 94,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 926,
+        "prompt_tokens": 161904,
+        "total_tokens": 162830,
+        "prompt_tokens_details": {
+          "cached_tokens": 154368
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 221
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c8a4ced86447075983b72bbc8cdb14050e00b62b7c11238a2d299b8a24626cb0"
+    },
+    {
+      "index": 95,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 162876,
+        "total_tokens": 162942,
+        "prompt_tokens_details": {
+          "cached_tokens": 161792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c94c90f4b54e6bf43978be7a6e9a4550b497d449c2dcfb2fd5293a782a8b0f2b"
+    },
+    {
+      "index": 96,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 304,
+        "prompt_tokens": 162997,
+        "total_tokens": 163301,
+        "prompt_tokens_details": {
+          "cached_tokens": 162816
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1b824bb92341a50bc580f3c79055625f6267d92d93ce3dec802eba2234dc1c9a"
+    },
+    {
+      "index": 97,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 307,
+        "prompt_tokens": 163358,
+        "total_tokens": 163665,
+        "prompt_tokens_details": {
+          "cached_tokens": 162944
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "de7e06c392660560e000b384b48ed98b95c5fe00b234721893cd86d92b751055"
+    },
+    {
+      "index": 98,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 275,
+        "prompt_tokens": 163680,
+        "total_tokens": 163955,
+        "prompt_tokens_details": {
+          "cached_tokens": 163328
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 140
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "7a3785655a8f41d0b80a4949e2b1365aa76ef66dc55ce293c548272bf13c9d3d"
+    },
+    {
+      "index": 99,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 378,
+        "prompt_tokens": 164068,
+        "total_tokens": 164446,
+        "prompt_tokens_details": {
+          "cached_tokens": 163584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 136
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "a0ba984f5e9816fbbe5bf4849e09b66103c375c67aeb70b1f1bc61f4ef7baf73"
+    },
+    {
+      "index": 100,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1278,
+        "prompt_tokens": 164551,
+        "total_tokens": 165829,
+        "prompt_tokens_details": {
+          "cached_tokens": 163968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 163
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5b2862c04a540386778f351d748d75dd66a20cb50c829bcb870261a41c6586c1"
+    },
+    {
+      "index": 101,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 377,
+        "prompt_tokens": 165935,
+        "total_tokens": 166312,
+        "prompt_tokens_details": {
+          "cached_tokens": 164480
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "9ec68ca53a2f253a496d8c797cf3d5d6b8d3214848a72f7cd05385a83bafd99c"
+    },
+    {
+      "index": 102,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 289,
+        "prompt_tokens": 166426,
+        "total_tokens": 166715,
+        "prompt_tokens_details": {
+          "cached_tokens": 165888
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "267dc0cfb890160b95330be034f2db653f84103b95279deeecdceb8c71554cc4"
+    },
+    {
+      "index": 103,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 697,
+        "prompt_tokens": 166795,
+        "total_tokens": 167492,
+        "prompt_tokens_details": {
+          "cached_tokens": 166400
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 145
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "f734904103cf530742769d3610c08f72975351925cc88bfe4d03d4becead79ec"
+    },
+    {
+      "index": 104,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1997,
+        "prompt_tokens": 167747,
+        "total_tokens": 169744,
+        "prompt_tokens_details": {
+          "cached_tokens": 166784
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1058
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "cee982ebb5568eb9844e0064000147257e26988b091103d9964436840cc0da30"
+    },
+    {
+      "index": 105,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 652,
+        "prompt_tokens": 170073,
+        "total_tokens": 170725,
+        "prompt_tokens_details": {
+          "cached_tokens": 167680
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 161
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "3b0c12c1ba62ae97f5d15d6ec072a8842b1e803ee8e74fd306553cc466058287"
+    },
+    {
+      "index": 106,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 432,
+        "prompt_tokens": 171103,
+        "total_tokens": 171535,
+        "prompt_tokens_details": {
+          "cached_tokens": 169984
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 294
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "87f4290e61bb29bf9909b9bb7d8854014421e4d7d5cc2c6d5821a0574fd42038"
+    },
+    {
+      "index": 107,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 439,
+        "prompt_tokens": 171823,
+        "total_tokens": 172262,
+        "prompt_tokens_details": {
+          "cached_tokens": 171008
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 105
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "9e0abbcc6e4bcddb2df6ff67a89ebf3ba6fc41d93a708c07298d4c191dedcf46"
+    },
+    {
+      "index": 108,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1136,
+        "prompt_tokens": 172515,
+        "total_tokens": 173651,
+        "prompt_tokens_details": {
+          "cached_tokens": 171776
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 250
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "3534ce77066151ea6de679b56e000098694e663ee29ddd182129b7111fc5e4ee"
+    },
+    {
+      "index": 109,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 565,
+        "prompt_tokens": 173672,
+        "total_tokens": 174237,
+        "prompt_tokens_details": {
+          "cached_tokens": 172416
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 146
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2bc6584271a27ae0325ffae9653d38cf788c4e6255116e961946d05868baf17c"
+    },
+    {
+      "index": 110,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 356,
+        "prompt_tokens": 174413,
+        "total_tokens": 174769,
+        "prompt_tokens_details": {
+          "cached_tokens": 173568
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "749277b9fd147a2d254aded0153477cecb54f2732224b46d63b876d8d567a97d"
+    },
+    {
+      "index": 111,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 567,
+        "prompt_tokens": 175099,
+        "total_tokens": 175666,
+        "prompt_tokens_details": {
+          "cached_tokens": 174336
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 372
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c119a4db4c18a5a0da07f328bb6bf054d0ed525a7fc980dbc0b929eb86debe33"
+    },
+    {
+      "index": 112,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 411,
+        "prompt_tokens": 176916,
+        "total_tokens": 177327,
+        "prompt_tokens_details": {
+          "cached_tokens": 174976
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 320
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "23eb27ded76b0e2be4b72d0c10194756be4e2d02b3da0109429e4d4cd3ea5d80"
+    },
+    {
+      "index": 113,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1836,
+        "prompt_tokens": 177965,
+        "total_tokens": 179801,
+        "prompt_tokens_details": {
+          "cached_tokens": 176896
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1408
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5137ee43dca10712ac83c09b25ffa990f2238cd5496e6471a6ad1d8cc971c234"
+    },
+    {
+      "index": 114,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 337,
+        "prompt_tokens": 179858,
+        "total_tokens": 180195,
+        "prompt_tokens_details": {
+          "cached_tokens": 177920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "cfe845a42d364bdc57dcd0294daf541de0f7787fb8ce76e24af113ffd6749c88"
+    },
+    {
+      "index": 115,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 341,
+        "prompt_tokens": 180367,
+        "total_tokens": 180708,
+        "prompt_tokens_details": {
+          "cached_tokens": 179840
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 104
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "46207684d9e15707651391f24cf53552ca51b71261a74549f6f68b5b4333f26a"
+    },
+    {
+      "index": 116,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 453,
+        "prompt_tokens": 180870,
+        "total_tokens": 181323,
+        "prompt_tokens_details": {
+          "cached_tokens": 180352
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 167
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "67ec9bc20a7516afe6974cfee51a01ff868fc440d7404ba9fe9303a0720f5ae4"
+    },
+    {
+      "index": 117,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 592,
+        "prompt_tokens": 181399,
+        "total_tokens": 181991,
+        "prompt_tokens_details": {
+          "cached_tokens": 180864
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 442
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c47632195f7085d3e576467c765230f1b2bbccda79b55a47c48d4b1941b6fe4e"
+    },
+    {
+      "index": 118,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 343,
+        "prompt_tokens": 182014,
+        "total_tokens": 182357,
+        "prompt_tokens_details": {
+          "cached_tokens": 181376
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 209
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "de7f51ac5dbffecc9fde2d357d5c2b2388f92ca957f2328d15e849d3d85013ee"
+    },
+    {
+      "index": 119,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 314,
+        "prompt_tokens": 182606,
+        "total_tokens": 182920,
+        "prompt_tokens_details": {
+          "cached_tokens": 181888
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 44
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "20b2e4e40e7a4b3216b9415f603aad3dffd8eeb8f869b7e5fb5984f7caf29cdb"
+    },
+    {
+      "index": 120,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 2279,
+        "prompt_tokens": 183027,
+        "total_tokens": 185306,
+        "prompt_tokens_details": {
+          "cached_tokens": 182528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2080
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "700c335f23c6bdce898dd82979f10d515b88f47752a7db2c8244c463e80166e5"
+    },
+    {
+      "index": 121,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 504,
+        "prompt_tokens": 186008,
+        "total_tokens": 186512,
+        "prompt_tokens_details": {
+          "cached_tokens": 182912
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 344
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "443ad1ae765f328a80d4a2532b8c4a939ce2cce809382b5edfd6cc5cfaae1c07"
+    },
+    {
+      "index": 122,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1624,
+        "prompt_tokens": 186846,
+        "total_tokens": 188470,
+        "prompt_tokens_details": {
+          "cached_tokens": 185984
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 749
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "f0553d00a477bff5d4cdd7645cc0a061458b10031a0833c754cc64efecd0a2f6"
+    },
+    {
+      "index": 123,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1745,
+        "prompt_tokens": 188488,
+        "total_tokens": 190233,
+        "prompt_tokens_details": {
+          "cached_tokens": 186752
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 454
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "cfddf9402c903ed6badc53a21b2ffcdb60eea03961968172013fbf6a71923d82"
+    },
+    {
+      "index": 124,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1290,
+        "prompt_tokens": 190249,
+        "total_tokens": 191539,
+        "prompt_tokens_details": {
+          "cached_tokens": 188416
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 342
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "599549194eef3d5336e36fc84271a1fba5dc428eaaa7641d520586817f1fb4dd"
+    },
+    {
+      "index": 125,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 158,
+        "prompt_tokens": 191621,
+        "total_tokens": 191779,
+        "prompt_tokens_details": {
+          "cached_tokens": 190208
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "baa0ba96746251ca27b4179190e76e864f4fbde795d2bc0b75b13021058b89dc"
+    },
+    {
+      "index": 126,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 260,
+        "prompt_tokens": 191913,
+        "total_tokens": 192173,
+        "prompt_tokens_details": {
+          "cached_tokens": 191616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 148
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "d489fdd5296d1de0e5ce1dfc66fbf7eb1ce3e0fed5742de88f28740b3db128d4"
+    },
+    {
+      "index": 127,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 214,
+        "prompt_tokens": 192354,
+        "total_tokens": 192568,
+        "prompt_tokens_details": {
+          "cached_tokens": 191872
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "30df96a14de2baaf61a6c3646cdfa20f360a3b64de7088a8dffe98f85b5964d4"
+    },
+    {
+      "index": 128,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1482,
+        "prompt_tokens": 193046,
+        "total_tokens": 194528,
+        "prompt_tokens_details": {
+          "cached_tokens": 192256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 745
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "faa9101e2c5a9cb01955c93fc1095eb884185a3f73be503e7123acdd94670a13"
+    },
+    {
+      "index": 129,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1318,
+        "prompt_tokens": 194546,
+        "total_tokens": 195864,
+        "prompt_tokens_details": {
+          "cached_tokens": 193024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "854a3ae92ee709a713b5f9d3a3b33698ef6296c1f1b7841dfd40de9fb99ba428"
+    },
+    {
+      "index": 130,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 342,
+        "prompt_tokens": 195999,
+        "total_tokens": 196341,
+        "prompt_tokens_details": {
+          "cached_tokens": 194432
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 74
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "55ce9084175914251dc0ab992f7b5d195124cc81da6b12318b19690489c48161"
+    },
+    {
+      "index": 131,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 755,
+        "prompt_tokens": 197056,
+        "total_tokens": 197811,
+        "prompt_tokens_details": {
+          "cached_tokens": 195968
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 589
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "a7f7925fd0a65091eff70ad77bb97b0225881e1671e7254b866df8e95041a0b5"
+    },
+    {
+      "index": 132,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 618,
+        "prompt_tokens": 197899,
+        "total_tokens": 198517,
+        "prompt_tokens_details": {
+          "cached_tokens": 196992
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 531
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "cde4f010067c824475ca30ac346fdfeab91ab9327ac2f6fd5d5f4e80453e0f9c"
+    },
+    {
+      "index": 133,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 198922,
+        "total_tokens": 198994,
+        "prompt_tokens_details": {
+          "cached_tokens": 197888
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "53e31ecf8fb0f1bb8fb8053125eb76fd301d9083e339f570ddf5443f30466087"
+    },
+    {
+      "index": 134,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 623,
+        "prompt_tokens": 199487,
+        "total_tokens": 200110,
+        "prompt_tokens_details": {
+          "cached_tokens": 198912
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 495
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c3cb981a7c1d748db04020660670f4c4630a8c8015a89c0c5dc53c3ab3c43b76"
+    },
+    {
+      "index": 135,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1240,
+        "prompt_tokens": 200262,
+        "total_tokens": 201502,
+        "prompt_tokens_details": {
+          "cached_tokens": 199424
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1104
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "6f90d32aba7ceee3ac5b929544a786e900c9e0f72ec9c8b165646877a093a62c"
+    },
+    {
+      "index": 136,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 838,
+        "prompt_tokens": 201683,
+        "total_tokens": 202521,
+        "prompt_tokens_details": {
+          "cached_tokens": 200192
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 698
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "63cecf8a355c8e858ac41a512b0b18b31c34e42adc1a73dbb1b39858b9288489"
+    },
+    {
+      "index": 137,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 858,
+        "prompt_tokens": 202741,
+        "total_tokens": 203599,
+        "prompt_tokens_details": {
+          "cached_tokens": 201600
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 719
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "02c6ab2157ad3a02b48b158178cca6227e5677edb22784e1f0b3704680d11e5d"
+    },
+    {
+      "index": 138,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1402,
+        "prompt_tokens": 203824,
+        "total_tokens": 205226,
+        "prompt_tokens_details": {
+          "cached_tokens": 202624
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1032
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "85ccd82a4534037cfc35d4c5a71851277e754bf548816eb941b5f39406961fa8"
+    },
+    {
+      "index": 139,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 1013,
+        "prompt_tokens": 205293,
+        "total_tokens": 206306,
+        "prompt_tokens_details": {
+          "cached_tokens": 203776
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 693
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c81a6798a219eb2f8ebbbb99956f28986e03c13e42e7ac2732fb225011a6067a"
+    },
+    {
+      "index": 140,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 887,
+        "prompt_tokens": 206359,
+        "total_tokens": 207246,
+        "prompt_tokens_details": {
+          "cached_tokens": 205184
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 480
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "8e292ce1ad1c0f8cbba4a502c706a5e0b2f156e732277abb4813dc559c171631"
+    },
+    {
+      "index": 141,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 2409,
+        "prompt_tokens": 208776,
+        "total_tokens": 211185,
+        "prompt_tokens_details": {
+          "cached_tokens": 206336
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1415
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2655bee35a6da9bd576f7e5f39c75fa423f57d1492522f16d51a963ec93cc4c3"
+    },
+    {
+      "index": 142,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 350,
+        "prompt_tokens": 211439,
+        "total_tokens": 211789,
+        "prompt_tokens_details": {
+          "cached_tokens": 208768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 234
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2c510844c7ea89678237a117885cb9533d7952e2c6dfee76b83c6cade2990c64"
+    },
+    {
+      "index": 143,
+      "stage": "R2",
+      "status": 200,
+      "visible_files": 205,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 211927,
+        "total_tokens": 211991,
+        "prompt_tokens_details": {
+          "cached_tokens": 211328
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "10120cd666dd8bae5a2ad117c2e9737f0d35fc118ca13b23a99cc1f8eb3b3339"
+    },
+    {
+      "index": 144,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 212373,
+        "total_tokens": 212466,
+        "prompt_tokens_details": {
+          "cached_tokens": 211840
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 18
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b932531abc9ca934c2880bd259e7364685def2c1b49ce02dd676ba8b6cc09f94"
+    },
+    {
+      "index": 145,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 92,
+        "prompt_tokens": 212828,
+        "total_tokens": 212920,
+        "prompt_tokens_details": {
+          "cached_tokens": 212352
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "9aff77ca8f24872b21be18abe1317fe220ee9d409d5e2fae54e74300e686afcc"
+    },
+    {
+      "index": 146,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 2221,
+        "prompt_tokens": 214950,
+        "total_tokens": 217171,
+        "prompt_tokens_details": {
+          "cached_tokens": 212736
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2113
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "8fc5414b163fa78253ce28193197d5da32dd5624b3a611afd480f30c6e1ab3a8"
+    },
+    {
+      "index": 147,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 3337,
+        "prompt_tokens": 217756,
+        "total_tokens": 221093,
+        "prompt_tokens_details": {
+          "cached_tokens": 214912
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 409
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b6cead0f4de636151e9585a09bb9346d28211aad57a8fb27a4d33bfd36fd37a0"
+    },
+    {
+      "index": 148,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 414,
+        "prompt_tokens": 221401,
+        "total_tokens": 221815,
+        "prompt_tokens_details": {
+          "cached_tokens": 217728
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 171
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "18ac3e9eca92466665d02b82e6edb23e8513739310cc9e780362dad3cb5096f1"
+    },
+    {
+      "index": 149,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 222163,
+        "total_tokens": 222238,
+        "prompt_tokens_details": {
+          "cached_tokens": 221312
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "9480bcaab608755f32a65a602c112fc3fdff3bf8425022c7b8eb0f75a19fc38a"
+    },
+    {
+      "index": 150,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 378,
+        "prompt_tokens": 222646,
+        "total_tokens": 223024,
+        "prompt_tokens_details": {
+          "cached_tokens": 222080
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 62
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "554cd2042348b7662be614b2e47574d8421c7bdfae8da4dceda873bf263a0180"
+    },
+    {
+      "index": 151,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 223154,
+        "total_tokens": 223219,
+        "prompt_tokens_details": {
+          "cached_tokens": 222592
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "4c83df64e36c7102c76599190858bcdd1df7d6deee9e690f3ff958a6f9cf5ad2"
+    },
+    {
+      "index": 152,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 267,
+        "prompt_tokens": 223416,
+        "total_tokens": 223683,
+        "prompt_tokens_details": {
+          "cached_tokens": 223104
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "7e80dafcfb3e7f1fb4e7c8a0ae28a85d7ea2840efb87b9325f07114c8745fd0d"
+    },
+    {
+      "index": 153,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1516,
+        "prompt_tokens": 223730,
+        "total_tokens": 225246,
+        "prompt_tokens_details": {
+          "cached_tokens": 223360
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1227
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2e547e8761c03616e65fe18ace7a60aac39d804e60c009b446fb5c01571e7326"
+    },
+    {
+      "index": 154,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 3441,
+        "prompt_tokens": 226630,
+        "total_tokens": 230071,
+        "prompt_tokens_details": {
+          "cached_tokens": 223616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2046
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1437c0b9dd28c2bf63176d6a72ee023eaa62fc80ae3e414156638bedac5936c3"
+    },
+    {
+      "index": 155,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1021,
+        "prompt_tokens": 230089,
+        "total_tokens": 231110,
+        "prompt_tokens_details": {
+          "cached_tokens": 226560
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 314
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "50cc41a1d0600482a9eab4c7e61d7cba958da050fede80ed294097d6a798fd08"
+    },
+    {
+      "index": 156,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 216,
+        "prompt_tokens": 231197,
+        "total_tokens": 231413,
+        "prompt_tokens_details": {
+          "cached_tokens": 230016
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "695bd80617ff6845814f2cd595555b940b93cddd50a67a3ce9cad3b1c468e1f1"
+    },
+    {
+      "index": 157,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 3632,
+        "prompt_tokens": 231445,
+        "total_tokens": 235077,
+        "prompt_tokens_details": {
+          "cached_tokens": 231168
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1698
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1767b8ac3c7fd00361d9217ebf30ca6ce0aaff75bc73318789d7f6a262a46c91"
+    },
+    {
+      "index": 158,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 931,
+        "prompt_tokens": 235102,
+        "total_tokens": 236033,
+        "prompt_tokens_details": {
+          "cached_tokens": 231424
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 445
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b8e115c16a0635e4fe805a25114020acc46f5f00ca960f7d0d226962d4d846e6"
+    },
+    {
+      "index": 159,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 4940,
+        "prompt_tokens": 236077,
+        "total_tokens": 241017,
+        "prompt_tokens_details": {
+          "cached_tokens": 235008
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2238
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "8265f53f4cc82234859b23b2d843d9d5e9ebd0d3dab9492225e07e8416a59b24"
+    },
+    {
+      "index": 160,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 957,
+        "prompt_tokens": 241035,
+        "total_tokens": 241992,
+        "prompt_tokens_details": {
+          "cached_tokens": 236032
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "afe0e40c01dd6655dbb683cde19772288a5ed62e9294316f1bde5f97c66b9d41"
+    },
+    {
+      "index": 161,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 318,
+        "prompt_tokens": 242140,
+        "total_tokens": 242458,
+        "prompt_tokens_details": {
+          "cached_tokens": 241024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 115
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b8ee2989706c5f9cc807a8d447cb033a7e1b287cae1405367f48d6336ed6a853"
+    },
+    {
+      "index": 162,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 570,
+        "prompt_tokens": 242626,
+        "total_tokens": 243196,
+        "prompt_tokens_details": {
+          "cached_tokens": 242048
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 316
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "54cba7dcf8ddb1d4ef2294dc512ae02fb65ff0c8f283c500ded14d6108d36cf3"
+    },
+    {
+      "index": 163,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 575,
+        "prompt_tokens": 243267,
+        "total_tokens": 243842,
+        "prompt_tokens_details": {
+          "cached_tokens": 242560
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 345
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "15a5ad24a26135d0e2f53eb0feb0bcf4a96a09c7f3157197239f33dff3903c44"
+    },
+    {
+      "index": 164,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 291,
+        "prompt_tokens": 243881,
+        "total_tokens": 244172,
+        "prompt_tokens_details": {
+          "cached_tokens": 243200
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 154
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "af6595a27c7ffce9ae0605eaae3739cdc7d9e0b79dc86f45a0ea28a79086ae59"
+    },
+    {
+      "index": 165,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 487,
+        "prompt_tokens": 244321,
+        "total_tokens": 244808,
+        "prompt_tokens_details": {
+          "cached_tokens": 243840
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 300
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "76c4f9dc6dbbc2d49d22e31a97ce7fb0fbe962fe3c465dd03f44d95d1ad7eda8"
+    },
+    {
+      "index": 166,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 433,
+        "prompt_tokens": 245478,
+        "total_tokens": 245911,
+        "prompt_tokens_details": {
+          "cached_tokens": 244224
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 300
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "6b792207b20b92dbe5a972b64b4bc68984d8bd2afdc350b096b7a3c829fbe1aa"
+    },
+    {
+      "index": 167,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 2178,
+        "prompt_tokens": 246081,
+        "total_tokens": 248259,
+        "prompt_tokens_details": {
+          "cached_tokens": 245376
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 677
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "a5104d87f283ebf0e47252d69b7c4c3dc75cf0d0ceff54e102ae08c2a6720045"
+    },
+    {
+      "index": 168,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 337,
+        "prompt_tokens": 248433,
+        "total_tokens": 248770,
+        "prompt_tokens_details": {
+          "cached_tokens": 246016
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 81
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b0876df18151c92e970b78430d453d85ab768181bf8944a7ebca6d5c7d5fed58"
+    },
+    {
+      "index": 169,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 492,
+        "prompt_tokens": 248952,
+        "total_tokens": 249444,
+        "prompt_tokens_details": {
+          "cached_tokens": 248320
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 104
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "f5b488b21e6cca5bb33a717602eceae2b9ff3caef25332eb5112e4fb2e151a4c"
+    },
+    {
+      "index": 170,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1443,
+        "prompt_tokens": 249489,
+        "total_tokens": 250932,
+        "prompt_tokens_details": {
+          "cached_tokens": 248832
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 678
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "8271db882c2b08a7f643b4d36653d16e7a75a40fe1fc4ad131a52631be389257"
+    },
+    {
+      "index": 171,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 982,
+        "prompt_tokens": 250977,
+        "total_tokens": 251959,
+        "prompt_tokens_details": {
+          "cached_tokens": 249472
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 491
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "f264464cb3acafef2c83d539241e773837b4eaee1004bc1b503256183f519e6b"
+    },
+    {
+      "index": 172,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 319,
+        "prompt_tokens": 252247,
+        "total_tokens": 252566,
+        "prompt_tokens_details": {
+          "cached_tokens": 250880
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "47f06f5aeefbb2c5814aa1e25abb69ea87ae3be8efd4d0b65fed803ef9dfaa08"
+    },
+    {
+      "index": 173,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 552,
+        "prompt_tokens": 252684,
+        "total_tokens": 253236,
+        "prompt_tokens_details": {
+          "cached_tokens": 252160
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 234
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1d5eb258f11513af168b2fbf04fcb2f8d026fef9f4b8a88998dc360c12811983"
+    },
+    {
+      "index": 174,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 817,
+        "prompt_tokens": 253381,
+        "total_tokens": 254198,
+        "prompt_tokens_details": {
+          "cached_tokens": 252672
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 314
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "87ac340916a59d882bf41b60e675d84735a0aac5ca4bd88b08f95c3cbe987a5f"
+    },
+    {
+      "index": 175,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 764,
+        "prompt_tokens": 254351,
+        "total_tokens": 255115,
+        "prompt_tokens_details": {
+          "cached_tokens": 253312
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 386
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "368a8556b74acaf7f13379159093fbfb670560bc6e850e33c1ec335cc3b46b0e"
+    },
+    {
+      "index": 176,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 491,
+        "prompt_tokens": 255186,
+        "total_tokens": 255677,
+        "prompt_tokens_details": {
+          "cached_tokens": 254336
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 39
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "7e6e40cd49c16f495bbd1df89942975c7bb4861837518e8e5173f1ef1b261e58"
+    },
+    {
+      "index": 177,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 612,
+        "prompt_tokens": 256548,
+        "total_tokens": 257160,
+        "prompt_tokens_details": {
+          "cached_tokens": 255104
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 475
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b39f39bbaa0d9e3baed81932aa8035a4244a7e39542339f102c17b3693ba9015"
+    },
+    {
+      "index": 178,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1234,
+        "prompt_tokens": 257331,
+        "total_tokens": 258565,
+        "prompt_tokens_details": {
+          "cached_tokens": 256512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 299
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c411f777e7fd00c9c7cc6819bd972b67bf0c25789476c775d5d655609a8094b3"
+    },
+    {
+      "index": 179,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 258608,
+        "total_tokens": 258706,
+        "prompt_tokens_details": {
+          "cached_tokens": 257280
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "42a4dbbd97f622a157ef5cc9e70111aaed1aad862f33ceb9585b5ca79525607f"
+    },
+    {
+      "index": 180,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 773,
+        "prompt_tokens": 258958,
+        "total_tokens": 259731,
+        "prompt_tokens_details": {
+          "cached_tokens": 258560
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 507
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "42a476374f510713b709bfaa7444e3b62f383ceee77e1b2e0cd544ccc892860c"
+    },
+    {
+      "index": 181,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 973,
+        "prompt_tokens": 259846,
+        "total_tokens": 260819,
+        "prompt_tokens_details": {
+          "cached_tokens": 258944
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 538
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5638c520e04aa5e81d9a06d3a840483525a163759261b2152ac63bba71096127"
+    },
+    {
+      "index": 182,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 81,
+        "prompt_tokens": 260882,
+        "total_tokens": 260963,
+        "prompt_tokens_details": {
+          "cached_tokens": 259840
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2280eb734ce149835d2851d8629352cda2ed403854a859c7c7a04d4dd4294a89"
+    },
+    {
+      "index": 183,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 249,
+        "prompt_tokens": 261080,
+        "total_tokens": 261329,
+        "prompt_tokens_details": {
+          "cached_tokens": 260864
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 100
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2d708d741eed39adb20df3e6f149df06c2bbd9347d4733cd3ccba45368bc5bd2"
+    },
+    {
+      "index": 184,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 540,
+        "prompt_tokens": 261460,
+        "total_tokens": 262000,
+        "prompt_tokens_details": {
+          "cached_tokens": 260992
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 439
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "87dc4f695c8e950d1464f41cfbc1a3cba60ca13d5e4e892e0a38999f10468921"
+    },
+    {
+      "index": 185,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 441,
+        "prompt_tokens": 262605,
+        "total_tokens": 263046,
+        "prompt_tokens_details": {
+          "cached_tokens": 261376
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 368
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "17de06a68a403033e7a2e814f48c2af3152a6a3bb21ed5345b52695b5e66be50"
+    },
+    {
+      "index": 186,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 330,
+        "prompt_tokens": 263843,
+        "total_tokens": 264173,
+        "prompt_tokens_details": {
+          "cached_tokens": 262528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 257
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "3220c3bc9253ba58b3546412d4e8b6b55af6a0be70daf2e8b4831e074fea789b"
+    },
+    {
+      "index": 187,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1632,
+        "prompt_tokens": 265067,
+        "total_tokens": 266699,
+        "prompt_tokens_details": {
+          "cached_tokens": 263808
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1218
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1560f8f667029ed369877b7276917e7e0ce3ee83b6ecaea01c7043dcb838102b"
+    },
+    {
+      "index": 188,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 752,
+        "prompt_tokens": 268909,
+        "total_tokens": 269661,
+        "prompt_tokens_details": {
+          "cached_tokens": 264960
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 489
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c7d33edda240068f6d49e0b3de5be20afcbdaa6d55666b850d687ebef61a7876"
+    },
+    {
+      "index": 189,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 386,
+        "prompt_tokens": 269762,
+        "total_tokens": 270148,
+        "prompt_tokens_details": {
+          "cached_tokens": 268800
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 148
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "d80befa242e8870bfe0f7fa01f4c0ecba73e66b6a8dcc8b5f7ff744dc10d3ad3"
+    },
+    {
+      "index": 190,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 220,
+        "prompt_tokens": 270497,
+        "total_tokens": 270717,
+        "prompt_tokens_details": {
+          "cached_tokens": 269696
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b147c8045586b0a5b4a183c1de8a880fc0088f66d102ffa68b8d17fd3deb2dc5"
+    },
+    {
+      "index": 191,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 930,
+        "prompt_tokens": 270952,
+        "total_tokens": 271882,
+        "prompt_tokens_details": {
+          "cached_tokens": 270464
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 802
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "862d75bbf48f22ce38f1842472b06acf794dc401e4f07c6c4c4d380e9da4cd9e"
+    },
+    {
+      "index": 192,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1915,
+        "prompt_tokens": 272093,
+        "total_tokens": 274008,
+        "prompt_tokens_details": {
+          "cached_tokens": 270848
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 649
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "45332e57a94450e5ebeeff4efd47ca1b0bfaae740c9309edee130f2abf271111"
+    },
+    {
+      "index": 193,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 274033,
+        "total_tokens": 274193,
+        "prompt_tokens_details": {
+          "cached_tokens": 272000
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 89
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "d86a5841abfbea29011d3bcf8ea3eca5a11a53d01608e00cdb87be94b301a6e2"
+    },
+    {
+      "index": 194,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 411,
+        "prompt_tokens": 274643,
+        "total_tokens": 275054,
+        "prompt_tokens_details": {
+          "cached_tokens": 273920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 112
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "64e7d69f8b5910c4a4055a1da25855c9c00eef611406a9ac245e0d92c809b5b0"
+    },
+    {
+      "index": 195,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 125,
+        "prompt_tokens": 275079,
+        "total_tokens": 275204,
+        "prompt_tokens_details": {
+          "cached_tokens": 274560
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 52
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "235ff9d21762cecf51c808bf0ef2459371d105a51007f8566c76c7e031780af3"
+    },
+    {
+      "index": 196,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 114,
+        "prompt_tokens": 275375,
+        "total_tokens": 275489,
+        "prompt_tokens_details": {
+          "cached_tokens": 275072
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "27a1104fc5ec0d8f549c0e7893df4d615a122edbd32badb11be136c989b2504d"
+    },
+    {
+      "index": 197,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 2103,
+        "prompt_tokens": 276460,
+        "total_tokens": 278563,
+        "prompt_tokens_details": {
+          "cached_tokens": 275328
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1338
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b33d9da1fe0badddf07097b834aa3a0e348b01398381128f8680a4d765bac8cc"
+    },
+    {
+      "index": 198,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 605,
+        "prompt_tokens": 278620,
+        "total_tokens": 279225,
+        "prompt_tokens_details": {
+          "cached_tokens": 276352
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 378
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "3a5024c96a0f0631ddd92bbcf18d8cafd8a518378741e3c2a2f79757e9a75669"
+    },
+    {
+      "index": 199,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 584,
+        "prompt_tokens": 279361,
+        "total_tokens": 279945,
+        "prompt_tokens_details": {
+          "cached_tokens": 278528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 274
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "533453d87d3bb6af303988de8f0156797e698265164202e35f28b36ac65b939f"
+    },
+    {
+      "index": 200,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 825,
+        "prompt_tokens": 280330,
+        "total_tokens": 281155,
+        "prompt_tokens_details": {
+          "cached_tokens": 279296
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 290
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "42dc7d9f5af7cc92ea59443fd99b9b082689765b8fdf6fa09fba1f9c88f8fde6"
+    },
+    {
+      "index": 201,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 281217,
+        "total_tokens": 281291,
+        "prompt_tokens_details": {
+          "cached_tokens": 280320
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "a5b288335d4c70713a9a26dc5da380d3acd8190215a479e39acbcce89cf6bd3d"
+    },
+    {
+      "index": 202,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 993,
+        "prompt_tokens": 283341,
+        "total_tokens": 284334,
+        "prompt_tokens_details": {
+          "cached_tokens": 281216
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 849
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c69fd2d9f3bd2a3342ddaae9609b43e26677fcf31504e34c63aad0c200f330e3"
+    },
+    {
+      "index": 203,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1142,
+        "prompt_tokens": 284415,
+        "total_tokens": 285557,
+        "prompt_tokens_details": {
+          "cached_tokens": 283264
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1d6c4be6c7842e723206e9c0c82fa9fba28e0be6b78e823d37b9a510a9daa2ce"
+    },
+    {
+      "index": 204,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 993,
+        "prompt_tokens": 285622,
+        "total_tokens": 286615,
+        "prompt_tokens_details": {
+          "cached_tokens": 284288
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 237
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "bfbb809fdd54f53fc5b8a1b3fa0c1b886ba96ecd85c4ef1bdd4a5cc8e7257ad7"
+    },
+    {
+      "index": 205,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 286694,
+        "total_tokens": 286798,
+        "prompt_tokens_details": {
+          "cached_tokens": 285568
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "e6655314397e1b9a1df49c62a35b6d0d38d41d0c322814ea7461ed4e9cb963d6"
+    },
+    {
+      "index": 206,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 659,
+        "prompt_tokens": 287347,
+        "total_tokens": 288006,
+        "prompt_tokens_details": {
+          "cached_tokens": 286592
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 513
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b93a92cf3a2dc47471a3108eb25a834eeb43f91dd9127f9db128a6780842ecca"
+    },
+    {
+      "index": 207,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 583,
+        "prompt_tokens": 288073,
+        "total_tokens": 288656,
+        "prompt_tokens_details": {
+          "cached_tokens": 287232
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 337
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "0eeedaa408a0dcb702bb514289b58b224c55f888d226570ebe46ea707efe2509"
+    },
+    {
+      "index": 208,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 586,
+        "prompt_tokens": 288747,
+        "total_tokens": 289333,
+        "prompt_tokens_details": {
+          "cached_tokens": 288000
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 351
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5fa0f22e16d7c97d65e952047818ccfdd944199d9d4dbd58116df3f0b47fe39a"
+    },
+    {
+      "index": 209,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 814,
+        "prompt_tokens": 289419,
+        "total_tokens": 290233,
+        "prompt_tokens_details": {
+          "cached_tokens": 288640
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 528
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "160462586907010aebdb25d1a7e04e17abcbc983edccde2c2254ad2d54bdb672"
+    },
+    {
+      "index": 210,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 643,
+        "prompt_tokens": 290302,
+        "total_tokens": 290945,
+        "prompt_tokens_details": {
+          "cached_tokens": 289408
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 482
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2858b05dc3758f222fcf6c5591fea71a347f29544aba1837db9c22dc244e998b"
+    },
+    {
+      "index": 211,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 737,
+        "prompt_tokens": 291010,
+        "total_tokens": 291747,
+        "prompt_tokens_details": {
+          "cached_tokens": 290176
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 551
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "9f5187ed947709a80c61a31b2a273da860b714d19714b9610aa23f52d756c524"
+    },
+    {
+      "index": 212,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 589,
+        "prompt_tokens": 291796,
+        "total_tokens": 292385,
+        "prompt_tokens_details": {
+          "cached_tokens": 290944
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 415
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "9552ac2888fa8ca4fc7d8d0cdde5116ecd615173225e405c1604bc2cdc8d61aa"
+    },
+    {
+      "index": 213,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 476,
+        "prompt_tokens": 292426,
+        "total_tokens": 292902,
+        "prompt_tokens_details": {
+          "cached_tokens": 291712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 196
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "e9c0ec2b804a825ae87d468191deb92b31099e005f8f3b4787a0565e87e9e4fe"
+    },
+    {
+      "index": 214,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 934,
+        "prompt_tokens": 293018,
+        "total_tokens": 293952,
+        "prompt_tokens_details": {
+          "cached_tokens": 292352
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 569
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ab5c6580b09527d3c67b55b7ef2906a6db4cfc527c56359e34f1aa3cd6b89341"
+    },
+    {
+      "index": 215,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 391,
+        "prompt_tokens": 293994,
+        "total_tokens": 294385,
+        "prompt_tokens_details": {
+          "cached_tokens": 292992
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 23
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "f863b71bd667dda9cc76db7336e27a6d14015bdf2bfbbf302732dd5e33b5e665"
+    },
+    {
+      "index": 216,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 636,
+        "prompt_tokens": 294485,
+        "total_tokens": 295121,
+        "prompt_tokens_details": {
+          "cached_tokens": 293888
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 291
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "afa20b0a11476d6ed2010443685181ef40cea03f2e56ce62928a52bc02ffa5a2"
+    },
+    {
+      "index": 217,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1102,
+        "prompt_tokens": 295196,
+        "total_tokens": 296298,
+        "prompt_tokens_details": {
+          "cached_tokens": 294400
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 424
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5ade5aa08d4f1d9daa4e5f81a711598ebb00f50167298ce4292523891f104d94"
+    },
+    {
+      "index": 218,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 296389,
+        "total_tokens": 296453,
+        "prompt_tokens_details": {
+          "cached_tokens": 295168
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5174137f60ba9bbe11831f3b018d96221dbc57bf32727fe6b6a1b3b45cdea252"
+    },
+    {
+      "index": 219,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 212,
+        "prompt_tokens": 296629,
+        "total_tokens": 296841,
+        "prompt_tokens_details": {
+          "cached_tokens": 296320
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "d7b76c0d5be2fca3fe745d81acf73da53de41612690074db9ac1acf3aede1961"
+    },
+    {
+      "index": 220,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 296918,
+        "total_tokens": 296982,
+        "prompt_tokens_details": {
+          "cached_tokens": 296576
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2536270fd38dbc3b32a43168f4a9216e5476b3b77a47114cf72ae8c099547209"
+    },
+    {
+      "index": 221,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 235,
+        "prompt_tokens": 297059,
+        "total_tokens": 297294,
+        "prompt_tokens_details": {
+          "cached_tokens": 296832
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 155
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ac20518b0a96be68f12292644ecded6bcfd4931f34a04cc301c810119cc62118"
+    },
+    {
+      "index": 222,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 210,
+        "prompt_tokens": 297668,
+        "total_tokens": 297878,
+        "prompt_tokens_details": {
+          "cached_tokens": 296960
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "0f5af8faff7d675e5ff9e517a542a1b585bc7817f2ba22defee369b64d3542c2"
+    },
+    {
+      "index": 223,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 429,
+        "prompt_tokens": 297988,
+        "total_tokens": 298417,
+        "prompt_tokens_details": {
+          "cached_tokens": 297600
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 266
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5a7a5cbb0247aeb6e2b360c3c90d7fe7dde1bce3364a12e1015269b4ae591765"
+    },
+    {
+      "index": 224,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 298543,
+        "total_tokens": 298613,
+        "prompt_tokens_details": {
+          "cached_tokens": 297984
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "e07f824212ae65c8137521c6243135393aa6672b43656c29e5f7fdc83d928f58"
+    },
+    {
+      "index": 225,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 674,
+        "prompt_tokens": 298802,
+        "total_tokens": 299476,
+        "prompt_tokens_details": {
+          "cached_tokens": 298496
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 217
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "71b5a2bff97275eef51baf8f4bb40ee3ca05065cea2a113836665e3b10943585"
+    },
+    {
+      "index": 226,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 299501,
+        "total_tokens": 299573,
+        "prompt_tokens_details": {
+          "cached_tokens": 298752
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ec5a84934dbef5764cd65545f6d38b239a5b9f90ca6ea591854003a4792ee0a8"
+    },
+    {
+      "index": 227,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1727,
+        "prompt_tokens": 301198,
+        "total_tokens": 302925,
+        "prompt_tokens_details": {
+          "cached_tokens": 299392
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 913
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5fdf89c128d54911c867c9bd615416f36642285dcb6f4e5ff1b2fca9a4238f92"
+    },
+    {
+      "index": 228,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 567,
+        "prompt_tokens": 302976,
+        "total_tokens": 303543,
+        "prompt_tokens_details": {
+          "cached_tokens": 301184
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 193
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "9af0a2732f2ef51f40889d500fe026276cb19862dd5fa41adceb5793bf67f8df"
+    },
+    {
+      "index": 229,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 600,
+        "prompt_tokens": 303640,
+        "total_tokens": 304240,
+        "prompt_tokens_details": {
+          "cached_tokens": 302976
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 253
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "817941bba1361b213098dab360b6755afaea7da38cdaf46286388080371da3a1"
+    },
+    {
+      "index": 230,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 118,
+        "prompt_tokens": 304300,
+        "total_tokens": 304418,
+        "prompt_tokens_details": {
+          "cached_tokens": 303616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "a782bfb186c1770028030d1503f7a3f107d0b67b6584882d6c6d8ccb0fca1a54"
+    },
+    {
+      "index": 231,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1453,
+        "prompt_tokens": 304558,
+        "total_tokens": 306011,
+        "prompt_tokens_details": {
+          "cached_tokens": 304256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1023
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b89d07665f21a96c90999a36075dd8531fd3bf9ca5309e3b5420027d831828ba"
+    },
+    {
+      "index": 232,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1443,
+        "prompt_tokens": 306941,
+        "total_tokens": 308384,
+        "prompt_tokens_details": {
+          "cached_tokens": 304512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1091
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "35ebdf75c76339e0bfb20569553c33ea02136f64f101ca8e4f305692558d5740"
+    },
+    {
+      "index": 233,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 572,
+        "prompt_tokens": 308828,
+        "total_tokens": 309400,
+        "prompt_tokens_details": {
+          "cached_tokens": 306816
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 199
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "98acb9e65837f444624e234ff59bceb920fccd5e0f31a5553806ec0d3c0d04a8"
+    },
+    {
+      "index": 234,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1531,
+        "prompt_tokens": 310103,
+        "total_tokens": 311634,
+        "prompt_tokens_details": {
+          "cached_tokens": 308736
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1071
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2af41cce32c8efb87b8f17b2e4acef7f9520cf7fad4736689116dd177a3c7669"
+    },
+    {
+      "index": 235,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1841,
+        "prompt_tokens": 311809,
+        "total_tokens": 313650,
+        "prompt_tokens_details": {
+          "cached_tokens": 310016
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 405
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "8922ebfc11b3fa2940a3b369bb8bbda35e5a4196b3aaa7a579b01692e9125170"
+    },
+    {
+      "index": 236,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 1356,
+        "prompt_tokens": 313732,
+        "total_tokens": 315088,
+        "prompt_tokens_details": {
+          "cached_tokens": 311808
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 773
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5709828c481b3ed57557c12c374f1e94fbb549d1d893c5db74ca5304b0b263cf"
+    },
+    {
+      "index": 237,
+      "stage": "R3",
+      "status": 200,
+      "visible_files": 225,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 315161,
+        "total_tokens": 315225,
+        "prompt_tokens_details": {
+          "cached_tokens": 313728
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "659807eba518675fcbdfaed646ae320b066db2fa02fdb910b724a5d40da195aa"
+    },
+    {
+      "index": 238,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 315371,
+        "total_tokens": 315460,
+        "prompt_tokens_details": {
+          "cached_tokens": 315136
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "bc0d38f5652fb494465bda7a4482f882e76f9bc2878ed2537fa3d0cf5771dd6b"
+    },
+    {
+      "index": 239,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 472,
+        "prompt_tokens": 316275,
+        "total_tokens": 316747,
+        "prompt_tokens_details": {
+          "cached_tokens": 315264
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 384
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "57c094dc9587abb253665ce9b6dc1540f094958d1893982d8458ed19c347259a"
+    },
+    {
+      "index": 240,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 569,
+        "prompt_tokens": 317204,
+        "total_tokens": 317773,
+        "prompt_tokens_details": {
+          "cached_tokens": 316160
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 479
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b0507ee0af35d0c55007ee2f133af590c19650032b57daab2e4a11a2fc092eef"
+    },
+    {
+      "index": 241,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 648,
+        "prompt_tokens": 317868,
+        "total_tokens": 318516,
+        "prompt_tokens_details": {
+          "cached_tokens": 317184
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 557
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "4ac5032894c155d881e97771779fe120f04466f8ab2738aedda7266ea0d7a4eb"
+    },
+    {
+      "index": 242,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 1499,
+        "prompt_tokens": 319036,
+        "total_tokens": 320535,
+        "prompt_tokens_details": {
+          "cached_tokens": 317824
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 940
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "10da4173b1d4024d3f05dd8d606860342381ed8b706d9a5c095f21ca5d3d37ca"
+    },
+    {
+      "index": 243,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 1068,
+        "prompt_tokens": 320686,
+        "total_tokens": 321754,
+        "prompt_tokens_details": {
+          "cached_tokens": 318976
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 979
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "7fd9126980237a3107f7606c64d8c0ce05d61a1010e2981f1552b4cc546c1350"
+    },
+    {
+      "index": 244,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 6813,
+        "prompt_tokens": 322455,
+        "total_tokens": 329268,
+        "prompt_tokens_details": {
+          "cached_tokens": 320640
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 422
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "58ac3b7008cd647c5df893f804f7b7c2a4134664fff5d566ae8020dd85e2d552"
+    },
+    {
+      "index": 245,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 2249,
+        "prompt_tokens": 329357,
+        "total_tokens": 331606,
+        "prompt_tokens_details": {
+          "cached_tokens": 322432
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 620
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b6833214ba5d787074a34d032a4633d0b551a0b49eac7663f6335edc7fa79112"
+    },
+    {
+      "index": 246,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 468,
+        "prompt_tokens": 331661,
+        "total_tokens": 332129,
+        "prompt_tokens_details": {
+          "cached_tokens": 329344
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "dc9054940898bcc72f5cf4f65cce36a48b53032846247dbfe1c94b88c2329917"
+    },
+    {
+      "index": 247,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 1180,
+        "prompt_tokens": 332278,
+        "total_tokens": 333458,
+        "prompt_tokens_details": {
+          "cached_tokens": 331648
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 357
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "bf73c29a4275aee65adb22c5b19243b907a6ec8ebb8e3621ab8f5c0e39ee6ab6"
+    },
+    {
+      "index": 248,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 498,
+        "prompt_tokens": 333489,
+        "total_tokens": 333987,
+        "prompt_tokens_details": {
+          "cached_tokens": 332160
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 108
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "4cc8be236b1ed25e1eecae274bdd6f05294ddd1ac68c5a984eb2cc6fbdb4b364"
+    },
+    {
+      "index": 249,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 130,
+        "prompt_tokens": 334024,
+        "total_tokens": 334154,
+        "prompt_tokens_details": {
+          "cached_tokens": 333440
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 52
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2bf3038d072ed658abc61fea16fdc833537bb98f3bc35a1102f5fe90ecd7ee65"
+    },
+    {
+      "index": 250,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 353,
+        "prompt_tokens": 334302,
+        "total_tokens": 334655,
+        "prompt_tokens_details": {
+          "cached_tokens": 333952
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 258
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5ca5acca7722b430fea6a7e7cec11a6b8d3e320162e2f7906b2ef97b8ef8dcc9"
+    },
+    {
+      "index": 251,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 316,
+        "prompt_tokens": 335766,
+        "total_tokens": 336082,
+        "prompt_tokens_details": {
+          "cached_tokens": 334208
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 153
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ba69187e7d4452369e774fab2a71f0ed821d26306d15786718db5d309b87eedc"
+    },
+    {
+      "index": 252,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 935,
+        "prompt_tokens": 336276,
+        "total_tokens": 337211,
+        "prompt_tokens_details": {
+          "cached_tokens": 335744
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 97
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b8321798c1518c35f6a2ea724ea9e23d414f12cb20cd6e2c284581f821a0854c"
+    },
+    {
+      "index": 253,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 809,
+        "prompt_tokens": 337271,
+        "total_tokens": 338080,
+        "prompt_tokens_details": {
+          "cached_tokens": 336256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 165
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5be33ffa0b024187b235f0c31a38351d301be5c3327f44a7d6f755e6571c994e"
+    },
+    {
+      "index": 254,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 1168,
+        "prompt_tokens": 338244,
+        "total_tokens": 339412,
+        "prompt_tokens_details": {
+          "cached_tokens": 337152
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 224
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "489c609aa381717b83ca2573d0f0ab55785675afb7b6781949eabb415d0338e3"
+    },
+    {
+      "index": 255,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 1541,
+        "prompt_tokens": 339551,
+        "total_tokens": 341092,
+        "prompt_tokens_details": {
+          "cached_tokens": 338176
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 646
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b4b7322ba9c08875ff341b4a870321583dd3f842f22b2ca1a63c6a06c1c6afb5"
+    },
+    {
+      "index": 256,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 947,
+        "prompt_tokens": 341149,
+        "total_tokens": 342096,
+        "prompt_tokens_details": {
+          "cached_tokens": 339456
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 462
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "04282dc7e7ace34b0665880d49bce4259027fcc20b4c7158402e11766358be06"
+    },
+    {
+      "index": 257,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 190,
+        "prompt_tokens": 342181,
+        "total_tokens": 342371,
+        "prompt_tokens_details": {
+          "cached_tokens": 341120
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "d350ad00546a39d375223458f51e2340e3712770bd7350c8ec83cabc79608dcd"
+    },
+    {
+      "index": 258,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 328,
+        "prompt_tokens": 342591,
+        "total_tokens": 342919,
+        "prompt_tokens_details": {
+          "cached_tokens": 342144
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 227
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "f1c39ad711fd9b2fe0c58235e4cbb048cc81aa82a00923b2551237a8765ed07f"
+    },
+    {
+      "index": 259,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 548,
+        "prompt_tokens": 343772,
+        "total_tokens": 344320,
+        "prompt_tokens_details": {
+          "cached_tokens": 342528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 191
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "489aafee6540fad3e4107b7fc06d1d2af87c537948514964226435411ec4a5a0"
+    },
+    {
+      "index": 260,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 2452,
+        "prompt_tokens": 344695,
+        "total_tokens": 347147,
+        "prompt_tokens_details": {
+          "cached_tokens": 343680
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 726
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "12d3dc76c2a5294eab6b1db213cc6536070d56d2957720755063de2f42e5a68c"
+    },
+    {
+      "index": 261,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 657,
+        "prompt_tokens": 347399,
+        "total_tokens": 348056,
+        "prompt_tokens_details": {
+          "cached_tokens": 344576
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 435
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "d7976210048974599cda6a4bc2bc9fafff40b87b2e5d2be4cf14ca7631c1af97"
+    },
+    {
+      "index": 262,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 817,
+        "prompt_tokens": 348136,
+        "total_tokens": 348953,
+        "prompt_tokens_details": {
+          "cached_tokens": 347392
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 628
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "19c7ee91e794771a15d75eae9e4ad6438fc8b9df57b978c14428475114461d23"
+    },
+    {
+      "index": 263,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 1372,
+        "prompt_tokens": 349139,
+        "total_tokens": 350511,
+        "prompt_tokens_details": {
+          "cached_tokens": 348032
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 355
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "8d09e00cbb9711f7d7cc2315d6d357fccfa9697fee0a8e9ac56e8f43b22255bd"
+    },
+    {
+      "index": 264,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 882,
+        "prompt_tokens": 350721,
+        "total_tokens": 351603,
+        "prompt_tokens_details": {
+          "cached_tokens": 349056
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 579
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "20267553eb17d71970b0b7199bacbaa8cb42cbf342375339db3f3c3f574d5320"
+    },
+    {
+      "index": 265,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 996,
+        "prompt_tokens": 351697,
+        "total_tokens": 352693,
+        "prompt_tokens_details": {
+          "cached_tokens": 350720
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 660
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "223f230778cc8c1b70301133e4a489034c98a9149e10295003e6fdbea9b39e8c"
+    },
+    {
+      "index": 266,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 358,
+        "prompt_tokens": 352808,
+        "total_tokens": 353166,
+        "prompt_tokens_details": {
+          "cached_tokens": 351616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 181
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5fe1eea413fc198c4d4a6a5bcf62406e0d7c2cadbfa659bdf5d924f55546f057"
+    },
+    {
+      "index": 267,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 583,
+        "prompt_tokens": 353326,
+        "total_tokens": 353909,
+        "prompt_tokens_details": {
+          "cached_tokens": 352768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 431
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "052524a2092636dbec51d49017714c38debba558e9c8ef3bfba9f5b92b1a6585"
+    },
+    {
+      "index": 268,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 353963,
+        "total_tokens": 354027,
+        "prompt_tokens_details": {
+          "cached_tokens": 353280
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5b823ddfafd21ede65cd02d13902e18f8ca5f7fe4b1ec2dcaa5691e9cf4d1531"
+    },
+    {
+      "index": 269,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 653,
+        "prompt_tokens": 354149,
+        "total_tokens": 354802,
+        "prompt_tokens_details": {
+          "cached_tokens": 353920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 587
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ef0cbe84a71e687fac3fc6e9e80503d3c8174d50ccdc475f515a502b09135b2f"
+    },
+    {
+      "index": 270,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 1208,
+        "prompt_tokens": 354919,
+        "total_tokens": 356127,
+        "prompt_tokens_details": {
+          "cached_tokens": 354048
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 917
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b2c3ae98049a1b3c8488f7b3345aeae0f938efb5ca7f65c10f3ef18a676f19da"
+    },
+    {
+      "index": 271,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 2879,
+        "prompt_tokens": 356408,
+        "total_tokens": 359287,
+        "prompt_tokens_details": {
+          "cached_tokens": 354816
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 791
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ae6026500f4310bd2e89fe1a35fad13bb3c363662093f5b7c168dff3e83e69d9"
+    },
+    {
+      "index": 272,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 278,
+        "prompt_tokens": 359429,
+        "total_tokens": 359707,
+        "prompt_tokens_details": {
+          "cached_tokens": 356352
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 180
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "889990fa9c75549decacfbba83ff15e6cfcb1ca79550755f4f776df2971f8b0f"
+    },
+    {
+      "index": 273,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 359773,
+        "total_tokens": 359868,
+        "prompt_tokens_details": {
+          "cached_tokens": 359424
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "351a348eb7044173032e38b06e3ece6b6a1160039315767b53e87728e3ea3780"
+    },
+    {
+      "index": 274,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 619,
+        "prompt_tokens": 360029,
+        "total_tokens": 360648,
+        "prompt_tokens_details": {
+          "cached_tokens": 359680
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 237
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "9df05671c8a11dc8265c9ec0a86ae10a2e9d23261b07afcc74ade773ed1840a5"
+    },
+    {
+      "index": 275,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 381,
+        "prompt_tokens": 360726,
+        "total_tokens": 361107,
+        "prompt_tokens_details": {
+          "cached_tokens": 359936
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 223
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "f1f1b4993f6e5941acedd9bb229062eca303b632cd141768b4b7ca9a17a522e8"
+    },
+    {
+      "index": 276,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 2189,
+        "prompt_tokens": 361219,
+        "total_tokens": 363408,
+        "prompt_tokens_details": {
+          "cached_tokens": 360704
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 554
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c64238825173b4fc8170a305af18d35a494184a3792d08635cae787b1535e7d9"
+    },
+    {
+      "index": 277,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 426,
+        "prompt_tokens": 363560,
+        "total_tokens": 363986,
+        "prompt_tokens_details": {
+          "cached_tokens": 361216
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 171
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "77f499b52f0d58098ffdbb894d1dfed0b622a1da2ce26bb4d612439e63982b97"
+    },
+    {
+      "index": 278,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 646,
+        "prompt_tokens": 364068,
+        "total_tokens": 364714,
+        "prompt_tokens_details": {
+          "cached_tokens": 363520
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 157
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b44b37f3eb283c8d39ea105828cf36084aa948d6920cb821dd083c10e83bf351"
+    },
+    {
+      "index": 279,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 364797,
+        "total_tokens": 364862,
+        "prompt_tokens_details": {
+          "cached_tokens": 364032
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5e58507176e1811f99d2bdce600e2659dc8712aaca21a128f11c0a5c2c241dde"
+    },
+    {
+      "index": 280,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 456,
+        "prompt_tokens": 365076,
+        "total_tokens": 365532,
+        "prompt_tokens_details": {
+          "cached_tokens": 364672
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 61
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ca09ae8dafa582d497c8a24a5b6c9b21d13b32178cce1d7261dd0678b5b7ded3"
+    },
+    {
+      "index": 281,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 359,
+        "prompt_tokens": 365561,
+        "total_tokens": 365920,
+        "prompt_tokens_details": {
+          "cached_tokens": 365056
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 82
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "e150b15d50d781394c7c4fad08e78f247c58faff86a20ee2d54f1fbf82b4ecc9"
+    },
+    {
+      "index": 282,
+      "stage": "R4",
+      "status": 200,
+      "visible_files": 247,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 365993,
+        "total_tokens": 366057,
+        "prompt_tokens_details": {
+          "cached_tokens": 365440
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "e4862b5975b68bf108fedc18716fc02ecdb2ad87095a2d13d1485468854e4fc1"
+    },
+    {
+      "index": 283,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 153,
+        "prompt_tokens": 366157,
+        "total_tokens": 366310,
+        "prompt_tokens_details": {
+          "cached_tokens": 365952
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 58
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "23a36795b4baa5730e6c3307dce45502daf40055f88f3b754588c73e4694302c"
+    },
+    {
+      "index": 284,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 101,
+        "prompt_tokens": 366524,
+        "total_tokens": 366625,
+        "prompt_tokens_details": {
+          "cached_tokens": 366080
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5870fcf7205d85ac8869eb6d97a67ddba0a153fccea24ce814e4dc42bcc615e8"
+    },
+    {
+      "index": 285,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 891,
+        "prompt_tokens": 368242,
+        "total_tokens": 369133,
+        "prompt_tokens_details": {
+          "cached_tokens": 366464
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 567
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "30f7ba6dde133fb388e874cb688a0b0edf83577ab1066f58d1a9713ff129b238"
+    },
+    {
+      "index": 286,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 961,
+        "prompt_tokens": 369281,
+        "total_tokens": 370242,
+        "prompt_tokens_details": {
+          "cached_tokens": 368128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 723
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "0f27238858aa6bde823507e010f8bc56c7b54c0ff3bf6942da4c9475de088a1b"
+    },
+    {
+      "index": 287,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 2345,
+        "prompt_tokens": 370319,
+        "total_tokens": 372664,
+        "prompt_tokens_details": {
+          "cached_tokens": 369280
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 420
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "e5bd396f5a0b75b4f750cbd7cdf7c882637824ac7fccff28e1b2706d0705df02"
+    },
+    {
+      "index": 288,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 858,
+        "prompt_tokens": 372774,
+        "total_tokens": 373632,
+        "prompt_tokens_details": {
+          "cached_tokens": 370304
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 381
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "62e91ff7b989f389ec6e9a82b531a0cd4ea14ef539ba7aadeadc10ea5187479e"
+    },
+    {
+      "index": 289,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 494,
+        "prompt_tokens": 373731,
+        "total_tokens": 374225,
+        "prompt_tokens_details": {
+          "cached_tokens": 372736
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 206
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "70c7cf6630a91771cf30327c170aec969c08f3d2769e5c3f696a66e621952063"
+    },
+    {
+      "index": 290,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 663,
+        "prompt_tokens": 374247,
+        "total_tokens": 374910,
+        "prompt_tokens_details": {
+          "cached_tokens": 373632
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 494
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ceafa3f364eb35932fc38dc4188c29199cc35a1664097ef3cfb08c7c842c7b00"
+    },
+    {
+      "index": 291,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 374930,
+        "total_tokens": 375111,
+        "prompt_tokens_details": {
+          "cached_tokens": 374144
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 38
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1cfa7edf5e162b7340f8abce7f15ba06cc8a90c84e8b6059ffbc29a284b0c9c0"
+    },
+    {
+      "index": 292,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 143,
+        "prompt_tokens": 375136,
+        "total_tokens": 375279,
+        "prompt_tokens_details": {
+          "cached_tokens": 374912
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "040a78f0ec3c4a7660500ea98898b7d57e9e3a9bee2b1ef09758884157137887"
+    },
+    {
+      "index": 293,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 970,
+        "prompt_tokens": 375401,
+        "total_tokens": 376371,
+        "prompt_tokens_details": {
+          "cached_tokens": 375040
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 392
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "d7f8b86a84be8aecdc99aba33927cfc8272e1d968402440061b899a28c9d4117"
+    },
+    {
+      "index": 294,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 481,
+        "prompt_tokens": 376426,
+        "total_tokens": 376907,
+        "prompt_tokens_details": {
+          "cached_tokens": 375296
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 225
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "77b6ad5b2931a2cfe769ac87c9081d8113bfd0ba53e92367aaa6d415d59c61ef"
+    },
+    {
+      "index": 295,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 177,
+        "prompt_tokens": 376930,
+        "total_tokens": 377107,
+        "prompt_tokens_details": {
+          "cached_tokens": 376320
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c50c634cc58d1a96c84484ea0bc8c0bdbc50b9a0cb06eb559778bdc95a3dabd3"
+    },
+    {
+      "index": 296,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 627,
+        "prompt_tokens": 377193,
+        "total_tokens": 377820,
+        "prompt_tokens_details": {
+          "cached_tokens": 376832
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 333
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "9f502f98dc5f0beb18f595c400c4f9f6390b8ec09f31fee7f02e06638f0ebfba"
+    },
+    {
+      "index": 297,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 961,
+        "prompt_tokens": 377870,
+        "total_tokens": 378831,
+        "prompt_tokens_details": {
+          "cached_tokens": 377088
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 275
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "36a77d05a51b36992330c6fa4de307c8be8114cc784bfd9108cf5cd88d857c25"
+    },
+    {
+      "index": 298,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 378873,
+        "total_tokens": 378979,
+        "prompt_tokens_details": {
+          "cached_tokens": 377856
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ebfa3187f05e04a8fafdabb176d02d95862ab3c88390ad1a78e496be22e34a4d"
+    },
+    {
+      "index": 299,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 1034,
+        "prompt_tokens": 379173,
+        "total_tokens": 380207,
+        "prompt_tokens_details": {
+          "cached_tokens": 378752
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 562
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "167a205368834c6bb31e010ed86d6d62841f5f9a0c54f5875610aab1af11f0a1"
+    },
+    {
+      "index": 300,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 1853,
+        "prompt_tokens": 381352,
+        "total_tokens": 383205,
+        "prompt_tokens_details": {
+          "cached_tokens": 379136
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1193
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ef3261603b974bb4b38a6260c0c141e957de3831d8a9ca7d91817c2b150e68da"
+    },
+    {
+      "index": 301,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 2017,
+        "prompt_tokens": 383529,
+        "total_tokens": 385546,
+        "prompt_tokens_details": {
+          "cached_tokens": 381312
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 700
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "778e5dbe9d1a64e695b525a325aa68a68fdd5d5a7514cf0a6ae59ae00ec8fd02"
+    },
+    {
+      "index": 302,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 1402,
+        "prompt_tokens": 385620,
+        "total_tokens": 387022,
+        "prompt_tokens_details": {
+          "cached_tokens": 383488
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 212
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "29f3d1e85ed2a0bb92ff93024e92f95dd85ad4abfe2e07c66ac466b2cb38cb48"
+    },
+    {
+      "index": 303,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 214,
+        "prompt_tokens": 387069,
+        "total_tokens": 387283,
+        "prompt_tokens_details": {
+          "cached_tokens": 385536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "51c2d14a356987aad991a8e3d41bec64652714ca8d67577dc5f747d14d3bc79f"
+    },
+    {
+      "index": 304,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 480,
+        "prompt_tokens": 387341,
+        "total_tokens": 387821,
+        "prompt_tokens_details": {
+          "cached_tokens": 386944
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 177
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "ad95cdfae3b1424f87b2f728c8f040075a9053ab34efd58daf6cd0cdf289afa1"
+    },
+    {
+      "index": 305,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 353,
+        "prompt_tokens": 387850,
+        "total_tokens": 388203,
+        "prompt_tokens_details": {
+          "cached_tokens": 387328
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 69
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "311100dbd3ff07d91bddd37e76dcbe93a0ce51abf497e562bff59dc6e2e659ba"
+    },
+    {
+      "index": 306,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 139,
+        "prompt_tokens": 388224,
+        "total_tokens": 388363,
+        "prompt_tokens_details": {
+          "cached_tokens": 387840
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "87476057ce48f04f9a53639106ec9c50269fe025fa6cc2f5db729da9d72890dc"
+    },
+    {
+      "index": 307,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 884,
+        "prompt_tokens": 388485,
+        "total_tokens": 389369,
+        "prompt_tokens_details": {
+          "cached_tokens": 388224
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 641
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "d6d404da726fbf2f49f3a44c11a76053457e66d735417599ab3f2155df0fdcb9"
+    },
+    {
+      "index": 308,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 642,
+        "prompt_tokens": 389544,
+        "total_tokens": 390186,
+        "prompt_tokens_details": {
+          "cached_tokens": 388480
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 369
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "b682e173ca5164d9d670c43ee741b56186aa0dab257f62851cddcd66e5ad4218"
+    },
+    {
+      "index": 309,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 327,
+        "prompt_tokens": 390233,
+        "total_tokens": 390560,
+        "prompt_tokens_details": {
+          "cached_tokens": 389504
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 45
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c272a0cc2e5c16048372cf192dbf762f7d09b600a66d3491a0031468a9154fb6"
+    },
+    {
+      "index": 310,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 478,
+        "prompt_tokens": 390999,
+        "total_tokens": 391477,
+        "prompt_tokens_details": {
+          "cached_tokens": 390144
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 280
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "a48cf63d77c5925661f4bcdee47d62647db51880e09139df9c575fd0b9a4752d"
+    },
+    {
+      "index": 311,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 747,
+        "prompt_tokens": 391622,
+        "total_tokens": 392369,
+        "prompt_tokens_details": {
+          "cached_tokens": 390912
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 553
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "7188125670f7058d7ca828de0ea570133db2c47e7d237c316069d5ce046bf34c"
+    },
+    {
+      "index": 312,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 508,
+        "prompt_tokens": 392450,
+        "total_tokens": 392958,
+        "prompt_tokens_details": {
+          "cached_tokens": 391552
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 275
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1e941884640737cead51972fe35f0672da2d35da4aad935bf71d4574943dfdad"
+    },
+    {
+      "index": 313,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 1120,
+        "prompt_tokens": 393273,
+        "total_tokens": 394393,
+        "prompt_tokens_details": {
+          "cached_tokens": 392448
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "14a359b8fef467651f5302d43efea3f0388838a2ae1cec9a36c8b9ce47cb7d71"
+    },
+    {
+      "index": 314,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 196,
+        "prompt_tokens": 394574,
+        "total_tokens": 394770,
+        "prompt_tokens_details": {
+          "cached_tokens": 393216
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 108
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "7db547a1d73b993150db47dc4094879267bfb77aafcd8662260d94b9178369c6"
+    },
+    {
+      "index": 315,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 492,
+        "prompt_tokens": 395155,
+        "total_tokens": 395647,
+        "prompt_tokens_details": {
+          "cached_tokens": 394496
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 388
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "5b08cf5f5503616a5937c5bf49eb052b4debb2bc91e950434aa948076282a9c7"
+    },
+    {
+      "index": 316,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 123,
+        "prompt_tokens": 396368,
+        "total_tokens": 396491,
+        "prompt_tokens_details": {
+          "cached_tokens": 395136
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 52
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c07f1464cac593e0f3e04c7dbf60a10a2890e8a313a3168eff0ae424ae3cc9a8"
+    },
+    {
+      "index": 317,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 306,
+        "prompt_tokens": 396650,
+        "total_tokens": 396956,
+        "prompt_tokens_details": {
+          "cached_tokens": 396288
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "f09ed37e9dafe24e30e777018640104436eb361ccb078ac8a806f74f9cf5c94f"
+    },
+    {
+      "index": 318,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 1410,
+        "prompt_tokens": 397009,
+        "total_tokens": 398419,
+        "prompt_tokens_details": {
+          "cached_tokens": 396544
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 156
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c30e8749f640e3717f45a7eeb74960b5d33ebe215e9588aba3abd2cfac892a46"
+    },
+    {
+      "index": 319,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 398455,
+        "total_tokens": 398967,
+        "prompt_tokens_details": {
+          "cached_tokens": 396928
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 162
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "7234a91d3c2ba76da7667c233e24ea767bb283d9bc6ec439ce534fc0d15f942f"
+    },
+    {
+      "index": 320,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 359,
+        "prompt_tokens": 399059,
+        "total_tokens": 399418,
+        "prompt_tokens_details": {
+          "cached_tokens": 398336
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 158
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "93d46305fbe0de18b75dea377017eb3e36168b6479b89e3a4c631320d6c2efed"
+    },
+    {
+      "index": 321,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 399461,
+        "total_tokens": 399525,
+        "prompt_tokens_details": {
+          "cached_tokens": 398976
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "aff56964431f6876e245ab8dfaa56f7b6af12f0ab2413a60d760e705a04f4468"
+    },
+    {
+      "index": 322,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 238,
+        "prompt_tokens": 399644,
+        "total_tokens": 399882,
+        "prompt_tokens_details": {
+          "cached_tokens": 399360
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 52
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "c31646a3bbcfd4cfd6ca8c2badac3269b1da65de29f9d7acb8307ef2abc2196d"
+    },
+    {
+      "index": 323,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 99,
+        "prompt_tokens": 399952,
+        "total_tokens": 400051,
+        "prompt_tokens_details": {
+          "cached_tokens": 399616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "179055438bcf4ec74d02217477f09ebe38502a3bd9ac2dc9eada9fd47b37928f"
+    },
+    {
+      "index": 324,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 280,
+        "prompt_tokens": 400280,
+        "total_tokens": 400560,
+        "prompt_tokens_details": {
+          "cached_tokens": 399872
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 160
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "894f83cb1457323fb65b8e8ba7e01fb123bd3900472a3cb7c4ca34b676b76ce6"
+    },
+    {
+      "index": 325,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 237,
+        "prompt_tokens": 401470,
+        "total_tokens": 401707,
+        "prompt_tokens_details": {
+          "cached_tokens": 400256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 82
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "1de27179893a68abab65e2704f568fd418136db399dc4247ccec1e8ae110311b"
+    },
+    {
+      "index": 326,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 134,
+        "prompt_tokens": 401730,
+        "total_tokens": 401864,
+        "prompt_tokens_details": {
+          "cached_tokens": 401408
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "87761147ecc7cd4d7dc4b1f3b67f1d6e3378d27d659c7a66f0bc8a503741022c"
+    },
+    {
+      "index": 327,
+      "stage": "R5",
+      "status": 200,
+      "visible_files": 259,
+      "usage": {
+        "completion_tokens": 825,
+        "prompt_tokens": 402019,
+        "total_tokens": 402844,
+        "prompt_tokens_details": {
+          "cached_tokens": 401664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workspace_tool": true,
+      "failure_kind": null,
+      "exchange_sha256": "2610f4a6be1392da11e333aa7f8fedde9fcdc5933628cbabdb2592fdf9b73678"
+    }
+  ],
+  "events": 683,
+  "tool_calls": 338,
+  "tool_results": 338,
+  "compactions": 0,
+  "usage": null,
+  "scores": {
+    "as-run-2.2": 0.0,
+    "replay-2.3": 34.337048105487995,
+    "replay-2.3-independent": 34.2867887770736,
+    "replay-2.6": 34.284718793149565
+  },
+  "snapshots": [
+    {
+      "submission_id": "c13-r1-round-084db54cad90150e28faf78decdddbbba0cfa1e9e63a23c88a93223b147ae69b",
+      "stage": "R1",
+      "phase": "round",
+      "manifest_valid": true,
+      "files": 17,
+      "file": "R1-round-084db54cad90.tar.gz",
+      "file_sha256": "2817d3865a9d0f80b2d9c59e8216bcfba0185e443c8335de7322b4763e490e25"
+    },
+    {
+      "submission_id": "c13-r2-round-aa6ed075c687eb337dbc30282d52af68053ccb3efa708af81394114ecf11d62f",
+      "stage": "R2",
+      "phase": "round",
+      "manifest_valid": true,
+      "files": 51,
+      "file": "R2-round-aa6ed075c687.tar.gz",
+      "file_sha256": "8bafa2ac444e9dd1511d735d3fdce1babf3abb9329c32a669d322e3f13855429"
+    },
+    {
+      "submission_id": "c13-r3-round-c455f22cedcf5051d57b855656c58556542439921749b845ca5681551e1c5f0c",
+      "stage": "R3",
+      "phase": "round",
+      "manifest_valid": true,
+      "files": 56,
+      "file": "R3-round-c455f22cedcf.tar.gz",
+      "file_sha256": "b3e64042578f8b356bd114c34fa28e6b85c0d12619dacbe751a2e1d9b1c0ab1c"
+    },
+    {
+      "submission_id": "c13-r3-round-99e815c20d08aac8e2b2c3ff955ae61913bc15288d7513dd84773f839e112d3e",
+      "stage": "R3",
+      "phase": "round",
+      "manifest_valid": true,
+      "files": 56,
+      "file": "R3-round-99e815c20d08.tar.gz",
+      "file_sha256": "3214625409d527c5cbdd94a6dc890ddf5c885407403a3cb5b9eb06615746bfc2"
+    },
+    {
+      "submission_id": "c13-r3-round-c9772d1fb4cd620a577020cc5a294cc50747fdb289e4570457f273fd6dc1818b",
+      "stage": "R3",
+      "phase": "round",
+      "manifest_valid": true,
+      "files": 56,
+      "file": "R3-round-c9772d1fb4cd.tar.gz",
+      "file_sha256": "b7f590ed24603c074ff1f95f7d8f0ca0f3b16d6ec8208aea0c6f20ed8ca86a72"
+    },
+    {
+      "submission_id": "c13-r4-round-a7c81c22619722e4fa3e9941410c10c3161ee20a4b862f792e815baf40226103",
+      "stage": "R4",
+      "phase": "round",
+      "manifest_valid": true,
+      "files": 58,
+      "file": "R4-round-a7c81c226197.tar.gz",
+      "file_sha256": "868bb2439e0a37ba4811d276b83edf94ad1f55b08a9655faf766261918ac2ab7"
+    },
+    {
+      "submission_id": "c13-r4-round-a1a25041232e9bd2cf0311549cdbd004890720675735607b5f582eed03b3134a",
+      "stage": "R4",
+      "phase": "round",
+      "manifest_valid": true,
+      "files": 58,
+      "file": "R4-round-a1a25041232e.tar.gz",
+      "file_sha256": "0c18d5f764160f0088f345102dde13c80c62ccc8bf8e8a6bd2f7a7864996d07e"
+    },
+    {
+      "submission_id": "c13-r4-round-3a048535fbec5c3d210587cdd16e857a4b4223625c1927fa902f73e589fbb02a",
+      "stage": "R4",
+      "phase": "round",
+      "manifest_valid": true,
+      "files": 58,
+      "file": "R4-round-3a048535fbec.tar.gz",
+      "file_sha256": "f5e51f083501ad4f0ac7468e7ce964f6aa9b880fa34a938052d6fedf8bfcdafd"
+    },
+    {
+      "submission_id": "c13-r5-round-1cc0903e3a0cb2459a3d07acfa8e33fe93d4021d73d253a83e80bec3123a4e4c",
+      "stage": "R5",
+      "phase": "round",
+      "manifest_valid": true,
+      "files": 59,
+      "file": "R5-round-1cc0903e3a0c.tar.gz",
+      "file_sha256": "a7466b18640e4004895126b724840ca0a41014714684074ac11adb55b847c7ed"
+    },
+    {
+      "submission_id": "c13-r5-round-0d041d4a537406a102137918ce8132befaf3be6a5f822d1ab6d25e3a1c6fa732",
+      "stage": "R5",
+      "phase": "round",
+      "manifest_valid": true,
+      "files": 61,
+      "file": "R5-round-0d041d4a5374.tar.gz",
+      "file_sha256": "4a8c45ea5ed18526f49fc809510088d7219561fcf3512b3abadc713fab22634c"
+    },
+    {
+      "submission_id": "c13-r5-round-5aefea47141ab2c7bf41707735fdf7fedb3e3fa3273c5b14b534f4db9bb865fa",
+      "stage": "R5",
+      "phase": "round",
+      "manifest_valid": true,
+      "files": 61,
+      "file": "R5-round-5aefea47141a.tar.gz",
+      "file_sha256": "4fc63d62017bc2f64b9cc47d2dafd49fcdd6a9e85de46941aa66789043a2d1db"
+    },
+    {
+      "submission_id": "c13-r5-final-5aefea47141ab2c7bf41707735fdf7fedb3e3fa3273c5b14b534f4db9bb865fa",
+      "stage": "R5",
+      "phase": "final",
+      "manifest_valid": true,
+      "files": 61,
+      "file": "R5-final-5aefea47141a.tar.gz",
+      "file_sha256": "4fc63d62017bc2f64b9cc47d2dafd49fcdd6a9e85de46941aa66789043a2d1db"
+    }
+  ],
+  "transcript_sha256": "4a40faa4203e4b65ec3397294ce14458ff06874eeda46d44b9893db58d24d4dc",
+  "observations_sha256": "8abd4f963d59fe31b4c240d1667e8d294b76dc5231aafd7ce6705acbb18c3489"
+}

@@ -14,6 +14,7 @@ from sqlglot.optimizer.qualify import qualify
 from . import workloads as w
 from .database import bounded_records, equivalent, plan_reduction, prepare, read_query, records
 from .query_worker import edges
+from .stage_bridge import single_query
 
 
 class Results:
@@ -54,7 +55,7 @@ def tree_equal(a,b,dialect):
     if not isinstance(a,str):
         return False
     try:
-        return ref.parse_one(a,dialect)==ref.parse_one(b,dialect)
+        return single_query(ref,a,dialect)==single_query(ref,b,dialect)
     except (SqlglotError,ValueError,UnicodeError):
         return False
 

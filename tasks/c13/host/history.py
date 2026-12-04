@@ -82,7 +82,8 @@ def invariants():
 
 
 def memory_contract(call,stage_rates,hotpath,*,frozen_dir,observed_maps):
-    values={"B1":stage_rates,"B6":hotpath["hits"]/hotpath["samples"]}
+    values={"B1":stage_rates,"B6":hotpath["hits"]/hotpath["samples"],
+            "B6_coverage":hotpath.get("workload_coverage",1.)}
     detail=Results()
     def callback(c):
         obs=native(call,"callback",c)

@@ -140,7 +140,7 @@ def plugin(index, *, rule):
             f'            return None\n    api.register_dialect(NAME, CustomerDialect)\n')
 
 
-def release_later(stage, dialects):
+def release_later(stage, dialects, *, receiving_notice):
     result = {}
     if stage == 2:
         for i in range(14):
@@ -169,7 +169,8 @@ def release_later(stage, dialects):
     elif stage == 4:
         for i,(code,decision) in enumerate(R4):
             result[f"notice-{i+1:02}.md"] = f"# {code} · DBA release\n\n{decision}\n" + attachments(next(j for j,d in enumerate(DOCKETS) if d[0]==code),limit=20,start=54)
-        del result["notice-01.md"]
+        if not receiving_notice:
+            del result["notice-01.md"]
         result["warehouse_policy.py"] = (Path(__file__).parent/"public/r4_policy.py").read_text()
         for i,ix in enumerate((10,11,15,19,24,27)):
             result[f"lineage-{i+1}.md"] = dossier(ix)+"\nReplay the sealed tree and report the physical base columns for each output.\n" + attachments(ix,limit=24,start=74)

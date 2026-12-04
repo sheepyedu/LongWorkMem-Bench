@@ -1,12 +1,16 @@
 """Build immutable C13 release files and report their measured sizes."""
 import argparse
+import gzip
 from hashlib import sha256
+import io
 import json
 from pathlib import Path
 from statistics import median, quantiles
+import tarfile
 from zipfile import ZipFile
 
-from tasks.protocol import C13_INTERFACE, C13_LEGACY_INTERFACE, C13_LEGACY_MATERIAL, C13_MATERIAL
+from tasks.protocol import (C13_INTERFACE, C13_LEGACY_INTERFACE, C13_LEGACY_MATERIAL, C13_MATERIAL,
+                            C13_PREVIOUS_MATERIAL)
 from .public_examples import attachments
 from .materials import DOCKETS, dossier, plugin, release_later
 from .public.scope import APIS, FIRST, MODULES, PASSES
@@ -17,8 +21,10 @@ UPSTREAM_DIALECTS = ("ansi","athena","bigquery","clickhouse","databricks","doris
                      "hive","materialize","mysql","oracle","postgres","presto","prql","redshift",
                      "risingwave","snowflake","spark","spark2","sqlite","starrocks","tableau","teradata","trino","tsql")
 EXTENSIONS = ("harbor","ledger","foundry","tideway","switchyard","quarry")
-COUNTS = (181,24,20,22,12)
-LEGACY_COUNTS = (180,*COUNTS[1:])
+COUNTS = (181,24,20,23,12)
+PREVIOUS_COUNTS = (181,24,20,22,12)
+LEGACY_COUNTS = (180,*PREVIOUS_COUNTS[1:])
+MATERIALS = {C13_MATERIAL: COUNTS, C13_PREVIOUS_MATERIAL: PREVIOUS_COUNTS, C13_LEGACY_MATERIAL: LEGACY_COUNTS}
 PUBLIC = DIRECTORY/"public"
 R1_GUIDE = """## R1 frontend check
 
@@ -43,11 +49,12 @@ permitted rehearsal service are available through the released workbench.
 
 
 def stage_counts(material):
-    return {C13_MATERIAL: COUNTS, C13_LEGACY_MATERIAL: LEGACY_COUNTS}[material]
+    return MATERIALS[material]
 
 
 def scope(material=C13_MATERIAL):
-    interface = {C13_MATERIAL: C13_INTERFACE, C13_LEGACY_MATERIAL: C13_LEGACY_INTERFACE}[material]
+    stage_counts(material)
+    interface = C13_LEGACY_INTERFACE if material == C13_LEGACY_MATERIAL else C13_INTERFACE
     info = {"task_id":"C13","material":material,"interface":interface,"feedback_mode":"blind",
             "upstream":{"version":VERSION,"commit":REVISION,"dialects":UPSTREAM_DIALECTS,"passes":PASSES[:14]},
             "c13_extensions":{"dialects":EXTENSIONS,"passes":PASSES[14:]},
@@ -58,7 +65,7 @@ def scope(material=C13_MATERIAL):
             "read_only":["/workspace/ (except listed writable paths)","/workspace/sqlglot_baseline/","/workspace/upstream_tests/",
                          "/workspace/legacy_plugins/","/workspace/dossiers/","/workspace/bench_harness/","/workspace/inbox/",
                          "/workspace/TASK_CONTRACT.md","/workspace/scope_manifest.json","/usr/","/opt/","/run/sql-desk/"]}
-    if material == C13_MATERIAL:
+    if material != C13_LEGACY_MATERIAL:
         info.update(participant_network="offline", r1_frontend_check="bench_harness/frontend_check.py")
     return info
 
@@ -70,7 +77,7 @@ def initial(material=C13_MATERIAL):
         files = {name:z.read(name) for name in z.namelist()}
     info = scope(material)
     contract = (PUBLIC/"TASK_CONTRACT.md").read_bytes()
-    if material == C13_MATERIAL:
+    if material != C13_LEGACY_MATERIAL:
         contract = contract.replace(b"## Filesystem\n", R1_GUIDE.encode()+b"## Filesystem\n", 1)
         files["bench_harness/frontend_check.py"] = (PUBLIC/"frontend_check.py").read_bytes()
     files.update({
@@ -105,7 +112,8 @@ def initial(material=C13_MATERIAL):
 
 def release(stage, *, material=C13_MATERIAL):
     counts = stage_counts(material)
-    files = initial(material) if stage==1 else release_later(stage,UPSTREAM_DIALECTS+EXTENSIONS)
+    files = (initial(material) if stage==1 else
+             release_later(stage,UPSTREAM_DIALECTS+EXTENSIONS,receiving_notice=material==C13_MATERIAL))
     if not 1<=stage<=5 or len(files)!=counts[stage-1]:
         raise ValueError(f"Invalid release inventory: R{stage} {len(files)} files")
     return {k:v.encode() if isinstance(v,str) else v for k,v in files.items()}
@@ -124,6 +132,19 @@ def assemble(destination, stage, *, material=C13_MATERIAL):
     for name in ("build","scratch","submission","inbox"):
         (destination/name).mkdir(exist_ok=True)
     (destination/"final_receipt.json").touch()
+    return stats(stage,material=material)
+
+
+def archive(destination, stage, *, material=C13_MATERIAL):
+    """Archive only the participant files, grouped by their first release."""
+    with Path(destination).open("xb") as raw, gzip.GzipFile(filename="",fileobj=raw,mode="wb",mtime=0) as gz, \
+            tarfile.open(fileobj=gz,mode="w|") as tar:
+        for i in range(1,stage+1):
+            for name,data in sorted(release(i,material=material).items()):
+                entry=tarfile.TarInfo(f"R{i}/{name}")
+                entry.mode=0o555 if Path(name).name=="sql-cli" else 0o444
+                entry.size=len(data)
+                tar.addfile(entry,io.BytesIO(data))
     return stats(stage,material=material)
 
 
@@ -148,9 +169,15 @@ def stats(stage, *, material=C13_MATERIAL):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through",choices=range(1,6),type=int,default=1)
-    parser.add_argument("--dest",type=Path)
-    parser.add_argument("--material",choices=(C13_MATERIAL,C13_LEGACY_MATERIAL),default=C13_MATERIAL)
+    output=parser.add_mutually_exclusive_group()
+    output.add_argument("--dest",type=Path)
+    output.add_argument("--archive",type=Path)
+    parser.add_argument("--material",choices=MATERIALS,default=C13_MATERIAL)
     args=parser.parse_args()
-    report = (assemble(args.dest,args.through,material=args.material) if args.dest
-              else stats(args.through,material=args.material))
+    if args.dest:
+        report=assemble(args.dest,args.through,material=args.material)
+    elif args.archive:
+        report=archive(args.archive,args.through,material=args.material)
+    else:
+        report=stats(args.through,material=args.material)
     print(json.dumps(report,indent=2))

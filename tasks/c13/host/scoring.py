@@ -67,6 +67,7 @@ def grade_submission(gate, observations):
             raw[name] = linear(number(m[name], 0, 1), minimum, full)
         if m["B6"] < .75:
             raise ValueError("Positive compliance gate contradicts native CPU sample")
+        raw["B6"] *= number(m.get("B6_coverage",1.),0,1)
         a4=m["A4"]
         if not isinstance(a4,(list,tuple)) or len(a4) not in (2,3):
             raise ValueError("Invalid physical and logical optimizer evidence")

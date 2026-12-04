@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 from tasks.c13.workstation import COUNTS, EXTENSIONS, PASSES, release, scope, stats
-from tasks.protocol import C13_LEGACY_MATERIAL
+from tasks.protocol import C13_LEGACY_MATERIAL,C13_PREVIOUS_MATERIAL
 
 
 class WorkstationTests(unittest.TestCase):
@@ -17,7 +17,7 @@ class WorkstationTests(unittest.TestCase):
             self.assertEqual(len(files),n)
             self.assertFalse(all_files.keys() & files.keys())
             all_files.update(files)
-        self.assertEqual(len(all_files),259)
+        self.assertEqual(len(all_files),260)
         first=release(1)
         classes=Counter(p.split("/")[0] for p in first)
         self.assertEqual([classes[n] for n in ("sqlglot_baseline","upstream_tests","legacy_plugins","dossiers")],[76,42,16,28])
@@ -34,8 +34,13 @@ class WorkstationTests(unittest.TestCase):
         self.assertIn(manifest["r1_frontend_check"],first)
 
     def test_releases(self):
-        for stage in range(2,6):
+        for stage in (2,3,5):
             self.assertEqual(release(stage),release(stage,material=C13_LEGACY_MATERIAL))
+        notice="inbox/R4/notice-01.md"
+        older=release(4,material=C13_PREVIOUS_MATERIAL)
+        self.assertEqual(older,release(4,material=C13_LEGACY_MATERIAL))
+        self.assertEqual({k:v for k,v in release(4).items() if k!=notice},older)
+        self.assertIn(b"zero or missing denominator yields SQL NULL",release(4)[notice])
         self.assertEqual(len(json.loads(release(2)["inbox/R2/cache-deliveries.json"])),30)
         self.assertNotIn("inbox/R4/warehouse_policy.py",release(2))
         self.assertTrue(any(p.endswith("warehouse_policy.py") for p in release(4)))

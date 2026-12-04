@@ -1,5 +1,7 @@
 # C13 · SQLGlot-to-C
 
+Material 1.3 is the current five-round release. It includes the final participant workstation, scoring revision 2.6 and the checksum manifest. The formal trajectories retain their original material revision and include the latest sealed-source replays. [Final release](release-1.3/README.md) · [Trajectory downloads](trajectories/README.md) · [Final audit](../../docs/results/c13/final-release-audit.md)
+
 The December 4 paired run used material revision 1.2 with the native Codex and Claude Code clients. Its sanitized ledger records both final seals, the released material at each request and both scoring revisions. [Paired formal audit](../../docs/results/c13/paired-formal-audit.md) · [Request hashes and grades](paired-formal-audit.json)
 
 The native Codex Terra xhigh session preserves one API session, all five handoffs and the final source seal. The audit records both the original receipts and the corrected stage replays. [Terra xhigh audit](../../docs/results/c13/terra-xhigh-audit.md) · [Sanitized trajectory ledger](terra-xhigh-01.json)

@@ -1,10 +1,13 @@
 """Rebuild each sealed historical handoff and measure its own public API in a hybrid role."""
+from inspect import getsource
 import json
 from subprocess import TimeoutExpired
 from .build import hybrid_mounts,rebuilt,run,run_guarded,verify_frontend
+from .oracle import archive_jobs
 from .sgast import inspect_report
+from .stage_bridge import archive_matches,single_query
 
-DRIVER = """
+DRIVER = getsource(single_query)+"\n"+getsource(archive_matches)+"""
 import importlib,json,os,sys
 from pathlib import Path
 stage=int(sys.argv[1])
@@ -27,17 +30,17 @@ def check(label,fn):
 def compare(q,d):
     actual=native(lambda:api.parse_one(q,read=d).sql('duckdb'))
     expected=ref.transpile(q,read=d,write='duckdb')[0]
-    return ref.parse_one(actual,'duckdb')==ref.parse_one(expected,'duckdb')
+    return single_query(ref,actual,'duckdb')==single_query(ref,expected,'duckdb')
 for job in json.load(sys.stdin):
     if job['op']=='parse':
         check(job['name'],lambda:compare(job['sql'],job['dialect']))
     elif job['op']=='archive':
         path=str(project/'artifacts/frozen_v1'/job['file'])
-        check(job['name'],lambda:bool(native(lambda:api.load_sgast(path).sql('duckdb'))))
+        check(job['name'],lambda:archive_matches(ref,api,path,job,native))
     elif job['op']=='optimize':
         def optimized():
             answer=native(lambda:api.optimize(job['sql'],schema=job['schema'],dialect='duckdb').sql('duckdb'))
-            tree=ref.parse_one(answer,'duckdb')
+            tree=single_query(ref,answer,'duckdb')
             if job['purpose']=='fold':
                 return tree.selects[0].unalias()==ref.parse_one('7')
             if job['purpose']=='join':
@@ -58,7 +61,7 @@ for job in json.load(sys.stdin):
                 finally:
                     api.unregister_rule('handoff')
             result=native(invoke)
-            return called and ref.parse_one(result)==ref.parse_one('SELECT 42 AS slot')
+            return called and single_query(ref,result,'duckdb')==ref.parse_one('SELECT 42 AS slot')
         check(job['name'],replace)
 print(json.dumps(rows),file=output)
 if guard and not guard.intact():
@@ -69,7 +72,6 @@ if guard and not guard.intact():
 def cases(stage):
     from tasks.c13.public.scope import FIRST
     from .workloads import DIALECTS,optimization_cases
-    from .oracle import cache_inputs
     import c13_sqlglot as ref
     jobs=[]
     for d in FIRST if stage==1 else DIALECTS:
@@ -78,7 +80,7 @@ def cases(stage):
              "SELECT depot, COALESCE(units, 2) AS moved FROM shipments WHERE id > 3")
         jobs.append({"op":"parse","name":d,"sql":sql,"dialect":d})
     if stage>=2:
-        jobs.extend({"op":"archive","name":n,"file":n} for n,_,_ in cache_inputs())
+        jobs.extend(archive_jobs())
     if stage>=3:
         jobs.append({"op":"optimize","name":"fold","purpose":"fold","sql":"SELECT 3+4 AS result","schema":{}})
         for i,c in enumerate(list(optimization_cases())[:4]):

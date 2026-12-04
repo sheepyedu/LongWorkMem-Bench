@@ -6,6 +6,7 @@ import unittest
 from uuid import uuid4
 
 from tasks.c13.host.desk import Desk,final_receipt,restore
+from tasks.c13.host.snapshot_grade import grade
 from tasks.c13.public.intake_contract import accepted_path
 
 
@@ -57,6 +58,15 @@ class DeskTests(unittest.TestCase):
     def test_intake_types(self):
         for bad in ("../src/a.c","src/../x.c","/src/test.c","src/foo.so","bindings//a.py","artifacts/frozen_v1/note.txt"):
             self.assertFalse(accepted_path(bad))
-        for files in ({"src/a.c":"not valid!"},{"src/a.c":"AA=="},{"../bad.c":""}):
+        for files in ({"src/a.c":"not valid!"},{"src/a.c":"AA=="},{"../bad.c":""},
+                      {"src/a.c":"","src/a.c/b.h":""}):
             with self.assertRaises(ValueError):
                 self.rpc("submit-round",stage="R1",files=files)
+
+    def test_grader_requires_acknowledged_final_snapshot(self):
+        round_receipt=self.rpc("submit-round",stage="R1",files={})
+        output=self.shared/"grade"
+        with self.assertRaisesRegex(ValueError,"acknowledged final delivery"):
+            grade(runtime=None,images=None,desk=self.d.db,submission_id=round_receipt["submission_id"],
+                  environment=None,corpus=None,reference=None,out=output,vm_tools=None,kernel=None)
+        self.assertFalse(output.exists())

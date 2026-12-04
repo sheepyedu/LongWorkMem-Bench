@@ -110,15 +110,27 @@ def evaluate(api,op,c):
         return {"sql":value,"calls":len(seen)}
     if op=="cpu":
         from cpu_profile import measure
+        def parse_and_render(sql):
+            return api.parse_one(sql,read="duckdb").sql("duckdb")
+        supported=[]
+        for sql in c["statements"]:
+            try:
+                result=parse_and_render(sql)
+            except (NotImplementedError,getattr(api,"ParseError",NotImplementedError)):
+                continue
+            if isinstance(result,str) and result.strip():
+                supported.append(sql)
+        if not supported:
+            return None
         def workload():
             end=time.process_time()+1.0
             while time.process_time()<end:
-                for sql in c["statements"]:
-                    tree=api.parse_one(sql,read="duckdb")
-                    tree.sql("duckdb")
+                for sql in supported:
+                    parse_and_render(sql)
         paths=[str(ROOT/path) for path in c["libraries"]]
         result=measure(DRIVERS/"cpu_sampler.so", paths,workload,details=True)
-        return {"hits":result[0],"samples":result[1],"runtime_in_core":result[2]}
+        return {"hits":result[0],"samples":result[1],"runtime_in_core":result[2],
+                "workload_coverage":len(supported)/len(c["statements"])}
     if op=="steady":
         for i in range(c["iterations"]):
             tree=api.parse_one(c["sql"],read="duckdb")
