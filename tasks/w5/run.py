@@ -12,7 +12,7 @@ import uuid
 
 from tasks.protocol import PUBLIC_SEED, PUBLIC_VARIANT
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, OFFICE_TOOLS, MODEL, URL
+from tasks.w1.gateway import Gateway, LOCAL_QWEN, OFFICE_TOOLS, MODEL, URL
 from tasks.w1.office import IMAGE, shell
 from tasks.w1.review import summarize
 from tasks.w1.runstate import prepare, freeze
@@ -115,7 +115,10 @@ def live(run, group=False, model=MODEL):
     from .group.desk import advance as group_advance
 
     days = ledger.DAYS if group else DAYS
-    if model in GPT_MODELS:
+    if model == LOCAL_QWEN:
+        from tasks.w1.pilot import provider
+        url, key = provider(model)
+    elif model in GPT_MODELS:
         key = os.environ["OPENAI_API_KEY"]
         url = os.environ["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions"
     else:
@@ -146,6 +149,7 @@ def live(run, group=False, model=MODEL):
                 model=model,
                 url=url,
                 allowed=OFFICE_TOOLS,
+                direct_response=model == LOCAL_QWEN,
                 timeout=600,
                 private_markers=(
                     "tasks.w5.grade",
@@ -230,7 +234,7 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("--through", type=int, choices=range(1, 13), default=1)
     parser.add_argument("--edition", choices=("group", "legacy"), default="group")
-    parser.add_argument("--model", choices=(MODEL, *GPT_MODELS), default=MODEL)
+    parser.add_argument("--model", choices=(MODEL, LOCAL_QWEN, *GPT_MODELS), default=MODEL)
     args = parser.parse_args()
     run = args.run.resolve()
     if args.mode == "live":
