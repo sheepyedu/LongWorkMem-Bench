@@ -12,6 +12,8 @@ import subprocess
 import sys
 import time
 
+from scripts.benchmark_deadline import run_with_wall_timeout
+
 TASKS = ("w1", "w4", "c1", "c2", "s1", "s4")
 TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40)))
 MODEL = "qwen38-flash-next-fp8"
@@ -103,7 +105,9 @@ def read_job(root, task, repeat):
     return dict(task=task.upper(), repeat=repeat, status=status,
                 score=score if status == "scored" else None,
                 turns=turns, plannedTurns=TURNS[task],
-                start=state.get("start"), end=state.get("end"))
+                start=state.get("start"), end=state.get("end"),
+                **({"failureKind": state["failureKind"], "error": state["error"]}
+                   if "failureKind" in state else {}))
 
 
 def report(root):
@@ -124,7 +128,7 @@ def report(root):
                 updated=stamp(), summary=summary, runs=rows)
 
 
-def supervise(root, retry_setup=False):
+def supervise(root, retry_setup=False, max_run_seconds=None):
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (root / "batch.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX if retry_setup else fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -144,7 +148,8 @@ def supervise(root, retry_setup=False):
             state_path = dest.with_suffix(".json")
             previous = read(state_path, {})
             if retry_setup:
-                if previous.get("status") != "failed" or next(dest.rglob("api-*.json"), None):
+                if (previous.get("status") != "failed" or previous.get("failureKind") == "timeout"
+                        or next(dest.rglob("api-*.json"), None)):
                     return
                 archive = root / "setup-failures" / task / f"{repeat:02}" / str(time.time_ns())
                 archive.mkdir(parents=True)
@@ -159,12 +164,20 @@ def supervise(root, retry_setup=False):
             started = stamp()
             save(state_path, dict(status="running", start=started))
             with dest.with_suffix(".log").open("x") as log:
-                run_result = subprocess.run(
-                    [sys.executable, "-u", "-m", "scripts.variance_batch",
-                     "one", str(dest), "--task", task], stdout=log, stderr=subprocess.STDOUT
-                )
-            save(state_path, dict(status="scored" if run_result.returncode == 0 else "failed",
-                                  start=started, end=stamp(), exit=run_result.returncode))
+                command = [sys.executable, "-u", "-m", "scripts.variance_batch",
+                           "one", str(dest), "--task", task]
+                if max_run_seconds is None:
+                    code = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT).returncode
+                    reason = None
+                else:
+                    code, reason = run_with_wall_timeout(command, maximum_seconds=max_run_seconds,
+                                                         stdout=log, stderr=subprocess.STDOUT)
+            state = dict(status="scored" if code == 0 and reason is None else "failed",
+                         start=started, end=stamp(), exit=code)
+            if reason:
+                state.update(failureKind="timeout", error=f"BENCHMARK_TIMEOUT {reason}",
+                             maximumSeconds=max_run_seconds)
+            save(state_path, state)
 
         with ThreadPoolExecutor(max_workers=8) as pool:
             pending = [pool.submit(run, job) for job in jobs()]
@@ -182,9 +195,12 @@ if __name__ == "__main__":
     parser.add_argument("path", type=Path)
     parser.add_argument("--task", choices=TASKS)
     parser.add_argument("--retry-setup-failures", action="store_true")
+    parser.add_argument("--max-run-seconds", type=int, help="Optional wall-clock limit per execution")
     args = parser.parse_args()
+    if args.max_run_seconds is not None and (args.command != "run" or args.max_run_seconds <= 0):
+        parser.error("--max-run-seconds requires the run command and a positive integer")
     if args.command == "run":
-        supervise(args.path.resolve(), args.retry_setup_failures)
+        supervise(args.path.resolve(), args.retry_setup_failures, args.max_run_seconds)
     elif args.command == "one":
         run_task(args.task, args.path.resolve())
     else:
