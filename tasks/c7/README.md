@@ -12,7 +12,7 @@ An inspection line uses SciPy 1.15.3 rank filters. Across five English work orde
 
 ## Run an agent
 
-Use Linux ARM64 Docker with two available logical CPUs, Python 3.11+ on the host and the repository on PYTHONPATH. Run the following from this directory. Image preparation downloads the dependencies. Participant execution has one CPU core, an offline shell and a writable SciPy checkout. Only the shared instructions and current or earlier orders are available inside the container.
+Use native Linux Docker with two available logical CPUs, Python 3.11+ on the host and the repository on PYTHONPATH. Run the following from this directory. Image preparation downloads the dependencies. Participant execution has one CPU core, an offline shell and a writable SciPy checkout. Only the shared instructions and current or earlier orders are available inside the container.
 
 ```sh
 docker build --platform linux/arm64 --target runtime -t ranklab:runtime .
@@ -47,3 +47,17 @@ The archive contains the upstream SciPy source and licenses. The solution direct
 After a full grade, run `python3 agent-run/scores.py "$WORK"` and `python3 agent-run/recompute.py "$WORK"` for per-unit scores and an independent recomputation from timing receipts.
 
 For source inspection or rebuilding the controls, the builder target supplies the upstream headers and compiler. Tag the builder as ranklab:builder, then run `python3 build_references.py DIRECTORY` for the stock and predecessor controls or add `--optimized90` for the reference sources. Published measurements use the signed binaries in artifacts/.
+
+
+### Native CPU calibration
+
+The historical paired trials use ARM64. For a native x86-64 or ARM64 cohort, build the runtime, builder and participant targets on its Docker daemon without a foreign platform override. Use the three image names above and `ranklab:builder`, or set `RANK_IMAGE`, `RANK_BUILDER` and `RANK_PARTICIPANT_IMAGE`. All three image architectures must match the daemon. Set `RANK_TIMING_CORES` to two distinct allowed logical CPU IDs to pin the workers and judge. The default uses the first two available CPUs.
+
+```sh
+python3 native_cpu.py "$CONTROLS"
+python3 validate_native.py "$CONTROLS"
+python3 grade.py "$WORK/entries" "$WORK/grades" --replay 31 \
+  --calibration "$CONTROLS/calibration" --anchor "$CONTROLS/anchor" --native-profile "$CONTROLS"
+```
+
+Choose a fresh absolute Docker-shared directory for `CONTROLS`. Preparation rebuilds the stock implementation, predecessors and optimized reference from versioned sources, freezes binary checksums and records the native CPU, timing host, image IDs and CPU affinity. Validation exercises all 35 units with the reference as the submission, then independently recomputes all points from receipts. The Qwen batch queues 16 sessions and releases them once validation succeeds. A lock serializes C7 grading on that CPU pair. Report timing scores with their CPU cohort. Cache, memory bandwidth and architecture-specific optimization can change the score distribution across machines.
