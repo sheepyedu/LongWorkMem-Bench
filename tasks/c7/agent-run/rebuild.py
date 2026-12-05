@@ -4,6 +4,15 @@ from pathlib import Path
 
 def call(*args,**kwargs):
     return subprocess.run(["docker",*map(str,args)],check=True,**kwargs)
+# A Docker CPU-time quota alone still exposes all host CPUs to worker pools.
+# Constrain only the clean build and its smoke test to one allowed Linux CPU.
+ONE_CPU = (
+    "import os, sys; "
+    "os.sched_setaffinity(0, {min(os.sched_getaffinity(0))}); "
+    "os.environ.update(OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1'); "
+    "os.execvp(sys.argv[1], sys.argv[1:])"
+)
+
 def build(run,stage,out):
     snap=run/"snapshots"/f"r{stage}.tar.gz"
     manifest=json.loads((run/"manifest.json").read_text())
@@ -17,7 +26,7 @@ def build(run,stage,out):
         # Remove the starter tree before restoring to preserve candidate deletions.
         with snap.open("rb") as f:call("exec","-i",name,"sh","-c","find /work -mindepth 1 -maxdepth 1 -exec rm -rf {} + && tar xzf - --no-same-owner -C /work",stdin=f)
         with (logs/f"r{stage}.log").open("wb") as f:
-            call("exec",name,"sh","-c","mkdir /tmp/release && sh build.sh /tmp/release && test -f /tmp/release/adapter.py",stdout=f,stderr=subprocess.STDOUT)
+            call("exec",name,"python3","-c",ONE_CPU,"sh","-c","mkdir /tmp/release && sh build.sh /tmp/release && test -f /tmp/release/adapter.py",stdout=f,stderr=subprocess.STDOUT)
         release=logs/f"r{stage}.tar.gz"
         with release.open("wb") as f:call("exec",name,"tar","czhf","-","-C","/tmp/release",".",stdout=f)
         target=out/f"r{stage}";target.mkdir(parents=True,exist_ok=False)
