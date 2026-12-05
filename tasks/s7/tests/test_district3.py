@@ -1,3 +1,4 @@
+from contextlib import ExitStack
 import os
 import unittest
 from pathlib import Path
@@ -30,9 +31,9 @@ class SealedForms(unittest.TestCase):
         self.assertGreater(self.lib.sample_words, 600000)
 
     def test_full_and_partial_forms(self):
-        with TemporaryDirectory() as root:
+        with TemporaryDirectory() as root, ExitStack() as resources:
             game = d.DistrictSession(self.lib, Path(root) / "save")
-            self.addCleanup(game.db.close)
+            resources.callback(game.db.close)
             v = game.request({})
 
             def act(action, **args):

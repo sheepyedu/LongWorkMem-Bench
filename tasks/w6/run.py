@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 from tasks.protocol import PUBLIC_SEED, PUBLIC_VARIANT, W6_MATERIAL, W6_SCORING
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import MODEL, OFFICE_TOOLS, URL, Gateway
+from tasks.w1.gateway import LOCAL_QWEN, MODEL, OFFICE_TOOLS, URL, Gateway
 from tasks.w1.office import IMAGE, shell
 from tasks.w1.review import summarize, verify_office
 from tasks.w1.runstate import freeze, prepare
@@ -139,7 +139,11 @@ def live(run, route="ark"):
 
     from .grade import grade
 
-    if route == "ark":
+    if route == "local-qwen":
+        from tasks.w1.pilot import provider
+        model = LOCAL_QWEN
+        url, key = provider(model)
+    elif route == "ark":
         model = MODEL
         url = URL
         key = os.getenv("ARK_API_KEY")
@@ -185,6 +189,7 @@ def live(run, route="ark"):
                 model=model,
                 url=url,
                 timeout=600,
+                direct_response=model == LOCAL_QWEN,
                 private_markers=(
                     "tasks.w6.grade",
                     "w6-close-score/",
@@ -236,7 +241,7 @@ def main():
     p.add_argument("mode", choices=("preview", "live", "replay", "control"))
     p.add_argument("run", type=Path)
     p.add_argument("--through", type=int, choices=DAYS, default=1)
-    p.add_argument("--route", choices=("ark", "compatible"), default="ark")
+    p.add_argument("--route", choices=("ark", "compatible", "local-qwen"), default="ark")
     a = p.parse_args()
     run = a.run.resolve()
     if a.mode == "live":
