@@ -45,21 +45,26 @@ class DeadlinePolicy:
 
 def run_with_wall_timeout(args, *, maximum_seconds, **kwargs):
     """Run an isolated process group. Return (exit code, deadline reason)."""
-    with subprocess.Popen(args, start_new_session=True, **kwargs) as worker:
+    worker = subprocess.Popen(args, start_new_session=True, **kwargs)
+    try:
+        return worker.wait(timeout=maximum_seconds), None
+    except subprocess.TimeoutExpired:
         try:
-            return worker.wait(timeout=maximum_seconds), None
+            os.killpg(worker.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            worker.wait(timeout=15)
         except subprocess.TimeoutExpired:
-            try:
-                os.killpg(worker.pid, signal.SIGTERM)
-            except ProcessLookupError:
-                pass
-            try:
-                worker.wait(timeout=15)
-            except subprocess.TimeoutExpired:
-                pass
-            # The leader may exit before tools that share its process group.
-            try:
-                os.killpg(worker.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            return worker.wait(), "wall_clock"
+            pass
+        # The leader may exit before tools that share its process group.
+        try:
+            os.killpg(worker.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        try:
+            return worker.wait(timeout=5), "wall_clock"
+        except subprocess.TimeoutExpired:
+            # An uninterruptible kernel wait can outlive SIGKILL. Surface it
+            # without blocking the dispatcher again on the same process.
+            return 124, "wall_clock_cleanup_pending"

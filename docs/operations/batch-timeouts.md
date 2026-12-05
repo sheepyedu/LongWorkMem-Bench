@@ -1,6 +1,6 @@
 # Benchmark batch execution timeouts
 
-The variance runner accepts an optional wall-clock limit per execution. It includes startup, interaction, tool calls, and scoring. It does not impose a model request quota. A timed-out execution retains its files and logs. Its status is `failed` with `failureKind=timeout` and a null score. The worker slot then starts its next queued execution. A timeout with no provider call does not qualify for automatic setup-failure replay.
+The variance runner accepts an optional wall-clock limit per execution. It includes startup, interaction, tool calls, and scoring. It does not impose a model request quota. A timed-out execution retains its files and logs. Its status is `failed` with `failureKind=timeout` and a null score. The worker slot then starts its next queued execution. If a worker remains in an uninterruptible kernel wait after termination signals, the portable runner records `wall_clock_cleanup_pending` for operator follow-up. A timeout with no provider call does not qualify for automatic setup-failure replay.
 
 ```sh
 python -m scripts.variance_batch run /path/to/batch --max-run-seconds 108000
