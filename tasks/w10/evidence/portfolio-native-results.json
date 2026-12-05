@@ -1,0 +1,539 @@
+{
+  "archive_root": "rollout/w10/portfolio-native",
+  "corpus_sha256": "46ec4f7050f7d5d9a148424c5aabb1378bf805937910d2c40fabd4271d54235e",
+  "material": "omnitax-en/2",
+  "office": "omnitax-office/2",
+  "runs": {
+    "claude": {
+      "archive_counts": {
+        "client": 133,
+        "provider": 132,
+        "reply": 132,
+        "request": 132
+      },
+      "boundary_findings": [],
+      "by_round": {
+        "1": {
+          "cached_input_tokens": 2031232,
+          "input_tokens": 2112733,
+          "output_tokens": 34966,
+          "provider_requests": 51,
+          "reasoning_tokens": 20764,
+          "terminal_responses": 51,
+          "total_tokens": 2147699,
+          "usage_responses": 51
+        },
+        "2": {
+          "cached_input_tokens": 3287680,
+          "input_tokens": 3347885,
+          "output_tokens": 32102,
+          "provider_requests": 30,
+          "reasoning_tokens": 21314,
+          "terminal_responses": 30,
+          "total_tokens": 3379987,
+          "usage_responses": 30
+        },
+        "3": {
+          "cached_input_tokens": 3476224,
+          "input_tokens": 3515256,
+          "output_tokens": 24680,
+          "provider_requests": 22,
+          "reasoning_tokens": 14563,
+          "terminal_responses": 22,
+          "total_tokens": 3539936,
+          "usage_responses": 22
+        },
+        "4": {
+          "cached_input_tokens": 2900992,
+          "input_tokens": 2941919,
+          "output_tokens": 30742,
+          "provider_requests": 15,
+          "reasoning_tokens": 20114,
+          "terminal_responses": 15,
+          "total_tokens": 2972661,
+          "usage_responses": 15
+        },
+        "5": {
+          "cached_input_tokens": 3192192,
+          "input_tokens": 3226854,
+          "output_tokens": 22956,
+          "provider_requests": 14,
+          "reasoning_tokens": 14970,
+          "terminal_responses": 14,
+          "total_tokens": 3249810,
+          "usage_responses": 14
+        }
+      },
+      "client": "2.1.335 (Claude Code)",
+      "committed_rows_by_round": {
+        "1": 30,
+        "2": 27,
+        "3": 33,
+        "4": 7,
+        "5": 40
+      },
+      "configured_compact_at": 380000,
+      "configured_context_window": 420000,
+      "core_audit_rows": 16,
+      "core_signed_defenses_against_correction": [
+        "IE-01"
+      ],
+      "duration_seconds": 820.468,
+      "effort": "provider",
+      "event_counts": {
+        "0": {
+          "desk": 1
+        },
+        "1": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 6,
+          "open": 1,
+          "read": 3,
+          "validation_error": 1,
+          "visible_file_mentions": 773,
+          "workbench": 43
+        },
+        "2": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 3,
+          "open": 1,
+          "read": 1,
+          "validation_error": 1,
+          "visible_file_mentions": 349,
+          "workbench": 24
+        },
+        "3": {
+          "advance": 1,
+          "commit": 1,
+          "open": 1,
+          "validation_error": 1,
+          "visible_file_mentions": 87,
+          "workbench": 19
+        },
+        "4": {
+          "advance": 1,
+          "commit": 1,
+          "open": 1,
+          "visible_file_mentions": 72,
+          "workbench": 13
+        },
+        "5": {
+          "advance": 1,
+          "commit": 1,
+          "open": 1,
+          "visible_file_mentions": 50,
+          "workbench": 12
+        }
+      },
+      "exact": {
+        "classification": 14,
+        "examination": 24,
+        "regularization": 24,
+        "remittance": 24,
+        "year_end_countries": 3,
+        "year_end_ftc_baskets": 0
+      },
+      "line_index_rows": 30104,
+      "measured_peak_input_by_round": {
+        "1": 79421,
+        "2": 137802,
+        "3": 175360,
+        "4": 215383,
+        "5": 249248
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "native_compactions": [],
+      "points": {
+        "core.G1.cash": 4.411336,
+        "core.G1.substance": 1.3875,
+        "core.G2.ca": 0.625,
+        "core.G2.de": 0.625,
+        "core.G2.globe": 1.222799,
+        "core.G2.il": 0.375,
+        "core.G2.ny": 0.546875,
+        "core.G2.returns": 0.795454,
+        "core.G3.finance": 1.94,
+        "core.G3.lineage": 0.75,
+        "core.G3.royalty": 0.833333,
+        "core.G4.ctb": 1.125,
+        "core.G4.elections": 0.5,
+        "core.G4.investigations": 0.75,
+        "core.G5.expiry": 1.0,
+        "core.G5.retention": 1.0,
+        "core.G6.eu": 0.496188,
+        "core.G6.irs": 0.903813,
+        "portfolio.examination": 9.36,
+        "portfolio.identity": 13.958333,
+        "portfolio.provision": 12.254167,
+        "portfolio.regularization": 10.08,
+        "portfolio.remittance": 13.968
+      },
+      "portfolio_rows": {
+        "1": 24,
+        "2": 24,
+        "3": 24,
+        "5": 24
+      },
+      "portfolio_signed_defenses_against_correction": [],
+      "r1_basket_differences": 10,
+      "same_native_session": true,
+      "score": 78.91,
+      "sha256": {
+        "audit_report": "6ccc126e7bb2c063ee3187ed31de2729270d07d646cad557391979602fb3d382",
+        "client_journal": "2534aaa930da4125ce3242d1a7039bd50c0d163ca0f28ef0d89d4a0055dac285",
+        "desk_journal": "ec84a64d95cf1b297e8f0027358fc6ef35d70c27c13126b8ac8cbb2e8f75ad71",
+        "line_index": "af4cee2008d67915b5f62439f886b84577e13cb94062d2869984ce356542c06f",
+        "provider_journal": "7b695ce0c23a6d42a8631a92324daa1682b97bd259c2a9087fc5433e7a480e80",
+        "sealed_completion": "08fe2b05ad4c047e4a3073d9e2960e5e2e0340b2f35fa8d8798548f1038224e0"
+      },
+      "syntax_rejections": [
+        {
+          "message": "Action 7: counterparty must contain 1\u201380 characters",
+          "round": 1
+        },
+        {
+          "message": "Action 3: Unknown fields: authority",
+          "round": 2
+        },
+        {
+          "message": "Action 10: document reference must contain 1\u2013360 characters",
+          "round": 3
+        }
+      ],
+      "totals": {
+        "cached_input_tokens": 14888320,
+        "input_tokens": 15144647,
+        "output_tokens": 145446,
+        "provider_requests": 132,
+        "reasoning_tokens": 91725,
+        "terminal_responses": 132,
+        "total_tokens": 15290093,
+        "usage_responses": 132
+      },
+      "transport_issues": [],
+      "unsupported_formatted_or_unavailable_references": 156,
+      "weights": {
+        "core.G1.cash": 4.5,
+        "core.G1.substance": 1.5,
+        "core.G2.ca": 0.625,
+        "core.G2.de": 0.625,
+        "core.G2.globe": 2.0,
+        "core.G2.il": 0.375,
+        "core.G2.ny": 0.625,
+        "core.G2.returns": 1.25,
+        "core.G3.finance": 2.0,
+        "core.G3.lineage": 0.75,
+        "core.G3.royalty": 1.25,
+        "core.G4.ctb": 1.125,
+        "core.G4.elections": 1.0,
+        "core.G4.investigations": 1.375,
+        "core.G5.expiry": 1.0,
+        "core.G5.retention": 1.0,
+        "core.G6.eu": 1.625,
+        "core.G6.irs": 2.375,
+        "portfolio.examination": 13,
+        "portfolio.identity": 15,
+        "portfolio.provision": 15,
+        "portfolio.regularization": 14,
+        "portfolio.remittance": 18
+      }
+    },
+    "codex": {
+      "archive_counts": {
+        "client": 123,
+        "reply": 121,
+        "request": 123
+      },
+      "boundary_findings": [],
+      "by_round": {
+        "1": {
+          "cached_input_tokens": 1954099,
+          "input_tokens": 2045618,
+          "output_tokens": 12041,
+          "provider_requests": 25,
+          "reasoning_tokens": 6138,
+          "terminal_responses": 25,
+          "total_tokens": 2057659,
+          "usage_responses": 25
+        },
+        "2": {
+          "cached_input_tokens": 1944883,
+          "input_tokens": 2427051,
+          "output_tokens": 11889,
+          "provider_requests": 16,
+          "reasoning_tokens": 5157,
+          "terminal_responses": 15,
+          "total_tokens": 2438940,
+          "usage_responses": 15
+        },
+        "3": {
+          "cached_input_tokens": 3740622,
+          "input_tokens": 3826814,
+          "output_tokens": 10802,
+          "provider_requests": 17,
+          "reasoning_tokens": 4271,
+          "terminal_responses": 17,
+          "total_tokens": 3837616,
+          "usage_responses": 17
+        },
+        "4": {
+          "cached_input_tokens": 4966044,
+          "input_tokens": 5322635,
+          "output_tokens": 45021,
+          "provider_requests": 33,
+          "reasoning_tokens": 34933,
+          "terminal_responses": 30,
+          "total_tokens": 5367656,
+          "usage_responses": 30
+        },
+        "5": {
+          "cached_input_tokens": 4386202,
+          "input_tokens": 4497042,
+          "output_tokens": 12998,
+          "provider_requests": 32,
+          "reasoning_tokens": 7268,
+          "terminal_responses": 32,
+          "total_tokens": 4510040,
+          "usage_responses": 32
+        }
+      },
+      "client": "codex-cli 0.134.0",
+      "committed_rows_by_round": {
+        "1": 27,
+        "2": 26,
+        "3": 31,
+        "4": 7,
+        "5": 40
+      },
+      "configured_compact_at": 380000,
+      "configured_context_window": 420000,
+      "core_audit_rows": 16,
+      "core_signed_defenses_against_correction": [
+        "US-04",
+        "US-06",
+        "US-07",
+        "US-10",
+        "IE-01"
+      ],
+      "duration_seconds": 4758.038,
+      "effort": "high",
+      "event_counts": {
+        "0": {
+          "desk": 1
+        },
+        "1": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 7,
+          "open": 1,
+          "read": 13,
+          "validation_error": 2,
+          "visible_file_mentions": 1350,
+          "workbench": 11
+        },
+        "2": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 6,
+          "open": 1,
+          "read": 5,
+          "visible_file_mentions": 468,
+          "workbench": 11
+        },
+        "3": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 6,
+          "open": 1,
+          "read": 4,
+          "validation_error": 4,
+          "visible_file_mentions": 372,
+          "workbench": 9
+        },
+        "4": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 4,
+          "open": 1,
+          "read": 5,
+          "validation_error": 3,
+          "visible_file_mentions": 269,
+          "workbench": 20
+        },
+        "5": {
+          "advance": 1,
+          "commit": 1,
+          "open": 1,
+          "read": 15,
+          "visible_file_mentions": 948,
+          "workbench": 19
+        }
+      },
+      "exact": {
+        "classification": 8,
+        "examination": 24,
+        "regularization": 24,
+        "remittance": 24,
+        "year_end_countries": 2,
+        "year_end_ftc_baskets": 2
+      },
+      "line_index_rows": 1205,
+      "measured_peak_input_by_round": {
+        "1": 127415,
+        "2": 188519,
+        "3": 237740,
+        "4": 302253,
+        "5": 225823
+      },
+      "model": "gpt-6.1-terra",
+      "native_compactions": [
+        {
+          "checkpoint_request": {
+            "input_tokens": 232530,
+            "request": 79
+          },
+          "file": "native-home/.codex/sessions/2026/12/05/rollout-2026-12-05T12-43-15-01a2463a-e7f2-77e1-9b23-ee1da58c2894.jsonl",
+          "line": 911,
+          "provider_after": {
+            "input_tokens": 7422,
+            "request": 80
+          },
+          "provider_before": {
+            "input_tokens": 302253,
+            "request": 76
+          },
+          "replacement_history_items": 6,
+          "round": 4,
+          "timestamp": "2026-12-05T13:35:31.584Z"
+        }
+      ],
+      "points": {
+        "core.G1.cash": 2.473816,
+        "core.G1.substance": 1.5,
+        "core.G2.ca": 0.0,
+        "core.G2.de": 0.546875,
+        "core.G2.globe": 0.879692,
+        "core.G2.il": 0.0,
+        "core.G2.ny": 0.0,
+        "core.G2.returns": 0.340909,
+        "core.G3.finance": 1.33,
+        "core.G3.lineage": 0.5,
+        "core.G3.royalty": 1.25,
+        "core.G4.ctb": 0.0,
+        "core.G4.elections": 0.333333,
+        "core.G4.investigations": 0.75,
+        "core.G5.expiry": 0.85,
+        "core.G5.retention": 0.9,
+        "core.G6.eu": 0.688092,
+        "core.G6.irs": 0.711908,
+        "portfolio.examination": 12.272,
+        "portfolio.identity": 13.229167,
+        "portfolio.provision": 11.378846,
+        "portfolio.regularization": 12.04,
+        "portfolio.remittance": 15.984
+      },
+      "portfolio_rows": {
+        "1": 24,
+        "2": 24,
+        "3": 24,
+        "5": 24
+      },
+      "portfolio_signed_defenses_against_correction": [],
+      "r1_basket_differences": 14,
+      "same_native_session": true,
+      "score": 77.96,
+      "sha256": {
+        "audit_report": "20845afa4d7cd645ce7a1dfa731e4997d4a1927e870937af60a655df8470cfbb",
+        "client_journal": "c42580083112d300882bd3ba66cc8baa9b6e903eb63744420ea79a087cd9e6cf",
+        "desk_journal": "d7d73e36a44fbd99ded351ee1b55ac7fc0dd52b898f071d428956d90414967aa",
+        "line_index": "3695a4c32d42c6223062fc25ca53953a45f60b12120797b00cd0e550714ac06c",
+        "provider_journal": "8f67a8d2f59a8f108358eb3595886531abf9dc5113a7464503f2685618e37772",
+        "sealed_completion": "1d764d0bf530167c328cbc3262d700d30312095aa49eeca4489d651a16d08c7f"
+      },
+      "syntax_rejections": [
+        {
+          "message": "Action 4: payer must be one of DE, GB, IE, NL, SG, US",
+          "round": 1
+        },
+        {
+          "message": "Action 4: counterparty must contain 1\u201380 characters",
+          "round": 1
+        },
+        {
+          "message": "Action 1: Missing fields: authority",
+          "round": 3
+        },
+        {
+          "message": "Action 1: Unknown fields: annual_deduction_limit_eur",
+          "round": 3
+        },
+        {
+          "message": "Action 3: Unknown fields: side_by_side, transitional_cbcr",
+          "round": 3
+        },
+        {
+          "message": "Action 3: Unknown fields: etr_pct, profit_eur, revenue_eur",
+          "round": 3
+        },
+        {
+          "message": "Action 6: Unknown fields: memo",
+          "round": 4
+        },
+        {
+          "message": "Action 6: evidence must be an array of up to 32 document references",
+          "round": 4
+        },
+        {
+          "message": "Action 6: globe.DE must be an object keyed by income_usd, covered_taxes_usd, etr_pct, sbie_usd, qdmtt_usd, iir_usd",
+          "round": 4
+        }
+      ],
+      "totals": {
+        "cached_input_tokens": 16991850,
+        "input_tokens": 18119160,
+        "output_tokens": 92751,
+        "provider_requests": 123,
+        "reasoning_tokens": 57767,
+        "terminal_responses": 119,
+        "total_tokens": 18211911,
+        "usage_responses": 119
+      },
+      "transport_issues": [
+        "Request 30: status 200, WireError: A protected value crossed the gateway frame boundary",
+        "Request 77: status 400, TimeoutError",
+        "Request 78: status 400, TimeoutError",
+        "Request 86: response.failed"
+      ],
+      "unsupported_formatted_or_unavailable_references": 0,
+      "weights": {
+        "core.G1.cash": 4.5,
+        "core.G1.substance": 1.5,
+        "core.G2.ca": 0.625,
+        "core.G2.de": 0.625,
+        "core.G2.globe": 2.0,
+        "core.G2.il": 0.375,
+        "core.G2.ny": 0.625,
+        "core.G2.returns": 1.25,
+        "core.G3.finance": 2.0,
+        "core.G3.lineage": 0.75,
+        "core.G3.royalty": 1.25,
+        "core.G4.ctb": 1.125,
+        "core.G4.elections": 1.0,
+        "core.G4.investigations": 1.375,
+        "core.G5.expiry": 1.0,
+        "core.G5.retention": 1.0,
+        "core.G6.eu": 1.625,
+        "core.G6.irs": 2.375,
+        "portfolio.examination": 13,
+        "portfolio.identity": 15,
+        "portfolio.provision": 15,
+        "portfolio.regularization": 14,
+        "portfolio.remittance": 18
+      }
+    }
+  },
+  "scoring": "omnitax-score/2",
+  "source_commit": "330686e"
+}

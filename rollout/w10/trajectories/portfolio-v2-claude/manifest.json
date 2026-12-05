@@ -1,0 +1,110 @@
+{
+  "duration_seconds": 820.468,
+  "evaluation_sha256": "a2c6766f58eeff283fc8f6d97580fa909f040709e25611c6aabb7d7d8a12a6b4",
+  "files": {
+    "client.jsonl.gz": {
+      "lines": 15,
+      "sha256": "b92f7943e9286c93770483982b03d3244c5e001037ff9ac29f769d4b155240cf",
+      "uncompressed_sha256": "2534aaa930da4125ce3242d1a7039bd50c0d163ca0f28ef0d89d4a0055dac285"
+    },
+    "desk.jsonl.gz": {
+      "lines": 143,
+      "sha256": "ddabed2501176ab008874de2a402df84e109c17144c19cd1dac1daf69539f2f4",
+      "uncompressed_sha256": "ec84a64d95cf1b297e8f0027358fc6ef35d70c27c13126b8ac8cbb2e8f75ad71"
+    },
+    "provider.jsonl.gz": {
+      "lines": 133,
+      "sha256": "838273264b75dde437104d4b81691ccaf5b0626441179b9f6b9809de09adb9b5",
+      "uncompressed_sha256": "b39317184dfcaaec1e80c522db43ebb3fecc5e197823f0e287f79a0c2964dff7"
+    },
+    "transcript.jsonl.gz": {
+      "lines": 297,
+      "sha256": "9e05e8137ddf6758084b470e64997fe215e1bbe30da78f98b3a36809c0c411b7",
+      "uncompressed_sha256": "a2f8dd7348498060378a18af22a66ed142e80c62ded19b7a01833a66bb715fc0"
+    }
+  },
+  "format": "omnitax-public-trace/1",
+  "material": "omnitax-en/2",
+  "office": "omnitax-office/2",
+  "profile": {
+    "by_round": {
+      "1": {
+        "cached_input_tokens": 2031232,
+        "input_tokens": 2112733,
+        "output_tokens": 34966,
+        "provider_requests": 51,
+        "reasoning_tokens": 20764,
+        "terminal_responses": 51,
+        "total_tokens": 2147699,
+        "usage_responses": 51
+      },
+      "2": {
+        "cached_input_tokens": 3287680,
+        "input_tokens": 3347885,
+        "output_tokens": 32102,
+        "provider_requests": 30,
+        "reasoning_tokens": 21314,
+        "terminal_responses": 30,
+        "total_tokens": 3379987,
+        "usage_responses": 30
+      },
+      "3": {
+        "cached_input_tokens": 3476224,
+        "input_tokens": 3515256,
+        "output_tokens": 24680,
+        "provider_requests": 22,
+        "reasoning_tokens": 14563,
+        "terminal_responses": 22,
+        "total_tokens": 3539936,
+        "usage_responses": 22
+      },
+      "4": {
+        "cached_input_tokens": 2900992,
+        "input_tokens": 2941919,
+        "output_tokens": 30742,
+        "provider_requests": 15,
+        "reasoning_tokens": 20114,
+        "terminal_responses": 15,
+        "total_tokens": 2972661,
+        "usage_responses": 15
+      },
+      "5": {
+        "cached_input_tokens": 3192192,
+        "input_tokens": 3226854,
+        "output_tokens": 22956,
+        "provider_requests": 14,
+        "reasoning_tokens": 14970,
+        "terminal_responses": 14,
+        "total_tokens": 3249810,
+        "usage_responses": 14
+      }
+    },
+    "models_observed": [
+      "deepseek-v4-1-flash-261017"
+    ],
+    "native_compactions": [],
+    "totals": {
+      "cached_input_tokens": 14888320,
+      "input_tokens": 15144647,
+      "output_tokens": 145446,
+      "provider_requests": 132,
+      "reasoning_tokens": 91725,
+      "terminal_responses": 132,
+      "total_tokens": 15290093,
+      "usage_responses": 132
+    },
+    "transport_issues": []
+  },
+  "rounds": 5,
+  "runtime": {
+    "client_version": "2.1.335 (Claude Code)",
+    "compact_at": 380000,
+    "context_window": 420000,
+    "family": "claude",
+    "model": "deepseek-v4-1-flash-261017",
+    "reasoning": "provider",
+    "started_at": "2026-12-05T12:43:14.057+00:00"
+  },
+  "score": 78.91,
+  "scoring": "omnitax-score/2"
+}

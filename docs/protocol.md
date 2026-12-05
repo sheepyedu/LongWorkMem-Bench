@@ -10,6 +10,8 @@
 | W7 | 17217/A, English material dev10, scoring dev9 | Twelve weekly cuts, borrowed originals, three limited query services, posted settlements and a reactive workbook. |
 | W11 | 17217/A, nexus-meridian-en/3, office and scoring v3.2 | Seven isolated deadlines, 56 dockets, 11 signed notice decisions, three generations of entity, product and account ownership, and a Calc handover. [Task](../tasks/w11/) |
 | W12 · GridSpan | 17217/A, six seasonal windows and six settlement inquiries, edition 2.2 | Four-zone hourly settlement, permanent business receipts, a two-stage cold event and sixteen isolated spreadsheet recalculations. [Protocol and admission](../tasks/w12/) |
+| W10 | 17217/A, five windows, material omnitax-en/1.1, office omnitax-office/1.1, score omnitax-score/1.3 | Sealed actions, dated exhibits, accepted return positions and sixteen live examination responses. [Task](../tasks/w10/) |
+| W10 Portfolio | 17217/A, five windows, omnitax-en/2.2, omnitax-office/2.1, omnitax-score/2.2 | Twenty-four controlled cross-border settlements, dated refund rights, linked annual provisions and 40 final audit dockets. [Edition](../tasks/w10/PORTFOLIO.md) |
 | C1 | 17217/A, level 3, seven shifts | Submitted code, signed outputs, deterministic new inputs and reruns in Docker |
 | C3 | liander-shear-2024-A, ten shifts | Independently retrained forecasts, dated routing and meter eligibility, accepted receipts and two re-executed releases |
 | C4 Crossport | 17217/A, material 5.5, scoring 5.3, nine releases | Two accounts receive identical rolling booking sheets and carry different signed histories. Freeze each dispatcher, serve four forecasts per account and reconcile dated voyages. [Task](../tasks/c4/) · [Trajectories and replay](../rollout/c4/) |

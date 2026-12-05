@@ -1,0 +1,132 @@
+{
+  "as_of": "2026-12-05",
+  "normalized_sha256": "36b1c9ba4df02a5b949525f9a3f84ffc71282694449739d77d295632bedff068",
+  "observations": {
+    "fx": 1086,
+    "soi": 80,
+    "sec": 385
+  },
+  "snapshots": {
+    "edgar-adobe.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+      "sha256": "86a5689aa9aa7b0f9e95be21b48b0305376e014c8dbf3b8bb3b4b131f1b6a0c4",
+      "bytes": 4334956
+    },
+    "edgar-alphabet.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+      "sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6",
+      "bytes": 3251685
+    },
+    "edgar-ibm.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000051143.json",
+      "sha256": "1bfd701ddbd3a171d7e1279a78f8ba305d85784ff0335a3c736ffec460750ab2",
+      "bytes": 5720236
+    },
+    "edgar-oracle.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json",
+      "sha256": "fe93b258bc0ba8f3076ddebb5d8bb91c46deaa1f7b06d2ff2e3eaed85fee8a63",
+      "bytes": 3964639
+    },
+    "edgar-salesforce.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+      "sha256": "b3dcfe9190ea38765fe8752e5cf2a9727b1ee31e9586595521f09dde5fcc29e4",
+      "bytes": 4797628
+    },
+    "edgar.json": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+      "sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+      "bytes": 4938072
+    },
+    "form8832.pdf": {
+      "url": "https://www.irs.gov/pub/irs-pdf/f8832.pdf",
+      "sha256": "bc7f2715e631b5bc3fc60eedaace27f68bd71cfc9236589f1e08f600dc37507f",
+      "bytes": 544716
+    },
+    "fx.zip": {
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+      "sha256": "171838853de5975c1b837195b908b75569617f3a34e4af266ec0b9201b3fae47",
+      "bytes": 644536
+    },
+    "globe.pdf": {
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/12/tax-challenges-arising-from-digitalisation-of-the-economy-global-anti-base-erosion-model-rules-pillar-two_eed81a23/782bac33-en.pdf",
+      "sha256": "796d1a16fad360204a76450f5246e038263ef4bc652356f25d367d4b9389e306",
+      "bytes": 3275454
+    },
+    "ie-credit.html": {
+      "url": "https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0852026.aspx",
+      "sha256": "bbb37f2ae0ecd946c2af2375c88d1157a1f70e2fb4ecbaa9355667b39bd1d93a",
+      "bytes": 62711
+    },
+    "ie-qdtt.html": {
+      "url": "https://www.revenue.ie/en/companies-and-charities/pillar-two/what-is/domestic-top-up-tax.aspx",
+      "sha256": "537d2e50d6ece241ca36a5112e082d207d3a7f77abc0702233227501b92fafdb",
+      "bytes": 67955
+    },
+    "ie.html": {
+      "url": "https://www.revenue.ie/en/companies-and-charities/anti-beps-measures/interest-limitation-rule.aspx",
+      "sha256": "b916f7cbddf39d290384fbbddce6203e7cc10b7e15000a958dcd451e836d5a1c",
+      "bytes": 68761
+    },
+    "irs-penalty.pdf": {
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleF-chap68-subchapA-partII-sec6662.pdf",
+      "sha256": "38abe9310ddd227c1f134507a93e0c888de48fd5d8cadd107e5022d272657a25",
+      "bytes": 166579
+    },
+    "irs-soi.xlsx": {
+      "url": "https://www.irs.gov/pub/irs-soi/23co01ccr.xlsx",
+      "sha256": "9ecef1228f1c8d63907eb7f4650ce4d4b0753ad2f8bd66e2d85da3a03b572c35",
+      "bytes": 61802
+    },
+    "irs6501.html": {
+      "url": "https://www.irs.gov/irm/part5/irm_05-017-004",
+      "sha256": "25a7357f446368d22df68ff54723b2c5265c57ccd323766a64193fa5b23888c3",
+      "bytes": 249891
+    },
+    "microsoft.html": {
+      "url": "https://www.microsoft.com/investor/reports/ar25/index.html",
+      "sha256": "564154a15ac28c0f7f72f304ae26b74c29cfca9f3eafe8d59595776769d621ca",
+      "bytes": 601259
+    },
+    "ny.html": {
+      "url": "https://www.tax.ny.gov/bus/ct/article9a_deriving_receipts.htm",
+      "sha256": "978db8665255e60d506c7c8121bde5c31cf0e2fce62654733f3cbb5ac704e1e3",
+      "bytes": 32224
+    },
+    "sbs.pdf": {
+      "url": "https://www.oecd.org/content/dam/oecd/en/topics/policy-sub-issues/global-minimum-tax/side-by-side-package.pdf",
+      "sha256": "eb82a4a91ec607a07352d364687790ad2594082641dc7e5a6f78f961df6a26d2",
+      "bytes": 1113600
+    },
+    "sec482.pdf": {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol7/pdf/CFR-2024-title26-vol7-sec1-482-1.pdf",
+      "sha256": "ab214ce9f7a706cc4ee93703502f950222090c2547e47fafd75a299545919743",
+      "bytes": 44172
+    },
+    "sg.pdf": {
+      "url": "https://www.iras.gov.sg/docs/default-source/uploadedfiles/pdf/multinational-enterprise-top-up-tax-and-domestic-top-up-tax---consolidated-updates-and-amendments.pdf",
+      "sha256": "7c6c977b584691f30ade035819bd31998cbc6b92b65964f46191e95939cca328",
+      "bytes": 87107
+    },
+    "tx.html": {
+      "url": "https://comptroller.texas.gov/taxes/franchise/",
+      "sha256": "1719978d631e96781dff40d604e6a5936c86360a8e0d65f7ef32dc56a35014ce",
+      "bytes": 94920
+    },
+    "us-code.html": {
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/pdf/USCODE-2024-title15-chap10B-sec381.pdf",
+      "sha256": "ab214ce9f7a706cc4ee93703502f950222090c2547e47fafd75a299545919743",
+      "bytes": 44172
+    },
+    "us-de.pdf": {
+      "url": "https://www.irs.gov/pub/irs-trty/germany.pdf",
+      "sha256": "16e9ade50d80bd79b1100cc0f685c2906addad6e6b09c5175541d354a784f2ff",
+      "bytes": 105814
+    }
+  },
+  "rule_links": {
+    "ca_court": "https://www.ftb.ca.gov/about-ftb/meetings/taxpayer-bill-of-rights/2025-CalTax-FTB-TBOR-Reply.pdf",
+    "wa_wholesale": "https://dor.wa.gov/forms-publications/publications-subject/special-notices/bo-tax-rate-increases-05-certain-activities-and-new-line-codes",
+    "irs_edgar_disclosures": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+    "sec6501": "https://www.irs.gov/irm/part5/irm_05-017-004"
+  }
+}

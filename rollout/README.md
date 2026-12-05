@@ -10,6 +10,7 @@
 | [W7](w7/) | Dev10 [Claude Code pair](w7/dev10-cc/) · DeepSeek 78.830974, local Qwen 24.402272. [Terra / native Codex](w7/dev10-terra/) 24.001037. Full-archive reference 100. |
 | [W8](w8/) | Meridian customs desk 2.2. [Validation evidence](w8/validation.json) for five control policies and a 14-attendance native interface check. No model score has been recorded for this edition. |
 | [W9](w9/) | Northstar Holdings v4.1.2. Six replayable nine-desk reference runs, final acceptance and versioned links to the recorded Flash and Terra sessions. |
+| [W10](w10/) | OmniTax Portfolio 2.2. Paired five-window native trials, 40 examination replies per run and signed journals for independent replay. |
 | [W11](w11/) | Nexus–Meridian, 17217/A. GPT-6.1 Terra high / Codex **30.01**, DeepSeek 4.1 Flash / Claude Code **53.35**. [Final review](w11/README.md) · [Complete native runs and offline runtime](w11/archive/) |
 | [W12](w12/) | GridSpan 2.2. Six seasonal decisions, six settlement inquiries, paired historical trajectories and final-edition reference. [Final archive and replay](w12/final/README.md) |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
