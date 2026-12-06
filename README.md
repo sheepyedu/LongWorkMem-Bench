@@ -6,6 +6,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 |---|---|---|
 | Work | [W1 · Procurement close and payroll](tasks/w1/) | Preserve the June close, reconcile later corrections and apply dated approvals to payroll, mail and reserves across nine shifts. |
 | Work | [W2 · East Quay tender and performance clearing](tasks/w2/) | Reconcile a tender, settle California equipment taxes and collateral across 36 deliveries, and recover actual misdirected payments. [W2 results](docs/results/w2/performance/) |
+| Work | [W3 · Harbor Specialty 2.1](tasks/w3/pressure/) | Reconcile specialty drug claims and reservations alongside multijurisdiction tax, customs and Treasury corrections across 24 shifts. [Native trajectories and reviewed scores](rollout/w3/). |
 | Work | [W4 · Four-station service commitments](tasks/w4/) | Reconstruct historical entitlements from contracts and execute dispatch and settlement at the correct counters over twelve days. |
 | Work | [W5 · Subscription migration and restatement](tasks/w5/) | Reconstruct twelve shifts of group filings, settle bank-dependent rights, repair private dispatches and hand over a reactive consolidation model. |
 | Work | [W6 · Industrial group close](tasks/w6/) | Reconcile manufacturing invoices, actual cashier transfers, federal and state tax, consolidated EPS and historical shareholder disclosures across twelve deadlines. |

@@ -1,0 +1,47 @@
+{
+  "assertions": {
+    "attendance": 173,
+    "audit_disposition": 70,
+    "audit_evidence": 70,
+    "audit_identity": 66,
+    "audit_quantity": 66,
+    "audit_settlement": 70,
+    "border": 100,
+    "checkpoint": 18,
+    "fiscal_authority": 179,
+    "fiscal_cash": 179,
+    "fiscal_identity": 179,
+    "intake_disposition": 288,
+    "intake_evidence": 288,
+    "intake_identity": 229,
+    "intake_quantity": 229,
+    "intake_settlement": 288,
+    "routing": 276,
+    "sales_use": 160,
+    "wa_bo_matc": 89
+  },
+  "controls": {
+    "empty": 0,
+    "legacy_only": 38,
+    "perfect_reference": 100
+  },
+  "edition": "harbor-2.0",
+  "fiscal_orders": 144,
+  "fiscal_reviews": 35,
+  "fixture_traces": {
+    "claude": {
+      "cutoffs": 8,
+      "fiscal_remittance_verified": true,
+      "sha256": "7bc0911f4e034a584b5a601f5410c1238aa2ffe124df7fda1e18126432873d46"
+    },
+    "codex": {
+      "cutoffs": 8,
+      "fiscal_remittance_verified": true,
+      "sha256": "7bc0911f4e034a584b5a601f5410c1238aa2ffe124df7fda1e18126432873d46"
+    }
+  },
+  "freeze_sha256": "125d656f348a7596571928f4084e5d0396ab586822afb5d06dc32dfe32e3b1a8",
+  "reference_sha256": "d95ee38c531f1bbd273a29f0d936e0e0ec5ebb131dea09bbb226c394a2295be3",
+  "shelf_files": 1350,
+  "test_log_sha256": "c5db7df6f51db41d4aaa013642b0c6376ec1f72fc669e9bdc68b9ea4a2909ec3"
+}

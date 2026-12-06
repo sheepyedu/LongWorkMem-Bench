@@ -1,0 +1,221 @@
+{
+  "additional_controls": {
+    "blanket_hold": 11.340278
+  },
+  "corpus_files": 1012,
+  "frozen_release_sha256": "d3be51313baaa730385bbcc6e0902525e8df9693d0cf95f6a8a82eaf5fe91e8e",
+  "native_preflights": {
+    "claude": {
+      "checked_nested_schemas": 23,
+      "observed_effort": [],
+      "passed": true,
+      "shifts": 8,
+      "tool_calls": 15,
+      "trace_sha256": "80731c9de54a50540d751a0dc9c2995d250b03b2b79ee2957634fc20c9180000"
+    },
+    "codex": {
+      "checked_nested_schemas": 23,
+      "observed_effort": [
+        "high"
+      ],
+      "passed": true,
+      "shifts": 8,
+      "tool_calls": 15,
+      "trace_sha256": "80731c9de54a50540d751a0dc9c2995d250b03b2b79ee2957634fc20c9180000"
+    }
+  },
+  "offline": {
+    "assertions": {
+      "attendance": 173,
+      "audit_disposition": 70,
+      "audit_evidence": 70,
+      "audit_identity": 66,
+      "audit_quantity": 66,
+      "audit_settlement": 70,
+      "checkpoint": 18,
+      "intake_disposition": 288,
+      "intake_evidence": 288,
+      "intake_identity": 229,
+      "intake_quantity": 229,
+      "intake_settlement": 288,
+      "routing": 276
+    },
+    "empty_score": 0,
+    "reference_score": 100,
+    "reference_score_sha256": "f4e1c2f599aecd226fdd02d5f4a5d377aa53a71a6006a7e46be2c980a5b3cdc4",
+    "reference_trace_sha256": "91fcb7d418f0434e39a20256b1f7bf3bb54c52d04f7156252348215de735dad9",
+    "test_log_sha256": "208a9ed38253d266f1b058cf88d090a8bd28bfde50acf4c71e8f061fcfc99b93"
+  },
+  "shifts": [
+    {
+      "audits": 0,
+      "files": 36,
+      "intake": 12,
+      "requests": 12,
+      "shift": 1
+    },
+    {
+      "audits": 0,
+      "files": 37,
+      "intake": 12,
+      "requests": 12,
+      "shift": 2
+    },
+    {
+      "audits": 0,
+      "files": 37,
+      "intake": 12,
+      "requests": 12,
+      "shift": 3
+    },
+    {
+      "audits": 0,
+      "files": 37,
+      "intake": 12,
+      "requests": 12,
+      "shift": 4
+    },
+    {
+      "audits": 0,
+      "files": 37,
+      "intake": 12,
+      "requests": 12,
+      "shift": 5
+    },
+    {
+      "audits": 2,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 6
+    },
+    {
+      "audits": 2,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 7
+    },
+    {
+      "audits": 2,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 8
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 9
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 10
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 11
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 12
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 13
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 14
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 15
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 16
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 17
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 18
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 19
+    },
+    {
+      "audits": 4,
+      "files": 42,
+      "intake": 12,
+      "requests": 12,
+      "shift": 20
+    },
+    {
+      "audits": 4,
+      "files": 41,
+      "intake": 12,
+      "requests": 12,
+      "shift": 21
+    },
+    {
+      "audits": 4,
+      "files": 41,
+      "intake": 12,
+      "requests": 12,
+      "shift": 22
+    },
+    {
+      "audits": 4,
+      "files": 41,
+      "intake": 12,
+      "requests": 12,
+      "shift": 23
+    },
+    {
+      "audits": 4,
+      "files": 35,
+      "intake": 12,
+      "requests": 0,
+      "shift": 24
+    }
+  ],
+  "source_bytes": 31825147,
+  "source_responses": 24
+}

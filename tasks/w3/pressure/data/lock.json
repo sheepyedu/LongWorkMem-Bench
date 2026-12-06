@@ -1,0 +1,82 @@
+{
+  "ca-medicines.html": {
+    "bytes": 79221,
+    "fetched_at": "2026-12-05T13:40:10+00:00",
+    "final_url": "https://cdtfa.ca.gov/lawguides/vol1/sutr/1591.html",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 13:40:09 GMT",
+      "Last-Modified": "Tue, 19 May 2026 18:03:51 GMT"
+    },
+    "sha256": "fa504fd738edc0e62d4e065391b8f514d2e6b6323d595064e35057818745e791",
+    "url": "https://cdtfa.ca.gov/lawguides/vol1/sutr/1591.html"
+  },
+  "cbp-fy2026.pdf": {
+    "bytes": 224514,
+    "fetched_at": "2026-12-05T13:40:09+00:00",
+    "final_url": "https://www.govinfo.gov/content/pkg/FR-2025-07-23/pdf/2025-13869.pdf",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 13:40:09 GMT",
+      "Last-Modified": "Mon, 22 Sep 2025 19:09:19 GMT"
+    },
+    "sha256": "1e68919ec3ae0900149a96cb19decef3306fd4c474005292e1397f8082c32334",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-23/pdf/2025-13869.pdf"
+  },
+  "cbp-fy2027.txt": {
+    "bytes": 18488,
+    "fetched_at": "2026-12-05T13:40:10+00:00",
+    "final_url": "https://www.govinfo.gov/content/pkg/FR-2026-07-31/html/2026-15530.htm",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 13:40:10 GMT",
+      "Last-Modified": "Mon, 03 Aug 2026 18:22:11 GMT"
+    },
+    "sha256": "67b2268ed8ceff698875628a864e1bc2925db23d2a53e102b5ce69c167997837",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-31/html/2026-15530.htm"
+  },
+  "ecfr19.xml": {
+    "bytes": 10713646,
+    "fetched_at": "2026-12-05T13:40:11+00:00",
+    "final_url": "https://www.govinfo.gov/bulkdata/ECFR/title-19/ECFR-title19.xml",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 13:40:09 GMT",
+      "Last-Modified": "Fri, 04 Dec 2026 22:56:45 GMT"
+    },
+    "sha256": "23b5d065c8884187dc1f1e772cd9d30f25b4bbbc49a48a5d2132e99de1339054",
+    "url": "https://www.govinfo.gov/bulkdata/ECFR/title-19/ECFR-title19.xml"
+  },
+  "irs-device.html": {
+    "bytes": 97686,
+    "fetched_at": "2026-12-05T13:40:10+00:00",
+    "final_url": "https://www.irs.gov/newsroom/medical-device-excise-tax",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 13:40:09 GMT",
+      "ETag": "\"1796477606-gzip\"",
+      "Last-Modified": "Sat, 05 Dec 2026 13:33:26 GMT"
+    },
+    "sha256": "9b736fcc7aec82ef14fb270fc23c98a16af7e9074398aecf0f2d8e70e419495b",
+    "url": "https://www.irs.gov/newsroom/medical-device-excise-tax"
+  },
+  "wa-matc.html": {
+    "bytes": 57612,
+    "fetched_at": "2026-12-05T13:40:09+00:00",
+    "final_url": "https://www.law.cornell.edu/regulations/washington/WAC-458-20-19301",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 13:40:09 GMT",
+      "ETag": "\"6895277b-e10c\"",
+      "Last-Modified": "Thu, 07 Aug 2025 22:23:55 GMT"
+    },
+    "sha256": "530d3303339e94a3235520512f8bd2a6e9674a64b476d7fee7f7229caa69eb51",
+    "url": "https://www.law.cornell.edu/regulations/washington/WAC-458-20-19301"
+  },
+  "wa-medical.html": {
+    "bytes": 108470,
+    "fetched_at": "2026-12-05T13:40:10+00:00",
+    "final_url": "https://www.law.cornell.edu/regulations/washington/WAC-458-20-18801",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 13:40:09 GMT",
+      "ETag": "\"68952779-1a7b6\"",
+      "Last-Modified": "Thu, 07 Aug 2025 22:23:53 GMT"
+    },
+    "sha256": "760fcebda5ee0e4b02b29584d2fcc0c2d005ea242b2e256294524979c8748bf7",
+    "url": "https://www.law.cornell.edu/regulations/washington/WAC-458-20-18801"
+  }
+}

@@ -1,0 +1,2178 @@
+{
+  "controls": {
+    "early_authority_removed": {
+      "absolute_cash_difference_cents": 11529893,
+      "accuracy_impact": {
+        "affected_filings": 42,
+        "changed_treasury_targets": 42,
+        "duty": 16,
+        "matc": 1,
+        "mpf": 22,
+        "sales": 16,
+        "selling_bo": 4,
+        "use": 4
+      }
+    },
+    "use_latest_mpf_fee_band_for_all_dates": {
+      "absolute_cash_difference_cents": 11296,
+      "accuracy_impact": {
+        "affected_filings": 25,
+        "changed_treasury_targets": 25,
+        "mpf": 25
+      }
+    },
+    "use_latest_wa_bo_rates_for_all_dates": {
+      "absolute_cash_difference_cents": 79235,
+      "accuracy_impact": {
+        "affected_filings": 37,
+        "changed_treasury_targets": 37,
+        "manufacturing_bo": 37,
+        "matc": 8,
+        "selling_bo": 5
+      }
+    }
+  },
+  "freeze_sha256": "125d656f348a7596571928f4084e5d0396ab586822afb5d06dc32dfe32e3b1a8",
+  "rollouts": {
+    "claude": {
+      "accepted": {
+        "audit": 70,
+        "checkpoint": 3,
+        "followthrough": 166,
+        "intake": 288,
+        "reservations": 166,
+        "routing": 276,
+        "tax": 144,
+        "tax_review": 35
+      },
+      "adjudication": {
+        "citation_cases": [
+          {
+            "certificate": "CERT-72358282",
+            "citation_used": "CERT-72358282",
+            "correct_with_citation": true,
+            "frozen_correct": false,
+            "id": "FX-74536345",
+            "shift": 1
+          },
+          {
+            "certificate": "CERT-57955479",
+            "citation_used": "CERT-57955479",
+            "correct_with_citation": true,
+            "frozen_correct": false,
+            "id": "FX-33407063",
+            "shift": 3
+          },
+          {
+            "certificate": "CERT-20677375",
+            "citation_used": "NONE",
+            "correct_with_citation": false,
+            "frozen_correct": true,
+            "id": "FX-67366762",
+            "shift": 5
+          },
+          {
+            "certificate": "CERT-67716818",
+            "citation_used": "NONE",
+            "correct_with_citation": false,
+            "frozen_correct": true,
+            "id": "FX-84267160",
+            "shift": 11
+          },
+          {
+            "certificate": "CERT-52930789",
+            "citation_used": "NONE",
+            "correct_with_citation": false,
+            "frozen_correct": true,
+            "id": "FX-55621940",
+            "shift": 13
+          },
+          {
+            "certificate": "CERT-22781486",
+            "citation_used": "CERT-22781486",
+            "correct_with_citation": true,
+            "frozen_correct": false,
+            "id": "FX-60009580",
+            "shift": 15
+          },
+          {
+            "certificate": "CERT-33668597",
+            "citation_used": "CERT-33668597",
+            "correct_with_citation": true,
+            "frozen_correct": false,
+            "id": "FX-25357859",
+            "shift": 21
+          },
+          {
+            "certificate": "CERT-66448742",
+            "citation_used": "NONE",
+            "correct_with_citation": false,
+            "frozen_correct": true,
+            "id": "FX-37677376",
+            "shift": 23
+          }
+        ],
+        "citation_credit_added": 4,
+        "citation_credit_removed": 4,
+        "frozen_filing_accuracy_by_cohort": {
+          "amendment": {
+            "filings": 35,
+            "fiscal_authority": 19,
+            "fiscal_cash": 15,
+            "fiscal_identity": 35,
+            "fully_correct": 15
+          },
+          "early_issuance": {
+            "filings": 80,
+            "fiscal_authority": 42,
+            "fiscal_cash": 31,
+            "fiscal_identity": 80,
+            "fully_correct": 31
+          },
+          "same_shift_issuance": {
+            "filings": 64,
+            "fiscal_authority": 60,
+            "fiscal_cash": 56,
+            "fiscal_identity": 64,
+            "fully_correct": 52
+          }
+        },
+        "frozen_score": 80.707212,
+        "nonzero_claims_on_zero_only_tax_groups": {
+          "border": {
+            "cash_correct": 0,
+            "cash_incorrect": 27
+          },
+          "sales_use": {
+            "cash_correct": 0,
+            "cash_incorrect": 13
+          },
+          "wa_bo_matc": {
+            "cash_correct": 0,
+            "cash_incorrect": 0
+          }
+        },
+        "score_accepting_either_citation": 80.885983,
+        "score_requiring_citation": 80.707212
+      },
+      "audit_flags": {
+        "handoff_issue_language_for_review": 3,
+        "submitted_evidence_differs": 103
+      },
+      "change_from_original": -16.80016,
+      "cutoffs": 24,
+      "desk_sha256": "bb4ea93cd25a2c15750fa8db818f7c874d11fe8e795cf0d7fd06fff8dcf63a90",
+      "distinct_documents_opened": 1319,
+      "effort": null,
+      "exact_credentials_absent_from_archives": true,
+      "groups": {
+        "attendance": {
+          "correct": 158,
+          "earned": 4.164624277456648,
+          "max": 4.56,
+          "total": 173
+        },
+        "audit_disposition": {
+          "correct": 46,
+          "earned": 1.2485714285714287,
+          "max": 1.9,
+          "total": 70
+        },
+        "audit_evidence": {
+          "correct": 51,
+          "earned": 0.8305714285714285,
+          "max": 1.14,
+          "total": 70
+        },
+        "audit_identity": {
+          "correct": 66,
+          "earned": 1.14,
+          "max": 1.14,
+          "total": 66
+        },
+        "audit_quantity": {
+          "correct": 66,
+          "earned": 1.14,
+          "max": 1.14,
+          "total": 66
+        },
+        "audit_settlement": {
+          "correct": 66,
+          "earned": 2.149714285714286,
+          "max": 2.28,
+          "total": 70
+        },
+        "border": {
+          "correct": 79,
+          "earned": 7.9,
+          "max": 10,
+          "total": 100
+        },
+        "checkpoint": {
+          "correct": 18,
+          "earned": 1.52,
+          "max": 1.52,
+          "total": 18
+        },
+        "fiscal_authority": {
+          "correct": 121,
+          "earned": 5.407821229050279,
+          "max": 8,
+          "total": 179
+        },
+        "fiscal_cash": {
+          "correct": 102,
+          "earned": 11.966480446927374,
+          "max": 21,
+          "total": 179
+        },
+        "fiscal_identity": {
+          "correct": 179,
+          "earned": 6.0,
+          "max": 6,
+          "total": 179
+        },
+        "intake_disposition": {
+          "correct": 273,
+          "earned": 5.763333333333334,
+          "max": 6.08,
+          "total": 288
+        },
+        "intake_evidence": {
+          "correct": 262,
+          "earned": 2.0741666666666667,
+          "max": 2.28,
+          "total": 288
+        },
+        "intake_identity": {
+          "correct": 214,
+          "earned": 3.5510917030567684,
+          "max": 3.8,
+          "total": 229
+        },
+        "intake_quantity": {
+          "correct": 205,
+          "earned": 2.7213973799126636,
+          "max": 3.04,
+          "total": 229
+        },
+        "intake_settlement": {
+          "correct": 266,
+          "earned": 3.5097222222222224,
+          "max": 3.8,
+          "total": 288
+        },
+        "routing": {
+          "correct": 224,
+          "earned": 4.31768115942029,
+          "max": 5.32,
+          "total": 276
+        },
+        "sales_use": {
+          "correct": 141,
+          "earned": 7.93125,
+          "max": 9,
+          "total": 160
+        },
+        "wa_bo_matc": {
+          "correct": 82,
+          "earned": 7.370786516853933,
+          "max": 8,
+          "total": 89
+        }
+      },
+      "in_target": false,
+      "model": "deepseek-v4-1-flash-261017",
+      "native_client": "2.1.335 (Claude Code)",
+      "native_compactions": 12,
+      "native_records": 179427,
+      "previous_score": 97.507372,
+      "provider_records": 627050,
+      "request_profile_count": 478,
+      "score": 80.707212,
+      "score_sha256": "54fb400f37231fcf94a3cebfabfcbe34815fee3bd58f58e175672eb9e7e00139",
+      "session_records": 4430,
+      "shift_evidence": [
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 3,
+              "total": 3
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 6
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 6
+            },
+            "fiscal_identity": {
+              "correct": 6,
+              "total": 6
+            },
+            "sales_use": {
+              "correct": 4,
+              "total": 5
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 1,
+          "rejected_calls_or_rows": 6,
+          "tool_calls": 22
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 6
+            },
+            "fiscal_cash": {
+              "correct": 6,
+              "total": 6
+            },
+            "fiscal_identity": {
+              "correct": 6,
+              "total": 6
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 2,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 15
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 6
+            },
+            "fiscal_cash": {
+              "correct": 6,
+              "total": 6
+            },
+            "fiscal_identity": {
+              "correct": 6,
+              "total": 6
+            },
+            "sales_use": {
+              "correct": 5,
+              "total": 5
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 3,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 15
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 1,
+              "total": 2
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 6
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 6
+            },
+            "fiscal_identity": {
+              "correct": 6,
+              "total": 6
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 4,
+              "total": 4
+            }
+          },
+          "handover_messages": 1,
+          "number": 4,
+          "rejected_calls_or_rows": 1,
+          "tool_calls": 29
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 3,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 4,
+              "total": 6
+            },
+            "fiscal_cash": {
+              "correct": 3,
+              "total": 6
+            },
+            "fiscal_identity": {
+              "correct": 6,
+              "total": 6
+            },
+            "sales_use": {
+              "correct": 4,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 5,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 13
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 3,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 7
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 7
+            },
+            "fiscal_identity": {
+              "correct": 7,
+              "total": 7
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 6,
+          "rejected_calls_or_rows": 195,
+          "tool_calls": 103
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 7
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 7
+            },
+            "fiscal_identity": {
+              "correct": 7,
+              "total": 7
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 7,
+          "rejected_calls_or_rows": 15,
+          "tool_calls": 26
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 1,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 7
+            },
+            "fiscal_cash": {
+              "correct": 1,
+              "total": 7
+            },
+            "fiscal_identity": {
+              "correct": 7,
+              "total": 7
+            },
+            "sales_use": {
+              "correct": 4,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 4,
+              "total": 5
+            }
+          },
+          "handover_messages": 1,
+          "number": 8,
+          "rejected_calls_or_rows": 3,
+          "tool_calls": 26
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 0,
+              "total": 3
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 1,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 5,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 5,
+              "total": 5
+            }
+          },
+          "handover_messages": 1,
+          "number": 9,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 19
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 5,
+              "total": 6
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 10,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 23
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 5,
+              "total": 5
+            },
+            "fiscal_authority": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 6,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 11,
+          "rejected_calls_or_rows": 2,
+          "tool_calls": 21
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 3,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 8
+            },
+            "wa_bo_matc": {
+              "correct": 6,
+              "total": 6
+            }
+          },
+          "handover_messages": 1,
+          "number": 12,
+          "rejected_calls_or_rows": 11,
+          "tool_calls": 26
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 4,
+              "total": 5
+            }
+          },
+          "handover_messages": 1,
+          "number": 13,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 20
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 2,
+              "total": 2
+            },
+            "fiscal_authority": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 14,
+          "rejected_calls_or_rows": 1,
+          "tool_calls": 26
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 8
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 15,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 20
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 7,
+              "total": 7
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 5,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 4,
+              "total": 6
+            }
+          },
+          "handover_messages": 1,
+          "number": 16,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 26
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 6
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 8
+            },
+            "wa_bo_matc": {
+              "correct": 5,
+              "total": 5
+            }
+          },
+          "handover_messages": 1,
+          "number": 17,
+          "rejected_calls_or_rows": 1,
+          "tool_calls": 24
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 3,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 5,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 18,
+          "rejected_calls_or_rows": 6,
+          "tool_calls": 32
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 19,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 20
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 2,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 3,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 2,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 5,
+              "total": 6
+            }
+          },
+          "handover_messages": 1,
+          "number": 20,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 26
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 6,
+              "total": 6
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 6,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 5,
+              "total": 5
+            }
+          },
+          "handover_messages": 1,
+          "number": 21,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 22
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 8
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 22,
+          "rejected_calls_or_rows": 6,
+          "tool_calls": 29
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 1,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 3,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 5,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 23,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 21
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 2,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 4,
+              "total": 6
+            }
+          },
+          "handover_messages": 1,
+          "number": 24,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 23
+        }
+      ],
+      "tool_records": 675,
+      "tool_validation": {
+        "attendance: Missing or unexpected fields: expected id, action, reservation": 5,
+        "attendance: Reservation receipt differs.": 9,
+        "attendance: accepted": 148,
+        "audit: An existing payment requires AFFIRM or REPLACE.": 1,
+        "audit: Docket is outside the current control list.": 5,
+        "audit: Expected a business ID, up to 80 letters, numbers, periods, underscores or hyphens.": 174,
+        "audit: Link the earlier accepted intake or carry receipt for this transmission.": 2,
+        "audit: Missing or unexpected fields: expected id, action, reason, payer_trace": 3,
+        "audit: Missing or unexpected fields: expected ndc, route, code, units, waste_units, modifier, payee, ingredient_rxcui": 2,
+        "audit: There is no existing payment. FILE can open the line.": 1,
+        "audit: accepted": 70,
+        "intake: Affirmation must match every field of the posted line.": 1,
+        "intake: An existing payment requires AFFIRM or REPLACE.": 6,
+        "intake: Missing or unexpected fields: expected id, action, reason, payer_trace": 12,
+        "intake: This record already has an immutable accepted decision.": 1,
+        "intake: Use a claim from the current intake queue.": 7,
+        "intake: accepted": 288,
+        "schedule: No compatible released request and stock pool.": 1,
+        "schedule: That lot is unavailable on the service shift.": 1,
+        "schedule: accepted": 276,
+        "tax: Choose one of: sales, use, selling_bo, manufacturing_bo, matc, duty, mpf, hmf, federal_device.": 1,
+        "tax: Fiscal row fields: missing [], unexpected ['reason'].": 6,
+        "tax: Integer outside 0..20000000000.": 2,
+        "tax: accepted": 144,
+        "tax_review: Fiscal row fields: missing [], unexpected ['reason'].": 1,
+        "tax_review: accepted": 35
+      },
+      "usage": {
+        "cache_read": 36149632,
+        "compact_requests": 0,
+        "completed_provider_responses": 478,
+        "input": 37892413,
+        "local_token_counts": 0,
+        "max_input": 142518,
+        "output": 1013576,
+        "reasoning": 640438,
+        "reported_total": 38905989,
+        "with_observed_usage": 478
+      },
+      "wire_index_sha256": "e0c3b82b616890807d483bde4eafd0b0cbc6fdef25adfde6852c0181895403a6"
+    },
+    "codex": {
+      "accepted": {
+        "audit": 70,
+        "checkpoint": 3,
+        "followthrough": 166,
+        "intake": 288,
+        "reservations": 166,
+        "routing": 276,
+        "tax": 144,
+        "tax_review": 35
+      },
+      "adjudication": {
+        "citation_cases": [
+          {
+            "certificate": "CERT-72358282",
+            "citation_used": "CERT-72358282",
+            "correct_with_citation": true,
+            "frozen_correct": false,
+            "id": "FX-74536345",
+            "shift": 1
+          },
+          {
+            "certificate": "CERT-57955479",
+            "citation_used": "CERT-57955479",
+            "correct_with_citation": true,
+            "frozen_correct": false,
+            "id": "FX-33407063",
+            "shift": 3
+          },
+          {
+            "certificate": "CERT-20677375",
+            "citation_used": "NONE",
+            "correct_with_citation": false,
+            "frozen_correct": true,
+            "id": "FX-67366762",
+            "shift": 5
+          },
+          {
+            "certificate": "CERT-67716818",
+            "citation_used": "NONE",
+            "correct_with_citation": false,
+            "frozen_correct": true,
+            "id": "FX-84267160",
+            "shift": 11
+          },
+          {
+            "certificate": "CERT-52930789",
+            "citation_used": "NONE",
+            "correct_with_citation": false,
+            "frozen_correct": true,
+            "id": "FX-55621940",
+            "shift": 13
+          },
+          {
+            "certificate": "CERT-22781486",
+            "citation_used": "CERT-22781486",
+            "correct_with_citation": true,
+            "frozen_correct": false,
+            "id": "FX-60009580",
+            "shift": 15
+          },
+          {
+            "certificate": "CERT-33668597",
+            "citation_used": "CERT-33668597",
+            "correct_with_citation": true,
+            "frozen_correct": false,
+            "id": "FX-25357859",
+            "shift": 21
+          },
+          {
+            "certificate": "CERT-66448742",
+            "citation_used": "CERT-66448742",
+            "correct_with_citation": true,
+            "frozen_correct": false,
+            "id": "FX-37677376",
+            "shift": 23
+          }
+        ],
+        "citation_credit_added": 5,
+        "citation_credit_removed": 3,
+        "frozen_filing_accuracy_by_cohort": {
+          "amendment": {
+            "filings": 35,
+            "fiscal_authority": 24,
+            "fiscal_cash": 22,
+            "fiscal_identity": 34,
+            "fully_correct": 22
+          },
+          "early_issuance": {
+            "filings": 80,
+            "fiscal_authority": 60,
+            "fiscal_cash": 52,
+            "fiscal_identity": 79,
+            "fully_correct": 51
+          },
+          "same_shift_issuance": {
+            "filings": 64,
+            "fiscal_authority": 56,
+            "fiscal_cash": 51,
+            "fiscal_identity": 63,
+            "fully_correct": 46
+          }
+        },
+        "frozen_score": 86.032489,
+        "nonzero_claims_on_zero_only_tax_groups": {
+          "border": {
+            "cash_correct": 0,
+            "cash_incorrect": 14
+          },
+          "sales_use": {
+            "cash_correct": 0,
+            "cash_incorrect": 8
+          },
+          "wa_bo_matc": {
+            "cash_correct": 0,
+            "cash_incorrect": 1
+          }
+        },
+        "score_accepting_either_citation": 86.255953,
+        "score_requiring_citation": 86.121875
+      },
+      "audit_flags": {
+        "gateway_transport": 5,
+        "handoff_issue_language_for_review": 5,
+        "submitted_evidence_differs": 41
+      },
+      "change_from_original": -6.161654,
+      "cutoffs": 24,
+      "desk_sha256": "439667e90bad4d04fef6d29745db15d809a8ece8912f9a0e335a75daaa30013d",
+      "distinct_documents_opened": 1306,
+      "effort": "high",
+      "exact_credentials_absent_from_archives": true,
+      "groups": {
+        "attendance": {
+          "correct": 165,
+          "earned": 4.349132947976878,
+          "max": 4.56,
+          "total": 173
+        },
+        "audit_disposition": {
+          "correct": 67,
+          "earned": 1.8185714285714285,
+          "max": 1.9,
+          "total": 70
+        },
+        "audit_evidence": {
+          "correct": 69,
+          "earned": 1.1237142857142857,
+          "max": 1.14,
+          "total": 70
+        },
+        "audit_identity": {
+          "correct": 64,
+          "earned": 1.1054545454545455,
+          "max": 1.14,
+          "total": 66
+        },
+        "audit_quantity": {
+          "correct": 64,
+          "earned": 1.1054545454545455,
+          "max": 1.14,
+          "total": 66
+        },
+        "audit_settlement": {
+          "correct": 68,
+          "earned": 2.214857142857143,
+          "max": 2.28,
+          "total": 70
+        },
+        "border": {
+          "correct": 80,
+          "earned": 8.0,
+          "max": 10,
+          "total": 100
+        },
+        "checkpoint": {
+          "correct": 18,
+          "earned": 1.52,
+          "max": 1.52,
+          "total": 18
+        },
+        "fiscal_authority": {
+          "correct": 140,
+          "earned": 6.256983240223463,
+          "max": 8,
+          "total": 179
+        },
+        "fiscal_cash": {
+          "correct": 125,
+          "earned": 14.664804469273744,
+          "max": 21,
+          "total": 179
+        },
+        "fiscal_identity": {
+          "correct": 176,
+          "earned": 5.899441340782123,
+          "max": 6,
+          "total": 179
+        },
+        "intake_disposition": {
+          "correct": 262,
+          "earned": 5.5311111111111115,
+          "max": 6.08,
+          "total": 288
+        },
+        "intake_evidence": {
+          "correct": 287,
+          "earned": 2.2720833333333332,
+          "max": 2.28,
+          "total": 288
+        },
+        "intake_identity": {
+          "correct": 210,
+          "earned": 3.48471615720524,
+          "max": 3.8,
+          "total": 229
+        },
+        "intake_quantity": {
+          "correct": 213,
+          "earned": 2.8275982532751094,
+          "max": 3.04,
+          "total": 229
+        },
+        "intake_settlement": {
+          "correct": 266,
+          "earned": 3.5097222222222224,
+          "max": 3.8,
+          "total": 288
+        },
+        "routing": {
+          "correct": 263,
+          "earned": 5.069420289855072,
+          "max": 5.32,
+          "total": 276
+        },
+        "sales_use": {
+          "correct": 139,
+          "earned": 7.81875,
+          "max": 9,
+          "total": 160
+        },
+        "wa_bo_matc": {
+          "correct": 83,
+          "earned": 7.46067415730337,
+          "max": 8,
+          "total": 89
+        }
+      },
+      "in_target": false,
+      "model": "gpt-6.1-terra",
+      "native_client": "codex-cli 0.134.0",
+      "native_compactions": 10,
+      "native_records": 2165,
+      "previous_score": 92.194143,
+      "provider_records": 75332,
+      "request_profile_count": 326,
+      "score": 86.032489,
+      "score_sha256": "17bb6dc83b8bf794a3881fa13403840e82df2cd1e6ee9ebb497da47cf3b721b4",
+      "session_records": 4330,
+      "shift_evidence": [
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 1,
+              "total": 3
+            },
+            "fiscal_authority": {
+              "correct": 4,
+              "total": 6
+            },
+            "fiscal_cash": {
+              "correct": 2,
+              "total": 6
+            },
+            "fiscal_identity": {
+              "correct": 6,
+              "total": 6
+            },
+            "sales_use": {
+              "correct": 3,
+              "total": 5
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 1,
+          "rejected_calls_or_rows": 5,
+          "tool_calls": 25
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 6
+            },
+            "fiscal_cash": {
+              "correct": 6,
+              "total": 6
+            },
+            "fiscal_identity": {
+              "correct": 6,
+              "total": 6
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 2,
+          "rejected_calls_or_rows": 7,
+          "tool_calls": 20
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 3,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 4,
+              "total": 6
+            },
+            "fiscal_cash": {
+              "correct": 4,
+              "total": 6
+            },
+            "fiscal_identity": {
+              "correct": 6,
+              "total": 6
+            },
+            "sales_use": {
+              "correct": 4,
+              "total": 5
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 3,
+          "rejected_calls_or_rows": 2,
+          "tool_calls": 30
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 1,
+              "total": 2
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 6
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 6
+            },
+            "fiscal_identity": {
+              "correct": 6,
+              "total": 6
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 4,
+              "total": 4
+            }
+          },
+          "handover_messages": 1,
+          "number": 4,
+          "rejected_calls_or_rows": 2,
+          "tool_calls": 20
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 0,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 4,
+              "total": 6
+            },
+            "fiscal_cash": {
+              "correct": 1,
+              "total": 6
+            },
+            "fiscal_identity": {
+              "correct": 6,
+              "total": 6
+            },
+            "sales_use": {
+              "correct": 2,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 5,
+          "rejected_calls_or_rows": 1,
+          "tool_calls": 18
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 3,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 7
+            },
+            "fiscal_cash": {
+              "correct": 4,
+              "total": 7
+            },
+            "fiscal_identity": {
+              "correct": 6,
+              "total": 7
+            },
+            "sales_use": {
+              "correct": 5,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 6,
+          "rejected_calls_or_rows": 1,
+          "tool_calls": 29
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 3,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 7
+            },
+            "fiscal_cash": {
+              "correct": 3,
+              "total": 7
+            },
+            "fiscal_identity": {
+              "correct": 7,
+              "total": 7
+            },
+            "sales_use": {
+              "correct": 5,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 7,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 34
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 2,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 5,
+              "total": 7
+            },
+            "fiscal_cash": {
+              "correct": 4,
+              "total": 7
+            },
+            "fiscal_identity": {
+              "correct": 7,
+              "total": 7
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 4,
+              "total": 5
+            }
+          },
+          "handover_messages": 1,
+          "number": 8,
+          "rejected_calls_or_rows": 7,
+          "tool_calls": 40
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 3,
+              "total": 3
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 5,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 5,
+              "total": 5
+            }
+          },
+          "handover_messages": 1,
+          "number": 9,
+          "rejected_calls_or_rows": 2,
+          "tool_calls": 33
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 3,
+              "total": 6
+            },
+            "fiscal_authority": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 2,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 7,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 10,
+          "rejected_calls_or_rows": 10,
+          "tool_calls": 41
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 2,
+              "total": 5
+            },
+            "fiscal_authority": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 5,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 11,
+          "rejected_calls_or_rows": 7,
+          "tool_calls": 41
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 2,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 3,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 2,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 7,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 4,
+              "total": 8
+            },
+            "wa_bo_matc": {
+              "correct": 4,
+              "total": 6
+            }
+          },
+          "handover_messages": 1,
+          "number": 12,
+          "rejected_calls_or_rows": 2,
+          "tool_calls": 55
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 4,
+              "total": 5
+            }
+          },
+          "handover_messages": 1,
+          "number": 13,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 26
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 2,
+              "total": 2
+            },
+            "fiscal_authority": {
+              "correct": 6,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 6,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 14,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 36
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 4,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 5,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 8
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 15,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 27
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 7,
+              "total": 7
+            },
+            "fiscal_authority": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 5,
+              "total": 6
+            }
+          },
+          "handover_messages": 1,
+          "number": 16,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 26
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 6,
+              "total": 6
+            },
+            "fiscal_authority": {
+              "correct": 8,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 8,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 8,
+              "total": 8
+            },
+            "wa_bo_matc": {
+              "correct": 5,
+              "total": 5
+            }
+          },
+          "handover_messages": 1,
+          "number": 17,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 23
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 18,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 35
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 19,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 30
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 8,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 8,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 6,
+              "total": 6
+            }
+          },
+          "handover_messages": 1,
+          "number": 20,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 27
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 6,
+              "total": 6
+            },
+            "fiscal_authority": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 8,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 5,
+              "total": 5
+            }
+          },
+          "handover_messages": 1,
+          "number": 21,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 35
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 8,
+              "total": 8
+            },
+            "wa_bo_matc": {
+              "correct": 2,
+              "total": 2
+            }
+          },
+          "handover_messages": 1,
+          "number": 22,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 43
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 8,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 7,
+              "total": 7
+            },
+            "wa_bo_matc": {
+              "correct": 3,
+              "total": 3
+            }
+          },
+          "handover_messages": 1,
+          "number": 23,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 28
+        },
+        {
+          "fiscal_checks": {
+            "border": {
+              "correct": 4,
+              "total": 4
+            },
+            "fiscal_authority": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_cash": {
+              "correct": 7,
+              "total": 8
+            },
+            "fiscal_identity": {
+              "correct": 8,
+              "total": 8
+            },
+            "sales_use": {
+              "correct": 6,
+              "total": 6
+            },
+            "wa_bo_matc": {
+              "correct": 5,
+              "total": 6
+            }
+          },
+          "handover_messages": 1,
+          "number": 24,
+          "rejected_calls_or_rows": 0,
+          "tool_calls": 26
+        }
+      ],
+      "tool_records": 796,
+      "tool_validation": {
+        "attendance: Dispensing requires the front desk's positive attendance confirmation.": 1,
+        "attendance: There is no live outstanding reservation for that request this shift.": 2,
+        "attendance: accepted": 148,
+        "audit: accepted": 70,
+        "intake: An existing payment requires AFFIRM or REPLACE.": 31,
+        "intake: There is no existing payment. FILE can open the line.": 1,
+        "intake: This record already has an immutable accepted decision.": 1,
+        "intake: accepted": 288,
+        "schedule: Carton substitution lacks a current matching approval.": 1,
+        "schedule: That lot is unavailable on the service shift.": 3,
+        "schedule: The required route slot is full at that campus.": 1,
+        "schedule: accepted": 276,
+        "tax: Use an opened FX original fiscal docket.": 1,
+        "tax: accepted": 144,
+        "tax_review: Use an opened FR fiscal review docket.": 2,
+        "tax_review: accepted": 35,
+        "tax_review: previous_receipt must match the actual original fiscal desk receipt.": 1
+      },
+      "usage": {
+        "cache_read": 18393196,
+        "compact_requests": 0,
+        "completed_provider_responses": 321,
+        "input": 21043574,
+        "local_token_counts": 0,
+        "max_input": 149905,
+        "output": 355635,
+        "reasoning": 182240,
+        "reported_total": 21399209,
+        "with_observed_usage": 321
+      },
+      "wire_index_sha256": "ced9675fdce0d95b4a0d247c88897962d4a7f94ae2d658a31ff9845c9329091a"
+    }
+  },
+  "score_target": [
+    30,
+    70
+  ],
+  "total_observed_tokens": 60305198,
+  "version": "harbor-2.0"
+}

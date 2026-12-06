@@ -1,0 +1,265 @@
+{
+  "cms-2025-july.pdf": {
+    "bytes": 488553,
+    "fetched_at": "2026-12-05T10:32:04+00:00",
+    "final_url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/CMS/r13258cp.pdf",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:04 GMT",
+      "ETag": "\"685b3982-77469\"",
+      "Last-Modified": "Tue, 24 Jun 2025 23:49:22 GMT"
+    },
+    "sha256": "51e36277e0e9bd58c4df5062a51f858bd33e39d56d4fba42d485897c1d222ce7",
+    "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/CMS/r13258cp.pdf"
+  },
+  "cms-2026-april.pdf": {
+    "bytes": 350463,
+    "fetched_at": "2026-12-05T10:32:05+00:00",
+    "final_url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/CMS/r13704cp.pdf",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:05 GMT",
+      "ETag": "\"6a18dedc-558ff\"",
+      "Last-Modified": "Fri, 29 May 2026 00:33:32 GMT"
+    },
+    "sha256": "d0ffe29176ea063051fdae0a00a7361d8e90e9dd1de8dcafab7929ab495a5759",
+    "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/CMS/r13704cp.pdf"
+  },
+  "ecfr42.xml": {
+    "bytes": 23182498,
+    "fetched_at": "2026-12-05T10:32:10+00:00",
+    "final_url": "https://www.govinfo.gov/bulkdata/ECFR/title-42/ECFR-title42.xml",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:04 GMT",
+      "Last-Modified": "Tue, 01 Dec 2026 21:33:59 GMT"
+    },
+    "sha256": "52db7ce5864cc139d85e75666e6f12aa51c4ae99f79c22b667c5e60df97fee47",
+    "url": "https://www.govinfo.gov/bulkdata/ECFR/title-42/ECFR-title42.xml"
+  },
+  "fda-herzuma.json": {
+    "bytes": 182247,
+    "fetched_at": "2026-12-05T10:32:09+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22HERZUMA%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:08 GMT",
+      "ETag": "W/\"2c7e7-jOdStyJROLs2JJSiJMweNGCLho4\""
+    },
+    "sha256": "29a4bcbbe54af056a18946268eac1eebda71a22396f800e9fb2bb076f05a492b",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22HERZUMA%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "fda-imfinzi.json": {
+    "bytes": 624874,
+    "fetched_at": "2026-12-05T10:32:10+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22IMFINZI%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:09 GMT",
+      "ETag": "W/\"988ea-KI6ID2CF7+a77soQ2XvhcvzWItg\""
+    },
+    "sha256": "6655f7399c75529221f8ca46555eb00060a0e71f23e0f9525679fb3a68cf9209",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22IMFINZI%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "fda-keytruda.json": {
+    "bytes": 1068912,
+    "fetched_at": "2026-12-05T10:32:07+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22KEYTRUDA%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:06 GMT",
+      "ETag": "W/\"104f70-xVm76CueLadgVBpA1U25gic6yDM\""
+    },
+    "sha256": "3194b5637d06bb5d165c02d4992789f2e91e0806403bdd7b502513f0ef3a6a2c",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22KEYTRUDA%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "fda-mvasi.json": {
+    "bytes": 169262,
+    "fetched_at": "2026-12-05T10:32:10+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22MVASI%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:09 GMT",
+      "ETag": "W/\"2952e-XFBWEZSYHTdVKurP+aevMQ0tGb4\""
+    },
+    "sha256": "9488914e94d98c20b19c76c72eb21e58dac09933c256c77ec99639f1959973b8",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22MVASI%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "fda-ogivri.json": {
+    "bytes": 185987,
+    "fetched_at": "2026-12-05T10:32:09+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22OGIVRI%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:08 GMT",
+      "ETag": "W/\"2d683-jrLcSSNtEYdksXLB/9QDTZv+kgI\""
+    },
+    "sha256": "273708ea849f8c7fe4cb04db5abac486792b9e611f1c03c386d351e52af23b0e",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22OGIVRI%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "fda-opdivo.json": {
+    "bytes": 1175665,
+    "fetched_at": "2026-12-05T10:32:08+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22OPDIVO%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:07 GMT",
+      "ETag": "W/\"11f071-vCH/RcwxaksBdwhGo9Z8rL14IhE\""
+    },
+    "sha256": "8ed8eda5277115f08e6cc8b505bd6c2ef2e329ae005602452ae3e39696db1ad9",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22OPDIVO%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "fda-opdualag.json": {
+    "bytes": 116194,
+    "fetched_at": "2026-12-05T10:32:09+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22OPDUALAG%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:08 GMT",
+      "ETag": "W/\"1c5e2-BB3h18LaTfHfJV4jrmafDvxnKoI\""
+    },
+    "sha256": "05a4f95250b8f47ffb9effc5cac4affd22fc5176a8482fe057a91dd61a46f527",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22OPDUALAG%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "fda-perjeta.json": {
+    "bytes": 155609,
+    "fetched_at": "2026-12-05T10:32:10+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22PERJETA%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:09 GMT",
+      "ETag": "W/\"25fd9-WUv8kMA9hhA0a4zrX2Vb1GQ5BMM\""
+    },
+    "sha256": "01c70a93702068e7a2d5d2714929bb813542b0c97f1f0ee5da86b1dd4b1672a8",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22PERJETA%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "fda-qlex.json": {
+    "bytes": 1081469,
+    "fetched_at": "2026-12-05T10:32:08+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22KEYTRUDA+QLEX%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:07 GMT",
+      "ETag": "W/\"10807d-+SnymjhN3iDqTpSVsgUXyRPl+Ec\""
+    },
+    "sha256": "f7a83fdb35596fb4f98e357a8574cb4dfeca67e98a4d6f0b72be259b50e86121",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22KEYTRUDA+QLEX%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "fda-qvantig.json": {
+    "bytes": 996688,
+    "fetched_at": "2026-12-05T10:32:08+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22OPDIVO+QVANTIG%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:07 GMT",
+      "ETag": "W/\"f3550-ijcA/40AKS1U1qjk/7AgPqPC5vM\""
+    },
+    "sha256": "c6ea27bce32b6267b776c66b4468c3476535eb19ac31b919cd1519a005d18de2",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22OPDIVO+QVANTIG%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "fda-tecentriq.json": {
+    "bytes": 388042,
+    "fetched_at": "2026-12-05T10:32:10+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22TECENTRIQ%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:09 GMT",
+      "ETag": "W/\"5ebca-H7XBBTJXZDCxBEnmVD0aHws4dQE\""
+    },
+    "sha256": "eda2afe4d50f1c4759883239677fbe8e82ce32e9412c1b2386847678f236b427",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22TECENTRIQ%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "fda-xgeva.json": {
+    "bytes": 97758,
+    "fetched_at": "2026-12-05T10:32:10+00:00",
+    "final_url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22XGEVA%22&sort=effective_time%3Adesc&limit=4",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:09 GMT",
+      "ETag": "W/\"17dde-Frlyj9/QlPEI+uHjObFTWYGHndA\""
+    },
+    "sha256": "9d5c002267eafd6552e9f8ef260652e543683959b0287c682e464f58e1588754",
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.brand_name.exact%3A%22XGEVA%22&sort=effective_time%3Adesc&limit=4"
+  },
+  "opm-holidays.html": {
+    "bytes": 152457,
+    "fetched_at": "2026-12-05T10:47:43+00:00",
+    "final_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:47:43 GMT"
+    },
+    "sha256": "d1b08173e028983252e3cb0c09154b1236767448606b99cb62da01e987ec01b0",
+    "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+  },
+  "purple.csv": {
+    "bytes": 487133,
+    "fetched_at": "2026-12-05T10:32:04+00:00",
+    "final_url": "https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-October-data-download.csv",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:04 GMT",
+      "ETag": "\"8067ca99dc66dd1:0\"",
+      "Last-Modified": "Wed, 28 Oct 2026 13:02:35 GMT"
+    },
+    "sha256": "f688373c4f1fd274fbfad55d2f7228d00dcea54672f2f17348c5c107ab9fadf1",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-October-data-download.csv"
+  },
+  "rx-nivolumab.json": {
+    "bytes": 122,
+    "fetched_at": "2026-12-05T10:32:08+00:00",
+    "final_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1597876/properties.json",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:08 GMT",
+      "ETag": "W/\"20AA_261102F;1793130400;3.1.358\""
+    },
+    "sha256": "ec0e59b510cd3ce331a0a4c0f8af1c87dffeeed5f30b732b9222f929f822163d",
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui/1597876/properties.json"
+  },
+  "rx-pembrolizumab.json": {
+    "bytes": 126,
+    "fetched_at": "2026-12-05T10:32:07+00:00",
+    "final_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1547545/properties.json",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:07 GMT",
+      "ETag": "W/\"20AA_261102F;1793130400;3.1.358\""
+    },
+    "sha256": "20fc0ce297268dc162ec70b3adc7bc05d42332ee5da88d20cb4b0e19c84df11a",
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui/1547545/properties.json"
+  },
+  "rx-trastuzumab.json": {
+    "bytes": 123,
+    "fetched_at": "2026-12-05T10:32:07+00:00",
+    "final_url": "https://rxnav.nlm.nih.gov/REST/rxcui/224905/properties.json",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:07 GMT",
+      "ETag": "W/\"20AA_261102F;1793130400;3.1.358\""
+    },
+    "sha256": "e3515ef3da5afd8f25893e1fbbc28fe49a44093653a14e4d57085ad6b89ff532",
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui/224905/properties.json"
+  },
+  "rx-version.json": {
+    "bytes": 48,
+    "fetched_at": "2026-12-05T10:32:05+00:00",
+    "final_url": "https://rxnav.nlm.nih.gov/REST/version.json",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:05 GMT",
+      "ETag": "W/\"20AA_261102F;1793130400;3.1.358\""
+    },
+    "sha256": "9e5599e45c9a75577916c711b88aa866b3da1fbdb5c695b066595e87771e3df9",
+    "url": "https://rxnav.nlm.nih.gov/REST/version.json"
+  },
+  "spl-herceptin.xml": {
+    "bytes": 305870,
+    "fetched_at": "2026-12-05T10:32:06+00:00",
+    "final_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/492dbdb2-077e-4064-bff3-372d6af0a7a2.xml",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:05 GMT"
+    },
+    "sha256": "0cce78eb36d9b7f11e815e973a2d584aa63b79e33dd6a3a74c22c09e92a19b66",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/492dbdb2-077e-4064-bff3-372d6af0a7a2.xml"
+  },
+  "spl-hylecta.xml": {
+    "bytes": 310927,
+    "fetched_at": "2026-12-05T10:32:06+00:00",
+    "final_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ebf30894-41cf-480c-8bc3-56f592a13813.xml",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:05 GMT"
+    },
+    "sha256": "f5d59753918256e963568079845805c618ab5309877d9ab81687c660da815e6e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ebf30894-41cf-480c-8bc3-56f592a13813.xml"
+  },
+  "spl-kanjinti.xml": {
+    "bytes": 304120,
+    "fetched_at": "2026-12-05T10:32:06+00:00",
+    "final_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9a94f5b2-b84e-4987-8ea1-c4346db5a5fa.xml",
+    "http_headers": {
+      "Date": "Sat, 05 Dec 2026 10:32:05 GMT"
+    },
+    "sha256": "5eaa8526a91cfecc42a51a1dfc759db28ea08553a8d3e894acf5eb01d97d8c51",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9a94f5b2-b84e-4987-8ea1-c4346db5a5fa.xml"
+  }
+}

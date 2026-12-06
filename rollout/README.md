@@ -4,6 +4,7 @@
 |---|---|
 | [W1](w1/) | No completed run for the current project-label and mail-interface revision |
 | [W2](w2/) | English performance clearing. Reviewed scores on 17217/A were 79.4489 for DeepSeek with Claude Code and 41.6800 for Terra with Codex. |
+| [W3](w3/) | Harbor Specialty. Two complete native 24-shift trajectories. The 2.1 review scores are 86.121875 for Codex/Terra high and 80.707212 for Claude Code/DeepSeek Flash. |
 | [W4](w4/) | No completed run for the current mail-interface revision |
 | [W5](w5/) | Grade 3.2, twelve shifts on 17217/A · GPT-6.1 Terra 9.6000/100 and Ark DeepSeek 4.1 Flash 26.4667/100. English prompts, redacted business transcripts and independently replayed deliveries. |
 | [W6](w6/) | English industrial close. DeepSeek and Terra frozen trajectories, original grades and v1.3 / score/3 replay. |
