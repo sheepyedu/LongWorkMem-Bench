@@ -29,6 +29,7 @@
 | [C13](c13/) | SQLGlot-to-C · English five-release native Codex / Terra campaigns, per-request evidence, offline anchors and independent clean replays. |
 | [C14](c14/) | SiliconECO 1.3 · Six-release case, full native Codex and Claude Code trajectories, and clean offline regrades of 75.71 and 90.00. |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
+| [S2](s2/) | Fab Yield Lab. Two original 80-window native trials, audited trajectories and independent edition 2 replays. |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |
 | [S5](s5/) | DeepSeek 4.1 Flash (Claude Code) 39.5/100 · Qwen 3.8 Flash (Claude Code) 42/100 · GPT-6.1 Terra (Codex) 46⅔/100 · 38 terminals replayed per season |
 | [S6](s6/) | DeepSeek 4.1 Flash · 66.67/100 over 100 windows · earlier 80-window 98.57, 60-window 32, 48-window 77.50 and 36-window 76.67 |

@@ -76,3 +76,6 @@ C13_MATERIAL = "sqlglot-warehouse-25.34.1/1.3"
 C13_SCORING = "sqlglot-native-score/2.6"
 C13_LEGACY_INTERFACE = "sql-desk-blind/1"
 C13_INTERFACE = "sql-desk-blind/2"
+
+S2_FAB_MATERIAL = "fab-yield-en/2"
+S2_FAB_SCORING = "fab-yield-score/2"

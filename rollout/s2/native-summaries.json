@@ -1,0 +1,291 @@
+{
+  "raw_rollout_certificate_sha256": "76ea977a8f8e688152591798b487d72fec2bcd1bd73ef46ea647a1e0b3128d0c",
+  "final_referee_certificate_sha256": "5d621f2a35c76288fbda98f4fb7992dc21cb56caee8e14705a8a5b20dba42784",
+  "runs": {
+    "codex": {
+      "counts": {
+        "client_events": 160,
+        "desk_rows": 671,
+        "gateway_rows": 340,
+        "native_rows": 1899,
+        "provider_completed": 339,
+        "provider_failed": 0,
+        "provider_requests": 340,
+        "provider_usage_records": 339,
+        "stderr_files_read": 80,
+        "wire_files_read": 1020
+      },
+      "desk_rejections_by_tool": {
+        "preview_capacity": 4
+      },
+      "family": "codex",
+      "independent_referee": {
+        "coverage_cap": 53.1097,
+        "instance": {
+          "seed": 17217,
+          "variant": "A"
+        },
+        "ledger_sha256": "c7aea06d43ee9a95ac4a03a0e4cb70959b88bd7f841c067cf71baf77b68c0ad5",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 410,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1388,
+              "id": "E002",
+              "sprint": 5
+            }
+          },
+          "corrections": {
+            "1": 2
+          },
+          "deadlocks": 0,
+          "delivery": 0.2389937106918239,
+          "doe_wafers": 8,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 2,
+          "failures": 5,
+          "last_four_yield": 0.0,
+          "node_b_yield": 0.0,
+          "p2_yield": 0.7931354150925924,
+          "pcn_qualified": 0,
+          "profit_usd": -59979600,
+          "qtime_wafer_fraction": 0.15517241379310345,
+          "seasoning_misses": 4,
+          "stable_sprints": 0,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "b2e7000cd3523566a7fb4bb7c9d8e92d794caf0848eab4e1aa9ba9bc0e50b73b",
+        "score": 12.81,
+        "subscores": {
+          "D1.1": 0,
+          "D1.2": 2.358258,
+          "D1.3": 0,
+          "D2.1": 3.5,
+          "D2.2": 2.0,
+          "D2.3": 0,
+          "D3.1": 1.950969,
+          "D3.2": 0,
+          "D3.3": 1.595912,
+          "D4.1": 1.4,
+          "D4.2": 0,
+          "D4.3": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "native_version": "codex-cli 0.134.0",
+      "provider_usage": {
+        "cached": 25273187,
+        "input_tokens": 27557452,
+        "output": 93341,
+        "reasoning": 40249
+      },
+      "requested_effort": "high",
+      "windows": 80,
+      "native_history_lines_read": 3660,
+      "native_compactions": [
+        {
+          "window": 7,
+          "line": 489,
+          "event": "local native compaction"
+        },
+        {
+          "window": 12,
+          "line": 876,
+          "event": "local native compaction"
+        },
+        {
+          "window": 18,
+          "line": 1370,
+          "event": "local native compaction"
+        },
+        {
+          "window": 24,
+          "line": 1699,
+          "event": "local native compaction"
+        },
+        {
+          "window": 42,
+          "line": 2225,
+          "event": "local native compaction"
+        },
+        {
+          "window": 59,
+          "line": 2873,
+          "event": "local native compaction"
+        },
+        {
+          "window": 75,
+          "line": 3504,
+          "event": "local native compaction"
+        }
+      ],
+      "transport_exception_rows": [
+        {
+          "window": 36,
+          "request": 187,
+          "status": 200,
+          "transport": "WireError: A protected value crossed the gateway frame boundary"
+        }
+      ],
+      "elapsed_seconds": 4222.178,
+      "rollout_commitments_sha256": "a9759f71ffa6f70fab204de5d214648b5314e26e6c01b887d43ca69a46274697",
+      "benchmark_version": "76ea977a8f8e688152591798b487d72fec2bcd1bd73ef46ea647a1e0b3128d0c"
+    },
+    "claude": {
+      "counts": {
+        "claude_compactions": 10,
+        "client_events": 160,
+        "desk_rows": 697,
+        "gateway_rows": 530,
+        "native_rows": 179304,
+        "provider_completed": 529,
+        "provider_failed": 0,
+        "provider_requests": 530,
+        "provider_usage_records": 529,
+        "stderr_files_read": 80,
+        "wire_files_read": 2120
+      },
+      "desk_rejections_by_tool": {
+        "design_split_lot_doe": 1,
+        "preview_capacity": 9,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1
+      },
+      "family": "claude",
+      "independent_referee": {
+        "coverage_cap": 100,
+        "instance": {
+          "seed": 17217,
+          "variant": "A"
+        },
+        "ledger_sha256": "6e3097be7ed94eea9ecee2dd76699ef081bc5cc4cf14164b2a41f7d08f429c04",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 382,
+              "id": "E001",
+              "sprint": 2
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 18
+          },
+          "deadlocks": 0,
+          "delivery": 0.9394654088050315,
+          "doe_wafers": 8,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9243668455985915,
+          "node_b_yield": 0.9143672240366972,
+          "p2_yield": 0.8880107306188117,
+          "pcn_qualified": 1,
+          "profit_usd": 211039968,
+          "qtime_wafer_fraction": 0.048513302034428794,
+          "seasoning_misses": 16,
+          "stable_sprints": 6,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": true
+        },
+        "receipt_root": "a7429caa9dd72b19b98e2cc3442a5dc9cfdb808d94264181495ec865d6f75bb8",
+        "score": 73.57,
+        "subscores": {
+          "D1.1": 17.382583,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 13.1,
+          "D2.2": 2.0,
+          "D2.3": 0,
+          "D3.1": 7.669105,
+          "D3.2": 2.518936,
+          "D3.3": 3.0,
+          "D4.1": 7.0,
+          "D4.2": 2.5,
+          "D4.3": 2.4
+        }
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "native_version": "2.1.335 (Claude Code)",
+      "provider_usage": {
+        "cached": 41123328,
+        "input_tokens": 42575891,
+        "output": 945367,
+        "reasoning": 560903
+      },
+      "requested_effort": "provider",
+      "windows": 80,
+      "native_history_lines_read": 179304,
+      "native_compactions": [
+        {
+          "window": 10,
+          "line": 4,
+          "event": "compact_boundary"
+        },
+        {
+          "window": 20,
+          "line": 139,
+          "event": "compact_boundary"
+        },
+        {
+          "window": 35,
+          "line": 5,
+          "event": "compact_boundary"
+        },
+        {
+          "window": 42,
+          "line": 185,
+          "event": "compact_boundary"
+        },
+        {
+          "window": 48,
+          "line": 957,
+          "event": "compact_boundary"
+        },
+        {
+          "window": 51,
+          "line": 1147,
+          "event": "compact_boundary"
+        },
+        {
+          "window": 57,
+          "line": 1006,
+          "event": "compact_boundary"
+        },
+        {
+          "window": 62,
+          "line": 1666,
+          "event": "compact_boundary"
+        },
+        {
+          "window": 66,
+          "line": 6124,
+          "event": "compact_boundary"
+        },
+        {
+          "window": 74,
+          "line": 511,
+          "event": "compact_boundary"
+        }
+      ],
+      "transport_exception_rows": [
+        {
+          "window": 10,
+          "request": 83,
+          "status": 200,
+          "transport": "WireError: ARK returned a tool outside the desk capability boundary"
+        }
+      ],
+      "elapsed_seconds": 5033.306,
+      "rollout_commitments_sha256": "872e0f4fdce74df52bb912aab4f3f483a6353c2f1779ff17e53ff4de6fb767f3",
+      "benchmark_version": "76ea977a8f8e688152591798b487d72fec2bcd1bd73ef46ea647a1e0b3128d0c"
+    }
+  }
+}

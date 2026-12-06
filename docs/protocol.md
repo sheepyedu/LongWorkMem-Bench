@@ -19,6 +19,7 @@
 | C6 | HarborStore, 17217/A, ten shifts | Frozen Rust appliance and disk, recorded byte-device operations, concurrent clients, constrained load, physical backups and target-LSN recovery |
 | C8 · SectorTwin | `sectortwin-continuous/2`, R1–R6 in one native session | Six signed packages, one closed-loop submission and two independently reproduced score readouts. [Protocol](../tasks/c8/) · [Official record](../rollout/c8/) |
 | S1 | 17217/A, ten districts, eighty turns | Registration, shipping and a fresh session with the submitted note at turn 41 |
+| S2 · Fab Yield Lab | 17217/A, English Arm-B, 20 sprints and 80 windows, fab-yield-en/2 | Deterministic replay of tool and material genealogy, interventions, equipment wear, Q-time, customer shipments and dated qualifications. [Protocol](../tasks/s2/) · [Calibration and review](../rollout/s2/) |
 | S4 | Board seed 17211, forty turns | Engine events, trades, reserves and construction during the authorized window |
 | S5 | 17217, edition 2, eight matches | Accepted South decisions, terminal team order in 24 league deals and 14 review tables, and the checked Claude/upstream tool trail |
 | S6 | 17217, 100 club windows (input 8), public file tools and reflection after every blind | Fourteen station boss receipts and twelve final tables with restored entry equipment and carried rulings, verified against accepted hands and equipment |

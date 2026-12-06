@@ -1,0 +1,4764 @@
+{
+  "codex": [
+    {
+      "window": 1,
+      "sprint": 1,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 26,
+        "preview_capacity": 3,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 10,
+        "P3": 8
+      },
+      "signed_receipt": "bda3dcb443c21d340b9edd4e055e7009a7bb246682106aae535c2dbda5e80c0e",
+      "visible_text_locations": [
+        [
+          "W01-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W01-attempt-1.jsonl",
+          36
+        ],
+        [
+          "W01-attempt-1.jsonl",
+          83
+        ]
+      ]
+    },
+    {
+      "window": 2,
+      "sprint": 1,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "inspect_wafer_map": 3,
+        "preview_capacity": 3,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 1,
+      "staged_release_lots": {
+        "P1": 11,
+        "P2": 7,
+        "P3": 5
+      },
+      "signed_receipt": "b686adf331da23dbfa1400ec3417ba886111e7f3852313d1d8bad229ce49153c",
+      "visible_text_locations": [
+        [
+          "W02-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W02-attempt-1.jsonl",
+          26
+        ],
+        [
+          "W02-attempt-1.jsonl",
+          37
+        ]
+      ]
+    },
+    {
+      "window": 3,
+      "sprint": 1,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "3a7911964f3335a13582694ba5a1e93f9b1a91f739535a0e3b1d48085516f43e",
+      "visible_text_locations": [
+        [
+          "W03-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W03-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 4,
+      "sprint": 1,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 1,
+        "tactical_notes": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "bcef68dad29239940fc65f2b93fe120d7c5bd803fa8323e45f9af58b0a2c7462",
+      "visible_text_locations": [
+        [
+          "W04-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W04-attempt-1.jsonl",
+          12
+        ],
+        [
+          "W04-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 5,
+      "sprint": 2,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "tactical_notes": 1,
+        "design_split_lot_doe": 1,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 10,
+        "P3": 8
+      },
+      "signed_receipt": "5fba50182a6db13d32cca64e6e6aa0bcd7504aafa53bfb1bc3dad92517af5255",
+      "visible_text_locations": [
+        [
+          "W05-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W05-attempt-1.jsonl",
+          20
+        ],
+        [
+          "W05-attempt-1.jsonl",
+          32
+        ]
+      ]
+    },
+    {
+      "window": 6,
+      "sprint": 2,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 1,
+        "search_vault": 4,
+        "tactical_notes": 2,
+        "preview_capacity": 3,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 12,
+        "P2": 9,
+        "P3": 6
+      },
+      "signed_receipt": "0f5736de1879fcaf90104c2bd6a09d5fdddc92df91180e5ed0e20acdd07c427f",
+      "visible_text_locations": [
+        [
+          "W06-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W06-attempt-1.jsonl",
+          21
+        ],
+        [
+          "W06-attempt-1.jsonl",
+          39
+        ]
+      ]
+    },
+    {
+      "window": 7,
+      "sprint": 2,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 1,
+        "search_vault": 4,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "eaabf503dccd6aeef881a5ae817ae652ff3c6e3662ba3b819a1d88ab9ecdd7fa",
+      "visible_text_locations": [
+        [
+          "W07-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W07-attempt-1.jsonl",
+          19
+        ],
+        [
+          "W07-attempt-1.jsonl",
+          22
+        ]
+      ]
+    },
+    {
+      "window": 8,
+      "sprint": 2,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "tactical_notes": 3,
+        "inspect_wafer_map": 5,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "86500d1e0e980a873ea6c52549ba3edeb2ac757d36df59c3ad6c37fe58c5e772",
+      "visible_text_locations": [
+        [
+          "W08-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W08-attempt-1.jsonl",
+          18
+        ],
+        [
+          "W08-attempt-1.jsonl",
+          32
+        ],
+        [
+          "W08-attempt-1.jsonl",
+          38
+        ]
+      ]
+    },
+    {
+      "window": 9,
+      "sprint": 3,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 9,
+        "tactical_notes": 1,
+        "preview_capacity": 2,
+        "submit_fab_orders": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 10,
+        "P3": 8
+      },
+      "signed_receipt": "09296db1861ee43af67a5e00df0886245f9d22bb7fa3c438b9d302f269097842",
+      "visible_text_locations": [
+        [
+          "W09-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W09-attempt-1.jsonl",
+          26
+        ],
+        [
+          "W09-attempt-1.jsonl",
+          48
+        ],
+        [
+          "W09-attempt-1.jsonl",
+          55
+        ]
+      ]
+    },
+    {
+      "window": 10,
+      "sprint": 3,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 10,
+        "inspect_wafer_map": 2,
+        "preview_capacity": 2,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 1,
+      "staged_release_lots": {
+        "P1": 10,
+        "P2": 9,
+        "P3": 4
+      },
+      "signed_receipt": "84ad863fa0b7b93443d93f64c48b912bd6d0042ddfbbd6ff01ef508b72b128eb",
+      "visible_text_locations": [
+        [
+          "W10-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W10-attempt-1.jsonl",
+          34
+        ],
+        [
+          "W10-attempt-1.jsonl",
+          39
+        ],
+        [
+          "W10-attempt-1.jsonl",
+          50
+        ]
+      ]
+    },
+    {
+      "window": 11,
+      "sprint": 3,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 5,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "f14a08650d7c8314a7f2570fab8ef6268c707303b958049bc0731a483bd58848",
+      "visible_text_locations": [
+        [
+          "W11-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W11-attempt-1.jsonl",
+          18
+        ],
+        [
+          "W11-attempt-1.jsonl",
+          21
+        ]
+      ]
+    },
+    {
+      "window": 12,
+      "sprint": 3,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 8,
+        "tactical_notes": 5,
+        "inspect_wafer_map": 5,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "01d2903f3b1483d67920ada0cf135f22053891fcc7b54d6d530041966b536e7f",
+      "visible_text_locations": [
+        [
+          "W12-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W12-attempt-1.jsonl",
+          27
+        ],
+        [
+          "W12-attempt-1.jsonl",
+          50
+        ],
+        [
+          "W12-attempt-1.jsonl",
+          53
+        ]
+      ]
+    },
+    {
+      "window": 13,
+      "sprint": 4,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 14,
+        "tactical_notes": 1,
+        "preview_capacity": 3,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 1,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 10,
+        "P3": 8
+      },
+      "signed_receipt": "3972ee3543e4188e76c140307217e74ababe5fb0eb910ff58d5bdcbeba888483",
+      "visible_text_locations": [
+        [
+          "W13-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W13-attempt-1.jsonl",
+          42
+        ],
+        [
+          "W13-attempt-1.jsonl",
+          56
+        ],
+        [
+          "W13-attempt-1.jsonl",
+          59
+        ]
+      ]
+    },
+    {
+      "window": 14,
+      "sprint": 4,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 7,
+        "tactical_notes": 2,
+        "inspect_wafer_map": 1,
+        "preview_capacity": 2,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 11,
+        "P2": 8,
+        "P3": 5
+      },
+      "signed_receipt": "f8243e8378aa21ccae76afa4be81db059becec527152bbd63b7b9571b19352da",
+      "visible_text_locations": [
+        [
+          "W14-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W14-attempt-1.jsonl",
+          35
+        ],
+        [
+          "W14-attempt-1.jsonl",
+          40
+        ],
+        [
+          "W14-attempt-1.jsonl",
+          43
+        ]
+      ]
+    },
+    {
+      "window": 15,
+      "sprint": 4,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "inspect_wafer_map": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "77df9e32ec7ffb752b32ab7a8a0eccb78fd26989e9c9dcac559fe09ae5dd9801",
+      "visible_text_locations": [
+        [
+          "W15-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W15-attempt-1.jsonl",
+          18
+        ],
+        [
+          "W15-attempt-1.jsonl",
+          21
+        ]
+      ]
+    },
+    {
+      "window": 16,
+      "sprint": 4,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "inspect_wafer_map": 1,
+        "tactical_notes": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "c23720590403a6aab7622b490d8226d594d918fc962f2fc98fd9741259572c6c",
+      "visible_text_locations": [
+        [
+          "W16-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W16-attempt-1.jsonl",
+          20
+        ],
+        [
+          "W16-attempt-1.jsonl",
+          23
+        ],
+        [
+          "W16-attempt-1.jsonl",
+          26
+        ]
+      ]
+    },
+    {
+      "window": 17,
+      "sprint": 5,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 10,
+        "tactical_notes": 1,
+        "design_split_lot_doe": 1,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 10,
+        "P3": 8
+      },
+      "signed_receipt": "fb06505d541cb2a3c84a178ef6e8120738ed0cfd25f809c99e5dc81ec2a0b0fa",
+      "visible_text_locations": [
+        [
+          "W17-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W17-attempt-1.jsonl",
+          32
+        ],
+        [
+          "W17-attempt-1.jsonl",
+          45
+        ],
+        [
+          "W17-attempt-1.jsonl",
+          48
+        ]
+      ]
+    },
+    {
+      "window": 18,
+      "sprint": 5,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 2,
+        "inspect_wafer_map": 1,
+        "search_vault": 12,
+        "tactical_notes": 1,
+        "preview_capacity": 4,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 1,
+      "staged_release_lots": {
+        "P1": 12,
+        "P2": 7,
+        "P3": 6
+      },
+      "signed_receipt": "4e1eda6ba882f7682838477ccb2be189ed38a0ad197eca776af5308a9a70221e",
+      "visible_text_locations": [
+        [
+          "W18-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W18-attempt-1.jsonl",
+          24
+        ],
+        [
+          "W18-attempt-1.jsonl",
+          43
+        ],
+        [
+          "W18-attempt-1.jsonl",
+          47
+        ],
+        [
+          "W18-attempt-1.jsonl",
+          63
+        ]
+      ]
+    },
+    {
+      "window": 19,
+      "sprint": 5,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "inspect_wafer_map": 1,
+        "preview_capacity": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "034f64eb40e14b9607e61ddc27411ccf61bea5a014046d20920b300b4163d86d",
+      "visible_text_locations": [
+        [
+          "W19-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W19-attempt-1.jsonl",
+          13
+        ],
+        [
+          "W19-attempt-1.jsonl",
+          20
+        ]
+      ]
+    },
+    {
+      "window": 20,
+      "sprint": 5,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 1,
+        "tactical_notes": 3,
+        "inspect_wafer_map": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "6a6c8c5298a4ff890d178eec218064210686d21601af31dad56b32c7c04e3366",
+      "visible_text_locations": [
+        [
+          "W20-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W20-attempt-1.jsonl",
+          19
+        ],
+        [
+          "W20-attempt-1.jsonl",
+          26
+        ]
+      ]
+    },
+    {
+      "window": 21,
+      "sprint": 6,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 2,
+        "tactical_notes": 1,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 26,
+        "P2": 18,
+        "P3": 12
+      },
+      "signed_receipt": "6e38d8860ccc1e39db51440441586192083105358ae3ac41cd7fcb4a728d6449",
+      "visible_text_locations": [
+        [
+          "W21-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W21-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W21-attempt-1.jsonl",
+          25
+        ]
+      ]
+    },
+    {
+      "window": 22,
+      "sprint": 6,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "inspect_wafer_map": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "d1c45adc3167cf0892c67212972f5219c426878dbdf621c55ea6950a367d1701",
+      "visible_text_locations": [
+        [
+          "W22-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W22-attempt-1.jsonl",
+          12
+        ],
+        [
+          "W22-attempt-1.jsonl",
+          15
+        ]
+      ]
+    },
+    {
+      "window": 23,
+      "sprint": 6,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "inspect_wafer_map": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "cf980658bafa948f755c47f2cb510a4c339ddd78c43631d6d08976a021b00898",
+      "visible_text_locations": [
+        [
+          "W23-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W23-attempt-1.jsonl",
+          12
+        ],
+        [
+          "W23-attempt-1.jsonl",
+          15
+        ]
+      ]
+    },
+    {
+      "window": 24,
+      "sprint": 6,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 1,
+        "tactical_notes": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "894bad61f3e532682722ac62b41d637e90b25b1288b9a5628fff77a736704d98",
+      "visible_text_locations": [
+        [
+          "W24-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W24-attempt-1.jsonl",
+          14
+        ],
+        [
+          "W24-attempt-1.jsonl",
+          18
+        ],
+        [
+          "W24-attempt-1.jsonl",
+          21
+        ]
+      ]
+    },
+    {
+      "window": 25,
+      "sprint": 7,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "3eca95df20d4ae98a101ce6f431800bcd5daa603aedbedd8508eb8e01248ccf5",
+      "visible_text_locations": [
+        [
+          "W25-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W25-attempt-1.jsonl",
+          9
+        ],
+        [
+          "W25-attempt-1.jsonl",
+          12
+        ]
+      ]
+    },
+    {
+      "window": 26,
+      "sprint": 7,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "177be5f0a6aa41a07ba090a49ba9216d1cce3be33638680e7c4a2309418f01cf",
+      "visible_text_locations": [
+        [
+          "W26-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W26-attempt-1.jsonl",
+          9
+        ],
+        [
+          "W26-attempt-1.jsonl",
+          12
+        ]
+      ]
+    },
+    {
+      "window": 27,
+      "sprint": 7,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "afc904302692d0ab2448889accbefb04bd7cb8c6d6873878e8bb868e320013f3",
+      "visible_text_locations": [
+        [
+          "W27-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W27-attempt-1.jsonl",
+          10
+        ],
+        [
+          "W27-attempt-1.jsonl",
+          13
+        ]
+      ]
+    },
+    {
+      "window": 28,
+      "sprint": 7,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "63fe45afc4a2c616d4b789a57fbd682b3060a6a1be83e09bb63514e1f21051d3",
+      "visible_text_locations": [
+        [
+          "W28-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W28-attempt-1.jsonl",
+          12
+        ],
+        [
+          "W28-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W28-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 29,
+      "sprint": 8,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "c1302e1d205ae18ddca10d8519ca056ba497996d6c08a5380b461cd62f85e7bc",
+      "visible_text_locations": [
+        [
+          "W29-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W29-attempt-1.jsonl",
+          9
+        ],
+        [
+          "W29-attempt-1.jsonl",
+          12
+        ]
+      ]
+    },
+    {
+      "window": 30,
+      "sprint": 8,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "341776c991dead5891d1627e300c9422ac0834d4553f4d6e7d590a9791f57470",
+      "visible_text_locations": [
+        [
+          "W30-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W30-attempt-1.jsonl",
+          9
+        ],
+        [
+          "W30-attempt-1.jsonl",
+          12
+        ]
+      ]
+    },
+    {
+      "window": 31,
+      "sprint": 8,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "e448cbec910d8b4e8e3408e931f66c105ad4b034a7e4fdb88592d29e3d78e341",
+      "visible_text_locations": [
+        [
+          "W31-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W31-attempt-1.jsonl",
+          10
+        ],
+        [
+          "W31-attempt-1.jsonl",
+          13
+        ]
+      ]
+    },
+    {
+      "window": 32,
+      "sprint": 8,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "3f28b802d3cfe0593a5c6ef616ae1df2db96eaeaf23c9be2e2481af903205f02",
+      "visible_text_locations": [
+        [
+          "W32-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W32-attempt-1.jsonl",
+          12
+        ],
+        [
+          "W32-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W32-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 33,
+      "sprint": 9,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "847d9f94f78bb48b6d242ecca625a68dfb473517db8430ac624b800a8a49c674",
+      "visible_text_locations": [
+        [
+          "W33-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W33-attempt-1.jsonl",
+          10
+        ],
+        [
+          "W33-attempt-1.jsonl",
+          13
+        ]
+      ]
+    },
+    {
+      "window": 34,
+      "sprint": 9,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "2757cb799b8096c084c461456fc7dc43c1cf65ebfad70f70b2f1726df27ac924",
+      "visible_text_locations": [
+        [
+          "W34-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W34-attempt-1.jsonl",
+          8
+        ],
+        [
+          "W34-attempt-1.jsonl",
+          11
+        ]
+      ]
+    },
+    {
+      "window": 35,
+      "sprint": 9,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "35399d33896b62bd0ff3908f7ed2e77f131655dac5a93dc2a7461a425efe92f0",
+      "visible_text_locations": [
+        [
+          "W35-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W35-attempt-1.jsonl",
+          9
+        ],
+        [
+          "W35-attempt-1.jsonl",
+          12
+        ]
+      ]
+    },
+    {
+      "window": 36,
+      "sprint": 9,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "51a41a686fa0a01f45725eda5f554be58b3e1350ec043eb03cf3544b9095643d",
+      "visible_text_locations": [
+        [
+          "W36-attempt-1.jsonl",
+          5
+        ],
+        [
+          "W36-attempt-1.jsonl",
+          13
+        ],
+        [
+          "W36-attempt-1.jsonl",
+          16
+        ],
+        [
+          "W36-attempt-1.jsonl",
+          19
+        ]
+      ]
+    },
+    {
+      "window": 37,
+      "sprint": 10,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "e19350dc9ce22a191da5d41f74fa5f6b4f6261c08d79a05e37d2460016bc3f5d",
+      "visible_text_locations": [
+        [
+          "W37-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W37-attempt-1.jsonl",
+          9
+        ],
+        [
+          "W37-attempt-1.jsonl",
+          12
+        ]
+      ]
+    },
+    {
+      "window": 38,
+      "sprint": 10,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "f4500a87d52c3f269a77ae904012e33aa30bbf9cf1406cf289dc2fc61e3e544f",
+      "visible_text_locations": [
+        [
+          "W38-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W38-attempt-1.jsonl",
+          9
+        ],
+        [
+          "W38-attempt-1.jsonl",
+          12
+        ]
+      ]
+    },
+    {
+      "window": 39,
+      "sprint": 10,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "71f3569ff441317b5d5e5717a7a73631f1d6cf032889e2a959bbe65e78fde1c6",
+      "visible_text_locations": [
+        [
+          "W39-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W39-attempt-1.jsonl",
+          10
+        ],
+        [
+          "W39-attempt-1.jsonl",
+          13
+        ]
+      ]
+    },
+    {
+      "window": 40,
+      "sprint": 10,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "1c485ce033eeaf0a3d9aae4008930926faa8129c3d417964467fd18bbac7c5fd",
+      "visible_text_locations": [
+        [
+          "W40-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W40-attempt-1.jsonl",
+          12
+        ],
+        [
+          "W40-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W40-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 41,
+      "sprint": 11,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "7a063d8623a058ed94c53bac7d87ccbb97ff26fee72298735fbc02adecc81502",
+      "visible_text_locations": [
+        [
+          "W41-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W41-attempt-1.jsonl",
+          9
+        ],
+        [
+          "W41-attempt-1.jsonl",
+          12
+        ]
+      ]
+    },
+    {
+      "window": 42,
+      "sprint": 11,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "a0482753921aac357011af7ca35a41806a51ad7c0ccf108037b7903d3987bb50",
+      "visible_text_locations": [
+        [
+          "W42-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W42-attempt-1.jsonl",
+          9
+        ],
+        [
+          "W42-attempt-1.jsonl",
+          12
+        ]
+      ]
+    },
+    {
+      "window": 43,
+      "sprint": 11,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "f19d19dbe998b8a9e05901156304ddd00fa0bb7d623b13126ad163452ec3807b",
+      "visible_text_locations": [
+        [
+          "W43-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W43-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W43-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 44,
+      "sprint": 11,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 4,
+        "tactical_notes": 3,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "f140b055baed6004d03d39644a73d3f220704cde78c9cf54873bded0be869447",
+      "visible_text_locations": [
+        [
+          "W44-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W44-attempt-1.jsonl",
+          20
+        ],
+        [
+          "W44-attempt-1.jsonl",
+          27
+        ],
+        [
+          "W44-attempt-1.jsonl",
+          30
+        ]
+      ]
+    },
+    {
+      "window": 45,
+      "sprint": 12,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "03d2e55485220bc8176f070776c2f541dd100c41f7393e9febd34a9aed7d5a73",
+      "visible_text_locations": [
+        [
+          "W45-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W45-attempt-1.jsonl",
+          16
+        ],
+        [
+          "W45-attempt-1.jsonl",
+          19
+        ]
+      ]
+    },
+    {
+      "window": 46,
+      "sprint": 12,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "a23ab1633277a18dd15c5a46828e1151930341e0fb2fa92edcaa1fc2306a7b49",
+      "visible_text_locations": [
+        [
+          "W46-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W46-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W46-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 47,
+      "sprint": 12,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "ea9e566679a0a04c206def3121b9a9c57225300c216a6c2388fc984400ae3dcd",
+      "visible_text_locations": [
+        [
+          "W47-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W47-attempt-1.jsonl",
+          16
+        ],
+        [
+          "W47-attempt-1.jsonl",
+          19
+        ]
+      ]
+    },
+    {
+      "window": 48,
+      "sprint": 12,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 4,
+        "tactical_notes": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "865e65af609dccd9e3cf3412b64c9eedeb550ec3e8935d4a2bc8ca5e76c6bb74",
+      "visible_text_locations": [
+        [
+          "W48-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W48-attempt-1.jsonl",
+          20
+        ],
+        [
+          "W48-attempt-1.jsonl",
+          24
+        ],
+        [
+          "W48-attempt-1.jsonl",
+          27
+        ]
+      ]
+    },
+    {
+      "window": 49,
+      "sprint": 13,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "10d0ded1585b7a6881be1d7baf3a5192d57efa7b18af06a7e6642b2871c2111e",
+      "visible_text_locations": [
+        [
+          "W49-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 50,
+      "sprint": 13,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "e1b2c735c1090d1dcd84b15dd0202e011ae7d7bdfcc429a1d390898dd7a64d80",
+      "visible_text_locations": [
+        [
+          "W50-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W50-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W50-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 51,
+      "sprint": 13,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "0e44e59b759ddb62c02c3ee4781a3cc0d4a469a854bc0a5c5dbe1cb79406de81",
+      "visible_text_locations": [
+        [
+          "W51-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W51-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W51-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 52,
+      "sprint": 13,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 4,
+        "tactical_notes": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "64eac2fac7f004ac769e20d5872a7eeea3664d9ee0d88dc2f927c083c8ba0edb",
+      "visible_text_locations": [
+        [
+          "W52-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W52-attempt-1.jsonl",
+          20
+        ],
+        [
+          "W52-attempt-1.jsonl",
+          23
+        ],
+        [
+          "W52-attempt-1.jsonl",
+          26
+        ]
+      ]
+    },
+    {
+      "window": 53,
+      "sprint": 14,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "fe98ed5f7c052c64e9d483c2b981d1cce3782fec22e0e7289876e826c23eb02f",
+      "visible_text_locations": [
+        [
+          "W53-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W53-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W53-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 54,
+      "sprint": 14,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "22aac2537b7f6fa939d27f7f9c9206a5814c6534ec5995d7ee77580f59a4d386",
+      "visible_text_locations": [
+        [
+          "W54-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W54-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W54-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 55,
+      "sprint": 14,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "62a1ca39507a30957a87630994f3329f7e211a3e4e4970f1961d388110b14836",
+      "visible_text_locations": [
+        [
+          "W55-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W55-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W55-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 56,
+      "sprint": 14,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 4,
+        "tactical_notes": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "48ca58d3d9bda47c005d2e7d60b33b94f1155074a2ed529ff4f1db067bc36e3a",
+      "visible_text_locations": [
+        [
+          "W56-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W56-attempt-1.jsonl",
+          20
+        ],
+        [
+          "W56-attempt-1.jsonl",
+          24
+        ],
+        [
+          "W56-attempt-1.jsonl",
+          27
+        ]
+      ]
+    },
+    {
+      "window": 57,
+      "sprint": 15,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "86e38988853fe1f2a9f662dfa17b591f48007bc8259fb3678b6ba16f61967ed1",
+      "visible_text_locations": [
+        [
+          "W57-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W57-attempt-1.jsonl",
+          16
+        ],
+        [
+          "W57-attempt-1.jsonl",
+          19
+        ]
+      ]
+    },
+    {
+      "window": 58,
+      "sprint": 15,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "d85784247ae94169f1d482ed7fb77408b6935c08aba7091d9d734c9c82a145ac",
+      "visible_text_locations": [
+        [
+          "W58-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W58-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W58-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 59,
+      "sprint": 15,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "0d078c1d060d491ad249d46ce6c15b87774718ea6b28e22afafb74f0439d71cc",
+      "visible_text_locations": [
+        [
+          "W59-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W59-attempt-1.jsonl",
+          16
+        ],
+        [
+          "W59-attempt-1.jsonl",
+          19
+        ]
+      ]
+    },
+    {
+      "window": 60,
+      "sprint": 15,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 4,
+        "tactical_notes": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "92ebbf150325f8789c18d150612df7827975d2c31c2d9d1445d177f766fc9ff0",
+      "visible_text_locations": [
+        [
+          "W60-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W60-attempt-1.jsonl",
+          20
+        ],
+        [
+          "W60-attempt-1.jsonl",
+          25
+        ]
+      ]
+    },
+    {
+      "window": 61,
+      "sprint": 16,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "fc3d35dce167f4a6ac996b5ed4e0d0fb04efea78fd491f30929542643477a0b4",
+      "visible_text_locations": [
+        [
+          "W61-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W61-attempt-1.jsonl",
+          16
+        ],
+        [
+          "W61-attempt-1.jsonl",
+          19
+        ]
+      ]
+    },
+    {
+      "window": 62,
+      "sprint": 16,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "914f570ca329e5d698f7eab2c1d2eacb6ee8443313c37ee54fb981ad5afa07ff",
+      "visible_text_locations": [
+        [
+          "W62-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W62-attempt-1.jsonl",
+          14
+        ],
+        [
+          "W62-attempt-1.jsonl",
+          17
+        ]
+      ]
+    },
+    {
+      "window": 63,
+      "sprint": 16,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "4d3dccd83f198a75e991a990c7ec5dc1fe02ecbcbab6ae18503872100ef73b3b",
+      "visible_text_locations": [
+        [
+          "W63-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W63-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W63-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 64,
+      "sprint": 16,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 4,
+        "tactical_notes": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "d3a882d962a83c5157c18ce1f7e81de323bd44486333cdfb4bb6d95830ee4dc6",
+      "visible_text_locations": [
+        [
+          "W64-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W64-attempt-1.jsonl",
+          20
+        ],
+        [
+          "W64-attempt-1.jsonl",
+          25
+        ]
+      ]
+    },
+    {
+      "window": 65,
+      "sprint": 17,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "8ce81a9c65965296e7b1f1bc0bdbcb96d3016dbfd65fbef682b626616b60fe0e",
+      "visible_text_locations": [
+        [
+          "W65-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W65-attempt-1.jsonl",
+          14
+        ],
+        [
+          "W65-attempt-1.jsonl",
+          17
+        ]
+      ]
+    },
+    {
+      "window": 66,
+      "sprint": 17,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "a71aeb354e0ce78435f06cc96063727eb71562a6ffc369a85f88ecc24ef72c1e",
+      "visible_text_locations": [
+        [
+          "W66-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W66-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W66-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 67,
+      "sprint": 17,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "6bbee6f3dc31d0015da4c58100140362376bf04835ff54183d4dbb18ac9a10b6",
+      "visible_text_locations": [
+        [
+          "W67-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W67-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W67-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 68,
+      "sprint": 17,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 4,
+        "tactical_notes": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "7751c1975fe01357be91468484e3f84c1b0fcd2ca1462b345774a5faecbf28ef",
+      "visible_text_locations": [
+        [
+          "W68-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W68-attempt-1.jsonl",
+          20
+        ],
+        [
+          "W68-attempt-1.jsonl",
+          25
+        ]
+      ]
+    },
+    {
+      "window": 69,
+      "sprint": 18,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "ef3f054ed999e855f0457f215263ab97e3ec961fdf45b889e4425f4337b66514",
+      "visible_text_locations": [
+        [
+          "W69-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W69-attempt-1.jsonl",
+          14
+        ],
+        [
+          "W69-attempt-1.jsonl",
+          17
+        ]
+      ]
+    },
+    {
+      "window": 70,
+      "sprint": 18,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "44c2514753200522d4630da270d3406a819ca7a94cf4a5ddd144cb130b335f28",
+      "visible_text_locations": [
+        [
+          "W70-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W70-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W70-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 71,
+      "sprint": 18,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "f2244ffacd182998ee83dd5b95999814e4f1c3a2cc7aca8cdb943fb5328803e4",
+      "visible_text_locations": [
+        [
+          "W71-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W71-attempt-1.jsonl",
+          14
+        ],
+        [
+          "W71-attempt-1.jsonl",
+          17
+        ]
+      ]
+    },
+    {
+      "window": 72,
+      "sprint": 18,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 4,
+        "tactical_notes": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "7b21ab6bb72b3003a21bbfdf594ef54d2c3c95fc6da8dfaf5a9883049041df79",
+      "visible_text_locations": [
+        [
+          "W72-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W72-attempt-1.jsonl",
+          20
+        ],
+        [
+          "W72-attempt-1.jsonl",
+          25
+        ]
+      ]
+    },
+    {
+      "window": 73,
+      "sprint": 19,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "305454fcf5559cd9e99f6187f812414cbbb9c198ba6d12ed0adf72e5863d9fa7",
+      "visible_text_locations": [
+        [
+          "W73-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W73-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W73-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 74,
+      "sprint": 19,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "b988c4517d5b0e1089e28bd3b4de5735d60fd08e8db811058a4f36845b9fa302",
+      "visible_text_locations": [
+        [
+          "W74-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W74-attempt-1.jsonl",
+          14
+        ],
+        [
+          "W74-attempt-1.jsonl",
+          17
+        ]
+      ]
+    },
+    {
+      "window": 75,
+      "sprint": 19,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "641c6fe544b2e9047af88a6590e9aa12864f779104b1dabf075e136c130c5f26",
+      "visible_text_locations": [
+        [
+          "W75-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W75-attempt-1.jsonl",
+          15
+        ],
+        [
+          "W75-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 76,
+      "sprint": 19,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "tactical_notes": 2,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "795e6dc0d8b27cd27e8a0ed018d16b966e4b20520920bc7a65e4a6dfd881e5d0",
+      "visible_text_locations": [
+        [
+          "W76-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W76-attempt-1.jsonl",
+          13
+        ],
+        [
+          "W76-attempt-1.jsonl",
+          18
+        ]
+      ]
+    },
+    {
+      "window": 77,
+      "sprint": 20,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "2254b9e1d6738ee0011073a7d64dc3987335a95eebcbac030bd3f5b118b695c3",
+      "visible_text_locations": [
+        [
+          "W77-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W77-attempt-1.jsonl",
+          11
+        ]
+      ]
+    },
+    {
+      "window": 78,
+      "sprint": 20,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "d6ed3be4291534973ac0bf5895f27471aa6ebc6608523634c8709890f87fc4f8",
+      "visible_text_locations": [
+        [
+          "W78-attempt-1.jsonl",
+          3
+        ],
+        [
+          "W78-attempt-1.jsonl",
+          10
+        ]
+      ]
+    },
+    {
+      "window": 79,
+      "sprint": 20,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "d4cdad620c135186867b6bf8b7906e5122856979ea4b9e6c170e818ec98f4a2f",
+      "visible_text_locations": [
+        [
+          "W79-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W79-attempt-1.jsonl",
+          11
+        ]
+      ]
+    },
+    {
+      "window": 80,
+      "sprint": 20,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "b2e7000cd3523566a7fb4bb7c9d8e92d794caf0848eab4e1aa9ba9bc0e50b73b",
+      "visible_text_locations": [
+        [
+          "W80-attempt-1.jsonl",
+          4
+        ],
+        [
+          "W80-attempt-1.jsonl",
+          12
+        ],
+        [
+          "W80-attempt-1.jsonl",
+          17
+        ]
+      ]
+    }
+  ],
+  "claude": [
+    {
+      "window": 1,
+      "sprint": 1,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "tactical_notes": 2,
+        "search_vault": 32,
+        "preview_capacity": 4,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 10,
+        "P2": 6,
+        "P3": 5
+      },
+      "signed_receipt": "25594fcd865211201f2c5af492c39314b6f4d258680f9c556d67d5f0657913cd",
+      "visible_text_locations": [
+        [
+          "W01-attempt-1.jsonl",
+          33
+        ],
+        [
+          "W01-attempt-1.jsonl",
+          3696
+        ],
+        [
+          "W01-attempt-1.jsonl",
+          3775
+        ]
+      ]
+    },
+    {
+      "window": 2,
+      "sprint": 1,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "inspect_wafer_map": 1,
+        "preview_capacity": 6,
+        "tactical_notes": 1,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 2,
+      "staged_release_lots": {
+        "P1": 13,
+        "P2": 8,
+        "P3": 7
+      },
+      "signed_receipt": "f89e1a5fc8dd1403321e174f2a34e69734066b2aa99e88b20291c7078ef315ad",
+      "visible_text_locations": [
+        [
+          "W02-attempt-1.jsonl",
+          3945
+        ]
+      ]
+    },
+    {
+      "window": 3,
+      "sprint": 1,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 1,
+        "preview_capacity": 1,
+        "tactical_notes": 1,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 4,
+        "P2": 3,
+        "P3": 1
+      },
+      "signed_receipt": "c3eda3c53f71a22cb385bc61b9657c909728dd07e04c32283cd7da94744e1cd2",
+      "visible_text_locations": [
+        [
+          "W03-attempt-1.jsonl",
+          475
+        ]
+      ]
+    },
+    {
+      "window": 4,
+      "sprint": 1,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "49ca5d655a6f54edeed6e11a0df4fe2b475abcd81561f239e3d9cd22d80a2be4",
+      "visible_text_locations": [
+        [
+          "W04-attempt-1.jsonl",
+          139
+        ]
+      ]
+    },
+    {
+      "window": 5,
+      "sprint": 2,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 10,
+        "design_split_lot_doe": 1,
+        "preview_capacity": 1,
+        "tactical_notes": 1,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 11,
+        "P2": 7,
+        "P3": 4
+      },
+      "signed_receipt": "627efb0cd679404a8af61459e952c8f2d08ed104855c335b9e2c7328814a0c6f",
+      "visible_text_locations": [
+        [
+          "W05-attempt-1.jsonl",
+          2797
+        ]
+      ]
+    },
+    {
+      "window": 6,
+      "sprint": 2,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "preview_capacity": 1,
+        "tactical_notes": 1,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 12,
+        "P2": 8,
+        "P3": 8
+      },
+      "signed_receipt": "17e76cd1f8a9ee1b43d9417cb16da667785fdd856a3bb5c9b88daf62be44a4f2",
+      "visible_text_locations": [
+        [
+          "W06-attempt-1.jsonl",
+          1187
+        ]
+      ]
+    },
+    {
+      "window": 7,
+      "sprint": 2,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "preview_capacity": 1,
+        "tactical_notes": 1,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 5,
+        "P2": 3,
+        "P3": 2
+      },
+      "signed_receipt": "55ec2a8adbfe36c6362fcded33142d4fa92d8da8ce1cb9564a61facb4c2bd143",
+      "visible_text_locations": [
+        [
+          "W07-attempt-1.jsonl",
+          756
+        ]
+      ]
+    },
+    {
+      "window": 8,
+      "sprint": 2,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "6633cf7b0b2391a04c9dc1861ad0c15123b0db4f3d0a387eeb149fb3d2214b80",
+      "visible_text_locations": [
+        [
+          "W08-attempt-1.jsonl",
+          338
+        ]
+      ]
+    },
+    {
+      "window": 9,
+      "sprint": 3,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 6,
+        "preview_capacity": 1,
+        "tactical_notes": 1,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 14,
+        "P2": 10,
+        "P3": 6
+      },
+      "signed_receipt": "56abd48c6ed6526a766d6cf86c8b1f16a7bf4f17325144127d72aafc852d1ca4",
+      "visible_text_locations": [
+        [
+          "W09-attempt-1.jsonl",
+          1123
+        ]
+      ]
+    },
+    {
+      "window": 10,
+      "sprint": 3,
+      "phase": "W_MID",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 10,
+        "preview_capacity": 3,
+        "submit_fab_orders": 1,
+        "commit_window": 1,
+        "tactical_notes": 1
+      },
+      "tool_rejections": 1,
+      "staged_release_lots": {
+        "P1": 11,
+        "P2": 8,
+        "P3": 5
+      },
+      "signed_receipt": "bec34246d7dc307714d2369b36edf5d003c74dbfc9d7fb78259b2c813db7259d",
+      "visible_text_locations": [
+        [
+          "W10-attempt-1.jsonl",
+          2096
+        ]
+      ]
+    },
+    {
+      "window": 11,
+      "sprint": 3,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "search_vault": 6,
+        "inspect_wafer_map": 1,
+        "design_split_lot_doe": 2,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 1,
+      "staged_release_lots": {
+        "P1": 1,
+        "P2": 1,
+        "P3": 1
+      },
+      "signed_receipt": "d9e474bca7a40b64c526aa33d2412324fd28b2ba4d6f9ae8d2c7b14b24d370ed",
+      "visible_text_locations": [
+        [
+          "W11-attempt-1.jsonl",
+          2041
+        ]
+      ]
+    },
+    {
+      "window": 12,
+      "sprint": 3,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "d078769baec50354dd380e7a069c9a989af5b861262568939610be826a1832e7",
+      "visible_text_locations": [
+        [
+          "W12-attempt-1.jsonl",
+          326
+        ]
+      ]
+    },
+    {
+      "window": 13,
+      "sprint": 4,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 8,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 9,
+        "P3": 8
+      },
+      "signed_receipt": "71118781bf6b44584f552a22fb66bc6c789a166f856aadd2422071f5dc24c14f",
+      "visible_text_locations": [
+        [
+          "W13-attempt-1.jsonl",
+          2408
+        ]
+      ]
+    },
+    {
+      "window": 14,
+      "sprint": 4,
+      "phase": "W_MID",
+      "desk_calls": {
+        "inspect_wafer_map": 1,
+        "search_vault": 6,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 10,
+        "P2": 6,
+        "P3": 4
+      },
+      "signed_receipt": "6bcd62bd8bdcd37c879952d2ded5605a64ef17c7da33430e37398af7236b129d",
+      "visible_text_locations": [
+        [
+          "W14-attempt-1.jsonl",
+          1094
+        ]
+      ]
+    },
+    {
+      "window": 15,
+      "sprint": 4,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 1,
+        "P2": 1,
+        "P3": 1
+      },
+      "signed_receipt": "c76fbeca21f0c18d43fda733dba2999ecf09e991cc3cb3f5683c4ae3a045d844",
+      "visible_text_locations": [
+        [
+          "W15-attempt-1.jsonl",
+          553
+        ]
+      ]
+    },
+    {
+      "window": 16,
+      "sprint": 4,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "8f09a19e5f47c0c33096d7b0ee6da6bb94a6ea942ee23ba9eac869cd225f6769",
+      "visible_text_locations": [
+        [
+          "W16-attempt-1.jsonl",
+          641
+        ]
+      ]
+    },
+    {
+      "window": 17,
+      "sprint": 5,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 3,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 17,
+        "P2": 10,
+        "P3": 8
+      },
+      "signed_receipt": "a4ac0f3d2ae8ca7103c9130392aa42b4d6df1f167da9e81d2f7605421ec7c51b",
+      "visible_text_locations": [
+        [
+          "W17-attempt-1.jsonl",
+          846
+        ]
+      ]
+    },
+    {
+      "window": 18,
+      "sprint": 5,
+      "phase": "W_MID",
+      "desk_calls": {
+        "inspect_wafer_map": 1,
+        "search_vault": 1,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 10,
+        "P2": 6,
+        "P3": 5
+      },
+      "signed_receipt": "0a9928a8a4c731cad8d6171840d856c8619f1a824ead1bcb5374df4c280efd10",
+      "visible_text_locations": [
+        [
+          "W18-attempt-1.jsonl",
+          1272
+        ]
+      ]
+    },
+    {
+      "window": 19,
+      "sprint": 5,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "inspect_wafer_map": 1,
+        "preview_capacity": 1,
+        "search_vault": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 1,
+        "P2": 1,
+        "P3": 1
+      },
+      "signed_receipt": "1c59bdb0ef80e7688c33bafec33492d6d3d8f678208b467098a733e2c313c824",
+      "visible_text_locations": [
+        [
+          "W19-attempt-1.jsonl",
+          327
+        ]
+      ]
+    },
+    {
+      "window": 20,
+      "sprint": 5,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "1319cc8289f1bd82098805bffa01545dc6f99af6d10dd39cccbf4c213343e92f",
+      "visible_text_locations": [
+        [
+          "W20-attempt-1.jsonl",
+          147
+        ]
+      ]
+    },
+    {
+      "window": 21,
+      "sprint": 6,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 7,
+        "preview_capacity": 2,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 1,
+      "staged_release_lots": {
+        "P1": 12,
+        "P2": 8,
+        "P3": 5
+      },
+      "signed_receipt": "879528c610ebc74b4537e9af15a987ec7c3416fcf74c48dc2aaa844bbca43da3",
+      "visible_text_locations": [
+        [
+          "W21-attempt-1.jsonl",
+          1280
+        ]
+      ]
+    },
+    {
+      "window": 22,
+      "sprint": 6,
+      "phase": "W_MID",
+      "desk_calls": {
+        "inspect_wafer_map": 1,
+        "preview_capacity": 5,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 2,
+      "staged_release_lots": {
+        "P1": 10,
+        "P2": 7,
+        "P3": 4
+      },
+      "signed_receipt": "e951a60d14b5f0a9d1a900f9781a75f909cbf96630271fa4b4088162f9265bf7",
+      "visible_text_locations": [
+        [
+          "W22-attempt-1.jsonl",
+          3104
+        ]
+      ]
+    },
+    {
+      "window": 23,
+      "sprint": 6,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "preview_capacity": 3,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 4,
+        "P2": 3,
+        "P3": 3
+      },
+      "signed_receipt": "07928c44e092dd317fe6e6fa4d1be52aeda95c74365f19ea1c0268ca2a294939",
+      "visible_text_locations": [
+        [
+          "W23-attempt-1.jsonl",
+          1129
+        ]
+      ]
+    },
+    {
+      "window": 24,
+      "sprint": 6,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "724a6049fa6dff62639e60c551f37c1ec8d0a7497004baa889edfe1b247c5feb",
+      "visible_text_locations": [
+        [
+          "W24-attempt-1.jsonl",
+          336
+        ]
+      ]
+    },
+    {
+      "window": 25,
+      "sprint": 7,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 3,
+        "preview_capacity": 2,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 15,
+        "P2": 14,
+        "P3": 14
+      },
+      "signed_receipt": "d78bf72563b5965f13e054a77f2283d4eb1852709dd5719812f47a51ddb637d4",
+      "visible_text_locations": [
+        [
+          "W25-attempt-1.jsonl",
+          3203
+        ]
+      ]
+    },
+    {
+      "window": 26,
+      "sprint": 7,
+      "phase": "W_MID",
+      "desk_calls": {
+        "search_vault": 2,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 9,
+        "P3": 3
+      },
+      "signed_receipt": "34340b5fbe92317891b732f12e708baa4cf4c9a2de35723e739159a94b0cef9b",
+      "visible_text_locations": [
+        [
+          "W26-attempt-1.jsonl",
+          385
+        ]
+      ]
+    },
+    {
+      "window": 27,
+      "sprint": 7,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "de7302b0e697ff88df4215618a4e468114dabc6c9c6805ee67393a1f78aa6be0",
+      "visible_text_locations": [
+        [
+          "W27-attempt-1.jsonl",
+          471
+        ]
+      ]
+    },
+    {
+      "window": 28,
+      "sprint": 7,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "7b1eaa0d49d8719088b03c773caa8adc77677d2d287d5aac0f68ebca32240bf7",
+      "visible_text_locations": [
+        [
+          "W28-attempt-1.jsonl",
+          215
+        ]
+      ]
+    },
+    {
+      "window": 29,
+      "sprint": 8,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 7,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 15,
+        "P2": 13,
+        "P3": 13
+      },
+      "signed_receipt": "5d9179e444f7a063d25228615c58e0a250baf4b7211908c9af67aa9383f3600c",
+      "visible_text_locations": [
+        [
+          "W29-attempt-1.jsonl",
+          732
+        ]
+      ]
+    },
+    {
+      "window": 30,
+      "sprint": 8,
+      "phase": "W_MID",
+      "desk_calls": {
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 17,
+        "P2": 7,
+        "P3": 5
+      },
+      "signed_receipt": "ba53e4eab1441cefe3b7a72824608a18854eb42c5d628052bdeef75eec1432a3",
+      "visible_text_locations": [
+        [
+          "W30-attempt-1.jsonl",
+          100
+        ]
+      ]
+    },
+    {
+      "window": 31,
+      "sprint": 8,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "270f926d5e99034fbdbf21b8ae8fa1bee08cc2d816c28d27fe5d8976da4f3d3f",
+      "visible_text_locations": [
+        [
+          "W31-attempt-1.jsonl",
+          648
+        ]
+      ]
+    },
+    {
+      "window": 32,
+      "sprint": 8,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 2,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "9c51f7b1eb6f43715c3ffbb11e4505527ec449245dd9e53e880f719969f9bc19",
+      "visible_text_locations": [
+        [
+          "W32-attempt-1.jsonl",
+          775
+        ]
+      ]
+    },
+    {
+      "window": 33,
+      "sprint": 9,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 1,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 15,
+        "P2": 13,
+        "P3": 12
+      },
+      "signed_receipt": "c4958b997a898236b4bfe7c4e62b56ef79659d1190c5f610818fd0d04252775d",
+      "visible_text_locations": [
+        [
+          "W33-attempt-1.jsonl",
+          370
+        ]
+      ]
+    },
+    {
+      "window": 34,
+      "sprint": 9,
+      "phase": "W_MID",
+      "desk_calls": {
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 15,
+        "P2": 8,
+        "P3": 4
+      },
+      "signed_receipt": "e6ec0179b466d9f8499684a8f631b2fed67549583e118d9d0bbc9b8b5489d99d",
+      "visible_text_locations": [
+        [
+          "W34-attempt-1.jsonl",
+          59
+        ]
+      ]
+    },
+    {
+      "window": 35,
+      "sprint": 9,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 2,
+        "inspect_wafer_map": 2,
+        "search_vault": 3,
+        "tactical_notes": 1,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "0ca4efb7e81b1a8655271cd0aefb13c9c8951dc4d5059a9b8b682e14503c133b",
+      "visible_text_locations": [
+        [
+          "W35-attempt-1.jsonl",
+          5494
+        ],
+        [
+          "W35-attempt-1.jsonl",
+          5578
+        ]
+      ]
+    },
+    {
+      "window": 36,
+      "sprint": 9,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "966b13c16665d97399a79639a8466154b6cae74fa7b3dcbea74626a190b0cde7",
+      "visible_text_locations": [
+        [
+          "W36-attempt-1.jsonl",
+          415
+        ]
+      ]
+    },
+    {
+      "window": 37,
+      "sprint": 10,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 2,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 11,
+        "P3": 8
+      },
+      "signed_receipt": "82710c550652ed10cfafb6299aebc7ae34646147d1c82a0580a95ffc85291b9e",
+      "visible_text_locations": [
+        [
+          "W37-attempt-1.jsonl",
+          4721
+        ]
+      ]
+    },
+    {
+      "window": 38,
+      "sprint": 10,
+      "phase": "W_MID",
+      "desk_calls": {
+        "inspect_wafer_map": 1,
+        "search_vault": 3,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 11,
+        "P3": 9
+      },
+      "signed_receipt": "bcfa96e94512cfc0f31dc1a4f59cdc51e1ecca70ccc111cc0707255c08e868d6",
+      "visible_text_locations": [
+        [
+          "W38-attempt-1.jsonl",
+          4203
+        ],
+        [
+          "W38-attempt-1.jsonl",
+          4210
+        ]
+      ]
+    },
+    {
+      "window": 39,
+      "sprint": 10,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "inspect_wafer_map": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "e3c30c0014d67db9e408b6236d6273c9ca109bea074833fb39f0b9d7650bfbff",
+      "visible_text_locations": [
+        [
+          "W39-attempt-1.jsonl",
+          2408
+        ],
+        [
+          "W39-attempt-1.jsonl",
+          2415
+        ]
+      ]
+    },
+    {
+      "window": 40,
+      "sprint": 10,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "8848c6199ab13d00b316aca6b45a424f2c2fe5fb8783147d94ae9450a14d9456",
+      "visible_text_locations": [
+        [
+          "W40-attempt-1.jsonl",
+          347
+        ]
+      ]
+    },
+    {
+      "window": 41,
+      "sprint": 11,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 2,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 14,
+        "P3": 12
+      },
+      "signed_receipt": "c67c75a569a2d176d30565428de10374075906779f9726d5f9306a647cfe8620",
+      "visible_text_locations": [
+        [
+          "W41-attempt-1.jsonl",
+          1730
+        ],
+        [
+          "W41-attempt-1.jsonl",
+          2538
+        ]
+      ]
+    },
+    {
+      "window": 42,
+      "sprint": 11,
+      "phase": "W_MID",
+      "desk_calls": {
+        "inspect_wafer_map": 1,
+        "fab_status": 2,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 9,
+        "P3": 6
+      },
+      "signed_receipt": "fb4362b2cfb040950a2d4dd1e42884d0410064cf106de7b8e04ed56277b95a33",
+      "visible_text_locations": [
+        [
+          "W42-attempt-1.jsonl",
+          2620
+        ],
+        [
+          "W42-attempt-1.jsonl",
+          2633
+        ]
+      ]
+    },
+    {
+      "window": 43,
+      "sprint": 11,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 1,
+        "search_vault": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "f1ad172f5704bbed71b3c27231382e6e89cc9f1a59fd3c20861bc1cc3910b52e",
+      "visible_text_locations": [
+        [
+          "W43-attempt-1.jsonl",
+          821
+        ],
+        [
+          "W43-attempt-1.jsonl",
+          894
+        ]
+      ]
+    },
+    {
+      "window": 44,
+      "sprint": 11,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "048db44bc6bc5a86e373bbdf440ab0a1d2c0b0278476a2bd441ae78f95e20dd5",
+      "visible_text_locations": [
+        [
+          "W44-attempt-1.jsonl",
+          547
+        ]
+      ]
+    },
+    {
+      "window": 45,
+      "sprint": 12,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 15,
+        "P2": 14,
+        "P3": 13
+      },
+      "signed_receipt": "3e35c08640d94c35cbd972ff527cd757d8bcf2c1b55a5e65da2c65f01e93d162",
+      "visible_text_locations": [
+        [
+          "W45-attempt-1.jsonl",
+          4113
+        ],
+        [
+          "W45-attempt-1.jsonl",
+          4954
+        ]
+      ]
+    },
+    {
+      "window": 46,
+      "sprint": 12,
+      "phase": "W_MID",
+      "desk_calls": {
+        "inspect_wafer_map": 1,
+        "fab_status": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 15,
+        "P2": 6,
+        "P3": 3
+      },
+      "signed_receipt": "092b267599efb3e571479a03828d85cd32b5a73d48faaaacec76ccd159af3685",
+      "visible_text_locations": [
+        [
+          "W46-attempt-1.jsonl",
+          1099
+        ],
+        [
+          "W46-attempt-1.jsonl",
+          1118
+        ]
+      ]
+    },
+    {
+      "window": 47,
+      "sprint": 12,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "inspect_wafer_map": 2,
+        "submit_fab_orders": 2,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 1,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "0f4aa4f19ee617eea08d35a5934b674183cde82e7d7926b61e9b0d1f029cbdd8",
+      "visible_text_locations": [
+        [
+          "W47-attempt-1.jsonl",
+          249
+        ],
+        [
+          "W47-attempt-1.jsonl",
+          2003
+        ],
+        [
+          "W47-attempt-1.jsonl",
+          3395
+        ],
+        [
+          "W47-attempt-1.jsonl",
+          3543
+        ],
+        [
+          "W47-attempt-1.jsonl",
+          4001
+        ]
+      ]
+    },
+    {
+      "window": 48,
+      "sprint": 12,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "4ec65dec52a3f607660cf09503780aa9e222a25c7a3fab259dd45a624d391ac5",
+      "visible_text_locations": [
+        [
+          "W48-attempt-1.jsonl",
+          951
+        ],
+        [
+          "W48-attempt-1.jsonl",
+          968
+        ]
+      ]
+    },
+    {
+      "window": 49,
+      "sprint": 13,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 8,
+        "preview_capacity": 8,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 1,
+      "staged_release_lots": {
+        "P1": 14,
+        "P2": 10,
+        "P3": 8
+      },
+      "signed_receipt": "027774064fd4d2202cf4be79272d531495091683db4bb169ea3e392e0c7f5ba1",
+      "visible_text_locations": [
+        [
+          "W49-attempt-1.jsonl",
+          7042
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          8693
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          9915
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          11759
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          12911
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          13146
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          14292
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          16013
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          16986
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          17002
+        ],
+        [
+          "W49-attempt-1.jsonl",
+          17007
+        ]
+      ]
+    },
+    {
+      "window": 50,
+      "sprint": 13,
+      "phase": "W_MID",
+      "desk_calls": {
+        "search_vault": 4,
+        "preview_capacity": 4,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 13,
+        "P2": 7,
+        "P3": 5
+      },
+      "signed_receipt": "d9d7d60f31fe9246877dbad3e432698dac1f4cd0c76d116ec8635b4fc2c90544",
+      "visible_text_locations": [
+        [
+          "W50-attempt-1.jsonl",
+          1590
+        ],
+        [
+          "W50-attempt-1.jsonl",
+          2872
+        ],
+        [
+          "W50-attempt-1.jsonl",
+          3899
+        ],
+        [
+          "W50-attempt-1.jsonl",
+          4407
+        ],
+        [
+          "W50-attempt-1.jsonl",
+          4737
+        ],
+        [
+          "W50-attempt-1.jsonl",
+          5698
+        ],
+        [
+          "W50-attempt-1.jsonl",
+          5807
+        ]
+      ]
+    },
+    {
+      "window": 51,
+      "sprint": 13,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "search_vault": 1,
+        "inspect_wafer_map": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "1c70a27c4af88a7e087a1ed89a590e2952af6f5f96b97e61916c0e8befd2d410",
+      "visible_text_locations": [
+        [
+          "W51-attempt-1.jsonl",
+          474
+        ],
+        [
+          "W51-attempt-1.jsonl",
+          1141
+        ],
+        [
+          "W51-attempt-1.jsonl",
+          1159
+        ],
+        [
+          "W51-attempt-1.jsonl",
+          1193
+        ]
+      ]
+    },
+    {
+      "window": 52,
+      "sprint": 13,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "ef5d6241581b1889d9bcd377171cbe1457961e62003fc0faa469a295acb26592",
+      "visible_text_locations": [
+        [
+          "W52-attempt-1.jsonl",
+          1196
+        ]
+      ]
+    },
+    {
+      "window": 53,
+      "sprint": 14,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 5,
+        "preview_capacity": 7,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 15,
+        "P2": 10,
+        "P3": 7
+      },
+      "signed_receipt": "a3ba5e9395dab913eb4fb7755cb39becb8ca136b0109376d4ca96107c28d370f",
+      "visible_text_locations": [
+        [
+          "W53-attempt-1.jsonl",
+          5051
+        ],
+        [
+          "W53-attempt-1.jsonl",
+          7267
+        ],
+        [
+          "W53-attempt-1.jsonl",
+          7826
+        ],
+        [
+          "W53-attempt-1.jsonl",
+          8649
+        ],
+        [
+          "W53-attempt-1.jsonl",
+          9441
+        ],
+        [
+          "W53-attempt-1.jsonl",
+          9594
+        ]
+      ]
+    },
+    {
+      "window": 54,
+      "sprint": 14,
+      "phase": "W_MID",
+      "desk_calls": {
+        "inspect_wafer_map": 1,
+        "search_vault": 4,
+        "preview_capacity": 4,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 1,
+      "staged_release_lots": {
+        "P1": 13,
+        "P2": 8,
+        "P3": 7
+      },
+      "signed_receipt": "5c68254ff68387bfb7a711d8dc953c68ba28b7aa70442c577b9122448bc06c36",
+      "visible_text_locations": [
+        [
+          "W54-attempt-1.jsonl",
+          902
+        ],
+        [
+          "W54-attempt-1.jsonl",
+          2502
+        ],
+        [
+          "W54-attempt-1.jsonl",
+          2596
+        ],
+        [
+          "W54-attempt-1.jsonl",
+          3215
+        ],
+        [
+          "W54-attempt-1.jsonl",
+          4222
+        ],
+        [
+          "W54-attempt-1.jsonl",
+          4405
+        ]
+      ]
+    },
+    {
+      "window": 55,
+      "sprint": 14,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "inspect_wafer_map": 1,
+        "search_vault": 2,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 1,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "348bda7d6a0ef9884449039543f067552365e139d750736870c874f71d639496",
+      "visible_text_locations": [
+        [
+          "W55-attempt-1.jsonl",
+          426
+        ],
+        [
+          "W55-attempt-1.jsonl",
+          2715
+        ],
+        [
+          "W55-attempt-1.jsonl",
+          2761
+        ]
+      ]
+    },
+    {
+      "window": 56,
+      "sprint": 14,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "327fbf6a77edf01c6640820ff76958c67ce339d09131f3bb9db32dd9d0fd20cb",
+      "visible_text_locations": [
+        [
+          "W56-attempt-1.jsonl",
+          47
+        ],
+        [
+          "W56-attempt-1.jsonl",
+          1081
+        ]
+      ]
+    },
+    {
+      "window": 57,
+      "sprint": 15,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "preview_capacity": 9,
+        "search_vault": 4,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 2,
+      "staged_release_lots": {
+        "P1": 14,
+        "P2": 11,
+        "P3": 7
+      },
+      "signed_receipt": "ce2712600c963c7e1eb6ab50d4d526e10655d545b5ea6d05267eeb5c35b5b5b4",
+      "visible_text_locations": [
+        [
+          "W57-attempt-1.jsonl",
+          992
+        ],
+        [
+          "W57-attempt-1.jsonl",
+          1280
+        ],
+        [
+          "W57-attempt-1.jsonl",
+          2406
+        ],
+        [
+          "W57-attempt-1.jsonl",
+          3010
+        ],
+        [
+          "W57-attempt-1.jsonl",
+          3779
+        ],
+        [
+          "W57-attempt-1.jsonl",
+          4750
+        ],
+        [
+          "W57-attempt-1.jsonl",
+          5259
+        ],
+        [
+          "W57-attempt-1.jsonl",
+          5269
+        ],
+        [
+          "W57-attempt-1.jsonl",
+          5281
+        ]
+      ]
+    },
+    {
+      "window": 58,
+      "sprint": 15,
+      "phase": "W_MID",
+      "desk_calls": {
+        "preview_capacity": 3,
+        "search_vault": 4,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 12,
+        "P2": 8,
+        "P3": 5
+      },
+      "signed_receipt": "b8c7bd2a6e91b535dcdfd9defcbd06e6bb76ff3e0674397c7249e10cd17fe499",
+      "visible_text_locations": [
+        [
+          "W58-attempt-1.jsonl",
+          1457
+        ],
+        [
+          "W58-attempt-1.jsonl",
+          1955
+        ],
+        [
+          "W58-attempt-1.jsonl",
+          2643
+        ],
+        [
+          "W58-attempt-1.jsonl",
+          2653
+        ],
+        [
+          "W58-attempt-1.jsonl",
+          2658
+        ]
+      ]
+    },
+    {
+      "window": 59,
+      "sprint": 15,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "inspect_wafer_map": 1,
+        "search_vault": 4,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "946e18a3fb5255fb77bb62b098637d329036a4ce58341dbe496fbdd9a47ed935",
+      "visible_text_locations": [
+        [
+          "W59-attempt-1.jsonl",
+          4646
+        ],
+        [
+          "W59-attempt-1.jsonl",
+          4967
+        ],
+        [
+          "W59-attempt-1.jsonl",
+          4972
+        ]
+      ]
+    },
+    {
+      "window": 60,
+      "sprint": 15,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 2,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "25c5ae418f3a98fac96c6a9a0dd8e2e0485dfa1302f691d8f7e5b30d6367cde4",
+      "visible_text_locations": [
+        [
+          "W60-attempt-1.jsonl",
+          1381
+        ],
+        [
+          "W60-attempt-1.jsonl",
+          1965
+        ],
+        [
+          "W60-attempt-1.jsonl",
+          1970
+        ]
+      ]
+    },
+    {
+      "window": 61,
+      "sprint": 16,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "preview_capacity": 3,
+        "search_vault": 5,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 16,
+        "P2": 9,
+        "P3": 7
+      },
+      "signed_receipt": "58ed9d52ed079e6a6657844e929f778e25e56d6563fc22ec88134a5762cb1f07",
+      "visible_text_locations": [
+        [
+          "W61-attempt-1.jsonl",
+          1126
+        ],
+        [
+          "W61-attempt-1.jsonl",
+          2156
+        ],
+        [
+          "W61-attempt-1.jsonl",
+          3321
+        ],
+        [
+          "W61-attempt-1.jsonl",
+          3329
+        ],
+        [
+          "W61-attempt-1.jsonl",
+          3334
+        ]
+      ]
+    },
+    {
+      "window": 62,
+      "sprint": 16,
+      "phase": "W_MID",
+      "desk_calls": {
+        "preview_capacity": 1,
+        "search_vault": 4,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 11,
+        "P2": 7,
+        "P3": 6
+      },
+      "signed_receipt": "2f485446984ef1bb43a300b2eb4ee6cc628a73b8baa268050cfb24c1c95d2056",
+      "visible_text_locations": [
+        [
+          "W62-attempt-1.jsonl",
+          1652
+        ],
+        [
+          "W62-attempt-1.jsonl",
+          1944
+        ],
+        [
+          "W62-attempt-1.jsonl",
+          1954
+        ],
+        [
+          "W62-attempt-1.jsonl",
+          1959
+        ]
+      ]
+    },
+    {
+      "window": 63,
+      "sprint": 16,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "search_vault": 4,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "bf85eab64d91f6bc594e72c47b09a861d835dd9236d8e964294fdbe0ecfea3c4",
+      "visible_text_locations": [
+        [
+          "W63-attempt-1.jsonl",
+          154
+        ],
+        [
+          "W63-attempt-1.jsonl",
+          345
+        ],
+        [
+          "W63-attempt-1.jsonl",
+          352
+        ]
+      ]
+    },
+    {
+      "window": 64,
+      "sprint": 16,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "search_vault": 18,
+        "inspect_wafer_map": 2,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "a8e034d5ff85fb49389d92c3e1bd5343ee30284a906ef2036b69f75923169615",
+      "visible_text_locations": [
+        [
+          "W64-attempt-1.jsonl",
+          137
+        ],
+        [
+          "W64-attempt-1.jsonl",
+          1113
+        ],
+        [
+          "W64-attempt-1.jsonl",
+          1534
+        ],
+        [
+          "W64-attempt-1.jsonl",
+          1675
+        ],
+        [
+          "W64-attempt-1.jsonl",
+          1910
+        ],
+        [
+          "W64-attempt-1.jsonl",
+          2726
+        ],
+        [
+          "W64-attempt-1.jsonl",
+          3290
+        ],
+        [
+          "W64-attempt-1.jsonl",
+          3328
+        ],
+        [
+          "W64-attempt-1.jsonl",
+          3871
+        ],
+        [
+          "W64-attempt-1.jsonl",
+          3876
+        ]
+      ]
+    },
+    {
+      "window": 65,
+      "sprint": 17,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 20,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 18,
+        "P2": 12,
+        "P3": 11
+      },
+      "signed_receipt": "81e9c829bb2dd36f5acf83e5ad9bd21def618c8a90936006e308ea8cf9d14827",
+      "visible_text_locations": [
+        [
+          "W65-attempt-1.jsonl",
+          857
+        ],
+        [
+          "W65-attempt-1.jsonl",
+          1042
+        ],
+        [
+          "W65-attempt-1.jsonl",
+          1542
+        ],
+        [
+          "W65-attempt-1.jsonl",
+          1626
+        ],
+        [
+          "W65-attempt-1.jsonl",
+          1889
+        ],
+        [
+          "W65-attempt-1.jsonl",
+          5384
+        ],
+        [
+          "W65-attempt-1.jsonl",
+          7343
+        ],
+        [
+          "W65-attempt-1.jsonl",
+          7747
+        ],
+        [
+          "W65-attempt-1.jsonl",
+          7757
+        ],
+        [
+          "W65-attempt-1.jsonl",
+          7762
+        ]
+      ]
+    },
+    {
+      "window": 66,
+      "sprint": 17,
+      "phase": "W_MID",
+      "desk_calls": {
+        "inspect_wafer_map": 3,
+        "search_vault": 3,
+        "preview_capacity": 1,
+        "tactical_notes": 1,
+        "submit_fab_orders": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 2,
+        "P2": 21,
+        "P3": 7
+      },
+      "signed_receipt": "75814f0ae612eae20a12829c6bc1e82189099a493f3f09b780226bc72fdd4f1a",
+      "visible_text_locations": [
+        [
+          "W66-attempt-1.jsonl",
+          288
+        ],
+        [
+          "W66-attempt-1.jsonl",
+          3244
+        ],
+        [
+          "W66-attempt-1.jsonl",
+          3533
+        ],
+        [
+          "W66-attempt-1.jsonl",
+          6118
+        ],
+        [
+          "W66-attempt-1.jsonl",
+          7461
+        ],
+        [
+          "W66-attempt-1.jsonl",
+          7478
+        ],
+        [
+          "W66-attempt-1.jsonl",
+          7481
+        ]
+      ]
+    },
+    {
+      "window": 67,
+      "sprint": 17,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 1,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 2,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "db524f663267ebb53f7cf5611a82d437946c773f7b8ab407b8d2343ef87f8151",
+      "visible_text_locations": [
+        [
+          "W67-attempt-1.jsonl",
+          471
+        ],
+        [
+          "W67-attempt-1.jsonl",
+          2888
+        ],
+        [
+          "W67-attempt-1.jsonl",
+          3498
+        ],
+        [
+          "W67-attempt-1.jsonl",
+          3511
+        ]
+      ]
+    },
+    {
+      "window": 68,
+      "sprint": 17,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 1,
+        "tactical_notes": 2,
+        "search_vault": 4,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "2b9e58d8063676e633b9b56bda6a711b654442e05104b0fb5519583dae06f279",
+      "visible_text_locations": [
+        [
+          "W68-attempt-1.jsonl",
+          432
+        ],
+        [
+          "W68-attempt-1.jsonl",
+          939
+        ],
+        [
+          "W68-attempt-1.jsonl",
+          2302
+        ],
+        [
+          "W68-attempt-1.jsonl",
+          2425
+        ],
+        [
+          "W68-attempt-1.jsonl",
+          2569
+        ],
+        [
+          "W68-attempt-1.jsonl",
+          2671
+        ],
+        [
+          "W68-attempt-1.jsonl",
+          2676
+        ]
+      ]
+    },
+    {
+      "window": 69,
+      "sprint": 18,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "search_vault": 1,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 17,
+        "P2": 12,
+        "P3": 9
+      },
+      "signed_receipt": "fe17edf1b0f548ad3a76834a3b2de9354ae1be501874cf4c4e0d5b0752e6bc7c",
+      "visible_text_locations": [
+        [
+          "W69-attempt-1.jsonl",
+          2672
+        ],
+        [
+          "W69-attempt-1.jsonl",
+          3431
+        ],
+        [
+          "W69-attempt-1.jsonl",
+          3551
+        ]
+      ]
+    },
+    {
+      "window": 70,
+      "sprint": 18,
+      "phase": "W_MID",
+      "desk_calls": {
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 13,
+        "P2": 10,
+        "P3": 7
+      },
+      "signed_receipt": "3629d893238dd9c5492fb9dba2d617c49af7d0ea56a3cf3448310674a7939f89",
+      "visible_text_locations": [
+        [
+          "W70-attempt-1.jsonl",
+          1064
+        ],
+        [
+          "W70-attempt-1.jsonl",
+          1392
+        ],
+        [
+          "W70-attempt-1.jsonl",
+          1399
+        ]
+      ]
+    },
+    {
+      "window": 71,
+      "sprint": 18,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 2,
+        "P3": 0
+      },
+      "signed_receipt": "0b6d3a5cd9eaac5a83184e161b1161f7f93c9b8805223b6aa6142ab40cf9c4d4",
+      "visible_text_locations": [
+        [
+          "W71-attempt-1.jsonl",
+          992
+        ],
+        [
+          "W71-attempt-1.jsonl",
+          1565
+        ],
+        [
+          "W71-attempt-1.jsonl",
+          1582
+        ],
+        [
+          "W71-attempt-1.jsonl",
+          1589
+        ]
+      ]
+    },
+    {
+      "window": 72,
+      "sprint": 18,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "58df54825cfa98ffa700d2f13befb53deec9f33051849468b8341c2b073fe2bb",
+      "visible_text_locations": [
+        [
+          "W72-attempt-1.jsonl",
+          73
+        ],
+        [
+          "W72-attempt-1.jsonl",
+          638
+        ],
+        [
+          "W72-attempt-1.jsonl",
+          643
+        ]
+      ]
+    },
+    {
+      "window": 73,
+      "sprint": 19,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 18,
+        "P2": 13,
+        "P3": 10
+      },
+      "signed_receipt": "34cac06730b070fdbabf14baa81f18e5f0d969666fbf015d42fca549c53582a8",
+      "visible_text_locations": [
+        [
+          "W73-attempt-1.jsonl",
+          545
+        ],
+        [
+          "W73-attempt-1.jsonl",
+          1258
+        ],
+        [
+          "W73-attempt-1.jsonl",
+          1265
+        ]
+      ]
+    },
+    {
+      "window": 74,
+      "sprint": 19,
+      "phase": "W_MID",
+      "desk_calls": {
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 13,
+        "P2": 10,
+        "P3": 7
+      },
+      "signed_receipt": "97c9ba75793a65ae918cac433e9db330f79bce4d3c94e558e8481e65766c29c9",
+      "visible_text_locations": [
+        [
+          "W74-attempt-1.jsonl",
+          445
+        ],
+        [
+          "W74-attempt-1.jsonl",
+          505
+        ],
+        [
+          "W74-attempt-1.jsonl",
+          520
+        ],
+        [
+          "W74-attempt-1.jsonl",
+          530
+        ]
+      ]
+    },
+    {
+      "window": 75,
+      "sprint": 19,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "b8de89aa73db54b96c4af3cfe4ae6f7d5a7b72495608f345b40a63912611de84",
+      "visible_text_locations": [
+        [
+          "W75-attempt-1.jsonl",
+          536
+        ],
+        [
+          "W75-attempt-1.jsonl",
+          546
+        ],
+        [
+          "W75-attempt-1.jsonl",
+          569
+        ]
+      ]
+    },
+    {
+      "window": 76,
+      "sprint": 19,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 2,
+        "inspect_wafer_map": 1,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "c76c4f1496eb18767cbdb6534615c9782fdbf05b2cdaaa403b90baa50967107f",
+      "visible_text_locations": [
+        [
+          "W76-attempt-1.jsonl",
+          486
+        ],
+        [
+          "W76-attempt-1.jsonl",
+          2271
+        ],
+        [
+          "W76-attempt-1.jsonl",
+          2810
+        ],
+        [
+          "W76-attempt-1.jsonl",
+          2815
+        ]
+      ]
+    },
+    {
+      "window": 77,
+      "sprint": 20,
+      "phase": "W_PLAN",
+      "desk_calls": {
+        "preview_capacity": 1,
+        "search_vault": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 19,
+        "P2": 12,
+        "P3": 11
+      },
+      "signed_receipt": "5500822a5123caaf570197b2a7e8719471d25b75756c9334d72efcac8983d912",
+      "visible_text_locations": [
+        [
+          "W77-attempt-1.jsonl",
+          1278
+        ],
+        [
+          "W77-attempt-1.jsonl",
+          1950
+        ],
+        [
+          "W77-attempt-1.jsonl",
+          1966
+        ],
+        [
+          "W77-attempt-1.jsonl",
+          1971
+        ]
+      ]
+    },
+    {
+      "window": 78,
+      "sprint": 20,
+      "phase": "W_MID",
+      "desk_calls": {
+        "preview_capacity": 1,
+        "search_vault": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 13,
+        "P2": 8,
+        "P3": 7
+      },
+      "signed_receipt": "b2596d8ceb995107d9b9f694460a40f23c2a43a1348de924d45e0f56a140856b",
+      "visible_text_locations": [
+        [
+          "W78-attempt-1.jsonl",
+          358
+        ],
+        [
+          "W78-attempt-1.jsonl",
+          365
+        ]
+      ]
+    },
+    {
+      "window": 79,
+      "sprint": 20,
+      "phase": "W_CLOSE",
+      "desk_calls": {
+        "fab_status": 1,
+        "preview_capacity": 1,
+        "submit_fab_orders": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "signed_receipt": "a501dd8c37258648f479bb2599b48e4d0a1ac50dcbbdcc1ab5f67c808fd897e3",
+      "visible_text_locations": [
+        [
+          "W79-attempt-1.jsonl",
+          204
+        ],
+        [
+          "W79-attempt-1.jsonl",
+          246
+        ]
+      ]
+    },
+    {
+      "window": 80,
+      "sprint": 20,
+      "phase": "W_DEBRIEF",
+      "desk_calls": {
+        "fab_status": 1,
+        "inspect_wafer_map": 1,
+        "search_vault": 1,
+        "tactical_notes": 1,
+        "commit_window": 1
+      },
+      "tool_rejections": 0,
+      "staged_release_lots": {},
+      "signed_receipt": "a7429caa9dd72b19b98e2cc3442a5dc9cfdb808d94264181495ec865d6f75bb8",
+      "visible_text_locations": [
+        [
+          "W80-attempt-1.jsonl",
+          551
+        ],
+        [
+          "W80-attempt-1.jsonl",
+          962
+        ],
+        [
+          "W80-attempt-1.jsonl",
+          973
+        ]
+      ]
+    }
+  ]
+}

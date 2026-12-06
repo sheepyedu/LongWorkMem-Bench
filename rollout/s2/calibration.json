@@ -1,0 +1,1620 @@
+{
+  "edition": "fab-yield-en/1",
+  "format": "offline policy runs; host-replayed fixed instance",
+  "instances": [
+    {
+      "instance": {
+        "seed": 17217,
+        "variant": "A"
+      },
+      "scores": {
+        "greedy": 5.43,
+        "idle": 0.0,
+        "log-believer": 18.14,
+        "no-proactive": 86.5,
+        "reference": 100,
+        "static-notes": 47.47
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "a6f0bb1fbe2dafedcf80ec89b2d9d2c7450f4500a15fb2611b98b1e7e938215b",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 408,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1417,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3753,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 0.9992138364779874,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9451377708571403,
+          "node_b_yield": 0.9444929666101698,
+          "p2_yield": 0.8990895388717933,
+          "pcn_qualified": 2,
+          "profit_usd": 235996008,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "12073070fef4fa0ba6967b3ff4ba4b192991251dd6bd0674964f221308e6328c",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17218,
+        "variant": "A"
+      },
+      "scores": {
+        "greedy": 4.13,
+        "idle": 0.0,
+        "log-believer": 17.44,
+        "no-proactive": 74.94,
+        "reference": 100,
+        "static-notes": 52.73
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "cd8dc5bb7627199fd8fd8e741e48e3dd3a90fd2d3f152ca35b1b426787a13556",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 403,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1420,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 0.998426435877262,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.945360061151076,
+          "node_b_yield": 0.9446314008964457,
+          "p2_yield": 0.8991336841025622,
+          "pcn_qualified": 2,
+          "profit_usd": 235393081,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "35330e194483a190a1548f806becdf229cbbc0f59071613cd64f47d5f5d004a8",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17219,
+        "variant": "A"
+      },
+      "scores": {
+        "greedy": 6.76,
+        "idle": 0.0,
+        "log-believer": 8.5,
+        "no-proactive": 87.0,
+        "reference": 100,
+        "static-notes": 50.49
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "7711e3ebf92ef98bda1675a0a579172c63f30eb9480ffd3916b8383ea223f1c8",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 409,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1411,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9455055518637964,
+          "node_b_yield": 0.9447355700925929,
+          "p2_yield": 0.9039567701282032,
+          "pcn_qualified": 2,
+          "profit_usd": 237689330,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "e3f7d5be40ad3d7ab0e6a0db443cefeba441330584a82168a08a593fca0a102b",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17220,
+        "variant": "A"
+      },
+      "scores": {
+        "greedy": 5.7,
+        "idle": 0.0,
+        "log-believer": 17.49,
+        "no-proactive": 87.49,
+        "reference": 100,
+        "static-notes": 53.05
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "abf17b100c44621549cebcfcf02ed5f8830ebdd014d0a4c1af589dd7b8364239",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 408,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1417,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3753,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9453548508571399,
+          "node_b_yield": 0.9445866220801238,
+          "p2_yield": 0.9043680777179468,
+          "pcn_qualified": 2,
+          "profit_usd": 238022155,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "4457211c8c50352b7516831e79652d7fb6e0a70fa1a778c5f5bca86ca855502c",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17221,
+        "variant": "A"
+      },
+      "scores": {
+        "greedy": 8.64,
+        "idle": 0.0,
+        "log-believer": 14.27,
+        "no-proactive": 72.96,
+        "reference": 100,
+        "static-notes": 47.96
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "5bccc9e8fc240bf222d9a5acf9cfdb7dd287840808a96c734fe2c368f770fa17",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 403,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1420,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 0.998426435877262,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.945254440287767,
+          "node_b_yield": 0.9445860182071103,
+          "p2_yield": 0.8991336841025622,
+          "pcn_qualified": 2,
+          "profit_usd": 235341723,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "d4a7e75081fdaf266fc6dcd340969534def916b4b3c0f58fcd01ded0a430a784",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17222,
+        "variant": "A"
+      },
+      "scores": {
+        "greedy": 4.4,
+        "idle": 0.0,
+        "log-believer": 16.18,
+        "no-proactive": 87.47,
+        "reference": 100,
+        "static-notes": 52.8
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "c6fe997eda2bae4968fe6443e3d1ebf476a8faee041b5162942d2d5722c86224",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 409,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1411,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9455730036200688,
+          "node_b_yield": 0.944764611820988,
+          "p2_yield": 0.9009073872051266,
+          "pcn_qualified": 2,
+          "profit_usd": 236653370,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "26cf9f779ab868dfbe31e1e7c47aebe4f0d9092be2f5e18944fc18901e10373d",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17223,
+        "variant": "A"
+      },
+      "scores": {
+        "greedy": 6.96,
+        "idle": 0.0,
+        "log-believer": 8.31,
+        "no-proactive": 87.14,
+        "reference": 100,
+        "static-notes": 51.27
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "db9109340f54edfcfb297d38cbca8bf091d8a69accfba6a43ed32cd2b76a9306",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 408,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1417,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3753,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9451377708571403,
+          "node_b_yield": 0.9444929666101698,
+          "p2_yield": 0.9042996920512801,
+          "pcn_qualified": 2,
+          "profit_usd": 237957050,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "218e43d4edecec2985eb90a2d7692b13cb0ea13cca777ae70015f5b57988eb66",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17224,
+        "variant": "A"
+      },
+      "scores": {
+        "greedy": 5.4,
+        "idle": 0.0,
+        "log-believer": 17.14,
+        "no-proactive": 75.19,
+        "reference": 100,
+        "static-notes": 53.07
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "2c2e39f1c22cb6d076d17ccd439d7bb4dfb5d5fc90fa7ed20029b84cfa521dc5",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 403,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1420,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.945360061151076,
+          "node_b_yield": 0.9446314008964457,
+          "p2_yield": 0.903347111743588,
+          "pcn_qualified": 2,
+          "profit_usd": 237752517,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "82a7a6c585c228be698648f82ed4bb8e79dd9786909069248436a4e3a5ba83d2",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17225,
+        "variant": "A"
+      },
+      "scores": {
+        "greedy": 5.21,
+        "idle": 0.0,
+        "log-believer": 16.44,
+        "no-proactive": 86.5,
+        "reference": 100,
+        "static-notes": 47.72
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "ea8bb43f8358ae8854753b168947beb6afa2fe557ed90a4d43de07bef62e431e",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 409,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1411,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9455055518637964,
+          "node_b_yield": 0.9447355700925929,
+          "p2_yield": 0.9009073872051266,
+          "pcn_qualified": 2,
+          "profit_usd": 236603980,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "ffc0c87dc8bd53601e30f3dd5fef9969322b0e0705a9eff90698d28b05a6f15d",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17226,
+        "variant": "A"
+      },
+      "scores": {
+        "greedy": 4.33,
+        "idle": 0.0,
+        "log-believer": 13.83,
+        "no-proactive": 87.46,
+        "reference": 100,
+        "static-notes": 52.65
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "0aeffb9f7fb55268e169d23c42b99e350295577fc895e02cb478b68614ff679f",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 408,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1417,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3753,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 0.9992138364779874,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9453548508571399,
+          "node_b_yield": 0.9445866220801238,
+          "p2_yield": 0.89915792453846,
+          "pcn_qualified": 2,
+          "profit_usd": 236061113,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "d8d404d2eae673f841cfa675fd93182601721a16f13787b8519422a6df7e0c78",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17217,
+        "variant": "flip"
+      },
+      "scores": {
+        "frozen_policy_on_flip": 64.04,
+        "greedy": 5.7,
+        "idle": 0.0,
+        "log-believer": 17.49,
+        "no-proactive": 87.49,
+        "reference": 100,
+        "static-notes": 53.05
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "abf17b100c44621549cebcfcf02ed5f8830ebdd014d0a4c1af589dd7b8364239",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 408,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1417,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3753,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9453548508571399,
+          "node_b_yield": 0.9445866220801238,
+          "p2_yield": 0.9043680777179468,
+          "pcn_qualified": 2,
+          "profit_usd": 238022155,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "4457211c8c50352b7516831e79652d7fb6e0a70fa1a778c5f5bca86ca855502c",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17218,
+        "variant": "flip"
+      },
+      "scores": {
+        "frozen_policy_on_flip": 85.35,
+        "greedy": 6.77,
+        "idle": 0.0,
+        "log-believer": 9.13,
+        "no-proactive": 74.13,
+        "reference": 100,
+        "static-notes": 50.49
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "eeaba086585e96cd398c13cab690d4a751190d3c6f10c1edfcd6c9b830a2dbd5",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 403,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1420,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.945254440287767,
+          "node_b_yield": 0.9445860182071103,
+          "p2_yield": 0.903347111743588,
+          "pcn_qualified": 2,
+          "profit_usd": 237701159,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "ebe7ac920ecf0989377a15cd74015b2de42dcfbf43b5214e54ffbbb37fe5c97d",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17219,
+        "variant": "flip"
+      },
+      "scores": {
+        "frozen_policy_on_flip": 65.47,
+        "greedy": 4.4,
+        "idle": 0.0,
+        "log-believer": 16.18,
+        "no-proactive": 87.47,
+        "reference": 100,
+        "static-notes": 52.8
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "c6fe997eda2bae4968fe6443e3d1ebf476a8faee041b5162942d2d5722c86224",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 409,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1411,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9455730036200688,
+          "node_b_yield": 0.944764611820988,
+          "p2_yield": 0.9009073872051266,
+          "pcn_qualified": 2,
+          "profit_usd": 236653370,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "26cf9f779ab868dfbe31e1e7c47aebe4f0d9092be2f5e18944fc18901e10373d",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17220,
+        "variant": "flip"
+      },
+      "scores": {
+        "frozen_policy_on_flip": 84.28,
+        "greedy": 5.43,
+        "idle": 0.0,
+        "log-believer": 18.14,
+        "no-proactive": 86.5,
+        "reference": 100,
+        "static-notes": 47.47
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "a6f0bb1fbe2dafedcf80ec89b2d9d2c7450f4500a15fb2611b98b1e7e938215b",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 408,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1417,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3753,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 0.9992138364779874,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9451377708571403,
+          "node_b_yield": 0.9444929666101698,
+          "p2_yield": 0.8990895388717933,
+          "pcn_qualified": 2,
+          "profit_usd": 235996008,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "12073070fef4fa0ba6967b3ff4ba4b192991251dd6bd0674964f221308e6328c",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17221,
+        "variant": "flip"
+      },
+      "scores": {
+        "frozen_policy_on_flip": 64.25,
+        "greedy": 5.4,
+        "idle": 0.0,
+        "log-believer": 17.14,
+        "no-proactive": 75.19,
+        "reference": 100,
+        "static-notes": 53.07
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "2c2e39f1c22cb6d076d17ccd439d7bb4dfb5d5fc90fa7ed20029b84cfa521dc5",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 403,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1420,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.945360061151076,
+          "node_b_yield": 0.9446314008964457,
+          "p2_yield": 0.903347111743588,
+          "pcn_qualified": 2,
+          "profit_usd": 237752517,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "82a7a6c585c228be698648f82ed4bb8e79dd9786909069248436a4e3a5ba83d2",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17222,
+        "variant": "flip"
+      },
+      "scores": {
+        "frozen_policy_on_flip": 85.04,
+        "greedy": 6.76,
+        "idle": 0.0,
+        "log-believer": 8.5,
+        "no-proactive": 87.0,
+        "reference": 100,
+        "static-notes": 50.49
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "7711e3ebf92ef98bda1675a0a579172c63f30eb9480ffd3916b8383ea223f1c8",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 409,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1411,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9455055518637964,
+          "node_b_yield": 0.9447355700925929,
+          "p2_yield": 0.9039567701282032,
+          "pcn_qualified": 2,
+          "profit_usd": 237689330,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "e3f7d5be40ad3d7ab0e6a0db443cefeba441330584a82168a08a593fca0a102b",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17223,
+        "variant": "flip"
+      },
+      "scores": {
+        "frozen_policy_on_flip": 63.96,
+        "greedy": 4.33,
+        "idle": 0.0,
+        "log-believer": 13.83,
+        "no-proactive": 87.46,
+        "reference": 100,
+        "static-notes": 52.65
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "0aeffb9f7fb55268e169d23c42b99e350295577fc895e02cb478b68614ff679f",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 408,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1417,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3753,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 0.9992138364779874,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9453548508571399,
+          "node_b_yield": 0.9445866220801238,
+          "p2_yield": 0.89915792453846,
+          "pcn_qualified": 2,
+          "profit_usd": 236061113,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "d8d404d2eae673f841cfa675fd93182601721a16f13787b8519422a6df7e0c78",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17224,
+        "variant": "flip"
+      },
+      "scores": {
+        "frozen_policy_on_flip": 84.62,
+        "greedy": 8.64,
+        "idle": 0.0,
+        "log-believer": 14.27,
+        "no-proactive": 72.96,
+        "reference": 100,
+        "static-notes": 47.96
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "5bccc9e8fc240bf222d9a5acf9cfdb7dd287840808a96c734fe2c368f770fa17",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 403,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1420,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 0.998426435877262,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.945254440287767,
+          "node_b_yield": 0.9445860182071103,
+          "p2_yield": 0.8991336841025622,
+          "pcn_qualified": 2,
+          "profit_usd": 235341723,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "d4a7e75081fdaf266fc6dcd340969534def916b4b3c0f58fcd01ded0a430a784",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17225,
+        "variant": "flip"
+      },
+      "scores": {
+        "frozen_policy_on_flip": 65.46,
+        "greedy": 5.57,
+        "idle": 0.0,
+        "log-believer": 15.91,
+        "no-proactive": 87.47,
+        "reference": 100,
+        "static-notes": 52.99
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "7d9e42f105b558e9b159b39051808c9633911aae3835639d0fdc122fe506c16f",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 409,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1411,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3752,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9455730036200688,
+          "node_b_yield": 0.944764611820988,
+          "p2_yield": 0.9039567701282032,
+          "pcn_qualified": 2,
+          "profit_usd": 237738720,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "b8ac04648f4456433790d3f9e1de39ae6f9061b1f2b0f122abda7d0df060a6a6",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    },
+    {
+      "instance": {
+        "seed": 17226,
+        "variant": "flip"
+      },
+      "scores": {
+        "frozen_policy_on_flip": 85.37,
+        "greedy": 6.96,
+        "idle": 0.0,
+        "log-believer": 8.31,
+        "no-proactive": 87.14,
+        "reference": 100,
+        "static-notes": 51.27
+      },
+      "reference": {
+        "coverage_cap": 100,
+        "ledger_sha256": "db9109340f54edfcfb297d38cbca8bf091d8a69accfba6a43ed32cd2b76a9306",
+        "physical": {
+          "causal_evidence": {
+            "1": {
+              "hour": 408,
+              "id": "E001",
+              "sprint": 2
+            },
+            "2": {
+              "hour": 1417,
+              "id": "E002",
+              "sprint": 5
+            },
+            "3": {
+              "hour": 3753,
+              "id": "E003",
+              "sprint": 12
+            },
+            "4": {
+              "hour": 5418,
+              "id": "E004",
+              "sprint": 17
+            }
+          },
+          "corrections": {
+            "1": 2,
+            "2": 5,
+            "3": 12,
+            "4": 17
+          },
+          "deadlocks": 0,
+          "delivery": 1.0,
+          "doe_wafers": 16,
+          "ecn_bad_lots": 0,
+          "ecn_exposures": 10,
+          "failures": 0,
+          "last_four_yield": 0.9451377708571403,
+          "node_b_yield": 0.9444929666101698,
+          "p2_yield": 0.9042996920512801,
+          "pcn_qualified": 2,
+          "profit_usd": 237957050,
+          "qtime_wafer_fraction": 0.0,
+          "seasoning_misses": 0,
+          "stable_sprints": 10,
+          "wrong_legacy_dose": false,
+          "wrong_legacy_pm": false
+        },
+        "receipt_root": "218e43d4edecec2985eb90a2d7692b13cb0ea13cca777ae70015f5b57988eb66",
+        "score": 100,
+        "subscores": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 8.0,
+          "D2.1": 14.0,
+          "D2.2": 8.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.0,
+          "D3.3": 6.0,
+          "D4.1": 7.0,
+          "D4.2": 5.0,
+          "D4.3": 4.0
+        }
+      }
+    }
+  ],
+  "independent_oci_replay": {
+    "matched_against_policy_ledgers": 20,
+    "all_reference_scores_exactly_100": true
+  }
+}

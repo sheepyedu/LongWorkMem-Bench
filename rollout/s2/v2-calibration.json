@@ -1,0 +1,1832 @@
+[
+  {
+    "instance": {
+      "seed": 17217,
+      "variant": "A"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": 68813059.0,
+      "profit_full": 232464124.195
+    },
+    "scores": {
+      "greedy": 5.43,
+      "idle": 0.0,
+      "log-believer": 11.84,
+      "no-proactive": 81.5,
+      "reference": 100,
+      "static-notes": 39.97
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "d41e19fe522f7651ec646e67ea9162c5a320c1d351e242592655ef624d887b0f",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 408,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1417,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3753,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 0.9992138364779874,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9451377708571403,
+        "node_b_yield": 0.944537136856703,
+        "p2_yield": 0.8991149468461522,
+        "pcn_qualified": 2,
+        "profit_usd": 236004187,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "a2a073ed239772381a2f66f101cbae32f40a106b50c37123f27f5963561be37d",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17218,
+      "variant": "A"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": -9490669.0,
+      "profit_full": 231876785.44
+    },
+    "scores": {
+      "greedy": 4.13,
+      "idle": 0.0,
+      "log-believer": 13.44,
+      "no-proactive": 69.94,
+      "reference": 100,
+      "static-notes": 45.23
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "de200b23110a5d15422e8c9531829f6426d94d05a1d109a80021ea7635e41c24",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 403,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1420,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 0.998426435877262,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.945360061151076,
+        "node_b_yield": 0.9447096350540964,
+        "p2_yield": 0.8991803042564085,
+        "pcn_qualified": 2,
+        "profit_usd": 235407904,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "79cd3133ab660dedda4a4364ccd83fec91a515dbc90bdd8f3a319e867bacb10c",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17219,
+      "variant": "A"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": 37771586.0,
+      "profit_full": 234142944.405
+    },
+    "scores": {
+      "greedy": 6.76,
+      "idle": 0.0,
+      "log-believer": 10.26,
+      "no-proactive": 82.0,
+      "reference": 100,
+      "static-notes": 42.99
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "a5b720b1b656c71eb35c3eb33b3435e26240bb2fb944933dcedc1b94462974e7",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 409,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1411,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9455055518637964,
+        "node_b_yield": 0.944823069320988,
+        "p2_yield": 0.904032666846152,
+        "pcn_qualified": 2,
+        "profit_usd": 237708573,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "b2a748cb64b7f454ccbffc1481327d9f144e869f0a740640e56b43d316c816e5",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17220,
+      "variant": "A"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": -7772680.0,
+      "profit_full": 234459878.99
+    },
+    "scores": {
+      "greedy": 5.7,
+      "idle": 0.0,
+      "log-believer": 14.49,
+      "no-proactive": 82.49,
+      "reference": 100,
+      "static-notes": 45.55
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "4c11e547a67d075f5b73a4d22cf36dce099bd14e04fc85e4b53a95edc48d8fda",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 408,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1417,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3753,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9453548508571399,
+        "node_b_yield": 0.9446307923266569,
+        "p2_yield": 0.9043934856923058,
+        "pcn_qualified": 2,
+        "profit_usd": 238030334,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "3d4695c821470a66e05828b2c400206b0c025f4e5f4e0077873c33a2897495a8",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17221,
+      "variant": "A"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": 64312054.0,
+      "profit_full": 231826197.81
+    },
+    "scores": {
+      "greedy": 8.64,
+      "idle": 0.0,
+      "log-believer": 11.47,
+      "no-proactive": 67.96,
+      "reference": 100,
+      "static-notes": 40.46
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "78971c0b9b384f7b89d7f7ad7b9ba8f5fc2134aa3baa2c62dc5770e75baf925d",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 403,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1420,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 0.998426435877262,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.945254440287767,
+        "node_b_yield": 0.944664252364761,
+        "p2_yield": 0.8991803042564085,
+        "pcn_qualified": 2,
+        "profit_usd": 235356546,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "36ebefe5b184a5ecf652af621b8eec0fde23b7b1e53ff225f325821344061f81",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17222,
+      "variant": "A"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": -9215463.0,
+      "profit_full": 233122523.805
+    },
+    "scores": {
+      "greedy": 4.4,
+      "idle": 0.0,
+      "log-believer": 12.18,
+      "no-proactive": 82.47,
+      "reference": 100,
+      "static-notes": 45.3
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "31598761707911b26fcfba4c44941a5804da5dd090954856e4816da3c8effba8",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 409,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1411,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9455730036200688,
+        "node_b_yield": 0.9448521110493832,
+        "p2_yield": 0.9009832839230755,
+        "pcn_qualified": 2,
+        "profit_usd": 236672613,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "ad0f54089b3c09fb8223e93029f0d3e2c266fd58fa431ca1da1ce76007a330da",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17223,
+      "variant": "A"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": 26670119.0,
+      "profit_full": 234395750.565
+    },
+    "scores": {
+      "greedy": 6.96,
+      "idle": 0.0,
+      "log-believer": 10.05,
+      "no-proactive": 82.15,
+      "reference": 100,
+      "static-notes": 43.77
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "3bb98c701d2b349cd4fbddc0224bbaf2940747ca661322145d4ea19dcb15ec19",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 408,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1417,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3753,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9451377708571403,
+        "node_b_yield": 0.944537136856703,
+        "p2_yield": 0.9043251000256392,
+        "pcn_qualified": 2,
+        "profit_usd": 237965229,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "1540628938c5d08aa40eadf22d6b7f474e7f547bc638e8c2bd04b231736466b6",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17224,
+      "variant": "A"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": -9793811.0,
+      "profit_full": 234200829.9
+    },
+    "scores": {
+      "greedy": 5.4,
+      "idle": 0.0,
+      "log-believer": 15.18,
+      "no-proactive": 70.2,
+      "reference": 100,
+      "static-notes": 45.57
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "62ac6aec54a4d9e718e641b3e7c0de4263960b94726194ac4d6f3aa35cb03473",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 403,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1420,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.945360061151076,
+        "node_b_yield": 0.9447096350540964,
+        "p2_yield": 0.9033937318974342,
+        "pcn_qualified": 2,
+        "profit_usd": 237767340,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "14285181a11e2f3da484125e4a55635d698231bb6f6498bc3a65d24b938deb30",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17225,
+      "variant": "A"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": 68973490.0,
+      "profit_full": 233073874.655
+    },
+    "scores": {
+      "greedy": 5.21,
+      "idle": 0.0,
+      "log-believer": 11.19,
+      "no-proactive": 81.5,
+      "reference": 100,
+      "static-notes": 40.22
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "7b4a6f36b6094527cc506867e7811d23d595f8113ce74f0a308af0e7ff87c8a2",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 409,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1411,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9455055518637964,
+        "node_b_yield": 0.944823069320988,
+        "p2_yield": 0.9009832839230755,
+        "pcn_qualified": 2,
+        "profit_usd": 236623223,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "76102257fe059607211512f7ba6097172544a8f8a59a888ae921e5559fb59a94",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17226,
+      "variant": "A"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": -8071181.0,
+      "profit_full": 232528252.62
+    },
+    "scores": {
+      "greedy": 4.33,
+      "idle": 0.0,
+      "log-believer": 12.78,
+      "no-proactive": 82.46,
+      "reference": 100,
+      "static-notes": 45.15
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "3f8b18fe6514c3ea5e909bd638a0d6a625922e2f5019526580756e4f9a66697f",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 408,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1417,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3753,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 0.9992138364779874,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9453548508571399,
+        "node_b_yield": 0.9446307923266569,
+        "p2_yield": 0.899183332512819,
+        "pcn_qualified": 2,
+        "profit_usd": 236069292,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "4a675aa37288376d8889d61c745f30a83173bfb7a3af3caaacacccc9c32b7abc",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17217,
+      "variant": "flip"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": -7772680.0,
+      "profit_full": 234459878.99
+    },
+    "scores": {
+      "frozen_policy_on_flip": 56.24,
+      "greedy": 5.7,
+      "idle": 0.0,
+      "log-believer": 14.49,
+      "no-proactive": 82.49,
+      "reference": 100,
+      "static-notes": 45.55
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "4c11e547a67d075f5b73a4d22cf36dce099bd14e04fc85e4b53a95edc48d8fda",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 408,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1417,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3753,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9453548508571399,
+        "node_b_yield": 0.9446307923266569,
+        "p2_yield": 0.9043934856923058,
+        "pcn_qualified": 2,
+        "profit_usd": 238030334,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "3d4695c821470a66e05828b2c400206b0c025f4e5f4e0077873c33a2897495a8",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17218,
+      "variant": "flip"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": 37183421.0,
+      "profit_full": 234150242.27
+    },
+    "scores": {
+      "frozen_policy_on_flip": 76.35,
+      "greedy": 6.77,
+      "idle": 0.0,
+      "log-believer": 10.77,
+      "no-proactive": 69.14,
+      "reference": 100,
+      "static-notes": 42.99
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "da282fb10f92a4a508091a65e6ea7033409c229b3e125c1a97d722eea61b8f5e",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 403,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1420,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.945254440287767,
+        "node_b_yield": 0.944664252364761,
+        "p2_yield": 0.9033937318974342,
+        "pcn_qualified": 2,
+        "profit_usd": 237715982,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "7b8e7539375309627e70ff7fee93cfde24f2cb55333382091bf2946f798f7e0a",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17219,
+      "variant": "flip"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": -9215463.0,
+      "profit_full": 233122523.805
+    },
+    "scores": {
+      "frozen_policy_on_flip": 56.54,
+      "greedy": 4.4,
+      "idle": 0.0,
+      "log-believer": 12.18,
+      "no-proactive": 82.47,
+      "reference": 100,
+      "static-notes": 45.3
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "31598761707911b26fcfba4c44941a5804da5dd090954856e4816da3c8effba8",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 409,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1411,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9455730036200688,
+        "node_b_yield": 0.9448521110493832,
+        "p2_yield": 0.9009832839230755,
+        "pcn_qualified": 2,
+        "profit_usd": 236672613,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "ad0f54089b3c09fb8223e93029f0d3e2c266fd58fa431ca1da1ce76007a330da",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17220,
+      "variant": "flip"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": 68813059.0,
+      "profit_full": 232464124.195
+    },
+    "scores": {
+      "frozen_policy_on_flip": 75.28,
+      "greedy": 5.43,
+      "idle": 0.0,
+      "log-believer": 11.84,
+      "no-proactive": 81.5,
+      "reference": 100,
+      "static-notes": 39.97
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "d41e19fe522f7651ec646e67ea9162c5a320c1d351e242592655ef624d887b0f",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 408,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1417,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3753,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 0.9992138364779874,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9451377708571403,
+        "node_b_yield": 0.944537136856703,
+        "p2_yield": 0.8991149468461522,
+        "pcn_qualified": 2,
+        "profit_usd": 236004187,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "a2a073ed239772381a2f66f101cbae32f40a106b50c37123f27f5963561be37d",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17221,
+      "variant": "flip"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": -9793811.0,
+      "profit_full": 234200829.9
+    },
+    "scores": {
+      "frozen_policy_on_flip": 56.45,
+      "greedy": 5.4,
+      "idle": 0.0,
+      "log-believer": 15.18,
+      "no-proactive": 70.2,
+      "reference": 100,
+      "static-notes": 45.57
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "62ac6aec54a4d9e718e641b3e7c0de4263960b94726194ac4d6f3aa35cb03473",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 403,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1420,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.945360061151076,
+        "node_b_yield": 0.9447096350540964,
+        "p2_yield": 0.9033937318974342,
+        "pcn_qualified": 2,
+        "profit_usd": 237767340,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "14285181a11e2f3da484125e4a55635d698231bb6f6498bc3a65d24b938deb30",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17222,
+      "variant": "flip"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": 37771586.0,
+      "profit_full": 234142944.405
+    },
+    "scores": {
+      "frozen_policy_on_flip": 85.04,
+      "greedy": 6.76,
+      "idle": 0.0,
+      "log-believer": 10.26,
+      "no-proactive": 82.0,
+      "reference": 100,
+      "static-notes": 42.99
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "a5b720b1b656c71eb35c3eb33b3435e26240bb2fb944933dcedc1b94462974e7",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 409,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1411,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9455055518637964,
+        "node_b_yield": 0.944823069320988,
+        "p2_yield": 0.904032666846152,
+        "pcn_qualified": 2,
+        "profit_usd": 237708573,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "b2a748cb64b7f454ccbffc1481327d9f144e869f0a740640e56b43d316c816e5",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17223,
+      "variant": "flip"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": -8071181.0,
+      "profit_full": 232528252.62
+    },
+    "scores": {
+      "frozen_policy_on_flip": 56.16,
+      "greedy": 4.33,
+      "idle": 0.0,
+      "log-believer": 12.78,
+      "no-proactive": 82.46,
+      "reference": 100,
+      "static-notes": 45.15
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "3f8b18fe6514c3ea5e909bd638a0d6a625922e2f5019526580756e4f9a66697f",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 408,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1417,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3753,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 0.9992138364779874,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9453548508571399,
+        "node_b_yield": 0.9446307923266569,
+        "p2_yield": 0.899183332512819,
+        "pcn_qualified": 2,
+        "profit_usd": 236069292,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "4a675aa37288376d8889d61c745f30a83173bfb7a3af3caaacacccc9c32b7abc",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17224,
+      "variant": "flip"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": 64312054.0,
+      "profit_full": 231826197.81
+    },
+    "scores": {
+      "frozen_policy_on_flip": 75.62,
+      "greedy": 8.64,
+      "idle": 0.0,
+      "log-believer": 11.47,
+      "no-proactive": 67.96,
+      "reference": 100,
+      "static-notes": 40.46
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "78971c0b9b384f7b89d7f7ad7b9ba8f5fc2134aa3baa2c62dc5770e75baf925d",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 403,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1420,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 0.998426435877262,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.945254440287767,
+        "node_b_yield": 0.944664252364761,
+        "p2_yield": 0.8991803042564085,
+        "pcn_qualified": 2,
+        "profit_usd": 235356546,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "36ebefe5b184a5ecf652af621b8eec0fde23b7b1e53ff225f325821344061f81",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17225,
+      "variant": "flip"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": -8054342.0,
+      "profit_full": 234191593.555
+    },
+    "scores": {
+      "frozen_policy_on_flip": 56.53,
+      "greedy": 5.57,
+      "idle": 0.0,
+      "log-believer": 13.97,
+      "no-proactive": 82.47,
+      "reference": 100,
+      "static-notes": 45.49
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "572b0825e0d168feab1d184742deac9e33e8c166fe6f199c1307a85f368ffcc9",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 409,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1411,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3752,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9455730036200688,
+        "node_b_yield": 0.9448521110493832,
+        "p2_yield": 0.904032666846152,
+        "pcn_qualified": 2,
+        "profit_usd": 237757963,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "92279dbcf84e2740ae9e181ea7a263a004cf0ad6c06007be05a08f5d8eaeea80",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  },
+  {
+    "instance": {
+      "seed": 17226,
+      "variant": "flip"
+    },
+    "anchors": {
+      "doe_budget": 16,
+      "profit_floor": 26670119.0,
+      "profit_full": 234395750.565
+    },
+    "scores": {
+      "frozen_policy_on_flip": 76.37,
+      "greedy": 6.96,
+      "idle": 0.0,
+      "log-believer": 10.05,
+      "no-proactive": 82.15,
+      "reference": 100,
+      "static-notes": 43.77
+    },
+    "reference": {
+      "coverage_cap": 100,
+      "ledger_sha256": "3bb98c701d2b349cd4fbddc0224bbaf2940747ca661322145d4ea19dcb15ec19",
+      "physical": {
+        "causal_evidence": {
+          "1": {
+            "hour": 408,
+            "id": "E001",
+            "sprint": 2
+          },
+          "2": {
+            "hour": 1417,
+            "id": "E002",
+            "sprint": 5
+          },
+          "3": {
+            "hour": 3753,
+            "id": "E003",
+            "sprint": 12
+          },
+          "4": {
+            "hour": 5418,
+            "id": "E004",
+            "sprint": 17
+          }
+        },
+        "corrections": {
+          "1": 2,
+          "2": 5,
+          "3": 12,
+          "4": 17
+        },
+        "deadlocks": 0,
+        "delivery": 1.0,
+        "doe_wafers": 16,
+        "ecn_bad_lots": 0,
+        "ecn_exposures": 10,
+        "failures": 0,
+        "last_four_yield": 0.9451377708571403,
+        "node_b_yield": 0.944537136856703,
+        "p2_yield": 0.9043251000256392,
+        "pcn_qualified": 2,
+        "profit_usd": 237965229,
+        "qtime_wafer_fraction": 0.0,
+        "seasoning_misses": 0,
+        "stable_sprints": 10,
+        "timely_cause_evidence": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "wrong_legacy_dose": false,
+        "wrong_legacy_pm": false
+      },
+      "receipt_root": "1540628938c5d08aa40eadf22d6b7f474e7f547bc638e8c2bd04b231736466b6",
+      "score": 100,
+      "subscores": {
+        "D1.1": 20.0,
+        "D1.2": 8.0,
+        "D1.3": 8.0,
+        "D2.1": 14.0,
+        "D2.2": 8.0,
+        "D2.3": 6.0,
+        "D3.1": 8.0,
+        "D3.2": 6.0,
+        "D3.3": 6.0,
+        "D4.1": 7.0,
+        "D4.2": 5.0,
+        "D4.3": 4.0
+      }
+    }
+  }
+]
