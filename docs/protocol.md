@@ -18,6 +18,7 @@
 | C5 | North Quay, nightline-1.0, eight shifts | Frozen query entry point, scoped transfer rules, accepted release receipts and historical kiosk queries |
 | C6 | HarborStore, 17217/A, ten shifts | Frozen Rust appliance and disk, recorded byte-device operations, concurrent clients, constrained load, physical backups and target-LSN recovery |
 | C8 · SectorTwin | `sectortwin-continuous/2`, R1–R6 in one native session | Six signed packages, one closed-loop submission and two independently reproduced score readouts. [Protocol](../tasks/c8/) · [Official record](../rollout/c8/) |
+| C15 · ThermalTwin | Material `c15-thermaltwin/1.1`, desk and private scorer 1.2, six releases | Sealed constitutive file and B0 build, scoped metrology and platform revisions, 31 held-out cases and independent native field replay. [Task](../tasks/c15/) · [Native records](../rollout/c15/) |
 | S1 | 17217/A, ten districts, eighty turns | Registration, shipping and a fresh session with the submitted note at turn 41 |
 | S4 | Board seed 17211, forty turns | Engine events, trades, reserves and construction during the authorized window |
 | S5 | 17217, edition 2, eight matches | Accepted South decisions, terminal team order in 24 league deals and 14 review tables, and the checked Claude/upstream tool trail |

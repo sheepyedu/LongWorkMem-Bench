@@ -27,6 +27,7 @@
 | [C11 · OrbitCraft](c11/orbitcraft/) | Two continuous five-attendance campaigns. Final edition 2.2 scores are 22.555860 for Terra / Codex and 3.313514 for DeepSeek Flash / Claude Code. The latter used a mid-campaign time budget. Includes both working transcripts and audits. |
 | [C12](c12/) | SymCore-to-C · [Final scoring audit](c12/final/README.md), three [native-client trajectories and sealed sources](c12/trajectories/README.md). |
 | [C13](c13/) | SQLGlot-to-C · English five-release native Codex / Terra campaigns, per-request evidence, offline anchors and independent clean replays. |
+| [C15](c15/) | ThermalTwin · Three six-release native trials. Final scores are 78.88 for continuous Terra, 85.27 for continuous DeepSeek Flash and 81.99 for reset Terra. [Scores, native trajectories and provider exchanges](c15/README.md) |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |
 | [S5](s5/) | DeepSeek 4.1 Flash (Claude Code) 39.5/100 · Qwen 3.8 Flash (Claude Code) 42/100 · GPT-6.1 Terra (Codex) 46⅔/100 · 38 terminals replayed per season |

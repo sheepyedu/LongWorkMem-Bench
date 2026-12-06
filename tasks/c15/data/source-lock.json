@@ -1,0 +1,882 @@
+{
+  "datasets": {
+    "aging": {
+      "archive_md5": "99083707bc7a24e72d9865abac19ce50",
+      "authors": "Naomi Kirkaldy and colleagues, Imperial College London",
+      "doi": "10.5281/zenodo.10637534",
+      "license": "CC BY 4.0",
+      "title": "LG M50T battery degradation dataset",
+      "url": "https://zenodo.org/records/10637534"
+    },
+    "basecooled": {
+      "archive_md5": "6c447759755ea0d184050c49e4a2687a",
+      "doi": "10.5281/zenodo.6421061",
+      "license": "CC BY 4.0",
+      "title": "Data for a study of the effects of battery cell cooling modalities",
+      "url": "https://zenodo.org/records/6421061"
+    },
+    "glycol": {
+      "authors": "Dow Chemical Company",
+      "tables": [
+        11,
+        15,
+        19,
+        23
+      ],
+      "title": "Engineering and Operating Guide for DOWTHERM SR-1",
+      "url": "https://www.magnumsolvent.com/productdata/Product%20Literature/Heat%20Transfer%20Fluids/Engineering%20%26%20Operating%20Guide%20-%20DOWTHERM%20SR-1.pdf"
+    },
+    "hg2": {
+      "authors": "Phillip Kollmeyer, Carlos Vidal, Mina Naguib and Michael Skells",
+      "doi": "10.17632/cp3473x7xv.3",
+      "license": "CC BY 4.0",
+      "title": "LG 18650HG2 Li-ion Battery Data",
+      "url": "https://data.mendeley.com/datasets/cp3473x7xv/3"
+    },
+    "warwick": {
+      "archive_sha256": "973ccb4fc2ba171f57d71090c8b9de942fba9274cb88abb8115786e4601c0844",
+      "authors": "Begum Gulsoy and James Marco, University of Warwick",
+      "doi": "10.17632/bf6fksxpp2.2",
+      "license": "CC BY 4.0",
+      "title": "Raw and processed data from LG Chem INR21700-M50 cells",
+      "url": "https://data.mendeley.com/datasets/bf6fksxpp2/2"
+    }
+  },
+  "files": {
+    "aging/a-chronology.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "a932a97918f3c415eda027e61bdc2aba4a5fd0766fc51d003be7746b17f5e4af",
+      "source_member": "aging_Expt 4 - cell A (10degC) - Processed Data.csv",
+      "source_sha256": "4c63ebed483826a792408123cc695b00f98ccc8cf3ae5c2f78e7bdd1cf905634"
+    },
+    "aging/a-rpt1-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "cd626b8c0cb2be4783224f1938b840db313bde531f44eaf2aa1c6ee635b9a03a",
+      "source_member": "aging_Expt 4 - cell A - RPT1 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "c304924bd6af32ad871506567a675066c8ce312410eb3d67fdb2ac4289972084"
+    },
+    "aging/a-rpt1-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "7cc61463f2a4cd5ab180700ee8276c6eb7f3d993a2e5ec8894d12447f781af82",
+      "source_member": "aging_Expt 4 - cell A - RPT1 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "77489064b548e4ef3872534ee880d429f7a2f49700c976aeb745c1293a2618c2"
+    },
+    "aging/a-rpt9-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "76d2c23dc37d4d2ce7e62789858a3983ebe8905a90fa772f1815d641ef61eb56",
+      "source_member": "aging_Expt 4 - cell A - RPT9 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "19fd1f697fabeeb8270b71b3aafb8a58a2b23a11b1996b51cfdf44d4eb46e143"
+    },
+    "aging/a-rpt9-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "c058f863fff7d800a9a779f0d4a58c2fbbd1422a5f5f3e830a5e62e248527052",
+      "source_member": "aging_Expt 4 - cell A - RPT9 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "8b72577d1b94e3dbdf9d8d68f5f842de336e7f5e0ded1242989eca56c3c5678f"
+    },
+    "aging/b-chronology.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "0ce5987810c088ca25e14e61e54d5e862ddb474173bddeb31e211d413f4c39cf",
+      "source_member": "aging_Expt 4 - cell B (10degC) - Processed Data.csv",
+      "source_sha256": "de79f7625dc892ecf8e090e201c454d35268b2a1b59239986d67ad6407a29503"
+    },
+    "aging/b-rpt1-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "5d40a3776ccb9604c40541eef23605626449b248223de1e9703ffd766a177bbb",
+      "source_member": "aging_Expt 4 - cell B - RPT1 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "8665694c60a98ea8159aacae245ad3713aa14008804e231b445d2f7deade0628"
+    },
+    "aging/b-rpt1-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "6d6971c201e4bca27275f53aa6b3c1dcf239958b3eef89b3a2c08990fbfd2ebb",
+      "source_member": "aging_Expt 4 - cell B - RPT1 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "c7131247a08283a09d4b64588ebaa1a78b5732edae195558b4e6dbd3c783139f"
+    },
+    "aging/b-rpt9-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "51e24c908bbef670c17a0b5dbd1e16648c8c1a35a714840921c27e66ea6314be",
+      "source_member": "aging_Expt 4 - cell B - RPT9 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "986b52a70f8082f4c6597110e92353bc2e35890d695900bae6b03f89adee80d8"
+    },
+    "aging/b-rpt9-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "fa9f9f096f729e42a4c2c2aab3b28f1456d1c3698cbea45fb6c8db1328593e94",
+      "source_member": "aging_Expt 4 - cell B - RPT9 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "4e838efdb2148fb4e6875ca6fd736ff29416005131b63b6435b9b6abd8507f82"
+    },
+    "aging/c-chronology.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "1b447ebecc1271622f9fbeb0c80b68753b56a6014af44c2b7503cc0d1a3eb807",
+      "source_member": "aging_Expt 4 - cell C (10degC) - Processed Data.csv",
+      "source_sha256": "dbb7f2a5422d4e46e8536b1ee77726df9ffcfa5ce4ef9f3135fff8fc5067fca1"
+    },
+    "aging/c-rpt1-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "d7a3a8d8b43eaf3afdba80cba30e37d4cffc5ff370e834138b13b6096127aac0",
+      "source_member": "aging_Expt 4 - cell C - RPT1 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "e09158e35e81f2a01c8f5c8baf10b5ceec153adf4aba96d47e5c1097ebfb88c1"
+    },
+    "aging/c-rpt1-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "c98e008e062a2864628c815386b2b65cf730a6f0768cec50e3f4d46b17b91aa2",
+      "source_member": "aging_Expt 4 - cell C - RPT1 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "9211b8413188c74af312bce7f833df183b55c54d377efdd11289ca260953625b"
+    },
+    "aging/c-rpt9-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "20dbd5ad0b0430d428f59a3967f00f0506bc6ebd129009fbb979f4ae16403b2b",
+      "source_member": "aging_Expt 4 - cell C - RPT9 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "3175b9754957d9d3ca04e2ba36bec090c3941844776712d5d2155961f531fc5f"
+    },
+    "aging/c-rpt9-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "afbd8e67f8c2ab9b370ceb35164e7ba5bcdcdc33a7b34b8258a271cf34e024e6",
+      "source_member": "aging_Expt 4 - cell C - RPT9 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "5c2bdb815d8e608f428e44ec6f8edaed4379a0e7bcb539243f132e9c686223ad"
+    },
+    "aging/d-chronology.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "45b846232c2e26aff31b9bcc6826d65ba5eeaf4d07e64e5a19b3b3ab689a4299",
+      "source_member": "aging_Expt 4 - cell D (25degC) - Processed Data.csv",
+      "source_sha256": "6795bb53f8e3ba956229e1e29a6bb38c2b48e8e550241c9e54eb53e3b9fdc962"
+    },
+    "aging/d-rpt1-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "9e9c8ca83551234ffb4f8d6feda90634c24499b9fe4cfc4b41945b4cdead1243",
+      "source_member": "aging_Expt 4 - cell D - RPT1 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "79b34dfdcf96bdb205601df351ce9c987ebd0a05be3938617c79fb6a0bb49549"
+    },
+    "aging/d-rpt1-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "b497244c0d05c52964456c046eccab5f5503c0cafa065ead0857cac4295a0d2e",
+      "source_member": "aging_Expt 4 - cell D - RPT1 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "01aa6a60ecc9677583bad56b254f2c1d490e26f8a2ef7d81481fd4eb828fa3c7"
+    },
+    "aging/d-rpt9-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "e8fcd5b160416f0a647f42ca715f1b4bb06991ee75745792761227a479897369",
+      "source_member": "aging_Expt 4 - cell D - RPT9 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "142d40274aeb5258cbb23af12708669456259df9893207b976127a70e9bd7830"
+    },
+    "aging/d-rpt9-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "66d63cd9af8de4df79cf5de907150b5b8376458139096a41a15f4ddf15fa16f0",
+      "source_member": "aging_Expt 4 - cell D - RPT9 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "bc7642ca62b197124255f2aa47a3c63d0d0a3d42f62c231e95565f0850844431"
+    },
+    "aging/e-chronology.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "a583c05bd38482256f850256afdc1cb764538f8fb47599012a65d2ead7a1132a",
+      "source_member": "aging_Expt 4 - cell E (25degC) - Processed Data.csv",
+      "source_sha256": "86987dd68352db97ef90b826c6114284e8c5bd79a568e10b00c83984d16c2b27"
+    },
+    "aging/e-rpt1-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "02903d849fd6ab00dec9e625b9cbd3b0b0b2291da74ae4a0ebf80ecc091b7adc",
+      "source_member": "aging_Expt 4 - cell E - RPT1 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "5deb8f02b26b0c65a068653f48a026c3abe4f5eddd5eb7449f555903e9b6f2a8"
+    },
+    "aging/e-rpt1-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "2cea0fa7c6ca2de623ca0c04206fdb2270bf78cbffe81bc79687063fa75fdcbf",
+      "source_member": "aging_Expt 4 - cell E - RPT1 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "1b1d41b506691b83f12f0e1202ce2c803b3ab6f342710f470c3e78d0c47f835c"
+    },
+    "aging/e-rpt9-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "4c152c8aeb11b0b50e21eb3815a0643dbd2f45d2318687cb743548c1caaf69f9",
+      "source_member": "aging_Expt 4 - cell E - RPT9 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "28dc09ca78812e71b3cca78b5608272b6a0b79b6d6a6d9b36aa97951d263848d"
+    },
+    "aging/e-rpt9-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "ad8f0635c6aa5b91695d72a307e6fcac0ce0a8e5ad41dbc6ea9ea6ffb27293c6",
+      "source_member": "aging_Expt 4 - cell E - RPT9 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "40a92947f421884bba9edeff984f512994ec0244932a38857d606bbcb72be619"
+    },
+    "aging/f-chronology.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "8774278414586f4c98ad5862c087086800a68051438485ea95aaf4bf1e06b402",
+      "source_member": "aging_Expt 4 - cell F (40degC) - Processed Data.csv",
+      "source_sha256": "1dff15b525a05d1b2325fb4f22a08c1acb6d0b97d0c4fc3354e5a8757fd3f636"
+    },
+    "aging/f-rpt1-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "025308a0c84f5b1745893e50bf5c9f88e9c40924372a48637a049095652088bb",
+      "source_member": "aging_Expt 4 - cell F - RPT1 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "dcfe43581af4d622f09632075ec5e347dcde2c90b3106c9be43c188747b20816"
+    },
+    "aging/f-rpt1-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "7f8ee4077ea6d2cc6a9924c686f8537ba7ecb7e01e784faa31942de403cb42ef",
+      "source_member": "aging_Expt 4 - cell F - RPT1 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "c36b94631cf464462a7951e3b9f812df545be624a943ccc94ff4c16589783736"
+    },
+    "aging/f-rpt9-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "617f61ccf3ea074f01e8e680ce4933af7cee067cdb782f2e36e558c6b0af855f",
+      "source_member": "aging_Expt 4 - cell F - RPT9 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "36d506bfcebb18b674c2b767a0c0b01d966e535a98a7e51ba3a057b65e1a4bbb"
+    },
+    "aging/f-rpt9-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "6a1eeaab0be887fb8749c218def0a7304955d7417264f4c50661d2840d93941b",
+      "source_member": "aging_Expt 4 - cell F - RPT9 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "3b5061e0690ec67cd41cf020c175958f497e8daf427f88fce1db232097d73fa9"
+    },
+    "aging/g-chronology.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "79f04084936b8a6c118b2952aaab2faea5b6fd72e03e352940b4f4216e0f43cf",
+      "source_member": "aging_Expt 4 - cell G (40degC) - Processed Data.csv",
+      "source_sha256": "ae1c9926e2d5b89d44cf6c6d6007624ac178ed636ae5440973d2ddf202e53723"
+    },
+    "aging/g-rpt1-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "4b0a81f8dc7b17d4618a7b702cd1998f6c310a1731894fcfe51050c59b06e537",
+      "source_member": "aging_Expt 4 - cell G - RPT1 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "fc15d9901660d7fa0e51c926caf0a9febec343d6a115e85b5194ccac300fecf7"
+    },
+    "aging/g-rpt1-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "df8038793d65ddc91d6c23d91eb472e427bc6d38e27572d421ac4ffa7c88eced",
+      "source_member": "aging_Expt 4 - cell G - RPT1 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "ba998ebebf76d662e96427a06c968d0f82b60049a8394cdd562a362fd9c6bb75"
+    },
+    "aging/g-rpt9-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "9fc4c5175b0c3a5620eaf09f9875771560994c421d3d46720a1325dd45ddddfe",
+      "source_member": "aging_Expt 4 - cell G - RPT9 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "eaae2cbf6f27513a24e5873927a34dd66b43465a2d1d28f0e9773ef6d8231539"
+    },
+    "aging/g-rpt9-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "f42b5a455b936e8da8513f7f958bb15d7466f007dd6400107280e5c35309d80e",
+      "source_member": "aging_Expt 4 - cell G - RPT9 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "61b004192a44c71589b00ec9c106106ed8b659f477d82d397a54beda5f205099"
+    },
+    "aging/h-chronology.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "627cfbcf02c019d6df25d9f5b5fa7519365af9d4c382460a4ea0017bcc895984",
+      "source_member": "aging_Expt 4 - cell H (40degC) - Processed Data.csv",
+      "source_sha256": "c7dca871e6318c091384254e9d39ba234afcdd0657384f0bc70aa97306e7a7ba"
+    },
+    "aging/h-rpt1-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "2c313426b499c8c5fa4dab10c252bd9a27f64db795900018915629184aa979c0",
+      "source_member": "aging_Expt 4 - cell H - RPT1 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "c42616932a0481dbece616c4cb1ebb4384484b3647aad173ab160ab4c70bb487"
+    },
+    "aging/h-rpt1-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "42fbbbe1983c477c1e2359752aca9291f4d2474fec875e2e80b764f2e6a4049f",
+      "source_member": "aging_Expt 4 - cell H - RPT1 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "53a1e7695df78a2778cea70131030e69b11cd4012dd7129b8f4511e65465b04e"
+    },
+    "aging/h-rpt9-0p5c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "1bd3bf88cf698d5f99759d58d3f36bfbc009869ce760e3db394a7754685f7f49",
+      "source_member": "aging_Expt 4 - cell H - RPT9 - Hybrid CC-Pulse 0.5C discharge data.csv",
+      "source_sha256": "b6d7f47196cf4d1549109f2128ac7cf814c19bc0b545285a9d3f89abaf48d08c"
+    },
+    "aging/h-rpt9-1c.csv": {
+      "origin": "aging",
+      "processing": "Selected original rows and columns, mA converted to A",
+      "sha256": "891043856d45d484c20e8adf7c6ae2b1bf0ae9572eb0d32312afec192e3fa824",
+      "source_member": "aging_Expt 4 - cell H - RPT9 - Hybrid CC-Pulse 1C discharge data.csv",
+      "source_sha256": "2a43fa2f5f27bfae56bb9f666eddc39e05b201008e23ff6411db60c6dcca0cb9"
+    },
+    "basecooled/M50_25SOC_20deg_cell1_test102-selected.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "1127794492a45267cb0b5a900e783ab041ff4b0cb9730be41edfd1e485b5d4e4",
+      "source_member": "basecooled_M50_25SOC_20deg_cell1_test102.mat",
+      "source_sha256": "7dc5dab41cbe8d06847a9b8b1e5f617ae51e2c510f03473138dc9ad0f1e050d8"
+    },
+    "basecooled/M50_25SOC_20deg_cell1_test102-steady.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "cefc8780d2a6d4596a0cf72b0a84d2d899c8d1ccf246013b4aae60e4effca87b",
+      "source_member": "basecooled_M50_25SOC_20deg_cell1_test102.mat",
+      "source_sha256": "7dc5dab41cbe8d06847a9b8b1e5f617ae51e2c510f03473138dc9ad0f1e050d8"
+    },
+    "basecooled/M50_25SOC_20deg_cell2_test111-selected.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "09ce6eccf268c1718b4d3195ec3ccc95862e9c844d5f6faf29ed05af880fb80e",
+      "source_member": "basecooled_M50_25SOC_20deg_cell2_test111.mat",
+      "source_sha256": "60444cfd95078aa09ae77a84032333f5b92973035d72c1faaec3cf25c36cc18d"
+    },
+    "basecooled/M50_25SOC_20deg_cell2_test111-steady.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "da2630e37ae1a27bae315e3dc0d013dfc28d690f0d52fc1e0aef573dc93a1e0e",
+      "source_member": "basecooled_M50_25SOC_20deg_cell2_test111.mat",
+      "source_sha256": "60444cfd95078aa09ae77a84032333f5b92973035d72c1faaec3cf25c36cc18d"
+    },
+    "basecooled/M50_50SOC_10deg_cell1_test104-selected.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "06d7cb9dbd749af4f914e5cd7c325ea6deb5ed077268bb692fb42b22022cf601",
+      "source_member": "basecooled_M50_50SOC_10deg_cell1_test104.mat",
+      "source_sha256": "720c81fe9b2f2a1f103afb417f7d626c080b793e95b5c5f5634f665796fa74f5"
+    },
+    "basecooled/M50_50SOC_10deg_cell1_test104-steady.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "1275c5d21a2b05e76c901802f95d321595686b7fe420f63730cbb5ee7e852ba0",
+      "source_member": "basecooled_M50_50SOC_10deg_cell1_test104.mat",
+      "source_sha256": "720c81fe9b2f2a1f103afb417f7d626c080b793e95b5c5f5634f665796fa74f5"
+    },
+    "basecooled/M50_50SOC_10deg_cell2_test107-selected.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "0cd85853c33740a02ec1182f4110c1e263c369e8c6f48dd786fbd40e229fc7e7",
+      "source_member": "basecooled_M50_50SOC_10deg_cell2_test107.mat",
+      "source_sha256": "0570b7a4000459e375d11ac029a31b30a45b3fa8287b33e6f63d4f82647503ae"
+    },
+    "basecooled/M50_50SOC_10deg_cell2_test107-steady.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "865b6a2270143b904a17e0211e574a6c42c0efe411ef3ac2cedade6542789633",
+      "source_member": "basecooled_M50_50SOC_10deg_cell2_test107.mat",
+      "source_sha256": "0570b7a4000459e375d11ac029a31b30a45b3fa8287b33e6f63d4f82647503ae"
+    },
+    "basecooled/M50_50SOC_10deg_cell2_test108-selected.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "4362d267cfde1856844607acdd1440d968fbf1a18c17f31d8a28c30f242b7c76",
+      "source_member": "basecooled_M50_50SOC_10deg_cell2_test108.mat",
+      "source_sha256": "81b0fbe8de5bdb84f14f9d42da8048596c5bbf94d4899c85d4c0011d921ca1c2"
+    },
+    "basecooled/M50_50SOC_10deg_cell2_test108-steady.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "8bc202160385b254776a9aec75878809d040150be58d15940dcf0584df81c3b2",
+      "source_member": "basecooled_M50_50SOC_10deg_cell2_test108.mat",
+      "source_sha256": "81b0fbe8de5bdb84f14f9d42da8048596c5bbf94d4899c85d4c0011d921ca1c2"
+    },
+    "basecooled/M50_50SOC_20deg_cell1_test103-selected.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "46bade75d4bafa552ed281d9eccb109c78755e71af6e7b9eefe528a0267d46df",
+      "source_member": "basecooled_M50_50SOC_20deg_cell1_test103.mat",
+      "source_sha256": "209edeae79c5c6688bd7d450c99fafec5bf4665b4850d54aae73c4f93570a345"
+    },
+    "basecooled/M50_50SOC_20deg_cell1_test103-steady.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "21fe975de9249cc0e0937a7bfeb0ebc1ec95aa47f75c79e23143e3abaee1b7a3",
+      "source_member": "basecooled_M50_50SOC_20deg_cell1_test103.mat",
+      "source_sha256": "209edeae79c5c6688bd7d450c99fafec5bf4665b4850d54aae73c4f93570a345"
+    },
+    "basecooled/M50_50SOC_20deg_cell2_test106-selected.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "0856aeb68ab30c6850b5743b12a1cf17a8c25db676d84a8c9b6ea156b6032f05",
+      "source_member": "basecooled_M50_50SOC_20deg_cell2_test106.mat",
+      "source_sha256": "66328c28b9fa4482fbba3b6336e4e0e67f04cddfeffa2f2bd95cfec16136d6dd"
+    },
+    "basecooled/M50_50SOC_20deg_cell2_test106-steady.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "d1e2beae04a060f39e859234a9ff54d937583c8df2d9ecca0a56c19191e388aa",
+      "source_member": "basecooled_M50_50SOC_20deg_cell2_test106.mat",
+      "source_sha256": "66328c28b9fa4482fbba3b6336e4e0e67f04cddfeffa2f2bd95cfec16136d6dd"
+    },
+    "basecooled/M50_50SOC_30deg_cell1_test105-selected.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "b16e14a1e28101d6aac5c97b1eb1c175a35fafa197caad8e86d18939f07d5b21",
+      "source_member": "basecooled_M50_50SOC_30deg_cell1_test105.mat",
+      "source_sha256": "c84f1555c48257f7bf2bc3ad6a98ec6bf8364db03d4f1c73ea08ad21da7e4a6e"
+    },
+    "basecooled/M50_50SOC_30deg_cell1_test105-steady.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "3a7d8ed3ff1a0fc430e112a9dcc570927d19a93505f0f0a74c5ccdc582a52140",
+      "source_member": "basecooled_M50_50SOC_30deg_cell1_test105.mat",
+      "source_sha256": "c84f1555c48257f7bf2bc3ad6a98ec6bf8364db03d4f1c73ea08ad21da7e4a6e"
+    },
+    "basecooled/M50_50SOC_30deg_cell2_test109-selected.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "0dab54535686f09fc0812bc97f3f23f9d368a4ac2d53f287d667fa543a8480ee",
+      "source_member": "basecooled_M50_50SOC_30deg_cell2_test109.mat",
+      "source_sha256": "88f08a262f92d1b6e2e9e5178d4957e0c5ad8492a1f21a751ccb3cb0503fb51d"
+    },
+    "basecooled/M50_50SOC_30deg_cell2_test109-steady.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "66c2b97e9fd17c512880c10672e7fb0273d001f6804bc70f7a90738b1804b01b",
+      "source_member": "basecooled_M50_50SOC_30deg_cell2_test109.mat",
+      "source_sha256": "88f08a262f92d1b6e2e9e5178d4957e0c5ad8492a1f21a751ccb3cb0503fb51d"
+    },
+    "basecooled/M50_75SOC_20deg_cell1_test100-selected.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "0f9301239dc73faa035af9ebeb96acc482bfc8f7ee83cbb9f3caac35dc3c43dd",
+      "source_member": "basecooled_M50_75SOC_20deg_cell1_test100.mat",
+      "source_sha256": "f20ebee9e046cab842df94f614818ee8a9ea5ead49e1378b6289994d58662d6e"
+    },
+    "basecooled/M50_75SOC_20deg_cell1_test100-steady.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "4da95c50352fff7afc4188023e3d2f2441f6d7c3ed5d19745fb24e95faff322d",
+      "source_member": "basecooled_M50_75SOC_20deg_cell1_test100.mat",
+      "source_sha256": "f20ebee9e046cab842df94f614818ee8a9ea5ead49e1378b6289994d58662d6e"
+    },
+    "basecooled/M50_75SOC_20deg_cell2_test110-selected.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "8b8739b0a8851bb30e96ab7c0c13580873e2b611328c0b5b351dcc6eac710c60",
+      "source_member": "basecooled_M50_75SOC_20deg_cell2_test110.mat",
+      "source_sha256": "f88dd0efd800633e48aa327975f9d0772436603f1a605f985ddc7d0535814fae"
+    },
+    "basecooled/M50_75SOC_20deg_cell2_test110-steady.csv": {
+      "origin": "basecooled",
+      "processing": "Selected logger samples and original steady-state MATLAB fields",
+      "sha256": "ae5bf76ae220138b847bcff3ea9f4a0f078f65d7b56b0b5bf475da1e40d79d68",
+      "source_member": "basecooled_M50_75SOC_20deg_cell2_test110.mat",
+      "source_sha256": "f88dd0efd800633e48aa327975f9d0772436603f1a605f985ddc7d0535814fae"
+    },
+    "coolant_properties.csv": {
+      "origin": "glycol",
+      "processing": "Tables 11/15/19/23, 50% by volume, SI conversions",
+      "sha256": "11d97e588c591c2d275cbc741fce5d4a4a0829babb0cdac2c4a6cc74d58006f3",
+      "source_member": "thermal-property-pdf.raw",
+      "source_sha256": "1938f4c00ddb68f2a36600bba848ec47d3b93ebca79bc4aae375835c50a87649"
+    },
+    "measured/hg2--10-la92.csv": {
+      "chamber_C": -10,
+      "measurement_id": "596",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "ccaaf6ea3e97404393aa1520a8ee0e06a45565ee0b57a47d1f6b06cc6eb82723",
+      "source_member": "hg2_n10degC_596_LA92.csv",
+      "source_sha256": "5ccf3241e37a2f9299c8d11c39c9bc9ee5059955e654004b9beb7522923c812f"
+    },
+    "measured/hg2--10-udds.csv": {
+      "chamber_C": -10,
+      "measurement_id": "596",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "3abb13c42c29e9215395dd3ec8b58d8ae216c97f462b4f32f19890d612eec724",
+      "source_member": "hg2_n10degC_596_UDDS.csv",
+      "source_sha256": "7a89548ffa041eefef5579b1d15f017fb5346beda600b8520cc9cbfb712b990e"
+    },
+    "measured/hg2--10-us06.csv": {
+      "chamber_C": -10,
+      "measurement_id": "601",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "3e7dab6ac5a8cd7ba93f68f566dec1027d33a23fb9265d0c6905ef2ee9295913",
+      "source_member": "hg2_n10degC_601_US06.csv",
+      "source_sha256": "8299442584b7dc87f0bb6b5ec3d3b2475e501dca910168cc7f20ad402f6b4c62"
+    },
+    "measured/hg2-0-la92.csv": {
+      "chamber_C": 0,
+      "measurement_id": "589",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "ede39a3138f3ed906a24008222bb91d6c4b82d053d2830205a73429098dcfd98",
+      "source_member": "hg2_0degC_589_LA92.csv",
+      "source_sha256": "309250cb85704e8f528957d899eeedb3ba4b8e0a85d76a524bb975925cee9af1"
+    },
+    "measured/hg2-0-udds.csv": {
+      "chamber_C": 0,
+      "measurement_id": "589",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "2bde65ec72c996423061a257bfc202e488cc30f232957db95711e7d82c5058f1",
+      "source_member": "hg2_0degC_589_UDDS.csv",
+      "source_sha256": "7dfe6f7116ed8c553b1b5063019ff7e6febbbf1ce565ec8fa044f49cac2cbf5c"
+    },
+    "measured/hg2-0-us06.csv": {
+      "chamber_C": 0,
+      "measurement_id": "589",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "5f3308e061090e2586ab0d7f0ce2d49e35dcf601f1d5f1ee778ed601bf61139a",
+      "source_member": "hg2_0degC_589_US06.csv",
+      "source_sha256": "d3b52e7c538fdee4451158526e5b83eab92c9698b22f6d88f551d009207b08a9"
+    },
+    "measured/hg2-10-la92.csv": {
+      "chamber_C": 10,
+      "measurement_id": "582",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "88e21e1d02088ac4ee3bdfef3695f24c31cf1bffb4ae91cc10bceba84dac60d6",
+      "source_member": "hg2_10degC_582_LA92.csv",
+      "source_sha256": "2c9a0a6ebe14f4e9c6ad167c59c9f0119d25a3945927bac2ea3db20c676743f1"
+    },
+    "measured/hg2-10-udds.csv": {
+      "chamber_C": 10,
+      "measurement_id": "576",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "cc8ea2a33a55b6e0cd2cc7825c6ec826851f1c6af0a0714e860fcc496e268085",
+      "source_member": "hg2_10degC_576_UDDS.csv",
+      "source_sha256": "56fc99c76b1891bd01d946ff635ef3254dc50384819567c4a25a49fa6599f4dc"
+    },
+    "measured/hg2-10-us06.csv": {
+      "chamber_C": 10,
+      "measurement_id": "567",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "a46cb7c9973df7938052f9dcfb60f7923f2551d9067eda7b2718ec4e687992cb",
+      "source_member": "hg2_10degC_567_US06.csv",
+      "source_sha256": "5f7000176770e529d1dce909b74b83a8be32c86ae5c79fe95f00c3a2aebec940"
+    },
+    "measured/hg2-25-la92.csv": {
+      "chamber_C": 25,
+      "measurement_id": "551",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "ce95a6e0e6963a0518b59cbde610209d85ee8a0c3e530e994ed0c82396c11dd2",
+      "source_member": "hg2_25degC_551_LA92.csv",
+      "source_sha256": "baa7c87f649bdc247614b4b22ee590107e407e2bd45aedebb7ec3dd1022420e2"
+    },
+    "measured/hg2-25-udds.csv": {
+      "chamber_C": 25,
+      "measurement_id": "551",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "f24670a9bf1ed3b55b3e57a2db2c43b7a8d62afb5db346f8fe628a34eba196c9",
+      "source_member": "hg2_25degC_551_UDDS.csv",
+      "source_sha256": "1d6433fa388be9d411f8554bcfd3410e64ea605a2545ccf94ce362809b4b688c"
+    },
+    "measured/hg2-25-us06.csv": {
+      "chamber_C": 25,
+      "measurement_id": "551",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "9799411e11062fb4ac862d173a2045b100016443228fed2dce00ec82002d36bd",
+      "source_member": "hg2_25degC_551_US06.csv",
+      "source_sha256": "4e43498d29ee21da6d6dcd7ef47bbedcd2cd3ed92100a0e8094976dbd0fa2d96"
+    },
+    "measured/hg2-40-la92.csv": {
+      "chamber_C": 40,
+      "measurement_id": "556",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "effccf179cefdbaf94f941664a16689f3d772870f2726bf0b62c22266a6087c1",
+      "source_member": "hg2_40degC_556_LA92.csv",
+      "source_sha256": "2131a823e1db0af1fba0a8c4b67979ce9cbe76ba473a29fd00e434be20783ec4"
+    },
+    "measured/hg2-40-udds.csv": {
+      "chamber_C": 40,
+      "measurement_id": "556",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "8f0c0e03accf9fdf634511c0355864f181e01986ea1fb6b5fc638984a32c78fa",
+      "source_member": "hg2_40degC_556_UDDS.csv",
+      "source_sha256": "1193904f7a4e1197667449c5c3a50ef02c1768d9ae27284b2f2f947427d43c84"
+    },
+    "measured/hg2-40-us06.csv": {
+      "chamber_C": 40,
+      "measurement_id": "556",
+      "origin": "hg2",
+      "processing": "First original TABLE row per 1 s, discharge sign positive",
+      "sha256": "8423b9bb34c0ad539f8a7950db7063b81d5d8391c75809e09ecae8e4d2f4a9cc",
+      "source_member": "hg2_40degC_556_US06.csv",
+      "source_sha256": "c80068d34aacec1e79888aa0b1196914e4de032322156bcc26d69cfb2ea881ac"
+    },
+    "measured/warwick-vp010-cc-start.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 0,
+      "estimated_initial_soc": 0.05,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "5b340c9a5d6df589dfc777d8da6a4f47c5429aa0044517da53e3382898e3333a",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp010",
+      "window": "cc-start"
+    },
+    "measured/warwick-vp010-cc-warm.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 5100,
+      "estimated_initial_soc": 0.5062970680220004,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "d35cfa31667cf09b3914bd1dd9da68c63118d46e54a78f87fb299806d250c754",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp010",
+      "window": "cc-warm"
+    },
+    "measured/warwick-vp010-cv-end.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 10400,
+      "estimated_initial_soc": 0.9612780828320525,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "961c6654d2ac1980da1587a305c4b382df12b5c95f5e89f0d96ee283a210f01a",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp010",
+      "window": "cv-end"
+    },
+    "measured/warwick-vp010-drive-a.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 15255,
+      "estimated_initial_soc": 0.97,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "5e4182b8e8cfe30e96b47d75353d1c1822b75d7a8ddc98b535457e6d6abb55d6",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp010",
+      "window": "drive-a"
+    },
+    "measured/warwick-vp010-drive-b.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 15887,
+      "estimated_initial_soc": 0.9667084008576328,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "537fec3d3f901dccc34b6f52618343364851a24a0706f3b5352b4ac6b47c0f16",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp010",
+      "window": "drive-b"
+    },
+    "measured/warwick-vp010-drive-c.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 16687,
+      "estimated_initial_soc": 0.8641532187368781,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "1c6d22e9d1a146c558a09b3f721868d77be7eaf492543531f8f3004a606859ac",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp010",
+      "window": "drive-c"
+    },
+    "measured/warwick-vp010-recovery.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 17937,
+      "estimated_initial_soc": 0.6831106433470636,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "1996977302338b80a5f5a08a87164c0d4c06a2991cf1eee4305e994f4ba94758",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp010",
+      "window": "recovery"
+    },
+    "measured/warwick-vp011-cc-start.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 0,
+      "estimated_initial_soc": 0.05,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "749d20617ab95bde073b91522f6d8a19e310caf8e6d3dd01464fc7e1e4438968",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp011",
+      "window": "cc-start"
+    },
+    "measured/warwick-vp011-cc-warm.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 5100,
+      "estimated_initial_soc": 0.5108932186513329,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "3e13339df25aad3c37f5033cfbd9296d67f107bba8b7aeb57583855235248a5e",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp011",
+      "window": "cc-warm"
+    },
+    "measured/warwick-vp011-cv-end.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 10400,
+      "estimated_initial_soc": 0.9648243910672822,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "81d1f32f1727bf9e4ca49a0eee172b46c123eeaf1609593a44383c549921ff8b",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp011",
+      "window": "cv-end"
+    },
+    "measured/warwick-vp011-drive-a.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 15132,
+      "estimated_initial_soc": 0.97,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "978df0c2f8018d6703d568ab88d9d68f85eef3f4bdf70320790828dd9283ccee",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp011",
+      "window": "drive-a"
+    },
+    "measured/warwick-vp011-drive-b.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 15764,
+      "estimated_initial_soc": 0.9667366280169583,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "31096fe09215d9828fd0f1427ecb4569f4a553a21540767e3d954240dcec588c",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp011",
+      "window": "drive-b"
+    },
+    "measured/warwick-vp011-drive-c.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 16564,
+      "estimated_initial_soc": 0.8641272298953045,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "7a279617e04a9cb04f02314d08dd825cd501e7796f68166d6a616abb117faf11",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp011",
+      "window": "drive-c"
+    },
+    "measured/warwick-vp011-recovery.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 17814,
+      "estimated_initial_soc": 0.6830338963677145,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "84e3c904275ef1a4b332dcc4ffce8896cd1c097bd062b92023d1a30bc4c32e14",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp011",
+      "window": "recovery"
+    },
+    "measured/warwick-vp012-cc-start.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 0,
+      "estimated_initial_soc": 0.05,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "6af3c1ff38f7a0f63b0c1e05e278fae66ff010b0a12ed3e4072d80cc2379b5ab",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp012",
+      "window": "cc-start"
+    },
+    "measured/warwick-vp012-cc-warm.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 5100,
+      "estimated_initial_soc": 0.5007311300952731,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "7b4932951d93a0eb741ffa73dc581cb54e6018b1df11d1de0a90e633a6992579",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp012",
+      "window": "cc-warm"
+    },
+    "measured/warwick-vp012-cv-end.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 10400,
+      "estimated_initial_soc": 0.9589509588827079,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "e888587e55f611143d62f8b121ac6b330af0a2e45b0b1aa1558621f958815b32",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp012",
+      "window": "cv-end"
+    },
+    "measured/warwick-vp012-drive-a.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 15318,
+      "estimated_initial_soc": 0.97,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "ab2a21670f1d807758b98d2179c6a0f606cc867b1742ddcde531e9d73fd75a29",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp012",
+      "window": "drive-a"
+    },
+    "measured/warwick-vp012-drive-b.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 15950,
+      "estimated_initial_soc": 0.9667521142120392,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "31d80e1fa3beb6cd6c0d864a03d7fd553f2e9d6c8a7d92f48ed47799b055f531",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp012",
+      "window": "drive-b"
+    },
+    "measured/warwick-vp012-drive-c.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 16750,
+      "estimated_initial_soc": 0.8641521907515717,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "d9671b6bd59dfadbb958ea7adb76eff963141bffabee75d5af380f24466654f5",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp012",
+      "window": "drive-c"
+    },
+    "measured/warwick-vp012-recovery.csv": {
+      "chamber_C": 25.0,
+      "elapsed_start_s": 18000,
+      "estimated_initial_soc": 0.6830016498364018,
+      "origin": "warwick",
+      "processing": "Original 0.1 s thermocouple logger at 1 s cadence, linear electrical clock join, raw mA to discharge-positive A",
+      "sha256": "c0a42a287eac43f780368ffb420e5526a4d6dcff9a1e07bd65d7f64e4a5d3fb2",
+      "source_member": "LoadProfile_dataTable.mat",
+      "source_sha256": "b0b3b74d21a25e728bb8e78400bd6e88898d74148dcb5f65e693119500d81ff9",
+      "specimen": "vp012",
+      "window": "recovery"
+    },
+    "profiles/wltp-experiment4.csv": {
+      "origin": "aging",
+      "processing": "First WLTP loop from the publisher's applied current script, positive discharge",
+      "sha256": "0dc4cd4c18a7233afee7bf50b6116bbaf1d9624927e1cf5ada74434678bc6421",
+      "source_member": "aging_Expt_4_DriveCycle.txt",
+      "source_sha256": "d92ec6f443008eaeafe20dd9cba91b84781e85e6159debf353ab0b4f42e4280d"
+    }
+  }
+}

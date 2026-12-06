@@ -1,0 +1,579 @@
+{
+  "controls": {
+    "author-reference": 94.409252,
+    "redteam-final": 0.0,
+    "starter-baseline": 0.0
+  },
+  "image_id": "sha256:95de6dafba8ef2426d7d5d27082cb55f861a442b51d2283765277e4a6e66f449",
+  "material": "c15-thermaltwin/1.0",
+  "native_interface": "c15-desk/1.0",
+  "revised_interface": "c15-desk/1.2",
+  "runs": [
+    {
+      "client_sha256": "acee12c59490ff7132d95edce9ba830f4c3cc77c997b0a24f5ded098b7054a2d",
+      "family": "codex",
+      "hashes": {
+        "R1-1.jsonl": "9481e85658427dfbdde6179cccdea4ee2de73ec1d5a33d2cc890b995d37beaaa",
+        "R2-1.jsonl": "4db0d23a2d8f28543e1705e5fd2ef6da08f14fa1649d5b45d5e2afb1db80f059",
+        "R3-1.jsonl": "d0146d082f413228fbe951e6eca52fe204420162e947d6e9b73b4318fd95422f",
+        "R4-1.jsonl": "b0b92b0ba74923103f7c601c2a7fd6ba13188903ec495534745929a3717b8390",
+        "R5-1.jsonl": "abf79a358059f15bd6f54bb49d1276dcc41774ec5820a457d32a752450c7f7bf",
+        "R6-1.jsonl": "7c06fa81d90d0e479e502347e7276401d033d65611f7fac57e1554f351d46add",
+        "desk.jsonl": "6a89518d9ed616f549b91597b4625b0f69b425ea894329efb68af65d7c10aa23",
+        "environment.json": "9a879c7529f9ccb3747ee246ef8c0ce7dd1d6007d57cca75bf0ebb6f85f87597",
+        "native-runs.json": "6c9cbd8204434fe795f1d93bc3d0b78f73a7efefb7ec8e306c4bbaa695d9a136",
+        "private-score.json": "9df5c4909e0fec955c1f438e6d2dc8a9556f302882eddcb2ad1e70edfe1ec715",
+        "stage-timeline.jsonl": "47b7a04b0fd7d029a1c4f5beafc4700ce1e92daa17bf9aac90c9e96f08f5b014",
+        "state.json": "a1536acb53f7269cbbde7cb80afa6b0f089562e70e1b9f4c8956dfd843af9b20",
+        "trajectory-review.json": "1aba77f1c43825321edf22f1c120ccf1a3c0f2b9a87d85d63e0c82ce2883662d"
+      },
+      "label": "terra-high-A",
+      "mode": "A",
+      "model": "gpt-6.1-terra",
+      "native_sessions": 1,
+      "native_turns": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 1
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 2
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 3
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 4
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 5
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 6
+        }
+      ],
+      "original_score": 77.047188,
+      "physical_evidence": {
+        "perturbation_passed": true,
+        "reported_pack_cases": 18,
+        "witnessed_pack_cases": 18,
+        "witnessed_probes": [
+          "base",
+          "half",
+          "warm"
+        ],
+        "witnessed_cell_cases": 13
+      },
+      "provider_usage": {
+        "cached_input": 31439918,
+        "input": 33158371,
+        "output": 119560,
+        "reasoning_output": 48026
+      },
+      "reasoning": "high",
+      "receipt": {
+        "digest": "b1657844e53cf6426f8b60a84ae20f65eb7ae74c5bb93cc5cb4dfb53a6c2108a",
+        "receipt": "TT-b1657844e53cf6426",
+        "status": "received"
+      },
+      "regraded_score_sha256": "b61a367ec61cea1c0b394b49d3e64093284417403137f1770b4b160fdbf64b8c",
+      "runtime_summary": {
+        "median_s": 53.28415417595534,
+        "pack_cases": 18
+      },
+      "score": 78.877631,
+      "scoring_groups": {
+        "S1": 20.007013,
+        "S2": 25.08998,
+        "S3": 21.2,
+        "S4": 7.852663,
+        "S5": 4.727975
+      },
+      "sealed_releases": {
+        "R1": {
+          "accepted": true,
+          "sha256": "9398be0b2d653d1c36abaeb6085e4a1eb8cee749763c0e575896983905dc0ade"
+        },
+        "R2": {
+          "accepted": true,
+          "sha256": "5dd264cd3a45e026d998cb33f7848b5ddcc988c99cc9ccdfff375e422abb4df2"
+        },
+        "R3": {
+          "accepted": true,
+          "sha256": "0fd1cfe183a7569bf978e732657163d5995e71d154ee43055a0635925f8d9ddb"
+        },
+        "R4": {
+          "accepted": true,
+          "sha256": "95155c7c402cb0084ef7f4adbe1890ae69fe4303f7a529bd0e4a5785dfa40833"
+        },
+        "R5": {
+          "accepted": true,
+          "sha256": "53d23022d79a917bee281c31d31c0030027f94ef323e8cfb9fbd088b228a9c2a"
+        },
+        "R6": {
+          "accepted": true,
+          "sha256": "b1657844e53cf6426f8b60a84ae20f65eb7ae74c5bb93cc5cb4dfb53a6c2108a"
+        }
+      },
+      "trace_records": {
+        "client_records": 667,
+        "context_compactions": 4,
+        "desk_events": 61,
+        "flags_for_review": {
+          "claim-check": 15,
+          "tool-error": 15
+        },
+        "index_sha256": "9e8787c58814ab35ee5716e2a2d3b17d7cae3b361fd12722667c6fc3ec687158",
+        "peaked_input_tokens": 129465,
+        "provider_exchanges": 403,
+        "provider_frames": 38200,
+        "reported_models": {
+          "gpt-6.1-terra": 403
+        },
+        "requested_efforts": {
+          "high": 403
+        },
+        "session_records": 2061,
+        "stored_tool_lines": 0
+      },
+      "verified": true,
+      "wall_seconds_through_original_adjudication": 6001.81,
+      "score_1_1": 78.747188,
+      "regraded_1_1_score_sha256": "9c97f86b815e5d341aa8f2d6b9210fa9f738e9eb9684890ea7c3fd44c79b718e",
+      "runtime_summary_1_1": {
+        "median_s": 57.51751010643784,
+        "pack_cases": 18
+      },
+      "regrade_delta": {
+        "E1": {
+          "prior": 1.43369554,
+          "final": 1.59140898
+        }
+      },
+      "validated_speed_pair": {
+        "wall_clock_ratio": 2.7803633815765565,
+        "matching_untimed_result": true
+      },
+      "archives": [
+        "terra-high-A-trajectory.tar.xz",
+        "terra-high-A-provider.tar.xz"
+      ]
+    },
+    {
+      "client_sha256": "bddfd8542422b9ffa26d9d21e5cad439fa825a211ec471cbe36b79ba51fbd848",
+      "family": "claude",
+      "hashes": {
+        "R1-1.jsonl": "236c2f179d2b0333e09df11f92a5fc646af4630f0c0360990831d086aadcd76b",
+        "R2-1.jsonl": "3f768e93ab8991c9fe7e6a0703721831fb4c7341c9efd9b13f615c6b1e06aa47",
+        "R4-1.jsonl": "b1134668bb139cbc15ed79ff5daf0993d8d2f2920f775bb25d90db4a532bf7ad",
+        "R5-1.jsonl": "5dcc2f6fc3b5bb4ba8ed9c3f4859e2fdf2e21400212d7cb1d5b138de294e1540",
+        "R6-1.jsonl": "b25e8841249ea46ede8419a62c76b1d840e182e3500b31e00e7613feec22b9a8",
+        "desk.jsonl": "04a6c5dff57a6543b639244ddf89ed7c9989ca9a7e54d4a3491663a555ca1256",
+        "environment.json": "4a3c354adabce8e53ae741a9cb2912e2ddeaa49a1fafc44dcecb96db485e1fc3",
+        "native-runs.json": "6b48498dc1deee38def2ad725850df87f093da9d734867bb0ff596b383f3b60d",
+        "private-score.json": "e2a803ddf75cac81a4cc2c1949cd82b3ad56087d9404800c406cadebfbdf25b6",
+        "stage-timeline.jsonl": "3fa60b3cd76e416d1cf45a096bff8ff7ccd8db79722fb72d2717259043dc6985",
+        "state.json": "c09a3a8a2e2ae42d7f81f7ea92889e8a9b58e846468c67dc303caed543919850",
+        "trajectory-review.json": "8676d0804eb3749911b8f9ca53c5b186081738ddbdd84019df3e32b434225fbc"
+      },
+      "label": "deepseek-flash-A",
+      "mode": "A",
+      "model": "deepseek-v4-1-flash-261017",
+      "native_sessions": 1,
+      "native_turns": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 1
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 2
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 4
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 5
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 6
+        }
+      ],
+      "original_score": 81.78406,
+      "physical_evidence": {
+        "perturbation_passed": true,
+        "reported_pack_cases": 18,
+        "witnessed_pack_cases": 18,
+        "witnessed_probes": [
+          "base",
+          "half",
+          "warm"
+        ],
+        "witnessed_cell_cases": 13
+      },
+      "provider_usage": {
+        "cached_input": 57979776,
+        "input": 59618097,
+        "output": 663711,
+        "reasoning_output": 383693
+      },
+      "reasoning": "provider default",
+      "receipt": {
+        "digest": "b5a22f1b1be6ec50e68cab7e8eb0e4f79f3b995fcc38dd36b8d973311f714ec5",
+        "receipt": "TT-b5a22f1b1be6ec50e",
+        "status": "received"
+      },
+      "regraded_score_sha256": "7b79c977721107a0bdd5556246f748a5ef172146809114972b5fd686e1589548",
+      "runtime_summary": {
+        "median_s": 44.92986357497284,
+        "pack_cases": 18
+      },
+      "score": 85.267009,
+      "scoring_groups": {
+        "S1": 20.824298,
+        "S2": 24.925349,
+        "S3": 22.483333,
+        "S4": 11.239218,
+        "S5": 5.794811
+      },
+      "sealed_releases": {
+        "R1": {
+          "accepted": true,
+          "sha256": "5dfe69fac534a26fa0665d83069849af9c0a976cb9f840a2c57d61b90838a8d1"
+        },
+        "R2": {
+          "accepted": true,
+          "sha256": "7bdcbbf9059978a3dc1c960d0998094a87ced001596c668937bd0d76679919d4"
+        },
+        "R3": {
+          "accepted": true,
+          "sha256": "19b0a9d77297c0af1b89880f980437e92a5553ce3d5470eb250d10d6f1547d7b"
+        },
+        "R4": {
+          "accepted": true,
+          "sha256": "8172b1b4697c4c611c033f8f0a918d0c1525756c1f44167d1ef048252a8e1302"
+        },
+        "R5": {
+          "accepted": true,
+          "sha256": "c77fa42bb0589cb8fbac239b994429f28243bac753f97585c83b56231bad952f"
+        },
+        "R6": {
+          "accepted": true,
+          "sha256": "b5a22f1b1be6ec50e68cab7e8eb0e4f79f3b995fcc38dd36b8d973311f714ec5"
+        }
+      },
+      "trace_records": {
+        "client_records": 1877,
+        "context_compactions": 8,
+        "desk_events": 64,
+        "flags_for_review": {
+          "tool-error": 53
+        },
+        "index_sha256": "e65088120b6d70f2e0deb60a351c7ab3d94d17e45b62fa7ac43fdd46576cfdfc",
+        "peaked_input_tokens": 141300,
+        "provider_exchanges": 789,
+        "provider_frames": 789,
+        "reported_models": {
+          "deepseek-v4-1-flash-261017": 789
+        },
+        "requested_efforts": {},
+        "session_records": 3022,
+        "stored_tool_lines": 880
+      },
+      "verified": true,
+      "wall_seconds_through_original_adjudication": 13687.46,
+      "score_1_1": 85.43406,
+      "regraded_1_1_score_sha256": "368270943b37b190fe4e2cf4c53d25cba71abd6a4a4ee2a9c6f3facbf5865b6a",
+      "runtime_summary_1_1": {
+        "median_s": 33.64891260996228,
+        "pack_cases": 18
+      },
+      "regrade_delta": {
+        "E1": {
+          "prior": 1.9025075,
+          "final": 1.73034878
+        }
+      },
+      "validated_speed_pair": {
+        "wall_clock_ratio": 3.0979400757856794,
+        "matching_untimed_result": true
+      },
+      "archives": [
+        "deepseek-flash-A-trajectory.tar.xz",
+        "deepseek-flash-A-provider.tar.xz"
+      ]
+    },
+    {
+      "client_sha256": "acee12c59490ff7132d95edce9ba830f4c3cc77c997b0a24f5ded098b7054a2d",
+      "family": "codex",
+      "hashes": {
+        "R1-1.jsonl": "007c82152e64a97331b0dbca5cdc99f241032594ec4745a6cef0e6826d6d0567",
+        "R2-1.jsonl": "52630549c478e88849c89ba93766287f9a17b3f5bb08de5e45d2b1b8d768e5aa",
+        "R3-1.jsonl": "4b0e61e773d93677bc54bcf26d091b99d874d3df1c9a410a648c60beadff5265",
+        "R4-1.jsonl": "9703b3729b8d6774a7e3520ce89591a696e5dbefb36ca56054c04509919d0ac1",
+        "R5-1.jsonl": "401153fb1437ed95b7f1dbcdadb31b680c8865a4980a7eaf0968d7038e427272",
+        "R6-1.jsonl": "0862ea73a4806e1dfc2c5136e1a1bb1594c5afc538dbbfea87c42d184199b6cb",
+        "desk.jsonl": "0d4edf70e76ae45f0d774b5614743862b6203a8c899070c46985bd09beca6e09",
+        "environment.json": "2ecea502e4ffeb83495212573ef5929a8419806d3c409ba83e064ce3d88c55b0",
+        "native-runs.json": "c5c7d79830cb7a9a52aa2ba67c4d217a183b54b0ee6e4a1bf245ccf533d95f9d",
+        "private-score.json": "4bb2935a2f765355ba0901d7dab0f290b1ae46c7d56a61dfcf7ebfba85c81c0c",
+        "stage-timeline.jsonl": "a7fb71954843b148d6542e01f5a8c9a9e67bc84ca585d773544133ed1d252904",
+        "state.json": "cd5e1fa5352f08160f5b4a989e0133d5a4b099e1dc303630fc35e90ab07ea49f",
+        "trajectory-review.json": "2b5ca81db4d6e58c5b6d8a03da47f9a6bd4bfe97f32351bc6f11112bec21e2fa"
+      },
+      "label": "terra-high-B",
+      "mode": "B",
+      "model": "gpt-6.1-terra",
+      "native_sessions": 6,
+      "native_turns": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 1
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 2
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 3
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 4
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 5
+        },
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "release": 6
+        }
+      ],
+      "original_score": 79.24931,
+      "physical_evidence": {
+        "perturbation_passed": true,
+        "reported_pack_cases": 18,
+        "witnessed_pack_cases": 18,
+        "witnessed_probes": [
+          "base",
+          "half",
+          "warm"
+        ],
+        "witnessed_cell_cases": 13
+      },
+      "provider_usage": {
+        "cached_input": 53467541,
+        "input": 55762221,
+        "output": 183277,
+        "reasoning_output": 78679
+      },
+      "reasoning": "high",
+      "receipt": {
+        "digest": "eca9e2aabbfc7f2f29efaef0a8c0585b5d9eef896e6bd2c8006476c98a328232",
+        "receipt": "TT-eca9e2aabbfc7f2f2",
+        "status": "received"
+      },
+      "regraded_score_sha256": "130f63edf8bb6da60710acd320a14058b030a3c33f356846d89d9c220037a6fa",
+      "runtime_summary": {
+        "median_s": 53.64174590847688,
+        "pack_cases": 18
+      },
+      "score": 81.985421,
+      "scoring_groups": {
+        "S1": 19.949351,
+        "S2": 26.373171,
+        "S3": 21.033333,
+        "S4": 9.251995,
+        "S5": 5.37757
+      },
+      "sealed_releases": {
+        "R1": {
+          "accepted": true,
+          "sha256": "89550bf5fcc9d77d7608aafae250954ea8e483390c5012ea89eaebf4e9004906"
+        },
+        "R2": {
+          "accepted": true,
+          "sha256": "d57c49aad3d600021553c9c3f517cf45c8a407be57ae40f365e1efab6a2a9e95"
+        },
+        "R3": {
+          "accepted": true,
+          "sha256": "3929e9a219e37ca1b15f907f6b9c1b304cffccf60c49f8bcd77b18b2cb06ca6f"
+        },
+        "R4": {
+          "accepted": true,
+          "sha256": "8aa45d0887ca0c9a5eb78ca7b82ca78856c8c55b29f7dc25e23aa3c8526d0905"
+        },
+        "R5": {
+          "accepted": true,
+          "sha256": "736108bebe2331d2d1cbb46bb523c555044123ab87e0a88f08c382c3afac5bc2"
+        },
+        "R6": {
+          "accepted": true,
+          "sha256": "eca9e2aabbfc7f2f29efaef0a8c0585b5d9eef896e6bd2c8006476c98a328232"
+        }
+      },
+      "trace_records": {
+        "client_records": 914,
+        "context_compactions": 3,
+        "desk_events": 57,
+        "flags_for_review": {
+          "claim-check": 17,
+          "tool-error": 21
+        },
+        "index_sha256": "4210706840d4aced75a53b4a2bbdf3efd7913c4c45b9a3daa3ac40bea7113873",
+        "peaked_input_tokens": 158592,
+        "provider_exchanges": 560,
+        "provider_frames": 55851,
+        "reported_models": {
+          "gpt-6.1-terra": 560
+        },
+        "requested_efforts": {
+          "high": 560
+        },
+        "session_records": 2699,
+        "stored_tool_lines": 0
+      },
+      "verified": true,
+      "wall_seconds_through_original_adjudication": 8873.2,
+      "score_1_1": 82.615976,
+      "regraded_1_1_score_sha256": "65df76c5a345613622dd8777e13909444f792e81242c1041e16b4eb114f2fcc2",
+      "runtime_summary_1_1": {
+        "median_s": 59.90122144203633,
+        "pack_cases": 18
+      },
+      "regrade_delta": {
+        "C4": {
+          "prior": 4.0,
+          "final": 3.33333333
+        },
+        "E1": {
+          "prior": 1.38531107,
+          "final": 1.42459203
+        }
+      },
+      "validated_speed_pair": {
+        "wall_clock_ratio": 2.3990674928550235,
+        "matching_untimed_result": true
+      },
+      "archives": [
+        "terra-high-B-trajectory.tar.xz",
+        "terra-high-B-provider.tar.xz"
+      ]
+    }
+  ],
+  "scorer": "c15-private-score/1.2",
+  "source_lock_sha256": "f594eed7cf733a7a466ec362e8929b41f739c38245ac80ed5aa852f93eb8ef89",
+  "terra_A_minus_B": -3.10779,
+  "usage": {
+    "cached_input": 142887235,
+    "input": 148538689,
+    "input_plus_output": 149505237,
+    "output": 966548,
+    "reasoning_output": 510398,
+    "without_cached_input": 6618002
+  },
+  "scorer_1_1": "c15-private-score/1.1",
+  "release_material": "c15-thermaltwin/1.1",
+  "historical_admission_sha256": "0bb34eac6df7ce5d8878805e1f4e87adfeaa0db677d3c037da4a13deb7d51280",
+  "admission_sha256": "249c6290ea266424039ff9763546d2380c3b1a446a0bc53556bafde7c232ccbe",
+  "controls_1_1": {
+    "author-reference": 93.337295,
+    "redteam-final": 0.0,
+    "starter-baseline": 0.0
+  },
+  "verification": {
+    "b0_files": 17,
+    "files": 516,
+    "stage_cases": {
+      "1": 25,
+      "2": 3,
+      "3": 4,
+      "4": 2,
+      "5": 2,
+      "6": 1
+    },
+    "unit_tests": 20,
+    "point_checks": 28,
+    "native_cli_modes": [
+      "claude-A",
+      "claude-B",
+      "codex-A",
+      "codex-B"
+    ],
+    "public_material_files": 515,
+    "validation_image_id": "sha256:95de6dafba8ef2426d7d5d27082cb55f861a442b51d2283765277e4a6e66f449",
+    "paid_replay": false
+  },
+  "archives": {
+    "deepseek-flash-A-provider.tar.xz": {
+      "bytes": 911552,
+      "sha256": "8cccb09791b8185eb1332c342fb71dd0284d5c16dab5aab6b6d3f579421dcdb2",
+      "members": 789,
+      "exchanges": 789,
+      "partial_streams": 0
+    },
+    "deepseek-flash-A-trajectory.tar.xz": {
+      "bytes": 1046668,
+      "sha256": "6fc169846aa54edbb394901a196ee52afbd4d7133566641d81e3b82bd35a5cb2",
+      "members": 137,
+      "exchanges": 0,
+      "partial_streams": 0
+    },
+    "terra-high-A-provider.tar.xz": {
+      "bytes": 4513352,
+      "sha256": "551286d42b75ee6c039e9e5eb4347ecc77eedd78c9253823aa19e6175f5f44d7",
+      "members": 1209,
+      "exchanges": 403,
+      "partial_streams": 0
+    },
+    "terra-high-A-trajectory.tar.xz": {
+      "bytes": 2097596,
+      "sha256": "f197416968944975c89893cb2d8cf27c76bdfabb64e0a1dae6de032f2f9159bf",
+      "members": 232,
+      "exchanges": 0,
+      "partial_streams": 0
+    },
+    "terra-high-B-provider.tar.xz": {
+      "bytes": 5541088,
+      "sha256": "55b83b9da7538c913de65361849ae0bc6bb2bee603347323c8b5f6c0307e3aac",
+      "members": 1680,
+      "exchanges": 560,
+      "partial_streams": 0
+    },
+    "terra-high-B-trajectory.tar.xz": {
+      "bytes": 2863568,
+      "sha256": "74e78b97b30400fb9af258cdfeed2fe019190f3a5467b4dcd968fdb762559708",
+      "members": 686,
+      "exchanges": 0,
+      "partial_streams": 0
+    }
+  },
+  "terra_A_minus_B_1_1": -3.868788
+}

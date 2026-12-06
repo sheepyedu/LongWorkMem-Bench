@@ -76,3 +76,7 @@ C13_MATERIAL = "sqlglot-warehouse-25.34.1/1.3"
 C13_SCORING = "sqlglot-native-score/2.6"
 C13_LEGACY_INTERFACE = "sql-desk-blind/1"
 C13_INTERFACE = "sql-desk-blind/2"
+
+C15_MATERIAL = "c15-thermaltwin/1.1"
+C15_INTERFACE = "c15-desk/1.2"
+C15_SCORING = "c15-private-score/1.2"
