@@ -1,0 +1,51 @@
+{
+  "edition": "siliconeco-handoff-2026-12-06",
+  "state": "Engineering handoff before offline acceptance",
+  "archived_payload_files": 6407,
+  "archived_payload_bytes": 179629773,
+  "release_material": {
+    "bytes": 7157786,
+    "files": 603,
+    "median_bytes": 2633,
+    "p25_bytes": 345.0,
+    "p75_bytes": 12895.0,
+    "release_files": {
+      "R1": 229,
+      "R2": 60,
+      "R3": 114,
+      "R4": 29,
+      "R5": 40,
+      "R6": 35
+    }
+  },
+  "compiled_fixtures": 297,
+  "reference_control": {
+    "name": "control-reference-2",
+    "sealed_rounds": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "open_round": "R4"
+  },
+  "offline_native_fixtures": [
+    "codex",
+    "claude"
+  ],
+  "production_model_requests": 0,
+  "roots": {
+    "case-release": "Exact generated release case and authored references",
+    "case-calibration": "Separate pre-diagnostics calibration case",
+    "clients": "Native Codex model catalogue",
+    "controls": "Reference workspace, frozen files, logs and recoverable state",
+    "eda": "Recorded EDA logs and selected gate, routing and extraction artifacts",
+    "native-offline": "Two native client fixture sessions and host event streams",
+    "toolchain.json": "Tool image identifier and exact PDK file hashes",
+    "FILE_INVENTORY.sha256": "Unpacked file integrity checks excluding this inventory"
+  },
+  "excluded": [
+    "Credentials and native homes",
+    "Upstream download caches",
+    "Reproducible build objects and uncut VCD runs"
+  ]
+}

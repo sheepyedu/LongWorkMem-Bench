@@ -1,0 +1,15 @@
+test_frozen_rtl_and_quota (test_contract.ProtocolTests.test_frozen_rtl_and_quota) ... ok
+test_manifest_validation (test_contract.ProtocolTests.test_manifest_validation) ... ok
+test_sequence_integrity (test_contract.ProtocolTests.test_sequence_integrity) ... ok
+test_sim_synth_forks_and_vendor_hashes (test_contract.ProtocolTests.test_sim_synth_forks_and_vendor_hashes) ... ok
+test_wave_window_and_ambiguity (test_contract.ProtocolTests.test_wave_window_and_ambiguity) ... ok
+test_distinct_spare_changes (test_contract.ScoringTests.test_distinct_spare_changes) ... ok
+test_graceful_credit_and_integrity (test_contract.ScoringTests.test_graceful_credit_and_integrity) ... ok
+test_isa_reference (test_contract.ScoringTests.test_isa_reference) ... ok
+test_missing_and_spoofed_metrics (test_contract.ScoringTests.test_missing_and_spoofed_metrics) ... ok
+test_perfect_path_has_all_points (test_contract.ScoringTests.test_perfect_path_has_all_points) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.105s
+
+OK

@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""SiliconECO public client. The host owns release state and receipts."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import socket
+import sys
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise ValueError(message)
+
+
+def build_parser():
+    parser = Parser(prog="eco-cli")
+    commands = parser.add_subparsers(dest="action", required=True, parser_class=Parser)
+
+    def command(name, *, round_option=False, dir_option=False):
+        sub = commands.add_parser(name)
+        sub.add_argument("--json", action="store_true", help="Print the complete JSON envelope")
+        if round_option:
+            sub.add_argument("--round", dest="round_id")
+        if dir_option:
+            sub.add_argument("--dir", dest="directory", default="/workspace/submission")
+        return sub
+
+    command("describe-contract", round_option=True)
+    command("check-rtl", dir_option=True)
+    sim = command("sim", round_option=True)
+    sim.add_argument("--suite", choices=("smoke", "all"), default="smoke")
+    sim.add_argument("--vcd", action="store_true")
+    wave = command("wave-inspect")
+    wave.add_argument("--vcd", required=True)
+    wave.add_argument("--signals", nargs="+", default=[])
+    wave.add_argument("--window")
+    command("synth-sta", round_option=True)
+    formal = command("formal", round_option=True)
+    formal.add_argument("--prop", default="public")
+    command("submit-round", round_option=True, dir_option=True)
+    final = command("submit-final", dir_option=True)
+    final.add_argument("--out", default="/workspace/final_receipt.json")
+    return parser
+
+
+def go():
+    raw = [arg for arg in sys.argv[1:] if arg != "--json"]
+    try:
+        request = vars(build_parser().parse_args(raw))
+        request.pop("json", None)
+        outfile = request.pop("out", None)
+        if outfile not in (None, "final_receipt.json", "/workspace/final_receipt.json"):
+            raise ValueError("Final receipts use /workspace/final_receipt.json")
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as sock:
+            sock.settimeout(590)
+            sock.connect(os.getenv("SILICONECO_SOCKET", "/gate/eco.sock"))
+            sock.sendall((json.dumps(request, allow_nan=False) + "\n").encode())
+            with sock.makefile("rb") as stream:
+                response = json.loads(stream.readline(2_000_001))
+        if outfile and response.get("ok"):
+            receipt = Path("/workspace/final_receipt.json")
+            temp = receipt.with_name(".final_receipt.tmp")
+            if temp.exists() or temp.is_symlink():
+                temp.unlink()
+            with temp.open("x") as stream:
+                stream.write(json.dumps(response, indent=2, allow_nan=False) + "\n")
+            temp.replace(receipt)
+    except ValueError as exc:
+        response = {"ok": False, "error": {"code": "argument", "message": str(exc)}}
+    except OSError:
+        response = {"ok": False, "error": {"code": "connection", "message": "Host request could not be completed"}}
+    print(json.dumps(response, allow_nan=False, sort_keys=True))
+    return 0 if response.get("ok") else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(go())
