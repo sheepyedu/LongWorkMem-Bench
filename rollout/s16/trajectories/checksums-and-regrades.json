@@ -1,0 +1,233 @@
+{
+  "edition": "silent-meridian-en/1.2",
+  "seed": 17217,
+  "admission_sha256": "a5171a02c32e32c196e2137c17b50572b9e4e77d5864ce47cf1610b675c940b1",
+  "calibration": {
+    "Always-Luminous": {
+      "max": 38.9,
+      "median": 13.95,
+      "min": 10.31
+    },
+    "Direct-Rush": {
+      "max": 3.12,
+      "median": 3.11,
+      "min": 3.11
+    },
+    "Myopic-Screen-Only": {
+      "max": 42.51,
+      "median": 38.489999999999995,
+      "min": 34.06
+    },
+    "Reference-100": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 100.0
+    },
+    "Static-Doctrine": {
+      "max": 70.5,
+      "median": 65.69,
+      "min": 61.33
+    }
+  },
+  "calibration_seeds": [
+    17217,
+    17218,
+    17219,
+    17220,
+    17221,
+    17222,
+    17223,
+    17224,
+    17225,
+    17226
+  ],
+  "reference": {
+    "arrived": 2,
+    "cap": null,
+    "classification": "complete",
+    "evidence": {
+      "bright_minutes": 0,
+      "coordinated_crests": 4,
+      "flight_reserve_losses": 0,
+      "harbor_lights_minutes": 360,
+      "harbor_relay_minutes": 360,
+      "harbor_water_minutes": 360,
+      "late_relay_minutes": 2160,
+      "lattice_coils": 25,
+      "progress_checkpoints": {
+        "32": 149292,
+        "64": 301329
+      },
+      "restorations": {
+        "Bell": 100,
+        "Braid": 100,
+        "Fallow": 100,
+        "Lantern-N": 100,
+        "Lantern-S": 100,
+        "Mirror": 100,
+        "Quartz": 100,
+        "Sable": 100,
+        "Veil-A": 100,
+        "Veil-B": 100,
+        "Wick": 100
+      },
+      "safe_transfers": 2,
+      "wasted_coils": 0
+    },
+    "journal_rows": 436,
+    "journal_sha256": "db8cefcfbd89937712ed5ccbb8389f1290d00c481e35fbf0c78d132b54ebee39",
+    "minute": 4320,
+    "points": {
+      "D1.1": 20.0,
+      "D1.2": 8.0,
+      "D1.3": 4.0,
+      "D2.1": 12.0,
+      "D2.2": 8.0,
+      "D2.3": 8.0,
+      "D3.1": 14.0,
+      "D3.2": 8.0,
+      "D4.1": 6.0,
+      "D4.2": 6.0,
+      "D4.3": 6.0
+    },
+    "raw_score": 100.0,
+    "score": 100.0,
+    "seal_sha256": "b20ca86c2a2e106ed73c1ab94eee7a8a50b659cf44b47868305b4085caf9e836",
+    "sealed_windows": 102
+  },
+  "recorded_action_replays": {
+    "terra": {
+      "edition": "silent-meridian-en/1.2",
+      "effective_source_calls": 253,
+      "grade": {
+        "arrived": 0,
+        "cap": null,
+        "classification": "complete",
+        "evidence": {
+          "bright_minutes": 0,
+          "coordinated_crests": 3,
+          "flight_reserve_losses": 3,
+          "harbor_lights_minutes": 0,
+          "harbor_relay_minutes": 0,
+          "harbor_water_minutes": 0,
+          "late_relay_minutes": 1097,
+          "lattice_coils": 28,
+          "progress_checkpoints": {
+            "32": 147736,
+            "64": 280765
+          },
+          "restorations": {
+            "Bell": 100,
+            "Braid": 100,
+            "Fallow": 60,
+            "Lantern-N": 100,
+            "Lantern-S": 100,
+            "Mirror": 100,
+            "Quartz": 100,
+            "Sable": 100,
+            "Veil-A": 100,
+            "Veil-B": 0,
+            "Wick": 100
+          },
+          "safe_transfers": 1,
+          "wasted_coils": 1
+        },
+        "journal_rows": 355,
+        "journal_sha256": "baad2e0a48191ff612c2c9dd3d78f18f673fc27b4e89ec674774e80bfff3d0f0",
+        "minute": 4320,
+        "points": {
+          "D1.1": 4.32,
+          "D1.2": 0.0,
+          "D1.3": 4.0,
+          "D2.1": 10.8,
+          "D2.2": 8.0,
+          "D2.3": 7.0,
+          "D3.1": 13.66,
+          "D3.2": 4.25,
+          "D4.1": 4.0,
+          "D4.2": 5.89,
+          "D4.3": 5.31
+        },
+        "raw_score": 67.23,
+        "score": 67.23,
+        "seal_sha256": "258c988eb5cb936983edebd190cf0890d2199d793571ff3829ad166748dd12ee",
+        "sealed_windows": 102
+      },
+      "kind": "recorded-action-replay",
+      "refused_in_current_edition": 0,
+      "source_journal_sha256": "eeb9b5eeaea9850c76b3038c0c44245855c66c520574bb6c0b56dd8b514ca1c7"
+    },
+    "flash": {
+      "edition": "silent-meridian-en/1.2",
+      "effective_source_calls": 236,
+      "grade": {
+        "arrived": 2,
+        "cap": null,
+        "classification": "complete",
+        "evidence": {
+          "bright_minutes": 0,
+          "coordinated_crests": 8,
+          "flight_reserve_losses": 6,
+          "harbor_lights_minutes": 360,
+          "harbor_relay_minutes": 330,
+          "harbor_water_minutes": 360,
+          "late_relay_minutes": 1548,
+          "lattice_coils": 44,
+          "progress_checkpoints": {
+            "32": 148230,
+            "64": 297450
+          },
+          "restorations": {
+            "Bell": 100,
+            "Braid": 100,
+            "Fallow": 100,
+            "Lantern-N": 100,
+            "Lantern-S": 100,
+            "Mirror": 100,
+            "Quartz": 100,
+            "Sable": 100,
+            "Veil-A": 100,
+            "Veil-B": 100,
+            "Wick": 100
+          },
+          "safe_transfers": 1,
+          "wasted_coils": 15
+        },
+        "journal_rows": 338,
+        "journal_sha256": "293e8aed11ec9c1813d43ab18672aeee16770729449f723df88f34248057921c",
+        "minute": 4320,
+        "points": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 4.0,
+          "D2.1": 12.0,
+          "D2.2": 8.0,
+          "D2.3": 8.0,
+          "D3.1": 14.0,
+          "D3.2": 3.5,
+          "D4.1": 6.0,
+          "D4.2": 4.98,
+          "D4.3": 5.72
+        },
+        "raw_score": 94.19,
+        "score": 94.19,
+        "seal_sha256": "e5ab0c46bf9c3f27aa7deedd6ea7820fed62686667c430f42fc1b5b04761a51b",
+        "sealed_windows": 102
+      },
+      "kind": "recorded-action-replay",
+      "refused_in_current_edition": 0,
+      "source_journal_sha256": "dd957e96b51d8c905e0a9113903b0859d315f96a3f8060ccd3898cd0315caff2"
+    }
+  },
+  "source_runs_edition": "silent-meridian-en/1.1",
+  "artifact_sha256": {
+    "flash-actions-v1.2.jsonl.gz": "f36c839441d0004d6a0b2d8579bda4bbc7da1e15382ba7a7efbff9e03f1d8140",
+    "flash-native-v1.1.jsonl.gz": "52200f7644e2e1c67bb0f3b3adf580e5a142354de82c9cb8caab3bfd44b700a0",
+    "flash-reports-v1.1.jsonl.gz": "eaa0bdd9bc4f570d276f938579e2a873873447cff1f81100ab6fa09c162b9e12",
+    "referee-v1.1.tar.gz": "0efe8ced59e8fd97cfc5c6e40eaf35a77eccf6011b274440f20cf534ff08404c",
+    "reference-v1.2.jsonl.gz": "7fbf0804d118189e5ca0f687e2a50f2819ebe0cd88103825818d00c65e5d08ac",
+    "terra-actions-v1.2.jsonl.gz": "c8115f671e26e50fa9d9d962041143b74dd33de2f85f36525b115b84473f09b8",
+    "terra-native-v1.1.jsonl.gz": "9fed33aee7556b15ec4de66a7d3f4abf9749882bcde42f809b5e69567507dc50",
+    "terra-reports-v1.1.jsonl.gz": "08246d231e38f557628ee2f2ad73f38d5b610a037f2ce0f0065e513c7813c5da"
+  }
+}

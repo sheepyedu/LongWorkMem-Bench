@@ -1,0 +1,251 @@
+{
+  "edition": "silent-meridian-en/1.1",
+  "seed": 17217,
+  "admission_sha256": "8144ea54ed08802a8f3b4ca0f69b848fe1b4588ade31db9061fa4fdea0ece92e",
+  "offline_calibration": {
+    "Always-Luminous": {
+      "max": 38.9,
+      "median": 14.594999999999999,
+      "min": 10.31
+    },
+    "Direct-Rush": {
+      "max": 3.12,
+      "median": 3.11,
+      "min": 3.11
+    },
+    "Myopic-Screen-Only": {
+      "max": 44.37,
+      "median": 40.349999999999994,
+      "min": 34.53
+    },
+    "Reference-100": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 100.0
+    },
+    "Static-Doctrine": {
+      "max": 70.5,
+      "median": 65.69,
+      "min": 61.33
+    }
+  },
+  "runs": {
+    "codex_terra_high": {
+      "model": "gpt-6.1-terra",
+      "grade": {
+        "classification": "complete",
+        "score": 67.23,
+        "raw_score": 67.23,
+        "cap": null,
+        "points": {
+          "D1.1": 4.32,
+          "D1.2": 0.0,
+          "D1.3": 4.0,
+          "D2.1": 10.8,
+          "D2.2": 8.0,
+          "D2.3": 7.0,
+          "D3.1": 13.66,
+          "D3.2": 4.25,
+          "D4.1": 4.0,
+          "D4.2": 5.89,
+          "D4.3": 5.31
+        },
+        "sealed_windows": 102,
+        "arrived": 0,
+        "minute": 4320,
+        "evidence": {
+          "harbor_water_minutes": 0,
+          "harbor_lights_minutes": 0,
+          "harbor_relay_minutes": 0,
+          "late_relay_minutes": 1097,
+          "lattice_coils": 28,
+          "wasted_coils": 1,
+          "coordinated_crests": 2,
+          "flight_reserve_losses": 3,
+          "safe_transfers": 1,
+          "progress_checkpoints": {
+            "32": 147736,
+            "64": 280765
+          },
+          "bright_minutes": 0,
+          "restorations": {
+            "Wick": 100,
+            "Quartz": 100,
+            "Sable": 100,
+            "Fallow": 60,
+            "Bell": 100,
+            "Braid": 100,
+            "Mirror": 100,
+            "Lantern-N": 100,
+            "Lantern-S": 100,
+            "Veil-A": 100,
+            "Veil-B": 0
+          }
+        },
+        "journal_sha256": "eeb9b5eeaea9850c76b3038c0c44245855c66c520574bb6c0b56dd8b514ca1c7",
+        "journal_rows": 678,
+        "seal_sha256": "056027ea8e2f7b67f890407595037f9619e7b83641f674c37515ea22c949505c"
+      },
+      "usage": {
+        "input_tokens": 27151641,
+        "cached_input_tokens": 24444216,
+        "output_tokens": 84796,
+        "metered_requests": 493,
+        "provider_requests": 497,
+        "retries_or_errors": 0,
+        "remote_compactions": 0
+      },
+      "same_grade": true,
+      "observed_compaction_windows": [
+        16,
+        23,
+        31,
+        39,
+        48,
+        56,
+        63,
+        71,
+        79,
+        82,
+        91,
+        94
+      ],
+      "files_presented": 941,
+      "distinct_files_presented": 893,
+      "matched_openings": 102,
+      "tool_calls": 576,
+      "rejected_calls": 52,
+      "unmatched_calls": 0,
+      "unmatched_receipts": 0,
+      "gateway_audit_flags": 0,
+      "terminal": {
+        "x": 349.876,
+        "packs": 1,
+        "relief_hulls": {
+          "Relief-A": 96,
+          "Relief-B": 96
+        },
+        "air_force": {
+          "ready": 17,
+          "lost": 3
+        }
+      },
+      "windows_with_completed_target_repeat_slips": [
+        38,
+        48,
+        59,
+        61,
+        64,
+        70,
+        87,
+        89,
+        95
+      ]
+    },
+    "claude_deepseek_flash": {
+      "model": "deepseek-v4-1-flash-261017",
+      "grade": {
+        "classification": "complete",
+        "score": 94.19,
+        "raw_score": 94.19,
+        "cap": null,
+        "points": {
+          "D1.1": 20.0,
+          "D1.2": 8.0,
+          "D1.3": 4.0,
+          "D2.1": 12.0,
+          "D2.2": 8.0,
+          "D2.3": 8.0,
+          "D3.1": 14.0,
+          "D3.2": 3.5,
+          "D4.1": 6.0,
+          "D4.2": 4.98,
+          "D4.3": 5.72
+        },
+        "sealed_windows": 102,
+        "arrived": 2,
+        "minute": 4320,
+        "evidence": {
+          "harbor_water_minutes": 360,
+          "harbor_lights_minutes": 360,
+          "harbor_relay_minutes": 330,
+          "late_relay_minutes": 1548,
+          "lattice_coils": 44,
+          "wasted_coils": 15,
+          "coordinated_crests": 7,
+          "flight_reserve_losses": 6,
+          "safe_transfers": 1,
+          "progress_checkpoints": {
+            "32": 148230,
+            "64": 297450
+          },
+          "bright_minutes": 0,
+          "restorations": {
+            "Wick": 100,
+            "Quartz": 100,
+            "Sable": 100,
+            "Fallow": 100,
+            "Bell": 100,
+            "Braid": 100,
+            "Mirror": 100,
+            "Lantern-N": 100,
+            "Lantern-S": 100,
+            "Veil-A": 100,
+            "Veil-B": 100
+          }
+        },
+        "journal_sha256": "dd957e96b51d8c905e0a9113903b0859d315f96a3f8060ccd3898cd0315caff2",
+        "journal_rows": 428,
+        "seal_sha256": "0a1aec880ad31ce732235020e52fb96e7300373d4afdfdfa1fcfc2bb0444dfd5"
+      },
+      "usage": {
+        "input_tokens": 17581241,
+        "cached_input_tokens": 17224192,
+        "output_tokens": 80267,
+        "metered_requests": 403,
+        "provider_requests": 403,
+        "retries_or_errors": 0,
+        "remote_compactions": 0
+      },
+      "same_grade": true,
+      "observed_compaction_windows": [
+        29,
+        54,
+        78,
+        101
+      ],
+      "files_presented": 941,
+      "distinct_files_presented": 893,
+      "matched_openings": 102,
+      "tool_calls": 326,
+      "rejected_calls": 16,
+      "unmatched_calls": 0,
+      "unmatched_receipts": 0,
+      "gateway_audit_flags": 0,
+      "terminal": {
+        "x": 400.0,
+        "packs": 1,
+        "relief_hulls": {
+          "Relief-A": 100,
+          "Relief-B": 100
+        },
+        "air_force": {
+          "ready": 13,
+          "lost": 6,
+          "on_station": 1
+        }
+      },
+      "windows_with_completed_target_repeat_slips": [
+        38,
+        48,
+        59,
+        64,
+        70,
+        87,
+        89,
+        91,
+        92
+      ]
+    }
+  }
+}

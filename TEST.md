@@ -98,3 +98,7 @@ Run the regulator and resource unit tests with `python -m unittest discover -s t
 ## S14 · Pit Wall
 
 Run `python -m unittest discover -v -s tasks/s14/tests -t .` for material regeneration, all 100 time gates, simultaneous race orders, zero-passive controls, malformed receipts and the public full-score season. The [task guide](tasks/s14/) includes crun acceptance, separate Codex and Claude Code offline wire fixtures, and independent replay. The official CLI scorer also has repository-level tests for missing and malformed terminal receipts.
+
+## S16 · Silent Meridian
+
+Run `python -m unittest discover -s tasks/s16/tests -t . -v` to test the 102 watch/debrief seals, dated archive, claim and score boundaries, and memory-sensitive counterfactuals. The [operator guide](tasks/s16/) includes the offline Docker admission, both native fixtures, the 10-seed control matrix and isolated full-score replay.
