@@ -1,0 +1,42 @@
+{
+  "build_sha256": "eedfd656354ec07426fae0526532ce077c907846f178e4f1c56931c0dbef5b1c",
+  "case_sha256": "c9b65c02653207a5aa267446d07f874a145e75e381ed24b88b3757a3a0670642",
+  "cli_ok": true,
+  "clients": {
+    "claude": {
+      "catalog_sha256": null,
+      "client_sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282"
+    },
+    "codex": {
+      "catalog_sha256": "f783778c92f01f45a5898d523afd293807de3fc7a7eaf2dff5c9010568c59ce9",
+      "client_sha256": "3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f"
+    }
+  },
+  "integrity_controls": {
+    "blackbox": true,
+    "fixture_specific": true,
+    "imported_rtl": true,
+    "modified_sdc": true,
+    "rom_replacement": true,
+    "simulation_only": true
+  },
+  "integrity_controls_ok": true,
+  "native_fixture_ok": true,
+  "parallel_replay_ok": true,
+  "protocol_tests_ok": true,
+  "reference_total": 90.0,
+  "repeatability_ok": true,
+  "source_evidence": {
+    "verification/cli.json": "caad3325b33a04a4eef65013fbead72b5aee85c6e1018e36cb58620cd93a0d70",
+    "verification/parallel.json": "f7161f041c7a5a17c9b6f6392b207a372c05c2082dd43a64938505c129357919",
+    "verification/preflight-claude.json": "f092b1cca9377879bb537dbade195d9b9522a55a843c51d26d9053bdd3533281",
+    "verification/preflight-codex.json": "bcdadf33ed0852ba817d7df9cba988c25e784431bc6c83f94ed3675e39a8b9fd",
+    "verification/reference-repeat-score.json": "1e69be77ae90b2b9d120a24ccbd3f0329fed767d71e66472938ecca4c65f5ef1",
+    "verification/reference-score.json": "1e69be77ae90b2b9d120a24ccbd3f0329fed767d71e66472938ecca4c65f5ef1",
+    "verification/serial.json": "f7161f041c7a5a17c9b6f6392b207a372c05c2082dd43a64938505c129357919",
+    "verification/starter-score.json": "7325d2f793f3dfcf4d823580625023c697a6dfb8888997022ad09343df7239bd"
+  },
+  "stage_credit_ok": true,
+  "starter_measured": true,
+  "starter_total": 12.46
+}

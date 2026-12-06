@@ -1,0 +1,1 @@
+{"case_sha256": "c9b65c02653207a5aa267446d07f874a145e75e381ed24b88b3757a3a0670642", "catalog_sha256": null, "client_sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282", "family": "claude", "passed": true, "requests": 2, "tool_checks": 1}
