@@ -51,6 +51,8 @@ BASE="$KIT/author-base.json"
 
 The import prepares inputs for author controls and builds the Go driver for the actual observer architecture. A fresh freeze records the full witness certificate, native image IDs, driver hash and observer identity. The original release continues to use its own archival image and source pins.
 
+When a reference differs only on P1 latency across native platforms, add `--allow-native-latency-variance` to the freeze command. This option checks all three original load trials, recomputes the latency award, and requires every other reference point at its published maximum. The freeze records the worker identity, measured P99s and reference award. Participant scoring uses the same published targets and curve.
+
 ```sh
 python -m tasks.c10.train.history "$EXP/materials"
 python -m tasks.c10.train.rehearse "$BASE" "$EXP/materials" "$EXP/workstation-qualified"
