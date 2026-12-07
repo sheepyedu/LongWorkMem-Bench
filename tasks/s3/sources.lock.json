@@ -1,0 +1,177 @@
+{
+  "baseline": {
+    "armor_floor_permille": 100,
+    "belts_per_millisec_units": {
+      "COPPER_BELT": 4200,
+      "TITANIUM_BELT": 11000
+    },
+    "drill_liquid_intensity": 1.6,
+    "enemies": {
+      "BOMBER": {
+        "armor": 3,
+        "hp": 340,
+        "upstream": "horizon",
+        "world_speed_per_tick": 1.65
+      },
+      "BRUISER": {
+        "armor": 4,
+        "hp": 550,
+        "upstream": "mace",
+        "world_speed_per_tick": 0.5
+      },
+      "CLIMBER": {
+        "armor": 3,
+        "hp": 600,
+        "upstream": "atrax",
+        "world_speed_per_tick": 0.6
+      },
+      "MISSILE": {
+        "armor": 5,
+        "hp": 700,
+        "upstream": "zenith",
+        "world_speed_per_tick": 1.7
+      },
+      "SAPPER": {
+        "armor": 0,
+        "hp": 200,
+        "upstream": "crawler",
+        "world_speed_per_tick": 1.0
+      },
+      "SCOUT": {
+        "armor": 0,
+        "hp": 150,
+        "upstream": "dagger",
+        "world_speed_per_tick": 0.5
+      },
+      "SIEGE": {
+        "armor": 9,
+        "hp": 900,
+        "upstream": "fortress",
+        "world_speed_per_tick": 0.43
+      },
+      "SKIMMER": {
+        "armor": 0,
+        "hp": 70,
+        "upstream": "flare",
+        "world_speed_per_tick": 2.7
+      }
+    },
+    "machines": {
+      "COMBUSTION_GEN": {
+        "powerProduction": 1.0,
+        "upstream": "combustionGenerator"
+      },
+      "CRYO_MIXER": {
+        "craftTime": 120.0,
+        "upstream": "cryofluidMixer"
+      },
+      "GRAPHITE_PRESS": {
+        "craftTime": 90.0,
+        "upstream": "graphitePress"
+      },
+      "MECH_DRILL": {
+        "drillTime": 600.0,
+        "upstream": "mechanicalDrill"
+      },
+      "PNEU_DRILL": {
+        "drillTime": 400.0,
+        "upstream": "pneumaticDrill"
+      },
+      "SILICON_SMELTER": {
+        "craftTime": 40.0,
+        "upstream": "siliconSmelter"
+      },
+      "STEAM_GEN": {
+        "powerProduction": 5.5,
+        "upstream": "steamGenerator"
+      }
+    },
+    "tile_size_world": 8,
+    "turrets": {
+      "ARC_LANCE": {
+        "damage": 140,
+        "energy_per_s": 360,
+        "pierce": 4,
+        "range_world": 165.0,
+        "reload_ticks": 80.0,
+        "upstream": "lancer"
+      },
+      "SHARD_BATTERY": {
+        "range_world": 90.0,
+        "reload_ticks": 35.0,
+        "upstream": "fuse"
+      },
+      "SIEGE_GUN": {
+        "range_world": 290.0,
+        "reload_ticks": 60.0,
+        "upstream": "ripple"
+      },
+      "SKYGUARD": {
+        "range_world": 220.0,
+        "reload_ticks": 18.0,
+        "upstream": "scatter"
+      },
+      "STORM_ARRAY": {
+        "range_world": 200.0,
+        "reload_ticks": 8.0,
+        "upstream": "cyclone"
+      },
+      "TWIN_GUN": {
+        "copper": {
+          "damage": 9,
+          "magazine": 2,
+          "reload_multiplier": 1
+        },
+        "graphite": {
+          "damage": 18,
+          "magazine": 4,
+          "reload_multiplier": 0.6
+        },
+        "range_world": 110.0,
+        "reload_ticks": 20.0,
+        "silicon": {
+          "damage": 12,
+          "magazine": 5,
+          "reload_multiplier": 1.5
+        },
+        "upstream": "duo"
+      }
+    }
+  },
+  "inspiration": {
+    "finite_patch_and_brownout": "https://wiki.factorio.com/Electric_system",
+    "forecast_and_cold_pressure": "https://store.steampowered.com/app/323190/Frostpunk/"
+  },
+  "source": {
+    "commit": "26b66f9bdbd3a77b32f10f3cb350a9a737d5f012",
+    "files": {
+      "Blocks": {
+        "path": "core/src/mindustry/content/Blocks.java",
+        "sha256": "517a6f8690e5a2b1b318f91753d34f4583fea17dd7704b895116004d6ad2a8bd"
+      },
+      "Conveyor": {
+        "path": "core/src/mindustry/world/blocks/distribution/Conveyor.java",
+        "sha256": "c423fc03687c78540296ec4ec731870780884b95d8df49700ca94b1021dc7e39"
+      },
+      "Damage": {
+        "path": "core/src/mindustry/entities/Damage.java",
+        "sha256": "f14a02268ed8c1a79c5679b1e0f399c7e0ab9097b7a9e8829b85576df66ac2a4"
+      },
+      "Drill": {
+        "path": "core/src/mindustry/world/blocks/production/Drill.java",
+        "sha256": "b5f2d04000e89a0a192d20435c465737656d80dfcebdcee065beb43d51eea0f9"
+      },
+      "UnitTypes": {
+        "path": "core/src/mindustry/content/UnitTypes.java",
+        "sha256": "77cfe1e2871be8605d637a7f1f838f79864895ed1b0cfb2f75e3adba6bb8de35"
+      },
+      "Vars": {
+        "path": "core/src/mindustry/Vars.java",
+        "sha256": "be94f42e405a68435667abe6af8ebc7523272c920304c46d02bc7a477af4b224"
+      }
+    },
+    "license": "GPL-3.0",
+    "release": "v146",
+    "repository": "https://github.com/Anuken/Mindustry"
+  }
+}

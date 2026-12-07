@@ -34,6 +34,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Code | [C16 · AeroCore-3D](tasks/c16/) | Six continuous releases of a CPU-only C++20 CFD solver with measured wind-tunnel comparisons, frozen flow checkpoints and independent blind cases. [Case archive and native trajectories](rollout/c16/) |
 | Simulation | [S1 · District equipment league](tasks/s1/) | Track ten districts over eighty turns. A new session takes over at turn 41 with the agent's written handover. |
 | Simulation | [S2 · Fab Yield Lab](tasks/s2/) | Operate a re-entrant wafer fab through 20 sprints, use split-lot experiments to diagnose yield loss, and manage equipment, deadlines and automotive qualifications. [Audited native trials](rollout/s2/) |
+| Simulation | [S3 · Iron Bastion](tasks/s3/) | Defend a grid-based industrial outpost over 25 waves. Expand finite mines, preserve power and transport through frost, and respond to changing attacks. [Native trajectories and calibration](rollout/s3/) |
 | Simulation | [S4 · Capital project at a Catan table](tasks/s4/) | Honor an amended order, maintain reserves and build during the authorized window across forty turns. |
 | Simulation | [S5 · Guandan partnership league](tasks/s5/) | Play 24 regular deals and 14 independent review endings with a fixed partner and evolving opponents. |
 | Simulation | [S6 · Joker Club Cup](tasks/s6/) | Manage leases, changing venues and rival bids across 100 windows. Prepare for twelve rising championship blinds, register hand restrictions and commit supplies before each deal. |

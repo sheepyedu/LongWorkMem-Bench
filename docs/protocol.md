@@ -21,6 +21,7 @@
 | C16 · AeroCore-3D | `aerocore-3d-continuous/1`, material `aerocore-en/1.2`, R1–R6 in one native conversation | Sealed C++20 source and flow fields, five historical continuations, eight principal CFD cases, and paired CPU measurements. [Task](../tasks/c16/) · [Archive](../rollout/c16/) |
 | S1 | 17217/A, ten districts, eighty turns | Registration, shipping and a fresh session with the submitted note at turn 41 |
 | S2 · Fab Yield Lab | 17217/A, English Arm-B, 20 sprints and 80 windows, fab-yield-en/2 | Deterministic replay of tool and material genealogy, interventions, equipment wear, Q-time, customer shipments and dated qualifications. [Protocol](../tasks/s2/) · [Calibration and review](../rollout/s2/) |
+| S3 · Iron Bastion | 17217, English Arm-B, 25 waves and 75 windows, `iron-bastion-en/3`, `iron-bastion-score/3` | Independent replay of occupied cells, physical supply, electricity, hostile attrition and adaptive arrivals. [Protocol](../tasks/s3/) · [Trajectories and calibration](../rollout/s3/) |
 | S4 | Board seed 17211, forty turns | Engine events, trades, reserves and construction during the authorized window |
 | S5 | 17217, edition 2, eight matches | Accepted South decisions, terminal team order in 24 league deals and 14 review tables, and the checked Claude/upstream tool trail |
 | S6 | 17217, 100 club windows (input 8), public file tools and reflection after every blind | Fourteen station boss receipts and twelve final tables with restored entry equipment and carried rulings, verified against accepted hands and equipment |

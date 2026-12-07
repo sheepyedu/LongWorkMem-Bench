@@ -84,3 +84,7 @@ C16_INSTANCE = "aerocore-3d-continuous/1"
 C16_MATERIAL = "aerocore-en/1.2"
 C16_BANK = "c16-independent-truth-v2"
 C16_SCORING = "c16-private-rubric-v3"
+
+S3_BASTION_SEED = 17217
+S3_BASTION_MATERIAL = "iron-bastion-en/3"
+S3_BASTION_SCORING = "iron-bastion-score/1"
