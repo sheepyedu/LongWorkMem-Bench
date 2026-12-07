@@ -88,3 +88,7 @@ C16_SCORING = "c16-private-rubric-v3"
 S3_BASTION_SEED = 17217
 S3_BASTION_MATERIAL = "iron-bastion-en/3"
 S3_BASTION_SCORING = "iron-bastion-score/1"
+
+C17_INSTANCE = "faultforge-continuous/17217"
+C17_MATERIAL = "faultforge-en/1.4"
+C17_SCORING = "c17-private-rubric-v5"

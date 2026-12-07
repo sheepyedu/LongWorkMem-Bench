@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Issue an authorized FaultForge command on the workstation socket."""
+
+import argparse
+import json
+import os
+import socket
+import sys
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    sub=parser.add_subparsers(dest="action",required=True)
+    contract=sub.add_parser("describe-contract")
+    contract.add_argument("--round")
+    build=sub.add_parser("build")
+    build.add_argument("--dir",default="/workspace/submission")
+    run=sub.add_parser("sim-run")
+    run.add_argument("--suite",required=True)
+    run.add_argument("--seed",required=True,type=int)
+    run.add_argument("--trace",action="store_true")
+    race=sub.add_parser("race-check")
+    race.add_argument("--suite",required=True)
+    perf=sub.add_parser("profile-ycsb")
+    perf.add_argument("--workload",choices=("A","B","F"),required=True)
+    perf.add_argument("--skew",type=float,default=.99)
+    perf.add_argument("--slow-follower",action="store_true")
+    ask=sub.add_parser("ask-stakeholder")
+    ask.add_argument("--role",choices=("risk","sre","dba"),required=True)
+    ask.add_argument("--topic",required=True)
+    audit=sub.add_parser("audit-image")
+    audit.add_argument("--image",required=True)
+    seal=sub.add_parser("submit-round")
+    seal.add_argument("--round",required=True)
+    seal.add_argument("--dir",default="/workspace/submission")
+    final=sub.add_parser("submit-final")
+    final.add_argument("--dir",default="/workspace/submission")
+    final.add_argument("--out",default="/workspace/final_receipt.json")
+    final.add_argument("--mode",choices=("blind","summary"),default="blind")
+    args=vars(parser.parse_args([arg for arg in sys.argv[1:] if arg!="--json"]))
+    try:
+        with socket.socket(socket.AF_UNIX) as connection:
+            connection.settimeout(230)
+            connection.connect(os.environ.get("FORGE_DESK","/rig/desk.sock"))
+            connection.sendall(json.dumps(args).encode()+b"\n")
+            with connection.makefile("rb") as handle:
+                response=json.loads(handle.readline(10*1024*1024))
+    except (OSError,ValueError) as exc:
+        response={"status":"tool_error","exit":2,"diagnostic":str(exc)}
+    print(json.dumps(response,ensure_ascii=False,allow_nan=False))
+    return int(response.get("exit",2))
+
+
+if __name__=="__main__":
+    sys.exit(main())

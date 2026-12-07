@@ -153,12 +153,13 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class Gateway:
-    def __init__(self, key, run: Path, limit=None, *, allowed=OFFICE_TOOLS, private_markers=(), model=MODEL, url=URL, timeout=180, direct_response=False, stream_upstream=False, inspect_body=None, bypass_proxy=False):
+    def __init__(self, key, run: Path, limit=None, *, allowed=OFFICE_TOOLS, private_markers=(), model=MODEL, url=URL, timeout=180, direct_response=False, stream_upstream=False, inspect_body=None, inspect_reply=None, bypass_proxy=False):
         if limit is not None and (type(limit) is not int or limit < 1):
             raise ValueError("experiment request budget must be positive")
         self.allowed = frozenset(allowed)
         self.private_markers = tuple(private_markers)
         self.inspect_body = inspect_body
+        self.inspect_reply = inspect_reply
         self.token = secrets.token_hex(32)
         self.turn, self.count, self.limit = 0, 0, limit
         self.budget_exhausted = False
@@ -237,6 +238,8 @@ class Gateway:
                         record["status"] = resp.status
                         record["request_id"] = resp.headers.get("x-request-id") or resp.headers.get("x-tt-logid")
                         reply = collect_chat_stream(resp) if gw.stream_upstream and "event-stream" in resp.headers.get("Content-Type", "") else json.load(resp)
+                    if gw.inspect_reply is not None:
+                        gw.inspect_reply(reply)
                     record["response"] = reply
                     try:
                         message = anthropic(reply, gw.reasoning)

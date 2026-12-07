@@ -23,10 +23,14 @@ def checked_chunks(stream,secret):
         data=pending+chunk
         if key in data:
             raise ValueError("Credential detected in upstream response")
-        keep=min(len(key)-1,len(data))
-        if len(data)>keep:
-            yield data[:len(data)-keep]
-        pending=data[len(data)-keep:]
+        # Hold only a suffix that could begin the credential. Completed SSE
+        # frames must reach the native client even when upstream stays open.
+        boundary=max(0,len(data)-len(key)+1)
+        first_held=next((index for index in range(boundary,len(data))
+                         if key.startswith(data[index:])),len(data))
+        if first_held:
+            yield data[:first_held]
+        pending=data[first_held:]
     if pending:
         yield pending
 

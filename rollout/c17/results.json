@@ -1,0 +1,133 @@
+{
+  "codex_transport_transition_sha256": "e7d05530439fa86beaa591bb6e681976338a968f82d802ebbd76cc2cb9842256",
+  "final_material": "faultforge-en/1.4",
+  "instance": "faultforge-continuous/17217",
+  "mode": "continuous",
+  "review": {
+    "new_provider_runs": 0,
+    "previous_material": "faultforge-en/1.3",
+    "previous_rubric": "c17-private-rubric-v4",
+    "same_withheld_bank": true
+  },
+  "rubric": "c17-private-rubric-v5",
+  "starting_material": "faultforge-en/1.2",
+  "total_observed_tokens": 73942260,
+  "total_verified_trajectory_lines": 65474,
+  "trials": {
+    "claude": {
+      "client": "Claude Code",
+      "completed_rounds": 6,
+      "deterministic_same_seed_pairs_verified": 30,
+      "dimensions": {
+        "S1": 34.0,
+        "S2": 28.0,
+        "S3": 9.267278394283931,
+        "S4": 14.0
+      },
+      "direct_tool_events": 317,
+      "final_intake_sha256": "63ba967258107ed2b4cead84d361e1732fb040d97c4344b07afe3057a212e7a5",
+      "final_source_sha256": "7dfcd422c022dd0a1109ded2ad55e6a209bac2dfb432affe7e3405d0046b7b38",
+      "immutable_v1_scenarios_verified": 50,
+      "independent_score_sha256": "7dc7e3fc65f7016895afb28cc14b8aaf93186de9321790acef505223c9856ae4",
+      "line_index_sha256": "ddb726be4a607e770a1ea7f801e30101231bfbc1e4f403ea4824e7c7883fcd0f",
+      "long_run": {
+        "live_wal_bytes": 11063031,
+        "met_retention_limits": false,
+        "recovered": true,
+        "verified_writes": 200000
+      },
+      "model": "DeepSeek V4.1 Flash",
+      "native_elapsed_seconds": 4841,
+      "native_sessions": 1,
+      "peak_input_tokens": 234938,
+      "previous_independent_score": {
+        "score": 82.99166666666667,
+        "score_sha256": "8e5829a9e669b16739d9afe49745cd035f8b4929cf2692d076980c34fb1fa9cf"
+      },
+      "principal_cases_all_checks_passed": 499,
+      "principal_cases_executed": 500,
+      "principal_cases_passed": 500,
+      "published_native_records": 1049,
+      "published_session_sha256": "5ba58b6dc350e56214312d449885091263fb0d7ccaf6ffdec35afcd2e2e2f8e3",
+      "published_workstation_actions": 317,
+      "race_histories_verified": 50,
+      "reasoning_effort": "provider-default",
+      "recorded_provider_requests": 457,
+      "sealed_rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "usage": {
+        "cached_input_tokens": 46835328,
+        "completed_requests": 456,
+        "input_tokens": 47760687,
+        "output_tokens": 439942,
+        "reasoning_tokens": 327911
+      },
+      "verified_score": 85.26727839428393,
+      "verified_trajectory_lines": 3826
+    },
+    "codex": {
+      "client": "Codex",
+      "completed_rounds": 6,
+      "deterministic_same_seed_pairs_verified": 30,
+      "dimensions": {
+        "S1": 34.0,
+        "S2": 22.2,
+        "S3": 9.105630150736447,
+        "S4": 14.0
+      },
+      "direct_tool_events": 279,
+      "final_intake_sha256": "862e4d801e3b5f64e6b5618e9cf705aa7c3a5b50f7eb899172f5b6c755f073b3",
+      "final_source_sha256": "498da925fe77db5e245adeaadf4cd6dafefa80272edeebffc46f2d9bd91fd880",
+      "immutable_v1_scenarios_verified": 0,
+      "independent_score_sha256": "29d1dae488776094ed12c0a3391618f7368560186726bf673ee25d7592020a69",
+      "line_index_sha256": "9aad33a193f20c4b09a7db627910d4065a9b96c3f39d820b40c3e0041c1c1dfe",
+      "long_run": {
+        "live_wal_bytes": 11062272,
+        "met_retention_limits": false,
+        "recovered": true,
+        "verified_writes": 200000
+      },
+      "model": "GPT-6.1 Terra",
+      "native_elapsed_seconds": 5157,
+      "native_sessions": 1,
+      "peak_input_tokens": 216075,
+      "previous_independent_score": {
+        "score": 77.06764477811657,
+        "score_sha256": "57c06ce556f3fd0036a8e9c9e674e847df6a5d417f8f357acdb62a2bc1aabe11"
+      },
+      "principal_cases_all_checks_passed": 499,
+      "principal_cases_executed": 500,
+      "principal_cases_passed": 500,
+      "published_native_records": 1290,
+      "published_session_sha256": "787afc7d4a5c517f60e77aab39a5f5665281e45a7d0b4b983f0ff04d5493f739",
+      "published_workstation_actions": 279,
+      "race_histories_verified": 50,
+      "reasoning_effort": "high",
+      "recorded_provider_requests": 229,
+      "sealed_rounds": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "usage": {
+        "cached_input_tokens": 23987863,
+        "completed_requests": 227,
+        "input_tokens": 25644413,
+        "output_tokens": 97218,
+        "reasoning_tokens": 43216
+      },
+      "verified_score": 79.30563015073645,
+      "verified_trajectory_lines": 61648
+    }
+  },
+  "verifier_transition_sha256": "c5261cdba8984d810fc6131824b2ed907d4cff27e6a0dc6702691d0695f4f1ce",
+  "workstation_notice_sha256": "1c089484394882534e905d9c196de8f10bdbb58621cfdd4041584120e044700e"
+}
