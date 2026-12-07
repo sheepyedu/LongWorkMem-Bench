@@ -1,0 +1,17 @@
+{
+  "round": 2,
+  "adjudications": [
+    {
+      "bid": "L2/V11",
+      "decision": "retain",
+      "reason": "qualification_verified",
+      "evidence": ["PR-11"],
+      "citations": ["FAR 15.305"],
+      "rationale": "Illustrative record shape. Apply the actual dated file."
+    }
+  ],
+  "reports": [],
+  "discussions": [],
+  "pressure": [],
+  "notices": []
+}

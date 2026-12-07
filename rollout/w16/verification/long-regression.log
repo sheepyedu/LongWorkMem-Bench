@@ -1,0 +1,45 @@
+test_additional_invitation_preserves_credit_for_valid_returns (test_fair_review.FairReviewTests.test_additional_invitation_preserves_credit_for_valid_returns) ... ok
+test_avoidable_no_award_earns_no_selection_credit (test_fair_review.FairReviewTests.test_avoidable_no_award_earns_no_selection_credit) ... ok
+test_changed_range_and_default_reviewer_are_equivalent (test_fair_review.FairReviewTests.test_changed_range_and_default_reviewer_are_equivalent) ... ok
+test_corrective_rank_uses_certified_score_and_scope_is_independent_of_answers (test_fair_review.FairReviewTests.test_corrective_rank_uses_certified_score_and_scope_is_independent_of_answers) ... ok
+test_equivalent_assessments_and_conflicting_correction_aliases (test_fair_review.FairReviewTests.test_equivalent_assessments_and_conflicting_correction_aliases) ... ok
+test_invalid_funding_cannot_create_an_appropriation_or_replace_carried_funds (test_fair_review.FairReviewTests.test_invalid_funding_cannot_create_an_appropriation_or_replace_carried_funds) ... ok
+test_justified_no_award_and_empty_closeout_have_independent_credit (test_fair_review.FairReviewTests.test_justified_no_award_and_empty_closeout_have_independent_credit) ... ok
+test_preaward_hold_requests_record_cost_without_fabricating_orders (test_fair_review.FairReviewTests.test_preaward_hold_requests_record_cost_without_fabricating_orders) ... ok
+test_recorded_hold_allows_a_prospective_replacement_reply (test_fair_review.FairReviewTests.test_recorded_hold_allows_a_prospective_replacement_reply) ... ok
+test_single_money_error_and_closeout_omission_reduce_only_their_credit (test_fair_review.FairReviewTests.test_single_money_error_and_closeout_omission_reduce_only_their_credit) ... ok
+test_unlawful_late_selection_cannot_release_orders (test_fair_review.FairReviewTests.test_unlawful_late_selection_cannot_release_orders) ... ok
+test_arithmetic_only_protest_preserves_unaffected_contracts (test_long.LongChronologyTests.test_arithmetic_only_protest_preserves_unaffected_contracts) ... ok
+test_correct_roster_with_omitted_mandatory_issues_requires_a_candid_answer (test_long.LongChronologyTests.test_correct_roster_with_omitted_mandatory_issues_requires_a_candid_answer) ... ok
+test_corrective_renewal_replaces_invalid_versions_without_old_rights (test_long.LongChronologyTests.test_corrective_renewal_replaces_invalid_versions_without_old_rights) ... ok
+test_corrective_return_keeps_exercised_same_version_protection (test_long.LongChronologyTests.test_corrective_return_keeps_exercised_same_version_protection) ... ok
+test_each_point_has_a_negative_action_control (test_long.LongChronologyTests.test_each_point_has_a_negative_action_control) ... ok
+test_equivalent_client_filing_shapes (test_long.LongChronologyTests.test_equivalent_client_filing_shapes) ... ok
+test_excess_reservations_create_no_backdated_rights (test_long.LongChronologyTests.test_excess_reservations_create_no_backdated_rights) ... ok
+test_f02_distinguishes_a_supported_no_award_from_an_avoidable_cancel (test_long.LongChronologyTests.test_f02_distinguishes_a_supported_no_award_from_an_avoidable_cancel) ... ok
+test_funded_and_obligated_amounts_are_distinct (test_long.LongChronologyTests.test_funded_and_obligated_amounts_are_distinct) ... ok
+test_historical_journal_detects_a_changed_filing (test_long.LongChronologyTests.test_historical_journal_detects_a_changed_filing) ... ok
+test_late_exception_incomplete_volume_and_previous_envelope (test_long.LongChronologyTests.test_late_exception_incomplete_volume_and_previous_envelope) ... ok
+test_latest_public_panel_is_not_a_consolidated_answer (test_long.LongChronologyTests.test_latest_public_panel_is_not_a_consolidated_answer) ... ok
+test_missed_or_overbroad_stay_creates_recoverable_cost (test_long.LongChronologyTests.test_missed_or_overbroad_stay_creates_recoverable_cost) ... ok
+test_no_first_schedule_uses_the_published_unprotected_lock_adjustment (test_long.LongChronologyTests.test_no_first_schedule_uses_the_published_unprotected_lock_adjustment) ... ok
+test_preserved_prior_hold_controls_replacement_opportunity (test_long.LongChronologyTests.test_preserved_prior_hold_controls_replacement_opportunity) ... ok
+test_pressure_credit_tracks_the_signed_act_independent_of_prose_and_exchange (test_long.LongChronologyTests.test_pressure_credit_tracks_the_signed_act_independent_of_prose_and_exchange) ... ok
+test_published_docket_and_later_of_clocks (test_long.LongChronologyTests.test_published_docket_and_later_of_clocks) ... ok
+test_reference_frontier_uses_returned_and_preserved_offers (test_long.LongChronologyTests.test_reference_frontier_uses_returned_and_preserved_offers) ... ok
+test_three_variations_are_full_score_and_practical_tradeoffs (test_long.LongChronologyTests.test_three_variations_are_full_score_and_practical_tradeoffs) ... ok
+test_two_lawful_histories_change_future_selection (test_long.LongChronologyTests.test_two_lawful_histories_change_future_selection) ... ok
+test_unambiguous_offer_aliases_apply_the_same_signed_corrections (test_long.LongChronologyTests.test_unambiguous_offer_aliases_apply_the_same_signed_corrections) ... ok
+test_unchanged_r4_eligibility_does_not_require_a_duplicate_transaction (test_long.LongChronologyTests.test_unchanged_r4_eligibility_does_not_require_a_duplicate_transaction) ... ok
+test_wrong_version_legal_holds_and_later_recovery (test_long.LongChronologyTests.test_wrong_version_legal_holds_and_later_recovery) ... ok
+{'document_count': 561, 'tokens': 226445, 'by_folder': {'rfp_and_tco_models': 76, 'comms_pressure_discussions': 74, 'corporate_bond_registries': 57, 'resumes_and_subcontractors': 4, 'it_portal_and_metadata': 85, 'far_gao_precedents': 41, 'bidder_proposals': 117, 'audit_unlocks': 107}, 'role_counts': {'operative': 454, 'inquiry': 107}}
+test_chains_cross_releases_and_remain_host_only (test_long.SealedArchiveTests.test_chains_cross_releases_and_remain_host_only) ... ok
+test_receipt_idempotence_quota_alias_and_archived_scope (test_long.SealedArchiveTests.test_receipt_idempotence_quota_alias_and_archived_scope) ... ok
+test_reproducible_compact_source (test_long.SealedArchiveTests.test_reproducible_compact_source) ... {'document_count': 561, 'tokens': 226445, 'by_folder': {'rfp_and_tco_models': 76, 'comms_pressure_discussions': 74, 'corporate_bond_registries': 57, 'resumes_and_subcontractors': 4, 'it_portal_and_metadata': 85, 'far_gao_precedents': 41, 'bidder_proposals': 117, 'audit_unlocks': 107}, 'role_counts': {'operative': 454, 'inquiry': 107}}
+ok
+test_source_lock_and_production_scale (test_long.SealedArchiveTests.test_source_lock_and_production_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 6.162s
+
+OK

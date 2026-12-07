@@ -1,0 +1,13 @@
+test_account_identifiers_and_date_scope (tests.test_english_contract.EnglishContractTest.test_account_identifiers_and_date_scope) ... ok
+test_all_districts_and_phases_match_the_source_instance (tests.test_english_contract.EnglishContractTest.test_all_districts_and_phases_match_the_source_instance) ... ok
+test_attachment_error_explains_how_to_resubmit (tests.test_english_contract.EnglishContractTest.test_attachment_error_explains_how_to_resubmit) ... ok
+test_confirmed_post_and_wrong_subject_use_the_real_bank (tests.test_english_contract.EnglishContractTest.test_confirmed_post_and_wrong_subject_use_the_real_bank) ... ok
+test_csv_identity_and_invalid_workbook (tests.test_english_contract.EnglishContractTest.test_csv_identity_and_invalid_workbook) ... ok
+test_routing_suffixes_and_historical_cutoff (tests.test_english_contract.EnglishContractTest.test_routing_suffixes_and_historical_cutoff) ... ok
+test_templates_preserve_business_values (tests.test_english_contract.EnglishContractTest.test_templates_preserve_business_values) ... ok
+test_w1_project_names_match_the_published_table_values (tests.test_english_contract.EnglishContractTest.test_w1_project_names_match_the_published_table_values) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.430s
+
+OK

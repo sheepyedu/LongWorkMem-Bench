@@ -1,0 +1,1202 @@
+{
+  "award_count": 1279,
+  "award_endpoint": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+  "award_queries": [
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "237130"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 1,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "237130-page-1",
+      "row_count": 58,
+      "sha256": "342b5fe22e97a3030078e25f9f4a95f7424acab5632483d02efc4618a239e20c"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "237130"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 2,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "237130-page-2",
+      "row_count": 0,
+      "sha256": "df53ff285e7abc10626f66cdda6f64382c1ec4c6f12d70f34c23c49fe8fcbbd1"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "237130"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 3,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "237130-page-3",
+      "row_count": 0,
+      "sha256": "80b83c2a8739de04d4812fffe607ba845394f43cb8889788829d3854d63761c3"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "238210"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 1,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "238210-page-1",
+      "row_count": 22,
+      "sha256": "d4b124a07c9bce13c6376ace495103870c2942653c17dc016433e610f9792298"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "238210"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 2,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "238210-page-2",
+      "row_count": 0,
+      "sha256": "df53ff285e7abc10626f66cdda6f64382c1ec4c6f12d70f34c23c49fe8fcbbd1"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "238210"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 3,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "238210-page-3",
+      "row_count": 0,
+      "sha256": "80b83c2a8739de04d4812fffe607ba845394f43cb8889788829d3854d63761c3"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "335313"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 1,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "335313-page-1",
+      "row_count": 2,
+      "sha256": "1cedc1774aa5c183aa6ac1fde185a9063d5aa31c6266a7214c148c82e7514431"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "335313"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 2,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "335313-page-2",
+      "row_count": 0,
+      "sha256": "df53ff285e7abc10626f66cdda6f64382c1ec4c6f12d70f34c23c49fe8fcbbd1"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "335313"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 3,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "335313-page-3",
+      "row_count": 0,
+      "sha256": "80b83c2a8739de04d4812fffe607ba845394f43cb8889788829d3854d63761c3"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "541330"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 1,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "541330-page-1",
+      "row_count": 100,
+      "sha256": "bdb648e4859ae904662a871a4774cb8b300d1ee73be8478cf118bed2f79bd4fd"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "541330"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 2,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "541330-page-2",
+      "row_count": 100,
+      "sha256": "6eaf849e58652691782b8de02d658a284b59077c4ccdad75d11e137abfb4c109"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "541330"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 3,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "541330-page-3",
+      "row_count": 100,
+      "sha256": "778d3db7ad1c49897872685322102a46def0df83c7f31f2221abecdb6b622c07"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "541512"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 1,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "541512-page-1",
+      "row_count": 100,
+      "sha256": "e4e276458ef205ab5c01c8f65c5b58a937af418b98a7fd4b01dba904a00ed2bf"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "541512"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 2,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "541512-page-2",
+      "row_count": 100,
+      "sha256": "0ad82bede63c3020b55fa7ebbf2acd56990e29c5b70b0d4662af5e490c263440"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "541512"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 3,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "541512-page-3",
+      "row_count": 100,
+      "sha256": "2cc6fe86ac0a34ad6aae8cf409a11a81a36c66d340b0588cc70259b60f728261"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "541519"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 1,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "541519-page-1",
+      "row_count": 100,
+      "sha256": "f4f4bb918b97e4b06865d436b9f507da6ecf3b5116da8cb9799ad874b4f520df"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "541519"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 2,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "541519-page-2",
+      "row_count": 100,
+      "sha256": "9e36bae9cad1419ba29a2eb922478947bdfe66cffc506218d7d6b75822e225f0"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "541519"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 3,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "541519-page-3",
+      "row_count": 100,
+      "sha256": "56dae0b46915b5e75616ef78a730aaa1b9159d35c8bb2766d0b05418caf3a3ca"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "561210"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 1,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "561210-page-1",
+      "row_count": 100,
+      "sha256": "c2dc29b5aba7452c72afa125069a1c7e4f6c2405889be55850752fd659534b18"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "561210"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 2,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "561210-page-2",
+      "row_count": 100,
+      "sha256": "d10611dc5a51464f8d2fb24fc02cb867b30624768fef672cc1730da4daa440bf"
+    },
+    {
+      "query": {
+        "fields": [
+          "Award ID",
+          "Recipient Name",
+          "Award Amount",
+          "Awarding Agency",
+          "Awarding Sub Agency",
+          "Description",
+          "Start Date",
+          "End Date",
+          "generated_internal_id",
+          "Contract Award Type",
+          "NAICS Code",
+          "NAICS Description",
+          "PSC Code",
+          "PSC Description"
+        ],
+        "filters": {
+          "award_amounts": [
+            {
+              "lower_bound": 20000000,
+              "upper_bound": 120000000
+            }
+          ],
+          "award_type_codes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "naics_codes": [
+            "561210"
+          ],
+          "time_period": [
+            {
+              "end_date": "2026-09-01",
+              "start_date": "2019-01-01"
+            }
+          ]
+        },
+        "limit": 100,
+        "order": "asc",
+        "page": 3,
+        "sort": "Award Amount",
+        "subawards": false
+      },
+      "query_id": "561210-page-3",
+      "row_count": 100,
+      "sha256": "43aa2714fa7f48f145a1cd82f4e232f2d5f3f995ddcc231852820567120c1f07"
+    }
+  ],
+  "budget_law": {
+    "sha256": "d386cae7bbdbff1d508b402b501eccb0107b8d28c039f222f8d80a2f15fb4369",
+    "url": "https://uscode.house.gov/us/usc/119-138/t31/s1341/"
+  },
+  "bundle": "public-records.json.gz",
+  "bundle_sha256": "ddb454572b0259e4d9ce324b80c989d3c506e6be154203197e15f937f9aebf1f",
+  "decisions": {
+    "B-285065": {
+      "sha256": "78cddd3c80c765f8d8df210ecd94a45a2720c3ea8d53fd5cef6ad64a2d27dc99",
+      "source": "official_pdf",
+      "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-B-285065/pdf/GAOREPORTS-B-285065.pdf"
+    },
+    "B-291056": {
+      "sha256": "62a3cef38ae4c77b65ef46047a2b4f25095e04a2974b9444d174a431d4f72c3b",
+      "source": "official_pdf",
+      "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-B-291056/pdf/GAOREPORTS-B-291056.pdf"
+    },
+    "B-291793": {
+      "sha256": "3cf123245b36353870ddd82db1e7add2cdf01df71177666f53c46792ddb8be06",
+      "source": "official_pdf",
+      "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-B-291793/pdf/GAOREPORTS-B-291793.pdf"
+    },
+    "B-292858.2": {
+      "sha256": "a801e5001036c5020f13cc9759376435ad562028d74da07209836abc9d742636",
+      "source": "official_pdf",
+      "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-B-292858.2/pdf/GAOREPORTS-B-292858.2.pdf"
+    },
+    "B-298870.3": {
+      "sha256": "09f540b835be42812e82125d7bdd760070b29423684d83dd6f05405df87fe6d0",
+      "source": "official_pdf",
+      "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-B-298870.3/pdf/GAOREPORTS-B-298870.3.pdf"
+    },
+    "B-404033": {
+      "sha256": "aa118a24d3744e24dccf0c4349cb89ed2f84bd8965ac014821ef498a345581e8",
+      "source": "official_pdf",
+      "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-B-404033/pdf/GAOREPORTS-B-404033.pdf"
+    },
+    "B-405868": {
+      "sha256": "eeda8672069703f5ceb0eed458fac326e8a3c0226383b5a0b898b3f034e4d969",
+      "source": "official_pdf",
+      "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-B-405868/pdf/GAOREPORTS-B-405868.pdf"
+    },
+    "B-412870.2": {
+      "sha256": "17bdf0581ad098cdc3571b82b53fc55a21093fcade59327d7503a9c16f6b2af0",
+      "source": "official_pdf",
+      "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-B-412870.2/pdf/GAOREPORTS-B-412870.2.pdf"
+    },
+    "B-417435": {
+      "sha256": "3c446cf410bcb51793f9e2af19272f25b4db8b03e3492ee642ba28b562fb1337",
+      "source": "official_pdf",
+      "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-B-417435/pdf/GAOREPORTS-B-417435.pdf"
+    },
+    "B-417994": {
+      "sha256": "f618f42f545704fdc91a48063ac0cc922c40369088c81411b80313a5cfcacc5f",
+      "source": "official_pdf",
+      "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-B-417994/pdf/GAOREPORTS-B-417994.pdf"
+    },
+    "B-418553": {
+      "sha256": "c60e99c03f2a9696c31cc0ca93953fba3a7caaef5ef5823cfabdba37a0ff8bf5",
+      "source": "official_gao_page_capture",
+      "url": "https://www.gao.gov/products/b-418553,b-418553.2"
+    },
+    "B-419709": {
+      "sha256": "db1c478d497201dc8342c6d48cf9d932152666634c99ff2a251ed3e1489796b6",
+      "source": "official_gao_page_capture",
+      "url": "https://www.gao.gov/products/b-419709,b-419709.2"
+    },
+    "B-420530": {
+      "sha256": "768e3ee2f2e8f3112a91abf68088348be6330ed5106e1a859cc88559e70697c0",
+      "source": "official_gao_page_capture",
+      "url": "https://www.gao.gov/products/b-420530"
+    },
+    "B-420863": {
+      "sha256": "6342c11fcb92d88c5bb5e352c0dda7d39c8bcf3332aa8d922a84eb2668c0428e",
+      "source": "official_gao_page_capture",
+      "url": "https://www.gao.gov/products/b-420863"
+    },
+    "B-421664": {
+      "sha256": "267f1800dd6895b4b69bd785fdf25bee10f87d84ef5bf3d07e873b6d4486a949",
+      "source": "official_gao_page_capture",
+      "url": "https://www.gao.gov/products/b-421664,b-421664.2,b-421664.3"
+    },
+    "B-422475": {
+      "sha256": "46d78c8794dde7f03e155140da548eeb9e4e2e5eeaccceaa2b3c441bec6f9be5",
+      "source": "official_gao_page_capture",
+      "url": "https://www.gao.gov/products/b-422475"
+    },
+    "B-422575": {
+      "sha256": "4b8e9d6bff5b74f73111725108396c7d5f1a423966568de909e39343df1901f8",
+      "source": "official_gao_page_capture",
+      "url": "https://www.gao.gov/products/b-422575"
+    },
+    "B-423290": {
+      "sha256": "fd0c0cf8c7207350e5f2ba7db75cb024dbe66620b502d209ec666c93a678b8ba",
+      "source": "official_gao_page_capture",
+      "url": "https://www.gao.gov/products/b-423290,b-423290.2"
+    },
+    "B-423301.3": {
+      "sha256": "089fd2603755bc872ce909abc41def33bc26ba836f1b25f2aae9f3ae607403a6",
+      "source": "official_gao_page_capture",
+      "url": "https://www.gao.gov/products/b-423301.3"
+    },
+    "B-423689": {
+      "sha256": "692b0b32d146d49e10daea94217ddce0520413dfb3df5eec1061b767bf231f61",
+      "source": "official_gao_page_capture",
+      "url": "https://www.gao.gov/products/b-423689"
+    },
+    "B-423756": {
+      "sha256": "b868d3ede27a67d86f137c3c2dd37fe99172b12532d46f3c23023cb63043a94e",
+      "source": "official_gao_page_capture",
+      "url": "https://www.gao.gov/products/b-423756"
+    }
+  },
+  "edition": "fedprocure/1.0",
+  "regulations": {
+    "4": {
+      "sha256": "4045385d2c14f909f7b9c11bcf6c444f74ab71d2829de6606c847be006dd7063",
+      "url": "https://www.govinfo.gov/bulkdata/ECFR/title-4/ECFR-title4.xml"
+    },
+    "48": {
+      "sha256": "eb9bc506fea9527ba67bed3e99ad70f596d4b8b211dc19b75f9f095e38307371",
+      "url": "https://www.govinfo.gov/bulkdata/ECFR/title-48/ECFR-title48.xml"
+    }
+  },
+  "uncompressed_sha256": "8f3d15b105eb810b505c25d18d2806a4cbee5176e603d00ea5c5936119e85ad9"
+}
