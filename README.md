@@ -46,6 +46,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Simulation | [S12 · The Nameless Law](tasks/s12/) | Play through 24 sittings of two courts, discover amendments from table and archive evidence, and rule on appeals under the statutes that applied on their original dates. [Calibration and trial evidence](docs/results/s12/) |
 | Simulation | [S13 · Alpha Desk](tasks/s13/) | Manage a simulated long/short fund across 90 close-of-day windows, eight policy decisions and four earnings cycles. [Scoring and data verification](docs/results/s13/) |
 | Simulation | [S14 · Pit Wall](tasks/s14/) | Manage two cars across twenty Grands Prix, infer shifting tyre wear from time-gated telemetry and develop a car under a season budget cap. [Calibration and native trials](rollout/s14/) |
+| Simulation | [S17 · MetroFlow](tasks/s17/) | Build a growing 42-stop rail system and carry real-profile peak and event demand across 16 weeks. [Calibration and native trials](rollout/s17/) |
 
 All published tasks use English participant instructions, materials and tools.
 

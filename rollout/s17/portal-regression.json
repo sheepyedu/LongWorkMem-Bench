@@ -1,0 +1,39 @@
+{
+  "construction_tenths": 195,
+  "pilot_journal_row": 154,
+  "pilot_receipt": {
+    "code": "invalid_order",
+    "message": "C03–E01 needs a commissioned Heron or Linden portal.",
+    "status": "error"
+  },
+  "pilot_window": 31,
+  "repaired_crossing": {
+    "a": "C03",
+    "b": "E01",
+    "percent": 100,
+    "portal": "Linden",
+    "waterways": [
+      "East Canal"
+    ]
+  },
+  "repaired_receipt": "ok",
+  "request": {
+    "actions": [
+      {
+        "line": "Center",
+        "op": "line",
+        "path": [
+          "C07",
+          "C04",
+          "C01",
+          "C05",
+          "C06",
+          "C02",
+          "C03",
+          "E01",
+          "E02"
+        ]
+      }
+    ]
+  }
+}

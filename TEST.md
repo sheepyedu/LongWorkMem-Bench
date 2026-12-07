@@ -98,3 +98,14 @@ Run the regulator and resource unit tests with `python -m unittest discover -s t
 ## S14 · Pit Wall
 
 Run `python -m unittest discover -v -s tasks/s14/tests -t .` for material regeneration, all 100 time gates, simultaneous race orders, zero-passive controls, malformed receipts and the public full-score season. The [task guide](tasks/s14/) includes crun acceptance, separate Codex and Claude Code offline wire fixtures, and independent replay. The official CLI scorer also has repository-level tests for missing and malformed terminal receipts.
+
+## S17 · MetroFlow
+
+```bash
+python -m unittest discover -s tasks/s17/tests -t . -v
+python -m unittest rollout.s17.test_review -v
+python -m tasks.s17.calibrate "$METROFLOW_CALIBRATION"
+python -m rollout.s17.archive verify rollout/s17/trajectories
+```
+
+The [operator instructions](tasks/s17/README.md) describe the frozen Docker admission and both native clients. The offline checks exercise each scoring item, the 80-window ledger, incident deduplication, demand coverage, draft access, the visible certificate correction, closed and stale windows, historical record access, atomic edits and independent replay.

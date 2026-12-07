@@ -24,6 +24,7 @@ __pycache__/
 !/rollout/c13/evaluators/
 !/rollout/c13/release-1.3/
 !/rollout/w10/trajectories/
+!/rollout/s17/trajectories/
 !/rollout/s3/archives/
 
 /.w3-build/

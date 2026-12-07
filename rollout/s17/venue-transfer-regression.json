@@ -1,0 +1,46 @@
+{
+  "actual_grade_uses_counterfactual": false,
+  "actual_sealed_service": {
+    "S14_incidents": 7,
+    "S14_platform_peak": 184,
+    "abandoned": 582,
+    "completed": 835,
+    "generated": 1482,
+    "incidents": 7
+  },
+  "counterfactual_orders": [
+    {
+      "cars": 2,
+      "line": "Exhibition",
+      "trains": [
+        "T17"
+      ]
+    },
+    {
+      "cars": 1,
+      "line": "SouthEast",
+      "trains": [
+        "T14"
+      ]
+    }
+  ],
+  "fixture_window": 74,
+  "isolated_counterfactual": {
+    "S14_incidents": 0,
+    "S14_platform_peak": 37,
+    "abandoned": 323,
+    "completed": 1147,
+    "generated": 1482,
+    "incidents": 0
+  },
+  "main_feeder": [
+    "S09",
+    "S11",
+    "S10",
+    "S12"
+  ],
+  "venue_line": [
+    "S12",
+    "S14"
+  ]
+}

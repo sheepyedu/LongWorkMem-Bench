@@ -43,5 +43,6 @@
 | [S12](s12/) | The Nameless Law, 24 sittings. Two complete campaigns, 404 Terra and 887 DeepSeek tool receipts, with archived observations and v4 offline scores. |
 | [S13](s13/) | Alpha Desk. Final matched 90-window Codex/Terra high and Claude Code/DeepSeek Flash trajectories, with frozen market, Docker replay and historical calibration. |
 | [S14](s14/) | Pit Wall. Offline OCI controls, native Codex/Terra and Claude Code/DeepSeek Flash seasons with replay audits. |
+| [S17](s17/) | MetroFlow. Six-policy calibration, native 80-window campaigns and independent rail-ledger audits. |
 
 See each task directory for the evidence bundle and replay instructions.
