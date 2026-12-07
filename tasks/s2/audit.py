@@ -44,7 +44,7 @@ def as_native_objects(path):
                 raise ValueError(f"Invalid native JSONL in {path.name}, line {no}") from error
 
 
-def collect(run):
+def collect(run, expected_model):
     windows = defaultdict(lambda: {
         "desk": [], "provider": [], "native": [], "assistant_text": [], "claim_review": [],
         "input_tokens": 0, "cached": 0, "output": 0, "reasoning": 0,
@@ -82,7 +82,7 @@ def collect(run):
                 if hashlib.sha256(blob).hexdigest() != row.get("request_sha256"):
                     raise ValueError(f"Request fingerprint differs in {path.name}")
                 request = json.loads(blob)
-                if request.get("model") not in ("gpt-6.1-terra", "deepseek-v4-1-flash-261017"):
+                if request.get("model") != expected_model:
                     raise ValueError(f"Request {ordinal} changed models")
                 if row["route"] == "/v1/responses":
                     if request.get("reasoning", {}).get("effort") != "high":
@@ -127,13 +127,18 @@ def read_commitments(file, expected_hash):
     return seals
 
 
-def audit(run, certificate, destination):
+def audit(run, certificate, destination, *, expected_model=None):
     frozen = json.loads(certificate.read_bytes())
     config = json.loads((run / "run.json").read_bytes())
     if config["fixture"] or config["freeze"] != frozen["certificate_sha256"]:
         raise ValueError("This rollout is not bound to the frozen benchmark")
+    frozen_model = config.get("model")
+    if not isinstance(frozen_model, str) or not frozen_model.strip():
+        raise ValueError("Native rollout is missing a frozen model identity")
+    if expected_model is not None and frozen_model != expected_model:
+        raise ValueError("Native rollout model differs from the expected provider")
     complete = json.loads((run / "completed.json").read_bytes())
-    by_window, counts = collect(run)
+    by_window, counts = collect(run, frozen_model)
     seals = read_commitments(run / "commitments.json", complete["receipts_sha256"])
     previous = "0" * 64
     for w in range(1, 81):

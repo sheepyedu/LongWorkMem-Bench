@@ -175,7 +175,7 @@ class Desk:
         factors = spec["factors"]
         if not 1 <= len(factors) <= 2:
             raise Invalid("Use one or two independent factors with two levels each")
-        for key, levels in factors.items():
+        for key, levels in sorted(factors.items()):
             unique(levels, key)
             if key in spec.get("fixed_settings", {}) or key in spec.get("fixed_routing", {}):
                 raise Invalid(f"{key} is both fixed and varied")
