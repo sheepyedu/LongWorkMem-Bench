@@ -42,13 +42,14 @@ Edition 1.1 arms the bank's one-lost-acknowledgement fixture before the first pa
 
 ## Current developer checks
 
-Set ARCHCOURT_DOCKER_CONTEXT when using a nondefault Docker daemon. Run these author commands from `tasks/c9`. The bounded arena uses Linux cgroup v2. The trusted controller configures a dedicated cgroupfs group or systemd slice on the Docker host. Submitters receive only the isolated, unprivileged shell and the public arch-cli.
+Set ARCHCOURT_DOCKER_CONTEXT when using a nondefault Docker daemon. Run these author commands from `tasks/c9`. The bounded arena uses Linux cgroup v2. The trusted controller configures a dedicated cgroupfs group or systemd slice on the Docker host. Use a native Linux arm64 VM on Apple Silicon Mac or native Linux amd64 on x86-64. The builder chooses locked packages for the Docker worker. Use one context throughout and run `python3 -m host.authoring.native_preflight` after building or loading the images. It checks the role images and creates a temporary group to verify the two-core aggregate quota, 512 MiB memory limit and disabled swap. An engine with cgroup v1 or without delegated controller access cannot qualify for timed scoring. Submitters receive only the isolated, unprivileged shell and the public arch-cli.
 
 ```sh
 docker build --target service -t archcourt-service:dev .
 docker build --target partner -t archcourt-partner:dev .
 docker build --target observation -t archcourt-observation:dev .
 python3 -m host.authoring.build_desk --tag archcourt-desk:dev
+python3 -m host.authoring.native_preflight
 python3 -m unittest discover -s host/tests
 python3 -m host.reference.build archcourt-reference:bulk --bulk
 python3 -m host.verify_units /tmp/new-archcourt-check --image archcourt-reference:bulk F01 F09 F12

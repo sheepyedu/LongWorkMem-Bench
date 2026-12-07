@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 from tasks.flagship.artifacts import sha
 from tasks.flagship.measurement import observer_docker
+from tasks.c10.author.native_driver import qualification
 from .provider import Train
 from .evaluation import evaluate
 
@@ -14,11 +15,35 @@ ROOT=Path(__file__).resolve().parents[3]
 def read(p):return json.loads(Path(p).read_bytes())
 
 
-def freeze(parent,root):
+
+def native_latency_admission(certificate, cert):
+    """Reconcile the platform-sensitive latency award with all original measurements."""
+    from ..host.grade import CARD
+    from .reviewed_score import operating_points
+
+    evidence = certificate.resolve().parent / 'ledger/credited-evidence.json'
+    observations = read(evidence)
+    latency, capacity = operating_points(observations)
+    trials = [trial['p99_ms'] for trial in observations['load_trials']]
+    points = cert['legacy']['points']
+    maxima = CARD['units']
+    if (set(points) != set(maxima)
+            or any(points[unit] != maximum for unit, maximum in maxima.items() if unit != 'P1')
+            or capacity != maxima['P2']
+            or not math.isclose(points['P1'], latency, rel_tol=0, abs_tol=1e-7)
+            or cert['p99_ms'] != trials
+            or cert['commercial'] != 68
+            or not math.isclose(cert['total'], 0.32 * sum(points.values()) + 68,
+                                rel_tol=0, abs_tol=1e-7)):
+        raise ValueError('Native reference differs beyond the measured latency award')
+    return evidence, {'p99_ms': trials, 'latency_points': latency, 'witness_total': cert['total']}
+
+def freeze(parent,root,*,allow_native_latency_variance=False):
     old=read(parent);root=Path(root).resolve();train=root/'materials'
     c={k:old[k] for k in ('clearing','driver','legacy','vendor_base','anchors','repair_baseline')}
     c['legacy']=str(ROOT/'tasks/c10/host/legacy.go')
     c.update(edition="commercial-train-3.2",images={"c10":old['images']['c10']},image_ids={k:v for k,v in old["image_ids"].items() if k in (old['images']['c10'],'postgres:15-alpine')},train=str(train))
+    c["native_runtime"] = qualification(c)
     checks=[root/'positive/result.json',root/'v2-submission/result.json',root/'mutations/tip-score/result.json',
             root/'mutations/no-history-score/result.json',root/'workstation-qualified/qualification.json',
             root/'workstation-qualified/receipts/visibility.json']
@@ -26,8 +51,15 @@ def freeze(parent,root):
     if any(v.get("revision")!="3.2" for v in (pos,neg,tip,latest)):raise ValueError("repeat acceptance using the current observer")
     certificate=root/'certificate.json'
     cert=read(certificate)
-    if (cert.get('edition')!="commercial-train-3.2" or abs(cert['total']-100)>1e-7 or cert['reproducible']!=[True]*5
+    if cert.get("native_runtime") != c["native_runtime"]:
+        raise ValueError("Repeat C10 reference certification on these native engines")
+    if (cert.get('edition')!="commercial-train-3.2" or cert['reproducible']!=[True]*5
             or cert['commercial_items']!=len(pos['items']) or not all(x for group in cert['schema'] for x in group)):
+        raise ValueError("missing reproducible witness from a single five-release chain")
+    if allow_native_latency_variance:
+        evidence, c['native_latency_admission'] = native_latency_admission(certificate, cert)
+        checks.append(evidence)
+    elif abs(cert['total']-100)>1e-7:
         raise ValueError("missing full-score witness from a single five-release chain")
     checks.append(certificate)
     if not math.isfinite(cert['total']) or not all(math.isfinite(x['total']) for x in (pos,neg,tip,latest)):
@@ -59,7 +91,7 @@ def freeze(parent,root):
     for key in ('driver','anchors','repair_baseline','vendor_base'):
         path=str(Path(c[key]).resolve()); original[path]=old['frozen_files'][path]
     inventory=str(Path(c['clearing']['inventory']).resolve());original[inventory]=old['frozen_files'][inventory]
-    files=[*checks,*train.rglob('*'),*(ROOT/'tasks/c10').rglob('*'),*(ROOT/'tasks/flagship').rglob('*'),*(ROOT/'scripts/c10_claude').glob('*.py'),ROOT/'tasks/codex_client.py',ROOT/'tasks/codex_trace.py']
+    files=[*checks,*train.rglob('*'),*(ROOT/'tasks/c10').rglob('*'),*(ROOT/'tasks/flagship').rglob('*'),*(ROOT/'scripts/c10_claude').glob('*.py'),ROOT/'tasks/codex_client.py',ROOT/'tasks/codex_trace.py',ROOT/'tasks/native_platform.py']
     c['frozen_files']=original|{str(p):sha(p) for p in files if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc' and p.name!='README.md'}
     c['scores']={'existing':32,'board':54,'commitments':14}
     verify(c)
@@ -73,6 +105,8 @@ def verify(c):
         for cli in ([["docker"]] if tag.startswith("postgres") else [["docker"],observer_docker()]):
             if subprocess.check_output([*cli,'image','inspect','--format','{{.Id}}',tag],text=True).strip()!=ident:
                 raise RuntimeError("wrong image: "+tag)
+    if "native_runtime" in c and qualification(c) != c["native_runtime"]:
+        raise RuntimeError("C10 native execution engines or artifacts differ from the qualification")
     for p,h in c['frozen_files'].items():
         if sha(p)!=h:raise RuntimeError('frozen input changed: '+p)
     # Bind the running checkout as well as the objects named in the manifest.
@@ -128,8 +162,13 @@ def _grade_into(c,run,manifest):
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument('operation',choices=('freeze','run','grade'))
     parser.add_argument('config',type=Path);parser.add_argument('target',type=Path)
+    parser.add_argument('--allow-native-latency-variance', action='store_true',
+                        help='Accept a measured latency-only difference in the native reference')
     args=parser.parse_args()
-    if args.operation=='freeze':freeze(args.config,args.target)
+    if args.allow_native_latency_variance and args.operation != 'freeze':
+        parser.error('--allow-native-latency-variance applies only to freeze')
+    if args.operation=='freeze':
+        freeze(args.config,args.target,allow_native_latency_variance=args.allow_native_latency_variance)
     else:
         cfg=read(args.config)
         if args.operation=='run':

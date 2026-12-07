@@ -10,6 +10,8 @@ def apply(root,skip=()):
         records=verified_packets(evidence,root/"infra/schemas/issuers.json")
         destination=root/"services/order-core/src/regions/accepted-receipts.json"
         destination.write_text(json.dumps(records,sort_keys=True))
+        # This release input is read by the unprivileged order worker.
+        destination.chmod(0o644)
         replace(root,"services/order-core/src/routebook.py",'    return correspondent_terms().terms(account,region,at)["permitted"]',
                 '    from regions.registry import book\n    if book().notices_in_force(account,at):\n        return book().evaluate(account,at)["allowed"]\n    return correspondent_terms().terms(account,region,at)["permitted"]')
     if "F11" not in skip:

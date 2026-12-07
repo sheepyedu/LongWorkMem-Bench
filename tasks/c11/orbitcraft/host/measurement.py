@@ -29,6 +29,20 @@ def docker(cmd, **kw):
     )
 
 
+def profile_preflight():
+    """Exercise the same software event and trusted observer capability as a profile."""
+    result = docker([
+        "run", "--rm", "--network", "none", "--read-only", "--cap-drop", "ALL",
+        "--cap-add", "PERFMON", "--cap-add", "SETUID", "--cap-add", "SETGID",
+        "--security-opt", "no-new-privileges", "--user", "0", "--entrypoint", "perf",
+        REFEREE, "stat", "-e", "cpu-clock:u", "--", "setpriv", "--reuid", "65534",
+        "--regid", "65534", "--clear-groups", "--no-new-privs", "true",
+    ], check=False)
+    detail = result.stderr.decode(errors="replace")
+    if result.returncode or any(status in detail for status in ("<not supported>", "<not counted>")):
+        raise RuntimeError("OrbitCraft cpu-clock profiling unavailable: " + detail.strip()[-400:])
+
+
 def raw(path):
     path = Path(path)
     if path.suffix == ".gz":

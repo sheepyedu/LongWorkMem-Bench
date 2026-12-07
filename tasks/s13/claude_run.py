@@ -12,7 +12,8 @@ from tasks.s10.claude import frozen_mcp
 from tasks.w1.gateway import Gateway, MODEL, URL
 from tasks.w1.claude import run_claude
 from .assessment import assess, replay
-from .native_run import Seat, verify_release, write
+from .native_run import Seat, digest, verify_release, write
+from .runtime_receipt import select
 from .tools import TOOLS, BRIEF
 from .process_checkpoints import write_scorecard
 
@@ -47,8 +48,9 @@ class Calls:
             return result
 
 
-def run(root, dest):
+def run(root, dest, *, runtime_receipt=None):
     cert, calibration = verify_release(root)
+    images = select(root, cert, runtime_receipt, desk_only=True)
     vault = root / "market_vault.sqlite"
     dest.mkdir(mode=0o700, parents=True, exist_ok=False)
     trace = dest / "trace"
@@ -60,7 +62,8 @@ def run(root, dest):
         session=sid,
         condition="masked-full-vault",
         official_score_file="quarterly-score.json",
-        images=cert["images"],
+        images=images,
+        runtime_receipt_sha256=digest(runtime_receipt) if runtime_receipt else None,
         data=cert["sha256"],
         turns=[],
         status="running",
@@ -68,7 +71,7 @@ def run(root, dest):
     write(dest / "manifest.json", meta)
     try:
         with (
-            Seat(cert["images"]["desk"], vault, root / "catalysts.json") as seat,
+            Seat(images["desk"], vault, root / "catalysts.json") as seat,
             native_client(dest, sid) as client,
             (trace / "tools.jsonl").open("x") as log,
         ):
@@ -148,5 +151,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("release", type=Path)
     parser.add_argument("dest", type=Path)
+    parser.add_argument("--runtime-receipt", type=Path)
     args = parser.parse_args()
-    run(args.release, args.dest)
+    run(args.release, args.dest, runtime_receipt=args.runtime_receipt)

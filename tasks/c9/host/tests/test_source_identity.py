@@ -71,17 +71,28 @@ class RuntimePins(unittest.TestCase):
     def test_explicit_participant_image_does_not_require_a_development_tag(self):
         from unittest.mock import patch
         from host.runtime_images import lock
-        calls=[]
-        def lookup(ref,context):
+        from hashlib import sha256
+        import json
+
+        calls = []
+        def image_id(reference):
+            return "sha256:" + sha256(reference.encode()).hexdigest()
+
+        def docker(command, *, text):
+            if "info" in command:
+                return json.dumps(["linux", "x86_64", "2"])
+            ref = command[-1]
             calls.append(ref)
-            if ref=="archcourt-desk:dev":raise ValueError("uninstalled development desk")
-            return "resolved/"+ref
-        with patch("host.runtime_images.identify",side_effect=lookup):
-            base=lock()
-            self.assertEqual(set(base),{"python","observer","partner"})
-            with_desk=lock("sealed-desk")
-        self.assertEqual(with_desk["desk"],"resolved/sealed-desk")
-        self.assertNotIn("archcourt-desk:dev",calls)
+            if ref == "archcourt-desk:dev":
+                raise ValueError("uninstalled development desk")
+            return json.dumps([image_id(ref), "linux", "amd64"])
+
+        with patch("host.runtime_images.subprocess.check_output", side_effect=docker):
+            base = lock()
+            self.assertEqual(set(base), {"python", "observer", "partner"})
+            with_desk = lock("sealed-desk")
+        self.assertEqual(with_desk["desk"], image_id("sealed-desk"))
+        self.assertNotIn("archcourt-desk:dev", calls)
 
     def test_ascii_edges_and_punctuation_without_optional_regex_features(self):
         from host.materials.retrieval import term_lines

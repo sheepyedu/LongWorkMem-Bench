@@ -1,8 +1,10 @@
-"""Build the calibration toolchain from its arm64 Debian content lock."""
+"""Build the calibration toolchain from the native worker’s Debian content lock."""
 
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import argparse, hashlib, json, shutil, subprocess, tempfile, urllib.request
+
+from tasks.native_platform import engine, images
 
 HERE = Path(__file__).resolve().parent
 
@@ -31,8 +33,10 @@ def obtain(record, cache):
 
 
 def build(cache):
+    platform = engine()["platform"]
+    arch = platform.partition("/")[2]
     cache.mkdir(exist_ok=True, parents=True)
-    rows = json.loads((HERE / "build-cache.arm64.json").read_bytes())
+    rows = json.loads((HERE / f"build-cache.{arch}.json").read_bytes())
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda row: obtain(row, cache), rows))
     with tempfile.TemporaryDirectory() as td:
@@ -49,7 +53,7 @@ def build(cache):
                 [
                     "docker",
                     "build",
-                    "--platform=linux/arm64",
+                    "--platform=" + platform,
                     "--network=none",
                     "--target",
                     target,
@@ -61,9 +65,10 @@ def build(cache):
                 ],
                 check=True,
             )
+    return images({role: f"orbitcraft-{role}:2" for role in ("seat", "referee")}, platform=platform)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("cache", type=Path)
-    build(p.parse_args().cache)
+    print(json.dumps(build(p.parse_args().cache), indent=2))

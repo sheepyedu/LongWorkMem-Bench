@@ -9,14 +9,13 @@ import sys
 from tempfile import TemporaryDirectory
 
 from ..release import ROOT, docker
-from ..runtime_images import author_bases, image
+from ..runtime_images import author_bases, native_runtime
 from ..timing_slot import background
 
 
 @background()
 def build(tag):
-    arch = docker("run", "--rm", "--network", "none", image("python"), "dpkg", "--print-architecture",
-                  capture_output=True, text=True).stdout.strip()
+    arch = native_runtime()["platform"].split("/", 1)[1]
     cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home()/".cache"))/"longworkmem"/"archcourt-seat"/arch
     subprocess.run([sys.executable, ROOT/"desk/tooling/provision.py", cache, "--arch", arch], check=True)
     with TemporaryDirectory() as tmp:

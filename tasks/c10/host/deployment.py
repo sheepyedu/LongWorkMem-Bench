@@ -12,6 +12,28 @@ import time
 import uuid
 
 
+MEMORY_COUNTERS = r"""
+v2=$(awk -F: '$1 == "0" { print $3; exit }' /proc/self/cgroup)
+v1=$(awk -F: '$2 ~ /(^|,)memory(,|$)/ { print $3; exit }' /proc/self/cgroup)
+for suffix in "$v2" ''; do
+    root=/sys/fs/cgroup$suffix
+    if test -r "$root/memory.peak"; then
+        cat "$root/memory.max" "$root/memory.peak"
+        exit
+    fi
+done
+for suffix in "$v1" ''; do
+    for root in "/sys/fs/cgroup/memory$suffix" "/sys/fs/cgroup$suffix"; do
+        if test -r "$root/memory.max_usage_in_bytes"; then
+            cat "$root/memory.limit_in_bytes" "$root/memory.max_usage_in_bytes"
+            exit
+        fi
+    done
+done
+exit 1
+"""
+
+
 def docker(*args,input=None,check=True):
     return subprocess.run([*observer_docker(),*map(str,args)],input=input,capture_output=True,check=check)
 
@@ -42,7 +64,7 @@ class Fleet:
         name=self.prefix+"-"+label;socket="/channel/"+label
         launch=docker("run","-d","--name",name,"--network","none","--read-only","--cap-drop","ALL",
                "--security-opt","no-new-privileges","--user","65534:65534","--cpuset-cpus","0,1","--cpus",self.cpus,
-               "--memory",self.memory,"--memory-swap",self.memory,"--pids-limit","80","--tmpfs","/tmp:size=12m",
+               "--memory",self.memory,"--memory-swap",self.memory,"--cgroupns","private","--pids-limit","80","--tmpfs","/tmp:size=12m",
                "-v",f"{release}:/release:ro","-v",f"{self.sockets}:/channel","-v",f"{self.storage}:/store",
                "--entrypoint","/release/dispatch",self.image,"--serve",socket,"/store/events.sqlite",workers,check=False)
         if launch.returncode:
@@ -69,7 +91,13 @@ class Fleet:
         if self.state(label)["Running"]:raise RuntimeError("injected crash did not stop node")
 
     def memory_peak(self,label):
-        return int(docker("exec",self.nodes[label],"cat","/sys/fs/cgroup/memory.peak").stdout)
+        name = self.nodes[label]
+        expected = int(docker("inspect", "--format", "{{.HostConfig.Memory}}", name).stdout)
+        measured = docker("exec", name, "sh", "-ec", MEMORY_COUNTERS)
+        limit, peak = map(int, measured.stdout.split())
+        if expected <= 0 or limit != expected or peak <= 0:
+            raise RuntimeError("Cannot verify C10 memory accounting for the measured container")
+        return peak
 
     def load(self,label,driver,n=150000,concurrency=128):
         driver=Path(driver).resolve(strict=True)
