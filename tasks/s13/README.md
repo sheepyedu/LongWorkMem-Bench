@@ -67,16 +67,22 @@ done
 
 The private runtime bundle includes a quarterly scoring fingerprint and a hash of the Treasury input used for risk-adjusted returns. The runtime archive SHA-256 is `f34ab0da9c46ea54fa7791f258b7409c5f358f4b633a09028d794e596ac85257`. The private database SHA-256 is `ffa00a0f5fb13894fe5a6fa9262aeb6305d3fa5f1e2088a5bd32548293570597`. The host reads prices, evidence and scoring metadata. The offline player service only accepts typed desk commands and the model client runs in a separate container.
 
-Install the host dependencies with `python -m pip install -r tasks/s13/requirements.txt`. The certified native client is Codex 0.172.0 on Linux arm64. Build the S12 native client and relay using their repository instructions, then build the S13 images from the repository root. The release certificate records the three image IDs. The verified image archive reproduces those IDs on a Linux arm64 Docker engine using the command above.
+### Qualify a native runtime
 
-The image archive SHA-256 is `2232e63f1abc328d17f7e7b5b5215f266d38a85e28241d11c8229806c9a5afaa`. Source builds use the following commands.
+Build on a native Linux arm64 engine (including a Linux VM on Apple Silicon Mac) or a Linux amd64 engine. Install the host dependencies with `python -m pip install -r tasks/s13/requirements.txt`. Set `CODEX_ARCHIVE` to the matching Codex 0.172.0 musl release archive. The S12 builder verifies the official digest. Use an engine that permits a private internal client-to-relay network and an offline, read-only desk container.
 
 ```sh
-docker build --network=none -t longworkmem-s13:desk-release tasks/s13
-docker build --network=none -f tasks/s13/native/client.Dockerfile -t longworkmem-s13:codex-0.172.0 tasks/s13/native
-docker build --network=none -f tasks/s13/native/relay.Dockerfile -t longworkmem-s13:provider-relay tasks/s13/native
-python -m tasks.s13.native_preflight
+python -m tasks.s12.native.build "$CODEX_ARCHIVE" --tag lwmb-s13-native-base:codex
+docker build --network=none -f tasks/s12/native/relay.Dockerfile -t lwmb-s13-native-base:relay tasks/s12/native
+docker build --network=none -t lwmb-s13-native:desk tasks/s13
+docker build --network=none -f tasks/s13/native/client.Dockerfile --build-arg BASE_IMAGE=lwmb-s13-native-base:codex -t lwmb-s13-native:codex tasks/s13/native
+docker build --network=none -f tasks/s13/native/relay.Dockerfile --build-arg BASE_IMAGE=lwmb-s13-native-base:relay -t lwmb-s13-native:relay tasks/s13/native
+python -m tasks.s13.runtime_receipt "$S13_DATA" "$S13_RUNTIME" \
+  --desk lwmb-s13-native:desk --native lwmb-s13-native:codex --relay lwmb-s13-native:relay
+python -m tasks.s13.native_run "$S13_DATA" "$S13_RUN" --runtime-receipt "$S13_RUNTIME"
 ```
+
+Set `S13_RUNTIME` to a fresh operator-owned file and `S13_RUN` to a new directory. The native receipt binds the new image IDs to the original release after an offline tool roundtrip and an exact replay of all 90 frozen windows. Both native runners accept this receipt. The archived arm64 image bundle has SHA-256 `2232e63f1abc328d17f7e7b5b5215f266d38a85e28241d11c8229806c9a5afaa`.
 
 The no-document condition uses the same bars, lending observations, clock, exchange and scoring anchors. It replaces market aliases with real tickers and starts with an empty archive. The live native ledger retains rejected orders and provider errors. An official comparison requires a settled ledger at window 90. Partial attempts and their usage are reported separately.
 

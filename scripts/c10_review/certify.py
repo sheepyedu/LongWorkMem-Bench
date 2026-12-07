@@ -12,6 +12,7 @@ from tasks.c10.host.vendor_schema import apply,inspect
 from tasks.c10.train import evaluation
 from tasks.c10.train.reviewed_score import attribution,revise
 from tasks.flagship.artifacts import tree_hash
+from tasks.c10.author.native_driver import qualification
 
 
 def read(path):
@@ -21,6 +22,7 @@ def read(path):
 def certify(config,workshop,witness,out):
     out.mkdir(parents=True,exist_ok=False)
     cfg=read(config);materials=Path(cfg['clearing']['materials'])
+    native_runtime = qualification(cfg)
     releases=[witness/f'first/r{s}' for s in range(1,6)]
     reproducible=[tree_hash(r)==tree_hash(witness/'second'/r.name) for r in releases]
     doc=read(witness/'attribution.json')
@@ -40,7 +42,7 @@ def certify(config,workshop,witness,out):
     ledger['points']['A1']=attribution(doc,materials,observations)
     ledger['total']=sum(ledger['points'].values())
     board=evaluation.evaluate(releases,out/'commercial')
-    result=dict(edition="commercial-train-3.2",total=.32*ledger['total']+board['total'],legacy=ledger,
+    result=dict(edition="commercial-train-3.2",native_runtime=native_runtime,total=.32*ledger['total']+board['total'],legacy=ledger,
                 commercial=board['total'],reproducible=reproducible,binary_hashes=[tree_hash(r) for r in releases],
                 schema=schema,commercial_items=len(board['items']),p99_ms=[t['p99_ms'] for t in observations['load_trials']])
     (out/'certificate.json').write_text(json.dumps(result,indent=2)+'\n')

@@ -53,7 +53,7 @@ python -m tasks.c11.orbitcraft.author.prepare controls "$ORBIT_WORK"
 python -m tasks.c11.orbitcraft.author.prepare admit "$ORBIT_WORK"
 ```
 
-Set `ORBIT_WORK` to a dedicated local author directory. On Linux arm64, `python -m tasks.c11.orbitcraft.author.offline_image "$DEB_CACHE"` builds from the content-locked Debian package set used for calibration. The builder fetches verified packages before the two offline image builds. Source snapshots and all resource measurements remain local. The admission check binds the material, checker, scoring implementation, source hashes, case inventory and actual image IDs.
+Set `ORBIT_WORK` to a dedicated local author directory. On native Linux arm64 (including a Linux VM on Apple Silicon Mac) and Linux amd64, run `python -m tasks.c11.orbitcraft.author.offline_image "$DEB_CACHE"` before `prepare`. The builder selects the matching Debian package lock, verifies each package and builds both images offline. The referee needs permission to sample Linux `cpu-clock:u` under `perf` with `CAP_PERFMON`; the sampled program runs without privileges. `prepare` checks this capability before building the campaign. Run calibration, controls and admission for each native timing host. The admission binds the material, checker, scoring implementation, case inventory, images and Docker worker.
 
 ```sh
 python -m tasks.c11.orbitcraft.run "$ORBIT_RUN" "$ORBIT_WORK/deck-locked" "$ORBIT_WORK/vault" \

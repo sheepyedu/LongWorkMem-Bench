@@ -2,7 +2,8 @@
 
 from pathlib import Path
 from hashlib import sha256
-import json, subprocess
+import json
+from tasks.native_platform import engine, images
 from .artifacts import sha
 from .measurement import SEAT, REFEREE
 from ..author.calibrate import jobs
@@ -73,17 +74,15 @@ def fingerprint(deck, vault, checker):
         "c4/v52/claude.py",
     ):
         src.append((f"tasks/{name}", sha(task_root / name)))
-    imgs = {
-        i: subprocess.check_output(
-            ["docker", "image", "inspect", "--format", "{{.Id}}", i], text=True
-        ).strip()
-        for i in (SEAT, REFEREE)
-    }
+    src.append(("tasks/native_platform.py", sha(task_root / "native_platform.py")))
+    runtime = engine()
+    imgs = images({name: name for name in (SEAT, REFEREE)}, platform=runtime["platform"])
     return dict(
         dependencies=digest(files),
         implementation=digest(src),
         verifier=sha(checker),
         images=imgs,
+        native_runtime=runtime,
         cases=len(list(jobs())),
         scoring_units=len(ITEMS),
     )

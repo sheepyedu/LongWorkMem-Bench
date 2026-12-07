@@ -39,7 +39,7 @@ tar xzf tasks/c10/author/inputs/saleor-discussions.tar.gz -C "$EXP"
 python -m tasks.c10.author.materials "$EXP" "$EXP/release-C10"
 python -m tasks.c10.author.score_controls "$EXP/release-C10" "$EXP/final-C10-controls"
 go build -trimpath -o "$EXP/legacy-local" tasks/c10/host/legacy.go
-GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -o "$EXP/loadgen-final" tasks/c10/host/loadgen.go
+python -m tasks.c10.author.native_driver "$EXP/loadgen-final"
 ```
 
 C11 has deterministic case generators and a separate physical verifier. Compile the host utilities and construct all 293 independent case calibrations. The two CPU witnesses and the LP bound are evaluated for each case. The development-profile cohort and acceptance cohort have disjoint identities.

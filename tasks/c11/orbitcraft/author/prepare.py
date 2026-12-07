@@ -3,7 +3,7 @@
 import argparse, gzip, json, os, shutil, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 from ..host.artifacts import docker
-from ..host.measurement import SEAT
+from ..host.measurement import SEAT, profile_preflight
 from . import release, check_deck
 
 HERE = Path(__file__).resolve().parents[1]
@@ -14,6 +14,7 @@ def command(module, *args):
 
 
 def compile_sources(root):
+    profile_preflight()
     for target, name in (
         ("verify.cpp", "verify"),
         ("reference.cpp", "dispatch"),

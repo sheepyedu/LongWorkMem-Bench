@@ -1,0 +1,110 @@
+[
+  {
+    "name": "libz3-4_4.8.12-3.1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/z/z3/libz3-4_4.8.12-3.1_amd64.deb",
+    "bytes": 7216172,
+    "sha256": "6221ca25ad5abcfbe1965801029d85a88b4775320384b4b716de8fab7a4d2f7a"
+  },
+  {
+    "name": "libllvm14_1%3a14.0.6-12_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-14/libllvm14_14.0.6-12_amd64.deb",
+    "bytes": 21840232,
+    "sha256": "cd986403cfe53f47c41b80667f6b344c40fe35de4c5081dad9358b4c77cf64a8"
+  },
+  {
+    "name": "libclang-cpp14_1%3a14.0.6-12_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-14/libclang-cpp14_14.0.6-12_amd64.deb",
+    "bytes": 11085548,
+    "sha256": "964b13d74e9aece340cde93fecd2a2f18dd63afcb707a797ce7b39d430a01c46"
+  },
+  {
+    "name": "libgc1_1%3a8.2.2-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libg/libgc/libgc1_8.2.2-3_amd64.deb",
+    "bytes": 245116,
+    "sha256": "c7fecfc533d31980e93faeb9bc529dc2d393fc066100550c0e28a760a2eab72e"
+  },
+  {
+    "name": "libobjc4_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libobjc4_12.2.0-14%2bdeb12u1_amd64.deb",
+    "bytes": 43216,
+    "sha256": "61ca709b87ea9eb16c76c5156af96a776f4c92c6668c844f0bd2b3c6bf2e61d7"
+  },
+  {
+    "name": "libobjc-12-dev_12.2.0-14+deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libobjc-12-dev_12.2.0-14%2bdeb12u1_amd64.deb",
+    "bytes": 169836,
+    "sha256": "bcfd08e8824bfcfd464c0ab94316d9120fbb6eb81cf4f914cd88ff83978d89cd"
+  },
+  {
+    "name": "libclang-common-14-dev_1%3a14.0.6-12_all.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-14/libclang-common-14-dev_14.0.6-12_all.deb",
+    "bytes": 889680,
+    "sha256": "838781bfc798bcbdca68516db6546cf83677078efa57851bb957c19e265de7c6"
+  },
+  {
+    "name": "llvm-14-linker-tools_1%3a14.0.6-12_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-14/llvm-14-linker-tools_14.0.6-12_amd64.deb",
+    "bytes": 1288480,
+    "sha256": "6aa497a334836a9bfa7e2cc6d24edea553467482b6f6493154f766bbb697e846"
+  },
+  {
+    "name": "libclang1-14_1%3a14.0.6-12_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-14/libclang1-14_14.0.6-12_amd64.deb",
+    "bytes": 6156824,
+    "sha256": "d0fb8eb1aa43a27ed9c3cca2a65108ab433735cb4cf1322444dbf269008e93a9"
+  },
+  {
+    "name": "clang-14_1%3a14.0.6-12_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-14/clang-14_14.0.6-12_amd64.deb",
+    "bytes": 101936,
+    "sha256": "e66721b4fd2c47aa326a4100d9dfdbd8838e04c17479da560d88ac1aab5ea863"
+  },
+  {
+    "name": "clang_1%3a14.0-55.7~deb12u1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/l/llvm-defaults/clang_14.0-55.7%7edeb12u1_amd64.deb",
+    "bytes": 5144,
+    "sha256": "7b7924e692b00ae8160c4159c4476929c75ee4a8ed69823e8ba905679f0a5d77"
+  },
+  {
+    "name": "libbabeltrace1_1.5.11-1+b2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/b/babeltrace/libbabeltrace1_1.5.11-1%2bb2_amd64.deb",
+    "bytes": 172356,
+    "sha256": "07d384fe6a2d83b0e98774af0adc2222b2550454a7ea9a19d40f942fe3c49576"
+  },
+  {
+    "name": "libopencsd1_1.3.3-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libo/libopencsd/libopencsd1_1.3.3-1_amd64.deb",
+    "bytes": 187420,
+    "sha256": "5faee5796803be77183ac34e50a9c30fe4a68eeffa08e8f118ae0d2cdc87ef1a"
+  },
+  {
+    "name": "libpython3.11_3.11.2-6+deb12u9_amd64.deb",
+    "url": "https://deb.debian.org/debian-security/pool/updates/main/p/python3.11/libpython3.11_3.11.2-6%2bdeb12u9_amd64.deb",
+    "bytes": 1988800,
+    "sha256": "5737023cb469c012203bc6f4e6f522459d7561be499a69139df278785ec62129"
+  },
+  {
+    "name": "libslang2_2.3.3-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/s/slang2/libslang2_2.3.3-3_amd64.deb",
+    "bytes": 554316,
+    "sha256": "5b3cecc829ef229125b340ccd2ca45ced75d24e9aa191912105016b1af94413f"
+  },
+  {
+    "name": "libunwind8_1.6.2-3_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libu/libunwind/libunwind8_1.6.2-3_amd64.deb",
+    "bytes": 51172,
+    "sha256": "7b297868682836e4c87be349f17e4a56bc287586e3576503e84a5cb5485ce925"
+  },
+  {
+    "name": "linux-libc-dev_6.1.192-3_amd64.deb",
+    "url": "https://deb.debian.org/debian-security/pool/updates/main/l/linux/linux-libc-dev_6.1.192-3_amd64.deb",
+    "bytes": 2458036,
+    "sha256": "1b699a9cf27fd36f295b8f7615b73cea8d2d11d43c275c2aca1f4a7a7d14c4ea"
+  },
+  {
+    "name": "linux-perf_6.1.192-3_amd64.deb",
+    "url": "https://deb.debian.org/debian-security/pool/updates/main/l/linux/linux-perf_6.1.192-3_amd64.deb",
+    "bytes": 3421408,
+    "sha256": "b305d33042097b18097f546a4958889160bcb47efaef82f52d7a4317ff22dc6e"
+  }
+]

@@ -37,7 +37,19 @@ In each quote group the observer sends two of the existing CLI cases over one op
 
 ## Rebuild from author materials
 
-Start from the installed C10 host materials described in the [workshop guide](../../flagship/README.md). Use its two frozen Linux arm64 Docker images, the C10 development context and a four-core scoring context. Set BASE to the installed C10 freeze configuration, PREVIOUS to the prior archived C10 pilot run with its five releases, LEGACY to the original C10 experiment directory containing final-C10-controls/source-r1.tar.gz through source-r5.tar.gz and accepted-C10-reference/builds and EXP to a new absolute experiment directory. Use Python 3.12+ from the repository root.
+Use native Linux arm64 workers (including a Linux VM on Apple Silicon Mac) or Linux amd64 workers. The development and four-core scoring contexts must share access to the author paths. Set `LWM_SCORE_CONTEXT` when the scoring context is separate. The observer needs a private per-container cgroup, a kernel memory peak counter and fixed CPU sets. Build the workshop image once and load the same image into both contexts.
+
+Verify the original host archive against the published SHA256SUMS, then import its verified data into a fresh author base. Use Python 3.12+ and Go 1.25 from the repository root. Set `EXP` to a fresh directory under a Docker-shared path. The witness needs `LEGACY`, the original author experiment with `final-C10-controls/source-r1.tar.gz` through `source-r5.tar.gz` and `accepted-C10-reference/builds`. `PREVIOUS` is the archived C10 v2 source chain rebuilt and sealed offline on the new platform. Rebuild these native release binaries from source under the same workshop before running the comparison.
+
+```sh
+docker build -t lwm-chaos:dev tasks/c10
+docker pull postgres:15-alpine
+# Load the identical native lwm-chaos:dev image on LWM_SCORE_CONTEXT if separate.
+python -m scripts.c10_review.kit native-base c10-3.2-host.tar.gz "$KIT"
+BASE="$KIT/author-base.json"
+```
+
+The import prepares inputs for author controls and builds the Go driver for the actual observer architecture. A fresh freeze records the full witness certificate, native image IDs, driver hash and observer identity. The original release continues to use its own archival image and source pins.
 
 ```sh
 python -m tasks.c10.train.history "$EXP/materials"

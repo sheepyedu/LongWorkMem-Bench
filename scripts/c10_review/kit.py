@@ -9,6 +9,9 @@ import tempfile
 
 from scripts.flagship_kit import slim_source
 from tasks.c10.train.pilot import ROOT, verify
+from tasks.c10.author.native_driver import build as build_driver
+from tasks.flagship.measurement import observer_docker
+from tasks.native_platform import engine, images
 
 
 def file_hash(path):
@@ -67,7 +70,7 @@ def pack(config, output):
                 archive.add(path.resolve(),arcname=name,recursive=False)
 
 
-def install(bundle,destination):
+def install(bundle,destination, *, native_base=False):
     destination=destination.resolve()
     if destination.exists():raise FileExistsError(destination)
     destination.parent.mkdir(parents=True,exist_ok=True)
@@ -86,23 +89,48 @@ def install(bundle,destination):
             if path.parts[0]=='data':return root/path
             raise ValueError("unknown asset path")
         for name,expected in cfg['frozen_files'].items():
-            if file_hash(resolve(name,staged))!=expected:raise ValueError("file differs: "+name)
+            path = resolve(name, staged)
+            if native_base and Path(name).parts[0] == "repo":
+                continue
+            if file_hash(path)!=expected:raise ValueError("file differs: "+name)
         def absolute(name):return str(resolve(name,destination))
         cfg['frozen_files']={absolute(k):v for k,v in cfg['frozen_files'].items()}
         cfg['clearing']={k:absolute(v) for k,v in cfg['clearing'].items()}
         for key in ('train','driver','legacy','anchors','repair_baseline','vendor_base'):
             cfg[key]=absolute(cfg[key])
-        (staged/'freeze.json').write_text(json.dumps(cfg,indent=2)+'\n')
+        config_name = "freeze.json"
+        if native_base:
+            config_name = "author-base.json"
+            runtime = {"workshop": engine(), "observer": engine(observer_docker())}
+            if runtime["workshop"]["platform"] != runtime["observer"]["platform"]:
+                raise ValueError("C10 workshop and scoring workers need the same native platform")
+            role = cfg["images"]["c10"]
+            refs = {tag: tag for tag in (role, "postgres:15-alpine")}
+            locked = images(refs, platform=runtime["workshop"]["platform"])
+            if images({role: role}, observer_docker(), platform=runtime["observer"]["platform"])[role] != locked[role]:
+                raise ValueError("Build once and load the same native C10 workshop image on both engines")
+            driver = Path("data/tools/native-loadgen")
+            build_driver(staged / driver)
+            cfg["driver"] = str(destination / driver)
+            cfg["image_ids"] = locked
+            cfg["frozen_files"] = {
+                name: digest for name, digest in cfg["frozen_files"].items()
+                if Path(name).is_relative_to(destination / "data")
+            }
+            cfg["frozen_files"][cfg["driver"]] = file_hash(staged / driver)
+            cfg["edition"] = "commercial-train-author-base"
+        (staged / config_name).write_text(json.dumps(cfg,indent=2)+'\n')
         os.rename(staged,destination)
-    verify(cfg)
-    return destination/'freeze.json'
+    if not native_base:
+        verify(cfg)
+    return destination / config_name
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=('pack','install'))
+    parser.add_argument('action',choices=('pack','install','native-base'))
     parser.add_argument('source',type=Path)
     parser.add_argument('output',type=Path)
     a=parser.parse_args()
     if a.action=='pack':pack(a.source,a.output)
-    else:print(install(a.source,a.output))
+    else:print(install(a.source,a.output,native_base=a.action=='native-base'))

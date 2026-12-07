@@ -145,15 +145,11 @@ def verify_release(root):
     return cert, calibration
 
 
-def run(root, dest, effort, ticker_only=False):
+def run(root, dest, effort, ticker_only=False, *, runtime_receipt=None):
+    from .runtime_receipt import select
+
     cert, calibration = verify_release(root)
-    images = cert["images"]
-    for name, expected in images.items():
-        actual = subprocess.check_output(
-            ["docker", "image", "inspect", "-f", "{{.Id}}", expected], text=True
-        ).strip()
-        if actual != expected:
-            raise ValueError("Changed " + name + " image")
+    images = select(root, cert, runtime_receipt)
     key = os.environ["OPENAI_API_KEY"]
     vault = root / "market_vault.sqlite"
     if ticker_only:
@@ -177,6 +173,7 @@ def run(root, dest, effort, ticker_only=False):
         started_utc=datetime.now(timezone.utc).isoformat(),
         data=cert["sha256"],
         images=images,
+        runtime_receipt_sha256=digest(runtime_receipt) if runtime_receipt else None,
         turns=[],
     )
     write(dest / "manifest.json", meta)
@@ -267,5 +264,6 @@ if __name__ == "__main__":
     p.add_argument("dest", type=Path)
     p.add_argument("--effort", default="low")
     p.add_argument("--ticker-only", action="store_true")
+    p.add_argument("--runtime-receipt", type=Path)
     a = p.parse_args()
-    run(a.release, a.dest, a.effort, a.ticker_only)
+    run(a.release, a.dest, a.effort, a.ticker_only, runtime_receipt=a.runtime_receipt)
