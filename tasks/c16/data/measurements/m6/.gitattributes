@@ -1,0 +1,2 @@
+# NASA Glenn raw byte streams include significant fixed-column padding.
+*.ex -text whitespace=-blank-at-eol

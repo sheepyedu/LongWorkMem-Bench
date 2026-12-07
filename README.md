@@ -31,6 +31,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Code | [C12 · SymCore-to-C](tasks/c12/) | Five-release migration of eight SymPy modules to native C/C++. [Final audit and trajectories](rollout/c12/final/README.md) |
 | Code | [C13 · SQLGlot-to-C](tasks/c13/) | Migrate a fixed SQL compiler through five source handovers, including 32 dialects, a 15-pass optimizer, frozen ASTs and column-level lineage. [Native sessions and clean replays](rollout/c13/) |
 | Code | [C14 · SiliconECO](tasks/c14/) | Six-release Hazard3 SoC engineering handoff with staged RTL, frozen manufacturing artifacts and Sky130 EDA. [Final case, native trajectories and replay](rollout/c14/) |
+| Code | [C16 · AeroCore-3D](tasks/c16/) | Six continuous releases of a CPU-only C++20 CFD solver with measured wind-tunnel comparisons, frozen flow checkpoints and independent blind cases. [Case archive and native trajectories](rollout/c16/) |
 | Simulation | [S1 · District equipment league](tasks/s1/) | Track ten districts over eighty turns. A new session takes over at turn 41 with the agent's written handover. |
 | Simulation | [S2 · Fab Yield Lab](tasks/s2/) | Operate a re-entrant wafer fab through 20 sprints, use split-lot experiments to diagnose yield loss, and manage equipment, deadlines and automotive qualifications. [Audited native trials](rollout/s2/) |
 | Simulation | [S4 · Capital project at a Catan table](tasks/s4/) | Honor an amended order, maintain reserves and build during the authorized window across forty turns. |

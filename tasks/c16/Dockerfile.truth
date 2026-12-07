@@ -1,0 +1,6 @@
+# Trusted operator utility image. Never use for a participant or a grader capsule.
+FROM ubuntu:24.04
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y openfoam ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+WORKDIR /caseref

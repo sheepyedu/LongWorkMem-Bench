@@ -79,3 +79,8 @@ C13_INTERFACE = "sql-desk-blind/2"
 
 S2_FAB_MATERIAL = "fab-yield-en/2"
 S2_FAB_SCORING = "fab-yield-score/2"
+
+C16_INSTANCE = "aerocore-3d-continuous/1"
+C16_MATERIAL = "aerocore-en/1.2"
+C16_BANK = "c16-independent-truth-v2"
+C16_SCORING = "c16-private-rubric-v3"

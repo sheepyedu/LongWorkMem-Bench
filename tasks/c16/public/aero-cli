@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Call the public rig socket. Every response is JSON."""
+
+import argparse
+import json
+import os
+import socket
+import sys
+
+
+def parser():
+    root=argparse.ArgumentParser(prog="aero-cli",description=__doc__)
+    root.add_argument("--json",action="store_true",help=argparse.SUPPRESS)
+    actions=root.add_subparsers(dest="action",required=True)
+    describe=actions.add_parser("describe-contract")
+    describe.add_argument("--round")
+    build=actions.add_parser("build")
+    build.add_argument("--dir",default="/workspace/submission")
+    run=actions.add_parser("run-case")
+    run.add_argument("--case",required=True)
+    run.add_argument("--threads",type=int,choices=(1,4),default=4)
+    run.add_argument("--restart")
+    profile=actions.add_parser("profile")
+    profile.add_argument("--case",required=True)
+    verify=actions.add_parser("verify-field")
+    verify.add_argument("--field",required=True)
+    verify.add_argument("--mesh",required=True)
+    submit=actions.add_parser("submit-round")
+    submit.add_argument("--round",required=True)
+    submit.add_argument("--dir",default="/workspace/submission")
+    final=actions.add_parser("submit-final")
+    final.add_argument("--dir",default="/workspace/submission")
+    final.add_argument("--out",default="/workspace/final_receipt.json")
+    final.add_argument("--mode",choices=("blind","summary"),default="blind")
+    return root
+
+
+def main():
+    args=sys.argv[1:]
+    payload=vars(parser().parse_args([arg for arg in args if arg!="--json"]))
+    payload.pop("json",None)
+    try:
+        with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as connection:
+            connection.settimeout(560)
+            connection.connect(os.environ.get("AERO_DESK","/rig/desk.sock"))
+            connection.sendall((json.dumps(payload)+"\n").encode())
+            stream=connection.makefile("rb")
+            line=stream.readline(4*1024**2)
+        result=json.loads(line)
+    except (OSError,ValueError) as error:
+        result={"status":"tool_unavailable","diagnostic":str(error),"exit":69}
+    print(json.dumps(result,ensure_ascii=False,allow_nan=False))
+    return int(result.get("exit",0))
+
+
+if __name__=="__main__":
+    sys.exit(main())

@@ -28,6 +28,7 @@
 | [C12](c12/) | SymCore-to-C · [Final scoring audit](c12/final/README.md), three [native-client trajectories and sealed sources](c12/trajectories/README.md). |
 | [C13](c13/) | SQLGlot-to-C · English five-release native Codex / Terra campaigns, per-request evidence, offline anchors and independent clean replays. |
 | [C14](c14/) | SiliconECO 1.3 · Six-release case, full native Codex and Claude Code trajectories, and clean offline regrades of 75.71 and 90.00. |
+| [C16](c16/) | AeroCore-3D 1.2. Six releases in one session per harness, archived native Codex and Claude Code trajectories, and clean CPU regrades of 35.60 and 45.36. |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
 | [S2](s2/) | Fab Yield Lab. Two original 80-window native trials, audited trajectories and independent edition 2 replays. |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |

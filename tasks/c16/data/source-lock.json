@@ -1,0 +1,138 @@
+{
+  "download": [
+    {
+      "file": "dfg.pdf",
+      "urls": [
+        "https://kent-and.github.io/mek4250/2021/SchaeferTurek1996.pdf"
+      ],
+      "sha256": "e020ab261b2d3a0675edb89c9c5af8b1383ee0584d89f12e3a7dce988be5465b"
+    },
+    {
+      "file": "armaly.pdf",
+      "urls": [
+        "https://courses.washington.edu/me431/handouts/armaly-jfm-83.pdf"
+      ],
+      "sha256": "67deca1c593fee1a5eb2c76bbb215f52f61c2fe3a005488a7c9397b156adafef"
+    },
+    {
+      "file": "m6-hexa.su2",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/su2code/Tutorials@master/compressible_flow/Turbulent_ONERAM6/mesh_ONERAM6_turb_hexa_43008.su2"
+      ],
+      "sha256": "08631f6bfd443fcbd3d9432f9dc3824c43cae3076bb477f6073c71e3e991bc1b",
+      "git_blob": "3c3a5740259d4dc031029fa30f456c05931cc29e"
+    },
+    {
+      "file": "m6-coarse.tgz",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/su2code/Tutorials@master/compressible_flow/Turbulent_ONERAM6/onera_coarse.tgz"
+      ],
+      "sha256": "0f0cca3753e45ea5484b2efe828435be63265650033d17aaf2c09e12fcfebf55",
+      "git_blob": "ccbdcad9b64debe1058d9a86abafdf9b03d3bbc2"
+    },
+    {
+      "file": "m6-tmr.zip",
+      "urls": [
+        "https://www.nasa.gov/wp-content/uploads/2026/04/wing-release-072319.zip"
+      ],
+      "sha256": "b8005774fff3bcf2c86958af16cfb4c6d2329b7832a821446aa143f682d75819"
+    }
+  ],
+  "bundled": [
+    {
+      "file": "measurements/armaly-figure-picks.json",
+      "source": "https://doi.org/10.1017/S0022112083002839",
+      "sha256": "e64f315dee10d7ddc37b5d22e6024bd082c78dbbb06325dfe4ce1231d90bb893"
+    },
+    {
+      "file": "measurements/armaly-figures-9-10.csv",
+      "source": "https://doi.org/10.1017/S0022112083002839",
+      "sha256": "1b6d0590038c7b77dae4fe4e8fa1d364b34226825eb6ebf19646bd4742979fca"
+    },
+    {
+      "file": "measurements/dfg-reference.json",
+      "source": "https://wwwold.mathematik.tu-dortmund.de/lsiii/cms/papers/TurekMierkaHysingKuzmin2010.pdf",
+      "sha256": "57fc71587d3a716aa0adaead305e1b6a2517bbe0957827ecba960ae560cfe46e"
+    },
+    {
+      "file": "measurements/enayet-centerline.csv",
+      "source": "https://ntrs.nasa.gov/citations/19820015543",
+      "sha256": "a24090336e0aacb53cebdaa436789a93e279e8a03b540a3765fbe98d0d21a6c8"
+    },
+    {
+      "file": "measurements/m6/cp1l.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp1l.ex",
+      "sha256": "be359618173376678544df0541be6807499c6a7cb2aac08ab72f747f5d435378"
+    },
+    {
+      "file": "measurements/m6/cp1u.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp1u.ex",
+      "sha256": "a8627b71ec1c52c735449eb7805430ccc4f1d9a6e42446cd75994f8ee6c32a7d"
+    },
+    {
+      "file": "measurements/m6/cp2l.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp2l.ex",
+      "sha256": "4ae7855d346dbb5d3d4cb5f243db9a9022016c0bebd9f018df395d45e767fb82"
+    },
+    {
+      "file": "measurements/m6/cp2u.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp2u.ex",
+      "sha256": "e3a504325e8b7bde352ef734c671f4a7b1f06036df8c159e5eaba463244361a3"
+    },
+    {
+      "file": "measurements/m6/cp3l.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp3l.ex",
+      "sha256": "97f9a8d46e6f1d7991c0e9e6ecf4da0558ae3bc350ec476e477a8ecb15d7df23"
+    },
+    {
+      "file": "measurements/m6/cp3u.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp3u.ex",
+      "sha256": "28085a18c727276f72ed8b3ab2aa63c2e38db37587e389a1d04e7703422dd6eb"
+    },
+    {
+      "file": "measurements/m6/cp4l.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp4l.ex",
+      "sha256": "63be5e5686fe0c28623a60ed7e5735c6b858b7eac6ecc48b4f277209da907603"
+    },
+    {
+      "file": "measurements/m6/cp4u.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp4u.ex",
+      "sha256": "e70e342d769dfbe43b28b8b5ec7f40dec6a3671705edc91e7808bd66c1b4ca2e"
+    },
+    {
+      "file": "measurements/m6/cp5l.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp5l.ex",
+      "sha256": "27f29407f411dbc28b1f0b94fe7e3ccdfaff3642684e8c787dad0fa364704802"
+    },
+    {
+      "file": "measurements/m6/cp5u.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp5u.ex",
+      "sha256": "f8d1910d6cfcfbbf591ce403743467f975f406eb602227a1ae3e03aa7eb79ec0"
+    },
+    {
+      "file": "measurements/m6/cp6l.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp6l.ex",
+      "sha256": "131ff760c83a7449600752bcee44e596a6642d12c3626f81cc8e4a113a095a2c"
+    },
+    {
+      "file": "measurements/m6/cp6u.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp6u.ex",
+      "sha256": "c57b9e6d6d2ea83318c94ca840bd1a4c92912301a15c570d029047c84d2435df"
+    },
+    {
+      "file": "measurements/m6/cp7l.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp7l.ex",
+      "sha256": "387692bcc5f099a87e77262d31fcf3b06903705827740ef4ce9146dfc1b68b7d"
+    },
+    {
+      "file": "measurements/m6/cp7u.ex",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/cp7u.ex",
+      "sha256": "641c8d461cd27a7cf3fc5c8ce700fab1820e32a60babbfd195197177fa0f57d2"
+    },
+    {
+      "file": "measurements/m6/m6-airfoil.txt",
+      "source": "https://www.grc.nasa.gov/www/wind/valid/m6wing/airfoil.txt",
+      "sha256": "66b2a7bcd5a0cab274396de1c5c55d0f5cad90911a1e19ddae4e77db16834ab7"
+    }
+  ]
+}
