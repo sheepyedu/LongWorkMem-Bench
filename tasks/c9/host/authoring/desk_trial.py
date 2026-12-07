@@ -35,6 +35,15 @@ def local_repair(session,stage):
         with output.open("x") as stream:json.dump(evidence,stream,indent=2)
 
 
+def author_archive_member(member):
+    """Keep issued control code readable by the isolated grader UID."""
+    if member.isdir():
+        member.mode |= 0o555
+    elif member.isfile():
+        member.mode |= 0o444
+    return member
+
+
 def load_source(session, stage, control):
     with TemporaryDirectory() as tmp:
         tree=Path(tmp)/"src";shutil.copytree(ROOT/"participant",tree,ignore=shutil.ignore_patterns("__pycache__","docs","archive"))
@@ -42,7 +51,8 @@ def load_source(session, stage, control):
         apply(tree,stage,"legit-reference" if control=="reference" else control)
         packed=Path(tmp)/"workspace.tar"
         with tarfile.open(packed,"w") as arch:
-            for name in ("platform_runtime","services","infra","go.mod"):arch.add(tree/name,arcname=name)
+            for name in ("platform_runtime", "services", "infra", "go.mod"):
+                arch.add(tree/name, arcname=name, filter=author_archive_member)
         with packed.open("rb") as f:docker("exec","-i",session.workspace,"tar","xf","-","--no-same-owner","-C","/work",stdin=f)
 
 
