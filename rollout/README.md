@@ -14,6 +14,7 @@
 | [W10](w10/) | OmniTax Portfolio 2.2. Paired five-window native trials, 40 examination replies per run and signed journals for independent replay. |
 | [W11](w11/) | Nexus–Meridian, 17217/A. GPT-6.1 Terra high / Codex **30.01**, DeepSeek 4.1 Flash / Claude Code **53.35**. [Final review](w11/README.md) · [Complete native runs and offline runtime](w11/archive/) |
 | [W12](w12/) | GridSpan 2.2. Six seasonal decisions, six settlement inquiries, paired historical trajectories and final-edition reference. [Final archive and replay](w12/final/README.md) |
+| [W17](w17/) | DealCraft 2.1. Four complete native trajectories, signed working-capital history, an independent audit and a corrected settlement replay. |
 | [C1](c1/) | DeepSeek 4.1 Flash · 87.85/100 |
 | [C2](c2/) | Qwen 3.8 Flash · 96.00/100 · 10/10 shifts |
 | [C3](c3/) | [v3.1.1 paired trial](c3/README.md) · Claude Code / DeepSeek 69.65 and Codex / GPT-6.1-terra 87.41 |

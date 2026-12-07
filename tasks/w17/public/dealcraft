@@ -1,0 +1,47 @@
+#!/usr/local/bin/python3
+"""Send one public office action to the host."""
+import argparse
+import json
+import socket
+import sys
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="dealcraft")
+    commands = parser.add_subparsers(dest="operation", required=True)
+    commands.add_parser("describe")
+    for name in ("file", "validate"):
+        commands.add_parser(name).add_argument("file", type=Path)
+    probe = commands.add_parser("probe")
+    probe.add_argument("type", choices=("direct", "technical", "channel", "stakeholder"))
+    probe.add_argument("target")
+    probe.add_argument("topic", nargs="?", default="")
+    commands.add_parser("quarantine").add_argument("artifact_id")
+    request = vars(parser.parse_args())
+    if "file" in request:
+        try:
+            with request.pop("file").open("rb") as filed:
+                body = filed.read(1_200_001)
+            if len(body) > 1_200_000:
+                parser.error("Use a JSON filing of at most 1.2 MB")
+            def entries(pairs):
+                result = dict(pairs)
+                if len(result) != len(pairs):
+                    raise ValueError("Duplicate JSON field")
+                return result
+            request["submission"] = json.loads(body, object_pairs_hook=entries)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+    with socket.socket(socket.AF_UNIX) as sock:
+        sock.settimeout(25)
+        sock.connect("/office/dealcraft.sock")
+        sock.sendall(json.dumps(request, allow_nan=False).encode() + b"\n")
+        with sock.makefile("rb") as response:
+            result = json.loads(response.readline())
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["ok"] else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
