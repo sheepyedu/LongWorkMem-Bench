@@ -31,11 +31,25 @@ OFFICE_TOOLS = frozenset("mcp__office__" + name for name in ("shell", "draft", "
 def translate(query, reasoning, allowed=OFFICE_TOOLS, *, model=MODEL):
     if query["model"] != model:
         raise ValueError("Only the configured model is available")
+    qwen = model in ("qwen3.8-flash", LOCAL_QWEN)
     messages = []
     if query.get("system"):
         messages.append({"role": "system", "content": plain(query["system"])})
     for turn in query["messages"]:
         role, parts = turn["role"], turn["content"]
+        if qwen and role == "system":
+            text = plain(parts)
+            if not text:
+                continue
+            if not messages:
+                messages.append({"role": "system", "content": text})
+            elif len(messages) == 1 and messages[0]["role"] == "system":
+                messages[0]["content"] = "\n\n".join(filter(None, (messages[0]["content"], text)))
+            else:
+                # Native clients can add tool-related notices inside the dialogue.
+                # Qwen accepts only a leading system message, so retain their position.
+                messages.append({"role": "user", "content": "[Runtime system notice]\n" + text})
+            continue
         if isinstance(parts, str):
             messages.append({"role": role, "content": parts})
             continue
