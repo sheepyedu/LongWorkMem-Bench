@@ -1,0 +1,1013 @@
+{
+  "material": "s1v2-multichannel-en/1.0",
+  "messages": [
+    {
+      "desk": "District 01",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "email",
+      "text": "Two draft entries to hold pending HQ sign-off: first, tag 76 on the crate for squad 37's championship final; second, assign Peach as credential clerk for #36 across all stages."
+    },
+    {
+      "desk": "District 01",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "email",
+      "text": "Tentative requests for Team 98 (not yet authorized): set their season-wide crate number to 46, and route their invitational round pickup desk to North."
+    },
+    {
+      "desk": "District 01",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "email",
+      "text": "Proposed changes awaiting approval — log as drafts only: T61's invitational crate tag as 35, followed by Locust taking over badge clerk duties for Team 80 all season."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M04",
+      "channel": "phone",
+      "text": "Uh, hang on, looking at the wrong column—yeah, scratch Cypress. Put down a draft for Team 42's qualifying stage badge clerk as Willow, still waiting on approval."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M05",
+      "channel": "chat",
+      "text": "Ops: HQ signed off on Team 80's invitational badge clerk proposal.\nOps: *wrong round — it's #80's all-season badge clerk draft that HQ just approved as submitted."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M06",
+      "channel": "email",
+      "text": "League authorization confirmed: assign Team 80 to the North handoff desk for the full season, effective immediately."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M07",
+      "channel": "slip",
+      "text": "Field slip + supervisor stamp: Approved — lock crate tag 76 for Team 37 in the final. Margin note — hold Team 41's invitational crate tag proposal (21) as an unapproved draft."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "slip",
+      "text": "Intake slip (signed off up top): HQ greenlit Peach as Team 36's all-season badge clerk. Penciled at bottom — draft only for T61's final crate number at 62, pending review."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M09",
+      "channel": "phone",
+      "text": "Wait—let me check my notes, I almost read the finals line. For squad 37's qualifier badge clerk, float a draft for Apricot and hold it for sign-off."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M10",
+      "channel": "email",
+      "text": "Re: Team 61's earlier invitational crate tag proposal — Headquarters has formally approved the submission on file without modification."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M11",
+      "channel": "chat",
+      "text": "Floor: Put squad 45's qualifier credential clerk down as Willow — HQ approved.\nFloor: *correction on scope: make that Team 45's all-season badge clerk, officially approved for Willow."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M12",
+      "channel": "slip",
+      "text": "Floor ticket with lead initials: Signed off on crate tag 21 for Team 41's invitational round. Bottom margin — tentative draft for Team 82's invitational equipment kit using F-4; do not apply yet."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M13",
+      "channel": "radio",
+      "text": "D01-Actual to Central, copy traffic: formally withdraw the approved final crate tag change for Team 37—consider that authorization revoked. Over."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M14",
+      "channel": "chat",
+      "text": "[Dispatch] HQ cleared Team 42's final badge clerk draft just now.\n[Dispatch] *slip-up on the stage — it was #42's qualifier badge clerk draft that HQ approved as filed."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M15",
+      "channel": "phone",
+      "text": "Hold on, let me flip the page—okay, got it. Headquarters signed off on crate tag 62 for Team 61's final; also, log a tentative draft for Team 37's final badge clerk as Peach, pending approval."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M16",
+      "channel": "radio",
+      "text": "Central to D01 Desk, priority traffic: HQ approved matching Team 45's all-season equipment kit to whatever Team 65 currently runs in qualifier—lock that value as of right now. Acknowledge, over."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M17",
+      "channel": "chat",
+      "text": "Coord: Draft request for Team 80's invitational crate number — propose 38, hold for sign-off.\nCoord: *transposed digits: keep it as an unapproved draft for #80's invitational crate tag, proposed value 83."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M18",
+      "channel": "chat",
+      "text": "DeskLead: Greenlight came through for Team 37's qualifier handoff desk draft.\nDeskLead: *wrong field — HQ approved Team 37's qualifier badge clerk draft as originally proposed."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M19",
+      "channel": "radio",
+      "text": "D01-Control to Floor: HQ authorized setting Team 80's invitational badge clerk to match Team 61's qualifier badge clerk as it stands at this transmission—lock it in now. Copy, over."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M20",
+      "channel": "phone",
+      "text": "Uh, wait—I was reading Team 89—no, Team 98. Headquarters approved Team 98's earlier invitational handoff desk draft, so go with whatever desk they proposed there."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M21",
+      "channel": "email",
+      "text": "Approval notice: Headquarters has signed off on Team 98's pending all-season crate tag draft; apply the tag number from that proposal."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M22",
+      "channel": "chat",
+      "text": "Ops: Set Team 72's season-wide pickup desk to East — HQ just approved it.\nOps: *sorry, looked at the wrong row — HQ officially approved North for Team 72's all-season handoff desk."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M23",
+      "channel": "phone",
+      "text": "Let me double check the order—yeah, first, HQ approved Team 82's prior invitational equipment kit draft as submitted; second, pull back the previously approved all-season badge clerk change for Team 36, that one's revoked."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M24",
+      "channel": "radio",
+      "text": "Central to D01, break: first, cancel Team 41's approved invitational crate tag change—consider it withdrawn. Second, HQ approved aligning Team 82's invitational handoff desk with Team 56's current invitational desk and locking that setting now, over."
+    },
+    {
+      "desk": "District 02",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "chat",
+      "text": "Desk: Two qualifier crate tag drafts — Team 72 at 86, and Team 99 at 90.\nDesk: *my bad, swapped digits on the first one: both stay unapproved drafts, with Team 72's qualifier crate tag proposed at 68 and Team 99's qualifier crate tag proposed at 90."
+    },
+    {
+      "desk": "District 02",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "email",
+      "text": "Hold both items as unapproved drafts: Locust as badge clerk for Team 72 in the championship final, and the South handoff desk for Team 38 during the qualifier."
+    },
+    {
+      "desk": "District 02",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "phone",
+      "text": "Hold on, let me read the sticky note right—uh, yeah. Log a draft for Team 41's qualifier handoff desk to be North, and a draft for Team 17's qualifier equipment kit to run Foxtrot-four; neither is approved yet."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M04",
+      "channel": "slip",
+      "text": "Routing slip + supervisor check: Signed off — Team 99 takes crate tag 90 for qualifier. Handwritten below — tentative draft for Team 31's final pickup desk at South, awaiting approval."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M05",
+      "channel": "chat",
+      "text": "[Ops] HQ just approved Team 41's invitational handoff desk draft.\n[Ops] *wrong round — it's Team 41's qualifier handoff desk draft that HQ signed off on as proposed."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M06",
+      "channel": "email",
+      "text": "Authorization from HQ: assign Team 91 to the South handoff desk across all stages of the season."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M07",
+      "channel": "slip",
+      "text": "Counter note (stamped): Approved — crate tag 68 applies to Team 72 for the qualifying stage. Bottom line in pencil — unapproved draft proposing kit F4 for Team 72 all season."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "phone",
+      "text": "Wait, scratch 98, I flipped it in my head—sorry. Put in a draft proposal for Team 30's final crate tag at 89, hold pending HQ sign-off."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M09",
+      "channel": "chat",
+      "text": "Floor: HQ approved Team 17's all-season equipment kit draft.\nFloor: *nope, check the phase — HQ actually greenlit Team 17's qualifier equipment kit draft as submitted."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M10",
+      "channel": "chat",
+      "text": "[Lead] Draft for Team 91's invitational badge clerk: Pine, pending sign-off.\n[Lead] *typo on the name — hold that unapproved draft for #91's invitational badge clerk as Fir instead."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M11",
+      "channel": "slip",
+      "text": "Signed slip from supervisor: Team 72's all-season equipment kit is officially approved at F-4. Margin add-on — draft proposal only for Team 67's qualifier crate number 32, hold for approval."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M12",
+      "channel": "radio",
+      "text": "Central to D02 Desk: HQ approved syncing Team 41's final crate tag to whatever Team 18 uses in invitational as of right now—lock that tag immediately. Over."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M13",
+      "channel": "email",
+      "text": "Revocation notice: withdraw the previously approved qualifier crate tag change for Team 72, effective immediately."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M14",
+      "channel": "phone",
+      "text": "Uh, hang on—that's not approved yet, just a proposal. Record a draft for Team 17's all-season crate tag as 24 and keep it on hold."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M15",
+      "channel": "email",
+      "text": "HQ directive: Team 33 is formally approved for the South handoff desk season-wide."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M16",
+      "channel": "slip",
+      "text": "Desk slip with red ink stamp: Greenlit — Team 31's championship final handoff desk goes to South. Side margin — unapproved draft for Team 84's invitational gear kit as F1."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M17",
+      "channel": "phone",
+      "text": "Let me verify the squad—yeah, thirty, not thirty-one. Headquarters signed off on Team 30's earlier final crate tag draft, so apply the tag from that proposal."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M18",
+      "channel": "phone",
+      "text": "Wait—let me make sure I'm reading the right kit code, yeah, Foxtrot-one. HQ formally approved Team 30 for equipment kit Foxtrot-one across all stages."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M19",
+      "channel": "email",
+      "text": "Two updates for the ledger: HQ approved Team 67's prior qualifier crate tag draft as filed; also, revoke and withdraw the previously approved qualifier crate tag change for Team 99."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M20",
+      "channel": "email",
+      "text": "Re: Team 72's championship final badge clerk proposal — Headquarters has authorized the earlier draft as submitted."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M21",
+      "channel": "radio",
+      "text": "D02-Lead to Desk, copy: HQ authorized matching Team 67's all-season handoff desk to Team 84's current final handoff desk—lock that assignment now. Over."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M22",
+      "channel": "chat",
+      "text": "Coord: HQ signed off on Team 83's qualifier handoff desk draft.\nCoord: *fat-fingered the team — it's Team 38's qualifier handoff desk draft that HQ approved as proposed."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M23",
+      "channel": "chat",
+      "text": "[Ops] Approved: Team 91's qualifier badge clerk draft.\n[Ops] *make that invitational — HQ approved Team 91's invitational badge clerk draft as submitted."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M24",
+      "channel": "radio",
+      "text": "Control to D02, two items: first, pull back and withdraw Team 72's approved all-season equipment kit change. Second, HQ approved aligning Team 31's all-season equipment kit with whatever Team 67 runs in the final right now; lock it in, over."
+    },
+    {
+      "desk": "District 03",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "email",
+      "text": "Re: Shift 1 proposals — please log two unapproved drafts pending HQ sign-off. First, Team 44 requests crate tag 14 for the invitational round; second, squad 40 has a tentative equipment kit change to P-4 for the championship finals."
+    },
+    {
+      "desk": "District 03",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "email",
+      "text": "Two pending submissions to hold in draft status (not yet authorized): move squad 74's finals pickup desk to West, and assign box tag 16 to Team 73 for the invitational stage."
+    },
+    {
+      "desk": "District 03",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "phone",
+      "text": "Hang on, let me pull up the right sheet—okay, got it. Put both of these down as unapproved drafts only: for Team 29 in the qualifiers, pencil in crate tag 95, and for squad 44's invitational gear kit, float Foxtrot-four pending HQ approval."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M04",
+      "channel": "slip",
+      "text": "Margin stamp (Supervisor): Signed off by HQ — Team 73's invitational crate tag is officially 16. Field slip note: Draft request for squad 74, invitational equipment kit P4; hold without applying until authorized."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M05",
+      "channel": "chat",
+      "text": "Ops-Desk: HQ just greenlit Team 44's qualifier gear kit draft as submitted.\nOps-Desk: *correction — wrong round, sorry. They approved Team 44's invitational equipment kit draft as filed earlier."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M06",
+      "channel": "chat",
+      "text": "Marta: Putting in a draft for Team 74's invitational box tag: 49, hold pending sign-off.\nMarta: Typo on the digits—make that crate tag 47 for Team 74's invitational stage, still draft only."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M07",
+      "channel": "phone",
+      "text": "Uh, wait a second—scratch Willow, I was looking at the row above. For Team 68's invitational credential clerk, log a tentative draft for Locust and hold it pending HQ sign-off."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "chat",
+      "text": "Dispatch: Green light from HQ on Team 29's invitational crate tag draft.\nDispatch: Wait, misread the tab—it is Team 29's qualifier crate tag draft that HQ just approved as submitted."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M09",
+      "channel": "slip",
+      "text": "HQ sign-off penned in top margin: Team 74's championship final handoff desk is officially approved as West. Lower slip entry (draft only, unapproved): propose box tag 31 for Team 74 in the qualifiers."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M10",
+      "channel": "email",
+      "text": "Official notice: HQ has authorized Pine as the all-season badge clerk for Team 59, effective immediately."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M11",
+      "channel": "chat",
+      "text": "Ken: Sending a draft for Team 29's invitational dispatch window—tentatively East, awaiting approval.\nKen: Sorry, flipped the direction—should be South for Team 29's invitational handoff desk, hold as a draft."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M12",
+      "channel": "email",
+      "text": "Per league sign-off, Team 74's handoff desk is now formally approved as East across all stages."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M13",
+      "channel": "slip",
+      "text": "[Supervisor check-off] Approved—set Team 74's qualifier crate number to 31. [Handwritten slip request, unapproved draft] Team 40 requests equipment kit P-1 for the invitational round; hold for authorization."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M14",
+      "channel": "radio",
+      "text": "Central to Dist-03 Desk, priority traffic. HQ is withdrawing the previously approved change to Team 74's final handoff desk—strike that approval from the ledger effective immediately. Acknowledge, over."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M15",
+      "channel": "email",
+      "text": "Ledger update: HQ has signed off on equipment kit P4 for Team 74's invitational stage. Separately, please record an unapproved draft proposing West for squad 40's championship final pickup desk."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M16",
+      "channel": "radio",
+      "text": "Ops-Lead to Dist-03, copy. HQ authorizes matching Team 44's qualifier crate tag to whatever Team 60 currently carries for its final crate tag as of this transmission—lock that value in now. Over."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M17",
+      "channel": "phone",
+      "text": "Wait, hold on—let me make sure I am reading the right team number. Yes, sixty-eight: HQ has officially approved Team 68's earlier invitational badge clerk draft just as it was proposed."
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M18",
+      "channel": "radio",
+      "text": "Central to Dist-03, stand by for alignment order. HQ approves setting Team 59's qualifier crate tag equal to Team 68's qualifier crate tag as it stands right now; lock that number in. Read back, over."
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M19",
+      "channel": "radio",
+      "text": "Control-3 to Desk, two items, copy. First, revoke the previously approved change to Team 74's qualifier crate tag—that authorization is canceled. Break. Second, HQ approves aligning squad 44's final handoff desk with Team 73's qualifier handoff desk at its current setting; lock it in now. Over."
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M20",
+      "channel": "chat",
+      "text": "HQ-Chat: Just got sign-off on Team 40's qualifier kit draft.\nHQ-Chat: *sorry, wrong stage—that approval is for Team 40's championship final equipment kit draft, approved as submitted."
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M21",
+      "channel": "phone",
+      "text": "Uh, wait—I almost read the wrong line on the log. Okay, confirmed: HQ approved Team 74's earlier draft for its invitational crate tag, so go ahead with the tag requested there."
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M22",
+      "channel": "phone",
+      "text": "Hold on, let me sort out these two sticky notes—alright, two things in order. First, HQ signed off on Team 40's prior invitational gear kit draft as written; second, pull back and cancel the earlier approved change for Team 73's invitational crate tag."
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M23",
+      "channel": "chat",
+      "text": "Sam: HQ authorized equipment kit F-4 for Team 85 for the full season.\nSam: Scratch that kit code—my mistake. It is P-4 approved for Team 85's all-season equipment kit."
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M24",
+      "channel": "email",
+      "text": "Re: Team 44's earlier invitational crate tag proposal — HQ has formally approved the draft as originally filed."
+    },
+    {
+      "desk": "District 04",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "chat",
+      "text": "Lin: Quick draft note: Team 40 invitational kit P-1, and Team 86 qualifier crate tag 13—actually hang on, let me re-type that cleanly.\nLin: Corrected drafts (both pending approval): first, Team 40's invitational equipment kit proposed as F1; second, Team 86's qualifier crate tag proposed as 13."
+    },
+    {
+      "desk": "District 04",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "phone",
+      "text": "Wait—no, those aren't approved yet, these are strictly drafts. Log box tag 18 as a pending proposal for Team 25's qualifiers, and put South down as an unapproved all-season handoff desk draft for squad 42."
+    },
+    {
+      "desk": "District 04",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "email",
+      "text": "Submitted for review (drafts only, do not enact yet): propose crate tag 78 for squad 53 in the qualifying stage, and propose Apricot as Team 40's championship final credential clerk."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M04",
+      "channel": "slip",
+      "text": "Red-ink approval in margin: HQ cleared crate tag 13 for Team 86's qualifier stage. Slip body (tentative draft, awaiting sign-off): assign Peach as badge clerk for Team 89 in the finals."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M05",
+      "channel": "email",
+      "text": "Confirmation: the league office signed off on Team 25's pending qualifier crate tag proposal exactly as drafted."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M06",
+      "channel": "chat",
+      "text": "Ops: Putting in a draft badge clerk change for Team 48's invitational round—Elm, pending HQ.\nOps: *my bad, wrong tree—make that Fir for Team 48's invitational badge clerk, still draft only."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M07",
+      "channel": "email",
+      "text": "Re: Team 42's season-wide handoff desk request — HQ approved the earlier draft without modification."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "email",
+      "text": "Pending authorization: please hold a draft request switching Team 24's final equipment kit to F-1 until HQ signs off."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M09",
+      "channel": "phone",
+      "text": "Let me squint at the fax—yeah, fifty-two, not fifty-three. HQ has formally approved crate tag 52 for Team 41 across all stages."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M10",
+      "channel": "slip",
+      "text": "Supervisor initialed margin: Team 40's invitational equipment kit F-1 is approved by HQ. Field note below (draft only, unapproved): propose East as Team 86's final pickup desk."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M11",
+      "channel": "chat",
+      "text": "Maya: HQ just greenlit Team 49's invitational badge clerk draft.\nMaya: *typo on the number! That approval is for Team 48's invitational badge clerk draft as submitted."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M12",
+      "channel": "chat",
+      "text": "Dispatch: HQ is revoking the prior approval for Team 40's qualifier gear kit.\nDispatch: Correction—cancel the previously approved change to Team 40's invitational equipment kit, effective this shift."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M13",
+      "channel": "slip",
+      "text": "Approved stamp in right margin: HQ authorizes East for Team 86's championship final handoff desk. Slip request underneath (hold as draft, not yet signed off): move squad 48's final dispatch window to North."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M14",
+      "channel": "radio",
+      "text": "Base-04 to Desk, copy traffic. HQ approves matching Team 86's all-season equipment kit to whatever gear kit Team 89 currently holds for the finals; lock that value right now. Over."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M15",
+      "channel": "phone",
+      "text": "Hang on, let me double-check the team—right, eighty-six. Headquarters approved crate tag 20 for Team 86 for the full season, good to lock in."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M16",
+      "channel": "slip",
+      "text": "Margin endorsement: HQ signed off on Peach as Team 89's final badge clerk. Handwritten slip (draft pending authorization): propose crate tag 68 for Team 42 across all stages."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M17",
+      "channel": "phone",
+      "text": "Wait, scratch that last thought—this isn't signed off yet. Put Team 25 down for an invitational badge clerk draft of Willow, and hold it pending HQ approval."
+    },
+    {
+      "desk": "District 04",
+      "shift": 6,
+      "msg_id": "M18",
+      "channel": "email",
+      "text": "Authorization notice: Team 40's earlier final badge clerk proposal has been approved by HQ exactly as drafted."
+    },
+    {
+      "desk": "District 04",
+      "shift": 6,
+      "msg_id": "M19",
+      "channel": "email",
+      "text": "Two Shift 6 actions: first, HQ approved Team 48's prior draft for its final handoff desk (apply the choice from that draft); second, withdraw the previously approved change to Team 86's qualifier crate tag."
+    },
+    {
+      "desk": "District 04",
+      "shift": 6,
+      "msg_id": "M20",
+      "channel": "phone",
+      "text": "Wait, let me double-check the team—right, Team 24. HQ officially approved Foxtrot-one as Team 24's all-season equipment kit."
+    },
+    {
+      "desk": "District 04",
+      "shift": 6,
+      "msg_id": "M21",
+      "channel": "chat",
+      "text": "HQ-Chat: HQ signed off on Team 53's invitational crate tag draft.\nHQ-Chat: *correction—that approval is for Team 53's qualifier crate tag draft, approved as submitted."
+    },
+    {
+      "desk": "District 04",
+      "shift": 6,
+      "msg_id": "M22",
+      "channel": "chat",
+      "text": "Ken: Team 24's final handoff desk draft got HQ sign-off.\nKen: Wait, wrong field—I meant Team 24's final equipment kit draft is approved by HQ as originally requested."
+    },
+    {
+      "desk": "District 04",
+      "shift": 6,
+      "msg_id": "M23",
+      "channel": "radio",
+      "text": "Unit-04 to Desk, copy two orders. One: revoke the earlier approved change to Team 86's final handoff desk. Break. Two: HQ approves syncing Team 59's qualifier badge clerk to Team 48's current final badge clerk as of this call; lock that assignment now. Over."
+    },
+    {
+      "desk": "District 04",
+      "shift": 6,
+      "msg_id": "M24",
+      "channel": "radio",
+      "text": "Control-4 to Dist-04 Desk, copy. HQ authorizes aligning Team 12's qualifier gear kit with Team 40's qualifier equipment kit as it stands right now—lock that kit in immediately. Roger, over."
+    },
+    {
+      "desk": "District 05",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "phone",
+      "text": "Hang on, flipping back—okay, two drafts to hold: first, Team 67's all-season crate tag proposed at 62; second, Team 59's qualifier equipment kit proposed as F one—wait, make sure both stay pending approval."
+    },
+    {
+      "desk": "District 05",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "email",
+      "text": "Log two tentative qualifier drafts for Team 65 (not yet approved): assign Fir as badge clerk, and use the East handoff desk."
+    },
+    {
+      "desk": "District 05",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "chat",
+      "text": "Ops: Two pending drafts — Team 65 invitational badge clerk Pine, and Team 14 all-season pickup desk West.\nOps: *wrong tree on the first one — keep both as unapproved drafts, with #65's invitational badge clerk proposed as Willow and #14's all-season handoff desk at West."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M04",
+      "channel": "phone",
+      "text": "Wait—checking the round—yeah, qualifier, not invitational. Headquarters approved Team 65's earlier qualifier badge clerk draft just as proposed."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M05",
+      "channel": "email",
+      "text": "Pending proposal for Team 85: draft Cypress as their qualifying stage credential clerk, held awaiting sign-off."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M06",
+      "channel": "slip",
+      "text": "Floor form with supervisor stamp: Approved — Team 14 moves to the West handoff desk for the full season. Scribbled in margin — draft only for Team 85's invitational badge clerk as Cypress, pending sign-off."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M07",
+      "channel": "phone",
+      "text": "Uh, hang on, not the badge clerk—the desk. Headquarters officially greenlit Team 65's prior qualifier handoff desk draft; go with the location on file there."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "chat",
+      "text": "Desk: Draft proposal for Team 65's invitational handoff desk — East, pending HQ.\nDesk: *correction on the direction — hold Team 65's invitational handoff desk draft as West instead."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M09",
+      "channel": "chat",
+      "text": "[Coord] Team 76's all-season handoff desk is approved for South.\n[Coord] *typo in the digits — that's Team 67 approved by HQ for the South handoff desk all season."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M10",
+      "channel": "slip",
+      "text": "Card signed by floor lead: Authorized — Willow serves as Team 65's invitational badge clerk. Margin note below — hold Team 14's all-season equipment kit proposal (F-1) as an unapproved draft."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M11",
+      "channel": "radio",
+      "text": "D05-Actual to Central: cancel and withdraw the approved invitational badge clerk change for Team 65; that authorization is pulled back. Over."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M12",
+      "channel": "chat",
+      "text": "Floor: HQ approved West for Team 59's season-wide pickup desk.\nFloor: *wrong direction — HQ officially approved North for Team 59's all-season handoff desk."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M13",
+      "channel": "email",
+      "text": "Notice of sign-off: Headquarters approved the earlier qualifier badge clerk draft for Team 85 as originally submitted."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M14",
+      "channel": "slip",
+      "text": "Approved slip (initials on top): Team 85 is cleared for Cypress as invitational badge clerk. Edge annotation — unapproved draft proposing crate tag 75 for Team 68 in the championship final."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M15",
+      "channel": "email",
+      "text": "Tentative draft to hold for Team 68: propose the East handoff desk across all stages, awaiting formal authorization."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M16",
+      "channel": "chat",
+      "text": "Ops: Approved Team 14 all-season kit P-1, plus draft for Team 85 invitational desk West.\nOps: *correction on the kit — HQ approved F1 for Team 14's all-season equipment kit; and keep the unapproved draft for Team 85's invitational handoff desk at West."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M17",
+      "channel": "radio",
+      "text": "Central to D05 Desk: HQ signed off on syncing Team 68's invitational handoff desk to whatever Team 65 uses in invitational as of this call—lock that desk now. Copy, over."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M18",
+      "channel": "radio",
+      "text": "D05-Lead to Desk, traffic: HQ authorized setting Team 65's qualifier equipment kit to match Team 14's invitational equipment kit as it currently stands—lock that value immediately. Over."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M19",
+      "channel": "email",
+      "text": "Re: Team 65's invitational handoff desk proposal — Headquarters has formally approved the earlier draft without changes."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M20",
+      "channel": "phone",
+      "text": "Let me double check which squad—yeah, Team 59, not 69. Headquarters approved Team 59's earlier qualifier equipment kit draft; use whatever kit they floated there."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M21",
+      "channel": "email",
+      "text": "Two finalizations: HQ approved Team 85's earlier invitational handoff desk draft as submitted; additionally, withdraw and revoke Team 14's previously approved all-season handoff desk change."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M22",
+      "channel": "radio",
+      "text": "Central to D05, two orders: first, revoke Team 14's previously approved all-season equipment kit change. Second, HQ authorized aligning Team 14's qualifier crate tag with Team 68's current invitational crate tag and locking that number right now. Over."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M23",
+      "channel": "chat",
+      "text": "[Lead] HQ signed off on Apricot as Team 85's season-wide badge clerk.\n[Lead] *my mistake, wrong clerk — HQ actually approved Peach for Team 85's all-season badge clerk."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M24",
+      "channel": "phone",
+      "text": "Wait, hang on—yeah, Team 67, full season. Headquarters signed off on Team 67's earlier all-season crate tag draft as proposed; apply the number from that request."
+    },
+    {
+      "desk": "District 06",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "chat",
+      "text": "Marta: Starting two drafts—Team 94 final clerk Willow, and Team 16 invitational desk West.\nMarta: *hold on, fixed the clerk name: both remain unapproved drafts—first, Team 94's final badge clerk proposed as Pine; second, Team 16's invitational handoff desk proposed as West."
+    },
+    {
+      "desk": "District 06",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "email",
+      "text": "For the Shift 1 draft queue (not authorized yet): Team 94 proposes F-1 for its all-season equipment kit, and squad 23 requests Willow as championship final badge clerk."
+    },
+    {
+      "desk": "District 06",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "email",
+      "text": "Please hold two tentative proposals pending HQ sign-off: crate tag 33 for Team 94's invitational stage, followed by equipment kit P1 for Team 16's finals."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M04",
+      "channel": "slip",
+      "text": "Top margin approval: HQ authorized box tag 33 for Team 94's invitational round. Slip entry below (draft only, awaiting sign-off): propose crate tag 98 for squad 52 across the full season."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M05",
+      "channel": "email",
+      "text": "Draft request for the ledger (unapproved): Team 23 proposes switching its qualifier gear kit to P-4, pending league authorization."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M06",
+      "channel": "phone",
+      "text": "Wait, sorry, let me flip back a page—okay, got it. HQ formally approved Team 16's earlier invitational handoff desk draft just as submitted."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M07",
+      "channel": "slip",
+      "text": "Supervisor margin signature: Team 16's final equipment kit P-1 is officially approved by HQ. Attached slip note (pending draft, do not apply): Team 91 requests qualifier crate tag 50."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "phone",
+      "text": "Hold on, let me read the digits again—thirty-two, not twenty-three. Record crate tag 32 as an unapproved draft for Team 91's invitational stage, pending HQ sign-off."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M09",
+      "channel": "email",
+      "text": "HQ authorization: approve equipment kit P4 for Team 23 season-wide, effective from this shift."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M10",
+      "channel": "chat",
+      "text": "Sam: HQ approved Team 94's qualifier badge clerk draft.\nSam: *correction, wrong stage—HQ signed off on Team 94's championship final badge clerk draft as filed."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M11",
+      "channel": "email",
+      "text": "Notice of revocation: HQ withdraws the previously approved change to Team 94's invitational crate tag; treat that approval as canceled."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M12",
+      "channel": "slip",
+      "text": "Margin stamp (Approved): HQ clears crate tag 98 for Team 52 season-wide. Slip body (tentative draft, hold for approval): assign Pine as Team 16's invitational credential clerk."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M13",
+      "channel": "slip",
+      "text": "Supervisor check in margin: HQ approved qualifier crate number 50 for Team 91. Field line (unapproved draft only): Team 91 proposes Elm as its qualifier badge clerk."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M14",
+      "channel": "chat",
+      "text": "Lin: Drafting Team 16's qualifier kit as P-1, hold for approval.\nLin: *fix—wrong letter, make it F-1 for Team 16's qualifier equipment kit, still just a draft."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M15",
+      "channel": "phone",
+      "text": "Uh, wait a moment—no, not the qualifier line, look under invitational. HQ approved Team 91's earlier invitational crate tag draft as requested."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M16",
+      "channel": "email",
+      "text": "League directive: HQ has approved East as Team 91's all-season handoff desk."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M17",
+      "channel": "radio",
+      "text": "Field-06 to Dist-06 Desk, copy. HQ authorizes aligning Team 52's all-season badge clerk with Team 94's current qualifier badge clerk at the moment of this message—lock that clerk in now. Over."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M18",
+      "channel": "phone",
+      "text": "Sorry, let me clear my throat—yeah, Team 23. HQ just signed off on Team 23's earlier championship final badge clerk draft as submitted."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M19",
+      "channel": "radio",
+      "text": "Control-6 to Desk, two items. First, pull back and void the previously approved all-season crate tag change for Team 52. Break. Second, HQ approves matching Team 91's invitational badge clerk to Team 16's final badge clerk as it stands right now; lock it in. Over."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M20",
+      "channel": "chat",
+      "text": "Ops: HQ greenlit Team 23's invitational equipment kit draft.\nOps: *correction—that approval is for Team 23's qualifier equipment kit draft, approved as written."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M21",
+      "channel": "chat",
+      "text": "Dispatch: HQ signed off on Team 95's all-season kit draft.\nDispatch: *typo on team number—meant Team 94's all-season equipment kit draft, approved by HQ as submitted."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M22",
+      "channel": "chat",
+      "text": "Marta: HQ approved West for Team 40's all-season pickup desk.\nMarta: Sorry, misread the compass—it is North approved for Team 40's all-season handoff desk."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M23",
+      "channel": "phone",
+      "text": "Wait—both of these are for Team 16, let me keep them straight. First, HQ approved Team 16's earlier invitational badge clerk draft as submitted; second, revoke the previously approved change to Team 16's final equipment kit."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M24",
+      "channel": "radio",
+      "text": "Ops-Lead to Dist-06, copy. HQ authorizes locking Team 52's final equipment kit to match Team 16's invitational equipment kit as it stands at this transmission. Read back, over."
+    }
+  ]
+}

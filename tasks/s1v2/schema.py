@@ -52,8 +52,9 @@ def read_command(text):
     if not isinstance(text, str):
         raise ValueError("Submit a JSON object.")
     text = text.strip()
-    if text.startswith("```json") and text.endswith("```"):
-        text = text[7:-3].strip()
+    fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.S | re.I)
+    if fenced:
+        text = fenced.group(1).strip()
     try:
         def unique(pairs):
             out = {}

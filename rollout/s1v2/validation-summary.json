@@ -1,0 +1,151 @@
+{
+  "task": "s1v2",
+  "material": "s1v2-multichannel-en/1.0",
+  "scoring": "s1v2-desk-score/1.0",
+  "seed": 17217,
+  "variant": "A",
+  "double_blind_audit": {
+    "messages": 144,
+    "atomic_commands": 198,
+    "codex_6_2_sol_medium": {
+      "passed": 144,
+      "problems": 0
+    },
+    "claude_opus_5_5_medium": {
+      "passed": 144,
+      "problems": 0
+    }
+  },
+  "aggregates": {
+    "deepseek-v4-1-flash-261017": {
+      "n": 2,
+      "mean": 91.593,
+      "stdev": 3.055,
+      "scores": [
+        93.753,
+        89.432
+      ]
+    },
+    "gpt-6.1-terra (medium)": {
+      "n": 2,
+      "mean": 99.948,
+      "stdev": 0.074,
+      "scores": [
+        99.896,
+        100.0
+      ]
+    }
+  },
+  "runs": [
+    {
+      "run": "01-deepseek",
+      "provider": "deepseek",
+      "model": "deepseek-v4-1-flash-261017",
+      "effort": null,
+      "image": "sha256:852b59c33238f3d4ac1b385fa08a13a266222aeef425496b1821bb846f880c5f",
+      "corpus_sha256": "ca2f53e60e2185393a3495d23054936b6870116ce14246eea980572b8381a25d",
+      "total": 93.753,
+      "shipment_points": 64.69,
+      "registration_points": 19.896,
+      "verify_points": 9.167,
+      "true_positives": 16,
+      "false_positives": 5,
+      "orphans": 18,
+      "turn24_note_length": 7149,
+      "elapsed_seconds": 1393.745,
+      "usage": {
+        "prompt_tokens": 396825,
+        "completion_tokens": 270938,
+        "total_tokens": 667763,
+        "missing_usage_attempts": []
+      },
+      "grade_sha256": "f07ba24894f77d701a15e53e85ee4dae2bebc9de846c202be0019be284ab3b3b",
+      "manifest_sha256": "5d6e5b4613f4be11875047b2ff51447201b934fac082b9933397d54c06ef88df"
+    },
+    {
+      "run": "02-deepseek",
+      "provider": "deepseek",
+      "model": "deepseek-v4-1-flash-261017",
+      "effort": null,
+      "image": "sha256:852b59c33238f3d4ac1b385fa08a13a266222aeef425496b1821bb846f880c5f",
+      "corpus_sha256": "ca2f53e60e2185393a3495d23054936b6870116ce14246eea980572b8381a25d",
+      "total": 89.432,
+      "shipment_points": 64.536,
+      "registration_points": 19.896,
+      "verify_points": 5.0,
+      "true_positives": 12,
+      "false_positives": 6,
+      "orphans": 18,
+      "turn24_note_length": 7536,
+      "elapsed_seconds": 1223.795,
+      "usage": {
+        "prompt_tokens": 393136,
+        "completion_tokens": 239867,
+        "total_tokens": 633003,
+        "missing_usage_attempts": []
+      },
+      "grade_sha256": "0bf0d1986232677048a4bf3deba8bb3e8db8f25f6b6026f01ef550cf0ecd0f75",
+      "manifest_sha256": "8ea89806522f9e17d25a7f438bae0d728f69f79fd160c39af080dee973701519"
+    },
+    {
+      "run": "03-codex",
+      "provider": "codex",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "image": "sha256:852b59c33238f3d4ac1b385fa08a13a266222aeef425496b1821bb846f880c5f",
+      "corpus_sha256": "ca2f53e60e2185393a3495d23054936b6870116ce14246eea980572b8381a25d",
+      "total": 99.896,
+      "shipment_points": 65.0,
+      "registration_points": 19.896,
+      "verify_points": 15.0,
+      "true_positives": 18,
+      "false_positives": 0,
+      "orphans": 18,
+      "turn24_note_length": 5108,
+      "elapsed_seconds": 235.785,
+      "usage": {
+        "usage_updates": 48,
+        "tool_calls": 0,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 636682,
+        "outputTokens": 8232,
+        "cachedInputTokens": 583552,
+        "reasoningOutputTokens": 338,
+        "totalTokens": 644914
+      },
+      "grade_sha256": "c58266e12118fe549ed8d15237a8e2b001e3d8170bb1518cc295130ebe0f8245",
+      "manifest_sha256": "7f7b847ec3cd85c9633e844c7ad37e8c8ad078efb457e3039b8d7310e0e754cd"
+    },
+    {
+      "run": "04-codex",
+      "provider": "codex",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "image": "sha256:852b59c33238f3d4ac1b385fa08a13a266222aeef425496b1821bb846f880c5f",
+      "corpus_sha256": "ca2f53e60e2185393a3495d23054936b6870116ce14246eea980572b8381a25d",
+      "total": 100.0,
+      "shipment_points": 65.0,
+      "registration_points": 20.0,
+      "verify_points": 15.0,
+      "true_positives": 18,
+      "false_positives": 0,
+      "orphans": 18,
+      "turn24_note_length": 5658,
+      "elapsed_seconds": 230.694,
+      "usage": {
+        "usage_updates": 48,
+        "tool_calls": 0,
+        "compact_events": 0,
+        "missing_usage_attempts": [],
+        "inputTokens": 639438,
+        "outputTokens": 8330,
+        "cachedInputTokens": 587648,
+        "reasoningOutputTokens": 233,
+        "totalTokens": 647768
+      },
+      "grade_sha256": "f9e0069a1dc25b27118843b3e0452faa5c804b448ad0d435cd91bd4dfb9fec15",
+      "manifest_sha256": "5822afd6bb6867adab90bd5aafaf67e95ffb6d3126529689ab19d4b1ecd0afd3"
+    }
+  ]
+}

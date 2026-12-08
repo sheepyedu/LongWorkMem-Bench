@@ -6,8 +6,10 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 import time
-from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+from urllib.request import ProxyHandler, Request, build_opener, urlopen
 
 from tasks.protocol import S1V2_MATERIAL, S1V2_SCORING, S1V2_INTERFACE, S1V2_HANDOVER
 from . import corpus
@@ -17,7 +19,7 @@ from .schema import RULES, retry_message
 
 
 class DeepSeek:
-    def __init__(self, model=None, max_tokens=16384):
+    def __init__(self, model=None, max_tokens=65536):
         ark = bool(os.getenv("ARK_API_KEY"))
         self.key = os.getenv("ARK_API_KEY") or os.getenv("DEEPSEEK_API_KEY")
         if not self.key:
@@ -38,8 +40,19 @@ class DeepSeek:
         self.messages.append(dict(role="user", content=prompt))
         request = dict(model=self.model, messages=list(self.messages), max_tokens=self.max_tokens)
         req = Request(self.url, data=json.dumps(request).encode(), headers={"Authorization": "Bearer " + self.key, "Content-Type": "application/json"})
-        with urlopen(req, timeout=600) as response:
-            result = json.load(response)
+        for retry in range(4):
+            try:
+                with urlopen(req, timeout=600) as response:
+                    result = json.load(response)
+                break
+            except HTTPError as exc:
+                if retry == 3 or exc.code not in (408, 429, 500, 502, 503, 504):
+                    raise
+                time.sleep(2 ** (retry + 1))
+            except (URLError, TimeoutError, ConnectionError) as exc:
+                if retry == 3:
+                    raise
+                time.sleep(2 ** (retry + 1))
         answer = result["choices"][0]["message"]["content"]
         if not isinstance(answer, str):
             raise ValueError("Chat endpoint returned no text answer")
@@ -71,7 +84,7 @@ def usage_summary(run, meta):
 
 
 def run_task(run, provider="deepseek", *, model="gpt-6.1-terra", effort="medium", deepseek_model=None,
-             image=IMAGE, max_tokens=16384, engine_factory=open_engine, response_override=None):
+             image=IMAGE, max_tokens=65536, engine_factory=open_engine, response_override=None):
     """Run one independent season. Injection points are for offline protocol tests only."""
     run = Path(run)
     run.mkdir(parents=True, exist_ok=False, mode=0o700)
@@ -156,6 +169,8 @@ def run_task(run, provider="deepseek", *, model="gpt-6.1-terra", effort="medium"
                 meta["turns"].append(entry)
                 meta["sessions"] = sessions
                 corpus.write(run / "manifest.json", meta)
+                if turn in (1, 12, 24, 25, 36, 48) or len(entry["attempts"]) > 1:
+                    print(f"[{run.name}] turn {turn}/48 complete (attempts={len(entry['attempts'])})", file=sys.stderr, flush=True)
             grade = local.score(local.receipts)
             corpus.write(run / "grade.json", grade)
             meta.update(status="complete", budget_terminal="complete", elapsed_seconds=round(time.monotonic() - start, 3),
@@ -269,7 +284,7 @@ def main():
     parser.add_argument("--model", default="gpt-6.1-terra")
     parser.add_argument("--deepseek-model")
     parser.add_argument("--effort", default="medium")
-    parser.add_argument("--max-tokens", type=int, default=16384)
+    parser.add_argument("--max-tokens", type=int, default=65536)
     parser.add_argument("--image", default=IMAGE)
     args = parser.parse_args()
     if args.replay:

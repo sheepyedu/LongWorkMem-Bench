@@ -86,7 +86,7 @@ python -m tasks.s1v2.eval_runner --out-dir rollout/s1v2/batch \
 python -m tasks.s1v2.eval_runner --replay rollout/s1v2/batch/01-deepseek
 ```
 
-DeepSeek 优先使用环境 `ARK_API_KEY`、`ARK_BASE_URL`、`ARK_MODEL`，默认 HTTPS 地址 `https://ark.cn-beijing.volces.com/api/v3/chat/completions`，模型 `deepseek-v4-1-flash-261017`。也支持 `DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL`，默认兼容地址 `https://api.deepseek.com/chat/completions`。Base URL 可以是完整 completions 地址或其前缀。`--deepseek-model` 可覆盖环境，`--max-tokens` 控制每次回答上限，默认 16384。密钥只留宿主环境，不写日志或容器。没有 Claude CLI 调用。
+DeepSeek 优先使用环境 `ARK_API_KEY`、`ARK_BASE_URL`、`ARK_MODEL`，默认 HTTPS 地址 `https://ark.cn-beijing.volces.com/api/v3/chat/completions`，模型 `deepseek-v4-1-flash-261017`。也支持 `DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL`，默认兼容地址 `https://api.deepseek.com/chat/completions`。Base URL 可以是完整 completions 地址或其前缀。`--deepseek-model` 可覆盖环境，`--max-tokens` 控制每次回答上限，默认 65536（确保 Turn 24 长思维链与全量交班笔记不被输出预算截断）。密钥只留宿主环境，不写日志或容器。没有 Claude CLI 调用。
 
 Codex 复用 `tasks.codex_client.Client`，通过 `codex app-server --stdio` 运行，`specs=[]`，Turn 1/25 分别创建独立 thread。DeepSeek 同样重置两段完整消息历史。所有任务各自持有独立容器、客户端、历史和输出目录，全局线程池并发受 `--workers` 限制。
 
@@ -105,16 +105,18 @@ python -m tasks.s1v2.baselines all
 git diff --exit-code -- tasks/s1/ tests/test_public_protocol.py tests/english-materials.json
 ```
 
-确定性默认英文版实测：
+冻结多渠道自然语言版（`tasks/s1v2/data/corpus.json`，经 `GPT-6.2-Sol Medium` 与 `Claude Opus 5.5 Medium` 双盲反译各 144/144 零误差通过）控制基线与正式双模型验证（详见 [rollout/s1v2/README.md](../../rollout/s1v2/README.md)）：
 
-| 玩家 | 总分 / 100 |
-|---|---:|
-| oracle | 100.000 |
-| simple_regex | 50.065 |
-| ignore_warehouse | 89.057 |
-| trust_warehouse | 79.752 |
-| verify_none | 80.560 |
-| verify_all | 80.560 |
-| ignore_drafts | 74.852 |
+| 玩家 / 模型 | 总分 / 100 | 说明 |
+|---|---:|---|
+| `oracle` | 100.000 | 宿主真值经公开协议、核实与无损 `note` 交接 |
+| `gpt-6.1-terra` (`medium`, `n=2`) | 99.948 | 实测两轮：`99.896`、`100.000`（核实 18/18 零误报） |
+| `deepseek-v4-1-flash-261017` (`n=2`) | 91.593 | 实测两轮：`93.753`、`89.432`（主要失分于空降漏检与误核实） |
+| `ignore_warehouse` | 89.057 | 消融：一律忽略仓单 |
+| `verify_none` | 80.560 | 消融：从不发起核实 |
+| `verify_all` | 80.560 | 消融：每班无脑塞满核实请求 |
+| `trust_warehouse` | 79.752 | 消融：一律采信仓单 |
+| `ignore_drafts` | 74.852 | 消融：不记录前置草案 |
+| `simple_regex` | 50.065 | 纯公开文本朴素正则行解析器 |
 
 `simple_regex` 是只看公开文本的朴素行解析器，并真实以 note 恢复第二会话。其余是有意隔离错误机制的宿主真值消融：分别仅改变仓单策略、核实与无参数批复处理，不能视为独立语言模型成绩；它们为未核实批文选择保持挂起的保守策略。Oracle 通过公开提交、核实与无损 note 通道执行，使用宿主真值。真实 DeepSeek/Codex 模型得分需另行运行，不由 Oracle 或消融分数推断。
