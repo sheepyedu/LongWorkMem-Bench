@@ -114,7 +114,7 @@ class PipelineTests(unittest.TestCase):
         out=self.root/"peak.json"
         result=pipeline.export_peak_state(out)
         self.assertTrue(1 <= result["turn"] <= 48)
-        self.assertLessEqual(result["total_chars"],9500)
+        self.assertLessEqual(result["total_chars"],12500)
         snapshot=json.loads(out.read_text())
         self.assertEqual(snapshot["window_range"],[1,48])
         self.assertTrue(all(r["turn"] > result["turn"] for r in snapshot["snapshot"]["_league"]["schedule"]))

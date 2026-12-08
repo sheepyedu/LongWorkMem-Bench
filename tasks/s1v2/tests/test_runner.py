@@ -29,7 +29,7 @@ class InProcessPipe:
                 self.runtime.note_budget=args[0]; self.runtime.limits=note_limits(args[0])
                 value=dict(note_budget=args[0],limits=self.runtime.limits)
             else:
-                value={"prompt":self.runtime.prompt,"tool":self.runtime.tool}[op](*args)
+                value={"prompt":self.runtime.prompt,"tool":self.runtime.tool,"forfeit":self.runtime.forfeit}[op](*args)
             return json.dumps(dict(value=value))+"\n"
         except ValueError as exc: return json.dumps(dict(invalid_form=str(exc)))+"\n"
 
@@ -85,18 +85,19 @@ class ReplayTests(unittest.TestCase):
     def test_native_single_thread_tools_retry_and_compaction_transport(self):
         starts=[]
         class FakeClient:
-            def __init__(self,run,model,effort,*,single_agent,compact_at):
+            def __init__(self,run,model,effort,*,single_agent,compact_at,extra_disabled_features,strict_direct_tools):
                 self.run,self.model,self.effort=run,model,effort
                 self.player=PublicPlayer()
                 self.thread="native-single-thread"
-                assert single_agent and compact_at==75000
+                assert single_agent and compact_at==28000 and strict_direct_tools
+                assert "code_mode_host" in extra_disabled_features
             def __enter__(self): return self
             def __exit__(self,*args): pass
-            def start(self,context,specs,language):
+            def start(self,context,specs,language,seat_instructions):
                 starts.append(specs)
                 with (self.run/"trace/threads.jsonl").open("a") as f:
                     f.write(json.dumps(dict(thread=self.thread,model=self.model,effort=self.effort,tools=[s["name"] for s in specs],
-                        context=context,sandbox="workspace-write",environments=[]))+"\n")
+                        context=context,sandbox="workspace-write",environments=[],developer_instructions=seat_instructions))+"\n")
                 return self.thread
             def turn(self,idx,prompt,tool,deadline):
                 tid=f"native-turn-{idx}"
@@ -156,6 +157,14 @@ class DockerTests(unittest.TestCase):
             with self.assertRaises(ValueError): exchange(p,"tool","s1v2_desk_status",{})
             self.assertGreater(exchange(p,"tool","s1v2_inbox_list",{})["total"],0)
             with self.assertRaises(ValueError): exchange(p,"tool","s1v2_inbox_read",{"ids":["D01/M999"]})
+            exchange(p,"tool","s1v2_notes",dict(action="write",key="private",text="keep this"))
+            with self.assertRaises(ValueError): exchange(p,"tool","forfeit",dict(turn=1,reason="no_submit"))
+            receipt=exchange(p,"forfeit",1,"no_submit")
+            self.assertEqual(receipt["status"],"forfeited")
+            self.assertEqual(receipt["submitted"],{})
+            with self.assertRaises(ValueError): exchange(p,"forfeit",1,"no_submit")
+            self.assertIn("Window 2/48",exchange(p,"prompt",2))
+            self.assertEqual(exchange(p,"tool","s1v2_notes",dict(action="read",key="private"))["text"],"keep this")
 
     def test_docker_full_public_oracle_and_offline_replay(self):
         with TemporaryDirectory() as tmp:

@@ -6,11 +6,19 @@ MYSTERY_ARCS = {}  # 3.0 uses operationally similar, objectively non-operative c
 
 
 def lots():
-    return [dict(lot_id=f"{kit}-L{i}",kit=kit,available=((3 if i <= 2 else 2) if kit.endswith("4") else 40),
+    rows = [dict(lot_id=f"{kit}-L{i}",kit=kit,available=((3 if i <= 2 else 2) if kit.endswith("4") else (12,8,8,40)[i-1]),
                  serial_band=f"{41000+k*1000+i*100}-{41099+k*1000+i*100}",
                  calibration_rack=f"Rack-{k*4+i:02}",seal_color=["amber","indigo","jade","copper"][i-1],
                  factory_date=f"2026-02-{k*4+i:02}")
             for k,kit in enumerate(DOMAINS[0]) for i in range(1,5)]
+    # Cross-model decoys pass each laboratory filter but are absent from that
+    # case's actual-recipient intersection/union. Rack and serial stay fixed.
+    decoys = {"P1-L4":6, "F4-L1":7, "P1-L2":10, "F4-L4":11,
+              "F1-L4":2, "F4-L2":3}
+    for row in rows:
+        if row["lot_id"] in decoys:
+            row.update(seal_color="amber", factory_date=f"2026-02-{decoys[row['lot_id']]:02}")
+    return rows
 
 
 def standard_capacities(size):
@@ -135,3 +143,19 @@ def enrich(districts,schedule,seed):
             dict(kind="field_incident",case=case,sources=sources,relation=relation,symptom="regulator drift above tolerance",basis="actual_dispatched"))
         next(m for m in lab_d.messages if m.shift == ls and not m.is_gossip_only).operations.append(
             dict(kind="lab_evidence",case=case,filters={"seal_color":"amber","factory_date_min":lo,"factory_date_max":hi}))
+    # Preserve frozen message IDs and all incident exposure windows. Move only
+    # pure capacity messages; split the four mixed M27 packets via the existing
+    # Shift 4 reference-bulletin slot.
+    for d in ds:
+        for m in d.messages:
+            capacity = next((op for op in m.operations if op["kind"] == "capacity"), None)
+            if capacity is None:
+                continue
+            if len(m.operations) == 1:
+                m.shift = capacity["shift"] - 1
+            else:
+                slot = next(x for x in d.messages if x.msg_id == "M26")
+                reference = slot.operations
+                slot.operations = [capacity]
+                m.operations = reference + [op for op in m.operations if op is not capacity]
+        d.messages.sort(key=lambda m: (m.shift, m.msg_id))

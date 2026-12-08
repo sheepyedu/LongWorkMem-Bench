@@ -68,7 +68,8 @@ def allocate(paper, priority, board, quarantine=(), *, ignore_capacity=False, re
 
 def settle(stock, returning, quarantined, turn, rows, mode, quarantine=(), faults=None):
     """Mutate the actual physical ledger; never reject a syntactically legal order."""
-    quarantined.update(quarantine)
+    if rows:
+        quarantined.update(quarantine)
     faults = faults or {}
     fulfilled,unsafe = {},0
     if mode == "orders":

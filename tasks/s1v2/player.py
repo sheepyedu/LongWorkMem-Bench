@@ -105,6 +105,8 @@ class PublicPlayer:
                     league.setdefault("standard_capacities",{})[cells[1]]=dict(
                         handoff_desk={name:int(cells[3].split()[1]) for name in DESK_RING},
                         badge_clerk={name:int(cells[4].split()[1]) for name in CLERK_RING})
+            if self.name == "stock_amnesia":
+                league["opening_stock"] = dict(league["stock"])
             return
         if doc["msg_id"] == "Roster":
             b["roster"]=dict(date=lines[0].split("|")[1].strip(),teams={})
@@ -277,6 +279,14 @@ class PublicPlayer:
                        quarantined=league["quarantined"],returning=league["returning"],
                        capacities=b.get("capacities",{}).get(str(shift),league["standard_capacities"]["large" if len(b["roster"]["teams"]) == 14 else "small"]))
             requirements=None if self.name in ("myopic_no_lookahead","ignore_capacity_and_stock") else self.reservations(turn,desk)
+            if self.name == "forget_capacity":
+                board["capacities"] = league["standard_capacities"]["large" if len(b["roster"]["teams"]) == 14 else "small"]
+            if self.name == "stock_amnesia":
+                board["lots"] = [dict(l,available=league["opening_stock"][l["lot_id"]]) for l in league["lots"]]
+                board["returning"] = []
+            if self.name == "all_downgraded":
+                for phases in rows.values():
+                    phases[phase][0] = {"P4":"P1", "F4":"F1"}.get(phases[phase][0],phases[phase][0])
             values,self.last_conflict=allocate({t:v[phase] for t,v in rows.items()},priority,board,quarantine,
                 ignore_capacity=self.name == "ignore_capacity_and_stock",requirements=requirements,turn=turn)
             if self.name == "early_mistake_cascade" and turn <= 20:
@@ -310,7 +320,7 @@ class PublicPlayer:
             b["actual"][phase]={t:v if fulfilled[(t,phase)] else None for t,ps in rows.items() for _,v in ps.items()}
         league["turn"]=turn+1
         league["schedule"]=[r for r in league["schedule"] if r["turn"] > turn]
-        b.pop("capacities",None)  # notices are specific to the just-completed shipping window
+        b.get("capacities",{}).pop(str(shift),None)
         if shift == 8:
             # No local paper requests remain after the audit. Physical histories
             # remain available for other districts' later actual references.

@@ -35,8 +35,12 @@ def read_messages(path):
             yield json.loads(line)
 
 
-def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_listing=False, interrupted=False):
-    """Match native turn IDs, the user input, tool round trips and the final answer."""
+def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_listing=False, interrupted=False, failed=False):
+    """Match native turn IDs, input, tool round trips and final answer.
+
+    failed is opt-in: require a native failed terminal (or rejected start RPC),
+    checking every observed action while allowing an unfinished final response.
+    """
     path = run / "trace" / f"turn-{idx}.jsonl"
     calls, dispatches = {}, {}
     final = None
@@ -45,10 +49,13 @@ def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_lis
     cancellable = set()
     native_cancellations = set()
     interrupted_terminal = False
+    failed_terminal = False
     for row in read_messages(path):
         direction, msg = row["direction"], row["message"]
         params = msg.get("params", {})
         method = msg.get("method")
+        if failed and direction == "recv" and method is None and msg.get("id") == start_id and "error" in msg:
+            failed_terminal = True
         if method == "turn/start":
             if (
                 start_id is not None
@@ -99,6 +106,7 @@ def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_lis
             elif method == "turn/completed":
                 completed = params["turn"]["status"] == "completed"
                 interrupted_terminal = params["turn"]["status"] == "interrupted"
+                failed_terminal = params["turn"]["status"] == "failed"
             else:
                 item = params["item"]
                 if item["type"] == "agentMessage":
@@ -134,6 +142,10 @@ def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_lis
             calls[dispatches.pop(msg["id"])].update(msg["result"])
     if native_cancellations and not interrupted_terminal:
         raise ValueError("Tool cancellation lacks an interrupted terminal receipt")
+    if failed:
+        if start_id is None or not failed_terminal or completed or interrupted_terminal:
+            raise ValueError("Provider failure lacks a failed native terminal receipt")
+        return None
     if interrupted and not completed:
         # A deadline may cut off a pending call or the final response. All
         # observed requests, replies and completed actions were checked above.

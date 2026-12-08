@@ -17,12 +17,14 @@ MODEL = "gpt-6.1-sol"
 
 
 class Client:
-    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False, compact_at=None, allow_empty_resource_listing=False):
+    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False, compact_at=None, allow_empty_resource_listing=False, extra_disabled_features=(), strict_direct_tools=False):
         self.run = run
         self.model = model
         self.effort = effort
         self.allow_empty_resource_listing = allow_empty_resource_listing
         self.single_agent = single_agent
+        self.extra_disabled_features = tuple(extra_disabled_features)
+        self.strict_direct_tools = strict_direct_tools
         self.provider_url = provider_url
         if compact_at is not None and (type(compact_at) is not int or compact_at <= 0):
             raise ValueError("Expected a positive native compaction threshold")
@@ -67,6 +69,13 @@ class Client:
             }
             env.update(CODEX_HOME=str(home), HOME=str(root))
             argv = [shutil.which("codex") or "codex", "app-server", "--stdio"]
+            if self.extra_disabled_features:
+                listing = subprocess.check_output([argv[0], "features", "list"], env=env, text=True)
+                known = {line.split()[0] for line in listing.splitlines()
+                         if len(line.split()) >= 3 and line.split()[1] != "removed"}
+                for feature in self.extra_disabled_features:
+                    if feature in known:
+                        argv.extend(["--disable", feature])
             if self.compact_at is not None:
                 argv.extend(["-c", f"model_auto_compact_token_limit={self.compact_at}"])
             if self.single_agent:
@@ -288,6 +297,10 @@ class Client:
                     continue
                 if method == "item/tool/call":
                     name = p["tool"]
+                    if self.strict_direct_tools and (str(p.get("callId", "")).startswith("exec-") or name not in self.specs):
+                        record("send", dict(id=msg["id"], result=dict(success=False,
+                            contentItems=[dict(type="inputText", text="Direct tool calls only")])))
+                        continue
                     if tool is None or name not in self.specs:
                         raise RuntimeError("Unexpected tool " + name)
                     try:

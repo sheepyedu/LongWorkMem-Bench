@@ -102,6 +102,20 @@ class Runtime:
             return dict(status="saved", key=key)
         return self.submission(self.opened, arguments)
 
+    def forfeit(self, turn, reason):
+        """Host-only control; never exposed through tool() or participant specs."""
+        if type(turn) is not int or turn != self.next_turn or self.opened != turn:
+            raise ValueError("Forfeit is not for the open current turn")
+        if reason not in ("no_submit", "deadline", "provider_block"):
+            raise ValueError("Unknown forfeit reason")
+        r = self.turn_data(turn)
+        receipt = dict(turn=turn, desk=r["desk"], shift=r["shift"], submitted={},
+                       verify_accepted=[], verify_rejected=[], quarantine_lots=[],
+                       status="forfeited", forfeit_reason=reason)
+        self.receipts.append(receipt)
+        self.next_turn += 1
+        return deepcopy(receipt)
+
     def submission(self, turn, command):
         if turn != self.next_turn:
             raise ValueError("Submission is not for the current turn")

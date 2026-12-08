@@ -12,6 +12,58 @@ from .engine import IMAGE,exchange,open_engine
 from .schema import RULES,NOTE_BUDGETS,DEFAULT_NOTE_BUDGET,note_limits
 from .tools import SPECS
 from .player import PublicPlayer
+from .rules import SIMULATION_NOTICE
+
+DISABLED_FEATURES = ("js_repl", "code_mode", "code_mode_only", "code_mode_host",
+    "code_mode_interrupt", "unified_exec", "unified_exec_tty", "goals", "view_image",
+    "multi_agent_v2_dynamic_tools", "incremental_tools", "incremental_tools_legacy",
+    "deferred_tool_world_state")
+
+
+def native_terminal(events):
+    """S1v2-only strict execution fence and native terminal classification."""
+    allowed = {s["name"] for s in SPECS}
+    terminal = None
+    start_id = None
+    interrupted = False
+    for event in events:
+        msg = event["message"]; p = msg.get("params", {}); method = msg.get("method")
+        if method in ("item/started", "item/completed", "item/tool/call", "turn/completed"):
+            if event["direction"] != "recv" or terminal is not None:
+                raise ValueError("Native action after terminal or in wrong direction")
+        if method == "turn/start":
+            if start_id is not None or event["direction"] != "send":
+                raise ValueError("Duplicate or invalid native start")
+            start_id = msg["id"]
+        if method == "turn/interrupt" and event["direction"] == "send":
+            interrupted = True
+        if method == "item/tool/call":
+            if str(p.get("callId", "")).startswith("exec-") or p.get("tool") not in allowed:
+                raise ValueError("Direct tool calls only")
+        if method in ("item/started", "item/completed"):
+            item = p["item"]
+            if str(item.get("id", "")).startswith("exec-") or str(item.get("callId", "")).startswith("exec-"):
+                raise ValueError("Direct tool calls only")
+            if item["type"] not in ("userMessage", "agentMessage", "reasoning", "dynamicToolCall", "contextCompaction", "plan"):
+                raise ValueError("Unexpected native action " + item["type"])
+            if item["type"] == "dynamicToolCall" and item.get("tool") not in allowed:
+                raise ValueError("Unexpected native tool")
+        status = None
+        if method == "turn/completed":
+            status = p["turn"]["status"]
+        elif start_id is not None and event["direction"] == "recv" and method is None and msg.get("id") == start_id and "error" in msg:
+            status = "failed"
+        if status is not None:
+            if terminal is not None:
+                raise ValueError("Duplicate native terminal")
+            terminal = status
+    if terminal == "interrupted" and interrupted:
+        return "deadline"
+    if terminal == "failed":
+        return "provider_block"
+    if terminal == "completed":
+        return None
+    raise ValueError("Missing or unsupported native terminal")
 
 def lines(path):
     with Path(path).open(encoding="utf-8") as f:
@@ -29,7 +81,7 @@ def usage_summary(run,meta):
     return dict(compact_events=0,tool_calls=sum(len(lines(path)) for path in (run/"trace").glob("tools-*.jsonl")),
                 note="Deterministic public-tool baseline; no model or synthetic compaction events")
 
-def run_task(run,provider="codex",*,model="gpt-6.1-terra",effort="medium",compact_at=75000,
+def run_task(run,provider="codex",*,model="gpt-6.1-terra",effort="medium",compact_at=28000,
              image=IMAGE,engine_factory=open_engine,response_override=None,max_turn_seconds=1200,note_budget=DEFAULT_NOTE_BUDGET):
     run=Path(run)
     run.mkdir(parents=True,exist_ok=False,mode=0o700)
@@ -52,8 +104,9 @@ def run_task(run,provider="codex",*,model="gpt-6.1-terra",effort="medium",compac
         try:
             if provider == "codex":
                 from tasks.codex_client import Client
-                client=stack.enter_context(Client(run,model,effort,single_agent=True,compact_at=compact_at))
-                session=client.start(RULES,SPECS,language="en")
+                client=stack.enter_context(Client(run,model,effort,single_agent=True,compact_at=compact_at,
+                    extra_disabled_features=DISABLED_FEATURES,strict_direct_tools=True))
+                session=client.start(RULES,SPECS,language="en",seat_instructions=SIMULATION_NOTICE)
             elif provider == "oracle":
                 client=PublicPlayer()
                 session="public-tools-continuous"
@@ -61,11 +114,13 @@ def run_task(run,provider="codex",*,model="gpt-6.1-terra",effort="medium",compac
                 raise ValueError("Use codex or oracle")
             meta["sessions"]=[dict(start_turn=1,session=session)]
             corpus.write(run/"manifest.json",meta)
+            provider_blocks = 0
             for turn in range(1,49):
                 prompt=exchange(process,"prompt",turn)
                 if prompt != c.prompt(turn): raise ValueError("Host/container opening differs")
                 (run/"trace"/f"prompt-{turn}.txt").write_text(prompt)
                 journal=[]
+                (run/"trace"/f"tools-{turn}.jsonl").touch()
                 def call(name,args):
                     record=dict(turn=turn,index=len(journal)+1,tool=name,arguments=args)
                     try:
@@ -84,17 +139,43 @@ def run_task(run,provider="codex",*,model="gpt-6.1-terra",effort="medium",compac
                     if "error" in record: raise ValueError(record["error"])
                     return record["value"]
                 if provider == "codex":
-                    answer,usage=client.turn(turn,prompt,call,deadline=time.monotonic()+max_turn_seconds)
+                    terminal_reason = None
+                    try:
+                        answer,usage=client.turn(turn,prompt,call,deadline=time.monotonic()+max_turn_seconds)
+                    except RuntimeError:
+                        # Only a native provider failure is recoverable. Host/container
+                        # divergence and transport corruption remain fatal.
+                        terminal_reason = native_terminal(lines(run/"trace"/f"turn-{turn}.jsonl"))
+                        if terminal_reason != "provider_block":
+                            raise
+                        answer,usage = None,None
+                    if answer is None and terminal_reason is None:
+                        terminal_reason = "deadline"
+                    if native_terminal(lines(run/"trace"/f"turn-{turn}.jsonl")) != terminal_reason:
+                        raise ValueError("Client/native terminal differs")
+                    provider_blocks += terminal_reason == "provider_block"
                 else:
+                    terminal_reason = None
                     form=client.answer(call)
                     if response_override: form=response_override(turn,form)
                     call("s1v2_submit_window",form)
                     answer,usage="Window sealed.",None
-                if c.next_turn != turn+1: raise ValueError("Model ended without sealing the window")
+                forfeit_reason = None
+                if c.next_turn == turn:
+                    forfeit_reason = terminal_reason or "no_submit"
+                    receipt = exchange(process,"forfeit",turn,forfeit_reason)
+                    if c.forfeit(turn,forfeit_reason) != receipt:
+                        raise ValueError("Host/container forfeit differs")
+                    corpus.write(run/"trace"/f"forfeit-{turn}.json",dict(turn=turn,reason=forfeit_reason,
+                        receipt_sha256=corpus.digest(json.dumps(receipt,sort_keys=True)),
+                        native_sha256=corpus.digest((run/"trace"/f"turn-{turn}.jsonl").read_text())))
+                if c.next_turn != turn+1: raise ValueError("Unexpected window progression")
                 corpus.write(run/f"receipt-{turn}.json",c.receipts[-1])
-                corpus.write(run/"trace"/f"answer-{turn}.json",dict(answer=answer,usage=usage))
-                meta["turns"].append(dict(turn=turn,session=session,attempts=[turn],tool_calls=len(journal)))
+                corpus.write(run/"trace"/f"answer-{turn}.json",dict(answer=answer,usage=usage,terminal_reason=terminal_reason))
+                meta["turns"].append(dict(turn=turn,session=session,attempts=[turn],tool_calls=len(journal),forfeit_reason=forfeit_reason))
                 corpus.write(run/"manifest.json",meta)
+                if provider_blocks > 4:
+                    raise RuntimeError("Provider block limit exceeded")
             grade=c.score(c.receipts)
             corpus.write(run/"grade.json",grade)
             meta.update(status="complete",budget_terminal="complete",elapsed_seconds=round(time.monotonic()-started,3),
@@ -147,8 +228,12 @@ def replay(run):
         if len(threads)!=1: raise ValueError("Exactly one native thread required")
         thread=threads[0]
         fixed_thread=dict(thread=session,model=meta["model"],effort=meta["effort"],tools=[s["name"] for s in SPECS],
-                          context=RULES,sandbox="workspace-write",environments=[])
+                          context=RULES,sandbox="workspace-write",environments=[],developer_instructions=SIMULATION_NOTICE)
         if any(thread.get(k)!=v for k,v in fixed_thread.items()): raise ValueError("Thread contract differs")
+    forfeits = {f"forfeit-{e['turn']}.json" for e in meta["turns"] if e.get("forfeit_reason")}
+    if {p.name for p in (run/"trace").glob("forfeit-*.json")} != forfeits:
+        raise ValueError("Unlisted or missing forfeit control")
+    provider_blocks = 0
     for turn,entry in enumerate(meta["turns"],1):
         if entry["session"]!=session or entry["attempts"]!=[turn]: raise ValueError("Thread or attempt changed")
         prompt=c.prompt(turn)
@@ -162,12 +247,31 @@ def replay(run):
                 if set(row)!={"turn","index","tool","arguments","error"} or row["error"]!=str(exc): raise ValueError("Tool error differs") from exc
             else:
                 if set(row)!={"turn","index","tool","arguments","value"} or row["value"]!=value: raise ValueError("Tool result differs")
+        reason = entry.get("forfeit_reason")
+        receipt = json.loads((run/f"receipt-{turn}.json").read_text())
+        if reason:
+            if meta["provider"] != "codex" or c.next_turn != turn:
+                raise ValueError("Forfeit cannot replace a sealed window")
+            control = json.loads((run/"trace"/f"forfeit-{turn}.json").read_text())
+            expected_control = dict(turn=turn,reason=reason,
+                receipt_sha256=corpus.digest(json.dumps(receipt,sort_keys=True)),
+                native_sha256=corpus.digest((run/"trace"/f"turn-{turn}.jsonl").read_text()))
+            if control != expected_control: raise ValueError("Forfeit control differs")
+            c.forfeit(turn,reason)
         if c.next_turn!=turn+1: raise ValueError("Window not sealed")
-        if c.receipts[-1]!=json.loads((run/f"receipt-{turn}.json").read_text()): raise ValueError("Receipt differs")
+        if c.receipts[-1]!=receipt: raise ValueError("Receipt differs")
         if meta["provider"]=="codex":
             from tasks.codex_trace import recorded_turn
-            answer=recorded_turn(run,turn,session,prompt,{s["name"] for s in SPECS})
-            if answer!=json.loads((run/"trace"/f"answer-{turn}.json").read_text())["answer"]: raise ValueError("Native answer differs")
+            terminal_reason = native_terminal(lines(run/"trace"/f"turn-{turn}.jsonl"))
+            provider_blocks += terminal_reason == "provider_block"
+            if provider_blocks > 4: raise ValueError("Provider block limit exceeded")
+            if reason and reason != (terminal_reason or "no_submit"):
+                raise ValueError("Forfeit reason differs from native terminal")
+            answer=recorded_turn(run,turn,session,prompt,{s["name"] for s in SPECS},
+                interrupted=terminal_reason == "deadline",failed=terminal_reason == "provider_block")
+            answer_record=json.loads((run/"trace"/f"answer-{turn}.json").read_text())
+            if answer!=answer_record["answer"] or terminal_reason!=answer_record.get("terminal_reason"):
+                raise ValueError("Native answer or terminal differs")
             # Bind the business journal to the raw native request/reply stream.
             calls=[]
             by_id={}
@@ -200,7 +304,7 @@ def main():
     p.add_argument("--note-budget",choices=NOTE_BUDGETS,default=DEFAULT_NOTE_BUDGET)
     p.add_argument("--provider",choices=("codex","oracle"),default="codex")
     p.add_argument("--model",default="gpt-6.1-terra"); p.add_argument("--effort",default="medium")
-    p.add_argument("--compact-at",type=int,default=75000)
+    p.add_argument("--compact-at",type=int,default=28000)
     p.add_argument("--workers",type=int,default=2); p.add_argument("--runs",type=int,default=1)
     p.add_argument("--image",default=IMAGE)
     a=p.parse_args()

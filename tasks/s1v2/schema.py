@@ -10,15 +10,16 @@ DOMAINS = (("P1", "P4", "F1", "F4"), tuple(str(i) for i in range(10, 100)),
 PHASES = ("all season", "qualifier", "invitational", "final")
 REGISTER_PHASE = {1: "qualifier", 2: "final", 3: "invitational", 6: "final"}
 PHASE_SHIFT = {"qualifier": 4, "invitational": 5, "final": 7}
-WEIGHTS = {4: 20, 5: 15, 7: 20}
+WEIGHTS = {4: 15, 5: 20, 7: 25}
 CHANNELS = ("email", "chat", "phone", "radio", "slip")
 RULES = BASE_RULES
 NOTE_BUDGETS = {
+    "ultra_tight": dict(max_keys=8, max_key_chars=3500, max_total_chars=12500),
     "tight": dict(max_keys=8, max_key_chars=4000, max_total_chars=14100),
     "target": dict(max_keys=8, max_key_chars=5000, max_total_chars=16900),
     "relaxed": dict(max_keys=8, max_key_chars=12000, max_total_chars=59300),
 }
-DEFAULT_NOTE_BUDGET = "target"
+DEFAULT_NOTE_BUDGET = "tight"
 LOT_IDS = tuple(f"{kit}-L{i}" for kit in DOMAINS[0] for i in range(1, 5))
 
 def note_limits(budget=DEFAULT_NOTE_BUDGET):

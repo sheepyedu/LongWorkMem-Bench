@@ -65,6 +65,8 @@ def serve():
                 value = dict(note_budget=args[0], limits=runtime.limits)
             elif op == "prompt" and len(args) == 1:
                 value = runtime.prompt(*args)
+            elif op == "forfeit" and len(args) == 2:
+                value = runtime.forfeit(*args)
             elif op == "tool" and len(args) == 2:
                 value = runtime.tool(*args)
             else:

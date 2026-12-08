@@ -103,7 +103,10 @@ class Circuit(Runtime):
             row=self.turn_data(turn)
             form={row["section"]:receipt["submitted"],"verify":receipt["verify_accepted"]+receipt["verify_rejected"],
                   "quarantine_lots":receipt.get("quarantine_lots",[])}
-            if actual.submission(turn,form) != receipt:
+            actual.prompt(turn)
+            forfeited = receipt.get("status") == "forfeited"
+            replayed = actual.forfeit(turn,receipt.get("forfeit_reason")) if forfeited else actual.submission(turn,form)
+            if replayed != receipt:
                 raise ValueError("Receipt does not replay at turn "+str(turn))
             fulfilled,bad = settle(stock,returning,quarantined,turn,receipt["submitted"],row["mode"],receipt["quarantine_lots"],faults)
             unsafe += bad
@@ -116,13 +119,13 @@ class Circuit(Runtime):
             hits=units=0
             for team,phases in forms[turn-1][row["section"]].items():
                 for phase,want in phases.items():
-                    got=receipt["submitted"][team][phase]
+                    got=receipt["submitted"].get(team,{}).get(phase)
                     if row["mode"] == "orders":
-                        hits += int(fulfilled[(team,phase)] and got[0] == want[0] and got[4] == want[4]) + int(got[1:4] == want[1:4])
-                        units += 2
+                        hits += int(fulfilled.get((team,phase),False) and got == want)
                     else:
-                        hits += sum(a==b for a,b in zip(got,want)); units += 4
-            budget=WEIGHTS[row["shift"]]/6 if row["mode"] == "orders" else 10/6 if row["shift"] == 8 else 15/24
+                        hits += int(got == want)
+                    units += 1
+            budget=WEIGHTS[row["shift"]]/6 if row["mode"] == "orders" else 15/6 if row["shift"] == 8 else 7/24
             points=budget*hits/units
             if row["mode"] == "orders": ship+=points
             elif row["shift"] == 8: hist+=points
@@ -130,7 +133,7 @@ class Circuit(Runtime):
             details.append(dict(turn=turn,hits=hits,units=units,points=round(points,8),loss=round(budget-points,8),
                                 failed_fulfillments=sum(not x for x in fulfilled.values())))
         orphans=sum(c.kind == "approve_orphan" for d in self.districts.values() for c in d.commands)
-        verification=10*max(0,(len(tp)-fp)/orphans)
+        verification=8*max(0,(len(tp)-fp)/orphans)
         timely=0
         for lot,exposed in faults.items():
             deadline=next(t for t in range(exposed,49) if self.turn_data(t)["mode"] == "orders")

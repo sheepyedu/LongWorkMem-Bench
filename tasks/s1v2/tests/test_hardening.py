@@ -105,7 +105,7 @@ class MemoryBoundaries(unittest.TestCase):
                             self.assertEqual([{k:r[k] for k in notebook.COLUMNS if k in r} for r in b["records"]],restored["records"])
                     runtime.tool("s1v2_submit_window",form)
             self.assertEqual(c.score(runtime.receipts)["total"],100.000000,budget)
-            self.assertLessEqual(peak,9500)
+            self.assertLessEqual(peak,12500)
 
     def test_runtime_host_return_and_receipt_byte_identity(self):
         c=Circuit(); runtime=Runtime(c.bundle)

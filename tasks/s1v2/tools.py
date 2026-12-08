@@ -1,6 +1,8 @@
 """Exactly four participant tools."""
+from .rules import SIMULATION_NOTICE
+
 def spec(name, description, properties=None, required=()):
-    return dict(name="s1v2_"+name, description=description, inputSchema=dict(type="object", properties=properties or {}, required=list(required), additionalProperties=False))
+    return dict(name="s1v2_"+name, description=SIMULATION_NOTICE + " " + description, inputSchema=dict(type="object", properties=properties or {}, required=list(required), additionalProperties=False))
 
 SPECS = [
     spec("inbox_list", "List only this open window's metadata, with pagination.", {

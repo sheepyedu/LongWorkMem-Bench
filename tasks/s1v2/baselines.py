@@ -5,7 +5,8 @@ from .circuit import Circuit
 from .player import PublicPlayer
 
 NAMES = ("oracle","myopic_no_lookahead","early_mistake_cascade","ignore_capacity_and_stock","no_lot_forensics",
-         "verify_none","verify_all","ignore_warehouse","trust_warehouse","simple_regex","ignore_drafts")
+         "verify_none","verify_all","ignore_warehouse","trust_warehouse","simple_regex","ignore_drafts",
+         "all_downgraded","stock_amnesia","forget_capacity")
 
 def run(name):
     c = Circuit()

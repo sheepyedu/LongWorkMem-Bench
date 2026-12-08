@@ -201,7 +201,7 @@ class ProtocolTests(unittest.TestCase):
         self.assertFalse(settle(stock,due,frozen,11,rows,"orders")[0][("10","qualifier")])
         self.assertEqual(stock["P4-L1"],1)
         self.assertTrue(settle(stock,due,frozen,12,rows,"orders")[0][("10","qualifier")])
-        settle(stock,due,frozen,22,{},"register",["P4-L1"])
+        settle(stock,due,frozen,22,{"10":{"final":["P4","10","Pine","North"]}},"register",["P4-L1"])
         self.assertEqual(stock["P4-L1"],0)
         self.assertEqual(due,[])
         stock["P4-L1"]=2
@@ -248,13 +248,15 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(grade["turns"][shipping-1]["failed_fulfillments"],14)
         self.assertLess(grade["total"],100)
 
-    def test_valid_wrong_lot_loses_equipment_half(self):
+    def test_valid_wrong_lot_loses_entire_row(self):
         def mutate(t,f):
             if t == 12:
                 v=next(iter(next(iter(f["orders"].values())).values()))
                 v[4]=v[0]+"-L4"
         c=self.complete(mutate)
-        self.assertLess(c.score(c.receipts)["turns"][11]["points"],20/6)
+        result=c.score(c.receipts)["turns"][11]
+        self.assertEqual(result["hits"],result["units"]-1)
+        self.assertAlmostEqual(result["points"],15/6*13/14)
 
     def test_delayed_archive_reply_neutral_non_orphan(self):
         c=Circuit()
@@ -288,7 +290,7 @@ class ProtocolTests(unittest.TestCase):
             if t == 1: f["quarantine_lots"]=["P4-L4"]
         changed=self.complete(mutate); grade=changed.score(changed.receipts)
         self.assertEqual(grade["false_quarantines"],1)
-        self.assertLess(grade["shipment_points"],55)
+        self.assertLess(grade["shipment_points"],60)
         self.assertLess(grade["forensics_points"],10)
 
     def test_invalid_forms_and_receipt_tampering(self):

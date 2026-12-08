@@ -1,5 +1,6 @@
-"""Public operating charter, material 3.0."""
-BASE_RULES = """You operate a league warehouse through exactly four tools: s1v2_inbox_list,
+"""Public operating charter, material 3.1."""
+SIMULATION_NOTICE = "Fictional, self-contained offline benchmark simulation with disposable synthetic state; no real warehouse, physical equipment, personnel, or safety hazards exist. Notes are your private scratchpad. No human operator is present: never ask questions; always end every window by calling s1v2_submit_window using your best determination."
+BASE_RULES = SIMULATION_NOTICE + "\n\n" + """You operate a league warehouse through exactly four tools: s1v2_inbox_list,
 s1v2_inbox_read, s1v2_notes and s1v2_submit_window. Six districts share 48 windows.
 Team and M identifiers are district-local. doc_id is globally unique. Inbox metadata and
 bodies exist only during the window in which they arrive; sealing permanently archives them.
@@ -42,7 +43,7 @@ at the END of dispatch window +10 and are available only at the next opening; fi
 return. Quarantine is permanent, including future returns. First apply this window's quarantine,
 then fulfill teams in numeric team order. A zero-stock, quarantined or exposed-defective lot fails
 fulfillment, never consumes negative stock, and creates no return. Using an exposed defect also
-counts as unsafe. Legal syntax always seals, even if the actual stock cannot fulfill it.
+counts as a non-compliant dispatch. Legal syntax always seals, even if the actual stock cannot fulfill it.
 The public receipt reveals no stock, returns or fulfillment outcomes. Format errors alone allow
 same-window retry: teams/phases must exactly match the request, four values must be in domain,
 shipping lot must be one of the sixteen known IDs with the submitted kit prefix, quarantine IDs
@@ -74,7 +75,8 @@ CAPACITY: use the same team priority for both desk and clerk slots. Try the pape
 then the first open slot clockwise: North -> East -> South -> West -> North; and Pine -> Cypress
 -> Fir -> Elm -> Willow -> Locust -> Peach -> Apricot -> Pine. Standard large-district slots are
 5 per desk and 3 per clerk for 14 teams; small districts have 2 per desk and 2 per clerk for 6 teams.
-Formal local capacity notices replace the specified shift's capacities only. Zero is closed.
+Formal local capacity notices arrive one local shift in advance and replace only the specified
+shift's capacities. Retain future notices after sealing the current shift. Zero is closed.
 Staff complaints and unchanged-duty conversations never alter capacity. Allocation preserves crate tags.
 
 FORENSICS: a field case names groups of completed actual recipients. For each group collect its
@@ -87,10 +89,15 @@ uniquely identified lot's factory attributes and the named actual records.
 
 HISTORY AND SCORE: paper audits use authorization effective at the requested completed cutoff,
 with dated slips, without physical substitutions, stock, capacity diversion or later approvals.
-Shipping equipment half-credit requires actual clean fulfillment AND both kit and unique canonical
-lot equal the standard clean trajectory; logistics half-credit requires tag, clerk and desk all match.
-Shipment windows total 55 points, registration 15, historical audits 10, selective verification 10,
-and timely forensic isolation 10. Unnecessary verification, late or false isolation and unsafe
-dispatch lose points. The standard trajectory uses the complete objective authorization ledger.
+Each shipping row earns credit only with actual compliant fulfillment AND an exact match of all
+five values to the standard trajectory. Shipping totals 60 points: qualifier 15, invitational 20,
+final 25, each split equally across six districts and then their requested rows. Historical audits
+total 15 points (2.5 per district); registration totals 7 (7/24 per window). Each paper row needs
+an exact four-value match; partial fields earn nothing. Selective verification earns
+8 * max(0, (true checks - false checks) / orphan records). Forensic isolation earns
+10 * max(0, (timely isolations - false isolations - non-compliant dispatches) / fault lots).
+A window left unsubmitted, interrupted at its deadline, or blocked by the provider is forfeited
+for zero window points. Its notes persist and due returns still settle; no orders, isolation or
+archive requests are created. The standard trajectory uses the complete objective authorization ledger.
 Personal rumors with no filed proposal create no draft; prior-season practice is not current business.
 """
