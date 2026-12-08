@@ -1,4 +1,4 @@
-"""Restricted stdio environment; the only operations are ready/prompt/submit/empty."""
+"""Restricted stdio environment; host opens windows, participants call six tools."""
 from contextlib import contextmanager
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ import sys
 
 from tasks.protocol import S1V2_INTERFACE, S1V2_MATERIAL
 
-IMAGE = "longworkmem-s1v2:en-v1"
+IMAGE = "longworkmem-s1v2:en-v2"
 
 
 def exchange(process, *values):
@@ -60,10 +60,8 @@ def serve():
                 value = dict(interface=S1V2_INTERFACE, material=S1V2_MATERIAL)
             elif op == "prompt" and len(args) == 1:
                 value = runtime.prompt(*args)
-            elif op == "submit" and len(args) == 2:
-                value = runtime.submission(*args)
-            elif op == "empty" and len(args) == 1:
-                value = runtime.empty(*args)
+            elif op == "tool" and len(args) == 2:
+                value = runtime.tool(*args)
             else:
                 raise ValueError("Unsupported operation or arguments")
             reply = {"value": value}

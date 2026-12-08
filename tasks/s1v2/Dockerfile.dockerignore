@@ -15,3 +15,7 @@
 !tasks/s1v2/data/manual_patches.json
 **/meta_ground_truth*
 **/baselines.py
+
+!tasks/s1v2/rules.py
+!tasks/s1v2/scenario.py
+!tasks/s1v2/physics.py

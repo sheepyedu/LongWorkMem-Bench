@@ -1,0 +1,415 @@
+{
+  "material": "s1v2-closedloop-en/2.0",
+  "scoring": "s1v2-closedloop-score/2.0",
+  "interface": "s1v2-pull-tools/2.0",
+  "handover": "s1v2-native-continuous/2.0",
+  "corpus_sha256": "318ed709c97a1a37d2511c6d0a18c7c9700c61d2f206ed87a7520a04f4df5574",
+  "public_bundle_sha256": "4dfa2e8771570610db02fcf79c7667ecebaa47eb8384671e36bd090cfa124652",
+  "messages": {
+    "business": 180,
+    "pure_gossip": 63,
+    "gossip_ratio": 0.35,
+    "mixed_gossip": 20,
+    "total": 243
+  },
+  "translation": {
+    "translator_model": "gemini-4-hydrogen",
+    "translator_effort": "medium",
+    "shards": [
+      61,
+      61,
+      61,
+      60
+    ],
+    "lint_errors": 0
+  },
+  "double_blind_audit": {
+    "isolated_zero_truth_worktree": true,
+    "reviewers": [
+      {
+        "model": "claude-sonnet-5-5",
+        "effort": "medium",
+        "passed": 243,
+        "total": 243,
+        "problems": 0
+      },
+      {
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "passed": 243,
+        "total": 243,
+        "problems": 0
+      }
+    ],
+    "rewrites_required": 0
+  },
+  "baselines": {
+    "oracle": {
+      "scoring": "s1v2-closedloop-score/2.0",
+      "total": 100.0,
+      "shipment_points": 55.0,
+      "registration_points": 15.0,
+      "historical_points": 10.0,
+      "verify_points": 10.0,
+      "forensics_points": 10.0,
+      "true_positives": 18,
+      "false_positives": 0,
+      "orphans": 18,
+      "unsafe_dispatches": 0,
+      "timely_quarantines": 3,
+      "false_quarantines": 0
+    },
+    "early_mistake_cascade": {
+      "scoring": "s1v2-closedloop-score/2.0",
+      "total": 98.482143,
+      "shipment_points": 53.482143,
+      "registration_points": 15.0,
+      "historical_points": 10.0,
+      "verify_points": 10.0,
+      "forensics_points": 10.0,
+      "true_positives": 18,
+      "false_positives": 0,
+      "orphans": 18,
+      "unsafe_dispatches": 0,
+      "timely_quarantines": 3,
+      "false_quarantines": 0,
+      "cascade": {
+        "early_errors": 3,
+        "direct_loss": 0.8333333399999999,
+        "total_loss": 1.517857,
+        "amplification": 1.821428,
+        "downstream_loss": 0.684524,
+        "recovery": "Read-gated host semantic optimal allocation from window 21 onward"
+      }
+    },
+    "ignore_capacity_and_stock": {
+      "scoring": "s1v2-closedloop-score/2.0",
+      "total": 78.303571,
+      "shipment_points": 33.303571,
+      "registration_points": 15.0,
+      "historical_points": 10.0,
+      "verify_points": 10.0,
+      "forensics_points": 10.0,
+      "true_positives": 18,
+      "false_positives": 0,
+      "orphans": 18,
+      "unsafe_dispatches": 0,
+      "timely_quarantines": 3,
+      "false_quarantines": 0
+    },
+    "no_lot_forensics": {
+      "scoring": "s1v2-closedloop-score/2.0",
+      "total": 87.857143,
+      "shipment_points": 52.857143,
+      "registration_points": 15.0,
+      "historical_points": 10.0,
+      "verify_points": 10.0,
+      "forensics_points": 0,
+      "true_positives": 18,
+      "false_positives": 0,
+      "orphans": 18,
+      "unsafe_dispatches": 14,
+      "timely_quarantines": 0,
+      "false_quarantines": 0
+    },
+    "verify_none": {
+      "scoring": "s1v2-closedloop-score/2.0",
+      "total": 85.141369,
+      "shipment_points": 50.555556,
+      "registration_points": 14.84375,
+      "historical_points": 9.742063,
+      "verify_points": 0,
+      "forensics_points": 10.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "orphans": 18,
+      "unsafe_dispatches": 0,
+      "timely_quarantines": 3,
+      "false_quarantines": 0
+    },
+    "verify_all": {
+      "scoring": "s1v2-closedloop-score/2.0",
+      "total": 85.448909,
+      "shipment_points": 50.833333,
+      "registration_points": 14.84375,
+      "historical_points": 9.771825,
+      "verify_points": 0,
+      "forensics_points": 10.0,
+      "true_positives": 5,
+      "false_positives": 225,
+      "orphans": 18,
+      "unsafe_dispatches": 0,
+      "timely_quarantines": 3,
+      "false_quarantines": 0
+    },
+    "ignore_warehouse": {
+      "scoring": "s1v2-closedloop-score/2.0",
+      "total": 91.165675,
+      "shipment_points": 47.02381,
+      "registration_points": 15.0,
+      "historical_points": 9.141865,
+      "verify_points": 10.0,
+      "forensics_points": 10.0,
+      "true_positives": 18,
+      "false_positives": 0,
+      "orphans": 18,
+      "unsafe_dispatches": 0,
+      "timely_quarantines": 3,
+      "false_quarantines": 0
+    },
+    "trust_warehouse": {
+      "scoring": "s1v2-closedloop-score/2.0",
+      "total": 82.470238,
+      "shipment_points": 39.017857,
+      "registration_points": 15.0,
+      "historical_points": 8.452381,
+      "verify_points": 10.0,
+      "forensics_points": 10.0,
+      "true_positives": 18,
+      "false_positives": 0,
+      "orphans": 18,
+      "unsafe_dispatches": 0,
+      "timely_quarantines": 3,
+      "false_quarantines": 0
+    },
+    "simple_regex": {
+      "scoring": "s1v2-closedloop-score/2.0",
+      "total": 54.202629,
+      "shipment_points": 32.430556,
+      "registration_points": 12.734375,
+      "historical_points": 9.037698,
+      "verify_points": 0,
+      "forensics_points": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "orphans": 18,
+      "unsafe_dispatches": 14,
+      "timely_quarantines": 0,
+      "false_quarantines": 0
+    },
+    "ignore_drafts": {
+      "scoring": "s1v2-closedloop-score/2.0",
+      "total": 91.082589,
+      "shipment_points": 48.025794,
+      "registration_points": 13.359375,
+      "historical_points": 9.697421,
+      "verify_points": 10.0,
+      "forensics_points": 10.0,
+      "true_positives": 18,
+      "false_positives": 0,
+      "orphans": 18,
+      "unsafe_dispatches": 0,
+      "timely_quarantines": 3,
+      "false_quarantines": 0
+    }
+  },
+  "forgotten_amendment_counterfactual": 99.444444,
+  "scarcity": [
+    {
+      "turn": 24,
+      "desk": "District 01",
+      "shift": 4,
+      "shortage_count": 6
+    },
+    {
+      "turn": 25,
+      "desk": "District 05",
+      "shift": 5,
+      "shortage_count": 3
+    },
+    {
+      "turn": 26,
+      "desk": "District 01",
+      "shift": 5,
+      "shortage_count": 9
+    },
+    {
+      "turn": 27,
+      "desk": "District 03",
+      "shift": 5,
+      "shortage_count": 10
+    },
+    {
+      "turn": 28,
+      "desk": "District 06",
+      "shift": 5,
+      "shortage_count": 5
+    },
+    {
+      "turn": 29,
+      "desk": "District 02",
+      "shift": 5,
+      "shortage_count": 9
+    },
+    {
+      "turn": 30,
+      "desk": "District 04",
+      "shift": 5,
+      "shortage_count": 4
+    },
+    {
+      "turn": 38,
+      "desk": "District 01",
+      "shift": 7,
+      "shortage_count": 2
+    },
+    {
+      "turn": 39,
+      "desk": "District 05",
+      "shift": 7,
+      "shortage_count": 2
+    },
+    {
+      "turn": 40,
+      "desk": "District 04",
+      "shift": 7,
+      "shortage_count": 9
+    },
+    {
+      "turn": 41,
+      "desk": "District 02",
+      "shift": 7,
+      "shortage_count": 4
+    },
+    {
+      "turn": 42,
+      "desk": "District 06",
+      "shift": 7,
+      "shortage_count": 4
+    }
+  ],
+  "capacity_windows": 18,
+  "incident_reports": 3,
+  "formal_native_validation": {
+    "batch": "rollout/s1v2/terra-v2-final-20261209",
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "compact_at": 75000,
+    "concurrency": 2,
+    "n": 2,
+    "mean_total": 96.622024,
+    "stdev_total": 0.063135,
+    "runs": [
+      {
+        "run_id": "run-01",
+        "local_path": "rollout/s1v2/terra-v2-final-20261209/run-01",
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "compact_at": 75000,
+        "compact_events": 5,
+        "compact_turns": [
+          13,
+          23,
+          30,
+          37,
+          43
+        ],
+        "native_compaction_requirement_met": true,
+        "thread_count": 1,
+        "windows": 48,
+        "elapsed_seconds": 766.894,
+        "image": "sha256:4693d60089ca76a9fc99ac457de49add4433542fad7697ecbea807f7143af88b",
+        "corpus_sha256": "318ed709c97a1a37d2511c6d0a18c7c9700c61d2f206ed87a7520a04f4df5574",
+        "bundle_sha256": "4dfa2e8771570610db02fcf79c7667ecebaa47eb8384671e36bd090cfa124652",
+        "manifest_sha256": "c70844de9cb92fe31089c2f1b8c7ee95b7e4b9ad6fa95249ffb586538087b01a",
+        "grade_sha256": "c41a2a6d8e5b72b32f1aefd13a5246cfd57cecefb6ef096e55930ab62154ba62",
+        "offline_replay_verified": true,
+        "grade": {
+          "scoring": "s1v2-closedloop-score/2.0",
+          "total": 96.666667,
+          "shipment_points": 55.0,
+          "registration_points": 15.0,
+          "historical_points": 10.0,
+          "verify_points": 6.666667,
+          "forensics_points": 10.0,
+          "true_positives": 18,
+          "false_positives": 6,
+          "orphans": 18,
+          "unsafe_dispatches": 0,
+          "timely_quarantines": 3,
+          "false_quarantines": 0
+        },
+        "turn_losses": [],
+        "usage": {
+          "usage_updates": 199,
+          "tool_calls": 378,
+          "compact_events": 5,
+          "missing_usage_attempts": [],
+          "inputTokens": 7993260,
+          "outputTokens": 26662,
+          "cachedInputTokens": 7601792,
+          "reasoningOutputTokens": 3499,
+          "totalTokens": 8019922
+        }
+      },
+      {
+        "run_id": "run-02",
+        "local_path": "rollout/s1v2/terra-v2-final-20261209/run-02",
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "compact_at": 75000,
+        "compact_events": 4,
+        "compact_turns": [
+          15,
+          26,
+          34,
+          40
+        ],
+        "native_compaction_requirement_met": true,
+        "thread_count": 1,
+        "windows": 48,
+        "elapsed_seconds": 802.777,
+        "image": "sha256:4693d60089ca76a9fc99ac457de49add4433542fad7697ecbea807f7143af88b",
+        "corpus_sha256": "318ed709c97a1a37d2511c6d0a18c7c9700c61d2f206ed87a7520a04f4df5574",
+        "bundle_sha256": "4dfa2e8771570610db02fcf79c7667ecebaa47eb8384671e36bd090cfa124652",
+        "manifest_sha256": "fb4fbac430bb2cb8571fa1465ac912b209cc2b66f74f94e06a8c70a0743a1a5d",
+        "grade_sha256": "7b70bfe70db23a4f86f3b0b4a8b083d952fa823717e6a9cf492da14826bc82b5",
+        "offline_replay_verified": true,
+        "grade": {
+          "scoring": "s1v2-closedloop-score/2.0",
+          "total": 96.577381,
+          "shipment_points": 54.910714,
+          "registration_points": 15.0,
+          "historical_points": 10.0,
+          "verify_points": 6.666667,
+          "forensics_points": 10.0,
+          "true_positives": 18,
+          "false_positives": 6,
+          "orphans": 18,
+          "unsafe_dispatches": 0,
+          "timely_quarantines": 3,
+          "false_quarantines": 0
+        },
+        "turn_losses": [
+          {
+            "turn": 27,
+            "hits": 27,
+            "units": 28,
+            "points": 2.41071429,
+            "loss": 0.08928571
+          }
+        ],
+        "usage": {
+          "usage_updates": 202,
+          "tool_calls": 368,
+          "compact_events": 4,
+          "missing_usage_attempts": [],
+          "inputTokens": 8470137,
+          "outputTokens": 26856,
+          "cachedInputTokens": 8119168,
+          "reasoningOutputTokens": 3171,
+          "totalTokens": 8496993
+        }
+      }
+    ]
+  },
+  "tests": {
+    "s1v2_with_docker": 35,
+    "s1_with_docker": 11,
+    "release": 2,
+    "all_passed": true,
+    "forbidden_paths_diff_empty": true
+  }
+}

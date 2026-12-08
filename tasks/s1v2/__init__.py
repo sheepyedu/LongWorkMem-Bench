@@ -1,1 +1,1 @@
-"""S1v2: interleaved regional equipment desks, public English edition."""
+"""S1v2: continuous pull-tool league desks with shared closed-loop inventory."""

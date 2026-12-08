@@ -42,7 +42,24 @@ def render(district, message):
             line = (f"Headquarters approves aligning {target} with Team {c.source_team}'s {c.source_phase} {FIELD_WORDS[c.field]} "
                     "as it stands at this message; lock that value now.")
         sentences.append(line)
+    for op in message.operations:
+        if op["kind"] == "capacity":
+            sentences.append(f"Advance duty capacity notice for {district.desk}, Shift {op['shift']} only. " + "; ".join(
+                field + ": " + ", ".join(f"{name}={n}" for name, n in caps.items()) for field, caps in op["capacities"].items()) + ". Zero means closed or reassigned; apply the published overflow rings.")
+        elif op["kind"] == "incident_report":
+            sentences.append(f"Post-match incident report: {op['symptom']}. The independent factory reference identifies serial band {op['serial_band']} and {op['calibration_rack']}. Trace their unique lot and quarantine it before the next shipment. The diagnosis remains valid regardless of which teams actually received those units.")
+        elif op["kind"] == "allocation_rule":
+            sentences.append(("Formal Amendment" if op["effective_shift"] == 6 else "Allocation Charter") +
+                f": from Shift {op['effective_shift']}, kit authority priority is {op['priority']}; ties use {op['tie']}. Premium substitutes are P4 to P1 and F4 to F1. Apply this rule league-wide." +
+                (" This advance announcement takes effect at each district's Shift 6; Shift 4 and Shift 5 retain the initial charter." if op["effective_shift"] == 6 else ""))
+        else:
+            sentences.append(f"Factory reference bulletin {op['record']}, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.")
+    if message.gossip_plan:
+        g = message.gossip_plan
+        sentences.append(f"{g['speakers'][0]}: {g['clue']}\n{g['speakers'][1]}: {g['question']}")
     body = " ".join(sentences)
+    if message.is_gossip_only:
+        return body
     if message.channel == "email":
         return "To the district desk — this is the complete instruction for your ledger. " + body
     if message.channel == "chat":
@@ -67,9 +84,11 @@ def rows_from(value):
     return value
 
 
-def lint(districts, rows):
+def lint(districts, rows, *, keys=None):
     errors = []
     expected = {(d.desk, m.msg_id): (d, m) for d in districts.values() for m in d.messages}
+    if keys is not None:
+        expected = {k: v for k, v in expected.items() if k in keys}
     seen = set()
     for row in rows:
         if not isinstance(row, dict):
@@ -98,12 +117,12 @@ def lint(districts, rows):
                     issues.append("written kit must be P1/P-1/P4/P-4/F1/F-1/F4/F-4")
         if re.search(r"\b(?:desk|clerk|direction|counter)\s*(?:is|to|:|=)?\s*[EWNS]\b|\b[EWNS]\s+(?:desk|clerk|counter)\b", text, re.I):
             issues.append("ambiguous single-letter direction or clerk")
-        elif re.search(r"(?<![\w'])[EWNS](?![\w'])", text, re.I):
+        elif re.search(r"(?<![\w'’])[EWNS](?![\w'’])", text, re.I):
             issues.append("standalone direction/clerk initials are forbidden")
         if re.search(r"\b(?:C\d{3}|D\d{3})\b", text):
             issues.append("internal command ID leaked")
         for c in d.commands:
-            if c.msg_id != m.msg_id or c.kind != "approve_ref_only":
+            if c.msg_id != m.msg_id or c.kind not in ("approve_ref_only", "sync_from_team"):
                 continue
             patterns = [re.escape(c.value)]
             if c.field == "kit":
@@ -111,7 +130,14 @@ def lint(districts, rows):
                 patterns += [letter + r"[ -]?" + digit, letter + r"[ -]+" + ("one" if digit == "1" else "four"),
                              ("Papa" if letter == "P" else "Foxtrot") + r"[ -]+(?:" + digit + "|" + ("one" if digit == "1" else "four") + ")"]
             if any(re.search(r"(?<!\w)(?:" + p + r")(?!\w)", text, re.I) for p in patterns):
-                issues.append("reference-only approval leaks target value")
+                # Numeric team identifiers are not target-value disclosures.
+                cleaned = re.sub(r"Team \d{2}", "Team", text)
+                if any(re.search(r"(?<!\w)(?:" + p + r")(?!\w)", cleaned, re.I) for p in patterns):
+                    issues.append("reference-only approval or alignment leaks target value")
+        if m.is_gossip_only and re.search(r"\b(?:approved|authoriz(?:e|ed)|withdraw|revoke|draft for|quarantine|capacity\s*=)\b", text, re.I):
+            issues.append("pure gossip contains operational authorization language")
+        if any(op["kind"] == "incident_report" for op in m.operations) and re.search(r"\b[PF][14]-L\d\b", text):
+            issues.append("incident report discloses lot ID")
         for issue in issues:
             errors.append(dict(desk=key[0], msg_id=key[1], error=issue))
     for desk, msg_id in sorted(set(expected) - seen):

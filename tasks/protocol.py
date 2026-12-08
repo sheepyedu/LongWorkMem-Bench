@@ -95,7 +95,7 @@ C17_SCORING = "c17-private-rubric-v5"
 
 S1V2_SEED = 17217
 S1V2_VARIANT = "A"
-S1V2_MATERIAL = "s1v2-multichannel-en/1.0"
-S1V2_SCORING = "s1v2-desk-score/1.0"
-S1V2_INTERFACE = "s1v2-stdio/1.0"
-S1V2_HANDOVER = "s1v2-verbatim-turn24/1.0"
+S1V2_MATERIAL = "s1v2-closedloop-en/2.0"
+S1V2_SCORING = "s1v2-closedloop-score/2.0"
+S1V2_INTERFACE = "s1v2-pull-tools/2.0"
+S1V2_HANDOVER = "s1v2-native-continuous/2.0"

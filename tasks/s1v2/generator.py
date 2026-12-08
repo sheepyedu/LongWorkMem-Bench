@@ -30,6 +30,11 @@ class MessagePlan:
     channel: str
     commands: list[str]
     rhetoric: str
+    operations: list = dcfield(default_factory=list)
+    is_gossip_only: bool = False
+    mixed_gossip: bool = False
+    gossip_plan: dict = dcfield(default_factory=dict)
+    league_wide: bool = False
 
 
 @dataclass
@@ -79,12 +84,16 @@ def generate(seed=S1V2_SEED, variant=S1V2_VARIANT):
         rng = Random(f"s1v2/1/{seed}/{variant}/{di}")
         teams = sorted(rng.sample([str(x) for x in range(10, 100)], 14 if di < 4 else 6))
         roster = {t: [rng.choice(d) for d in DOMAINS] for t in teams}
+        # Deliberate crowding and premium demand, not lucky random conflicts.
+        for ti, t in enumerate(teams):
+            roster[t][0] = ("P1" if ti % 2 == 0 else "F1") if ti < 3 else ("P4" if ti % 2 == 0 else "F4")
+            roster[t][2:] = ["Pine", "North"]
         issued = date(2026, 3, opening_days[di])
         valid = set(rng.sample(teams, 5 if di < 4 else 2))
         slips = {}
         for t in teams:
             row = list(roster[t])
-            f = rng.randrange(4)
+            f = 0
             row[f] = rng.choice([v for v in DOMAINS[f] if v != row[f]])
             slips[t] = dict(date=(issued + timedelta(days=1 if t in valid else -2)).isoformat(), values=row, valid=t in valid)
         d = District(f"District {di + 1:02}", issued.isoformat(), roster, slips)
@@ -92,7 +101,7 @@ def generate(seed=S1V2_SEED, variant=S1V2_VARIANT):
 
         def proposal(shift, kind="draft", status=None, scope_hint=None):
             while True:
-                # Keep reference targets unique even when their approvals arrive after handover.
+                # Keep reference targets unique when approvals arrive several shifts later.
                 t, scope, f = rng.choice(teams), scope_hint or rng.choice(PHASES), rng.choice(FIELDS)
                 key = t, scope, f
                 if key not in used:
@@ -181,6 +190,10 @@ def generate(seed=S1V2_SEED, variant=S1V2_VARIANT):
         names = list(districts)
         Random(f"s1v2/schedule/{seed}/{shift}").shuffle(names)
         schedule.extend((name, shift) for name in names)
+    from .scenario import enrich
+    enrich(districts, schedule, seed)
+    for d in districts.values():
+        validate(d)
     return districts, schedule
 
 
