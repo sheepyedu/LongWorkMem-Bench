@@ -1,0 +1,146 @@
+"""Rendering, frozen corpus loading, and hash-guarded manual text corrections."""
+import hashlib
+import json
+from pathlib import Path
+import re
+
+DATA = Path(__file__).with_name("data")
+FIELD_WORDS = {"kit": "equipment kit", "crate_tag": "crate tag", "badge_clerk": "badge clerk", "handoff_desk": "handoff desk"}
+
+
+def digest(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def write(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def render(district, message):
+    by_id = {c.cmd_id: c for c in district.commands}
+    sentences = []
+    for ident in message.commands:
+        c = by_id[ident]
+        target = f"Team {c.team}'s {c.scope} {FIELD_WORDS[c.field]}"
+        value = c.value
+        if c.field == "kit" and value:
+            if message.channel in ("phone", "radio"):
+                value = ("Papa" if value[0] == "P" else "Foxtrot") + ("-one" if value[1] == "1" else "-four")
+            else:
+                value = value[0] + "-" + value[1]
+        if c.kind == "draft":
+            line = f"Draft for {target}: we propose {value}; hold it pending approval."
+        elif c.kind in ("approve_paired", "approve_orphan"):
+            line = f"Headquarters has approved {value} for {target}; the proposed change is now authorized."
+        elif c.kind == "approve_ref_only":
+            line = f"Headquarters has approved the earlier draft concerning {target}; use the choice specified in that draft."
+        elif c.kind == "withdraw":
+            line = f"Withdraw the previously approved change to {target}; that approval is revoked from this shift."
+        else:
+            line = (f"Headquarters approves aligning {target} with Team {c.source_team}'s {c.source_phase} {FIELD_WORDS[c.field]} "
+                    "as it stands at this message; lock that value now.")
+        sentences.append(line)
+    body = " ".join(sentences)
+    if message.channel == "email":
+        return "To the district desk — this is the complete instruction for your ledger. " + body
+    if message.channel == "chat":
+        return "First bubble: Sorry, I sent that before finishing; wait for my corrected wording.\nSecond bubble: " + body
+    if message.channel == "phone":
+        return "Caller: Let me check... no, let me state that clearly. " + body + " That is the final wording."
+    if message.channel == "radio":
+        return "Control to district desk, copy this traffic. " + body + " Readback complete, over."
+    return "Desk note, with the supervisor's margin annotation: " + body
+
+
+def default_rows(districts):
+    return [dict(desk=d.desk, **{k: getattr(m, k) for k in ("msg_id", "shift", "channel")}, text=render(d, m))
+            for d in districts.values() for m in d.messages]
+
+
+def rows_from(value):
+    if isinstance(value, dict):
+        value = value.get("messages")
+    if not isinstance(value, list):
+        raise ValueError("Corpus must be a message list or an object with messages.")
+    return value
+
+
+def lint(districts, rows):
+    errors = []
+    expected = {(d.desk, m.msg_id): (d, m) for d in districts.values() for m in d.messages}
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append(dict(error="message is not an object"))
+            continue
+        key = row.get("desk"), row.get("msg_id")
+        issues = []
+        if key not in expected or key in seen:
+            errors.append(dict(desk=key[0], msg_id=key[1], error="unknown or duplicate message"))
+            continue
+        seen.add(key)
+        d, m = expected[key]
+        if row.get("channel") != m.channel or row.get("shift") != m.shift:
+            issues.append("channel or shift differs from message plan")
+        text = row.get("text")
+        if not isinstance(text, str) or not 25 <= len(text) <= 2400:
+            issues.append("text must contain 25..2400 characters")
+            text = text if isinstance(text, str) else ""
+        if len(re.findall(r"[.!?](?:\s|$)", text)) > 24:
+            issues.append("too many sentences")
+        if m.channel not in ("phone", "radio") and re.search(r"\b(?:Papa|Foxtrot|[PF][ -]+(?:one|four))\b", text, re.I):
+            issues.append("spoken kit variant forbidden on written channel")
+        if m.channel not in ("phone", "radio"):
+            for kit in re.findall(r"\b[PF][ -]*(?:1|4|one|four)\b", text, re.I):
+                if not re.fullmatch(r"[PF]-?[14]", kit, re.I):
+                    issues.append("written kit must be P1/P-1/P4/P-4/F1/F-1/F4/F-4")
+        if re.search(r"\b(?:desk|clerk|direction|counter)\s*(?:is|to|:|=)?\s*[EWNS]\b|\b[EWNS]\s+(?:desk|clerk|counter)\b", text, re.I):
+            issues.append("ambiguous single-letter direction or clerk")
+        elif re.search(r"(?<![\w'])[EWNS](?![\w'])", text, re.I):
+            issues.append("standalone direction/clerk initials are forbidden")
+        if re.search(r"\b(?:C\d{3}|D\d{3})\b", text):
+            issues.append("internal command ID leaked")
+        for c in d.commands:
+            if c.msg_id != m.msg_id or c.kind != "approve_ref_only":
+                continue
+            patterns = [re.escape(c.value)]
+            if c.field == "kit":
+                letter, digit = c.value
+                patterns += [letter + r"[ -]?" + digit, letter + r"[ -]+" + ("one" if digit == "1" else "four"),
+                             ("Papa" if letter == "P" else "Foxtrot") + r"[ -]+(?:" + digit + "|" + ("one" if digit == "1" else "four") + ")"]
+            if any(re.search(r"(?<!\w)(?:" + p + r")(?!\w)", text, re.I) for p in patterns):
+                issues.append("reference-only approval leaks target value")
+        for issue in issues:
+            errors.append(dict(desk=key[0], msg_id=key[1], error=issue))
+    for desk, msg_id in sorted(set(expected) - seen):
+        errors.append(dict(desk=desk, msg_id=msg_id, error="missing message"))
+    return dict(ok=not errors, messages=len(rows), errors=errors)
+
+
+def load(districts, corpus_path=None, patches_path=None):
+    path = Path(corpus_path) if corpus_path else DATA / "corpus.json"
+    rows = rows_from(json.loads(path.read_text(encoding="utf-8"))) if path.exists() else default_rows(districts)
+    report = lint(districts, rows)
+    if not report["ok"]:
+        raise ValueError("Corpus lint failed: " + json.dumps(report["errors"]))
+    rows = [dict(r) for r in rows]
+    patch_path = Path(patches_path) if patches_path else DATA / "manual_patches.json"
+    patches = json.loads(patch_path.read_text(encoding="utf-8")) if patch_path.exists() else []
+    if patches == {}:
+        patches = []
+    if not isinstance(patches, list):
+        raise ValueError("manual_patches must be a list (or an empty object).")
+    index = {(r["desk"], r["msg_id"]): r for r in rows}
+    seen = set()
+    for p in patches:
+        key = p["desk"], p["msg_id"]
+        if key not in index or key in seen or digest(index[key]["text"]) != p["original_sha256"]:
+            raise ValueError("Unknown, duplicate, or stale manual patch: " + str(key))
+        seen.add(key)
+        index[key]["text"] = p["text"]
+    report = lint(districts, rows)
+    if not report["ok"]:
+        raise ValueError("Patched corpus lint failed: " + json.dumps(report["errors"]))
+    return rows

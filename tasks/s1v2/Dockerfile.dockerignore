@@ -1,0 +1,17 @@
+**
+!tasks/
+!tasks/__init__.py
+!tasks/protocol.py
+!tasks/s1v2/
+!tasks/s1v2/__init__.py
+!tasks/s1v2/schema.py
+!tasks/s1v2/generator.py
+!tasks/s1v2/corpus.py
+!tasks/s1v2/circuit.py
+!tasks/s1v2/runtime.py
+!tasks/s1v2/engine.py
+!tasks/s1v2/data/
+!tasks/s1v2/data/corpus.json
+!tasks/s1v2/data/manual_patches.json
+**/meta_ground_truth*
+**/baselines.py

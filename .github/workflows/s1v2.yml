@@ -1,0 +1,18 @@
+name: S1v2 isolated desk and material regression
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  s1v2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tasks/s1v2/tests -t . -v
+      - run: python -m unittest tests.test_s1v2_release
+      - run: |
+          docker build -f tasks/s1v2/Dockerfile -t longworkmem-s1v2:en-v1 .
+          S1V2_TEST_DOCKER=1 python -m unittest discover -s tasks/s1v2/tests -t . -v
+          python -m unittest discover -s tasks/s1/tests -t . -v
