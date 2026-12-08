@@ -22,7 +22,7 @@ def public_bundle(districts,schedule,messages):
         section = "register" if shift in REGISTER_PHASE else "orders"
         requests = (d.register if section == "register" else d.orders)[shift]
         turns.append(dict(desk=desk,shift=shift,section=section,requests=requests,
-            mode="historical_audit" if shift == 8 else section,cutoffs={"qualifier":4,"invitational":5} if shift == 8 else {},
+            mode="historical_audit" if shift == 8 else section,cutoffs=d.cutoffs if shift == 8 else {},
             archive={c.msg_id:c.archive_status for c in d.commands if c.shift == shift and c.kind == "approve_orphan"}))
     # These are reference tables, deliberately separate from translated message targets.
     ledger = ["League Central Warehouse Opening Lot Ledger & 48-Window Master Schedule",

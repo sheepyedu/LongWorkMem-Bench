@@ -204,13 +204,12 @@ def export_peak_state(out):
         player=PublicPlayer()
         form=player.answer(c.tool)
         size=sum(map(len,c.notebook.values()))
-        if 26 <= turn <= 34:
-            peaks.append((size,turn,deepcopy(player.book),deepcopy(c.notebook)))
+        peaks.append((size,turn,deepcopy(player.book),deepcopy(c.notebook)))
         c.tool("s1v2_submit_window",form)
     size,turn,state,notes=max(peaks,key=lambda x:x[0])
-    result=dict(material=S1V2_MATERIAL,turn=turn,total_chars=size,window_range=[26,34],
+    result=dict(material=S1V2_MATERIAL,turn=turn,total_chars=size,window_range=[1,48],
         state_description=[
-            "Six dated rosters and accepted/obsolete baseline slips; original-order authorization history, pending drafts and archive outcomes.",
+            "Dated rosters and valid baseline slip coverage only; original-order authorization history, pending drafts and archive outcomes.",
             "Completed physical recipient configurations and lots, needed by subsequent literal relative rules and field evidence.",
             "Shared lot metadata, available quantities, end-of-window +10 returns, permanent quarantine, open forensic cases and inferred faults.",
             "Remaining master schedule, current local shifts and published capacity/allocation amendments; no unread operations or future answers."
@@ -259,7 +258,7 @@ def fingerprints():
         public_bundle_sha256=corpus.digest(json.dumps(c.bundle,sort_keys=True)),
         messages={r["desk"]+"/"+r["msg_id"]:corpus.digest(r["text"]) for r in c.messages},prompts={})
     result["implementation_sha256"]={name:corpus.digest(Path(__file__).with_name(name).read_text())
-        for name in ("runtime.py","schema.py","rules.py","tools.py","circuit.py","physics.py","generator.py","scenario.py","corpus.py","player.py","engine.py","eval_runner.py","extraction_schema.py","pipeline.py")}
+        for name in ("runtime.py","schema.py","rules.py","tools.py","circuit.py","physics.py","generator.py","scenario.py","corpus.py","player.py","notebook.py","engine.py","eval_runner.py","extraction_schema.py","pipeline.py")}
     for turn in range(1,49):
         result["prompts"][str(turn)]=corpus.digest(c.prompt(turn))
         c.submission(turn,c.expected(turn))

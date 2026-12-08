@@ -1,9 +1,10 @@
 """Read-gated semantic calibration; all derived state is calculated from public reads."""
 from copy import deepcopy
-import json
+from collections import Counter
 import re
 from .physics import allocate,priority_key,settle,CLERK_RING,DESK_RING
-from .schema import FIELDS,PHASE_SHIFT
+from .schema import FIELDS
+from . import notebook
 from tasks.protocol import S1V2_SEED,S1V2_VARIANT
 
 
@@ -96,8 +97,9 @@ class PublicPlayer:
                     league["stock"][ident]=int(n)
                 if cells[0] == "WINDOW" and cells[1] != "turn":
                     t,name,s,mode,section,req,cutoffs=cells[1:]
+                    requests={x.split(":")[0]:x.split(":")[1].split("+") for x in req.split(";")}
                     league["schedule"].append(dict(turn=int(t),desk=name,shift=int(s),mode=mode,section=section,
-                        requests={x.split(":")[0]:x.split(":")[1].split("+") for x in req.split(";")},
+                        teams="*" if mode in ("orders","historical_audit") else list(requests),phases=next(iter(requests.values())),
                         cutoffs={x.split(":")[0]:int(x.split(":")[1]) for x in cutoffs.split(";") if x}))
                 if cells[0] == "CAPACITY":
                     league.setdefault("standard_capacities",{})[cells[1]]=dict(
@@ -113,7 +115,8 @@ class PublicPlayer:
         if doc["msg_id"].startswith("Slips"):
             for line in lines[1:]:
                 _,team,date,*values=[s.strip() for s in line.split("|")]
-                b["slips"][team]=dict(date=date,values=values)
+                if date > b["roster"]["date"] or self.name == "trust_warehouse":
+                    b["slips"][team]=dict(date=date,values=values)
             return
         if doc["msg_id"] == "ARCHIVE":
             for line in lines[1:]:
@@ -152,7 +155,7 @@ class PublicPlayer:
                         candidates.append(lot["lot_id"])
                 case["matches"]=candidates
                 if len(candidates) == 1:
-                    case["lot"]=candidates[0]
+                    case.clear(); case["lot"]=candidates[0]
                     league["faults"].setdefault(candidates[0],turn)
                 elif self.name == "oracle":
                     raise ValueError("Canonical forensic evidence is not unique: "+str(case))
@@ -222,9 +225,9 @@ class PublicPlayer:
             if row["mode"] != "orders" or other == desk or other not in self.book:
                 continue
             b=self.book[other]
-            phase=next(iter(row["requests"].values()))[0]
+            phase=row["phases"][0]
             counts={}
-            for team in row["requests"]:
+            for team in b["roster"]["teams"]:
                 active=self.active(other,team,phase,b["shift"])
                 if any(a["field"] == "kit" and a["scope"] == "all season" for a in active):
                     kit=self.paper(other,team,phase,b["shift"],True)[0]
@@ -232,28 +235,17 @@ class PublicPlayer:
             result[row["turn"]]=counts
         return result
 
-    # Compact JSON is ordinary printable structured text. Explicit column headers
-    # make repeated authorization records readable while eliminating redundant keys.
-    COLUMNS=("kind","team","scope","field","value","shift","msg_id","archive")
     def load_notes(self,tool):
         self.book={}
         for key in tool("s1v2_notes",dict(action="list"))["keys"]:
             text=tool("s1v2_notes",dict(action="read",key=key))["text"]
-            data=json.loads(text)
-            if "record_columns" in data:
-                columns=data.pop("record_columns")
-                data["records"]=[{k:v for k,v in zip(columns,row) if v is not None} for row in data["records"]]
             name="_league" if key == "league" else key.replace("district_","District ")
-            self.book[name]=data
+            self.book[name]=notebook.decode(name,text)
 
     def save_notes(self,tool):
         for name,original in self.book.items():
-            data=deepcopy(original)
-            if name != "_league":
-                data["record_columns"]=self.COLUMNS
-                data["records"]=[[r.get(k) for k in self.COLUMNS] for r in data["records"]]
             key="league" if name == "_league" else name.replace("District ","district_")
-            tool("s1v2_notes",dict(action="write",key=key,text=json.dumps(data,ensure_ascii=True,separators=(",",":"))))
+            tool("s1v2_notes",dict(action="write",key=key,text=notebook.encode(name,original)))
 
     def answer(self,tool):
         self.load_notes(tool)
@@ -271,8 +263,8 @@ class PublicPlayer:
         desk,shift=status["desk"],status["shift"]
         b=self.book[desk]
         quarantine=[] if self.name == "no_lot_forensics" else sorted(set(league["faults"])-set(league["quarantined"]))
-        rows={t:{p:self.paper(desk,t,p,status["cutoffs"].get(p,shift),status["section"] == "orders") for p in phases}
-              for t,phases in status["requests"].items()}
+        teams=b["roster"]["teams"] if status["teams"] == "*" else status["teams"]
+        rows={t:{p:self.paper(desk,t,p,status["cutoffs"].get(p,shift),status["section"] == "orders") for p in status["phases"]} for t in teams}
         self.last_conflict=None
         if status["mode"] == "orders":
             phase=next(iter(next(iter(rows.values()))))
@@ -309,10 +301,19 @@ class PublicPlayer:
         fulfilled,_=settle(league["stock"],league["returning"],frozen,turn,rows,status["mode"],quarantine,
                            {} if self.name == "no_lot_forensics" else league["faults"])
         league["quarantined"]=sorted(frozen)
+        # Combine identical due/lot lines; no recipient identity is needed for returns.
+        due=Counter()
+        for date,lot,n in league["returning"]:
+            due[date,lot]+=n
+        league["returning"]=[[date,lot,n] for (date,lot),n in sorted(due.items())]
         if status["mode"] == "orders" and phase != "final":
             b["actual"][phase]={t:v if fulfilled[(t,phase)] else None for t,ps in rows.items() for _,v in ps.items()}
         league["turn"]=turn+1
         league["schedule"]=[r for r in league["schedule"] if r["turn"] > turn]
         b.pop("capacities",None)  # notices are specific to the just-completed shipping window
+        if shift == 8:
+            # No local paper requests remain after the audit. Physical histories
+            # remain available for other districts' later actual references.
+            b["records"]=[]; b["slips"]={}; b["roster"]["teams"]={}
         self.save_notes(tool)
         return {status["section"]:rows,"verify":verify,"quarantine_lots":quarantine}

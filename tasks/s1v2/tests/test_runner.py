@@ -146,7 +146,7 @@ class DockerTests(unittest.TestCase):
         script="from pathlib import Path; import json,os; print(json.dumps(dict(uid=os.getuid(),files=[str(p) for p in Path('/app').rglob('*') if p.is_file()])))"
         result=json.loads(subprocess.check_output(["docker","run","--rm","--network","none","--entrypoint","python",IMAGE,"-c",script],text=True))
         self.assertNotEqual(result["uid"],0)
-        for name in ("generator.py","scenario.py","circuit.py","baselines.py","pipeline.py","player.py","meta_ground_truth","eval_runner.py"):
+        for name in ("generator.py","scenario.py","circuit.py","baselines.py","pipeline.py","player.py","notebook.py","meta_ground_truth","eval_runner.py"):
             self.assertFalse(any(name in p for p in result["files"]),name)
         with open_engine() as (p,_):
             for op in ("expected","score","archive","dump","submit","empty"):

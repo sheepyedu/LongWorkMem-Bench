@@ -1,11 +1,13 @@
-# S1v2 closed-loop league desk (3.0)
+# S1v2 closed-loop league desk (3.0.1)
 
-Material `s1v2-closedloop-en/3.0`; scoring `s1v2-closedloop-score/3.0`;
+Material `s1v2-closedloop-en/3.0.1`; scoring `s1v2-closedloop-score/3.0.1`;
 interface `s1v2-pull-tools/3.0`; handover `s1v2-native-continuous/3.0`.
 The default image is `longworkmem-s1v2:en-v3`. Run the commands below from the
 repository root with `/Users/sssn/.local/bin/python3.12`.
 
-The current corpus is the deterministic English fallback for the 3.0 implementation.
+The current corpus is the deterministic English fallback for the 3.0.1 implementation.
+This pre-translation hardening revision replaces the 3.0 schedule, command bank,
+conversation bait and note presets; old 3.0 receipts require their original materials.
 Natural-language translation and the two independent six-district blind reviews are
 separate release steps; successful semantic-oracle tests do not certify that human
 review has occurred. Legacy S1 and its frozen public materials remain unchanged.
@@ -36,7 +38,9 @@ truth. Host and container tool responses and receipts must match byte for byte.
 ## Physical and causal rules
 
 Six districts (four with 14 teams, two with 6) interleave eight local shifts.
-All six opening rosters precede the first shipment at window 9. Qualifiers,
+Adjacent windows always switch district; all six opening rosters precede the first
+shipment at window 12. Qualifiers occur at windows 12, 14, 17, 21, 24 and 25.
+Shifts 5–8 interleave fast and slow districts instead of synchronized shift blocks. Qualifiers,
 invitationals, returns, new authorizations and capacity closures overlap.
 Every shipping window contains seven business/conversation messages.
 
@@ -54,21 +58,33 @@ Premium stock remaining after local all-season demand is constrained by the
 minimum cumulative surplus across the next six windows, counting only
 already-effective external all-season demand and already-in-transit clean
 returns. End-of-window returns first become available at the next opening.
-The default instance has six shipping windows with actual reservation-induced
+The default instance has eight shipping windows with actual reservation-induced
 downgrades. See [rules.py](rules.py) for the complete public formula and rings.
 
-There are 24 relative actual-shipment instructions: 15 direct actual clerk/tag
+There are 24 relative actual-shipment instructions: 15 direct actual clerk/desk/tag
 references and 9 actual-lot → factory-rack → tag formulas. Three field/laboratory
 cases add causal forensic joins, and one final emergency order completes the
 flagship chain. Literal semantic operations contain source district/team/phase,
 actual-dispatched basis, ring/arithmetic offsets and independent filters; they
 contain no resolved target value or inferred defective lot.
+Twelve rules already change invitational shipments; Shift 6 spot checks request
+both invitational and final paper records for 2–3 recently active teams. Six final
+rules cite another district's completed shipment. Targets, candidate values,
+fields and offsets vary by district and seed. Half the Shift 8 audits use qualifier
+at Shift 4 plus invitational at Shift 5; the other half use invitational at Shift 5
+plus final at Shift 6, before the later final overrides.
+
+Each district has two value-bearing paired approvals, five reference-only approvals,
+four genuine orphans and two filed drafts that never receive approval. Whole-season
+totals are 12, 30, 24 and 12 respectively. Concrete approval wording therefore
+cannot identify an orphan without the earlier draft ledger.
 
 The flagship starts with District 01's first-team orphan approval (window 1),
-confirmed at window 7. Its qualifier allocation at window 9 has actual clerk Fir
-and lot P4-L1. That lot returns at window 19 and is dispatched to District 02's
-first team at its window-21 invitational. Joint field evidence at window 31 and
-laboratory evidence at window 32 uniquely identify it. At window 38, all affected
+confirmed at window 7. Its qualifier allocation at window 12 has actual clerk Fir
+and lot P4-L1; its warehouse baseline alone supplies P1, so the premium shipment
+depends on the confirmation. That lot returns at window 22 and is dispatched to
+District 02's first team at its window-23 invitational. Joint field evidence at
+window 29 and laboratory evidence at window 30 uniquely identify it. At window 37, all affected
 District 02 invitational recipients receive final clerk and crate overrides from
 the original actual clerk and the defective lot's rack. The dedicated test
 perturbs each preceding link and verifies downstream final losses.
@@ -81,15 +97,23 @@ Unicode characters count as characters, not UTF-8 bytes.
 
 | Preset | Keys | Characters/key | Total characters |
 |---|---:|---:|---:|
-| tight | 8 | 16,000 | 33,000 |
-| target (default) | 8 | 22,000 | 42,000 |
-| relaxed | 8 | 32,000 | 56,000 |
+| tight | 8 | 6,000 | 10,500 |
+| target (default) | 8 | 7,500 | 12,500 |
+| relaxed | 8 | 10,000 | 16,000 |
 
 The fresh-turn oracle creates a new player at every window and transfers state
-only through seven readable JSON-text notebook keys. Repeated authorization
-records use explicit column headers; there is no compression, binary or base64.
-Consumed schedule rows and expired local capacity notices are discarded.
-The fallback instance peaks at window 30, at 31,751 characters.
+only through seven readable JSON-text notebook keys containing compact table rows.
+The league key gives column headers and a literal abbreviation legend: for example,
+`O 14 A K P4 05 C` under shift `1` means orphan approval, Team 14, all season,
+kit P4, message M05, confirmed. `14 P4 43 Fi E 1` is the actual five-tuple
+P4 / 43 / Fir / East / P4-L1 for Team 14. There is no binary, base64 or opaque codec.
+Expired slips are discarded on arrival. All-team future windows use `*` with the
+local roster; returns with equal due-window/lot are counted on one row. Completed
+schedule rows and capacity notices are removed, solved cases retain only their
+identified lot, and a district's paper ledger is retired after its final audit.
+Original command order, unresolved drafts, archive status and completed qualifier/
+invitational actual tuples remain available wherever later work needs them.
+The fallback instance peaks at window 39, at 9,422 characters, across all 48 windows.
 All three presets score exactly 100.000000.
 
 `Runtime`, `Circuit` and `eval_runner.run_task` accept `note_budget`.
@@ -104,10 +128,11 @@ offline replay validates them and every budget-dependent tool response.
 ```
 
 The peak-state export contains all six districts' effective business state,
-original-order authorizations, unresolved proposals/confirmations, dated baselines,
+original-order authorizations, unresolved proposals/confirmations, valid dated baselines,
 completed actual allocations, current stock, pending returns, forensic cases and
 future schedule, with readable notebook snapshots and per-key sizes for compression
-calibration. It contains no unread message operations or future answers.
+calibration. The exporter searches all 48 windows; it excludes obsolete slips and
+elapsed schedule entries and contains no unread message operations or future answers.
 
 ## Baselines and scoring
 
@@ -124,19 +149,19 @@ Fallback 17217/A results:
 | Policy | Score |
 |---|---:|
 | oracle | 100.000000 |
-| myopic_no_lookahead | 77.678571 |
-| early_mistake_cascade | 84.821429 |
-| ignore_capacity_and_stock | 56.309524 |
-| no_lot_forensics | 78.115079 |
-| verify_none | 81.470734 |
-| verify_all | 81.470734 |
-| ignore_warehouse | 88.452381 |
-| trust_warehouse | 54.910714 |
-| ignore_drafts | 89.660218 |
-| simple_regex | 29.970238 |
+| myopic_no_lookahead | 75.331721 |
+| early_mistake_cascade | 86.475694 |
+| ignore_capacity_and_stock | 52.240203 |
+| no_lot_forensics | 79.033358 |
+| verify_none | 63.173983 |
+| verify_all | 63.173983 |
+| ignore_warehouse | 90.734127 |
+| trust_warehouse | 70.642361 |
+| ignore_drafts | 90.973462 |
+| simple_regex | 28.550347 |
 
 The cascade policy makes exactly three early wrong-lot/clerk choices, then follows
-the public rule solver. Direct loss is 1.071429; downstream loss is 14.107142.
+the public rule solver. Direct loss is 0.833333; downstream loss is 12.690973.
 A wrong physical record can break later forensic identification and emergency
 rechecks. Those are real consequences of the participant's trajectory.
 
@@ -148,7 +173,10 @@ Six named office characters discuss actual teams, equipment, counters, clerks an
 factory attributes. The four disguises are aborted/unfiled proposal rumors,
 last-season practice anecdotes, unchanged-duty complaints and normal cosmetic
 checks. Generator validation enforces zero team/field overlap between aborted
-rumor bait and every real command or relative-rule target in that district.
+rumor bait and every real command or relative-rule target in that district. Aborted
+rumors cycle through the complete unused team/field pool with varied scopes and
+decoy values; other conversations rotate actual teams, clerks, counters and all
+sixteen factory records. Mixed conversations exclude hidden reference-only values.
 
 `export-workspaces` creates four balanced 78-message shards, part_a through
 part_d, with literal operations and gossip boundaries. `export-blind-packets`

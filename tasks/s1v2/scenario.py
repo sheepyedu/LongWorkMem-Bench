@@ -37,6 +37,12 @@ def enrich(districts,schedule,seed):
                      scope="final",clerk_offset=2,rack_multiplier=3,tag_offset=5,basis="actual_dispatched")
     [m for m in ds[1].messages if m.shift == 7][-1].operations = [emergency]
     for di,d in enumerate(ds):
+        rng=Random(f"s1v2/3/conversation/{seed}/{di}")
+        # Later final references also cross district boundaries. All six
+        # invitationals have completed before any final dispatch.
+        op=next(op for m in d.messages if m.shift == 7 for op in m.operations if op["kind"] == "relative_actual")
+        source=ds[(di+rng.randint(1,5))%6]
+        op.update(source_desk=source.desk,source_team=rng.choice(list(source.roster)))
         for s in (4,5,7):
             caps = standard_capacities(len(d.roster))
             duty = Random(f"s1v2/3/duty/{seed}/{di}/{s}")
@@ -78,7 +84,9 @@ def enrich(districts,schedule,seed):
                     targets.add((op["team"],op["field"]))
                 elif op["kind"] == "emergency_recheck":
                     targets.update((t,f) for t in d.roster for f in ("crate_tag","badge_clerk"))
-        bait = next((t,f) for t in reversed(d.roster) for f in ("handoff_desk","kit","crate_tag","badge_clerk") if (t,f) not in targets)
+        bait = [(t,f) for t in d.roster for f in ("handoff_desk","kit","crate_tag","badge_clerk") if (t,f) not in targets]
+        rng.shuffle(bait)
+        bait_index=conversation_index=0
         for mi,m in enumerate(d.messages,1):
             m.msg_id = f"M{mi:02}"
             for ident in m.commands:
@@ -87,27 +95,40 @@ def enrich(districts,schedule,seed):
             m.mixed_gossip = not m.is_gossip_only and sum(not x.is_gossip_only for x in d.messages[:mi])%2 == 0
             if m.is_gossip_only or m.mixed_gossip:
                 category = ("aborted_draft_rumor","last_season_anecdote","staff_duty_grumble","routine_cosmetic_check")[(mi+di)%4]
-                team,field = bait
-                lot = lots()[(mi+di)%16]
+                if category == "aborted_draft_rumor":
+                    team,field=bait[bait_index%len(bait)]; bait_index+=1
+                else:
+                    team,field=rng.choice(list(d.roster)),rng.choice(("kit","crate_tag","badge_clerk","handoff_desk"))
+                scope=rng.choice(("all season","qualifier","invitational","final"))
                 # Avoid accidentally stating a hidden reference-only answer in a mixed message.
                 forbidden = {by[x].value for x in m.commands if by[x].kind in ("approve_ref_only","sync_from_team")}
-                kit = next(k for k in DOMAINS[0] if k not in forbidden)
-                clerk = next(k for k in DOMAINS[2] if k not in forbidden)
-                desk = next(k for k in DOMAINS[3] if k not in forbidden)
+                kit = rng.choice([k for k in DOMAINS[0] if k not in forbidden])
+                clerk = rng.choice([k for k in DOMAINS[2] if k not in forbidden])
+                desk = rng.choice([k for k in DOMAINS[3] if k not in forbidden])
+                tag = rng.choice([k for k in DOMAINS[1] if k not in forbidden])
+                # Numeric factory rack/date tokens must not accidentally expose
+                # a reference-only crate tag either.
+                pool=lots()
+                lot=pool[conversation_index%16]
+                while any(v in (lot["calibration_rack"].split("-")[-1],lot["factory_date"].split("-")[-1]) for v in forbidden):
+                    conversation_index+=1; lot=pool[conversation_index%16]
+                if category != "aborted_draft_rumor":
+                    conversation_index+=1
+                decoy=dict(kit=kit,crate_tag=tag,badge_clerk=clerk,handoff_desk=desk)[field]
                 clues = {
-                    "aborted_draft_rumor":f"Team {team}'s manager grumbled about changing the {field} to {dict(kit=kit,crate_tag='93',badge_clerk=clerk,handoff_desk=desk)[field]} for the final, then left without filing any proposal. Nothing was entered in the draft register.",
+                    "aborted_draft_rumor":f"Team {team}'s manager grumbled about changing the {field} to {decoy} for {scope}, then left without filing any proposal. Nothing was entered in the draft register.",
                     "last_season_anecdote":f"Remember Team {team} carrying {kit} past {clerk} at {desk} beside {lot['calibration_rack']}? That was last season's unofficial practice, not this season's competition.",
-                    "staff_duty_grumble":f"{clerk} at the {desk} counter joked about closing early after Team {team}'s {kit} paperwork. The signed duty roster remains unchanged; this conversation changes no slots.",
+                    "staff_duty_grumble":f"{clerk} at the {desk} counter joked about closing early after Team {team}'s {kit} paperwork beside the {lot['calibration_rack']} sample tray. The signed duty roster remains unchanged; this conversation changes no slots.",
                     "routine_cosmetic_check":f"Team {team}'s {kit} reminded me of serial band {lot['serial_band']}, {lot['calibration_rack']}, {lot['seal_color']} seals. Today's cosmetic sample had normal voltage and no defect finding or service request."
                 }
-                m.gossip_plan = dict(category=category,team=team,scope="final",field=field,
+                m.gossip_plan = dict(category=category,team=team,scope=scope,field=field,decoy_value=decoy,lot_reference=lot["lot_id"],
                     speakers=[NPCS[mi%6],NPCS[(mi+2)%6]],clue=clues[category],
                     question="That is just office conversation; no ledger action follows.",
                     boundary="No filed proposal, approval, withdrawal, changed capacity or defect finding.",
                     allowed_team=team,allowed_field=field)
     extra_cases = [
-        (ds[2],5,ds[3],5,"REGULATOR",[ref(ds[1],"qualifier",[-1,-3])],"union","2026-02-09","2026-02-12"),
-        (ds[4],5,ds[5],5,"STABILITY",[ref(ds[0],"qualifier",[-2]),ref(ds[1],"invitational",[-2])],"intersection","2026-02-01","2026-02-04"),
+        (ds[2],5,ds[3],5,"REGULATOR",[ref(ds[1],"qualifier",range(14))],"union","2026-02-09","2026-02-12"),
+        (ds[4],5,ds[5],5,"STABILITY",[ref(ds[2],"qualifier",range(14)),ref(ds[1],"invitational",range(14))],"intersection","2026-02-01","2026-02-04"),
     ]
     for field_d,fs,lab_d,ls,case,sources,relation,lo,hi in extra_cases:
         next(m for m in field_d.messages if m.shift == fs and not m.is_gossip_only).operations.append(

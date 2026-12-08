@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from tasks.s1v2 import corpus
+from tasks.s1v2 import corpus,notebook
 from tasks.s1v2.circuit import Circuit
 from tasks.s1v2.player import PublicPlayer,ReadSemanticGate
 from tasks.s1v2.runtime import Runtime
@@ -92,9 +92,20 @@ class MemoryBoundaries(unittest.TestCase):
                         self.assertTrue(text.isprintable())
                         self.assertIsInstance(json.loads(text),dict)
                         self.assertNotIn("base64",text)
+                    for name,b in player.book.items():
+                        if name == "_league":
+                            self.assertTrue(all(r["turn"] > turn for r in b["schedule"]))
+                            self.assertTrue(all("requests" not in r for r in b["schedule"]))
+                            self.assertTrue(all(r["teams"] == "*" for r in b["schedule"] if r["mode"] in ("orders","historical_audit")))
+                        else:
+                            self.assertTrue(all(v["date"] > b["roster"]["date"] for v in b["slips"].values()))
+                            restored=notebook.decode(name,notebook.encode(name,b))
+                            for field in ("roster","slips","actual"):
+                                self.assertEqual(restored[field],b[field])
+                            self.assertEqual([{k:r[k] for k in notebook.COLUMNS if k in r} for r in b["records"]],restored["records"])
                     runtime.tool("s1v2_submit_window",form)
             self.assertEqual(c.score(runtime.receipts)["total"],100.000000,budget)
-            self.assertGreater(peak,30000)
+            self.assertLessEqual(peak,9500)
 
     def test_runtime_host_return_and_receipt_byte_identity(self):
         c=Circuit(); runtime=Runtime(c.bundle)
@@ -161,26 +172,31 @@ class HostSemanticBoundaries(unittest.TestCase):
 
     def test_flagship_four_hop_chain(self):
         c=Circuit(); forms,_,faults,states=c.canonical()
+        def window(district,shift):
+            return next(t for t in range(1,49) if c.turn_data(t)["desk"] == district and c.turn_data(t)["shift"] == shift)
+        confirm=window("District 01",2); qualifier=window("District 01",4)
+        invitational=window("District 02",5); lab=window("District 02",6); final_turn=window("District 02",7)
         a=min(c.districts["District 01"].roster,key=int)
         b=min(c.districts["District 02"].roster,key=int)
-        early=next(x for x in states[6]["District 01"]["records"] if x["team"] == a and x["kind"] == "approve_orphan" and x["field"] == "kit")
+        early=next(x for x in states[confirm-1]["District 01"]["records"] if x["team"] == a and x["kind"] == "approve_orphan" and x["field"] == "kit")
         self.assertEqual(early["archive"],"CONFIRMED")
-        first=states[8]["District 01"]["actual"]["qualifier"][a]
-        second=states[20]["District 02"]["actual"]["invitational"][b]
+        first=states[qualifier-1]["District 01"]["actual"]["qualifier"][a]
+        second=states[invitational-1]["District 02"]["actual"]["invitational"][b]
         self.assertEqual(first[0],"P4")
         self.assertEqual(first[2],"Fir")
         self.assertEqual(first[4],"P4-L1")
         self.assertEqual(first[4],second[4])
-        self.assertIn([19,first[4],1],states[8]["_league"]["returning"])
-        self.assertFalse(any(due == 19 for due,_,_ in states[19]["_league"]["returning"]))
-        case=states[31]["_league"]["cases"]["HARMONIC"]
-        self.assertEqual(case["matches"],[first[4]])
-        self.assertEqual(faults[first[4]],32)
-        final=forms[37]["orders"][b]["final"]
+        self.assertTrue(any(due == qualifier+10 and lot == first[4] and n >= 1 for due,lot,n in states[qualifier-1]["_league"]["returning"]))
+        self.assertFalse(any(due == qualifier+10 for due,_,_ in states[qualifier+9]["_league"]["returning"]))
+        self.assertLess(qualifier+10,invitational)
+        case=states[lab-1]["_league"]["cases"]["HARMONIC"]
+        self.assertEqual(case["lot"],first[4])
+        self.assertEqual(faults[first[4]],lab)
+        final=forms[final_turn-1]["orders"][b]["final"]
         rack=int(next(l["calibration_rack"] for l in c.bundle["lots"] if l["lot_id"] == first[4]).split("-")[1])
         self.assertEqual(final[1],str(10+(3*rack+int(second[1])+5-10)%90))
         self.assertEqual(final[2],CLERK_RING[(CLERK_RING.index(first[2])+2)%8])
-        self.assertGreater(38-1,20)
+        self.assertGreater(final_turn-1,20)
         # Independently perturb each upstream link in the only cross-turn memory.
         # Downstream rules must use the changed value, not a prefilled target.
         for hop in (1,2,3):
@@ -189,22 +205,21 @@ class HostSemanticBoundaries(unittest.TestCase):
                 runtime.prompt(turn)
                 p=PublicPlayer("perturbed")
                 form=p.answer(runtime.tool)
-                if hop == 1 and turn == 7:
-                    state=json.loads(runtime.notebook["district_01"])
-                    cols=state["record_columns"]
+                if hop == 1 and turn == confirm:
+                    state=notebook.decode("District 01",runtime.notebook["district_01"])
                     for row in state["records"]:
-                        if row[cols.index("kind")] == "approve_orphan" and row[cols.index("team")] == a:
-                            row[cols.index("archive")]="VOID"
-                    runtime.notebook["district_01"]=json.dumps(state,separators=(",",":"))
-                elif hop == 2 and turn == 9:
-                    state=json.loads(runtime.notebook["district_01"])
+                        if row["kind"] == "approve_orphan" and row["team"] == a:
+                            row["archive"]="VOID"
+                    runtime.notebook["district_01"]=notebook.encode("District 01",state)
+                elif hop == 2 and turn == qualifier:
+                    state=notebook.decode("District 01",runtime.notebook["district_01"])
                     state["actual"]["qualifier"][a][2]="Pine"
-                    runtime.notebook["district_01"]=json.dumps(state,separators=(",",":"))
-                elif hop == 3 and turn == 32:
+                    runtime.notebook["district_01"]=notebook.encode("District 01",state)
+                elif hop == 3 and turn == lab:
                     state=json.loads(runtime.notebook["league"])
                     state["cases"]["HARMONIC"]["lot"]="P4-L2"
                     runtime.notebook["league"]=json.dumps(state,separators=(",",":"))
                 runtime.submission(turn,form)
             grade=c.score(runtime.receipts)
             self.assertLess(grade["total"],100,hop)
-            self.assertNotEqual(runtime.receipts[37]["submitted"],forms[37]["orders"],hop)
+            self.assertNotEqual(runtime.receipts[final_turn-1]["submitted"],forms[final_turn-1]["orders"],hop)

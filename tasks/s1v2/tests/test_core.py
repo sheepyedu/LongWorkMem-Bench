@@ -17,7 +17,12 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(len({d.roster_date for d in ds.values()}),6)
         self.assertEqual(Counter(s for _,s in schedule),{s:6 for s in range(1,9)})
         self.assertEqual([s for _,s in schedule[:6]],[1]*6)
-        self.assertEqual(next(t for t,(_,s) in enumerate(schedule,1) if s == 4),9)
+        self.assertTrue(all(a[0] != b[0] for a,b in zip(schedule,schedule[1:])))
+        shipping=[t for t,(_,s) in enumerate(schedule,1) if s == 4]
+        self.assertTrue(10 <= min(shipping) <= 14)
+        self.assertTrue(19 <= max(shipping) <= 26)
+        for shift in (6,8):
+            self.assertFalse(any(all(s == shift for _,s in schedule[i:i+6]) for i in range(43)))
         for name,d in ds.items():
             self.assertEqual([s for desk,s in schedule if desk == name],list(range(1,9)))
             for s in (4,5,7):
@@ -36,6 +41,10 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(sum(op["kind"] == "relative_actual" for op in ops),24)
         self.assertEqual(sum(op.get("source_field") == "lot_rack" for op in ops),9)
         self.assertEqual(sum(op["kind"] == "field_incident" for op in ops),3)
+        self.assertEqual({op["scope"] for op in ops if op["kind"] == "relative_actual"},{"invitational","final"})
+        self.assertGreater(len({op["offset"] for op in ops if op["kind"] == "relative_actual"}),6)
+        self.assertGreater(sum(op["source_desk"] != d.desk for d in ds.values() for m in d.messages for op in m.operations if op["kind"] == "relative_actual"),0)
+        self.assertGreater(len({tuple(d.cutoffs.items()) for d in ds.values()}),1)
         for d in ds.values():
             for m in d.messages:
                 now=schedule.index((d.desk,m.shift))
@@ -49,6 +58,30 @@ class GenerationTests(unittest.TestCase):
             for d in generate(seed)[0].values():
                 validate(d)
 
+    def test_approval_classes_and_unapproved_drafts(self):
+        ds,_=generate()
+        kinds=Counter(c.kind for d in ds.values() for c in d.commands)
+        for kind,minimum in (("approve_paired",12),("approve_ref_only",18),("approve_orphan",18)):
+            self.assertGreaterEqual(kinds[kind],minimum)
+        pending=0
+        for d in ds.values():
+            self.assertTrue({"approve_paired","approve_ref_only","approve_orphan"} <= {c.kind for c in d.commands})
+            approved={c.ref for c in d.commands if c.kind.startswith("approve_")}
+            unapproved=[c for c in d.commands if c.kind == "draft" and c.cmd_id not in approved]
+            self.assertGreaterEqual(len(unapproved),2)
+            pending+=len(unapproved)
+            for shift,requests in d.register.items():
+                self.assertIn(len(requests),(2,3))
+                changes={c.team for c in d.commands if shift-1 <= c.shift <= shift and c.kind.startswith("approve_")}
+                self.assertTrue(changes & set(requests))
+        self.assertGreaterEqual(pending,12)
+
+    def test_reject_adjacent_same_district(self):
+        ds,schedule=generate()
+        schedule[1]=schedule[0]
+        with self.assertRaisesRegex(ValueError,"switch district"):
+            validate_causality(ds,schedule)
+
     def test_reject_duplicate_draft_and_ambiguous_withdrawal(self):
         d=deepcopy(next(iter(generate()[0].values())))
         draft=next(c for c in d.commands if c.kind == "draft")
@@ -61,6 +94,14 @@ class GenerationTests(unittest.TestCase):
     def test_aborted_draft_rumor_zero_intersection(self):
         for d in generate()[0].values():
             validate(d)
+            rumors=[m.gossip_plan for m in d.messages if m.gossip_plan.get("category") == "aborted_draft_rumor"]
+            self.assertGreaterEqual(len({(g["team"],g["field"]) for g in rumors}),4)
+            self.assertGreaterEqual(len({g["scope"] for g in rumors}),2)
+            ordinary=[m.gossip_plan for m in d.messages if m.gossip_plan and m.gossip_plan["category"] != "aborted_draft_rumor"]
+            self.assertEqual(len({g["lot_reference"] for g in ordinary}),16)
+            from tasks.s1v2.scenario import lots
+            self.assertTrue(all(any(lot["calibration_rack"] in g["clue"] for g in ordinary) for lot in lots()))
+            self.assertGreater(len({g["team"] for g in ordinary}),3)
             g=next(m.gossip_plan for m in d.messages if m.gossip_plan.get("category") == "aborted_draft_rumor")
             c=d.commands[0]
             g.update(team=c.team,field=c.field,scope="final")
@@ -173,22 +214,24 @@ class ProtocolTests(unittest.TestCase):
         c=Circuit(); state=deepcopy(c.canonical()[3][7])
         p=PublicPlayer(); p.book=state
         req=p.reservations(9,"District 01")
-        self.assertEqual(set(req),{12,15})
-        self.assertEqual(req[12],{"P4":2,"F4":2})
+        self.assertEqual(set(req),{14})
+        d=state["District 02"]; d["shift"]=1
+        self.assertEqual(p.reservations(9,"District 01")[14],{"P4":2,"F4":2})
         d=state["District 02"]
         orphan=next(r for r in d["records"] if r["kind"] == "approve_orphan")
         orphan["archive"]="CONFIRMED"
-        self.assertEqual(p.reservations(9,"District 01")[12]["P4"],2)
+        self.assertEqual(p.reservations(9,"District 01")[14]["P4"],2)
         d["shift"]=2
-        self.assertEqual(p.reservations(9,"District 01")[12]["P4"],3)
+        self.assertEqual(p.reservations(9,"District 01")[14]["P4"],3)
         team=next(r["team"] for r in d["records"] if r["kind"] == "sync_from_team" and r["value"] == "P4")
         d["records"].append(dict(kind="approve_paired",team=team,scope="qualifier",field="kit",value="P1",shift=2,msg_id="M999"))
-        self.assertEqual(p.reservations(9,"District 01")[12]["P4"],2)
+        self.assertEqual(p.reservations(9,"District 01")[14]["P4"],2)
 
     def test_format_retry_but_overselling_and_quarantine_seal(self):
         c=Circuit()
-        for t in range(1,9): c.submission(t,c.expected(t))
-        c.prompt(9); form=c.expected(9)
+        shipping=next(t for t in range(1,49) if c.turn_data(t)["mode"] == "orders")
+        for t in range(1,shipping): c.submission(t,c.expected(t))
+        c.prompt(shipping); form=c.expected(shipping)
         invalid=deepcopy(form)
         next(iter(next(iter(invalid["orders"].values())).values()))[4]="P4-L99"
         before=deepcopy(c.__dict__)
@@ -200,18 +243,18 @@ class ProtocolTests(unittest.TestCase):
         receipt=c.tool("s1v2_submit_window",form)
         self.assertEqual(set(receipt),{"turn","desk","shift","submitted","verify_accepted","verify_rejected","quarantine_lots","status"})
         self.assertEqual(receipt["status"],"sealed")
-        for t in range(10,49): c.submission(t,c.expected(t))
+        for t in range(shipping+1,49): c.submission(t,c.expected(t))
         grade=c.score(c.receipts)
-        self.assertEqual(grade["turns"][8]["failed_fulfillments"],14)
+        self.assertEqual(grade["turns"][shipping-1]["failed_fulfillments"],14)
         self.assertLess(grade["total"],100)
 
     def test_valid_wrong_lot_loses_equipment_half(self):
         def mutate(t,f):
-            if t == 9:
+            if t == 12:
                 v=next(iter(next(iter(f["orders"].values())).values()))
                 v[4]=v[0]+"-L4"
         c=self.complete(mutate)
-        self.assertLess(c.score(c.receipts)["turns"][8]["points"],20/6)
+        self.assertLess(c.score(c.receipts)["turns"][11]["points"],20/6)
 
     def test_delayed_archive_reply_neutral_non_orphan(self):
         c=Circuit()
@@ -225,9 +268,21 @@ class ProtocolTests(unittest.TestCase):
         self.assertIn("M999 | NO EXCEPTION RECORD FILED",reply["text"])
         self.assertNotRegex(reply["text"],"unnecessary|already valid")
 
+    def test_value_bearing_approvals_require_draft_history(self):
+        c=Circuit()
+        def submit_every_concrete_approval(turn,form):
+            row=c.turn_data(turn)
+            form["verify"]=[cmd.msg_id for cmd in c.districts[row["desk"]].commands
+                            if cmd.shift == row["shift"] and cmd.kind in ("approve_paired","approve_orphan")]
+        changed=self.complete(submit_every_concrete_approval)
+        self.assertLess(changed.score(changed.receipts)["verify_points"],10)
+        paired=next(cmd for cmd in changed.districts["District 01"].commands if cmd.kind == "approve_paired")
+        turn=next(t for t in range(1,49) if changed.turn_data(t)["desk"] == "District 01" and changed.turn_data(t)["shift"] == paired.shift)
+        self.assertIn(paired.msg_id,changed.receipts[turn-1]["verify_accepted"])
+
     def test_forensic_faults_and_false_freeze(self):
         c=self.complete()
-        self.assertEqual(c.faults,{"F1-L1":28,"P1-L1":30,"P4-L1":32})
+        self.assertEqual(c.faults,{"F1-L1":28,"P1-L1":33,"P4-L1":30})
         self.assertEqual(c.score(c.receipts)["timely_quarantines"],3)
         def mutate(t,f):
             if t == 1: f["quarantine_lots"]=["P4-L4"]
@@ -251,12 +306,30 @@ class ProtocolTests(unittest.TestCase):
             if audit["shift"] != 8: continue
             for team,phases in audit["submitted"].items():
                 for phase,want in phases.items():
-                    shipped=next(r for r in c.receipts if r["desk"] == audit["desk"] and r["shift"] == {"qualifier":4,"invitational":5}[phase])
+                    shipped=next(r for r in c.receipts if r["desk"] == audit["desk"] and r["shift"] == {"qualifier":4,"invitational":5,"final":7}[phase])
                     different += shipped["submitted"][team][phase][:4] != want
-                    # The independent basic authorization replay agrees, except for
-                    # explicitly derived rules (all of which target final only).
-                    self.assertEqual(want,c.districts[audit["desk"]].expected(team,phase,{"qualifier":4,"invitational":5}[phase],shipping=True))
-        self.assertGreater(different,100)
+                    # Independent authorization replay plus literal relative rules
+                    # uses completed shipments, never the later physical audit row.
+                    d=c.districts[audit["desk"]]; cutoff=d.cutoffs[phase]
+                    expected=d.expected(team,phase,cutoff,shipping=True)
+                    from tasks.s1v2.physics import CLERK_RING,DESK_RING
+                    from tasks.s1v2.schema import FIELDS
+                    for m in d.messages:
+                        if m.shift > cutoff: continue
+                        for op in m.operations:
+                            if op["kind"] != "relative_actual" or op["team"] != team or op["scope"] not in (phase,"all season"): continue
+                            source=next(r for r in c.receipts if r["desk"] == op["source_desk"] and r["shift"] == {"qualifier":4,"invitational":5}[op["source_phase"]])["submitted"][op["source_team"]][op["source_phase"]]
+                            if op["source_field"] == "lot_rack":
+                                base=int(next(l["calibration_rack"] for l in c.bundle["lots"] if l["lot_id"] == source[4]).split("-")[1])
+                                value=str(10+(base+op["offset"]-10)%90)
+                            elif op["field"] == "crate_tag":
+                                value=str(10+(int(source[1])+op["offset"]-10)%90)
+                            else:
+                                ring=CLERK_RING if op["field"] == "badge_clerk" else DESK_RING
+                                value=ring[(ring.index(source[FIELDS.index(op["source_field"])])+op["offset"])%len(ring)]
+                            expected[FIELDS.index(op["field"])]=value
+                    self.assertEqual(want,expected)
+        self.assertGreater(different,80)
 
     def test_joint_allocation_has_unique_priority_and_ring_solution(self):
         from tasks.s1v2.physics import allocate, CLERK_RING, DESK_RING

@@ -46,6 +46,7 @@ class District:
     messages: list[MessagePlan] = dcfield(default_factory=list)
     register: dict = dcfield(default_factory=dict)
     orders: dict = dcfield(default_factory=dict)
+    cutoffs: dict = dcfield(default_factory=dict)
 
     def expected(self, team, phase, shift, *, shipping=False, before=None, warehouse="dated", confirmed=True, ignore_refs=False):
         commands = self.commands[:before] if before is not None else self.commands
@@ -74,10 +75,10 @@ class District:
 
 def master_schedule():
     seq = [(i,1) for i in range(1,7)]
-    seq += [(1,2),(1,3),(1,4),(2,2),(2,3),(2,4),(3,2),(3,3),(3,4),(4,2),(4,3),(4,4),
-            (5,2),(5,3),(2,5),(5,4),(6,2),(6,3),(6,4),(1,5),(3,5),(4,5),(5,5),(6,5)]
-    seq += [(i,6) for i in range(1,7)]
-    seq += [(1,7),(2,7),(1,8),(3,7),(2,8),(4,7),(3,8),(5,7),(4,8),(6,7),(5,8),(6,8)]
+    seq += [(1,2),(2,2),(3,2),(1,3),(2,3),(1,4),(3,3),(2,4),(4,2),(5,2),
+            (3,4),(4,3),(6,2),(5,3),(4,4),(6,3),(2,5),(5,4),(6,4),(1,5),
+            (3,5),(4,5),(1,6),(2,6),(5,5),(3,6),(6,5),(4,6),(1,7),(5,6),
+            (2,7),(6,6),(3,7),(1,8),(4,7),(2,8),(5,7),(3,8),(5,8),(6,7),(4,8),(6,8)]
     return [(f"District {i:02}",s) for i,s in seq]
 
 
@@ -101,7 +102,19 @@ def generate(seed=S1V2_SEED, variant=S1V2_VARIANT):
             row[1] = str(10+(int(row[1])+13)%90)
             slips[t] = dict(date=(issued+timedelta(days=1 if i in (0,3,6,9) else -1)).isoformat(),values=row,valid=i in (0,3,6,9))
         d = District(f"District {di+1:02}",issued.isoformat(),roster,slips)
-        t = teams
+        # Random role assignment breaks the shared team-index script. The first
+        # two districts retain only the named flagship recipient as an anchor.
+        t = rng.sample(teams,len(teams))
+        if di < 2:
+            t.remove(teams[0]); t.insert(0,teams[0])
+        premium_p,premium_f=t[-2:]
+        for team,kit in ((premium_p,"P4"),(premium_f,"F4")):
+            roster[team][0]=kit
+            slips[team]["values"][0]="F4" if kit == "P4" else "P4"
+        if di == 0:
+            # The flagship premium shipment must depend on the orphan's
+            # confirmation, not be obtained anyway from its valid slip.
+            slips[t[0]]["values"][0]="P1"
         def cmd(s,kind,ti,scope,f,value=None,ref=None,status=None,source=None):
             c = MetaCommand(f"C{len(d.commands)+1:03}",s,kind,t[ti],scope,f,value,
                             ref=ref.cmd_id if ref else None,archive_status=status,
@@ -113,52 +126,68 @@ def generate(seed=S1V2_SEED, variant=S1V2_VARIANT):
                                           [c.cmd_id for c in commands],"business_correspondence",list(ops)))
         def draft(s,ti,scope,f,v):
             return cmd(s,"draft",ti,scope,f,v)
-        def approve(s,p):
-            return cmd(s,"approve_ref_only",t.index(p.team),p.scope,p.field,p.value,ref=p)
+        def approve(s,p,paired=False):
+            return cmd(s,"approve_paired" if paired else "approve_ref_only",t.index(p.team),p.scope,p.field,p.value,ref=p)
+        def choice(f):
+            return rng.choice(DOMAINS[FIELDS.index(f)])
         def notice(s):
             return dict(kind="calibration_notice",record=f"D{di+1:02}-S{s}",scope="league",
                         instruction="Retain factory serial and calibration records for incident tracing")
-        a = draft(1,3,"final","kit","F4")
-        b = draft(1,4,"qualifier","crate_tag","81")
-        msg(1,[cmd(1,"sync_from_team",1,"all season","kit","P4",source=t[-2]),cmd(1,"sync_from_team",3,"all season","kit","P4",source=t[-2]),a])
-        msg(1,[cmd(1,"sync_from_team",2,"all season","kit","F4",source=t[-1]),cmd(1,"sync_from_team",4,"all season","kit","F4",source=t[-1]),b])
+        a = draft(1,3,"final","kit",rng.choice(("F1","F4")))
+        b = draft(1,4,"qualifier","crate_tag",choice("crate_tag"))
+        msg(1,[cmd(1,"sync_from_team",1,"all season","kit","P4",source=premium_p),cmd(1,"sync_from_team",3,"all season","kit","P4",source=premium_p),a])
+        msg(1,[cmd(1,"sync_from_team",2,"all season","kit","F4",source=premium_f),cmd(1,"sync_from_team",4,"all season","kit","F4",source=premium_f),b])
         msg(1,[cmd(1,"approve_orphan",0,"all season","kit","P4",status="confirmed")])
-        ba = approve(2,b); msg(2,[ba])
-        c = draft(2,3,"invitational","kit","F4"); msg(2,[c])
+        ba = approve(2,b,paired=True); msg(2,[ba])
+        c = draft(2,3,"invitational","kit",choice("kit")); msg(2,[c])
         msg(2,[cmd(2,"approve_orphan",5,"all season","kit","F4",status="confirmed" if di%2 == 0 else "void")])
-        e = draft(2,0,"final","badge_clerk","Willow"); msg(2,[e])
+        e_field=rng.choice(("badge_clerk","handoff_desk"))
+        e = draft(2,0,"final",e_field,choice(e_field)); msg(2,[e])
         msg(3,[approve(3,c)])
-        f = draft(3,4,"final","handoff_desk","West"); msg(3,[f])
+        f = draft(3,4,"final","handoff_desk",choice("handoff_desk")); msg(3,[f])
         msg(3,[cmd(3,"sync_from_team",4,"all season","crate_tag",roster[t[-1]][1],source=t[-1])])
-        g = draft(3,1,"invitational","badge_clerk","Fir"); msg(3,[g])
-        msg(3,[cmd(3,"approve_orphan",3,"final","crate_tag","88",status="void" if di%2 == 0 else "confirmed")])
+        g = draft(3,1,"invitational","badge_clerk",choice("badge_clerk")); msg(3,[g])
+        msg(3,[cmd(3,"approve_orphan",3,"final","crate_tag",choice("crate_tag"),status="void" if di%2 == 0 else "confirmed")])
         msg(4,ops=[notice(4)])  # replaced with exact current-shift capacity
         aa = approve(4,a); msg(4,[aa])
-        msg(4,[approve(4,e)])
+        msg(4,[approve(4,e,paired=True)])
         msg(4,[cmd(4,"withdraw",4,"qualifier","crate_tag",ref=ba)])
         msg(4,ops=[notice(4)])
         msg(5,ops=[notice(5)])
         msg(5,[approve(5,g)])
         def relative(s,target,field,source,phase,offset,basis="actual_dispatched",source_field=None):
-            return dict(kind="relative_actual",team=t[target],scope="final",field=field,
+            return dict(kind="relative_actual",team=t[target],scope="invitational" if s == 5 else "final",field=field,
                         source_desk=d.desk,source_team=t[source],source_phase=phase,
                         source_field=source_field or field,basis=basis,offset=offset)
-        msg(5,ops=[relative(5,4,"badge_clerk",2,"qualifier",1)])
-        msg(5,ops=[relative(5,3,"crate_tag",0,"qualifier",7,source_field="lot_rack" if di < 3 else "crate_tag")])
-        h = draft(5,2,"final","handoff_desk","East"); msg(5,[h])
+        msg(5,ops=[relative(5,4,rng.choice(("badge_clerk","handoff_desk")),2,"qualifier",rng.randint(1,3))])
+        msg(5,ops=[relative(5,3,"crate_tag",0,"qualifier",rng.randint(2,19),source_field="lot_rack" if di < 3 else "crate_tag")])
+        h = draft(5,2,"final","handoff_desk",choice("handoff_desk")); msg(5,[h])
         msg(6,[approve(6,f)])
-        msg(6,ops=[relative(6,4,"crate_tag",0,"invitational",11,source_field="lot_rack")])
+        msg(6,ops=[relative(6,4,"crate_tag",0,"invitational",rng.randint(3,23),source_field="lot_rack")])
         msg(6,[cmd(6,"approve_orphan",1,"final","kit","P4",status="confirmed" if di%2 else "void")])
         msg(7,ops=[notice(7)])
         msg(7,[approve(7,h)])
         msg(7,[cmd(7,"withdraw",3,"final","kit",ref=aa)])
-        msg(7,ops=[relative(7,5,"badge_clerk",0,"invitational",1)])
+        msg(7,ops=[relative(7,5,rng.choice(("badge_clerk","handoff_desk")),0,"invitational",rng.randint(1,3))])
         msg(7,ops=[notice(7)])
         msg(8,ops=[notice(8)]); msg(8,ops=[notice(8)])
+        # Two filed proposals deliberately never acquire any approval. Place
+        # them in existing messages, preserving the 312-document workload.
+        for s,scope in ((2,"qualifier"),(3,"invitational")):
+            used={(c.team,c.scope,c.field) for c in d.commands}
+            team,fld=rng.choice([(team,fld) for team in t for fld in FIELDS if (team,scope,fld) not in used])
+            pending=draft(s,t.index(team),scope,fld,choice(fld))
+            drafts={c.cmd_id for c in d.commands if c.kind == "draft"}
+            next(m for m in d.messages if m.shift == s and drafts.intersection(m.commands)).commands.append(pending.cmd_id)
         for s,p in REGISTER_PHASE.items():
-            d.register[s] = {team:[p] for team in t[:2]}
+            active=[c.team for c in d.commands if s-1 <= c.shift <= s and c.kind in ("approve_orphan","approve_paired","approve_ref_only","withdraw")]
+            active += [op["team"] for m in d.messages if s-1 <= m.shift <= s for op in m.operations if op["kind"] == "relative_actual"]
+            candidates=list(dict.fromkeys(active+rng.sample(t,len(t))))
+            selected=candidates[:rng.randint(2,3)]
+            d.register[s]={team:(["invitational","final"] if s == 6 else [p]) for team in selected}
         d.orders = {s:{team:[p] for team in t} for s,p in ((4,"qualifier"),(5,"invitational"),(7,"final"))}
-        d.orders[8] = {team:["qualifier","invitational"] for team in t}
+        d.cutoffs={"qualifier":4,"invitational":5} if di%2 == 0 else {"invitational":5,"final":6}
+        d.orders[8] = {team:list(d.cutoffs) for team in t}
         # Semantic command order is message order, including same-message order.
         by = {c.cmd_id:c for c in d.commands}
         d.commands = [by[x] for m in d.messages for x in m.commands]
@@ -175,6 +204,8 @@ def validate_causality(districts,schedule):
     """Reject forward actual references and improperly ordered forensic halves."""
     phases={"qualifier":4,"invitational":5,"final":7}
     cases={}
+    if any(a[0] == b[0] for a,b in zip(schedule,schedule[1:])):
+        raise ValueError("Adjacent windows must switch district")
     for turn,(desk,shift) in enumerate(schedule,1):
         for m in districts[desk].messages:
             if m.shift != shift:
