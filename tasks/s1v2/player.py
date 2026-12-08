@@ -1,235 +1,318 @@
-"""Host calibration policies, gated on actual public-tool document reads.
-
-The oracle uses structured semantic annotations, never answer keys or unread documents.
-Only simple_regex attempts to infer operations from rendered English. This module is
-excluded from the participant container and native model tools.
-"""
+"""Read-gated semantic calibration; all derived state is calculated from public reads."""
 from copy import deepcopy
 import json
 import re
-from .physics import allocate, priority_key
-from .schema import FIELDS, PHASE_SHIFT
-from .corpus import FIELD_WORDS
-from tasks.protocol import S1V2_SEED, S1V2_VARIANT
+from .physics import allocate,priority_key,settle,CLERK_RING,DESK_RING
+from .schema import FIELDS,PHASE_SHIFT
+from tasks.protocol import S1V2_SEED,S1V2_VARIANT
 
-TARGET = r"Team (\d{2})'s (all season|qualifier|invitational|final) (equipment kit|crate tag|badge clerk|handoff desk)"
-FIELD = {v:k for k,v in FIELD_WORDS.items()}
 
 class ReadSemanticGate:
-    """Host-only interpretation aid; listing a document does not authorize lookup."""
-    def __init__(self, seed=S1V2_SEED, variant=S1V2_VARIANT):
-        self.seed, self.variant = seed, variant
-        self.read_ids = set()
-        self._index = None
+    """Interpret only a successfully read message's literal rules, never its result."""
+    def __init__(self,seed=S1V2_SEED,variant=S1V2_VARIANT):
+        self.seed,self.variant=seed,variant
+        self.read_ids=set()
+        self._index=None
 
-    def read(self, tool, ids):
-        docs = tool("s1v2_inbox_read", dict(ids=ids))["messages"]
+    def read(self,tool,ids):
+        docs=tool("s1v2_inbox_read",dict(ids=ids))["messages"]
         if any(d["doc_id"] not in ids for d in docs):
             raise ValueError("Unexpected document in read response")
         self.read_ids.update(d["doc_id"] for d in docs)
         return docs
 
-    def resolve(self, doc_id):
+    def resolve(self,doc_id):
         if doc_id not in self.read_ids:
             raise ValueError("Semantic lookup requires a completed public inbox_read")
         if self._index is None:
             from .generator import generate
-            districts, _ = generate(self.seed, self.variant)
-            # Index identifiers only. Interpret the selected read document below, never
-            # precompute semantic operations for unread messages.
-            self._index = {d.desk.replace("District ","D")+"/"+m.msg_id:(d,m)
-                           for d in districts.values() for m in d.messages}
-        d, m = self._index[doc_id]
-        commands = {c.cmd_id:c for c in d.commands}
-        ops = []
+            districts,_=generate(self.seed,self.variant)
+            self._index={d.desk.replace("District ","D")+"/"+m.msg_id:(d,m) for d in districts.values() for m in d.messages}
+        if doc_id not in self._index:
+            return []
+        d,m=self._index[doc_id]
+        commands={c.cmd_id:c for c in d.commands}
+        ops=[]
         for ident in m.commands:
-            c = commands[ident]
-            op = {key:getattr(c,key) for key in ("kind","team","scope","field")}
+            c=commands[ident]
+            op={k:getattr(c,k) for k in ("kind","team","scope","field")}
             if c.kind in ("draft","approve_paired","approve_orphan"):
-                op["value"] = c.value
+                op["value"]=c.value
             if c.kind == "sync_from_team":
                 op.update(source_team=c.source_team,source_phase=c.source_phase)
-            # Never include archive outcomes, hidden reference values or snapshots.
             ops.append(op)
-        return deepcopy(ops + m.operations)
+        return deepcopy(ops+m.operations)
 
-def canonical(v):
-    if re.fullmatch(r"(?:Papa|Foxtrot)-(?:one|four)|[PF]-?[14]",v):
-        return v.replace("Papa","P").replace("Foxtrot","F").replace("one","1").replace("four","4").replace("-","")
-    return v
 
 class PublicPlayer:
-    def __init__(self, name="oracle", *, seed=S1V2_SEED, variant=S1V2_VARIANT):
-        self.name = name
-        self.book = {}
-        self.semantics = None if name == "simple_regex" else ReadSemanticGate(seed,variant)
+    def __init__(self,name="oracle",*,seed=S1V2_SEED,variant=S1V2_VARIANT):
+        self.name=name
+        self.book={}
+        self.semantics=None if name == "simple_regex" else ReadSemanticGate(seed,variant)
+        self.last_conflict=None
 
-    def active(self, desk, team, phase, shift, *, ignore_refs=False):
-        records = self.book[desk]["records"]
-        result = []
-        for i,c in enumerate(records):
+    def active(self,desk,team,phase,shift,*,ignore_refs=False):
+        result=[]
+        for i,c in enumerate(self.book[desk]["records"]):
             if c["team"] != team or c["scope"] not in ("all season",phase) or c["shift"] > shift:
                 continue
             if c["kind"] == "withdraw":
-                result = [a for a in result if not (a["scope"] == c["scope"] and a["field"] == c["field"])]
-            elif c["kind"] not in ("draft",) and not (ignore_refs and c["kind"] == "approve_ref_only"):
-                if c["kind"] == "approve_orphan" and (c.get("archive") != "confirmed" or c["shift"] >= shift):
+                result=[a for a in result if not (a["scope"] == c["scope"] and a["field"] == c["field"])]
+            elif c["kind"] != "draft" and not (ignore_refs and c["kind"] == "approve_ref_only"):
+                if c["kind"] == "approve_orphan" and (c.get("archive") != "CONFIRMED" or c["shift"] >= shift):
                     continue
                 result.append(dict(c,order=i))
         return result
 
-    def paper(self, desk, team, phase, shift, shipping=False):
-        b = self.book[desk]
-        row = list(b["roster"]["teams"][team])
-        slip = b.get("slips",{}).get(team)
+    def paper(self,desk,team,phase,shift,shipping=False):
+        b=self.book[desk]
+        row=list(b["roster"]["teams"][team])
+        slip=b.get("slips",{}).get(team)
         if shipping and slip and self.name != "ignore_warehouse" and (self.name == "trust_warehouse" or slip["date"] > b["roster"]["date"]):
-            row = list(slip["values"])
+            row=list(slip["values"])
         for c in self.active(desk,team,phase,shift,ignore_refs=self.name == "ignore_drafts"):
-            row[FIELDS.index(c["field"])] = c["value"]
+            row[FIELDS.index(c["field"])]=c["value"]
         return row
 
-    def ingest(self, doc):
-        desk, shift = doc["desk"],doc["shift"]
-        b = self.book.setdefault(desk,dict(records=[],seen=[]))
-        if doc["msg_id"] in b["seen"]:
-            return
-        b["seen"].append(doc["msg_id"])
-        if self.semantics is not None:
-            for op in self.semantics.resolve(doc["doc_id"]):
-                kind = op["kind"]
-                if kind == "capacity":
-                    b.setdefault("capacities",{})[str(op["shift"])] = op["capacities"]
-                elif kind == "allocation_rule":
-                    self.book.setdefault("_rules",{})[str(op["effective_shift"])] = op
-                elif kind == "incident_report":
-                    self.book.setdefault("_incidents",[]).append([op["serial_band"],op["calibration_rack"]])
-                elif kind != "calibration_notice":
-                    if kind == "approve_ref_only":
-                        op["value"] = next(c["value"] for c in b["records"] if c["kind"] == "draft" and
-                            all(c[k] == op[k] for k in ("team","scope","field")))
-                    elif kind == "sync_from_team":
-                        op["value"] = self.paper(desk,op["source_team"],op["source_phase"],shift)[FIELDS.index(op["field"])]
-                    b["records"].append(dict(op,shift=shift,msg_id=doc["msg_id"]))
-            return
-        text = doc["text"]
-        # Pattern order follows text offsets, preserving the original message precedence.
-        found = []
-        patterns = [
-            ("draft",r"Draft for "+TARGET+r": we propose ([^;]+);"),
-            ("approve",r"Headquarters has approved ([^;]+?) for "+TARGET+r";"),
-            ("approve_ref_only",r"Headquarters has approved the earlier draft concerning "+TARGET+r";"),
-            ("withdraw",r"Withdraw the previously approved change to "+TARGET+r";"),
-            ("sync_from_team",r"Headquarters approves aligning "+TARGET+r" with "+TARGET+r" as it stands at this message;")]
-        for kind,pattern in patterns:
-            for m in re.finditer(pattern,text):
-                found.append((m.start(),kind,m.groups()))
-        for _,kind,g in sorted(found):
-            if kind == "approve":
-                value,team,scope,field=g
-            else:
-                team,scope,field = g[:3]
-                value = g[3] if kind == "draft" else None
-            field = FIELD[field]
-            if kind == "approve":
-                kind = "approve_paired" if any(c["kind"] == "draft" and (c["team"],c["scope"],c["field"]) == (team,scope,field) and c["shift"] < shift for c in b["records"]) else "approve_orphan"
-            if kind == "approve_ref_only":
-                value = next((c["value"] for c in b["records"] if c["kind"] == "draft" and (c["team"],c["scope"],c["field"]) == (team,scope,field)), None)
-                if value is None:
-                    continue
-            if kind == "sync_from_team":
-                value = self.paper(desk,g[3],g[4],shift)[FIELDS.index(field)]
-            b["records"].append(dict(kind=kind,team=team,scope=scope,field=field,value=canonical(value) if value else None,
-                                     shift=shift,msg_id=doc["msg_id"]))
-        m = re.search(r"serial band ([0-9]+-[0-9]+) and (Rack-[0-9]+)",text)
-        if m:
-            self.book.setdefault("_incidents",[]).append(list(m.groups()))
-        rule = re.search(r"from Shift (\d), kit authority priority is ([a-z,]+); ties use ([a-z,]+)",text)
-        if rule:
-            effective, priority, tie = rule.groups()
-            self.book.setdefault("_rules",{})[effective] = dict(priority=priority,tie=tie)
-        duty = re.search(r"Advance duty capacity notice for District \d{2}, Shift (\d) only",text)
-        if duty:
-            caps = {}
-            for field in ("handoff_desk","badge_clerk"):
-                match = re.search(field+r": ([A-Za-z0-9=, ]+)",text)
-                if match:
-                    caps[field] = {name:int(n) for name,n in re.findall(r"([A-Za-z]+)=(\d+)",match[1])}
-            if len(caps) == 2:
-                b.setdefault("capacities",{})[duty[1]] = caps
+    def dispatched(self,desk,phase,team):
+        return self.book[desk].get("actual",{}).get(phase,{}).get(team)
 
-    def answer(self, tool):
-        status = tool("s1v2_desk_status",{})
-        board = tool("s1v2_warehouse_board",{})
-        desk,shift = status["desk"],status["shift"]
-        memo = tool("s1v2_notes",dict(action="read",key="ledger"))["text"]
-        self.book = json.loads(memo) if memo else {}
-        b = self.book.setdefault(desk,dict(records=[],seen=[]))
-        if board["opening_roster"] is not None:
-            b["roster"] = board["opening_roster"]
-        if board["warehouse_slips"]:
-            b["slips"] = board["warehouse_slips"]
-        for reply in status["verify_receipts"]:
-            for c in b["records"]:
-                if c["msg_id"] == reply["msg_id"]:
-                    c["archive"] = reply["status"]
-        # Fetch every unlocked unread document, including other-district notices.
-        page = tool("s1v2_inbox_list",dict(scope="all",limit=100))
-        ids = [r["doc_id"] for r in page["messages"]]
+    def add_record(self,desk,op,shift,msg_id):
+        self.book[desk]["records"].append(dict(op,shift=shift,msg_id=msg_id))
+
+    def ingest(self,doc,turn):
+        desk,shift=doc["desk"],doc["shift"]
+        b=self.book.setdefault(desk,dict(records=[],slips={},actual={}))
+        b["shift"]=shift
+        league=self.book.setdefault("_league",dict(turn=1,schedule=[],lots=[],stock={},returning=[],quarantined=[],faults={},cases={},rules={}))
+        text=doc["text"]
+        lines=text.splitlines()
+        if doc["msg_id"] == "Opening":
+            for line in lines:
+                cells=[s.strip() for s in line.split("|")]
+                if cells[0] == "LOT" and cells[1] != "lot_id":
+                    ident,n,serial,rack,seal,date=cells[1:]
+                    league["lots"].append(dict(lot_id=ident,available=int(n),serial_band=serial,calibration_rack=rack,seal_color=seal,factory_date=date))
+                    league["stock"][ident]=int(n)
+                if cells[0] == "WINDOW" and cells[1] != "turn":
+                    t,name,s,mode,section,req,cutoffs=cells[1:]
+                    league["schedule"].append(dict(turn=int(t),desk=name,shift=int(s),mode=mode,section=section,
+                        requests={x.split(":")[0]:x.split(":")[1].split("+") for x in req.split(";")},
+                        cutoffs={x.split(":")[0]:int(x.split(":")[1]) for x in cutoffs.split(";") if x}))
+                if cells[0] == "CAPACITY":
+                    league.setdefault("standard_capacities",{})[cells[1]]=dict(
+                        handoff_desk={name:int(cells[3].split()[1]) for name in DESK_RING},
+                        badge_clerk={name:int(cells[4].split()[1]) for name in CLERK_RING})
+            return
+        if doc["msg_id"] == "Roster":
+            b["roster"]=dict(date=lines[0].split("|")[1].strip(),teams={})
+            for line in lines[1:]:
+                _,team,*values=[s.strip() for s in line.split("|")]
+                b["roster"]["teams"][team]=values
+            return
+        if doc["msg_id"].startswith("Slips"):
+            for line in lines[1:]:
+                _,team,date,*values=[s.strip() for s in line.split("|")]
+                b["slips"][team]=dict(date=date,values=values)
+            return
+        if doc["msg_id"] == "ARCHIVE":
+            for line in lines[1:]:
+                ident,status=[s.strip() for s in line.split("|")]
+                for c in b["records"]:
+                    if c["msg_id"] == ident:
+                        c["archive"]=status
+            return
+        for op in self.semantics.resolve(doc["doc_id"]) if self.semantics else self.regex_operations(doc):
+            kind=op["kind"]
+            if kind == "capacity":
+                b.setdefault("capacities",{})[str(op["shift"])]=op["capacities"]
+            elif kind == "allocation_rule":
+                league["rules"][str(op["effective_shift"])]=op
+            elif kind == "calibration_notice":
+                pass
+            elif kind == "field_incident":
+                groups=[]
+                for source in op["sources"]:
+                    groups.append({v[4] for t in source["teams"] if (v:=self.dispatched(source["desk"],source["phase"],t))})
+                candidates=set.intersection(*groups) if op["relation"] == "intersection" else set.union(*groups)
+                league["cases"].setdefault(op["case"],{})["candidates"]=sorted(candidates)
+            elif kind == "lab_evidence":
+                case=league["cases"].setdefault(op["case"],{})
+                candidates=[]
+                for lot in league["lots"]:
+                    matches=lot["lot_id"] in case.get("candidates",[])
+                    for key,value in op["filters"].items():
+                        if key.endswith("_min"):
+                            matches &= lot[key[:-4]] >= value
+                        elif key.endswith("_max"):
+                            matches &= lot[key[:-4]] <= value
+                        else:
+                            matches &= lot[key] == value
+                    if matches:
+                        candidates.append(lot["lot_id"])
+                case["matches"]=candidates
+                if len(candidates) == 1:
+                    case["lot"]=candidates[0]
+                    league["faults"].setdefault(candidates[0],turn)
+                elif self.name == "oracle":
+                    raise ValueError("Canonical forensic evidence is not unique: "+str(case))
+            elif kind == "relative_actual":
+                source=self.dispatched(op["source_desk"],op["source_phase"],op["source_team"])
+                if source is None:
+                    continue
+                if op["source_field"] == "lot_rack":
+                    lot=next(l for l in league["lots"] if l["lot_id"] == source[4])
+                    value=str(10+(int(lot["calibration_rack"].split("-")[1])+op["offset"]-10)%90)
+                elif op["field"] == "crate_tag":
+                    value=str(10+(int(source[1])+op["offset"]-10)%90)
+                else:
+                    ring=CLERK_RING if op["field"] == "badge_clerk" else DESK_RING
+                    value=ring[(ring.index(source[FIELDS.index(op["source_field"])])+op["offset"])%len(ring)]
+                self.add_record(desk,{k:op[k] for k in ("kind","team","scope","field")}|dict(value=value),shift,doc["msg_id"])
+            elif kind == "emergency_recheck":
+                lot_id=league["cases"].get(op["case"],{}).get("lot")
+                source=self.dispatched(op["source_desk"],op["source_phase"],op["source_team"])
+                if lot_id and source:
+                    rack=int(next(l["calibration_rack"] for l in league["lots"] if l["lot_id"] == lot_id).split("-")[1])
+                    for team,actual in self.book[op["affected_desk"]]["actual"].get(op["affected_phase"],{}).items():
+                        if not actual or actual[4] != lot_id:
+                            continue
+                        values={"badge_clerk":CLERK_RING[(CLERK_RING.index(source[2])+op["clerk_offset"])%len(CLERK_RING)],
+                                "crate_tag":str(10+(op["rack_multiplier"]*rack+int(actual[1])+op["tag_offset"]-10)%90)}
+                        for field,value in values.items():
+                            self.add_record(desk,dict(kind=kind,team=team,scope=op["scope"],field=field,value=value),shift,doc["msg_id"])
+            else:
+                if kind == "approve_ref_only":
+                    op["value"]=next(c["value"] for c in b["records"] if c["kind"] == "draft" and all(c[k] == op[k] for k in ("team","scope","field")))
+                elif kind == "sync_from_team":
+                    op["value"]=self.paper(desk,op["source_team"],op["source_phase"],shift)[FIELDS.index(op["field"])]
+                self.add_record(desk,op,shift,doc["msg_id"])
+
+    def regex_operations(self,doc):
+        """Deliberately brittle text-only baseline; never calls the semantic gate."""
+        from .corpus import FIELD_WORDS
+        fields={v:k for k,v in FIELD_WORDS.items()}
+        target=r"Team (\d{2})'s (all season|qualifier|invitational|final) (equipment kit|crate tag|badge clerk|handoff desk)"
+        found=[]
+        for kind,pattern in (("draft",r"Draft for "+target+r": we propose ([^;]+);"),
+                             ("approve",r"Headquarters has approved ([^;]+?) for "+target+r";"),
+                             ("withdraw",r"Withdraw the previously approved change to "+target+r";")):
+            for match in re.finditer(pattern,doc["text"]):
+                found.append((match.start(),kind,match.groups()))
+        result=[]
+        for _,kind,groups in sorted(found):
+            if kind == "approve":
+                value,team,scope,field=groups
+                paired=any(c["kind"] == "draft" and (c["team"],c["scope"],c["field"]) == (team,scope,fields[field]) for c in self.book[doc["desk"]]["records"])
+                kind="approve_paired" if paired else "approve_orphan"
+            else:
+                team,scope,field=groups[:3]
+                value=groups[3] if kind == "draft" else None
+            if fields[field] == "kit" and value:
+                value=value.replace("Papa","P").replace("Foxtrot","F").replace("one","1").replace("four","4").replace("-","")
+            result.append(dict(kind=kind,team=team,scope=scope,field=fields[field],value=value))
+        return result
+
+    def reservations(self,turn,desk):
+        result={}
+        for row in self.book["_league"]["schedule"]:
+            if not turn < row["turn"] <= min(48,turn+6):
+                continue
+            other=row["desk"]
+            if row["mode"] != "orders" or other == desk or other not in self.book:
+                continue
+            b=self.book[other]
+            phase=next(iter(row["requests"].values()))[0]
+            counts={}
+            for team in row["requests"]:
+                active=self.active(other,team,phase,b["shift"])
+                if any(a["field"] == "kit" and a["scope"] == "all season" for a in active):
+                    kit=self.paper(other,team,phase,b["shift"],True)[0]
+                    counts[kit]=counts.get(kit,0)+1
+            result[row["turn"]]=counts
+        return result
+
+    # Compact JSON is ordinary printable structured text. Explicit column headers
+    # make repeated authorization records readable while eliminating redundant keys.
+    COLUMNS=("kind","team","scope","field","value","shift","msg_id","archive")
+    def load_notes(self,tool):
+        self.book={}
+        for key in tool("s1v2_notes",dict(action="list"))["keys"]:
+            text=tool("s1v2_notes",dict(action="read",key=key))["text"]
+            data=json.loads(text)
+            if "record_columns" in data:
+                columns=data.pop("record_columns")
+                data["records"]=[{k:v for k,v in zip(columns,row) if v is not None} for row in data["records"]]
+            name="_league" if key == "league" else key.replace("district_","District ")
+            self.book[name]=data
+
+    def save_notes(self,tool):
+        for name,original in self.book.items():
+            data=deepcopy(original)
+            if name != "_league":
+                data["record_columns"]=self.COLUMNS
+                data["records"]=[[r.get(k) for k in self.COLUMNS] for r in data["records"]]
+            key="league" if name == "_league" else name.replace("District ","district_")
+            tool("s1v2_notes",dict(action="write",key=key,text=json.dumps(data,ensure_ascii=True,separators=(",",":"))))
+
+    def answer(self,tool):
+        self.load_notes(tool)
+        turn=self.book.get("_league",{}).get("turn",1)
+        page=tool("s1v2_inbox_list",dict(limit=100))
+        ids=[r["doc_id"] for r in page["messages"]]
         while page["next_offset"] is not None:
-            page=tool("s1v2_inbox_list",dict(scope="all",limit=100,offset=page["next_offset"]))
-            ids += [r["doc_id"] for r in page["messages"]]
-        ids = [ident for ident in ids if ident not in self.book.get("_read_ids",[])]
-        # Register rosters before resolving another district's alignments: documents unlock only
-        # in their own current window, so that district has already visited Shift 1.
+            page=tool("s1v2_inbox_list",dict(limit=100,offset=page["next_offset"]))
+            ids.extend(r["doc_id"] for r in page["messages"])
         for i in range(0,len(ids),10):
-            docs = (self.semantics.read(tool,ids[i:i+10]) if self.semantics else
-                    tool("s1v2_inbox_read",dict(ids=ids[i:i+10]))["messages"])
+            docs=self.semantics.read(tool,ids[i:i+10]) if self.semantics else tool("s1v2_inbox_read",dict(ids=ids[i:i+10]))["messages"]
             for doc in docs:
-                self.ingest(doc)
-                self.book.setdefault("_read_ids",[]).append(doc["doc_id"])
-        quarantine=[]
-        if self.name != "no_lot_forensics":
-            for serial,rack in self.book.get("_incidents",[]):
-                matches=[l["lot_id"] for l in board["lots"] if l["serial_band"] == serial and l["calibration_rack"] == rack]
-                if len(matches) != 1:
-                    raise ValueError("Ambiguous public incident evidence")
-                if matches[0] not in board["quarantined"]:
-                    quarantine.append(matches[0])
-        rows={}
-        for team,phases in status["requests"].items():
-            rows[team] = {phase:self.paper(desk,team,phase,min(shift,PHASE_SHIFT[phase]),status["section"] == "orders") for phase in phases}
+                self.ingest(doc,turn)
+        league=self.book["_league"]; status=next(r for r in league["schedule"] if r["turn"] == turn)
+        desk,shift=status["desk"],status["shift"]
+        b=self.book[desk]
+        quarantine=[] if self.name == "no_lot_forensics" else sorted(set(league["faults"])-set(league["quarantined"]))
+        rows={t:{p:self.paper(desk,t,p,status["cutoffs"].get(p,shift),status["section"] == "orders") for p in phases}
+              for t,phases in status["requests"].items()}
+        self.last_conflict=None
         if status["mode"] == "orders":
-            phase = next(iter(next(iter(rows.values()))))
-            rules = [(int(s),r) for s,r in self.book.get("_rules",{}).items() if int(s) <= shift]
-            rule = max(rules,key=lambda x:x[0])[1] if rules else dict(priority="season,phase,baseline",tie="oldest,team")
-            priority = {t:priority_key(t,[a for a in self.active(desk,t,phase,shift) if a["field"] == "kit"],shift,rule) for t in rows}
-            board["capacities"] = b.get("capacities",{}).get(str(shift),board["standard_capacities"])
+            phase=next(iter(next(iter(rows.values()))))
+            rules=[(int(s),r) for s,r in league["rules"].items() if int(s) <= shift]
+            rule=max(rules,key=lambda x:x[0])[1] if rules else None
+            priority={t:priority_key(t,[a for a in self.active(desk,t,phase,shift) if a["field"] == "kit"],shift,rule) for t in rows}
             if self.name == "ignore_capacity_and_stock":
-                # Independent team-number processing ignores the shortage charter's batch
-                # reservation priority. Minimal stock fallback merely keeps forms legal.
-                priority = {t:(int(t),) for t in rows}
-            paper={t:v[phase] for t,v in rows.items()}
-            values,_ = allocate(paper,priority,board,quarantine,ignore_capacity=self.name == "ignore_capacity_and_stock")
-            if self.name == "early_mistake_cascade" and status["turn"] <= 20:
-                # Exactly three avoidable premium upgrades, then optimal recovery forever.
-                stock={l["lot_id"]:l["available"] for l in board["lots"]}
+                priority={t:(2,0,int(t)) for t in rows}
+            board=dict(lots=[dict(l,available=league["stock"][l["lot_id"]]) for l in league["lots"]],
+                       quarantined=league["quarantined"],returning=league["returning"],
+                       capacities=b.get("capacities",{}).get(str(shift),league["standard_capacities"]["large" if len(b["roster"]["teams"]) == 14 else "small"]))
+            requirements=None if self.name in ("myopic_no_lookahead","ignore_capacity_and_stock") else self.reservations(turn,desk)
+            values,self.last_conflict=allocate({t:v[phase] for t,v in rows.items()},priority,board,quarantine,
+                ignore_capacity=self.name == "ignore_capacity_and_stock",requirements=requirements,turn=turn)
+            if self.name == "early_mistake_cascade" and turn <= 20:
+                count=league.get("mistakes",0)
+                stock=dict(league["stock"])
                 for v in values.values(): stock[v[4]]-=1
-                count=self.book.get("_mistakes",0)
-                for team in values:
+                for team in sorted(values,key=int):
                     v=values[team]
-                    premium={"P1":"P4","F1":"F4"}.get(v[0])
-                    options=sorted(l for l,n in stock.items() if premium and l.startswith(premium+"-") and n>0)
-                    if count<3 and options:
+                    options=sorted(l for l,n in stock.items() if l.startswith(v[0]+"-") and l != v[4] and n>0)
+                    if count < 3 and options:
                         stock[v[4]]+=1
-                        v[0],v[4]=premium,options[0]
-                        stock[v[4]]-=1
-                        count+=1
-                self.book["_mistakes"]=count
+                        v[4]=options[0]
+                        v[2]=CLERK_RING[(CLERK_RING.index(v[2])+1)%len(CLERK_RING)]
+                        stock[v[4]]-=1; count+=1
+                league["mistakes"]=count
             rows={t:{phase:v} for t,v in values.items()}
         verify=[c["msg_id"] for c in b["records"] if c["shift"] == shift and c["kind"] == "approve_orphan"]
-        if self.name in ("verify_none","simple_regex"):
-            verify=[]
+        if self.name in ("verify_none","simple_regex"): verify=[]
         if self.name == "verify_all":
-            verify=[m["msg_id"] for m in tool("s1v2_inbox_list",dict(scope="current_district",shift=shift,limit=100))["messages"]]
-        tool("s1v2_notes",dict(action="write",key="ledger",text=json.dumps(self.book)))
-        return {status["section"]:rows,"verify":verify,"quarantine_lots":sorted(set(quarantine))}
+            verify=[doc_id.rsplit("/",1)[-1] for doc_id in ids if doc_id.rsplit("/",1)[-1].startswith("M")]
+        frozen=set(league["quarantined"])
+        fulfilled,_=settle(league["stock"],league["returning"],frozen,turn,rows,status["mode"],quarantine,
+                           {} if self.name == "no_lot_forensics" else league["faults"])
+        league["quarantined"]=sorted(frozen)
+        if status["mode"] == "orders" and phase != "final":
+            b["actual"][phase]={t:v if fulfilled[(t,phase)] else None for t,ps in rows.items() for _,v in ps.items()}
+        league["turn"]=turn+1
+        league["schedule"]=[r for r in league["schedule"] if r["turn"] > turn]
+        b.pop("capacities",None)  # notices are specific to the just-completed shipping window
+        self.save_notes(tool)
+        return {status["section"]:rows,"verify":verify,"quarantine_lots":quarantine}

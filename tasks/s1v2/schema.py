@@ -13,6 +13,19 @@ PHASE_SHIFT = {"qualifier": 4, "invitational": 5, "final": 7}
 WEIGHTS = {4: 20, 5: 15, 7: 20}
 CHANNELS = ("email", "chat", "phone", "radio", "slip")
 RULES = BASE_RULES
+NOTE_BUDGETS = {
+    "tight": dict(max_keys=8, max_key_chars=16000, max_total_chars=33000),
+    "target": dict(max_keys=8, max_key_chars=22000, max_total_chars=42000),
+    "relaxed": dict(max_keys=8, max_key_chars=32000, max_total_chars=56000),
+}
+DEFAULT_NOTE_BUDGET = "target"
+LOT_IDS = tuple(f"{kit}-L{i}" for kit in DOMAINS[0] for i in range(1, 5))
+
+def note_limits(budget=DEFAULT_NOTE_BUDGET):
+    limits = NOTE_BUDGETS.get(budget) if isinstance(budget, str) else budget
+    if not isinstance(limits, dict) or set(limits) != {"max_keys", "max_key_chars", "max_total_chars"} or any(type(v) is not int or v < 1 for v in limits.values()):
+        raise ValueError("Invalid note budget")
+    return dict(limits)
 
 
 
@@ -66,9 +79,11 @@ def normalize(command, requests, section, *, physical=False):
         for values in row.values():
             if not isinstance(values, list) or len(values) != (5 if physical else 4) or any(type(v) is not str or v not in DOMAINS[i] for i, v in enumerate(values[:4])):
                 raise ValueError("Each configuration needs four canonical strings plus lot_id for shipping only.")
+            if physical and (type(values[4]) is not str or values[4] not in LOT_IDS or not values[4].startswith(values[0] + "-")):
+                raise ValueError("lot_id must belong to the submitted kit")
         normalized[team] = row
     quarantine = command.get("quarantine_lots", [])
-    if not isinstance(quarantine, list) or any(not isinstance(x, str) for x in quarantine) or len(set(quarantine)) != len(quarantine):
+    if not isinstance(quarantine, list) or any(not isinstance(x, str) or x not in LOT_IDS for x in quarantine) or len(set(quarantine)) != len(quarantine):
         raise ValueError("quarantine_lots must contain unique lot IDs")
     return {section: normalized, "quarantine_lots": quarantine, "verify": verify, "note": command.get("note", "")}
 

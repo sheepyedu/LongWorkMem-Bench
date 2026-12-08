@@ -9,7 +9,7 @@ from tasks.protocol import S1V2_MATERIAL,S1V2_SCORING,S1V2_INTERFACE,S1V2_HANDOV
 from . import corpus
 from .circuit import Circuit
 from .engine import IMAGE,exchange,open_engine
-from .schema import RULES
+from .schema import RULES,NOTE_BUDGETS,DEFAULT_NOTE_BUDGET,note_limits
 from .tools import SPECS
 from .player import PublicPlayer
 
@@ -30,22 +30,24 @@ def usage_summary(run,meta):
                 note="Deterministic public-tool baseline; no model or synthetic compaction events")
 
 def run_task(run,provider="codex",*,model="gpt-6.1-terra",effort="medium",compact_at=75000,
-             image=IMAGE,engine_factory=open_engine,response_override=None,max_turn_seconds=1200):
+             image=IMAGE,engine_factory=open_engine,response_override=None,max_turn_seconds=1200,note_budget=DEFAULT_NOTE_BUDGET):
     run=Path(run)
     run.mkdir(parents=True,exist_ok=False,mode=0o700)
     (run/"trace").mkdir()
-    c=Circuit()
+    c=Circuit(note_budget=note_budget)
     corpus.write(run/"materials/corpus.json",dict(material=S1V2_MATERIAL,messages=c.messages))
     corpus.write(run/"materials/manual_patches.json",[])
     started=time.monotonic()
     with ExitStack() as stack:
         process,image_id=stack.enter_context(engine_factory(image))
+        if exchange(process,"configure",note_budget) != dict(note_budget=note_budget,limits=note_limits(note_budget)):
+            raise ValueError("Host/container note budget differs")
         meta=dict(task="s1v2",material=S1V2_MATERIAL,scoring=S1V2_SCORING,interface=S1V2_INTERFACE,
             handover=S1V2_HANDOVER,history="continuous",backend="docker",image=image_id,
             provider=provider,model=model if provider == "codex" else "public-tool-oracle",
             effort=effort if provider == "codex" else None,compact_at=compact_at,turns=[],sessions=[],
             status="running",budget_terminal="running",corpus_sha256=corpus.digest((run/"materials/corpus.json").read_text()),
-            bundle_sha256=corpus.digest(json.dumps(c.bundle,sort_keys=True)))
+            bundle_sha256=corpus.digest(json.dumps(c.bundle,sort_keys=True)),note_budget=note_budget,note_limits=note_limits(note_budget))
         corpus.write(run/"manifest.json",meta)
         try:
             if provider == "codex":
@@ -127,7 +129,9 @@ def replay(run):
     if not re.fullmatch(r"sha256:[0-9a-f]{64}",meta.get("image","")): raise ValueError("Image digest missing")
     if corpus.digest((run/"materials/corpus.json").read_text()) != meta["corpus_sha256"]: raise ValueError("Corpus changed")
     if json.loads((run/"materials/manual_patches.json").read_text()) != []: raise ValueError("Unexpected patch overlay")
-    c=Circuit(corpus_path=run/"materials/corpus.json",patches_path=run/"materials/manual_patches.json")
+    if meta.get("note_limits") != note_limits(meta.get("note_budget")):
+        raise ValueError("Note budget differs")
+    c=Circuit(corpus_path=run/"materials/corpus.json",patches_path=run/"materials/manual_patches.json",note_budget=meta["note_budget"])
     if corpus.digest(json.dumps(c.bundle,sort_keys=True)) != meta["bundle_sha256"]: raise ValueError("Bundle changed")
     if [x.get("turn") for x in meta["turns"]] != list(range(1,49)): raise ValueError("Incomplete season")
     expected_tools={f"tools-{i}.jsonl" for i in range(1,49)}
@@ -192,7 +196,8 @@ def replay(run):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--replay",type=Path)
-    p.add_argument("--out-dir",type=Path,default=Path("rollout/s1v2/local-v2"))
+    p.add_argument("--out-dir",type=Path,default=Path("rollout/s1v2/local-v3"))
+    p.add_argument("--note-budget",choices=NOTE_BUDGETS,default=DEFAULT_NOTE_BUDGET)
     p.add_argument("--provider",choices=("codex","oracle"),default="codex")
     p.add_argument("--model",default="gpt-6.1-terra"); p.add_argument("--effort",default="medium")
     p.add_argument("--compact-at",type=int,default=75000)
@@ -203,6 +208,6 @@ def main():
         print(json.dumps(replay(a.replay),indent=2)); return
     if min(a.workers,a.runs,a.compact_at)<=0: p.error("workers, runs and compact-at must be positive")
     with ThreadPoolExecutor(max_workers=a.workers) as pool:
-        results=list(pool.map(lambda i:run_task(a.out_dir/f"run-{i+1:02}",a.provider,model=a.model,effort=a.effort,compact_at=a.compact_at,image=a.image),range(a.runs)))
+        results=list(pool.map(lambda i:run_task(a.out_dir/f"run-{i+1:02}",a.provider,model=a.model,effort=a.effort,compact_at=a.compact_at,image=a.image,note_budget=a.note_budget),range(a.runs)))
     print(json.dumps(results,indent=2))
 if __name__ == "__main__": main()

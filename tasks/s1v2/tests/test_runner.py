@@ -24,7 +24,12 @@ class InProcessPipe:
     def readline(self):
         op,*args=self.request
         try:
-            value={"prompt":self.runtime.prompt,"tool":self.runtime.tool}[op](*args)
+            if op == "configure":
+                from tasks.s1v2.schema import note_limits
+                self.runtime.note_budget=args[0]; self.runtime.limits=note_limits(args[0])
+                value=dict(note_budget=args[0],limits=self.runtime.limits)
+            else:
+                value={"prompt":self.runtime.prompt,"tool":self.runtime.tool}[op](*args)
             return json.dumps(dict(value=value))+"\n"
         except ValueError as exc: return json.dumps(dict(invalid_form=str(exc)))+"\n"
 
@@ -57,6 +62,8 @@ class ReplayTests(unittest.TestCase):
             ("trace/tools-1.jsonl",lambda x:x.replace('"turn": 1','"turn": 2',1)),
             ("manifest.json",lambda x:json.dumps({**json.loads(x),"compact_events":3})),
             ("manifest.json",lambda x:json.dumps({**json.loads(x),"sessions":[]})),
+            ("manifest.json",lambda x:json.dumps({**json.loads(x),"note_budget":"relaxed"})),
+            ("manifest.json",lambda x:json.dumps({**json.loads(x),"note_limits":{"max_keys":999}})),
             ("materials/corpus.json",lambda x:x+" ")]
         for name,mutate in cases:
             path=self.run/name; original=path.read_text()
@@ -146,7 +153,8 @@ class DockerTests(unittest.TestCase):
                 with self.assertRaises(ValueError): exchange(p,op)
             self.assertIn("Window 1/48",exchange(p,"prompt",1))
             with self.assertRaises(ValueError): exchange(p,"prompt",25)
-            self.assertEqual(exchange(p,"tool","s1v2_desk_status",{})["turn"],1)
+            with self.assertRaises(ValueError): exchange(p,"tool","s1v2_desk_status",{})
+            self.assertGreater(exchange(p,"tool","s1v2_inbox_list",{})["total"],0)
             with self.assertRaises(ValueError): exchange(p,"tool","s1v2_inbox_read",{"ids":["D01/M999"]})
 
     def test_docker_full_public_oracle_and_offline_replay(self):

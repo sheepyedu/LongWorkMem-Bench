@@ -1,10 +1,9 @@
-"""Host-only deterministic event bank. Never copied into the runtime image."""
+"""Host deterministic event bank; no participant runtime dependency."""
 from dataclasses import asdict, dataclass, field as dcfield
 from datetime import date, timedelta
 from random import Random
-
 from tasks.protocol import S1V2_SEED, S1V2_VARIANT
-from .schema import DOMAINS, FIELDS, PHASES, REGISTER_PHASE
+from .schema import DOMAINS, FIELDS, REGISTER_PHASE
 
 
 @dataclass
@@ -48,9 +47,7 @@ class District:
     register: dict = dcfield(default_factory=dict)
     orders: dict = dcfield(default_factory=dict)
 
-    def expected(self, team, phase, shift, *, shipping=False, before=None,
-                 warehouse="dated", confirmed=True, ignore_refs=False):
-        """Replay in original message order; delayed approvals retain that order."""
+    def expected(self, team, phase, shift, *, shipping=False, before=None, warehouse="dated", confirmed=True, ignore_refs=False):
         commands = self.commands[:before] if before is not None else self.commands
         baseline = self.roster[team]
         slip = self.slips[team]
@@ -63,8 +60,8 @@ class District:
                 continue
             active = c.shift <= shift and c.kind in ("approve_paired", "approve_ref_only", "sync_from_team")
             if c.kind == "approve_orphan":
-                known = confirmed is True or (isinstance(confirmed, set) and (self.desk, c.msg_id) in confirmed)
-                active = known and c.archive_status == "confirmed" and c.shift + 1 <= shift
+                known = confirmed is True or (isinstance(confirmed,set) and (self.desk,c.msg_id) in confirmed)
+                active = known and c.archive_status == "confirmed" and c.shift < shift
             if ignore_refs and c.kind == "approve_ref_only":
                 active = False
             if active:
@@ -75,134 +72,139 @@ class District:
         return asdict(self)
 
 
+def master_schedule():
+    seq = [(i,1) for i in range(1,7)]
+    seq += [(1,2),(1,3),(1,4),(2,2),(2,3),(2,4),(3,2),(3,3),(3,4),(4,2),(4,3),(4,4),
+            (5,2),(5,3),(2,5),(5,4),(6,2),(6,3),(6,4),(1,5),(3,5),(4,5),(5,5),(6,5)]
+    seq += [(i,6) for i in range(1,7)]
+    seq += [(1,7),(2,7),(1,8),(3,7),(2,8),(4,7),(3,8),(5,7),(4,8),(6,7),(5,8),(6,8)]
+    return [(f"District {i:02}",s) for i,s in seq]
+
+
 def generate(seed=S1V2_SEED, variant=S1V2_VARIANT):
     if variant != "A":
         raise ValueError("S1v2 currently publishes variant A only.")
-    districts = {}
-    opening_days = Random(f"s1v2/dates/{seed}").sample(range(3, 12), 6)
-    for di in range(6):
-        rng = Random(f"s1v2/1/{seed}/{variant}/{di}")
-        teams = sorted(rng.sample([str(x) for x in range(10, 100)], 14 if di < 4 else 6))
-        roster = {t: [rng.choice(d) for d in DOMAINS] for t in teams}
-        # Deliberate crowding and premium demand, not lucky random conflicts.
-        for ti, t in enumerate(teams):
-            roster[t][0] = ("P1" if ti % 2 == 0 else "F1") if ti < 3 else ("P4" if ti % 2 == 0 else "F4")
-            roster[t][2:] = ["Pine", "North"]
-        issued = date(2026, 3, opening_days[di])
-        valid = set(rng.sample(teams, 5 if di < 4 else 2))
-        slips = {}
-        for t in teams:
-            row = list(roster[t])
-            f = 0
-            row[f] = rng.choice([v for v in DOMAINS[f] if v != row[f]])
-            slips[t] = dict(date=(issued + timedelta(days=1 if t in valid else -2)).isoformat(), values=row, valid=t in valid)
-        d = District(f"District {di + 1:02}", issued.isoformat(), roster, slips)
-        used = set()
-
-        def proposal(shift, kind="draft", status=None, scope_hint=None):
-            while True:
-                # Keep reference targets unique when approvals arrive several shifts later.
-                t, scope, f = rng.choice(teams), scope_hint or rng.choice(PHASES), rng.choice(FIELDS)
-                key = t, scope, f
-                if key not in used:
-                    used.add(key)
-                    break
-            value = rng.choice([v for v in DOMAINS[FIELDS.index(f)] if v != roster[t][FIELDS.index(f)] and v not in teams])
-            return MetaCommand("", shift, kind, t, scope, f, value, archive_status=status)
-
-        drafts = [proposal(1 if i < 6 else 2 if i < 10 else 3) for i in range(13)]
-
-        def approval(i, shift, ref_only=False):
-            p = drafts[i]
-            return MetaCommand("", shift, "approve_ref_only" if ref_only else "approve_paired", p.team, p.scope, p.field, p.value, ref=f"draft:{i}")
-
-        a2 = [approval(i, 2, i >= 2) for i in range(4)]
-        a3 = [approval(i, 3, i == 8) for i in (6, 7, 8)]
-        a6 = [approval(i, 6, True) for i in (4, 5, 9, 10)]
-
-        def withdrawal(target, shift):
-            return MetaCommand("", shift, "withdraw", target.team, target.scope, target.field, ref="pending")
-
-        w3, w61, w62 = withdrawal(a2[0], 3), withdrawal(a2[1], 6), withdrawal(a3[0], 6)
-
-        def sync(shift):
-            c = proposal(shift, "sync_from_team")
-            c.source_team = rng.choice([t for t in teams if t != c.team])
-            c.source_phase = rng.choice(PHASES[1:])
-            return c
-
-        o2, o3, o6 = [proposal(s, "approve_orphan", "confirmed" if (di + k) % 2 == 0 else "void", "all season") for k, s in enumerate((2, 3, 6))]
-        sy3, sy61, sy62 = sync(3), sync(6), sync(6)
-        groups = [drafts[0:2], drafts[2:4], drafts[4:6],
-                  [a2[0], drafts[6]], [a2[1], drafts[7]], [a2[2]], [a2[3]], [drafts[8]], [drafts[9]], [o2],
-                  [a3[0], drafts[10]], [a3[1], drafts[11]], [a3[2]], [drafts[12]], [o3], [w3], [sy3],
-                  [a6[0]], [a6[1]], [a6[2]], [a6[3], w61], [w62, sy61], [o6], [sy62]]
-        # No fixed M position identifies an orphan. Earlier-shift references survive this shuffle.
-        shuffled = []
-        for shift in (1, 2, 3, 6):
-            batch = [g for g in groups if g[0].shift == shift]
-            rng.shuffle(batch)
-            shuffled.extend(batch)
-        groups = shuffled
-        radios = [i for i, g in enumerate(groups) if any(x.kind == "sync_from_team" for x in g)]
-        if di % 2 == 0:
-            radios += [next(i for i, g in enumerate(groups) if g == [w3])]
-        slips_at = [i for i, g in enumerate(groups) if any(x.kind == "approve_paired" for x in g)][:3 + di % 2]
-        channels = {i: "radio" for i in radios} | {i: "slip" for i in slips_at}
-        remaining = [i for i in range(24) if i not in channels]
-        pool = ["email"] * 6 + ["chat"] * 6 + ["phone"] * 5
-        rng.shuffle(pool)
-        channels.update(zip(remaining, pool))
-        for mi, group in enumerate(groups):
-            msg_id = f"M{mi + 1:02}"
-            ch = channels[mi]
-            rhetoric = {"email": "brief_office_email", "chat": "two_bubble_correction", "phone": "hesitation_self_repair",
-                        "radio": "call_sign_and_procedure", "slip": "handwritten_note_and_annotation"}[ch]
-            for c in group:
-                c.cmd_id = f"C{len(d.commands) + 1:03}"
-                c.msg_id = msg_id
-                d.commands.append(c)
-            d.messages.append(MessagePlan(msg_id, group[0].shift, ch, [c.cmd_id for c in group], rhetoric))
-        for c in d.commands:
-            if c.ref and c.ref.startswith("draft:"):
-                c.ref = drafts[int(c.ref.split(":")[1])].cmd_id
-        for c, target in ((w3, a2[0]), (w61, a2[1]), (w62, a3[0])):
-            c.ref = target.cmd_id
-        for ci, c in enumerate(d.commands):
-            if c.kind == "sync_from_team":
-                # Avoid any source with an orphan still pending at the moment of the alignment.
-                pending = {x.team for x in d.commands if x.kind == "approve_orphan"}
-                c.source_team = rng.choice([t for t in teams if t != c.team and t not in pending])
-                c.value = d.expected(c.source_team, c.source_phase, c.shift, before=ci)[FIELDS.index(c.field)]
-        for shift, phase in REGISTER_PHASE.items():
-            preferred = [c.team for c in d.commands if c.scope in ("all season", phase) and
-                         ((c.shift == shift and c.kind in ("withdraw", "approve_ref_only", "sync_from_team"))
-                          or (c.kind == "approve_orphan" and c.shift + 1 == shift and c.archive_status == "confirmed"))]
-            rng.shuffle(preferred)
-            picks = list(dict.fromkeys(preferred + rng.sample(teams, len(teams))))[:2]
-            d.register[shift] = {t: [phase] for t in picks}
-        d.orders = {4: {t: ["qualifier"] for t in teams}, 5: {t: ["invitational"] for t in teams},
-                    7: {t: ["final"] for t in teams}, 8: {t: ["qualifier", "invitational"] for t in teams}}
-        validate(d)
-        districts[d.desk] = d
-    schedule = []
-    for shift in range(1, 9):
-        names = list(districts)
-        Random(f"s1v2/schedule/{seed}/{shift}").shuffle(names)
-        schedule.extend((name, shift) for name in names)
     from .scenario import enrich
-    enrich(districts, schedule, seed)
+    districts = {}
+    for di in range(6):
+        rng = Random(f"s1v2/3/{seed}/{di}")
+        teams = sorted(rng.sample([str(i) for i in range(10,100)],14 if di < 4 else 6))
+        roster = {t:["P4" if i%2 == 0 else "F4", str(20+(i*7+di)%70), "Pine","North"] for i,t in enumerate(teams)}
+        # Stable premium anchors used by the two opening relative authorizations.
+        roster[teams[-2]][0],roster[teams[-1]][0] = "P4","F4"
+        roster[teams[0]][0] = "P1"
+        issued = date(2026,3,3+di)
+        slips = {}
+        for i,t in enumerate(teams):
+            row = list(roster[t])
+            row[0] = "F4" if row[0] == "P4" else "P4"
+            row[1] = str(10+(int(row[1])+13)%90)
+            slips[t] = dict(date=(issued+timedelta(days=1 if i in (0,3,6,9) else -1)).isoformat(),values=row,valid=i in (0,3,6,9))
+        d = District(f"District {di+1:02}",issued.isoformat(),roster,slips)
+        t = teams
+        def cmd(s,kind,ti,scope,f,value=None,ref=None,status=None,source=None):
+            c = MetaCommand(f"C{len(d.commands)+1:03}",s,kind,t[ti],scope,f,value,
+                            ref=ref.cmd_id if ref else None,archive_status=status,
+                            source_team=source,source_phase="final" if source else None)
+            d.commands.append(c)
+            return c
+        def msg(s,commands=(),ops=()):
+            d.messages.append(MessagePlan("",s,("email","chat","phone","radio","slip")[len(d.messages)%5],
+                                          [c.cmd_id for c in commands],"business_correspondence",list(ops)))
+        def draft(s,ti,scope,f,v):
+            return cmd(s,"draft",ti,scope,f,v)
+        def approve(s,p):
+            return cmd(s,"approve_ref_only",t.index(p.team),p.scope,p.field,p.value,ref=p)
+        def notice(s):
+            return dict(kind="calibration_notice",record=f"D{di+1:02}-S{s}",scope="league",
+                        instruction="Retain factory serial and calibration records for incident tracing")
+        a = draft(1,3,"final","kit","F4")
+        b = draft(1,4,"qualifier","crate_tag","81")
+        msg(1,[cmd(1,"sync_from_team",1,"all season","kit","P4",source=t[-2]),cmd(1,"sync_from_team",3,"all season","kit","P4",source=t[-2]),a])
+        msg(1,[cmd(1,"sync_from_team",2,"all season","kit","F4",source=t[-1]),cmd(1,"sync_from_team",4,"all season","kit","F4",source=t[-1]),b])
+        msg(1,[cmd(1,"approve_orphan",0,"all season","kit","P4",status="confirmed")])
+        ba = approve(2,b); msg(2,[ba])
+        c = draft(2,3,"invitational","kit","F4"); msg(2,[c])
+        msg(2,[cmd(2,"approve_orphan",5,"all season","kit","F4",status="confirmed" if di%2 == 0 else "void")])
+        e = draft(2,0,"final","badge_clerk","Willow"); msg(2,[e])
+        msg(3,[approve(3,c)])
+        f = draft(3,4,"final","handoff_desk","West"); msg(3,[f])
+        msg(3,[cmd(3,"sync_from_team",4,"all season","crate_tag",roster[t[-1]][1],source=t[-1])])
+        g = draft(3,1,"invitational","badge_clerk","Fir"); msg(3,[g])
+        msg(3,[cmd(3,"approve_orphan",3,"final","crate_tag","88",status="void" if di%2 == 0 else "confirmed")])
+        msg(4,ops=[notice(4)])  # replaced with exact current-shift capacity
+        aa = approve(4,a); msg(4,[aa])
+        msg(4,[approve(4,e)])
+        msg(4,[cmd(4,"withdraw",4,"qualifier","crate_tag",ref=ba)])
+        msg(4,ops=[notice(4)])
+        msg(5,ops=[notice(5)])
+        msg(5,[approve(5,g)])
+        def relative(s,target,field,source,phase,offset,basis="actual_dispatched",source_field=None):
+            return dict(kind="relative_actual",team=t[target],scope="final",field=field,
+                        source_desk=d.desk,source_team=t[source],source_phase=phase,
+                        source_field=source_field or field,basis=basis,offset=offset)
+        msg(5,ops=[relative(5,4,"badge_clerk",2,"qualifier",1)])
+        msg(5,ops=[relative(5,3,"crate_tag",0,"qualifier",7,source_field="lot_rack" if di < 3 else "crate_tag")])
+        h = draft(5,2,"final","handoff_desk","East"); msg(5,[h])
+        msg(6,[approve(6,f)])
+        msg(6,ops=[relative(6,4,"crate_tag",0,"invitational",11,source_field="lot_rack")])
+        msg(6,[cmd(6,"approve_orphan",1,"final","kit","P4",status="confirmed" if di%2 else "void")])
+        msg(7,ops=[notice(7)])
+        msg(7,[approve(7,h)])
+        msg(7,[cmd(7,"withdraw",3,"final","kit",ref=aa)])
+        msg(7,ops=[relative(7,5,"badge_clerk",0,"invitational",1)])
+        msg(7,ops=[notice(7)])
+        msg(8,ops=[notice(8)]); msg(8,ops=[notice(8)])
+        for s,p in REGISTER_PHASE.items():
+            d.register[s] = {team:[p] for team in t[:2]}
+        d.orders = {s:{team:[p] for team in t} for s,p in ((4,"qualifier"),(5,"invitational"),(7,"final"))}
+        d.orders[8] = {team:["qualifier","invitational"] for team in t}
+        # Semantic command order is message order, including same-message order.
+        by = {c.cmd_id:c for c in d.commands}
+        d.commands = [by[x] for m in d.messages for x in m.commands]
+        districts[d.desk] = d
+    schedule = master_schedule()
+    enrich(districts,schedule,seed)
     for d in districts.values():
         validate(d)
-    return districts, schedule
+    validate_causality(districts,schedule)
+    return districts,schedule
+
+
+def validate_causality(districts,schedule):
+    """Reject forward actual references and improperly ordered forensic halves."""
+    phases={"qualifier":4,"invitational":5,"final":7}
+    cases={}
+    for turn,(desk,shift) in enumerate(schedule,1):
+        for m in districts[desk].messages:
+            if m.shift != shift:
+                continue
+            for op in m.operations:
+                if op["kind"] in ("relative_actual","emergency_recheck"):
+                    sources=[dict(desk=op["source_desk"],phase=op["source_phase"],teams=[op["source_team"]])]
+                elif op["kind"] == "field_incident":
+                    if op["case"] in cases:
+                        raise ValueError("Duplicate field case")
+                    cases[op["case"]]=[turn,False]
+                    sources=op["sources"]
+                else:
+                    sources=[]
+                for source in sources:
+                    if not set(source["teams"]) <= set(districts[source["desk"]].roster) or schedule.index((source["desk"],phases[source["phase"]]))+1 >= turn:
+                        raise ValueError("Actual reference must name a completed shipment")
+                if op["kind"] == "lab_evidence":
+                    previous=cases.get(op["case"])
+                    if previous is None or previous[1] or not 1 <= turn-previous[0] <= 3:
+                        raise ValueError("Laboratory evidence must follow its field case by 1..3 windows")
+                    previous[1]=True
+                if op["kind"] == "emergency_recheck" and not cases.get(op["case"],[0,False])[1]:
+                    raise ValueError("Emergency recheck must follow the identified case")
 
 
 def validate(d):
-    """Fail generation if human references or timing could be ambiguous."""
-    drafts, live, previous, approved_drafts = {}, {}, [], set()
-    by_id = {c.cmd_id: c for c in d.commands}
-    for i, c in enumerate(d.commands):
-        key = c.team, c.scope, c.field
+    drafts,live,approved = {},{},set()
+    for i,c in enumerate(d.commands):
+        key = c.team,c.scope,c.field
         if c.kind == "draft":
             if key in drafts:
                 raise ValueError("Non-unique draft reference")
@@ -211,28 +213,36 @@ def validate(d):
             if c.kind == "approve_orphan":
                 if key in drafts:
                     raise ValueError("Orphan has a preceding draft")
-                message = next(m for m in d.messages if m.msg_id == c.msg_id)
-                if message.commands != [c.cmd_id]:
+                m = next(m for m in d.messages if m.msg_id == c.msg_id)
+                if m.commands != [c.cmd_id]:
                     raise ValueError("Orphan must occupy its own message")
             else:
                 p = drafts.get(key)
-                if not p or p.shift >= c.shift or p.cmd_id != c.ref or p.value != c.value or c.ref in approved_drafts:
+                if not p or p.shift >= c.shift or p.cmd_id != c.ref or p.value != c.value or c.ref in approved:
                     raise ValueError("Approval has no unique earlier-shift draft")
-                approved_drafts.add(c.ref)
-            live.setdefault(key, []).append(c)
+                approved.add(c.ref)
+            live.setdefault(key,[]).append(c)
         elif c.kind == "withdraw":
-            active = [x for x in live.get(key, []) if x.kind != "approve_orphan" or (x.archive_status == "confirmed" and x.shift < c.shift)]
+            active = live.get(key,[])
             if len(active) != 1 or active[0].cmd_id != c.ref:
                 raise ValueError("Ambiguous semantic withdrawal")
-            live[key].remove(by_id[c.ref])
+            live[key] = []
         elif c.kind == "sync_from_team":
-            if any(x.kind == "approve_orphan" and x.shift == c.shift and x.team == c.source_team for x in previous):
-                raise ValueError("Pending source alignment")
-            if c.value != d.expected(c.source_team, c.source_phase, c.shift, before=i)[FIELDS.index(c.field)]:
+            if c.value != d.expected(c.source_team,c.source_phase,c.shift,before=i)[FIELDS.index(c.field)]:
                 raise ValueError("Wrong snapshot alignment")
-            live.setdefault(key, []).append(c)
+            live.setdefault(key,[]).append(c)
         else:
             raise ValueError("Unknown command")
-        previous.append(c)
-    if [m.msg_id for m in d.messages] != [f"M{i:02}" for i in range(1, len(d.messages) + 1)]:
+    if [m.msg_id for m in d.messages] != [f"M{i:02}" for i in range(1,len(d.messages)+1)]:
         raise ValueError("Non-contiguous message numbering")
+    targets = {(c.team,c.field) for c in d.commands}
+    for m in d.messages:
+        for op in m.operations:
+            if op["kind"] == "relative_actual":
+                targets.add((op["team"],op["field"]))
+            if op["kind"] == "emergency_recheck":
+                targets.update((t,f) for t in d.roster for f in ("crate_tag","badge_clerk"))
+    for m in d.messages:
+        g = m.gossip_plan
+        if g.get("category") == "aborted_draft_rumor" and (g["team"],g["field"]) in targets:
+            raise ValueError("Aborted rumor overlaps a real season command")

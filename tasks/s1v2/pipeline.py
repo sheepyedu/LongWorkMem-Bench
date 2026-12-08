@@ -1,6 +1,7 @@
 """Host translation shards, physically redacted blind review, rewrites and freezing."""
 import argparse
 from dataclasses import asdict
+from copy import deepcopy
 import json
 from pathlib import Path
 import re
@@ -19,10 +20,12 @@ BLIND_INSTRUCTIONS = """Read the supplied public English chronologically. Extrac
 Personal conversation without a real business instruction yields operations: [] and reviewer_ambiguous_flag: false.
 Do not infer instructions from speculation or personal stories. For team operations use the schema: draft, approve_paired,
 approve_ref_only, approve_orphan, withdraw, sync_from_team. Resolve reference-only values from the unique earlier-shift
-draft; resolve alignment from the source opening ledger at that moment, never from warehouse slips. Absent earlier-shift
+draft; for sync_from_team keep value null and retain its literal source anchors. Absent earlier-shift
 draft means approve_orphan; its private archive status is unknown. status is draft/approved/withdrawn, and withdrawal value
 is null with withdraw_target {team,scope,field}. Optional source_team/source_phase/withdraw_target may be null or omitted.
-Notice operations use the notice_fields schema, preserving named capacity numbers, amendment order and serial evidence.
+Notice operations use the notice_fields schema, preserving named capacity numbers, amendment order and literal evidence.
+For relative_actual, field_incident, lab_evidence and emergency_recheck extract ONLY the stated source anchors,
+actual_dispatched basis, offsets, formulas and filters; never simulate other districts or fill a resolved value or lot_id.
 Flag ambiguity if public evidence permits multiple readings. Extract ONLY target_messages; public_context is reference
 material, not additional extraction targets. Return {messages:[{desk,msg_id,operations,reviewer_ambiguous_flag,comment?}]}.
 No private answers or labels are present. Use validate_extraction_schema.py to check format before delivery."""
@@ -33,13 +36,12 @@ def semantics(c):
     if kind not in TEAM_KINDS:
         return dict(c)
     return dict(kind=kind,status="draft" if kind == "draft" else "withdrawn" if kind == "withdraw" else "approved",
-        team=c["team"],scope=c["scope"],field=c["field"],value=c["value"],
+        team=c["team"],scope=c["scope"],field=c["field"],value=None if kind == "sync_from_team" else c["value"],
         source_team=c.get("source_team"),source_phase=c.get("source_phase"),
         withdraw_target={k:c[k] for k in ("team","scope","field")} if kind == "withdraw" else None)
 
 def shards(districts):
-    # Keep each large district whole. Split a small district between adjacent
-    # translators so each AB/CD blind packet contains three COMPLETE districts.
+    # Four balanced translation shards; review is independently split by district.
     keys={name:[(name,m.msg_id) for m in d.messages] for name,d in districts.items()}
     result={}
     for a,b,large_a,large_b,small in (("part_a","part_b","District 01","District 02","District 05"),
@@ -87,13 +89,13 @@ def export_workspaces(out_dir):
             packets.append(dict(**rows[key],rhetoric=m.rhetoric,operations=operations(d,m),
                 reference_context=contexts,is_gossip_only=m.is_gossip_only,mixed_gossip=m.mixed_gossip,gossip_plan=m.gossip_plan))
         corpus.write(out/f"translate_{part}.json",dict(material=S1V2_MATERIAL,part=part,rules=RULES,npcs=NPCS,mystery_arcs=MYSTERY_ARCS,
-            instructions="Rewrite text only. Return desk, shift, msg_id, channel and text. Keep operations exactly. Reference-only approvals and alignments MUST NOT state resolved target values. No internal command IDs or private archive outcomes. Written kit spelling P1/P-1 etc only; phone/radio may use Papa-one and Foxtrot-four. No isolated E/W/N/S. Pure gossip must issue NO instructions. Preserve each gossip_plan clue, speakers, callback and suspense question. Run lint-shard before delivery.",
+            instructions="Rewrite text only. Return desk, shift, msg_id, channel and text. Keep operations exactly. Reference-only approvals and relative rules MUST NOT state resolved values or lot IDs. No internal command IDs or private archive outcomes. Written kit spelling P1/P-1 etc only; phone/radio may use Papa-one and Foxtrot-four. No isolated E/W/N/S. Pure gossip must issue NO instructions. Preserve gossip_plan category, allowed_team/allowed_field, speakers, clue and objective boundary. An aborted rumor has no filed proposal and never shares its team/field with any real instruction. Laboratory filters and actual-dispatched source anchors are literal rules, not simulated answers. Run lint-shard before delivery.",
             opening_rosters={n:dict(date=d.roster_date,teams=d.roster) for n,d in c.districts.items()},messages=packets))
         counts[part]=len(keys)
     messages=[m for d in c.districts.values() for m in d.messages]
     business=sum(not m.is_gossip_only for m in messages)
     pure=sum(m.is_gossip_only for m in messages)
-    return dict(output=str(out),business=business,pure_gossip=pure,gossip_ratio=pure/business,
+    return dict(output=str(out),business=business,pure_gossip=pure,gossip_ratio=pure/len(messages),
                 mixed_gossip=sum(m.mixed_gossip for m in messages),messages=len(c.messages),parts=counts)
 
 def lint_shard(part,path):
@@ -118,25 +120,25 @@ def merge_and_lint(parts,out):
 
 def export_blind_packets(corpus_path,out_dir):
     out_dir=Path(out_dir)
-    allowed={"blind_ab.json","blind_cd.json","validate_extraction_schema.py"}
-    if out_dir.exists() and any(p.name not in allowed or p.is_symlink() or not p.is_file() for p in out_dir.iterdir()):
-        raise ValueError("Blind destination must be empty or contain only the three blind deliverables; use a separate directory from metadata and audit reports")
+    allowed={f"blind_d{i:02}.json" for i in range(1,7)}|{"validate_extraction_schema.py"}
+    if out_dir.is_symlink() or (out_dir.exists() and any(p.name not in allowed or p.is_symlink() or not p.is_file() for p in out_dir.iterdir())):
+        raise ValueError("Blind destination must contain only blind deliverables; separate it from truth metadata and audit reports")
     out_dir.mkdir(parents=True,exist_ok=True,mode=0o700)
     c=Circuit(corpus_path=corpus_path)
-    groups=shards(c.districts)
     rows={(r["desk"],r["msg_id"]):{k:r[k] for k in PUBLIC_FIELDS} for r in c.messages}
-    rosters={n:dict(date=d.roster_date,teams=d.roster) for n,d in c.districts.items()}
-    # Explicit public allowlist; never copy MessagePlan, command, gossip or archive fields.
-    for suffix,parts in (("ab",PARTS[:2]),("cd",PARTS[2:])):
-        keys=[k for p in parts for k in groups[p]]
-        names={k[0] for k in keys}
-        context=[r for k,r in rows.items() if k[0] in names and k not in keys]
-        corpus.write(Path(out_dir)/f"blind_{suffix}.json",dict(material=S1V2_MATERIAL,rules=RULES,
-            instructions=BLIND_INSTRUCTIONS,extraction_schema=SCHEMA,opening_rosters={n:rosters[n] for n in sorted(names)},
-            target_messages=sorted([rows[k] for k in keys],key=lambda r:(r["shift"],r["desk"],r["msg_id"])),
-            public_context=sorted(context,key=lambda r:(r["shift"],r["desk"],r["msg_id"]))))
-    Path(out_dir,"validate_extraction_schema.py").write_text(Path(__file__).with_name("extraction_schema.py").read_text())
-    return dict(output=str(out_dir),packets={"blind_ab":sum(len(groups[p]) for p in PARTS[:2]),"blind_cd":sum(len(groups[p]) for p in PARTS[2:])})
+    counts={}
+    for i,(name,d) in enumerate(c.districts.items(),1):
+        targets=[rows[(name,m.msg_id)] for m in d.messages]
+        context=[{k:doc[k] for k in ("doc_id","desk","shift","subject","text")} for doc in c.bundle["documents"]
+                 if not doc["msg_id"].startswith("M") and (doc["desk"] == name or doc["doc_id"] == "League/Opening")]
+        filename=f"blind_d{i:02}.json"
+        corpus.write(out_dir/filename,dict(material=S1V2_MATERIAL,district=name,rules=RULES,
+            instructions=BLIND_INSTRUCTIONS,extraction_schema=SCHEMA,
+            opening_rosters={name:dict(date=d.roster_date,teams=d.roster)},
+            target_messages=targets,public_context=context))
+        counts[filename]=len(targets)
+    (out_dir/"validate_extraction_schema.py").write_text(Path(__file__).with_name("extraction_schema.py").read_text())
+    return dict(output=str(out_dir),packets=counts)
 
 def canonical_value(value,field):
     if value is None: return None
@@ -160,37 +162,61 @@ def normalize_operation(op):
 def diff_blind_audit(meta_path,extraction_paths):
     meta=json.loads(Path(meta_path).read_text())
     paths=[extraction_paths] if isinstance(extraction_paths,(str,Path)) else extraction_paths
+    if not paths:
+        raise ValueError("At least one extraction file required")
     all_expected={(r["desk"],r["msg_id"]):r["operations"] for r in meta["messages"]}
-    reports=[]
-    for path in paths:
-        value=json.loads(Path(path).read_text())
-        # Scope is inferred from fixed shard coverage, not an arbitrary list that can hide omissions.
-        rows=corpus.rows_from(value)
-        keys={(r.get("desk"),r.get("msg_id")) for r in rows}
-        ab={tuple(k) for p in PARTS[:2] for k in meta["parts"][p]}
-        cd={tuple(k) for p in PARTS[2:] for k in meta["parts"][p]}
-        expected=all_expected
-        if keys and keys <= ab: expected={k:all_expected[k] for k in ab}
-        elif keys and keys <= cd: expected={k:all_expected[k] for k in cd}
-        passed,problems,seen=[],[],set()
+    files=[(str(path),corpus.rows_from(json.loads(Path(path).read_text()))) for path in paths]
+    keys={(r.get("desk"),r.get("msg_id")) for _,rows in files for r in rows}
+    names={k[0] for k in keys}
+    # One district is a debugging unit; multi-file or multi-district runs must cover all six.
+    debug=len(paths) == 1 and len(names) == 1
+    expected={k:v for k,v in all_expected.items() if not debug or k[0] in names}
+    reports=[]; all_seen=set()
+    for path,rows in files:
+        passed,problems=[],[]
         for row in rows:
-            key=(row.get("desk"),row.get("msg_id"))
+            key=row.get("desk"),row.get("msg_id")
             detail=dict(desk=key[0],msg_id=key[1])
-            if key in seen or key not in expected:
+            if key in all_seen or key not in expected:
                 problems.append(dict(**detail,reason="duplicate or unexpected message")); continue
-            seen.add(key)
+            all_seen.add(key)
             try:
                 validate({"messages":[row]})
                 actual=[normalize_operation(x) for x in row["operations"]]
                 if row["reviewer_ambiguous_flag"] is not False or actual != expected[key]:
                     problems.append(dict(**detail,reason="ambiguous or semantic mismatch",expected=expected[key],actual=actual))
-                else: passed.append(detail)
+                else:
+                    passed.append(detail)
             except (ValueError,KeyError,TypeError) as exc:
                 problems.append(dict(**detail,reason=str(exc)))
-        problems += [dict(desk=k[0],msg_id=k[1],reason="missing message") for k in sorted(set(expected)-seen)]
-        reports.append(dict(file=str(path),ok=not problems,passed=passed,problems=problems))
-    return dict(ok=all(r["ok"] for r in reports),reviews=reports,passed=[x for r in reports for x in r["passed"]],
-                problems=[x for r in reports for x in r["problems"]])
+        reports.append(dict(file=path,ok=not problems,passed=passed,problems=problems))
+    missing=[dict(desk=k[0],msg_id=k[1],reason="missing message") for k in sorted(set(expected)-all_seen)]
+    problems=[x for r in reports for x in r["problems"]]+missing
+    return dict(ok=not problems,scope="single_district_debug" if debug else "full_season",reviews=reports,
+                passed=[x for r in reports for x in r["passed"]],problems=problems)
+
+def export_peak_state(out):
+    from .player import PublicPlayer
+    c=Circuit(note_budget="relaxed")
+    peaks=[]
+    for turn in range(1,49):
+        c.prompt(turn)
+        player=PublicPlayer()
+        form=player.answer(c.tool)
+        size=sum(map(len,c.notebook.values()))
+        if 26 <= turn <= 34:
+            peaks.append((size,turn,deepcopy(player.book),deepcopy(c.notebook)))
+        c.tool("s1v2_submit_window",form)
+    size,turn,state,notes=max(peaks,key=lambda x:x[0])
+    result=dict(material=S1V2_MATERIAL,turn=turn,total_chars=size,window_range=[26,34],
+        state_description=[
+            "Six dated rosters and accepted/obsolete baseline slips; original-order authorization history, pending drafts and archive outcomes.",
+            "Completed physical recipient configurations and lots, needed by subsequent literal relative rules and field evidence.",
+            "Shared lot metadata, available quantities, end-of-window +10 returns, permanent quarantine, open forensic cases and inferred faults.",
+            "Remaining master schedule, current local shifts and published capacity/allocation amendments; no unread operations or future answers."
+        ],snapshot=state,readable_notes=notes,note_key_chars={k:len(v) for k,v in notes.items()})
+    corpus.write(out,result)
+    return dict(output=str(out),turn=turn,total_chars=size,keys=len(notes))
 
 def export_rewrites(meta_path,corpus_path,reports,out):
     meta=json.loads(Path(meta_path).read_text())
@@ -233,7 +259,7 @@ def fingerprints():
         public_bundle_sha256=corpus.digest(json.dumps(c.bundle,sort_keys=True)),
         messages={r["desk"]+"/"+r["msg_id"]:corpus.digest(r["text"]) for r in c.messages},prompts={})
     result["implementation_sha256"]={name:corpus.digest(Path(__file__).with_name(name).read_text())
-        for name in ("runtime.py","schema.py","rules.py","tools.py","circuit.py","physics.py","generator.py","scenario.py","corpus.py","player.py")}
+        for name in ("runtime.py","schema.py","rules.py","tools.py","circuit.py","physics.py","generator.py","scenario.py","corpus.py","player.py","engine.py","eval_runner.py","extraction_schema.py","pipeline.py")}
     for turn in range(1,49):
         result["prompts"][str(turn)]=corpus.digest(c.prompt(turn))
         c.submission(turn,c.expected(turn))
@@ -254,6 +280,7 @@ def main():
     p=sub.add_parser("export-rewrites"); p.add_argument("--meta",required=True); p.add_argument("--corpus",required=True); p.add_argument("--reports",nargs="+",required=True); p.add_argument("--out",required=True)
     p=sub.add_parser("apply-rewrites"); p.add_argument("--corpus",required=True); p.add_argument("--rewrites",required=True)
     sub.add_parser("list-slips")
+    p=sub.add_parser("export-peak-state"); p.add_argument("--out",required=True)
     p=sub.add_parser("freeze"); p.add_argument("--out",default="tests/s1v2-materials.json")
     p=sub.add_parser("export-runtime"); p.add_argument("--out",required=True)
     a=parser.parse_args()
@@ -266,6 +293,7 @@ def main():
         if a.out: corpus.write(a.out,result)
     elif a.command == "export-rewrites": result=export_rewrites(a.meta,a.corpus,a.reports,a.out)
     elif a.command == "apply-rewrites": result=apply_rewrites(a.corpus,a.rewrites)
+    elif a.command == "export-peak-state": result=export_peak_state(a.out)
     elif a.command == "list-slips":
         result=[dict(**r,original_sha256=corpus.digest(r["text"])) for r in corpus.rows_from(json.loads((corpus.DATA/"corpus.json").read_text())) if r["channel"] == "slip"]
     elif a.command == "freeze":

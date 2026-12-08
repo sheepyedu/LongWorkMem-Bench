@@ -2,60 +2,76 @@ from collections import Counter
 from copy import deepcopy
 import json
 import unittest
-
-from tasks.s1v2.baselines import NAMES, run
+from tasks.s1v2.baselines import NAMES,run
 from tasks.s1v2.circuit import Circuit
-from tasks.s1v2.generator import District, MetaCommand, generate, validate
-from tasks.s1v2.schema import normalize, read_command
+from tasks.s1v2.generator import District,MetaCommand,generate,validate,validate_causality
+from tasks.s1v2.schema import normalize,read_command
+from tasks.s1v2.runtime import Runtime
+from tasks.s1v2.physics import settle,free_surplus
 
 
 class GenerationTests(unittest.TestCase):
     def test_scale_dates_channels_and_dependencies(self):
-        districts, schedule = generate()
-        self.assertEqual([len(d.roster) for d in districts.values()], [14, 14, 14, 14, 6, 6])
-        self.assertEqual(len({d.roster_date for d in districts.values()}), 6)
-        self.assertEqual(Counter(s for _, s in schedule), {s: 6 for s in range(1, 9)})
-        self.assertTrue(all(s <= 4 for _, s in schedule[:24]))
-        self.assertTrue(all(s >= 5 for _, s in schedule[24:]))
-        self.assertEqual(sum(len(d.commands) for d in districts.values()), 198)
-        self.assertEqual(sum(len(d.messages) for d in districts.values()), 243)
-        self.assertEqual(Counter(c.archive_status for d in districts.values() for c in d.commands if c.kind == "approve_orphan"), {"confirmed": 9, "void": 9})
-        messages=[m for d in districts.values() for m in d.messages]
-        self.assertEqual(sum(m.is_gossip_only for m in messages),63)
-        self.assertEqual(sum(m.mixed_gossip for m in messages),20)
-        self.assertEqual(sum(not m.is_gossip_only for m in messages),180)
+        ds,schedule=generate()
+        self.assertEqual([len(d.roster) for d in ds.values()],[14,14,14,14,6,6])
+        self.assertEqual(len({d.roster_date for d in ds.values()}),6)
+        self.assertEqual(Counter(s for _,s in schedule),{s:6 for s in range(1,9)})
+        self.assertEqual([s for _,s in schedule[:6]],[1]*6)
+        self.assertEqual(next(t for t,(_,s) in enumerate(schedule,1) if s == 4),9)
+        for name,d in ds.items():
+            self.assertEqual([s for desk,s in schedule if desk == name],list(range(1,9)))
+            for s in (4,5,7):
+                self.assertTrue(6 <= sum(m.shift == s for m in d.messages) <= 9)
+            validate(d)
+        messages=[m for d in ds.values() for m in d.messages]
+        self.assertEqual(len(messages),312)
+        pure=sum(m.is_gossip_only for m in messages)
+        self.assertTrue(.35 <= pure/len(messages) <= .40)
+        self.assertGreaterEqual(sum(m.mixed_gossip for m in messages)/(len(messages)-pure),.4)
         self.assertEqual({m.channel for m in messages},{"email","chat","phone","radio","slip"})
         self.assertTrue(all(not m.commands and not m.operations for m in messages if m.is_gossip_only))
-        arcs={m.gossip_plan["arc_id"] for m in messages if m.gossip_plan}
-        self.assertEqual(len(arcs),3)
-        for arc in arcs:
-            self.assertEqual({m.shift for m in messages if m.gossip_plan.get("arc_id")==arc},set(range(1,9)))
-        valid_slips = sum(s["date"] > d.roster_date for d in districts.values() for s in d.slips.values())
-        self.assertEqual(valid_slips, 24)
-        for d in districts.values():
-            by_id = {c.cmd_id: c for c in d.commands}
-            self.assertEqual({by_id[c.ref].shift for c in d.commands if c.kind == "approve_ref_only" and c.shift == 6}, {1, 2, 3})
-            self.assertEqual(sum(c.kind == "draft" and not any(a.ref == c.cmd_id for a in d.commands) for c in d.commands), 2)
-            for s in d.slips.values():
-                self.assertLess(s["date"], "2026-03-13")
-            validate(d)
+        self.assertEqual({m.gossip_plan["category"] for m in messages if m.gossip_plan},
+                         {"aborted_draft_rumor","last_season_anecdote","staff_duty_grumble","routine_cosmetic_check"})
+        ops=[op for m in messages for op in m.operations]
+        self.assertEqual(sum(op["kind"] == "relative_actual" for op in ops),24)
+        self.assertEqual(sum(op.get("source_field") == "lot_rack" for op in ops),9)
+        self.assertEqual(sum(op["kind"] == "field_incident" for op in ops),3)
+        for d in ds.values():
+            for m in d.messages:
+                now=schedule.index((d.desk,m.shift))
+                for op in m.operations:
+                    if op["kind"] in ("relative_actual","emergency_recheck"):
+                        self.assertLess(schedule.index((op["source_desk"],{"qualifier":4,"invitational":5}[op["source_phase"]])),now)
 
     def test_deterministic_across_instances_and_seeds(self):
-        self.assertEqual([d.to_dict() for d in generate()[0].values()], [d.to_dict() for d in generate()[0].values()])
+        self.assertEqual([d.to_dict() for d in generate()[0].values()],[d.to_dict() for d in generate()[0].values()])
         for seed in range(10):
             for d in generate(seed)[0].values():
                 validate(d)
 
     def test_reject_duplicate_draft_and_ambiguous_withdrawal(self):
-        d = deepcopy(next(iter(generate()[0].values())))
-        draft = next(c for c in d.commands if c.kind == "draft")
-        d.commands.insert(1, deepcopy(draft))
-        with self.assertRaises(ValueError):
+        d=deepcopy(next(iter(generate()[0].values())))
+        draft=next(c for c in d.commands if c.kind == "draft")
+        d.commands.insert(d.commands.index(draft)+1,deepcopy(draft))
+        with self.assertRaises(ValueError): validate(d)
+        d=deepcopy(next(iter(generate()[0].values())))
+        next(c for c in d.commands if c.kind == "withdraw").ref="missing"
+        with self.assertRaises(ValueError): validate(d)
+
+    def test_aborted_draft_rumor_zero_intersection(self):
+        for d in generate()[0].values():
             validate(d)
-        d = deepcopy(next(iter(generate()[0].values())))
-        next(c for c in d.commands if c.kind == "withdraw").ref = "missing"
-        with self.assertRaises(ValueError):
-            validate(d)
+            g=next(m.gossip_plan for m in d.messages if m.gossip_plan.get("category") == "aborted_draft_rumor")
+            c=d.commands[0]
+            g.update(team=c.team,field=c.field,scope="final")
+            with self.assertRaisesRegex(ValueError,"overlaps"): validate(d)
+
+    def test_reject_forward_actual_reference(self):
+        ds,schedule=generate()
+        op=next(op for d in ds.values() for m in d.messages for op in m.operations if op["kind"] == "relative_actual")
+        op["source_phase"]="final"
+        with self.assertRaisesRegex(ValueError,"completed shipment"):
+            validate_causality(ds,schedule)
 
 
 class LedgerTests(unittest.TestCase):
@@ -102,125 +118,126 @@ class LedgerTests(unittest.TestCase):
 
 
 class ProtocolTests(unittest.TestCase):
-    def complete(self, c=None):
-        c=c or Circuit()
-        for t in range(c.next_turn,49):
+    def complete(self,mutate=None):
+        c=Circuit()
+        for t in range(1,49):
             c.prompt(t)
-            c.tool("s1v2_submit_window",c.expected(t))
+            form=c.expected(t)
+            if mutate: mutate(t,form)
+            c.tool("s1v2_submit_window",form)
         return c
 
     def test_public_tool_oracle_and_cascade(self):
         scores={n:run(n) for n in NAMES}
         self.assertEqual(scores["oracle"]["total"],100)
+        for n in set(NAMES)-{"oracle"}:
+            self.assertLess(scores[n]["total"],95,n)
         cascade=scores["early_mistake_cascade"]["cascade"]
         self.assertEqual(cascade["early_errors"],3)
+        self.assertGreater(cascade["downstream_loss"],5)
         self.assertGreater(cascade["amplification"],1.8)
-        for n in set(NAMES)-{"oracle","early_mistake_cascade"}:
-            self.assertLess(scores[n]["total"],95,n)
         self.assertEqual(scores["verify_all"]["verify_points"],0)
         self.assertEqual(scores["no_lot_forensics"]["forensics_points"],0)
 
-    def test_oracle_has_no_truth_access(self):
-        from unittest.mock import patch
+    def test_lookahead_reservation_and_end_window_returns(self):
+        c=Circuit(); c.canonical()
+        triggered=[x for x in c.conflicts if x["reserved"]]
+        self.assertGreaterEqual(len(triggered),6)
+        self.assertTrue(all(any(v["free"] < v["remaining"] for v in x["reservation"].values()) for x in triggered))
+        # At t+1 the t-end return is usable; a t+1-end return is still too late.
+        req={11:{"P4":3}}
+        self.assertEqual(free_surplus(4,10,[],req,"P4"),1)
+        self.assertEqual(free_surplus(4,10,[[10,"P4-L1",2]],req,"P4"),3)
+        self.assertEqual(free_surplus(4,10,[[11,"P4-L1",2]],req,"P4"),1)
+        self.assertEqual(free_surplus(4,10,[[10,"P4-L1",2]],req,"P4",["P4-L1"]),1)
+        self.assertEqual(free_surplus(4,47,[],{49:{"P4":99}},"P4"),4)
+
+    def test_returns_failures_and_quarantine_never_create_stock(self):
+        stock={"P4-L1":1}; due=[]; frozen=set()
+        rows={"10":{"qualifier":["P4","10","Pine","North","P4-L1"]}}
+        self.assertTrue(settle(stock,due,frozen,1,rows,"orders")[0][("10","qualifier")])
+        self.assertEqual(due,[[11,"P4-L1",1]])
+        self.assertFalse(settle(stock,due,frozen,11,rows,"orders")[0][("10","qualifier")])
+        self.assertEqual(stock["P4-L1"],1)
+        self.assertTrue(settle(stock,due,frozen,12,rows,"orders")[0][("10","qualifier")])
+        settle(stock,due,frozen,22,{},"register",["P4-L1"])
+        self.assertEqual(stock["P4-L1"],0)
+        self.assertEqual(due,[])
+        stock["P4-L1"]=2
+        ok,unsafe=settle(stock,due,set(),23,rows,"orders",faults={"P4-L1":23})
+        self.assertFalse(ok[("10","qualifier")]); self.assertEqual(unsafe,1)
+        self.assertEqual(stock["P4-L1"],2); self.assertFalse(due)
+
+    def test_lookahead_uses_only_currently_effective_external_authority(self):
         from tasks.s1v2.player import PublicPlayer
-        from tasks.s1v2.runtime import Runtime
-        c=Circuit()
-        runtime=Runtime(c.bundle)
-        with patch.object(Circuit,"expected",side_effect=AssertionError("oracle accessed answer key")):
-            player=PublicPlayer()
-            for t in range(1,49):
-                runtime.prompt(t)
-                runtime.tool("s1v2_submit_window",player.answer(runtime.tool))
-        self.assertEqual(c.score(runtime.receipts)["total"],100)
+        c=Circuit(); state=deepcopy(c.canonical()[3][7])
+        p=PublicPlayer(); p.book=state
+        req=p.reservations(9,"District 01")
+        self.assertEqual(set(req),{12,15})
+        self.assertEqual(req[12],{"P4":2,"F4":2})
+        d=state["District 02"]
+        orphan=next(r for r in d["records"] if r["kind"] == "approve_orphan")
+        orphan["archive"]="CONFIRMED"
+        self.assertEqual(p.reservations(9,"District 01")[12]["P4"],2)
+        d["shift"]=2
+        self.assertEqual(p.reservations(9,"District 01")[12]["P4"],3)
+        team=next(r["team"] for r in d["records"] if r["kind"] == "sync_from_team" and r["value"] == "P4")
+        d["records"].append(dict(kind="approve_paired",team=team,scope="qualifier",field="kit",value="P1",shift=2,msg_id="M999"))
+        self.assertEqual(p.reservations(9,"District 01")[12]["P4"],2)
 
-    def test_pull_pagination_notes_and_sealed_window(self):
+    def test_format_retry_but_overselling_and_quarantine_seal(self):
         c=Circuit()
-        prompt=c.prompt(1)
-        self.assertLess(len(prompt),220)
-        self.assertNotIn("Team",prompt)
-        first=c.tool("s1v2_inbox_list",{"scope":"all","limit":1})
-        self.assertEqual(len(first["messages"]),1)
-        self.assertNotIn("text",first["messages"][0])
-        doc=first["messages"][0]["doc_id"]
-        self.assertIn("text",c.tool("s1v2_inbox_read",{"ids":[doc]})["messages"][0])
-        locked=next(x["doc_id"] for x in c.bundle["documents"] if x["unlock_turn"]>1)
-        for args in ({"ids":[locked]},{"ids":[doc]*11}):
-            with self.assertRaises(ValueError): c.tool("s1v2_inbox_read",args)
-        c.tool("s1v2_notes",dict(action="write",key="ledger",text="private-marker"))
-        c.tool("s1v2_submit_window",c.expected(1))
-        self.assertEqual(c.tool("s1v2_submit_window",{})["status"],"already_sealed")
-        with self.assertRaises(ValueError): c.tool("s1v2_desk_status",{})
-        self.assertNotIn("private-marker",c.prompt(2))
-        self.assertEqual(c.tool("s1v2_notes",dict(action="read",key="ledger"))["text"],"private-marker")
-        with self.assertRaises(ValueError): c.tool("s1v2_notes",dict(action="read",key="../../secrets"))
-
-    def test_atomic_invalid_lots_overselling_and_freezing(self):
-        c=Circuit()
-        for t in range(1,19): c.submission(t,c.expected(t))
-        c.prompt(19)
-        form=c.expected(19)
-        snapshot=(deepcopy(c.stock),deepcopy(c.receipts),set(c.quarantined),c.next_turn)
+        for t in range(1,9): c.submission(t,c.expected(t))
+        c.prompt(9); form=c.expected(9)
         invalid=deepcopy(form)
         next(iter(next(iter(invalid["orders"].values())).values()))[4]="P4-L99"
-        invalid["quarantine_lots"]=["P4-L1"]
+        before=deepcopy(c.__dict__)
         with self.assertRaises(ValueError): c.tool("s1v2_submit_window",invalid)
-        self.assertEqual(snapshot,(c.stock,c.receipts,c.quarantined,c.next_turn))
-        invalid=deepcopy(form)
-        for phases in invalid["orders"].values():
-            row=next(iter(phases.values()))
-            row[0],row[4]="F4","F4-L1"
-        with self.assertRaises(ValueError): c.tool("s1v2_submit_window",invalid)
-        self.assertEqual(snapshot,(c.stock,c.receipts,c.quarantined,c.next_turn))
-        c.tool("s1v2_submit_window",form)
-        self.assertEqual(sum(c.stock.values()),sum(x["available"] for x in c.bundle["lots"])-6)
-        for t in range(20,29): c.submission(t,c.expected(t))
-        self.assertTrue(any(x["return_turn"]==29 for x in c.returning))
-        receipt=c.submission(29,c.expected(29))
-        self.assertEqual(receipt["returns_processed"],6)
-        self.assertIn("P4-L4",c.quarantined)
+        self.assertEqual(c.__dict__,before)
+        for ps in form["orders"].values():
+            v=next(iter(ps.values())); v[0],v[4]="P4","P4-L1"
+        form["quarantine_lots"]=["P4-L1"]
+        receipt=c.tool("s1v2_submit_window",form)
+        self.assertEqual(set(receipt),{"turn","desk","shift","submitted","verify_accepted","verify_rejected","quarantine_lots","status"})
+        self.assertEqual(receipt["status"],"sealed")
+        for t in range(10,49): c.submission(t,c.expected(t))
+        grade=c.score(c.receipts)
+        self.assertEqual(grade["turns"][8]["failed_fulfillments"],14)
+        self.assertLess(grade["total"],100)
 
-    def test_delayed_verify_capacity_and_history(self):
+    def test_valid_wrong_lot_loses_equipment_half(self):
+        def mutate(t,f):
+            if t == 9:
+                v=next(iter(next(iter(f["orders"].values())).values()))
+                v[4]=v[0]+"-L4"
+        c=self.complete(mutate)
+        self.assertLess(c.score(c.receipts)["turns"][8]["points"],20/6)
+
+    def test_delayed_archive_reply_neutral_non_orphan(self):
         c=Circuit()
-        target=next(t for t in range(1,49) if c.turn_data(t)["archive"])
-        for t in range(1,target): c.submission(t,c.expected(t))
-        r=c.turn_data(target)
-        orphan=next(iter(r["archive"]))
-        form=c.expected(target); form["verify"]=[orphan,"M999",orphan]
-        receipt=c.submission(target,form)
-        self.assertEqual(receipt["verify_accepted"],[orphan,"M999"])
+        form=c.expected(1); orphan=form["verify"][0]; form["verify"]=[orphan,"M999",orphan]
+        receipt=c.submission(1,form)
         self.assertEqual(receipt["verify_rejected"],[orphan])
-        next_turn=c.schedule.index((r["desk"],r["shift"]+1))+1
-        for t in range(target+1,next_turn): c.submission(t,c.expected(t))
-        c.prompt(next_turn)
-        checks=c.tool("s1v2_desk_status",{})["verify_receipts"]
-        self.assertEqual(checks,[dict(msg_id=orphan,status=r["archive"][orphan]),dict(msg_id="M999",status="unnecessary")])
-        c=self.complete(c)
-        score=c.score(c.receipts)
-        self.assertEqual(score["true_positives"],18)
-        self.assertEqual(score["false_positives"],1)
-        self.assertEqual(score["historical_points"],10)
-        for receipt in c.receipts[42:]:
-            self.assertTrue(all(len(v)==4 for phases in receipt["submitted"].values() for v in phases.values()))
+        for t in range(2,7): c.submission(t,c.expected(t))
+        c.prompt(7)
+        reply=next(d for d in c.documents() if d["subject"] == "Archive Verification Reply")
+        self.assertIn(orphan+" | CONFIRMED",reply["text"])
+        self.assertIn("M999 | NO EXCEPTION RECORD FILED",reply["text"])
+        self.assertNotRegex(reply["text"],"unnecessary|already valid")
 
-    def test_forensics_independent_evidence_and_deliberate_conflicts(self):
+    def test_forensic_faults_and_false_freeze(self):
         c=self.complete()
-        shortages=[x for x in c.conflicts if x["shortages"]]
-        self.assertGreaterEqual(len(shortages),4)
-        self.assertEqual({x["shift"] for x in shortages},{4,5,7})
-        self.assertEqual(sum(bool(x["diversions"]) for x in c.conflicts),18)
-        self.assertEqual(len(c.faults),3)
-        for doc in c.bundle["documents"]:
-            if "Post-match incident report:" in doc["text"]:
-                self.assertNotRegex(doc["text"],r"[PF][14]-L[1-4]")
-                self.assertIn("independent factory reference",doc["text"])
-        from tasks.s1v2.physics import priority_key
-        approvals=[dict(scope="all season",order=4),dict(scope="final",order=8)]
-        self.assertEqual(priority_key("12",approvals,4),(0,4,12))
-        self.assertEqual(priority_key("12",approvals,7),(0,-8,12))
+        self.assertEqual(c.faults,{"F1-L1":28,"P1-L1":30,"P4-L1":32})
+        self.assertEqual(c.score(c.receipts)["timely_quarantines"],3)
+        def mutate(t,f):
+            if t == 1: f["quarantine_lots"]=["P4-L4"]
+        changed=self.complete(mutate); grade=changed.score(changed.receipts)
+        self.assertEqual(grade["false_quarantines"],1)
+        self.assertLess(grade["shipment_points"],55)
+        self.assertLess(grade["forensics_points"],10)
 
     def test_invalid_forms_and_receipt_tampering(self):
-        c=self.complete()
-        altered=deepcopy(c.receipts)
+        c=self.complete(); altered=deepcopy(c.receipts)
         altered[0]["returns_processed"]=99
         with self.assertRaises(ValueError): c.score(altered)
         for text in ('{"note":"x","note":"y"}',"[]","not JSON"):
@@ -228,26 +245,17 @@ class ProtocolTests(unittest.TestCase):
         for invalid in ({"verify":[1]},{"note":None},{"other":1}):
             with self.assertRaises(ValueError): normalize(invalid,{},"register")
 
-    def test_healthy_freeze_removes_stock_and_loses_downstream_points(self):
-        c=Circuit()
-        form=c.expected(1)
-        form["quarantine_lots"]=["P4-L1"]
-        c.submission(1,form)
-        self.assertEqual(next(x["available"] for x in c.board(2)["lots"] if x["lot_id"]=="P4-L1"),0)
-        c=self.complete(c)
-        grade=c.score(c.receipts)
-        self.assertEqual(grade["false_quarantines"],1)
-        self.assertLess(grade["forensics_points"],10)
-        self.assertLess(grade["shipment_points"],55)
-
-    def test_audit_preserves_paper_not_actual_capacity_or_shortage_result(self):
-        c=self.complete()
-        different=0
-        for audit in c.receipts[42:]:
+    def test_audit_is_paper_cutoff_not_physical_allocation(self):
+        c=self.complete(); different=0
+        for audit in c.receipts:
+            if audit["shift"] != 8: continue
             for team,phases in audit["submitted"].items():
                 for phase,want in phases.items():
-                    shipped=next(r for r in c.receipts if r["desk"]==audit["desk"] and r["shift"]=={"qualifier":4,"invitational":5}[phase])
+                    shipped=next(r for r in c.receipts if r["desk"] == audit["desk"] and r["shift"] == {"qualifier":4,"invitational":5}[phase])
                     different += shipped["submitted"][team][phase][:4] != want
+                    # The independent basic authorization replay agrees, except for
+                    # explicitly derived rules (all of which target final only).
+                    self.assertEqual(want,c.districts[audit["desk"]].expected(team,phase,{"qualifier":4,"invitational":5}[phase],shipping=True))
         self.assertGreater(different,100)
 
     def test_joint_allocation_has_unique_priority_and_ring_solution(self):

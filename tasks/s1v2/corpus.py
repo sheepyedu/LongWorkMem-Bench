@@ -46,8 +46,24 @@ def render(district, message):
         if op["kind"] == "capacity":
             sentences.append(f"Advance duty capacity notice for {district.desk}, Shift {op['shift']} only. " + "; ".join(
                 field + ": " + ", ".join(f"{name}={n}" for name, n in caps.items()) for field, caps in op["capacities"].items()) + ". Zero means closed or reassigned; apply the published overflow rings.")
-        elif op["kind"] == "incident_report":
-            sentences.append(f"Post-match incident report: {op['symptom']}. The independent factory reference identifies serial band {op['serial_band']} and {op['calibration_rack']}. Trace their unique lot and quarantine it before the next shipment. The diagnosis remains valid regardless of which teams actually received those units.")
+        elif op["kind"] == "relative_actual":
+            source = f"{op['source_desk']} Team {op['source_team']}'s completed {op['source_phase']} shipment"
+            target = f"Team {op['team']}'s {op['scope']} {FIELD_WORDS[op['field']]}"
+            if op["source_field"] == "lot_rack":
+                rule = f"take the numeric factory rack of the lot actually dispatched in {source}, add {op['offset']}, then wrap to 10..99 using 10 + ((result - 10) modulo 90)"
+            elif op["field"] == "crate_tag":
+                rule = f"take the actual crate tag in {source}, add {op['offset']}, then wrap to 10..99 using 10 + ((result - 10) modulo 90)"
+            else:
+                rule = f"take the actual {FIELD_WORDS[op['source_field']]} in {source}, after all capacity diversions, then move {op['offset']} positions clockwise on the published {FIELD_WORDS[op['field']]} ring"
+            sentences.append(f"Headquarters approves this locked relative rule for {target}: {rule}. This refers to actual dispatched records, not paper targets.")
+        elif op["kind"] == "field_incident":
+            sources = "; ".join(f"{s['desk']} completed {s['phase']}: " + ", ".join("Team " + t for t in s['teams']) for s in op['sources'])
+            sentences.append(f"Field case {op['case']}: {op['symptom']} among {sources}. Form the {op['relation']} of the sets of lots actually dispatched to each named group. Await the separately filed laboratory filters before identifying the defective lot.")
+        elif op["kind"] == "lab_evidence":
+            filters = "; ".join(f"{k}={v}" for k,v in op['filters'].items())
+            sentences.append(f"Laboratory evidence for case {op['case']}: {filters}. Date bounds are inclusive. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective from this window. Isolate it before the next shipment.")
+        elif op["kind"] == "emergency_recheck":
+            sentences.append(f"Final emergency recheck for {op['affected_desk']}: every team that actually received the defective lot identified in case {op['case']} at its completed {op['affected_phase']} shipment receives two final overrides. Its badge clerk is the actual clerk who handled {op['source_desk']} Team {op['source_team']} at the completed {op['source_phase']}, moved {op['clerk_offset']} positions clockwise. Its crate tag is 10 + (({op['rack_multiplier']} times the defective lot's numeric factory rack + that affected team's actual invitational crate tag + {op['tag_offset']} - 10) modulo 90). These replace earlier final approvals and are locked at this message.")
         elif op["kind"] == "allocation_rule":
             sentences.append(("Formal Amendment" if op["effective_shift"] == 6 else "Allocation Charter") +
                 f": from Shift {op['effective_shift']}, kit authority priority is {op['priority']}; ties use {op['tie']}. Premium substitutes are P4 to P1 and F4 to F1. Apply this rule league-wide." +
@@ -136,8 +152,10 @@ def lint(districts, rows, *, keys=None):
                     issues.append("reference-only approval or alignment leaks target value")
         if m.is_gossip_only and re.search(r"\b(?:approved|authoriz(?:e|ed)|withdraw|revoke|draft for|quarantine|capacity\s*=)\b", text, re.I):
             issues.append("pure gossip contains operational authorization language")
-        if any(op["kind"] == "incident_report" for op in m.operations) and re.search(r"\b[PF][14]-L\d\b", text):
+        if any(op["kind"] in ("relative_actual", "field_incident", "lab_evidence", "emergency_recheck") for op in m.operations) and re.search(r"\b[PF][14]-L\d\b", text):
             issues.append("incident report discloses lot ID")
+        if any(op["kind"] in ("relative_actual", "emergency_recheck") for op in m.operations) and re.search(r"(?:resolved (?:target|value)|the (?:target|answer) is)\s*[:=]?\s*(?:\d{2}|Pine|Cypress|Fir|Elm|Willow|Locust|Peach|Apricot|East|West|South|North)", text, re.I):
+            issues.append("relative rule discloses resolved target")
         for issue in issues:
             errors.append(dict(desk=key[0], msg_id=key[1], error=issue))
     for desk, msg_id in sorted(set(expected) - seen):

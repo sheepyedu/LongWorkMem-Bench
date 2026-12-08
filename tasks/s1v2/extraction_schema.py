@@ -3,19 +3,24 @@ import argparse
 import json
 from pathlib import Path
 KINDS = {"draft","approve_paired","approve_ref_only","approve_orphan","withdraw","sync_from_team",
-         "capacity","allocation_rule","incident_report","calibration_notice"}
+         "capacity","allocation_rule","calibration_notice","relative_actual","field_incident","lab_evidence","emergency_recheck"}
 TEAM_KINDS = {"draft","approve_paired","approve_ref_only","approve_orphan","withdraw","sync_from_team"}
 SCHEMA = {"type":"object","required":["messages"],"message_required":["desk","msg_id","operations","reviewer_ambiguous_flag"],
           "operation_kinds":sorted(KINDS),
           "team_operation_required":["kind","status","team","scope","field","value"],
           "notice_fields":{
+              "relative_actual":["kind","team","scope","field","source_desk","source_team","source_phase","source_field","basis","offset"],
+              "field_incident":["kind","case","sources","relation","symptom","basis"],
+              "lab_evidence":["kind","case","filters"],
+              "emergency_recheck":["kind","case","affected_desk","affected_phase","source_desk","source_team","source_phase","scope","clerk_offset","rack_multiplier","tag_offset","basis"],
               "capacity":["kind","shift","capacities"],
               "allocation_rule":["kind","effective_shift","priority","tie","substitutes"],
-              "incident_report":["kind","serial_band","calibration_rack","symptom","deadline"],
               "calibration_notice":["kind","record","scope","instruction"]}}
 SCHEMA["notice_canonical_vocabulary"] = {
-    "allocation_rule":{"priority":["season,phase,baseline","phase,season,baseline"],"tie":["oldest,team","newest,team"]},
-    "incident_report":{"deadline":["before next shipment"],"symptom":["regulator drift above the published tolerance"]},
+    "allocation_rule":{"priority":["season,phase,baseline","season,baseline,phase"],"tie":["oldest,team","newest,team"]},
+    "relative_actual":{"basis":["actual_dispatched"]},
+    "field_incident":{"basis":["actual_dispatched"],"relation":["union","intersection"]},
+    "emergency_recheck":{"basis":["actual_dispatched"]},
     "calibration_notice":{"scope":["league"],"instruction":["Retain factory serial and calibration records for incident tracing"]}}
 def validate(value):
     if not isinstance(value,dict) or not isinstance(value.get("messages"),list):
@@ -53,6 +58,21 @@ def validate(value):
                 for values in caps.values():
                     if not isinstance(values,dict) or any(type(n) is not int or n<0 for n in values.values()):
                         raise ValueError("Capacities must be nonnegative integers")
+            if op["kind"] == "relative_actual":
+                if type(op["offset"]) is not int or op["field"] not in ("crate_tag","badge_clerk","handoff_desk") or op["source_field"] not in (op["field"],"lot_rack"):
+                    raise ValueError("Invalid relative rule")
+            if op["kind"] == "emergency_recheck" and any(type(op[k]) is not int for k in ("clerk_offset","rack_multiplier","tag_offset")):
+                raise ValueError("Invalid emergency arithmetic")
+            if op["kind"] == "field_incident":
+                if not isinstance(op["sources"],list) or not op["sources"]:
+                    raise ValueError("Missing field sources")
+                for source in op["sources"]:
+                    if not isinstance(source,dict) or set(source) != {"desk","phase","teams"} or not isinstance(source["teams"],list) or not source["teams"] or len(set(source["teams"])) != len(source["teams"]):
+                        raise ValueError("Invalid field source")
+            if op["kind"] == "lab_evidence":
+                allowed={"seal_color","calibration_rack","serial_band","factory_date_min","factory_date_max"}
+                if not isinstance(op["filters"],dict) or not op["filters"] or set(op["filters"])-allowed or any(not isinstance(v,str) for v in op["filters"].values()):
+                    raise ValueError("Invalid orthogonal factory filters")
             if op["kind"] in TEAM_KINDS:
                 if op["status"] not in ("draft","approved","withdrawn") or op["scope"] not in ("all season","qualifier","invitational","final") or op["field"] not in ("kit","crate_tag","badge_clerk","handoff_desk"):
                     raise ValueError("Invalid team operation domain")

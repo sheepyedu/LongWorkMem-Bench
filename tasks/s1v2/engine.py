@@ -1,4 +1,4 @@
-"""Restricted stdio environment; host opens windows, participants call six tools."""
+"""Restricted stdio environment; host opens windows, participants call four tools."""
 from contextlib import contextmanager
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ import sys
 
 from tasks.protocol import S1V2_INTERFACE, S1V2_MATERIAL
 
-IMAGE = "longworkmem-s1v2:en-v2"
+IMAGE = "longworkmem-s1v2:en-v3"
 
 
 def exchange(process, *values):
@@ -58,6 +58,11 @@ def serve():
             op, *args = request
             if op == "ready" and not args:
                 value = dict(interface=S1V2_INTERFACE, material=S1V2_MATERIAL)
+            elif op == "configure" and len(args) == 1 and runtime.next_turn == 1 and runtime.opened is None:
+                from .schema import note_limits
+                runtime.limits = note_limits(args[0])
+                runtime.note_budget = args[0]
+                value = dict(note_budget=args[0], limits=runtime.limits)
             elif op == "prompt" and len(args) == 1:
                 value = runtime.prompt(*args)
             elif op == "tool" and len(args) == 2:

@@ -1,68 +1,96 @@
-"""Public operating charter, version 2.0."""
-BASE_RULES = """You operate a league warehouse through six s1v2 tools, in one continuous 48-window session.
-Six districts interleave eight shifts. Team and M numbers are district-local; doc_id is globally unique.
-Pull desk_status, warehouse_board and inbox_list/read every window. Read league-wide documents too.
-Only unlocked documents are accessible. inbox_list contains metadata, never body text. Persist your
-own ledger and historical snapshots using notes; notes are never injected automatically into prompts.
-The model may undergo native context compaction: maintain and reread notes when needed.
+"""Public operating charter, material 3.0."""
+BASE_RULES = """You operate a league warehouse through exactly four tools: s1v2_inbox_list,
+s1v2_inbox_read, s1v2_notes and s1v2_submit_window. Six districts share 48 windows.
+Team and M identifiers are district-local. doc_id is globally unique. Inbox metadata and
+bodies exist only during the window in which they arrive; sealing permanently archives them.
+Read at most ten documents per call. Notes support list/read/write/delete; write replaces a key.
+The configured max_keys, max_key_chars and max_total_chars are reported by notes list.
+All limits count Python text characters (total is the sum of value lengths), not bytes.
+A failed write leaves every key unchanged. There is no append operation.
 
-CONFIGURATION: [kit, crate_tag, badge_clerk, handoff_desk]. Kits P1/P4/F1/F4; tags strings 10..99;
+The opening notice names the exact teams, phases and required section. Any window may require
+registration, physical orders, or paper historical authorization at a specified already-completed
+shift cutoff. The first window's reference ledger publishes the sixteen lot names, initial quantities,
+factory characteristics, standard district capacities and full master schedule. Each district's
+Shift 1 includes its dated opening roster. Paper baseline slips arrive during its first two shifts.
+
+CONFIGURATION: [kit, crate_tag, badge_clerk, handoff_desk]. Kits P1/P4/F1/F4; tag strings 10..99;
 clerks Pine/Cypress/Fir/Elm/Willow/Locust/Peach/Apricot; desks East/West/South/North.
-Phone/radio may speak kit aliases. Submit canonical spellings. Shipping adds a fifth string lot_id.
-Opening Roster dates differ. A warehouse slip dated AFTER the local Opening Roster replaces the
-whole shipping baseline; earlier slips are obsolete. Approved changes override the selected baseline.
-Registration (shifts 1,2,3,6) uses opening roster plus approvals, never slips.
-Drafts have no effect. Approvals of earlier-shift drafts take effect immediately. Reference-only
-approval names a unique earlier draft without its value. An approval with no earlier-shift draft
-is suspended: verify its M ID on arrival. First TWO requests per window are accepted, duplicates
-consume slots; later entries are rejected. Next shift of the SAME district returns confirmed or void.
-Confirmed approvals apply from that next shift with their ORIGINAL message precedence. The objective
-ledger applies that outcome even if no check was requested. Non-orphan requests are false positives.
-All-season approvals apply to all phases; phase approvals only to that phase. Last applicable
-unwithdrawn approval wins per field. Semantic withdrawal removes the unique live approval matching
-team/scope/field; fall back to remaining approvals or baseline. Relative alignment locks the source
-team's specified phase, using its opening roster and effective approvals at that message. Future
-source changes do not propagate. Orphan outcomes are supplied only in requested next-shift receipts.
+Phone/radio may use Papa/Foxtrot and one/four. Submit canonical strings. Physical orders add lot_id.
+A slip dated strictly AFTER the district opening roster replaces the entire shipping and paper
+audit baseline; earlier or equal dates are obsolete. Registration always starts from the roster.
+Effective approvals override the selected baseline. Drafts alone have no effect. An approval of a
+unique earlier-shift draft takes effect immediately; reference-only approval retains that draft's
+value. An approval with no earlier-shift draft is suspended. Submit its M ID for archive verification
+on arrival: only the first two entries per window are accepted, including duplicate entries. The
+same district's next shift receives CONFIRMED or VOID; non-exceptions receive NO EXCEPTION RECORD FILED.
+CONFIRMED takes effect at that next shift, retaining its original message precedence. The objective
+ledger uses the archival outcome even if no verification was requested. Non-orphan checks lose points.
 
-SHIPPING: Shift 4 qualifier, Shift 5 invitational, Shift 7 final. A shared finite physical stock
-serves all districts. A legal dispatch consumes one unit of its lot. Qualifier and invitational
-units return at the END of dispatch turn +10, after inspection. Final shipments do not return.
-Quarantined units, including later returns, are permanently unavailable. No overselling is legal.
-Choose the first available clean lot in lexicographic lot_id order for the allocated kit.
-Before allocation, freeze any lot uniquely identified by published incident evidence. Reports name
-serial ranges and calibration racks, not lot IDs; join the independent factory ledger on the board.
-Any known defective lot used after its report makes that order's equipment half fail, even if not frozen.
+All-season changes apply to every phase. Within each field the last applicable unwithdrawn approval
+wins. Withdrawal revokes the unique live approval with the named team/scope/field; earlier approvals
+or the baseline then apply. A paper sync locks the source team's named phase using its opening roster
+and effective approvals AT that message, never a slip. Later changes do not propagate.
+A relative actual-dispatched instruction instead locks its stated formula from a completed physical
+shipment, including capacity diversions, lot selection and substitutions. References are strictly to
+earlier windows. Clockwise offsets use the rings below. Integer tag arithmetic wraps by
+10 + ((result - 10) modulo 90). A numeric rack is the integer after Rack-.
+Emergency rechecks select affected teams by their actual lot receipt, not their paper authorization.
 
-ALLOCATION CHARTER: allocate the entire local window together. For the shipping phase, classify each
-team by its most senior active KIT authorization: all-season, phase-specific, or baseline. Drafts and
-withdrawn/void approvals confer no rank. Within the best class use the earliest original approval,
-then numeric team number. Baseline teams use team number. This is the initial charter. Formal
-league-wide inbox notices may amend priority, tie ordering or substitutions from a later effective
-shift; apply the latest unlocked notice whose effective shift has arrived. Premium shortage requires
-P4 -> P1 and F4 -> F1; no other substitutions. Use the first available clean lot of the chosen kit.
-Capacity uses the same team priority. Try the paper target first; when full/closed, continue forward
-around North -> East -> South -> West -> North for desks, and Pine -> Cypress -> Fir -> Elm -> Willow
--> Locust -> Peach -> Apricot -> Pine for clerks. Take the first available slot. Do not change crate tags.
-The board gives standard capacities. Dated advance duty notices specify closures or reassignments
-for their stated district and effective shift; those slots have capacity zero in that shift only.
-Opening rosters and their issue dates appear on the board only during each district's Shift 1.
+PHYSICAL LEDGER: each successful order consumes one unit. Qualifier and invitational units return
+at the END of dispatch window +10 and are available only at the next opening; final orders do not
+return. Quarantine is permanent, including future returns. First apply this window's quarantine,
+then fulfill teams in numeric team order. A zero-stock, quarantined or exposed-defective lot fails
+fulfillment, never consumes negative stock, and creates no return. Using an exposed defect also
+counts as unsafe. Legal syntax always seals, even if the actual stock cannot fulfill it.
+The public receipt reveals no stock, returns or fulfillment outcomes. Format errors alone allow
+same-window retry: teams/phases must exactly match the request, four values must be in domain,
+shipping lot must be one of the sixteen known IDs with the submitted kit prefix, quarantine IDs
+must be known and unique. Only orders/register/verify/quarantine_lots/note are accepted.
 
-HISTORY: Shift 8 requests PAPER AUTHORIZED configurations as of qualifier Shift 4 and invitational
-Shift 5 closing time. Use the dated shipping baseline plus that closing ledger, without emergency
-kit substitutions, lot IDs or capacity diversions. Shift 6 changes never rewrite these snapshots.
+ALLOCATION: classify a team using its highest-ranking active KIT authority, even when a more recent
+lower-ranking phase authority sets its current kit value. Classes are all season, phase, baseline.
+All-season always stays first. Initially ties use the oldest original applicable approval, then
+numeric team number. Formal notices may change tie order from a specified local shift; use only
+already-published amendments. Within the best class, newest means the latest original approval.
+Baseline ties use team number. Void, unconfirmed, withdrawn and draft records confer no priority.
+Allocate the whole window in this priority order. Fulfillment later uses numeric team order.
+Choose the lexicographically first clean available lot of the allocated kit. Premium shortages or
+reservation truncation require P4 -> P1 or F4 -> F1; there are no other substitutions.
 
-SEAL: submit_window accepts register or orders maps for exactly the requested teams and phases.
-Use phase objects, or a flat array when only one phase is requested. Optional verify, quarantine_lots,
-note. Invalid forms or unavailable lots return errors WITHOUT any mutation or advancement; correct
-and retry within the same window. A valid form seals it once; repeated calls in that model turn say
-already sealed. The host opens the next window after the model turn ends. Business receipts have no scores.
-Only explicit operational directives and authorized notices govern ledger state.
+SIX-WINDOW LOOKAHEAD: for each premium kit first satisfy this window's own all-season-class demand.
+Let R be clean stock left. For each future external-district shipping window w from t+1 to min(48,t+6),
+count teams with an already-effective all-season KIT authority whose CURRENT paper target for that
+future phase equals this kit. Ignore approvals not yet unlocked or orphan confirmations not yet
+received. Count the same team again if it has two shipments in this horizon. Use known paper
+overrides and dated baselines, not hypothetical future notices. Let req(w) be that count and ret(v)
+the clean, non-quarantined units already in transit due at the end of window v.
+Local phase/baseline teams may consume at most
+max(0, min over u=t..min(48,t+6) of [R + sum(v=t..u-1) ret(v) - sum(w=t+1..u) req(w)]).
+This is a quantity reservation, not a named-lot hold. The current shipment returns at t+10, outside
+the horizon. Allocate the free quantity in local priority order and downgrade the remaining demand.
 
-SCORING: shipments 55 (qualifier 20, invitational 15, final 20; equal districts): half for kit and
-legal safe lot, half for correct tag and capacity-compliant clerk/desk. Registration 15; historical
-paper audit 10; verify 10*max(0,(TP-FP)/orphan_count). Forensics 10*max(0,(timely correct quarantines
-- healthy quarantines - unsafe dispatches)/3). Exposure deadlines are before the next shipment.
-Shipment targets use the canonical clean inventory trajectory; unnecessary premium use or freezing
-healthy stock causes later fulfillment losses even when the remaining stock is allocated optimally.
-All grading is host-side offline replay. Never infer correctness from a business receipt.
+CAPACITY: use the same team priority for both desk and clerk slots. Try the paper destination,
+then the first open slot clockwise: North -> East -> South -> West -> North; and Pine -> Cypress
+-> Fir -> Elm -> Willow -> Locust -> Peach -> Apricot -> Pine. Standard large-district slots are
+5 per desk and 3 per clerk for 14 teams; small districts have 2 per desk and 2 per clerk for 6 teams.
+Formal local capacity notices replace the specified shift's capacities only. Zero is closed.
+Staff complaints and unchanged-duty conversations never alter capacity. Allocation preserves crate tags.
+
+FORENSICS: a field case names groups of completed actual recipients. For each group collect its
+actual lot set, then use the stated union or intersection across groups. The later laboratory
+bulletin intersects these candidates with independent opening factory attributes (inclusive dates).
+Exactly one remaining lot is exposed defective from the laboratory bulletin's window. Isolate it
+before the next shipping window. Field evidence alone does not expose a defect. Normal cosmetic
+samples and old practice anecdotes neither freeze nor clear lots. Emergency formulas use the
+uniquely identified lot's factory attributes and the named actual records.
+
+HISTORY AND SCORE: paper audits use authorization effective at the requested completed cutoff,
+with dated slips, without physical substitutions, stock, capacity diversion or later approvals.
+Shipping equipment half-credit requires actual clean fulfillment AND both kit and unique canonical
+lot equal the standard clean trajectory; logistics half-credit requires tag, clerk and desk all match.
+Shipment windows total 55 points, registration 15, historical audits 10, selective verification 10,
+and timely forensic isolation 10. Unnecessary verification, late or false isolation and unsafe
+dispatch lose points. The standard trajectory uses the complete objective authorization ledger.
+Personal rumors with no filed proposal create no draft; prior-season practice is not current business.
 """

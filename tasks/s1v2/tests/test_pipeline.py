@@ -28,7 +28,7 @@ class PipelineTests(unittest.TestCase):
         for part,path in zip(pipeline.PARTS,paths):
             self.assertTrue(pipeline.lint_shard(part,path)["ok"])
             rows=json.loads(path.read_text())["messages"]
-            self.assertIn(len(rows),(60,61))
+            self.assertEqual(len(rows),78)
             keys += [(r["desk"],r["msg_id"]) for r in rows]
             for row in rows:
                 if row["is_gossip_only"]:
@@ -48,11 +48,13 @@ class PipelineTests(unittest.TestCase):
                         self.assertNotIn(k,forbidden); walk(x)
             elif isinstance(v,list):
                 for x in v: walk(x)
-        for name,n in (("ab",122),("cd",121)):
+        for name,n in ((f"d{i:02}",52) for i in range(1,7)):
             packet=json.loads((blind/f"blind_{name}.json").read_text())
             walk(packet)
             self.assertEqual(len(packet["target_messages"]),n)
-            self.assertEqual(packet["public_context"],[])
+            self.assertTrue(packet["public_context"])
+            self.assertEqual({r["desk"] for r in packet["target_messages"]},{packet["district"]})
+            self.assertTrue(any(r["doc_id"] == "League/Opening" for r in packet["public_context"]))
         schema=(blind/"validate_extraction_schema.py").read_text()
         self.assertNotIn("tasks.",schema)
         self.assertNotIn("M01",schema)
@@ -75,12 +77,46 @@ class PipelineTests(unittest.TestCase):
             else: next(op for r in value["messages"] for op in r["operations"] if op["kind"]=="draft")["value"]="wrong"
             corpus.write(path,value)
             self.assertFalse(pipeline.diff_blind_audit(self.root/"meta_ground_truth.json",path)["ok"])
-        keys={tuple(k) for p in pipeline.PARTS[:2] for k in self.meta["parts"][p]}
+        keys={(r["desk"],r["msg_id"]) for r in self.meta["messages"] if r["desk"] == "District 01"}
         corpus.write(path,self.extraction(keys))
-        self.assertTrue(pipeline.diff_blind_audit(self.root/"meta_ground_truth.json",[path,path])["ok"])
+        self.assertTrue(pipeline.diff_blind_audit(self.root/"meta_ground_truth.json",path)["ok"])
+        self.assertFalse(pipeline.diff_blind_audit(self.root/"meta_ground_truth.json",[path,path])["ok"])
         missing=self.extraction(keys); missing["messages"].pop()
         corpus.write(path,missing)
         self.assertFalse(pipeline.diff_blind_audit(self.root/"meta_ground_truth.json",path)["ok"])
+
+    def test_six_district_extractions_require_full_unique_coverage(self):
+        paths=[]
+        for i in range(1,7):
+            name=f"District {i:02}"
+            keys={(r["desk"],r["msg_id"]) for r in self.meta["messages"] if r["desk"] == name}
+            path=self.root/f"extracted_d{i:02}.json"
+            corpus.write(path,self.extraction(keys)); paths.append(path)
+        report=pipeline.diff_blind_audit(self.root/"meta_ground_truth.json",paths)
+        self.assertTrue(report["ok"]); self.assertEqual(len(report["passed"]),312)
+        self.assertFalse(pipeline.diff_blind_audit(self.root/"meta_ground_truth.json",paths[:-1])["ok"])
+        self.assertFalse(pipeline.diff_blind_audit(self.root/"meta_ground_truth.json",paths+[paths[0]])["ok"])
+
+    def test_multihop_extracts_literal_parameters_not_simulated_answers(self):
+        value=self.extraction()
+        count=0
+        for row in value["messages"]:
+            for op in row["operations"]:
+                if op["kind"] in ("relative_actual","field_incident","lab_evidence","emergency_recheck"):
+                    self.assertNotIn("value",op); self.assertNotIn("lot_id",op); count+=1
+        self.assertEqual(count,31)
+        validate(value)
+        op=next(op for row in value["messages"] for op in row["operations"] if op["kind"] == "relative_actual")
+        op["value"]="Fir"
+        with self.assertRaises(ValueError): validate(value)
+
+    def test_peak_state_export(self):
+        out=self.root/"peak.json"
+        result=pipeline.export_peak_state(out)
+        self.assertTrue(26 <= result["turn"] <= 34)
+        snapshot=json.loads(out.read_text())
+        self.assertEqual(len([k for k in snapshot["snapshot"] if k.startswith("District")]),6)
+        self.assertTrue(all(text.isprintable() for text in snapshot["readable_notes"].values()))
 
     def test_lint_channel_leaks_and_gossip_commands(self):
         ds,_=generate()
