@@ -1,9 +1,14 @@
 """3.1 causal, scoring, execution-fence and host-forfeit regression probes."""
 from copy import deepcopy
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
+import os
 from pathlib import Path
+import shutil
 from tempfile import TemporaryDirectory
+from threading import Thread, Timer
+import time
 import unittest
 from unittest.mock import Mock, patch
 
@@ -144,6 +149,157 @@ class FenceTests(unittest.TestCase):
                         self.assertNotIn("code_mode_host",argv)
                     self.assertNotIn("js_repl",argv)
                     self.assertNotIn("code_mode_interrupt",argv)
+                    self.assertFalse(any("model_catalog_json=" in arg for arg in argv))
+                    self.assertFalse(any("tools.experimental_request_user_input" in arg for arg in argv))
+
+    def test_direct_catalog_preserves_cached_card_and_isolates_source(self):
+        card = dict(slug="gpt-6.1-terra", tool_mode="code_mode_only", node_repl_disabled=False,
+            supports_search_tool=True, base_instructions="Original model instructions.", context_window=500000)
+        for cache in (None, {"models":[]}, {"models":[{"slug":"another-model"}, card]}):
+            with self.subTest(cache=cache), TemporaryDirectory() as tmp:
+                root = Path(tmp); source = root / "source"; source.mkdir()
+                (root / "trace").mkdir()
+                cache_path = source / "models_cache.json"
+                if cache is not None:
+                    cache_path.write_text(json.dumps(cache))
+                proc = Mock(); proc.stdin = io.StringIO(); proc.stdout = io.StringIO()
+                with patch.dict(os.environ, {"CODEX_HOME":str(source)}), \
+                     patch("tasks.codex_client.subprocess.Popen", return_value=proc) as popen, \
+                     patch.object(Client, "rpc", return_value={}):
+                    with Client(root, model="gpt-6.1-terra", strict_direct_tools=True):
+                        argv = popen.call_args.args[0]
+                        setting, = [arg for arg in argv if arg.startswith("model_catalog_json=")]
+                        catalog_path = Path(json.loads(setting.split("=",1)[1]))
+                        self.assertEqual(catalog_path.parent, Path(popen.call_args.kwargs["env"]["CODEX_HOME"]))
+                        patched, = json.loads(catalog_path.read_text())["models"]
+                        self.assertEqual(patched["slug"], "gpt-6.1-terra")
+                        self.assertEqual(patched["tool_mode"], "direct")
+                        self.assertTrue(patched["node_repl_disabled"])
+                        self.assertFalse(patched["supports_search_tool"])
+                        if cache and card in cache["models"]:
+                            self.assertEqual(patched["base_instructions"], card["base_instructions"])
+                            self.assertEqual(patched["context_window"], card["context_window"])
+                        else:
+                            self.assertIsNone(patched["base_instructions"])
+                            self.assertEqual(patched["model_messages"]["instructions_template"], "")
+                        self.assertNotIn("Use the four published court tools.", catalog_path.read_text())
+                    self.assertFalse(catalog_path.exists())
+                if cache is not None:
+                    self.assertEqual(json.loads(cache_path.read_text()), cache)
+                else:
+                    self.assertFalse(cache_path.exists())
+
+
+@unittest.skipUnless(shutil.which("codex"), "Codex executable unavailable")
+class NativeWireTests(unittest.TestCase):
+    def test_strict_direct_tools_round_trip(self):
+        # Reproduce the cached Terra capabilities without depending on operator
+        # login, local model-cache contents, or live provider model discovery.
+        card = dict(slug="gpt-6.1-terra", display_name="Terra fixture", description="",
+            default_reasoning_level="medium", supported_reasoning_levels=[],
+            shell_type="unified_exec", visibility="list", supported_in_api=True, priority=0,
+            base_instructions="Local protocol fixture.", support_verbosity=False,
+            truncation_policy=dict(mode="tokens", limit=10000), input_modalities=["text"],
+            tool_mode="code_mode_only", node_repl_disabled=False, supports_search_tool=True,
+            use_responses_lite=True, apply_patch_tool_type="freeform", multi_agent_version="v2",
+            experimental_supported_tools=["request_user_input_async", "clock"])
+        with TemporaryDirectory() as source, patch.dict(os.environ, {"CODEX_HOME":source}):
+            (Path(source) / "models_cache.json").write_text(json.dumps({"models":[card]}))
+            self.check_round_trip()
+
+    def test_strict_direct_tools_without_cached_model(self):
+        with TemporaryDirectory() as source, patch.dict(os.environ, {"CODEX_HOME":source}):
+            self.check_round_trip()
+            (Path(source) / "models_cache.json").write_text(json.dumps({"models":[{"slug":"another-model"}]}))
+            self.check_round_trip()
+
+    def check_round_trip(self):
+        """Inspect real app-server wire traffic, without a provider or login."""
+        requests = []
+
+        class Provider(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_POST(self):
+                request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                requests.append((self.path, request))
+                if len(requests) == 1:
+                    item = dict(type="function_call", id="fc_inbox", call_id="call_inbox",
+                        namespace="functions", name="s1v2_inbox_list", arguments="{}", status="completed")
+                else:
+                    item = dict(type="message", id="msg_done", role="assistant", status="completed",
+                        content=[dict(type="output_text", text="Inbox received.", annotations=[])])
+                response = dict(id=f"resp_{len(requests)}", object="response", status="completed",
+                    model="gpt-6.1-terra", output=[item],
+                    usage=dict(input_tokens=10, output_tokens=3, total_tokens=13))
+                events = [
+                    ("response.created", dict(response={**response, "status":"in_progress", "output":[]})),
+                    ("response.output_item.added", dict(output_index=0, item=item)),
+                    ("response.output_item.done", dict(output_index=0, item=item)),
+                    ("response.completed", dict(response=response)),
+                ]
+                body = "".join("event: " + kind + "\ndata: " + json.dumps(
+                    dict(type=kind, sequence_number=i, **fields)) + "\n\n"
+                    for i, (kind, fields) in enumerate(events)).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        with ThreadingHTTPServer(("127.0.0.1", 0), Provider) as server:
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                with TemporaryDirectory() as tmp, patch.dict(os.environ, {
+                    "OPENAI_API_KEY":"offline-fixture", "NO_PROXY":"127.0.0.1", "no_proxy":"127.0.0.1",
+                }):
+                    run = Path(tmp); (run / "trace").mkdir()
+                    tool_result = {"messages":[{"id":"offline-roster", "subject":"Opening roster"}]}
+                    tool = Mock(return_value=tool_result)
+                    try:
+                        with Client(run, model="gpt-6.1-terra", effort="medium",
+                            provider_url=f"http://127.0.0.1:{server.server_port}/v1", single_agent=True,
+                            compact_at=28000, extra_disabled_features=DISABLED_FEATURES, strict_direct_tools=True) as client:
+                            # Bound broken protocol/transport cases as well as slow turns.
+                            watchdog = Timer(30, client.p.kill)
+                            watchdog.start()
+                            try:
+                                client.start(RULES, SPECS, language="en", seat_instructions=SIMULATION_NOTICE)
+                                answer, _ = client.turn(1, "Read the opening inbox.", tool, deadline=time.monotonic()+15)
+                            finally:
+                                watchdog.cancel()
+                                watchdog.join()
+                    except Exception as exc:
+                        exc.add_note((run / "trace/codex.stderr").read_text())
+                        raise
+                    self.assertNotIn("code-mode host is disabled", (run / "trace/codex.stderr").read_text())
+                    self.assertEqual(len(requests), 2)
+                    for path, request in requests:
+                        self.assertEqual(path, "/v1/responses")
+                        self.assertIn("tools", request.keys())
+                        self.assertCountEqual([(t["type"], t.get("name")) for t in request["tools"]],
+                            [("function", name) for name in (
+                                "s1v2_inbox_list", "s1v2_inbox_read", "s1v2_notes", "s1v2_submit_window")])
+                    tool.assert_called_once_with("s1v2_inbox_list", {})
+                    self.assertEqual(answer, "Inbox received.")
+                    outputs = [item for item in requests[1][1]["input"] if item["type"] == "function_call_output"]
+                    self.assertEqual(len(outputs), 1)
+                    self.assertEqual(outputs[0]["call_id"], "call_inbox")
+                    self.assertIn("offline-roster", json.dumps(outputs[0]["output"]))
+                    messages = [json.loads(line)["message"] for line in (run / "trace/turn-1.jsonl").read_text().splitlines()]
+                    calls = [msg for msg in messages if msg.get("method") == "item/tool/call"]
+                    self.assertEqual(len(calls), 1)
+                    self.assertEqual(calls[0]["params"]["tool"], "s1v2_inbox_list")
+                    self.assertFalse(calls[0]["params"]["callId"].startswith("exec-"))
+                    reply = next(msg["result"] for msg in messages
+                        if msg.get("id") == calls[0]["id"] and "result" in msg)
+                    self.assertTrue(reply["success"])
+                    self.assertEqual(json.loads(reply["contentItems"][0]["text"]), tool_result)
+            finally:
+                server.shutdown()
+                worker.join()
 
 
 class NativeFixture:

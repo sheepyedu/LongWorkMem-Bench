@@ -238,6 +238,7 @@ docker build -f tasks/s1v2/Dockerfile -t longworkmem-s1v2:en-v3 .
 /Users/sssn/.local/bin/python3.12 -m tasks.s1v2.eval_runner --replay /private/s1v2-v31-runs/run-01
 /Users/sssn/.local/bin/python3.12 -m tasks.s1v2.baselines all
 S1V2_TEST_DOCKER=1 /Users/sssn/.local/bin/python3.12 -m unittest discover -s tasks/s1v2/tests -v
+/Users/sssn/.local/bin/python3.12 -m unittest tasks.s1v2.tests.test_v31.NativeWireTests -v
 /Users/sssn/.local/bin/python3.12 -m unittest tests.test_s1v2_release -v
 git diff --exit-code -- tasks/s1/ tests/test_public_protocol.py tests/english-materials.json
 ```
@@ -251,8 +252,18 @@ replay uses no subprocess/network and binds raw native requests and replies to
 the business journal before recomputing the grade. Host forfeits bind the native
 terminal status, trace digest and receipt digest; forged reasons are rejected.
 S1v2 opts into supported CLI feature disabling, including `code_mode_host` and
-`unified_exec`, and direct-call enforcement. `exec-` calls and unknown tools never
-reach the runtime and invalidate replay. Shared client/trace extensions default off.
+`unified_exec`, and direct-call enforcement. Its isolated client model catalog
+overrides cached `code_mode_only` routing with `direct`, disables the node REPL,
+search and model-selected native helpers, and uses standard Responses tool lists.
+The original model card's other settings are retained; a missing cached card uses
+a standalone fallback with no task-specific instructions. User-input tools are
+disabled for this unattended seat. `exec-` calls and unknown tools never reach the
+runtime and invalidate replay. Shared client/trace extensions default off.
+`NativeWireTests` starts the installed `codex app-server` against a loopback SSE
+provider with a dummy key (no login or external provider needed). It checks exactly
+four public function tools, a direct inbox call and returned result, and absence of
+the disabled code-mode host error, including missing-cache/model fallbacks. It is
+skipped only when the `codex` executable is unavailable.
 The native compaction threshold defaults to 28,000; actual compaction counts remain
 measured, not assumed. Former 2.0/3.0 results remain historical evidence and must be
 replayed with their own frozen version rather than interpreted as 3.1 validation.

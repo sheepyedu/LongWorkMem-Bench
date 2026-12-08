@@ -69,6 +69,29 @@ class Client:
             }
             env.update(CODEX_HOME=str(home), HOME=str(root))
             argv = [shutil.which("codex") or "codex", "app-server", "--stdio"]
+            if self.strict_direct_tools:
+                cache_path = source / "models_cache.json"
+                cards = json.loads(cache_path.read_text()).get("models", []) if cache_path.is_file() else []
+                card = next((c for c in cards if c.get("slug") == self.model), None)
+                if card is None:
+                    # Standalone fallback: no other task's instructions or catalog.
+                    card = dict(slug=self.model, display_name=self.model, description="",
+                        default_reasoning_level="medium", supported_reasoning_levels=[],
+                        shell_type="shell_command", visibility="list", supported_in_api=True,
+                        priority=0, base_instructions=None,
+                        model_messages=dict(instructions_template=""),
+                        support_verbosity=False, truncation_policy=dict(mode="tokens", limit=10000),
+                        input_modalities=["text"])
+                # Model capabilities can override disabled CLI features. Keep
+                # native helpers out and expose tools in standard Responses JSON.
+                card = {**card, "tool_mode": "direct", "node_repl_disabled": True,
+                        "supports_search_tool": False, "use_responses_lite": False,
+                        "apply_patch_tool_type": None, "experimental_supported_tools": [],
+                        "multi_agent_version": None}
+                catalog_path = home / "direct_model_catalog.json"
+                catalog_path.write_text(json.dumps({"models": [card]}))
+                argv.extend(["-c", f"model_catalog_json={json.dumps(str(catalog_path))}"])
+                argv.extend(["-c", "tools.experimental_request_user_input.enabled=false"])
             if self.extra_disabled_features:
                 listing = subprocess.check_output([argv[0], "features", "list"], env=env, text=True)
                 known = {line.split()[0] for line in listing.splitlines()
