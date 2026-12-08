@@ -159,7 +159,8 @@ def _rebuild(image, source, destination, entry=None):
         stdout=subprocess.DEVNULL,
     )
     try:
-        with Path(source).open("rb") as f:
+        restore_log = dst.with_name(dst.name + ".restore.log")
+        with Path(source).open("rb") as f, restore_log.open("wb") as stderr:
             docker(
                 "exec",
                 "-i",
@@ -169,7 +170,7 @@ def _rebuild(image, source, destination, entry=None):
                 "find /work -mindepth 1 -maxdepth 1 -exec rm -rf {} +; tar xzf - --no-same-owner -C /work",
                 stdin=f,
                 stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE,
+                stderr=stderr,
                 timeout=180,
             )
         script = "build.sh"
