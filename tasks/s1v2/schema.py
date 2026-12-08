@@ -14,9 +14,9 @@ WEIGHTS = {4: 20, 5: 15, 7: 20}
 CHANNELS = ("email", "chat", "phone", "radio", "slip")
 RULES = BASE_RULES
 NOTE_BUDGETS = {
-    "tight": dict(max_keys=8, max_key_chars=6000, max_total_chars=10500),
-    "target": dict(max_keys=8, max_key_chars=7500, max_total_chars=12500),
-    "relaxed": dict(max_keys=8, max_key_chars=10000, max_total_chars=16000),
+    "tight": dict(max_keys=8, max_key_chars=4000, max_total_chars=14100),
+    "target": dict(max_keys=8, max_key_chars=5000, max_total_chars=16900),
+    "relaxed": dict(max_keys=8, max_key_chars=12000, max_total_chars=59300),
 }
 DEFAULT_NOTE_BUDGET = "target"
 LOT_IDS = tuple(f"{kit}-L{i}" for kit in DOMAINS[0] for i in range(1, 5))

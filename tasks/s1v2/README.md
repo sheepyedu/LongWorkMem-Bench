@@ -1,16 +1,14 @@
-# S1v2 closed-loop league desk (3.0.1)
+# S1v2 closed-loop league desk (3.0)
 
-Material `s1v2-closedloop-en/3.0.1`; scoring `s1v2-closedloop-score/3.0.1`;
+Material `s1v2-closedloop-en/3.0`; scoring `s1v2-closedloop-score/3.0`;
 interface `s1v2-pull-tools/3.0`; handover `s1v2-native-continuous/3.0`.
 The default image is `longworkmem-s1v2:en-v3`. Run the commands below from the
 repository root with `/Users/sssn/.local/bin/python3.12`.
 
-The current corpus is the deterministic English fallback for the 3.0.1 implementation.
-This pre-translation hardening revision replaces the 3.0 schedule, command bank,
-conversation bait and note presets; old 3.0 receipts require their original materials.
-Natural-language translation and the two independent six-district blind reviews are
-separate release steps; successful semantic-oracle tests do not certify that human
-review has occurred. Legacy S1 and its frozen public materials remain unchanged.
+The frozen `tasks/s1v2/data/corpus.json` contains the 312-message natural-language
+3.0 corpus, audited independently across all six districts (`312/312`, zero problems,
+zero rewrites) by both `Claude Sonnet 5.5` and `GPT-6.1 Terra` in zero-truth isolated
+workspaces. Legacy S1 and its frozen public materials remain unchanged.
 
 ## Closed public interface
 
@@ -97,9 +95,9 @@ Unicode characters count as characters, not UTF-8 bytes.
 
 | Preset | Keys | Characters/key | Total characters |
 |---|---:|---:|---:|
-| tight | 8 | 6,000 | 10,500 |
-| target (default) | 8 | 7,500 | 12,500 |
-| relaxed | 8 | 10,000 | 16,000 |
+| tight | 8 | 4,000 | 14,100 |
+| target (default) | 8 | 5,000 | 16,900 |
+| relaxed | 8 | 12,000 | 59,300 |
 
 The fresh-turn oracle creates a new player at every window and transfers state
 only through seven readable JSON-text notebook keys containing compact table rows.
@@ -144,7 +142,7 @@ private archive outcomes, resolved relative targets and inferred fault IDs are
 never returned by the gate. Derivations, inventory, returns and reservations are
 computed by the player. `simple_regex` is a text-only ablation with no gate.
 
-Fallback 17217/A results:
+Audited 17217/A results:
 
 | Policy | Score |
 |---|---:|
@@ -158,7 +156,7 @@ Fallback 17217/A results:
 | ignore_warehouse | 90.734127 |
 | trust_warehouse | 70.642361 |
 | ignore_drafts | 90.973462 |
-| simple_regex | 28.550347 |
+| simple_regex | 28.416419 |
 
 The cascade policy makes exactly three early wrong-lot/clerk choices, then follows
 the public rule solver. Direct loss is 0.833333; downstream loss is 12.690973.

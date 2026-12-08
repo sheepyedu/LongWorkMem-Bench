@@ -19,7 +19,7 @@ SCHEMA = {"type":"object","required":["messages"],"message_required":["desk","ms
 SCHEMA["notice_canonical_vocabulary"] = {
     "allocation_rule":{"priority":["season,phase,baseline","season,baseline,phase"],"tie":["oldest,team","newest,team"]},
     "relative_actual":{"basis":["actual_dispatched"]},
-    "field_incident":{"basis":["actual_dispatched"],"relation":["union","intersection"]},
+    "field_incident":{"basis":["actual_dispatched"],"relation":["union","intersection"],"symptom":["matching harmonic drift","regulator drift above tolerance"]},
     "emergency_recheck":{"basis":["actual_dispatched"]},
     "calibration_notice":{"scope":["league"],"instruction":["Retain factory serial and calibration records for incident tracing"]}}
 def validate(value):
@@ -58,6 +58,8 @@ def validate(value):
                 for values in caps.values():
                     if not isinstance(values,dict) or any(type(n) is not int or n<0 for n in values.values()):
                         raise ValueError("Capacities must be nonnegative integers")
+            if op["kind"] == "allocation_rule" and (type(op["effective_shift"]) is not int or not isinstance(op["substitutes"],dict)):
+                raise ValueError("Invalid allocation rule")
             if op["kind"] == "relative_actual":
                 if type(op["offset"]) is not int or op["field"] not in ("crate_tag","badge_clerk","handoff_desk") or op["source_field"] not in (op["field"],"lot_rack"):
                     raise ValueError("Invalid relative rule")
