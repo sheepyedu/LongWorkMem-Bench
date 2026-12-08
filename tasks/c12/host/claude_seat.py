@@ -75,7 +75,13 @@ def desk(command, journal):
             elif method == "tools/list":
                 result = {"tools":[TOOL]}
             elif method == "tools/call" and req["params"]["name"] == "shell":
-                cmd = req["params"]["arguments"]["command"]
+                args = req["params"].get("arguments")
+                cmd = args.get("command") if isinstance(args, dict) else None
+                if not isinstance(cmd, str) or not cmd.strip():
+                    result = {"isError": True, "content": [{"type": "text",
+                              "text": "Supply a nonempty string in the command field."}]}
+                    self.wfile.write(json.dumps({"jsonrpc": "2.0", "id": req["id"], "result": result}).encode()+b"\n")
+                    return
                 try:
                     proc = subprocess.run([*command, "/bin/bash", "-lc", cmd], stdout=subprocess.PIPE,
                                           stderr=subprocess.STDOUT, timeout=600)
