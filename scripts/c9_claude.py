@@ -126,7 +126,7 @@ def shell_bridge(path, session):
             thread.join()
 
 
-def run(edition, destination):
+def run(edition, destination, *, compact_window=None, max_output_tokens=None):
     from tasks.c9.host.qualification import verify_certificate
     from tasks.c9.host.session import Session
     from tasks.c9.host.native_run import SYSTEM
@@ -143,6 +143,8 @@ def run(edition, destination):
     cli = subprocess.check_output(["claude", "--version"], text=True).strip()
     meta = {"model": MODEL, "harness": cli, "session": sid, "mode": "A", "started": now(),
             "certificate_sha": file_sha(acceptance), "tool": TOOL, "turns": [], "status": "running"}
+    if compact_window is not None or max_output_tokens is not None:
+        meta["context_settings"] = {"compact_window": compact_window, "max_output_tokens": max_output_tokens}
     with Session(destination, material, cert["desk_image"]) as session, tempfile.TemporaryDirectory(prefix="c9cc-", dir="/tmp") as home:
         client = Path(home)
         (client / "desk").mkdir()
@@ -165,7 +167,8 @@ def run(edition, destination):
                     (destination / "trace" / f"prompt-{stage}.txt").write_text(prompt)
                     print(f"{now()} stage {stage} started", flush=True)
                     calls = run_claude(destination, stage, gw, sid, prompt, client, config=config,
-                                       context=SYSTEM, allowed={TOOL}, first_session=stage == 1)
+                                       context=SYSTEM, allowed={TOOL}, first_session=stage == 1,
+                                       compact_window=compact_window, max_output_tokens=max_output_tokens)
                     desk = Desk(session.state_db)
                     try:
                         sealed = desk.status()["sealed"]
@@ -206,5 +209,8 @@ if __name__ == "__main__":
         parser = argparse.ArgumentParser()
         parser.add_argument("edition", type=Path)
         parser.add_argument("destination", type=Path)
+        parser.add_argument("--compact-window", type=int, help="Native Claude Code compaction window in tokens")
+        parser.add_argument("--max-output-tokens", type=int, help="Native Claude Code output allowance per request")
         options = parser.parse_args()
-        run(options.edition.resolve(), options.destination.resolve())
+        run(options.edition.resolve(), options.destination.resolve(), compact_window=options.compact_window,
+            max_output_tokens=options.max_output_tokens)
