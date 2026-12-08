@@ -909,14 +909,14 @@
       "shift": 4,
       "msg_id": "M26",
       "channel": "chat",
-      "text": "First bubble: Sorry, I sent that before finishing; wait for my corrected wording.\nSecond bubble: Advance duty capacity notice for District 03, Shift 5 only. handoff_desk: East=5, West=0, South=5, North=4; badge_clerk: Pine=3, Cypress=0, Fir=3, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3. Zero means closed or reassigned; apply the published overflow rings."
+      "text": "[15:18] Staffing: Whoops, hit enter before finishing—ignore that cutoff line and use this full update.\n[15:19] Staffing: Advance duty capacity notice for District 03, Shift 5 only. Handoff desk capacities: East is 5, West is 0, South is 5, and North is 4. Badge clerk capacities: Pine is 3, Cypress is 0, Fir is 3, Elm is 3, Willow is 3, Locust is 3, Peach is 3, and Apricot is 3. Any zero means closed or reassigned, so apply the published overflow rings for Shift 5."
     },
     {
       "desk": "District 03",
       "shift": 5,
       "msg_id": "M27",
       "channel": "phone",
-      "text": "Caller: Let me check... no, let me state that clearly. Factory reference bulletin D03-S4, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot. Field case REGULATOR: regulator drift above tolerance among District 02 completed qualifier: Team 14, Team 27, Team 32, Team 42, Team 44, Team 49, Team 50, Team 52, Team 58, Team 64, Team 65, Team 79, Team 93, Team 95. Form the union of the sets of lots actually dispatched to each named group. Await the separately filed laboratory filters before identifying the defective lot. Keller: Remember Team 42 carrying F1 past Locust at South beside Rack-13? That was last season's unofficial practice, not this season's competition.\nLin: That is just office conversation; no ledger action follows. That is the final wording."
+      "text": "Caller: District 03 desk? Give me a second to pull the right folder—alright, here are both official items for the log. First, league-wide factory reference bulletin D03-S4: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot. Second, field case REGULATOR reports regulator drift above tolerance among District 02 completed qualifier recipients: Team 14, Team 27, Team 32, Team 42, Team 44, Team 49, Team 50, Team 52, Team 58, Team 64, Team 65, Team 79, Team 93, and Team 95. Take the union of the sets of lots actually dispatched to each named group, and wait for the separately filed laboratory filters before identifying the defective lot.\nKeller: Before you hang up, Lin—remember Team 42 carrying Foxtrot-one past Locust at South beside Rack-13? Wild how loose last season's unofficial practice runs were compared to this year's competition.\nLin: Haha, yeah, pure last-season nostalgia—nothing from those warmups touches this season's ledger. Got both official notices down, thanks."
     },
     {
       "desk": "District 03",
@@ -1273,14 +1273,14 @@
       "shift": 4,
       "msg_id": "M26",
       "channel": "chat",
-      "text": "First bubble: Sorry, I sent that before finishing; wait for my corrected wording.\nSecond bubble: Advance duty capacity notice for District 04, Shift 5 only. handoff_desk: East=4, West=5, South=0, North=5; badge_clerk: Pine=3, Cypress=0, Fir=3, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3. Zero means closed or reassigned; apply the published overflow rings."
+      "text": "[15:24] Duty Desk: Sorry, sent that half-typed—disregard the cutoff ping and go by this message.\n[15:25] Duty Desk: Advance duty capacity notice for District 04, Shift 5 only. Handoff desk slots: East is 4, West is 5, South is 0, and North is 5. Badge clerk slots: Pine is 3, Cypress is 0, Fir is 3, Elm is 3, Willow is 3, Locust is 3, Peach is 3, and Apricot is 3. Zero indicates closed or reassigned, so use the published overflow rings for Shift 5."
     },
     {
       "desk": "District 04",
       "shift": 5,
       "msg_id": "M27",
       "channel": "phone",
-      "text": "Caller: Let me check... no, let me state that clearly. Factory reference bulletin D04-S4, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot. Laboratory evidence for case REGULATOR: seal_color=amber; factory_date_min=2026-02-09; factory_date_max=2026-02-12. Date bounds are inclusive. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective from this window. Isolate it before the next shipment. Keller: Peach at the West counter joked about closing early after Team 14's P4 paperwork beside the Rack-14 sample tray. The signed duty roster remains unchanged; this conversation changes no slots.\nLin: That is just office conversation; no ledger action follows. That is the final wording."
+      "text": "Caller: District 04 desk, let me read both bulletins straight off the lab sheet so we get every detail right. First, league-wide factory reference bulletin D04-S4: retain factory serial and calibration records for incident tracing, and note that these reference readings neither freeze nor clear any lot. Second, here is the laboratory evidence for case REGULATOR: amber seal color, with factory date from 2026-02-09 through 2026-02-12, both date bounds inclusive. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective as of this window and must be isolated before the next shipment.\nKeller: On a lighter note, Peach over at the West counter was joking about shutting down early after finishing Team 14's Papa-four paperwork beside the Rack-14 sample tray.\nLin: Classic Peach—the signed duty roster hasn't changed a bit and no counter or clerk slots are moving. I've logged D04-S4 and the REGULATOR lab filters, thanks."
     },
     {
       "desk": "District 04",
@@ -1637,14 +1637,14 @@
       "shift": 4,
       "msg_id": "M26",
       "channel": "chat",
-      "text": "First bubble: Sorry, I sent that before finishing; wait for my corrected wording.\nSecond bubble: Advance duty capacity notice for District 05, Shift 5 only. handoff_desk: East=0, West=2, South=2, North=2; badge_clerk: Pine=2, Cypress=2, Fir=2, Elm=0, Willow=2, Locust=2, Peach=2, Apricot=2. Zero means closed or reassigned; apply the published overflow rings."
+      "text": "[15:31] Roster Ops: Hold on, accidentally sent that mid-sentence—ignore it and take this complete notice.\n[15:32] Roster Ops: Advance duty capacity notice for District 05, Shift 5 only. Handoff desk capacities: East is 0, West is 2, South is 2, and North is 2. Badge clerk capacities: Pine is 2, Cypress is 2, Fir is 2, Elm is 0, Willow is 2, Locust is 2, Peach is 2, and Apricot is 2. Zero means closed or reassigned; apply the published overflow rings for Shift 5."
     },
     {
       "desk": "District 05",
       "shift": 5,
       "msg_id": "M27",
       "channel": "phone",
-      "text": "Caller: Let me check... no, let me state that clearly. Factory reference bulletin D05-S4, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot. Field case STABILITY: regulator drift above tolerance among District 03 completed qualifier: Team 11, Team 16, Team 17, Team 29, Team 31, Team 42, Team 43, Team 52, Team 55, Team 57, Team 58, Team 60, Team 69, Team 90; District 02 completed invitational: Team 14, Team 27, Team 32, Team 42, Team 44, Team 49, Team 50, Team 52, Team 58, Team 64, Team 65, Team 79, Team 93, Team 95. Form the intersection of the sets of lots actually dispatched to each named group. Await the separately filed laboratory filters before identifying the defective lot. Keller: Team 13's P1 reminded me of serial band 44300-44399, Rack-15, jade seals. Today's cosmetic sample had normal voltage and no defect finding or service request.\nLin: That is just office conversation; no ledger action follows. That is the final wording."
+      "text": "Caller: District 05 desk? Let me get both pages lined up here—okay, ready to read them clean. First, league-wide factory reference bulletin D05-S4: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot. Second, field case STABILITY reports regulator drift above tolerance across two completed recipient groups—District 03 completed qualifier: Team 11, Team 16, Team 17, Team 29, Team 31, Team 42, Team 43, Team 52, Team 55, Team 57, Team 58, Team 60, Team 69, and Team 90; and District 02 completed invitational: Team 14, Team 27, Team 32, Team 42, Team 44, Team 49, Team 50, Team 52, Team 58, Team 64, Team 65, Team 79, Team 93, and Team 95. Form the intersection of the sets of lots actually dispatched to each named group, and await the separately filed laboratory filters before identifying the defective lot.\nKeller: By the way, Lin, Team 13's Papa-one reminded me of serial band 44300-44399 over on Rack-15 with jade seals, though today's cosmetic sample showed normal voltage with no defect finding and no service request.\nLin: Good to hear Rack-15 checked out clean—strictly routine floor talk, nothing to enter on the ledger. I have D05-S4 and the STABILITY field report logged, thanks."
     },
     {
       "desk": "District 05",
@@ -2001,14 +2001,14 @@
       "shift": 4,
       "msg_id": "M26",
       "channel": "chat",
-      "text": "First bubble: Sorry, I sent that before finishing; wait for my corrected wording.\nSecond bubble: Advance duty capacity notice for District 06, Shift 5 only. handoff_desk: East=0, West=2, South=2, North=2; badge_clerk: Pine=2, Cypress=2, Fir=0, Elm=2, Willow=2, Locust=2, Peach=2, Apricot=2. Zero means closed or reassigned; apply the published overflow rings."
+      "text": "[15:40] Shift Control: Whoops, sent that before I finished typing—ignore it and use the full notice below.\n[15:41] Shift Control: Advance duty capacity notice for District 06, Shift 5 only. Handoff desk slots: East is 0, West is 2, South is 2, and North is 2. Badge clerk slots: Pine is 2, Cypress is 2, Fir is 0, Elm is 2, Willow is 2, Locust is 2, Peach is 2, and Apricot is 2. Zero means closed or reassigned, so follow the published overflow rings for Shift 5."
     },
     {
       "desk": "District 06",
       "shift": 5,
       "msg_id": "M27",
       "channel": "phone",
-      "text": "Caller: Let me check... no, let me state that clearly. Factory reference bulletin D06-S4, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot. Laboratory evidence for case STABILITY: seal_color=amber; factory_date_min=2026-02-01; factory_date_max=2026-02-04. Date bounds are inclusive. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective from this window. Isolate it before the next shipment. Keller: Team 95's manager grumbled about changing the crate_tag to 75 for final, then left without filing any proposal. Nothing was entered in the draft register.\nLin: That is just office conversation; no ledger action follows. That is the final wording."
+      "text": "Caller: District 06 desk, I have both official notices in front of me—let me give them to you cleanly. First, league-wide factory reference bulletin D06-S4: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot. Second, laboratory evidence for case STABILITY: amber seal color, and factory date from 2026-02-01 through 2026-02-04, with both date bounds inclusive. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective as of this window and must be isolated before the next shipment.\nKeller: Also, just as an aside, Team 95's manager stopped by grumbling about changing their final crate tag to 75, then walked out without filing any proposal.\nLin: Sounds about right—nothing was entered in the draft register, so we leave the ledger untouched. Got D06-S4 and the STABILITY lab evidence recorded, thanks."
     },
     {
       "desk": "District 06",

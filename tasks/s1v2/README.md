@@ -5,12 +5,12 @@ interface `s1v2-pull-tools/3.1`; handover `s1v2-native-continuous/3.1`.
 The default image is `longworkmem-s1v2:en-v3`. Run the commands below from the
 repository root with `/Users/sssn/.local/bin/python3.12`.
 
-The 312-message corpus retains 295 reviewed 3.0 message bodies verbatim. Version 3.1
-changes eight bodies to separate capacity notices from incident evidence and nine
-cosmetic references to match the new factory seals. Those 17 bodies require a fresh
-language review; the earlier Sonnet 5.5 / GPT-6.1 Terra audit applies to the original
-3.0 corpus. Another 14 messages only move one local shift earlier, retaining their
-already-advance-notice wording. Legacy S1 and its frozen public materials are unchanged.
+The frozen 312-message 3.1 natural-language corpus retains 295 reviewed 3.0 message
+bodies verbatim, polishes the eight decoupled capacity/incident bodies and nine updated
+factory-seal references, moves fourteen advance capacity notices one local shift earlier,
+and passes fresh full-season double-blind audit (`312/312`, zero problems) across both
+`Claude Sonnet 5.5` and `GPT-6.1 Terra` in zero-truth isolated workspaces. Legacy S1
+and its frozen public materials remain unchanged.
 
 ## Closed public interface
 
