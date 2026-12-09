@@ -12,12 +12,12 @@ def build(run,stage,out):
     name="rank-rebuild-"+uuid.uuid4().hex[:12]
     logs=run/"builds";logs.mkdir(exist_ok=True)
     call("run","-d","--name",name,"--network","none","--cpus","1","--memory","1250m","--pids-limit","128",
-         "--cap-drop=ALL","--security-opt","no-new-privileges","--entrypoint","sh",manifest["image"],"-c","sleep 3600",stdout=subprocess.DEVNULL)
+         "--cap-drop","ALL","--security-opt","no-new-privileges","--entrypoint","sh",manifest["image"],"-c","sleep 3600",stdout=subprocess.DEVNULL)
     try:
         # Remove the starter tree before restoring to preserve candidate deletions.
-        with snap.open("rb") as f:call("exec","-i",name,"sh","-c","find /work -mindepth 1 -maxdepth 1 -exec rm -rf {} + && tar xzf - --no-same-owner -C /work",stdin=f)
+        with snap.open("rb") as f:call("exec","-i","--user","65534:65534",name,"sh","-c","find /work -mindepth 1 -maxdepth 1 -exec rm -rf {} + && tar xzf - --no-same-owner -C /work",stdin=f)
         with (logs/f"r{stage}.log").open("wb") as f:
-            call("exec",name,"sh","-c","mkdir /tmp/release && sh build.sh /tmp/release && test -f /tmp/release/adapter.py",stdout=f,stderr=subprocess.STDOUT)
+            call("exec","--user","65534:65534",name,"setpriv","--no-new-privs","sh","-c","mkdir /tmp/release && sh build.sh /tmp/release && test -f /tmp/release/adapter.py",stdout=f,stderr=subprocess.STDOUT)
         release=logs/f"r{stage}.tar.gz"
         with release.open("wb") as f:call("exec",name,"tar","czhf","-","-C","/tmp/release",".",stdout=f)
         target=out/f"r{stage}";target.mkdir(parents=True,exist_ok=False)
