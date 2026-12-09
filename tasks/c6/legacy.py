@@ -1,5 +1,6 @@
 """Build a platform-matched black-box inspection client outside the participant checkout."""
 from .managed import docker_run
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,6 +13,7 @@ def build(work,image):
         shutil.copytree(HERE/"legacy-build/src",stage/"src")
         (stage/"Cargo.toml").write_text('[package]\nname="v0-inspector"\nversion="0.1.0"\nedition="2021"\n[dependencies]\nserde_json={path="/workspace/vendor/serde_json-1.0.140"}\ncrc32fast={path="/workspace/vendor/crc32fast-1.4.2"}\n')
         r=subprocess.run(docker_run(["docker","run","--rm","--pull=never","--network","none","--cap-drop","ALL",
+                         "--user",f"{os.getuid()}:{os.getgid()}",
                          "-v",f"{work.resolve()}:/workspace:ro","-v",f"{stage}:/build","-w","/build"],image,
                          ["cargo","build","--release","--offline"]),capture_output=True,text=True)
         if r.returncode:
