@@ -33,7 +33,7 @@
 | [C16](c16/) | AeroCore-3D 1.2. Six releases in one session per harness, archived native Codex and Claude Code trajectories, and clean CPU regrades of 35.60 and 45.36. |
 | [C17](c17/) | FaultForge 1.4. Latest case, two original six-release native trajectories, and independent clean-room regrades of both sealed submissions. |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
-| [S1v2](s1v2/) | Closed-loop six-district league desk (`s1v2-closedloop-en/2.0`, 48 continuous windows, 6 pull tools, 243 double-blind-audited messages). Codex / GPT-6.1 Terra medium (`compact_at=75000`, 5 & 4 native compactions): **96.667** & **96.577** (mean **96.622**). Archived `1.0` also indexed. |
+| [S1v2](s1v2/) | Closed-loop six-district league desk (`s1v2-closedloop-en/3.2`, 48 continuous windows, 4 pull tools, 312 double-blind-audited messages, `compact_at=28000`). Codex / GPT-6.1 Terra medium across `N=8` frozen trajectories: default `squeeze` (`n=4`) **44.165 ± 12.877** (`37.506, 63.129, 35.032, 40.994`), `target` (`n=2`) **41.915 ± 18.576**, `loose_120` (`n=2`) **26.856 ± 29.063** (incl. one 24-forfeit session; `N=8` pooled **39.275 ± 17.342**). Archived `2.0` (**96.622**) and `1.0` also indexed. |
 | [S2](s2/) | Fab Yield Lab. Two original 80-window native trials, audited trajectories and independent edition 2 replays. |
 | [S3](s3/) | Iron Bastion 3. Both native trajectories, reviewed replays and 120 independently verified controls in a reactive logistics defense. |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |
