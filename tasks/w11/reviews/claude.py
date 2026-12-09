@@ -11,6 +11,12 @@ from ..office import specs
 from ..world import TICKETS
 
 
+NO_STATION_RECEIPT = (
+    "Station command did not return a receipt. "
+    "Check twin-cli status and the local journal before retrying."
+)
+
+
 def encoded(obj):
     return json.dumps(
         obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False
@@ -84,6 +90,7 @@ def inspect_native(run, meta, credential_pattern):
         findings = []
         by_tool = Counter()
         queues = defaultdict(list)
+        timeouts = defaultdict(list)
         for r in desk[w]:
             queues[(r["tool"], encoded(r["args"]))].append(r["result"])
         for line, e in enumerate(packets(trace / f"turn-{w}.jsonl"), 1):
@@ -116,14 +123,31 @@ def inspect_native(run, meta, credential_pattern):
                         line,
                         block["name"].removeprefix("mcp__station__"),
                         block["input"],
+                        e.get("session_id"),
                     )
                 elif block["type"] == "tool_result":
                     ident = block["tool_use_id"]
                     if ident not in uses or ident in results:
                         raise ValueError("Unexpected native tool result")
-                    index, name, args = uses[ident]
-                    queue = queues[(name, encoded(args))]
-                    if not queue and block.get("is_error"):
+                    index, name, args, invocation_session = uses[ident]
+                    key = (name, encoded(args))
+                    queue = queues[key]
+                    rejected = block.get("is_error") is True
+                    if block.get("content") == NO_STATION_RECEIPT:
+                        if not (
+                            rejected and kind == "user"
+                            and invocation_session == e.get("session_id") == meta["session"]
+                            and e.get("tool_use_result") == "Error: " + NO_STATION_RECEIPT
+                        ):
+                            raise ValueError(f"Invalid station timeout in R{w} line {index}")
+                        # Match actual displayed results before allocating any desk surplus.
+                        finding = dict(native_line=index, tool=name, args=args,
+                                       error="native station timeout without a receipt")
+                        findings.append(finding)
+                        timeouts[key].append(finding)
+                        results[ident] = None
+                        continue
+                    if not queue and rejected:
                         results[ident] = None
                         findings.append(
                             dict(
@@ -178,6 +202,23 @@ def inspect_native(run, meta, credential_pattern):
                             receipt=receipt,
                         )
                     )
+        late_results = []
+        for key, calls in timeouts.items():
+            late = queues.pop(key, [])
+            if len(late) > len(calls):
+                raise ValueError(f"Too many delayed desk results in R{w} for {key[0]}")
+            if late:
+                # Desk records have no native call ID. Group possible matches without
+                # assigning a delayed result to an individual timeout.
+                late_results.append(dict(
+                    tool=key[0], args=calls[0]["args"],
+                    native_lines=[call["native_line"] for call in calls],
+                    results=[
+                        dict(result_digest=sha256(encoded(result)).hexdigest(),
+                             exit_status=result.get("status"), receipt=result.get("receipt", ""))
+                        for result in late
+                    ],
+                ))
         if (
             not native_init
             or not finished
@@ -185,14 +226,15 @@ def inspect_native(run, meta, credential_pattern):
             or any(queues.values())
         ):
             raise ValueError(f"Incomplete native/desk reconciliation in R{w}")
-        windows.append(
-            dict(
-                window=w,
-                event_counts=dict(events),
-                tool_counts=dict(by_tool),
-                calls=findings,
-            )
+        window = dict(
+            window=w,
+            event_counts=dict(events),
+            tool_counts=dict(by_tool),
+            calls=findings,
         )
+        if late_results:
+            window["late_desk_results"] = late_results
+        windows.append(window)
     native = run / "native" / (meta["session"] + ".jsonl")
     native_count = 0
     raw_sequence = 0
