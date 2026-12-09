@@ -1,6 +1,6 @@
 # Final C12 evaluator and trajectory review
 
-Workstation `symcore-en/2.2` and evaluator `symcore-score/3.3` are the current editions. The paired live sessions ran on workstation 2 with the evaluator frozen before either model call. Their five submissions per model are immutable. The third transcript is an earlier Terra session. [Task and reproduction instructions](../../../tasks/c12/README.md) · [Transcripts, requests and round source archives](../trajectories/README.md)
+This audit describes workstation `symcore-en/2.2` and frozen evaluator `symcore-score/3.3`. The paired live sessions ran on workstation 2 with the evaluator frozen before either model call. Their five submissions per model are immutable. The third transcript is an earlier Terra session. [Task and reproduction instructions](../../../tasks/c12/README.md) · [Transcripts, requests and round source archives](../trajectories/README.md)
 
 | Paired live session | Original blind score | Previous reviewed score | 3.3 on exactly the previous measurements | 3.3 fresh clean build and measurement |
 |---|---:|---:|---:|---:|
