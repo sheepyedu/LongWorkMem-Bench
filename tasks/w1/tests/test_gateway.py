@@ -2,10 +2,47 @@ import json
 import unittest
 from io import BytesIO
 
-from tasks.w1.gateway import MODEL, anthropic, collect_chat_stream, stream_events, translate
+from tasks.w1.gateway import LOCAL_QWEN, MODEL, anthropic, collect_chat_stream, stream_events, translate
 
 
 class GatewayTest(unittest.TestCase):
+    def test_qwen_preserves_late_system_notice_and_tool_history(self):
+        def use(call):
+            return {"role": "assistant", "content": [
+                {"type": "tool_use", "id": call, "name": "mcp__office__shell", "input": {}}
+            ]}
+
+        def result(call):
+            return {"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": call, "content": "tool output"}
+            ]}
+
+        notice = "The previous tool output was truncated. Re-read a smaller section."
+        query = {"model": LOCAL_QWEN, "max_tokens": 80, "system": "Initial instructions",
+                 "messages": [{"role": "user", "content": "Start"}, use("a"), result("a"),
+                              {"role": "system", "content": notice}, use("b"), result("b")]}
+        messages = translate(query, {}, model=LOCAL_QWEN)["messages"]
+        self.assertEqual([m["role"] for m in messages],
+                         ["system", "user", "assistant", "tool", "user", "assistant", "tool"])
+        self.assertEqual(messages[0]["content"], "Initial instructions")
+        self.assertEqual(messages[4]["content"], "[Runtime system notice]\n" + notice)
+        for i, call in ((2, "a"), (5, "b")):
+            self.assertEqual(messages[i]["tool_calls"][0]["id"], call)
+            self.assertEqual(messages[i + 1]["tool_call_id"], call)
+        self.assertEqual(translate({**query, "model": MODEL}, {})["messages"][4],
+                         {"role": "system", "content": notice})
+
+    def test_qwen_combines_only_leading_system_messages(self):
+        query = {"model": LOCAL_QWEN, "max_tokens": 80, "messages": [
+            {"role": "system", "content": "First"},
+            {"role": "system", "content": [{"type": "text", "text": "Second"}]},
+            {"role": "user", "content": "Start"},
+        ]}
+        self.assertEqual(translate(query, {}, model=LOCAL_QWEN)["messages"], [
+            {"role": "system", "content": "First\n\nSecond"},
+            {"role": "user", "content": "Start"},
+        ])
+
     def test_explicit_direct_https_route_bypasses_environment_proxy(self):
         import os
         from pathlib import Path
